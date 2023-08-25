@@ -1,0 +1,1331 @@
+import { StyleSheet } from 'react-native';
+
+
+import COLOURS from './colors';
+import CONSTANTS from './constants';
+
+export default StyleSheet.create({
+	flexOne: {
+		flex: 1
+	},
+	flexGrowOne: {
+		flexGrow: 1
+	},
+	justifyCenter: {
+		justifyContent: 'center'
+	}, 
+	justifyFlexStart: {
+		justifyContent: 'flex-start'
+	},
+	justifyFlexEnd: {
+		justifyContent: 'flex-end'
+	},
+	alignItemsCenter: {
+		alignItems: 'center'
+	},
+	spaceAround: {
+		justifyContent: 'space-around'
+	},
+	textAlignRight: {
+		textAlign: 'right'
+	},
+	textAlignLeft: {
+		textAlign: 'left'
+	},
+	alignItemsFlexEnd: {
+		alignItems: 'flex-end'
+	},
+	alignItemsFlexStart: {
+		alignItems: 'flex-start'
+	},
+	alignContentStart: {
+		alignContent: 'flex-start'
+	},
+	alignContentCenter:{
+		alignContent: 'center'
+	},
+	textAlignCenter: {
+		textAlign: 'center'
+	},
+	row:{
+		flexDirection: 'row'
+	},
+	column:{
+		flexDirection: 'column'
+	},
+	positionAbsoluteBottom: {
+		position: 'absolute',
+		bottom: 0
+	},
+	spaceBetween: {
+		justifyContent: 'space-between'
+	},
+	overFlow: {
+		overflow: 'hidden'
+	},
+	alignSelfFlexStart: {
+		alignSelf: 'flex-start'
+	},
+	alignSelfFlexEnd: {
+		alignSelf: 'flex-end'
+	},
+	alignSelfCenter: {
+		alignSelf:'center'
+	},
+	alignItemsFlexEnd: {
+		alignItems: 'flex-end'
+	},
+	center: {
+		alignItems: 'center',
+		justifyContent: 'center'
+	},	
+	right: {
+		right: 0
+	},
+	textAlign: {
+		textAlign: 'center'
+	},
+	textAlignCenter: {
+		textAlign: 'center'
+	},
+	underLine: {
+		textDecorationLine: 'underline'
+	},
+	lineThrough: {
+		textDecorationLine: 'line-through'
+	},
+	textUppercase: {
+		textTransform: 'uppercase'
+	},
+	activeZindex: {
+		zIndex: 1
+	},
+	zeroZindex: {
+		zIndex: 0
+	},
+	negativeZindex:{
+		zIndex: -1
+	},
+	zeroZindex1: {
+		zIndex: 1
+	},
+	opacityDisable: {
+		opacity: 0.4
+	},
+	flexWrap:{
+		flexWrap: 'wrap'
+	},
+	disabled:{
+		opacity: 0.5
+	},
+	position: {
+		position: 'absolute'
+	},
+
+	fullWidth: {
+		width: CONSTANTS.FullWidth
+	},
+	fullHeight:{
+		height: '100%'
+	},
+
+	// fonts
+	poppinsRegular:{
+		fontFamily: 'Poppins-Regular'
+	},
+	poppinsMedium:{
+		fontFamily: 'Poppins-Medium'
+	},
+	poppinsSemiBold:{
+		fontFamily: 'Poppins-SemiBold'
+	},
+	poppinsBold:{
+		fontFamily: 'Poppins-Bold'
+	},
+	
+	// background Color
+	backgroundColorWhite:{
+		backgroundColor: COLOURS.WHITE
+	},
+	backgroundColorMilkWhite:{
+		backgroundColor: COLOURS.MILK_WHITE
+	},
+	backgroundColorBlue:{
+		backgroundColor: COLOURS.BLUE
+	},
+	backgroundColorPrimary:{
+		backgroundColor: COLOURS.PRIMARY_COLOR
+	},
+	backgroundTransparent: {
+		backgroundColor: 'transparent'
+	},
+	backgroundColorCornBlue: {
+		backgroundColor: COLOURS.CORN_FLOWER_BLUE
+	},
+	backgroundColorSpunPearl: {
+		backgroundColor: COLOURS.SPUN_PEARL
+	},
+	backgroundColorPurple:{
+		backgroundColor: COLOURS.PURPLE
+	},
+	backgroundColorSpunPearl:{
+		backgroundColor: COLOURS.SPUN_PEARL
+	},
+	backgroundColorJungleGreen:{
+		backgroundColor: COLOURS.JUNGLE_GREEN
+	},
+	backgroundColorFireBrick:{
+		backgroundColor: COLOURS.FIRE_BRICK
+	},
+
+	// font size
+	fontSize9: {
+		fontSize: CONSTANTS.Width9
+	},
+	fontSize10: {
+		fontSize: CONSTANTS.Width10
+	},
+	fontSize12:{
+		fontSize: CONSTANTS.Width12
+	},
+	fontSize14:{
+		fontSize: CONSTANTS.Width14
+	},
+	fontSize16: {
+		fontSize: CONSTANTS.Width16
+	},
+	fontSize18: {
+		fontSize: CONSTANTS.Width18
+	},
+	fontSize20: {
+		fontSize: CONSTANTS.Width20
+	},
+	fontSize22: {
+		fontSize: CONSTANTS.Width22
+	},
+	fontSize24:{
+		fontSize: CONSTANTS.Width24
+	},
+
+	// line height
+	lineHeight9: {
+		lineHeight: CONSTANTS.Width9
+	},
+	lineHeight12: {
+		lineHeight: CONSTANTS.Width12
+	},
+	lineHeight14:{
+		lineHeight: CONSTANTS.Width14
+	},
+	lineHeight15:{
+		lineHeight: CONSTANTS.Width15
+	},
+	lineHeight17:{
+		lineHeight: CONSTANTS.Width17
+	},
+	lineHeight19:{
+		lineHeight: CONSTANTS.Width19
+	},
+	lineHeight20:{
+		lineHeight: CONSTANTS.Width20
+	},
+	lineHeight21:{
+		lineHeight: CONSTANTS.Width21
+	},
+	lineHeight24:{
+		lineHeight: CONSTANTS.Width24
+	},
+	lineHeight25:{
+		lineHeight: CONSTANTS.Width25
+	},
+	lineHeight26:{
+		lineHeight: CONSTANTS.Width26
+	},
+	lineHeight29:{
+		lineHeight: CONSTANTS.Width29
+	},
+
+	// border width
+	borderWidth2: {
+		borderWidth: StyleSheet.hairlineWidth * 2
+	},
+	borderWidth1: {
+		borderWidth: StyleSheet.hairlineWidth * 1
+	},
+	borderRight1: {
+		borderRightWidth: StyleSheet.hairlineWidth * 1
+	},
+
+	borderDash:{
+		borderStyle: 'dotted',
+		borderRadius: 4,
+	},
+
+	dottedBorder: {
+		borderStyle: 'dashed',
+	},
+
+	// border bottom width
+	borderBottomWidth1: {
+		borderBottomWidth: CONSTANTS.Width1
+	},
+	borderBottomWidth2: {
+		borderBottomWidth: CONSTANTS.Width2
+	},
+	borderRightWidth1:{
+		borderRightWidth: CONSTANTS.Width1
+	}, 
+	borderRightColorTopaz:{
+		borderRightColor: COLOURS.TOPAZ
+	},
+	borderTopWidth1: {
+		borderTopWidth:  StyleSheet.hairlineWidth * 1
+	},
+
+	// border color
+
+	borderColorGrey: {
+		borderColor: COLOURS.GREY
+	},
+	borderColorLightGrey: {
+		borderColor: COLOURS.LIGHT_GREY
+	},
+
+
+
+	borderColorElectricViolet:{
+		borderColor: COLOURS.ELECTRIC_VIOLET
+	},
+	borderBottomColorTopaz:{
+		borderBottomColor: COLOURS.TOPAZ
+	},
+	borderBottomColorLiteGrey:{
+		borderBottomColor: COLOURS.LITE_GREY
+	},
+	borderTopColorTopaz:{
+		borderTopColor: COLOURS.TOPAZ
+	},
+	
+	borderColorHaiti: {
+		borderColor: COLOURS.HAITI
+	},
+	borderColorSpringGreen: {
+		borderColor: COLOURS.SPRING_GREEN
+	},
+	borderColorBlueViolet: {
+		borderColor: COLOURS.BLUE_VIOLET
+	},
+
+	// letter spacing
+	letterSpacingNormal: {
+		// letterSpacing: 0.2
+	},
+	letterSpacing: {
+		letterSpacing: 1
+	},
+
+	// color
+	colorRed: {
+		color: COLOURS.RED
+	},
+	colorWhite: {
+		color: COLOURS.WHITE
+	},
+	colorBlack: {
+		color: COLOURS.BLACK
+	},
+	colorLightBlack: {
+		color: COLOURS.LIGHT_BLACK
+	},
+
+	colorLightGray:{
+		color:COLOURS.LIGHT_GREY
+	},
+	colorElectricViolet: {
+		color: COLOURS.ELECTRIC_VIOLET
+	},
+	colorTopaz:{
+		color: COLOURS.TOPAZ
+	},
+	colorHaiti: {
+		color: COLOURS.HAITI
+	},
+	colorSpringGreen: {
+		color: COLOURS.SPRING_GREEN
+	},
+	colorBitterSweet: {
+		color: COLOURS.BITTERSWEET
+	},
+	colorSpunPearl: {
+		color: COLOURS.SPUN_PEARL
+	},
+	colorDixie: {
+		color: COLOURS.DIXIE
+	},
+	colorDeepGreen: {
+		color: COLOURS.DEEP_GREEN
+	},
+	colorJungleGreen:{
+		color:COLOURS.JUNGLE_GREEN
+	},
+
+	// background color
+	backgroundColorWhite:{
+		backgroundColor: COLOURS.WHITE
+	},
+	backgroundColorViolet:{
+		backgroundColor: COLOURS.VIOLET
+	},
+	backgroundColorElectricViolet: {
+		backgroundColor: COLOURS.ELECTRIC_VIOLET
+	},
+	backgroundColorElectricVioletLite: {
+		backgroundColor:  COLOURS.ELECTRIC_VIOLET_LITE
+	},
+	backgroundColorBlur:{
+		backgroundColor:  COLOURS.BLUR
+	},
+	backgroundColorHaiti: {
+		backgroundColor: COLOURS.HAITI
+	},
+	backgroundColorBlack: {
+		backgroundColor: COLOURS.BLACK
+	},
+	backgroundColorTopaz: {
+		backgroundColor: COLOURS.TOPAZ
+	},
+	backgroundColorBitterSweet: {
+		backgroundColor: COLOURS.BITTERSWEET
+	},
+
+	// margin horizontal
+
+	marginHorizontal16:{
+		marginHorizontal:CONSTANTS.Width16
+	},
+
+	// margin top
+	marginTop2: {
+		marginTop: CONSTANTS.Width2
+	},
+	marginTop4: {
+		marginTop: CONSTANTS.Width4
+	},
+	marginTop5: {
+		marginTop: CONSTANTS.Width5
+	},
+	marginTop6: {
+		marginTop: CONSTANTS.Width6
+	},
+	marginTop7: {
+		marginTop: CONSTANTS.Width7
+	},
+	marginTop8: {
+		marginTop: CONSTANTS.Width8
+	},
+	marginTop10: {
+		marginTop: CONSTANTS.Width10
+	},
+	marginTop11: {
+		marginTop: CONSTANTS.Width11
+	},
+	marginTop12: {
+		marginTop: CONSTANTS.Width12
+	},
+	marginTop14: {
+		marginTop: CONSTANTS.Width14
+	},
+	marginTop16: {
+		marginTop: CONSTANTS.Width16
+	},
+	marginTop20: {
+		marginTop: CONSTANTS.Width20
+	},
+	marginTop22: {
+		marginTop: CONSTANTS.Width22
+	},
+	marginTop24: {
+		marginTop: CONSTANTS.Width24
+	},
+	marginTop27: {
+		marginTop: CONSTANTS.Width27
+	},
+	marginTop32: {
+		marginTop: CONSTANTS.Width32
+	},
+	marginTop39: {
+		marginTop: CONSTANTS.Width39
+	},
+	marginTop40: {
+		marginTop: CONSTANTS.Width40
+	},
+	marginTop48: {
+		marginTop: CONSTANTS.Width48
+	},
+	marginTop56: {
+		marginTop: CONSTANTS.Width56
+	},
+	marginTop64: {
+		marginTop: CONSTANTS.Width64
+	},
+	marginTop70: {
+		marginTop: CONSTANTS.Width70
+	},
+	marginTop71: {
+		marginTop: CONSTANTS.Width71
+	},
+	marginTop136: {
+		marginTop: CONSTANTS.Width136
+	},
+
+	// margin bottom
+	marginBottomMinus16:{
+		marginBottom: CONSTANTS.WidthMinus16
+	},
+	marginBottom8:{
+		marginBottom: CONSTANTS.Width8
+	},
+	marginBottom12:{
+		marginBottom: CONSTANTS.Width12
+	},
+	marginBottom16:{
+		marginBottom: CONSTANTS.Width16
+	},
+	bottom29: {
+		bottom: CONSTANTS.Width29
+	},
+	marginBottom70: {
+		bottom: CONSTANTS.Width70
+	},
+	marginBottom60: {
+		bottom: CONSTANTS.Width60
+	},
+
+	// marginLeft
+	marginLeft2:{
+		marginLeft: CONSTANTS.Width2
+	},
+	marginLeft4:{
+		marginLeft: CONSTANTS.Width4
+	},
+	marginLeft6: {
+		marginLeft: CONSTANTS.Width6
+	},
+	marginLeft8:{
+		marginLeft: CONSTANTS.Width8
+	},
+	marginLeft10: {
+		marginLeft: CONSTANTS.Width10
+	},
+	marginLeft11: {
+		marginLeft: CONSTANTS.Width11
+	},
+	marginLeft12: {
+		marginLeft: CONSTANTS.Width12
+	},
+	marginLeft16:{
+		marginLeft: CONSTANTS.Width16
+	},
+	marginLeft20:{
+		marginLeft: CONSTANTS.Width20
+	},
+	marginLeft22:{
+		marginLeft: CONSTANTS.Width22
+	},
+	marginLeft24:{
+		marginLeft: CONSTANTS.Width24
+	},
+	marginLeft26: {
+		marginLeft: CONSTANTS.Width26
+	},
+	marginLeft27:{
+		marginLeft: CONSTANTS.Width27
+	},
+	marginLeft40:{
+		marginLeft: CONSTANTS.Width40
+	},
+	marginLeft44:{
+		marginLeft: CONSTANTS.Width44
+	},
+	marginLeft73: {
+		marginLeft: CONSTANTS.Width73
+	},
+	marginLeft210: {
+		marginLeft: CONSTANTS.Width210
+	},
+
+	// marginRight
+	marginRight8:{
+		marginRight: CONSTANTS.Width8
+	},
+	marginRight16:{
+		marginRight: CONSTANTS.Width16
+	},
+	marginRight24: {
+		marginRight: CONSTANTS.Width24
+	},
+	
+	// padding right
+	paddingRight20: {
+		paddingRight: CONSTANTS.Width20
+	},
+	paddingRight38: {
+		paddingRight: CONSTANTS.Width38
+	},
+	paddingRight40: {
+		paddingRight: CONSTANTS.Width40
+	},
+	paddingRight62: {
+		paddingRight: CONSTANTS.Width62
+	},
+
+	// padding bottom
+	paddingBottom4: {
+		paddingBottom:  CONSTANTS.Width4
+	},
+	paddingBottom8: {
+		paddingBottom:  CONSTANTS.Width8
+	},
+	paddingBottom16: {
+		paddingBottom:  CONSTANTS.Width16
+	},
+	paddingBottom20: {
+		paddingBottom:  CONSTANTS.Width20
+	},
+	paddingBottom24: {
+		paddingBottom:  CONSTANTS.Width24
+	},
+	paddingBottom32: {
+		paddingBottom: CONSTANTS.Width32
+	},
+	paddingBottom48: {
+		paddingBottom: CONSTANTS.Width48
+	},
+	paddingBottom80: {
+		paddingBottom: CONSTANTS.Width80
+	},
+	paddingBottom96: {
+		paddingBottom: CONSTANTS.Width96
+	},
+	paddingBottom153: {
+		paddingBottom: CONSTANTS.Width153
+	},
+
+	// padding top
+	paddingTop4: {
+		paddingTop: CONSTANTS.Width4
+	},
+	paddingTop8: {
+		paddingTop: CONSTANTS.Width8
+	},
+	paddingTop10: {
+		paddingTop: CONSTANTS.Width10
+	},
+	paddingTop13: {
+		paddingTop: CONSTANTS.Width13
+	},
+	paddingTop16: {
+		paddingTop: CONSTANTS.Width16
+	},
+	paddingTop18: {
+		paddingTop: CONSTANTS.Width18
+	},
+	paddingTop20: {
+		paddingTop: CONSTANTS.Width20
+	},
+	paddingTop35: {
+		paddingTop: CONSTANTS.Width35
+	},
+	paddingTop100: {
+		paddingTop: CONSTANTS.Width100
+	},
+	paddingTop156: {
+		paddingTop: CONSTANTS.Width156
+	},
+
+	// padding left
+	paddingLeft2: {
+		paddingLeft: CONSTANTS.Width2
+	},
+	paddingLeft7: {
+		paddingLeft: CONSTANTS.Width7
+	},
+	paddingLeft10: {
+		paddingLeft: CONSTANTS.Width10
+	},
+	paddingLeft19: {
+		paddingLeft: CONSTANTS.Width19
+	},
+	paddingLeft31: {
+		paddingLeft: CONSTANTS.Width31
+	},
+	paddingLeft52: {
+		paddingLeft: CONSTANTS.Width52
+	},
+
+	// width
+	heightWidth4: {
+		width: CONSTANTS.Width4,
+		height: CONSTANTS.Width4,
+	},
+	heightWidth8: {
+		width: CONSTANTS.Width8,
+		height: CONSTANTS.Width8,
+	},
+	heightWidth12: {
+		width: CONSTANTS.Width12,
+		height: CONSTANTS.Width12,
+	},
+	heightWidth14: {
+		width: CONSTANTS.Width14,
+		height: CONSTANTS.Width14,
+	},
+	heightWidth16: {
+		width: CONSTANTS.Width16,
+		height: CONSTANTS.Width16,
+	},
+	heightWidth18: {
+		width: CONSTANTS.Width18,
+		height: CONSTANTS.Width18,
+	},
+	heightWidth20: {
+		width: CONSTANTS.Width20,
+		height: CONSTANTS.Width20,
+	},
+	heightWidth24: {
+		width: CONSTANTS.Width24,
+		height: CONSTANTS.Width24,
+	},
+	heightWidth32:{
+		width: CONSTANTS.Width32,
+		height: CONSTANTS.Width32,
+	},
+	heightWidth36: {
+		width: CONSTANTS.Width36,
+		height: CONSTANTS.Width36,
+	},
+	heightWidth40:{
+		width: CONSTANTS.Width40,
+		height: CONSTANTS.Width40,
+	},
+	heightWidth48: {
+		width: CONSTANTS.Width48,
+		height: CONSTANTS.Width48,
+	},
+	heightWidth56: {
+		width: CONSTANTS.Width56,
+		height: CONSTANTS.Width56,
+	},
+	heightWidth64: {
+		width: CONSTANTS.Width64,
+		height: CONSTANTS.Width64,
+	},
+	heightWidth72: {
+		width: CONSTANTS.Width72,
+		height: CONSTANTS.Width72,
+	},
+	heightWidth88: {
+		width: CONSTANTS.Width88,
+		height: CONSTANTS.Width88,
+	},
+	heightWidth102: {
+		width: CONSTANTS.Width102,
+		height: CONSTANTS.Width102,
+	},
+	heightWidth104: {
+		width: CONSTANTS.Width104,
+		height: CONSTANTS.Width104,
+	},
+	heightWidth116: {
+		width: CONSTANTS.Width116,
+		height: CONSTANTS.Width116,
+	},
+	heightWidth290: {
+		width: CONSTANTS.Width290,
+		height: CONSTANTS.Width290,
+	},
+
+	// width
+	width: {
+		width: CONSTANTS.Width
+	},
+	width6: {
+		width: CONSTANTS.Width6
+	},
+	Width16: {
+		width: CONSTANTS.Width16
+	},
+	width24: {
+		width: CONSTANTS.Width24
+	},
+	width70: {
+		width: CONSTANTS.Width70
+	},
+	width71: {
+		width: CONSTANTS.Width71
+	},
+	Width75: {
+		width: CONSTANTS.Width75
+	},
+	Width82: {
+		width: CONSTANTS.Width82
+	},
+	Width113: {
+		width: CONSTANTS.Width113
+	},
+	width115: {
+		width: CONSTANTS.Width115
+	},
+	width120: {
+		width: CONSTANTS.Width120
+	},
+	Width153: {
+		width: CONSTANTS.Width153
+	},
+	Width155: {
+		width: CONSTANTS.Width155
+	},
+	Width164: {
+		width: CONSTANTS.Width164
+	},
+	width180: {
+		width: CONSTANTS.Width180
+	},
+	width188: {
+		width: CONSTANTS.Width188
+	},
+	Width191: {
+		width: CONSTANTS.Width191
+	},
+	width194: {
+		width: CONSTANTS.Width194
+	},
+	width196: {
+		width: CONSTANTS.Width196
+	},
+	Width28: {
+		width: CONSTANTS.Width28
+	},
+	Width32: {
+		width: CONSTANTS.Width32
+	},
+	Width35: {
+		width: CONSTANTS.Width35
+	},
+	Width40: {
+		width: CONSTANTS.Width40
+	},
+	Width44: {
+		width: CONSTANTS.Width44
+	},
+	Width48: {
+		width: CONSTANTS.Width48
+	},
+	Width52: {
+		width: CONSTANTS.Width52
+	},
+	Width54: {
+		width: CONSTANTS.Width54
+	},
+	Width59: {
+		width: CONSTANTS.Width59
+	},
+	Width65: {
+		width: CONSTANTS.Width65
+	},
+	Width72: {
+		width: CONSTANTS.Width72
+	},
+	Width78: {
+		width: CONSTANTS.Width78
+	},
+	Width90: {
+		width: CONSTANTS.Width90
+	},
+	Width93: {
+		width: CONSTANTS.Width93
+	},
+	width94: {
+		width: CONSTANTS.Width94
+	},
+	width96: {
+		width: CONSTANTS.Width96
+	},
+	Width98: {
+		width: CONSTANTS.Width98
+	},
+	Width104: {
+		width: CONSTANTS.Width104
+	},
+	Width110:{
+		width: CONSTANTS.Width110
+	},
+	Width118: {
+		width: CONSTANTS.Width118
+	},
+	Width126: {
+		width: CONSTANTS.Width126
+	},
+	Width130: {
+		width: CONSTANTS.Width130
+	},
+	Width142: {
+		width: CONSTANTS.Width142
+	},
+	Width148: {
+		width: CONSTANTS.Width148
+	},
+	Width156: {
+		width: CONSTANTS.Width156
+	},
+	Width162: {
+		width: CONSTANTS.Width162
+	},
+	width170: {
+		width: CONSTANTS.Width170
+	},
+	width210: {
+		width: CONSTANTS.Width210
+	},
+	width200: {
+		width: CONSTANTS.Width200
+	},
+	Width246: {
+		width: CONSTANTS.Width246
+	},
+	width250: {
+		width: CONSTANTS.Width250
+	},
+	width258: {
+		width: CONSTANTS.Width258
+	},
+	width290: {
+		width: CONSTANTS.Width290
+	},
+	width270: {
+		width: CONSTANTS.Width270
+	},
+	width296: {
+		width: CONSTANTS.Width296
+	},
+	width298: {
+		width: CONSTANTS.Width298
+	},
+	Width328: {
+		width: CONSTANTS.Width328
+	},
+
+	// height
+	height2: {
+		height: CONSTANTS.Width2
+	},
+	height4: {
+		height: CONSTANTS.Width4
+	},
+	height5: {
+		height: CONSTANTS.Width5
+	},
+	height8: {
+		height: CONSTANTS.Width8
+	},
+	height10: {
+		height: CONSTANTS.Width10
+	},
+	height11: {
+		height: CONSTANTS.Width11
+	},
+	height12: {
+		height: CONSTANTS.Width12,
+	},
+	height15: {
+		height: CONSTANTS.Width15
+	},
+	height17: {
+		height: CONSTANTS.Width17
+	},
+	height20: {
+		height: CONSTANTS.Width20
+	},
+	height22: {
+		height: CONSTANTS.Width22
+	},
+	height24: {
+		height: CONSTANTS.Width24
+	},
+	height32: {
+		height: CONSTANTS.Width32
+	},
+	height31: {
+		height: CONSTANTS.Width31
+	},
+	height34: {
+		height: CONSTANTS.Width34
+	},
+	height36: {
+		height: CONSTANTS.Width44
+	},
+	height43: {
+		height: CONSTANTS.Width43
+	},
+	height48: {
+		height: CONSTANTS.Width48
+	},
+	height49: {
+		height: CONSTANTS.Width49,
+	},
+	height52: {
+		height: CONSTANTS.Width52
+	},
+	height56: {
+		height: CONSTANTS.Width56
+	},
+	height70: {
+		height: CONSTANTS.Width70
+	},
+	height80: {
+		height: CONSTANTS.Width80
+	},
+	height84: {
+		height: CONSTANTS.Width84
+	},
+	height95: {
+		height: CONSTANTS.Width95
+	},
+	height98: {
+		height: CONSTANTS.Width98
+	},
+	height109: {
+		height: CONSTANTS.Width109
+	},
+	height123: {
+		height: CONSTANTS.Width123
+	},
+	height130: {
+		height: CONSTANTS.Width130
+	},
+	height164: {
+		height: CONSTANTS.Width164
+	},
+	height148: {
+		height: CONSTANTS.Width148
+	},
+	height153: {
+		height: CONSTANTS.Width153
+	},
+	height186: {
+		height: CONSTANTS.Width186
+	},
+	height194: {
+		height: CONSTANTS.Width194
+	},
+	height208: {
+		height: CONSTANTS.Width208
+	},
+	height231: {
+		height: CONSTANTS.Width231
+	},
+	height238: {
+		height: CONSTANTS.Width238
+	},
+	height240: {
+		height: CONSTANTS.Width240
+	},
+	height290: {
+		height: CONSTANTS.Width290
+	},
+	height288: {
+		height: CONSTANTS.Width288
+	},
+	height336: {
+		height: CONSTANTS.Width336
+	},
+	height349: {
+		height: CONSTANTS.Width349
+	},
+	height393: {
+		height: CONSTANTS.Width393
+	},
+
+	// opacity
+	opacity12: {
+		opacity: CONSTANTS.opacity12
+	},
+	opacity40: {
+		opacity: CONSTANTS.opacity40
+	},
+	opacity48:{
+		opacity: CONSTANTS.opacity48
+	},
+	opacity50: {
+		opacity: CONSTANTS.opacity50
+	},
+	opacity64: {
+		opacity: CONSTANTS.opacity64
+	},
+	opacity75: {
+		opacity: CONSTANTS.opacity75
+	},
+	opacity80: {
+		opacity: CONSTANTS.opacity80
+	},
+	opacity90: {
+		opacity: CONSTANTS.opacity90
+	},
+	
+
+	// padding horizontal
+	paddingHorizontal4: {
+		paddingHorizontal: CONSTANTS.Width4
+	},
+	paddingVertical5: {
+		paddingVertical: CONSTANTS.Width5
+	},
+	paddingHorizontal6:{
+		paddingHorizontal: CONSTANTS.Width6
+	},
+	paddingHorizontal8: {
+		paddingHorizontal: CONSTANTS.Width8
+	},
+	paddingHorizontal12: {
+		paddingHorizontal: CONSTANTS.Width12
+	},
+	paddingHorizontal14: {
+		paddingHorizontal: CONSTANTS.Width14
+	},
+	paddingHorizontal16:{
+		paddingHorizontal: CONSTANTS.Width16
+	},
+	paddingHorizontal20:{
+		paddingHorizontal: CONSTANTS.Width20
+	},
+	paddingHorizontal24: {
+		paddingHorizontal: CONSTANTS.Width24
+	},
+	paddingHorizontal32: {
+		paddingHorizontal: CONSTANTS.Width32
+	},
+	paddingHorizontal38: {
+		paddingHorizontal: CONSTANTS.Width38
+	},
+	paddingHorizontal118: {
+		paddingHorizontal: CONSTANTS.Width118
+	},
+	
+	// padding left
+	paddingLeft4: {
+		paddingLeft: CONSTANTS.Width4
+	},
+	paddingLeft8: {
+		paddingLeft: CONSTANTS.Width8
+	},
+	paddingLeft12: {
+		paddingLeft: CONSTANTS.Width12
+	},
+	paddingLeft16: {
+		paddingLeft: CONSTANTS.Width16
+	},
+	paddingLeft24: {
+		paddingLeft: CONSTANTS.Width24
+	},
+
+	// padding right
+	paddingRight8:{
+		paddingRight: CONSTANTS.Width8
+	},
+	paddingRight11: {
+		paddingRight: CONSTANTS.Width11
+	},
+	paddingRight16: {
+		paddingRight: CONSTANTS.Width16
+	},
+
+	// padding vertical
+	paddingVertical2: {
+		paddingVertical: CONSTANTS.Width2
+	},
+	paddingVertical4: {
+		paddingVertical: CONSTANTS.Width4
+	},
+	paddingVertical5:{
+		paddingVertical: CONSTANTS.Width5
+	},
+	paddingVertical6: {
+		paddingVertical: CONSTANTS.Width6
+	},
+	paddingVertical7: {
+		paddingVertical: CONSTANTS.Width7
+	},
+	paddingVertical8:{
+		paddingVertical: CONSTANTS.Width8
+	},
+	paddingVertical10:{
+		paddingVertical: CONSTANTS.Width10
+	},
+	paddingVertical12:{
+		paddingVertical: CONSTANTS.Width12
+	},
+	paddingVertical16: {
+		paddingVertical: CONSTANTS.Width16
+	},
+	paddingVertical18: {
+		paddingVertical: CONSTANTS.Width18
+	},
+	paddingVertical24: {
+		paddingVertical: CONSTANTS.Width24
+	},
+
+	// padding
+	padding0: {
+		padding: 0
+	},
+	padding1: {
+		padding: CONSTANTS.Width1
+	},
+	padding2: {
+		padding: CONSTANTS.Width2
+	},
+	padding4: {
+		padding: CONSTANTS.Width4
+	},
+	padding8: {
+		padding: CONSTANTS.Width8
+	},
+	padding9: {
+		padding: CONSTANTS.Width9
+	},
+	padding10: {
+		padding: CONSTANTS.Width10
+	},
+	padding12: {
+		padding: CONSTANTS.Width12
+	},
+	padding14: {
+		padding: CONSTANTS.Width14
+	},
+	padding16:{
+		padding: CONSTANTS.Width16
+	},
+	padding32:{
+		padding: CONSTANTS.Width32
+	},
+	padding24: {
+		padding: CONSTANTS.Width24
+	},
+
+	// padding bottom
+	paddingBottom2: {
+		paddingBottom: CONSTANTS.Width2
+	},
+
+	// border radius
+	borderRadius4: {
+		borderRadius: CONSTANTS.Width4
+	},
+	borderRadius8: {
+		borderRadius: CONSTANTS.Width8
+	},
+	borderRadius12: {
+		borderRadius: CONSTANTS.Width12
+	},
+	borderRadius15: {
+		borderRadius: CONSTANTS.Width15
+	},
+	borderRadius16: {
+		borderRadius: CONSTANTS.Width16
+	},
+	borderRadius20: {
+		borderRadius: CONSTANTS.Width20
+	},
+	borderRadius24: {
+		borderRadius: CONSTANTS.Width24
+	},
+	borderRadius32: {
+		borderRadius: CONSTANTS.Width32
+	},
+	borderRadius42: {
+		borderRadius: CONSTANTS.Width42
+	},
+	borderRadius100: {
+		borderRadius: CONSTANTS.Width100
+	},
+	borderTopLeftRadius16:{
+		borderTopLeftRadius: CONSTANTS.Width16
+	},
+	borderTopRightRadius16:{
+		borderTopRightRadius: CONSTANTS.Width16
+	},
+	borderTopRightRadius8:{
+		borderTopRightRadius: CONSTANTS.Width8
+	},
+	borderTopLeftRadius8: {
+		borderTopLeftRadius: CONSTANTS.Width8
+	},
+	borderBottomLeftRadius8: {
+		borderBottomLeftRadius: CONSTANTS.Width8
+	},
+	borderBottomRightRadius8: {
+		borderBottomRightRadius: CONSTANTS.Width8
+	},
+
+	maxWidth65:{
+		maxWidth: CONSTANTS.Width65
+	},
+	maxWidth114:{
+		maxWidth: CONSTANTS.Width114
+	},
+
+
+	// right
+	right16: {
+		right: CONSTANTS.Width16
+	},
+
+	// bottom
+	bottom7: {
+		bottom: CONSTANTS.Width7
+	},
+	bottom15: {
+		bottom: CONSTANTS.Width15
+	},
+	bottom30: {
+		bottom: CONSTANTS.Width30
+	},
+
+	// border color
+	borderColorTopaz: {
+		borderColor: COLOURS.TOPAZ
+	},
+
+	// height on height dimension
+	heightOnDeviceHeight256:{
+		height: CONSTANTS.Height * (256/760)
+	},
+	marginTopOnHeight110:{
+		marginTop:  CONSTANTS.Height * (110/760)
+	},
+	right0:{
+		right: 0
+	},
+	right_10:{
+		right: CONSTANTS.Width10 * -1
+	},
+	top8:{
+		top: CONSTANTS.Width8
+	},
+	top16:{
+		top: CONSTANTS.Width16
+	},
+	topMinus10:{
+		top: CONSTANTS.WidthMinus10
+	},
+	right5:{
+		right: CONSTANTS.Width5
+	},
+	right8:{
+		right: CONSTANTS.Width8
+	},
+	minWidth20: {
+		minWidth: CONSTANTS.Width20
+	}
+	
+})

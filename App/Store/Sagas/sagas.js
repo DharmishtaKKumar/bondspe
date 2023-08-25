@@ -1,0 +1,26 @@
+// Imports: Dependencies
+import { delay, takeEvery, takeLatest, put , throttle} from 'redux-saga/effects';
+
+
+
+function* _profile(data) {
+    try {
+        // Dispatch Action To Redux Store
+        yield put({ 
+            type: 'PROFILE',
+            data: data.data
+        });
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
+
+// Generator: Watch profile
+export function* watchProfile() {
+    // Take Every Action
+    yield takeEvery('USER_DATA', _profile);
+}
+
+
+
