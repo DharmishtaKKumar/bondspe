@@ -150,6 +150,12 @@ export default StyleSheet.create({
 	poppinsBold:{
 		...BASE.poppinsBold
 	},
+	DMSansBold:{
+		...BASE.DMSansBold
+	},
+	DMSansItalic:{
+		...BASE.DMSansItalic
+	},
 	
 	// background Color
 	backgroundColorWhite:{
@@ -215,6 +221,9 @@ export default StyleSheet.create({
 	fontSize24:{
 		...BASE.fontSize24
 	},
+	fontSize40:{
+		...BASE.fontSize40
+	},
 
 	backgroundColorWhite:{
 		...BASE.backgroundColorWhite
@@ -257,6 +266,9 @@ export default StyleSheet.create({
 	lineHeight15: {
 		...BASE.lineHeight15
 	},
+	lineHeight16: {
+		...BASE.lineHeight16
+	},
 	lineHeight17: {
 		...BASE.lineHeight17
 	},
@@ -280,6 +292,9 @@ export default StyleSheet.create({
 	},
 	lineHeight29: {
 		...BASE.lineHeight29
+	},
+	lineHeight48: {
+		...BASE.lineHeight48
 	},
 
 	// border width
@@ -343,6 +358,9 @@ export default StyleSheet.create({
 	borderColorBlueViolet: {
 		...BASE.borderColorBlueViolet
 	},
+	borderColorBlue:{
+		...BASE.borderColorBlue
+	},
 
 	// letter spacing
 	letterSpacingNormal: {
@@ -365,6 +383,10 @@ export default StyleSheet.create({
 	colorLightBlack:{
 		...BASE.colorLightBlack
 	},
+	colorBlue:{
+		...BASE.colorBlue
+	},
+
 	colorLightGray:{
 		...BASE.colorLightGray
 	},
@@ -471,6 +493,9 @@ export default StyleSheet.create({
 	marginTop56: {
 		...BASE.marginTop56
 	}, 
+	marginTop59: {
+		...BASE.marginTop59
+	}, 
 	marginTop64: {
 		...BASE.marginTop64
 	}, 
@@ -483,6 +508,13 @@ export default StyleSheet.create({
 	marginTop136: {
 		...BASE.marginTop136
 	},
+	marginTop478: {
+		...BASE.marginTop478
+	},
+	marginTop502: {
+		...BASE.marginTop502
+	},
+
 
 	paddingBottom4: {
 		...BASE.paddingBottom4
@@ -732,6 +764,7 @@ export default StyleSheet.create({
 	heightWidth290: {
 		...BASE.heightWidth290
 	},
+	
 
 	// width	
 	width6: {
@@ -1033,6 +1066,9 @@ export default StyleSheet.create({
 	height393: {
 		...BASE.height393
 	},
+	height502: {
+		...BASE.height502
+	},
 
 	// opacity
 	opacity12: {
@@ -1263,6 +1299,9 @@ export default StyleSheet.create({
 	},
 	width270: {
 		...BASE.width270
+	},
+	width273: {
+		...BASE.width273
 	},
 
 	// right

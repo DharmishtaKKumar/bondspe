@@ -5,7 +5,6 @@
  * Veriosn : v1.1
 */
 
-import Introduction from "./introduction";
 import Home from "./home";
 
-export { Introduction, Home }
+export { Home }

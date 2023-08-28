@@ -2,7 +2,7 @@
 /* 
     File: phone-input.js
     Description: Phone input component
-    Author URL:
+    Author URI : https://evoqins.com
     Integration:
     Version:V1.1
 */
@@ -18,11 +18,13 @@ export default function PhoneTextInput(props) {
 
     const [value, setValue] = useState('');
 
-    useEffect(()=> {
+    useEffect(() => {
         if (props.value != undefined) {
             setValue(props.value)
         }
-    },[props.value])
+        console.log("props.focus id 1 :;=>",props.focusId);
+        console.log("props.focus id 2 :;=>",props.id);
+    }, [props.value])
 
     // common props for text input
     let { error } = { ...props };
@@ -39,15 +41,14 @@ export default function PhoneTextInput(props) {
             }
 
             {/* text input */}
-            <View style={[Styles.height52,Styles.row,Styles.alignItemsCenter,Styles.borderWidth1, Styles.borderRadius12, Styles.borderColorGrey, Styles.paddingHorizontal14]}>
+            <View style={[Styles.height52, Styles.row, Styles.alignItemsCenter, Styles.borderWidth1, Styles.borderRadius12, Styles.paddingHorizontal14, (props.focusId == props.id) ? Styles.borderColorBlue : Styles.borderColorGrey]}>
 
                 {/* country code */}
-                <Text style={[Styles.poppinsRegular, Styles.fontSize14,Styles.lineHeight20 ,Styles.colorBlack, Styles.borderRight1,Styles.borderColorLightGrey,Styles.paddingRight8, ]}>
+                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.colorBlack, Styles.borderRight1, Styles.borderColorLightGrey, Styles.paddingRight8]}>
                     +91
                 </Text>
-
-                <TextInput style={[Styles.gilroySemiBold, Styles.fontSize14,Styles.lineHeight20,Styles.paddingLeft8]}
-                    selectionColor={COLORS.SPANNISH_GRAY}
+                <TextInput style={[Styles.flexOne, Styles.poppinsRegular, Styles.fontSize14, Styles.paddingLeft8]}
+                    selectionColor={COLORS.LIGHT_GREY}
                     placeholderTextColor={COLORS.DARK_GREY}
                     placeholder={props.placeholder}
                     autoCorrect={false}
@@ -66,6 +67,7 @@ export default function PhoneTextInput(props) {
                         setValue(value);
                         props.onChangeText(value);
                     }}
+                    onSubmitEditing={props.onSubmitEditing}
                     numberOfLines={props.multiline == true ? null : 1}
                 />
             </View>
@@ -73,11 +75,11 @@ export default function PhoneTextInput(props) {
             {/* error */}
             {props.hideError ?
                 null :
-                <View style={[Styles.height24,,Styles.marginTop4]}>
+                <View style={[Styles.height24, Styles.marginTop4]}>
                     {
                         (error != undefined && error.length != 0) &&
                         <View>
-                            <Text style={[Styles.gilroyRegular, Styles.fontSize12, Styles.colorRed, Styles.lineHeight14]}
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize9, Styles.colorRed, Styles.lineHeight14]}
                                 numberOfLines={1}>
                                 {'* '}{error}
                             </Text>

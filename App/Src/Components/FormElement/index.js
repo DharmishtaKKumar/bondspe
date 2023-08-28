@@ -8,6 +8,7 @@
 
 import CustomTextInput from "./text-input";
 import PhoneInput from "./phone-input";
+import OTPInput from "./otp-input";
 
 
-export { CustomTextInput, PhoneInput }
+export { CustomTextInput, PhoneInput, OTPInput }

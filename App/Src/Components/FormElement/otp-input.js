@@ -1,0 +1,173 @@
+
+/* 
+    File: otp-input.js
+    Description: OTP input component
+     Author URI : https://evoqins.com
+    Integration:NA
+    Version:V1.1
+*/
+
+import React, { createRef, useEffect, useState } from 'react';
+import { View, Text, TextInput, TouchableOpacity, Keyboard } from 'react-native';
+
+
+// Manual import
+import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+
+export default function OTPInput(props) {
+
+    // UseState variables
+    const [value, setValue] = useState('');
+    const [selected, setSelected] = useState(null);
+    const [isKeyboardVisible, setKeyboardVisible] = useState(false);
+
+    // Input ref
+    const inputRef = createRef();
+
+    // Back handler
+    useEffect(() => {
+        const keyboardDidShowListener = Keyboard.addListener(
+            'keyboardDidShow',
+            () => {
+                setKeyboardVisible(true); // or some other action
+            }
+        );
+        const keyboardDidHideListener = Keyboard.addListener(
+            'keyboardDidHide',
+            () => {
+                setKeyboardVisible(false); // or some other action
+            }
+        );
+
+        return () => {
+            keyboardDidHideListener.remove();
+            keyboardDidShowListener.remove();
+        };
+    }, []);
+
+    useEffect(() => {
+        if (props.onFocus) {
+            inputRef.current.focus();
+        }
+    }, [props.onFocus])
+
+
+    //Call back for values
+    useEffect(() => {
+
+        // initially focused
+        setSelected(value.length + 1);
+
+        // update props
+        if (value.length > 3) {
+            Keyboard.dismiss();
+            props.onChangeOTP(true, value);
+            setSelected(null);
+        } else {
+            // props.onChangeOTP(false, value);
+        }
+    }, [value])
+
+    useEffect(() => {
+        if (props.pinInvalid) {
+            setValue("")
+        }
+    }, [props.pinInvalid])
+
+    // Focus on click
+    function _focusFields() {
+
+        if (value.length == 0) {
+            setSelected(1);
+        } else if (value.length == 4) {
+            setSelected(4);
+        } else {
+            setSelected(value.length + 1);
+        }
+
+        // note: directly not interact with keyboard 
+        if (isKeyboardVisible == false) {
+            inputRef.current.blur();
+            inputRef.current.focus();
+        }
+    }
+
+    return (
+        <View style={[Styles.marginBottom16]}>
+            {
+                (props.label != undefined) &&
+                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, Styles.paddingBottom8]}
+                    numberOfLines={1}
+                    ellipsizeMode={'tail'}>
+                    {props.label}
+                </Text>
+            }
+            <View style={[Styles.height56]}>
+                <View style={[Styles.row, Styles.position]}>
+
+                    {/* Input one */}
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        style={[Styles.height52, Styles.Width48,Styles.borderRadius12, Styles.center, Styles.borderWidth1, Styles.borderColorGrey]}
+                        onPress={() => _focusFields()}>
+                        {(!value.charAt(0)) ? null : <Text  style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack]}>*</Text>}
+                    </TouchableOpacity>
+
+                    {/* Input Two */}
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        style={[Styles.height52, Styles.Width48, Styles.borderRadius12, Styles.center, Styles.marginLeft16, Styles.borderWidth1, Styles.borderColorGrey]}
+                        onPress={() => _focusFields()}>
+                        {(!value.charAt(1)) ? null : <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack]} >*</Text>}
+                    </TouchableOpacity>
+
+                    {/* Input Three */}
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        style={[Styles.height52, Styles.Width48, Styles.borderRadius12, Styles.center, Styles.marginLeft16, Styles.borderWidth1, Styles.borderColorGrey]}
+                        onPress={() => _focusFields()}>
+                        {(!value.charAt(2)) ? null : <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack]}>*</Text>}
+                    </TouchableOpacity>
+
+                    {/* Input Four */}
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        style={[Styles.height52, Styles.Width48, Styles.borderRadius12,Styles.center ,Styles.marginLeft16, Styles.borderWidth1, Styles.borderColorGrey]}
+                        onPress={() => _focusFields()}>
+                        {(!value.charAt(3)) ? null : <Text style={[Styles.textAlignCenter,Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack]}>*</Text>}
+                    </TouchableOpacity>
+                </View>
+
+                {/* Text input */}
+                <TextInput value={value}
+                    ref={inputRef}
+                    caretHidden={true}
+                    autoFocus={props.onFocus == undefined}
+                    keyboardType={'number-pad'}
+                    secureTextEntry={true}
+                    returnKeyType={'done'}
+                    allowFontScaling={false}
+                    placeholderTextColor={COLORS.SLUGGER}
+                    style={[Styles.Width32, { color: 'transparent', height: 48 }]}
+                    onSubmitEditing={() => setSelected(null)}
+                    onChangeText={(text) => {
+                        setValue(text);
+                    }} />
+            </View>
+
+            {/* Error */}
+            {
+                <View style={[Styles.height24, Styles.marginTop4]}>
+                    {
+                        (props.error != undefined && props.error.length != 0) &&
+                        <View>
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize9, Styles.colorRed, Styles.lineHeight14]}
+                                numberOfLines={1}>
+                                {'* '}{props.error}
+                            </Text>
+                        </View>
+                    }
+                </View>
+            }
+        </View>
+
+    );
+}
+
+

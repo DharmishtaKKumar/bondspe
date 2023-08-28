@@ -138,6 +138,7 @@ export default {
     'Width250': width * (250/360),
     'Width258': width * (258/360),
     'Width270': width * (270/360),
+    'Width273': width * (273/360),
     'Width290': width * (290/360),
     'Width291': width * (291/360),
     'Width296': width * (296/360),
@@ -147,6 +148,8 @@ export default {
     'Width336': width * (336/360),
     'Width349': width * (349/360),
     'Width393': width * (393/360),
+    'Width478': width * (478/360),
+    'Width502': width * (502/360),
 
 
     // special properties

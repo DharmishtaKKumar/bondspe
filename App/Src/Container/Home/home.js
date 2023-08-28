@@ -112,97 +112,11 @@ export default function Home() {
                     keyboardShouldPersistTaps={'always'}
                     contentContainerStyle={Styles.flexGrowOne}
                     showsVerticalScrollIndicator={false}>
-
-                    {/* auth banner */}
-                    <AuthBanner
-                        imageurl={require("../../../Assets/images/authbanner1.png")}
-                        title={"Welcome"}
-                        subtitle={`Start your wealth creation journey by ${"\n"}creating your account.`} />
-
-                    <Text style={{ fontSize: 30, color: 'green', textAlign: 'center' }}>{Config.HELLO_WORLD}</Text>
-
-                    <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
-                        <CustomTextInput id={'name'}
-                            label={'Enter your name*'}
-                            placeholder={'John Honai'}
-                            value={name}
-                            autoCapitalize='none'
-                            focusId={focusId}
-                            editable={true}
-                            inputRef={nameRef}
-                            placeholderTextColor={COLORS.LIGHT_GREY}
-                            onFocus={() => _onFocusAnimation('name')}
-                            onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => nameRef.current.focus()}
-                            returnKeyType={'next'}
-                            keyboardType={'default'}
-                            secureTextEntry={false}
-                            autoCompleteType={'off'}
-                            selectionColor={COLORS.LIGHT_GREY}
-                            error={nameError}
-                            onChangeText={text => {
-                                setName(text);
-                            }} />
-
-                        {/* mobile number input */}
-                        <PhoneInput
-                            id={'phone'}
-                            label={'Mobile number*'}
-                            placeholder={'0000000000'}
-                            value={phone}
-                            focusId={focusId}
-                            editable={true}
-                            inputRef={phoneRef}
-                            returnKeyType={'done'}
-                            keyboardType={'number-pad'}
-                            onFocus={() => _onFocusAnimation('phone')}
-                            onEndEditing={() => {
-                                _onBlurAnimation();
-                            }}
-                            onSubmitEditing={() => {
-                                phoneRef.current.blur();
-                                _handleGetOtp()
-                            }}
-                            multiline={false}
-                            maxLength={10}
-                            numberOfLines={false}
-                            onChangeText={text => {
-                                setPhone(text);
-                            }}
-                            error={phoneError}
-                        />
-
-                    </View>
-
-
-
-                    {/* get otp button */}
-                    <View style={[Styles.marginTop10]}>
-                        <PrimaryButton lable={"Get OTP"}
-                            loading={apiLoading}
-                            isDisabled={false}
-                            onPress={() => _handleGetOtp()} />
-                    </View>
-
-                    <View style={[Styles.marginTop10]}>
-                        <PrimaryButton lable={"Get Redux Data"}
-                            loading={apiLoading}
-                            isDisabled={false}
-                            onPress={() => _handleReduxData()} />
-                    </View>
-
-                    <View style={[Styles.marginTop10]}>
-                        <PrimaryButton lable={"Upload Doucument"}
-                            loading={apiLoading}
-                            isDisabled={false}
-                            onPress={() => _handleDocumentSelection()} />
-                    </View>
-
-                    <View style={[Styles.marginTop10]}>
-                        <PrimaryButton lable={"API Checking"}
-                            loading={apiLoading}
-                            isDisabled={false}
-                            onPress={() => _handleApi()} />
+                        
+                    <View>
+                        <Text>
+                            This is Home Page
+                        </Text>
                     </View>
 
                 </ScrollView>

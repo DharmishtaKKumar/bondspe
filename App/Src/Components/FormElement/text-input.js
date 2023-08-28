@@ -11,12 +11,12 @@ import React, { Fragment } from 'react';
 import { View, Text, TextInput } from 'react-native';
 
 // manual import
-import { Styles } from "../../../Theme";
+import { Styles, COLORS } from "../../../Theme";
 
 
 export default function CustomTextInput(props) {
 
-    let { id, label, value, placeholder, onChangeText, onSubmitEditing, placeholderTextColor, editable, autoFocus, returnKeyType, keyboardType, secureTextEntry, autoCompleteType, maxLength, onFocus = () => { }, onBlur = () => { }, selectionColor, error, focusId, inputRef, disabled } = { ...props };
+    let { id, label, value, placeholder, onChangeText, onSubmitEditing, placeholderTextColor, editable, autoFocus, returnKeyType, keyboardType, secureTextEntry, autoCompleteType, autoCapitalize, maxLength, onFocus = () => { }, onBlur = () => { }, selectionColor, error, focusId, inputRef, disabled } = { ...props };
 
     return (
         <Fragment>
@@ -29,10 +29,12 @@ export default function CustomTextInput(props) {
                     {label ? label : placeholder}
                 </Text>
             }
-
+            {/* add popins font */}
             {/* text input */}
-            <TextInput style={[Styles.height52, Styles.paddingHorizontal16, Styles.paddingVertical16, Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorGrey]}
-                selectionColor={selectionColor}
+            <TextInput style={[Styles.height52, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.borderWidth1, (focusId == id ) ? Styles.borderColorBlue :  Styles.borderColorGrey,
+            Styles.poppinsRegular, Styles.fontSize14]}
+                // selectionColor={selectionColor}
+                selectionColor={COLORS.LIGHT_GREY}
                 placeholderTextColor={placeholderTextColor}
                 autoCorrect={false}
                 spellCheck={false}
@@ -44,6 +46,7 @@ export default function CustomTextInput(props) {
                 secureTextEntry={secureTextEntry}
                 keyboardType={keyboardType}
                 maxLength={maxLength}
+                autoCapitalize={autoCapitalize}
                 autoCompleteType={autoCompleteType}
                 importantForAutofill={'no'}
                 onBlur={onBlur()}

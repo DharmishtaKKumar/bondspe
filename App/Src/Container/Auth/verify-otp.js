@@ -1,0 +1,140 @@
+
+/* 
+    File: verify-otp.js
+    Description:  verify otp page
+    Author URI :  https://evoqins.com
+    Integration: NA
+    Version: V1.1
+*/
+
+import React, { useState, useEffect } from 'react';
+import { SafeAreaView, KeyboardAvoidingView, ScrollView, View, Text, TouchableOpacity, Keyboard } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+
+// manual import
+import { Styles, CONSTANTS } from '../../../Theme';
+import { AuthBanner } from '../../Components/Banner';
+import { OTPInput } from '../../Components/FormElement';
+import { PrimaryButton } from '../../Components/Button';
+
+export default function VerifyOtp(props) {
+
+    // navigation variable
+    const navigation = useNavigation();
+
+    // useState variable
+    const [otp, setOtp] = useState('');
+    const [otpError, setOtpError] = useState('');
+    const [invalidOtp, setInvalidOtp] = useState(false)
+    const [apiLoading, setApiLoading] = useState(false);
+    const [second, setSecond] = useState(0);
+    const [resend, setResend] = useState(null);
+
+    useEffect(() => {
+        if (otp.length > 3) {
+            _handleConfirm();
+        }
+        setOtpError('');
+    }, [otp])
+
+
+    // Set timer
+    useEffect(() => {
+        if (second > 0) {
+            setTimeout(() => setSecond(second - 1), 1000);
+        } else {
+            setResend('');
+        }
+    }, [second]);
+
+    // sample handle button function 
+
+    function _handleConfirm() {
+        Keyboard.dismiss();
+        let valid = _validateFields();
+    }
+
+    // validation function
+
+    function _validateFields() {
+        if (otp.length != 4) {
+            setOtpError('Invalid OTP')
+            return false;
+        }
+        return true;
+    }
+
+    // handle update OTP
+    const _handleUpdateOtp = (status, data) => {
+        if (status) {
+            setOtp(data);
+        }
+        setOtpError('');
+    }
+
+    // handle resend otp
+    function _resendOtp() {
+        setResend('RESEND');
+        setSecond(30);
+    }
+
+    return (
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
+            forceInset={CONSTANTS.forceInset}>
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+                enabled={true}
+                style={Styles.flexGrowOne}>
+
+                <ScrollView bounces={false}
+                    overScrollMode={'never'}
+                    keyboardShouldPersistTaps={'always'}
+                    contentContainerStyle={Styles.flexGrowOne}
+                    showsVerticalScrollIndicator={false}>
+
+                    {/* auth banner */}
+                    <AuthBanner
+                        imageurl={require("../../../Assets/images/authbanner1.png")}
+                        title={"Welcome"}
+                        subtitle={`Enter the 4 digit OTP received on your registered phone number.`} />
+
+                    {/* otp input */}
+                    <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
+                        <OTPInput onChangeOTP={_handleUpdateOtp}
+                            label={"Enter your OTP *"}
+                            error={otpError}
+                            pinInvalid={invalidOtp} />
+                    </View>
+
+                    {/* terms */}
+                    <View style={[Styles.alignItemsCenter,Styles.marginTop136]}>
+                        <Text style={[Styles.width273, Styles.textAlignLeft, Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight16]}>
+                            I agree to the terms and conditions and privacy policy by verifying the OTP.
+                        </Text>
+                    </View>
+
+                    {/* otp verify button */}
+                    <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
+                        <PrimaryButton lable={"Continue"}
+                            loading={apiLoading}
+                            isDisabled={false}
+                            onPress={() => _handleGetOtp()} />
+                    </View>
+
+                    {/* Resend otp timer */}
+                    <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
+                        <TouchableOpacity >
+                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue]}>
+                               Re-send OTP
+                            </Text>
+                        </TouchableOpacity>
+
+                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter,Styles.marginLeft8]}>
+                            in 30 seconds
+                        </Text>
+                    </View>
+
+                </ScrollView>
+            </KeyboardAvoidingView>
+        </SafeAreaView >
+    )
+}

@@ -142,6 +142,12 @@ export default StyleSheet.create({
 	poppinsBold:{
 		fontFamily: 'Poppins-Bold'
 	},
+	DMSansBold:{
+		fontFamily: 'DMSans-Bold'
+	},
+	DMSansItalic:{
+		fontFamily: 'DMSans-Italic'
+	},
 	
 	// background Color
 	backgroundColorWhite:{
@@ -206,6 +212,9 @@ export default StyleSheet.create({
 	fontSize24:{
 		fontSize: CONSTANTS.Width24
 	},
+	fontSize40:{
+		fontSize: CONSTANTS.Width40
+	},
 
 	// line height
 	lineHeight9: {
@@ -219,6 +228,9 @@ export default StyleSheet.create({
 	},
 	lineHeight15:{
 		lineHeight: CONSTANTS.Width15
+	},
+	lineHeight16:{
+		lineHeight: CONSTANTS.Width16
 	},
 	lineHeight17:{
 		lineHeight: CONSTANTS.Width17
@@ -243,6 +255,9 @@ export default StyleSheet.create({
 	},
 	lineHeight29:{
 		lineHeight: CONSTANTS.Width29
+	},
+	lineHeight48:{
+		lineHeight: CONSTANTS.Width48
 	},
 
 	// border width
@@ -290,6 +305,9 @@ export default StyleSheet.create({
 	borderColorLightGrey: {
 		borderColor: COLOURS.LIGHT_GREY
 	},
+	borderColorBlue: {
+		borderColor: COLOURS.BLUE
+	},
 
 
 
@@ -336,6 +354,9 @@ export default StyleSheet.create({
 	},
 	colorLightBlack: {
 		color: COLOURS.LIGHT_BLACK
+	},
+	colorBlue: {
+		color: COLOURS.BLUE
 	},
 
 	colorLightGray:{
@@ -465,6 +486,9 @@ export default StyleSheet.create({
 	marginTop56: {
 		marginTop: CONSTANTS.Width56
 	},
+	marginTop59: {
+		marginTop: CONSTANTS.Width59
+	},
 	marginTop64: {
 		marginTop: CONSTANTS.Width64
 	},
@@ -476,6 +500,13 @@ export default StyleSheet.create({
 	},
 	marginTop136: {
 		marginTop: CONSTANTS.Width136
+	},
+	marginTop478: {
+		marginTop: CONSTANTS.Width478
+	},
+
+	marginTop502: {
+		marginTop: CONSTANTS.Width502
 	},
 
 	// margin bottom
@@ -905,6 +936,9 @@ export default StyleSheet.create({
 	width270: {
 		width: CONSTANTS.Width270
 	},
+	width273: {
+		width: CONSTANTS.Width273
+	},
 	width296: {
 		width: CONSTANTS.Width296
 	},
@@ -1044,6 +1078,9 @@ export default StyleSheet.create({
 	},
 	height393: {
 		height: CONSTANTS.Width393
+	},
+	height502: {
+		height: CONSTANTS.Width502
 	},
 
 	// opacity
