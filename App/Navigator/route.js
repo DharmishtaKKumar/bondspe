@@ -7,24 +7,32 @@
  * Veriosn : v1.1
 */
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Provider as ReduxProvider } from 'react-redux';
+import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
 
 
 
 
 // manual import
 import { Home } from '../Src/Container/Home';
-import { Introduction, verifyOtp,signup} from '../Src/Container/Auth';
+import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin } from '../Src/Container/Auth';
 import { Store } from '../Store';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 
+// import iconmoon
+import icoMoonConfig from '../../App/Assets/icomoon/selection';
+Icon = createIconSetFromIcoMoon(icoMoonConfig);
 
+// create auth context
+export const AuthContext = React.createContext();
+
+// navigator variables
 const Stack = createStackNavigator();
 const Drawer = createDrawerNavigator();
 const Tab = createBottomTabNavigator();
@@ -43,6 +51,7 @@ function DrawerScreen() {
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
+
         </Drawer.Navigator>
     );
 }
@@ -78,12 +87,111 @@ function SignUp() {
                     gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
+            <Stack.Screen name='configurePin'
+                component={configurePin}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: true,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='login'
+                component={login}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='unlock'
+                component={unlock}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: true,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='forgotpin'
+                component={forgotPin}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: true,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
         </Stack.Navigator>
     )
 }
 
-// introduction stack
-function HomeScreen() {
+// login stack
+
+function Login() {
+    return (
+        <Stack.Navigator headerShown='none'>
+            <Stack.Screen name='login'
+                component={login}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+            <Stack.Screen name='verifyotp'
+                component={verifyOtp}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: true,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+            <Stack.Screen name='unlock'
+                component={unlock}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: true,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='signup'
+                component={signup}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='configurePin'
+                component={configurePin}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: true,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='forgotpin'
+                component={forgotPin}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: true,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+        </Stack.Navigator>
+    )
+}
+
+// unlock function 
+function Unlock() {
+    return (
+        <Stack.Navigator headerShown='none'>
+            <Stack.Screen name='unlock'
+                component={unlock}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: true,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='forgotpin'
+                component={forgotPin}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: true,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+        </Stack.Navigator>
+    )
+}
+
+function SingIn() {
     return (
         <Stack.Navigator headerShown='none'>
             <Stack.Screen name='DrawerScreen'
@@ -103,27 +211,98 @@ export default function App() {
 
     const [state, dispatch] = React.useReducer(
         (prevState, action) => {
-            console.log('action type ::=>', action.type);
             switch (action.type) {
                 case 'RESTORE_TOKEN':
                     return {
                         ...prevState,
+                        userToken: action.token,
+                        isLoading: false,
+                        loadingCompleted: true,
                         appInstallationStatus: action.appInstallationStatus,
+                        isSignup: false,
+                        unlock: false
                     };
+                case 'SIGN_IN':
+                    return {
+                        ...prevState,
+                        userToken: action.token,
+                        loadingCompleted: true,
+                        isLoading: false,
+                        appInstallationStatus: true,
+                        isSignup: false,
+                        unlock: false
+                    };
+                case 'SIGN_OUT':
+                    return {
+                        ...prevState,
+                        userToken: null,
+                        isLoading: false,
+                        isUpdation: false,
+                        loadingCompleted: true,
+                        appInstallationStatus: true,
+                        isSignup: action.isSignup,
+                        unlock: action.unlock
+                    };
+                case 'UNLOCK':
+                    return {
+                        ...prevState,
+                        userToken: action.token,
+                        isLoading: false,
+                        loadingCompleted: true,
+                        appInstallationStatus: true,
+                        isSignup: false,
+                        unlock: action.unlock
+
+                    };
+
             }
         },
         {
+            isLoading: true,
+            userToken: null,
+            loadingCompleted: false,
             appInstallationStatus: true,
+            isSignup: false,
+            unlock: false
         }
     );
 
+
+    const authContext = React.useMemo(() => ({
+        signIn: async data => {
+            dispatch({ type: 'SIGN_IN', token: 'dummy-auth-token' });
+        },
+        signOut: async (is_force_logout) => {
+            console.log('sign out function is working');
+            _clearAll();
+            if (is_force_logout == true) {
+                dispatch({ type: 'SIGN_OUT', token: null, isSignup: false, unlock: false });
+            } else {
+                dispatch({ type: 'SIGN_OUT', token: null, isSignup: false, unlock: true });
+            }
+        },
+    }), []);
+
+    async function _clearAll() {
+        try {
+            await EncryptedStorage.removeItem("@ACCESS_TOKEN");
+        } catch (error) {
+            console.log("error occurce to clear EncryptedStorage");
+        }
+    }
+
     useEffect(() => {
         const bootstrapAsync = async () => {
+            let user_token = null;
             let app_installation_status = null;
             try {
-                app_installation_status = await AsyncStorage.getItem('@NEW_USER');
-                dispatch({ type: 'RESTORE_TOKEN', token: null, appInstallationStatus: app_installation_status });
-                console.log("app install status ::=>", app_installation_status);
+                app_installation_status = await EncryptedStorage.getItem('@NEW_USER');
+                user_token = await EncryptedStorage.getItem('@ACCESS_TOKEN');
+                if (user_token != null) {
+                    dispatch({ type: 'UNLOCK', unlock: true, token: user_token });
+                } else {
+                    dispatch({ type: 'RESTORE_TOKEN', token: null, appInstallationStatus: app_installation_status });
+                }
 
             } catch (error) {
                 console.log('Encrypted Storage Error :: ', error)
@@ -134,14 +313,24 @@ export default function App() {
 
     return (
         <ReduxProvider store={Store}>
-            <NavigationContainer>
-                {
-                    (state.appInstallationStatus) ?
-                        <SignUp/>
-                        :
-                        < Introduction />
-                }
-            </NavigationContainer>
+            <AuthContext.Provider value={authContext}>
+                <NavigationContainer>
+                    {
+                        state.isLoading == false && (
+                            (state.appInstallationStatus == null) ?
+                                < Introduction />
+                                :
+                                (state.unlock == true) ?
+                                    (state.userToken == null) ?
+                                        <Login />
+                                        :
+                                        <Unlock />
+                                    :
+                                    <SingIn />
+                        )
+                    }
+                </NavigationContainer>
+            </AuthContext.Provider>
         </ReduxProvider>
     )
 }

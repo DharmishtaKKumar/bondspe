@@ -29,6 +29,8 @@ export default function VerifyOtp(props) {
     const [apiLoading, setApiLoading] = useState(false);
     const [second, setSecond] = useState(0);
     const [resend, setResend] = useState(null);
+    const [type, setType] = useState(props.route.params.type);
+
 
     useEffect(() => {
         if (otp.length > 3) {
@@ -52,6 +54,15 @@ export default function VerifyOtp(props) {
     function _handleConfirm() {
         Keyboard.dismiss();
         let valid = _validateFields();
+        setApiLoading(true);
+        if (valid == true) {
+            Keyboard.dismiss();
+            setTimeout(() => {
+                navigation.navigate((type == 1) ? 'unlock' : 'configurePin',{ login: 'true' });
+                setApiLoading(false);
+            }, 1000)
+
+        }
     }
 
     // validation function
@@ -73,9 +84,14 @@ export default function VerifyOtp(props) {
     }
 
     // handle resend otp
-    function _resendOtp() {
+    function _handelResendOtp() {
         setResend('RESEND');
         setSecond(30);
+    }
+
+    // handle navigation 
+    function _handleNavigation() {
+        navigation.goBack();
     }
 
     return (
@@ -93,12 +109,14 @@ export default function VerifyOtp(props) {
 
                     {/* auth banner */}
                     <AuthBanner
+                        backButton={true}
                         imageurl={require("../../../Assets/images/authbanner1.png")}
-                        title={"Welcome"}
-                        subtitle={`Enter the 4 digit OTP received on your registered phone number.`} />
+                        title={"OTP Verification"}
+                        subtitle={`Enter the 4 digit OTP received on your registered phone number.`}
+                        onPress={_handleNavigation} />
 
                     {/* otp input */}
-                    <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
+                    <View style={[Styles.marginTop16]}>
                         <OTPInput onChangeOTP={_handleUpdateOtp}
                             label={"Enter your OTP *"}
                             error={otpError}
@@ -106,30 +124,30 @@ export default function VerifyOtp(props) {
                     </View>
 
                     {/* terms */}
-                    <View style={[Styles.alignItemsCenter,Styles.marginTop136]}>
+                    <View style={[Styles.alignItemsCenter, Styles.marginTop136]}>
                         <Text style={[Styles.width273, Styles.textAlignLeft, Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight16]}>
                             I agree to the terms and conditions and privacy policy by verifying the OTP.
                         </Text>
                     </View>
 
                     {/* otp verify button */}
-                    <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
+                    <View style={[Styles.marginTop16]}>
                         <PrimaryButton lable={"Continue"}
                             loading={apiLoading}
                             isDisabled={false}
-                            onPress={() => _handleGetOtp()} />
+                            onPress={() => _handleConfirm()} />
                     </View>
 
                     {/* Resend otp timer */}
                     <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
-                        <TouchableOpacity >
+                        <TouchableOpacity onPress={_handelResendOtp} activeOpacity={CONSTANTS.activeOpacity}>
                             <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue]}>
-                               Re-send OTP
+                                Re-send OTP
                             </Text>
                         </TouchableOpacity>
 
-                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter,Styles.marginLeft8]}>
-                            in 30 seconds
+                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter, Styles.marginLeft8]}>
+                            in {second} seconds
                         </Text>
                     </View>
 

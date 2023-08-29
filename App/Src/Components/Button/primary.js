@@ -17,7 +17,7 @@ import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 
 export default function PrimaryButton(props) {
     return (
-        <View style={[Styles.height48,Styles.borderRadius24, Styles.backgroundColorBlue,Styles.alignItemsCenter,Styles.justifyCenter]}>
+        <View style={[Styles.height48,Styles.borderRadius24, Styles.backgroundColorBlue,Styles.alignItemsCenter,Styles.justifyCenter,Styles.marginHorizontal16]}>
             {(props.loading) ?
                 <View>
                     <ActivityIndicator color={COLORS.WHITE} size={'small'} />

@@ -23,7 +23,7 @@ import { Store } from '../../../Store';
 import { Service } from '../../../Service';
 
 
-export default function Signup() {
+export default function Signup(props) {
 
     // useRef varibles
     const nameRef = useRef();
@@ -41,6 +41,7 @@ export default function Signup() {
     const [phoneError, setPhoneError] = useState('');
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
+    const [loginFlow, setLoginFlow] = useState(props.route.params?.login);
 
 
 
@@ -54,7 +55,7 @@ export default function Signup() {
 
     // text input functions for focus
     const _onFocusAnimation = (data) => {
-        console.log('focus id data ::=>',data);
+        console.log('focus id data ::=>', data);
         setFocusId(data);
     };
 
@@ -66,10 +67,11 @@ export default function Signup() {
     // handle otp
     const _handleGetOtp = () => {
         let valid = _validate();
+        setApiLoading(true);
         if (valid == true) {
             Keyboard.dismiss();
             setTimeout(() => {
-                navigation.navigate('verifyotp');
+                navigation.navigate('verifyotp', { type: 2 });
                 setApiLoading(false);
             }, 1000)
 
@@ -94,43 +96,17 @@ export default function Signup() {
         return true;
     }
 
-    // handle document selection 
-
-    async function _handleDocumentSelection() {
-
-        try {
-            const response = await DocumentPicker.pick({
-                type: ALL_TYPES
-            })
-            console.log('resopnse ::=>', response);
-        } catch (error) {
-            console.log('response error ::=>', error);
-        }
-
+    // handle navigation 
+    function _handleNavigation(){
+        navigation.navigate('login');
     }
 
-    // handle redux data
-    function _handleReduxData() {
-        let user_data = Store.getState().EQPLUS.USER_DATA;
-        console.log('this is user data ::=>', user_data);
+    // handle back navigation
+    function _handleBackNavigation(){
+        navigation.goBack();
     }
 
-
-    // handle api call
-    async function _handleApi() {
-        let get = true;
-        let api = 'https://jsonplaceholder.typicode.com/todos/1';
-        let params = null;
-        try {
-            let response = await Service(get, api, params);
-            console.log('this is user responce ::=>', response);
-
-        } catch (error) {
-            console.log('api call error ::=>', error);
-        }
-
-    }
-
+    
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -146,9 +122,11 @@ export default function Signup() {
 
                     {/* auth banner */}
                     <AuthBanner
+                        backButton={(loginFlow) ? true : false}
                         imageurl={require("../../../Assets/images/authbanner1.png")}
                         title={"Welcome"}
-                        subtitle={`Start your wealth creation journey by ${"\n"}creating your account.`} />
+                        subtitle={`Start your wealth creation journey by ${"\n"}creating your account.`}
+                        onPress={_handleBackNavigation} />
 
 
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
@@ -203,7 +181,7 @@ export default function Signup() {
 
 
                     {/* get otp button */}
-                    <View style={[Styles.paddingHorizontal16, Styles.marginTop59]}>
+                    <View style={[Styles.marginTop59]}>
                         <PrimaryButton lable={"Get OTP"}
                             loading={apiLoading}
                             isDisabled={false}
@@ -214,7 +192,10 @@ export default function Signup() {
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter]}>
                             Already have an account ?
                         </Text>
-                        <TouchableOpacity >
+                        <TouchableOpacity
+                            activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={_handleNavigation}
+                        >
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue, Styles.marginLeft4]}>
                                 Login
                             </Text>

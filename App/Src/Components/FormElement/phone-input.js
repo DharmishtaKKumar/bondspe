@@ -16,32 +16,22 @@ import { COLORS, Styles } from '../../../Theme';
 
 export default function PhoneTextInput(props) {
 
-    const [value, setValue] = useState('');
-
-    useEffect(() => {
-        if (props.value != undefined) {
-            setValue(props.value)
-        }
-        console.log("props.focus id 1 :;=>",props.focusId);
-        console.log("props.focus id 2 :;=>",props.id);
-    }, [props.value])
-
     // common props for text input
-    let { error } = { ...props };
+    let { id, label, value, placeholder, onChangeText, onSubmitEditing, placeholderTextColor, editable, autoFocus, returnKeyType, keyboardType, secureTextEntry, autoCompleteType, autoCapitalize, maxLength, onFocus = () => { }, onBlur = () => { }, selectionColor, error, focusId, inputRef, disabled,multiline} = { ...props };
     return (
         <View style={[]}>
 
             {/* text input label */}
-            {(props.label) &&
+            {(label) &&
                 <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, Styles.paddingBottom8]}
                     numberOfLines={1}
                     ellipsizeMode={'tail'}>
-                    {props.label}
+                    {label}
                 </Text>
             }
 
             {/* text input */}
-            <View style={[Styles.height52, Styles.row, Styles.alignItemsCenter, Styles.borderWidth1, Styles.borderRadius12, Styles.paddingHorizontal14, (props.focusId == props.id) ? Styles.borderColorBlue : Styles.borderColorGrey]}>
+            <View style={[Styles.height52, Styles.row, Styles.alignItemsCenter, Styles.borderWidth1, Styles.borderRadius12, Styles.paddingHorizontal14, (focusId == id) ? Styles.borderColorBlue : Styles.borderColorGrey]}>
 
                 {/* country code */}
                 <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.colorBlack, Styles.borderRight1, Styles.borderColorLightGrey, Styles.paddingRight8]}>
@@ -50,25 +40,24 @@ export default function PhoneTextInput(props) {
                 <TextInput style={[Styles.flexOne, Styles.poppinsRegular, Styles.fontSize14, Styles.paddingLeft8]}
                     selectionColor={COLORS.LIGHT_GREY}
                     placeholderTextColor={COLORS.DARK_GREY}
-                    placeholder={props.placeholder}
+                    placeholder={placeholder}
                     autoCorrect={false}
                     spellCheck={false}
                     value={value}
+                    onFocus={() => onFocus(id)}
+                    onBlur={onBlur()}
                     allowFontScaling={false}
-                    editable={props.editable != undefined ? props.editable : true}
-                    ref={props.inputRef}
-                    returnKeyType={props.returnKeyType != undefined ? props.returnKeyType : 'done'}
-                    keyboardType={props.keyboardType != undefined ? props.keyboardType : 'default'}
+                    editable={editable != undefined ? editable : true}
+                    ref={inputRef}
+                    returnKeyType={returnKeyType != undefined ? returnKeyType : 'done'}
+                    keyboardType={keyboardType != undefined ? keyboardType : 'default'}
                     autoComplete='off'
                     autoCompleteType='off'
                     autoFocus={false}
-                    maxLength={props.maxLength != undefined ? props.maxLength : 50}
-                    onChangeText={(value) => {
-                        setValue(value);
-                        props.onChangeText(value);
-                    }}
-                    onSubmitEditing={props.onSubmitEditing}
-                    numberOfLines={props.multiline == true ? null : 1}
+                    maxLength={maxLength != undefined ? maxLength : 50}
+                    onChangeText={onChangeText}
+                    onSubmitEditing={onSubmitEditing}
+                    numberOfLines={multiline == true ? null : 1}
                 />
             </View>
 

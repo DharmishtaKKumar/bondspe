@@ -9,17 +9,22 @@
 */
 
 
-import React, { useEffect } from 'react';
-import { View, Text, TouchableOpacity, SafeAreaView, StatusBar } from 'react-native';
+import React, { useEffect, useContext } from 'react';
+import { View, Text, TouchableOpacity, SafeAreaView } from 'react-native';
 import SplashScreen from 'react-native-splash-screen';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 
 // manual import
 import { Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Components/Button';
+import { AuthContext } from '../../../Navigator/route';
 
 export default function Introduction() {
+
+
+    // usecontext variable
+    const { signOut } = useContext(AuthContext);
 
     useEffect(() => {
         SplashScreen.hide();
@@ -27,21 +32,26 @@ export default function Introduction() {
     }, []);
 
     // handle app install status
-    async function _saveStatus(){
+    async function _saveStatus() {
         try {
-            await AsyncStorage.setItem("@NEW_USER", "true");
+            await EncryptedStorage.setItem("@NEW_USER", "true");
         } catch (error) {
             console.log(error);
         }
     }
 
     function _handleStart() {
-        console.log('this is started button');
+        try {
+            signOut(true);
+            console.log('this is sign out');
+        } catch (error) {
+            console.log("error", error)
+        }
     }
     return (
         <SafeAreaView style={[Styles.flexOne]}>
             <View >
-                <View style={[Styles.paddingHorizontal16, Styles.marginTop478]}>
+                <View style={[Styles.paddingHorizontal16,{marginTop:484}]}>
                     <Text style={[Styles.DMSansBold, Styles.fontSize40, Styles.lineHeight48, Styles.colorBlack]}>
                         Invest with Confidence
                     </Text>
