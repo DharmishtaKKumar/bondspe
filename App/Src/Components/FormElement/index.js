@@ -9,6 +9,7 @@
 import CustomTextInput from "./text-input";
 import PhoneInput from "./phone-input";
 import OTPInput from "./otp-input";
+import SectionTitle from "./section";
 
 
-export { CustomTextInput, PhoneInput, OTPInput }
+export { CustomTextInput, PhoneInput, OTPInput, SectionTitle }

@@ -23,6 +23,10 @@ import { Home } from '../Src/Container/Home';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin } from '../Src/Container/Auth';
 import { Store } from '../Store';
 import EncryptedStorage from 'react-native-encrypted-storage';
+import { CONSTANTS } from '../Theme';
+import DrawerContent from './Drawer/drawer-content';
+import { TabHeader } from './Tab';
+
 
 
 // import iconmoon
@@ -44,7 +48,15 @@ const Tab = createBottomTabNavigator();
 
 function DrawerScreen() {
     return (
-        <Drawer.Navigator initialRouteName="Home">
+        <Drawer.Navigator drawerContent={(props, navigation) => <DrawerContent {...props} />}
+            screenOptions={{
+                drawerStyle: {
+                    width: CONSTANTS.Width258,
+                    overflow: 'hidden',
+                    backgroundColor: 'transparent',
+                },
+                drawerType: 'front',
+            }}>
             <Stack.Screen name='Tabs'
                 component={Tabs}
                 options={{
@@ -59,12 +71,50 @@ function DrawerScreen() {
 // Tab navigation 
 function Tabs() {
     return (
-        <Tab.Navigator initialRouteName="Home">
-            <Tab.Screen name="Home" component={Home}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
+        <Tab.Navigator backBehavior={'initialRoute'}
+            screenOptions={{
+                headerShown: false,
+                tabBarShowLabel: false,
+                tabBarHideOnKeyboard: true,
+                swipeEnabled: true,
+                tabBarStyle: {
+                    height:CONSTANTS.Width72,
+                    paddingBottom: CONSTANTS.Width16,
+                   
+                }
+            }}>
+            <Tab.Screen name='home'
+                component={Home}
+                options={({ route }) => ({
+                    tabBarIcon: ({ tintColor, focused }) => (
+                        <TabHeader index={0} isFocused={focused} />
+                    )
+                })} />
+
+
+            <Tab.Screen name='lifegoals'
+                component={Home}
+                options={({ route }) => ({
+                    tabBarIcon: ({ tintColor, focused }) => (
+                        <TabHeader index={1} isFocused={focused} />
+                    )
+                })} />
+
+            <Tab.Screen name='explorefund'
+                component={Home}
+                options={({ route }) => ({
+                    tabBarIcon: ({ tintColor, focused }) => (
+                        <TabHeader index={2} isFocused={focused} />
+                    )
+                })} />
+
+            <Tab.Screen name='Portfolio'
+                component={Home}
+                options={({ route }) => ({
+                    tabBarIcon: ({ tintColor, focused }) => (
+                        <TabHeader index={3} isFocused={focused} />
+                    )
+                })} />
         </Tab.Navigator>
     );
 }

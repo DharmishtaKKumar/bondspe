@@ -1,0 +1,75 @@
+
+
+
+/* 
+    File: welcome.js
+    Description: welcome modal
+    Author URI : https://evoqins.com
+    Integration: NA
+    Version: V1.1
+*/
+
+import React, { useState } from "react";
+import { View, Text, Modal, Image } from 'react-native';
+import LinearGradient from 'react-native-linear-gradient';
+
+// manual import
+import { Styles } from "../../../Theme";
+import { PrimaryButton } from "../Button";
+
+
+
+
+export default function WelcomeModal(props) {
+
+    const [show, setShow] = useState(true);
+
+    // handle get started
+
+    function _handleGetStarted() {
+        setShow(false);
+    }
+    return (
+        <Modal
+            animationType={'fade'}
+            statusBarTranslucent
+            transparent
+            visible={show}>
+            <View style={[Styles.flexOne, Styles.center, Styles.backgroundColorBlur]}>
+                <LinearGradient colors={['#E2E3FF', '#EADEFF', '#FFF']}
+                    style={[Styles.width328, Styles.borderRadius24]}>
+                    <View style={[Styles.center]}>
+                        <Image source={require('../../../Assets/images/index_fund.png')}
+                            resizeMode={'contain'}
+                            style={[Styles.width210, Styles.height164]} />
+                        {/* need to confirm size of the image */}
+                    </View>
+
+                    <Text style={[Styles.DMSansBold, Styles.fontSize24, Styles.colorBlack, Styles.marginTop8, Styles.textAlignCenter]}>
+                        Hey! Welcome
+                    </Text>
+
+                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.marginTop8, Styles.textAlignCenter]}>
+                        Lorem Ipsum is simply dummy text of {'\n'}the printing and typesetting industry.
+                    </Text>
+
+                    <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight21, Styles.colorBlack, Styles.marginTop16, Styles.paddingBottom4, Styles.paddingHorizontal16]}>
+                        Why are we different?
+                    </Text>
+                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorLightBlack, Styles.marginRight21, Styles.paddingLeft16]}>
+                        1. Investments only in index funds.{'\n'}
+                        2. Curated rebalance based on the market trend.{'\n'}
+                        3. Comprehensive financial risk tolerance analysis.
+                    </Text>
+
+                    <View style={[Styles.marginTop24, Styles.marginBottom16]}>
+                        <PrimaryButton lable={"Get Started"}
+                            loading={false}
+                            onPress={() => _handleGetStarted()} />
+                    </View>
+                </LinearGradient>
+            </View>
+        </Modal>
+
+    )
+}

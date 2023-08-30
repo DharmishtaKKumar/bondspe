@@ -22,7 +22,7 @@ import SplashScreen from 'react-native-splash-screen';
 
 export default function Login() {
 
-    // useRef varibles
+    // useRef and navigation  varibles
     const phoneRef = useRef();
     const navigation = useNavigation();
 

@@ -120,6 +120,7 @@ export default {
     'Width162': width * (162/360),
     'Width164': width * (164/360),
     'Width170': width * (170/360),
+    'Width177': width * (177/360),
     'Width180': width * (180/360),
     'Width186': width * (186/360),
     'Width188': width * (188/360),
@@ -128,6 +129,7 @@ export default {
     'Width194': width * (194/360),
     'Width196': width * (196/360),
     'Width200': width * (200/360),
+    'Width203': width * (203/360),
     'Width208': width * (208/360),
     'Width210': width * (210/360),
     'Width215': width * (215/360),
@@ -139,6 +141,8 @@ export default {
     'Width258': width * (258/360),
     'Width270': width * (270/360),
     'Width273': width * (273/360),
+    'Width277': width * (277/360),
+    'Width281': width * (281/360),
     'Width290': width * (290/360),
     'Width291': width * (291/360),
     'Width296': width * (296/360),
@@ -149,6 +153,7 @@ export default {
     'Width349': width * (349/360),
     'Width393': width * (393/360),
     'Width478': width * (478/360),
+    'Width493': width * (493/360),
     'Width502': width * (502/360),
 
 
