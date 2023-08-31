@@ -36,7 +36,7 @@ export default function WelcomeModal(props) {
             transparent
             visible={show}>
             <View style={[Styles.flexOne, Styles.center, Styles.backgroundColorBlur]}>
-                <LinearGradient colors={['#E2E3FF', '#EADEFF', '#FFF']}
+                <LinearGradient colors={['#E2E3FF',  '#FFF']}
                     style={[Styles.width328, Styles.borderRadius24]}>
                     <View style={[Styles.center]}>
                         <Image source={require('../../../Assets/images/index_fund.png')}

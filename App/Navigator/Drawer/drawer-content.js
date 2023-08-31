@@ -6,7 +6,7 @@
  *   Version : v1.1
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, SafeAreaView, ScrollView } from 'react-native';
 
 
@@ -20,39 +20,49 @@ import { Styles, CONSTANTS, COLORS } from '../../Theme';
 
 export default function DrawerContent({ navigation }) {
 
+    const [navigationId, setNavigationId] = useState("");
+
     // close drawer
     function _closeDrawer() {
         navigation.closeDrawer();
+    }
+
+    // handle navigation 
+    function _handleNavigation(navigationId) {
+        // _navigateTo(navigationId);
+        setNavigationId(navigationId);
     }
 
     // drawer item
     function DrawerItem(props) {
 
         return (
-            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginTop32]}
-                onPress={() => _navigateTo(props.navigationId)}>
-
-                {/* icon */}
-                <View style={[Styles.row]}>
-                    <Icon name={props.icon}
-                        size={CONSTANTS.Width20}
-                        color={COLORS.BLACK}
-                        style={[Styles.marginLeft27]} />
-
-                    {/* label */}
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize16, Styles.colorOrngoonGreen, Styles.marginLeft8]}>
-                        {props.label}
-                    </Text>
-                </View>
+            <View>
 
 
-                <Icon name={'back_arrow'}
-                    size={CONSTANTS.Width12}
-                    color={COLORS.BLACK}
-                    style={[Styles.marginRight24, { transform: [{ rotate: "180deg" }] }]} />
+                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                    style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginTop30, (props.navigationId == navigationId) && Styles.borderLeft2, Styles.borderColorBlue,]}
+                    onPress={() => _handleNavigation(props.navigationId)}>
+                    {/* icon */}
+                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginLeft32]}>
+                        <Icon name={props.icon}
+                            size={CONSTANTS.Width20}
+                            color={(props.navigationId == navigationId) ? COLORS.BLUE : COLORS.BLACK} />
 
-            </TouchableOpacity>
+                        {/* label */}
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize16, Styles.marginLeft8, (props.navigationId == navigationId) ? Styles.colorBlue : Styles.colorOrngoonGreen,]}>
+                            {props.label}
+                        </Text>
+                    </View>
+
+
+                    <Icon name={'back_arrow'}
+                        size={CONSTANTS.Width12}
+                        color={(props.navigationId == navigationId) ? COLORS.BLUE : COLORS.BLACK}
+                        style={[Styles.marginRight24, { transform: [{ rotate: "180deg" }] }]} />
+
+                </TouchableOpacity>
+            </View>
         )
     }
 
@@ -70,7 +80,8 @@ export default function DrawerContent({ navigation }) {
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     onPress={_closeDrawer}
                     style={[Styles.heightWidth32, Styles.borderRadius100, Styles.backgroundColorTealishBlue, Styles.marginLeft32, Styles.marginTop48, Styles.center]}>
-                    <Icon name={'back_arrow'} color={COLORS.BLACK}
+                    <Icon name={'back_arrow'}
+                        color={COLORS.BLACK}
                         style={[Styles.fontSize12]} />
                 </TouchableOpacity>
 
@@ -78,53 +89,61 @@ export default function DrawerContent({ navigation }) {
                 {/* Profile */}
                 <DrawerItem label={'Profile'}
                     navigationId={'profile'}
-                    icon={'library_books'} />
+                    icon={'profile'} />
 
 
                 {/* Orders */}
                 <DrawerItem label={'Orders'}
                     navigationId={'orders'}
-                    icon={'library_books'} />
+                    icon={'document-text'} />
 
                 {/* Manage SIPs */}
                 <DrawerItem label={'Manage SIPs'}
                     navigationId={'manageSip'}
-                    icon={'library_books'} />
+                    icon={'favorite-chart'} />
 
                 {/* Bank Accounts */}
-                <DrawerItem label={'Bank Accounts'}
-                    navigationId={'BankAccounts'}
-                    icon={'library_books'} />
+                <DrawerItem label={'Manage bank'}
+                    navigationId={'manageBank'}
+                    icon={'wallet-add'} />
+
+                {/* Bank Accounts */}
+                <DrawerItem label={'Manage nominee'}
+                    navigationId={'managenominee'}
+                    icon={'people'} />
 
                 {/* Reports */}
                 <DrawerItem label={'Reports'}
                     navigationId={'reports'}
-                    icon={'library_books'} />
+                    icon={'book'} />
+
+
+                {/* Refer a friend */}
+                <DrawerItem label={'Calculator'}
+                    navigationId={'calculator'}
+                    icon={'calculator'} />
+
 
                 {/* Account settings */}
                 <DrawerItem label={'Account settings'}
                     navigationId={'accountSettings'}
-                    icon={'library_books'} />
+                    icon={'profile-delete'} />
 
-                {/* Refer a friend */}
-                <DrawerItem label={'Refer a friend'}
-                    navigationId={'ReferFriend'}
-                    icon={'library_books'} />
 
                 {/* About us */}
                 <DrawerItem label={'About us'}
                     navigationId={'Aboutus'}
-                    icon={'library_books'} />
+                    icon={'people'} />
 
                 {/* Support */}
                 <DrawerItem label={'Support'}
                     navigationId={'Support'}
-                    icon={'library_books'} />
+                    icon={'like'} />
 
                 {/* Login/Signup */}
                 <DrawerItem label={'Login/Signup'}
                     navigationId={'LoginSignup'}
-                    icon={'library_books'} />
+                    icon={'login'} />
 
                 <TouchableOpacity style={[Styles.marginTop8]} activeOpacity={CONSTANTS.activeOpacity}>
                     <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.underLine, Styles.marginLeft22]}>

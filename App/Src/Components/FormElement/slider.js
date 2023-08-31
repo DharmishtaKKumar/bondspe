@@ -1,0 +1,55 @@
+/*
+ *   File : slider.js
+ *   Author URI : https://evoqins.com
+ *   Description : slider component
+ *   Integrations : @ptomasroos/react-native-multi-slider
+ *   Version : v1.1
+ */
+
+import React, { memo } from "react";
+import { View, Image, Text } from 'react-native'
+import MultiSlider from "@ptomasroos/react-native-multi-slider";
+
+// manual imports
+import { Styles } from "../../../Theme";
+
+// custom marker of slider
+const CustomMarker = () => {
+    return (
+        <View style={[Styles.heightWidth24, Styles.marginLeft32]}>
+            <Image source={require('../../../Assets/images/knob.png')}
+                defaultSource={require('../../../Assets/images/knob.png')}
+                style={[{ height: '100%', width: '100%' }]}
+                resizeMode='contain' />
+        </View>
+    )
+}
+
+export default memo(Slider);
+function Slider(props) {
+
+    // handling slider
+    const _handleSlider = (data) => {
+        props.onValuesChange(data[0]);
+    }
+
+    return (
+        <View style={[Styles.marginTop16]}>
+            <MultiSlider min={1}
+                max={10}
+                values={props.values}
+                sliderLength={310}
+                allowOverlap={true}
+                isMarkersSeparated={false}
+                trackStyle={[Styles.height4]}
+                selectedStyle={[Styles.backgroundColorBlue]}
+                unselectedStyle={[Styles.backgroundColorSoftPeachGrey]}
+                step={props.step}
+                markerOffsetY={12}
+                containerStyle={[Styles.height34]}
+                markerContainerStyle={[Styles.heightWidth24]}
+                customMarker={CustomMarker}
+                onValuesChange={_handleSlider} />
+        </View>
+    )
+}

@@ -11,13 +11,14 @@ import { View, Text, TouchableOpacity, ScrollView, SafeAreaView, KeyboardAvoidin
 import { useNavigation } from "@react-navigation/native";
 
 // manual import
-import { AuthBanner } from '../../Components/Banner';
+import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { CustomTextInput, PhoneInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { Store } from '../../../Store';
 import { Service } from '../../../Service';
 import SplashScreen from 'react-native-splash-screen';
+
 
 
 export default function Login() {
@@ -103,14 +104,17 @@ export default function Login() {
                     contentContainerStyle={Styles.flexGrowOne}
                     showsVerticalScrollIndicator={false}>
 
+                    {/* status bar */}
+                    <Statusbar />
+
                     {/* auth banner */}
                     <AuthBanner
-                        imageurl={require("../../../Assets/images/authbanner1.png")}
+                        imageurl={require("../../../Assets/images/authbg1.png")}
                         title={"Welcome"}
                         subtitle={`Login  using your registered phone number and start your wealth creation.`} />
 
 
-                    <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
+                    <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
                         {/* mobile number input */}
                         <PhoneInput
                             id={'phone'}
@@ -145,6 +149,7 @@ export default function Login() {
                             onPress={() => _handleGetOtp()} />
                     </View>
 
+                    {/* Registration option */}
                     <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter]}>
                             New to Index fund ?

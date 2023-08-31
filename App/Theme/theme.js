@@ -325,6 +325,10 @@ export default StyleSheet.create({
 	borderRightWidth1: {
 		...BASE.borderRightWidth1
 	},
+	borderLeft2:{
+		...BASE.borderLeft2
+	},
+
 	borderRight1: {
 		...BASE.borderRight1
 	},
@@ -499,6 +503,9 @@ export default StyleSheet.create({
 	marginTop27: {
 		...BASE.marginTop27
 	},
+	marginTop30: {
+		...BASE.marginTop30
+	},
 	marginTop32: {
 		...BASE.marginTop32
 	},
@@ -525,6 +532,9 @@ export default StyleSheet.create({
 	},
 	marginTop71: {
 		...BASE.marginTop71
+	},
+	marginTop111: {
+		...BASE.marginTop111
 	},
 	marginTop136: {
 		...BASE.marginTop136
@@ -878,6 +888,9 @@ export default StyleSheet.create({
 	Width78: {
 		...BASE.Width78
 	},
+	width84:{
+		...BASE.Width84
+	},
 	Width90: {
 		...BASE.Width90
 	},
@@ -917,6 +930,9 @@ export default StyleSheet.create({
 	width156: {
 		...BASE.Width156
 	},
+	width160: {
+		...BASE.Width160
+	},
 	Width162: {
 		...BASE.Width162
 	},
@@ -943,6 +959,9 @@ export default StyleSheet.create({
 	},
 	width210: {
 		...BASE.width210
+	},
+	width231: {
+		...BASE.width231
 	},
 	Width246: {
 		...BASE.Width246
@@ -1041,6 +1060,12 @@ export default StyleSheet.create({
 	height70: {
 		...BASE.height70
 	},
+	height72: {
+		...BASE.height72
+	},
+	height74: {
+		...BASE.height74
+	},
 	height80: {
 		...BASE.height80
 	},
@@ -1097,6 +1122,9 @@ export default StyleSheet.create({
 	},
 	height288: {
 		...BASE.height288
+	},
+	height316:{
+		...BASE.height316
 	},
 	height336: {
 		...BASE.height336

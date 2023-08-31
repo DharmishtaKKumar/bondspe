@@ -9,5 +9,7 @@
 
 import FundCard from "./fund";
 import GoalCard from "./goal";
+import FundCategoryCard from "./fund-category";
+import KYCStatusCard from "./kyc-status";
 
-export { FundCard, GoalCard }
+export { FundCard, GoalCard, FundCategoryCard, KYCStatusCard }

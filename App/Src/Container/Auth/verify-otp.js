@@ -13,7 +13,7 @@ import { useNavigation } from '@react-navigation/native';
 
 // manual import
 import { Styles, CONSTANTS } from '../../../Theme';
-import { AuthBanner } from '../../Components/Banner';
+import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 
@@ -58,7 +58,7 @@ export default function VerifyOtp(props) {
         if (valid == true) {
             Keyboard.dismiss();
             setTimeout(() => {
-                navigation.navigate((type == 1) ? 'unlock' : 'configurePin',{ login: 'true' });
+                navigation.navigate((type == 1) ? 'unlock' : 'configurePin', { login: 'true' });
                 setApiLoading(false);
             }, 1000)
 
@@ -107,10 +107,13 @@ export default function VerifyOtp(props) {
                     contentContainerStyle={Styles.flexGrowOne}
                     showsVerticalScrollIndicator={false}>
 
+                    {/* status bar */}
+                    <Statusbar />
+
                     {/* auth banner */}
                     <AuthBanner
                         backButton={true}
-                        imageurl={require("../../../Assets/images/authbanner1.png")}
+                        imageurl={require("../../../Assets/images/authbg2.png")}
                         title={"OTP Verification"}
                         subtitle={`Enter the 4 digit OTP received on your registered phone number.`}
                         onPress={_handleNavigation} />

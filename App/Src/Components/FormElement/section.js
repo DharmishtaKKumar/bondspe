@@ -17,7 +17,7 @@ import { Styles } from '../../../Theme';
 export default function SectionTitle(props) {
     return (
         <Fragment>
-            <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight26, Styles.colorBlack,Styles.padding16]}>
+            <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight26, Styles.colorBlack,Styles.marginHorizontal16,Styles.marginBottom16,Styles.marginTop24]}>
                 {props.title}
             </Text>
         </Fragment>

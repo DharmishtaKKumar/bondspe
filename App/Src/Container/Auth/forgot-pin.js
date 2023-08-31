@@ -20,7 +20,7 @@ import { PrimaryButton } from '../../Components/Button';
 
 export default function ForgotPin() {
 
-    // useRef varibles
+    // useRef variables
     const phoneRef = useRef();
     const navigation = useNavigation();
 

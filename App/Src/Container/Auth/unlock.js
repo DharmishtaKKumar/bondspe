@@ -13,7 +13,7 @@ import { useNavigation } from '@react-navigation/native';
 
 // manual import
 import { Styles, CONSTANTS } from '../../../Theme';
-import { AuthBanner } from '../../Components/Banner';
+import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
@@ -118,10 +118,13 @@ export default function Unlock(props) {
                     overScrollMode={'never'}>
 
 
+                    {/* status bar */}
+                    <Statusbar />
+
                     {/* auth banner */}
                     <AuthBanner
                         backButton={(loginFlow) ? true : false}
-                        imageurl={require("../../../Assets/images/authbanner1.png")}
+                        imageurl={require("../../../Assets/images/authbg3.png")}
                         title={"Glad to have you back!"}
                         subtitle={`Enter your secret pin to continue ${"\n"}You almost there`}
                         onPress={_handleNavigation} />

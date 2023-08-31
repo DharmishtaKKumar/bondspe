@@ -8,5 +8,6 @@
 */
 
 import AuthBanner from "./auth-banner";
+import Statusbar from "../Banner/status-bar";
 
-export { AuthBanner }
+export { AuthBanner, Statusbar }
