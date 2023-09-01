@@ -182,7 +182,7 @@ export default function Signup(props) {
 
                     {/* get otp button */}
                     <View style={[Styles.marginTop59]}>
-                        <PrimaryButton lable={"Get OTP"}
+                        <PrimaryButton label={"Get OTP"}
                             loading={apiLoading}
                             isDisabled={false}
                             onPress={() => _handleGetOtp()} />

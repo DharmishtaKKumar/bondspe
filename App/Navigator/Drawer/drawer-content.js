@@ -33,6 +33,7 @@ export default function DrawerContent({ navigation }) {
         setNavigationId(navigationId);
     }
 
+
     // drawer item
     function DrawerItem(props) {
 
@@ -41,7 +42,7 @@ export default function DrawerContent({ navigation }) {
 
 
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginTop30, (props.navigationId == navigationId) && Styles.borderLeft2, Styles.borderColorBlue,]}
+                    style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginTop30, (props.navigationId == navigationId) && Styles.borderLeft4, Styles.borderColorBlue,]}
                     onPress={() => _handleNavigation(props.navigationId)}>
                     {/* icon */}
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginLeft32]}>
@@ -144,6 +145,8 @@ export default function DrawerContent({ navigation }) {
                 <DrawerItem label={'Login/Signup'}
                     navigationId={'LoginSignup'}
                     icon={'login'} />
+
+
 
                 <TouchableOpacity style={[Styles.marginTop8]} activeOpacity={CONSTANTS.activeOpacity}>
                     <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.underLine, Styles.marginLeft22]}>

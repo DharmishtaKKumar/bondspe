@@ -36,7 +36,7 @@ export default function Unlock(props) {
     const [pin, setPin] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
     const [pinError, setPinError] = useState('');
-    const [loginFlow, setLoginFlow] = useState(props.route.params?.login);
+    const [status, setStatus] = useState(props.route.params?.login);
 
     // hide splashscreen
     useEffect(() => {
@@ -97,7 +97,12 @@ export default function Unlock(props) {
 
     // handle navigation 
     function _handleNavigation() {
-        navigation.goBack();
+        if (status == true) {
+            navigation.navigate('login');
+        } else {
+            navigation.goBack();
+        }
+
     }
 
     // handle forgot pin
@@ -123,7 +128,7 @@ export default function Unlock(props) {
 
                     {/* auth banner */}
                     <AuthBanner
-                        backButton={(loginFlow) ? true : false}
+                        backButton={(status) ? true : false}
                         imageurl={require("../../../Assets/images/authbg3.png")}
                         title={"Glad to have you back!"}
                         subtitle={`Enter your secret pin to continue ${"\n"}You almost there`}
@@ -140,7 +145,7 @@ export default function Unlock(props) {
 
                     {/* Continue button */}
                     <View style={[Styles.marginTop70]}>
-                        <PrimaryButton lable={"Continue"}
+                        <PrimaryButton label={"Continue"}
                             loading={apiLoading}
                             onPress={() => _handleConfirm()} />
                     </View>

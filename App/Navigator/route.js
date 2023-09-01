@@ -19,7 +19,7 @@ import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
 
 
 // manual import
-import { Home } from '../Src/Container/Home';
+import { Home, goals } from '../Src/Container/Home';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin } from '../Src/Container/Auth';
 import { Store } from '../Store';
 import EncryptedStorage from 'react-native-encrypted-storage';
@@ -78,9 +78,9 @@ function Tabs() {
                 tabBarHideOnKeyboard: true,
                 swipeEnabled: true,
                 tabBarStyle: {
-                    height:CONSTANTS.Width72,
+                    height: CONSTANTS.Width72,
                     paddingBottom: CONSTANTS.Width16,
-                   
+
                 }
             }}>
             <Tab.Screen name='home'
@@ -93,7 +93,7 @@ function Tabs() {
 
 
             <Tab.Screen name='lifegoals'
-                component={Home}
+                component={goals}
                 options={({ route }) => ({
                     tabBarIcon: ({ tintColor, focused }) => (
                         <TabHeader index={1} isFocused={focused} />
@@ -235,6 +235,26 @@ function Unlock() {
                 options={{
                     headerShown: false,
                     gestureEnabled: true,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='verifyotp'
+                component={verifyOtp}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: true,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='configurePin'
+                component={configurePin}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: true,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='signup'
+                component={signup}
+                options={{
+                    headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
         </Stack.Navigator>

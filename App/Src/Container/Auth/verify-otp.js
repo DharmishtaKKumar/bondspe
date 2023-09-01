@@ -58,8 +58,17 @@ export default function VerifyOtp(props) {
         if (valid == true) {
             Keyboard.dismiss();
             setTimeout(() => {
-                navigation.navigate((type == 1) ? 'unlock' : 'configurePin', { login: 'true' });
+                console.log("type ::=>", type);
+                setOtp('');
+                if (type == 1) {
+                    navigation.navigate('unlock', { login: true });
+                } else if (type == 2) {
+                    navigation.navigate('configurePin', { signup: true });
+                } else {
+                    navigation.navigate('configurePin', { signup: false });
+                }
                 setApiLoading(false);
+
             }, 1000)
 
         }
@@ -91,7 +100,13 @@ export default function VerifyOtp(props) {
 
     // handle navigation 
     function _handleNavigation() {
-        navigation.goBack();
+        console.log('handle navigation ::=>', type);
+        if (type == 3) {
+            navigation.navigate('forgotpin');
+        } else {
+            navigation.goBack();
+        }
+
     }
 
     return (
@@ -135,7 +150,7 @@ export default function VerifyOtp(props) {
 
                     {/* otp verify button */}
                     <View style={[Styles.marginTop16]}>
-                        <PrimaryButton lable={"Continue"}
+                        <PrimaryButton label={"Continue"}
                             loading={apiLoading}
                             isDisabled={false}
                             onPress={() => _handleConfirm()} />

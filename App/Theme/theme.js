@@ -156,6 +156,12 @@ export default StyleSheet.create({
 	DMSansItalic: {
 		...BASE.DMSansItalic
 	},
+	interSemiBold:{
+		...BASE.interSemiBold
+	},
+	InterMedium:{
+		...BASE.InterMedium
+	},
 
 	// background Color
 	backgroundColorWhite: {
@@ -174,6 +180,9 @@ export default StyleSheet.create({
 
 	backgroundColorTealishBlue: {
 		...BASE.backgroundColorTealishBlue
+	},
+	backgroundColorPeriwinkle:{
+		...BASE.backgroundColorPeriwinkle
 	},
 
 	backgroundColorPrimary: {
@@ -236,6 +245,9 @@ export default StyleSheet.create({
 	backgroundColorWhite: {
 		...BASE.backgroundColorWhite
 	},
+	backgroundColorSmokeWhite:{
+		...BASE.backgroundColorSmokeWhite
+	},
 	backgroundColorViolet: {
 		...BASE.backgroundColorViolet
 	},
@@ -276,6 +288,9 @@ export default StyleSheet.create({
 	},
 	lineHeight16: {
 		...BASE.lineHeight16
+	},
+	lineHeight18: {
+		...BASE.lineHeight18
 	},
 	lineHeight17: {
 		...BASE.lineHeight17
@@ -325,10 +340,12 @@ export default StyleSheet.create({
 	borderRightWidth1: {
 		...BASE.borderRightWidth1
 	},
-	borderLeft2:{
-		...BASE.borderLeft2
+	borderLeft1:{
+		...BASE.borderLeft1
 	},
-
+	borderLeft4:{
+		...BASE.borderLeft4
+	},
 	borderRight1: {
 		...BASE.borderRight1
 	},
@@ -346,6 +363,9 @@ export default StyleSheet.create({
 
 	borderColorGrey: {
 		...BASE.borderColorGrey
+	},
+	borderColorWhite: {
+		...BASE.borderColorWhite
 	},
 	borderColorLightGrey: {
 		...BASE.borderColorLightGrey
@@ -404,6 +424,9 @@ export default StyleSheet.create({
 	colorBlue: {
 		...BASE.colorBlue
 	},
+	colorPeriwinkle:{
+		...BASE.colorPeriwinkle
+	},
 	colorOrngoonGreen: {
 		...BASE.colorOrngoonGreen
 	},
@@ -447,6 +470,9 @@ export default StyleSheet.create({
 
 	// margin horizontal
 
+	marginHorizontal8: {
+		...BASE.marginHorizontal8
+	},
 	marginHorizontal16: {
 		...BASE.marginHorizontal16
 	},
@@ -987,11 +1013,12 @@ export default StyleSheet.create({
 	width298: {
 		...BASE.width298
 	},
-
+	width312: {
+		...BASE.width312
+	},
 	width328: {
 		...BASE.Width328
 	},
-
 
 	// height
 	height2: {

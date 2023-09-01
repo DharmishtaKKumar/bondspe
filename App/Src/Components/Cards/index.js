@@ -11,5 +11,6 @@ import FundCard from "./fund";
 import GoalCard from "./goal";
 import FundCategoryCard from "./fund-category";
 import KYCStatusCard from "./kyc-status";
+import InvestmentSummaryCard from "./investment-summary";
 
-export { FundCard, GoalCard, FundCategoryCard, KYCStatusCard }
+export { FundCard, GoalCard, FundCategoryCard, KYCStatusCard, InvestmentSummaryCard }

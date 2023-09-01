@@ -63,7 +63,7 @@ export default function WelcomeModal(props) {
                     </Text>
 
                     <View style={[Styles.marginTop24, Styles.marginBottom16]}>
-                        <PrimaryButton lable={"Get Started"}
+                        <PrimaryButton label={"Get Started"}
                             loading={false}
                             onPress={() => _handleGetStarted()} />
                     </View>

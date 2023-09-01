@@ -38,12 +38,12 @@ function Slider(props) {
             <MultiSlider min={1}
                 max={10}
                 values={props.values}
-                sliderLength={310}
+                sliderLength={295}
                 allowOverlap={true}
                 isMarkersSeparated={false}
-                trackStyle={[Styles.height4]}
+                trackStyle={[Styles.height2]}
                 selectedStyle={[Styles.backgroundColorBlue]}
-                unselectedStyle={[Styles.backgroundColorSoftPeachGrey]}
+                unselectedStyle={[Styles.backgroundColorPeriwinkle]}
                 step={props.step}
                 markerOffsetY={12}
                 containerStyle={[Styles.height34]}

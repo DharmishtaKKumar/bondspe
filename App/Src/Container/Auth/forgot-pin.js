@@ -54,7 +54,7 @@ export default function ForgotPin() {
         if (valid == true) {
             Keyboard.dismiss();
             setTimeout(() => {
-                navigation.navigate('verifyotp', { type: 1 });
+                navigation.navigate('verifyotp', { type: 3 });
                 setApiLoading(false);
             }, 1000)
         }
@@ -74,8 +74,13 @@ export default function ForgotPin() {
     }
 
     // handle navigation 
-    function _handleNavigation() {
+    function _handleRegistration() {
         navigation.navigate('signup', { login: true });
+    }
+
+    // handle navigation 
+    function _handleNavigation() {
+        navigation.goBack();
     }
 
 
@@ -94,10 +99,11 @@ export default function ForgotPin() {
 
                     {/* auth banner */}
                     <AuthBanner
+                        backButton={true}
                         imageurl={require("../../../Assets/images/authbanner1.png")}
                         title={"Forgot pin"}
                         subtitle={`Login  using your registered phone number and start your wealth creation.`}
-                        onPress={null} />
+                        onPress={_handleNavigation} />
 
 
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
@@ -129,7 +135,7 @@ export default function ForgotPin() {
 
                     {/* get otp button */}
                     <View style={[Styles.marginTop59]}>
-                        <PrimaryButton lable={"Get OTP"}
+                        <PrimaryButton label={"Get OTP"}
                             loading={apiLoading}
                             isDisabled={false}
                             onPress={() => _handleGetOtp()} />
@@ -140,7 +146,7 @@ export default function ForgotPin() {
                             New to Index fund ?
                         </Text>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={_handleNavigation}>
+                            onPress={_handleRegistration}>
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue, Styles.marginLeft4]}>
                                 Register
                             </Text>

@@ -75,7 +75,7 @@ export default function Introduction() {
                         Login using your registered phone number{'\n'}and Invest in your dreams today.
                     </Text>
                     <View style={[Styles.marginTop16]}>
-                        <PrimaryButton lable={"Get Started"}
+                        <PrimaryButton label={"Get Started"}
                             loading={false}
                             isDisabled={false}
                             onPress={() => _handleStart()} />
