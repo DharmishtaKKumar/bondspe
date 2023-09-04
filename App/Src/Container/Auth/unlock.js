@@ -13,7 +13,7 @@ import { useNavigation } from '@react-navigation/native';
 
 // manual import
 import { Styles, CONSTANTS } from '../../../Theme';
-import { AuthBanner } from '../../Components/Banner';
+import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
@@ -36,7 +36,7 @@ export default function Unlock(props) {
     const [pin, setPin] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
     const [pinError, setPinError] = useState('');
-    const [loginFlow, setLoginFlow] = useState(props.route.params?.login);
+    const [status, setStatus] = useState(props.route.params?.login);
 
     // hide splashscreen
     useEffect(() => {
@@ -97,7 +97,12 @@ export default function Unlock(props) {
 
     // handle navigation 
     function _handleNavigation() {
-        navigation.goBack();
+        if (status == true) {
+            navigation.navigate('login');
+        } else {
+            navigation.goBack();
+        }
+
     }
 
     // handle forgot pin
@@ -118,10 +123,13 @@ export default function Unlock(props) {
                     overScrollMode={'never'}>
 
 
+                    {/* status bar */}
+                    <Statusbar />
+
                     {/* auth banner */}
                     <AuthBanner
-                        backButton={(loginFlow) ? true : false}
-                        imageurl={require("../../../Assets/images/authbanner1.png")}
+                        backButton={(status) ? true : false}
+                        imageurl={require("../../../Assets/images/authbg3.png")}
                         title={"Glad to have you back!"}
                         subtitle={`Enter your secret pin to continue ${"\n"}You almost there`}
                         onPress={_handleNavigation} />
@@ -137,7 +145,7 @@ export default function Unlock(props) {
 
                     {/* Continue button */}
                     <View style={[Styles.marginTop70]}>
-                        <PrimaryButton lable={"Continue"}
+                        <PrimaryButton label={"Continue"}
                             loading={apiLoading}
                             onPress={() => _handleConfirm()} />
                     </View>

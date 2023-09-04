@@ -20,9 +20,9 @@ export default StyleSheet.create({
 	column: {
 		...BASE.column
 	},
-    flexWrap:{
-    	...BASE.flexWrap
-    },
+	flexWrap: {
+		...BASE.flexWrap
+	},
 	alignItemsFlexEnd: {
 		...BASE.alignItemsFlexEnd
 	},
@@ -47,7 +47,7 @@ export default StyleSheet.create({
 	justifyCenter: {
 		...BASE.justifyCenter
 	},
-	spaceAround:{
+	spaceAround: {
 		...BASE.spaceAround
 	},
 	alignItemsCenter: {
@@ -79,7 +79,7 @@ export default StyleSheet.create({
 	},
 	alignSelfFlexStart: {
 		...BASE.alignSelfFlexStart
-	}, 
+	},
 	alignSelfFlexEnd: {
 		...BASE.alignSelfFlexEnd
 	},
@@ -96,40 +96,40 @@ export default StyleSheet.create({
 		...BASE.overFlow
 	},
 	negativeZindex: {
-    	...BASE.negativeZindex
-    },
-    activeZindex: {
-    	...BASE.activeZindex
-    },
-    zeroZindex: {
-    	...BASE.zeroZindex
-    },
+		...BASE.negativeZindex
+	},
+	activeZindex: {
+		...BASE.activeZindex
+	},
+	zeroZindex: {
+		...BASE.zeroZindex
+	},
 	zeroZindex1: {
-    	...BASE.zeroZindex1
-    },
-	underLine:{
+		...BASE.zeroZindex1
+	},
+	underLine: {
 		...BASE.underLine
 	},
-	textUppercase:{
+	textUppercase: {
 		...BASE.textUppercase
 	},
-	borderDash:{
+	borderDash: {
 		...BASE.borderDash
 	},
 	dottedBorder: {
 		...BASE.dottedBorder
 	},
 
-	transForm180:{
-		transform: [{ rotate: '180deg'}]
+	transForm180: {
+		transform: [{ rotate: '180deg' }]
 	},
-	transForm90:{
-		transform: [{ rotate: '90deg'}]
+	transForm90: {
+		transform: [{ rotate: '90deg' }]
 	},
-	transForm270:{
-		transform: [{ rotate: '270deg'}]
+	transForm270: {
+		transform: [{ rotate: '270deg' }]
 	},
-	
+
 
 
 	// position 
@@ -138,37 +138,54 @@ export default StyleSheet.create({
 	},
 
 	// fonts
-	poppinsRegular:{
+	poppinsRegular: {
 		...BASE.poppinsRegular
 	},
-	poppinsMedium:{
+	poppinsMedium: {
 		...BASE.poppinsMedium
 	},
-	poppinsSemiBold:{
+	poppinsSemiBold: {
 		...BASE.poppinsSemiBold
 	},
-	poppinsBold:{
+	poppinsBold: {
 		...BASE.poppinsBold
 	},
-	DMSansBold:{
+	DMSansBold: {
 		...BASE.DMSansBold
 	},
-	DMSansItalic:{
+	DMSansItalic: {
 		...BASE.DMSansItalic
 	},
-	
+	interSemiBold:{
+		...BASE.interSemiBold
+	},
+	InterMedium:{
+		...BASE.InterMedium
+	},
+
 	// background Color
-	backgroundColorWhite:{
+	backgroundColorWhite: {
 		...BASE.backgroundColorWhite
 	},
-	backgroundColorMilkWhite:{
+	backgroundColorMilkWhite: {
 		...BASE.backgroundColorMilkWhite
 	},
-	backgroundColorBlue:{
+	backgroundColorBlue: {
 		...BASE.backgroundColorBlue
 	},
-	
-	backgroundColorPrimary:{
+
+	backgroundColorSkyBlue:{
+		...BASE.backgroundColorSkyBlue
+	},
+
+	backgroundColorTealishBlue: {
+		...BASE.backgroundColorTealishBlue
+	},
+	backgroundColorPeriwinkle:{
+		...BASE.backgroundColorPeriwinkle
+	},
+
+	backgroundColorPrimary: {
 		...BASE.backgroundColorPrimary
 	},
 	backgroundTransparent: {
@@ -180,16 +197,16 @@ export default StyleSheet.create({
 	backgroundColorSpunPearl: {
 		...BASE.backgroundColorSpunPearl
 	},
-	backgroundColorPurple:{
+	backgroundColorPurple: {
 		...BASE.backgroundColorPurple
 	},
-	backgroundColorSpunPearl:{
+	backgroundColorSpunPearl: {
 		...BASE.backgroundColorSpunPearl
 	},
-	backgroundColorJungleGreen:{
+	backgroundColorJungleGreen: {
 		...BASE.backgroundColorJungleGreen
 	},
-	backgroundColorFireBrick:{
+	backgroundColorFireBrick: {
 		...BASE.backgroundColorFireBrick
 	},
 
@@ -209,7 +226,7 @@ export default StyleSheet.create({
 	fontSize16: {
 		...BASE.fontSize16
 	},
-	fontSize18:{
+	fontSize18: {
 		...BASE.fontSize18
 	},
 	fontSize20: {
@@ -218,20 +235,23 @@ export default StyleSheet.create({
 	fontSize22: {
 		...BASE.fontSize22
 	},
-	fontSize24:{
+	fontSize24: {
 		...BASE.fontSize24
 	},
-	fontSize40:{
+	fontSize40: {
 		...BASE.fontSize40
 	},
 
-	backgroundColorWhite:{
+	backgroundColorWhite: {
 		...BASE.backgroundColorWhite
 	},
-	backgroundColorViolet:{
+	backgroundColorSmokeWhite:{
+		...BASE.backgroundColorSmokeWhite
+	},
+	backgroundColorViolet: {
 		...BASE.backgroundColorViolet
 	},
-	backgroundColorElectricViolet:{
+	backgroundColorElectricViolet: {
 		...BASE.backgroundColorElectricViolet
 	},
 	backgroundColorElectricVioletLite: {
@@ -240,7 +260,7 @@ export default StyleSheet.create({
 	backgroundColorHaiti: {
 		...BASE.backgroundColorHaiti
 	},
-	backgroundColorBlur:{
+	backgroundColorBlur: {
 		...BASE.backgroundColorBlur
 	},
 	backgroundColorBlack: {
@@ -268,6 +288,9 @@ export default StyleSheet.create({
 	},
 	lineHeight16: {
 		...BASE.lineHeight16
+	},
+	lineHeight18: {
+		...BASE.lineHeight18
 	},
 	lineHeight17: {
 		...BASE.lineHeight17
@@ -298,7 +321,7 @@ export default StyleSheet.create({
 	},
 
 	// border width
-	borderWidth2:{
+	borderWidth2: {
 		...BASE.borderWidth2
 	},
 	borderWidth1: {
@@ -314,14 +337,23 @@ export default StyleSheet.create({
 	borderBottomWidth2: {
 		...BASE.borderBottomWidth2
 	},
-	borderRightWidth1:{
+	borderRightWidth1: {
 		...BASE.borderRightWidth1
-	}, 
-	borderRight1:{
+	},
+	borderLeft1:{
+		...BASE.borderLeft1
+	},
+	borderLeft4:{
+		...BASE.borderLeft4
+	},
+	borderRight1: {
 		...BASE.borderRight1
 	},
-	borderRightColorTopaz:{
+	borderRightColorTopaz: {
 		...BASE.borderRightColorTopaz
+	},
+	borderTopWidth2: {
+		...BASE.borderTopWidth2
 	},
 	borderTopWidth1: {
 		...BASE.borderTopWidth1
@@ -329,27 +361,30 @@ export default StyleSheet.create({
 
 	// border Color
 
-	borderColorGrey:{
+	borderColorGrey: {
 		...BASE.borderColorGrey
 	},
-	borderColorLightGrey:{
+	borderColorWhite: {
+		...BASE.borderColorWhite
+	},
+	borderColorLightGrey: {
 		...BASE.borderColorLightGrey
 	},
 
-	borderColorElectricViolet:{
+	borderColorElectricViolet: {
 		...BASE.borderColorElectricViolet
 	},
 	borderColorHaiti: {
 		...BASE.borderColorHaiti
 	},
 
-	borderBottomColorTopaz:{
+	borderBottomColorTopaz: {
 		...BASE.borderBottomColorTopaz
 	},
-	borderBottomColorLiteGrey:{
+	borderBottomColorLiteGrey: {
 		...BASE.borderBottomColorLiteGrey
 	},
-	borderTopColorTopaz:{
+	borderTopColorTopaz: {
 		...BASE.borderTopColorTopaz
 	},
 	borderColorSpringGreen: {
@@ -358,7 +393,7 @@ export default StyleSheet.create({
 	borderColorBlueViolet: {
 		...BASE.borderColorBlueViolet
 	},
-	borderColorBlue:{
+	borderColorBlue: {
 		...BASE.borderColorBlue
 	},
 
@@ -367,12 +402,15 @@ export default StyleSheet.create({
 		...BASE.letterSpacing
 	},
 	letterSpacing: {
-		...BASE.letterSpacing 
+		...BASE.letterSpacing
 	},
 
 	// color
 	colorRed: {
 		...BASE.colorRed
+	},
+	colorLightRed: {
+		...BASE.colorLightRed
 	},
 	colorWhite: {
 		...BASE.colorWhite
@@ -380,30 +418,40 @@ export default StyleSheet.create({
 	colorBlack: {
 		...BASE.colorBlack
 	},
-	colorLightBlack:{
+	colorLightBlack: {
 		...BASE.colorLightBlack
 	},
-	colorBlue:{
+	colorBlue: {
 		...BASE.colorBlue
 	},
+	colorPeriwinkle:{
+		...BASE.colorPeriwinkle
+	},
+	colorOrngoonGreen: {
+		...BASE.colorOrngoonGreen
+	},
 
-	colorLightGray:{
+	colorGreen:{
+		...BASE.colorGreen
+	},
+
+	colorLightGray: {
 		...BASE.colorLightGray
 	},
-	
+
 	colorElectricViolet: {
 		...BASE.colorElectricViolet
 	},
-	colorTopaz:{
+	colorTopaz: {
 		...BASE.colorTopaz
 	},
 	colorHaiti: {
 		...BASE.colorHaiti
 	},
-	colorSpringGreen:{
+	colorSpringGreen: {
 		...BASE.colorSpringGreen
 	},
-	colorBitterSweet:{
+	colorBitterSweet: {
 		...BASE.colorBitterSweet
 	},
 	colorSpunPearl: {
@@ -412,17 +460,20 @@ export default StyleSheet.create({
 	colorDixie: {
 		...BASE.colorDixie
 	},
-	colorDeepGreen : {
+	colorDeepGreen: {
 		...BASE.colorDeepGreen
 	},
-	colorJungleGreen:{
+	colorJungleGreen: {
 		...BASE.colorJungleGreen
 	},
 
 
 	// margin horizontal
 
-	marginHorizontal16:{
+	marginHorizontal8: {
+		...BASE.marginHorizontal8
+	},
+	marginHorizontal16: {
 		...BASE.marginHorizontal16
 	},
 
@@ -445,7 +496,7 @@ export default StyleSheet.create({
 	marginTop8: {
 		...BASE.marginTop8
 	},
-	paddingTop6:{
+	paddingTop6: {
 		...BASE.marginTop6
 	},
 	paddingTop8: {
@@ -478,6 +529,9 @@ export default StyleSheet.create({
 	marginTop27: {
 		...BASE.marginTop27
 	},
+	marginTop30: {
+		...BASE.marginTop30
+	},
 	marginTop32: {
 		...BASE.marginTop32
 	},
@@ -492,18 +546,21 @@ export default StyleSheet.create({
 	},
 	marginTop56: {
 		...BASE.marginTop56
-	}, 
+	},
 	marginTop59: {
 		...BASE.marginTop59
-	}, 
+	},
 	marginTop64: {
 		...BASE.marginTop64
-	}, 
+	},
 	marginTop70: {
 		...BASE.marginTop70
-	}, 
+	},
 	marginTop71: {
 		...BASE.marginTop71
+	},
+	marginTop111: {
+		...BASE.marginTop111
 	},
 	marginTop136: {
 		...BASE.marginTop136
@@ -531,42 +588,42 @@ export default StyleSheet.create({
 	paddingBottom96: {
 		...BASE.paddingBottom96
 	},
-	
+
 
 	// marginBottom
-	marginBottomMinus16:{
+	marginBottomMinus16: {
 		...BASE.marginBottomMinus16
 	},
-	marginBottom8:{
+	marginBottom8: {
 		...BASE.marginBottom8
 	},
-	marginBottom12:{
+	marginBottom12: {
 		...BASE.marginBottom12
 	},
-	marginBottom16:{
+	marginBottom16: {
 		...BASE.marginBottom16
 	},
 	bottom29: {
 		...BASE.bottom29
 	},
-	marginBottom70:{
+	marginBottom70: {
 		...BASE.marginBottom70
 	},
-	marginBottom60:{
+	marginBottom60: {
 		...BASE.marginBottom60
 	},
 
 	// margin left
-	marginLeft2:{
+	marginLeft2: {
 		...BASE.marginLeft2
 	},
-	marginLeft4:{
+	marginLeft4: {
 		...BASE.marginLeft4
 	},
 	marginLeft6: {
 		...BASE.marginLeft6
 	},
-	marginLeft8:{
+	marginLeft8: {
 		...BASE.marginLeft8
 	},
 	marginLeft10: {
@@ -578,16 +635,16 @@ export default StyleSheet.create({
 	marginLeft12: {
 		...BASE.marginLeft12
 	},
-	marginLeft16:{
+	marginLeft16: {
 		...BASE.marginLeft16
 	},
-	marginLeft20:{
+	marginLeft20: {
 		...BASE.marginLeft20
 	},
-	marginLeft22:{
+	marginLeft22: {
 		...BASE.marginLeft22
 	},
-	marginLeft24:{
+	marginLeft24: {
 		...BASE.marginLeft24
 	},
 	marginLeft26: {
@@ -596,13 +653,16 @@ export default StyleSheet.create({
 	marginLeft27: {
 		...BASE.marginLeft27
 	},
+	marginLeft32: {
+		...BASE.marginLeft32
+	},
 	marginLeft40: {
 		...BASE.marginLeft40
 	},
 	marginLeft44: {
 		...BASE.marginLeft44
 	},
-	marginLeft73:{
+	marginLeft73: {
 		...BASE.marginLeft73
 	},
 	marginLeft210: {
@@ -610,11 +670,14 @@ export default StyleSheet.create({
 	},
 
 	// margin right
-	marginRight8:{
+	marginRight8: {
 		...BASE.marginRight8
 	},
-	marginRight16:{
+	marginRight16: {
 		...BASE.marginRight16
+	},
+	marginRight21: {
+		...BASE.marginRight21
 	},
 	marginRight24: {
 		...BASE.marginRight24
@@ -728,13 +791,13 @@ export default StyleSheet.create({
 	heightWidth24: {
 		...BASE.heightWidth24
 	},
-	heightWidth32:{
+	heightWidth32: {
 		...BASE.heightWidth32
 	},
 	heightWidth36: {
 		...BASE.heightWidth36
 	},
-	heightWidth40:{
+	heightWidth40: {
 		...BASE.heightWidth40
 	},
 	heightWidth48: {
@@ -764,7 +827,7 @@ export default StyleSheet.create({
 	heightWidth290: {
 		...BASE.heightWidth290
 	},
-	
+
 
 	// width	
 	width6: {
@@ -851,6 +914,9 @@ export default StyleSheet.create({
 	Width78: {
 		...BASE.Width78
 	},
+	width84:{
+		...BASE.Width84
+	},
 	Width90: {
 		...BASE.Width90
 	},
@@ -874,7 +940,7 @@ export default StyleSheet.create({
 	},
 	width118: {
 		...BASE.Width118
-	}, 
+	},
 	Width126: {
 		...BASE.Width126
 	},
@@ -889,6 +955,9 @@ export default StyleSheet.create({
 	},
 	width156: {
 		...BASE.Width156
+	},
+	width160: {
+		...BASE.Width160
 	},
 	Width162: {
 		...BASE.Width162
@@ -911,8 +980,14 @@ export default StyleSheet.create({
 	width200: {
 		...BASE.width200
 	},
+	width203: {
+		...BASE.width203
+	},
 	width210: {
 		...BASE.width210
+	},
+	width231: {
+		...BASE.width231
 	},
 	Width246: {
 		...BASE.Width246
@@ -923,6 +998,12 @@ export default StyleSheet.create({
 	width258: {
 		...BASE.width258
 	},
+	width277: {
+		...BASE.width277
+	},
+	width281: {
+		...BASE.width281
+	},
 	width290: {
 		...BASE.width290
 	},
@@ -931,6 +1012,9 @@ export default StyleSheet.create({
 	},
 	width298: {
 		...BASE.width298
+	},
+	width312: {
+		...BASE.width312
 	},
 	width328: {
 		...BASE.Width328
@@ -1003,11 +1087,20 @@ export default StyleSheet.create({
 	height70: {
 		...BASE.height70
 	},
+	height72: {
+		...BASE.height72
+	},
+	height74: {
+		...BASE.height74
+	},
 	height80: {
 		...BASE.height80
 	},
 	height84: {
 		...BASE.height84
+	},
+	height90: {
+		...BASE.height90
 	},
 	height95: {
 		...BASE.height95
@@ -1057,6 +1150,9 @@ export default StyleSheet.create({
 	height288: {
 		...BASE.height288
 	},
+	height316:{
+		...BASE.height316
+	},
 	height336: {
 		...BASE.height336
 	},
@@ -1065,6 +1161,9 @@ export default StyleSheet.create({
 	},
 	height393: {
 		...BASE.height393
+	},
+	height493: {
+		...BASE.height493
 	},
 	height502: {
 		...BASE.height502
@@ -1115,10 +1214,10 @@ export default StyleSheet.create({
 	paddingHorizontal14: {
 		...BASE.paddingHorizontal14
 	},
-	paddingHorizontal16:{
+	paddingHorizontal16: {
 		...BASE.paddingHorizontal16
 	},
-	paddingHorizontal20:{
+	paddingHorizontal20: {
 		...BASE.paddingHorizontal20
 	},
 	paddingHorizontal24: {
@@ -1169,7 +1268,7 @@ export default StyleSheet.create({
 	paddingVertical4: {
 		...BASE.paddingVertical4
 	},
-	paddingVertical5:{
+	paddingVertical5: {
 		...BASE.paddingVertical5
 	},
 	paddingVertical6: {
@@ -1178,13 +1277,13 @@ export default StyleSheet.create({
 	paddingVertical7: {
 		...BASE.paddingVertical7
 	},
-	paddingVertical8:{
+	paddingVertical8: {
 		...BASE.paddingVertical8
 	},
-	paddingVertical10:{
+	paddingVertical10: {
 		...BASE.paddingVertical10
 	},
-	paddingVertical12:{
+	paddingVertical12: {
 		...BASE.paddingVertical12
 	},
 	paddingVertical16: {
@@ -1225,10 +1324,10 @@ export default StyleSheet.create({
 	padding14: {
 		...BASE.padding14,
 	},
-	padding16:{
+	padding16: {
 		...BASE.padding16,
 	},
-	padding32:{
+	padding32: {
 		...BASE.padding32,
 	},
 	borderRadius20: {
@@ -1271,13 +1370,13 @@ export default StyleSheet.create({
 	borderRadius100: {
 		...BASE.borderRadius100
 	},
-	borderTopLeftRadius16:{
+	borderTopLeftRadius16: {
 		...BASE.borderTopLeftRadius16
 	},
-	borderTopRightRadius16:{
+	borderTopRightRadius16: {
 		...BASE.borderTopRightRadius16
 	},
-	borderTopRightRadius8:{
+	borderTopRightRadius8: {
 		...BASE.borderTopRightRadius8
 	},
 	borderTopLeftRadius8: {
@@ -1291,10 +1390,10 @@ export default StyleSheet.create({
 	},
 
 	// maxWidth
-	maxWidth65:{
+	maxWidth65: {
 		...BASE.maxWidth65
 	},
-	maxWidth114:{
+	maxWidth114: {
 		...BASE.maxWidth114
 	},
 	width270: {
@@ -1326,16 +1425,16 @@ export default StyleSheet.create({
 	},
 
 	// height dimension styles
-	heightOnDeviceHeight256:{
+	heightOnDeviceHeight256: {
 		...BASE.heightOnDeviceHeight256
 	},
-	marginTopOnHeight110:{
+	marginTopOnHeight110: {
 		...BASE.marginTopOnHeight110
 	},
-	top16:{
+	top16: {
 		...BASE.top16
-	}, 
-	customModal:{
+	},
+	customModal: {
 		height: CONSTANTS.Height,
 		width: CONSTANTS.Width,
 		left: 0,
@@ -1346,16 +1445,16 @@ export default StyleSheet.create({
 	top8: {
 		...BASE.top8
 	},
-	top16:{
+	top16: {
 		top: CONSTANTS.Width16
 	},
-	topMinus10:{
+	topMinus10: {
 		...BASE.topMinus10
 	},
-	bottom0:{
+	bottom0: {
 		bottom: 0
 	},
-	right0:{
+	right0: {
 		right: 0
 	},
 	right5: {
@@ -1367,7 +1466,7 @@ export default StyleSheet.create({
 	right_10: {
 		...BASE.right_10
 	},
-	minWidth20:{
+	minWidth20: {
 		...BASE.minWidth20
 	},
 

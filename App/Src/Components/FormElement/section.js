@@ -1,0 +1,25 @@
+
+
+/*
+    File: section-title.js
+    Description:  section header component
+    Auther URL: https://evoqins
+    Integration: NA
+    Version:V1.1
+*/
+
+import React, { Fragment } from 'react';
+import {Text } from 'react-native';
+
+// manual import
+import { Styles } from '../../../Theme';
+
+export default function SectionTitle(props) {
+    return (
+        <Fragment>
+            <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight26, Styles.colorBlack,Styles.marginHorizontal16,Styles.marginBottom16,Styles.marginTop24]}>
+                {props.title}
+            </Text>
+        </Fragment>
+    )
+}

@@ -35,7 +35,8 @@ export default function ConfigurePin(props) {
     const [apiLoading, setApiLoading] = useState(false);
     const [pinError, setPinError] = useState('');
     const [confirmPinError, setConfirmPinError] = useState('');
-    const [focusconfirmPin, setFocusconfirmPin] = useState(false);
+    const [focusConfirmPin, setFocusConfirmPin] = useState(false);
+    const [status, setStatus] = useState(props.route.params.signup);
 
 
     useEffect(() => {
@@ -57,7 +58,13 @@ export default function ConfigurePin(props) {
         if (valid) {
             setApiLoading(true);
             setTimeout(() => {
-                signIn();
+                console.log('sign up status ::=>', status);
+                if (status == true) {
+                    signIn();
+                } else {
+                    navigation.navigate('unlock');
+                }
+
                 setApiLoading(false);
             }, 1000)
         }
@@ -81,7 +88,7 @@ export default function ConfigurePin(props) {
         if (status) {
             console.log('new pin data ::=>', data);
             setPin(data);
-            setFocusconfirmPin(true);
+            setFocusConfirmPin(true);
         }
         setPinError('');
     }
@@ -91,7 +98,7 @@ export default function ConfigurePin(props) {
         if (status) {
             console.log('confirm pin data ::=>', data);
             setConfirmPin(data);
-            setFocusconfirmPin(false);
+            setFocusConfirmPin(false);
         }
         setConfirmPinError('');
     }
@@ -99,7 +106,12 @@ export default function ConfigurePin(props) {
 
     // handle navigation 
     function _handleNavigation() {
-        navigation.goBack();
+        if (status == false) {
+            navigation.navigate('forgotpin');
+        } else {
+            navigation.navigate('signup');
+        }
+
     }
     return (
         <SafeAreaView Styles={[Styles.flexOne]} forceInset={CONSTANTS.forceInset}>
@@ -126,24 +138,21 @@ export default function ConfigurePin(props) {
                     <View style={[Styles.marginTop16]}>
                         <OTPInput onChangeOTP={_handleNewPin}
                             label={"Set your pin*"}
-                            error={pinError}
-                        />
+                            error={pinError} />
                     </View>
 
                     {/* configure pin input */}
                     <OTPInput onChangeOTP={_handleConfirmPin}
                         label={"Re-enter your pin*"}
-                        onFocus={focusconfirmPin}
-                        error={confirmPinError}
-                    />
+                        onFocus={focusConfirmPin}
+                        error={confirmPinError} />
 
                     {/* Continue button */}
                     <View style={[Styles.marginTop70]}>
-                        <PrimaryButton lable={"Continue"}
+                        <PrimaryButton label={"Continue"}
                             loading={apiLoading}
                             onPress={() => _handleConfirm()} />
                     </View>
-
 
                 </ScrollView>
             </KeyboardAvoidingView>

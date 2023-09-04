@@ -31,7 +31,7 @@ export default function CustomTextInput(props) {
             }
             {/* add popins font */}
             {/* text input */}
-            <TextInput style={[Styles.height52, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.borderWidth1, (focusId == id ) ? Styles.borderColorBlue :  Styles.borderColorGrey,
+            <TextInput style={[Styles.height52, Styles.paddingHorizontal16,Styles.borderRadius12, Styles.borderWidth1, (focusId == id ) ? Styles.borderColorBlue :  Styles.borderColorGrey,
             Styles.poppinsRegular, Styles.fontSize14]}
                 // selectionColor={selectionColor}
                 selectionColor={COLORS.LIGHT_GREY}

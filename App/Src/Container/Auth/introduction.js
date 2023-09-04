@@ -10,7 +10,7 @@
 
 
 import React, { useEffect, useContext } from 'react';
-import { View, Text, TouchableOpacity, SafeAreaView } from 'react-native';
+import { View, Text, TouchableOpacity, SafeAreaView, ImageBackground, Image } from 'react-native';
 import SplashScreen from 'react-native-splash-screen';
 import EncryptedStorage from 'react-native-encrypted-storage';
 
@@ -50,16 +50,32 @@ export default function Introduction() {
     }
     return (
         <SafeAreaView style={[Styles.flexOne]}>
-            <View >
-                <View style={[Styles.paddingHorizontal16,{marginTop:484}]}>
+            <ImageBackground source={require('../../../Assets/images/background_intro.png')}>
+                {/* logo */}
+                <View style={[Styles.center]}>
+                    <Image source={require('../../../Assets/images/logo.png')}
+                        resizeMode='contain'
+                        style={[Styles.width84, Styles.height74]} />
+                </View>
+
+                {/* introduction image */}
+                <View>
+                    <Image source={require('../../../Assets/images/intro.png')}
+                        resizeMode='contain'
+                        style={[Styles.fullWidth, Styles.height316]} />
+                </View>
+
+
+                {/* introduction content */}
+                <View style={[Styles.paddingHorizontal16, Styles.marginTop111]}>
                     <Text style={[Styles.DMSansBold, Styles.fontSize40, Styles.lineHeight48, Styles.colorBlack]}>
                         Invest with Confidence
                     </Text>
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorLightBlack]}>
-                        Login using your registered phone number and Invest in your dreams today.
+                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorLightBlack, Styles.marginTop8]}>
+                        Login using your registered phone number{'\n'}and Invest in your dreams today.
                     </Text>
-                    <View style={[Styles.marginTop32]}>
-                        <PrimaryButton lable={"Get Started"}
+                    <View style={[Styles.marginTop16]}>
+                        <PrimaryButton label={"Get Started"}
                             loading={false}
                             isDisabled={false}
                             onPress={() => _handleStart()} />
@@ -77,7 +93,7 @@ export default function Introduction() {
                     </View>
 
                 </View>
-            </View>
-        </SafeAreaView>
+            </ImageBackground>
+        </SafeAreaView >
     )
 }

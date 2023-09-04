@@ -1,0 +1,39 @@
+
+/*
+    File: kyc-status.js
+    Description:  kyc status card component
+    Auther URL: https://evoqins.com
+    Integration: NA
+    Version:V1.1
+*/
+
+import React from 'react';
+import { TouchableOpacity, View, ImageBackground, Text } from 'react-native';
+
+// manual import
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
+
+export default function KYCStatusCard(props) {
+
+    return (
+        <ImageBackground source={require('../../../Assets/images/kyc_status.png')}
+            style={[Styles.width328, Styles.height130, Styles.backgroundColorBlue, Styles.borderRadius12]}>
+            <View style={[Styles.marginTop24, Styles.paddingHorizontal16]}>
+                <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorWhite, Styles.width231]}>
+                    Start your wealth creation today
+                </Text>
+                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                    style={[Styles.row, Styles.alignItemsCenter]}>
+                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight24, Styles.colorWhite, Styles.marginTop8]}>
+                        Create your account
+                    </Text>
+                    <Icon name={'back_arrow'}
+                        size={CONSTANTS.Width8}
+                        color={COLORS.WHITE}
+                        style={[Styles.marginLeft8, Styles.marginTop6, { transform: [{ rotate: "180deg" }] }]} />
+                </TouchableOpacity>
+            </View>
+        </ImageBackground>
+
+    )
+}

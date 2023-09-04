@@ -6,5 +6,6 @@
 */
 
 import Home from "./home";
+import goals from "./goals";
 
-export { Home }
+export { Home, goals }

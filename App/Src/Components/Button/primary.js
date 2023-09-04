@@ -25,7 +25,7 @@ export default function PrimaryButton(props) {
                 :
                 <TouchableOpacity onPress={() => props.onPress()} activeOpacity={CONSTANTS.activeOpacity}
                     disabled={props.isDisabled}>
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize16,Styles.lineHeight24,Styles.colorWhite,]}>{props.lable}
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize16,Styles.lineHeight24,Styles.colorWhite,]}>{props.label}
                     </Text>
                 </TouchableOpacity>
             }
