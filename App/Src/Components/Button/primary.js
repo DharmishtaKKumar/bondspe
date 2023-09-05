@@ -17,7 +17,7 @@ import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 
 export default function PrimaryButton(props) {
     return (
-        <View style={[Styles.height48,Styles.borderRadius24, Styles.backgroundColorBlue,Styles.alignItemsCenter,Styles.justifyCenter,Styles.marginHorizontal16]}>
+        <View style={[Styles.height48, Styles.borderRadius24, Styles.backgroundColorBlue, Styles.alignItemsCenter, Styles.justifyCenter, Styles.marginHorizontal16]}>
             {(props.loading) ?
                 <View>
                     <ActivityIndicator color={COLORS.WHITE} size={'small'} />
@@ -25,7 +25,8 @@ export default function PrimaryButton(props) {
                 :
                 <TouchableOpacity onPress={() => props.onPress()} activeOpacity={CONSTANTS.activeOpacity}
                     disabled={props.isDisabled}>
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize16,Styles.lineHeight24,Styles.colorWhite,]}>{props.label}
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorWhite,]}>
+                        {props.label}
                     </Text>
                 </TouchableOpacity>
             }

@@ -6,7 +6,7 @@
 */
 
 
-import React from "react";
+import React, {useState} from "react";
 import { View, Text, SafeAreaView, TouchableOpacity } from "react-native";
 
 //manual imports
@@ -16,6 +16,9 @@ import { Header, SearchInput } from "../../Components/FormElement";
 import { SectionTitle } from "../../Components/FormElement";
 
 export default function Explore() {
+
+    const [searchQuery, setSearchQuery] = useState(null);
+
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -26,8 +29,15 @@ export default function Explore() {
                 <SearchInput />
             </View> */}
 
+            <View style={[Styles.paddingBottom16,Styles.position, Styles.marginTop40, Styles.paddingHorizontal16, Styles.position]}>
+                <View style={[Styles.paddingBottom16]}>
+                    <SearchInput value={searchQuery}
+                        onChange={(val) => setSearchQuery(val)} />
+                </View>
+            </View>
 
-            <View style={[Styles.row, Styles.padding16]}>
+
+            <View style={[Styles.row, Styles.paddingTop35]}>
                 <View style={[Styles.borderRadius16, Styles.backgroundColorDarkGrey]}>
                     <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorDarshishGrey, Styles.lineHeight24]}>
                         Filter
