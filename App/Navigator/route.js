@@ -20,6 +20,7 @@ import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
 
 // manual import
 import { Home, goals } from '../Src/Container/Home';
+import { Explore } from '../Src/Container/Explore';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin } from '../Src/Container/Auth';
 import { Store } from '../Store';
 import EncryptedStorage from 'react-native-encrypted-storage';
@@ -101,7 +102,7 @@ function Tabs() {
                 })} />
 
             <Tab.Screen name='explorefund'
-                component={Home}
+                component={Explore}
                 options={({ route }) => ({
                     tabBarIcon: ({ tintColor, focused }) => (
                         <TabHeader index={2} isFocused={focused} />

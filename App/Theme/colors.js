@@ -17,7 +17,7 @@ var COLOUR = {
 	'WHITE': '#ffff',
 	'TITAN_WHITE': '#EDF0FF',
 	'GREEN': '#52D273',
-
+	'DARKGREY': '#F2F2F2',
 	'VIOLET': '#130727',
 
 	'ELECTRIC_VIOLET': '#9C1FE9',
