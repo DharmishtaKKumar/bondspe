@@ -161,6 +161,9 @@ export default StyleSheet.create({
 	backgroundColorMilkWhite: {
 		backgroundColor: COLOURS.MILK_WHITE
 	},
+	backgroundColorDarkGrey: {
+		backgroundColor: COLOURS.DARKGREY
+	},
 	backgroundColorSmokeWhite: {
 		backgroundColor: COLOURS.backgroundColorSmokeWhite
 	},
@@ -342,6 +345,9 @@ export default StyleSheet.create({
 	borderColorWhite: {
 		borderColor: COLOURS.MILK_WHITE
 	},
+	borderColorTealishBlue: {
+		borderColor: COLOURS.TEALISH_BLUE
+	},
 
 
 
@@ -404,7 +410,9 @@ export default StyleSheet.create({
 	colorGreen: {
 		color: COLOURS.GREEN
 	},
-
+	colorDarkishGrey: {
+		color: COLOURS.DARKISH_GREY
+	},
 	colorLightGray: {
 		color: COLOURS.LIGHT_GREY
 	},
