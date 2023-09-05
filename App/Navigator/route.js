@@ -4,7 +4,7 @@
  * Description : initial screen for the app
  *  Author URI : https://evoqins.com
  * Integrations :
- * Veriosn : v1.1
+ * Version : v1.1
 */
 
 import React, { useEffect } from 'react';
@@ -20,7 +20,8 @@ import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
 
 // manual import
 import { Home, goals } from '../Src/Container/Home';
-import { Explore } from '../Src/Container/Explore';
+import { FundDetail, Funds } from '../Src/Container/Funds';
+import { Portfolio } from '../Src/Container/Portfolio';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin } from '../Src/Container/Auth';
 import { Store } from '../Store';
 import EncryptedStorage from 'react-native-encrypted-storage';
@@ -102,7 +103,7 @@ function Tabs() {
                 })} />
 
             <Tab.Screen name='explorefund'
-                component={Explore}
+                component={Funds}
                 options={({ route }) => ({
                     tabBarIcon: ({ tintColor, focused }) => (
                         <TabHeader index={2} isFocused={focused} />
@@ -110,7 +111,7 @@ function Tabs() {
                 })} />
 
             <Tab.Screen name='Portfolio'
-                component={Home}
+                component={Portfolio}
                 options={({ route }) => ({
                     tabBarIcon: ({ tintColor, focused }) => (
                         <TabHeader index={3} isFocused={focused} />
@@ -121,56 +122,7 @@ function Tabs() {
 }
 
 
-// Auth stack
-function SignUp() {
-    return (
-        <Stack.Navigator headerShown='none'>
-            <Stack.Screen name='signup'
-                component={signup}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='verifyotp'
-                component={verifyOtp}
-                options={{
-                    headerShown: false,
-                    gestureEnabled: true,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='configurePin'
-                component={configurePin}
-                options={{
-                    headerShown: false,
-                    gestureEnabled: true,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='login'
-                component={login}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='unlock'
-                component={unlock}
-                options={{
-                    headerShown: false,
-                    gestureEnabled: true,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='forgotpin'
-                component={forgotPin}
-                options={{
-                    headerShown: false,
-                    gestureEnabled: true,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-        </Stack.Navigator>
-    )
-}
-
 // login stack
-
 function Login() {
     return (
         <Stack.Navigator headerShown='none'>
@@ -267,6 +219,13 @@ function SingIn() {
         <Stack.Navigator headerShown='none'>
             <Stack.Screen name='DrawerScreen'
                 component={DrawerScreen}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: true,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='fundDetail'
+                component={FundDetail}
                 options={{
                     headerShown: false,
                     gestureEnabled: true,

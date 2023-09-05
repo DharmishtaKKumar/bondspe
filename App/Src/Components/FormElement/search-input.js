@@ -48,7 +48,7 @@ export default function SearchInput(props) {
                                 </View>
                                 <CustomTextInput {...inputProps}
                                     cursorColor={COLORS.PRIMARY_COLOR}
-                                    style={[Styles.height56, Styles.paddingLeft16, Styles.manropeRegular, Styles.colorBlack, Styles.fontSize14]} />
+                                    style={[Styles.height56, Styles.paddingLeft16, Styles.poppinsRegular, Styles.colorBlack, Styles.fontSize14, { width: CONSTANTS.Width - CONSTANTS.Width32 }]} />
                             </View>
 
                             {
@@ -63,7 +63,7 @@ export default function SearchInput(props) {
                     )
                 }}
 
-                placeholder='Search with fund name '
+                placeholder='Search with fund name'
                 placeholderTextColor={COLORS.LIGHT_SILVER}
                 inputContainerStyle={[Styles.borderWidth1, Styles.borderRadius16]}
                 flatListProps={{
