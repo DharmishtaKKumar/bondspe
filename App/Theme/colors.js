@@ -18,8 +18,12 @@ var COLOUR = {
 	'WHITE': '#ffff',
 	'TITAN_WHITE': '#EDF0FF',
 	'GREEN': '#52D273',
+<<<<<<< HEAD
 	'LAVENDER_GREY':'#C5C5C9',
 	
+=======
+	'DARKGREY': '#F2F2F2',
+>>>>>>> 875499b7bfd89563362eb9d1d01806a4c235cb43
 	'VIOLET': '#130727',
 	'ELECTRIC_VIOLET': '#9C1FE9',
 	'PURPLE': '#4A06B8',

@@ -170,6 +170,9 @@ export default StyleSheet.create({
 	backgroundColorMilkWhite: {
 		...BASE.backgroundColorMilkWhite
 	},
+	backgroundColorDarkGrey: {
+		...BASE.backgroundColorDarkGrey
+	},
 	backgroundColorBlue: {
 		...BASE.backgroundColorBlue
 	},
@@ -402,6 +405,9 @@ export default StyleSheet.create({
 	borderColorBlue: {
 		...BASE.borderColorBlue
 	},
+	borderColorTealishBlue: {
+		...BASE.borderColorTealishBlue
+	}, 
 
 	// letter spacing
 	letterSpacingNormal: {
@@ -436,14 +442,12 @@ export default StyleSheet.create({
 	colorOrngoonGreen: {
 		...BASE.colorOrngoonGreen
 	},
-
 	colorGreen:{
 		...BASE.colorGreen
 	},
-	colorLiver:{
-		...BASE.colorLiver
+	colorDarshishGrey:{
+		...BASE.colorDarkishGrey
 	},
-
 	colorLightGray: {
 		...BASE.colorLightGray
 	},
