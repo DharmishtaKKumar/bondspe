@@ -38,7 +38,7 @@ function Slider(props) {
             <MultiSlider min={1}
                 max={10}
                 values={props.values}
-                sliderLength={295}
+                sliderLength={props.sliderLength}
                 allowOverlap={true}
                 isMarkersSeparated={false}
                 trackStyle={[Styles.height2]}

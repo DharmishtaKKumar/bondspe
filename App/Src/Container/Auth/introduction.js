@@ -19,6 +19,7 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 import { Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
+import { Statusbar } from '../../Components/Banner';
 
 export default function Introduction() {
 
@@ -50,16 +51,20 @@ export default function Introduction() {
     }
     return (
         <SafeAreaView style={[Styles.flexOne]}>
-            <ImageBackground source={require('../../../Assets/images/background_intro.png')}>
+
+            {/* status bar */}
+            <Statusbar />
+
+            <ImageBackground source={require('../../../Assets/images/background_intro.png')}
+                style={[Styles.flexOne]}>
                 {/* logo */}
                 <View style={[Styles.center]}>
                     <Image source={require('../../../Assets/images/logo.png')}
                         resizeMode='contain'
                         style={[Styles.width84, Styles.height74]} />
-                </View>
 
-                {/* introduction image */}
-                <View>
+                    {/* introduction image */}
+
                     <Image source={require('../../../Assets/images/intro.png')}
                         resizeMode='contain'
                         style={[Styles.fullWidth, Styles.height316]} />
@@ -67,20 +72,25 @@ export default function Introduction() {
 
 
                 {/* introduction content */}
-                <View style={[Styles.paddingHorizontal16, Styles.marginTop111]}>
-                    <Text style={[Styles.DMSansBold, Styles.fontSize40, Styles.lineHeight48, Styles.colorBlack]}>
-                        Invest with Confidence
-                    </Text>
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorLightBlack, Styles.marginTop8]}>
-                        Login using your registered phone number{'\n'}and Invest in your dreams today.
-                    </Text>
-                    <View style={[Styles.marginTop16]}>
+                <View style={[Styles.position, Styles.flexOne, Styles.fullWidth,Styles.bottom24]}>
+                    <View style={[Styles.paddingHorizontal16]}>
+                        <Text style={[Styles.DMSansBold, Styles.fontSize40, Styles.lineHeight48, Styles.colorBlack]}>
+                            Invest with Confidence
+                        </Text>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorLightBlack, Styles.marginTop8]}>
+                            Login using your registered phone number{'\n'}and Invest in your dreams today.
+                        </Text>
+                    </View>
+
+                    {/* get started button */}
+                    <View style={[Styles.marginTop32]}>
                         <PrimaryButton label={"Get Started"}
                             loading={false}
                             isDisabled={false}
                             onPress={() => _handleStart()} />
                     </View>
 
+                    {/* navigation to login */}
                     <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter]}>
                             Already have an account ?
