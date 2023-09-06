@@ -14,10 +14,6 @@ import { View, Text, TouchableOpacity, SafeAreaView, ScrollView } from 'react-na
 import { Styles, CONSTANTS, COLORS } from '../../Theme';
 
 
-
-
-
-
 export default function DrawerContent({ navigation }) {
 
     const [navigationId, setNavigationId] = useState("");
@@ -80,8 +76,9 @@ export default function DrawerContent({ navigation }) {
                     onPress={_closeDrawer}
                     style={[Styles.heightWidth32, Styles.borderRadius100, Styles.backgroundColorTealishBlue, Styles.marginLeft32, Styles.marginTop48, Styles.center]}>
                     <Icon name={'back_arrow'}
+                        size={CONSTANTS.Width32}
                         color={COLORS.BLACK}
-                        style={[Styles.fontSize12]} />
+                        style={[Styles.transForm180]} />
                 </TouchableOpacity>
 
 

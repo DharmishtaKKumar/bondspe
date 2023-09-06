@@ -20,27 +20,27 @@ FUNDCARD = [
         id: 1,
         image: require('../../../Assets/images/birla.png'),
         title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
-        aum:'₹4,755.89 Cr',
+        aum: '₹4,755.89 Cr',
     },
     {
         id: 2,
         image: require('../../../Assets/images/birla.png'),
         title: 'Union Flexi Cap Fund Direct',
-        aum:'₹4,755.89 Cr',
+        aum: '₹4,755.89 Cr',
 
     },
     {
         id: 3,
         image: require('../../../Assets/images/birla.png'),
         title: 'Navi Flexi Cap Fund Direct Growth',
-        aum:'₹4,755.89 Cr'
+        aum: '₹4,755.89 Cr'
 
     },
     {
         id: 4,
         image: require('../../../Assets/images/birla.png'),
         title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
-        aum:'₹4,755.89 Cr'
+        aum: '₹4,755.89 Cr'
 
     },
 ];
@@ -53,7 +53,7 @@ export default function Funds() {
     const [returnsFilterModalVisible, setReturnsFilterModalVisible] = useState(false);
 
     // handling filter visibility
-    const _handleAmcFilterVisible = (status) => {
+    const _closeAmcModal = (status) => {
         setAmcFilterModalVisible(status);
     }
 
@@ -82,14 +82,15 @@ export default function Funds() {
 
                     {/* filter modal */}
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        onPress={() => _handleAmcFilterVisible(true)}
+                        onPress={() => _closeAmcModal(true)}
                         style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
                         <Text style={[Styles.poppinsMedium, Styles.paddingRight16, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
                             Filter
                         </Text>
                         <Icon name={'back_arrow'}
                             color={COLORS.DARKISH_GREY}
-                            style={[Styles.transForm270]} />
+                            style={[Styles.transForm90]}
+                            size={CONSTANTS.Width24} />
                     </TouchableOpacity>
 
                     {/* returns modal */}
@@ -101,19 +102,22 @@ export default function Funds() {
                         </Text>
                         <Icon name={'back_arrow'}
                             color={COLORS.DARKISH_GREY}
-                            style={[Styles.transForm270]} />
+                            style={[Styles.transForm90]}
+                            size={CONSTANTS.Width24} />
                     </TouchableOpacity>
 
                 </View>
             </View>
 
             <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
+
                 {/* <FundCard/> */}
                 <FlatList data={FUNDCARD}
                     showsVerticalScrollIndicator={false}
                     renderItem={({ item, index }) => {
                         return (
-                            <FundCard data={item} />
+                            <FundCard data={item}
+                                type={1} />
                         )
                     }}
                     keyExtractor={item => item.id} />
@@ -124,7 +128,7 @@ export default function Funds() {
                 amcFilteModalVisible == true &&
                 <AMCFilterModal
                     show={amcFilteModalVisible}
-                    onClose={() => _handleAmcFilterVisible(false)}
+                    onClose={_closeAmcModal}
                 />
             }
 

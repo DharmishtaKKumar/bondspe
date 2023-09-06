@@ -46,7 +46,7 @@ export default function PortfolioCard(props) {
             </View>
 
             {
-                data.type == 'Fund' ?
+                props.type == 'Fund' ?
                     <View style={[Styles.position, Styles.paddingHorizontal16, Styles.paddingTop66]}>
                         <View style={[Styles.borderRadius12, Styles.paddingHorizontal12, Styles.backgroundColorMixedBlue]}>
                             <Text style={[Styles.fontSize12, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorWhite]}>
@@ -104,21 +104,20 @@ export default function PortfolioCard(props) {
             </View>
 
             {/* redeem and invest buttons */}
-            <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingBottom16, Styles.paddingLeft52]}>
+            <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingBottom16, Styles.paddingLeft52, Styles.paddingRight16]}>
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    style={[Styles.flexTwo, Styles.borderWidth1, Styles.borderRadius24, Styles.borderColorTealishBlue, Styles.backgroundColorMilkWhite, Styles.marginRight16, Styles.paddingVertical12]}>
-                    <Text style={[Styles.poppinsSemiBold, Styles.lineHeight24, Styles.textAlignCenter, Styles.fontSize16, Styles.colorBlack]}>
+                    style={[Styles.flexTwo, Styles.borderRadius24, Styles.borderWidth1, Styles.borderColorTealishBlue, Styles.backgroundColorMilkWhite, Styles.marginRight8]}>
+                    <Text style={[Styles.poppinsSemiBold, Styles.paddingVertical12, Styles.lineHeight24, Styles.textAlignCenter, Styles.fontSize16, Styles.colorBlack]}>
                         Redeem
                     </Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    style={[Styles.flexTwo, Styles.borderRadius24, Styles.backgroundColorBlue, Styles.marginRight16, Styles.paddingVertical12]}>
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.textAlignCenter, Styles.colorWhite]}>
+                    style={[Styles.flexTwo, Styles.borderRadius24, Styles.backgroundColorBlue]}>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.paddingVertical12, Styles.lineHeight24, Styles.textAlignCenter, Styles.colorWhite]}>
                         Invest more
                     </Text>
                 </TouchableOpacity>
-
             </View>
         </View>
     )

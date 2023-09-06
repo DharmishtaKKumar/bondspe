@@ -27,20 +27,20 @@ export default function FundCard(props) {
         setData(props.data);
     }, []);
 
-    //navigating to fundetail
+    //navigating to fund detail
     const _handleNavigation = () => {
         navigation.navigate('fundDetail');
     }
 
     return (
-        <View style={[Styles.width328, Styles.marginBottom8, Styles.backgroundColorSkyBlue, Styles.borderRadius16, Styles.marginRight8]}>
+        <View style={[props.type == 1 ? [Styles.width328] : [ Styles.width281], Styles.marginBottom8, Styles.backgroundColorSkyBlue, Styles.borderRadius16, Styles.marginRight8]}>
 
             {/* company information */}
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
 
                 {/* image */}
                 <Image source={require('../../../Assets/images/birla.png')}
-                    style={[Styles.Width32, Styles.height34]}
+                    style={[Styles.Width38, Styles.height38]}
                     resizeMode='contain' />
 
                 {/* title */}
@@ -50,10 +50,11 @@ export default function FundCard(props) {
                     </Text>
                 </View>
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    style={[Styles.paddingLeft31]}
+                style={[Styles.paddingLeft24]}
                     onPress={() => _handleNavigation()}>
                     <Icon name={'back_arrow'}
-                        style={[Styles.transForm180, Styles.colorBlack]} />
+                    size={CONSTANTS.Width24}
+                        style={[ Styles.colorBlack]} />
                 </TouchableOpacity>
             </View>
 
