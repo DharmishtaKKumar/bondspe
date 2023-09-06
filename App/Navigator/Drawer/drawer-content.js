@@ -39,8 +39,6 @@ export default function DrawerContent({ navigation }) {
 
         return (
             <View>
-
-
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginTop30, (props.navigationId == navigationId) && Styles.borderLeft4, Styles.borderColorBlue,]}
                     onPress={() => _handleNavigation(props.navigationId)}>

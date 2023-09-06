@@ -26,7 +26,7 @@ import { Store } from '../Store';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import { CONSTANTS } from '../Theme';
 import DrawerContent from './Drawer/drawer-content';
-import { TabHeader } from './Tab';
+import { TabElement } from './Tab';
 
 
 
@@ -88,7 +88,7 @@ function Tabs() {
                 component={Home}
                 options={({ route }) => ({
                     tabBarIcon: ({ tintColor, focused }) => (
-                        <TabHeader index={0} isFocused={focused} />
+                        <TabElement index={0} isFocused={focused} />
                     )
                 })} />
 
@@ -97,7 +97,7 @@ function Tabs() {
                 component={goals}
                 options={({ route }) => ({
                     tabBarIcon: ({ tintColor, focused }) => (
-                        <TabHeader index={1} isFocused={focused} />
+                        <TabElement index={1} isFocused={focused} />
                     )
                 })} />
 
@@ -105,7 +105,7 @@ function Tabs() {
                 component={Explore}
                 options={({ route }) => ({
                     tabBarIcon: ({ tintColor, focused }) => (
-                        <TabHeader index={2} isFocused={focused} />
+                        <TabElement index={2} isFocused={focused} />
                     )
                 })} />
 
@@ -113,7 +113,7 @@ function Tabs() {
                 component={Home}
                 options={({ route }) => ({
                     tabBarIcon: ({ tintColor, focused }) => (
-                        <TabHeader index={3} isFocused={focused} />
+                        <TabElement index={3} isFocused={focused} />
                     )
                 })} />
         </Tab.Navigator>

@@ -8,7 +8,7 @@
 */
 
 import React, { useState, useEffect } from 'react';
-import { SafeAreaView, KeyboardAvoidingView, ScrollView, View, Text, TouchableOpacity, Keyboard } from 'react-native';
+import { SafeAreaView, KeyboardAvoidingView, ScrollView, View, Text, TouchableOpacity, Keyboard, Platform } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 // manual import
@@ -56,10 +56,10 @@ export default function VerifyOtp(props) {
         let valid = _validateFields();
         setApiLoading(true);
         if (valid == true) {
+            setOtp('');
             Keyboard.dismiss();
             setTimeout(() => {
                 console.log("type ::=>", type);
-                setOtp('');
                 if (type == 1) {
                     navigation.navigate('unlock', { login: true });
                 } else if (type == 2) {
@@ -110,8 +110,13 @@ export default function VerifyOtp(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
+        <SafeAreaView style={[Styles.flexOne]}
             forceInset={CONSTANTS.forceInset}>
+
+
+            {/* status bar */}
+            <Statusbar />
+
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 enabled={true}
                 style={Styles.flexGrowOne}>
@@ -121,9 +126,6 @@ export default function VerifyOtp(props) {
                     keyboardShouldPersistTaps={'always'}
                     contentContainerStyle={Styles.flexGrowOne}
                     showsVerticalScrollIndicator={false}>
-
-                    {/* status bar */}
-                    <Statusbar />
 
                     {/* auth banner */}
                     <AuthBanner
@@ -140,9 +142,11 @@ export default function VerifyOtp(props) {
                             error={otpError}
                             pinInvalid={invalidOtp} />
                     </View>
+                </ScrollView>
 
+                <View style={[Styles.marginBottom16]}>
                     {/* terms */}
-                    <View style={[Styles.alignItemsCenter, Styles.marginTop136]}>
+                    <View style={[Styles.alignItemsCenter]}>
                         <Text style={[Styles.width273, Styles.textAlignLeft, Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight16]}>
                             I agree to the terms and conditions and privacy policy by verifying the OTP.
                         </Text>
@@ -164,12 +168,14 @@ export default function VerifyOtp(props) {
                             </Text>
                         </TouchableOpacity>
 
-                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter, Styles.marginLeft8]}>
-                            in {second} seconds
-                        </Text>
+                        {
+                            (second > 0) &&
+                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter, Styles.marginLeft8]}>
+                                in {second} seconds
+                            </Text>
+                        }
                     </View>
-
-                </ScrollView>
+                </View>
             </KeyboardAvoidingView>
         </SafeAreaView >
     )

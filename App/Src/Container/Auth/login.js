@@ -3,7 +3,7 @@
  * Description : login screen for the app
  *  Author URI : https://evoqins.com
  * Integrations :
- * Veriosn : v1.1
+ * version : v1.1
 */
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -42,10 +42,12 @@ export default function Login() {
         SplashScreen.hide();
     }, []);
 
+    // clear phone error and handle get otp
     useEffect(() => {
-        if (phone.length > 10) {
+        if (phone.length >= 10) {
             _handleGetOtp();
         }
+        setPhoneError('');
     }, [phone]);
 
     // text input functions for focus
@@ -58,11 +60,12 @@ export default function Login() {
         setFocusId('');
     };
 
-    // handle otp
+    // handle get otp
     const _handleGetOtp = () => {
+        setFocusId('');
         let valid = _validate();
-        setApiLoading(true);
         if (valid == true) {
+            setApiLoading(true);
             Keyboard.dismiss();
             setTimeout(() => {
                 navigation.navigate('verifyotp', { type: 1 });
@@ -92,8 +95,12 @@ export default function Login() {
 
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
+        <SafeAreaView style={[Styles.flexOne]}
             forceInset={CONSTANTS.forceInset}>
+
+            {/* status bar */}
+            <Statusbar />
+
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 enabled={true}
                 style={Styles.flexGrowOne}>
@@ -103,9 +110,6 @@ export default function Login() {
                     keyboardShouldPersistTaps={'always'}
                     contentContainerStyle={Styles.flexGrowOne}
                     showsVerticalScrollIndicator={false}>
-
-                    {/* status bar */}
-                    <Statusbar />
 
                     {/* auth banner */}
                     <AuthBanner
@@ -129,25 +133,21 @@ export default function Login() {
                             onFocus={() => _onFocusAnimation('phone')}
                             onEndEditing={() => _onBlurAnimation()}
                             onSubmitEditing={() => _handleGetOtp()}
-                            multiline={false}
-                            maxLength={10}
                             numberOfLines={1}
                             onChangeText={text => {
                                 setPhone(text);
                             }}
                             error={phoneError}
-                            selectionColor={COLORS.GREY}
                         />
                     </View>
+                </ScrollView>
 
-
-                    {/* get otp button */}
-                    <View style={[Styles.marginTop59]}>
-                        <PrimaryButton label={"Get OTP"}
-                            loading={apiLoading}
-                            isDisabled={false}
-                            onPress={() => _handleGetOtp()} />
-                    </View>
+                {/* get otp button */}
+                <View style={[Styles.marginBottom16]}>
+                    <PrimaryButton label={"Get OTP"}
+                        loading={apiLoading}
+                        isDisabled={false}
+                        onPress={() => _handleGetOtp()} />
 
                     {/* Registration option */}
                     <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
@@ -161,7 +161,7 @@ export default function Login() {
                             </Text>
                         </TouchableOpacity>
                     </View>
-                </ScrollView>
+                </View>
             </KeyboardAvoidingView>
         </SafeAreaView >
     )

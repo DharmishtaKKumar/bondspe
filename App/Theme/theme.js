@@ -180,12 +180,18 @@ export default StyleSheet.create({
 	backgroundColorSkyBlue:{
 		...BASE.backgroundColorSkyBlue
 	},
+	backgroundColorLevenderGrey:{
+		...BASE.backgroundColorLevenderGrey
+	},
 
 	backgroundColorTealishBlue: {
 		...BASE.backgroundColorTealishBlue
 	},
 	backgroundColorPeriwinkle:{
 		...BASE.backgroundColorPeriwinkle
+	},
+	backgroundColorGreen:{
+		...BASE.backgroundColorGreen
 	},
 
 	backgroundColorPrimary: {
@@ -579,6 +585,10 @@ export default StyleSheet.create({
 		...BASE.marginTop502
 	},
 
+	marginTopMinus24:{
+		...BASE.marginTopMinus24
+	},
+
 
 	paddingBottom4: {
 		...BASE.paddingBottom4
@@ -597,6 +607,7 @@ export default StyleSheet.create({
 	},
 
 
+
 	// marginBottom
 	marginBottomMinus16: {
 		...BASE.marginBottomMinus16
@@ -607,8 +618,14 @@ export default StyleSheet.create({
 	marginBottom12: {
 		...BASE.marginBottom12
 	},
+	marginBottom14: {
+		...BASE.marginBottom14
+	},
 	marginBottom16: {
 		...BASE.marginBottom16
+	},
+	bottom24: {
+		...BASE.bottom24
 	},
 	bottom29: {
 		...BASE.bottom29
@@ -836,9 +853,9 @@ export default StyleSheet.create({
 	},
 
 
-	// width	
-	width6: {
-		...BASE.width
+	// width
+	width1:{
+		...BASE.width1
 	},
 	width6: {
 		...BASE.width6
@@ -1014,6 +1031,9 @@ export default StyleSheet.create({
 	width290: {
 		...BASE.width290
 	},
+	width295:{
+		...BASE.width295
+	},
 	width296: {
 		...BASE.width296
 	},
@@ -1144,6 +1164,9 @@ export default StyleSheet.create({
 	},
 	height231: {
 		...BASE.height231
+	},
+	height258: {
+		...BASE.height258
 	},
 	height238: {
 		...BASE.height238

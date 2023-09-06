@@ -8,7 +8,7 @@
 */
 
 import React, { useState, useEffect, useContext } from 'react';
-import { Text, TouchableOpacity, View, SafeAreaView, KeyboardAvoidingView, ScrollView, Keyboard } from 'react-native';
+import { Text, TouchableOpacity, View, SafeAreaView, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 // manual import
@@ -112,19 +112,19 @@ export default function Unlock(props) {
 
     return (
         <SafeAreaView Styles={[Styles.flexOne]} forceInset={CONSTANTS.forceInset}>
-            <KeyboardAvoidingView behavior={Platform.OS == "ios" ? "padding" : null}
+            {/* status bar */}
+            <Statusbar />
+
+            <KeyboardAvoidingView behavior={Platform.OS == "ios" ? "padding" : 'height'}
+                style={Styles.flexGrowOne}
                 enabled={true}>
 
-                <ScrollView showsVerticalScrollIndicator={false}
+                <ScrollView
                     bounces={false}
                     keyboardShouldPersistTaps={'always'}
                     style={[Styles.fullHeight]}
                     contentContainerStyle={[Styles.flexGrowOne]}
                     overScrollMode={'never'}>
-
-
-                    {/* status bar */}
-                    <Statusbar />
 
                     {/* auth banner */}
                     <AuthBanner
@@ -142,13 +142,14 @@ export default function Unlock(props) {
                             error={pinError}
                         />
                     </View>
+                </ScrollView>
 
+                <View style={[Styles.marginBottom16]}>
                     {/* Continue button */}
-                    <View style={[Styles.marginTop70]}>
-                        <PrimaryButton label={"Continue"}
-                            loading={apiLoading}
-                            onPress={() => _handleConfirm()} />
-                    </View>
+
+                    <PrimaryButton label={"Continue"}
+                        loading={apiLoading}
+                        onPress={() => _handleConfirm()} />
 
                     <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
                         <TouchableOpacity onPress={_handleForgotPin} activeOpacity={CONSTANTS.activeOpacity}>
@@ -161,8 +162,7 @@ export default function Unlock(props) {
                             Need help
                         </Text>
                     </View>
-
-                </ScrollView>
+                </View>
             </KeyboardAvoidingView>
         </SafeAreaView >
     )

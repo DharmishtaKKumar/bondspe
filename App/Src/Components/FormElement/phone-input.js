@@ -17,9 +17,10 @@ import { COLORS, Styles } from '../../../Theme';
 export default function PhoneTextInput(props) {
 
     // common props for text input
-    let { id, label, value, placeholder, onChangeText, onSubmitEditing, placeholderTextColor, editable, autoFocus, returnKeyType, keyboardType, secureTextEntry, autoCompleteType, autoCapitalize, maxLength, onFocus = () => { }, onBlur = () => { }, selectionColor, error, focusId, inputRef, disabled,multiline} = { ...props };
+    let { id, label, value, placeholder, onChangeText, onSubmitEditing,editable,returnKeyType, keyboardType, onFocus = () => { }, onBlur = () => { }, selectionColor, error, focusId, inputRef, disabled, multiline } = { ...props };
+
     return (
-        <View style={[]}>
+        <View>
 
             {/* text input label */}
             {(label) &&
@@ -31,15 +32,19 @@ export default function PhoneTextInput(props) {
             }
 
             {/* text input */}
-            <View style={[Styles.height52, Styles.row, Styles.alignItemsCenter, Styles.borderWidth1, Styles.borderRadius12, Styles.paddingHorizontal14, (focusId == id) ? Styles.borderColorBlue : Styles.borderColorGrey]}>
-
+            <View style={[Styles.row, Styles.borderWidth1, Styles.borderRadius12, Styles.paddingHorizontal14, (focusId == id) ? Styles.borderColorBlue : Styles.borderColorGrey]}>
                 {/* country code */}
-                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.colorBlack, Styles.borderRight1, Styles.borderColorLightGrey, Styles.paddingRight8]}>
-                    +91
-                </Text>
-                <TextInput style={[Styles.flexOne, Styles.poppinsRegular, Styles.fontSize14, Styles.paddingLeft8]}
-                    selectionColor={COLORS.LIGHT_GREY}
-                    placeholderTextColor={COLORS.DARK_GREY}
+                <View style={[Styles.row,Styles.alignItemsCenter]}>
+                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.colorBlack,Styles.lineHeight20,Styles.paddingRight8]}>
+                        +91
+                    </Text>
+                    <View style={[]}>
+                        <View style={[Styles.height24,Styles.backgroundColorLevenderGrey,Styles.width1]} />
+                    </View>
+                </View>
+                <TextInput style={[Styles.flexOne, Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.paddingLeft8, Styles.alignItemsCenter,Styles.height52]}
+                    selectionColor={COLORS.LAVENDER_GREY}
+                    placeholderTextColor={COLORS.LAVENDER_GREY}
                     placeholder={placeholder}
                     autoCorrect={false}
                     spellCheck={false}
@@ -54,10 +59,9 @@ export default function PhoneTextInput(props) {
                     autoComplete='off'
                     autoCompleteType='off'
                     autoFocus={false}
-                    maxLength={maxLength != undefined ? maxLength : 50}
+                    maxLength={10}
                     onChangeText={onChangeText}
                     onSubmitEditing={onSubmitEditing}
-                    numberOfLines={multiline == true ? null : 1}
                 />
             </View>
 
