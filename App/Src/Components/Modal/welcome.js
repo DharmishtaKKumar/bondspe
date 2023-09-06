@@ -17,9 +17,6 @@ import LinearGradient from 'react-native-linear-gradient';
 import { Styles } from "../../../Theme";
 import { PrimaryButton } from "../Button";
 
-
-
-
 export default function WelcomeModal(props) {
 
     const [show, setShow] = useState(true);

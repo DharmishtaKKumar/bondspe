@@ -1,0 +1,107 @@
+
+/* 
+    File: portfolio.js
+    Description: portfolio file
+    Author URI : https://evoqins.com
+    Integration: NA
+    Version: V1.1
+*/
+
+
+import React from "react";
+import { View, Text, SafeAreaView } from "react-native";
+
+//manual imports
+import { Styles, COLORS, CONSTANTS } from "../../../Theme";
+import { Header, SectionTitle } from "../../Components/FormElement";
+import { FundCard, InvestmentSummaryCard } from "../../Components/Cards";
+import PortfolioCard from "../../Components/Cards/portfolio";
+import { FlatList, ScrollView } from "react-native-gesture-handler";
+
+HOLDINGS = [
+    {
+        id: 1,
+        image: require('../../../Assets/images/birla.png'),
+        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
+        current: ' ₹25,000',
+        invested: ' ₹16,000',
+        returns: ' 53.02 +0.9%',
+        xirr: '  7.98%'
+    },
+    {
+        id: 2,
+        image: require('../../../Assets/images/birla.png'),
+        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
+        current: ' ₹25,000',
+        invested: ' ₹16,000',
+        returns: ' 53.02 +0.9%',
+        xirr: '  7.98%'
+    },
+    {
+        id: 3,
+        image: require('../../../Assets/images/house_goal.png'),
+        title: 'Life goal: Home',
+        current: ' ₹25,000',
+        invested: ' ₹16,000',
+        returns: ' 53.02 +0.9%',
+        xirr: '  7.98%'
+    },
+    {
+        id: 4,
+        image: require('../../../Assets/images/birla.png'),
+        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
+        current: ' ₹25,000',
+        invested: ' ₹16,000',
+        returns: ' 53.02 +0.9%',
+        xirr: '  7.98%'
+    },
+
+];
+
+export default function Portfolio() {
+    return (
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
+            forceInset={CONSTANTS.forceInset}>
+
+            <Header title={'Portfolio'} />
+
+            <SectionTitle title={'Your investments'} />
+
+            <View style={[Styles.paddingHorizontal16]}>
+                <InvestmentSummaryCard />
+            </View>
+
+            <View style={[Styles.paddingTop24, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
+                <Text style={[Styles.fontSize16, Styles.poppinsMedium, Styles.lineHeight24, Styles.colorBlack]}>
+                    My holdings
+                </Text>
+                <View style={[Styles.row, Styles.borderRadius16, Styles.backgroundColorLightViolet, Styles.paddingHorizontal10]}>
+                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlue, Styles.paddingRight16]}>
+                        All
+                    </Text>
+                    <Icon name={'back_arrow'}
+                        color={COLORS.BLACK}
+                        style={[Styles.transForm270]} />
+                </View>
+
+            </View>
+
+            <View style={[Styles.paddingTop16, Styles.paddingHorizontal16, Styles.paddingBottom96]}>
+                <FlatList data={HOLDINGS}
+                    bounces={false}
+                    overScrollMode={'never'}
+                    showsVerticalScrollIndicator={false}
+                    keyExtractor={(item, i) => `key-${i}`}
+                    renderItem={({ item, index }) => {
+                        return (
+                            <View style={[Styles.flexOne, Styles.paddingBottom16]}>
+                                <PortfolioCard data={item} />
+                            </View>
+                        )
+                    }}
+                />
+            </View>
+
+        </SafeAreaView>
+    )
+}
