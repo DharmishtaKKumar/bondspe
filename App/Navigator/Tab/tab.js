@@ -1,0 +1,80 @@
+/*
+ *   File : tab.js
+ *   Author URI : https://evoqins.com
+ *   Description : Custom tab header
+ *   Integrations : NA
+ *   Version : v1.1
+ */
+
+import React, { useState, useEffect, useRef } from 'react';
+import { View, FlatList, Text, TouchableOpacity } from 'react-native';
+
+// manual import
+import { Styles, CONSTANTS } from '../../Theme';
+
+export default function CustomTab(props) {
+
+    // theme and ref variables
+    const ref = useRef();
+
+    // usestate variables
+    const [tabData, setTabData] = useState(props.data);
+    const [selectedTab, setSelectedTab] = useState(null);
+
+
+    useEffect(() => {
+        setTabData(props.data);
+    }, [props.data])
+
+
+    // selected tab callback
+    useEffect(() => {
+        if (props.selectedTab == null) {
+            setSelectedTab(null);
+        } else {
+            setSelectedTab(props.selectedTab != undefined ? props.selectedTab : props.data[0].id);
+        }
+
+    }, [props.selectedTab]);
+
+    // on press tab
+    function _onPressTab(id) {
+        props.onPress(id);
+        setSelectedTab(id);
+    }
+
+    return (
+        <View style={[]}>
+            <FlatList data={tabData}
+                showsHorizontalScrollIndicator={false}
+                ref={ref}
+                horizontal={true}
+                keyExtractor={(item, i) => `key-${i}`}
+                contentContainerStyle={[Styles.flexGrowOne]}
+                style={[Styles.borderBottomWidth1,Styles.borderColorLightGrey,Styles.paddingHorizontal16,Styles.paddingTop16]}
+                renderItem={({ item, index }) => {
+                    return (
+                        <View key={index}
+                            style={[Styles.marginRight24, Styles.justifyCenter]}>
+                            {/* tab item */}
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                disabled={selectedTab == item.id}
+                                hitSlop={{ top: CONSTANTS.Width16, bottom: CONSTANTS.Width16 }}
+                                onPress={() => _onPressTab(item.id)}>
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight18, Styles.marginBottom14, (item.id != selectedTab) ? Styles.colorLiver :Styles.colorBlue]}>
+                                    {item.label}
+                                </Text>
+                            </TouchableOpacity>
+                            {
+                                (item.id == selectedTab) &&
+                                <View style={[Styles.backgroundColorBlue, Styles.positionAbsoluteBottom, Styles.height2, Styles.fullWidth]} />
+                            }
+                        </View>
+                    )
+                }} />
+        </View>
+    );
+}
+
+
+

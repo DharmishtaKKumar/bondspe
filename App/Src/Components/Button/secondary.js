@@ -8,11 +8,10 @@
 */
 
 import React from "react";
-import { View, Text } from "react-native";
+import { View, Text, TouchableOpacity } from "react-native";
 
 //manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
-import { TouchableOpacity } from "react-native-gesture-handler";
 
 
 export default function SecondaryButton(props) {

@@ -10,7 +10,8 @@
  */
 
 
+import TabElement from "./bottom-tab";
+import CustomTab from "./tab";
 import TabHeader from "./header";
 
-
-export { TabHeader }
+export { TabHeader, CustomTab, TabElement }

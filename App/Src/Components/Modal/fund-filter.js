@@ -64,8 +64,7 @@ export default function AMCFilterModal(props) {
 
     //handling cancel button
     function _handleCancelButton() {
-        // navigation.goBack();
-        alert('goback')
+        navigation.goBack();
     };
 
     function _handleApplyButton() {
@@ -129,7 +128,7 @@ export default function AMCFilterModal(props) {
             <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop46, Styles.paddingBottom16, Styles.justifyFlexEnd, Styles.backgroundColorWhite]}>
                 <View style={[Styles.flexTwo]}>
                     <SecondaryButton label={'Cancel'}
-                        onPress={() => _handleCancelButton()} />
+                        onPress={_handleCancelButton} />
                 </View>
                 <View style={[Styles.flexTwo]}>
 

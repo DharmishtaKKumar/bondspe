@@ -182,6 +182,12 @@ export default StyleSheet.create({
 	backgroundColorPeriwinkle: {
 		backgroundColor: COLOURS.PERIWINKLE
 	},
+	backgroundColorLevenderGrey: {
+		backgroundColor: COLOURS.LAVENDER_GREY
+	},
+	backgroundColorGreen: {
+		backgroundColor: COLOURS.GREEN
+	},
 
 	backgroundColorPrimary: {
 		backgroundColor: COLOURS.PRIMARY_COLOR
@@ -595,7 +601,10 @@ export default StyleSheet.create({
 	marginTop502: {
 		marginTop: CONSTANTS.Width502
 	},
-
+	marginTopMinus24: {
+		marginTop: CONSTANTS.WidthMinus24
+	},
+	
 	// margin bottom
 	marginBottomMinus16: {
 		marginBottom: CONSTANTS.WidthMinus16
@@ -606,8 +615,17 @@ export default StyleSheet.create({
 	marginBottom12: {
 		marginBottom: CONSTANTS.Width12
 	},
+	marginBottom14: {
+		marginBottom: CONSTANTS.Width14
+	},
 	marginBottom16: {
 		marginBottom: CONSTANTS.Width16
+	},
+	marginBottom24: {
+		marginBottom: CONSTANTS.Width24
+	},
+	bottom24:{
+		bottom:CONSTANTS.Width24
 	},
 	bottom29: {
 		bottom: CONSTANTS.Width29
@@ -891,6 +909,9 @@ export default StyleSheet.create({
 	width: {
 		width: CONSTANTS.Width
 	},
+	width1: {
+		width: CONSTANTS.Width1
+	},
 	width6: {
 		width: CONSTANTS.Width6
 	},
@@ -1063,6 +1084,9 @@ export default StyleSheet.create({
 	width290: {
 		width: CONSTANTS.Width290
 	},
+	width295: {
+		width: CONSTANTS.Width295
+	},
 	width270: {
 		width: CONSTANTS.Width270
 	},
@@ -1214,6 +1238,9 @@ export default StyleSheet.create({
 	},
 	height240: {
 		height: CONSTANTS.Width240
+	},
+	height258: {
+		height: CONSTANTS.Width258
 	},
 	height290: {
 		height: CONSTANTS.Width290
