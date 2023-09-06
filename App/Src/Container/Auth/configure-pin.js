@@ -13,7 +13,7 @@ import { useNavigation } from '@react-navigation/native';
 
 // manual import
 import { Styles, CONSTANTS } from '../../../Theme';
-import { AuthBanner } from '../../Components/Banner';
+import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
@@ -114,18 +114,22 @@ export default function ConfigurePin(props) {
 
     }
     return (
-        <SafeAreaView Styles={[Styles.flexOne]} forceInset={CONSTANTS.forceInset}>
-            <KeyboardAvoidingView behavior={Platform.OS == "ios" ? "padding" : null}
-                enabled={true}>
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
+            forceInset={CONSTANTS.forceInset}>
 
-                <ScrollView showsVerticalScrollIndicator={false}
-                    bounces={false}
+            {/* status bar */}
+            <Statusbar />
+
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+                enabled={true}
+                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
+
+                <ScrollView style={[Styles.flexOne]}
                     keyboardShouldPersistTaps={'always'}
-                    style={[Styles.fullHeight]}
+                    bounces={false}
+                    showsVerticalScrollIndicator={false}
                     contentContainerStyle={[Styles.flexGrowOne]}
                     overScrollMode={'never'}>
-
-
                     {/* auth banner */}
                     <AuthBanner
                         backButton={true}
@@ -146,15 +150,13 @@ export default function ConfigurePin(props) {
                         label={"Re-enter your pin*"}
                         onFocus={focusConfirmPin}
                         error={confirmPinError} />
-
-                    {/* Continue button */}
-                    <View style={[Styles.marginTop70]}>
-                        <PrimaryButton label={"Continue"}
-                            loading={apiLoading}
-                            onPress={() => _handleConfirm()} />
-                    </View>
-
                 </ScrollView>
+                <View style={[Styles.marginBottom66]}>
+                    {/* Continue button */}
+                    <PrimaryButton label={"Continue"}
+                        loading={apiLoading}
+                        onPress={() => _handleConfirm()} />
+                </View>
             </KeyboardAvoidingView>
         </SafeAreaView >
     )

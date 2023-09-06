@@ -79,7 +79,7 @@ export default function Portfolio() {
                     <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlue, Styles.paddingRight16]}>
                         All
                     </Text>
-                    <Icon name={'back_arrow'}
+                    <Icon name={'back-arrow'}
                         color={COLORS.BLACK}
                         style={[Styles.transForm270]} />
                 </View>

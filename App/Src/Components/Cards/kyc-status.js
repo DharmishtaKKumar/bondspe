@@ -27,7 +27,7 @@ export default function KYCStatusCard(props) {
                     <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight24, Styles.colorWhite, Styles.marginTop8]}>
                         Create your account
                     </Text>
-                    <Icon name={'back_arrow'}
+                    <Icon name={'back-arrow'}
                         size={CONSTANTS.Width8}
                         color={COLORS.WHITE}
                         style={[Styles.marginLeft8, Styles.marginTop6, { transform: [{ rotate: "180deg" }] }]} />

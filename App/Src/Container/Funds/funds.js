@@ -87,7 +87,7 @@ export default function Funds() {
                         <Text style={[Styles.poppinsMedium, Styles.paddingRight16, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
                             Filter
                         </Text>
-                        <Icon name={'back_arrow'}
+                        <Icon name={'back-arrow'}
                             color={COLORS.DARKISH_GREY}
                             style={[Styles.transForm270]} />
                     </TouchableOpacity>
@@ -99,7 +99,7 @@ export default function Funds() {
                         <Text style={[Styles.poppinsMedium, Styles.paddingRight16, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
                             Returns
                         </Text>
-                        <Icon name={'back_arrow'}
+                        <Icon name={'back-arrow'}
                             color={COLORS.DARKISH_GREY}
                             style={[Styles.transForm270]} />
                     </TouchableOpacity>

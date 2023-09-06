@@ -33,38 +33,38 @@ export default function FundCard(props) {
     }
 
     return (
-        <View style={[Styles.width328, Styles.marginBottom8, Styles.backgroundColorSkyBlue, Styles.borderRadius16, Styles.marginRight8]}>
+        <View style={[Styles.width281, Styles.backgroundColorSkyBlue, Styles.borderRadius16, Styles.marginRight8]}>
 
             {/* company information */}
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
 
                 {/* image */}
                 <Image source={require('../../../Assets/images/birla.png')}
-                    style={[Styles.Width32, Styles.height34]}
+                    style={[Styles.heightWidth38]}
                     resizeMode='contain' />
 
                 {/* title */}
-                <View style={[Styles.width210, Styles.paddingLeft20]}>
+                <View style={[Styles.width203, Styles.paddingLeft8]}>
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.width203]}>
                         {data.title}
                     </Text>
                 </View>
-                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     style={[Styles.paddingLeft31]}
                     onPress={() => _handleNavigation()}>
-                    <Icon name={'back_arrow'}
+                    <Icon name={'back-arrow'}
                         style={[Styles.transForm180, Styles.colorBlack]} />
-                </TouchableOpacity>
+                </TouchableOpacity> */}
             </View>
 
             {/* equity and small cap button */}
-            <View style={[Styles.row, Styles.paddingLeft70, Styles.marginTop8]}>
+            <View style={[Styles.row, Styles.marginTop8, Styles.center]}>
                 <TouchableOpacity style={[Styles.borderWidth1, Styles.borderColorBlue, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingVertical4]}>
                     <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorBlue]}>
                         Equity
                     </Text>
                 </TouchableOpacity>
-                <TouchableOpacity style={[Styles.borderWidth1, Styles.borderColorBlue, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingVertical4, Styles.marginLeft4]}>
+                <TouchableOpacity style={[Styles.borderWidth1, Styles.borderColorBlue, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingVertical4, Styles.marginLeft8]}>
                     <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorBlue]}>
                         Small cap
                     </Text>
@@ -82,7 +82,7 @@ export default function FundCard(props) {
                         AUM
                     </Text>
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
-                        {data.aum}
+                        ₹4,755.89 Cr
                     </Text>
                 </View>
                 <View>
@@ -98,12 +98,9 @@ export default function FundCard(props) {
                 </View>
                 <View>
                     <Image
-                        source={require('../../../Assets/images/high_risk.png')}
-                        style={[Styles.height20, Styles.Width40, Styles.marginLeft2]}
+                        source={require('../../../Assets/images/high-risk.png')}
+                        style={[Styles.height36, Styles.width55]}
                         resizeMode='cover' />
-                    <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight20, Styles.colorLightRed]}>
-                        Risk High
-                    </Text>
                 </View>
             </View>
         </View>

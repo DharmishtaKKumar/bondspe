@@ -35,8 +35,8 @@ function Slider(props) {
 
     return (
         <View style={[Styles.marginTop16]}>
-            <MultiSlider min={1}
-                max={10}
+            <MultiSlider min={props.min}
+                max={props.max}
                 values={props.values}
                 sliderLength={props.sliderLength}
                 allowOverlap={true}
