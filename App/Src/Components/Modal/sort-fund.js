@@ -39,11 +39,21 @@ export default function FundSortModal(props) {
 
     //useState variables
     const [visible, setVisible] = useState(props.show);
+    const [selectedAum, setSelectedAum] = useState(props.selectedAum);
+    const [selectedReturns, setSelectedReturns] = useState(props.selectedReturns);
+
 
     useEffect(() => {
         setVisible(props.show);
     }, [props.show]);
 
+    const _onSelect = (id) => {
+        setSelectedAum(id);
+    }
+
+    const _onSelectReturns = (id) => {
+        setSelectedReturns(id);
+    }
     // handling go back
     const _goBack = () => {
         props.onClose();
@@ -70,8 +80,8 @@ export default function FundSortModal(props) {
                 <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
             </TouchableWithoutFeedback>
 
-            <View style={[Styles.backgroundColorWhite,  Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24]}>
-                <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
+            <View style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24, Styles.paddingHorizontal16]}>
                     <View style={[Styles.row, Styles.spaceBetween]}>
                         <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>
                             Sort by
@@ -83,67 +93,72 @@ export default function FundSortModal(props) {
                                 style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2]} />
                         </TouchableOpacity>
                     </View>
-                </View>
-                <ScrollView showsVerticalScrollIndicator={false}>
 
-                    {/* AUM filter list */}
-                    <View style={[Styles.paddingTop16, Styles.paddingHorizontal16, Styles.paddingBottom8]}>
-                        <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.poppinsMedium]}>
-                            AUM
-                        </Text>
-                    </View>
+                    <ScrollView showsVerticalScrollIndicator={false}>
 
-                    {/* AUM */}
-                    <FlatList data={AUM}
-                        horizontal={true}
-                        keyExtractor={(item, i) => `key-${i}`}
-                        showsHorizontalScrollIndicator={false}
-                        contentContainerStyle={[Styles.fullWidth]}
-                        renderItem={({ item, index }) => {
-                            return (
-                                <View style={[Styles.marginBottom8]}>
-                                    <FilterChip
-                                        chip={item}
-                                    />
-                                </View>
-                            )
-                        }} />
+                        {/* AUM filter list */}
+                        <View style={[Styles.paddingTop16, Styles.paddingBottom8]}>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.poppinsMedium]}>
+                                AUM
+                            </Text>
+                        </View>
 
-                    {/* returns filter list */}
-                    <View style={[Styles.paddingTop16, Styles.paddingHorizontal16, Styles.paddingBottom8]}>
-                        <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.poppinsMedium]}>
-                            Returns
-                        </Text>
-                    </View>
-
-                    {/*  Returns */}
-                    <View style={[Styles.paddingBottom32]}>
-                        <FlatList data={RETURNS}
+                        {/* AUM */}
+                        <FlatList data={AUM}
                             horizontal={true}
                             keyExtractor={(item, i) => `key-${i}`}
                             showsHorizontalScrollIndicator={false}
-                            contentContainerStyle={[Styles.fullWidth, Styles.flexWrap]}
+                            contentContainerStyle={[Styles.fullWidth]}
                             renderItem={({ item, index }) => {
                                 return (
                                     <View style={[Styles.marginBottom8]}>
                                         <FilterChip
-                                            chip={item} />
+                                            chip={item}
+                                            selections={[selectedAum]}
+                                            onSelect={_onSelect} />
                                     </View>
                                 )
                             }} />
+
+                        {/* returns filter list */}
+                        <View style={[Styles.paddingTop16, Styles.paddingBottom8]}>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.poppinsMedium]}>
+                                Returns
+                            </Text>
+                        </View>
+
+                        {/*  Returns */}
+                        <View style={[Styles.paddingBottom32]}>
+                            <FlatList data={RETURNS}
+                                horizontal={true}
+                                keyExtractor={(item, i) => `key-${i}`}
+                                showsHorizontalScrollIndicator={false}
+                                contentContainerStyle={[Styles.fullWidth, Styles.flexWrap]}
+                                renderItem={({ item, index }) => {
+                                    return (
+                                        <View style={[Styles.marginBottom8]}>
+                                            <FilterChip
+                                             chip={item}
+                                             selections={[selectedReturns]}
+                                             onSelect={_onSelectReturns} />
+                                        </View>
+                                    )
+                                }} />
+                        </View>
+                    </ScrollView>
+
+                    {/* cancel and apply button */}
+                    <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16, Styles.justifyFlexEnd, Styles.backgroundColorWhite]}>
+                        <View style={[Styles.flexTwo]}>
+                            <SecondaryButton label={'Cancel'}
+                                onPress={() => _goBack()} />
+                        </View>
+                        <View style={[Styles.flexTwo]}>
+
+                            <PrimaryButton label={'Apply'}
+                                onPress={() => _handleApplyButton()}/>
+                        </View>
                     </View>
-                </ScrollView>
-            </View>
-
-            <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16, Styles.justifyFlexEnd, Styles.backgroundColorWhite]}>
-                <View style={[Styles.flexTwo]}>
-                    <SecondaryButton label={'Cancel'}
-                        onPress={() => _handleCancelButton()} />
-                </View>
-                <View style={[Styles.flexTwo]}>
-
-                    <PrimaryButton label={'Apply'}
-                        onPress={() => _handleApplyButton()} />
                 </View>
             </View>
 

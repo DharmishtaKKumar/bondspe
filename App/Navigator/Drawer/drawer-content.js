@@ -14,10 +14,6 @@ import { View, Text, TouchableOpacity, SafeAreaView, ScrollView } from 'react-na
 import { Styles, CONSTANTS, COLORS } from '../../Theme';
 
 
-
-
-
-
 export default function DrawerContent({ navigation }) {
 
     const [navigationId, setNavigationId] = useState("");
@@ -76,8 +72,7 @@ export default function DrawerContent({ navigation }) {
 
                 <View style={[Styles.width258, Styles.backgroundColorWhite,Styles.borderBottomRightRadius24]}>
 
-                    {/* back navigation buttton */}
-
+                    {/* back navigation button */}
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         onPress={_closeDrawer}
                         style={[Styles.heightWidth32, Styles.borderRadius100, Styles.backgroundColorTealishBlue, Styles.marginLeft32, Styles.marginTop48, Styles.center]}>

@@ -42,6 +42,26 @@ AMCFUNDS = [
         id: 6,
         name: 'Invesco Mutual Fund'
     },
+    {
+        id: 7,
+        name: 'Quant Mutual Fund'
+    },
+    {
+        id: 8,
+        name: 'SBI Mutual Fund'
+    },
+    {
+        id: 9,
+        name: 'DSP Mutual Fund'
+    },
+    {
+        id: 10,
+        name: 'Axis Mutual Fund'
+    },
+    {
+        id: 11,
+        name: 'Canara Rebeca Mutual Fund'
+    },
 ];
 
 
@@ -52,20 +72,28 @@ export default function AMCFilterModal(props) {
 
     //useState variables
     const [visible, setVisible] = useState(props.show);
+    const [selectedId, setSelectedId] = useState(props.selectedId);
 
     useEffect(() => {
         setVisible(props.show);
     }, [props.show]);
+
+    useEffect(() => {
+        setSelectedId(props.selectedId);
+    }, [props.selectedId]);
 
     // handling go back
     const _goBack = () => {
         props.onClose();
     }
 
-    //handling cancel button
-    function _handleCancelButton() {
-        navigation.goBack();
-    };
+    const _handleCancel = () => {
+        props.onClose();
+    }
+
+    const _onSelect = (id, status) => {
+        setSelectedId(id);
+    }
 
     function _handleApplyButton() {
 
@@ -83,60 +111,65 @@ export default function AMCFilterModal(props) {
                 <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
             </TouchableWithoutFeedback>
 
-            <View style={[Styles.backgroundColorWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24]}>
-                <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
+            <View style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24, Styles.paddingHorizontal16]}>
                     <View style={[Styles.row, Styles.spaceBetween]}>
                         <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>
                             Filter
                         </Text>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => _goBack()}>
+                            onPress={() => _handleCancel()}>
                             <Icon name={'close'}
                                 size={CONSTANTS.Width20}
                                 style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2]} />
                         </TouchableOpacity>
                     </View>
-                </View>
-                <ScrollView showsVerticalScrollIndicator={false}>
-                    <View style={[Styles.paddingTop16, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
-                        <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.poppinsMedium]}>
-                            AMC Name
-                        </Text>
+                    <ScrollView showsVerticalScrollIndicator={false}
+                        scrollEnabled={true}
+                        bounces={false}
+                        overScrollMode={'never'}>
+
+                        <View style={[Styles.paddingTop16, Styles.paddingBottom16]}>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.poppinsMedium]}>
+                                AMC Name
+                            </Text>
+                        </View>
+
+                        {/* AMC fund names */}
+                        <View style={[Styles.width360]}>
+                            <FlatList data={AMCFUNDS}
+                                horizontal={true}
+                                keyExtractor={(item, i) => `key-${i}`}
+                                showsHorizontalScrollIndicator={false}
+                                contentContainerStyle={[Styles.fullWidth, Styles.flexWrap]}
+                                renderItem={({ item, index }) => {
+                                    return (
+                                        <View style={[Styles.marginBottom8]}>
+                                            <FilterChip
+                                                chip={item}
+                                                selections={[selectedId]}
+                                                onSelect={_onSelect}
+                                            />
+                                        </View>
+                                    )
+                                }} />
+                        </View>
+                    </ScrollView>
+
+                    {/* buttons */}
+                    <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop46, Styles.paddingBottom16, Styles.justifyFlexEnd]}>
+                        <View style={[Styles.flexTwo]}>
+                            <SecondaryButton label={'Cancel'}
+                                onPress={() => _handleCancel()} />
+                        </View>
+                        <View style={[Styles.flexTwo]}>
+                            <PrimaryButton label={'Apply'}
+                                onPress={() => _handleApplyButton()} />
+                        </View>
                     </View>
-
-                    {/* AMC fund names */}
-                    <View style={[Styles.width360]}>
-                        <FlatList data={AMCFUNDS}
-                            horizontal={true}
-                            keyExtractor={(item, i) => `key-${i}`}
-                            showsHorizontalScrollIndicator={false}
-                            contentContainerStyle={[Styles.fullWidth, Styles.flexWrap]}
-                            renderItem={({ item, index }) => {
-                                return (
-                                    <View style={[Styles.marginBottom8]}>
-                                        <FilterChip
-                                            chip={item}
-                                        />
-                                    </View>
-                                )
-                            }} />
-                    </View>
-                </ScrollView>
-            </View>
-
-            {/* buttons */}
-            <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop46, Styles.paddingBottom16, Styles.justifyFlexEnd, Styles.backgroundColorWhite]}>
-                <View style={[Styles.flexTwo]}>
-                    <SecondaryButton label={'Cancel'}
-                        onPress={_handleCancelButton} />
                 </View>
-                <View style={[Styles.flexTwo]}>
 
-                    <PrimaryButton label={'Apply'}
-                        onPress={() => _handleApplyButton()} />
-                </View>
             </View>
-
         </Modal>
     )
 }

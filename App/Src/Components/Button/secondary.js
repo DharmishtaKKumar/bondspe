@@ -11,7 +11,7 @@ import React from "react";
 import { View, Text, TouchableOpacity } from "react-native";
 
 //manual imports
-import { COLORS, CONSTANTS, Styles } from "../../../Theme";
+import { CONSTANTS, Styles } from "../../../Theme";
 
 
 export default function SecondaryButton(props) {

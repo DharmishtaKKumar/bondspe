@@ -9,14 +9,13 @@
 
 
 import React from "react";
-import { View, Text, SafeAreaView } from "react-native";
+import { View, Text, SafeAreaView, ScrollView, FlatList } from "react-native";
 
 //manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { Header, SectionTitle } from "../../Components/FormElement";
 import { FundCard, InvestmentSummaryCard } from "../../Components/Cards";
 import PortfolioCard from "../../Components/Cards/portfolio";
-import { FlatList, ScrollView } from "react-native-gesture-handler";
 
 HOLDINGS = [
     {
@@ -65,43 +64,51 @@ export default function Portfolio() {
 
             <Header title={'Portfolio'} />
 
-            <SectionTitle title={'Your investments'} />
+            <ScrollView bounces={false}
+                overScrollMode={'never'}
+                keyboardShouldPersistTaps={'always'}
+                contentContainerStyle={Styles.flexGrowOne}
+                showsVerticalScrollIndicator={false}>
 
-            <View style={[Styles.paddingHorizontal16]}>
-                <InvestmentSummaryCard />
-            </View>
+                <SectionTitle title={'Your investments'} />
 
-            <View style={[Styles.paddingTop24, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
-                <Text style={[Styles.fontSize16, Styles.poppinsMedium, Styles.lineHeight24, Styles.colorBlack]}>
-                    My holdings
-                </Text>
-                <View style={[Styles.row, Styles.borderRadius16, Styles.backgroundColorLightViolet, Styles.paddingHorizontal10]}>
-                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlue, Styles.paddingRight16]}>
-                        All
-                    </Text>
-                    <Icon name={'back-arrow'}
-                        color={COLORS.BLACK}
-                        style={[Styles.transForm270]} />
+                <View style={[Styles.paddingHorizontal16]}>
+                    <InvestmentSummaryCard />
                 </View>
 
-            </View>
+                <View style={[Styles.paddingTop24, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
+                    <Text style={[Styles.fontSize16, Styles.poppinsMedium, Styles.lineHeight24, Styles.colorBlack]}>
+                        My holdings
+                    </Text>
+                    <View style={[Styles.row, Styles.borderRadius16, Styles.backgroundColorLightViolet, Styles.paddingHorizontal10]}>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlue, Styles.paddingRight16]}>
+                            All
+                        </Text>
+                        <Icon name={'back_arrow'}
+                            size={CONSTANTS.Width24}
+                            color={COLORS.BLACK}
+                            style={[Styles.transForm90]} />
+                    </View>
 
-            <View style={[Styles.paddingTop16, Styles.paddingHorizontal16, Styles.paddingBottom96]}>
-                <FlatList data={HOLDINGS}
-                    bounces={false}
-                    overScrollMode={'never'}
-                    showsVerticalScrollIndicator={false}
-                    keyExtractor={(item, i) => `key-${i}`}
-                    renderItem={({ item, index }) => {
-                        return (
-                            <View style={[Styles.flexOne, Styles.paddingBottom16]}>
-                                <PortfolioCard data={item} />
-                            </View>
-                        )
-                    }}
-                />
-            </View>
+                </View>
 
+                <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
+                    <FlatList data={HOLDINGS}
+                        bounces={false}
+                        overScrollMode={'never'}
+                        showsVerticalScrollIndicator={false}
+                        keyExtractor={(item, i) => `key-${i}`}
+                        renderItem={({ item, index }) => {
+                            return (
+                                <View style={[Styles.flexOne, Styles.paddingBottom16]}>
+                                    <PortfolioCard data={item}
+                                        type={'Fund'} />
+                                </View>
+                            )
+                        }}
+                    />
+                </View>
+            </ScrollView>
         </SafeAreaView>
     )
 }
