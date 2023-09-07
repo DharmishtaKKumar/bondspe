@@ -95,22 +95,22 @@ export default function Login() {
 
 
     return (
-        <SafeAreaView style={[Styles.flexOne]}
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
             <Statusbar />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
-                style={Styles.flexGrowOne}>
+                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
-                <ScrollView bounces={false}
-                    overScrollMode={'never'}
+                <ScrollView style={[Styles.flexOne]}
                     keyboardShouldPersistTaps={'always'}
-                    contentContainerStyle={Styles.flexGrowOne}
-                    showsVerticalScrollIndicator={false}>
-
+                    bounces={false}
+                    showsVerticalScrollIndicator={false}
+                    contentContainerStyle={[Styles.flexGrowOne]}
+                    overScrollMode={'never'}>
                     {/* auth banner */}
                     <AuthBanner
                         imageurl={require("../../../Assets/images/authbg1.png")}
@@ -143,7 +143,7 @@ export default function Login() {
                 </ScrollView>
 
                 {/* get otp button */}
-                <View style={[Styles.marginBottom16]}>
+                <View style={[Styles.marginBottom24]}>
                     <PrimaryButton label={"Get OTP"}
                         loading={apiLoading}
                         isDisabled={false}

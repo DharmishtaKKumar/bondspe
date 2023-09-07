@@ -51,7 +51,7 @@ export default function DrawerContent({ navigation }) {
                     </View>
 
 
-                    <Icon name={'back_arrow'}
+                    <Icon name={'back-arrow'}
                         size={CONSTANTS.Width12}
                         color={(props.navigationId == navigationId) ? COLORS.BLUE : COLORS.BLACK}
                         style={[Styles.marginRight24, { transform: [{ rotate: "180deg" }] }]} />
@@ -62,100 +62,101 @@ export default function DrawerContent({ navigation }) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.center, Styles.backgroundColorWhite]}
+        <SafeAreaView style={[Styles.flexOne, Styles.center]}
             forceInset={CONSTANTS.forceInset}>
+
 
             <ScrollView bounces={false}
                 overScrollMode={'never'}
-                showsVerticalScrollIndicator={false}
-                style={[Styles.width258, Styles.flexOne]}>
+                showsVerticalScrollIndicator={false}>
 
-                {/* back navigation buttton */}
+                <View style={[Styles.width258, Styles.backgroundColorWhite,Styles.borderBottomRightRadius24]}>
 
-                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    onPress={_closeDrawer}
-                    style={[Styles.heightWidth32, Styles.borderRadius100, Styles.backgroundColorTealishBlue, Styles.marginLeft32, Styles.marginTop48, Styles.center]}>
-                    <Icon name={'back_arrow'}
-                        size={CONSTANTS.Width32}
-                        color={COLORS.BLACK}
-                        style={[Styles.transForm180]} />
-                </TouchableOpacity>
-
-
-                {/* Profile */}
-                <DrawerItem label={'Profile'}
-                    navigationId={'profile'}
-                    icon={'profile'} />
+                    {/* back navigation button */}
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        onPress={_closeDrawer}
+                        style={[Styles.heightWidth32, Styles.borderRadius100, Styles.backgroundColorTealishBlue, Styles.marginLeft32, Styles.marginTop48, Styles.center]}>
+                        <Icon name={'back-arrow'}
+                            color={COLORS.BLACK}
+                            style={[Styles.fontSize12]} />
+                    </TouchableOpacity>
 
 
-                {/* Orders */}
-                <DrawerItem label={'Orders'}
-                    navigationId={'orders'}
-                    icon={'document-text'} />
-
-                {/* Manage SIPs */}
-                <DrawerItem label={'Manage SIPs'}
-                    navigationId={'manageSip'}
-                    icon={'favorite-chart'} />
-
-                {/* Bank Accounts */}
-                <DrawerItem label={'Manage bank'}
-                    navigationId={'manageBank'}
-                    icon={'wallet-add'} />
-
-                {/* Bank Accounts */}
-                <DrawerItem label={'Manage nominee'}
-                    navigationId={'managenominee'}
-                    icon={'people'} />
-
-                {/* Reports */}
-                <DrawerItem label={'Reports'}
-                    navigationId={'reports'}
-                    icon={'book'} />
+                    {/* Profile */}
+                    <DrawerItem label={'Profile'}
+                        navigationId={'profile'}
+                        icon={'profile'} />
 
 
-                {/* Refer a friend */}
-                <DrawerItem label={'Calculator'}
-                    navigationId={'calculator'}
-                    icon={'calculator'} />
+                    {/* Orders */}
+                    <DrawerItem label={'Orders'}
+                        navigationId={'orders'}
+                        icon={'orders'} />
+
+                    {/* Manage SIPs */}
+                    <DrawerItem label={'Manage SIPs'}
+                        navigationId={'manageSip'}
+                        icon={'manage-sip'} />
+
+                    {/* Bank Accounts */}
+                    <DrawerItem label={'Manage bank'}
+                        navigationId={'manageBank'}
+                        icon={'manage-bank'} />
+
+                    {/* Bank Accounts */}
+                    <DrawerItem label={'Manage nominee'}
+                        navigationId={'managenominee'}
+                        icon={'manage-nominee'} />
+
+                    {/* Reports */}
+                    <DrawerItem label={'Reports'}
+                        navigationId={'reports'}
+                        icon={'reports'} />
 
 
-                {/* Account settings */}
-                <DrawerItem label={'Account settings'}
-                    navigationId={'accountSettings'}
-                    icon={'profile-delete'} />
+                    {/* Refer a friend */}
+                    <DrawerItem label={'Calculator'}
+                        navigationId={'calculator'}
+                        icon={'calculator'} />
 
 
-                {/* About us */}
-                <DrawerItem label={'About us'}
-                    navigationId={'Aboutus'}
-                    icon={'people'} />
-
-                {/* Support */}
-                <DrawerItem label={'Support'}
-                    navigationId={'Support'}
-                    icon={'like'} />
-
-                {/* Login/Signup */}
-                <DrawerItem label={'Login/Signup'}
-                    navigationId={'LoginSignup'}
-                    icon={'login'} />
+                    {/* Account settings */}
+                    <DrawerItem label={'Account settings'}
+                        navigationId={'accountSettings'}
+                        icon={'account-settings'} />
 
 
+                    {/* About us */}
+                    <DrawerItem label={'About us'}
+                        navigationId={'Aboutus'}
+                        icon={'about-us'} />
 
-                <TouchableOpacity style={[Styles.marginTop8]} activeOpacity={CONSTANTS.activeOpacity}>
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.underLine, Styles.marginLeft22]}>
-                        Terms & conditions
-                    </Text>
-                </TouchableOpacity>
+                    {/* Support */}
+                    <DrawerItem label={'Support'}
+                        navigationId={'Support'}
+                        icon={'supportlike'} />
 
-                <TouchableOpacity style={[Styles.marginTop8]} activeOpacity={CONSTANTS.activeOpacity}>
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.underLine, Styles.marginLeft22]}>
-                        Privacy policy & FAQ
-                    </Text>
-                </TouchableOpacity>
+                    {/* Login/Signup */}
+                    <DrawerItem label={'Login/Signup'}
+                        navigationId={'LoginSignup'}
+                        icon={'login'} />
 
+
+
+                    <TouchableOpacity style={[Styles.marginTop58]} activeOpacity={CONSTANTS.activeOpacity}>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.underLine, Styles.marginLeft22]}>
+                            Terms & conditions
+                        </Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity style={[Styles.marginTop8,Styles.marginBottom59]} activeOpacity={CONSTANTS.activeOpacity}>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.underLine, Styles.marginLeft22]}>
+                            Privacy policy & FAQ
+                        </Text>
+                    </TouchableOpacity>
+                </View>
             </ScrollView>
         </SafeAreaView >
+
     )
 }

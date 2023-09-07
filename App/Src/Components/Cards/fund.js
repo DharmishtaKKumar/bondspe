@@ -44,7 +44,7 @@ export default function FundCard(props) {
                     resizeMode='contain' />
 
                 {/* title */}
-                <View style={[Styles.width210, Styles.paddingLeft20]}>
+                <View style={[Styles.width203, Styles.paddingLeft8]}>
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.width203]}>
                         {data.title}
                     </Text>
@@ -59,13 +59,13 @@ export default function FundCard(props) {
             </View>
 
             {/* equity and small cap button */}
-            <View style={[Styles.row, Styles.paddingLeft70, Styles.marginTop8]}>
+            <View style={[Styles.row, Styles.marginTop8, Styles.center]}>
                 <TouchableOpacity style={[Styles.borderWidth1, Styles.borderColorBlue, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingVertical4]}>
                     <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorBlue]}>
                         Equity
                     </Text>
                 </TouchableOpacity>
-                <TouchableOpacity style={[Styles.borderWidth1, Styles.borderColorBlue, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingVertical4, Styles.marginLeft4]}>
+                <TouchableOpacity style={[Styles.borderWidth1, Styles.borderColorBlue, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingVertical4, Styles.marginLeft8]}>
                     <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorBlue]}>
                         Small cap
                     </Text>
@@ -83,7 +83,7 @@ export default function FundCard(props) {
                         AUM
                     </Text>
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
-                        {data.aum}
+                        ₹4,755.89 Cr
                     </Text>
                 </View>
                 <View>
@@ -99,12 +99,9 @@ export default function FundCard(props) {
                 </View>
                 <View>
                     <Image
-                        source={require('../../../Assets/images/high_risk.png')}
-                        style={[Styles.height20, Styles.Width40, Styles.marginLeft2]}
+                        source={require('../../../Assets/images/high-risk.png')}
+                        style={[Styles.height36, Styles.width55]}
                         resizeMode='cover' />
-                    <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight20, Styles.colorLightRed]}>
-                        Risk High
-                    </Text>
                 </View>
             </View>
         </View>
