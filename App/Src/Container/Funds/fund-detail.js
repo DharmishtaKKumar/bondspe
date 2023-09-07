@@ -7,16 +7,17 @@
 
 
 import React, { useEffect, useState, useRef, Fragment } from "react";
-import { View, Text, SafeAreaView, Image, ScrollView, Dimensions } from "react-native";
+import { View, Text, SafeAreaView, Image, ScrollView, Dimensions, FlatList, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Accordion from 'react-native-collapsible/Accordion';
 
 //manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
-import { FlatList, TouchableOpacity } from "react-native-gesture-handler";
 import { SectionTitle, CustomTextInput, CustomerSlider } from "../../Components/FormElement";
 import { CustomTab } from '../../../Navigator/Tab';
 import { PrimaryButton } from "../../Components/Button";
+import { FundMangerModal } from "../../Components/Modal/fund-manager";
+import { AreaChart } from "../../Components/Chart";
 
 // tab bar data 
 const TAB_DATA = [
@@ -67,27 +68,27 @@ const SECTORS = [
     {
         id: 1,
         name: 'Financial services',
-        assest: '9.39%'
+        assest: '6.39%'
     },
     {
-        id: 1,
+        id: 2,
         name: 'Technology',
-        assest: '9.39%'
+        assest: '7.39%'
     },
     {
-        id: 1,
+        id: 3,
         name: 'Energy',
-        assest: '9.39%'
+        assest: '8.39%'
     },
     {
-        id: 1,
+        id: 4,
         name: 'Consumer defensive',
         assest: '9.39%'
     },
     {
-        id: 1,
+        id: 5,
         name: 'Industrial',
-        assest: '9.39%'
+        assest: '10.39%'
     },
 
 ];
@@ -105,9 +106,13 @@ export default function FundDetail(props) {
     const [tenure, setTenure] = useState(1);
     const [annualStep, setAnnualStep] = useState(1);
     const [amount, setAmount] = useState(0);
+    const [chartFilterData, setChartFilterData] = useState([]);
     const [focusId, setFocusId] = useState('');
     const [activeSection, setActiveSection] = useState([]);
     const [detailsData, setDetailsData] = useState([1]);
+    const [fundMangerModalVisible, setFundMangerModalVisible] = useState(false);
+    const [chartData, setChartData] = useState(props.data);
+    const [chartFilterId, setChartFilterId] = useState(null);
 
     // useRef variables
     const investmentRef = useRef();
@@ -124,6 +129,10 @@ export default function FundDetail(props) {
     // text input functions for focus
     const _onFocusAnimation = (data) => {
         setFocusId(data);
+    };
+
+    const _closeFundMangerModalVisible = (status) => {
+        setFundMangerModalVisible(status);
     };
 
     // text input functions for blur
@@ -221,9 +230,9 @@ export default function FundDetail(props) {
                     Other details
                 </Text>
 
-                <Icon name={'back_arrow'}
+                <Icon name={'smallback_arrow'}
                     size={CONSTANTS.Width24}
-                    style={[Styles.colorBlack, Styles.transForm90]} />
+                    style={[Styles.colorBlack]} />
             </TouchableOpacity>
         )
     }
@@ -232,11 +241,13 @@ export default function FundDetail(props) {
     // INLINE component - accordian content
     const _renderContent = () => {
         return (
+
+            // Fund portfolio
             <View style={[Styles.paddingTop24, Styles.paddingBottom24, Styles.paddingHorizontal16]}>
                 <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack]}>
                     Fund portfolio
                 </Text>
-                <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}>
+                <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.marginTop12]}>
                     <CustomTab data={FUNDTAB_DATA}
                         selectedTab={selectedTab}
                         onPress={_handleSelectTab} />
@@ -251,31 +262,73 @@ export default function FundDetail(props) {
                     </View>
 
                     <View>
-                        {
-                            FUNDTAB_DATA.label == 'Holdings' ?
-                                <FlatList
-                                    data={HOLDINGS}
-                                    renderItem={({ item }) =>
-                                        <View style={[Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween]}>
-                                            <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
-                                                {item.name}
-                                            </Text>
-                                            <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
-                                                {item.assest}
-                                            </Text>
-                                        </View>
-                                    }
-                                    keyExtractor={(item) => item.id}
-                                />
-                                :
-                                null
-                        }
-
+                        <FlatList
+                            data={(selectedTab == 0) ? HOLDINGS : SECTORS}
+                            renderItem={({ item }) =>
+                                <View style={[Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween]}>
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
+                                        {item.name}
+                                    </Text>
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
+                                        {item.assest}
+                                    </Text>
+                                </View>
+                            }
+                            keyExtractor={(item) => item.id}
+                        />
                     </View>
                 </View>
 
+
+                {/* fund manager */}
+                <View style={[Styles.paddingTop16]}>
+                    <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack]}>
+                        Fund Managers
+                    </Text>
+
+                    <View style={[Styles.paddingTop16, Styles.marginTop16, Styles.paddingHorizontal16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}>
+
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={() => _closeFundMangerModalVisible(true)}
+                            style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
+                            <View style={[Styles.column]}>
+                                <Text style={[Styles.fontSize14, Styles.paddingBottom4, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlack]}>
+                                    Vasav sahgal
+                                </Text>
+                                <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorLightBlack]}>
+                                    Oct 2022 - Present
+                                </Text>
+                            </View>
+                            <Icon name={'smallback_arrow'}
+                                size={CONSTANTS.Width24}
+                                style={[Styles.colorBlack, Styles.transForm270]} />
+                        </TouchableOpacity>
+
+
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={() => _closeFundMangerModalVisible(true)}
+                            style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
+                            <View style={[Styles.column]}>
+                                <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.paddingBottom4, Styles.poppinsMedium, Styles.colorBlack]}>
+                                    Vasav sahgal
+                                </Text>
+                                <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorLightBlack]}>
+                                    Oct 2022 - Present
+                                </Text>
+                            </View>
+                            <Icon name={'smallback_arrow'}
+                                size={CONSTANTS.Width24}
+                                style={[Styles.colorBlack, Styles.transForm270]} />
+                        </TouchableOpacity>
+                    </View>
+                </View>
             </View>
         )
+    }
+
+
+    const _handleChartFilter = (id) => {
+        setChartFilterId(id);
     }
 
     return (
@@ -286,9 +339,9 @@ export default function FundDetail(props) {
                 <View style={[Styles.position, Styles.marginTop16, Styles.paddingHorizontal16]}>
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         onPress={() => _handleGoBack()}>
-                        <Icon name={'back_arrow'}
+                        <Icon name={'smallback_arrow'}
                             size={CONSTANTS.Width32}
-                            style={[Styles.transForm180, Styles.colorBlack, Styles.backgroundColorTealishBlue, Styles.borderRadius42]} />
+                            style={[Styles.transForm90, Styles.colorBlack, Styles.backgroundColorTealishBlue, Styles.borderRadius42]} />
                     </TouchableOpacity>
                 </View>
 
@@ -298,6 +351,7 @@ export default function FundDetail(props) {
                     showsVerticalScrollIndicator={false}
                     ref={scrollRef}
                     onScroll={_handleScroll}
+                    scrollToOverflowEnabled={true}
                     contentContainerStyle={[activeSection.length == 0]}>
 
                     {/* fund card */}
@@ -314,8 +368,6 @@ export default function FundDetail(props) {
                                 </View>
 
                             </View>
-
-                            {/* equity and small cap button */}
                             <View style={[Styles.row, Styles.paddingLeft70, Styles.marginTop8, Styles.marginBottom14]}>
                                 <TouchableOpacity style={[Styles.borderWidth1, Styles.borderColorBlue, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingVertical4]}>
                                     <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorBlue]}>
@@ -330,6 +382,14 @@ export default function FundDetail(props) {
 
                             </View>
                         </View>
+                    </View>
+
+                    {/* area chart */}
+                    <View>
+                        <AreaChart
+                            filterId={chartFilterId}
+                            filterData={chartFilterData}
+                            handleFilter={_handleChartFilter} />
                     </View>
 
                     {/* fund detail card */}
@@ -489,44 +549,6 @@ export default function FundDetail(props) {
                         {/* line */}
                         <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16]} />
 
-                        {/* fund manager */}
-                        <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
-                            <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                Fund Managers
-                            </Text>
-
-                            <View style={[Styles.paddingTop16, Styles.marginTop16, Styles.paddingHorizontal16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}>
-
-                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
-                                    <View style={[Styles.column]}>
-                                        <Text style={[Styles.fontSize14, Styles.paddingBottom4, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlack]}>
-                                            Vasav sahgal
-                                        </Text>
-                                        <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorLightBlack]}>
-                                            Oct 2022 - Present
-                                        </Text>
-                                    </View>
-                                    <Icon name={'back_arrow'}
-                                        size={CONSTANTS.Width24}
-                                        style={[Styles.colorBlack]} />
-                                </View>
-
-
-                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
-                                    <View style={[Styles.column]}>
-                                        <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.paddingBottom4, Styles.poppinsMedium, Styles.colorBlack]}>
-                                            Vasav sahgal
-                                        </Text>
-                                        <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorLightBlack]}>
-                                            Oct 2022 - Present
-                                        </Text>
-                                    </View>
-                                    <Icon name={'back_arrow'}
-                                        size={CONSTANTS.Width24}
-                                        style={[Styles.colorBlack]} />
-                                </View>
-                            </View>
-                        </View>
 
                         {/* primary button */}
                         <View style={[Styles.paddingTop44, Styles.marginBottom38]}>
@@ -535,6 +557,13 @@ export default function FundDetail(props) {
                     </View>
                 </ScrollView>
             </View>
+
+            {
+                fundMangerModalVisible == true &&
+                <FundMangerModal
+                    show={fundMangerModalVisible}
+                    onClose={_closeFundMangerModalVisible} />
+            }
         </SafeAreaView >
     )
 }

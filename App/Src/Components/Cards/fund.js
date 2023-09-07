@@ -44,22 +44,26 @@ export default function FundCard(props) {
                     resizeMode='contain' />
 
                 {/* title */}
-                <View style={[Styles.width203, Styles.paddingLeft8]}>
+                <View style={[props.type == 1 ? [Styles.width210] : [Styles.width203], Styles.paddingLeft8]}>
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.width203]}>
                         {data.title}
                     </Text>
                 </View>
-                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    style={[Styles.paddingLeft24]}
-                    onPress={() => _handleNavigation()}>
-                    <Icon name={'back_arrow'}
-                        size={CONSTANTS.Width24}
-                        style={[Styles.colorBlack]} />
-                </TouchableOpacity>
+                {
+                    props.type == 1 &&
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        style={[Styles.paddingLeft24]}
+                        onPress={() => _handleNavigation()}>
+                        <Icon name={'smallback_arrow'}
+                            size={CONSTANTS.Width24}
+                            style={[Styles.colorBlack, Styles.transForm270]} />
+                    </TouchableOpacity>
+                }
+
             </View>
 
             {/* equity and small cap button */}
-            <View style={[Styles.row, Styles.marginTop8, Styles.center]}>
+            <View style={[Styles.row, Styles.marginTop8, Styles.paddingLeft62]}>
                 <TouchableOpacity style={[Styles.borderWidth1, Styles.borderColorBlue, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingVertical4]}>
                     <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorBlue]}>
                         Equity
@@ -75,7 +79,6 @@ export default function FundCard(props) {
 
             {/* border */}
             <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginTop8]} />
-
 
             <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop8, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
                 <View>
