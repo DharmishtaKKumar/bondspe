@@ -33,7 +33,7 @@ export default function FundCard(props) {
     }
 
     return (
-        <View style={[props.type == 1 ? [Styles.width328] : [ Styles.width281], Styles.marginBottom8, Styles.backgroundColorSkyBlue, Styles.borderRadius16, Styles.marginRight8]}>
+        <View style={[props.type == 1 ? [Styles.width328] : [Styles.width281], Styles.marginBottom8, Styles.backgroundColorSkyBlue, Styles.borderRadius16, Styles.marginRight8]}>
 
             {/* company information */}
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
@@ -50,11 +50,11 @@ export default function FundCard(props) {
                     </Text>
                 </View>
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                style={[Styles.paddingLeft24]}
+                    style={[Styles.paddingLeft24]}
                     onPress={() => _handleNavigation()}>
                     <Icon name={'back_arrow'}
-                    size={CONSTANTS.Width24}
-                        style={[ Styles.colorBlack]} />
+                        size={CONSTANTS.Width24}
+                        style={[Styles.colorBlack]} />
                 </TouchableOpacity>
             </View>
 

@@ -35,7 +35,7 @@ const FUNDTAB_DATA = [
     },
 ];
 
-const holdings = [
+const HOLDINGS = [
     {
         id: 1,
         name: 'ITC Ltd',
@@ -61,7 +61,36 @@ const holdings = [
         name: 'RBL Bank Ltd',
         assest: '9.39%'
     },
-]
+];
+
+const SECTORS = [
+    {
+        id: 1,
+        name: 'Financial services',
+        assest: '9.39%'
+    },
+    {
+        id: 1,
+        name: 'Technology',
+        assest: '9.39%'
+    },
+    {
+        id: 1,
+        name: 'Energy',
+        assest: '9.39%'
+    },
+    {
+        id: 1,
+        name: 'Consumer defensive',
+        assest: '9.39%'
+    },
+    {
+        id: 1,
+        name: 'Industrial',
+        assest: '9.39%'
+    },
+
+];
 
 
 export default function FundDetail(props) {
@@ -222,20 +251,26 @@ export default function FundDetail(props) {
                     </View>
 
                     <View>
-                        <FlatList
-                            data={holdings}
-                            renderItem={({ item }) =>
-                                <View style={[Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween]}>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
-                                        {item.name}
-                                    </Text>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
-                                        {item.assest}
-                                    </Text>
-                                </View>
-                            }
-                            keyExtractor={(item) => item.id}
-                        />
+                        {
+                            FUNDTAB_DATA.label == 'Holdings' ?
+                                <FlatList
+                                    data={HOLDINGS}
+                                    renderItem={({ item }) =>
+                                        <View style={[Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween]}>
+                                            <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
+                                                {item.name}
+                                            </Text>
+                                            <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
+                                                {item.assest}
+                                            </Text>
+                                        </View>
+                                    }
+                                    keyExtractor={(item) => item.id}
+                                />
+                                :
+                                null
+                        }
+
                     </View>
                 </View>
 
