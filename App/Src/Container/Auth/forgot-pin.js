@@ -11,10 +11,11 @@ import { View, Text, TouchableOpacity, ScrollView, SafeAreaView, KeyboardAvoidin
 import { useNavigation } from "@react-navigation/native";
 
 // manual import
-import { AuthBanner } from '../../Components/Banner';
+import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { PhoneInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
+
 
 
 
@@ -32,9 +33,10 @@ export default function ForgotPin() {
     const [apiLoading, setApiLoading] = useState(false);
 
     useEffect(() => {
-        if (phone.length > 10) {
+        if (phone.length >= 10) {
             _handleGetOtp();
         }
+        setPhoneError('');
     }, [phone]);
 
     // text input functions for focus
@@ -50,8 +52,8 @@ export default function ForgotPin() {
     // handle otp
     const _handleGetOtp = () => {
         let valid = _validate();
-        setApiLoading(true);
         if (valid == true) {
+            setApiLoading(true);
             Keyboard.dismiss();
             setTimeout(() => {
                 navigation.navigate('verifyotp', { type: 3 });
@@ -85,61 +87,67 @@ export default function ForgotPin() {
 
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+
+            {/* status bar */}
+            <Statusbar />
+
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
-                style={Styles.flexGrowOne}>
+                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
-                <ScrollView bounces={false}
-                    overScrollMode={'never'}
+                <ScrollView style={[Styles.flexOne]}
                     keyboardShouldPersistTaps={'always'}
-                    contentContainerStyle={Styles.flexGrowOne}
-                    showsVerticalScrollIndicator={false}>
+                    bounces={false}
+                    showsVerticalScrollIndicator={false}
+                    contentContainerStyle={[Styles.flexGrowOne]}
+                    overScrollMode={'never'}>
+                    <View>
+                        {/* auth banner */}
+                        <AuthBanner
+                            backButton={true}
+                            imageurl={require("../../../Assets/images/authbanner1.png")}
+                            title={"Forgot pin"}
+                            subtitle={`Login  using your registered phone number and start your wealth creation.`}
+                            onPress={_handleNavigation} />
 
-                    {/* auth banner */}
-                    <AuthBanner
-                        backButton={true}
-                        imageurl={require("../../../Assets/images/authbanner1.png")}
-                        title={"Forgot pin"}
-                        subtitle={`Login  using your registered phone number and start your wealth creation.`}
-                        onPress={_handleNavigation} />
 
-
-                    <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
-                        {/* mobile number input */}
-                        <PhoneInput
-                            id={'phone'}
-                            label={'Mobile number*'}
-                            placeholder={'9876543210'}
-                            value={phone}
-                            focusId={focusId}
-                            editable={true}
-                            inputRef={phoneRef}
-                            returnKeyType={'done'}
-                            keyboardType={'number-pad'}
-                            onFocus={() => _onFocusAnimation('phone')}
-                            onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => _handleGetOtp()}
-                            multiline={false}
-                            maxLength={10}
-                            numberOfLines={1}
-                            onChangeText={text => {
-                                setPhone(text);
-                            }}
-                            error={phoneError}
-                            selectionColor={COLORS.GREY}
-                        />
+                        <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
+                            {/* mobile number input */}
+                            <PhoneInput
+                                id={'phone'}
+                                label={'Mobile number*'}
+                                placeholder={'9876543210'}
+                                value={phone}
+                                focusId={focusId}
+                                editable={true}
+                                inputRef={phoneRef}
+                                returnKeyType={'done'}
+                                keyboardType={'number-pad'}
+                                onFocus={() => _onFocusAnimation('phone')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => _handleGetOtp()}
+                                multiline={false}
+                                maxLength={10}
+                                numberOfLines={1}
+                                onChangeText={text => {
+                                    setPhone(text);
+                                }}
+                                error={phoneError}
+                                selectionColor={COLORS.GREY}
+                            />
+                        </View>
                     </View>
+                </ScrollView>
 
 
+                <View style={[Styles.marginBottom24]}>
                     {/* get otp button */}
-                    <View style={[Styles.marginTop59]}>
-                        <PrimaryButton label={"Get OTP"}
-                            loading={apiLoading}
-                            isDisabled={false}
-                            onPress={() => _handleGetOtp()} />
-                    </View>
+                    <PrimaryButton label={"Get OTP"}
+                        loading={apiLoading}
+                        isDisabled={false}
+                        onPress={() => _handleGetOtp()} />
 
                     <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter]}>
@@ -152,7 +160,8 @@ export default function ForgotPin() {
                             </Text>
                         </TouchableOpacity>
                     </View>
-                </ScrollView>
+                </View>
+
             </KeyboardAvoidingView>
         </SafeAreaView >
     )

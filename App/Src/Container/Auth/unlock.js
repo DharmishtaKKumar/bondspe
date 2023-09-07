@@ -8,7 +8,7 @@
 */
 
 import React, { useState, useEffect, useContext } from 'react';
-import { Text, TouchableOpacity, View, SafeAreaView, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from 'react-native';
+import { Text, TouchableOpacity, View, KeyboardAvoidingView, ScrollView, Keyboard, Platform } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 // manual import
@@ -19,6 +19,7 @@ import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import SplashScreen from 'react-native-splash-screen';
+import SafeAreaView from 'react-native-safe-area-view';
 
 
 export default function Unlock(props) {
@@ -41,6 +42,7 @@ export default function Unlock(props) {
     // hide splashscreen
     useEffect(() => {
         SplashScreen.hide();
+        setPin('');
     }, [])
 
     useEffect(() => {
@@ -88,7 +90,6 @@ export default function Unlock(props) {
     // handle update OTP
     const _handleNewPin = (status, data) => {
         if (status) {
-            console.log('new pin data ::=>', data);
             setPin(data);
         }
         setPinError('');
@@ -111,42 +112,44 @@ export default function Unlock(props) {
     }
 
     return (
-        <SafeAreaView Styles={[Styles.flexOne]} forceInset={CONSTANTS.forceInset}>
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
+            forceInset={CONSTANTS.forceInset}>
+
             {/* status bar */}
             <Statusbar />
 
-            <KeyboardAvoidingView behavior={Platform.OS == "ios" ? "padding" : 'height'}
-                style={Styles.flexGrowOne}
-                enabled={true}>
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+                enabled={true}
+                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
-                <ScrollView
-                    bounces={false}
+                <ScrollView style={[Styles.flexOne]}
                     keyboardShouldPersistTaps={'always'}
-                    style={[Styles.fullHeight]}
+                    bounces={false}
+                    showsVerticalScrollIndicator={false}
                     contentContainerStyle={[Styles.flexGrowOne]}
                     overScrollMode={'never'}>
+                    <View style={[Styles.marginBottom24]}>
+                        {/* auth banner */}
+                        <AuthBanner
+                            backButton={(status) ? true : false}
+                            imageurl={require("../../../Assets/images/authbg3.png")}
+                            title={"Glad to have you back!"}
+                            subtitle={`Enter your secret pin to continue ${"\n"}You almost there`}
+                            onPress={_handleNavigation} />
 
-                    {/* auth banner */}
-                    <AuthBanner
-                        backButton={(status) ? true : false}
-                        imageurl={require("../../../Assets/images/authbg3.png")}
-                        title={"Glad to have you back!"}
-                        subtitle={`Enter your secret pin to continue ${"\n"}You almost there`}
-                        onPress={_handleNavigation} />
+                        {/* new pin input */}
 
-                    {/* new pin input */}
-
-                    <View style={[Styles.marginTop16]}>
-                        <OTPInput onChangeOTP={_handleNewPin}
-                            label={"Enter your pin*"}
-                            error={pinError}
-                        />
+                        <View style={[Styles.marginTop16]}>
+                            <OTPInput onChangeOTP={_handleNewPin}
+                                label={"Enter your pin*"}
+                                error={pinError}
+                            />
+                        </View>
                     </View>
                 </ScrollView>
 
-                <View style={[Styles.marginBottom16]}>
+                <View style={[Styles.marginBottom24]}>
                     {/* Continue button */}
-
                     <PrimaryButton label={"Continue"}
                         loading={apiLoading}
                         onPress={() => _handleConfirm()} />
