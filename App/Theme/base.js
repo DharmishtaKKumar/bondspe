@@ -185,8 +185,14 @@ export default StyleSheet.create({
 	backgroundColorLevenderGrey: {
 		backgroundColor: COLOURS.LAVENDER_GREY
 	},
+	backgroundColorLevenderMist: {
+		backgroundColor: COLOURS.LAVENDER_MIST_LIGHT
+	},
 	backgroundColorGreen: {
 		backgroundColor: COLOURS.GREEN
+	},
+	backgroundColorSeeGreen:{
+		backgroundColor:COLOURS.SEE_GREEN
 	},
 
 	backgroundColorPrimary: {
@@ -425,6 +431,9 @@ export default StyleSheet.create({
 	colorBlue: {
 		color: COLOURS.BLUE
 	},
+	colorSeeGreen: {
+		color: COLOURS.SEE_GREEN
+	},
 	colorOrngoonGreen: {
 		color: COLOURS.ORNGOON_GREEN
 	},
@@ -573,9 +582,13 @@ export default StyleSheet.create({
 	marginTop56: {
 		marginTop: CONSTANTS.Width56
 	},
+	marginTop58: {
+		marginTop: CONSTANTS.Width58
+	},
 	marginTop59: {
 		marginTop: CONSTANTS.Width59
 	},
+
 	marginTop64: {
 		marginTop: CONSTANTS.Width64
 	},
@@ -624,14 +637,20 @@ export default StyleSheet.create({
 	marginBottom24: {
 		marginBottom: CONSTANTS.Width24
 	},
-	marginBottom24: {
-		marginBottom: CONSTANTS.Width24
-	},
 	marginBottom38: {
 		marginBottom: CONSTANTS.Width38
 	},
+	marginBottom40: {
+		marginBottom: CONSTANTS.Width40
+	},
 	marginBottom50: {
 		marginBottom: CONSTANTS.Width50
+	},
+	marginBottom59: {
+		marginBottom: CONSTANTS.Width59
+	},
+	marginBottom66: {
+		marginBottom: CONSTANTS.Width66
 	},
 	bottom24:{
 		bottom:CONSTANTS.Width24
@@ -885,6 +904,10 @@ export default StyleSheet.create({
 		width: CONSTANTS.Width36,
 		height: CONSTANTS.Width36,
 	},
+	heightWidth38: {
+		width: CONSTANTS.Width38,
+		height: CONSTANTS.Width38,
+	},
 	heightWidth40: {
 		width: CONSTANTS.Width40,
 		height: CONSTANTS.Width40,
@@ -941,6 +964,9 @@ export default StyleSheet.create({
 	},
 	width24: {
 		width: CONSTANTS.Width24
+	},
+	width55: {
+		width: CONSTANTS.Width55
 	},
 	width70: {
 		width: CONSTANTS.Width70
@@ -1179,6 +1205,9 @@ export default StyleSheet.create({
 	height24: {
 		height: CONSTANTS.Width24
 	},
+	height30: {
+		height: CONSTANTS.Width30
+	},
 	height32: {
 		height: CONSTANTS.Width32
 	},
@@ -1189,7 +1218,7 @@ export default StyleSheet.create({
 		height: CONSTANTS.Width34
 	},
 	height36: {
-		height: CONSTANTS.Width38
+		height: CONSTANTS.Width36
 	},
 	height38: {
 		height: CONSTANTS.Width38
@@ -1530,6 +1559,10 @@ export default StyleSheet.create({
 	borderBottomRightRadius8: {
 		borderBottomRightRadius: CONSTANTS.Width8
 	},
+	borderBottomRightRadius24: {
+		borderBottomRightRadius: CONSTANTS.Width24
+	},
+	
 	borderTopRightRadius24: {
 		borderTopRightRadius: CONSTANTS.Width24
 	},

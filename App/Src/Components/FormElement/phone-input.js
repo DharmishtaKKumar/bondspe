@@ -42,7 +42,7 @@ export default function PhoneTextInput(props) {
                         <View style={[Styles.height24,Styles.backgroundColorLevenderGrey,Styles.width1]} />
                     </View>
                 </View>
-                <TextInput style={[Styles.flexOne, Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.paddingLeft8, Styles.alignItemsCenter,Styles.height52]}
+                <TextInput style={[Styles.flexOne, Styles.poppinsRegular, Styles.fontSize14,Styles.colorBlack, Styles.paddingLeft8, Styles.alignItemsCenter,Styles.height52]}
                     selectionColor={COLORS.LAVENDER_GREY}
                     placeholderTextColor={COLORS.LAVENDER_GREY}
                     placeholder={placeholder}

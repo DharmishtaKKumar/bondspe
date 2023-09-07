@@ -27,7 +27,7 @@ export default function AuthBanner(props) {
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         onPress={props.onPress}
                         style={[Styles.heightWidth32, Styles.borderRadius100, Styles.backgroundColorWhite, Styles.marginLeft16, Styles.marginTop16, Styles.center]}>
-                        <Icon name={'back_arrow'} color={COLORS.BLACK}
+                        <Icon name={'back-arrow'} color={COLORS.BLACK}
                             style={[Styles.fontSize12]} />
                     </TouchableOpacity>
                 }
