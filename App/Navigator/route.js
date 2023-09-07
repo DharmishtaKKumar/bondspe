@@ -8,12 +8,14 @@
 */
 
 import React, { useEffect } from 'react';
+import { LogBox } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Provider as ReduxProvider } from 'react-redux';
 import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
+
 
 
 
@@ -25,12 +27,15 @@ import { Portfolio } from '../Src/Container/Portfolio';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin } from '../Src/Container/Auth';
 import { Store } from '../Store';
 import EncryptedStorage from 'react-native-encrypted-storage';
-import { CONSTANTS } from '../Theme';
+import { COLORS, CONSTANTS } from '../Theme';
 import DrawerContent from './Drawer/drawer-content';
 import { TabElement } from './Tab';
 
 
 
+
+// hide warnings
+LogBox.ignoreAllLogs();
 // import iconmoon
 import icoMoonConfig from '../../App/Assets/icomoon/selection';
 Icon = createIconSetFromIcoMoon(icoMoonConfig);
@@ -58,6 +63,9 @@ function DrawerScreen() {
                     backgroundColor: 'transparent',
                 },
                 drawerType: 'front',
+                swipeEnabled: false, // drawer swiped off
+                // swipeEdgeWidth: 100,
+                
             }}>
             <Stack.Screen name='Tabs'
                 component={Tabs}
@@ -75,6 +83,7 @@ function Tabs() {
     return (
         <Tab.Navigator backBehavior={'initialRoute'}
             screenOptions={{
+                headerShadowVisible: true,
                 headerShown: false,
                 tabBarShowLabel: false,
                 tabBarHideOnKeyboard: true,
@@ -82,7 +91,6 @@ function Tabs() {
                 tabBarStyle: {
                     height: CONSTANTS.Width72,
                     paddingBottom: CONSTANTS.Width16,
-
                 }
             }}>
             <Tab.Screen name='home'

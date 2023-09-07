@@ -64,7 +64,7 @@ export default function OTPInput(props) {
             props.onChangeOTP(true, value);
             setSelected(null);
         } else {
-            // props.onChangeOTP(false, value);
+            props.onChangeOTP(false, value);
         }
     }, [value])
 

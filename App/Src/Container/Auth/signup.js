@@ -4,7 +4,7 @@
  * Description : home screen for the app
  *  Author URI : https://evoqins.com
  * Integrations :
- * Veriosn : v1.1
+ * Versions : v1.1
 */
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -15,7 +15,7 @@ import Config from "react-native-config";
 import { useNavigation } from "@react-navigation/native";
 
 // manual import
-import { AuthBanner } from '../../Components/Banner';
+import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { CustomTextInput, PhoneInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
@@ -25,7 +25,7 @@ import { Service } from '../../../Service';
 
 export default function Signup(props) {
 
-    // useRef varibles
+    // useRef variables
     const nameRef = useRef();
     const phoneRef = useRef();
 
@@ -53,6 +53,15 @@ export default function Signup(props) {
         Store.dispatch({ type: 'PROFILE', data: [{ name: "user1" }] });
     }, []);
 
+
+    // clear phone error and handle get otp
+    useEffect(() => {
+        if (phone.length >= 10) {
+            _handleGetOtp();
+        }
+        setPhoneError('');
+    }, [phone]);
+
     // text input functions for focus
     const _onFocusAnimation = (data) => {
         console.log('focus id data ::=>', data);
@@ -67,8 +76,8 @@ export default function Signup(props) {
     // handle otp
     const _handleGetOtp = () => {
         let valid = _validate();
-        setApiLoading(true);
         if (valid == true) {
+            setApiLoading(true);
             Keyboard.dismiss();
             setTimeout(() => {
                 navigation.navigate('verifyotp', { type: 2 });
@@ -97,28 +106,33 @@ export default function Signup(props) {
     }
 
     // handle navigation 
-    function _handleNavigation(){
+    function _handleNavigation() {
         navigation.navigate('login');
     }
 
     // handle back navigation
-    function _handleBackNavigation(){
+    function _handleBackNavigation() {
         navigation.goBack();
     }
 
-    
-    return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
-            forceInset={CONSTANTS.forceInset}>
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-                enabled={true}
-                style={Styles.flexGrowOne}>
 
-                <ScrollView bounces={false}
-                    overScrollMode={'never'}
+    return (
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
+            forceInset={CONSTANTS.forceInset}>
+
+            {/* status bar */}
+            <Statusbar />
+
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+                enabled={true}
+                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
+
+                <ScrollView style={[Styles.flexOne]}
                     keyboardShouldPersistTaps={'always'}
-                    contentContainerStyle={Styles.flexGrowOne}
-                    showsVerticalScrollIndicator={false}>
+                    bounces={false}
+                    showsVerticalScrollIndicator={false}
+                    contentContainerStyle={[Styles.flexGrowOne]}
+                    overScrollMode={'never'}>
 
                     {/* auth banner */}
                     <AuthBanner
@@ -165,28 +179,28 @@ export default function Signup(props) {
                             keyboardType={'number-pad'}
                             onFocus={() => _onFocusAnimation('phone')}
                             onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => {
-                                _handleGetOtp()
-                            }}
                             multiline={false}
                             maxLength={10}
                             numberOfLines={1}
+                            error={phoneError}
+                            selectionColor={COLORS.GREY}
+                            onSubmitEditing={() => {
+                                _handleGetOtp()
+                            }}
                             onChangeText={text => {
                                 setPhone(text);
                             }}
-                            error={phoneError}
-                            selectionColor={COLORS.GREY}
                         />
                     </View>
+                </ScrollView>
 
 
+                <View style={[Styles.marginBottom24]}>
                     {/* get otp button */}
-                    <View style={[Styles.marginTop59]}>
-                        <PrimaryButton label={"Get OTP"}
-                            loading={apiLoading}
-                            isDisabled={false}
-                            onPress={() => _handleGetOtp()} />
-                    </View>
+                    <PrimaryButton label={"Get OTP"}
+                        loading={apiLoading}
+                        isDisabled={false}
+                        onPress={() => _handleGetOtp()} />
 
                     <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter]}>
@@ -194,14 +208,16 @@ export default function Signup(props) {
                         </Text>
                         <TouchableOpacity
                             activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={_handleNavigation}
-                        >
+                            onPress={_handleNavigation}>
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue, Styles.marginLeft4]}>
                                 Login
                             </Text>
                         </TouchableOpacity>
                     </View>
-                </ScrollView>
+
+                </View>
+
+
             </KeyboardAvoidingView>
         </SafeAreaView >
     )

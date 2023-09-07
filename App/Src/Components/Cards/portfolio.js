@@ -40,7 +40,7 @@ export default function PortfolioCard(props) {
                 </View>
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     style={[Styles.paddingLeft31]}>
-                    <Icon name={'back_arrow'}
+                    <Icon name={'back-arrow'}
                         style={[Styles.transForm180, Styles.colorBlack]} />
                 </TouchableOpacity>
             </View>

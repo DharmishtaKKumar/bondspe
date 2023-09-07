@@ -32,11 +32,13 @@ export default function VerifyOtp(props) {
     const [type, setType] = useState(props.route.params.type);
 
 
+  
     useEffect(() => {
+        setOtpError('');
         if (otp.length > 3) {
             _handleConfirm();
         }
-        setOtpError('');
+        
     }, [otp])
 
 
@@ -54,10 +56,11 @@ export default function VerifyOtp(props) {
     function _handleConfirm() {
         Keyboard.dismiss();
         let valid = _validateFields();
-        setApiLoading(true);
+     
         if (valid == true) {
-            setOtp('');
+            setOtp([]);
             Keyboard.dismiss();
+            setApiLoading(true);
             setTimeout(() => {
                 console.log("type ::=>", type);
                 if (type == 1) {
@@ -86,10 +89,12 @@ export default function VerifyOtp(props) {
 
     // handle update OTP
     const _handleUpdateOtp = (status, data) => {
+        console.log('otp data :;=>',data);
+        setOtpError('');
         if (status) {
             setOtp(data);
         }
-        setOtpError('');
+        
     }
 
     // handle resend otp
@@ -110,41 +115,42 @@ export default function VerifyOtp(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne]}
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
-
 
             {/* status bar */}
             <Statusbar />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
-                style={Styles.flexGrowOne}>
+                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
-                <ScrollView bounces={false}
-                    overScrollMode={'never'}
+                <ScrollView style={[Styles.flexOne]}
                     keyboardShouldPersistTaps={'always'}
-                    contentContainerStyle={Styles.flexGrowOne}
-                    showsVerticalScrollIndicator={false}>
+                    bounces={false}
+                    showsVerticalScrollIndicator={false}
+                    contentContainerStyle={[Styles.flexGrowOne]}
+                    overScrollMode={'never'}>
+                    <View>
+                        {/* auth banner */}
+                        <AuthBanner
+                            backButton={true}
+                            imageurl={require("../../../Assets/images/authbg2.png")}
+                            title={"OTP Verification"}
+                            subtitle={`Enter the 4 digit OTP received on your registered phone number.`}
+                            onPress={_handleNavigation} />
 
-                    {/* auth banner */}
-                    <AuthBanner
-                        backButton={true}
-                        imageurl={require("../../../Assets/images/authbg2.png")}
-                        title={"OTP Verification"}
-                        subtitle={`Enter the 4 digit OTP received on your registered phone number.`}
-                        onPress={_handleNavigation} />
-
-                    {/* otp input */}
-                    <View style={[Styles.marginTop16]}>
-                        <OTPInput onChangeOTP={_handleUpdateOtp}
-                            label={"Enter your OTP *"}
-                            error={otpError}
-                            pinInvalid={invalidOtp} />
+                        {/* otp input */}
+                        <View style={[Styles.marginTop16]}>
+                            <OTPInput onChangeOTP={_handleUpdateOtp}
+                                label={"Enter your OTP *"}
+                                error={otpError}
+                                pinInvalid={invalidOtp} />
+                        </View>
                     </View>
                 </ScrollView>
 
-                <View style={[Styles.marginBottom16]}>
+                <View style={[Styles.marginBottom24]}>
                     {/* terms */}
                     <View style={[Styles.alignItemsCenter]}>
                         <Text style={[Styles.width273, Styles.textAlignLeft, Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight16]}>
