@@ -7,13 +7,14 @@
     Version:V1.1
 */
 
-import React from 'react';
+import React, { memo } from 'react';
 import { TouchableOpacity, View, ImageBackground, Text } from 'react-native';
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 
-export default function KYCStatusCard(props) {
+export default memo(KYCStatusCard);
+function KYCStatusCard(props) {
 
     return (
         <ImageBackground source={require('../../../Assets/images/kyc_status.png')}

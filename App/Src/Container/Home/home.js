@@ -16,14 +16,16 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 // manual import
 import { useNavigation } from '@react-navigation/native';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
-import { SectionTitle, CustomerSlider, CustomTextInput } from '../../Components/FormElement';
+import { SectionTitle, CustomerSlider, CustomTextInput, RadioGroup } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { Store } from '../../../Store';
 import { WelcomeModal } from '../../Components/Modal';
 import { FundCard, GoalCard, FundCategoryCard, KYCStatusCard, InvestmentSummaryCard } from '../../Components/Cards';
 import { AuthContext } from '../../../Navigator/route';
 import { Statusbar } from '../../Components/Banner';
-import { CustomTab, TabHeader } from '../../../Navigator/Tab';
+import { CustomTab, TabHeader, CustomHeader } from '../../../Navigator/Tab';
+import { AmountChip } from '../../Components/Chip';
+
 
 
 // tab bar data 
@@ -117,6 +119,7 @@ const FUND_CATEGORY_DATA = [
     }
 ];
 
+
 export default function Home() {
 
 
@@ -137,6 +140,7 @@ export default function Home() {
     const [investAmount, setInvestAmount] = useState(0);
     const [investReturn, setInvestReturn] = useState(0);
     const [selectedTab, setSelectedTab] = useState(0);
+    const [selectedItem, setSelectedItem] = useState(1);
 
 
     // usecontext variable
@@ -170,7 +174,8 @@ export default function Home() {
 
     // handle sign out 
     function _handleSignout() {
-        signOut(true);
+        navigation.navigate('fundSummary');
+        // signOut(true);
     }
 
     // add goal
@@ -193,14 +198,16 @@ export default function Home() {
     }
 
     // handle annual step
-    function _handleAnnualStep(step) {
-        setAnnualStep(step);
+    function _handleSlider(step, type) {
+        if (type == 1) {
+            setAnnualStep(step);
+
+        } else {
+            setTenure(step);
+        }
+
     }
 
-    // handle tenure
-    function _handleTenure(tenure) {
-        setTenure(tenure);
-    }
 
     // handle goal navigation
     function _handleGoalNavigation() {
@@ -212,8 +219,13 @@ export default function Home() {
         setSelectedTab(id);
     }
 
-    // tab component
+ 
+    // handle radio selected item
+    function _handleSelectItem(id) {
+        setSelectedItem(id)
+    }
 
+    // tab component
     const Tab = () => {
         return (
             <View key={index}
@@ -280,19 +292,11 @@ export default function Home() {
                         <SectionTitle title={'Invest in life goals'} />
 
                         <View style={[Styles.paddingHorizontal16]}>
-                            <FlatList data={GOAL_DATA}
-                                bounces={false}
-                                showsVerticalScrollIndicator={false}
-                                showsHorizontalScrollIndicator={false}
-                                horizontal={false}
-                                overScrollMode={'never'}
-                                keyExtractor={(item, i) => `key-${i}`}
-                                renderItem={({ item }) => {
-                                    return (
-                                        <GoalCard data={item}
-                                            onSelectGoal={_addGoal} />
-                                    )
-                                }} />
+
+                            {/* goal card */}
+                            <GoalCard data={GOAL_DATA}
+                                onSelectGoal={_addGoal} />
+
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={_handleGoalNavigation}
                                 style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter]}>
@@ -359,27 +363,7 @@ export default function Home() {
                     </View>
 
 
-                    {/* index fund categories */}
-                    <View style={[Styles.marginTop24]}>
-                        <SectionTitle title={'Index fund categories'} />
-                        <View style={[Styles.paddingHorizontal16]}>
-                            <FlatList data={FUND_CATEGORY_DATA}
-                                columnWrapperStyle={[Styles.spaceBetween]}
-                                numColumns={2}
-                                bounces={false}
-                                showsVerticalScrollIndicator={false}
-                                showsHorizontalScrollIndicator={false}
-                                horizontal={false}
-                                overScrollMode={'never'}
-                                keyExtractor={(item, i) => `key-${i}`}
-                                contentContainerStyle={[Styles.flexOne]}
-                                renderItem={({ item }) => {
-                                    return (
-                                        <FundCategoryCard data={item} />
-                                    )
-                                }} />
-                        </View>
-                    </View>
+
 
                     {/* kyc status */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop8]}>
@@ -434,9 +418,11 @@ export default function Home() {
                                     <CustomerSlider
                                         min={1}
                                         max={100}
+                                        values={[annualStep]}
+                                        type={1}
                                         sliderLength={CONSTANTS.Width295}
                                         step={1}
-                                        onValuesChange={_handleAnnualStep} />
+                                        onValuesChange={(value) => _handleSlider(value, 1)} />
                                 </Fragment>
 
                                 {/* tenure slider*/}
@@ -452,9 +438,11 @@ export default function Home() {
                                     <CustomerSlider
                                         min={1}
                                         max={15}
+                                        values={[tenure]}
+                                        type={2}
                                         sliderLength={CONSTANTS.Width295}
                                         step={1}
-                                        onValuesChange={_handleTenure} />
+                                        onValuesChange={(value) => _handleSlider(value, 2)} />
                                 </Fragment>
 
                                 <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginTop16]}>

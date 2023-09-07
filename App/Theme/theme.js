@@ -200,6 +200,9 @@ export default StyleSheet.create({
 	backgroundColorSeeGreen: {
 		...BASE.backgroundColorSeeGreen
 	},
+	backgroundColorButteryWhite:{
+		...BASE.backgroundColorButteryWhite
+	},
 	backgroundColorPeriwinkle: {
 		...BASE.backgroundColorPeriwinkle
 	},
@@ -474,6 +477,11 @@ export default StyleSheet.create({
 	colorGreen: {
 		...BASE.colorGreen
 	},
+	colorDarkYellow: {
+		...BASE.colorDarkYellow
+	},
+
+
 	colorDarkishGrey: {
 		...BASE.colorDarkishGrey
 	},
@@ -1117,6 +1125,9 @@ export default StyleSheet.create({
 	width231: {
 		...BASE.width231
 	},
+	width236: {
+		...BASE.width236
+	},
 	Width246: {
 		...BASE.Width246
 	},
@@ -1131,6 +1142,9 @@ export default StyleSheet.create({
 	},
 	width281: {
 		...BASE.width281
+	},
+	width291: {
+		...BASE.width291
 	},
 	width290: {
 		...BASE.width290

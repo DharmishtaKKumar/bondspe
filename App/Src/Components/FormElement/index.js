@@ -13,6 +13,6 @@ import SectionTitle from "./section";
 import CustomerSlider from "./slider";
 import SearchInput from "./search-input";
 import Header from "./header";
+import RadioGroup from "./radio-group";
 
-
-export { CustomTextInput, PhoneInput, OTPInput, SectionTitle, CustomerSlider, SearchInput, Header }
+export { CustomTextInput, PhoneInput, OTPInput, SectionTitle, CustomerSlider, SearchInput, Header, RadioGroup }

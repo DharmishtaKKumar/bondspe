@@ -13,5 +13,5 @@
 import TabElement from "./bottom-tab";
 import CustomTab from "./tab";
 import TabHeader from "./header";
-
-export { TabHeader, CustomTab, TabElement }
+import CustomHeader from "./custom-navigation"
+export { TabHeader, CustomTab, TabElement, CustomHeader }

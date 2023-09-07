@@ -6,13 +6,14 @@
  *   Version : v1.1
  */
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, memo } from 'react';
 import { View, FlatList, Text, TouchableOpacity } from 'react-native';
 
 // manual import
 import { Styles, CONSTANTS } from '../../Theme';
 
-export default function CustomTab(props) {
+export default memo(CustomTab);
+function CustomTab(props) {
 
     // theme and ref variables
     const ref = useRef();

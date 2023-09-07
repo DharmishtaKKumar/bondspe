@@ -13,26 +13,27 @@ import MultiSlider from "@ptomasroos/react-native-multi-slider";
 // manual imports
 import { Styles } from "../../../Theme";
 
-// custom marker of slider
-const CustomMarker = () => {
-    return (
-        <View style={[Styles.heightWidth24, Styles.marginLeft32]}>
-            <Image source={require('../../../Assets/images/knob.png')}
-                defaultSource={require('../../../Assets/images/knob.png')}
-                style={[{ height: '100%', width: '100%' }]}
-                resizeMode='contain' />
-        </View>
-    )
-}
+
 
 export default memo(Slider);
 function Slider(props) {
 
     // handling slider
     const _handleSlider = (data) => {
-        props.onValuesChange(data[0]);
+        props.onValuesChange(data[0],props.type);
     }
 
+    // custom marker of slider
+    const CustomMarker = () => {
+        return (
+            <View style={[Styles.heightWidth24, Styles.marginLeft32]}>
+                <Image source={require('../../../Assets/images/knob.png')}
+                    defaultSource={require('../../../Assets/images/knob.png')}
+                    style={[{ height: '100%', width: '100%' }]}
+                    resizeMode='contain' />
+            </View>
+        )
+    }
     return (
         <View style={[Styles.marginTop16]}>
             <MultiSlider min={props.min}

@@ -8,7 +8,7 @@
 */
 
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Fragment } from 'react';
 import { View, Text, Image, TouchableOpacity } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 
@@ -33,77 +33,89 @@ export default function FundCard(props) {
     }
 
     return (
-        <View style={[props.type == 1 ? [Styles.width328] : [ Styles.width281], Styles.marginBottom8, Styles.backgroundColorSkyBlue, Styles.borderRadius16, Styles.marginRight8]}>
+        <View style={[(props.type == 1 || props.type == 3) ? [Styles.width328] : [Styles.width281], Styles.marginBottom8, Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.marginRight8]}>
 
             {/* company information */}
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
 
                 {/* image */}
                 <Image source={require('../../../Assets/images/birla.png')}
-                    style={[Styles.Width38, Styles.height38]}
+                    style={[(props.type != 3) ? Styles.heightWidth38 : Styles.heightWidth48]}
                     resizeMode='contain' />
 
                 {/* title */}
-                <View style={[Styles.width203, Styles.paddingLeft8]}>
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.width203]}>
-                        {data.title}
+                <View style={[(props.type != 3) ? Styles.width203 : Styles.Width246, Styles.paddingLeft8]}>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}>
+                        Aditya Birla Sun Life Digital India Fund Direct Growth
                     </Text>
                 </View>
-                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                style={[Styles.paddingLeft24]}
-                    onPress={() => _handleNavigation()}>
-                    <Icon name={'back_arrow'}
-                    size={CONSTANTS.Width24}
-                        style={[ Styles.colorBlack]} />
-                </TouchableOpacity>
+                {(props.type != 3) &&
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        style={[Styles.paddingLeft24]}
+                        onPress={() => _handleNavigation()}>
+                        <Icon name={'back_arrow'}
+                            size={CONSTANTS.Width24}
+                            style={[Styles.colorBlack]} />
+                    </TouchableOpacity>
+                }
             </View>
 
             {/* equity and small cap button */}
-            <View style={[Styles.row, Styles.marginTop8, Styles.center]}>
-                <TouchableOpacity style={[Styles.borderWidth1, Styles.borderColorBlue, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingVertical4]}>
+            <View style={[Styles.row, Styles.marginTop8, Styles.center, (props.type == 3) && Styles.marginBottom14]}>
+                <TouchableOpacity
+                    activeOpacity={CONSTANTS.activeOpacity}
+                    style={[Styles.borderWidth1, Styles.borderColorBlue, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingVertical4]}>
                     <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorBlue]}>
                         Equity
                     </Text>
                 </TouchableOpacity>
-                <TouchableOpacity style={[Styles.borderWidth1, Styles.borderColorBlue, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingVertical4, Styles.marginLeft8]}>
+                <TouchableOpacity
+                    activeOpacity={CONSTANTS.activeOpacity}
+                    style={[Styles.borderWidth1, Styles.borderColorBlue, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingVertical4, Styles.marginLeft8]}>
                     <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorBlue]}>
                         Small cap
                     </Text>
                 </TouchableOpacity>
 
             </View>
+            
+            {(props.type != 3) &&
+                <Fragment>
+                    {/* border */}
+                    < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginTop8]} />
 
-            {/* border */}
-            <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginTop8]} />
+
+                    <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop8, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                        <View>
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack]}>
+                                AUM
+                            </Text>
+                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
+                                ₹4,755.89 Cr
+                            </Text>
+                        </View>
+                        <View>
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack]}>
+                                CHGR
+                            </Text>
+                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.colorGreen, Styles.marginTop4]}>
+                                36.19%
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
+                                    (3Y)
+                                </Text>
+                            </Text>
+                        </View>
+                        <View>
+                            <Image
+                                source={require('../../../Assets/images/high-risk.png')}
+                                style={[Styles.height36, Styles.width55]}
+                                resizeMode='cover' />
+                        </View>
+                    </View>
+                </Fragment>
+            }
 
 
-            <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop8, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
-                <View>
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack]}>
-                        AUM
-                    </Text>
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
-                        ₹4,755.89 Cr
-                    </Text>
-                </View>
-                <View>
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack]}>
-                        CHGR
-                    </Text>
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.colorGreen, Styles.marginTop4]}>
-                        36.19%
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
-                            (3Y)
-                        </Text>
-                    </Text>
-                </View>
-                <View>
-                    <Image
-                        source={require('../../../Assets/images/high-risk.png')}
-                        style={[Styles.height36, Styles.width55]}
-                        resizeMode='cover' />
-                </View>
-            </View>
         </View>
     )
 }

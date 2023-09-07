@@ -128,7 +128,7 @@ export default function Unlock(props) {
                     showsVerticalScrollIndicator={false}
                     contentContainerStyle={[Styles.flexGrowOne]}
                     overScrollMode={'never'}>
-                    <View style={[Styles.marginBottom24]}>
+                    <View style={[]}>
                         {/* auth banner */}
                         <AuthBanner
                             backButton={(status) ? true : false}

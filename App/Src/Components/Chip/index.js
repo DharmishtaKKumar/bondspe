@@ -8,5 +8,6 @@
 */
 
 import FilterChip from "./filter";
+import AmountChip from "./amount-chip";
 
-export {FilterChip}
+export { FilterChip, AmountChip }
