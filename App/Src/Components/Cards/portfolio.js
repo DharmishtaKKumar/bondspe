@@ -12,7 +12,7 @@ import React, { useEffect, useState } from "react";
 import { View, Text, Image, TouchableOpacity } from "react-native";
 
 //manual imports
-import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { Styles, CONSTANTS } from "../../../Theme";
 
 export default function PortfolioCard(props) {
 
@@ -46,7 +46,7 @@ export default function PortfolioCard(props) {
             </View>
 
             {
-                props.type == 'Fund' ?
+                (props.type == 1) ?
                     <View style={[Styles.position, Styles.paddingHorizontal16, Styles.paddingTop66]}>
                         <View style={[Styles.borderRadius12, Styles.paddingHorizontal12, Styles.backgroundColorMixedBlue]}>
                             <Text style={[Styles.fontSize12, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorWhite]}>

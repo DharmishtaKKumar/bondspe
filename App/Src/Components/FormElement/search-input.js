@@ -8,7 +8,7 @@
 
 
 import React, { useState } from "react";
-import { View, Text , TouchableOpacity} from "react-native";
+import { View, Text, TouchableOpacity } from "react-native";
 import Autocomplete from 'react-native-autocomplete-input';
 
 //manual imports
@@ -18,7 +18,14 @@ import CustomTextInput from "./text-input";
 
 export default function SearchInput(props) {
 
-    const [fundsData, setFundsData] = useState([]);
+    //useState variables
+    const [fundsData, setFundsData] = useState([{
+        id: 1,
+        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth'
+    }, {
+        id: 1,
+        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth'
+    }]);
 
 
     const _handleQuery = (val) => {
@@ -71,10 +78,11 @@ export default function SearchInput(props) {
                     renderItem: ({ item, index }) => {
                         return (
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => _handleFund(item.mf_id)}>
+                                onPress={() => _handleFund(item.id)}
+                            >
                                 <Text style={[Styles.manropeMedium, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack, index != fundsData.length - 1 && Styles.marginBottom16]}
                                     numberOfLines={2}>
-                                        {fundslist}
+                                    {item.title}
                                 </Text>
                             </TouchableOpacity>
                         )
@@ -83,38 +91,36 @@ export default function SearchInput(props) {
                     showsVerticalScrollIndicator: false,
                     keyboardShouldPersistTaps: 'always'
                 }}
+
+
             />
         </View>
 
-        // <SafeAreaView >
-        //     <Autocomplete value={props.value}
-        //         data={fundsData}
-        //         onChangeText={(val) => _handleQuery(val)}
-        //         renderTextInput={(inputProps) => {
-        //             return (
-        //                 <View style={[Styles.row, Styles.padding16,Styles.height123, Styles.spaceBetween, Styles.borderWidth1, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.borderColorTealishBlue, Styles.backgroundColorMilkWhite, { width: CONSTANTS.Width - CONSTANTS.Width32 }]}>
-        //                     <View style={[Styles.row, Styles.alignItemsCenter]}>
 
-        //                         {/* search icon */}
-        //                         <View>
-        //                             <Icon name={'search-input'}
-        //                                 size={CONSTANTS.Width24}
-        //                                 color={COLORS.LIGHT_SILVER} />
-        //                         </View>
-        //                         <CustomTextInput {...inputProps}
-        //                             cursorColor={COLORS.PRIMARY_COLOR}
-        //                             style={[Styles.height56, Styles.manropeRegular,Styles.backgroundColorJungleGreen, Styles.fontSize14, Styles.fullWidth80]} />
-        //                     </View>
-
-        //                 </View>
-        //             )
-        //         }}
-        //         placeholder='Search with fund name '
-        //         placeholderTextColor={COLORS.LIGHT_SILVER}
-        //         inputContainerStyle={[Styles.borderWidth1, Styles.borderRadius16, Styles.alignItemsCenter, Styles.backgroundColorJungleGreen, Styles.height123]}
-        //     />
-        // </SafeAreaView>
     )
 }
+
+// const handleSearch = text => {
+//     const formattedQuery = text.toLowerCase();
+//     const ndata = data.filter((item) => {
+//       return item.fullName.toLowerCase().match(formattedQuery)
+//     })
+//     setdata(ndata);
+//     setQuery(text);
+//     console.log("Working",ndata)
+//    }
+// return (
+//   <>
+//    <Center>
+//     <View style={[styles.searchboxview]}>
+//       <Input type="text" value={query} onChangeText={(text)=>handleSearch(text)} style={[styles.searchbox]} textAlign="center" placeholder="Search User Name" w="85%" maxWidth="340px" />
+//     </View>
+// </Center>
+//   <FlatList data={data} style={[styles.list]} renderItem={({
+//   item
+// })  keyExtractor={item => item.id} />
+// </>
+// )
+
 
 

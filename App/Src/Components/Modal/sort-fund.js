@@ -54,15 +54,12 @@ export default function FundSortModal(props) {
     const _onSelectReturns = (id) => {
         setSelectedReturns(id);
     }
+
     // handling go back
     const _goBack = () => {
         props.onClose();
     }
 
-    //handling cancel button
-    function _handleCancelButton() {
-        navigation.goBack();
-    };
 
     function _handleApplyButton() {
 

@@ -8,6 +8,8 @@
 
 import React, { memo, useState } from "react";
 import { View, Text, SafeAreaView, TouchableOpacity, FlatList } from "react-native";
+import { useNavigation } from "@react-navigation/native";
+
 
 //manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
@@ -48,8 +50,12 @@ FUNDCARD = [
 export default memo(Funds);
 function Funds() {
 
+    // navigation declaration
+    const navigation = useNavigation();
+
     //useState variables
     const [searchQuery, setSearchQuery] = useState(null);
+    const [fundsList, setFundsList] = useState([]);
     const [amcFilteModalVisible, setAmcFilterModalVisible] = useState(false);
     const [returnsFilterModalVisible, setReturnsFilterModalVisible] = useState(false);
 
@@ -63,6 +69,12 @@ function Funds() {
         setReturnsFilterModalVisible(status);
     }
 
+    // handling fund navigation
+    const _handleFund = () => {
+        navigation.navigate('fundDetail')
+    }
+
+
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -74,7 +86,8 @@ function Funds() {
             <View style={[Styles.position, Styles.marginTop40, Styles.position, Styles.paddingHorizontal16]}>
                 <View style={[Styles.paddingBottom16]}>
                     <SearchInput value={searchQuery}
-                        onChange={(val) => setSearchQuery(val)} />
+                        onChange={(val) => setSearchQuery(val)}
+                        onPressFund={_handleFund} />
                 </View>
             </View>
 
@@ -85,10 +98,10 @@ function Funds() {
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         onPress={() => _closeAmcModal(true)}
                         style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
-                        <Text style={[Styles.poppinsMedium, Styles.paddingRight16, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
+                        <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
                             Filter
                         </Text>
-                        <Icon name={'smallback_arrow'}
+                        <Icon name={'smallback-arrow'}
                             color={COLORS.LIVER}
                             size={CONSTANTS.Width24} />
                     </TouchableOpacity>
@@ -97,10 +110,10 @@ function Funds() {
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         onPress={() => _handleReturnFilterVisible(true)}
                         style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
-                        <Text style={[Styles.poppinsMedium, Styles.paddingRight16, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
+                        <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
                             Returns
                         </Text>
-                        <Icon name={'smallback_arrow'}
+                        <Icon name={'smallback-arrow'}
                             color={COLORS.LIVER}
                             size={CONSTANTS.Width24} />
                     </TouchableOpacity>
@@ -127,7 +140,7 @@ function Funds() {
                 amcFilteModalVisible == true &&
                 <AMCFilterModal
                     show={amcFilteModalVisible}
-                    onClose={_closeAmcModal}
+                    onClose={() => _closeAmcModal(false)}
                 />
             }
 

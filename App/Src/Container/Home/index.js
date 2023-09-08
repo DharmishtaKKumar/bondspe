@@ -2,7 +2,7 @@
  * Description : index file for the home
  *  Author URI : https://evoqins.com
  * Integrations :
- * Veriosn : v1.1
+ * Version : v1.1
 */
 
 import Home from "./home";

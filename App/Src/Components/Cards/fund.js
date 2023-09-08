@@ -8,7 +8,7 @@
 */
 
 
-import React, { useState, useEffect, Fragment } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, Image, TouchableOpacity } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 
@@ -32,29 +32,54 @@ export default function FundCard(props) {
         navigation.navigate('fundDetail');
     }
 
+    const Details = (props) => {
+        return (
+            <View>
+                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack]}>
+                    {props.label}
+                </Text>
+                <View style={[Styles.row]}>
+                    <Text style={[Styles.fontSize12, Styles.paddingTop2, Styles.lineHeight20, Styles.InterMedium, Styles.colorBlack]} >
+                        {props.symbol}
+                    </Text>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, props.value == `36.19%` ? [Styles.colorGreen] : [Styles.colorBlack]]}>
+                        {props.value}
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
+                            {props.year}
+                        </Text>
+                    </Text>
+                </View>
+            </View>
+        )
+    }
+
     return (
-        <View style={[props.type == 1 ? [Styles.width328] : [Styles.width281], Styles.marginBottom8, Styles.backgroundColorSkyBlue, Styles.borderRadius16, Styles.marginRight8]}>
+        <View style={[(props.type == 2) ? [Styles.width281] : [Styles.width328], Styles.marginBottom8, Styles.backgroundColorSkyBlue, Styles.borderRadius16, Styles.marginRight8]}>
 
             {/* company information */}
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
 
                 {/* image */}
                 <Image source={require('../../../Assets/images/birla.png')}
-                    style={[(props.type != 3) ? Styles.heightWidth38 : Styles.heightWidth48]}
-                    resizeMode='contain' />
+                    style={[props.type == 3 ? [Styles.heightWidth48] : [Styles.heightWidth38]]}
+                    resizeMode='contain'
+                />
 
                 {/* title */}
-                <View style={[props.type == 1 ? [Styles.width210] : [Styles.width203], Styles.paddingLeft8]}>
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.width203]}>
+                <View style={[(props.type == 3) ? [Styles.width106] : [Styles.width210], Styles.paddingLeft8]}>
+                    {/* <View style={[(props.type == 1) ? [Styles.width210] : [Styles.width203] , (props.type == 3) ? [Styles.width270] :[Styles.width203]  , Styles.paddingLeft8]}> */}
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter, Styles.width203]}>
                         {data.title}
                     </Text>
+                    {/* </View> */}
                 </View>
+
                 {
                     props.type == 1 &&
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         style={[Styles.paddingLeft24]}
                         onPress={() => _handleNavigation()}>
-                        <Icon name={'smallback_arrow'}
+                        <Icon name={'smallback-arrow'}
                             size={CONSTANTS.Width24}
                             style={[Styles.colorBlack, Styles.transForm270]} />
                     </TouchableOpacity>
@@ -63,7 +88,7 @@ export default function FundCard(props) {
             </View>
 
             {/* equity and small cap button */}
-            <View style={[Styles.row, Styles.marginTop8, Styles.paddingLeft62]}>
+            <View style={[Styles.row, Styles.marginTop8, Styles.marginBottom8, props.type == 3 ? [Styles.paddingLeft70] : [Styles.paddingLeft62]]}>
                 <TouchableOpacity style={[Styles.borderWidth1, Styles.borderColorBlue, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingVertical4]}>
                     <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorBlue]}>
                         Equity
@@ -78,70 +103,35 @@ export default function FundCard(props) {
                 </TouchableOpacity>
 
             </View>
-            
-            {(props.type != 3) &&
-                <Fragment>
-                    {/* border */}
-                    < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginTop8]} />
 
 
-                    <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop8, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
-                        <View>
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack]}>
-                                AUM
-                            </Text>
-                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
-                                ₹4,755.89 Cr
-                            </Text>
-                        </View>
-                        <View>
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack]}>
-                                CHGR
-                            </Text>
-                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.colorGreen, Styles.marginTop4]}>
-                                36.19%
-                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
-                                    (3Y)
-                                </Text>
-                            </Text>
-                        </View>
-                        <View>
+            {
+                (props.type == 3) ?
+                    null
+                    :
+                    <View>
+                        {/* border */}
+                        < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey]} />
+
+                        <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop8, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                            <Details
+                                label={'AUM'}
+                                symbol={'₹'}
+                                value={'4,755.89 Cr'}
+                            />
+                            <Details
+                                label={'CHGR'}
+                                value={'36.19%'}
+                                year={' (3Y)'}
+                            />
                             <Image
                                 source={require('../../../Assets/images/high-risk.png')}
                                 style={[Styles.height36, Styles.width55]}
                                 resizeMode='cover' />
                         </View>
                     </View>
-                </Fragment>
             }
 
-            <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop8, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
-                <View>
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack]}>
-                        AUM
-                    </Text>
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
-                        ₹4,755.89 Cr
-                    </Text>
-                </View>
-                <View>
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack]}>
-                        CHGR
-                    </Text>
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.colorGreen, Styles.marginTop4]}>
-                        36.19%
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
-                            (3Y)
-                        </Text>
-                    </Text>
-                </View>
-                <View>
-                    <Image
-                        source={require('../../../Assets/images/high-risk.png')}
-                        style={[Styles.height36, Styles.width55]}
-                        resizeMode='cover' />
-                </View>
-            </View>
         </View>
     )
 }
