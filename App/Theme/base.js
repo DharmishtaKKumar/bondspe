@@ -194,6 +194,9 @@ export default StyleSheet.create({
 	backgroundColorSeeGreen:{
 		backgroundColor:COLOURS.SEE_GREEN
 	},
+	backgroundColorButteryWhite:{
+		backgroundColor:COLOURS.BUTTERY_WHITE
+	},
 
 	backgroundColorPrimary: {
 		backgroundColor: COLOURS.PRIMARY_COLOR
@@ -443,6 +446,13 @@ export default StyleSheet.create({
 	colorGreen: {
 		color: COLOURS.GREEN
 	},
+	colorDarkYellow: {
+		color: COLOURS.DARK_YELLOW
+	},
+
+
+
+
 	colorDarkishGrey: {
 		color: COLOURS.DARKISH_GREY
 	},
@@ -1134,6 +1144,9 @@ export default StyleSheet.create({
 	Width246: {
 		width: CONSTANTS.Width246
 	},
+	width236: {
+		width: CONSTANTS.Width236
+	},
 
 	width250: {
 		width: CONSTANTS.Width250
@@ -1158,6 +1171,9 @@ export default StyleSheet.create({
 	},
 	width281: {
 		width: CONSTANTS.Width281
+	},
+	width291: {
+		width: CONSTANTS.Width291
 	},
 	width296: {
 		width: CONSTANTS.Width296

@@ -64,19 +64,10 @@ export default function Goals(props) {
                 Life goals
             </Text>
             <View style={[Styles.paddingHorizontal16]}>
-                <FlatList data={GOALS_DATA}
-                    bounces={false}
-                    showsVerticalScrollIndicator={false}
-                    showsHorizontalScrollIndicator={false}
-                    horizontal={false}
-                    overScrollMode={'never'}
-                    keyExtractor={(item, i) => `key-${i}`}
-                    renderItem={({ item }) => {
-                        return (
-                            <GoalCard data={item}
-                                onSelectGoal={_addGoal} />
-                        )
-                    }} />
+
+                {/* goals  cards */}
+                <GoalCard data={GOALS_DATA}
+                    onSelectGoal={_addGoal} />
             </View>
         </SafeAreaView>
     )

@@ -8,13 +8,15 @@
     Version:V1.1
 */
 
-import React, { Fragment } from 'react';
-import { TouchableOpacity, Image } from 'react-native';
+import React, { Fragment, memo } from 'react';
+import { TouchableOpacity, Image, FlatList } from 'react-native';
 
 // manual import
 import { CONSTANTS, Styles } from '../../../Theme';
 
-export default function GoalCard(props) {
+
+export default memo(GoalCard);
+function GoalCard(props) {
 
     // handle navigation 
     function _handleNavigation(goalId) {
@@ -24,13 +26,25 @@ export default function GoalCard(props) {
 
     return (
         <Fragment>
-            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity} style={[Styles.marginBottom16]}
-                onPress={() => { _handleNavigation(props.data.goal) }}>
-                <Image source={props.data.imageUrl}
-                    style={[Styles.width328, Styles.height90]}
-                    resizeMode='contain'>
-                </Image>
-            </TouchableOpacity>
+            <FlatList data={props.data}
+                bounces={false}
+                showsVerticalScrollIndicator={false}
+                showsHorizontalScrollIndicator={false}
+                horizontal={false}
+                overScrollMode={'never'}
+                keyExtractor={(item, i) => `key-${i}`}
+                renderItem={({ item }) => {
+                    return (
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity} style={[Styles.marginBottom16]}
+                            onPress={() => { _handleNavigation(item.goal) }}>
+                            <Image source={item.imageUrl}
+                                style={[Styles.width328, Styles.height90]}
+                                resizeMode='contain'>
+                            </Image>
+                        </TouchableOpacity>
+                    )
+                }} />
+
         </Fragment>
     )
 }
