@@ -1,6 +1,3 @@
-
-
-
 /* 
     File: index.js
     Description: index file for modal components
@@ -12,5 +9,8 @@
 import WelcomeModal from "./welcome";
 import AMCFilterModal from "./fund-filter";
 import FundSortModal from "./sort-fund";
+import FundMangerModal from "./fund-manager";
 import SIPDatesModal from "./sip-dates";
-export { WelcomeModal, AMCFilterModal, FundSortModal, SIPDatesModal }
+
+export { WelcomeModal, AMCFilterModal, FundSortModal, FundMangerModal, SIPDatesModal}
+

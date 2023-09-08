@@ -25,7 +25,7 @@ FUNDCARD = [
     {
         id: 2,
         image: require('../../../Assets/images/birla.png'),
-        title: 'Union Flexi Cap Fund Direct',
+        title: 'Union Flexi Cap Fund Direct Growth',
         aum: '₹4,755.89 Cr',
 
     },
@@ -88,9 +88,8 @@ function Funds() {
                         <Text style={[Styles.poppinsMedium, Styles.paddingRight16, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
                             Filter
                         </Text>
-                        <Icon name={'back-arrow'}
-                            color={COLORS.DARKISH_GREY}
-                            style={[Styles.transForm90]}
+                        <Icon name={'smallback_arrow'}
+                            color={COLORS.LIVER}
                             size={CONSTANTS.Width24} />
                     </TouchableOpacity>
 
@@ -101,9 +100,8 @@ function Funds() {
                         <Text style={[Styles.poppinsMedium, Styles.paddingRight16, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
                             Returns
                         </Text>
-                        <Icon name={'back-arrow'}
-                            color={COLORS.DARKISH_GREY}
-                            style={[Styles.transForm90]}
+                        <Icon name={'smallback_arrow'}
+                            color={COLORS.LIVER}
                             size={CONSTANTS.Width24} />
                     </TouchableOpacity>
 

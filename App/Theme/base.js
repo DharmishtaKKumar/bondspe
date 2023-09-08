@@ -369,6 +369,9 @@ export default StyleSheet.create({
 	borderColorLightGrey: {
 		borderColor: COLOURS.LIGHT_GREY
 	},
+	borderColorLightViolet: {
+		borderColor: COLOURS.LIGHT_VIOLET
+	},
 	borderColorBlue: {
 		borderColor: COLOURS.BLUE
 	},
@@ -486,6 +489,10 @@ export default StyleSheet.create({
 	colorJungleGreen: {
 		color: COLOURS.JUNGLE_GREEN
 	},
+	colorLiteGreen: {
+		color: COLOURS.LITE_GREEN
+	},
+
 
 	// background color
 	backgroundColorWhite: {
@@ -1429,6 +1436,9 @@ export default StyleSheet.create({
 	},
 	paddingLeft24: {
 		paddingLeft: CONSTANTS.Width24
+	},
+	paddingLeft62: {
+		paddingLeft: CONSTANTS.Width62
 	},
 	paddingLeft70: {
 		paddingLeft: CONSTANTS.Width70

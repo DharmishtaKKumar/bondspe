@@ -408,7 +408,9 @@ export default StyleSheet.create({
 	borderColorLightGrey: {
 		...BASE.borderColorLightGrey
 	},
-
+	borderColorLightViolet: {
+		...BASE.borderColorLightViolet
+	},
 	borderColorElectricViolet: {
 		...BASE.borderColorElectricViolet
 	},
@@ -518,6 +520,9 @@ export default StyleSheet.create({
 	},
 	colorJungleGreen: {
 		...BASE.colorJungleGreen
+	},
+	colorLiteGreen: {
+		...BASE.colorLiteGreen
 	},
 
 
@@ -1411,6 +1416,9 @@ export default StyleSheet.create({
 	},
 	paddingLeft24: {
 		...BASE.paddingLeft24
+	},
+	paddingLeft62: {
+		...BASE.paddingLeft62
 	},
 	paddingLeft70: {
 		...BASE.paddingLeft70
