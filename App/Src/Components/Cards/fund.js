@@ -8,14 +8,14 @@
 */
 
 
-import React, { useState, useEffect, Fragment } from 'react';
+import React, { useState, useEffect, Fragment, memo } from 'react';
 import { View, Text, Image, TouchableOpacity } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 
 // manual import
 import { CONSTANTS, Styles } from '../../../Theme';
-
-export default function FundCard(props) {
+export default memo(FundCard);
+function FundCard(props) {
 
     // navigation declaration
     const navigation = useNavigation();
@@ -78,7 +78,7 @@ export default function FundCard(props) {
                 </TouchableOpacity>
 
             </View>
-            
+
             {(props.type != 3) &&
                 <Fragment>
                     {/* border */}

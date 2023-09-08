@@ -15,11 +15,11 @@ import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { CustomHeader, CustomTab } from '../../../Navigator/Tab';
 import { Statusbar } from '../../Components/Banner';
 import { FundCard } from '../../Components/Cards';
-import { CustomTextInput, RadioGroup } from '../../Components/FormElement';
+import { CustomTextInput, RadioGroup, AmountTextInput } from '../../Components/FormElement';
 import { AmountChip } from '../../Components/Chip';
 import { PrimaryButton } from '../../Components/Button';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import { SIPDatesModal } from '../../Components/Modal';
+import { SIPDatesModal, OrderStatusModal } from '../../Components/Modal';
 
 // tab bar data 
 const TAB_DATA = [
@@ -94,6 +94,8 @@ const INFORMATION_DATA = [
     },
 ]
 
+const SIP_DATES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28];
+
 
 
 export default function FundSummary(props) {
@@ -109,6 +111,9 @@ export default function FundSummary(props) {
     const [sipError, setSipError] = useState('');
     const [selectedItem, setSelectedItem] = useState(1);
     const [apiLoading, setApiLoading] = useState(false);
+    const [sipDatesAllowed, setSipDatesAllowed] = useState([2, 5, 8]);
+    const [sipDate, setSipDate] = useState(5);
+    const [sipCalendarVisible, setSipCalendarVisible] = useState(false);
 
 
     // handle select tab 
@@ -141,6 +146,19 @@ export default function FundSummary(props) {
 
     }
 
+
+    // handling sip date picker
+    function _handleDatePicker(date) {
+        setSipDate(date.toString());
+        setSipCalendarVisible(false);
+    }
+
+    // handle sip calender
+
+    function _handleSipCalender() {
+        console.log('sip calender working');
+        setSipCalendarVisible(true);
+    }
 
     return (
 
@@ -175,47 +193,52 @@ export default function FundSummary(props) {
                         <CustomTab data={TAB_DATA}
                             selectedTab={selectedTab}
                             onPress={_handleSelectTab} />
+
                         <View style={[Styles.marginTop24, Styles.paddingHorizontal16]}>
-                            <CustomTextInput id={'sip'}
+                            {/* sip input */}
+                            <AmountTextInput id={'sip'}
                                 label={'SIP amount'}
-                                placeholder={'0'}
+                                placeHolder={'0'}
                                 value={sip}
-                                autoCapitalize='words'
-                                focusId={focusId}
+                                error={sipError}
                                 editable={true}
+                                focusId={focusId}
                                 inputRef={sipRef}
-                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                selectionColor={COLORS.GREY}
+                                keyboardType={'number-pad'}
+                                maxLength={7}
+                                returnKeyType={'done'}
                                 onFocus={() => _onFocusAnimation('sip')}
                                 onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => sipRef.current.focus()}
-                                returnKeyType={'next'}
-                                keyboardType={'numeric'}
-                                secureTextEntry={false}
-                                autoCompleteType={'off'}
-                                selectionColor={COLORS.GREY}
-                                error={sipError}
-                                maxLength={7}
-                                onChangeText={text => {
-                                    setSip(text);
+                                onSubmitEditing={() => sipRef.current.blur()}
+                                onChangeText={(value) => {
+                                    setSip(value);
                                 }} />
                         </View>
 
                         {/* amount chip */}
                         <AmountChip data={AMOUNT_DATA}
                             onSelectAmount={_handleAmount} />
-                        <View style={[Styles.alignItemsCenter]}>
-                            <TouchableOpacity
-                                activeOpacity={CONSTANTS.activeOpacity}
-                                style={[Styles.row, Styles.width236, Styles.height30, Styles.backgroundColorPeriwinkle, Styles.borderRadius24, Styles.center]}>
-                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                    SIP date 20th of every month
-                                </Text>
-                                <Icon name={'back-arrow'}
-                                    size={CONSTANTS.Width12}
-                                    color={COLORS.BLACK}
-                                    style={[Styles.marginLeft16, { transform: [{ rotate: "270deg" }] }]} />
-                            </TouchableOpacity>
-                        </View>
+
+                        {
+                            (selectedTab == 0) &&
+                            <View style={[Styles.alignItemsCenter]}>
+                                <TouchableOpacity
+                                    activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={_handleSipCalender}
+                                    style={[Styles.row, Styles.width236, Styles.height30, Styles.backgroundColorPeriwinkle, Styles.borderRadius24, Styles.center]}>
+                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                        SIP date 20th of every month
+                                    </Text>
+                                    <Icon name={'back-arrow'}
+                                        size={CONSTANTS.Width12}
+                                        color={COLORS.BLACK}
+                                        style={[Styles.marginLeft16, { transform: [{ rotate: "270deg" }] }]} />
+                                </TouchableOpacity>
+                            </View>
+
+                        }
+
 
 
                         {/* radio group */}
@@ -228,7 +251,7 @@ export default function FundSummary(props) {
 
                     {/* information card */}
                     <View style={[Styles.width328, Styles.backgroundColorButteryWhite, Styles.borderRadius16,
-                    Styles.marginHorizontal16, Styles.paddingTop16, Styles.paddingBottom8, Styles.paddingLeft16, Styles.marginTop24]}>
+                    Styles.marginHorizontal16, Styles.paddingTop16, Styles.paddingBottom8, Styles.paddingLeft16, Styles.marginTop24, Styles.marginBottom40]}>
                         <View style={[Styles.row]}>
                             <Icon name={'information'}
                                 size={CONSTANTS.Width20}
@@ -260,18 +283,32 @@ export default function FundSummary(props) {
                         </View>
                     </View>
 
-                    {/* mandate button */}
-                    <View style={[Styles.marginTop40, Styles.marginBottom16]}>
-                        <PrimaryButton label={"Create mandate"}
-                            loading={apiLoading}
-                            onPress={() => _handleMandate()} />
-                    </View>
 
-                  
+                    {
+                        (selectedTab == 0) &&
+                        // {/* mandate button */ }
+                        < View style={[Styles.marginBottom16]}>
+                            <PrimaryButton label={"Create mandate"}
+                                loading={apiLoading}
+                                onPress={() => _handleMandate()} />
+                        </View>
 
-
+                    }
                 </ScrollView>
+
+                {/* sip calender modal */}
+                <SIPDatesModal show={sipCalendarVisible}
+                    data={SIP_DATES}
+                    datesAllowed={sipDatesAllowed}
+                    defaultDate={sipDate}
+                    onClose={() => setSipCalendarVisible(false)}
+                    onSelectDate={_handleDatePicker} />
+
+                {/* order status modal */}
+                <OrderStatusModal
+                    type={2}
+                    show={false} />
             </KeyboardAvoidingView>
-        </SafeAreaView>
+        </SafeAreaView >
     )
 }

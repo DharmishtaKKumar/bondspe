@@ -8,13 +8,14 @@
     Version:V1.1
 */
 
-import React, { Fragment } from 'react';
+import React, { Fragment, memo } from 'react';
 import { TouchableOpacity, Image } from 'react-native';
 
 // manual import
 import { CONSTANTS, Styles } from '../../../Theme';
 
-export default function FundCategoryCard(props) {
+export default memo(FundCategoryCard);
+function FundCategoryCard(props) {
 
     // handle navigation 
     function _handleNavigation(data) {
