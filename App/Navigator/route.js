@@ -22,7 +22,7 @@ import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
 
 // manual import
 import { Home, goals } from '../Src/Container/Home';
-import { FundDetail, Funds } from '../Src/Container/Funds';
+import { FundDetail, Funds, FundSummary } from '../Src/Container/Funds';
 import { Portfolio } from '../Src/Container/Portfolio';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin } from '../Src/Container/Auth';
 import { Store } from '../Store';
@@ -65,7 +65,7 @@ function DrawerScreen() {
                 drawerType: 'front',
                 swipeEnabled: false, // drawer swiped off
                 // swipeEdgeWidth: 100,
-                
+
             }}>
             <Stack.Screen name='Tabs'
                 component={Tabs}
@@ -239,6 +239,14 @@ function SingIn() {
                     gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
+            <Stack.Screen name='fundSummary'
+                component={FundSummary}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: true,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
         </Stack.Navigator>
     )
 }

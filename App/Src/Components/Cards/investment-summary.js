@@ -9,20 +9,16 @@
     Version:V1.1
 */
 
-import React, { Fragment } from 'react';
+import React, { Fragment, memo } from 'react';
 import { View, Text } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 
 // manual import
 import { COLORS, Styles } from '../../../Theme';
 
+export default memo(InvestmentSummaryCard);
+function InvestmentSummaryCard(props) {
 
-export default function InvestmentSummaryCard(props) {
-
-    // handle navigation 
-    function _handleNavigation(data) {
-        console.log("navigation goal ::=>", data);
-    }
 
     return (
         <Fragment>

@@ -6,7 +6,7 @@
 */
 
 
-import React, { useState } from "react";
+import React, { memo, useState } from "react";
 import { View, Text, SafeAreaView, TouchableOpacity, FlatList } from "react-native";
 
 //manual imports
@@ -45,7 +45,8 @@ FUNDCARD = [
     },
 ];
 
-export default function Funds() {
+export default memo(Funds);
+function Funds() {
 
     //useState variables
     const [searchQuery, setSearchQuery] = useState(null);

@@ -8,4 +8,5 @@
     <color name="topaz">#7D7688</color>
     <color name="purple">#4A06B8</color>
      <color name="blue">#4F6D7A</color>
+     <color name="status_bar_color">#ffffff</color>
 </resources>

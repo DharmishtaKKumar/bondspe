@@ -3,7 +3,7 @@
 /*
     File: section-header.js
     Description:  section header component
-    Author URL: https://evoqins
+    Author URL: https://evoqins.com
     Integration: NA
     Version:V1.1
 */
