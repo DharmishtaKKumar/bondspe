@@ -12,5 +12,6 @@
 import WelcomeModal from "./welcome";
 import AMCFilterModal from "./fund-filter";
 import FundSortModal from "./sort-fund";
+import FundMangerModal from "./fund-manager";
 
-export { WelcomeModal, AMCFilterModal, FundSortModal}
+export { WelcomeModal, AMCFilterModal, FundSortModal, FundMangerModal}

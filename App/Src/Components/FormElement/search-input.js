@@ -42,7 +42,7 @@ export default function SearchInput(props) {
 
                                 {/* search icon */}
                                 <View>
-                                    <Icon name={'search-input'}
+                                    <Icon name={'search-normal'}
                                         size={CONSTANTS.Width24}
                                         color={COLORS.LITE_GREY} />
                                 </View>
