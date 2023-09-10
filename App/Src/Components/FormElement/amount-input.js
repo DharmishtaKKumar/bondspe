@@ -1,0 +1,103 @@
+/*
+ *   File : amount-input.js
+ *   Author URI : https://evoqueinnovativelab.com
+ *   Description : amount input component
+ *   Integrations : null
+ *   Version : v1.1
+ */
+
+import React, { useEffect, useState, memo } from "react";
+import { View, Text, TextInput } from 'react-native'
+import { _formatToRupees } from "../../../Helper/converter";
+
+import { COLORS, Styles } from "../../../Theme";
+
+export default memo(AmountTextInput);
+function AmountTextInput(props) {
+
+    // useState variables
+    const [value, setValue] = useState('');
+    const [maxLength, setMaxLength] = useState(null);
+
+    useEffect(() => {
+        setValue(props.value);
+    }, [props.value]);
+
+    useEffect(() => {
+        let extended_length = props.maxLength == 7 ? 2 : 3
+        setMaxLength(props.maxLength + extended_length);
+    }, [props.maxLength]);
+
+    useEffect(() => {
+        let formatted_value = value == '' ? '' : typeof (value) != 'string' ? value.toString().replace(/[^0-9]/g, '') : value.replace(/[^0-9]/g, '');
+        let extraLength = formatted_value.length - props.maxLength;
+        formatted_value = formatted_value.length > props.maxLength ? formatted_value.slice(0, -extraLength) : formatted_value;
+        if (Number(formatted_value) != 0) {
+            formatted_value = _formatToRupees(formatted_value);
+            setValue(formatted_value);
+        }
+        //  else {
+        //     setValue('');
+        // }
+    }, [value]);
+
+    function _onfocus() {
+        props.onFocus && props.onFocus();
+    }
+
+    function _onBlur() {
+        props.onEndEditing && props.onEndEditing()
+    }
+
+    return (
+        <View>
+            {
+                props.label &&
+                <View style={[Styles.marginBottom8]}>
+                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                        {props.label}
+                    </Text>
+                </View>
+            }
+            <View style={[Styles.height48, Styles.row, Styles.alignItemsCenter, Styles.borderWidth1, Styles.borderRadius12, Styles.paddingHorizontal16, (props.focusId == props.id) ? Styles.borderColorBlue : Styles.borderColorGrey]}>
+                <Text style={[Styles.InterMedium, Styles.fontSize18, Styles.lineHeight20, Styles.colorBlack,Styles.marginRight8 ]}>
+                    ₹
+                </Text>
+                <View style={[Styles.flexOne, Styles.height48]}>
+                    <TextInput value={value}
+                        ref={props.inputRef}
+                        keyboardType={props.keyboardType}
+                        returnKeyType={props.returnKeyType}
+                        editable={props.editable != undefined ? props.editable : true}
+                        maxLength={props.maxLength}
+                        placeholder={props.placeHolder}
+                        placeholderTextColor={COLORS.LIGHT_GREY}
+                        autoCorrect={false}
+                        spellCheck={false}
+                        cursorColor={COLORS.PRIMARY_COLOR}
+                        onSubmitEditing={props.onSubmitEditing}
+                        onFocus={() => _onfocus()}
+                        onBlur={() => _onBlur()}
+                        style={[Styles.poppinsMedium, Styles.fontSize18, Styles.colorBlack, Styles.flexOne]}
+                        onChangeText={(val) => {
+                            let new_val = val.replace(/[^\w\s]/gi, '');
+                            new_val = Number(new_val) == 0 ? new_val : new_val.slice(0, props.maxLength).replace(/^0+/, '');
+                            props.onChangeText(Number(new_val));
+                        }} />
+
+                </View>
+
+
+            </View>
+            <View style={[Styles.height24]}>
+                {
+                    props.error.length != 0 &&
+                    <Text style={[Styles.manropeRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorRed]}
+                        numberOfLines={1}>
+                        {'* '}{props.error}
+                    </Text>
+                }
+            </View>
+        </View>
+    );
+}
