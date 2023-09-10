@@ -2,7 +2,7 @@
 /*
     File: kyc-status.js
     Description:  kyc status card component
-    Auther URL: https://evoqins.com
+    Author URL: https://evoqins.com
     Integration: NA
     Version:V1.1
 */

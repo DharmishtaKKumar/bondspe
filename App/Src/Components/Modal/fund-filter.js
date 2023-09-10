@@ -86,7 +86,6 @@ export default function AMCFilterModal(props) {
     const _goBack = () => {
         props.onClose();
     }
-
     const _handleCancel = () => {
         props.onClose();
     }
@@ -118,7 +117,7 @@ export default function AMCFilterModal(props) {
                             Filter
                         </Text>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => _handleCancel()}>
+                            onPress={() => _goBack()}>
                             <Icon name={'close'}
                                 size={CONSTANTS.Width20}
                                 style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2]} />

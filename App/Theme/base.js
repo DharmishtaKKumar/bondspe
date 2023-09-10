@@ -820,6 +820,9 @@ export default StyleSheet.create({
 	},
 
 	// padding top
+	paddingTop2: {
+		paddingTop: CONSTANTS.Width2
+	},
 	paddingTop4: {
 		paddingTop: CONSTANTS.Width4
 	},

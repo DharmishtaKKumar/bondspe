@@ -6,8 +6,8 @@
  * Version : v1.1
 */
 
-import React, { useState, useRef, useEffect, memo } from "react";
-import { View, Text, Image, FlatList, Fragment, TouchableOpacity } from 'react-native';
+import React, { useRef, memo } from "react";
+import { View, Text, Image, FlatList, TouchableOpacity } from 'react-native';
 import { Chart, VerticalAxis, HorizontalAxis, Line } from 'react-native-responsive-linechart'
 
 const data1 = [
@@ -72,10 +72,20 @@ FILTERDATA = [
     },
     {
         id: 6,
-        period: 'ALL'
+        period: 'All'
+    },
+    {
+        id: 7,
+        period: 'All'
+    },
+    {
+        id: 8,
+        period: 'All'
+    },
+    {
+        id: 9,
+        period: 'All'
     }
-
-
 ]
 
 //manual imports 
@@ -86,59 +96,29 @@ function AreaChart(props) {
 
     const lineRef = useRef();
 
-    //useState variables
-
-    const [filterData, setFilterData] = useState('cbdhcbdh');
-    const [xMax, setXMax] = useState(null);
-    const [yMax, setYMax] = useState(null);
-    const [permissableX, setPermissableX] = useState(0);
-    const [tenureCode, setTenureCode] = useState('5');
-
-
     const _handleTenure = (item) => {
         props.handleFilter(item.filter_type);
         lineRef.current?.setTooltipIndex(0);
     }
 
     const CustomToolTip = (tooltipProps) => {
-        var leftSpace = 32;     // leftside empty space
-        var leftRigthSpace = 64 + leftSpace;     // empty space on both sides
-        var fullWidth = 360;    // fullwidth 
-        if (tooltipProps.position.x < leftSpace) {
-            let moveToRight = leftSpace - tooltipProps.position.x;   // checking if the tooltip is crossing the graph or not, if yes adding extra poition left to the Tooltip component
-            setPermissableX(moveToRight);
-        } else if (tooltipProps.position.x + leftRigthSpace > fullWidth) {
-            let x = tooltipProps.position.x + leftRigthSpace + 16   // checking if the tooltip is crossing the graph or not, if yes removing extra poition left to the Tooltip component
-            let moveToLeft = 360 - x;
-            setPermissableX(moveToLeft);
-        } else {
-            setPermissableX(0);
-        }
+        let { x, y } = tooltipProps.position;
         return (
-            <Fragment>
-
-                {/* tooltip text with background */}
-                <View style={[Styles.padding4, Styles.borderRadius4, Styles.position, { top: tooltipProps.position.y - 35, left: tooltipProps.position.x - 48 + permissableX }]}>
-                    <Text style={[Styles.colorBlack]}>
-                        tooltip
-                        {/* NAV ₹{tooltipProps.value?.price} ({tooltipProps.value?.date}) */}
-                    </Text>
-                </View>
-
-                {/* bottom arrow */}
+            <View>
                 <View style={[{ width: 6, height: 6, top: tooltipProps.position.y - 16, left: tooltipProps.position.x - 4 }]}>
                     <View style={[{ backgroundColor: 'transparent' }, Styles.solidBorder, Styles.borderTriangleWidth, Styles.borderTriangleColorTransparent, Styles.borderBottomColorRaisinBlack, { transform: [{ rotate: '180deg' }] }]} />
                 </View>
+                <Image source={require('../../../Assets/images/graph_point.png')}
+                    style={[Styles.heightWidth16, Styles.position, { top: tooltipProps.position.y - 1, left: tooltipProps.position.x - -12 }]} />
 
-                {/* scatter dot image */}
-                <Image source={require('../../../Assets/images/birla.png')}
-                    style={[Styles.heightWidth16, Styles.position, { top: tooltipProps.position.y - 8, left: tooltipProps.position.x - 8 }]} />
-            </Fragment>
+                <View style={[{ borderLeftColor: 'blue', height: CONSTANTS.Width156, left: x + CONSTANTS.Width20, borderStyle: 'dashed' }, Styles.borderLeft1, Styles.position]} />
+            </View>
         )
     }
 
     return (
         <View style={[Styles.height288, Styles.width328, Styles.marginLeft16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
+
             <View style={[Styles.row, Styles.paddingTop16, Styles.paddingHorizontal16, Styles.paddingBottom20]}>
                 <Text style={[Styles.fontSize24, Styles.lineHeight29, Styles.poppinsMedium, Styles.colorLiteGreen]}>
                     78.98%
@@ -152,9 +132,9 @@ function AreaChart(props) {
 
             </View>
 
-            <View style={[Styles.paddingLeft16]}>
+            <View style={[]}>
                 <Chart
-                    style={[Styles.width290, Styles.height164]}
+                    style={[Styles.width312, Styles.height164]}
                     xDomain={{ min: 0, max: 10 }}
                     yDomain={{ min: 0, max: 20 }}
                     padding={{ left: 20, top: 10, bottom: 10, right: 10 }}>
@@ -172,7 +152,7 @@ function AreaChart(props) {
                     />
 
                     <HorizontalAxis
-                        tickCount={6}
+                        tickCount={7}
                         theme={{
                             axis: {
                                 stroke: { color: COLORS.LIGHT_GREYISH, width: 1 }
@@ -190,30 +170,36 @@ function AreaChart(props) {
                         ref={lineRef}
                         theme={{
                             stroke: { color: COLORS.BLUE, width: 2 },
+                            // scatter: {
+                            //     selected: { width: 1, height: 100, rx: 8, color: COLORS.BLUE, dashArray: [7]},
+                            // },
+
+                            labels: { visible: false },
+                            ticks: { visible: false },
                         }}
                         initialTooltipIndex={0}
-                    // tooltipComponent={<CustomToolTip />} 
+                        tooltipComponent={<CustomToolTip />}
                     />
                 </Chart>
 
             </View>
 
-            <View style={[Styles.paddingTop16, Styles.height52, Styles.alignSelfCenter, Styles.backgroundColorWhite, Styles.borderRadius16]}>
+            <View style={[Styles.paddingVertical8, Styles.height52, Styles.width296, Styles.alignSelfCenter, Styles.backgroundColorWhite, Styles.borderRadius16]}>
                 <FlatList data={FILTERDATA}
                     horizontal={true}
                     keyExtractor={(item, i) => `key-${i}`}
-                    showsHorizontalScrollIndicator={false}
                     contentContainerStyle={[Styles.paddingHorizontal10]}
                     renderItem={({ item, index }) => {
                         return (
                             <TouchableOpacity style={[Styles.row]}
                                 activeOpacity={CONSTANTS.activeOpacity}
-                                disabled={props.loading}
                                 hitSlop={Styles.hitSlop5}
                                 onPress={() => _handleTenure(item)}>
-                                <Text style={[Styles.fontSize12, Styles.lineHeight17, Styles.paddingHorizontal12, Styles.poppinsRegular, Styles.colorBlack]}>
-                                    {item.period}
-                                </Text>
+                                <View style={[Styles.marginRight16, Styles.paddingVertical8, Styles.borderRadius8]}>
+                                    <Text style={[Styles.fontSize12, Styles.lineHeight17, Styles.textAlignCenter, Styles.paddingHorizontal12, Styles.poppinsRegular, Styles.colorBlack]}>
+                                        {item.period}
+                                    </Text>
+                                </View>
                             </TouchableOpacity>
                         )
                     }} />

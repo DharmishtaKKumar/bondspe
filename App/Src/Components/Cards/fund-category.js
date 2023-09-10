@@ -3,7 +3,7 @@
 /*
     File: fund-category.js
     Description:  fund category card component
-    Auther URL: https://evoqins.com
+    Author URL: https://evoqins.com
     Integration: NA
     Version:V1.1
 */
