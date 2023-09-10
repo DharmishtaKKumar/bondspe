@@ -16,8 +16,9 @@ import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { SectionTitle, CustomTextInput, CustomerSlider } from "../../Components/FormElement";
 import { CustomTab } from '../../../Navigator/Tab';
 import { PrimaryButton } from "../../Components/Button";
-import { FundMangerModal } from "../../Components/Modal/fund-manager";
+import { FundMangerModal } from "../../Components/Modal";
 import { AreaChart } from "../../Components/Chart";
+import { FundCard } from "../../Components/Cards";
 
 // tab bar data 
 const TAB_DATA = [
@@ -33,6 +34,16 @@ const FUNDTAB_DATA = [
     {
         id: 1,
         label: 'Sector'
+    },
+];
+
+const FUNDDETAIL = [
+    {
+        id: 1,
+        image: require('../../../Assets/images/birla.png'),
+        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
+        equity: 'Equity',
+        smallcap: 'Small cap'
     },
 ];
 
@@ -131,7 +142,7 @@ export default function FundDetail(props) {
         setFocusId(data);
     };
 
-    const _closeFundMangerModalVisible = (status) => {
+    const _handleFundMangerModalVisible = (status) => {
         setFundMangerModalVisible(status);
     };
 
@@ -186,8 +197,12 @@ export default function FundDetail(props) {
         setTenure(tenure);
     }
 
+    const _handleChartFilter = (id) => {
+        setChartFilterId(id);
+    }
+
     //INLINE component 
-    const FundDetail = (props, type) => {
+    const FundDetail = (props) => {
         return (
             <View style={[Styles.paddingTop16, Styles.paddingHorizontal16, Styles.borderRadius16]}>
                 <View style={[Styles.width140]}>
@@ -195,24 +210,29 @@ export default function FundDetail(props) {
 
                         {
                             props.type == 2 ?
-                                <Image source={require("../../../Assets/images/high_risk.png")}
-                                    style={[Styles.Width44, Styles.height22]} />
+                                <View>
+                                    <Image source={require("../../../Assets/images/high_risk.png")}
+                                        style={[Styles.Width44, Styles.height22]} />
+
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.poppinsSemiBold, Styles.colorRed]}>
+                                        {props.value}
+                                    </Text>
+                                </View>
 
                                 :
-                                <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
-                                    {props.title}
-                                </Text>
-                        }
-
-                        {
-                            props.type == 2 ?
-                                <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.poppinsSemiBold, Styles.colorRed]}>
-                                    {props.value}
-                                </Text>
-                                :
-                                <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                    {props.value}
-                                </Text>
+                                <View>
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
+                                        {props.title}
+                                    </Text>
+                                    <View style={[Styles.row]}>
+                                        <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.InterMedium, Styles.colorBlack]}>
+                                            {/* ₹ */} {props.symbol}
+                                        </Text>
+                                        <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                            {props.value}
+                                        </Text>
+                                    </View>
+                                </View>
                         }
                     </View>
                 </View>
@@ -223,17 +243,27 @@ export default function FundDetail(props) {
     //INLINE component for accordian header
     const _renderHeader = (section, _, is_active) => {
         return (
-            <TouchableOpacity style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.paddingTop16, Styles.spaceBetween]}
-                activeOpacity={CONSTANTS.activeOpacity}
-                onPress={() => _handleAccordianHeader(section, is_active)}>
-                <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                    Other details
-                </Text>
+            <View>
+                <TouchableOpacity style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.paddingTop16, Styles.spaceBetween]}
+                    activeOpacity={CONSTANTS.activeOpacity}
+                    onPress={() => _handleAccordianHeader(section, is_active)}>
+                    <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                        Other details
+                    </Text>
 
-                <Icon name={'smallback_arrow'}
-                    size={CONSTANTS.Width24}
-                    style={[Styles.colorBlack]} />
-            </TouchableOpacity>
+                    <Icon name={'smallback-arrow'}
+                        size={CONSTANTS.Width24}
+                        style={[Styles.colorBlack]} />
+                </TouchableOpacity>
+
+                {
+                    (is_active == true) ?
+                        null
+                        :
+
+                        < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16]} />}
+            </View>
+
         )
     }
 
@@ -241,7 +271,6 @@ export default function FundDetail(props) {
     // INLINE component - accordian content
     const _renderContent = () => {
         return (
-
             // Fund portfolio
             <View style={[Styles.paddingTop24, Styles.paddingBottom24, Styles.paddingHorizontal16]}>
                 <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack]}>
@@ -289,7 +318,7 @@ export default function FundDetail(props) {
                     <View style={[Styles.paddingTop16, Styles.marginTop16, Styles.paddingHorizontal16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}>
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => _closeFundMangerModalVisible(true)}
+                            onPress={() => _handleFundMangerModalVisible(true)}
                             style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
                             <View style={[Styles.column]}>
                                 <Text style={[Styles.fontSize14, Styles.paddingBottom4, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlack]}>
@@ -299,14 +328,14 @@ export default function FundDetail(props) {
                                     Oct 2022 - Present
                                 </Text>
                             </View>
-                            <Icon name={'smallback_arrow'}
+                            <Icon name={'smallback-arrow'}
                                 size={CONSTANTS.Width24}
                                 style={[Styles.colorBlack, Styles.transForm270]} />
                         </TouchableOpacity>
 
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => _closeFundMangerModalVisible(true)}
+                            onPress={() => _handleFundMangerModalVisible(true)}
                             style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
                             <View style={[Styles.column]}>
                                 <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.paddingBottom4, Styles.poppinsMedium, Styles.colorBlack]}>
@@ -316,7 +345,7 @@ export default function FundDetail(props) {
                                     Oct 2022 - Present
                                 </Text>
                             </View>
-                            <Icon name={'smallback_arrow'}
+                            <Icon name={'smallback-arrow'}
                                 size={CONSTANTS.Width24}
                                 style={[Styles.colorBlack, Styles.transForm270]} />
                         </TouchableOpacity>
@@ -326,62 +355,66 @@ export default function FundDetail(props) {
         )
     }
 
-
-    const _handleChartFilter = (id) => {
-        setChartFilterId(id);
+    // INLINE component - invested amount
+    const InvestedDetails = (amountDetails) => {
+        return (
+            <View>
+                <View style={[Styles.row, Styles.paddingTop16, Styles.spaceBetween]}>
+                    <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorBlack]}>
+                        {/* Invested amount */} {amountDetails.label}
+                    </Text>
+                    <View style={[Styles.row]}>
+                        <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.InterMedium, Styles.colorBlack]}>
+                            {/* ₹ */} {amountDetails.symbol}
+                        </Text>
+                        <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorBlack]}>
+                            {/* ₹5,00009 */} {amountDetails.value}
+                        </Text>
+                    </View>
+                </View>
+            </View>
+        )
     }
+
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
+            <ScrollView bounces={false}
+                overScrollMode={'never'}
+                keyboardShouldPersistTaps={'always'}
+                showsVerticalScrollIndicator={false}
+                ref={scrollRef}
+                onScroll={_handleScroll}
+                scrollToOverflowEnabled={true}
+                contentContainerStyle={[activeSection.length == 0]}>
+
+                <View style={[Styles.paddingTop16]}>
+                    <View style={[Styles.position, Styles.marginTop16, Styles.paddingHorizontal16]}>
+
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={() => _handleGoBack()}>
+                            <Icon name={'smallback-arrow'}
+                                size={CONSTANTS.Width32}
+                                style={[Styles.transForm90, Styles.colorBlack, Styles.backgroundColorTealishBlue, Styles.borderRadius42]} />
+                        </TouchableOpacity>
+                    </View>
 
 
-            <View style={[Styles.paddingTop16]}>
-                <View style={[Styles.position, Styles.marginTop16, Styles.paddingHorizontal16]}>
-                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        onPress={() => _handleGoBack()}>
-                        <Icon name={'smallback_arrow'}
-                            size={CONSTANTS.Width32}
-                            style={[Styles.transForm90, Styles.colorBlack, Styles.backgroundColorTealishBlue, Styles.borderRadius42]} />
-                    </TouchableOpacity>
-                </View>
-
-                <ScrollView bounces={false}
-                    overScrollMode={'never'}
-                    keyboardShouldPersistTaps={'always'}
-                    showsVerticalScrollIndicator={false}
-                    ref={scrollRef}
-                    onScroll={_handleScroll}
-                    scrollToOverflowEnabled={true}
-                    contentContainerStyle={[activeSection.length == 0]}>
 
                     {/* fund card */}
+
                     <View style={[Styles.paddingTop52, Styles.paddingHorizontal16]}>
-                        <View style={[Styles.width328, Styles.marginBottom8, Styles.backgroundColorSkyBlue, Styles.borderRadius16, Styles.marginRight8]}>
-                            <View style={[Styles.row, Styles.backgroundColorSmokeWhite, Styles.borderRadius8, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
-                                <Image source={require('../../../Assets/images/birla.png')}
-                                    style={[Styles.Width48, Styles.height48]}
-                                    resizeMode='contain' />
-                                <View style={[Styles.width231, Styles.paddingLeft14]}>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                        Aditya Birla Sun Life Digital India Fund Direct Growth
-                                    </Text>
-                                </View>
 
-                            </View>
-                            <View style={[Styles.row, Styles.paddingLeft70, Styles.marginTop8, Styles.marginBottom14]}>
-                                <TouchableOpacity style={[Styles.borderWidth1, Styles.borderColorBlue, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingVertical4]}>
-                                    <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorBlue]}>
-                                        Equity
-                                    </Text>
-                                </TouchableOpacity>
-                                <TouchableOpacity style={[Styles.borderWidth1, Styles.borderColorBlue, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingVertical4, Styles.marginLeft4]}>
-                                    <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorBlue]}>
-                                        Small cap
-                                    </Text>
-                                </TouchableOpacity>
-
-                            </View>
-                        </View>
+                        {/* <FundCard/> */}
+                        <FlatList data={FUNDDETAIL}
+                            showsVerticalScrollIndicator={false}
+                            renderItem={({ item, index }) => {
+                                return (
+                                    <FundCard data={item}
+                                        type={3} />
+                                )
+                            }}
+                            keyExtractor={item => item.id} />
                     </View>
 
                     {/* area chart */}
@@ -400,15 +433,19 @@ export default function FundDetail(props) {
                         <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
                             <View style={[Styles.row]}>
                                 <FundDetail title={'NAV (24 Jun 2023)'}
-                                    value={`₹256`} />
+                                    symbol={`₹`}
+                                    value={`256`} />
                                 <FundDetail title={'Fund size'}
-                                    value={`₹580 Cr`} />
+                                    symbol={`₹`}
+                                    value={`580 Cr`} />
                             </View>
                             <View style={[Styles.row]}>
                                 <FundDetail title={'Min SIP'}
-                                    value={`₹580 Cr`} />
+                                    symbol={`₹`}
+                                    value={`580 Cr`} />
                                 <FundDetail title={'Min Lumpsum'}
-                                    value={`₹500`} />
+                                    symbol={`₹`}
+                                    value={`500`} />
                             </View>
 
                             <View style={[Styles.row]}>
@@ -429,9 +466,8 @@ export default function FundDetail(props) {
 
                     <View style={[Styles.paddingTop16]}>
 
-                        {/* spi/ lumpsum calculator */}
+                        {/* returns calculator */}
                         <SectionTitle title={'Return calculator'} />
-
 
                         <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.marginHorizontal16]} >
                             {/* custom tab bar */}
@@ -505,28 +541,19 @@ export default function FundDetail(props) {
                                 </Fragment>
 
                                 <View style={[Styles.column]}>
-                                    <View style={[Styles.row, Styles.paddingTop16, Styles.spaceBetween]}>
-                                        <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorBlack]}>
-                                            Invested amount
-                                        </Text>
-                                        <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorBlack]}>
-                                            ₹5,00009
-                                        </Text>
-                                    </View>
-                                    <View style={[Styles.row, Styles.paddingTop16, Styles.spaceBetween]}>
-                                        <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorBlack]}>
-                                            Est. returns
-                                        </Text>
-                                        <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorBlack]}>
-                                            ₹12,0000
-                                        </Text>
-                                    </View>
+                                    <InvestedDetails label={'Invested amount'}
+                                        symbol={'₹'}
+                                        value={' 5,00009'} />
+                                    <InvestedDetails label={'Est. returns'}
+                                        symbol={'₹'}
+                                        value={'12,0000'} />
                                     <View style={[Styles.row, Styles.paddingTop16, Styles.marginBottom16, Styles.spaceBetween]}>
                                         <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsMedium, Styles.colorBlue]}>
                                             Total value
                                         </Text>
                                         <Text style={[Styles.fontSize16, Styles.lineHeight19, Styles.poppinsMedium, Styles.colorBlack]}>
-                                            ₹5,12,009
+                                             <Text style={[Styles.fontSize16, Styles.lineHeight19, Styles.InterMedium, Styles.colorBlack]} > ₹ </Text>
+                                       {`5,12,009`}
                                         </Text>
                                     </View>
                                 </View>
@@ -545,24 +572,21 @@ export default function FundDetail(props) {
                                 onChange={_updateAccordian} />
                         </Fragment>
 
-
                         {/* line */}
-                        <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16]} />
-
+                        {/* < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16]} /> */}
 
                         {/* primary button */}
                         <View style={[Styles.paddingTop44, Styles.marginBottom38]}>
                             <PrimaryButton label={'Invest now'} />
                         </View>
                     </View>
-                </ScrollView>
-            </View>
-
+                </View>
+            </ScrollView>
             {
                 fundMangerModalVisible == true &&
                 <FundMangerModal
                     show={fundMangerModalVisible}
-                    onClose={_closeFundMangerModalVisible} />
+                    onClose={() => _handleFundMangerModalVisible(false)} />
             }
         </SafeAreaView >
     )

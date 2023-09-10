@@ -814,6 +814,9 @@ export default StyleSheet.create({
 	},
 
 	// padding top
+	paddingTop2: {
+		...BASE.paddingTop2
+	},
 	paddingTop4: {
 		...BASE.paddingTop4
 	},

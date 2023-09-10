@@ -2,7 +2,7 @@
 /*
     File: fund-summary.js
     Description:  fund summary screen
-    Auther URL: https://evoqins.com
+    Author URL: https://evoqins.com
     Integration: NA
     Version:V1.1
 */

@@ -2,7 +2,7 @@
  * Description : index file for the auth
  *  Author URI : https://evoqins.com
  * Integrations :
- * Veriosn : v1.1
+ * Version : v1.1
 */
 
 import Introduction from "./introduction";

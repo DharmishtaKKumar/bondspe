@@ -72,6 +72,7 @@ export default function Portfolio() {
 
                 <SectionTitle title={'Your investments'} />
 
+                {/* investment summary card */}
                 <View style={[Styles.paddingHorizontal16]}>
                     <InvestmentSummaryCard />
                 </View>
@@ -81,17 +82,17 @@ export default function Portfolio() {
                         My holdings
                     </Text>
                     <View style={[Styles.row, Styles.borderRadius16, Styles.backgroundColorLightViolet, Styles.paddingHorizontal10]}>
-                        <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlue, Styles.paddingRight16]}>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlue]}>
                             All
                         </Text>
-                        <Icon name={'back_arrow'}
+                        <Icon name={'smallback-arrow'}
                             size={CONSTANTS.Width24}
-                            color={COLORS.BLACK}
-                            style={[Styles.transForm90]} />
+                            color={COLORS.BLACK} />
                     </View>
 
                 </View>
 
+                {/* portfolio card */}
                 <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
                     <FlatList data={HOLDINGS}
                         bounces={false}

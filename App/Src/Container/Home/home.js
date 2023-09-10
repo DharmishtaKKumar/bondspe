@@ -4,7 +4,7 @@
  * Description : home screen for the app
  *  Author URI : https://evoqins.com
  * Integrations :
- * Veriosn : v1.1
+ * Version : v1.1
 */
 
 import React, { useState, useEffect, useRef, useContext, Fragment } from 'react';
@@ -323,7 +323,8 @@ export default function Home() {
                                 keyExtractor={(item, i) => `key-${i}`}
                                 renderItem={({ item }) => {
                                     return (
-                                        <FundCard data={item} />
+                                        <FundCard data={item}
+                                        type={2} />
                                     )
                                 }} />
 
