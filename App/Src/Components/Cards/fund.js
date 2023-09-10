@@ -7,15 +7,15 @@
     Version: V1.1
 */
 
-
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Fragment, memo } from 'react';
 import { View, Text, Image, TouchableOpacity } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 
 // manual import
 import { CONSTANTS, Styles } from '../../../Theme';
 
-export default function FundCard(props) {
+export default memo(FundCard);
+function FundCard(props) {
 
     // navigation declaration
     const navigation = useNavigation();
@@ -108,30 +108,26 @@ export default function FundCard(props) {
             {
                 (props.type == 3) ?
                     null
-                    :
-                    <View>
+                :
+                    <Fragment>
                         {/* border */}
                         < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey]} />
 
                         <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop8, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
-                            <Details
-                                label={'AUM'}
+                            <Details label={'AUM'}
                                 symbol={'₹'}
-                                value={'4,755.89 Cr'}
-                            />
-                            <Details
-                                label={'CHGR'}
+                                value={'4,755.89 Cr'} />
+
+                            <Details label={'CHGR'}
                                 value={'36.19%'}
-                                year={' (3Y)'}
-                            />
-                            <Image
-                                source={require('../../../Assets/images/high-risk.png')}
+                                year={' (3Y)'} />
+
+                            <Image source={require('../../../Assets/images/high-risk.png')}
                                 style={[Styles.height36, Styles.width55]}
                                 resizeMode='cover' />
                         </View>
-                    </View>
+                    </Fragment>
             }
-
         </View>
     )
 }

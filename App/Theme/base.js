@@ -197,6 +197,9 @@ export default StyleSheet.create({
 	backgroundColorButteryWhite:{
 		backgroundColor:COLOURS.BUTTERY_WHITE
 	},
+	backgroundColorOrangeYellowLight:{
+		backgroundColor:COLOURS.BUTTERY_WHITE
+	},
 
 	backgroundColorPrimary: {
 		backgroundColor: COLOURS.PRIMARY_COLOR
@@ -419,6 +422,16 @@ export default StyleSheet.create({
 	colorRed: {
 		color: COLOURS.RED
 	},
+	colorTomatoRed:{
+		color: COLOURS.TOMATO_RED
+	},
+	colorOrangeYellow:{
+		color: COLOURS.ORANGE_YELLOW
+	},
+	colorLiver:{
+		color: COLOURS.LIVER
+	},
+
 	colorLightRed: {
 		color: COLOURS.LIGHT_RED
 	},
@@ -449,7 +462,12 @@ export default StyleSheet.create({
 	colorDarkYellow: {
 		color: COLOURS.DARK_YELLOW
 	},
-
+	colorGrey:{
+		color:COLOURS.GREY
+	},
+	colorDarkGreen:{
+		color:COLOURS.DARK_GREEN
+	},
 
 
 
@@ -920,6 +938,10 @@ export default StyleSheet.create({
 		width: CONSTANTS.Width32,
 		height: CONSTANTS.Width32,
 	},
+	heightWidth34: {
+		width: CONSTANTS.Width34,
+		height: CONSTANTS.Width34,
+	},
 	heightWidth36: {
 		width: CONSTANTS.Width36,
 		height: CONSTANTS.Width36,
@@ -1132,6 +1154,9 @@ export default StyleSheet.create({
 	width170: {
 		width: CONSTANTS.Width170
 	},
+	width173: {
+		width: CONSTANTS.Width173
+	},
 	width210: {
 		width: CONSTANTS.Width210
 	},
@@ -1305,6 +1330,9 @@ export default StyleSheet.create({
 	},
 	height153: {
 		height: CONSTANTS.Width153
+	},
+	height156: {
+		height: CONSTANTS.Width156
 	},
 	height186: {
 		height: CONSTANTS.Width186

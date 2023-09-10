@@ -20,6 +20,8 @@ export default function SIPCalender(props) {
     const [dateSelected, setDateSelected] = useState(props.defaultDate)
     const [datesAllowed, setDatesAllowed] = useState(props.datesAllowed);
 
+
+
     useEffect(() => {
         let day = props.defaultDate;
 
@@ -38,85 +40,70 @@ export default function SIPCalender(props) {
 
     // handling close
     const _onClose = () => {
+        setVisible(false);
         props.onClose();
     }
-    
+
     // handling confirm
     const _onConfirm = () => {
+        console.log('confirm date functio is working');
         props.onSelectDate(dateSelected);
     }
-    
+
     return (
-        <Modal animationType={'fade'}
+        <Modal
+            animationType={'fade'}
             statusBarTranslucent
             transparent
-            visible={visible}
-            onRequestClose={() => _onClose()}>
+            visible={visible}>
+            <View style={[Styles.flexOne, Styles.center, Styles.backgroundColorBlur]}>
 
-            <View style={[Styles.flexOne, Styles.justifyCenter, Styles.paddingHorizontal10, Styles.backgroundColorModal]}>
-                <View style={[Styles.width328, Styles.borderRadius16, Styles.backgroundColorWhite, Styles.overFlow, Styles.alignSelfCenter]}>
+                <View style={[Styles.width360, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.position, Styles.bottom0, Styles.padding16, Styles.backgroundColorSmokeWhite]}>
 
                     {/* header */}
-                    <View style={[Styles.fullWidth, Styles.paddingHorizontal16, Styles.paddingTop16]}>
-                        <View style={[Styles.rowSpaceCenter, Styles.marginBottom8]}>
-                            <Text style={[Styles.manropeBold, Styles.fontSize20, Styles.lineHeight30, Styles.colorRaisinBlack]}>Choose an SIP date</Text>
-
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => _onClose()}>
-                                <Icon name={'close'}
-                                    size={CONSTANTS.Width24}
-                                    color={COLORS.RAISIN_BLACK} />
-                            </TouchableOpacity>
-                        </View>
-
-                        {/* header subtitle */}
-                        <Text style={[Styles.manropeMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlackOvile, Styles.fullWidth80]}>
-                            SIP date will remain same for all months unless changed.
+                    <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
+                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight19, Styles.colorBlack]}>
+                            Choose date
                         </Text>
 
-                        {/* seperator line */}
-                        <View style={[Styles.borderBottomWidth1, Styles.borderBottomColorGrey, Styles.marginTop12]} />
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={() => _onClose()}
+                            style={[Styles.heightWidth32, Styles.backgroundColorTealishBlue, Styles.borderRadius32, Styles.center]}>
+                            <Icon name={'close'}
+                                size={CONSTANTS.Width19}
+                                color={COLORS.BLACK} />
+                        </TouchableOpacity>
                     </View>
 
+
                     {/* content */}
-                    <View style={[Styles.row, Styles.spaceBetween, Styles.flexWrap, Styles.marginVertical16, Styles.overFlow, Styles.paddingHorizontal4, Styles.fullWidth]}>
+                    <View style={[Styles.row, Styles.spaceBetween, Styles.flexWrap, Styles.marginVertical16, Styles.overFlow, Styles.paddingHorizontal4, Styles.fullWidth, Styles.marginTop16]}>
                         {
                             SIP_DATES.map((item, index) => {
                                 return (
-                                    <TouchableOpacity style={[Styles.center, Styles.heightWidth32, Styles.borderRadius4, (dateSelected == item) ? Styles.backgroundColorPrimary : Styles.backgroundColorVistaWhite, { margin: CONSTANTS.Width6 }]}
+                                    <TouchableOpacity style={[Styles.center, Styles.heightWidth34, Styles.borderRadius16, (dateSelected == item) ? Styles.backgroundColorLightViolet : Styles.backgroundColorSmokeWhite, { margin: CONSTANTS.Width6 }]}
                                         activeOpacity={CONSTANTS.activeOpacity}
                                         disabled={!datesAllowed.includes(item)}
                                         onPress={() => _onSelect(item)}>
-                                        <Text style={[Styles.manropeMedium, Styles.fontSize14, Styles.lineHeight20, Styles.textAlignCenter, (dateSelected == item) ? [Styles.colorWhite] : [Styles.colorRaisinBlack], datesAllowed.includes(item) == false && { opacity: 0.2 }]}>
+                                        <Text style={[Styles.manropeMedium, Styles.fontSize14, Styles.lineHeight20, Styles.textAlignCenter, (dateSelected == item) ? [Styles.colorBlue] : [Styles.colorBlack], datesAllowed.includes(item) == false && { opacity: 0.2 }]}>
                                             {item}
                                         </Text>
                                     </TouchableOpacity>
-
                                 );
                             })
                         }
                     </View>
 
-                    <View style={[Styles.alignItemsFlexEnd, Styles.marginBottom16, Styles.marginRight16]}>
-                        <View style={[Styles.rowCenter]}>
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => _onClose()}
-                                disabled={false}
-                                style={[Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.borderRadius8, Styles.borderColorPrimary, Styles.borderWidth1, Styles.marginRight16]}>
-                                <Text style={[Styles.manropeBold, Styles.colorPrimary, Styles.fontSize14, Styles.lineHeight20]}>
-                                    Cancel
-                                </Text>
-                            </TouchableOpacity>
+                    <View style={[Styles.width328, Styles.row, Styles.center,Styles.paddingVertical8,Styles.marginTop16,Styles.backgroundColorLightViolet, Styles.borderRadius24]}>
 
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => _onConfirm()}
-                                disabled={dateSelected.length == 0}
-                                style={[Styles.backgroundColorPrimary, Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.borderRadius8]}>
-                                <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
-                                    Confirm
-                                </Text>
-                            </TouchableOpacity>
-                        </View>
+                        <Icon name={'information'}
+                            size={CONSTANTS.Width20}
+                            color={COLORS.BLUE} />
+                        
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight21, Styles.colorBlack,Styles.marginLeft8]}>
+                            Lorem Ipsum has been the industry'sLorem
+                        </Text>
+
                     </View>
                 </View>
             </View>
