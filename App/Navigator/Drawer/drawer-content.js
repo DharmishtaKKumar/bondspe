@@ -21,12 +21,15 @@ export default function DrawerContent({ navigation }) {
     // close drawer
     function _closeDrawer() {
         navigation.closeDrawer();
+        console.log('close')
     }
 
     // handle navigation 
     function _handleNavigation(navigationId) {
         // _navigateTo(navigationId);
-        setNavigationId(navigationId);
+        navigation.navigate(navigationId)
+        // setNavigationId(navigationId);
+        console.log('navigation',navigationId )
     }
 
 

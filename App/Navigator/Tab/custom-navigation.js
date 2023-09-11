@@ -38,8 +38,7 @@ export default function CustomHeader(props) {
 
             {/* user name */}
             {(props.type == 1) &&
-                <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.lineHeight26,
-                Styles.colorOrngoonGreen, Styles.marginLeft16]}>
+                <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.lineHeight26, Styles.colorBlack, Styles.marginLeft16]}>
                     {props.label}
                 </Text>
             }

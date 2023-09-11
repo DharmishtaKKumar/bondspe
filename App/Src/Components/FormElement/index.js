@@ -17,4 +17,4 @@ import Header from "./header";
 import RadioGroup from "./radio-group";
 
 
-export { CustomTextInput, PhoneInput, OTPInput, SectionTitle, CustomerSlider, SearchInput, Header, RadioGroup, AmountTextInput }
+export { CustomTextInput, PhoneInput, OTPInput, SectionTitle, CustomerSlider, SearchInput, Header, RadioGroup, AmountTextInput}
