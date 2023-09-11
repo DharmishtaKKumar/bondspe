@@ -1,0 +1,144 @@
+
+/*
+    File: verify-pan.js
+    Description:  verify pan screen
+    Author URL: https://evoqins.com
+    Integration: NA
+    Version:V1.1
+*/
+
+import React, { useState, useRef, useEffect } from 'react';
+import { View, SafeAreaView, KeyboardAvoidingView, ScrollView } from 'react-native';
+import { useNavigation } from "@react-navigation/native";
+
+// manual import
+import { Styles, CONSTANTS, COLORS } from '../../../Theme';
+import { CustomHeader } from '../../../Navigator/Tab';
+import { Statusbar } from '../../Components/Banner';
+import { CustomTextInput } from '../../Components/FormElement';
+import { PrimaryButton } from '../../Components/Button';
+
+
+
+export default function VerifyPan(props) {
+
+    // navigatioin and useRef variable
+    const navigation = useNavigation();
+    const panRef = useRef();
+
+    // useState variable
+    const [panNumber, setPanNumber] = useState('');
+    const [panNumberError, setPanNumberError] = useState('');
+    const [focusId, setFocusId] = useState('');
+    const [apiLoading, setApiLoading] = useState(false);
+    const [validInput, setValidInput] = useState(false);
+
+
+    // clear error message
+    useEffect(() => {
+        setPanNumberError('');
+        setValidInput(false);
+    }, [panNumber]);
+    // text input functions for focus
+    const _onFocusAnimation = (data) => {
+        setFocusId(data);
+    };
+
+    // text input functions for blur
+    const _onBlurAnimation = () => {
+        setFocusId('');
+    }
+
+    // const handle pan
+    const _handleVerifyPan = () => {
+        const is_valid = validateFields();
+        if (is_valid) {
+            setValidInput(true);
+            setPanNumberError('Your PAN is valid.');
+            navigation.navigate('personaldetails')
+        }
+    }
+
+    // validating all the fields
+    const validateFields = () => {
+        const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
+        if (panNumber.length == 0) {
+            setPanNumberError('PAN card number is required');
+            panRef.current.focus();
+            return false;
+        }
+        if (panNumber.length != 10) {
+            setPanNumberError('Enter a valid PAN number');
+            panRef.current.focus();
+            return false;
+        }
+        if (!pan_regex.test(panNumber)) {
+            setPanNumberError('Enter a valid PAN number');
+            panRef.current.focus();
+            return false;
+        }
+        return true;
+    };
+    return (
+
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
+            forceInset={CONSTANTS.forceInset}>
+            {/* status bar */}
+            <Statusbar />
+
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+                enabled={true}
+                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
+
+                <ScrollView bounces={false}
+                    overScrollMode={'never'}
+                    keyboardShouldPersistTaps={'always'}
+                    contentContainerStyle={Styles.flexGrowOne}
+                    showsVerticalScrollIndicator={false}>
+
+                    {/* custom header */}
+                    <CustomHeader type={1}
+                        label={"Account setup"} />
+
+                    {/* pan input */}
+                    <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+                        <CustomTextInput id={'pan'}
+                            label={'Enter your PAN number*'}
+                            placeholder={'Eg:EHU890IK7'}
+                            value={panNumber}
+                            autoCapitalize='characters'
+                            focusId={focusId}
+                            editable={true}
+                            inputRef={panRef}
+                            placeholderTextColor={COLORS.LIGHT_GREY}
+                            onFocus={() => _onFocusAnimation('pan')}
+                            onEndEditing={() => _onBlurAnimation()}
+                            onSubmitEditing={() => panRef.current.focus()}
+                            returnKeyType={'next'}
+                            keyboardType={'default'}
+                            secureTextEntry={false}
+                            autoCompleteType={'off'}
+                            selectionColor={COLORS.GREY}
+                            error={panNumberError}
+                            maxLength={10}
+                            validInput={validInput}
+                            inputbutton={false}
+                            onChangeText={value => {
+                                setPanNumber(value);
+                            }} />
+                    </View>
+
+                </ScrollView>
+
+                {/* get otp button */}
+                <View style={[Styles.marginBottom24]}>
+                    <PrimaryButton label={"Verify & continue"}
+                        loading={apiLoading}
+                        isDisabled={false}
+                        onPress={_handleVerifyPan} />
+                </View>
+
+            </KeyboardAvoidingView>
+        </SafeAreaView >
+    )
+}

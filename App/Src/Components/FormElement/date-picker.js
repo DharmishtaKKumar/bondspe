@@ -1,0 +1,106 @@
+
+
+/*
+ *   File : datepicker.js
+ *   Author URI : https://evoqueinnovativelab.com
+ *   Description : custom datepicker component
+ *   Integrations : NA
+ *   Version : v1.1
+ */
+
+import React, { useState, useEffect } from "react";
+import { View, Text, TouchableOpacity } from "react-native";
+
+
+// manual import
+import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { CustomCalender } from "../Modal";
+
+export default function DatePicker(props) {
+
+    // useState variables
+    const [calendarVisible, setCalendarVisible] = useState(false);
+    const [maxDate, setMaxDate] = useState('');
+    const [dateofbirth, setDateofbirth] = useState(props.value);
+
+    useEffect(() => {
+        let today = new Date();
+        let year = today.getFullYear();
+        let month = today.getMonth();
+        let day = today.getDate() - 1;
+        let max_date = new Date(year, month, day);
+        setMaxDate(max_date);
+    }, []);
+
+    useEffect(() => {
+        setDateofbirth(props.value);
+    }, [props.value]);
+
+    const _openCalendar = () => {
+        setCalendarVisible(true);
+    }
+
+    const _closeCalendar = () => {
+        setCalendarVisible(false);
+    }
+
+    const _confirmDate = (data) => {
+        console.log('data |', data);
+        props.onConfirm(data);
+        setCalendarVisible(false);
+    }
+
+    let { label, error } = { ...props };
+
+    return (
+        <View>
+            {/* label */}
+            {
+                (label != undefined) &&
+                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, Styles.paddingBottom8]}
+                    numberOfLines={1}
+                    ellipsizeMode={'tail'}>
+                    {label}
+                </Text>
+            }
+            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                onPress={() => _openCalendar(true)}>
+                <View style={[Styles.height52, Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.borderWidth1]}>
+                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, dateofbirth ? Styles.colorBlack : Styles.colorLightGray]}>
+                        {dateofbirth ? dateofbirth : 'DD - MM - YYYY'}
+                    </Text>
+                    <Icon name='calendar'
+                        size={CONSTANTS.Width24}
+                        color={COLORS.BLACK} />
+                </View>
+            </TouchableOpacity>
+
+            {/* error */}
+            {
+                <View style={[Styles.height24, Styles.marginTop4]}>
+                    {
+                        (error != undefined && error.length != 0) ?
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, (validInput) ? Styles.colorDarkGreen : Styles.colorRed]}
+                                numberOfLines={1}>
+                                {(validInput) ? error : '* ' + error}
+                            </Text>
+                            :
+                            <View />
+                    }
+                </View>
+            }
+
+            {/* calendar modal */}
+            {
+                calendarVisible == true &&
+                <CustomCalender show={calendarVisible}
+                    dateSelected={dateofbirth}
+                    selectedType={props.type}
+                    initialDate={maxDate}   // to show 18 years ago
+                    maxDate={maxDate}   // to avoid selecting under 18 years
+                    onClose={_closeCalendar}
+                    onConfirm={_confirmDate} />
+            }
+        </View>
+    )
+}

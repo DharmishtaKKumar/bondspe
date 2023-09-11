@@ -6,8 +6,9 @@
  *   Version : v1.1
  */
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, TouchableOpacity, SafeAreaView, ScrollView } from 'react-native';
+import { useDrawerStatus } from '@react-navigation/drawer';
 
 
 // manual import 
@@ -16,8 +17,24 @@ import { Styles, CONSTANTS, COLORS } from '../../Theme';
 
 export default function DrawerContent({ navigation }) {
 
+    const isDrawerOpen = useDrawerStatus() === 'open';
+
+    // useRef variable
+
+    const scrollRef = useRef(null);
     const [navigationId, setNavigationId] = useState("");
 
+    // scroll to top
+    useEffect(() => {
+        if (isDrawerOpen) {
+            scrollRef.current.scrollTo({
+                x: 0,
+                y: 0, // Required
+                animated: true
+            })
+        }
+    }, [isDrawerOpen]);
+    
     // close drawer
     function _closeDrawer() {
         navigation.closeDrawer();
@@ -27,6 +44,7 @@ export default function DrawerContent({ navigation }) {
     function _handleNavigation(navigationId) {
         // _navigateTo(navigationId);
         setNavigationId(navigationId);
+
     }
 
 
@@ -68,9 +86,10 @@ export default function DrawerContent({ navigation }) {
 
             <ScrollView bounces={false}
                 overScrollMode={'never'}
-                showsVerticalScrollIndicator={false}>
+                showsVerticalScrollIndicator={false}
+                ref={scrollRef}>
 
-                <View style={[Styles.width258, Styles.backgroundColorWhite,Styles.borderBottomRightRadius24]}>
+                <View style={[Styles.width258, Styles.backgroundColorWhite, Styles.borderBottomRightRadius24]}>
 
                     {/* back navigation button */}
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -149,7 +168,7 @@ export default function DrawerContent({ navigation }) {
                         </Text>
                     </TouchableOpacity>
 
-                    <TouchableOpacity style={[Styles.marginTop8,Styles.marginBottom59]} activeOpacity={CONSTANTS.activeOpacity}>
+                    <TouchableOpacity style={[Styles.marginTop8, Styles.marginBottom59]} activeOpacity={CONSTANTS.activeOpacity}>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.underLine, Styles.marginLeft22]}>
                             Privacy policy & FAQ
                         </Text>
