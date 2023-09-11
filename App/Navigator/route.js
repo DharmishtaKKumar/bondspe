@@ -30,6 +30,7 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 import { COLORS, CONSTANTS } from '../Theme';
 import DrawerContent from './Drawer/drawer-content';
 import { TabElement } from './Tab';
+import { VerifyPan, personaldetails } from '../Src/Container/KYC';
 
 
 
@@ -93,6 +94,7 @@ function Tabs() {
                     paddingBottom: CONSTANTS.Width16,
                 }
             }}>
+
             <Tab.Screen name='home'
                 component={Home}
                 options={({ route }) => ({
@@ -184,6 +186,7 @@ function Login() {
 function Unlock() {
     return (
         <Stack.Navigator headerShown='none'>
+
             <Stack.Screen name='unlock'
                 component={unlock}
                 options={{
@@ -241,6 +244,22 @@ function SingIn() {
                 }} />
             <Stack.Screen name='fundSummary'
                 component={FundSummary}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: true,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+            <Stack.Screen name='verifypan'
+                component={VerifyPan}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: true,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+            <Stack.Screen name='personaldetails'
+                component={personaldetails}
                 options={{
                     headerShown: false,
                     gestureEnabled: true,

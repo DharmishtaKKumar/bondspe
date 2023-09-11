@@ -21,6 +21,10 @@ export default function SIPCalender(props) {
     const [datesAllowed, setDatesAllowed] = useState(props.datesAllowed);
 
 
+    useEffect(() => {
+        setVisible(props.show);
+    }, [props.show]);
+
 
     useEffect(() => {
         let day = props.defaultDate;
@@ -94,13 +98,13 @@ export default function SIPCalender(props) {
                         }
                     </View>
 
-                    <View style={[Styles.width328, Styles.row, Styles.center,Styles.paddingVertical8,Styles.marginTop16,Styles.backgroundColorLightViolet, Styles.borderRadius24]}>
+                    <View style={[Styles.width328, Styles.row, Styles.center, Styles.paddingVertical8, Styles.marginTop16, Styles.backgroundColorLightViolet, Styles.borderRadius24]}>
 
                         <Icon name={'information'}
                             size={CONSTANTS.Width20}
                             color={COLORS.BLUE} />
-                        
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight21, Styles.colorBlack,Styles.marginLeft8]}>
+
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight21, Styles.colorBlack, Styles.marginLeft8]}>
                             Lorem Ipsum has been the industry'sLorem
                         </Text>
 

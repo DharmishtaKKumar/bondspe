@@ -2,7 +2,7 @@
 /*
     File: fund-summary.js
     Description:  fund summary screen
-    Author URL: https://evoqins.com
+    Auther URL: https://evoqins.com
     Integration: NA
     Version:V1.1
 */
@@ -156,8 +156,9 @@ export default function FundSummary(props) {
     // handle sip calender
 
     function _handleSipCalender() {
-        console.log('sip calender working');
         setSipCalendarVisible(true);
+        console.log('sip calender working');
+
     }
 
     return (

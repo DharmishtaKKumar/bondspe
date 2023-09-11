@@ -299,6 +299,10 @@ export default function Home() {
         )
     }
 
+    // handle navigation
+    function _handleKyc(){
+        navigation.navigate('verifypan');
+    }
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -416,7 +420,8 @@ export default function Home() {
 
                     {/* kyc status */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
-                        <KYCStatusCard />
+                        <KYCStatusCard 
+                        onPress={_handleKyc}/>
                     </View>
 
                     {/* spi/ lumpsum calculator */}
