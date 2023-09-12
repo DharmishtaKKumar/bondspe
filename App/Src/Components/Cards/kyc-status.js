@@ -16,6 +16,10 @@ import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 export default memo(KYCStatusCard);
 function KYCStatusCard(props) {
 
+
+    function _handleNavigation(){
+        props.onPress();
+    }
     return (
         <ImageBackground source={require('../../../Assets/images/kyc_status.png')}
             style={[Styles.width328, Styles.height130, Styles.backgroundColorBlue, Styles.borderRadius12]}>
@@ -24,6 +28,7 @@ function KYCStatusCard(props) {
                     Start your wealth creation today
                 </Text>
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                    onPress={_handleNavigation}
                     style={[Styles.row, Styles.alignItemsCenter]}>
                     <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight24, Styles.colorWhite, Styles.marginTop8]}>
                         Create your account

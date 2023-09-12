@@ -209,7 +209,7 @@ export default StyleSheet.create({
 	backgroundColorGreen: {
 		...BASE.backgroundColorGreen
 	},
-	backgroundColorOrangeYellowLight:{
+	backgroundColorOrangeYellowLight: {
 		...BASE.backgroundColorOrangeYellowLight
 	},
 
@@ -423,6 +423,9 @@ export default StyleSheet.create({
 	borderColorHaiti: {
 		...BASE.borderColorHaiti
 	},
+	borderColorDarkGreen: {
+		...BASE.borderColorDarkGreen
+	},
 
 	borderBottomColorTopaz: {
 		...BASE.borderBottomColorTopaz
@@ -464,7 +467,7 @@ export default StyleSheet.create({
 	colorOrangeYellow: {
 		...BASE.colorOrangeYellow
 	},
-	colorLiver:{
+	colorLiver: {
 		...BASE.colorLiver
 	},
 	colorLightRed: {

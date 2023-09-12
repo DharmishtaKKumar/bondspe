@@ -387,6 +387,9 @@ export default StyleSheet.create({
 	borderColorTealishBlue: {
 		borderColor: COLOURS.TEALISH_BLUE
 	},
+	borderColorDarkGreen: {
+		borderColor: COLOURS.DARK_GREEN
+	},
 
 
 

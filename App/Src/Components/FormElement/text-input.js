@@ -8,15 +8,21 @@
 
 
 import React, { Fragment } from 'react';
-import { View, Text, TextInput } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity } from 'react-native';
 
 // manual import
-import { Styles, COLORS } from "../../../Theme";
+import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+
 
 
 export default function CustomTextInput(props) {
 
-    let { id, label, value, placeholder, onChangeText, onSubmitEditing, placeholderTextColor, editable, autoFocus, returnKeyType, keyboardType, secureTextEntry, autoCompleteType, autoCapitalize, maxLength, onFocus = () => { }, onBlur = () => { }, selectionColor, error, focusId, inputRef, disabled } = { ...props };
+    // handle send otp
+    function _handleSendOtp() {
+        props.onSendOtp();
+    }
+
+    let { id, label, value, placeholder, onChangeText, onSubmitEditing, placeholderTextColor, editable, autoFocus, returnKeyType, keyboardType, secureTextEntry, autoCompleteType, autoCapitalize, maxLength, onFocus = () => { }, onBlur = () => { }, selectionColor, error, focusId, inputRef, disabled, validInput, inputbutton } = { ...props };
 
     return (
         <Fragment>
@@ -31,39 +37,58 @@ export default function CustomTextInput(props) {
             }
             {/* add popins font */}
             {/* text input */}
-            <TextInput style={[Styles.height52, Styles.paddingHorizontal16,Styles.borderRadius12, Styles.borderWidth1, (focusId == id ) ? Styles.borderColorBlue :  Styles.borderColorGrey,
-            Styles.poppinsRegular, Styles.fontSize14,Styles.colorBlack]}
-                selectionColor={selectionColor}
-                placeholderTextColor={placeholderTextColor}
-                autoCorrect={false}
-                spellCheck={false}
-                value={value}
-                editable={editable}
-                ref={inputRef}
-                onFocus={() => onFocus(id)}
-                returnKeyType={returnKeyType}
-                secureTextEntry={secureTextEntry}
-                keyboardType={keyboardType}
-                maxLength={maxLength}
-                autoCapitalize={autoCapitalize}
-                autoCompleteType={autoCompleteType}
-                importantForAutofill={'no'}
-                onBlur={onBlur()}
-                autoFocus={autoFocus}
-                textAlignVertical={props.multiline == true ? 'top' : 'center'}
-                placeholder={placeholder}
-                onChangeText={onChangeText}
-                onSubmitEditing={onSubmitEditing}
-                {...props} />
+            <View style={[Styles.height52, Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.borderWidth1,
+            (validInput && focusId == id) ? Styles.borderColorDarkGreen : (focusId == id) ? Styles.borderColorBlue : Styles.borderColorGrey]}>
+                <TextInput style={[Styles.height52, Styles.poppinsRegular, Styles.fontSize14, Styles.colorBlack, Styles.flexOne]}
+                    selectionColor={selectionColor}
+                    placeholderTextColor={placeholderTextColor}
+                    autoCorrect={false}
+                    spellCheck={false}
+                    value={value}
+                    editable={editable}
+                    ref={inputRef}
+                    onFocus={() => onFocus(id)}
+                    returnKeyType={returnKeyType}
+                    secureTextEntry={secureTextEntry}
+                    keyboardType={keyboardType}
+                    maxLength={maxLength}
+                    autoCapitalize={autoCapitalize}
+                    autoCompleteType={autoCompleteType}
+                    importantForAutofill={'no'}
+                    onBlur={onBlur()}
+                    autoFocus={autoFocus}
+                    textAlignVertical={props.multiline == true ? 'top' : 'center'}
+                    placeholder={placeholder}
+                    onChangeText={onChangeText}
+                    onSubmitEditing={onSubmitEditing}
+                    {...props} />
+
+                {(validInput) &&
+                    <Icon name={'valid-check'}
+                        size={CONSTANTS.Width16}
+                        color={COLORS.DARK_GREEN} />
+                }
+
+                {
+                    (inputbutton) &&
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        onPress={_handleSendOtp}>
+                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue,
+                        Styles.borderBottomWidth1, Styles.borderColorBlue]}>Send OTP</Text>
+                    </TouchableOpacity>
+                }
+
+            </View>
+
 
             {/* error */}
             {
                 <View style={[Styles.height24, Styles.marginTop4]}>
                     {
                         (error != undefined && error.length != 0) ?
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize9, Styles.colorRed, Styles.lineHeight14]}
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, (validInput) ? Styles.colorDarkGreen : Styles.colorRed]}
                                 numberOfLines={1}>
-                                {'* '}{error}
+                                {(validInput) ? error : '* ' + error}
                             </Text>
                             :
                             <View />

@@ -12,6 +12,7 @@ import FundSortModal from "./sort-fund";
 import FundMangerModal from "./fund-manager";
 import SIPDatesModal from "./sip-dates";
 import OrderStatusModal from "./order-status";
+import CustomCalender from "./Calender";
 
-export { WelcomeModal, AMCFilterModal, FundSortModal, FundMangerModal, SIPDatesModal, OrderStatusModal }
+export { WelcomeModal, AMCFilterModal, FundSortModal, FundMangerModal, SIPDatesModal, OrderStatusModal, CustomCalender }
 
