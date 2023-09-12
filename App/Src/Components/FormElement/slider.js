@@ -20,13 +20,13 @@ function Slider(props) {
 
     // handling slider
     const _handleSlider = (data) => {
-        props.onValuesChange(data[0],props.type);
+        props.onValuesChange(data[0], props.type);
     }
 
     // custom marker of slider
     const CustomMarker = () => {
         return (
-            <View style={[Styles.heightWidth24, Styles.marginLeft32]}>
+            <View style={[Styles.heightWidth24, (props.max == props.values) && Styles.marginRight44]}>
                 <Image source={require('../../../Assets/images/knob.png')}
                     defaultSource={require('../../../Assets/images/knob.png')}
                     style={[{ height: '100%', width: '100%' }]}
@@ -47,6 +47,7 @@ function Slider(props) {
                 unselectedStyle={[Styles.backgroundColorPeriwinkle]}
                 step={props.step}
                 markerOffsetY={12}
+                markerOffsetX={24}
                 containerStyle={[Styles.height34]}
                 markerContainerStyle={[Styles.heightWidth24]}
                 customMarker={CustomMarker}

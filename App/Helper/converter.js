@@ -5,23 +5,26 @@
 export const _formatToRupees = (val) => {
     var amount = Number(val).toFixed();
     amount = amount.toString();
+    console.log("amount ::=>", amount);
     var last_three = amount.substring(amount.length - 3);
     var other_numbers = amount.substring(0, amount.length - 3);
     if (other_numbers != '')
         last_three = ',' + last_three;
     var res = other_numbers.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + last_three;
+    console.log('res ::=>',res);
     return res;
 }
 
 // for converting amount value to amount in words
 export const _amountInWords = (val) => {
+    console.log('value for amount fix :;=>',val);
     if (val >= 10000000) {
-        val = (val / 10000000).toFixed() + ' crore';
+        val = (val / 10000000).toFixed(2) + ' crore';
     } else if (val >= 100000) {
-        val = (val / 100000).toFixed() + ' Lac';
+        val = (val / 100000).toFixed(2) + ' Lac';
     }
     else if (val >= 1000) {
-        val = (val / 1000).toFixed() + ' k';
+        val = (val / 1000).toFixed(2) + ' k';
     }
     return val;
 }

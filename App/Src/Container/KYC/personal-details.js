@@ -16,7 +16,7 @@ import SplashScreen from 'react-native-splash-screen';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { CustomHeader } from '../../../Navigator/Tab';
 import { Statusbar } from '../../Components/Banner';
-import { SectionTitle, CustomTextInput, DatePicker, RadioGroup } from '../../Components/FormElement';
+import { SectionTitle, CustomTextInput, DatePicker, RadioGroup, FileSelector } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 
 
@@ -185,11 +185,11 @@ export default function PersonalDetails(props) {
         console.log('type ::=>', type);
         if (type == 1) {
             setGender(data);
-        } else if(type == 2){
+        } else if (type == 2) {
             setMaritalStatus(data);
-        } else if(type == 3){
+        } else if (type == 3) {
             setTaxPayingStatus(data);
-        }else{
+        } else {
             setNationalityStatus(data);
         }
     }
@@ -354,6 +354,10 @@ export default function PersonalDetails(props) {
                             label={"Are you a tax-paying resident in any other country?"}
                             selectedItem={nationalityStatus}
                             onSelectItem={_handleSelectItem} />
+
+                        <FileSelector
+                            label={"Are you a tax-paying resident in any other country?"}
+                            error={"error"} />
                     </View>
                 </ScrollView>
 

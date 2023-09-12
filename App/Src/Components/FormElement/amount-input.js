@@ -35,10 +35,12 @@ function AmountTextInput(props) {
         if (Number(formatted_value) != 0) {
             formatted_value = _formatToRupees(formatted_value);
             setValue(formatted_value);
+            
         }
         //  else {
         //     setValue('');
         // }
+
     }, [value]);
 
     function _onfocus() {
@@ -60,34 +62,32 @@ function AmountTextInput(props) {
                 </View>
             }
             <View style={[Styles.height48, Styles.row, Styles.alignItemsCenter, Styles.borderWidth1, Styles.borderRadius12, Styles.paddingHorizontal16, (props.focusId == props.id) ? Styles.borderColorBlue : Styles.borderColorGrey]}>
-                <Text style={[Styles.InterMedium, Styles.fontSize18, Styles.lineHeight20, Styles.colorBlack,Styles.marginRight8 ]}>
+                <Text style={[Styles.InterMedium, Styles.fontSize18, Styles.lineHeight20, Styles.colorBlack, Styles.marginRight8]}>
                     ₹
                 </Text>
-                <View style={[Styles.flexOne, Styles.height48]}>
-                    <TextInput value={value}
-                        ref={props.inputRef}
-                        keyboardType={props.keyboardType}
-                        returnKeyType={props.returnKeyType}
-                        editable={props.editable != undefined ? props.editable : true}
-                        maxLength={props.maxLength}
-                        placeholder={props.placeHolder}
-                        placeholderTextColor={COLORS.LIGHT_GREY}
-                        autoCorrect={false}
-                        spellCheck={false}
-                        cursorColor={COLORS.PRIMARY_COLOR}
-                        onSubmitEditing={props.onSubmitEditing}
-                        onFocus={() => _onfocus()}
-                        onBlur={() => _onBlur()}
-                        style={[Styles.poppinsMedium, Styles.fontSize18, Styles.colorBlack, Styles.flexOne]}
-                        onChangeText={(val) => {
-                            let new_val = val.replace(/[^\w\s]/gi, '');
-                            new_val = Number(new_val) == 0 ? new_val : new_val.slice(0, props.maxLength).replace(/^0+/, '');
-                            props.onChangeText(Number(new_val));
-                        }} />
 
-                </View>
-
-
+                <TextInput value={value}
+                    ref={props.inputRef}
+                    keyboardType={props.keyboardType && props.keyboardType}
+                    returnKeyType={props.returnKeyType && props.returnKeyType}
+                    editable={props.editable != undefined ? props.editable : true}
+                    maxLength={props.maxLength && maxLength}
+                    placeholder={props.placeHolder && props.placeHolder}
+                    placeholderTextColor={COLORS.LIGHT_GREY}
+                    autoCorrect={false}
+                    spellCheck={false}
+                    cursorColor={COLORS.PRIMARY_COLOR}
+                    style={[Styles.poppinsMedium, Styles.fontSize18, Styles.colorBlack, Styles.fullWidth, Styles.height48]}
+                    onFocus={() => _onfocus()}
+                    onBlur={() => _onBlur()}
+                    onChangeText={(val) => {
+                        let new_val = val.replace(/[^\w\s]/gi, '');
+                        new_val = Number(new_val) == 0 ? new_val : new_val.slice(0, props.maxLength).replace(/^0+/, '');
+                        props.onChangeText(Number(new_val));
+                        setValue(val);
+                    }}
+                    onSubmitEditing={props.onSubmitEditing}
+                />
             </View>
             <View style={[Styles.height24]}>
                 {

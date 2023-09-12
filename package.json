@@ -27,6 +27,7 @@
     "react-native-document-picker": "^9.0.1",
     "react-native-encrypted-storage": "^4.0.3",
     "react-native-gesture-handler": "^2.12.1",
+    "react-native-image-picker": "^7.0.0",
     "react-native-linear-gradient": "^2.8.2",
     "react-native-reanimated": "^3.4.2",
     "react-native-responsive-linechart": "^5.7.1",
