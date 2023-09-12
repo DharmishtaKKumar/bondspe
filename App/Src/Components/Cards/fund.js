@@ -24,6 +24,7 @@ function FundCard(props) {
     const [data, setData] = useState(props.data);
 
     useEffect(() => {
+        console.log('last item ::=>', props.lastItem);
         setData(props.data);
     }, []);
 
@@ -54,7 +55,7 @@ function FundCard(props) {
     }
 
     return (
-        <View style={[(props.type == 2) ? [Styles.width281] : [Styles.width328], Styles.marginBottom8, Styles.backgroundColorSkyBlue, Styles.borderRadius16, Styles.marginRight8]}>
+        <View style={[(props.type == 2) ? [Styles.width281] : [Styles.width328], Styles.marginBottom8, Styles.backgroundColorSkyBlue, Styles.borderRadius16, (props.lastItem == false) && Styles.marginRight8]}>
 
             {/* company information */}
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
@@ -108,7 +109,7 @@ function FundCard(props) {
             {
                 (props.type == 3) ?
                     null
-                :
+                    :
                     <Fragment>
                         {/* border */}
                         < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey]} />

@@ -200,6 +200,9 @@ export default StyleSheet.create({
 	backgroundColorOrangeYellowLight: {
 		backgroundColor: COLOURS.BUTTERY_WHITE
 	},
+	backgroundColorOslaGrey: {
+		backgroundColor: COLOURS.OSLA_GREY
+	},
 
 	backgroundColorPrimary: {
 		backgroundColor: COLOURS.PRIMARY_COLOR
@@ -687,6 +690,9 @@ export default StyleSheet.create({
 	marginBottom24: {
 		marginBottom: CONSTANTS.Width24
 	},
+	marginBottom32: {
+		marginBottom: CONSTANTS.Width32
+	},
 	marginBottom38: {
 		marginBottom: CONSTANTS.Width38
 	},
@@ -789,6 +795,9 @@ export default StyleSheet.create({
 	},
 	marginRight24: {
 		marginRight: CONSTANTS.Width24
+	},
+	marginRight44: {
+		marginRight: CONSTANTS.Width44
 	},
 
 	// padding right
@@ -1421,6 +1430,9 @@ export default StyleSheet.create({
 	},
 
 	// opacity
+	opacity0: {
+		opacity: CONSTANTS.opacity0
+	},
 	opacity12: {
 		opacity: CONSTANTS.opacity12
 	},
@@ -1444,6 +1456,9 @@ export default StyleSheet.create({
 	},
 	opacity90: {
 		opacity: CONSTANTS.opacity90
+	},
+	opacity100: {
+		opacity: CONSTANTS.opacity100
 	},
 
 
@@ -1697,6 +1712,10 @@ export default StyleSheet.create({
 	borderColorTopaz: {
 		borderColor: COLOURS.TOPAZ
 	},
+	borderColorBlur: {
+		borderColor: COLOURS.BLUR
+	},
+
 
 	// height on height dimension
 	heightOnDeviceHeight256: {

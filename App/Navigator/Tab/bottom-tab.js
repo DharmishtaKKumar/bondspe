@@ -18,7 +18,9 @@ const LABELS = ['Home', 'Life goals', 'Explore fund', 'Portfolio'];
 
 export default function TabElement(props) {
     return (
-        <View style={[Styles.alignItemsCenter, Styles.Width75, Styles.borderTopWidth2, (props.isFocused) ? Styles.borderColorBlue : Styles.borderColorWhite]}>
+        <View style={[Styles.alignItemsCenter, Styles.Width75]}>
+            <View style={[Styles.height2, Styles.fullWidth, Styles.backgroundColorBlue,(props.isFocused) ? Styles.opacity100 : Styles.opacity0]} />
+
             <Icon name={ICONS[props.index]}
                 size={CONSTANTS.Width24}
                 color={(props.isFocused) ? COLORS.BLUE : COLORS.BLACK}
