@@ -17,5 +17,4 @@ import Header from "./header";
 import RadioGroup from "./radio-group";
 import DatePicker from "./date-picker";
 
-
 export { CustomTextInput, PhoneInput, OTPInput, SectionTitle, CustomerSlider, SearchInput, Header, RadioGroup, AmountTextInput, DatePicker }

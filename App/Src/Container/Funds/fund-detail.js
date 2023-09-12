@@ -14,7 +14,7 @@ import Accordion from 'react-native-collapsible/Accordion';
 //manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { SectionTitle, CustomTextInput, CustomerSlider } from "../../Components/FormElement";
-import { CustomTab } from '../../../Navigator/Tab';
+import { CustomHeader, CustomTab } from '../../../Navigator/Tab';
 import { PrimaryButton } from "../../Components/Button";
 import { FundMangerModal } from "../../Components/Modal";
 import { AreaChart } from "../../Components/Chart";
@@ -389,21 +389,14 @@ export default function FundDetail(props) {
                 contentContainerStyle={[activeSection.length == 0]}>
 
                 <View style={[Styles.paddingTop16]}>
-                    <View style={[Styles.position, Styles.marginTop16, Styles.paddingHorizontal16]}>
-
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => _handleGoBack()}>
-                            <Icon name={'smallback-arrow'}
-                                size={CONSTANTS.Width32}
-                                style={[Styles.transForm90, Styles.colorBlack, Styles.backgroundColorTealishBlue, Styles.borderRadius42]} />
-                        </TouchableOpacity>
+                    <View style={[Styles.row, Styles.position, Styles.marginBottom22]}>
+                        <CustomHeader
+                            type={1}
+                            label={"Fund details"} />
                     </View>
 
-
-
                     {/* fund card */}
-
-                    <View style={[Styles.paddingTop52, Styles.paddingHorizontal16]}>
+                    <View style={[Styles.paddingTop66, Styles.paddingHorizontal16]}>
 
                         {/* <FundCard/> */}
                         <FlatList data={FUNDDETAIL}
@@ -552,8 +545,8 @@ export default function FundDetail(props) {
                                             Total value
                                         </Text>
                                         <Text style={[Styles.fontSize16, Styles.lineHeight19, Styles.poppinsMedium, Styles.colorBlack]}>
-                                             <Text style={[Styles.fontSize16, Styles.lineHeight19, Styles.InterMedium, Styles.colorBlack]} > ₹ </Text>
-                                       {`5,12,009`}
+                                            <Text style={[Styles.fontSize16, Styles.lineHeight19, Styles.InterMedium, Styles.colorBlack]} > ₹ </Text>
+                                            {`5,12,009`}
                                         </Text>
                                     </View>
                                 </View>

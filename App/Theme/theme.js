@@ -237,6 +237,9 @@ export default StyleSheet.create({
 	backgroundColorLightViolet: {
 		...BASE.backgroundColorLightViolet
 	},
+	backgroundColorLightGrey: {
+		...BASE.backgroundColorLightGrey
+	},
 	backgroundColorWhite: {
 		...BASE.backgroundColorWhite
 	},
@@ -554,6 +557,9 @@ export default StyleSheet.create({
 	marginHorizontal16: {
 		...BASE.marginHorizontal16
 	},
+	marginHorizontal62: {
+		...BASE.marginHorizontal62
+	},
 
 	// margin top
 	marginTop2: {
@@ -676,7 +682,12 @@ export default StyleSheet.create({
 	paddingBottom96: {
 		...BASE.paddingBottom96
 	},
-
+	paddingBottom120: {
+		...BASE.paddingBottom120
+	},
+	paddingBottom162: {
+		...BASE.paddingBottom162
+	},
 
 
 	// marginBottom
@@ -694,6 +705,12 @@ export default StyleSheet.create({
 	},
 	marginBottom16: {
 		...BASE.marginBottom16
+	},
+	marginBottom18: {
+		...BASE.marginBottom18
+	},
+	marginBottom22: {
+		...BASE.marginBottom22
 	},
 	marginBottom24: {
 		...BASE.marginBottom24
@@ -722,8 +739,14 @@ export default StyleSheet.create({
 	marginBottom70: {
 		...BASE.marginBottom70
 	},
+	marginBottom72: {
+		...BASE.marginBottom72
+	},
 	marginBottom60: {
 		...BASE.marginBottom60
+	},
+	marginBottom62: {
+		...BASE.marginBottom62
 	},
 
 	// margin left
@@ -952,6 +975,9 @@ export default StyleSheet.create({
 	heightWidth40: {
 		...BASE.heightWidth40
 	},
+	heightWidth44: {
+		...BASE.heightWidth44
+	},
 	heightWidth48: {
 		...BASE.heightWidth48
 	},
@@ -990,6 +1016,9 @@ export default StyleSheet.create({
 	},
 	Width16: {
 		...BASE.Width16
+	},
+	width18: {
+		...BASE.width18
 	},
 	width24: {
 		...BASE.width24
@@ -1162,6 +1191,9 @@ export default StyleSheet.create({
 	width236: {
 		...BASE.width236
 	},
+	width244: {
+		...BASE.width244
+	},
 	Width246: {
 		...BASE.Width246
 	},
@@ -1229,6 +1261,9 @@ export default StyleSheet.create({
 	},
 	height17: {
 		...BASE.height17
+	},
+	height18: {
+		...BASE.height18
 	},
 	height20: {
 		...BASE.height20
@@ -1425,6 +1460,9 @@ export default StyleSheet.create({
 	},
 	paddingHorizontal38: {
 		...BASE.paddingHorizontal38
+	},
+	paddingHorizontal62: {
+		...BASE.paddingHorizontal62
 	},
 	paddingHorizontal118: {
 		...BASE.paddingHorizontal118

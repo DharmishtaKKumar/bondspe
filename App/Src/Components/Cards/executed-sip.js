@@ -1,0 +1,72 @@
+
+/*
+    File: executed-sip.js
+    Description: executed sip card component
+    Author URL: https://evoqins.com
+    Integration: NA
+    Version:V1.1
+*/
+
+import React, { useState, useEffect } from "react";
+import { View, Text, Image } from "react-native";
+
+//manual imports 
+import { Styles, COLORS, CONSTANTS } from "../../../Theme";
+
+export default function ExecutedSIPCard(props) {
+
+    //useState variables
+    const [data, setData] = useState(props.data);
+
+    useEffect(() => {
+        setData(props.data)
+    }, [props.data]);
+
+    // console.log('data', data)
+
+    // INLINE COMPONENT for the card details
+    const Details = (props) => {
+        return (
+            <View style={[Styles.column]}>
+                <Text style={[Styles.fontSize14, Styles.poppinsRegular, Styles.lineHeight26, Styles.colorLiteLightGrey]}>
+                    {props.title}
+                </Text>
+                <View style={[Styles.row]}>
+                    <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.InterMedium, Styles.colorBlack]}>
+                        {props.symbol}
+                    </Text>
+                    <Text style={[Styles.fontSize16, Styles.poppinsSemiBold, Styles.lineHeight26, props.value == 'Success' ? Styles.colorGreen : Styles.colorBlack]}>
+                        {props.value}
+                    </Text>
+                </View>
+            </View>
+        )
+    }
+
+    return (
+        <View style={[Styles.width328, Styles.borderRadius16, Styles.marginBottom16, Styles.marginLeft16, Styles.backgroundColorSmokeWhite]}>
+            <View style={[Styles.paddingTop16, Styles.paddingHorizontal16, Styles.row]}>
+                <Image source={props.data.image}
+                    style={[Styles.heightWidth44]} />
+                <View style={[Styles.width244, Styles.paddingLeft8]}>
+                    <Text style={[Styles.fontSize14, Styles.poppinsSemiBold, Styles.lineHeight24, Styles.colorBlack]}>
+                        {props.data.title}
+                    </Text>
+                </View>
+            </View>
+            < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16]} />
+            <View style={[Styles.row, Styles.spaceBetween, Styles.paddingVertical16, Styles.paddingHorizontal16]}>
+                <Details
+                    title={'Amount'}
+                    symbol={`₹`}
+                    value={props.data.amount} />
+                <Details
+                    title={'Date'}
+                    value={props.data.date} />
+                <Details
+                    title={'Status'}
+                    value={props.data.status} />
+            </View>
+        </View>
+    )
+}
