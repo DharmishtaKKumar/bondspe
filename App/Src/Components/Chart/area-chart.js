@@ -6,7 +6,7 @@
  * Version : v1.1
 */
 
-import React, { useRef, memo } from "react";
+import React, { useRef, memo, useState, useEffect } from "react";
 import { View, Text, Image, FlatList, TouchableOpacity } from 'react-native';
 import { Chart, VerticalAxis, HorizontalAxis, Line } from 'react-native-responsive-linechart'
 
@@ -95,9 +95,22 @@ export default memo(AreaChart);
 function AreaChart(props) {
 
     const lineRef = useRef();
+    const [selectedTenure, setSelectedTenure] = useState(null)
 
-    const _handleTenure = (item) => {
-        props.handleFilter(item.filter_type);
+    useEffect(() => {
+        if (props.selectedTenure == null) {
+            setSelectedTenure(null)
+            console.log('dcndcn')
+        } else {
+            console.log('entered')
+            setSelectedTenure(FILTERDATA.id)
+        }
+        console.log('tenure', selectedTenure)
+    })
+
+    const _handleTenure = (id) => {
+        console.log('handletenure')
+        setSelectedTenure(id);
         lineRef.current?.setTooltipIndex(0);
     }
 
@@ -194,9 +207,9 @@ function AreaChart(props) {
                             <TouchableOpacity style={[Styles.row]}
                                 activeOpacity={CONSTANTS.activeOpacity}
                                 hitSlop={Styles.hitSlop5}
-                                onPress={() => _handleTenure(item)}>
-                                <View style={[Styles.marginRight16, Styles.paddingVertical8, Styles.borderRadius8]}>
-                                    <Text style={[Styles.fontSize12, Styles.lineHeight17, Styles.textAlignCenter, Styles.paddingHorizontal12, Styles.poppinsRegular, Styles.colorBlack]}>
+                                onPress={() => _handleTenure(item.id)}>
+                                <View style={[Styles.marginRight16, Styles.borderRadius8]}>
+                                    <Text style={[Styles.fontSize12, Styles.lineHeight17, Styles.textAlignCenter, Styles.paddingHorizontal12, selectedTenure == null ? [Styles.backgroundColorWhite] : [Styles.backgroundColorLightViolet], Styles.paddingVertical8, Styles.borderRadius8, Styles.poppinsRegular, Styles.colorBlack]}>
                                         {item.period}
                                     </Text>
                                 </View>

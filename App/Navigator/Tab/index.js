@@ -1,6 +1,4 @@
 
-
-
 /*
  *   File : index.js
  *   Author URI : https://evoqins.com
@@ -13,5 +11,6 @@
 import TabElement from "./bottom-tab";
 import CustomTab from "./tab";
 import TabHeader from "./header";
-import CustomHeader from "./custom-navigation"
+import CustomHeader from "./custom-navigation";
+
 export { TabHeader, CustomTab, TabElement, CustomHeader }

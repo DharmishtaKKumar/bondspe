@@ -46,7 +46,7 @@ export default function PortfolioCard(props) {
             </View>
 
             {
-                (props.type == 1) ?
+                (props.data.type == 'FUND') ?
                     <View style={[Styles.position, Styles.paddingHorizontal16, Styles.paddingTop66]}>
                         <View style={[Styles.borderRadius12, Styles.paddingHorizontal12, Styles.backgroundColorMixedBlue]}>
                             <Text style={[Styles.fontSize12, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorWhite]}>

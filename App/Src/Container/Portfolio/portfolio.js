@@ -20,6 +20,7 @@ import PortfolioCard from "../../Components/Cards/portfolio";
 HOLDINGS = [
     {
         id: 1,
+        type: 'FUND',
         image: require('../../../Assets/images/birla.png'),
         title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
         current: ' ₹25,000',
@@ -29,6 +30,7 @@ HOLDINGS = [
     },
     {
         id: 2,
+        type: 'FUND',
         image: require('../../../Assets/images/birla.png'),
         title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
         current: ' ₹25,000',
@@ -38,6 +40,7 @@ HOLDINGS = [
     },
     {
         id: 3,
+        type: 'GOAL',
         image: require('../../../Assets/images/house_goal.png'),
         title: 'Life goal: Home',
         current: ' ₹25,000',
@@ -47,6 +50,7 @@ HOLDINGS = [
     },
     {
         id: 4,
+        type: 'FUND',
         image: require('../../../Assets/images/birla.png'),
         title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
         current: ' ₹25,000',
@@ -102,8 +106,7 @@ export default function Portfolio() {
                         renderItem={({ item, index }) => {
                             return (
                                 <View style={[Styles.flexOne, Styles.paddingBottom16]}>
-                                    <PortfolioCard data={item}
-                                        type={'Fund'} />
+                                    <PortfolioCard data={item} />
                                 </View>
                             )
                         }}

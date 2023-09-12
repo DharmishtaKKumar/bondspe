@@ -62,7 +62,7 @@ function CustomTab(props) {
                                 disabled={selectedTab == item.id}
                                 hitSlop={{ top: CONSTANTS.Width16, bottom: CONSTANTS.Width16 }}
                                 onPress={() => _onPressTab(item.id)}>
-                                <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight18, Styles.marginBottom14, (item.id != selectedTab) ? Styles.colorLiver :Styles.colorBlue]}>
+                                <Text style={[ props.type ==1 ? [Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight16, Styles.marginBottom18] : [Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight18, Styles.marginBottom14], (item.id != selectedTab) ? Styles.colorLiver :Styles.colorBlue]}>
                                     {item.label}
                                 </Text>
                             </TouchableOpacity>

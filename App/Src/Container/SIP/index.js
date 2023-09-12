@@ -1,0 +1,12 @@
+
+/* File : index.js
+ * Description : index file for the listing
+ *  Author URI : https://evoqins.com
+ * Integrations :
+ * Version : v1.1
+*/
+
+import EditSip from "./edit-sip";
+import Listing from "./listing";
+
+export { Listing , EditSip};

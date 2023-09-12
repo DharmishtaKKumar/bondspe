@@ -13,5 +13,8 @@ import FundCategoryCard from "./fund-category";
 import KYCStatusCard from "./kyc-status";
 import InvestmentSummaryCard from "./investment-summary";
 import PortfolioCard from "./portfolio";
+import ExecutedSIPCard from "./executed-sip";
+import InvestedSipCard from "./invested-sip";
+import CancelledSIPCard from "./cancelled-sip";
 
-export { FundCard, GoalCard, FundCategoryCard, KYCStatusCard, InvestmentSummaryCard, PortfolioCard}
+export { FundCard, GoalCard, FundCategoryCard, KYCStatusCard, InvestmentSummaryCard, PortfolioCard, ExecutedSIPCard, InvestedSipCard, CancelledSIPCard}
