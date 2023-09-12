@@ -67,6 +67,24 @@ ACTIVE_DATA = [
         sipdate: '26 Nov 23',
         amount: '47,000'
     },
+    {
+        id: 4,
+        type: 'GOAL',
+        image: require('../../../Assets/images/house_goal.png'),
+        title: 'Life goal: Home',
+        created: ' 06 Oct 23',
+        sipdate: '26 JAN 23',
+        amount: '47,000'
+    },
+    {
+        id: 4,
+        type: 'GOAL',
+        image: require('../../../Assets/images/house_goal.png'),
+        title: 'Life goal: Home',
+        created: ' 06 Oct 23',
+        sipdate: '26 FEB 23',
+        amount: '47,000'
+    },
 ]
 
 EXECUTED_DATA = [
@@ -170,22 +188,22 @@ export default function Listing() {
 
     return (
         <SafeAreaView style={[Styles.flexOne,Styles.backgroundColorWhite]}>
-            <View style={[Styles.row, Styles.marginBottom22]}>
+            <View style={[Styles.row, Styles.marginBottom12]}>
                 <CustomHeader
                     type={1}
                     label={"Manage SIP"} />
             </View>
 
-            <CustomTab data={TAB_DATA}
-                selectedTab={selectedTab}
-                onPress={_handleSelectTab}
-                type={1} />
+            <CustomTab data= {TAB_DATA}
+                selectedTab= {selectedTab}
+                type= {1}
+                onPress= {_handleSelectTab} />
 
             <ScrollView bounces={false}
                 overScrollMode={'never'}
                 showsVerticalScrollIndicator={false}>
 
-                <View style={[Styles.paddingTop24, Styles.marginBottom62]}>
+                <View style={[Styles.paddingTop24, Styles.marginBottom621]}>
                     {
                         selectedTab == 0 ?
                             <View>
