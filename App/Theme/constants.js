@@ -1,21 +1,22 @@
 import { Dimensions } from 'react-native';
 
-let { height, width }= Dimensions.get('window');
+let { height, width } = Dimensions.get('window');
 
 export default {
-    
+
     // basic dimension
     'Width': width,
     'Height': height,
-	
+
     //fonts
-    'test' :  width * (1/360),
+    'test': width * (1 / 360),
 
     // active opacity
     'activeOpacity': 0.8,
     'activeOpacityOne': 1,
 
     // opacity
+    'opacity0': 0,
     'opacity12': 0.12,
     'opacity40': 0.40,
     'opacity48': 0.48,
@@ -23,7 +24,8 @@ export default {
     'opacity64': 0.64,
     'opacity80': 0.80,
     'opacity75': 0.90,
-    
+    'opacity100': 1,
+
 
     // width
     'WidthMinus24': width * -(24/360),
@@ -177,8 +179,8 @@ export default {
 
 
     // special properties
-    'FullHeight' : '100%',
-    'FullWidth' : '100%',
+    'FullHeight': '100%',
+    'FullWidth': '100%',
     'forceInset': { top: 'always', bottom: 'never' },
-    'normalHitSlop': { left: 10, right: 10, top: 10, bottom: 10},
+    'normalHitSlop': { left: 10, right: 10, top: 10, bottom: 10 },
 };

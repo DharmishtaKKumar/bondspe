@@ -96,16 +96,17 @@ export default function OrdersListing(props) {
     return (
         <SafeAreaView style={[Styles.flexOne]}>
             <View style={[Styles.backgroundColorWhite]}>
+                {/* navigation bar */}
                 <View style={[Styles.row]}>
-                    <CustomHeader
-                        type={1}
+                    <CustomHeader type={1}
                         label={"Orders"} />
                 </View>
 
+                {/* tab bar */}
                 <CustomTab data={TAB_DATA}
                     selectedTab={selectedTab}
-                    onPress={_handleSelectTab}
-                    type={1} />
+                    type={1}
+                    onPress={_handleSelectTab} />
 
                 <View style={[Styles.paddingTop32, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween]}>
                     <Text style={[Styles.fontSize16, Styles.paddingTop2, Styles.poppinsMedium, Styles.lineHeight25, Styles.colorBlack]}>

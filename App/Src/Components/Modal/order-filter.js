@@ -114,7 +114,8 @@ export default function OrderFilterModal(props) {
                         </TouchableOpacity>
                     </View>
 
-                    <ScrollView showsVerticalScrollIndicator={false}>
+                    <ScrollView showsVerticalScrollIndicator={false}
+                        bounces= {false}>
 
                         {/* filter list */}
                         <View style={[Styles.paddingTop16, Styles.paddingBottom8]}>
@@ -172,12 +173,13 @@ export default function OrderFilterModal(props) {
                     </ScrollView>
 
                     {/* buttons */}
-                    <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop46, Styles.paddingBottom16, Styles.justifyFlexEnd]}>
-                        <View style={[Styles.flexTwo, Styles.marginRight8]}>
+                    <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop46, Styles.paddingBottom16, Styles.justifyFlexEnd, Styles.flexGrowOne]}>
+                        <View style={[Styles.flexOne, Styles.marginRight8]}>
                             <SecondaryButton label={'Cancel'}
                                 onPress={() => _handleCancel()} />
                         </View>
-                        <View style={[Styles.flexTwo]}>
+                        
+                        <View style={[Styles.flexOne]}>
                             <PrimaryButton label={'Apply'}
                                 onPress={() => _handleApplyButton()} />
                         </View>

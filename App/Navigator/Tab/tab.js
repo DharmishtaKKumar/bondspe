@@ -52,7 +52,7 @@ function CustomTab(props) {
                 horizontal={true}
                 keyExtractor={(item, i) => `key-${i}`}
                 contentContainerStyle={[Styles.flexGrowOne]}
-                style={[Styles.borderBottomWidth1,Styles.borderColorLightGrey,Styles.paddingHorizontal16,Styles.paddingTop16]}
+                style={[Styles.paddingHorizontal16,Styles.paddingTop16, {zIndex: 1}]}
                 renderItem={({ item, index }) => {
                     return (
                         <View key={index}
@@ -68,11 +68,12 @@ function CustomTab(props) {
                             </TouchableOpacity>
                             {
                                 (item.id == selectedTab) &&
-                                <View style={[Styles.backgroundColorBlue, Styles.positionAbsoluteBottom, Styles.height2, Styles.fullWidth]} />
+                                <View style={[Styles.backgroundColorBlue, Styles.positionAbsoluteBottom, Styles.height2, Styles.fullWidth, Styles.borderRadius15]} />
                             }
                         </View>
                     )
                 }} />
+                <View style={[Styles.borderBottomWidth1,Styles.borderColorLightGrey, {top: -1}]}></View>
         </View>
     );
 }
