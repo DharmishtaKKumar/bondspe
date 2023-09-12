@@ -24,7 +24,7 @@ import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
 import { Home, goals } from '../Src/Container/Home';
 import { FundDetail, Funds, FundSummary } from '../Src/Container/Funds';
 import { EditSip, Listing } from '../Src/Container/SIP';
-import { ManageSIPs } from '../Src/Container/Other';
+import { OrderDetail, OrdersListing } from '../Src/Container/Order';
 import { Portfolio } from '../Src/Container/Portfolio';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin } from '../Src/Container/Auth';
 import { Store } from '../Store';
@@ -270,6 +270,18 @@ function SingIn() {
 
             <Stack.Screen name='manageSip'
                 component={Listing}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='orders'
+                component={OrdersListing}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='orderDetail'
+                component={OrderDetail}
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS

@@ -301,6 +301,9 @@ export default StyleSheet.create({
 	lineHeight21: {
 		lineHeight: CONSTANTS.Width21
 	},
+	lineHeight22: {
+		lineHeight: CONSTANTS.Width22
+	},
 	lineHeight24: {
 		lineHeight: CONSTANTS.Width24
 	},
@@ -557,6 +560,9 @@ export default StyleSheet.create({
 	},
 	marginHorizontal8: {
 		marginHorizontal: CONSTANTS.Width8
+	},
+	marginHorizontal30: {
+		marginHorizontal: CONSTANTS.Width30
 	},
 	marginHorizontal62: {
 		marginHorizontal: CONSTANTS.Width62
@@ -1149,6 +1155,9 @@ export default StyleSheet.create({
 	Width98: {
 		width: CONSTANTS.Width98
 	},
+	Width100: {
+		width: CONSTANTS.Width100
+	},
 	Width104: {
 		width: CONSTANTS.Width104
 	},
@@ -1199,6 +1208,9 @@ export default StyleSheet.create({
 	},
 	width203: {
 		width: CONSTANTS.Width203
+	},
+	width206: {
+		width: CONSTANTS.Width206
 	},
 	width231: {
 		width: CONSTANTS.Width231
@@ -1471,6 +1483,9 @@ export default StyleSheet.create({
 	},
 	paddingHorizontal16: {
 		paddingHorizontal: CONSTANTS.Width16
+	},
+	paddingHorizontal18: {
+		paddingHorizontal: CONSTANTS.Width18
 	},
 	paddingHorizontal20: {
 		paddingHorizontal: CONSTANTS.Width20

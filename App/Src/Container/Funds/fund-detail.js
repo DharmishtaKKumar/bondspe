@@ -565,11 +565,8 @@ export default function FundDetail(props) {
                                 onChange={_updateAccordian} />
                         </Fragment>
 
-                        {/* line */}
-                        {/* < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16]} /> */}
-
                         {/* primary button */}
-                        <View style={[Styles.paddingTop44, Styles.marginBottom38]}>
+                        <View style={[Styles.paddingTop44, Styles.paddingHorizontal16, Styles.marginBottom38]}>
                             <PrimaryButton label={'Invest now'} />
                         </View>
                     </View>

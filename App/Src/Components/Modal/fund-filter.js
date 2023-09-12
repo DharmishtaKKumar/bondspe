@@ -120,7 +120,7 @@ export default function AMCFilterModal(props) {
                             onPress={() => _goBack()}>
                             <Icon name={'close'}
                                 size={CONSTANTS.Width20}
-                                style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2]} />
+                                style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2, Styles.colorBlack]} />
                         </TouchableOpacity>
                     </View>
                     <ScrollView showsVerticalScrollIndicator={false}
@@ -157,7 +157,7 @@ export default function AMCFilterModal(props) {
 
                     {/* buttons */}
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop46, Styles.paddingBottom16, Styles.justifyFlexEnd]}>
-                        <View style={[Styles.flexTwo]}>
+                        <View style={[Styles.flexTwo, Styles.marginRight8]}>
                             <SecondaryButton label={'Cancel'}
                                 onPress={() => _handleCancel()} />
                         </View>

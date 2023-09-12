@@ -169,7 +169,7 @@ export default function Listing() {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne]}>
+        <SafeAreaView style={[Styles.flexOne,Styles.backgroundColorWhite]}>
             <View style={[Styles.row, Styles.marginBottom22]}>
                 <CustomHeader
                     type={1}

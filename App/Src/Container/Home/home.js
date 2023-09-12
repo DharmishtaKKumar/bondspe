@@ -554,7 +554,7 @@ export default function Home() {
                                     </Text>
                                 </View>
 
-                                <View style={[Styles.marginTop32, Styles.marginBottom16]}>
+                                <View style={[Styles.marginTop32, Styles.paddingHorizontal16, Styles.marginBottom16]}>
                                     <PrimaryButton label={"Explore fund"}
                                         loading={apiLoading}
                                         onPress={() => _handleSignout()} />

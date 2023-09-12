@@ -35,7 +35,7 @@ export default function ExecutedSIPCard(props) {
                     <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.InterMedium, Styles.colorBlack]}>
                         {props.symbol}
                     </Text>
-                    <Text style={[Styles.fontSize16, Styles.poppinsSemiBold, Styles.lineHeight26, props.value == 'Success' ? Styles.colorGreen : Styles.colorBlack]}>
+                    <Text style={[Styles.fontSize16, Styles.poppinsSemiBold, Styles.lineHeight26, props.value == 'Success' ? Styles.colorGreen : props.value == 'Failed' ? Styles.colorTomatoRed : Styles.colorBlack]}>
                         {props.value}
                     </Text>
                 </View>
