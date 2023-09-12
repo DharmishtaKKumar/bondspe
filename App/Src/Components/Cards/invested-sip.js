@@ -13,6 +13,7 @@ import { useNavigation } from "@react-navigation/native";
 
 //manual imports 
 import { Styles, CONSTANTS } from "../../../Theme";
+import { PrimaryButton, SecondaryButton } from "../Button";
 
 export default function InvestedSipCard(props) {
 
@@ -34,12 +35,8 @@ export default function InvestedSipCard(props) {
     const _editSip = () => {
         navigation.navigate('editSip', {
             data: {
-                // id: data.sip_id,
                 image: props.data.image,
-                title: props.data.title,
-                // amount: data.amount,
-                // sip_date: data.date,
-                // sip_dates: sip_dates_format
+                title: props.data.title
             }
         })
     };
@@ -110,7 +107,7 @@ export default function InvestedSipCard(props) {
                     title={'Next SIP date'}
                     value={props.data.sipdate} />
             </View>
-
+            {/* line */}
             < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16]} />
             <View style={[Styles.row, Styles.paddingHorizontal16, Styles.spaceBetween]}>
                 <Details
@@ -122,23 +119,16 @@ export default function InvestedSipCard(props) {
             </View>
 
             {/* buttons for cancel and edit the SIPs */}
-            <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingBottom24, Styles.paddingLeft52, Styles.paddingRight16]}>
-                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    onPress={() => _cancelSip()}
-                    style={[Styles.flexTwo, Styles.borderRadius24, Styles.borderWidth1, Styles.borderColorTealishBlue, Styles.backgroundColorMilkWhite, Styles.marginRight8]}>
-                    <Text style={[Styles.poppinsSemiBold, Styles.paddingVertical12, Styles.lineHeight16, Styles.textAlignCenter, Styles.fontSize14, Styles.colorBlack]}>
-                        Cancel SIP
-                    </Text>
-                </TouchableOpacity>
+            <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingBottom24, Styles.paddingLeft52]}>
+                <View style={[Styles.flexTwo, Styles.paddingRight8]}>
+                    <SecondaryButton label={'Cancel SIP'}
+                        onPress={() => _cancelSip()} />
+                </View>
 
-                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    style={[Styles.flexTwo, Styles.borderRadius24, Styles.backgroundColorBlue]}
-                    onPress={() => _editSip()}>
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.paddingVertical12, Styles.lineHeight16, Styles.textAlignCenter, Styles.colorWhite]}>
-                        Edit SIP
-                    </Text>
-                </TouchableOpacity>
-
+                <View style={[Styles.flexTwo]}>
+                    <PrimaryButton label={"Edit SIP"}
+                        onPress={() => _editSip()} />
+                </View>
             </View>
         </View>
     )

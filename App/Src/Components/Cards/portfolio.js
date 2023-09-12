@@ -13,6 +13,7 @@ import { View, Text, Image, TouchableOpacity } from "react-native";
 
 //manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
+import { PrimaryButton, SecondaryButton } from "../Button";
 
 export default function PortfolioCard(props) {
 
@@ -105,19 +106,13 @@ export default function PortfolioCard(props) {
 
             {/* redeem and invest buttons */}
             <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingBottom16, Styles.paddingLeft52, Styles.paddingRight16]}>
-                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    style={[Styles.flexTwo, Styles.borderRadius24, Styles.borderWidth1, Styles.borderColorTealishBlue, Styles.backgroundColorMilkWhite, Styles.marginRight8]}>
-                    <Text style={[Styles.poppinsSemiBold, Styles.paddingVertical12, Styles.lineHeight24, Styles.textAlignCenter, Styles.fontSize16, Styles.colorBlack]}>
-                        Redeem
-                    </Text>
-                </TouchableOpacity>
+                <View style={[Styles.flexTwo, Styles.paddingRight8]}>
+                    <SecondaryButton label={'Redeem'}/>
+                </View>
 
-                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    style={[Styles.flexTwo, Styles.borderRadius24, Styles.backgroundColorBlue]}>
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.paddingVertical12, Styles.lineHeight24, Styles.textAlignCenter, Styles.colorWhite]}>
-                        Invest more
-                    </Text>
-                </TouchableOpacity>
+                <View style={[Styles.flexTwo]}>
+                    <PrimaryButton label={"Invest more"} />
+                </View>
             </View>
         </View>
     )

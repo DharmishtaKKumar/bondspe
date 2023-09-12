@@ -16,13 +16,11 @@ import { CONSTANTS, Styles } from "../../../Theme";
 
 export default function SecondaryButton(props) {
     return (
-        <View style={[Styles.paddingHorizontal16, Styles.height48]}>
+        <View style={[Styles.height48, Styles.borderRadius24,Styles.borderWidth1,Styles.borderColorTealishBlue, Styles.backgroundColorMilkWhite, Styles.alignItemsCenter, Styles.justifyCenter]}>
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                style={[Styles.borderWidth1, Styles.borderColorTealishBlue, Styles.backgroundColorMilkWhite, Styles.borderRadius24, Styles.paddingVertical16]}
+                // style={[Styles.borderWidth1, Styles.borderColorTealishBlue, Styles.borderRadius24, Styles.paddingVertical16, props.type == 1 ? [Styles.paddingHorizontal18] : [Styles.marginHorizontal16]]}
                 onPress={() => props.onPress()}>
-
-
-                <Text style={[Styles.poppinsSemiBold, Styles.lineHeight16, Styles.paddingVertical2, Styles.textAlignCenter, Styles.fontSize16, Styles.colorBlack]}>
+                <Text style={[Styles.poppinsSemiBold, Styles.lineHeight24, Styles.textAlignCenter, Styles.fontSize16, Styles.colorBlack]}>
                     {props.label}
                 </Text>
             </TouchableOpacity>

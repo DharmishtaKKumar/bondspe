@@ -44,7 +44,8 @@ export default function DrawerContent({ navigation }) {
     // handle navigation 
     function _handleNavigation(navigationId) {
         setNavigationId(navigationId);
-        navigation.navigate(navigationId)
+        navigation.navigate(navigationId);
+        _closeDrawer();
     }
 
     // drawer item

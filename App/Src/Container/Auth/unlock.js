@@ -150,9 +150,11 @@ export default function Unlock(props) {
 
                 <View style={[Styles.marginBottom24]}>
                     {/* Continue button */}
-                    <PrimaryButton label={"Continue"}
-                        loading={apiLoading}
-                        onPress={() => _handleConfirm()} />
+                    <View style={[Styles.paddingHorizontal16]}>
+                        <PrimaryButton label={"Continue"}
+                            loading={apiLoading}
+                            onPress={() => _handleConfirm()} />
+                    </View>
 
                     <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
                         <TouchableOpacity onPress={_handleForgotPin} activeOpacity={CONSTANTS.activeOpacity}>
