@@ -1,3 +1,4 @@
+
 import { StyleSheet } from 'react-native';
 
 
@@ -13,6 +14,9 @@ export default StyleSheet.create({
 	},
 	flexGrowOne: {
 		flexGrow: 1
+	},
+	zIndexTwo: {
+		zIndex: 2
 	},
 	justifyCenter: {
 		justifyContent: 'center'
@@ -554,6 +558,11 @@ export default StyleSheet.create({
 	},
 	backgroundColorMixedBlue: {
 		backgroundColor: COLOURS.MIXED_BLUE
+	},
+
+	//margin 
+	margin16: {
+		margin: CONSTANTS.Width16
 	},
 
 	// margin horizontal
@@ -1304,7 +1313,7 @@ export default StyleSheet.create({
 	height17: {
 		height: CONSTANTS.Width17
 	},
-	height186: {
+	height18: {
 		height: CONSTANTS.Width18
 	},
 	height20: {

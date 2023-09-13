@@ -1,3 +1,4 @@
+
 import { StyleSheet } from 'react-native';
 
 import CONSTANTS from './constants';
@@ -16,6 +17,9 @@ export default StyleSheet.create({
 	},
 	flexGrowOne: {
 		...BASE.flexGrowOne
+	},
+	zIndexTwo: {
+		...BASE.zIndexTwo
 	},
 	row: {
 		...BASE.row
@@ -556,6 +560,10 @@ export default StyleSheet.create({
 		...BASE.colorLiteGreen
 	},
 
+	//margin
+	margin16: {
+		...BASE.margin16
+	},
 
 	// margin horizontal
 

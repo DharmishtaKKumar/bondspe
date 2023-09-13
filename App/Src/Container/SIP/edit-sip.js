@@ -34,6 +34,7 @@ export default function EditSip(props) {
     const [sipCalendarVisible, setSipCalendarVisible] = useState(false);
     const [sipDatesAllowed, setSipDatesAllowed] = useState([2, 5, 8]);
     const [sipDate, setSipDate] = useState(5);
+    const [apiLoading, setApiLoading] = useState(false);
 
     useEffect(() => {
         setEditData(props.route.params.data);
@@ -103,7 +104,7 @@ export default function EditSip(props) {
                             <Image source={editData.image}
                                 style={[Styles.heightWidth44]} />
 
-                            <View style={[Styles.width244, Styles.paddingLeft8]}>
+                            <View style={[Styles.flexOne, Styles.paddingLeft8]}>
                                 <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.poppinsSemiBold, Styles.colorBlack,]}>
                                     {editData.title}
                                 </Text>
@@ -151,7 +152,8 @@ export default function EditSip(props) {
 
                     <View style={[Styles.marginTop32, Styles.marginBottom16, Styles.paddingHorizontal16]}>
                         <PrimaryButton label={"Save"}
-                        />
+                            loading={apiLoading}
+                            isDisabled={false} />
                     </View>
                 </View>
             </View>

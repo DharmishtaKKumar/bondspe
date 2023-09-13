@@ -1,3 +1,4 @@
+
 /*
  *   File : sip-calender.js
  *   Author URI : https://evoqins.com
@@ -62,7 +63,7 @@ export default function SIPCalender(props) {
             visible={visible}>
             <View style={[Styles.flexOne, Styles.center, Styles.backgroundColorBlur]}>
 
-                <View style={[Styles.width360, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.position, Styles.bottom0, Styles.padding16, Styles.backgroundColorSmokeWhite]}>
+                <View style={[ Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.position, Styles.bottom0, Styles.padding16, Styles.backgroundColorSmokeWhite]}>
 
                     {/* header */}
                     <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>

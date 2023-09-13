@@ -1,4 +1,5 @@
 
+
 /* File : order-listing.js
  * Description : order listing file
  *  Author URI : https://evoqins.com
@@ -16,7 +17,7 @@ import { CustomHeader, CustomTab } from "../../../Navigator/Tab";
 import { OrderCard } from "../../Components/Cards";
 import { OrderFilterModal } from "../../Components/Modal";
 
-TAB_DATA = [
+TAB = [
     {
         id: 0,
         label: 'Life goals'
@@ -103,7 +104,7 @@ export default function OrdersListing(props) {
                 </View>
 
                 {/* tab bar */}
-                <CustomTab data={TAB_DATA}
+                <CustomTab data={TAB}
                     selectedTab={selectedTab}
                     type={1}
                     onPress={_handleSelectTab} />

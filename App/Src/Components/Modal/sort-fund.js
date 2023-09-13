@@ -1,4 +1,5 @@
 
+
 /* 
     File: sort-fund.js
     Description: sort fund filter modal
@@ -41,6 +42,7 @@ export default function FundSortModal(props) {
     const [visible, setVisible] = useState(props.show);
     const [selectedAum, setSelectedAum] = useState(props.selectedAum);
     const [selectedReturns, setSelectedReturns] = useState(props.selectedReturns);
+    const [apiLoading, setApiLoading] = useState(false);
 
 
     useEffect(() => {
@@ -135,9 +137,9 @@ export default function FundSortModal(props) {
                                     return (
                                         <View style={[Styles.marginBottom8]}>
                                             <FilterChip
-                                             chip={item}
-                                             selections={[selectedReturns]}
-                                             onSelect={_onSelectReturns} />
+                                                chip={item}
+                                                selections={[selectedReturns]}
+                                                onSelect={_onSelectReturns} />
                                         </View>
                                     )
                                 }} />
@@ -146,14 +148,19 @@ export default function FundSortModal(props) {
 
                     {/* cancel and apply button */}
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16, Styles.justifyFlexEnd, Styles.backgroundColorWhite]}>
-                        <View style={[Styles.flexTwo]}>
-                            <SecondaryButton label={'Cancel'}
+                        <View style={[Styles.flexOne, Styles.marginRight8]}>
+                            <SecondaryButton
+                                label={'Cancel'}
+                                loading={apiLoading}
+                                isDisabled={false}
                                 onPress={() => _goBack()} />
                         </View>
-                        <View style={[Styles.flexTwo]}>
-
-                            <PrimaryButton label={'Apply'}
-                                onPress={() => _handleApplyButton()}/>
+                        <View style={[Styles.flexOne]}>
+                            <PrimaryButton
+                                label={'Apply'}
+                                loading={apiLoading}
+                                isDisabled={false}
+                                onPress={() => _handleApplyButton()} />
                         </View>
                     </View>
                 </View>

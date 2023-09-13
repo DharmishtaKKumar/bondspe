@@ -72,14 +72,14 @@ export default function AMCFilterModal(props) {
 
     //useState variables
     const [visible, setVisible] = useState(props.show);
-    const [selectedId, setSelectedId] = useState(props.selectedId);
+    const [selectedId, setSelectedId] = useState([]);
 
     useEffect(() => {
         setVisible(props.show);
     }, [props.show]);
 
     useEffect(() => {
-        setSelectedId(props.selectedId);
+        setSelectedId(props.selectedId? props.selectedId : []);
     }, [props.selectedId]);
 
     // handling go back
@@ -90,8 +90,15 @@ export default function AMCFilterModal(props) {
         props.onClose();
     }
 
-    const _onSelect = (id, status) => {
-        setSelectedId(id);
+    const _onSelect = (selected_item, status) => {
+        let existing_ids = selectedId;
+        if (existing_ids.includes(selected_item) == true) {
+            // remove item have to splice it
+        } else {
+            existing_ids.push(selected_item)
+            setSelectedId([...existing_ids]);
+        }
+
     }
 
     function _handleApplyButton() {
@@ -135,7 +142,6 @@ export default function AMCFilterModal(props) {
                         </View>
 
                         {/* AMC fund names */}
-                        <View style={[Styles.width360]}>
                             <FlatList data={AMCFUNDS}
                                 horizontal={true}
                                 keyExtractor={(item, i) => `key-${i}`}
@@ -146,13 +152,11 @@ export default function AMCFilterModal(props) {
                                         <View style={[Styles.marginBottom8]}>
                                             <FilterChip
                                                 chip={item}
-                                                selections={[selectedId]}
-                                                onSelect={_onSelect}
-                                            />
+                                                selections= {selectedId}
+                                                onSelect={_onSelect} />
                                         </View>
                                     )
                                 }} />
-                        </View>
                     </ScrollView>
 
                     {/* buttons */}

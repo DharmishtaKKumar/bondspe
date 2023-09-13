@@ -61,6 +61,7 @@ export default function OrderFilterModal(props) {
     const [visible, setVisible] = useState(props.show);
     const [selectedPayment, setSelectedPayment] = useState(props.selectedPayment);
     const [selectedType, setSelectedType] = useState(props.selectedType);
+    const [apiLoading, setApiLoading] = useState(false);
 
 
     useEffect(() => {
@@ -115,7 +116,7 @@ export default function OrderFilterModal(props) {
                     </View>
 
                     <ScrollView showsVerticalScrollIndicator={false}
-                        bounces= {false}>
+                        bounces={false}>
 
                         {/* filter list */}
                         <View style={[Styles.paddingTop16, Styles.paddingBottom8]}>
@@ -125,24 +126,22 @@ export default function OrderFilterModal(props) {
                         </View>
 
                         {/* Payment */}
-                        <View style={[Styles.width360]}>
-                            <FlatList data={STATUS}
-                                horizontal={true}
-                                keyExtractor={(item, i) => `key-${i}`}
-                                showsHorizontalScrollIndicator={false}
-                                contentContainerStyle={[Styles.fullWidth, Styles.flexWrap]}
-                                renderItem={({ item, index }) => {
-                                    return (
-                                        <View style={[Styles.marginBottom8]}>
-                                            <FilterChip
-                                                chip={item}
-                                                selections={[selectedPayment]}
-                                                onSelect={_onSelectPayment}
-                                            />
-                                        </View>
-                                    )
-                                }} />
-                        </View>
+                        <FlatList data={STATUS}
+                            horizontal={true}
+                            keyExtractor={(item, i) => `key-${i}`}
+                            showsHorizontalScrollIndicator={false}
+                            contentContainerStyle={[Styles.fullWidth, Styles.flexWrap]}
+                            renderItem={({ item, index }) => {
+                                return (
+                                    <View style={[Styles.marginBottom8]}>
+                                        <FilterChip
+                                            chip={item}
+                                            selections={[selectedPayment]}
+                                            onSelect={_onSelectPayment}
+                                        />
+                                    </View>
+                                )
+                            }} />
                         {/* type list */}
                         <View style={[Styles.paddingTop16, Styles.paddingBottom8]}>
                             <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.poppinsMedium]}>
@@ -151,36 +150,39 @@ export default function OrderFilterModal(props) {
                         </View>
 
                         {/* type */}
-                        <View style={[Styles.width360]}>
-                            <FlatList data={TYPE}
-                                horizontal={true}
-                                keyExtractor={(item, i) => `key-${i}`}
-                                showsHorizontalScrollIndicator={false}
-                                contentContainerStyle={[Styles.fullWidth, Styles.flexWrap]}
-                                renderItem={({ item, index }) => {
-                                    return (
-                                        <View style={[Styles.marginBottom8]}>
-                                            <FilterChip
-                                                chip={item}
-                                                selections={[selectedType]}
-                                                onSelect={_onSelectType}
-                                            />
-                                        </View>
-                                    )
-                                }} />
-                        </View>
-
+                        <FlatList data={TYPE}
+                            horizontal={true}
+                            keyExtractor={(item, i) => `key-${i}`}
+                            showsHorizontalScrollIndicator={false}
+                            contentContainerStyle={[Styles.fullWidth, Styles.flexWrap]}
+                            renderItem={({ item, index }) => {
+                                return (
+                                    <View style={[Styles.marginBottom8]}>
+                                        <FilterChip
+                                            chip={item}
+                                            selections={[selectedType]}
+                                            onSelect={_onSelectType}
+                                        />
+                                    </View>
+                                )
+                            }} />
                     </ScrollView>
 
                     {/* buttons */}
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop46, Styles.paddingBottom16, Styles.justifyFlexEnd, Styles.flexGrowOne]}>
                         <View style={[Styles.flexOne, Styles.marginRight8]}>
-                            <SecondaryButton label={'Cancel'}
+                            <SecondaryButton
+                                label={'Cancel'}
+                                loading={apiLoading}
+                                isDisabled={false}
                                 onPress={() => _handleCancel()} />
                         </View>
-                        
+
                         <View style={[Styles.flexOne]}>
-                            <PrimaryButton label={'Apply'}
+                            <PrimaryButton
+                                label={'Apply'}
+                                loading={apiLoading}
+                                isDisabled={false}
                                 onPress={() => _handleApplyButton()} />
                         </View>
                     </View>

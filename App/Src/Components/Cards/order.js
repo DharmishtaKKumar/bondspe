@@ -1,3 +1,4 @@
+
 /*
     File: invested-sip.js
     Description: invested sip card component
@@ -68,12 +69,12 @@ export default function OrderCard(props) {
 
     return (
         <View style={[Styles.paddingHorizontal16]}>
-            <View style={[Styles.width328, Styles.borderRadius16, Styles.marginBottom16, Styles.backgroundColorSmokeWhite]}>
+            <View style={[ Styles.borderRadius16, Styles.marginBottom16, Styles.backgroundColorSmokeWhite]}>
                 <View style={[Styles.paddingTop16, Styles.row, Styles.paddingHorizontal18]}>
                     <Image source={props.data.image}
                         style={[Styles.heightWidth44]} />
 
-                    <View style={[Styles.width206, Styles.paddingLeft8]}>
+                    <View style={[Styles.flexOne, Styles.paddingLeft8]}>
                         <Text style={[Styles.fontSize14, Styles.poppinsSemiBold, Styles.lineHeight24, Styles.colorBlack]}>
                             {props.data.title}
                         </Text>

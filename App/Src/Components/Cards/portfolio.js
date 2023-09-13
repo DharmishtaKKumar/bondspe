@@ -19,6 +19,7 @@ export default function PortfolioCard(props) {
 
     //useState variables
     const [data, setData] = useState(props.data);
+    const [apiLoading, setApiLoading] = useState(false);
 
     useEffect(() => {
         setData(props.data)
@@ -105,13 +106,19 @@ export default function PortfolioCard(props) {
             </View>
 
             {/* redeem and invest buttons */}
-            <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingBottom16, Styles.paddingLeft52, Styles.paddingRight16]}>
-                <View style={[Styles.flexTwo, Styles.paddingRight8]}>
-                    <SecondaryButton label={'Redeem'}/>
+            <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
+                <View style={[Styles.flexOne, Styles.paddingRight8]}>
+                    <SecondaryButton
+                        label={'Redeem'}
+                        loading={apiLoading}
+                        isDisabled={false} />
                 </View>
 
-                <View style={[Styles.flexTwo]}>
-                    <PrimaryButton label={"Invest more"} />
+                <View style={[Styles.flexOne]}>
+                    <PrimaryButton
+                        label={"Invest more"}
+                        loading={apiLoading}
+                        isDisabled={false} />
                 </View>
             </View>
         </View>

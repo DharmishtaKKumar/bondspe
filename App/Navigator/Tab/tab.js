@@ -52,7 +52,7 @@ function CustomTab(props) {
                 horizontal={true}
                 keyExtractor={(item, i) => `key-${i}`}
                 contentContainerStyle={[Styles.flexGrowOne]}
-                style={[Styles.paddingHorizontal16,Styles.paddingTop16, {zIndex: 1}]}
+                style={[Styles.paddingHorizontal16,Styles.paddingTop16, Styles.zIndexTwo]}
                 renderItem={({ item, index }) => {
                     return (
                         <View key={index}
@@ -73,7 +73,7 @@ function CustomTab(props) {
                         </View>
                     )
                 }} />
-                <View style={[Styles.borderBottomWidth1,Styles.borderColorLightGrey, {top: -1}]}></View>
+                <View style={[Styles.borderBottomWidth1,Styles.borderColorLightGrey, {top: -1.2}]}></View>
         </View>
     );
 }

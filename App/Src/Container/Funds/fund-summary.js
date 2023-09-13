@@ -288,7 +288,7 @@ export default function FundSummary(props) {
                     {
                         (selectedTab == 0) &&
                         // {/* mandate button */ }
-                        < View style={[Styles.marginBottom16]}>
+                        < View style={[Styles.marginBottom16, Styles.paddingHorizontal16]}>
                             <PrimaryButton label={"Create mandate"}
                                 loading={apiLoading}
                                 onPress={() => _handleMandate()} />
@@ -313,3 +313,4 @@ export default function FundSummary(props) {
         </SafeAreaView >
     )
 }
+

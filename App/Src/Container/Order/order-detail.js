@@ -81,7 +81,8 @@ export default function OrderDetail(props) {
                 <View style={[Styles.paddingTop16, Styles.row, Styles.paddingHorizontal16]}>
                     <Image source={data.image}
                         style={[Styles.heightWidth44]} />
-                    <View style={[Styles.width244, Styles.paddingLeft8]}>
+
+                    <View style={[Styles.flexOne, Styles.paddingLeft8]}>
                         <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.poppinsSemiBold, Styles.colorBlack]}>
                             {data.title}
                         </Text>

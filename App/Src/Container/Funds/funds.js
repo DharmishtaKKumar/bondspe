@@ -83,11 +83,12 @@ function Funds() {
             <Header title={'Explore funds'} />
 
             {/* search input */}
-            <View style={[Styles.position, Styles.marginTop40, Styles.position, Styles.paddingHorizontal16]}>
+            <View style={[Styles.position, Styles.marginTop40, Styles.paddingHorizontal16]}>
                 <View style={[Styles.paddingBottom16]}>
-                    <SearchInput value={searchQuery}
+                    <SearchInput />
+                    {/* <SearchInput value={searchQuery}
                         onChange={(val) => setSearchQuery(val)}
-                        onPressFund={_handleFund} />
+                        onPressFund={_handleFund} /> */}
                 </View>
             </View>
 

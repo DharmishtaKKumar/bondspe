@@ -1,5 +1,4 @@
 
-
 /* File : home.js
  * Description : home screen for the app
  *  Author URI : https://evoqins.com
@@ -560,6 +559,7 @@ export default function Home() {
                                 <View style={[Styles.marginTop32]}>
                                     <PrimaryButton label={"Explore fund"}
                                         loading={apiLoading}
+                                        isDisabled={false}
                                         onPress={() => _handleSignout()} />
                                 </View>
                             </Fragment>

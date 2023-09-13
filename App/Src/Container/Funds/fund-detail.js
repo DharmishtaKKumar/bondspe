@@ -1,3 +1,4 @@
+
 /* File : fund-detail.js
  * Description :  fund detail screen
  *  Author URI : https://evoqins.com
@@ -124,7 +125,8 @@ export default function FundDetail(props) {
     const [fundMangerModalVisible, setFundMangerModalVisible] = useState(false);
     const [chartData, setChartData] = useState(props.data);
     const [chartFilterId, setChartFilterId] = useState(null);
-
+    const [apiLoading, setApiLoading] = useState(false);
+    
     // useRef variables
     const investmentRef = useRef();
     const scrollRef = useRef();
@@ -567,7 +569,10 @@ export default function FundDetail(props) {
 
                         {/* primary button */}
                         <View style={[Styles.paddingTop44, Styles.paddingHorizontal16, Styles.marginBottom38]}>
-                            <PrimaryButton label={'Invest now'} />
+                            <PrimaryButton
+                                label={'Invest now'}
+                                loading={apiLoading}
+                                isDisabled={false} />
                         </View>
                     </View>
                 </View>
