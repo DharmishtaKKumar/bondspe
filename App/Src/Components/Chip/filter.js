@@ -26,12 +26,10 @@ export default function FilterChip(props) {
     useEffect(() => {
         let is_active = props.selections.includes(chip.id);
         setIsActive(is_active);
-        console.log('isactive',  props.selections)
     }, [props.selections])
 
     const _selectChip = () => {
         props.onSelect(chip.id, isActive);
-        console.log('selectedchip', chip)
     }
 
     return (

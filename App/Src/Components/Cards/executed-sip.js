@@ -68,6 +68,14 @@ export default function ExecutedSIPCard(props) {
                     title={'Status'}
                     value={props.data.status} />
             </View>
+            {
+                (props.data.status == 'Failed') &&
+                <View style={[Styles.paddingHorizontal16, Styles.backgroundColorPeach, Styles.borderRadius24, Styles.marginHorizontal16, Styles.paddingVertical4, Styles.marginBottom16]}>
+                    <Text style={[Styles.fontSize12, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorTomatoRed]}>
+                        Failed due to server problem
+                        </Text>
+                    </View>
+            }
         </View>
     )
 }

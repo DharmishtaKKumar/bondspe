@@ -19,7 +19,8 @@ import { CustomHeader, CustomTab } from '../../../Navigator/Tab';
 import { PrimaryButton } from "../../Components/Button";
 import { FundMangerModal } from "../../Components/Modal";
 import { AreaChart } from "../../Components/Chart";
-import { FundCard } from "../../Components/Cards";
+import { CalculatorCard, FundCard } from "../../Components/Cards";
+import Calculator from "../../Components/Calculator/calculator";
 
 // tab bar data 
 const TAB_DATA = [
@@ -126,7 +127,7 @@ export default function FundDetail(props) {
     const [chartData, setChartData] = useState(props.data);
     const [chartFilterId, setChartFilterId] = useState(null);
     const [apiLoading, setApiLoading] = useState(false);
-    
+
     // useRef variables
     const investmentRef = useRef();
     const scrollRef = useRef();
@@ -216,7 +217,7 @@ export default function FundDetail(props) {
                                     <Image source={require("../../../Assets/images/high_risk.png")}
                                         style={[Styles.Width44, Styles.height22]} />
 
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.poppinsSemiBold, Styles.colorRed]}>
+                                    <Text style={[Styles.fontSize10, Styles.lineHeight21, Styles.poppinsMedium, Styles.colorRed]}>
                                         {props.value}
                                     </Text>
                                 </View>
@@ -262,8 +263,7 @@ export default function FundDetail(props) {
                     (is_active == true) ?
                         null
                         :
-
-                        < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16]} />}
+                        < View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.paddingTop16]} />}
             </View>
 
         )
@@ -309,7 +309,6 @@ export default function FundDetail(props) {
                         />
                     </View>
                 </View>
-
 
                 {/* fund manager */}
                 <View style={[Styles.paddingTop16]}>
@@ -398,7 +397,7 @@ export default function FundDetail(props) {
                     </View>
 
                     {/* fund card */}
-                    <View style={[Styles.paddingTop66, Styles.paddingHorizontal16]}>
+                    <View style={[Styles.paddingTop56, Styles.paddingHorizontal16]}>
 
                         {/* <FundCard/> */}
                         <FlatList data={FUNDDETAIL}
@@ -462,101 +461,10 @@ export default function FundDetail(props) {
                     <View style={[Styles.paddingTop16]}>
 
                         {/* returns calculator */}
-                        <SectionTitle title={'Return calculator'} />
-
-                        <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.marginHorizontal16]} >
-                            {/* custom tab bar */}
-                            <CustomTab data={TAB_DATA}
-                                selectedTab={selectedTab}
-                                onPress={_handleSelectTab} />
-
-                            <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
-                                <CustomTextInput id={'investment'}
-                                    label={'Monthly investment amount'}
-                                    placeholder={'0000'}
-                                    value={monthlyInvestment}
-                                    autoCapitalize='words'
-                                    focusId={focusId}
-                                    editable={true}
-                                    inputRef={investmentRef}
-                                    placeholderTextColor={COLORS.LIGHT_GREY}
-                                    onFocus={() => _onFocusAnimation('investment')}
-                                    onEndEditing={() => _onBlurAnimation()}
-                                    onSubmitEditing={() => investmentRef.current.focus()}
-                                    returnKeyType={'next'}
-                                    keyboardType={'numeric'}
-                                    secureTextEntry={false}
-                                    autoCompleteType={'off'}
-                                    selectionColor={COLORS.GREY}
-                                    error={investmentError}
-                                    onChangeText={text => {
-                                        setMonthlyInvestment(text);
-                                    }} />
-
-                                {/* annual step up slider */}
-                                <Fragment>
-                                    <View style={[Styles.row, Styles.spaceBetween]}>
-                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                            Annual step up(%)
-                                        </Text>
-                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                            {annualStep}%
-                                        </Text>
-                                    </View>
-                                    <CustomerSlider
-                                        min={CONSTANTS.Width1}
-                                        max={CONSTANTS.Width10}
-                                        sliderLength={CONSTANTS.Width295}
-                                        step={1}
-                                        onValuesChange={_handleAnnualStep} />
-                                </Fragment>
-
-                                {/* tenure slider*/}
-                                <Fragment>
-                                    <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop16]}>
-                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                            Tenure
-                                        </Text>
-                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                            {tenure}Y
-                                        </Text>
-                                    </View>
-                                    <CustomerSlider
-                                        min={CONSTANTS.Width1}
-                                        max={CONSTANTS.Width10}
-                                        sliderLength={CONSTANTS.Width295}
-                                        step={1}
-                                        onValuesChange={_handleTenure} />
-                                </Fragment>
-
-                                <Fragment>
-                                    <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.marginTop8]}>
-                                        *Estimated return is calculated based on the funds 2y returns: 12.5%.
-                                    </Text>
-                                </Fragment>
-
-                                <View style={[Styles.column]}>
-                                    <InvestedDetails label={'Invested amount'}
-                                        symbol={'₹'}
-                                        value={' 5,00009'} />
-                                    <InvestedDetails label={'Est. returns'}
-                                        symbol={'₹'}
-                                        value={'12,0000'} />
-                                    <View style={[Styles.row, Styles.paddingTop16, Styles.marginBottom16, Styles.spaceBetween]}>
-                                        <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsMedium, Styles.colorBlue]}>
-                                            Total value
-                                        </Text>
-                                        <Text style={[Styles.fontSize16, Styles.lineHeight19, Styles.poppinsMedium, Styles.colorBlack]}>
-                                            <Text style={[Styles.fontSize16, Styles.lineHeight19, Styles.InterMedium, Styles.colorBlack]} > ₹ </Text>
-                                            {`5,12,009`}
-                                        </Text>
-                                    </View>
-                                </View>
-                            </View>
-                        </View>
+                        <CalculatorCard/>
 
                         {/* line */}
-                        <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginTop24]} />
+                        <View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.marginTop24]} />
 
                         <Fragment>
                             <Accordion activeSections={activeSection}

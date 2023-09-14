@@ -83,15 +83,14 @@ export default function EditSip(props) {
             <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
 
                 <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
-                    <View style={[Styles.row, Styles.spaceBetween, Styles.marginBottom16]}>
+                    <View style={[Styles.row, Styles.spaceBetween, Styles.padding16]}>
 
                         {/* heading of the page */}
-                        <CustomHeader
-                            type={1}
-                            label={'Edit SIP'} />
+                        <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
+                            Edit SIP
+                        </Text>
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            style={[Styles.paddingTop16, Styles.paddingRight16]}
                             onPress={() => _goBack()}>
                             <Icon name={'close'}
                                 size={CONSTANTS.Width20}

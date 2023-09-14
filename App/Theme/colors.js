@@ -28,6 +28,7 @@ var COLOUR = {
 	'DARK_YELLOW':'#E0B205',
 	'TOMATO_RED':'#FF6551',
 	'OSLA_GREY':'#8B8D9C',
+	'PEACH': '#FEE2E2',
 	
 	
 	'DARKGREY': '#F2F2F2',

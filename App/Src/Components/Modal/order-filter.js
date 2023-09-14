@@ -15,38 +15,39 @@ import { useNavigation } from "@react-navigation/native";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { FilterChip } from "../Chip";
 import { PrimaryButton, SecondaryButton } from "../Button";
+import { isAnimated } from "react-native-reanimated/lib/typescript/reanimated2/hook/utils";
 
 STATUS = [
     {
-        id: 0,
+        id: 1,
         name: 'Success'
     },
     {
-        id: 1,
+        id: 2,
         name: 'Failed'
     },
     {
-        id: 2,
+        id: 3,
         name: 'Pending'
     },
     {
-        id: 3,
+        id: 4,
         name: 'Partially success'
     },
 ];
 
 TYPE = [
     {
-        id: 0,
+        id: 1,
         name: 'Lumpsum'
     },
     {
-        id: 1,
+        id: 2,
         name: 'SIP'
     },
 
     {
-        id: 2,
+        id: 3,
         name: 'Withdraw'
     },
 
@@ -59,8 +60,8 @@ export default function OrderFilterModal(props) {
 
     //useState variables
     const [visible, setVisible] = useState(props.show);
-    const [selectedPayment, setSelectedPayment] = useState(props.selectedPayment);
-    const [selectedType, setSelectedType] = useState(props.selectedType);
+    const [selectedPayment, setSelectedPayment] = useState([]);
+    const [selectedType, setSelectedType] = useState([]);
     const [apiLoading, setApiLoading] = useState(false);
 
 
@@ -68,12 +69,32 @@ export default function OrderFilterModal(props) {
         setVisible(props.show);
     }, [props.show]);
 
-    const _onSelectPayment = (id) => {
-        setSelectedPayment(id);
+    const _onSelectPayment = (id, is_active) => {
+        if (is_active == true) {
+            //unselection of ids
+            let item_id = selectedPayment.indexOf(id);
+            let new_arr = [...selectedPayment];
+            new_arr.splice(item_id, 1);
+            new_arr.length == 0 ? setSelectedPayment([null]) : setSelectedPayment(new_arr);
+        } else {
+            //selection of ids
+            selectedPayment.push(id);
+            setSelectedPayment([...selectedPayment]);
+        }
     }
 
-    const _onSelectType = (id) => {
-        setSelectedType(id);
+    const _onSelectType = (id, is_active) => {
+        if (is_active == true) {
+            //unselection of ids
+            let item_id = selectedType.indexOf(id);
+            let new_arr = [...selectedType];
+            new_arr.splice(item_id, 1);
+            new_arr.length == 0 ? setSelectedType([null]) : setSelectedType(new_arr);
+        } else {
+            //selection of ids
+            selectedType.push(id);
+            setSelectedType([...selectedType]);
+        }
     }
 
     // handling go back
@@ -136,7 +157,7 @@ export default function OrderFilterModal(props) {
                                     <View style={[Styles.marginBottom8]}>
                                         <FilterChip
                                             chip={item}
-                                            selections={[selectedPayment]}
+                                            selections={selectedPayment}
                                             onSelect={_onSelectPayment}
                                         />
                                     </View>
@@ -160,7 +181,7 @@ export default function OrderFilterModal(props) {
                                     <View style={[Styles.marginBottom8]}>
                                         <FilterChip
                                             chip={item}
-                                            selections={[selectedType]}
+                                            selections={selectedType}
                                             onSelect={_onSelectType}
                                         />
                                     </View>

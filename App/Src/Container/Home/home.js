@@ -19,7 +19,7 @@ import { SectionTitle, CustomerSlider, AmountTextInput, } from '../../Components
 import { PrimaryButton } from '../../Components/Button';
 import { Store } from '../../../Store';
 import { WelcomeModal } from '../../Components/Modal';
-import { FundCard, GoalCard, FundCategoryCard, KYCStatusCard, InvestmentSummaryCard } from '../../Components/Cards';
+import { FundCard, GoalCard, FundCategoryCard, KYCStatusCard, InvestmentSummaryCard, CalculatorCard } from '../../Components/Cards';
 import { AuthContext } from '../../../Navigator/route';
 import { Statusbar } from '../../Components/Banner';
 import { CustomTab, TabHeader, CustomHeader } from '../../../Navigator/Tab';
@@ -122,29 +122,10 @@ const FUND_CATEGORY_DATA = [
 
 export default function Home() {
 
-
     // navigation variable
     const navigation = useNavigation();
 
-    // useRef variables
-    const sipRef = useRef();
-    const selectTabRef = useRef(0);
-
-    // useState variables
-    const [apiLoading, setApiLoading] = useState(false);
-    const [sip, setSip] = useState(0);
-    const [lumpsum, setLumpsum] = useState(0);
-    const [sipError, sipSetError] = useState('');
-    const [focusId, setFocusId] = useState('');
-    const [tenure, setTenure] = useState(1);
-    const [annualStep, setAnnualStep] = useState(1);
-    const [totalAmount, setTotalAmount] = useState(0);
-    const [totalReturn, setTotalReturn] = useState(0);
-    const [selectedTab, setSelectedTab] = useState(0);
-    const [selectedItem, setSelectedItem] = useState(1);
-    const [indexFund, setIndexFund] = useState(0);
-    const [otherFund, setOtherFund] = useState(0);
-
+    // const [selectedTab, setSelectedTab] = useState(0);
 
     // usecontext variable
     const { signOut } = useContext(AuthContext);
@@ -154,34 +135,6 @@ export default function Home() {
         SplashScreen.hide();
     }, []);
 
-    useEffect(() => {
-        if (selectedTab == 0) {
-            let monthly_investment = sip; // Monthly investment amount
-            let annual_interest_rate_percent = 10; // Annual interest rate
-            let other_fund_interest_rate = 6; // other fund interest rate
-            let years = tenure; // Number of years
-            let step_up_rate_percent = annualStep; // Annual step-up rate
-            let inflation_rate_percent = 0; // Annual inflation rate
-            _calculateSip(monthly_investment, annual_interest_rate_percent, years, step_up_rate_percent, inflation_rate_percent);
-            _calculateSipOtherFund(monthly_investment, other_fund_interest_rate, years, step_up_rate_percent, inflation_rate_percent);
-        } else {
-            // calculate lumsum
-            let principal_amount = lumpsum;
-            let annual_interest_rate_percent = 10; // Annual interest rate
-            let other_fund_interest_rate = 6; // other fund interest rate
-            let years = tenure; // Number of years
-            _calculateLumsum(principal_amount, annual_interest_rate_percent, years);
-            _calculateLumsumOtherFund(principal_amount, other_fund_interest_rate, years);
-        }
-    }, [tenure, sip, annualStep, lumpsum]);
-
-
-    // handle sign out 
-    function _handleSignout() {
-        navigation.navigate('fundSummary');
-        // signOut(true);
-    }
-
     // add goal
     async function _addGoal(goalId) {
         app_installation_status = await EncryptedStorage.getItem('@ACCESS_TOKEN');
@@ -190,106 +143,11 @@ export default function Home() {
         }
     }
 
-    // calculate sip 
-    function _calculateSip(monthly_investment, annual_interest_rate, years, stepup_rate, inflation_rate) {
-        let future_value = 0;
-        let monthly_rate = (annual_interest_rate / 12) / 100;
-        let totalMonths = years * 12;
-
-        for (let month = 1; month <= totalMonths; month++) {
-            let adjusted_investment = monthly_investment * Math.pow(1 + stepup_rate / 100, Math.floor((month - 1) / 12));
-            future_value += adjusted_investment;
-            future_value *= (1 + monthly_rate);
-            future_value /= (1 + inflation_rate / 100);
-        }
-        // calculate invested amount using annual step up
-        let corpus = 0; // total invested amount
-        let sip = monthly_investment; // SIP selected by customer
-        let step_sip = stepup_rate; // step sip percentage
-        let yearly_invested_sip = 0;
-        for (let year = 1; year <= years; year++) {
-            if (year != 1) {
-                sip = sip + (sip * (step_sip / 100)); // updated sip value for selected year
-            }
-            yearly_invested_sip = sip * 12;
-            corpus += yearly_invested_sip;
-        }
-        let total_investment = corpus;
-        let total_return = future_value - total_investment;
-        setIndexFund(future_value.toFixed(2));
-        setTotalAmount(total_investment.toFixed(2));
-        setTotalReturn(total_return.toFixed(2));
-    }
-
-    // calculate lumsum 
-    function _calculateLumsum(principal_amount, annual_rate, years) {
-        // Convert the annual rate to decimal
-        const rate = annual_rate / 100;
-
-        // Calculate the future value
-        const future_value = principal_amount * Math.pow(1 + rate, years);
-        let total_return = future_value - principal_amount;
-
-        setIndexFund(future_value.toFixed(2));
-        setTotalAmount(principal_amount.toFixed(2));
-        setTotalReturn(total_return.toFixed(2));
-    }
-
-
-    // calculate other fund 
-    function _calculateSipOtherFund(monthly_investment, annual_interest_rate, years, stepup_rate, inflation_rate) {
-        let future_value = 0;
-        let monthly_rate = (annual_interest_rate / 12) / 100;
-        let total_months = years * 12;
-
-        for (let month = 1; month <= total_months; month++) {
-            let adjusted_investment = monthly_investment * Math.pow(1 + stepup_rate / 100, Math.floor((month - 1) / 12));
-            future_value += adjusted_investment;
-            future_value *= (1 + monthly_rate);
-            future_value /= (1 + inflation_rate / 100);
-        }
-        setOtherFund(future_value.toFixed(2));
-    }
-
-    // calculate other funds lumsum
-    function _calculateLumsumOtherFund(principal_amount, annual_rate, years) {
-        // Convert the annual rate to decimal
-        const rate = annual_rate / 100;
-
-        // Calculate the future value
-        const future_value = principal_amount * Math.pow(1 + rate, years);
-        setOtherFund(future_value.toFixed(2));
-
-    }
-
-
-
-    // handle annual step
-    function _handleSlider(step, type) {
-        if (type == 1) {
-            setAnnualStep(step);
-        } else {
-            setTenure(step);
-        }
-    }
-
     // handle goal navigation
     function _handleGoalNavigation() {
         navigation.navigate('lifegoals');
     }
 
-    // handle selected tab
-    function _handleSelectTab(id) {
-        selectTabRef.current = id;
-        setSelectedTab(id);
-        setTenure(1);
-        setAnnualStep(1);
-        setTotalAmount(0);
-        setSip(0);
-        setIndexFund(0);
-        setTotalReturn(0);
-        setLumpsum(0);
-    }
 
     // handle radio selected item
     function _handleSelectItem(id) {
@@ -297,26 +155,26 @@ export default function Home() {
     }
 
     // tab component
-    const Tab = () => {
-        return (
-            <View key={index}
-                style={[Styles.marginRight24, Styles.justifyCenter]}>
-                {/* tab item */}
-                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    disabled={selectedTab == item.id}
-                    hitSlop={{ top: CONSTANTS.Width16, bottom: CONSTANTS.Width16 }}
-                    onPress={() => _onPressTab(item.id)}>
-                    <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight18, Styles.marginBottom14, (item.id != selectedTab) ? Styles.colorLiver : Styles.colorBlue]}>
-                        {item.label}
-                    </Text>
-                </TouchableOpacity>
-                {
-                    (item.id == selectedTab) &&
-                    <View style={[Styles.backgroundColorBlue, Styles.positionAbsoluteBottom, Styles.height2, Styles.fullWidth]} />
-                }
-            </View>
-        )
-    }
+    // const Tab = () => {
+    //     return (
+    //         <View key={index}
+    //             style={[Styles.marginRight24, Styles.justifyCenter]}>
+    //             {/* tab item */}
+    //             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+    //                 disabled={selectedTab == item.id}
+    //                 hitSlop={{ top: CONSTANTS.Width16, bottom: CONSTANTS.Width16 }}
+    //                 onPress={() => _onPressTab(item.id)}>
+    //                 <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight18, Styles.marginBottom14, (item.id != selectedTab) ? Styles.colorLiver : Styles.colorBlue]}>
+    //                     {item.label}
+    //                 </Text>
+    //             </TouchableOpacity>
+    //             {
+    //                 (item.id == selectedTab) &&
+    //                 <View style={[Styles.backgroundColorBlue, Styles.positionAbsoluteBottom, Styles.height2, Styles.fullWidth]} />
+    //             }
+    //         </View>
+    //     )
+    // }
 
     // handle navigation
     function _handleKyc() {
@@ -443,129 +301,12 @@ export default function Home() {
                             onPress={_handleKyc} />
                     </View>
 
-                    {/* spi/ lumpsum calculator */}
+                    {/* sip/ lumpsum calculator */}
                     <View style={[Styles.marginTop24]}>
-                        <SectionTitle title={'SIP/Lumpsum calculator'} />
-
-                        <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.marginHorizontal16, Styles.paddingBottom]} >
-
-                            {/* custom tab bar */}
-                            <CustomTab data={TAB_DATA}
-                                selectedTab={selectTabRef.current}
-                                onPress={_handleSelectTab} />
-
-                            <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
-
-                                {/* sip input */}
-                                <AmountTextInput id={(selectedTab == 0) ? 'sip' : 'lumpsum'}
-                                    label={(selectedTab == 0) ? 'Monthly investment amount' : 'One time investment amount'}
-                                    placeHolder={'50,000'}
-                                    value={(selectedTab == 0) ? sip : lumpsum}
-                                    error={sipError}
-                                    inputRef={sipRef}
-                                    selectionColor={COLORS.GREY}
-                                    keyboardType={'number-pad'}
-                                    maxLength={7}
-                                    returnKeyType={'done'}
-                                    onChangeText={(value) => {
-                                        if (selectedTab == 0) {
-                                            setSip(value);
-                                        } else {
-                                            setLumpsum(value);
-                                        }
-
-                                    }} />
-
-                                {/* annual step up slider */}
-                                <Fragment>
-                                    {(selectedTab == 0) &&
-                                        <Fragment>
-                                            <View style={[Styles.row, Styles.spaceBetween]}>
-                                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                                    Annual step up(%)
-                                                </Text>
-                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                                    {annualStep}%
-                                                </Text>
-                                            </View>
-                                            <CustomerSlider
-                                                min={1}
-                                                max={100}
-                                                values={[annualStep]}
-                                                type={1}
-                                                sliderLength={CONSTANTS.Width295}
-                                                step={1}
-                                                onValuesChange={(value) => _handleSlider(value, 1)} />
-                                        </Fragment>
-                                    }
-                                </Fragment>
-
-
-
-                                {/* tenure slider*/}
-                                <Fragment>
-                                    <View style={[Styles.row, Styles.spaceBetween, (selectedTab == 0) && Styles.marginTop16]}>
-                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                            Tenure
-                                        </Text>
-                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                            {tenure}Y
-                                        </Text>
-                                    </View>
-                                    <CustomerSlider
-                                        min={1}
-                                        max={15}
-                                        values={[tenure]}
-                                        type={2}
-                                        sliderLength={CONSTANTS.Width295}
-                                        step={1}
-                                        onValuesChange={(value) => _handleSlider(value, 2)} />
-                                </Fragment>
-
-                                <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginTop16]}>
-                                    <View>
-                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>Invested amount</Text>
-                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack, Styles.marginTop16]}>Est. returns</Text>
-                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlue, Styles.marginTop16]}>Total value</Text>
-                                    </View>
-                                    <View>
-                                        <Text style={[Styles.InterMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>₹
-                                            <Text style={[Styles.poppinsMedium,]}> {totalAmount}</Text>
-                                        </Text>
-                                        <Text style={[Styles.InterMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack, Styles.marginTop16]}>₹
-                                            <Text style={[Styles.poppinsMedium,]}> {totalReturn}</Text>
-                                        </Text>
-                                        <Text style={[Styles.InterMedium, Styles.fontSize16, Styles.lineHeight18, Styles.colorBlue, Styles.marginTop16]}>₹
-                                            <Text style={[Styles.poppinsMedium,]}> {indexFund}</Text></Text>
-                                    </View>
-                                </View>
-                            </View>
-
-                            <Fragment>
-                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.colorBlack, Styles.lineHeight18, Styles.marginTop32, Styles.paddingHorizontal16]}>
-                                    Returns comparison
-                                </Text>
-                                <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.marginTop8, Styles.paddingLeft16]}>
-                                    *The estimated returns are determined by analyzing {'\n'} the historical returns of the mutual funds.
-                                </Text>
-
-                                {/* return caparison chart */}
-                                <Calculator
-                                    data={{
-                                        indexFund: indexFund,
-                                        otherFund: otherFund
-                                    }} />
-
-                                <View style={[Styles.marginTop32]}>
-                                    <PrimaryButton label={"Explore fund"}
-                                        loading={apiLoading}
-                                        isDisabled={false}
-                                        onPress={() => _handleSignout()} />
-                                </View>
-                            </Fragment>
-                        </View>
-
+                        <CalculatorCard 
+                        type={1}/>
                     </View>
+
 
                     <View style={[Styles.width328, Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginHorizontal16, Styles.marginTop24, Styles.marginBottom40, { backgroundColor: '#D9DBFF' }]}>
                         <View style={[Styles.Width194]}>

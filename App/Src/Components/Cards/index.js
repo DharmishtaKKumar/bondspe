@@ -17,5 +17,7 @@ import ExecutedSIPCard from "./executed-sip";
 import InvestedSipCard from "./invested-sip";
 import CancelledSIPCard from "./cancelled-sip";
 import OrderCard from "./order";
+import FundOrderCard from "./fund-order";
+import CalculatorCard from "./calculator";
 
-export { FundCard, GoalCard, FundCategoryCard, KYCStatusCard, InvestmentSummaryCard, PortfolioCard, ExecutedSIPCard, InvestedSipCard, CancelledSIPCard, OrderCard}
+export { FundCard, GoalCard, FundCategoryCard, KYCStatusCard, InvestmentSummaryCard, PortfolioCard, ExecutedSIPCard, InvestedSipCard, CancelledSIPCard, OrderCard, FundOrderCard, CalculatorCard}

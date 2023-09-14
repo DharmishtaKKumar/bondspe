@@ -50,7 +50,7 @@ export default function OrderCard(props) {
                 </Text>
                 {
                     props.type == 2 ?
-                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.colorTomatoRed, Styles.poppinsMedium]}>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight22, props.status == 'Failed' ? [Styles.colorTomatoRed] : props.status == 'Pending' ? [Styles.colorOrangeYellow] : [Styles.colorGreen], Styles.poppinsMedium]}>
                             {props.status}
                         </Text>
                         :
@@ -69,7 +69,7 @@ export default function OrderCard(props) {
 
     return (
         <View style={[Styles.paddingHorizontal16]}>
-            <View style={[ Styles.borderRadius16, Styles.marginBottom16, Styles.backgroundColorSmokeWhite]}>
+            <View style={[Styles.borderRadius16, Styles.marginBottom16, Styles.backgroundColorSmokeWhite]}>
                 <View style={[Styles.paddingTop16, Styles.row, Styles.paddingHorizontal18]}>
                     <Image source={props.data.image}
                         style={[Styles.heightWidth44]} />
@@ -125,6 +125,15 @@ export default function OrderCard(props) {
                         status={data.order}
                         type={2} />
                 </View>
+
+                {
+                    (props.data.order == 'Failed') &&
+                    <View style={[Styles.paddingHorizontal16, Styles.backgroundColorPeach, Styles.borderRadius24, Styles.marginHorizontal16, Styles.paddingVertical4, Styles.marginBottom16]}>
+                        <Text style={[Styles.fontSize12, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorTomatoRed]}>
+                            Failed due to server problem
+                        </Text>
+                    </View>
+                }
             </View>
         </View>
     )

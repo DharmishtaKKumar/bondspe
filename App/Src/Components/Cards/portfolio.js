@@ -25,6 +25,26 @@ export default function PortfolioCard(props) {
         setData(props.data)
     }, []);
 
+    // INLINE COMPONENT for the card details
+    const Details = (props) => {
+        return (
+            <View style={[Styles.column, Styles.Width140]}>
+                <Text style={[Styles.fontSize14, Styles.poppinsRegular, Styles.lineHeight26, Styles.colorLiteLightGrey]}>
+                    {props.title}
+                </Text>
+                <View style={[Styles.row]}>
+                    <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.InterMedium, Styles.colorBlack]}>
+                        {props.symbol}
+                    </Text>
+                    <Text style={[Styles.fontSize16, Styles.poppinsSemiBold, Styles.lineHeight26, props.value == '53.02 +0.9%' ? Styles.colorGreen : Styles.colorBlack]}>
+                        {props.value}
+                    </Text>
+                </View>
+            </View>
+        )
+    }
+
+
     return (
         <View style={[Styles.width328, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
@@ -68,41 +88,24 @@ export default function PortfolioCard(props) {
 
             {/* current and invested  */}
             <View style={[Styles.row, Styles.paddingTop46, Styles.spaceBetween, Styles.paddingHorizontal16]}>
-                <View style={[Styles.column, Styles.Width140]}>
-                    <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
-                        Current
-                    </Text>
-                    <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                        {data.current}
-                    </Text>
-                </View>
-                <View style={[Styles.column, Styles.width106]}>
-                    <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
-                        Invested</Text>
-                    <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                        {data.invested}
-                    </Text>
-                </View>
+                <Details
+                    title={'Current'}
+                    symbol={`₹`}
+                    value={props.data.current} />
+                <Details
+                    title={'Current'}
+                    symbol={`₹`}
+                    value={props.data.current} />
             </View>
 
             {/* return and xirr */}
             <View style={[Styles.row, Styles.paddingTop16, Styles.spaceBetween, Styles.paddingHorizontal16]}>
-                <View style={[Styles.column, Styles.Width140]}>
-                    <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
-                        Returns
-                    </Text>
-                    <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.poppinsSemiBold, Styles.colorGreen]}>
-                        {data.returns}
-                    </Text>
-                </View>
-                <View style={[Styles.column, Styles.width106]}>
-                    <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
-                        XIRR
-                    </Text>
-                    <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                        {data.xirr}
-                    </Text>
-                </View>
+                <Details
+                    title={'Returns'}
+                    value={props.data.returns} />
+                <Details
+                    title={'XIRR'}
+                    value={props.data.xirr} />
             </View>
 
             {/* redeem and invest buttons */}

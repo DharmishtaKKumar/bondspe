@@ -68,7 +68,6 @@ function FundCard(props) {
 
                 {/* title */}
                 <View style={[(props.type == 3) ? [Styles.width106] : [Styles.width210], Styles.paddingLeft8]}>
-                    {/* <View style={[(props.type == 1) ? [Styles.width210] : [Styles.width203] , (props.type == 3) ? [Styles.width270] :[Styles.width203]  , Styles.paddingLeft8]}> */}
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter, Styles.width203]}>
                         {data.title}
                     </Text>

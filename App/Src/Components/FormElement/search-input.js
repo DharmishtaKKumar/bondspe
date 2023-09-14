@@ -45,7 +45,7 @@ export default function SearchInput(props) {
                 data={fundsData}
                 renderTextInput={(inputProps) => {
                     return (
-                        <View>
+                        <View style={[]}>
                             <TextInput {...inputProps}
                                 style={[Styles.row, Styles.alignItemsCenter, Styles.height56, Styles.backgroundColorWhite, Styles.spaceBetween, Styles.borderWidth1, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.borderColorTealishBlue, { width: CONSTANTS.Width - CONSTANTS.Width32 }]}
                                 cursorColor={COLORS.PRIMARY_COLOR}

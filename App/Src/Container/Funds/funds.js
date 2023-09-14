@@ -7,7 +7,7 @@
 
 
 import React, { memo, useState } from "react";
-import { View, Text, SafeAreaView, TouchableOpacity, FlatList } from "react-native";
+import { View, Text, SafeAreaView, TouchableOpacity, FlatList, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 
@@ -85,10 +85,10 @@ function Funds() {
             {/* search input */}
             <View style={[Styles.position, Styles.marginTop40, Styles.paddingHorizontal16]}>
                 <View style={[Styles.paddingBottom16]}>
-                    <SearchInput />
-                    {/* <SearchInput value={searchQuery}
+
+                    <SearchInput value={searchQuery}
                         onChange={(val) => setSearchQuery(val)}
-                        onPressFund={_handleFund} /> */}
+                        onPressFund={_handleFund} />
                 </View>
             </View>
 
@@ -122,19 +122,27 @@ function Funds() {
                 </View>
             </View>
 
-            <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
+            <ScrollView bounces={false}
+                overScrollMode={'never'}
+                keyboardShouldPersistTaps={'always'}
+                contentContainerStyle={Styles.flexGrowOne}
+                showsVerticalScrollIndicator={false}>
 
                 {/* <FundCard/> */}
-                <FlatList data={FUNDCARD}
-                    showsVerticalScrollIndicator={false}
-                    renderItem={({ item, index }) => {
-                        return (
-                            <FundCard data={item}
-                                type={1} />
-                        )
-                    }}
-                    keyExtractor={item => item.id} />
-            </View>
+                <View style={[Styles.padding16]}>
+                    <FlatList data={FUNDCARD}
+                        showsVerticalScrollIndicator={false}
+                        keyExtractor={item => item.id}
+                        renderItem={({ item, index }) => {
+                            return (
+                                <View style={[Styles.flexOne]}>
+                                    <FundCard data={item}
+                                        type={1} />
+                                </View>
+                            )
+                        }} />
+                </View>
+            </ScrollView>
 
             {/* modal */}
             {

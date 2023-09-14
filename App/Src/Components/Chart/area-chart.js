@@ -6,7 +6,7 @@
  * Version : v1.1
 */
 
-import React, { useRef, memo, useState, useEffect } from "react";
+import React, { useRef, memo, useState, useEffect, Fragment } from "react";
 import { View, Text, Image, FlatList, TouchableOpacity } from 'react-native';
 import { Chart, VerticalAxis, HorizontalAxis, Line } from 'react-native-responsive-linechart'
 
@@ -94,26 +94,20 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 export default memo(AreaChart);
 function AreaChart(props) {
 
+    // useRef variables
     const lineRef = useRef();
+
+    //useState variables
     const [selectedTenure, setSelectedTenure] = useState(null)
 
-    useEffect(() => {
-        if (props.selectedTenure == null) {
-            setSelectedTenure(null)
-            console.log('dcndcn')
-        } else {
-            console.log('entered')
-            setSelectedTenure(FILTERDATA.id)
-        }
-        console.log('tenure', selectedTenure)
-    })
 
     const _handleTenure = (id) => {
-        console.log('handletenure')
+        console.log('handletenure', id)
         setSelectedTenure(id);
         lineRef.current?.setTooltipIndex(0);
     }
 
+    //the touching point on the graph
     const CustomToolTip = (tooltipProps) => {
         let { x, y } = tooltipProps.position;
         return (
@@ -145,7 +139,7 @@ function AreaChart(props) {
 
             </View>
 
-            <View style={[]}>
+            <Fragment>
                 <Chart
                     style={[Styles.width312, Styles.height164]}
                     xDomain={{ min: 0, max: 10 }}
@@ -195,7 +189,7 @@ function AreaChart(props) {
                     />
                 </Chart>
 
-            </View>
+            </Fragment>
 
             <View style={[Styles.paddingVertical8, Styles.height52, Styles.width296, Styles.alignSelfCenter, Styles.backgroundColorWhite, Styles.borderRadius16]}>
                 <FlatList data={FILTERDATA}
@@ -209,7 +203,7 @@ function AreaChart(props) {
                                 hitSlop={Styles.hitSlop5}
                                 onPress={() => _handleTenure(item.id)}>
                                 <View style={[Styles.marginRight16, Styles.borderRadius8]}>
-                                    <Text style={[Styles.fontSize12, Styles.lineHeight17, Styles.textAlignCenter, Styles.paddingHorizontal12, selectedTenure == null ? [Styles.backgroundColorWhite] : [Styles.backgroundColorLightViolet], Styles.paddingVertical8, Styles.borderRadius8, Styles.poppinsRegular, Styles.colorBlack]}>
+                                    <Text style={[Styles.fontSize12, Styles.lineHeight17, Styles.textAlignCenter, Styles.paddingHorizontal12, selectedTenure == item.id ? [Styles.backgroundColorLightViolet] : [Styles.backgroundColorWhite], Styles.paddingVertical8, Styles.borderRadius8, Styles.poppinsRegular, Styles.colorBlack]}>
                                         {item.period}
                                     </Text>
                                 </View>
