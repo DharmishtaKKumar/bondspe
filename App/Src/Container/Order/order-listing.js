@@ -167,7 +167,7 @@ export default function OrdersListing(props) {
                     <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
                         Filter
                     </Text>
-                    <Icon name={'smallback-arrow'}
+                    <Icon name={'child-arrow'}
                         color={COLORS.LIVER}
                         size={CONSTANTS.Width24} />
                 </TouchableOpacity>

@@ -89,7 +89,7 @@ export default function Portfolio() {
                         <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlue]}>
                             All
                         </Text>
-                        <Icon name={'smallback-arrow'}
+                        <Icon name={'child-arrow'}
                             size={CONSTANTS.Width24}
                             color={COLORS.BLACK} />
                     </View>
@@ -106,7 +106,7 @@ export default function Portfolio() {
                         renderItem={({ item, index }) => {
                             return (
                                 <View style={[Styles.flexOne, Styles.paddingBottom16]}>
-                                    <PortfolioCard data={item} />
+                                    <PortfolioCard portfolio={item} />
                                 </View>
                             )
                         }}

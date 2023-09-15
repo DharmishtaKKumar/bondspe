@@ -142,7 +142,7 @@ export default function EditSip(props) {
                             <Text style={[Styles.fontSize12, Styles.paddingVertical8, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorBlack]}>
                                 SIP date 20th of every month
                             </Text>
-                            <Icon name={'smallback-arrow'}
+                            <Icon name={'child-arrow'}
                                 size={CONSTANTS.Width24}
                                 style={[Styles.colorBlack, Styles.paddingLeft8, Styles.paddingTop4]} />
                         </TouchableOpacity>

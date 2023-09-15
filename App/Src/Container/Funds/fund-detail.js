@@ -21,6 +21,7 @@ import { FundMangerModal } from "../../Components/Modal";
 import { AreaChart } from "../../Components/Chart";
 import { CalculatorCard, FundCard } from "../../Components/Cards";
 import Calculator from "../../Components/Calculator/calculator";
+import { Chip } from "../../Components/Chip";
 
 // tab bar data 
 const TAB_DATA = [
@@ -36,16 +37,6 @@ const FUNDTAB_DATA = [
     {
         id: 1,
         label: 'Sector'
-    },
-];
-
-const FUNDDETAIL = [
-    {
-        id: 1,
-        image: require('../../../Assets/images/birla.png'),
-        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
-        equity: 'Equity',
-        smallcap: 'Small cap'
     },
 ];
 
@@ -106,6 +97,17 @@ const SECTORS = [
 
 ];
 
+const FUNDMANAGER = [
+    {
+        name: 'Vasav sahgal',
+        date: ' Oct 2022 - Present'
+    },
+    {
+        name: 'Vasav sahgal',
+        date: ' Nov 2022 - Present'
+    }
+]
+
 
 export default function FundDetail(props) {
 
@@ -158,12 +160,12 @@ export default function FundDetail(props) {
         navigation.goBack();
     }
 
-    // handling accordian
-    const _updateAccordian = (section) => {
+    // handling accordion
+    const _updateAccordion = (section) => {
         setActiveSection(section);
     }
 
-    const _handleAccordianHeader = (section, is_active) => {
+    const _handleAccordionHeader = (section, is_active) => {
         if (is_active == true) {
             setActiveSection([]);
         } else {
@@ -202,6 +204,10 @@ export default function FundDetail(props) {
 
     const _handleChartFilter = (id) => {
         setChartFilterId(id);
+    }
+
+    const _handleInvest = () => {
+        navigation.navigate('fundSummary');
     }
 
     //INLINE component 
@@ -243,18 +249,18 @@ export default function FundDetail(props) {
         )
     }
 
-    //INLINE component for accordian header
+    //INLINE component for accordion header
     const _renderHeader = (section, _, is_active) => {
         return (
             <View>
                 <TouchableOpacity style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.paddingTop16, Styles.spaceBetween]}
                     activeOpacity={CONSTANTS.activeOpacity}
-                    onPress={() => _handleAccordianHeader(section, is_active)}>
+                    onPress={() => _handleAccordionHeader(section, is_active)}>
                     <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
                         Other details
                     </Text>
 
-                    <Icon name={'smallback-arrow'}
+                    <Icon name={'child-arrow'}
                         size={CONSTANTS.Width24}
                         style={[Styles.colorBlack]} />
                 </TouchableOpacity>
@@ -270,7 +276,7 @@ export default function FundDetail(props) {
     }
 
 
-    // INLINE component - accordian content
+    // INLINE component - accordion content
     const _renderContent = () => {
         return (
             // Fund portfolio
@@ -317,69 +323,35 @@ export default function FundDetail(props) {
                     </Text>
 
                     <View style={[Styles.paddingTop16, Styles.marginTop16, Styles.paddingHorizontal16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}>
-
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => _handleFundMangerModalVisible(true)}
-                            style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
-                            <View style={[Styles.column]}>
-                                <Text style={[Styles.fontSize14, Styles.paddingBottom4, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlack]}>
-                                    Vasav sahgal
-                                </Text>
-                                <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorLightBlack]}>
-                                    Oct 2022 - Present
-                                </Text>
-                            </View>
-                            <Icon name={'smallback-arrow'}
-                                size={CONSTANTS.Width24}
-                                style={[Styles.colorBlack, Styles.transForm270]} />
-                        </TouchableOpacity>
-
-
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => _handleFundMangerModalVisible(true)}
-                            style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
-                            <View style={[Styles.column]}>
-                                <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.paddingBottom4, Styles.poppinsMedium, Styles.colorBlack]}>
-                                    Vasav sahgal
-                                </Text>
-                                <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorLightBlack]}>
-                                    Oct 2022 - Present
-                                </Text>
-                            </View>
-                            <Icon name={'smallback-arrow'}
-                                size={CONSTANTS.Width24}
-                                style={[Styles.colorBlack, Styles.transForm270]} />
-                        </TouchableOpacity>
+                        {
+                            FUNDMANAGER.map((item, index) => {
+                                return (
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        onPress={() => _handleFundMangerModalVisible(true)}
+                                        style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
+                                        <View style={[Styles.column]}>
+                                            <Text style={[Styles.fontSize14, Styles.paddingBottom4, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlack]}>
+                                                {/* Vasav sahgal */} {item.name}
+                                            </Text>
+                                            <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorLightBlack]}>
+                                                {/* Oct 2022 - Present */} {item.date}
+                                            </Text>
+                                        </View>
+                                        <Icon name={'child-arrow'}
+                                            size={CONSTANTS.Width24}
+                                            style={[Styles.colorBlack, Styles.transForm270]} />
+                                    </TouchableOpacity>
+                                )
+                            })
+                        }
                     </View>
                 </View>
             </View>
         )
     }
-
-    // INLINE component - invested amount
-    const InvestedDetails = (amountDetails) => {
-        return (
-            <View>
-                <View style={[Styles.row, Styles.paddingTop16, Styles.spaceBetween]}>
-                    <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorBlack]}>
-                        {/* Invested amount */} {amountDetails.label}
-                    </Text>
-                    <View style={[Styles.row]}>
-                        <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.InterMedium, Styles.colorBlack]}>
-                            {/* ₹ */} {amountDetails.symbol}
-                        </Text>
-                        <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorBlack]}>
-                            {/* ₹5,00009 */} {amountDetails.value}
-                        </Text>
-                    </View>
-                </View>
-            </View>
-        )
-    }
-
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}>
             <ScrollView bounces={false}
                 overScrollMode={'never'}
                 keyboardShouldPersistTaps={'always'}
@@ -392,23 +364,36 @@ export default function FundDetail(props) {
                 <View style={[Styles.paddingTop16]}>
                     <View style={[Styles.row, Styles.position, Styles.marginBottom22]}>
                         <CustomHeader
-                            type={1}
-                            label={"Fund details"} />
+                            type={1} />
                     </View>
 
                     {/* fund card */}
                     <View style={[Styles.paddingTop56, Styles.paddingHorizontal16]}>
+                        <View style={[Styles.backgroundColorSkyBlue, Styles.borderRadius16]}>
+                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
 
-                        {/* <FundCard/> */}
-                        <FlatList data={FUNDDETAIL}
-                            showsVerticalScrollIndicator={false}
-                            renderItem={({ item, index }) => {
-                                return (
-                                    <FundCard data={item}
-                                        type={3} />
-                                )
-                            }}
-                            keyExtractor={item => item.id} />
+                                {/* image */}
+                                <Image source={require('../../../Assets/images/birla.png')}
+                                    style={[Styles.heightWidth48, Styles.alignSelfFlexStart]}
+                                    resizeMode='contain' />
+                                <View style={[Styles.paddingLeft14, Styles.flexOne]}>
+                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter]}>
+                                        Aditya Birla Sun Life Digital India Fund Direct Growth
+                                    </Text>
+                                </View>
+                            </View>
+
+                            <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, Styles.paddingLeft70]}>
+                                <Chip
+                                    name={'Equity'}
+                                    disabled={true} />
+                                <View style={[Styles.marginLeft8]}>
+                                    <Chip
+                                        name={'Small cap'}
+                                        disabled={true} />
+                                </View>
+                            </View>
+                        </View>
                     </View>
 
                     {/* area chart */}
@@ -421,7 +406,7 @@ export default function FundDetail(props) {
 
                     {/* fund detail card */}
                     <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
-                        <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                        <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack, Styles.paddingBottom8]}>
                             Fund details
                         </Text>
                         <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
@@ -461,7 +446,7 @@ export default function FundDetail(props) {
                     <View style={[Styles.paddingTop16]}>
 
                         {/* returns calculator */}
-                        <CalculatorCard/>
+                        <CalculatorCard />
 
                         {/* line */}
                         <View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.marginTop24]} />
@@ -472,7 +457,7 @@ export default function FundDetail(props) {
                                 touchableComponent={View}
                                 renderHeader={_renderHeader}
                                 renderContent={_renderContent}
-                                onChange={_updateAccordian} />
+                                onChange={_updateAccordion} />
                         </Fragment>
 
                         {/* primary button */}
@@ -480,7 +465,8 @@ export default function FundDetail(props) {
                             <PrimaryButton
                                 label={'Invest now'}
                                 loading={apiLoading}
-                                isDisabled={false} />
+                                isDisabled={false}
+                                onPress={() => _handleInvest()} />
                         </View>
                     </View>
                 </View>

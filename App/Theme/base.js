@@ -328,6 +328,9 @@ export default StyleSheet.create({
 	lineHeight32: {
 		lineHeight: CONSTANTS.Width32
 	},
+	lineHeight33: {
+		lineHeight: CONSTANTS.Width33
+	},
 	lineHeight48: {
 		lineHeight: CONSTANTS.Width48
 	},
@@ -568,6 +571,9 @@ export default StyleSheet.create({
 	},
 
 	//marginVertical
+	marginVertical8: {
+		marginVertical: CONSTANTS.Width8
+	},
 	marginVertical16: {
 		marginVertical: CONSTANTS.Width16
 	},
@@ -848,6 +854,9 @@ export default StyleSheet.create({
 	},
 	paddingBottom8: {
 		paddingBottom: CONSTANTS.Width8
+	},
+	paddingBottom14: {
+		paddingBottom: CONSTANTS.Width14
 	},
 	paddingBottom16: {
 		paddingBottom: CONSTANTS.Width16

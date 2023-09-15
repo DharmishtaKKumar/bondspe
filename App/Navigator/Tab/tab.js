@@ -74,7 +74,7 @@ function CustomTab(props) {
                             </TouchableOpacity>
                             {
                                 (item.id == selectedTab) &&
-                                <View style={[Styles.backgroundColorBlue, Styles.positionAbsoluteBottom, Styles.height2, Styles.fullWidth, Styles.borderRadius15]} />
+                                <View style={[Styles.backgroundColorBlue,  Styles.height2, Styles.fullWidth, Styles.borderRadius15]} />
                             }
                         </View>
                     )

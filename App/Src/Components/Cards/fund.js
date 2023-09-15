@@ -8,11 +8,12 @@
 */
 
 import React, { useState, useEffect, Fragment, memo } from 'react';
-import { View, Text, Image, TouchableOpacity } from 'react-native';
+import { View, Text, Image, TouchableOpacity, FlatList } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 
 // manual import
 import { CONSTANTS, Styles } from '../../../Theme';
+import { Chip } from '../Chip';
 
 export default memo(FundCard);
 function FundCard(props) {
@@ -26,11 +27,12 @@ function FundCard(props) {
     useEffect(() => {
         console.log('last item ::=>', props.lastItem);
         setData(props.data);
+        console.log('data', data)
     }, []);
 
     //navigating to fund detail
     const _handleNavigation = () => {
-        navigation.navigate('fundDetail');
+        navigation.navigate('fundDetail')
     }
 
     const Details = (props) => {
@@ -55,53 +57,50 @@ function FundCard(props) {
     }
 
     return (
-        <View style={[(props.type == 2) ? [Styles.width281] : [Styles.width328], Styles.marginBottom8, Styles.backgroundColorSkyBlue, Styles.borderRadius16, (props.lastItem == false) && Styles.marginRight8]}>
 
+        <View style={[Styles.marginBottom8, Styles.backgroundColorSkyBlue, Styles.borderRadius16, (props.lastItem == false) && Styles.marginRight8]}>
             {/* company information */}
-            <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
+            <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
 
                 {/* image */}
                 <Image source={require('../../../Assets/images/birla.png')}
-                    style={[props.type == 3 ? [Styles.heightWidth48] : [Styles.heightWidth38]]}
+                    style={[props.type == 3 ? [Styles.heightWidth48, Styles.alignSelfFlexStart] : [Styles.heightWidth38, Styles.alignSelfFlexStart]]}
                     resizeMode='contain'
                 />
 
                 {/* title */}
-                <View style={[(props.type == 3) ? [Styles.width106] : [Styles.width210], Styles.paddingLeft8]}>
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter, Styles.width203]}>
+                <View style={[ Styles.row, Styles.paddingLeft8, Styles.paddingRight16, (props.type == 2) ? [Styles.width203] : props.type == 3 ? [Styles.width244, Styles.backgroundColorBlue] : [Styles.flexOne]]}>
+
+                    <Text style={[Styles.poppinsSemiBold, Styles.flexOne, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter]}
+                        numberOfLines={2}>
                         {data.title}
                     </Text>
-                    {/* </View> */}
-                </View>
 
-                {
-                    props.type == 1 &&
-                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        style={[Styles.paddingLeft24]}
-                        onPress={() => _handleNavigation()}>
-                        <Icon name={'smallback-arrow'}
-                            size={CONSTANTS.Width24}
-                            style={[Styles.colorBlack, Styles.transForm270]} />
-                    </TouchableOpacity>
-                }
+                        {
+                            props.type == 1 &&
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                style={[]}
+                                onPress={() => _handleNavigation()}>
+                                <Icon name={'child-arrow'}
+                                    size={CONSTANTS.Width24}
+                                    style={[Styles.colorBlack, Styles.transForm270]} />
+                            </TouchableOpacity>
+                        }
+                    </View>
 
             </View>
 
             {/* equity and small cap button */}
-            <View style={[Styles.row, Styles.marginTop8, Styles.marginBottom8, props.type == 3 ? [Styles.paddingLeft70] : [Styles.paddingLeft62]]}>
-                <TouchableOpacity style={[Styles.borderWidth1, Styles.borderColorBlue, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingVertical4]}>
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorBlue]}>
-                        Equity
-                    </Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                    activeOpacity={CONSTANTS.activeOpacity}
-                    style={[Styles.borderWidth1, Styles.borderColorBlue, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingVertical4, Styles.marginLeft8]}>
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorBlue]}>
-                        Small cap
-                    </Text>
-                </TouchableOpacity>
+            <View style={[Styles.row, Styles.marginVertical8, props.type == 3 ? [Styles.paddingLeft70] : [Styles.paddingLeft62]]}>
 
+                <Chip
+                    name={'Equity'}
+                    disabled={true} />
+                <View style={[Styles.marginLeft8]}>
+                    <Chip
+                        name={'Small cap'}
+                        disabled={true} />
+                </View>
             </View>
 
 
@@ -116,11 +115,11 @@ function FundCard(props) {
                         <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop8, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
                             <Details label={'AUM'}
                                 symbol={'₹'}
-                                value={'4,755.89 Cr'} />
+                                value={data.aum} />
 
                             <Details label={'CHGR'}
                                 value={'36.19%'}
-                                year={' (3Y)'} />
+                                year={'(3Y)'} />
 
                             <Image source={require('../../../Assets/images/high-risk.png')}
                                 style={[Styles.height36, Styles.width55]}

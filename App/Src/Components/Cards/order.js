@@ -84,7 +84,7 @@ export default function OrderCard(props) {
                         props.icon == true &&
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => _handleNavigation()}>
-                            <Icon name={'smallback-arrow'}
+                            <Icon name={'child-arrow'}
                                 size={CONSTANTS.Width24}
                                 style={[Styles.colorBlack, Styles.transForm270, Styles.marginLeft16]} />
                         </TouchableOpacity>

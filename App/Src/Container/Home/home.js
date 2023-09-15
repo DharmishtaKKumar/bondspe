@@ -40,10 +40,11 @@ const FUND_DATA = [
     {
         id: 1,
         image: require('../../../Assets/images/birla.png'),
-        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
+        title: 'Sun Life Digital India Fund Direct Growth',
         current: ' ₹25,000',
         invested: ' ₹16,000',
         returns: ' 53.02 +0.9%',
+        aum: '3,755.89 Cr',
         xirr: '  7.98%'
     },
     {
@@ -53,7 +54,8 @@ const FUND_DATA = [
         current: ' ₹25,000',
         invested: ' ₹16,000',
         returns: ' 53.02 +0.9%',
-        xirr: '  7.98%'
+        xirr: '  7.98%',
+        aum: '6,755.89 Cr',
     },
     {
         id: 3,
@@ -62,7 +64,8 @@ const FUND_DATA = [
         current: ' ₹25,000',
         invested: ' ₹16,000',
         returns: ' 53.02 +0.9%',
-        xirr: '  7.98%'
+        xirr: '  7.98%',
+        aum: '1,755.89 Cr',
     },
     {
         id: 4,
@@ -71,7 +74,8 @@ const FUND_DATA = [
         current: ' ₹25,000',
         invested: ' ₹16,000',
         returns: ' 53.02 +0.9%',
-        xirr: '  7.98%'
+        xirr: '  7.98%',
+        aum: '2,755.89 Cr',
     },
 ];
 

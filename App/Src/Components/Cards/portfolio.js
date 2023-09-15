@@ -18,11 +18,12 @@ import { PrimaryButton, SecondaryButton } from "../Button";
 export default function PortfolioCard(props) {
 
     //useState variables
-    const [data, setData] = useState(props.data);
+    const [portfolio, setPortfolio] = useState(props.portfolio);
     const [apiLoading, setApiLoading] = useState(false);
 
     useEffect(() => {
-        setData(props.data)
+        setPortfolio(props.portfolio)
+        console.log('portfolio', portfolio)
     }, []);
 
     // INLINE COMPONENT for the card details
@@ -50,14 +51,14 @@ export default function PortfolioCard(props) {
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
 
                 {/* image */}
-                <Image source={props.data.image}
+                <Image source={props.portfolio.image}
                     style={[Styles.Width32, Styles.height34]}
                     resizeMode='contain' />
 
                 {/* title */}
                 <View style={[Styles.width210, Styles.paddingLeft20]}>
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.width203]}>
-                        {data.title}
+                        {portfolio.title}
                     </Text>
                 </View>
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -68,7 +69,7 @@ export default function PortfolioCard(props) {
             </View>
 
             {
-                (props.data.type == 'FUND') ?
+                (props.portfolio.type == 'FUND') ?
                     <View style={[Styles.position, Styles.paddingHorizontal16, Styles.paddingTop66]}>
                         <View style={[Styles.borderRadius12, Styles.paddingHorizontal12, Styles.backgroundColorMixedBlue]}>
                             <Text style={[Styles.fontSize12, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorWhite]}>
@@ -91,21 +92,21 @@ export default function PortfolioCard(props) {
                 <Details
                     title={'Current'}
                     symbol={`₹`}
-                    value={props.data.current} />
+                    value={props.portfolio.current} />
                 <Details
                     title={'Current'}
                     symbol={`₹`}
-                    value={props.data.current} />
+                    value={props.portfolio.current} />
             </View>
 
             {/* return and xirr */}
             <View style={[Styles.row, Styles.paddingTop16, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                 <Details
                     title={'Returns'}
-                    value={props.data.returns} />
+                    value={props.portfolio.returns} />
                 <Details
                     title={'XIRR'}
-                    value={props.data.xirr} />
+                    value={props.portfolio.xirr} />
             </View>
 
             {/* redeem and invest buttons */}

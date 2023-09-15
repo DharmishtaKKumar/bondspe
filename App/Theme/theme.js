@@ -372,6 +372,9 @@ export default StyleSheet.create({
 	lineHeight32: {
 		...BASE.lineHeight32
 	},
+	lineHeight33: {
+		...BASE.lineHeight33
+	},
 	lineHeight48: {
 		...BASE.lineHeight48
 	},
@@ -568,6 +571,9 @@ export default StyleSheet.create({
 	},
 
 	//marginVertical
+	marginVertical8 : {
+		...BASE.marginVertical8
+	},
 	marginVertical16 : {
 		...BASE.marginVertical16
 	},
@@ -878,6 +884,9 @@ export default StyleSheet.create({
 	},
 	paddingBottom8: {
 		...BASE.paddingBottom8
+	},
+	paddingBottom14: {
+		...BASE.paddingBottom14
 	},
 	paddingBottom16: {
 		...BASE.paddingBottom16

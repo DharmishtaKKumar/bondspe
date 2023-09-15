@@ -102,7 +102,6 @@ function AreaChart(props) {
 
 
     const _handleTenure = (id) => {
-        console.log('handletenure', id)
         setSelectedTenure(id);
         lineRef.current?.setTooltipIndex(0);
     }
@@ -124,27 +123,26 @@ function AreaChart(props) {
     }
 
     return (
-        <View style={[Styles.height288, Styles.width328, Styles.marginLeft16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
+        <View style={[Styles.height288, Styles.margin16, Styles.marginLeft16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
 
-            <View style={[Styles.row, Styles.paddingTop16, Styles.paddingHorizontal16, Styles.paddingBottom20]}>
+            <View style={[Styles.marginTop16, Styles.row, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
                 <Text style={[Styles.fontSize24, Styles.lineHeight29, Styles.poppinsMedium, Styles.colorLiteGreen]}>
-                    78.98%
+                    78.98% 
                 </Text>
-                <View style={[Styles.paddingLeft8, Styles.paddingTop4]}>
+                <View style={[Styles.paddingLeft8, Styles.alignSelfFlexEnd]}>
                     <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack]}>
                         3Y Returns
                     </Text>
                 </View>
-
-
             </View>
 
             <Fragment>
                 <Chart
-                    style={[Styles.width312, Styles.height164]}
+                    style={[ Styles.height164, Styles.marginRight8]}
                     xDomain={{ min: 0, max: 10 }}
                     yDomain={{ min: 0, max: 20 }}
-                    padding={{ left: 20, top: 10, bottom: 10, right: 10 }}>
+                    padding={{ left: 20, top: 10, bottom: 10, right: 10 }}
+                    disableGestures={true}>
 
 
                     <VerticalAxis
@@ -191,7 +189,7 @@ function AreaChart(props) {
 
             </Fragment>
 
-            <View style={[Styles.paddingVertical8, Styles.height52, Styles.width296, Styles.alignSelfCenter, Styles.backgroundColorWhite, Styles.borderRadius16]}>
+            <View style={[Styles.paddingVertical8, Styles.height52, Styles.marginHorizontal16, Styles.alignSelfCenter, Styles.backgroundColorWhite, Styles.borderRadius16]}>
                 <FlatList data={FILTERDATA}
                     horizontal={true}
                     keyExtractor={(item, i) => `key-${i}`}
