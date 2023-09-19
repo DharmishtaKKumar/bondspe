@@ -67,6 +67,24 @@ ACTIVE_DATA = [
         sipdate: '26 Nov 23',
         amount: '47,000'
     },
+    {
+        id: 4,
+        type: 'GOAL',
+        image: require('../../../Assets/images/house_goal.png'),
+        title: 'Life goal: Home',
+        created: ' 06 Oct 23',
+        sipdate: '26 JAN 23',
+        amount: '47,000'
+    },
+    {
+        id: 4,
+        type: 'GOAL',
+        image: require('../../../Assets/images/house_goal.png'),
+        title: 'Life goal: Home',
+        created: ' 06 Oct 23',
+        sipdate: '26 FEB 23',
+        amount: '47,000'
+    },
 ]
 
 EXECUTED_DATA = [
@@ -161,33 +179,33 @@ export default function Listing() {
     const navigation = useNavigation();
 
     // useState variable
-    const [selectedTab, setSelectedTab] = useState(0);
+    const [selectedTabs, setSelectedTabs] = useState(0);
 
     //handling the selection of tab
     const _handleSelectTab = (id) => {
-        setSelectedTab(id);
+        setSelectedTabs(id);
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne]}>
-            <View style={[Styles.row, Styles.marginBottom22]}>
+        <SafeAreaView style={[Styles.flexOne,Styles.backgroundColorWhite]}>
+            <View style={[Styles.row, Styles.marginBottom12]}>
                 <CustomHeader
                     type={1}
                     label={"Manage SIP"} />
             </View>
 
-            <CustomTab data={TAB_DATA}
-                selectedTab={selectedTab}
-                onPress={_handleSelectTab}
-                type={1} />
+            <CustomTab data= {TAB_DATA}
+                selectedTab= {selectedTabs}
+                type= {1}
+                onPress= {_handleSelectTab} />
 
             <ScrollView bounces={false}
                 overScrollMode={'never'}
                 showsVerticalScrollIndicator={false}>
 
-                <View style={[Styles.paddingTop24, Styles.marginBottom62]}>
+                <View style={[Styles.paddingTop16, Styles.paddingBottom80]}>
                     {
-                        selectedTab == 0 ?
+                        selectedTabs == 0 ?
                             <View>
                                 <FlatList data={ACTIVE_DATA}
                                     bounces={false}
@@ -202,7 +220,7 @@ export default function Listing() {
                                     }} />
                             </View>
                             :
-                            selectedTab == 1 ?
+                            selectedTabs == 1 ?
                                 <View>
                                     <FlatList data={EXECUTED_DATA}
                                         bounces={false}
@@ -217,7 +235,7 @@ export default function Listing() {
                                         }} />
                                 </View>
                                 :
-                                selectedTab == 2 ?
+                                selectedTabs == 2 ?
                                     <View>
                                         <FlatList data={CANCELLED_DATA}
                                             bounces={false}

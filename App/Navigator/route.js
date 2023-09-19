@@ -24,7 +24,7 @@ import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
 import { Home, goals } from '../Src/Container/Home';
 import { FundDetail, Funds, FundSummary } from '../Src/Container/Funds';
 import { EditSip, Listing } from '../Src/Container/SIP';
-import { ManageSIPs } from '../Src/Container/Other';
+import { OrderDetail, OrdersListing } from '../Src/Container/Order';
 import { Portfolio } from '../Src/Container/Portfolio';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin } from '../Src/Container/Auth';
 import { Store } from '../Store';
@@ -32,7 +32,7 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 import { COLORS, CONSTANTS } from '../Theme';
 import DrawerContent from './Drawer/drawer-content';
 import { TabElement } from './Tab';
-import { VerifyPan, personaldetails } from '../Src/Container/KYC';
+import { Address, KycSummary, VerifyPan, personaldetails } from '../Src/Container/KYC';
 
 
 
@@ -260,8 +260,24 @@ function SingIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
+            <Stack.Screen name='kycSummary'
+                component={KycSummary}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: true,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
             <Stack.Screen name='personaldetails'
                 component={personaldetails}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: true,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+                
+            <Stack.Screen name='addressDetail'
+                component={Address}
                 options={{
                     headerShown: false,
                     gestureEnabled: true,
@@ -270,6 +286,18 @@ function SingIn() {
 
             <Stack.Screen name='manageSip'
                 component={Listing}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='orders'
+                component={OrdersListing}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='orderDetail'
+                component={OrderDetail}
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS

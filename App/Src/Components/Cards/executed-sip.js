@@ -35,7 +35,7 @@ export default function ExecutedSIPCard(props) {
                     <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.InterMedium, Styles.colorBlack]}>
                         {props.symbol}
                     </Text>
-                    <Text style={[Styles.fontSize16, Styles.poppinsSemiBold, Styles.lineHeight26, props.value == 'Success' ? Styles.colorGreen : Styles.colorBlack]}>
+                    <Text style={[Styles.fontSize16, Styles.poppinsSemiBold, Styles.lineHeight26, props.value == 'Success' ? Styles.colorGreen : props.value == 'Failed' ? Styles.colorTomatoRed : Styles.colorBlack]}>
                         {props.value}
                     </Text>
                 </View>
@@ -44,11 +44,12 @@ export default function ExecutedSIPCard(props) {
     }
 
     return (
-        <View style={[Styles.width328, Styles.borderRadius16, Styles.marginBottom16, Styles.marginLeft16, Styles.backgroundColorSmokeWhite]}>
+        <View style={[Styles.marginTop8, Styles.marginHorizontal16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
             <View style={[Styles.paddingTop16, Styles.paddingHorizontal16, Styles.row]}>
                 <Image source={props.data.image}
                     style={[Styles.heightWidth44]} />
-                <View style={[Styles.width244, Styles.paddingLeft8]}>
+
+                  <View style={[Styles.flexOne, Styles.paddingLeft8]}>
                     <Text style={[Styles.fontSize14, Styles.poppinsSemiBold, Styles.lineHeight24, Styles.colorBlack]}>
                         {props.data.title}
                     </Text>
@@ -67,6 +68,14 @@ export default function ExecutedSIPCard(props) {
                     title={'Status'}
                     value={props.data.status} />
             </View>
+            {
+                (props.data.status == 'Failed') &&
+                <View style={[Styles.paddingHorizontal16, Styles.backgroundColorPeach, Styles.borderRadius24, Styles.marginHorizontal16, Styles.paddingVertical4, Styles.marginBottom16]}>
+                    <Text style={[Styles.fontSize12, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorTomatoRed]}>
+                        Failed due to server problem
+                        </Text>
+                    </View>
+            }
         </View>
     )
 }

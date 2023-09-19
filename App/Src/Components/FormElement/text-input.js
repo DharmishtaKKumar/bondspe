@@ -35,10 +35,11 @@ export default function CustomTextInput(props) {
                     {label ? label : placeholder}
                 </Text>
             }
+
             {/* add popins font */}
             {/* text input */}
             <View style={[Styles.height52, Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.borderWidth1,
-            (validInput && focusId == id) ? Styles.borderColorDarkGreen : (focusId == id) ? Styles.borderColorBlue : Styles.borderColorGrey]}>
+            (validInput && focusId == id) ? Styles.borderColorDarkGreen : (focusId == id) ? Styles.borderColorBlue : Styles.borderColorLiteLightGrey]}>
                 <TextInput style={[Styles.height52, Styles.poppinsRegular, Styles.fontSize14, Styles.colorBlack, Styles.flexOne]}
                     selectionColor={selectionColor}
                     placeholderTextColor={placeholderTextColor}
@@ -67,6 +68,16 @@ export default function CustomTextInput(props) {
                     <Icon name={'valid-check'}
                         size={CONSTANTS.Width16}
                         color={COLORS.DARK_GREEN} />
+                }
+
+                {
+                    props.icon &&
+                    <View style={[ props.iconStyle, Styles.alignSelfFlexEnd, Styles.center, Styles.fullHeight]}>
+                        <Icon name={props.icon}
+                            style={props.iconStyle ? props.iconStyle : null}
+                            size={props.iconSize ? props.iconSize : CONSTANTS.Width24}
+                            color={props.iconColor ? props.iconColor : COLORS.LIGHT_SILVER} />
+                    </View>
                 }
 
                 {

@@ -1,3 +1,4 @@
+
 import { StyleSheet } from 'react-native';
 
 import CONSTANTS from './constants';
@@ -16,6 +17,9 @@ export default StyleSheet.create({
 	},
 	flexGrowOne: {
 		...BASE.flexGrowOne
+	},
+	zIndexTwo: {
+		...BASE.zIndexTwo
 	},
 	row: {
 		...BASE.row
@@ -209,13 +213,24 @@ export default StyleSheet.create({
 	backgroundColorGreen: {
 		...BASE.backgroundColorGreen
 	},
+	backgroundColorDarkishViolet: {
+		...BASE.backgroundColorDarkishViolet
+	},
+	backgroundColorDarkishSkublue: {
+		...BASE.backgroundColorDarkishSkyblue
+	},
 	backgroundColorOrangeYellowLight: {
 		...BASE.backgroundColorOrangeYellowLight
 	},
 	backgroundColorOslaGrey:{
 		...BASE.backgroundColorOslaGrey
 	},
-
+	backgroundColorDarkViolet:{
+		...BASE.backgroundColorDarkViolet
+	},
+	backgroundColorPeach:{
+		...BASE.backgroundColorPeach
+	},
 	backgroundColorPrimary: {
 		...BASE.backgroundColorPrimary
 	},
@@ -348,6 +363,9 @@ export default StyleSheet.create({
 	lineHeight21: {
 		...BASE.lineHeight21
 	},
+	lineHeight22: {
+		...BASE.lineHeight22
+	},
 	lineHeight24: {
 		...BASE.lineHeight24
 	},
@@ -362,6 +380,9 @@ export default StyleSheet.create({
 	},
 	lineHeight32: {
 		...BASE.lineHeight32
+	},
+	lineHeight33: {
+		...BASE.lineHeight33
 	},
 	lineHeight48: {
 		...BASE.lineHeight48
@@ -416,6 +437,9 @@ export default StyleSheet.create({
 	},
 	borderColorLightGrey: {
 		...BASE.borderColorLightGrey
+	},
+	borderColorLiteLightGrey: {
+		...BASE.borderColorLiteLightGrey
 	},
 	borderColorLightViolet: {
 		...BASE.borderColorLightViolet
@@ -553,6 +577,18 @@ export default StyleSheet.create({
 		...BASE.colorLiteGreen
 	},
 
+	//margin
+	margin16: {
+		...BASE.margin16
+	},
+
+	//marginVertical
+	marginVertical8 : {
+		...BASE.marginVertical8
+	},
+	marginVertical16 : {
+		...BASE.marginVertical16
+	},
 
 	// margin horizontal
 
@@ -561,6 +597,9 @@ export default StyleSheet.create({
 	},
 	marginHorizontal16: {
 		...BASE.marginHorizontal16
+	},
+	marginHorizontal30: {
+		...BASE.marginHorizontal30
 	},
 	marginHorizontal62: {
 		...BASE.marginHorizontal62
@@ -744,17 +783,20 @@ export default StyleSheet.create({
 	bottom29: {
 		...BASE.bottom29
 	},
+	marginBottom60: {
+		...BASE.marginBottom60
+	},
+	marginBottom62: {
+		...BASE.marginBottom62
+	},
 	marginBottom70: {
 		...BASE.marginBottom70
 	},
 	marginBottom72: {
 		...BASE.marginBottom72
 	},
-	marginBottom60: {
-		...BASE.marginBottom60
-	},
-	marginBottom62: {
-		...BASE.marginBottom62
+	marginBottom86: {
+		...BASE.marginBottom86
 	},
 
 	// margin left
@@ -829,6 +871,13 @@ export default StyleSheet.create({
 	marginRight44: {
 		...BASE.marginRight44
 	},
+	marginRight64: {
+		...BASE.marginRight64
+	},
+	marginRight84: {
+		...BASE.marginRight84
+	},
+
 
 	// padding right
 	paddingRight20: {
@@ -851,6 +900,9 @@ export default StyleSheet.create({
 	paddingBottom8: {
 		...BASE.paddingBottom8
 	},
+	paddingBottom14: {
+		...BASE.paddingBottom14
+	},
 	paddingBottom16: {
 		...BASE.paddingBottom16
 	},
@@ -862,6 +914,9 @@ export default StyleSheet.create({
 	},
 	paddingBottom48: {
 		...BASE.paddingBottom48
+	},
+	paddingBottom86: {
+		...BASE.paddingBottom86
 	},
 	paddingBottom153: {
 		...BASE.paddingBottom153
@@ -889,6 +944,9 @@ export default StyleSheet.create({
 	paddingTop20: {
 		...BASE.paddingTop20
 	},
+	paddingTop22: {
+		...BASE.paddingTop22
+	},
 	paddingTop24: {
 		...BASE.paddingTop24
 	},
@@ -910,11 +968,17 @@ export default StyleSheet.create({
 	paddingTop52: {
 		...BASE.paddingTop52
 	},
+	paddingTop56: {
+		...BASE.paddingTop56
+	},
 	paddingTop66: {
 		...BASE.paddingTop66
 	},
 	paddingTop76: {
 		...BASE.paddingTop76
+	},
+	paddingTop86: {
+		...BASE.paddingTop86
 	},
 	paddingTop100: {
 		...BASE.paddingTop100
@@ -1133,6 +1197,9 @@ export default StyleSheet.create({
 	width98: {
 		...BASE.Width98
 	},
+	width100: {
+		...BASE.Width100
+	},
 	width104: {
 		...BASE.Width104
 	},
@@ -1192,6 +1259,9 @@ export default StyleSheet.create({
 	},
 	width203: {
 		...BASE.width203
+	},
+	width206: {
+		...BASE.width206
 	},
 	width210: {
 		...BASE.width210
@@ -1466,6 +1536,9 @@ export default StyleSheet.create({
 	paddingHorizontal16: {
 		...BASE.paddingHorizontal16
 	},
+	paddingHorizontal18: {
+		...BASE.paddingHorizontal18
+	},
 	paddingHorizontal20: {
 		...BASE.paddingHorizontal20
 	},
@@ -1613,8 +1686,14 @@ export default StyleSheet.create({
 	borderRadius4: {
 		...BASE.borderRadius4
 	},
+	borderRadius6: {
+		...BASE.borderRadius6
+	},
 	borderRadius8: {
 		...BASE.borderRadius8
+	},
+	borderRadius10: {
+		...BASE.borderRadius10
 	},
 	borderRadius12: {
 		...BASE.borderRadius12

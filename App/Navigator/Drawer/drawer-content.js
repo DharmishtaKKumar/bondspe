@@ -38,13 +38,13 @@ export default function DrawerContent({ navigation }) {
     // close drawer
     function _closeDrawer() {
         navigation.closeDrawer();
-        console.log('close')
     }
 
     // handle navigation 
     function _handleNavigation(navigationId) {
         setNavigationId(navigationId);
-        navigation.navigate(navigationId)
+        navigation.navigate(navigationId);
+        _closeDrawer();
     }
 
     // drawer item

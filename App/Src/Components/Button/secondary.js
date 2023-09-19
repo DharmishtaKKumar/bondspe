@@ -1,31 +1,35 @@
 
 /* 
     File: secondary.js
-    Description:  secondary button 
+    Description:  Secondary button 
     Author URI : https://evoqins.com
     Integration: NA
     Version: V1.1
 */
 
 import React from "react";
-import { View, Text, TouchableOpacity } from "react-native";
+import { View, Text, TouchableOpacity, ActivityIndicator } from "react-native";
 
 //manual imports
-import { CONSTANTS, Styles } from "../../../Theme";
+import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 
 
 export default function SecondaryButton(props) {
     return (
-        <View style={[Styles.paddingHorizontal16, Styles.height48]}>
-            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                style={[Styles.borderWidth1, Styles.borderColorTealishBlue, Styles.backgroundColorMilkWhite, Styles.borderRadius24, Styles.paddingVertical16]}
-                onPress={() => props.onPress()}>
-
-
-                <Text style={[Styles.poppinsSemiBold, Styles.lineHeight16, Styles.paddingVertical2, Styles.textAlignCenter, Styles.fontSize16, Styles.colorBlack]}>
-                    {props.label}
-                </Text>
-            </TouchableOpacity>
+        <View style={[Styles.height48, Styles.borderRadius24, Styles.borderWidth2, Styles.borderColorTealishBlue, Styles.backgroundColorMilkWhite, Styles.alignItemsCenter, Styles.justifyCenter]}>
+            {(props.loading) ?
+                <View>
+                    <ActivityIndicator color={COLORS.WHITE} size={'small'} />
+                </View>
+                :
+                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                    onPress={() => props.onPress()}
+                    disabled={props.isDisabled}>
+                    <Text style={[Styles.poppinsSemiBold, Styles.lineHeight20, Styles.textAlignCenter, Styles.fontSize16, Styles.colorBlack]}>
+                        {props.label}
+                    </Text>
+                </TouchableOpacity>
+            }
         </View>
     )
 }

@@ -1,4 +1,5 @@
 
+
 /* 
     File: cancelled-sip.js
     Description: cancelled sip card 
@@ -43,7 +44,7 @@ export default function CancelledSIPCard(props) {
     }
 
     return (
-        <View style={[Styles.width328, Styles.borderRadius16, Styles.marginBottom16, Styles.marginLeft16, Styles.backgroundColorSmokeWhite]}>
+        <View style={[Styles.marginTop8, Styles.marginHorizontal16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
             <View style={[Styles.paddingTop16, Styles.paddingHorizontal16, Styles.row]}>
                 {
                     props.data.type == 'FUND' ?
@@ -53,7 +54,7 @@ export default function CancelledSIPCard(props) {
                         <Image source={require('../../../Assets/images/house_goal.png')}
                             style={[Styles.heightWidth44]} />
                 }
-                <View style={[Styles.width244, Styles.paddingLeft8]}>
+                <View style={[Styles.flexOne, Styles.paddingLeft8]}>
                     <Text style={[Styles.fontSize14, Styles.poppinsSemiBold, Styles.lineHeight24, Styles.colorBlack]}>
                         {props.data.title}
                     </Text>

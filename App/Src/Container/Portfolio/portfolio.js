@@ -14,7 +14,7 @@ import { View, Text, SafeAreaView, ScrollView, FlatList } from "react-native";
 //manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { Header, SectionTitle } from "../../Components/FormElement";
-import { FundCard, InvestmentSummaryCard } from "../../Components/Cards";
+import { InvestmentSummaryCard } from "../../Components/Cards";
 import PortfolioCard from "../../Components/Cards/portfolio";
 
 HOLDINGS = [
@@ -23,40 +23,40 @@ HOLDINGS = [
         type: 'FUND',
         image: require('../../../Assets/images/birla.png'),
         title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
-        current: ' ₹25,000',
-        invested: ' ₹16,000',
-        returns: ' 53.02 +0.9%',
-        xirr: '  7.98%'
+        current: '25,000',
+        invested: '16,000',
+        returns: '53.02 +0.9%',
+        xirr: '7.98%'
     },
     {
         id: 2,
         type: 'FUND',
         image: require('../../../Assets/images/birla.png'),
         title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
-        current: ' ₹25,000',
-        invested: ' ₹16,000',
-        returns: ' 53.02 +0.9%',
-        xirr: '  7.98%'
+        current: '55,000',
+        invested: '16,000',
+        returns: '53.02 +0.9%',
+        xirr: '7.98%'
     },
     {
         id: 3,
         type: 'GOAL',
         image: require('../../../Assets/images/house_goal.png'),
         title: 'Life goal: Home',
-        current: ' ₹25,000',
-        invested: ' ₹16,000',
-        returns: ' 53.02 +0.9%',
-        xirr: '  7.98%'
+        current: '25,000',
+        invested: '36,000',
+        returns: '53.02 +0.9%',
+        xirr: '7.98%'
     },
     {
         id: 4,
         type: 'FUND',
         image: require('../../../Assets/images/birla.png'),
         title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
-        current: ' ₹25,000',
-        invested: ' ₹16,000',
-        returns: ' 53.02 +0.9%',
-        xirr: '  7.98%'
+        current: '35,000',
+        invested: '36,000',
+        returns: '53.02 +0.9%',
+        xirr: '7.98%'
     },
 
 ];
@@ -89,7 +89,7 @@ export default function Portfolio() {
                         <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlue]}>
                             All
                         </Text>
-                        <Icon name={'smallback-arrow'}
+                        <Icon name={'child-arrow'}
                             size={CONSTANTS.Width24}
                             color={COLORS.BLACK} />
                     </View>
@@ -106,7 +106,7 @@ export default function Portfolio() {
                         renderItem={({ item, index }) => {
                             return (
                                 <View style={[Styles.flexOne, Styles.paddingBottom16]}>
-                                    <PortfolioCard data={item} />
+                                    <PortfolioCard portfolio={item} />
                                 </View>
                             )
                         }}

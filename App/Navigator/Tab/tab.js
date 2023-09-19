@@ -20,28 +20,31 @@ function CustomTab(props) {
 
     // usestate variables
     const [tabData, setTabData] = useState(props.data);
-    const [selectedTab, setSelectedTab] = useState(null);
+    const [selectedTab, setSelectedTab] = useState(props.data[0].id);
 
 
     useEffect(() => {
         setTabData(props.data);
-    }, [props.data])
+    }, [props.data]);
 
 
     // selected tab callback
     useEffect(() => {
-        if (props.selectedTab == null) {
-            setSelectedTab(null);
-        } else {
-            setSelectedTab(props.selectedTab != undefined ? props.selectedTab : props.data[0].id);
-        }
+        setSelectedTab(props.selectedTab != undefined ? props.selectedTab : props.data[0].id);
+    }, [props.selectedTab])
 
-    }, [props.selectedTab]);
+    // useEffect(() => {
+    //     if (props.selectedTab == null) {
+    //         setSelectedTab(null);
+    //     } else {
+    //         setSelectedTab(props.selectedTab != undefined ? props.selectedTab : props.data[0].id);
+    //     }
+    // }, [props.selectedTab]);
 
     // on press tab
     function _onPressTab(id) {
-        props.onPress(id);
         setSelectedTab(id);
+        props.onPress(id);
     }
 
     return (
@@ -50,29 +53,33 @@ function CustomTab(props) {
                 showsHorizontalScrollIndicator={false}
                 ref={ref}
                 horizontal={true}
+                numColumns={0}
                 keyExtractor={(item, i) => `key-${i}`}
-                contentContainerStyle={[Styles.flexGrowOne]}
-                style={[Styles.borderBottomWidth1,Styles.borderColorLightGrey,Styles.paddingHorizontal16,Styles.paddingTop16]}
+                contentContainerStyle={props.type == 2 && [Styles.flexOne, Styles.spaceAround]}
+                style={[Styles.paddingHorizontal16, Styles.paddingTop16, Styles.zIndexTwo]}
                 renderItem={({ item, index }) => {
                     return (
                         <View key={index}
-                            style={[Styles.marginRight24, Styles.justifyCenter]}>
+                            style={props.type == 2 ? [Styles.center] : [Styles.marginRight24]}
+
+                        >
                             {/* tab item */}
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 disabled={selectedTab == item.id}
                                 hitSlop={{ top: CONSTANTS.Width16, bottom: CONSTANTS.Width16 }}
                                 onPress={() => _onPressTab(item.id)}>
-                                <Text style={[ props.type ==1 ? [Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight16, Styles.marginBottom18] : [Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight18, Styles.marginBottom14], (item.id != selectedTab) ? Styles.colorLiver :Styles.colorBlue]}>
+                                <Text style={[props.type == 1 ? [Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight16, Styles.marginBottom18] : [Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight18, Styles.marginBottom14], (item.id != selectedTab) ? Styles.colorLiver : Styles.colorBlue]}>
                                     {item.label}
                                 </Text>
                             </TouchableOpacity>
                             {
                                 (item.id == selectedTab) &&
-                                <View style={[Styles.backgroundColorBlue, Styles.positionAbsoluteBottom, Styles.height2, Styles.fullWidth]} />
+                                <View style={[Styles.backgroundColorBlue,  Styles.height2, Styles.fullWidth, Styles.borderRadius15]} />
                             }
                         </View>
                     )
                 }} />
+            <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, { top: -1.2 }]}></View>
         </View>
     );
 }
