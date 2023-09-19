@@ -2,13 +2,13 @@
 /*
     File: fund-summary.js
     Description:  fund summary screen
-    Auther URL: https://evoqins.com
+    Author URL: https://evoqins.com
     Integration: NA
     Version:V1.1
 */
 
-import React, { useState, useRef } from 'react';
-import { View, FlatList, SafeAreaView, Text, KeyboardAvoidingView, ScrollView } from 'react-native';
+import React, { useState, useEffect, useRef } from 'react';
+import { View, FlatList, SafeAreaView, Image, Text, KeyboardAvoidingView, ScrollView } from 'react-native';
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
@@ -16,7 +16,7 @@ import { CustomHeader, CustomTab } from '../../../Navigator/Tab';
 import { Statusbar } from '../../Components/Banner';
 import { FundCard } from '../../Components/Cards';
 import { CustomTextInput, RadioGroup, AmountTextInput } from '../../Components/FormElement';
-import { AmountChip } from '../../Components/Chip';
+import { AmountChip, Chip } from '../../Components/Chip';
 import { PrimaryButton } from '../../Components/Button';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { SIPDatesModal, OrderStatusModal } from '../../Components/Modal';
@@ -27,15 +27,6 @@ const TAB_DATA = [
     { id: 1, label: 'Lumpsum' },
 ];
 
-
-// fund data
-const FUND_DATA = [
-    {
-        id: 1,
-        image: require('../../../Assets/images/birla.png'),
-        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
-    }
-];
 
 // amount data
 const AMOUNT_DATA = [
@@ -111,10 +102,14 @@ export default function FundSummary(props) {
     const [sipError, setSipError] = useState('');
     const [selectedItem, setSelectedItem] = useState(1);
     const [apiLoading, setApiLoading] = useState(false);
-    const [sipDatesAllowed, setSipDatesAllowed] = useState([2, 5, 8]);
-    const [sipDate, setSipDate] = useState(5);
+    const [sipDatesAllowed, setSipDatesAllowed] = useState(SIP_DATES);
+    const [sipDate, setSipDate] = useState(1);
+    const [suffixes, setSuffixes] = useState('');
     const [sipCalendarVisible, setSipCalendarVisible] = useState(false);
-
+    
+    useEffect(() => {
+        _setSuffixesDate();
+    }, [sipDate]);
 
     // handle select tab 
     function _handleSelectTab(id) {
@@ -144,6 +139,19 @@ export default function FundSummary(props) {
     // handel mandate
     function _handleMandate() {
 
+    }
+
+    // function to set the suffixes after the date
+    const _setSuffixesDate = () => {
+        if (sipDate == 1 || sipDate == 21) {
+            setSuffixes('st');
+        } else if (sipDate == 2 || sipDate == 22) {
+            setSuffixes('nd');
+        } else if (sipDate == 3 || sipDate == 23) {
+            setSuffixes('rd');
+        } else {
+            setSuffixes('th');
+        }
     }
 
 
@@ -183,9 +191,32 @@ export default function FundSummary(props) {
                         label={"Start investment"} />
 
                     {/* fund card */}
-                    <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
-                        <FundCard type={3}
-                            data={FUND_DATA} />
+                    <View style={[Styles.paddingTop20, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                        <View style={[Styles.backgroundColorSkyBlue, Styles.borderRadius16]}>
+                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
+
+                                {/* image */}
+                                <Image source={require('../../../Assets/images/birla.png')}
+                                    style={[Styles.heightWidth48, Styles.alignSelfFlexStart]}
+                                    resizeMode='contain' />
+                                <View style={[Styles.paddingLeft14, Styles.flexOne]}>
+                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter]}>
+                                        Aditya Birla Sun Life Digital India Fund Direct Growth
+                                    </Text>
+                                </View>
+                            </View>
+
+                            <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, Styles.paddingLeft70]}>
+                                <Chip
+                                    name={'Equity'}
+                                    disabled={true} />
+                                <View style={[Styles.marginLeft8]}>
+                                    <Chip
+                                        name={'Small cap'}
+                                        disabled={true} />
+                                </View>
+                            </View>
+                        </View>
                     </View>
 
                     {/* sip card */}
@@ -227,14 +258,14 @@ export default function FundSummary(props) {
                                 <TouchableOpacity
                                     activeOpacity={CONSTANTS.activeOpacity}
                                     onPress={_handleSipCalender}
-                                    style={[Styles.row, Styles.width236, Styles.height30, Styles.backgroundColorPeriwinkle, Styles.borderRadius24, Styles.center]}>
+                                    style={[Styles.row, Styles.paddingHorizontal16, Styles.backgroundColorPeriwinkle, Styles.borderRadius24, Styles.center]}>
                                     <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                        SIP date 20th of every month
+                                        SIP date {sipDate}{suffixes} of every month
                                     </Text>
-                                    <Icon name={'back-arrow'}
-                                        size={CONSTANTS.Width12}
+                                    <Icon name={'child-arrow'}
+                                        size={CONSTANTS.Width24}
                                         color={COLORS.BLACK}
-                                        style={[Styles.marginLeft16, { transform: [{ rotate: "270deg" }] }]} />
+                                        style={[Styles.marginLeft8]} />
                                 </TouchableOpacity>
                             </View>
 
@@ -264,6 +295,7 @@ export default function FundSummary(props) {
                         <View>
                             <FlatList data={INFORMATION_DATA}
                                 bounces={false}
+                                keyboardShouldPersistTaps={'always'}
                                 showsVerticalScrollIndicator={false}
                                 showsHorizontalScrollIndicator={false}
                                 horizontal={false}
@@ -288,7 +320,7 @@ export default function FundSummary(props) {
                     {
                         (selectedTab == 0) &&
                         // {/* mandate button */ }
-                        < View style={[Styles.marginBottom16]}>
+                        < View style={[Styles.marginBottom16, Styles.paddingHorizontal16]}>
                             <PrimaryButton label={"Create mandate"}
                                 loading={apiLoading}
                                 onPress={() => _handleMandate()} />
@@ -313,3 +345,4 @@ export default function FundSummary(props) {
         </SafeAreaView >
     )
 }
+

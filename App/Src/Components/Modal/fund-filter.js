@@ -8,18 +8,17 @@
 */
 
 import React, { useState, useEffect } from "react";
-import { View, Text, Modal, TouchableWithoutFeedback, FlatList, ScrollView } from "react-native";
+import { View, Text, Modal, TouchableWithoutFeedback, FlatList, ScrollView, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { FilterChip } from "../Chip";
-import { TouchableOpacity } from "react-native-gesture-handler";
 import { PrimaryButton, SecondaryButton } from "../Button";
 
 AMCFUNDS = [
     {
-        id: 1,
+        id: null,
         name: 'All'
     },
     {
@@ -72,27 +71,61 @@ export default function AMCFilterModal(props) {
 
     //useState variables
     const [visible, setVisible] = useState(props.show);
-    const [selectedId, setSelectedId] = useState(props.selectedId);
+    const [selectedAmc, setSelectedAmc] = useState([]);
 
     useEffect(() => {
         setVisible(props.show);
     }, [props.show]);
 
     useEffect(() => {
-        setSelectedId(props.selectedId);
-    }, [props.selectedId]);
+        setSelectedAmc(props.selectedAmc ? props.selectedAmc : []);
+    }, [props.selectedAmc]);
 
     // handling go back
     const _goBack = () => {
         props.onClose();
     }
+
     const _handleCancel = () => {
         props.onClose();
     }
 
-    const _onSelect = (id, status) => {
-        setSelectedId(id);
+    const _onSelectAmc = (id, is_active) => {
+        //selction of All 
+        if (id == null) {
+            selectedAmc([null]);
+            return false;
+        }
+        if (is_active == true) {
+            //unselection of ids
+            let item_id = selectedAmc.indexOf(id);
+            let new_arr = [...selectedAmc];
+            new_arr.splice(item_id, 1);
+
+            new_arr.length == 0 ? setSelectedAmc([null]) : setSelectedAmc(new_arr);
+        } else {
+            //selection of ids
+            let new_arr = [...selectedAmc];
+            let select_all = new_arr.includes(null);
+            if (select_all) {
+                new_arr.splice(0, 1);
+            }
+            new_arr.push(id);
+            new_arr.length == AMCFUNDS.length - 1 ? setSelectedAmc([null]) : setSelectedAmc(new_arr);
+        }
     }
+    // const _onSelectAmc = (selected_item, status) => {
+    //     let existing_ids = selectedId;
+    //     if (existing_ids.includes(selected_item) == true) {
+    //         existing_ids.slice(selected_item);
+    //         setSelectedId([...existing_ids])
+    //         // remove item have to splice it
+    //     } else {
+    //         existing_ids.push(selected_item)
+    //         setSelectedId([...existing_ids]);
+    //     }
+
+    // }
 
     function _handleApplyButton() {
 
@@ -123,6 +156,7 @@ export default function AMCFilterModal(props) {
                                 style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2, Styles.colorBlack]} />
                         </TouchableOpacity>
                     </View>
+                    
                     <ScrollView showsVerticalScrollIndicator={false}
                         scrollEnabled={true}
                         bounces={false}
@@ -135,24 +169,21 @@ export default function AMCFilterModal(props) {
                         </View>
 
                         {/* AMC fund names */}
-                        <View style={[Styles.width360]}>
-                            <FlatList data={AMCFUNDS}
-                                horizontal={true}
-                                keyExtractor={(item, i) => `key-${i}`}
-                                showsHorizontalScrollIndicator={false}
-                                contentContainerStyle={[Styles.fullWidth, Styles.flexWrap]}
-                                renderItem={({ item, index }) => {
-                                    return (
-                                        <View style={[Styles.marginBottom8]}>
-                                            <FilterChip
-                                                chip={item}
-                                                selections={[selectedId]}
-                                                onSelect={_onSelect}
-                                            />
-                                        </View>
-                                    )
-                                }} />
-                        </View>
+                        <FlatList data={AMCFUNDS}
+                            horizontal={true}
+                            keyExtractor={(item, i) => `key-${i}`}
+                            showsHorizontalScrollIndicator={false}
+                            contentContainerStyle={[Styles.fullWidth, Styles.flexWrap]}
+                            renderItem={({ item, index }) => {
+                                return (
+                                    <View style={[Styles.marginBottom8]}>
+                                        <FilterChip
+                                            chip={item}
+                                            selections={selectedAmc}
+                                            onSelect={_onSelectAmc} />
+                                    </View>
+                                )
+                            }} />
                     </ScrollView>
 
                     {/* buttons */}

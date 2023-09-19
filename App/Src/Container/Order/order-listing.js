@@ -1,4 +1,5 @@
 
+
 /* File : order-listing.js
  * Description : order listing file
  *  Author URI : https://evoqins.com
@@ -7,16 +8,16 @@
 */
 
 import React, { useEffect, useState, useRef } from "react";
-import { View, Text, Image, SafeAreaView, TouchableOpacity, FlatList } from "react-native";
+import { View, Text, Image, SafeAreaView, TouchableOpacity, FlatList, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { CustomHeader, CustomTab } from "../../../Navigator/Tab";
-import { OrderCard } from "../../Components/Cards";
+import { FundOrderCard, OrderCard } from "../../Components/Cards";
 import { OrderFilterModal } from "../../Components/Modal";
 
-TAB_DATA = [
+TAB = [
     {
         id: 0,
         label: 'Life goals'
@@ -58,8 +59,8 @@ LIFE_GOAL = [
         ind: 'IND-PN-3254',
         amount: '27,000',
         type: 'Lumpsum',
-        payment: 'Failed',
-        order: 'Failed',
+        payment: 'Pending',
+        order: 'Pending',
     },
     {
         id: 3,
@@ -72,8 +73,57 @@ LIFE_GOAL = [
         payment: 'Successful',
         order: 'Successful',
     },
+]
 
-
+INDIVIDUAL_FUND = [
+    {
+        id: 0,
+        image: require("../../../Assets/images/birla.png"),
+        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
+        date: '6 Oct 2023',
+        ind: 'IND-PN-3254',
+        amount: '27,000',
+        type: 'Lumpsum',
+        nav:'667.89',
+        payment: 'Failed',
+        order: 'Failed',
+    },
+    {
+        id: 1,
+        image: require("../../../Assets/images/birla.png"),
+        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
+        date: '8 Oct 2023',
+        ind: 'IND-PN-3254',
+        amount: '27,000',
+        type: 'Lumpsum',
+        nav:'123.34',
+        payment: 'Successful',
+        order: 'Successful',
+    },
+    {
+        id: 2,
+        image: require("../../../Assets/images/birla.png"),
+        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
+        date: '10 Oct 2023',
+        ind: 'IND-PN-3254',
+        amount: '27,000',
+        type: 'Lumpsum',
+        nav:'23.45',
+        payment: 'Failed',
+        order: 'Failed',
+    },
+    {
+        id: 3,
+        image: require("../../../Assets/images/birla.png"),
+        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
+        date: '12 Oct 2023',
+        ind: 'IND-PN-3254',
+        amount: '27,000',
+        type: 'Lumpsum',
+        nav:'679.89',
+        payment: 'Pending',
+        order: 'Pending',
+    },
 ]
 
 export default function OrdersListing(props) {
@@ -94,37 +144,40 @@ export default function OrdersListing(props) {
 
 
     return (
-        <SafeAreaView style={[Styles.flexOne]}>
-            <View style={[Styles.backgroundColorWhite]}>
-                {/* navigation bar */}
-                <View style={[Styles.row]}>
-                    <CustomHeader type={1}
-                        label={"Orders"} />
-                </View>
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}>
+            {/* navigation bar */}
+            <View style={[Styles.row]}>
+                <CustomHeader type={1}
+                    label={"Orders"} />
+            </View>
 
-                {/* tab bar */}
-                <CustomTab data={TAB_DATA}
-                    selectedTab={selectedTab}
-                    type={1}
-                    onPress={_handleSelectTab} />
+            {/* tab bar */}
+            <CustomTab data={TAB}
+                selectedTab={selectedTab}
+                type={1 && 2}
+                onPress={_handleSelectTab} />
 
-                <View style={[Styles.paddingTop32, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween]}>
-                    <Text style={[Styles.fontSize16, Styles.paddingTop2, Styles.poppinsMedium, Styles.lineHeight25, Styles.colorBlack]}>
-                        Recent orders
+            <View style={[Styles.paddingTop32, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween]}>
+                <Text style={[Styles.fontSize16, Styles.paddingTop2, Styles.poppinsMedium, Styles.lineHeight25, Styles.colorBlack]}>
+                    Recent orders
+                </Text>
+                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                    onPress={() => _closeFilterModal(true)}
+                    style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
+                    <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
+                        Filter
                     </Text>
-                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        onPress={() => _closeFilterModal(true)}
-                        style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
-                        <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
-                            Filter
-                        </Text>
-                        <Icon name={'smallback-arrow'}
-                            color={COLORS.LIVER}
-                            size={CONSTANTS.Width24} />
-                    </TouchableOpacity>
-                </View>
+                    <Icon name={'child-arrow'}
+                        color={COLORS.LIVER}
+                        size={CONSTANTS.Width24} />
+                </TouchableOpacity>
+            </View>
 
-                <View style={[Styles.paddingTop16, Styles.paddingBottom162]}>
+            <ScrollView bounces={false}
+                overScrollMode={'never'}
+                showsVerticalScrollIndicator={false}>
+
+                <View style={[Styles.paddingTop16, Styles.paddingBottom80]}>
                     {
                         selectedTab == 0 ?
                             <View>
@@ -136,16 +189,33 @@ export default function OrdersListing(props) {
                                     keyExtractor={(item, i) => `key-${i}`}
                                     renderItem={({ item }) => {
                                         return (
-                                            <OrderCard data={item}
-                                                icon={true} />
+                                            <View style={[Styles.flexOne]}>
+                                                <OrderCard data={item}
+                                                    icon={true} />
+                                            </View>
                                         )
                                     }} />
                             </View>
                             :
-                            null
+                            <View>
+                                <FlatList data={INDIVIDUAL_FUND}
+                                    bounces={false}
+                                    showsHorizontalScrollIndicator={false}
+                                    showsVerticalScrollIndicator={false}
+                                    overScrollMode="never"
+                                    keyExtractor={(item, i) => `key-${i}`}
+                                    renderItem={({ item }) => {
+                                        return (
+                                            <View style={[Styles.flexOne]}>
+                                                <FundOrderCard data={item} />
+                                            </View>
+                                        )
+                                    }} />
+                            </View>
                     }
                 </View>
-            </View>
+            </ScrollView>
+
             {/* modal */}
             {
                 filterModalVisible == true &&

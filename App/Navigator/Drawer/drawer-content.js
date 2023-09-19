@@ -38,7 +38,6 @@ export default function DrawerContent({ navigation }) {
     // close drawer
     function _closeDrawer() {
         navigation.closeDrawer();
-        console.log('close')
     }
 
     // handle navigation 

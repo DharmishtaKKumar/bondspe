@@ -55,7 +55,7 @@ export default function VerifyPan(props) {
         if (is_valid) {
             setValidInput(true);
             setPanNumberError('Your PAN is valid.');
-            navigation.navigate('personaldetails')
+            navigation.navigate('kycSummary')
         }
     }
 
@@ -131,7 +131,7 @@ export default function VerifyPan(props) {
                 </ScrollView>
 
                 {/* get otp button */}
-                <View style={[Styles.marginBottom24]}>
+                <View style={[Styles.marginBottom24, Styles.paddingHorizontal16]}>
                     <PrimaryButton label={"Verify & continue"}
                         loading={apiLoading}
                         isDisabled={false}

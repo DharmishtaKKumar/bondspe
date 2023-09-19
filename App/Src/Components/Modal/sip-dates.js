@@ -1,3 +1,4 @@
+
 /*
  *   File : sip-calender.js
  *   Author URI : https://evoqins.com
@@ -25,7 +26,6 @@ export default function SIPCalender(props) {
         setVisible(props.show);
     }, [props.show]);
 
-
     useEffect(() => {
         let day = props.defaultDate;
 
@@ -40,6 +40,8 @@ export default function SIPCalender(props) {
 
     function _onSelect(item) {
         setDateSelected(item);
+        console.log('selected', dateSelected)
+        _onClose();
     }
 
     // handling close
@@ -50,7 +52,7 @@ export default function SIPCalender(props) {
 
     // handling confirm
     const _onConfirm = () => {
-        console.log('confirm date functio is working');
+        console.log('confirm date function is working');
         props.onSelectDate(dateSelected);
     }
 
@@ -62,7 +64,7 @@ export default function SIPCalender(props) {
             visible={visible}>
             <View style={[Styles.flexOne, Styles.center, Styles.backgroundColorBlur]}>
 
-                <View style={[Styles.width360, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.position, Styles.bottom0, Styles.padding16, Styles.backgroundColorSmokeWhite]}>
+                <View style={[Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.position, Styles.bottom0, Styles.padding16, Styles.backgroundColorWhite]}>
 
                     {/* header */}
                     <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
@@ -72,7 +74,7 @@ export default function SIPCalender(props) {
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => _onClose()}
-                            style={[Styles.heightWidth32, Styles.backgroundColorTealishBlue, Styles.borderRadius32, Styles.center]}>
+                            style={[Styles.backgroundColorTealishBlue, Styles.padding8, Styles.borderRadius32, Styles.center]}>
                             <Icon name={'close'}
                                 size={CONSTANTS.Width19}
                                 color={COLORS.BLACK} />
@@ -81,15 +83,15 @@ export default function SIPCalender(props) {
 
 
                     {/* content */}
-                    <View style={[Styles.row, Styles.spaceBetween, Styles.flexWrap, Styles.marginVertical16, Styles.overFlow, Styles.paddingHorizontal4, Styles.fullWidth, Styles.marginTop16]}>
+                    <View style={[Styles.row, Styles.spaceBetween, Styles.flexWrap, Styles.overFlow, Styles.paddingHorizontal4, Styles.fullWidth]}>
                         {
                             SIP_DATES.map((item, index) => {
                                 return (
-                                    <TouchableOpacity style={[Styles.center, Styles.heightWidth34, Styles.borderRadius16, (dateSelected == item) ? Styles.backgroundColorLightViolet : Styles.backgroundColorSmokeWhite, { margin: CONSTANTS.Width6 }]}
+                                    <TouchableOpacity style={[Styles.center, Styles.heightWidth34, Styles.borderRadius16, (dateSelected == item) ? Styles.backgroundColorLightViolet : null, { margin: CONSTANTS.Width6 }]}
                                         activeOpacity={CONSTANTS.activeOpacity}
                                         disabled={!datesAllowed.includes(item)}
                                         onPress={() => _onSelect(item)}>
-                                        <Text style={[Styles.manropeMedium, Styles.fontSize14, Styles.lineHeight20, Styles.textAlignCenter, (dateSelected == item) ? [Styles.colorBlue] : [Styles.colorBlack], datesAllowed.includes(item) == false && { opacity: 0.2 }]}>
+                                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, Styles.textAlignCenter, (dateSelected == item) ? [Styles.colorBlue] : [Styles.colorBlack], datesAllowed.includes(item) == false && { opacity: 0.2 }]}>
                                             {item}
                                         </Text>
                                     </TouchableOpacity>
@@ -98,13 +100,13 @@ export default function SIPCalender(props) {
                         }
                     </View>
 
-                    <View style={[Styles.width328, Styles.row, Styles.center, Styles.paddingVertical8, Styles.marginTop16, Styles.backgroundColorLightViolet, Styles.borderRadius24]}>
+                    <View style={[Styles.row, Styles.center, Styles.paddingVertical8, Styles.marginTop8, Styles.backgroundColorLightViolet, Styles.borderRadius24]}>
 
                         <Icon name={'information'}
                             size={CONSTANTS.Width20}
                             color={COLORS.BLUE} />
 
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight21, Styles.colorBlack, Styles.marginLeft8]}>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight22, Styles.colorBlack, Styles.marginLeft8]}>
                             Lorem Ipsum has been the industry'sLorem
                         </Text>
 

@@ -11,6 +11,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text } from 'react-native';
 import SplashScreen from 'react-native-splash-screen';
+import { useNavigation } from "@react-navigation/native";
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
@@ -18,6 +19,7 @@ import { CustomHeader } from '../../../Navigator/Tab';
 import { Statusbar } from '../../Components/Banner';
 import { SectionTitle, CustomTextInput, DatePicker, RadioGroup, FileSelector } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
+import { NavigationContainer } from '@react-navigation/native';
 
 
 // gender data
@@ -72,6 +74,9 @@ const TAX_PAYING_DATA = [
 
 export default function PersonalDetails(props) {
 
+    // navigation declaration
+    const navigation = useNavigation();
+
     // useRef variable
     const emailRef = useRef();
     const otpRef = useRef();
@@ -122,6 +127,7 @@ export default function PersonalDetails(props) {
     // const handle pan
     const _handleContinue = () => {
         const is_valid = validateFields();
+        navigation.navigate('addressDetail')
     }
 
     // validating all the fields
@@ -221,7 +227,7 @@ export default function PersonalDetails(props) {
                         <View style={[Styles.paddingHorizontal16, Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingBottom16]}>
                             <CustomTextInput id={'email'}
                                 label={'Email verification via OTP is required.'}
-                                placeholder={'johndoe@gmail.com'}
+                                placeholder={'Eg: johndoe@gmail.com'}
                                 value={email}
                                 autoCapitalize=''
                                 focusId={focusId}
@@ -248,7 +254,7 @@ export default function PersonalDetails(props) {
                             {/* verify otp */}
                             <CustomTextInput id={'email'}
                                 label={'OTP received on Email ID*'}
-                                placeholder={'0000'}
+                                placeholder={'Eg:0000'}
                                 value={otp}
                                 autoCapitalize=''
                                 focusId={focusId}
@@ -335,7 +341,7 @@ export default function PersonalDetails(props) {
                             selectedItem={maritalStatus}
                             onSelectItem={_handleSelectItem} />
 
-                        <View>
+                        <View style={[Styles.marginTop24]}>
                             <SectionTitle title={'Nationality, Tax ans Source'} />
                         </View>
 

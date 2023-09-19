@@ -9,5 +9,6 @@
 
 import FilterChip from "./filter";
 import AmountChip from "./amount-chip";
+import Chip from "./chip";
 
-export { FilterChip, AmountChip }
+export { FilterChip, AmountChip, Chip }

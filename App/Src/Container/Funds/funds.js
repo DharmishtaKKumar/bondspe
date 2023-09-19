@@ -7,7 +7,7 @@
 
 
 import React, { memo, useState } from "react";
-import { View, Text, SafeAreaView, TouchableOpacity, FlatList } from "react-native";
+import { View, Text, SafeAreaView, TouchableOpacity, FlatList, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 
@@ -21,28 +21,28 @@ FUNDCARD = [
     {
         id: 1,
         image: require('../../../Assets/images/birla.png'),
-        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
-        aum: '₹4,755.89 Cr',
+        title: 'Adity Birla Sun Life Digital India Fund Direct Growth',
+        aum: '2,755.89 Cr',
     },
     {
         id: 2,
         image: require('../../../Assets/images/birla.png'),
-        title: 'Union Flexi Cap Fund Direct Growth',
-        aum: '₹4,755.89 Cr',
+        title: 'Unio Flexi Cap Fund Direct Growth',
+        aum: '4,755.89 Cr',
 
     },
     {
         id: 3,
         image: require('../../../Assets/images/birla.png'),
         title: 'Navi Flexi Cap Fund Direct Growth',
-        aum: '₹4,755.89 Cr'
+        aum: '1,755.89 Cr'
 
     },
     {
         id: 4,
         image: require('../../../Assets/images/birla.png'),
         title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
-        aum: '₹4,755.89 Cr'
+        aum: '3,755.89 Cr'
 
     },
 ];
@@ -83,8 +83,9 @@ function Funds() {
             <Header title={'Explore funds'} />
 
             {/* search input */}
-            <View style={[Styles.position, Styles.marginTop40, Styles.position, Styles.paddingHorizontal16]}>
+            <View style={[Styles.position, Styles.marginTop40, Styles.paddingHorizontal16]}>
                 <View style={[Styles.paddingBottom16]}>
+
                     <SearchInput value={searchQuery}
                         onChange={(val) => setSearchQuery(val)}
                         onPressFund={_handleFund} />
@@ -101,7 +102,7 @@ function Funds() {
                         <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
                             Filter
                         </Text>
-                        <Icon name={'smallback-arrow'}
+                        <Icon name={'child-arrow'}
                             color={COLORS.LIVER}
                             size={CONSTANTS.Width24} />
                     </TouchableOpacity>
@@ -113,7 +114,7 @@ function Funds() {
                         <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
                             Returns
                         </Text>
-                        <Icon name={'smallback-arrow'}
+                        <Icon name={'child-arrow'}
                             color={COLORS.LIVER}
                             size={CONSTANTS.Width24} />
                     </TouchableOpacity>
@@ -121,19 +122,27 @@ function Funds() {
                 </View>
             </View>
 
-            <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
+            <ScrollView bounces={false}
+                overScrollMode={'never'}
+                keyboardShouldPersistTaps={'always'}
+                contentContainerStyle={Styles.flexGrowOne}
+                showsVerticalScrollIndicator={false}>
 
                 {/* <FundCard/> */}
-                <FlatList data={FUNDCARD}
-                    showsVerticalScrollIndicator={false}
-                    renderItem={({ item, index }) => {
-                        return (
-                            <FundCard data={item}
-                                type={1} />
-                        )
-                    }}
-                    keyExtractor={item => item.id} />
-            </View>
+                <View style={[Styles.padding16]}>
+                    <FlatList data={FUNDCARD}
+                        showsVerticalScrollIndicator={false}
+                        keyExtractor={item => item.id}
+                        renderItem={({ item, index }) => {
+                            return (
+                                <View style={[Styles.flexOne]}>
+                                    <FundCard data={item}
+                                        type={1} />
+                                </View>
+                            )
+                        }} />
+                </View>
+            </ScrollView>
 
             {/* modal */}
             {

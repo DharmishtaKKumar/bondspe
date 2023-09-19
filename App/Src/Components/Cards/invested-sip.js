@@ -22,14 +22,13 @@ export default function InvestedSipCard(props) {
 
     //useState variables
     const [data, setData] = useState(props.data);
-
+    const [apiLoading, setApiLoading] = useState(false);
 
     useEffect(() => {
         setData(props.data);
     }, [])
 
     const _cancelSip = () => {
-
     }
 
     const _editSip = () => {
@@ -44,42 +43,26 @@ export default function InvestedSipCard(props) {
     //  INLINE COMPONENT for the card details
     const Details = (props) => {
         return (
-            <View style={[Styles.column]}>
-                <Text style={[Styles.fontSize14, Styles.poppinsRegular, Styles.lineHeight26, props.title == 'Next SIP date' ? Styles.colorGreen : Styles.colorLiteLightGrey]}>
+            <View style={{}}>
+                <Text style={[Styles.fontSize14, Styles.poppinsRegular, Styles.lineHeight26, Styles.colorLiteLightGrey, props.titleStyle && props.titleStyle]}>
                     {props.title}
                 </Text>
-                {
-                    //this type 1 is for the amount and its value to be printed in row
-                    props.type == 1 ?
-                        <View style={[Styles.row, Styles.spaceBetween]}>
-                            <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.InterMedium, Styles.colorLiteLightGrey]}>
-                                {props.amount}
-                            </Text>
-                            <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.InterMedium, Styles.colorBlack]}>
-                                {props.symbol}
-                            </Text>
-                            <Text style={[Styles.fontSize16, Styles.poppinsSemiBold, Styles.lineHeight26, Styles.colorBlack]}>
-                                {props.value}
-                            </Text>
-                        </View>
-                        :
 
-                        <View style={[Styles.row]}>
-                            <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.InterMedium, Styles.colorBlack]}>
-                                {props.symbol}
-                            </Text>
-                            <Text style={[Styles.fontSize16, Styles.poppinsSemiBold, Styles.lineHeight26, Styles.colorBlack]}>
-                                {props.value}
-                            </Text>
-                        </View>
-                }
+                <View style={[Styles.row]}>
+                    <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.InterMedium, Styles.colorBlack]}>
+                        {props.symbol}
+                    </Text>
+                    <Text style={[Styles.fontSize16, Styles.poppinsSemiBold, Styles.lineHeight26, Styles.colorBlack]}>
+                        {props.value}
+                    </Text>
+                </View>
             </View>
         )
     }
-    
+
     return (
-        <View style={[Styles.flexOne, {margin : 16}]}>
-            <View style={[ Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
+        <View style={[Styles.flexOne, Styles.marginHorizontal16, Styles.marginTop8]}>
+            <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
                 <View style={[Styles.flexOne, Styles.paddingTop16, Styles.paddingHorizontal16, Styles.row]}>
                     {/* fund or goal image */}
                     {
@@ -92,44 +75,55 @@ export default function InvestedSipCard(props) {
                     }
 
                     {/* fund or goal name */}
-                    <View style={[Styles.flexOne,  Styles.paddingLeft8, Styles.paddingRight8]}>
+                    <View style={[Styles.flexOne, Styles.paddingLeft8]}>
                         <Text style={[Styles.fontSize14, Styles.poppinsSemiBold, Styles.lineHeight24, Styles.colorBlack]}>
-                            {props.data.title} 
+                            {props.data.title}
                         </Text>
                     </View>
                 </View>
 
                 <View style={[Styles.row, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.paddingTop16]}>
-                    <Details type= {2}
-                        title={'Created on'}
+                    <Details title={'Created on'}
                         value={props.data.created} />
 
                     <View style={[Styles.width1, Styles.backgroundColorLightViolet, Styles.height18, Styles.marginTop16]} />
 
-                    <Details type= {2}
-                        title={'Next SIP date'}
+                    <Details title={'Next SIP date'}
+                        titleStyle={[Styles.colorGreen]}
                         value={props.data.sipdate} />
                 </View>
                 {/* line */}
                 < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16]} />
 
-                <View style={[Styles.row, Styles.paddingHorizontal16, Styles.spaceBetween]}>
-                    <Details type={1}
-                        amount={'Amount'} />
-                    <Details type= {2}
-                        symbol={'₹'}
-                        value={props.data.amount} />
+                {/* amount */}
+                <View style={[Styles.row, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.paddingTop16]}>
+                    <Text style={[Styles.fontSize14, Styles.poppinsRegular, Styles.lineHeight26, props.title == 'Next SIP date' ? Styles.colorGreen : Styles.colorLiteLightGrey]}>
+                        Amount
+                    </Text>
+                    <View style={[Styles.row]}>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.InterMedium, Styles.colorBlack]}>
+                            ₹
+                        </Text>
+                        <Text style={[Styles.fontSize16, Styles.poppinsSemiBold, Styles.lineHeight26, Styles.colorBlack]}>
+                            {props.data.amount}
+                        </Text>
+                    </View>
                 </View>
 
                 {/* buttons for cancel and edit the SIPs */}
-                <View style={[ Styles.row, Styles.paddingTop24, Styles.paddingBottom24, Styles.paddingLeft16]}>
-                    <View style={[Styles.flexTwo, Styles.paddingRight8]}>
+                <View style={[Styles.row, Styles.paddingTop24, Styles.paddingBottom24, Styles.paddingHorizontal16]}>
+                    <View style={[Styles.flexOne, Styles.paddingRight8]}>
                         <SecondaryButton label={'Cancel SIP'}
+                            loading={apiLoading}
+                            isDisabled={false}
                             onPress={() => _cancelSip()} />
                     </View>
 
-                    <View style={[Styles.flexTwo]}>
-                        <PrimaryButton label={"Edit SIP"}
+                    <View style={[Styles.flexOne]}>
+                        <PrimaryButton
+                            label={"Edit SIP"}
+                            loading={apiLoading}
+                            isDisabled={false}
                             onPress={() => _editSip()} />
                     </View>
                 </View>

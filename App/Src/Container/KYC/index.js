@@ -7,6 +7,8 @@
 */
 
 import VerifyPan from "./verify-pan";
+import KycSummary from "./kyc-summary";
 import personaldetails from "./personal-details";
+import Address from "./address";
 
-export { VerifyPan, personaldetails }
+export { VerifyPan, KycSummary, personaldetails, Address }

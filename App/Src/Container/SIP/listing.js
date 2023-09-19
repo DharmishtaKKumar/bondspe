@@ -179,11 +179,11 @@ export default function Listing() {
     const navigation = useNavigation();
 
     // useState variable
-    const [selectedTab, setSelectedTab] = useState(0);
+    const [selectedTabs, setSelectedTabs] = useState(0);
 
     //handling the selection of tab
     const _handleSelectTab = (id) => {
-        setSelectedTab(id);
+        setSelectedTabs(id);
     }
 
     return (
@@ -195,7 +195,7 @@ export default function Listing() {
             </View>
 
             <CustomTab data= {TAB_DATA}
-                selectedTab= {selectedTab}
+                selectedTab= {selectedTabs}
                 type= {1}
                 onPress= {_handleSelectTab} />
 
@@ -203,9 +203,9 @@ export default function Listing() {
                 overScrollMode={'never'}
                 showsVerticalScrollIndicator={false}>
 
-                <View style={[Styles.paddingTop24, Styles.marginBottom621]}>
+                <View style={[Styles.paddingTop16, Styles.paddingBottom80]}>
                     {
-                        selectedTab == 0 ?
+                        selectedTabs == 0 ?
                             <View>
                                 <FlatList data={ACTIVE_DATA}
                                     bounces={false}
@@ -220,7 +220,7 @@ export default function Listing() {
                                     }} />
                             </View>
                             :
-                            selectedTab == 1 ?
+                            selectedTabs == 1 ?
                                 <View>
                                     <FlatList data={EXECUTED_DATA}
                                         bounces={false}
@@ -235,7 +235,7 @@ export default function Listing() {
                                         }} />
                                 </View>
                                 :
-                                selectedTab == 2 ?
+                                selectedTabs == 2 ?
                                     <View>
                                         <FlatList data={CANCELLED_DATA}
                                             bounces={false}
