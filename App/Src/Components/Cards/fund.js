@@ -69,7 +69,7 @@ function FundCard(props) {
                 />
 
                 {/* title */}
-                <View style={[ Styles.row, Styles.paddingLeft8, Styles.paddingRight16, (props.type == 2) ? [Styles.width203] : props.type == 3 ? [Styles.width244, Styles.backgroundColorBlue] : [Styles.flexOne]]}>
+                <View style={[ Styles.row, Styles.paddingLeft8, Styles.paddingRight16, (props.type == 2) ? [Styles.width210] : [Styles.flexOne]]}>
 
                     <Text style={[Styles.poppinsSemiBold, Styles.flexOne, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter]}
                         numberOfLines={2}>

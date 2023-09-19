@@ -37,15 +37,19 @@ const data1 = [
     },
     {
         x: 7,
-        y: 3
+        y: 10
     },
     {
         x: 8,
-        y: 17
+        y: 19.6
     },
     {
         x: 9,
-        y: 21
+        y: 5
+    },
+    {
+        x: 10,
+        y: 6
     }
 ]
 
@@ -127,7 +131,7 @@ function AreaChart(props) {
 
             <View style={[Styles.marginTop16, Styles.row, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
                 <Text style={[Styles.fontSize24, Styles.lineHeight29, Styles.poppinsMedium, Styles.colorLiteGreen]}>
-                    78.98% 
+                    78.98%
                 </Text>
                 <View style={[Styles.paddingLeft8, Styles.alignSelfFlexEnd]}>
                     <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack]}>
@@ -138,9 +142,9 @@ function AreaChart(props) {
 
             <Fragment>
                 <Chart
-                    style={[ Styles.height164, Styles.marginRight8]}
+                    style={[Styles.height164, Styles.marginRight8]}
                     xDomain={{ min: 0, max: 10 }}
-                    yDomain={{ min: 0, max: 20 }}
+                    yDomain={{ min: 0, max: 30 }}
                     padding={{ left: 20, top: 10, bottom: 10, right: 10 }}
                     disableGestures={true}>
 

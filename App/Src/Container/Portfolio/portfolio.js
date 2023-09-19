@@ -14,7 +14,7 @@ import { View, Text, SafeAreaView, ScrollView, FlatList } from "react-native";
 //manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { Header, SectionTitle } from "../../Components/FormElement";
-import { FundCard, InvestmentSummaryCard } from "../../Components/Cards";
+import { InvestmentSummaryCard } from "../../Components/Cards";
 import PortfolioCard from "../../Components/Cards/portfolio";
 
 HOLDINGS = [

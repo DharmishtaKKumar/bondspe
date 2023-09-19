@@ -40,7 +40,7 @@ const FUND_DATA = [
     {
         id: 1,
         image: require('../../../Assets/images/birla.png'),
-        title: 'Sun Life Digital India Fund Direct Growth',
+        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
         current: ' ₹25,000',
         invested: ' ₹16,000',
         returns: ' 53.02 +0.9%',
@@ -249,7 +249,7 @@ export default function Home() {
                     {/* explore top funds */}
                     <View style={[Styles.marginTop24]}>
                         <SectionTitle title={'Explore top fund’s'} />
-                        <View style={[Styles.paddingHorizontal16]}>
+                        <View style={[Styles.paddingLeft16]}>
                             <FlatList data={FUND_DATA}
                                 bounces={false}
                                 showsVerticalScrollIndicator={false}
