@@ -284,6 +284,9 @@ export default StyleSheet.create({
 	fontSize24: {
 		fontSize: CONSTANTS.Width24
 	},
+	fontSize32: {
+		fontSize: CONSTANTS.Width32
+	},
 	fontSize40: {
 		fontSize: CONSTANTS.Width40
 	},

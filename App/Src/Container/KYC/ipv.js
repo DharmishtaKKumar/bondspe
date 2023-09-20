@@ -65,16 +65,6 @@ export default function IpvScreen(props) {
         }
     }, [second]);
 
-    // function _handleback() {
-    //     // navigation.pop(3);
-    //     navigation.goBack();
-    // }
-
-    // //handel model close
-    // function _handleOnclose() {
-    //     setShowRequestInitiateModal(false)
-
-    // }
 
     // check permission status
     async function _checkPermission() {
@@ -213,7 +203,7 @@ export default function IpvScreen(props) {
                     {/* step card */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
                         <KYCStepProgressCard totalStep={5}
-                            currentStep={0} />
+                            currentStep={5} />
                     </View>
 
                     {/* content - Label, Description, OTP preview */}
@@ -288,6 +278,11 @@ export default function IpvScreen(props) {
                                     {/* bottom section */}
                                     <View style={[Styles.row, Styles.height31, Styles.fullWidth, Styles.spaceBetween]}>
                                         <View style={[Styles.heightWidth31, Styles.backgroundTransparent, Styles.borderBottomWidth2, Styles.borderLeft2, Styles.borderColorWhite]} />
+                                        {/* <View style={[Styles.borderRadius4, Styles.width89, Styles.paddingHorizontal4, Styles.center, { backgroundColor: 'rgba(18, 18, 18, 0.20)' }]}>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.colorWhite]}>
+                                                00:{second < 10 ? '0' : ''}{second} sec
+                                            </Text>
+                                        </View> */}
                                         <View style={[Styles.heightWidth31, Styles.backgroundTransparent, Styles.borderBottomWidth2, Styles.borderRight2, Styles.borderColorWhite]} />
                                     </View>
                                 </View>

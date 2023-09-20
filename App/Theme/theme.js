@@ -294,6 +294,9 @@ export default StyleSheet.create({
 	fontSize24: {
 		...BASE.fontSize24
 	},
+	fontSize32: {
+		...BASE.fontSize32
+	},
 	fontSize40: {
 		...BASE.fontSize40
 	},
