@@ -182,7 +182,8 @@ export default function Home() {
 
     // handle navigation
     function _handleKyc() {
-        navigation.navigate('verifypan');
+        // navigation.navigate('verifypan');
+        navigation.navigate('ipvScreen');
     }
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
