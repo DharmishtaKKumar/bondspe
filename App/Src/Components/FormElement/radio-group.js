@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect, useState } from "react";
-import { View, Image, Text, TouchableOpacity } from 'react-native'
+import { View,  Text, TouchableOpacity } from 'react-native'
 
 
 // manual imports
@@ -29,7 +29,7 @@ export default function RadioGroup(props) {
     }
 
     return (
-        <View style={[Styles.marginTop16, Styles.paddingHorizontal16]}>
+        <View style={[Styles.paddingHorizontal16,Styles.marginBottom16]}>
             {
                 (props.label) &&
                 <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack]}>

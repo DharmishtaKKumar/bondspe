@@ -8,7 +8,7 @@
 */
 
 import React, { useState, useEffect, Fragment, memo } from 'react';
-import { View, Text, Image, TouchableOpacity, FlatList } from 'react-native';
+import { View, Text, Image, TouchableOpacity } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 
 // manual import
@@ -69,24 +69,24 @@ function FundCard(props) {
                 />
 
                 {/* title */}
-                <View style={[ Styles.row, Styles.paddingLeft8, Styles.paddingRight16, (props.type == 2) ? [Styles.width210] : [Styles.flexOne]]}>
+                <View style={[Styles.row, Styles.paddingLeft8, Styles.paddingRight16, (props.type == 2) ? [Styles.width210] : [Styles.flexOne]]}>
 
                     <Text style={[Styles.poppinsSemiBold, Styles.flexOne, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter]}
                         numberOfLines={2}>
                         {data.title}
                     </Text>
 
-                        {
-                            props.type == 1 &&
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                style={[]}
-                                onPress={() => _handleNavigation()}>
-                                <Icon name={'child-arrow'}
-                                    size={CONSTANTS.Width24}
-                                    style={[Styles.colorBlack, Styles.transForm270]} />
-                            </TouchableOpacity>
-                        }
-                    </View>
+                    {
+                        props.type == 1 &&
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[]}
+                            onPress={() => _handleNavigation()}>
+                            <Icon name={'child-arrow'}
+                                size={CONSTANTS.Width24}
+                                style={[Styles.colorBlack, Styles.transForm270]} />
+                        </TouchableOpacity>
+                    }
+                </View>
 
             </View>
 

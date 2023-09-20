@@ -80,9 +80,9 @@ export default function DatePicker(props) {
                 <View style={[Styles.height24, Styles.marginTop4]}>
                     {
                         (error != undefined && error.length != 0) ?
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, (validInput) ? Styles.colorDarkGreen : Styles.colorRed]}
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorRed]}
                                 numberOfLines={1}>
-                                {(validInput) ? error : '* ' + error}
+                                {error}
                             </Text>
                             :
                             <View />

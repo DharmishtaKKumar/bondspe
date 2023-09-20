@@ -86,8 +86,8 @@ function CustomCalender(props) {
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 onPress={() => _handleNavButtons(type)}>
-                <Icon name={'chevron-right'}
-                    size={CONSTANTS.Width20}
+                <Icon name={'back-arrow'}
+                    size={CONSTANTS.Width12}
                     color={COLORS.PRIMARY_COLOR}
                     style={[type == 1 && Styles.transForm180]} />
             </TouchableOpacity>
@@ -122,8 +122,8 @@ function CustomCalender(props) {
                         ref={calendarRef}
                         todayBackgroundColor='transparent'
                         restrictMonthNavigation={false}
-                        previousComponent={<NavButtons type={1} />}   // type 1 for previous button
-                        nextComponent={<NavButtons type={2} />}       // type 2 for next button
+                        nextComponent={<NavButtons type={1} />}       // type 1 for next button
+                        previousComponent={<NavButtons type={2} />}   // type 2 for previous button
                         width={CONSTANTS.Width328}
                         dayLabelsWrapper={{ borderColor: 'transparent' }}
                         textStyle={[Styles.manropeBold, Styles.fontSize14, Styles.colorBlack]}
