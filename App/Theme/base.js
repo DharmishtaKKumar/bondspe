@@ -195,6 +195,9 @@ export default StyleSheet.create({
 	backgroundColorGreen: {
 		backgroundColor: COLOURS.GREEN
 	},
+	backgroundColorLightOrange: {
+		backgroundColor: COLOURS.LIGHT_ORANGE
+	},
 	backgroundColorSeeGreen: {
 		backgroundColor: COLOURS.SEE_GREEN
 	},
@@ -464,7 +467,9 @@ export default StyleSheet.create({
 	colorLiver: {
 		color: COLOURS.LIVER
 	},
-
+	colorGoldenOrange: {
+		color: COLOURS.GOLDEN_ORANGE
+	},
 	colorLightRed: {
 		color: COLOURS.LIGHT_RED
 	},
@@ -592,11 +597,11 @@ export default StyleSheet.create({
 
 	// margin horizontal
 
-	marginHorizontal16: {
-		marginHorizontal: CONSTANTS.Width16
-	},
 	marginHorizontal8: {
 		marginHorizontal: CONSTANTS.Width8
+	},
+	marginHorizontal16: {
+		marginHorizontal: CONSTANTS.Width16
 	},
 	marginHorizontal30: {
 		marginHorizontal: CONSTANTS.Width30
