@@ -10,5 +10,7 @@ import VerifyPan from "./verify-pan";
 import KycSummary from "./kyc-summary";
 import personaldetails from "./personal-details";
 import Address from "./address";
+import BankDetails from "./bank-detail";
+import NomineeDetail from "./nominee-detail";
 
-export { VerifyPan, KycSummary, personaldetails, Address }
+export { VerifyPan, KycSummary, personaldetails, Address, BankDetails, NomineeDetail }
