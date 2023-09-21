@@ -213,6 +213,9 @@ export default StyleSheet.create({
 	backgroundColorGreen: {
 		...BASE.backgroundColorGreen
 	},
+	backgroundColorYellowWishGreen:{
+		...BASE.backgroundColorYellowWishGreen
+	},
 	backgroundColorLightOrange: {
 		...BASE.backgroundColorLightOrange
 	},
@@ -552,6 +555,9 @@ export default StyleSheet.create({
 	},
 	colorDarkGreen: {
 		...BASE.colorDarkGreen
+	},
+	colorDarkMintGreen: {
+		...BASE.colorDarkMintGreen
 	},
 
 	colorDarkishGrey: {
@@ -1316,6 +1322,9 @@ export default StyleSheet.create({
 	},
 	width258: {
 		...BASE.width258
+	},
+	width267: {
+		...BASE.width267
 	},
 	width277: {
 		...BASE.width277

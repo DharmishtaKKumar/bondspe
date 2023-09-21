@@ -83,7 +83,7 @@ export default function Introduction() {
                     </View>
 
                     {/* get started button */}
-                    <View style={[Styles.marginTop32]}>
+                    <View style={[Styles.marginTop32,Styles.paddingHorizontal16]}>
                         <PrimaryButton label={"Get Started"}
                             loading={false}
                             isDisabled={false}

@@ -6,7 +6,7 @@
 */
 
 
-import React, { memo, useState } from "react";
+import React, { memo, useEffect, useState } from "react";
 import { View, Text, SafeAreaView, TouchableOpacity, FlatList, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
@@ -46,6 +46,24 @@ FUNDCARD = [
 
     },
 ];
+const FUND_LIST = [
+    {
+        id: 1,
+        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth'
+    },
+    {
+        id: 2,
+        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth'
+    },
+    {
+        id: 3,
+        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth'
+    },
+    {
+        id: 4,
+        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth'
+    },
+];
 
 export default memo(Funds);
 function Funds() {
@@ -55,10 +73,22 @@ function Funds() {
 
     //useState variables
     const [searchQuery, setSearchQuery] = useState(null);
-    const [fundsList, setFundsList] = useState([]);
+    const [fundsList, setFundsList] = useState();
     const [amcFilteModalVisible, setAmcFilterModalVisible] = useState(false);
     const [returnsFilterModalVisible, setReturnsFilterModalVisible] = useState(false);
+    const [searchResults, setSearchResult] = useState([]);
 
+
+    // temp search input working
+    useEffect(() => {
+        if (searchQuery?.length > 0) {
+            setSearchResult(FUND_LIST);
+
+        } else {
+            setSearchResult('');
+        }
+
+    }, [searchQuery]);
     // handling filter visibility
     const _closeAmcModal = (status) => {
         setAmcFilterModalVisible(status);
@@ -83,11 +113,11 @@ function Funds() {
             <Header title={'Explore funds'} />
 
             {/* search input */}
-            <View style={[Styles.position, Styles.marginTop40, Styles.paddingHorizontal16]}>
+            <View style={[Styles.position, Styles.marginTop40, Styles.paddingHorizontal16, searchResults.length > 0 && Styles.activeZindex]}>
                 <View style={[Styles.paddingBottom16]}>
-
                     <SearchInput value={searchQuery}
                         onChange={(val) => setSearchQuery(val)}
+                        list={searchResults}
                         onPressFund={_handleFund} />
                 </View>
             </View>

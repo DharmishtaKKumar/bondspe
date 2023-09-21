@@ -10,13 +10,8 @@ import VerifyPan from "./verify-pan";
 import KycSummary from "./kyc-summary";
 import personaldetails from "./personal-details";
 import Address from "./address";
-<<<<<<< HEAD
+import IpvScreen from "./ipv";
 import BankDetails from "./bank-detail";
 import NomineeDetail from "./nominee-detail";
 
-export { VerifyPan, KycSummary, personaldetails, Address, BankDetails, NomineeDetail }
-=======
-import IpvScreen from "./ipv";
-
-export { VerifyPan, KycSummary, personaldetails, Address, IpvScreen }
->>>>>>> remotes/origin/hisham-dev
+export { VerifyPan, KycSummary, personaldetails, Address, IpvScreen, BankDetails, NomineeDetail }

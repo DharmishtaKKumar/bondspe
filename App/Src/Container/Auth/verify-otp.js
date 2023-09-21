@@ -141,7 +141,7 @@ export default function VerifyOtp(props) {
                             onPress={_handleNavigation} />
 
                         {/* otp input */}
-                        <View style={[Styles.marginTop16]}>
+                        <View style={[Styles.marginTop16,]}>
                             <OTPInput onChangeOTP={_handleUpdateOtp}
                                 label={"Enter your OTP *"}
                                 error={otpError}
@@ -159,7 +159,7 @@ export default function VerifyOtp(props) {
                     </View>
 
                     {/* otp verify button */}
-                    <View style={[Styles.marginTop16]}>
+                    <View style={[Styles.marginTop16,Styles.paddingHorizontal16]}>
                         <PrimaryButton label={"Continue"}
                             loading={apiLoading}
                             isDisabled={false}
