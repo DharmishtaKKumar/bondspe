@@ -99,6 +99,7 @@ export default {
     'Width84': width * (84/360),
     'Width86': width * (86/360),
     'Width88': width * (88/360),
+    'Width89': width * (89/360),
     'Width90': width * (90/360),
     'Width94': width * (94/360),
     'Width80': width * (80/360),

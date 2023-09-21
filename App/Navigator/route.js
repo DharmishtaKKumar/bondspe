@@ -32,9 +32,7 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 import { COLORS, CONSTANTS } from '../Theme';
 import DrawerContent from './Drawer/drawer-content';
 import { TabElement } from './Tab';
-import { Address, BankDetails, KycSummary, NomineeDetail, VerifyPan, personaldetails } from '../Src/Container/KYC';
-
-
+import { Address, BankDetails, KycSummary, NomineeDetail, VerifyPan, personaldetails, IpvScreen } from '../Src/Container/KYC';
 
 
 // hide warnings
@@ -278,6 +276,13 @@ function SingIn() {
 
             <Stack.Screen name='addressDetail'
                 component={Address}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: true,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='ipvScreen'
+                component={IpvScreen}
                 options={{
                     headerShown: false,
                     gestureEnabled: true,
