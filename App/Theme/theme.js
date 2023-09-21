@@ -213,6 +213,9 @@ export default StyleSheet.create({
 	backgroundColorGreen: {
 		...BASE.backgroundColorGreen
 	},
+	backgroundColorLightOrange: {
+		...BASE.backgroundColorLightOrange
+	},
 	backgroundColorDarkishViolet: {
 		...BASE.backgroundColorDarkishViolet
 	},
@@ -492,6 +495,9 @@ export default StyleSheet.create({
 	},
 	colorTomatoRed: {
 		...BASE.colorTomatoRed
+	},
+	colorGoldenOrange: {
+		...BASE.colorGoldenOrange
 	},
 	colorOrangeYellow: {
 		...BASE.colorOrangeYellow

@@ -13,9 +13,23 @@ import { useNavigation } from "@react-navigation/native";
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from '../../../Navigator/Tab';
-import { CustomTextInput, SectionTitle } from '../../Components/FormElement';
+import { CustomTextInput, DatePicker, SectionTitle } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 
+const addressProofId = [
+    {
+        id: null,
+        title: 'voterId'
+    },
+    {
+        id: 1,
+        title: 'passport'
+    },
+    {
+        id: 2,
+        title: 'driving'
+    }
+];
 
 export default function Address() {
 
@@ -33,6 +47,8 @@ export default function Address() {
     const corresAddressTwoRef = useRef();
     const corresStateRef = useRef();
     const corresCityRef = useRef();
+    const addressProofRef = useRef();
+    const voterIdRef = useRef();
 
     //useState variables
     const [apiLoading, setApiLoading] = useState(false);
@@ -58,6 +74,16 @@ export default function Address() {
     const [corresStateError, setCorresStateError] = useState('');
     const [corresCity, setCorresCity] = useState('');
     const [corresCityError, setCorresCityError] = useState('');
+    const [kycCompleted, setKycCompleted] = useState(false);
+    const [addressProof, setAddressProof] = useState('');
+    const [addressProofError, setAddressProofError] = useState('');
+    const [addressProofId, setAddressProofId] = useState(1);
+    const [voterId, setVoterId] = useState('');
+    const [voterIdError, setVoterIdError] = useState('');
+    const [issueDate, setIssueDate] = useState('');
+    const [issueDateError, setIssueDateError] = useState('');
+    const [expiryDate, setExpiryDate] = useState('');
+    const [expiryDateError, setExpiryDateError] = useState('');
 
 
     useEffect(() => {
@@ -97,8 +123,25 @@ export default function Address() {
     }, [corresState])
 
     useEffect(() => {
-        setCorresCityError('')
+        setCorresCityError('');
     }, [corresCity])
+
+    useEffect(() => {
+        setAddressProofError('');
+    }, [addressProof])
+
+    useEffect(() => {
+        setVoterIdError('');
+    }, [voterId])
+
+    useEffect(() => {
+        setIssueDateError('')
+    }, [issueDate])
+
+    useEffect(() => {
+        setExpiryDateError('')
+    }, [expiryDate])
+
 
     // text input functions for focus
     const _onFocusAnimation = (data) => {
@@ -137,30 +180,53 @@ export default function Address() {
             cityRef.current.focus();
             return false;
         }
-        if (corresCountry.length == 0) {
-            setCorresCountryError('country is required');
-            corresCountryRef.current.focus();
+        if (correspondanceAddress == true) {
+            if (corresCountry.length == 0) {
+                setCorresCountryError('country is required');
+                // corresCountryRef.current.focus();
+                return false;
+            }
+            if (corresAddressOne.length == 0) {
+                setCorresAddressOneError('address is required');
+                corresAddressOneRef.current.focus();
+                return false;
+            }
+            if (corresAddressTwo.length == 0) {
+                setCorresAddressTwoError('address is required');
+                corresAddressTwoRef.current.focus();
+                return false;
+            }
+            if (corresState.length == 0) {
+                setCorresStateError('state is required');
+                corresStateRef.current.focus();
+                return false;
+            }
+            if (corresCity.length == 0) {
+                setCorresCityError('city is required');
+                corresCityRef.current.focus();
+                return false;
+            }
+        }
+
+        if (addressProof.length == 0) {
+            setAddressProofError('address proof is required')
+            addressProofRef.current.focus();
             return false;
         }
-        if (corresAddressOne.length == 0) {
-            setCorresAddressOneError('address is required');
-            corresAddressOneRef.current.focus();
+        if (voterId.length == 0) {
+            setVoterIdError('Id number is required')
+            voterIdRef.current.focus();
             return false;
         }
-        if (corresAddressTwo.length == 0) {
-            setCorresAddressTwoError('address is required');
-            corresAddressTwoRef.current.focus();
-            return false;
-        }
-        if (corresState.length == 0) {
-            setCorresStateError('state is required');
-            corresStateRef.current.focus();
-            return false;
-        }
-        if (corresCity.length == 0) {
-            setCorresCityError('city is required');
-            corresCityRef.current.focus();
-            return false;
+        if (addressProofId == 1 || addressProofId == 2) {
+            if (issueDate.length == 0) {
+                setIssueDateError('issue date is required')
+                return false;
+            }
+            if (expiryDate.length == 0) {
+                setExpiryDateError('expiry date is required')
+                return false;
+            }
         }
         return true;
     }
@@ -169,8 +235,18 @@ export default function Address() {
     const _handlePrimaryButton = () => {
         const is_valid = validateFields();
         if (is_valid == true) {
-            navigation.navigate('')
+            navigation.navigate('bankDetail')
         }
+    }
+
+    function _handleIssueDate(date) {
+        setIssueDate(date.string);
+        console.log("handle date ::=>", date);
+    }
+
+    function _handleExpiryDate(date) {
+        setExpiryDate(date.string);
+        console.log('expiry', expiryDate)
     }
 
     return (
@@ -302,8 +378,8 @@ export default function Address() {
                                     placeholderTextColor={COLORS.LIGHT_GREY}
                                     onFocus={() => _onFocusAnimation('city')}
                                     onEndEditing={() => _onBlurAnimation()}
-                                    // onSubmitEditing={() => countryRef.current.focus()}
-                                    returnKeyType={'next'}
+                                    onSubmitEditing={() => cityRef.current.focus()}
+                                    returnKeyType={'done'}
                                     autoCompleteType={'off'}
                                     error={cityError}
                                     maxLength={null}
@@ -325,135 +401,206 @@ export default function Address() {
                                 Have different correspondence address
                             </Text>
                         </TouchableOpacity>
-
-                        {
-                            correspondanceAddress == true ?
-
-                                <View>
-                                    <View style={[Styles.marginTop24]}>
-                                        <SectionTitle title={'Correspondance Address details'} />
-                                    </View>
-
-                                    <CustomTextInput id={'corresCountry'}
-                                        placeholder={'country'}
-                                        value={corresCountry}
-                                        autoCapitalize=''
-                                        focusId={focusId}
-                                        editable={true}
-                                        inputRef={corresCountryRef}
-                                        placeholderTextColor={COLORS.LIGHT_GREY}
-                                        onFocus={() => _onFocusAnimation('corresCountry')}
-                                        onEndEditing={() => _onBlurAnimation()}
-                                        onSubmitEditing={() => corresAddressOneRef.current.focus()}
-                                        returnKeyType={'next'}
-                                        icon={'child-arrow'}
-                                        iconColor={COLORS.BLACK}
-                                        autoCompleteType={'off'}
-                                        error={corresCountryError}
-                                        selectionColor={COLORS.GREY}
-                                        maxLength={null}
-                                        onChangeText={value => {
-                                            setCorresCountry(value);
-                                        }}
-                                    />
-
-                                    <CustomTextInput id={'corresAddressOne'}
-                                        label={'Address line 1*'}
-                                        placeholder={'Eg: 202, Madhav Apts, Jawahar Road.....'}
-                                        value={corresAddressOne}
-                                        autoCapitalize=''
-                                        focusId={focusId}
-                                        // editable={true}
-                                        inputRef={corresAddressOneRef}
-                                        placeholderTextColor={COLORS.LIGHT_GREY}
-                                        onFocus={() => _onFocusAnimation('corresAddressOne')}
-                                        onEndEditing={() => _onBlurAnimation()}
-                                        onSubmitEditing={() => corresAddressTwoRef.current.focus()}
-                                        returnKeyType={'next'}
-                                        autoCompleteType={'off'}
-                                        error={corresAddressOneError}
-                                        maxLength={null}
-                                        onChangeText={value => {
-                                            setCorresAddressOne(value);
-                                        }}
-                                    />
-                                    <CustomTextInput id={'corresAddressTwo'}
-                                        label={'Address line 2*'}
-                                        placeholder={'Eg: 202, Madhav Apts, Jawahar Road.....'}
-                                        value={corresAddressTwo}
-                                        autoCapitalize=''
-                                        focusId={focusId}
-                                        // editable={true}
-                                        inputRef={corresAddressTwoRef}
-                                        placeholderTextColor={COLORS.LIGHT_GREY}
-                                        onFocus={() => _onFocusAnimation('corresAddressTwo')}
-                                        onEndEditing={() => _onBlurAnimation()}
-                                        onSubmitEditing={() => corresStateRef.current.focus()}
-                                        returnKeyType={'next'}
-                                        autoCompleteType={'off'}
-                                        error={corresAddressTwoError}
-                                        maxLength={null}
-                                        onChangeText={value => {
-                                            setCorresAddressTwo(value);
-                                        }}
-                                    />
-
-                                    <View style={[Styles.row]}>
-                                        <View style={[Styles.flexTwo]}>
-                                            <CustomTextInput id={'corresState'}
-                                                label={'State*'}
-                                                placeholder={'Kerala'}
-                                                value={corresState}
-                                                autoCapitalize=''
-                                                focusId={focusId}
-                                                // editable={true}
-                                                inputRef={corresStateRef}
-                                                placeholderTextColor={COLORS.LIGHT_GREY}
-                                                onFocus={() => _onFocusAnimation('corresState')}
-                                                onEndEditing={() => _onBlurAnimation()}
-                                                onSubmitEditing={() => corresCityRef.current.focus()}
-                                                returnKeyType={'next'}
-                                                autoCompleteType={'off'}
-                                                icon={'child-arrow'}
-                                                iconColor={COLORS.BLACK}
-                                                error={corresStateError}
-                                                maxLength={null}
-                                                onChangeText={value => {
-                                                    setCorresState(value);
-                                                }}
-                                            />
-                                        </View>
-
-                                        <View style={[Styles.flexTwo, Styles.marginLeft8]}>
-                                            <CustomTextInput id={'corresCity'}
-                                                label={'City*'}
-                                                placeholder={'Kannur'}
-                                                value={corresCity}
-                                                autoCapitalize=''
-                                                focusId={focusId}
-                                                // editable={true}
-                                                inputRef={corresCityRef}
-                                                placeholderTextColor={COLORS.LIGHT_GREY}
-                                                onFocus={() => _onFocusAnimation('corresCity')}
-                                                onEndEditing={() => _onBlurAnimation()}
-                                                returnKeyType={'next'}
-                                                autoCompleteType={'off'}
-                                                error={corresCityError}
-                                                maxLength={null}
-                                                onChangeText={value => {
-                                                    setCorresCity(value);
-                                                }}
-                                            />
-                                        </View>
-                                    </View>
-
-                                </View>
-                                :
-
-                                <View style={[Styles.marginBottom70]} />
-
-                        }
                     </View>
+
+                    {
+                        correspondanceAddress == true &&
+
+                        <View>
+                            <View style={[Styles.marginTop24]}>
+                                <SectionTitle title={'Correspondance Address details'} />
+                            </View>
+
+                            <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
+                                <CustomTextInput id={'corresCountry'}
+                                    placeholder={'country'}
+                                    value={corresCountry}
+                                    autoCapitalize=''
+                                    focusId={focusId}
+                                    editable={true}
+                                    inputRef={corresCountryRef}
+                                    placeholderTextColor={COLORS.LIGHT_GREY}
+                                    onFocus={() => _onFocusAnimation('corresCountry')}
+                                    onEndEditing={() => _onBlurAnimation()}
+                                    onSubmitEditing={() => corresAddressOneRef.current.focus()}
+                                    returnKeyType={'next'}
+                                    icon={'child-arrow'}
+                                    iconColor={COLORS.BLACK}
+                                    autoCompleteType={'off'}
+                                    error={corresCountryError}
+                                    selectionColor={COLORS.GREY}
+                                    maxLength={null}
+                                    onChangeText={value => {
+                                        setCorresCountry(value);
+                                    }}
+                                />
+
+                                <CustomTextInput id={'corresAddressOne'}
+                                    label={'Address line 1*'}
+                                    placeholder={'Eg: 202, Madhav Apts, Jawahar Road.....'}
+                                    value={corresAddressOne}
+                                    autoCapitalize=''
+                                    focusId={focusId}
+                                    // editable={true}
+                                    inputRef={corresAddressOneRef}
+                                    placeholderTextColor={COLORS.LIGHT_GREY}
+                                    onFocus={() => _onFocusAnimation('corresAddressOne')}
+                                    onEndEditing={() => _onBlurAnimation()}
+                                    onSubmitEditing={() => corresAddressTwoRef.current.focus()}
+                                    returnKeyType={'next'}
+                                    autoCompleteType={'off'}
+                                    error={corresAddressOneError}
+                                    maxLength={null}
+                                    onChangeText={value => {
+                                        setCorresAddressOne(value);
+                                    }}
+                                />
+                                <CustomTextInput id={'corresAddressTwo'}
+                                    label={'Address line 2*'}
+                                    placeholder={'Eg: 202, Madhav Apts, Jawahar Road.....'}
+                                    value={corresAddressTwo}
+                                    autoCapitalize=''
+                                    focusId={focusId}
+                                    // editable={true}
+                                    inputRef={corresAddressTwoRef}
+                                    placeholderTextColor={COLORS.LIGHT_GREY}
+                                    onFocus={() => _onFocusAnimation('corresAddressTwo')}
+                                    onEndEditing={() => _onBlurAnimation()}
+                                    onSubmitEditing={() => corresStateRef.current.focus()}
+                                    returnKeyType={'next'}
+                                    autoCompleteType={'off'}
+                                    error={corresAddressTwoError}
+                                    maxLength={null}
+                                    onChangeText={value => {
+                                        setCorresAddressTwo(value);
+                                    }}
+                                />
+
+                                <View style={[Styles.row]}>
+                                    <View style={[Styles.flexTwo]}>
+                                        <CustomTextInput id={'corresState'}
+                                            label={'State*'}
+                                            placeholder={'Kerala'}
+                                            value={corresState}
+                                            autoCapitalize=''
+                                            focusId={focusId}
+                                            // editable={true}
+                                            inputRef={corresStateRef}
+                                            placeholderTextColor={COLORS.LIGHT_GREY}
+                                            onFocus={() => _onFocusAnimation('corresState')}
+                                            onEndEditing={() => _onBlurAnimation()}
+                                            onSubmitEditing={() => corresCityRef.current.focus()}
+                                            returnKeyType={'next'}
+                                            autoCompleteType={'off'}
+                                            icon={'child-arrow'}
+                                            iconColor={COLORS.BLACK}
+                                            error={corresStateError}
+                                            maxLength={null}
+                                            onChangeText={value => {
+                                                setCorresState(value);
+                                            }}
+                                        />
+                                    </View>
+
+                                    <View style={[Styles.flexTwo, Styles.marginLeft8]}>
+                                        <CustomTextInput id={'corresCity'}
+                                            label={'City*'}
+                                            placeholder={'Kannur'}
+                                            value={corresCity}
+                                            autoCapitalize=''
+                                            focusId={focusId}
+                                            // editable={true}
+                                            inputRef={corresCityRef}
+                                            placeholderTextColor={COLORS.LIGHT_GREY}
+                                            onFocus={() => _onFocusAnimation('corresCity')}
+                                            onEndEditing={() => _onBlurAnimation()}
+                                            returnKeyType={'next'}
+                                            autoCompleteType={'off'}
+                                            error={corresCityError}
+                                            maxLength={null}
+                                            onChangeText={value => {
+                                                setCorresCity(value);
+                                            }}
+                                        />
+                                    </View>
+                                </View>
+                            </View>
+                        </View>
+                    }
+
+                    {
+                        kycCompleted == false &&
+                        <View style={[Styles.paddingHorizontal16, Styles.paddingTop20]}>
+                            <CustomTextInput id={'addressProof'}
+                                label={'Address proof*'}
+                                placeholder={'Select'}
+                                value={addressProof}
+                                autoCapitalize=''
+                                focusId={focusId}
+                                // editable={true}
+                                inputRef={addressProofRef}
+                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                onFocus={() => _onFocusAnimation('addressProof')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => voterIdRef.current.focus()}
+                                returnKeyType={'done'}
+                                autoCompleteType={'off'}
+                                icon={'child-arrow'}
+                                iconColor={COLORS.BLACK}
+                                error={addressProofError}
+                                maxLength={null}
+                                onChangeText={value => {
+                                    setAddressProof(value);
+                                }}
+                            />
+
+                            {
+                                <CustomTextInput id={'voterId'}
+                                    label={addressProofId == 1 ? 'Passport number*' : addressProofId == 2 ? 'Driving license*' : 'Voter ID number*'}
+                                    placeholder={'Eg;98989IHHI'}
+                                    value={voterId}
+                                    autoCapitalize=''
+                                    focusId={focusId}
+                                    // editable={true}
+                                    inputRef={voterIdRef}
+                                    placeholderTextColor={COLORS.LIGHT_GREY}
+                                    onFocus={() => _onFocusAnimation('voterId')}
+                                    onEndEditing={() => _onBlurAnimation()}
+                                    onSubmitEditing={() => voterIdRef.current.focus()}
+                                    returnKeyType={'next'}
+                                    autoCompleteType={'off'}
+                                    error={voterIdError}
+                                    maxLength={null}
+                                    onChangeText={value => {
+                                        setVoterId(value);
+                                    }}
+                                />
+                            }
+                            {
+                                (addressProofId == 1 || setAddressProofId == 2) &&
+
+                                <View style={[Styles.row]}>
+                                    <View style={[Styles.flexTwo]}>
+                                        <DatePicker label={'Issue date* '}
+                                            value={issueDate}
+                                            type={1}
+                                            error={issueDateError}
+                                            onConfirm={_handleIssueDate} />
+                                    </View>
+
+                                    <View style={[Styles.flexTwo, Styles.paddingLeft8]}>
+                                        <DatePicker label={'Expire date* '}
+                                            value={expiryDate}
+                                            type={1}
+                                            error={expiryDateError}
+                                            onConfirm={_handleExpiryDate} />
+                                    </View>
+                                </View>
+
+                            }
+                        </View>
+                    }
+
                 </ScrollView>
 
                 <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14]}>
@@ -465,6 +612,6 @@ export default function Address() {
 
 
             </KeyboardAvoidingView>
-        </SafeAreaView>
+        </SafeAreaView >
     )
 }
