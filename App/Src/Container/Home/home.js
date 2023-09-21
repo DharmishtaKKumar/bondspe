@@ -11,6 +11,7 @@ import { View, Text, Button, FlatList, ScrollView, SafeAreaView, KeyboardAvoidin
 import SplashScreen from "react-native-splash-screen";
 import Config from "react-native-config";
 import EncryptedStorage from 'react-native-encrypted-storage';
+import Orientation from 'react-native-orientation-locker';
 
 // manual import
 import { useNavigation } from '@react-navigation/native';
@@ -137,6 +138,7 @@ export default function Home() {
     // hide splashScreen 
     useEffect(() => {
         SplashScreen.hide();
+        Orientation.lockToPortrait();   // lock App orientation to protrait mode 
     }, []);
 
     // add goal
