@@ -50,7 +50,7 @@ export default function DatePicker(props) {
         setCalendarVisible(false);
     }
 
-    let { label, error } = { ...props };
+    let { label, error, validInput} = { ...props };
 
     return (
         <View>
@@ -67,7 +67,7 @@ export default function DatePicker(props) {
                 onPress={() => _openCalendar(true)}>
                 <View style={[Styles.height52, Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.borderWidth1]}>
                     <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, dateofbirth ? Styles.colorBlack : Styles.colorLightGray]}>
-                        {dateofbirth ? dateofbirth : 'DD - MM - YYYY'}
+                        {dateofbirth ? dateofbirth : props.type == 1 ? 'Choose date' : 'DD - MM - YYYY'}
                     </Text>
                     <Icon name='calendar'
                         size={CONSTANTS.Width24}
@@ -75,14 +75,21 @@ export default function DatePicker(props) {
                 </View>
             </TouchableOpacity>
 
+            {(validInput) &&
+                <Icon name={'valid-check'}
+                    size={CONSTANTS.Width16}
+                    color={COLORS.DARK_GREEN} />
+            }
+
+
             {/* error */}
             {
                 <View style={[Styles.height24, Styles.marginTop4]}>
                     {
                         (error != undefined && error.length != 0) ?
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, (validInput) ? Styles.colorDarkGreen : Styles.colorRed]}
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorRed]}
                                 numberOfLines={1}>
-                                {(validInput) ? error : '* ' + error}
+                                {error}
                             </Text>
                             :
                             <View />

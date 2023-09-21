@@ -2,11 +2,11 @@
 /* File : home.js
  * Description : home screen for the app
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations :NA
  * Version : v1.1
 */
 
-import React, { useState, useEffect, useRef, useContext, Fragment } from 'react';
+import React, { useEffect, useContext, Fragment } from 'react';
 import { View, Text, Button, FlatList, ScrollView, SafeAreaView, KeyboardAvoidingView, Keyboard, TouchableOpacity, ImageBackground, Image } from 'react-native';
 import SplashScreen from "react-native-splash-screen";
 import Config from "react-native-config";
@@ -25,7 +25,6 @@ import { Statusbar } from '../../Components/Banner';
 import { CustomTab, TabHeader, CustomHeader } from '../../../Navigator/Tab';
 import { AmountChip } from '../../Components/Chip';
 import { Calculator } from '../../Components/Calculator';
-
 
 
 // tab bar data 
@@ -129,8 +128,6 @@ export default function Home() {
     // navigation variable
     const navigation = useNavigation();
 
-    // const [selectedTab, setSelectedTab] = useState(0);
-
     // usecontext variable
     const { signOut } = useContext(AuthContext);
 
@@ -153,41 +150,16 @@ export default function Home() {
     }
 
 
-    // handle radio selected item
-    function _handleSelectItem(id) {
-        setSelectedItem(id)
-    }
-
-    // tab component
-    // const Tab = () => {
-    //     return (
-    //         <View key={index}
-    //             style={[Styles.marginRight24, Styles.justifyCenter]}>
-    //             {/* tab item */}
-    //             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-    //                 disabled={selectedTab == item.id}
-    //                 hitSlop={{ top: CONSTANTS.Width16, bottom: CONSTANTS.Width16 }}
-    //                 onPress={() => _onPressTab(item.id)}>
-    //                 <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight18, Styles.marginBottom14, (item.id != selectedTab) ? Styles.colorLiver : Styles.colorBlue]}>
-    //                     {item.label}
-    //                 </Text>
-    //             </TouchableOpacity>
-    //             {
-    //                 (item.id == selectedTab) &&
-    //                 <View style={[Styles.backgroundColorBlue, Styles.positionAbsoluteBottom, Styles.height2, Styles.fullWidth]} />
-    //             }
-    //         </View>
-    //     )
-    // }
-
     // handle navigation
     function _handleKyc() {
         // navigation.navigate('verifypan');
         navigation.navigate('ipvScreen');
     }
+
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
+
             {/* status bar */}
             <Statusbar />
 
@@ -208,8 +180,10 @@ export default function Home() {
                     <View style={[Styles.marginTop16]}>
                         <SectionTitle title={'Your investments'} />
                         <View style={[Styles.paddingHorizontal16]}>
+
                             {/* investment summary card */}
                             <InvestmentSummaryCard />
+
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginTop16]}>
                                 <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
@@ -217,7 +191,7 @@ export default function Home() {
                                 </Text>
                                 <Icon name={'back-arrow'}
                                     color={COLORS.BLACK}
-                                    style={[Styles.fontSize10, Styles.marginLeft8, { transform: [{ rotate: "180deg" }] }]} />
+                                    style={[Styles.fontSize10, Styles.marginLeft8, Styles.transForm180]} />
                             </TouchableOpacity>
                         </View>
 
@@ -242,7 +216,7 @@ export default function Home() {
                                 </Text>
                                 <Icon name={'back-arrow'}
                                     color={COLORS.BLACK}
-                                    style={[Styles.fontSize10, Styles.marginLeft8, { transform: [{ rotate: "180deg" }] }]} />
+                                    style={[Styles.fontSize10, Styles.marginLeft8, Styles.transForm180]} />
                             </TouchableOpacity>
                         </View>
                     </View>
@@ -261,8 +235,8 @@ export default function Home() {
                                 renderItem={({ item }) => {
                                     return (
                                         <FundCard data={item}
-                                            lastItem={FUND_DATA.length == item.id}
-                                            type={2} />
+                                            type={2}
+                                            lastItem={FUND_DATA.length == item.id} />
                                     )
                                 }} />
 
@@ -273,16 +247,15 @@ export default function Home() {
                                 </Text>
                                 <Icon name={'back-arrow'}
                                     color={COLORS.BLACK}
-                                    style={[Styles.fontSize10, Styles.marginLeft8, { transform: [{ rotate: "180deg" }] }]} />
+                                    style={[Styles.fontSize10, Styles.marginLeft8, Styles.transForm180]} />
                             </TouchableOpacity>
                         </View>
                     </View>
 
                     {/* learn card */}
                     <View style={[Styles.borderRadius16, Styles.width328, Styles.marginHorizontal16, Styles.marginTop24, Styles.backgroundColorOrangeYellowLight]}>
-                        <ImageBackground source={require('../../../Assets/images/learnbg.png')}
-                            style={[]}>
-                            <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.padding16,]}>
+                        <ImageBackground source={require('../../../Assets/images/learnbg.png')}>
+                            <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.padding16]}>
                                 <Image source={require('../../../Assets/images/learnlogo.png')}
                                     style={[Styles.heightWidth48]} />
                                 <View>
@@ -295,7 +268,7 @@ export default function Home() {
                                 </View>
                                 <Icon name={'back-arrow'}
                                     color={COLORS.BLACK}
-                                    style={[Styles.fontSize10, Styles.marginLeft8, { transform: [{ rotate: "180deg" }] }]} />
+                                    style={[Styles.fontSize10, Styles.marginLeft8, Styles.transForm180]} />
                             </View>
                         </ImageBackground>
                     </View>
@@ -308,12 +281,12 @@ export default function Home() {
 
                     {/* sip/ lumpsum calculator */}
                     <View style={[Styles.marginTop24]}>
-                        <CalculatorCard 
-                        type={1}/>
+                        <CalculatorCard
+                            type={1} />
                     </View>
 
 
-                    <View style={[Styles.width328, Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginHorizontal16, Styles.marginTop24, Styles.marginBottom40, { backgroundColor: '#D9DBFF' }]}>
+                    <View style={[Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginHorizontal16, Styles.marginTop24, Styles.marginBottom40, Styles.backgroundColorHawkesBlue]}>
                         <View style={[Styles.Width194]}>
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight18, Styles.colorBlack]}>
                                 Import external portfolio
@@ -331,7 +304,7 @@ export default function Home() {
                         <View style={[Styles.marginTopMinus24]}>
                             <Image source={require('../../../Assets/images/cloud_money.png')}
                                 resizeMode='contain'
-                                style={[Styles.width104, Styles.height84,]} />
+                                style={[Styles.width104, Styles.height84]} />
                         </View>
                     </View>
 

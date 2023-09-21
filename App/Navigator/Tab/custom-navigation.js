@@ -30,9 +30,9 @@ export default function CustomHeader(props) {
             {/* drawer navigation */}
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 onPress={_handleNavigation}
-                style={[Styles.heightWidth36, Styles.borderRadius32, Styles.backgroundColorTealishBlue, Styles.center]}>
+                style={[Styles.heightWidth32, Styles.borderRadius32, Styles.backgroundColorTealishBlue, Styles.center]}>
                 <Icon name={'back-arrow'}
-                    size={CONSTANTS.Width16}
+                    size={CONSTANTS.Width14}
                     color={COLORS.BLACK} />
             </TouchableOpacity>
 
