@@ -1,6 +1,4 @@
 
-
-
 /*
     File: investment-summary.js
     Description: investment summary card component
@@ -18,13 +16,12 @@ import { COLORS, Styles } from '../../../Theme';
 
 export default memo(InvestmentSummaryCard);
 function InvestmentSummaryCard(props) {
-
-
     return (
         <Fragment>
             <LinearGradient colors={['#1C359F', '#1A2B75']}
-                style={[Styles.width328, Styles.borderRadius16]}>
+                style={[Styles.borderRadius16]}>
                     <View style={[Styles.row, Styles.spaceBetween, Styles.padding24]}>
+
                         {/* invested amount */}
                         <View>
                             <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.colorWhite]}>
@@ -36,7 +33,7 @@ function InvestmentSummaryCard(props) {
                         </View>
 
                         {/* border */}
-                        <View style={[Styles.width1,Styles.height34,Styles.backgroundColorWhite,{alignSelf:'center'}]} />
+                        <View style={[Styles.width1,Styles.height34,Styles.backgroundColorWhite,Styles.alignSelfCenter]} />
 
                         {/* current value */}
                         <View>
@@ -49,10 +46,10 @@ function InvestmentSummaryCard(props) {
                         </View>
                     </View>
                     
-                    <View style={[Styles.width312, Styles.borderRadius16, Styles.backgroundColorWhite, Styles.padding16, Styles.marginHorizontal8, Styles.marginBottom8]}>
+                    <View style={[Styles.borderRadius16, Styles.backgroundColorWhite, Styles.padding16, Styles.marginHorizontal8, Styles.marginBottom8]}>
                         {/* returns */}
                         <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
-                            <View style={[Styles.row,]}>
+                            <View style={[Styles.row]}>
                                 <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack,]}>
                                     Returns
                                 </Text>
@@ -81,6 +78,5 @@ function InvestmentSummaryCard(props) {
                     </View>
             </LinearGradient>
         </Fragment>
-
     )
 }

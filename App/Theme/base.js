@@ -198,6 +198,9 @@ export default StyleSheet.create({
 	backgroundColorGreen: {
 		backgroundColor: COLOURS.GREEN
 	},
+	backgroundColorLightOrange: {
+		backgroundColor: COLOURS.LIGHT_ORANGE
+	},
 	backgroundColorSeeGreen: {
 		backgroundColor: COLOURS.SEE_GREEN
 	},
@@ -212,6 +215,9 @@ export default StyleSheet.create({
 	},
 	backgroundColorDarkishSkyblue: {
 		backgroundColor: COLOURS.DARKISH_SKYBLUE
+	},
+	backgroundColorHawkesBlue: {
+		backgroundColor: COLOURS.HAWKES_BLUE
 	},
 	backgroundColorOslaGrey: {
 		backgroundColor: COLOURS.OSLA_GREY
@@ -476,7 +482,9 @@ export default StyleSheet.create({
 	colorLiver: {
 		color: COLOURS.LIVER
 	},
-
+	colorGoldenOrange: {
+		color: COLOURS.GOLDEN_ORANGE
+	},
 	colorLightRed: {
 		color: COLOURS.LIGHT_RED
 	},
@@ -606,7 +614,6 @@ export default StyleSheet.create({
 	},
 
 	// margin horizontal
-
 	marginHorizontal16: {
 		marginHorizontal: CONSTANTS.Width16
 	},
@@ -763,6 +770,9 @@ export default StyleSheet.create({
 	marginBottom40: {
 		marginBottom: CONSTANTS.Width40
 	},
+	marginBottom48: {
+		marginBottom: CONSTANTS.Width48
+	},
 	marginBottom50: {
 		marginBottom: CONSTANTS.Width50
 	},
@@ -856,6 +866,9 @@ export default StyleSheet.create({
 	},
 	marginRight8: {
 		marginRight: CONSTANTS.Width8
+	},
+	marginRight11: {
+		marginRight: CONSTANTS.Width11
 	},
 	marginRight16: {
 		marginRight: CONSTANTS.Width16

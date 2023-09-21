@@ -38,7 +38,7 @@ function GoalCard(props) {
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity} style={[Styles.marginBottom16]}
                             onPress={() => { _handleNavigation(item.goal) }}>
                             <Image source={item.imageUrl}
-                                style={[Styles.width328, Styles.height90]}
+                                style={[Styles.width328,Styles.height90]}
                                 resizeMode='contain'>
                             </Image>
                         </TouchableOpacity>

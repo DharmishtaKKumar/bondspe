@@ -11,5 +11,10 @@ import KycSummary from "./kyc-summary";
 import personaldetails from "./personal-details";
 import Address from "./address";
 import IpvScreen from "./ipv";
+import BankDetails from "./bank-detail";
+import NomineeDetail from "./nominee-detail";
 
-export { VerifyPan, KycSummary, personaldetails, Address, IpvScreen }
+export { VerifyPan, KycSummary, personaldetails, Address, IpvScreen, BankDetails, NomineeDetail }
+
+
+

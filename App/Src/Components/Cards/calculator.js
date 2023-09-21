@@ -176,7 +176,7 @@ export default function CalculatorCard(props) {
             <SectionTitle title={props.type == 1 ? 'SIP/Lumpsum calculator' : 'Return calculator'} />
 
 
-            <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.marginHorizontal16, Styles.paddingBottom]} >
+            <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.marginHorizontal16]} >
 
                 {/* custom tab bar */}
                 <CustomTab data={TAB_DATA}
@@ -202,7 +202,6 @@ export default function CalculatorCard(props) {
                             } else {
                                 setLumpsum(value);
                             }
-
                         }} />
 
                     {/* annual step up slider */}
@@ -256,7 +255,7 @@ export default function CalculatorCard(props) {
                             null
                             :
                             <Fragment>
-                                <Text style={[ Styles.fontSize10, Styles.lineHeight14,Styles.poppinsRegular, Styles.colorLiteLightGrey, Styles.marginTop8]}>
+                                <Text style={[Styles.fontSize10, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorLiteLightGrey, Styles.marginTop8]}>
                                     *Estimated return is calculated based on the funds 2y returns: 12.5%.
                                 </Text>
                             </Fragment>
