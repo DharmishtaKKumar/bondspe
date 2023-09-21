@@ -13,7 +13,7 @@ import { useNavigation } from "@react-navigation/native";
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from '../../../Navigator/Tab';
-import { CustomTextInput, DatePicker, SectionTitle } from '../../Components/FormElement';
+import { CustomTextInput, DatePicker, FileSelector, SectionTitle } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 
 const addressProofId = [
@@ -42,11 +42,13 @@ export default function Address() {
     const addressTwoRef = useRef();
     const stateRef = useRef();
     const cityRef = useRef();
+    const pincodeRef = useRef();
     const corresCountryRef = useRef();
     const corresAddressOneRef = useRef();
     const corresAddressTwoRef = useRef();
     const corresStateRef = useRef();
     const corresCityRef = useRef();
+    const corresPincodeRef = useRef();
     const addressProofRef = useRef();
     const voterIdRef = useRef();
 
@@ -62,7 +64,11 @@ export default function Address() {
     const [stateError, setStateError] = useState('');
     const [city, setCity] = useState('');
     const [cityError, setCityError] = useState('');
+    const [pincode, setPincode] = useState('');
+    const [pincodeError, setPincodeError] = useState('');
     const [focusId, setFocusId] = useState('');
+
+    //correspondance address useState variables
     const [correspondanceAddress, setCorresspondanceAddress] = useState(false);
     const [corresCountry, setCorresCountry] = useState('');
     const [corresCountryError, setCorresCountryError] = useState('');
@@ -74,6 +80,10 @@ export default function Address() {
     const [corresStateError, setCorresStateError] = useState('');
     const [corresCity, setCorresCity] = useState('');
     const [corresCityError, setCorresCityError] = useState('');
+    const [corresPincode, setCorresPincode] = useState('');
+    const [corresPincodeError, setCorresPincodeError] = useState('');
+
+    //address proof useState variables
     const [kycCompleted, setKycCompleted] = useState(false);
     const [addressProof, setAddressProof] = useState('');
     const [addressProofError, setAddressProofError] = useState('');
@@ -85,7 +95,14 @@ export default function Address() {
     const [expiryDate, setExpiryDate] = useState('');
     const [expiryDateError, setExpiryDateError] = useState('');
 
+    //document upload useState variables
+    const [dobDoc, setDobDoc] = useState([]);
+    const [dobDocError, setDobDocError] = useState('')
+    const [addressDoc, setAddressDoc] = useState([]);
+    const [addressDocError, setAddressDocError] = useState('');
 
+
+    //clearing error message
     useEffect(() => {
         setCountryError('');
     }, [country])
@@ -105,6 +122,10 @@ export default function Address() {
     useEffect(() => {
         setCityError('');
     }, [city])
+
+    useEffect(() => {
+        setPincodeError('');
+    }, [pincode])
 
     useEffect(() => {
         setCorresCountryError('');
@@ -127,6 +148,10 @@ export default function Address() {
     }, [corresCity])
 
     useEffect(() => {
+        setCorresPincodeError('');
+    }, [corresPincode])
+
+    useEffect(() => {
         setAddressProofError('');
     }, [addressProof])
 
@@ -142,6 +167,14 @@ export default function Address() {
         setExpiryDateError('')
     }, [expiryDate])
 
+    useEffect(() => {
+        setDobDocError('')
+    }, [dobDoc])
+
+    useEffect(() => {
+        setAddressDocError('')
+    }, [addressDoc])
+
 
     // text input functions for focus
     const _onFocusAnimation = (data) => {
@@ -153,63 +186,119 @@ export default function Address() {
         setFocusId('');
     }
 
-    //validating 
+    //validating the fields
     const validateFields = () => {
+
+        //validating address details
         if (country.length == 0) {
-            setCountryError('country name is required');
+            setCountryError('Country name is required');
             countryRef.current.focus();
             return false;
         }
         if (addressOne.length == 0) {
-            setAddressOneError('address is required');
+            setAddressOneError('Address is required');
+            addressOneRef.current.focus();
+            return false;
+        }
+        if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(addressOne) == false) {
+            setAddressOneError('Please enter a valid address');
             addressOneRef.current.focus();
             return false;
         }
         if (addressTwo.length == 0) {
-            setAddressTwoError('address is required');
+            setAddressTwoError('Address is required');
+            addressTwoRef.current.focus();
+            return false;
+        }
+        if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(addressTwo) == false) {
+            setAddressTwoError('Please enter a valid address');
             addressTwoRef.current.focus();
             return false;
         }
         if (state.length == 0) {
-            setStateError('state is required');
+            setStateError('State is required');
             stateRef.current.focus();
             return false;
         }
         if (city.length == 0) {
-            setCityError('city is required');
+            setCityError('City is required');
             cityRef.current.focus();
             return false;
         }
+        if (/^\s*[a-zA-Z]{1}[0-9a-zA-Z][0-9a-zA-Z '-.=#/]*$/.test(city) == false) {
+            setCityError('Please enter a valid city name');
+            cityRef.current.focus();
+            return false;
+        }
+        if (pincode.length == 0) {
+            setPincodeError('Pincode is required');
+            pincodeRef.current.focus();
+            return false;
+        }
+        if (/^[1-9][0-9]{5}$/.test(pincode) == false) {
+            setPincodeError('Enter a valid pincode');
+            pincodeRef.current.focus();
+            return false;
+        }
+
+        //correspondance address validation
         if (correspondanceAddress == true) {
             if (corresCountry.length == 0) {
-                setCorresCountryError('country is required');
+                setCorresCountryError('Country is required');
                 // corresCountryRef.current.focus();
                 return false;
             }
             if (corresAddressOne.length == 0) {
-                setCorresAddressOneError('address is required');
+                setCorresAddressOneError('Address is required');
                 corresAddressOneRef.current.focus();
                 return false;
             }
+
+            if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(corresAddressOne) == false) {
+                setCorresAddressOneError('Please enter a valid address');
+                addressOneRef.current.focus();
+                return false;
+            }
             if (corresAddressTwo.length == 0) {
-                setCorresAddressTwoError('address is required');
+                setCorresAddressTwoError('Address is required');
+                corresAddressTwoRef.current.focus();
+                return false;
+            }
+            if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(corresAddressTwo) == false) {
+                setCorresAddressTwoError('Please enter a valid address');
                 corresAddressTwoRef.current.focus();
                 return false;
             }
             if (corresState.length == 0) {
-                setCorresStateError('state is required');
+                setCorresStateError('State is required');
                 corresStateRef.current.focus();
                 return false;
             }
             if (corresCity.length == 0) {
-                setCorresCityError('city is required');
+                setCorresCityError('City is required');
                 corresCityRef.current.focus();
+                return false;
+            }
+            if (/^\s*[a-zA-Z]{1}[0-9a-zA-Z][0-9a-zA-Z '-.=#/]*$/.test(corresCity) == false) {
+                setCorresCityError('Please a valid city name');
+                corresCityRef.current.focus();
+                return false;
+            }
+            if (corresPincode.length == 0) {
+                setCorresPincodeError('Pincode is required');
+                corresPincodeRef.current.focus();
+                return false;
+            }
+            if (/^[1-9][0-9]{5}$/.test(corresPincode) == false) {
+                setCorresPincodeError('Enter a valid pincode');
+                corresPincodeRef.current.focus();
                 return false;
             }
         }
 
+        //address proof validation
         if (addressProof.length == 0) {
-            setAddressProofError('address proof is required')
+            setAddressProofError('Address proof is required')
             addressProofRef.current.focus();
             return false;
         }
@@ -220,13 +309,23 @@ export default function Address() {
         }
         if (addressProofId == 1 || addressProofId == 2) {
             if (issueDate.length == 0) {
-                setIssueDateError('issue date is required')
+                setIssueDateError('Issue date is required')
                 return false;
             }
             if (expiryDate.length == 0) {
-                setExpiryDateError('expiry date is required')
+                setExpiryDateError('Expiry date is required')
                 return false;
             }
+        }
+
+        //document upload validation
+        if (dobDoc.length == 0) {
+            setDobDocError('Please upload the document')
+            return false;
+        }
+        if (addressDoc.length == 0) {
+            setAddressDocError('Please upload the document')
+            return false;
         }
         return true;
     }
@@ -239,14 +338,26 @@ export default function Address() {
         }
     }
 
+    //handling the issue date
     function _handleIssueDate(date) {
         setIssueDate(date.string);
         console.log("handle date ::=>", date);
     }
 
+    //handling expiry date
     function _handleExpiryDate(date) {
         setExpiryDate(date.string);
         console.log('expiry', expiryDate)
+    }
+
+    //handling document file input
+    function _handleFileSelect(data, type) {
+        if (type == 1) {
+            setDobDoc(data);
+        }
+        else if (type == 2) {
+            setAddressDoc(data);
+        }
     }
 
     return (
@@ -273,6 +384,7 @@ export default function Address() {
                         <SectionTitle title={'Address details'} />
                     </View>
 
+                    {/* address one  */}
                     <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
                         <CustomTextInput id={'country'}
                             placeholder={'Country'}
@@ -299,7 +411,7 @@ export default function Address() {
 
                         <CustomTextInput id={'addressOne'}
                             label={'Address line 1*'}
-                            placeholder={'Eg: 202, Madhav Apts, Jawahar Road.....'}
+                            placeholder={'202, Madhav Apts, Jawahar Road.....'}
                             value={addressOne}
                             autoCapitalize=''
                             focusId={focusId}
@@ -321,7 +433,7 @@ export default function Address() {
 
                         <CustomTextInput id={'addressTwo'}
                             label={'Address line 2*'}
-                            placeholder={'Eg: 202, Madhav Apts, Jawahar Road.....'}
+                            placeholder={'202, Madhav Apts, Jawahar Road.....'}
                             value={addressTwo}
                             autoCapitalize=''
                             focusId={focusId}
@@ -378,8 +490,8 @@ export default function Address() {
                                     placeholderTextColor={COLORS.LIGHT_GREY}
                                     onFocus={() => _onFocusAnimation('city')}
                                     onEndEditing={() => _onBlurAnimation()}
-                                    onSubmitEditing={() => cityRef.current.focus()}
-                                    returnKeyType={'done'}
+                                    onSubmitEditing={() => pincodeRef.current.focus()}
+                                    returnKeyType={'next'}
                                     autoCompleteType={'off'}
                                     error={cityError}
                                     maxLength={null}
@@ -389,6 +501,28 @@ export default function Address() {
                                 />
                             </View>
                         </View>
+
+                        <CustomTextInput id={'pincode'}
+                            label={'Pincode*'}
+                            placeholder={'787878'}
+                            value={pincode}
+                            autoCapitalize=''
+                            focusId={focusId}
+                            maxLength={6}
+                            // editable={true}
+                            inputRef={pincodeRef}
+                            keyboardType={'numeric'}
+                            placeholderTextColor={COLORS.LIGHT_GREY}
+                            onFocus={() => _onFocusAnimation('city')}
+                            onEndEditing={() => _onBlurAnimation()}
+                            onSubmitEditing={() => pincodeRef.current.focus()}
+                            returnKeyType={'done'}
+                            autoCompleteType={'off'}
+                            error={pincodeError}
+                            onChangeText={value => {
+                                setPincode(value);
+                            }}
+                        />
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => setCorresspondanceAddress(!correspondanceAddress)}
@@ -405,7 +539,7 @@ export default function Address() {
 
                     {
                         correspondanceAddress == true &&
-
+                        // correspondance address inputs
                         <View>
                             <View style={[Styles.marginTop24]}>
                                 <SectionTitle title={'Correspondance Address details'} />
@@ -437,7 +571,7 @@ export default function Address() {
 
                                 <CustomTextInput id={'corresAddressOne'}
                                     label={'Address line 1*'}
-                                    placeholder={'Eg: 202, Madhav Apts, Jawahar Road.....'}
+                                    placeholder={'202, Madhav Apts, Jawahar Road.....'}
                                     value={corresAddressOne}
                                     autoCapitalize=''
                                     focusId={focusId}
@@ -457,7 +591,7 @@ export default function Address() {
                                 />
                                 <CustomTextInput id={'corresAddressTwo'}
                                     label={'Address line 2*'}
-                                    placeholder={'Eg: 202, Madhav Apts, Jawahar Road.....'}
+                                    placeholder={'202, Madhav Apts, Jawahar Road.....'}
                                     value={corresAddressTwo}
                                     autoCapitalize=''
                                     focusId={focusId}
@@ -513,6 +647,7 @@ export default function Address() {
                                             inputRef={corresCityRef}
                                             placeholderTextColor={COLORS.LIGHT_GREY}
                                             onFocus={() => _onFocusAnimation('corresCity')}
+                                            onSubmitEditing={() => corresPincodeRef.current.focus()}
                                             onEndEditing={() => _onBlurAnimation()}
                                             returnKeyType={'next'}
                                             autoCompleteType={'off'}
@@ -524,12 +659,33 @@ export default function Address() {
                                         />
                                     </View>
                                 </View>
+                                <CustomTextInput id={'corresPincode'}
+                                    label={'Pincode*'}
+                                    placeholder={'787878'}
+                                    value={corresPincode}
+                                    autoCapitalize=''
+                                    focusId={focusId}
+                                    // editable={true}
+                                    inputRef={corresPincodeRef}
+                                    placeholderTextColor={COLORS.LIGHT_GREY}
+                                    onFocus={() => _onFocusAnimation('corresPincode')}
+                                    onEndEditing={() => _onBlurAnimation()}
+                                    returnKeyType={'next'}
+                                    autoCompleteType={'off'}
+                                    keyboardType={'numeric'}
+                                    error={corresPincodeError}
+                                    maxLength={6}
+                                    onChangeText={value => {
+                                        setCorresPincode(value);
+                                    }}
+                                />
                             </View>
                         </View>
                     }
 
                     {
                         kycCompleted == false &&
+                        // proof inputs
                         <View style={[Styles.paddingHorizontal16, Styles.paddingTop20]}>
                             <CustomTextInput id={'addressProof'}
                                 label={'Address proof*'}
@@ -557,7 +713,7 @@ export default function Address() {
                             {
                                 <CustomTextInput id={'voterId'}
                                     label={addressProofId == 1 ? 'Passport number*' : addressProofId == 2 ? 'Driving license*' : 'Voter ID number*'}
-                                    placeholder={'Eg;98989IHHI'}
+                                    placeholder={'98989IHHI'}
                                     value={voterId}
                                     autoCapitalize=''
                                     focusId={focusId}
@@ -601,8 +757,28 @@ export default function Address() {
                         </View>
                     }
 
+                    {/* file uploads */}
+                    <View>
+                        <FileSelector
+                            label={"Front side for name and DOB*(max. 5mb)"}
+                            data={dobDoc}
+                            type={1}
+                            docType={'image'}
+                            error={dobDocError}
+                            onSelect={_handleFileSelect} />
+
+                        <FileSelector
+                            label={"Back side for address*(max. 5mb)"}
+                            data={addressDoc}
+                            type={2}
+                            docType={'image'}
+                            error={addressDocError}
+                            onSelect={_handleFileSelect} />
+                    </View>
+
                 </ScrollView>
 
+                {/* primary button */}
                 <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14]}>
                     <PrimaryButton label={'Save & continue'}
                         loading={apiLoading}

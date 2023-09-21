@@ -29,11 +29,7 @@ export default function RadioGroup(props) {
     }
 
     return (
-<<<<<<< HEAD
         <View style={[Styles.paddingHorizontal16,Styles.marginBottom16]}>
-=======
-        <View style={[Styles.paddingHorizontal16, props.marginTop != 1 ? [Styles.marginTop16] : null]}>
->>>>>>> remotes/origin/dharmishta-dev
             {
                 (props.label) &&
                 <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack]}>
