@@ -16,10 +16,11 @@ import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 export default memo(KYCStatusCard);
 function KYCStatusCard(props) {
 
-
+    // handle navigation
     function _handleNavigation(){
         props.onPress();
     }
+
     return (
         <ImageBackground source={require('../../../Assets/images/kyc_status.png')}
             style={[Styles.width328, Styles.height130, Styles.backgroundColorBlue, Styles.borderRadius12]}>

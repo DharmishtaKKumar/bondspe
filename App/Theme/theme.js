@@ -243,6 +243,9 @@ export default StyleSheet.create({
 	backgroundColorCornBlue: {
 		...BASE.backgroundColorCornBlue
 	},
+	backgroundColorHawkesBlue:{
+		...BASE.backgroundColorHawkesBlue
+	},
 	backgroundColorSpunPearl: {
 		...BASE.backgroundColorSpunPearl
 	},
@@ -296,6 +299,9 @@ export default StyleSheet.create({
 	},
 	fontSize24: {
 		...BASE.fontSize24
+	},
+	fontSize32: {
+		...BASE.fontSize32
 	},
 	fontSize40: {
 		...BASE.fontSize40
@@ -414,11 +420,17 @@ export default StyleSheet.create({
 	borderLeft1: {
 		...BASE.borderLeft1
 	},
+	borderLeft2: {
+		...BASE.borderLeft2
+	},
 	borderLeft4: {
 		...BASE.borderLeft4
 	},
 	borderRight1: {
 		...BASE.borderRight1
+	},
+	borderRight2: {
+		...BASE.borderRight2
 	},
 	borderRightColorTopaz: {
 		...BASE.borderRightColorTopaz
@@ -771,6 +783,9 @@ export default StyleSheet.create({
 	marginBottom38: {
 		...BASE.marginBottom38
 	},
+	marginBottom48: {
+		...BASE.marginBottom48
+	},
 	marginBottom50: {
 		...BASE.marginBottom50
 	},
@@ -862,8 +877,14 @@ export default StyleSheet.create({
 	},
 
 	// margin right
+	marginRight4: {
+		...BASE.marginRight4
+	},
 	marginRight8: {
 		...BASE.marginRight8
+	},
+	marginRight11: {
+		...BASE.marginRight11
 	},
 	marginRight16: {
 		...BASE.marginRight16
@@ -1041,6 +1062,9 @@ export default StyleSheet.create({
 	heightWidth24: {
 		...BASE.heightWidth24
 	},
+	heightWidth31: {
+		...BASE.heightWidth31
+	},
 	heightWidth32: {
 		...BASE.heightWidth32
 	},
@@ -1188,6 +1212,9 @@ export default StyleSheet.create({
 	width84: {
 		...BASE.Width84
 	},
+	width89: {
+		...BASE.Width89
+	},
 	Width90: {
 		...BASE.Width90
 	},
@@ -1331,6 +1358,9 @@ export default StyleSheet.create({
 	height5: {
 		...BASE.height5
 	},
+	height6: {
+		...BASE.height6
+	},
 	height8: {
 		...BASE.height8
 	},
@@ -1381,6 +1411,9 @@ export default StyleSheet.create({
 	},
 	height43: {
 		...BASE.height43
+	},
+	height44: {
+		...BASE.height44
 	},
 	height48: {
 		...BASE.height48
