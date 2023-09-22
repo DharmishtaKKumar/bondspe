@@ -107,9 +107,13 @@ export default function PersonalDetails(props) {
     const [incomeError, setIncomeError] = useState('');
 
     const [pan, setPan] = useState([]);
+    const [panError, setPanError] = useState('');
     const [userImage, setUserImage] = useState([]);
+    const [photoError, setPhotoError] = useState('');
     const [signature, setSignature] = useState([]);
+    const [signatureError, setSignatureError] = useState('');
     const [addressProof, setAddressProof] = useState([]);
+    const [addressError, setAddressError] = useState('');
     const [term, setTerm] = useState(false);
     const [validEmail, setValidEmail] = useState(false);
 
@@ -468,6 +472,7 @@ export default function PersonalDetails(props) {
                             label={"Upload PAN card image*(max. 5mb)"}
                             data={pan}
                             type={1}
+                            error={panError}
                             docType={'image'}
                             onSelect={_handleFileSelect} />
 
@@ -476,6 +481,7 @@ export default function PersonalDetails(props) {
                             label={"Upload your photo*(max. 5mb)"}
                             data={userImage}
                             type={2}
+                            error={photoError}
                             docType={'image'}
                             onSelect={_handleFileSelect} />
 
@@ -484,6 +490,7 @@ export default function PersonalDetails(props) {
                             label={"Upload your signature*(max. 5mb)"}
                             data={signature}
                             type={3}
+                            error={signatureError}
                             docType={'image'}
                             onSelect={_handleFileSelect} />
 
@@ -492,6 +499,7 @@ export default function PersonalDetails(props) {
                             label={'Upload front side*(max. 5mb) '}
                             data={addressProof}
                             type={4}
+                            error={addressError}
                             docType={'pdf'}
                             onSelect={_handleFileSelect}
                         />

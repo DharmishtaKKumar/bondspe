@@ -29,6 +29,7 @@ export default function RadioGroup(props) {
     }
 
     return (
+        // <View style={[Styles.paddingHorizontal16,Styles.marginBottom16]}>
         <View style={[Styles.paddingHorizontal16, props.marginTop != 1 ? [Styles.marginTop16] : null]}>
             {
                 (props.label) &&
