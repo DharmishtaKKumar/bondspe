@@ -29,7 +29,9 @@ export default {
 
     // width
     'WidthMinus24': width * -(24/360),
+    'WidthMinus16': width * -(16/360),
     'WidthMinus10': width * -(10/360),
+    'WidthMinus8': width * -(8/360),
     'Width0': width * (0/360),
     'Width1': width * (1/360),
     'Width2': width * (2/360),

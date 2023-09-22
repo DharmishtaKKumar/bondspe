@@ -36,7 +36,6 @@ function KYCStepProgressCard(props) {
         return percentage + "%";
     };
 
-    console.log("progressWidth |||", progressWidth);
     return (
         <View style={[Styles.flexOne, Styles.alignItemsFlexEnd]}>
             <View style={[Styles.fullWidth, Styles.height6, Styles.backgroundColorLightViolet, Styles.borderRadius10, Styles.marginBottom8]}>

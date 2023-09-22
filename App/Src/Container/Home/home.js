@@ -11,6 +11,7 @@ import { View, Text, Button, FlatList, ScrollView, SafeAreaView, KeyboardAvoidin
 import SplashScreen from "react-native-splash-screen";
 import Config from "react-native-config";
 import EncryptedStorage from 'react-native-encrypted-storage';
+import Orientation from 'react-native-orientation-locker';
 
 // manual import
 import { useNavigation } from '@react-navigation/native';
@@ -19,7 +20,7 @@ import { SectionTitle, CustomerSlider, AmountTextInput, } from '../../Components
 import { PrimaryButton } from '../../Components/Button';
 import { Store } from '../../../Store';
 import { WelcomeModal } from '../../Components/Modal';
-import { FundCard, GoalCard, FundCategoryCard, KYCStatusCard, InvestmentSummaryCard, CalculatorCard } from '../../Components/Cards';
+import { FundCard, GoalCard, FundCategoryCard, KYCStatusCard, InvestmentSummaryCard } from '../../Components/Cards';
 import { AuthContext } from '../../../Navigator/route';
 import { Statusbar } from '../../Components/Banner';
 import { CustomTab, TabHeader, CustomHeader } from '../../../Navigator/Tab';
@@ -134,6 +135,7 @@ export default function Home() {
     // hide splashScreen 
     useEffect(() => {
         SplashScreen.hide();
+        Orientation.lockToPortrait();   // lock App orientation to protrait mode 
     }, []);
 
     // add goal
@@ -224,7 +226,7 @@ export default function Home() {
                     {/* explore top funds */}
                     <View style={[Styles.marginTop24]}>
                         <SectionTitle title={'Explore top fund’s'} />
-                        <View style={[Styles.paddingLeft16]}>
+                        <View style={[Styles.paddingHorizontal16]}>
                             <FlatList data={FUND_DATA}
                                 bounces={false}
                                 showsVerticalScrollIndicator={false}
@@ -281,8 +283,7 @@ export default function Home() {
 
                     {/* sip/ lumpsum calculator */}
                     <View style={[Styles.marginTop24]}>
-                        <CalculatorCard
-                            type={1} />
+                        <Calculator type={1}/>
                     </View>
 
 

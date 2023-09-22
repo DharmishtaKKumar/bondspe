@@ -215,6 +215,9 @@ export default StyleSheet.create({
 	backgroundColorGreen: {
 		...BASE.backgroundColorGreen
 	},
+	backgroundColorYellowWishGreen:{
+		...BASE.backgroundColorYellowWishGreen
+	},
 	backgroundColorLightOrange: {
 		...BASE.backgroundColorLightOrange
 	},
@@ -341,6 +344,12 @@ export default StyleSheet.create({
 	},
 	backgroundColorMixedBlue: {
 		...BASE.backgroundColorMixedBlue
+	},
+	backgroundColorRed: {
+		...BASE.backgroundColorRed
+	},
+	backgroundColorLiver: {
+		...BASE.backgroundColorLiver
 	},
 
 	// line height
@@ -555,6 +564,9 @@ export default StyleSheet.create({
 	colorDarkGreen: {
 		...BASE.colorDarkGreen
 	},
+	colorDarkMintGreen: {
+		...BASE.colorDarkMintGreen
+	},
 
 	colorDarkishGrey: {
 		...BASE.colorDarkishGrey
@@ -612,6 +624,9 @@ export default StyleSheet.create({
 
 	// margin horizontal
 
+	marginHorizontal4: {
+		...BASE.marginHorizontal4
+	},
 	marginHorizontal8: {
 		...BASE.marginHorizontal8
 	},
@@ -726,6 +741,12 @@ export default StyleSheet.create({
 		...BASE.marginTop502
 	},
 
+	marginTopMinus8: {
+		...BASE.marginTopMinus8
+	},
+	marginTopMinus16: {
+		...BASE.marginTopMinus16
+	},
 	marginTopMinus24: {
 		...BASE.marginTopMinus24
 	},
@@ -1046,6 +1067,9 @@ export default StyleSheet.create({
 	heightWeight8: {
 		...BASE.heightWidth8
 	},
+	heightWidth10: {
+		...BASE.heightWidth10
+	},
 	heightWidth12: {
 		...BASE.heightWidth12
 	},
@@ -1318,6 +1342,9 @@ export default StyleSheet.create({
 	},
 	width258: {
 		...BASE.width258
+	},
+	width267: {
+		...BASE.width267
 	},
 	width277: {
 		...BASE.width277
@@ -1841,8 +1868,14 @@ export default StyleSheet.create({
 	top8: {
 		...BASE.top8
 	},
-	top16: {
-		top: CONSTANTS.Width16
+	top6: {
+		...BASE.top6
+	},
+	top0: {
+		...BASE.top0
+	},
+	top14: {
+		...BASE.top14
 	},
 	topMinus10: {
 		...BASE.topMinus10
@@ -1858,6 +1891,18 @@ export default StyleSheet.create({
 	},
 	right8: {
 		...BASE.right8
+	},
+	right10: {
+		...BASE.right10
+	},
+	right12: {
+		...BASE.right12
+	},
+	right14: {
+		...BASE.right14
+	},
+	right16: {
+		...BASE.right16
 	},
 	right_10: {
 		...BASE.right_10

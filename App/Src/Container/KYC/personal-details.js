@@ -8,7 +8,7 @@
     Version:V1.1
 */
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, Fragment } from 'react';
 import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text } from 'react-native';
 import SplashScreen from 'react-native-splash-screen';
 import { useNavigation } from "@react-navigation/native";
@@ -20,11 +20,10 @@ import { Statusbar } from '../../Components/Banner';
 import { SectionTitle, CustomTextInput, DatePicker, RadioGroup, FileSelector } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { NavigationContainer } from '@react-navigation/native';
+import { KYCStepProgressCard } from '../../Components/Cards';
 
 
 // gender data
-
-// radio button data
 const GENDER_DATA = [
     {
         id: 1,
@@ -92,7 +91,7 @@ export default function PersonalDetails(props) {
     const [nameError, setNameError] = useState('');
     const [dateOfBirth, setDateOfBirth] = useState('');
     const [dateOfBirthError, setDateOfBirthError] = useState('');
-    
+
 
     const [focusId, setFocusId] = useState('');
 
@@ -116,6 +115,7 @@ export default function PersonalDetails(props) {
     const [addressProof, setAddressProof] = useState([]);
     const [addressError, setAddressError] = useState('');
     const [term, setTerm] = useState(false);
+    const [validEmail, setValidEmail] = useState(false);
 
 
     // hide splashScreen 
@@ -125,6 +125,11 @@ export default function PersonalDetails(props) {
 
     // clear email error
     useEffect(() => {
+        if (!/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/.test(email)) {
+            setValidEmail(true);
+        } else {
+            setValidEmail(false);
+        }
         setEmailError('');
     }, [email]);
 
@@ -133,23 +138,23 @@ export default function PersonalDetails(props) {
         setOtpError('');
     }, [otp]);
 
-     // clear name error
-     useEffect(() => {
+    // clear name error
+    useEffect(() => {
         setNameError('');
     }, [name]);
 
-     // clear date of birth error
-     useEffect(() => {
+    // clear date of birth error
+    useEffect(() => {
         setDateOfBirthError('');
     }, [dateOfBirth]);
 
-     // clear income error
-     useEffect(() => {
+    // clear income error
+    useEffect(() => {
         setIncomeError('');
     }, [income]);
 
 
-    
+
     // Set timer
     useEffect(() => {
         if (second > 0) {
@@ -203,7 +208,7 @@ export default function PersonalDetails(props) {
         } else if (dateOfBirth.length == 0) {
             setDateOfBirthError('Date of birth is required');
             return false;
-        }else if (income.length == 0) {
+        } else if (income.length == 0) {
             setIncomeError('Income is required');
             return false;
         } else {
@@ -283,6 +288,11 @@ export default function PersonalDetails(props) {
                     {/* custom header */}
                     <CustomHeader type={1}
                         label={"Account setup"} />
+                    {/* step bar */}
+                    <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
+                        <KYCStepProgressCard totalStep={5}
+                            currentStep={1} />
+                    </View>
 
                     <View style={[Styles.marginTop16]}>
                         <SectionTitle title={'Personal details'} />
@@ -310,6 +320,7 @@ export default function PersonalDetails(props) {
                                 maxLength={null}
                                 validInput={false}
                                 inputbutton={true}
+                                disableButton={validEmail}
                                 onSendOtp={_handleSendOtp}
                                 onChangeText={value => {
                                     setEmail(value);
@@ -343,10 +354,14 @@ export default function PersonalDetails(props) {
                             {/* resend otp */}
                             <View style={[Styles.row, Styles.spaceBetween]}>
                                 {
-                                    (second > 0) &&
-                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
-                                        Time remaining {second}
-                                    </Text>
+                                    (second > 0) ?
+                                        <Fragment>
+                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
+                                                Time remaining {second}
+                                            </Text>
+                                        </Fragment>
+                                        :
+                                        <View />
                                 }
 
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -427,7 +442,7 @@ export default function PersonalDetails(props) {
                             onSelectItem={_handleSelectItem} />
 
                         {/* income */}
-                        <View style={[Styles.paddingHorizontal16]}>
+                        <View style={[Styles.paddingHorizontal16,Styles.paddingTop16]}>
                             <CustomTextInput id={'income'}
                                 label={'Annual income*'}
                                 placeholder={'180000'}
@@ -512,16 +527,14 @@ export default function PersonalDetails(props) {
                         </View>
 
                     </View>
+                    {/* get otp button */}
+                    <View style={[Styles.marginBottom24, Styles.marginHorizontal16]}>
+                        <PrimaryButton label={"Save & continue"}
+                            loading={apiLoading}
+                            isDisabled={false}
+                            onPress={_handleContinue} />
+                    </View>
                 </ScrollView>
-
-                {/* get otp button */}
-                <View style={[Styles.marginBottom24, Styles.marginHorizontal16]}>
-                    <PrimaryButton label={"Save & continue"}
-                        loading={apiLoading}
-                        isDisabled={false}
-                        onPress={_handleContinue} />
-                </View>
-
             </KeyboardAvoidingView>
         </SafeAreaView >
     )

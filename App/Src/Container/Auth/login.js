@@ -143,7 +143,7 @@ export default function Login() {
                 </ScrollView>
 
                 {/* get otp button */}
-                <View style={[Styles.marginBottom24]}>
+                <View style={[Styles.marginBottom24,Styles.paddingHorizontal16]}>
                     <PrimaryButton label={"Get OTP"}
                         loading={apiLoading}
                         isDisabled={false}

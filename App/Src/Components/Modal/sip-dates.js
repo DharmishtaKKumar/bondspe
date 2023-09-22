@@ -102,7 +102,7 @@ export default function SIPCalender(props) {
 
                     <View style={[Styles.row, Styles.center, Styles.paddingVertical8, Styles.marginTop8, Styles.backgroundColorLightViolet, Styles.borderRadius24]}>
 
-                        <Icon name={'information'}
+                        <Icon name={'info-circle'}
                             size={CONSTANTS.Width20}
                             color={COLORS.BLUE} />
 

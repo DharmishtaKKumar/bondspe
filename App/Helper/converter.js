@@ -19,12 +19,12 @@ export const _formatToRupees = (val) => {
 export const _amountInWords = (val) => {
     console.log('value for amount fix :;=>',val);
     if (val >= 10000000) {
-        val = (val / 10000000).toFixed(2) + ' crore';
+        val = (val / 10000000) + ' crore';
     } else if (val >= 100000) {
-        val = (val / 100000).toFixed(2) + ' Lac';
+        val = (val / 100000) + ' L';
     }
     else if (val >= 1000) {
-        val = (val / 1000).toFixed(2) + ' k';
+        val = (val / 1000) + ' k';
     }
     return val;
 }

@@ -29,7 +29,8 @@ export default function IpvScreen(props) {
     const [otp, setOtp] = useState(props.route.params?.otp ? props.route.params.otp : 2526);
     const [second, setSecond] = useState(0);
     const [videoUrl, setVideoUrl] = useState('');
-    const [showText, setShowText] = useState(true);
+    const [showFullScreen, setFullScreenStatus] = useState(false);
+    const [isPaused, setPausedStatus] = useState(true);
     // const [errors, setErrors] = useState(props.route.params.error_list);
 
 
@@ -39,7 +40,7 @@ export default function IpvScreen(props) {
     const devices = useCameraDevices();
     const device = devices.front;
     const cameraRef = useRef();
-    const playerRef = useRef();
+    const playerRef = useRef(null);
     const isRecording = useRef(false);
     const isFocused = useIsFocused();
 
@@ -64,6 +65,10 @@ export default function IpvScreen(props) {
             setTimeout(() => setSecond(second - 1), 1000);
         }
     }, [second]);
+
+    useEffect(()=> {
+        console.log('PARENT status ||', isPaused);
+    },[isPaused])
 
 
     // check permission status
@@ -141,8 +146,9 @@ export default function IpvScreen(props) {
     };
 
     // record again
-    function _onPreview() {
-        console.log("preview");
+    const _onPreview = () => {
+        console.log('playerRef :: ',playerRef.current)
+        // playerRef.current._togglePlayPause();
     };
 
     // camera error
@@ -150,39 +156,13 @@ export default function IpvScreen(props) {
         console.log("Error-OnRecording--- ", e);
     };
 
-    // //handle "Save and proceed" button
+    //handle "Save and proceed" button
     function _handleButton() {
         if (videoFile == null) {
            _handleRecording();
         }
     };
 
-    // // handle upload after saving
-    // // function _onSaved() {
-    // //     setLoading(false);
-    // //     _submitVideo(uri);
-    // // };
-
-    // function _generateUrl() {
-    //     setApiLoading(true);
-    //     setTimeout(() => {
-    //         _getWebURLData();
-    //     }, 30000)
-
-    // };
-
-    // async function _getPresignedUrl(file) {
-  
-    // }
-
-    // // submit video
-    // async function _submitVideo(url) {
-
-    // };
-
-    // async function _getWebURLData() {
-
-    // };
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
@@ -224,8 +204,7 @@ export default function IpvScreen(props) {
                     </View>
 
                     {/* video section */}
-                    <View style={[Styles.marginTop16, Styles.paddingHorizontal16]}>
-                        {/* <View style={[Styles.width328, Styles.height336, {backgroundColor: 'red'}]} /> */}
+                    <View style={[Styles.marginTop16, Styles.paddingHorizontal16, (showFullScreen) && [Styles.position, Styles.bottom0, Styles.fullHeight, Styles.fullWidth, Styles.center]]}>
                         {
                             ((hasPermission === false) || (device == undefined) || (device == null)) ?
                                 <View style={[Styles.width328, Styles.height336, Styles.center, Styles.backgroundColorDarkGrey]}>
@@ -247,9 +226,8 @@ export default function IpvScreen(props) {
                                     }
                                 </View>
 
-                            // : (false) ?
                             : (videoFile == null) ?
-                                <Camera style={[Styles.width328, Styles.height336]}
+                                <Camera style={[Styles.width328, Styles.height336, Styles.backgroundColorBlack]}
                                     device={device}
                                     isActive={isFocused}
                                     video={true}
@@ -262,8 +240,19 @@ export default function IpvScreen(props) {
                             :
                                 // <View style={[Styles.width328, Styles.height336, {backgroundColor: 'red'}]} />
                                 <VideoCard type={2}
-                                    style={[Styles.width328, Styles.height336]} 
-                                    videoSource={{ uri: `${videoFile.path}` }}/>
+                                    ref={playerRef}
+                                    style={[Styles.width328, Styles.height336, Styles.flexOne]} 
+                                    videoSource={{ uri: `${videoFile.path}` }}
+                                    fullScreen={showFullScreen}
+                                    isPause={isPaused}
+                                    onChangeFullScreen={(val) => {
+                                        setFullScreenStatus(val);
+                                    }}
+                                    onChangePauseStatus={(x) => {
+                                        console.log("x ||", x);
+                                        setPausedStatus(x);
+                                    }}
+                                    />
                         }
                         
                         {   // FRAME
@@ -272,18 +261,30 @@ export default function IpvScreen(props) {
                                     {/* top section */}
                                     <View style={[Styles.row, Styles.height31, Styles.fullWidth, Styles.spaceBetween]}>
                                         <View style={[Styles.heightWidth31, Styles.backgroundTransparent, Styles.borderTopWidth2, Styles.borderLeft2, Styles.borderColorWhite]} />
+
+                                        {/* timer */}
+                                        <View style={[Styles.marginTopMinus16]}>
+                                            <View style={[Styles.borderRadius4, Styles.width89, Styles.padding4, Styles.center, { backgroundColor: 'rgba(18, 18, 18, 0.20)' }]}>
+                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorWhite, Styles.textAlignCenter]}>
+                                                    00:{second < 10 ? '0' : ''}{second} sec
+                                                </Text>
+                                            </View>
+                                        </View>
+
                                         <View style={[Styles.heightWidth31, Styles.backgroundTransparent, Styles.borderTopWidth2, Styles.borderRight2, Styles.borderColorWhite]} />
                                     </View>
 
                                     {/* bottom section */}
                                     <View style={[Styles.row, Styles.height31, Styles.fullWidth, Styles.spaceBetween]}>
                                         <View style={[Styles.heightWidth31, Styles.backgroundTransparent, Styles.borderBottomWidth2, Styles.borderLeft2, Styles.borderColorWhite]} />
-                                        {/* <View style={[Styles.borderRadius4, Styles.width89, Styles.paddingHorizontal4, Styles.center, { backgroundColor: 'rgba(18, 18, 18, 0.20)' }]}>
-                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.colorWhite]}>
-                                                00:{second < 10 ? '0' : ''}{second} sec
-                                            </Text>
-                                        </View> */}
+
                                         <View style={[Styles.heightWidth31, Styles.backgroundTransparent, Styles.borderBottomWidth2, Styles.borderRight2, Styles.borderColorWhite]} />
+                                    </View>
+
+                                    {/* REC tag  */}
+                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.position, Styles.top6, Styles.right12]}>
+                                        <View style={[Styles.heightWidth10, Styles.borderRadius10, Styles.backgroundColorRed, Styles.alignSelfCenter, Styles.marginRight4]} />
+                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight17, Styles.colorLightBlack, Styles.textAlignCenter]}>REC</Text>
                                     </View>
                                 </View>
                         }
@@ -299,6 +300,8 @@ export default function IpvScreen(props) {
                                     </Text>
                                 </Text>
                             </View>
+                        
+                        : showFullScreen ? null
 
                         :   // Re-record && Preview button
                             <View style={[Styles.row, Styles.fullWidth, Styles.spaceBetween, Styles.marginTop8, Styles.paddingHorizontal16]}>
@@ -327,16 +330,17 @@ export default function IpvScreen(props) {
                                 </TouchableOpacity>
                             </View>
                     }
-
-
                 </ScrollView>
-
-                <View style={[ Styles.paddingHorizontal16, Styles.paddingBottom14, [(second > 0) && Styles.opacity48] ]}>
-                    <PrimaryButton label={(videoFile == null) ? 'Record video' : 'Save & continue'}
-                        loading={apiLoading}
-                        isDisabled={second > 0}
-                        onPress={() => _handleButton()} />
-                </View>
+                
+                {
+                    (showFullScreen === false) &&
+                        <View style={[ Styles.paddingHorizontal16, Styles.paddingBottom14, [(second > 0) && Styles.opacity48] ]}>
+                            <PrimaryButton label={(videoFile == null) ? 'Record video' : 'Save & continue'}
+                                loading={apiLoading}
+                                isDisabled={second > 0}
+                                onPress={() => _handleButton()} />
+                        </View>
+                }
         </SafeAreaView>
     )
 }

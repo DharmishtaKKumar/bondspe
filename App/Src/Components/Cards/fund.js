@@ -28,7 +28,7 @@ function FundCard(props) {
         console.log('last item ::=>', props.lastItem);
         setData(props.data);
         console.log('data', data)
-    }, []);
+    }, [props.data]);
 
     //navigating to fund detail
     const _handleNavigation = () => {
@@ -65,8 +65,7 @@ function FundCard(props) {
                 {/* image */}
                 <Image source={require('../../../Assets/images/birla.png')}
                     style={[props.type == 3 ? [Styles.heightWidth48, Styles.alignSelfFlexStart] : [Styles.heightWidth38, Styles.alignSelfFlexStart]]}
-                    resizeMode='contain'
-                />
+                    resizeMode='contain'/>
 
                 {/* title */}
                 <View style={[Styles.row, Styles.paddingLeft8, Styles.paddingRight16, (props.type == 2) ? [Styles.width210] : [Styles.flexOne]]}>
