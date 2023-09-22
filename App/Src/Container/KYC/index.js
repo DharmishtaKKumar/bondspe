@@ -8,10 +8,10 @@
 
 import VerifyPan from "./verify-pan";
 import KycSummary from "./kyc-summary";
-import personaldetails from "./personal-details";
+import PersonalDetails from "./personal-details";
 import Address from "./address";
 import BankDetails from "./bank-detail";
 import NomineeDetail from "./nominee-detail";
 import IpvScreen from "./ipv";
 
-export { VerifyPan, KycSummary, personaldetails, Address, BankDetails, NomineeDetail, IpvScreen }
+export { VerifyPan, KycSummary, PersonalDetails, Address, BankDetails, NomineeDetail, IpvScreen }

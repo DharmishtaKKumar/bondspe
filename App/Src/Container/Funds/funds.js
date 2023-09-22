@@ -6,7 +6,7 @@
 */
 
 
-import React, { memo, useEffect, useState } from "react";
+import React, { Fragment, memo, useEffect, useState } from "react";
 import { View, Text, SafeAreaView, TouchableOpacity, FlatList, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
@@ -16,6 +16,7 @@ import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { Header, SearchInput } from "../../Components/FormElement";
 import { AMCFilterModal, FundSortModal } from "../../Components/Modal";
 import { FundCard } from "../../Components/Cards";
+import { EmptyScreen } from "../../Components/EmptyScreen";
 
 FUNDCARD = [
     {
@@ -49,19 +50,16 @@ FUNDCARD = [
 const FUND_LIST = [
     {
         id: 1,
-        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth'
+        image: require('../../../Assets/images/birla.png'),
+        title: 'Adity Birla Sun Life Digital India Fund Direct Growth',
+        aum: '2,755.89 Cr',
     },
     {
         id: 2,
-        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth'
-    },
-    {
-        id: 3,
-        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth'
-    },
-    {
-        id: 4,
-        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth'
+        image: require('../../../Assets/images/birla.png'),
+        title: 'Unio Flexi Cap Fund Direct Growth',
+        aum: '4,755.89 Cr',
+
     },
 ];
 
@@ -123,56 +121,75 @@ function Funds() {
             </View>
 
             <View style={[Styles.marginTop70, Styles.paddingHorizontal16]}>
-                <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop8]}>
+                {(searchResults.length < 0) ?
+                    <View style={[Styles.fullHeight]}>
+                        <EmptyScreen
+                            title={"No result found !"}
+                            message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                    </View>
+                    :
+                    <Fragment>
+                        <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop8]}>
 
-                    {/* filter modal */}
-                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        onPress={() => _closeAmcModal(true)}
-                        style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
-                        <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
-                            Filter
-                        </Text>
-                        <Icon name={'child-arrow'}
-                            color={COLORS.LIVER}
-                            size={CONSTANTS.Width24} />
-                    </TouchableOpacity>
+                            {(searchResults.length > 0) ?
+                                null
+                                :
+                                <Fragment>
 
-                    {/* returns modal */}
-                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        onPress={() => _handleReturnFilterVisible(true)}
-                        style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
-                        <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
-                            Returns
-                        </Text>
-                        <Icon name={'child-arrow'}
-                            color={COLORS.LIVER}
-                            size={CONSTANTS.Width24} />
-                    </TouchableOpacity>
+                                    {/* filter modal */}
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        onPress={() => _closeAmcModal(true)}
+                                        style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
+                                        <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
+                                            Filter
+                                        </Text>
+                                        <Icon name={'child-arrow'}
+                                            color={COLORS.LIVER}
+                                            size={CONSTANTS.Width24} />
+                                    </TouchableOpacity>
 
-                </View>
+                                    {/* returns modal */}
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        onPress={() => _handleReturnFilterVisible(true)}
+                                        style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
+                                        <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
+                                            Returns
+                                        </Text>
+                                        <Icon name={'child-arrow'}
+                                            color={COLORS.LIVER}
+                                            size={CONSTANTS.Width24} />
+                                    </TouchableOpacity>
+                                </Fragment>
+                            }
+                        </View>
+
+                        <ScrollView bounces={false}
+                            overScrollMode={'never'}
+                            keyboardShouldPersistTaps={'always'}
+                            contentContainerStyle={Styles.flexGrowOne}
+                            showsVerticalScrollIndicator={false}>
+
+                            {/* <FundCard/> */}
+                            <View style={[Styles.paddingVertical16]}>
+                                <FlatList data={(searchResults) ? searchResults : FUNDCARD}
+                                    showsVerticalScrollIndicator={false}
+                                    keyExtractor={item => item.id}
+                                    contentContainerStyle={[Styles.marginBottom86]}
+                                    renderItem={({ item, index }) => {
+                                        return (
+                                            <View style={[Styles.flexOne]}>
+                                                <FundCard data={item}
+                                                    type={1} />
+                                            </View>
+                                        )
+                                    }} />
+                            </View>
+                        </ScrollView>
+                    </Fragment>
+                }
             </View>
 
-            <ScrollView bounces={false}
-                overScrollMode={'never'}
-                keyboardShouldPersistTaps={'always'}
-                contentContainerStyle={Styles.flexGrowOne}
-                showsVerticalScrollIndicator={false}>
 
-                {/* <FundCard/> */}
-                <View style={[Styles.padding16]}>
-                    <FlatList data={FUNDCARD}
-                        showsVerticalScrollIndicator={false}
-                        keyExtractor={item => item.id}
-                        renderItem={({ item, index }) => {
-                            return (
-                                <View style={[Styles.flexOne]}>
-                                    <FundCard data={item}
-                                        type={1} />
-                                </View>
-                            )
-                        }} />
-                </View>
-            </ScrollView>
 
             {/* modal */}
             {
@@ -190,7 +207,7 @@ function Funds() {
                     onClose={() => _handleReturnFilterVisible(false)} />
             }
 
-        </SafeAreaView>
+        </SafeAreaView >
 
     )
 }

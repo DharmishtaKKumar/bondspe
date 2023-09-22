@@ -29,6 +29,7 @@ export default function TabHeader(props) {
 
     // navigation for notification
     function _navigateTo() {
+        navigation.navigate('notification');
         console.log('navigation to notification page');
     }
     return (
