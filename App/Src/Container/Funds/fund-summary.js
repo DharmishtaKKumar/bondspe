@@ -7,7 +7,7 @@
     Version:V1.1
 */
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, Fragment } from 'react';
 import { View, FlatList, SafeAreaView, Image, Text, KeyboardAvoidingView, ScrollView } from 'react-native';
 
 // manual import
@@ -15,7 +15,7 @@ import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { CustomHeader, CustomTab } from '../../../Navigator/Tab';
 import { Statusbar } from '../../Components/Banner';
 import { FundCard } from '../../Components/Cards';
-import { CustomTextInput, RadioGroup, AmountTextInput } from '../../Components/FormElement';
+import { CustomTextInput, RadioGroup, AmountTextInput, OTPInput, SectionTitle } from '../../Components/FormElement';
 import { AmountChip, Chip } from '../../Components/Chip';
 import { PrimaryButton } from '../../Components/Button';
 import { TouchableOpacity } from 'react-native-gesture-handler';
@@ -32,23 +32,23 @@ const TAB_DATA = [
 const AMOUNT_DATA = [
     {
         id: 1,
-        amount: '2K'
+        amount: '2000'
     },
     {
         id: 2,
-        amount: '5K'
+        amount: '5000'
     },
     {
         id: 3,
-        amount: '10K'
+        amount: '10000'
     },
     {
         id: 4,
-        amount: '25K'
+        amount: '25000'
     },
     {
         id: 5,
-        amount: '1L'
+        amount: '100000'
     }
 ]
 
@@ -98,6 +98,7 @@ export default function FundSummary(props) {
     // useState variable
     const [selectedTab, setSelectedTab] = useState(0);
     const [sip, setSip] = useState(0);
+    const [lumpsum, setLumpsum] = useState(0);
     const [focusId, setFocusId] = useState('');
     const [sipError, setSipError] = useState('');
     const [selectedItem, setSelectedItem] = useState(1);
@@ -106,7 +107,13 @@ export default function FundSummary(props) {
     const [sipDate, setSipDate] = useState(1);
     const [suffixes, setSuffixes] = useState('');
     const [sipCalendarVisible, setSipCalendarVisible] = useState(false);
-    
+    const [mandate, setMandate] = useState(false);
+    const [otp, setOtp] = useState('');
+    const [otpError, setOtpError] = useState('');
+    const [invalidOtp, setInvalidOtp] = useState(false);
+    const [second, setSecond] = useState(0);
+    const [resend, setResend] = useState(null);
+
     useEffect(() => {
         _setSuffixesDate();
     }, [sipDate]);
@@ -114,21 +121,17 @@ export default function FundSummary(props) {
     // handle select tab 
     function _handleSelectTab(id) {
         setSelectedTab(id);
+        setSip(0);
+        setLumpsum(0);
     }
-
-    // text input functions for focus
-    const _onFocusAnimation = (data) => {
-        setFocusId(data);
-    };
-
-    // text input functions for blur
-    const _onBlurAnimation = () => {
-        setFocusId('');
-    };
 
     // handle amount selection
     function _handleAmount(amount) {
-        console.log('this is selected amount :;=>', amount);
+        if(selectedTab==0){
+            setSip(amount.toString());
+        }else{
+            setLumpsum(amount.toString());
+        }
     }
 
     // handle radio selected item
@@ -138,7 +141,7 @@ export default function FundSummary(props) {
 
     // handel mandate
     function _handleMandate() {
-
+        setMandate(true);
     }
 
     // function to set the suffixes after the date
@@ -167,6 +170,30 @@ export default function FundSummary(props) {
         setSipCalendarVisible(true);
         console.log('sip calender working');
 
+    }
+
+    // handle update OTP
+    const _handleUpdateOtp = (status, data) => {
+        setOtpError('');
+        if (status) {
+            setOtp(data);
+        }
+
+    }
+
+    // Set timer
+    useEffect(() => {
+        if (second > 0) {
+            setTimeout(() => setSecond(second - 1), 1000);
+        } else {
+            setResend('');
+        }
+    }, [second]);
+
+    // handle resend otp
+    function _handelResendOtp() {
+        setResend('RESEND');
+        setSecond(30);
     }
 
     return (
@@ -228,23 +255,23 @@ export default function FundSummary(props) {
 
                         <View style={[Styles.marginTop24, Styles.paddingHorizontal16]}>
                             {/* sip input */}
-                            <AmountTextInput id={'sip'}
-                                label={'SIP amount'}
+                            <AmountTextInput id={(selectedTab == 0) ? 'sip' : 'lumpsum'}
+                                label={(selectedTab == 0) ? 'SIP amount' : 'Lumpsum amount'}
                                 placeHolder={'0'}
-                                value={sip}
+                                value={(selectedTab == 0) ? sip : lumpsum}
                                 error={sipError}
-                                editable={true}
                                 focusId={focusId}
                                 inputRef={sipRef}
                                 selectionColor={COLORS.GREY}
                                 keyboardType={'number-pad'}
                                 maxLength={7}
                                 returnKeyType={'done'}
-                                onFocus={() => _onFocusAnimation('sip')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => sipRef.current.blur()}
                                 onChangeText={(value) => {
-                                    setSip(value);
+                                    if (selectedTab == 0) {
+                                        setSip(value);
+                                    } else {
+                                        setLumpsum(value);
+                                    }
                                 }} />
                         </View>
 
@@ -258,7 +285,7 @@ export default function FundSummary(props) {
                                 <TouchableOpacity
                                     activeOpacity={CONSTANTS.activeOpacity}
                                     onPress={_handleSipCalender}
-                                    style={[Styles.row, Styles.paddingHorizontal16, Styles.backgroundColorPeriwinkle, Styles.borderRadius24, Styles.center]}>
+                                    style={[Styles.row, Styles.paddingHorizontal16,Styles.paddingVertical4 ,Styles.backgroundColorPeriwinkle, Styles.borderRadius24, Styles.center]}>
                                     <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
                                         SIP date {sipDate}{suffixes} of every month
                                     </Text>
@@ -271,62 +298,114 @@ export default function FundSummary(props) {
 
                         }
 
-
-
                         {/* radio group */}
-                        <RadioGroup
-                            data={RADIO_DATA}
-                            label={"Would you like to proceed with the first instalment at this time?"}
-                            selectedItem={selectedItem}
-                            onSelectItem={_handleSelectItem} />
-                    </View>
+                        {(selectedTab == 0) &&
+                            <RadioGroup
+                                data={RADIO_DATA}
+                                label={"Would you like to proceed with the first instalment at this time?"}
+                                selectedItem={selectedItem}
+                                onSelectItem={_handleSelectItem} />
+                        }
 
-                    {/* information card */}
-                    <View style={[Styles.width328, Styles.backgroundColorButteryWhite, Styles.borderRadius16,
-                    Styles.marginHorizontal16, Styles.paddingTop16, Styles.paddingBottom8, Styles.paddingLeft16, Styles.marginTop24, Styles.marginBottom40]}>
-                        <View style={[Styles.row]}>
-                            <Icon name={'information'}
-                                size={CONSTANTS.Width20}
-                                color={COLORS.DARK_YELLOW} />
-                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight19, Styles.colorDarkYellow, Styles.marginBottom16, Styles.marginLeft8]}>
-                                Information
-                            </Text>
-                        </View>
-                        <View>
-                            <FlatList data={INFORMATION_DATA}
-                                bounces={false}
-                                keyboardShouldPersistTaps={'always'}
-                                showsVerticalScrollIndicator={false}
-                                showsHorizontalScrollIndicator={false}
-                                horizontal={false}
-                                overScrollMode={'never'}
-                                keyExtractor={(item, i) => `key-${i}`}
-                                renderItem={({ item }) => {
-                                    return (
-                                        <View style={[Styles.row, Styles.width291, Styles.marginBottom8]}>
-                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.colorLightBlack]}>
-                                                {item.id}.
-                                            </Text>
-                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.colorLightBlack, Styles.marginLeft2]}>
-                                                {item.description}
-                                            </Text>
-                                        </View>
-                                    )
-                                }} />
-                        </View>
                     </View>
-
 
                     {
-                        (selectedTab == 0) &&
-                        // {/* mandate button */ }
-                        < View style={[Styles.marginBottom16, Styles.paddingHorizontal16]}>
-                            <PrimaryButton label={"Create mandate"}
-                                loading={apiLoading}
-                                onPress={() => _handleMandate()} />
-                        </View>
+                        (mandate || selectedTab == 1) ?
+                            <View style={[Styles.marginTop16, Styles.marginBottom16]}>
+                                <SectionTitle title={'Purchase confirmation OTP'} />
+                                <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.paddingBottom16, Styles.marginHorizontal16]}>
+                                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.padding16]}>
+                                        An OTP has been sent to your registered mobile number.{' '}
+                                        <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
+                                            +91 7558 667 667
+                                        </Text>
+                                    </Text>
+                                    <OTPInput
+                                        label={"Enter your OTP *"}
+                                        error={otpError}
+                                        pinInvalid={invalidOtp}
+                                        onChangeOTP={_handleUpdateOtp} />
 
+                                    {/* Resend otp timer */}
+                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.marginBottom8]}>
+                                        {
+                                            (second > 0) ?
+                                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLightBlack]}>
+                                                    Time remaining {second}
+                                                </Text>
+                                                :
+                                                <View />
+                                        }
+                                        <TouchableOpacity onPress={_handelResendOtp} activeOpacity={CONSTANTS.activeOpacity}>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue, Styles.underLine]}>
+                                                Re-send OTP
+                                            </Text>
+                                        </TouchableOpacity>
+                                    </View>
+
+                                    <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.paddingHorizontal16, Styles.colorLiteLightGrey]}>
+                                        *In accordance with regulatory, 2FA verification is required in order to create an order.
+                                    </Text>
+                                </View>
+                                {
+                                    (selectedTab == 0) &&
+                                    <View style={[Styles.row, Styles.marginHorizontal16, Styles.paddingHorizontal16, Styles.paddingVertical8, Styles.borderRadius16, Styles.backgroundColorYellowWishGreen, Styles.marginTop16]}>
+                                        <Icon name={"verify"}
+                                            size={CONSTANTS.Width21}
+                                            color={COLORS.DARK_MINT_GREEN} />
+                                        <Text style={[Styles.flexOne, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkMintGreen, Styles.paddingLeft8,]}>
+                                            Your mandate has been successfully created. Now, you can proceed with the {`\n`}first instalment
+                                        </Text>
+                                    </View>
+                                }
+
+                            </View>
+
+                            :
+                            <Fragment>
+                                {/* information card */}
+                                <View style={[Styles.width328, Styles.backgroundColorButteryWhite, Styles.borderRadius16,
+                                Styles.marginHorizontal16, Styles.paddingTop16, Styles.paddingBottom8, Styles.paddingLeft16, Styles.marginTop24]}>
+                                    <View style={[Styles.row]}>
+                                        <Icon name={'info-circle'}
+                                            size={CONSTANTS.Width20}
+                                            color={COLORS.DARK_YELLOW} />
+                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight19, Styles.colorDarkYellow, Styles.marginBottom16, Styles.marginLeft8]}>
+                                            Information
+                                        </Text>
+                                    </View>
+                                    <View>
+                                        <FlatList data={INFORMATION_DATA}
+                                            bounces={false}
+                                            keyboardShouldPersistTaps={'always'}
+                                            showsVerticalScrollIndicator={false}
+                                            showsHorizontalScrollIndicator={false}
+                                            horizontal={false}
+                                            overScrollMode={'never'}
+                                            keyExtractor={(item, i) => `key-${i}`}
+                                            renderItem={({ item }) => {
+                                                return (
+                                                    <View style={[Styles.row, Styles.width291, Styles.marginBottom8]}>
+                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.colorLightBlack]}>
+                                                            {item.id}.
+                                                        </Text>
+                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.colorLightBlack, Styles.marginLeft2]}>
+                                                            {item.description}
+                                                        </Text>
+                                                    </View>
+                                                )
+                                            }} />
+                                    </View>
+                                </View>
+                            </Fragment>
                     }
+
+                    {/* mandate button or invest now button */}
+                    < View style={[Styles.marginBottom16, Styles.paddingHorizontal16, Styles.marginTop32]}>
+                        <PrimaryButton label={(mandate || selectedTab == 1) ? "Invest now" : "Create mandate"}
+                            loading={apiLoading}
+                            onPress={() => _handleMandate()} />
+                    </View>
                 </ScrollView>
 
                 {/* sip calender modal */}

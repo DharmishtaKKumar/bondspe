@@ -1,5 +1,5 @@
 
 
-import { _formatToRupees } from "./converter"
+import { _formatToRupees, _amountInWords } from "./converter"
 
-export { _formatToRupees }
+export { _formatToRupees, _amountInWords }

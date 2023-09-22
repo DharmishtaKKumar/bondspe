@@ -228,6 +228,10 @@ export default StyleSheet.create({
 	backgroundColorPeach: {
 		backgroundColor: COLOURS.PEACH
 	},
+
+	backgroundColorYellowWishGreen:{
+		backgroundColor:COLOURS.YELLOWISH_GREEN
+	},
 	backgroundColorPrimary: {
 		backgroundColor: COLOURS.PRIMARY_COLOR
 	},
@@ -520,6 +524,9 @@ export default StyleSheet.create({
 	},
 	colorDarkGreen: {
 		color: COLOURS.DARK_GREEN
+	},
+	colorDarkMintGreen: {
+		color: COLOURS.DARK_MINT_GREEN
 	},
 
 
@@ -1332,6 +1339,9 @@ export default StyleSheet.create({
 	},
 	width258: {
 		width: CONSTANTS.Width258
+	},
+	width267: {
+		width: CONSTANTS.Width267
 	},
 	width290: {
 		width: CONSTANTS.Width290

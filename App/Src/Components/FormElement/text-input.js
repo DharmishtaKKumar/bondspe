@@ -22,7 +22,7 @@ export default function CustomTextInput(props) {
         props.onSendOtp();
     }
 
-    let { id, label, value, placeholder, onChangeText, onSubmitEditing, placeholderTextColor, editable, autoFocus, returnKeyType, keyboardType, secureTextEntry, autoCompleteType, autoCapitalize, maxLength, onFocus = () => { }, onBlur = () => { }, selectionColor, error, focusId, inputRef, disabled, validInput, inputbutton } = { ...props };
+    let { id, label, value, placeholder, onChangeText, onSubmitEditing, placeholderTextColor, editable, autoFocus, returnKeyType, keyboardType, secureTextEntry, autoCompleteType, autoCapitalize, maxLength, onFocus = () => { }, onBlur = () => { }, selectionColor, error, focusId, inputRef, disabled, validInput, inputbutton,disableButton } = { ...props };
 
     return (
         <Fragment>
@@ -72,7 +72,7 @@ export default function CustomTextInput(props) {
 
                 {
                     props.icon &&
-                    <View style={[ props.iconStyle, Styles.alignSelfFlexEnd, Styles.center, Styles.fullHeight]}>
+                    <View style={[props.iconStyle, Styles.alignSelfFlexEnd, Styles.center, Styles.fullHeight]}>
                         <Icon name={props.icon}
                             style={props.iconStyle ? props.iconStyle : null}
                             size={props.iconSize ? props.iconSize : CONSTANTS.Width24}
@@ -83,6 +83,7 @@ export default function CustomTextInput(props) {
                 {
                     (inputbutton) &&
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        disabled={disableButton}
                         onPress={_handleSendOtp}>
                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue,
                         Styles.borderBottomWidth1, Styles.borderColorBlue]}>Send OTP</Text>
