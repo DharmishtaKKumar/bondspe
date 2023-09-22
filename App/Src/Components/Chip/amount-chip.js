@@ -14,6 +14,7 @@ import { View, Text, FlatList, TouchableOpacity } from 'react-native';
 // manual import
 
 import { Styles, CONSTANTS } from '../../../Theme';
+import { _amountInWords } from '../../../Helper';
 
 
 
@@ -43,7 +44,7 @@ export default function AmountChip(props) {
                                 <Text style={[Styles.InterMedium, Styles.fontSize14, Styles.lineHeight19, Styles.colorBlue, Styles.paddingHorizontal12, Styles.paddingVertical8]}>
                                     ₹
                                     <Text style={[Styles.poppinsRegular]}>
-                                        {item.amount}
+                                        {_amountInWords(item.amount)}
                                     </Text>
                                 </Text>
                             </View>

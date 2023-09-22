@@ -20,8 +20,8 @@ import { PrimaryButton } from "../../Components/Button";
 import { FundMangerModal } from "../../Components/Modal";
 import { AreaChart } from "../../Components/Chart";
 import { CalculatorCard, FundCard } from "../../Components/Cards";
-import Calculator from "../../Components/Calculator/calculator";
 import { Chip } from "../../Components/Chip";
+import { Calculator } from '../../Components/Calculator';
 
 // tab bar data 
 const TAB_DATA = [
@@ -446,7 +446,7 @@ export default function FundDetail(props) {
                     <View style={[Styles.paddingTop16]}>
 
                         {/* returns calculator */}
-                        <CalculatorCard />
+                        <Calculator type={2}/>
 
                         {/* line */}
                         <View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.marginTop24]} />

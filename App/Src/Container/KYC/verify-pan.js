@@ -104,7 +104,7 @@ export default function VerifyPan(props) {
                     <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
                         <CustomTextInput id={'pan'}
                             label={'Enter your PAN number*'}
-                            placeholder={'Eg:EHU890IK7'}
+                            placeholder={'EHU890IK7'}
                             value={panNumber}
                             autoCapitalize='characters'
                             focusId={focusId}
@@ -114,7 +114,7 @@ export default function VerifyPan(props) {
                             onFocus={() => _onFocusAnimation('pan')}
                             onEndEditing={() => _onBlurAnimation()}
                             onSubmitEditing={() => panRef.current.focus()}
-                            returnKeyType={'next'}
+                            returnKeyType={'done'}
                             keyboardType={'default'}
                             secureTextEntry={false}
                             autoCompleteType={'off'}

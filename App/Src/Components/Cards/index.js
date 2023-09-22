@@ -19,6 +19,7 @@ import CancelledSIPCard from "./cancelled-sip";
 import OrderCard from "./order";
 import FundOrderCard from "./fund-order";
 import CalculatorCard from "./calculator";
-import KYCStepProgressCard from "./kyc-step-progress"
+import KYCStepProgressCard from "./kyc-step-progress";
+import UpdatePhoneModal from "./update-phone";
 
-export { FundCard, GoalCard, FundCategoryCard, KYCStatusCard, InvestmentSummaryCard, KYCStepProgressCard, PortfolioCard, ExecutedSIPCard, InvestedSipCard, CancelledSIPCard, OrderCard, FundOrderCard, CalculatorCard}
+export { FundCard, GoalCard, FundCategoryCard, KYCStatusCard, InvestmentSummaryCard, KYCStepProgressCard, PortfolioCard, ExecutedSIPCard, InvestedSipCard, CancelledSIPCard, OrderCard, FundOrderCard, CalculatorCard, UpdatePhoneModal}
