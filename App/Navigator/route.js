@@ -25,6 +25,7 @@ import { Home, goals } from '../Src/Container/Home';
 import { FundDetail, Funds, FundSummary } from '../Src/Container/Funds';
 import { EditSip, Listing } from '../Src/Container/SIP';
 import { OrderDetail, OrdersListing } from '../Src/Container/Order';
+import { Profile } from '../Src/Container/Profile';
 import { Portfolio } from '../Src/Container/Portfolio';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin } from '../Src/Container/Auth';
 import { Store } from '../Store';
@@ -333,6 +334,12 @@ function SingIn() {
                     headerShown: false,
                     cardOverlayEnabled: false,
                     ...TransitionPresets.ModalSlideFromBottomIOS
+                }} />
+            <Stack.Screen name='profile'
+                component={Profile}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
                 }} />
         </Stack.Navigator>
     )

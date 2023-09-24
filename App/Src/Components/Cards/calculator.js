@@ -173,7 +173,8 @@ export default function CalculatorCard(props) {
     return (
         <View>
             {/* spi/ lumpsum calculator */}
-            <SectionTitle title={props.type == 1 ? 'SIP/Lumpsum calculator' : 'Return calculator'} />
+            <SectionTitle title={props.type == 1 ? 'SIP/Lumpsum calculator' : 'Return calculator'}
+                type={1} />
 
 
             <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.marginHorizontal16]} >
