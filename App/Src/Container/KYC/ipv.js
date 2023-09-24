@@ -147,7 +147,8 @@ export default function IpvScreen(props) {
 
     // record again
     const _onPreview = () => {
-        console.log('playerRef :: ',playerRef.current)
+        setPausedStatus(false);
+        // console.log('playerRef :: ',playerRef.current)
         // playerRef.current._togglePlayPause();
     };
 
@@ -318,7 +319,8 @@ export default function IpvScreen(props) {
                                 </TouchableOpacity>
 
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    style={[Styles.row, Styles.alignItemsCenter]}
+                                    disabled={!isPaused}
+                                    style={[Styles.row, Styles.alignItemsCenter, !isPaused && Styles.opacity48]}
                                     onPress={() => _onPreview()}>
                                         <Icon name={'video-preview'} 
                                             color={COLORS.BLUE} 

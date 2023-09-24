@@ -7,7 +7,7 @@
  * Version : v1.1
  */
 
-import React, { useRef, useState, useEffect, forwardRef } from "react";
+import React, { useState, useEffect, forwardRef } from "react";
 import { View, Text, Image, TouchableOpacity } from 'react-native';
 import Video from 'react-native-video';
 import Orientation from 'react-native-orientation-locker';
@@ -17,7 +17,7 @@ import MultiSlider from "@ptomasroos/react-native-multi-slider";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { CustomerSlider } from "../FormElement";
 
-const VideoCard = (props, ref) => {
+const VideoCard = (props, tempref) => {
 
     const [clicked, setClicked] = useState(false);
     const [paused, setPaused] = useState(true);
@@ -101,7 +101,7 @@ const VideoCard = (props, ref) => {
                     ]}
                     paused={paused}
                     source={props.videoSource}
-                    ref={props.tempref}
+                    ref={tempref}
                     // repeat={true}
                     fullscreen={fullScreen}
                     onProgress={x => {
@@ -118,6 +118,7 @@ const VideoCard = (props, ref) => {
                         setReachEndStatus(true);
                         setPaused(true);
                         props.onChangePauseStatus(true);
+                        tempref.current.seek(parseInt(progress.currentTime = 0))
                     }}
                     onPlaybackRateChange={x => {
                         console.log('onPlaybackRateChange ||', x);
@@ -135,7 +136,7 @@ const VideoCard = (props, ref) => {
                                     <View style={Styles.row}>
                                         {/* backward */}
                                         <TouchableOpacity style={[ Styles.row, Styles.alignItemsCenter, Styles.marginHorizontal16, (props.type === 2) && Styles.opacity48]}
-                                            onPress={() => {ref.current.seek(parseInt(progress.currentTime) - 10)}}
+                                            onPress={() => {tempref.current.seek(parseInt(progress.currentTime) - 10)}}
                                             disabled={props.type === 2}
                                             hitSlop={CONSTANTS.normalHitSlop}>
                                             <Icon name={'back-arrow'} 
@@ -166,7 +167,7 @@ const VideoCard = (props, ref) => {
                                         {/* forward -BUTTON */}
                                         <TouchableOpacity style={[ Styles.row, Styles.alignItemsCenter, Styles.marginHorizontal16, (props.type === 2) && Styles.opacity48]}
                                             disabled={props.type === 2}
-                                            onPress={() => {ref.current.seek(parseInt(progress.currentTime) + 10)}}>
+                                            onPress={() => {tempref.current.seek(parseInt(progress.currentTime) + 10)}}>
                                                 <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>10</Text>
                                                 <Icon name={'back-arrow'} 
                                                     color={COLORS.WHITE} 
@@ -209,45 +210,51 @@ const VideoCard = (props, ref) => {
                                     </View>
                             </TouchableOpacity>
                     }
-                    
-                    {
-                        ((progress) && (progress?.currentTime != null) && (progress?.seekableDuration != null)) &&
-                            <View style={[Styles.fullWidth, Styles.row, Styles.spaceBetween, Styles.positionAbsoluteBottom, Styles.paddingHorizontal8, Styles.alignItemsCenter, !clicked && {backgroundColor: 'rgba(0,0,0,0.3)'}]}>
-                                
-                                <View style={[Styles.Width48, Styles.center]}>
-                                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorWhite]}>
-                                        {format(progress?.currentTime)}
-                                    </Text>
-                                </View>
 
-                                <View style={[]}>
-                                    <MultiSlider min={0}    // "MultiSlider" used directly from plugIn as custom-slider giving step feel to seek bar while playing video 
-                                        max={progress.seekableDuration}
-                                        values={[progress?.currentTime]}
-                                        sliderLength={(0.58 * CONSTANTS.Width)}
-                                        allowOverlap={true}
-                                        isMarkersSeparated={false}
-                                        trackStyle={[Styles.height4, Styles.borderRadius10]}
-                                        selectedStyle={[Styles.backgroundColorBlue]}
-                                        unselectedStyle={[Styles.backgroundColorPeriwinkle]}
-                                        markerOffsetY={CONSTANTS.Width24}
-                                        markerOffsetX={CONSTANTS.Width29}
-                                        containerStyle={[Styles.height22]}
-                                        markerContainerStyle={[Styles.heightWidth4]}
-                                        customMarker={CustomMarker}     // type 3 is for video player seek bar
-                                        onValuesChange={(value) => {
-                                            console.log("val ||", value);
-                                            ref.current.seek(value);
-                                        }} />
-                                </View>
-                                
-                                <View style={[Styles.Width48, Styles.center]}>
-                                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorWhite]}>
-                                        {format(progress?.seekableDuration)}
-                                    </Text>
-                                </View>
-                            </View>
-                    }
+{
+                                        ((progress) && (progress?.currentTime != null) && (progress?.seekableDuration != null)) &&
+                                            <View style={[Styles.fullWidth, Styles.row, Styles.spaceBetween, Styles.positionAbsoluteBottom, Styles.paddingHorizontal8, Styles.alignItemsCenter, !clicked && {backgroundColor: 'rgba(0,0,0,0.3)'}]}>
+                                                
+                                                <View style={[Styles.Width48, Styles.center]}>
+                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight21, Styles.colorWhite]}>
+                                                        {format(progress?.currentTime)}
+                                                    </Text>
+                                                </View>
+
+                                                <View style={[]}>
+                                                    <MultiSlider min={0}    // "MultiSlider" used directly from plugIn as custom-slider giving step feel to seek bar while playing video 
+                                                        max={parseInt(progress.seekableDuration)}
+                                                        values={[parseInt(progress?.currentTime)]}
+                                                        sliderLength={(0.58 * CONSTANTS.Width)}
+                                                        allowOverlap={true}
+                                                        smoothSnapped={true}
+                                                        isMarkersSeparated={false}
+                                                        trackStyle={[Styles.height4, Styles.borderRadius10]}
+                                                        selectedStyle={[Styles.backgroundColorBlue]}
+                                                        unselectedStyle={[Styles.backgroundColorPeriwinkle]}
+                                                        markerOffsetY={CONSTANTS.Width24}
+                                                        markerOffsetX={CONSTANTS.Width24}
+                                                        containerStyle={[Styles.height24]}
+                                                        touchDimensions={{ height: 100,
+                                                            width: 100,
+                                                            borderRadius: 30,
+                                                            slipDisplacement: 400,
+                                                          }}
+                                                        markerContainerStyle={[Styles.heightWidth4]}
+                                                        customMarker={CustomMarker}     // type 3 is for video player seek bar
+                                                        onValuesChange={(value) => {
+                                                            console.log("val ||", value, tempref.current);
+                                                            tempref.current?.seek(parseInt(value))
+                                                        }} />
+                                                </View>
+                                                
+                                                <View style={[Styles.Width48, Styles.center]}>
+                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight21, Styles.colorWhite]}>
+                                                        {format(progress?.seekableDuration)}
+                                                    </Text>
+                                                </View>
+                                            </View>
+                                    }
             </TouchableOpacity>
 
     )
