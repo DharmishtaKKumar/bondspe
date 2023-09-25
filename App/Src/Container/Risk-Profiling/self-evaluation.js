@@ -33,7 +33,7 @@ export default function SelfEvaluation() {
     // Handle - on continue
     const _handleContinue = () => {
         console.log('Evaluate ==>', `selectedRate : ${selectedRate}`);
-        // navigation.navigate('selfEvaluation');
+        navigation.navigate('riskScore');
     };
 
     return (

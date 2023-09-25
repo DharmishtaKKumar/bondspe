@@ -765,6 +765,12 @@ export default StyleSheet.create({
 	marginBottomMinus16: {
 		marginBottom: CONSTANTS.WidthMinus16
 	},
+	marginBottom4: {
+		marginBottom: CONSTANTS.Width4
+	},
+	marginBottom6: {
+		marginBottom: CONSTANTS.Width6
+	},
 	marginBottom8: {
 		marginBottom: CONSTANTS.Width8
 	},
@@ -1476,6 +1482,9 @@ export default StyleSheet.create({
 	},
 	height34: {
 		height: CONSTANTS.Width34
+	},
+	height35: {
+		height: CONSTANTS.Width35
 	},
 	height36: {
 		height: CONSTANTS.Width36

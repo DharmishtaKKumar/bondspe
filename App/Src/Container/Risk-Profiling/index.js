@@ -10,5 +10,6 @@
 import PersonalFinance from "./personal-finance";
 import RiskAssessment from "./risk-assessment";
 import SelfEvaluation from "./self-evaluation";
+import RiskScore from "./risk-score";
 
-export { PersonalFinance, RiskAssessment, SelfEvaluation };
+export { PersonalFinance, RiskAssessment, SelfEvaluation, RiskScore };
