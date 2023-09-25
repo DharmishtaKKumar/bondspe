@@ -6,33 +6,23 @@
  * Version : v1.1
 */
 
-import React, { useEffect, useContext, Fragment } from 'react';
-import { View, Text, Button, FlatList, ScrollView, SafeAreaView, KeyboardAvoidingView, Keyboard, TouchableOpacity, ImageBackground, Image } from 'react-native';
+import React, { useState, useEffect, useContext } from 'react';
+import { View, Text, FlatList, ScrollView, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image } from 'react-native';
 import SplashScreen from "react-native-splash-screen";
-import Config from "react-native-config";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Orientation from 'react-native-orientation-locker';
 
 // manual import
 import { useNavigation } from '@react-navigation/native';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
-import { SectionTitle, CustomerSlider, AmountTextInput, } from '../../Components/FormElement';
-import { PrimaryButton } from '../../Components/Button';
-import { Store } from '../../../Store';
+import { SectionTitle, } from '../../Components/FormElement';
 import { WelcomeModal } from '../../Components/Modal';
-import { FundCard, GoalCard, FundCategoryCard, KYCStatusCard, InvestmentSummaryCard } from '../../Components/Cards';
+import { FundCard, GoalCard, KYCStatusCard, InvestmentSummaryCard } from '../../Components/Cards';
 import { AuthContext } from '../../../Navigator/route';
 import { Statusbar } from '../../Components/Banner';
-import { CustomTab, TabHeader, CustomHeader } from '../../../Navigator/Tab';
-import { AmountChip } from '../../Components/Chip';
+import { TabHeader } from '../../../Navigator/Tab';
 import { Calculator } from '../../Components/Calculator';
 
-
-// tab bar data 
-const TAB_DATA = [
-    { id: 0, label: 'SIP' },
-    { id: 1, label: 'Lumpsum' },
-];
 
 
 // fund data
@@ -99,43 +89,22 @@ const GOAL_DATA = [
 ];
 
 
-// fund category data
-const FUND_CATEGORY_DATA = [
-    {
-        id: 0,
-        imageUrl: require('../../../Assets/images/largcap.png'),
-        category: "largcap"
-    },
-    {
-        id: 1,
-        imageUrl: require('../../../Assets/images/midcap.png'),
-        category: "midcap"
-    },
-    {
-        id: 2,
-        imageUrl: require('../../../Assets/images/smallcap.png'),
-        category: "smallcap"
-    },
-    {
-        id: 3,
-        imageUrl: require('../../../Assets/images/other.png'),
-        category: "other"
-    }
-];
-
-
 export default function Home() {
 
     // navigation variable
     const navigation = useNavigation();
 
-    // usecontext variable
+    // useContext variables
     const { signOut } = useContext(AuthContext);
+
+    // useState variables
+    const [showWelcomeModal, setShowWelcomeModal] = useState(false);
 
     // hide splashScreen 
     useEffect(() => {
         SplashScreen.hide();
         Orientation.lockToPortrait();   // lock App orientation to protrait mode 
+        _handleWelcomeModal();
     }, []);
 
     // add goal
@@ -156,6 +125,19 @@ export default function Home() {
     function _handleKyc() {
         navigation.navigate('verifypan');
         // navigation.navigate('ipvScreen');
+    }
+
+    // handle welcome modal
+    async function _handleWelcomeModal() {
+        let today_date = new Date().toLocaleDateString();
+        let welcome_modal_date = await EncryptedStorage.getItem('@WELCOME_MODAL');
+        if (welcome_modal_date != today_date) {
+            setShowWelcomeModal(true);
+            await EncryptedStorage.setItem('@WELCOME_MODAL', today_date);
+        } else {
+            
+            setShowWelcomeModal(false);
+        }
     }
 
     return (
@@ -283,7 +265,7 @@ export default function Home() {
 
                     {/* sip/ lumpsum calculator */}
                     <View style={[Styles.marginTop24]}>
-                        <Calculator type={1}/>
+                        <Calculator type={1} />
                     </View>
 
 
@@ -311,7 +293,12 @@ export default function Home() {
 
 
                     {/* welcome modal */}
-                    {/* <WelcomeModal /> */}
+                    {(showWelcomeModal) &&
+                        <WelcomeModal
+                            show={showWelcomeModal}
+                            onClose={_handleWelcomeModal} />
+                    }
+
 
                 </ScrollView>
             </KeyboardAvoidingView>

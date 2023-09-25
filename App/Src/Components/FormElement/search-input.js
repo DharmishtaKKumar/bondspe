@@ -36,23 +36,26 @@ export default function SearchInput(props) {
     return (
         <View style={[Styles.marginTop16]}>
             <Autocomplete value={props.value}
-                data={fundsData}
+                data={[]}
                 onChangeText={(val) => _handleQuery(val)}
                 renderTextInput={(inputProps) => {
                     return (
-                        <View style={[Styles.row,Styles.spaceBetween,Styles.alignItemsCenter,Styles.paddingHorizontal16, Styles.borderColorTealishBlue,{ width: CONSTANTS.Width - CONSTANTS.Width32 }]}>
-                            <View style={[Styles.flexOne,Styles.row, Styles.alignItemsCenter]}>
+                        <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.borderColorTealishBlue, { width: CONSTANTS.Width - CONSTANTS.Width32 }]}>
+                            <View style={[Styles.flexOne, Styles.row, Styles.alignItemsCenter]}>
 
                                 {/* search icon */}
-                                <Icon name={'search-normal'}
-                                    size={CONSTANTS.Width24}
-                                    color={COLORS.LIGHT_GREY} />
+                                {(props.value == null || props.value.length == 0) &&
+                                    <Icon name={'search-normal'}
+                                        size={CONSTANTS.Width24}
+                                        color={COLORS.LIGHT_GREY} />
+                                }
+
 
                                 <TextInput {...inputProps}
                                     cursorColor={COLORS.LIGHT_GREY}
-                                    style={[Styles.height56, Styles.flexOne,Styles.poppinsRegular, Styles.fontSize14,Styles.paddingLeft16]} />
+                                    style={[Styles.height56, Styles.flexOne, Styles.poppinsRegular, Styles.fontSize14, Styles.paddingLeft16]} />
                             </View>
-                            <View> 
+                            <View>
                                 {
                                     props.value != null && props.value.length != 0 &&
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -60,7 +63,7 @@ export default function SearchInput(props) {
                                         style={[]}>
                                         <Icon name={'close'}
                                             size={CONSTANTS.Width24}
-                                            color={COLORS.BLACK}/>
+                                            color={COLORS.BLACK} />
                                     </TouchableOpacity>
                                 }
                             </View>
@@ -76,15 +79,15 @@ export default function SearchInput(props) {
                         return (
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _handleFund(item.mf_id)}>
-                                <Text style={[Styles.poppinsMedium,Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack, index != fundsData.length - 1 && Styles.marginBottom8]}
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack, index != fundsData.length - 1 && Styles.marginBottom8]}
                                     numberOfLines={2}>
                                     {item.title}
                                 </Text>
                             </TouchableOpacity>
                         )
                     },
-                    style: [Styles.borderRadius8,  Styles.borderWidth1,,Styles.marginTop8,Styles.maxHeightFull70],
-                    contentContainerStyle: [Styles.padding16, Styles.borderWidth1,Styles.borderRadius8,Styles.backgroundColorWhite],
+                    style: [Styles.borderRadius8, Styles.borderWidth1, , Styles.marginTop8, Styles.maxHeightFull70],
+                    contentContainerStyle: [Styles.padding16, Styles.borderWidth1, Styles.borderRadius8, Styles.backgroundColorWhite],
                     overScrollMode: 'never',
                     showsVerticalScrollIndicator: false,
                     keyboardShouldPersistTaps: 'always'

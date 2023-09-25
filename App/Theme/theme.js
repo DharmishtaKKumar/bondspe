@@ -161,12 +161,6 @@ export default StyleSheet.create({
 	poppinsBold: {
 		...BASE.poppinsBold
 	},
-	DMSansBold: {
-		...BASE.DMSansBold
-	},
-	DMSansItalic: {
-		...BASE.DMSansItalic
-	},
 	interSemiBold: {
 		...BASE.interSemiBold
 	},
@@ -1106,6 +1100,9 @@ export default StyleSheet.create({
 	heightWidth40: {
 		...BASE.heightWidth40
 	},
+	heightWidth42: {
+		...BASE.heightWidth42
+	},
 	heightWidth44: {
 		...BASE.heightWidth44
 	},
@@ -1313,6 +1310,9 @@ export default StyleSheet.create({
 	Width196: {
 		...BASE.width196
 	},
+	width197: {
+		...BASE.width197
+	},
 	width200: {
 		...BASE.width200
 	},
@@ -1330,6 +1330,9 @@ export default StyleSheet.create({
 	},
 	width236: {
 		...BASE.width236
+	},
+	width242: {
+		...BASE.width242
 	},
 	width244: {
 		...BASE.width244
@@ -1500,6 +1503,9 @@ export default StyleSheet.create({
 	},
 	height156: {
 		...BASE.height156
+	},
+	height171: {
+		...BASE.height171
 	},
 	height186: {
 		...BASE.height186

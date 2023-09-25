@@ -149,12 +149,6 @@ export default StyleSheet.create({
 	poppinsBold: {
 		fontFamily: 'Poppins-Bold'
 	},
-	DMSansBold: {
-		fontFamily: 'DMSans-Bold'
-	},
-	DMSansItalic: {
-		fontFamily: 'DMSans-Italic'
-	},
 	interSemiBold: {
 		fontFamily: 'Inter-SemiBold'
 	},
@@ -1112,6 +1106,10 @@ export default StyleSheet.create({
 		width: CONSTANTS.Width40,
 		height: CONSTANTS.Width40,
 	},
+	heightWidth42: {
+		width: CONSTANTS.Width42,
+		height: CONSTANTS.Width42,
+	},
 	heightWidth44: {
 		width: CONSTANTS.Width44,
 		height: CONSTANTS.Width44,
@@ -1328,6 +1326,9 @@ export default StyleSheet.create({
 	width173: {
 		width: CONSTANTS.Width173
 	},
+	width197: {
+		width: CONSTANTS.Width197
+	},
 	width210: {
 		width: CONSTANTS.Width210
 	},
@@ -1351,6 +1352,9 @@ export default StyleSheet.create({
 	},
 	width244: {
 		width: CONSTANTS.Width244
+	},
+	width242: {
+		width: CONSTANTS.Width242
 	},
 	width250: {
 		width: CONSTANTS.Width250
@@ -1521,6 +1525,9 @@ export default StyleSheet.create({
 	},
 	height156: {
 		height: CONSTANTS.Width156
+	},
+	height171: {
+		height: CONSTANTS.Width171
 	},
 	height186: {
 		height: CONSTANTS.Width186

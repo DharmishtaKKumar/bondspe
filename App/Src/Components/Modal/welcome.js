@@ -9,29 +9,30 @@
 */
 
 import React, { useState } from "react";
-import { View, Text, Modal, Image } from 'react-native';
+import { View, Text, Modal, Image, TouchableOpacity, TouchableWithoutFeedback } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 
 // manual import
-import { Styles } from "../../../Theme";
+import { CONSTANTS, Styles } from "../../../Theme";
 import { PrimaryButton } from "../Button";
 
 export default function WelcomeModal(props) {
 
-    const [show, setShow] = useState(true);
-
     // handle get started
-
-    function _handleGetStarted() {
-        setShow(false);
+    function _handleClose() {
+        props.onClose();
     }
     return (
         <Modal
             animationType={'fade'}
             statusBarTranslucent
             transparent
-            visible={show}>
-            <View style={[Styles.flexOne, Styles.center, Styles.backgroundColorBlur]}>
+            visible={props.show}>
+
+            <TouchableOpacity style={[Styles.flexOne, Styles.center, Styles.backgroundColorBlur]}
+                activeOpacity={CONSTANTS.activeOpacityOne}
+                onPress={() => _handleClose()}>
+
                 <LinearGradient colors={['#E2E3FF', '#FFF']}
                     style={[Styles.width328, Styles.borderRadius24]}>
                     <View style={[Styles.center]}>
@@ -58,14 +59,14 @@ export default function WelcomeModal(props) {
                         3. Comprehensive financial risk tolerance analysis.
                     </Text>
 
-                    <View style={[Styles.marginTop24, Styles.marginBottom16]}>
+                    <View style={[Styles.marginTop24, Styles.marginBottom16, Styles.paddingHorizontal16]}>
                         <PrimaryButton
                             label={"Get Started"}
                             loading={false}
-                            onPress={() => _handleGetStarted()} />
+                            onPress={() => _handleClose()} />
                     </View>
                 </LinearGradient>
-            </View>
+            </TouchableOpacity>
         </Modal>
 
     )
