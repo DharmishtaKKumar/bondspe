@@ -132,7 +132,7 @@ export default function DrawerContent({ navigation }) {
                         icon={'reports'} />
 
 
-                    {/* Refer a friend */}
+                    {/* calculator */}
                     <DrawerItem label={'Calculator'}
                         navigationId={'calculator'}
                         icon={'calculator'} />
@@ -146,7 +146,7 @@ export default function DrawerContent({ navigation }) {
 
                     {/* About us */}
                     <DrawerItem label={'About us'}
-                        navigationId={'Aboutus'}
+                        navigationId={'aboutUs'}
                         icon={'about-us'} />
 
                     {/* Support */}

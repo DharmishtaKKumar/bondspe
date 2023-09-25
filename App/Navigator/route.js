@@ -30,6 +30,7 @@ import { COLORS, CONSTANTS } from '../Theme';
 import DrawerContent from './Drawer/drawer-content';
 import { TabElement } from './Tab';
 import { Address, BankDetails, KycSummary, NomineeDetail, VerifyPan, PersonalDetails, IpvScreen } from '../Src/Container/KYC';
+import { AboutUs, Calculators } from '../Src/Container/Other';
 
 
 // hide warnings
@@ -350,7 +351,19 @@ function SingIn() {
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
+            <Stack.Screen name='aboutUs'
+                component={AboutUs}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
 
+            <Stack.Screen name='calculator'
+                component={Calculators}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
 
         </Stack.Navigator>
     )

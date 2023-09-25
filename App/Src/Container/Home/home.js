@@ -16,7 +16,7 @@ import Orientation from 'react-native-orientation-locker';
 import { useNavigation } from '@react-navigation/native';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { SectionTitle, } from '../../Components/FormElement';
-import { WelcomeModal } from '../../Components/Modal';
+import { WelcomeModal, IndexFundModal } from '../../Components/Modal';
 import { FundCard, GoalCard, KYCStatusCard, InvestmentSummaryCard } from '../../Components/Cards';
 import { AuthContext } from '../../../Navigator/route';
 import { Statusbar } from '../../Components/Banner';
@@ -99,6 +99,7 @@ export default function Home() {
 
     // useState variables
     const [showWelcomeModal, setShowWelcomeModal] = useState(false);
+    const [showIndexFundModal,setShowIndexFundModal] = useState(false);
 
     // hide splashScreen 
     useEffect(() => {
@@ -135,11 +136,20 @@ export default function Home() {
             setShowWelcomeModal(true);
             await EncryptedStorage.setItem('@WELCOME_MODAL', today_date);
         } else {
-            
+
             setShowWelcomeModal(false);
         }
     }
 
+    // handle learn index fund
+    function _handleLearn() {
+        setShowIndexFundModal(true);
+    }
+
+    // handle indexFund modal
+    function _handleIndexFundModal() {
+        setShowIndexFundModal(false);
+    }
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -237,7 +247,9 @@ export default function Home() {
                     </View>
 
                     {/* learn card */}
-                    <View style={[Styles.borderRadius16, Styles.width328, Styles.marginHorizontal16, Styles.marginTop24, Styles.backgroundColorOrangeYellowLight]}>
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        onPress={_handleLearn}
+                        style={[Styles.borderRadius16, Styles.width328, Styles.marginHorizontal16, Styles.marginTop24, Styles.backgroundColorOrangeYellowLight]}>
                         <ImageBackground source={require('../../../Assets/images/learnbg.png')}>
                             <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.padding16]}>
                                 <Image source={require('../../../Assets/images/learnlogo.png')}
@@ -255,7 +267,7 @@ export default function Home() {
                                     style={[Styles.fontSize10, Styles.marginLeft8, Styles.transForm180]} />
                             </View>
                         </ImageBackground>
-                    </View>
+                    </TouchableOpacity>
 
                     {/* kyc status */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
@@ -297,6 +309,14 @@ export default function Home() {
                         <WelcomeModal
                             show={showWelcomeModal}
                             onClose={_handleWelcomeModal} />
+                    }
+
+                    {/* index fund modal */}
+                    {
+                        (showIndexFundModal) &&
+                        <IndexFundModal
+                            show={showIndexFundModal}
+                            onClose={_handleIndexFundModal} />
                     }
 
 

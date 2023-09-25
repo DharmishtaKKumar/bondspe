@@ -98,7 +98,7 @@ export default function VerifyOtp(props) {
     }
 
     // handle resend otp
-    function _handelResendOtp() {
+    function _handleResendOtp() {
         setResend('RESEND');
         setSecond(30);
     }
@@ -168,7 +168,7 @@ export default function VerifyOtp(props) {
 
                     {/* Resend otp timer */}
                     <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
-                        <TouchableOpacity onPress={_handelResendOtp} activeOpacity={CONSTANTS.activeOpacity}>
+                        <TouchableOpacity onPress={_handleResendOtp} activeOpacity={CONSTANTS.activeOpacity}>
                             <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue]}>
                                 Re-send OTP
                             </Text>
