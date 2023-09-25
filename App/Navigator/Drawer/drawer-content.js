@@ -121,9 +121,9 @@ export default function DrawerContent({ navigation }) {
                         navigationId={'manageBank'}
                         icon={'manage-bank'} />
 
-                    {/* Bank Accounts */}
+                    {/* manage nominees */}
                     <DrawerItem label={'Manage nominee'}
-                        navigationId={'managenominee'}
+                        navigationId={'nominees'}
                         icon={'manage-nominee'} />
 
                     {/* Reports */}
@@ -146,7 +146,7 @@ export default function DrawerContent({ navigation }) {
 
                     {/* About us */}
                     <DrawerItem label={'About us'}
-                        navigationId={'Aboutus'}
+                        navigationId={'refer'}
                         icon={'about-us'} />
 
                     {/* Support */}
