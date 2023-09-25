@@ -34,6 +34,7 @@ import { COLORS, CONSTANTS } from '../Theme';
 import DrawerContent from './Drawer/drawer-content';
 import { TabElement } from './Tab';
 import { Address, BankDetails, KycSummary, NomineeDetail, VerifyPan, personaldetails, IpvScreen } from '../Src/Container/KYC';
+import { PersonalFinance, RiskAssessment, SelfEvaluation } from '../Src/Container/Risk-Profiling';
 
 
 // hide warnings
@@ -337,6 +338,24 @@ function SingIn() {
                 }} />
             <Stack.Screen name='profile'
                 component={Profile}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='personalFinance'
+                component={PersonalFinance}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='riskAssessment'
+                component={RiskAssessment}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='selfEvaluation'
+                component={SelfEvaluation}
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
