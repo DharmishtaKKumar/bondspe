@@ -232,19 +232,22 @@ const VideoCard = (props, tempref) => {
                                                         trackStyle={[Styles.height4, Styles.borderRadius10]}
                                                         selectedStyle={[Styles.backgroundColorBlue]}
                                                         unselectedStyle={[Styles.backgroundColorPeriwinkle]}
-                                                        markerOffsetY={CONSTANTS.Width24}
-                                                        markerOffsetX={CONSTANTS.Width24}
+                                                        markerOffsetY={CONSTANTS.Width2}
+                                                        markerOffsetX={CONSTANTS.Width10}
                                                         containerStyle={[Styles.height24]}
                                                         touchDimensions={{ height: 100,
                                                             width: 100,
                                                             borderRadius: 30,
                                                             slipDisplacement: 400,
                                                           }}
-                                                        markerContainerStyle={[Styles.heightWidth4]}
+                                                        // markerContainerStyle={[Styles.heightWidth4, {backgroundColor: 'red'}]}
                                                         customMarker={CustomMarker}     // type 3 is for video player seek bar
                                                         onValuesChange={(value) => {
-                                                            console.log("val ||", value, tempref.current);
-                                                            tempref.current?.seek(parseInt(value))
+                                                            if (typeof value[0] === 'number' && !isNaN(value[0])) {
+                                                                // tempref.current?.seek(parseInt(value))
+                                                                console.log('gg ||', value[0]);
+                                                                tempref.current.seek(parseInt(value[0]))
+                                                              }
                                                         }} />
                                                 </View>
                                                 
