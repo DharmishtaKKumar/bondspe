@@ -28,7 +28,7 @@ export default function KycSummary() {
     const [apiLoading, setApiLoading] = useState(false);
 
     const _handleButton = () => {
-        navigation.navigate('PersonalDetails');
+        navigation.navigate('personalDetails');
     }
 
     return (

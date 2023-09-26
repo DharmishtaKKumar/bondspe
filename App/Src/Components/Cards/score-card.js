@@ -1,0 +1,75 @@
+
+/*
+ * File: score-card.js
+ * Description:  select or rate score
+ * Author URL: https://evoqins.com
+ * Integration: NA
+ * Version:V1.1
+*/
+
+import React, { memo, useEffect, useState } from 'react';
+import { TouchableOpacity, View, ImageBackground, Text } from 'react-native';
+
+// manual import
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
+
+const DATA=[1,2,3,4,5,6,7,8,9,10]
+
+export default memo(RateCard);
+function RateCard(props) {
+    
+    // const TotalSteps = props.totalStep;
+    // const CurrentSteps = props.currentStep;
+    const [selectedItem, setSelectedItem] = useState(props.selected);
+
+    useEffect(()=> {
+        if (props.selected != selectedItem) {
+            setSelectedItem(props.selected);
+        }
+    },[props.selected]);
+
+    const _onSelect = (item) => {
+        props.onSelectScore(item);
+    }
+
+  
+    return (
+        <View style={[Styles.flexOne, Styles.alignItemsFlexEnd, props.enableHorizontalMargin && Styles.marginHorizontal16]}>
+            {
+                (props.label) &&
+                    <View style={[Styles.fullWidth, Styles.marginBottom16]}>
+                        <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack]}>
+                            {props.label}
+                        </Text>
+                    </View>
+            }
+
+            <View style={[Styles.fullWidth, Styles.row, Styles.borderRadius16, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.paddingVertical8, Styles.backgroundColorDarkGrey]}>
+                {
+                    DATA.map((item, index) => {
+                        return (
+                            <TouchableOpacity key= {index}
+                                style= {[  Styles.height24, Styles.Width28, Styles.center, (selectedItem === item) ? [Styles.backgroundColorLightViolet, Styles.borderRadius8, Styles.Width35, Styles.center] : [Styles.backgroundTransparent]]}
+                                activeOpacity= {CONSTANTS.activeOpacity}
+                                onPress={()=> _onSelect(item)}>
+                                <Text style= {[Styles.fontSize12, Styles.lineHeight16, Styles.textAlignCenter, (selectedItem == item) ? [Styles.colorBlue, Styles.poppinsSemiBold ] : [Styles.colorOrngoonGreen, Styles.medium] ]}>{item}</Text>
+                            </TouchableOpacity>
+                            
+                        );
+                    })
+                }
+            </View>
+
+            {/* bottom label */}
+            <View style={[ Styles.fullWidth, Styles.row, Styles.spaceBetween, Styles.marginTop8]}>
+                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack]}>
+                    Low-risk, Low- returns
+                </Text>
+                
+                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack]}>
+                    High-risk, High-returns
+                </Text>
+            </View>
+        </View>
+    )
+}
