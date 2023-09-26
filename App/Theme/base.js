@@ -222,6 +222,9 @@ export default StyleSheet.create({
 	backgroundColorMantis: {
 		backgroundColor: COLOURS.MANTIS
 	},
+	backgroundColorLavenderBlush: {
+		backgroundColor: COLOURS.LAVENDER_BLUSH
+	},
 	backgroundColorButteryWhite: {
 		backgroundColor: COLOURS.BUTTERY_WHITE
 	},
@@ -364,6 +367,9 @@ export default StyleSheet.create({
 	},
 	lineHeight26: {
 		lineHeight: CONSTANTS.Width26
+	},
+	lineHeight28: {
+		lineHeight: CONSTANTS.Width28
 	},
 	lineHeight29: {
 		lineHeight: CONSTANTS.Width29
@@ -704,6 +710,9 @@ export default StyleSheet.create({
 	marginTop27: {
 		marginTop: CONSTANTS.Width27
 	},
+	marginTop28: {
+		marginTop: CONSTANTS.Width28
+	},
 	marginTop29: {
 		marginTop: CONSTANTS.Width29
 	},
@@ -769,6 +778,9 @@ export default StyleSheet.create({
 	marginTopMinus24: {
 		marginTop: CONSTANTS.WidthMinus24
 	},
+	marginTopMinus60: {
+		marginTop: CONSTANTS.WidthMinus60
+	},
 
 	// margin bottom
 	marginBottomMinus16: {
@@ -818,6 +830,9 @@ export default StyleSheet.create({
 	},
 	marginBottom50: {
 		marginBottom: CONSTANTS.Width50
+	},
+	marginBottom57: {
+		marginBottom: CONSTANTS.Width57
 	},
 	marginBottom59: {
 		marginBottom: CONSTANTS.Width59
@@ -1164,7 +1179,11 @@ export default StyleSheet.create({
 		width: CONSTANTS.Width42,
 		height: CONSTANTS.Width42,
 	},
-	heightWidth44: {
+	heightWidth43: {
+		width: CONSTANTS.Width43,
+		height: CONSTANTS.Width43,
+	},
+heightWidth44: {
 		width: CONSTANTS.Width44,
 		height: CONSTANTS.Width44,
 	},
@@ -1339,6 +1358,9 @@ export default StyleSheet.create({
 	Width98: {
 		width: CONSTANTS.Width98
 	},
+	Width99: {
+		width: CONSTANTS.Width99
+	},
 	Width100: {
 		width: CONSTANTS.Width100
 	},
@@ -1383,6 +1405,9 @@ export default StyleSheet.create({
 	},
 	width173: {
 		width: CONSTANTS.Width173
+	},
+	width193: {
+		width: CONSTANTS.Width193
 	},
 	width197: {
 		width: CONSTANTS.Width197
@@ -1574,6 +1599,9 @@ export default StyleSheet.create({
 	},
 	height100: {
 		height: CONSTANTS.Width100
+	},
+	height107: {
+		height: CONSTANTS.Width107
 	},
 	height109: {
 		height: CONSTANTS.Width109

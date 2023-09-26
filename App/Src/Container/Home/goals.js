@@ -9,6 +9,7 @@
 
 import React from 'react';
 import { View, FlatList, SafeAreaView, Text } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
 // manual import
 import { CONSTANTS, Styles } from '../../../Theme';
@@ -30,7 +31,7 @@ const GOALS_DATA = [
     {
         id: 2,
         imageUrl: require('../../../Assets/images/house.png'),
-        goal: 'house'
+        goal: 'homeGoal'
     },
     {
         id: 3,
@@ -45,17 +46,25 @@ const GOALS_DATA = [
 ];
 
 
-// add goal
-async function _addGoal(goalId) {
-    console.log('goal id ::=>', goalId);
-    app_installation_status = await EncryptedStorage.getItem('@ACCESS_TOKEN');
-    console.log('app_installation_status ::=>', app_installation_status);
-    if (app_installation_status == null) {
-        signOut(false);
-    }
-}
+
 
 export default function Goals(props) {
+
+    // navigation variable
+    const navigation = useNavigation();
+    // add goal
+    async function _addGoal(goalId) {
+        console.log('goal id ::=>', goalId);
+        app_installation_status = await EncryptedStorage.getItem('@ACCESS_TOKEN');
+        console.log('app_installation_status ::=>', app_installation_status);
+        if (app_installation_status == null) {
+            signOut(false);
+        } else {
+            navigation.navigate(goalId);
+            console.log('goalId ::=>', goalId);
+        }
+    }
+
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>

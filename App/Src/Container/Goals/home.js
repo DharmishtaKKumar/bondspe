@@ -1,0 +1,214 @@
+
+/* File : home.js
+ * Description : home goal file
+ *  Author URI : https://evoqins.com
+ * Integrations :NA
+ * Version : v1.1
+*/
+
+import React, { useEffect, useState, useRef } from "react";
+import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, ScrollView } from "react-native";
+import { useNavigation } from '@react-navigation/native';
+
+// manual import
+import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { Statusbar } from "../../Components/Banner";
+import { CustomHeader } from "../../../Navigator/Tab";
+import { AmountTextInput, CustomerSlider, RadioGroup } from "../../Components/FormElement";
+import { AmountChip } from "../../Components/Chip";
+import { PrimaryButton } from "../../Components/Button";
+import SplashScreen from "react-native-splash-screen";
+
+
+// gender data
+const INFLATION_SELECTION = [
+    {
+        id: 1,
+        label: 'Yes'
+    },
+    {
+        id: 2,
+        label: 'NO'
+    },
+];
+const LUMPSUM_SELECTION = [
+    {
+        id: 1,
+        label: 'Yes'
+    },
+    {
+        id: 2,
+        label: 'NO'
+    },
+]
+
+export default function HomeGoal() {
+    // navigation variable
+    const navigation = useNavigation();
+
+    // useRef variables 
+    const homeCostRef = useRef();
+    const lumpsumAmountRef = useRef();
+
+    // hide splashScreen 
+    useEffect(() => {
+        SplashScreen.hide();
+    }, []);
+
+    // useState variables
+    const [homeCost, setHomeCost] = useState('');
+    const [homeCostError, setHomeCostError] = useState('');
+    const [lumpsumAmount, setLumpsumAmout] = useState('');
+    const [lumpsumAmountError, setLumpsumAmoutError] = useState('');
+    const [tenure, setTenure] = useState(1);
+    const [selectInflation, setSelectInflation] = useState(1);
+    const [selectLumpsum, setSelectLumpsum] = useState(1);
+
+
+    // handle tenure step
+    function _handleSlider(step, type) {
+        setTenure(step);
+    }
+
+    // handle selected item 
+    function _handleSelectItem(data, type) {
+        if (type == 1) {
+            setSelectInflation(data);
+        } else {
+            setSelectLumpsum(data);
+        }
+    }
+
+    // handle amount selection
+    function _handleAmount(amount) {
+        setLumpsumAmout(amount);
+    }
+
+    // handle calculation
+    function _handleCalculation() {
+        navigation.navigate('goalSummary', { riskprofile: true });
+    }
+
+    return (
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+            forceInset={CONSTANTS.forceInset}>
+            {/* status bar */}
+            <Statusbar />
+
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+                enabled={true}
+                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
+
+                <ScrollView bounces={false}
+                    overScrollMode={'never'}
+                    keyboardShouldPersistTaps={'always'}
+                    contentContainerStyle={Styles.flexGrowOne}
+                    showsVerticalScrollIndicator={false}>
+
+                    {/* custom header */}
+                    <CustomHeader type={1} />
+                    <View style={[Styles.paddingHorizontal16]}>
+                        {/* home goal card */}
+                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop16]}>
+                            <Image source={require('../../../Assets/images/home_goal.png')}
+                                resizeMode="contain"
+                                style={[Styles.heightWidth44]} />
+
+                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.marginLeft8]}>
+                                Life goal: Home
+                            </Text>
+                        </View>
+
+                        {/* home goal calculation card */}
+                        <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop16, Styles.paddingVertical16]}>
+                            <View style={[Styles.paddingHorizontal16]}>
+                                {/* cost of house */}
+                                <AmountTextInput id={'housecost'}
+                                    label={'Cost of the house*'}
+                                    placeHolder={'1,00,000'}
+                                    value={homeCost}
+                                    error={homeCostError}
+                                    inputRef={homeCostRef}
+                                    selectionColor={COLORS.GREY}
+                                    keyboardType={'number-pad'}
+                                    maxLength={7}
+                                    returnKeyType={'done'}
+                                    onChangeText={(value) => {
+                                        setHomeCost(value);
+                                    }} />
+
+                                <View style={[Styles.row, Styles.spaceBetween]}>
+                                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                        {'Tenure'}
+                                    </Text>
+                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
+                                        {tenure}Y
+                                    </Text>
+                                </View>
+                                <CustomerSlider
+                                    min={1}
+                                    max={25}
+                                    values={[tenure]}
+                                    type={1}
+                                    sliderLength={CONSTANTS.Width295}
+                                    step={0.5}
+                                    showMinMaxLabel={true}
+                                    onValuesChange={(value) => _handleSlider(value, 1)} />
+                                {/* gender */}
+                            </View>
+                            <RadioGroup
+                                data={INFLATION_SELECTION}
+                                type={1}
+                                label={"Inflation adjusted amount(in 6%)"}
+                                selectedItem={selectInflation}
+                                onSelectItem={_handleSelectItem} />
+
+                        </View>
+                    </View>
+
+                    {/* put lumpsum amount now */}
+                    <RadioGroup
+                        data={LUMPSUM_SELECTION}
+                        type={2}
+                        label={"Are you wish to put a lumpsum amount now?"}
+                        addMargin={true}
+                        selectedItem={selectLumpsum}
+                        onSelectItem={_handleSelectItem} />
+
+                    {/* lumpsum amout card */}
+
+                    <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop24, Styles.marginHorizontal16, Styles.marginBottom57]}>
+                        {/* cost of house */}
+                        <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+                            <AmountTextInput id={'lumpsumamount'}
+                                label={'Lumpsum amount'}
+                                placeHolder={'0'}
+                                value={lumpsumAmount}
+                                error={lumpsumAmountError}
+                                inputRef={lumpsumAmountRef}
+                                selectionColor={COLORS.GREY}
+                                keyboardType={'number-pad'}
+                                maxLength={7}
+                                returnKeyType={'done'}
+                                onChangeText={(value) => {
+                                    setLumpsumAmout(value);
+                                }} />
+                        </View>
+                        {/* amount chip */}
+                        <AmountChip
+                            onSelectAmount={_handleAmount} />
+                    </View>
+
+
+                    {/* handle calculation button */}
+                    <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                        <PrimaryButton label={"Calculate"}
+                            loading={null}
+                            onPress={() => _handleCalculation()} />
+                    </View>
+                </ScrollView>
+
+            </KeyboardAvoidingView>
+        </SafeAreaView>
+    )
+}
