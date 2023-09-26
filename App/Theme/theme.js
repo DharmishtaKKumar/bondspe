@@ -293,6 +293,15 @@ export default StyleSheet.create({
 	backgroundColorFireBrick: {
 		...BASE.backgroundColorFireBrick
 	},
+	backgroundColorIguanaGreen: {
+		...BASE.backgroundColorIguanaGreen
+	},
+	backgroundColorOrangeYellow: {
+		...BASE.backgroundColorOrangeYellow
+	},
+	backgroundColorFuzzyRed: {
+		...BASE.backgroundColorFuzzyRed
+	},
 
 
 	// font size
@@ -532,6 +541,9 @@ export default StyleSheet.create({
 	letterSpacing: {
 		...BASE.letterSpacing
 	},
+	letterSpacingMinus2: {
+		...BASE.letterSpacingMinus2
+	},
 
 	// color
 	colorRed: {
@@ -584,6 +596,9 @@ export default StyleSheet.create({
 	},
 	colorGrey: {
 		...BASE.colorGrey
+	},
+	colorSecondaryGrey: {
+		...BASE.colorSecondaryGrey
 	},
 	colorDarkGreen: {
 		...BASE.colorDarkGreen
@@ -1121,6 +1136,9 @@ export default StyleSheet.create({
 	paddingLeft32: {
 		...BASE.paddingLeft32
 	},
+	paddingLeft48: {
+		...BASE.paddingLeft48
+	},
 	paddingLeft52: {
 		...BASE.paddingLeft52
 	},
@@ -1275,6 +1293,9 @@ export default StyleSheet.create({
 	},
 	Width32: {
 		...BASE.Width32
+	},
+	Width34: {
+		...BASE.Width34
 	},
 	Width35: {
 		...BASE.Width35
@@ -1508,6 +1529,12 @@ export default StyleSheet.create({
 	},
 	height24: {
 		...BASE.height24
+	},
+	height26: {
+		...BASE.height26
+	},
+	height28: {
+		...BASE.height28
 	},
 	height31: {
 		...BASE.height31
@@ -1763,6 +1790,9 @@ export default StyleSheet.create({
 	},
 
 	// padding right
+	paddingRight4: {
+		...BASE.paddingRight4
+	},
 	paddingRight8: {
 		...BASE.paddingRight8
 	},

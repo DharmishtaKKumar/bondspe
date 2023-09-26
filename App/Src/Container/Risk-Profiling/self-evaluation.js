@@ -23,7 +23,7 @@ export default function SelfEvaluation() {
     // navigation declaration
     const navigation = useNavigation();
 
-    const [selectedRate, setSelectedRate] = useState(1);
+    const [selectedRate, setSelectedRate] = useState(4);
 
     // Handle - outstanding loans status
     const _handleSelectScrore = (item) => {

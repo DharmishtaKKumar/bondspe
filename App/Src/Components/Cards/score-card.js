@@ -44,15 +44,15 @@ function RateCard(props) {
                     </View>
             }
 
-            <View style={[Styles.fullWidth, Styles.row, Styles.borderRadius16, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.paddingVertical8, Styles.backgroundColorDarkGrey]}>
+            <View style={[Styles.fullWidth, Styles.row, Styles.borderRadius16, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.paddingVertical8, Styles.backgroundColorDarkGrey, Styles.overFlow]}>
                 {
                     DATA.map((item, index) => {
                         return (
                             <TouchableOpacity key= {index}
-                                style= {[  Styles.height24, Styles.Width28, Styles.center, (selectedItem === item) ? [Styles.backgroundColorLightViolet, Styles.borderRadius8, Styles.Width35, Styles.center] : [Styles.backgroundTransparent]]}
+                                style= {[ Styles.height24, Styles.Width28, Styles.center, (selectedItem === item) ? [Styles.backgroundColorLightViolet, Styles.borderRadius6, Styles.Width32, Styles.center, Styles.height28] : [Styles.backgroundTransparent]]}
                                 activeOpacity= {CONSTANTS.activeOpacity}
                                 onPress={()=> _onSelect(item)}>
-                                <Text style= {[Styles.fontSize12, Styles.lineHeight16, Styles.textAlignCenter, (selectedItem == item) ? [Styles.colorBlue, Styles.poppinsSemiBold ] : [Styles.colorOrngoonGreen, Styles.medium] ]}>{item}</Text>
+                                    <Text style= {[Styles.fontSize12, Styles.lineHeight16, Styles.textAlignCenter, (selectedItem == item) ? [Styles.colorBlue, Styles.poppinsSemiBold ] : [Styles.colorOrngoonGreen, Styles.poppinsMedium] ]}>{item}</Text>
                             </TouchableOpacity>
                             
                         );

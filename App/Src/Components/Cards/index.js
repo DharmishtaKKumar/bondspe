@@ -22,6 +22,7 @@ import KYCStepProgressCard from "./kyc-step-progress";
 import UpdatePhoneModal from "./update-phone";
 import NotificationCard from "./notification";
 import RateCard from './score-card';
-import ProgressBarCard from "./progress-bar"
+import ProgressBarCard from "./progress-bar";
+import TicketCard from "./ticket";
 
-export { FundCard, GoalCard, FundCategoryCard, KYCStatusCard, InvestmentSummaryCard, KYCStepProgressCard, RateCard, ProgressBarCard, PortfolioCard, ExecutedSIPCard, InvestedSipCard, CancelledSIPCard, OrderCard, FundOrderCard, UpdatePhoneModal, NotificationCard}
+export { FundCard, GoalCard, FundCategoryCard, KYCStatusCard, InvestmentSummaryCard, KYCStepProgressCard, RateCard, ProgressBarCard, PortfolioCard, ExecutedSIPCard, InvestedSipCard, CancelledSIPCard, OrderCard, FundOrderCard, UpdatePhoneModal, NotificationCard, TicketCard}

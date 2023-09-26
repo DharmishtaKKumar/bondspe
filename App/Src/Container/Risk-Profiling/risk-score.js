@@ -15,6 +15,7 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { CustomHeader } from "../../../Navigator/Tab";
 import { Statusbar } from "../../Components/Banner";
 import { KYCStepProgressCard, RateCard, ProgressBarCard } from "../../Components/Cards";
+import { RiskometerChart } from "../../Components/Chart";
 import { RadioGroup, SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 
@@ -44,16 +45,16 @@ export default function RiskScore() {
     // navigation declaration
     const navigation = useNavigation();
 
-    // Handle - outstanding loans status
-    // const _handleSelectScrore = (item) => {
-    //     setSelectedRate(item);
-    // };
-
-    // Handle - on continue
-    const _handleContinue = () => {
-        // console.log('Evaluate ==>', `selectedRate : ${selectedRate}`);
-        // navigation.navigate('riskScore');
+    // Handle - on click ExploreFund
+    const _handleExploreFund = () => {
+        console.log('ExploreFund ==BUTTON==');
     };
+
+     // Handle - on click ExploreGoals
+     const _handleExploreGoals = () => {
+        console.log('ExploreGoals ==BUTTON==');
+    };
+
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
@@ -68,7 +69,7 @@ export default function RiskScore() {
                 <ScrollView bounces={false}
                     overScrollMode={'never'}
                     keyboardShouldPersistTaps={'always'}
-                    contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom64]}
+                    contentContainerStyle={[Styles.flexGrowOne]}
                     showsVerticalScrollIndicator={false}>
 
                     {/* custom header */}
@@ -85,10 +86,11 @@ export default function RiskScore() {
                         Lorem Ipsum is simply dummy text of the printing and typesetting industry.
                         </Text>
 
-                        <View style={[Styles.width328, Styles.height164, Styles.marginTop16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.center, Styles.borderWidth1]}>
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.colorDarkishGrey]}>
+                        <View style={[Styles.width328, Styles.height164, Styles.marginTop16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.center]}>
+                            {/* <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.colorDarkishGrey]}>
                                 {'Gauge Chart'}
-                            </Text>
+                            </Text> */}
+                            <RiskometerChart />
                         </View>
                     </View>
 
@@ -98,18 +100,27 @@ export default function RiskScore() {
                         title={'Allocations based on your risk score'} />
                     
                     <View style={[Styles.paddingHorizontal16]}>
-                        <View style={[Styles.width328, Styles.height164, Styles.marginTop16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.center]}>
-                            <ProgressBarCard data={DEMO_DATA} />
+                        <View style={[Styles.width328, Styles.marginTop12, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.center]}>
+                            <ProgressBarCard data={DEMO_DATA} 
+                                enableHorizontalMargin={true}/>
                         </View>
                     </View>
 
-                    {/* save button */}
+                    {/* explore buttons */}
                     <View style={[ Styles.fullWidth, Styles.position, Styles.bottom0]}>
-                        <View style={[Styles.marginBottom24, Styles.marginHorizontal16, Styles.marginTop48,]}>
-                            <PrimaryButton label={"Evaluate now"}
-                                loading={false}
-                                isDisabled={false}
-                                onPress={_handleContinue} />
+                        <View style={[Styles.marginBottom24, Styles.row, Styles.marginHorizontal16, Styles.marginTop48,]}>
+                            <View style={[Styles.flexOne, Styles.marginRight4]}>
+                                <PrimaryButton label={'Explore funds'}
+                                    type={2}
+                                    isDisabled={false}
+                                    onPress={() => _handleExploreFund()} />
+                            </View>
+                            <View style={[Styles.flexOne, Styles.marginLeft4]}>
+                                <PrimaryButton label={'Explore goals'}
+                                    type={1}
+                                    isDisabled={false}
+                                    onPress={() => _handleExploreGoals()} />
+                            </View>
                         </View>
                     </View>
                 </ScrollView>

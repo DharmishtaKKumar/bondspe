@@ -155,14 +155,13 @@ export default function DrawerContent({ navigation }) {
 
                     {/* Support */}
                     <DrawerItem label={'Support'}
-                        navigationId={'Support'}
-                        icon={'support'} />
+                        navigationId={'support'}
+                        icon={'supportlike'} />
 
                     {/* Login/Signup */}
                     <DrawerItem label={'Login/Signup'}
                         navigationId={'LoginSignup'}
                         icon={'login'} />
-
 
 
                     <TouchableOpacity style={[Styles.marginTop58]} activeOpacity={CONSTANTS.activeOpacity}>

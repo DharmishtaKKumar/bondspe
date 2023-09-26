@@ -22,7 +22,7 @@ import { FundDetail, Funds, FundSummary } from '../Src/Container/Funds';
 import { EditSip, Listing } from '../Src/Container/SIP';
 import { OrderDetail, OrdersListing } from '../Src/Container/Order';
 import { Profile, AccountSettings, Notification } from '../Src/Container/Profile';
-import { Nominees, Refer } from '../Src/Container/Other';
+import { CreateTicket, Nominees, Refer, Support } from '../Src/Container/Other';
 import { Portfolio } from '../Src/Container/Portfolio';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin } from '../Src/Container/Auth';
 import { Store } from '../Store';
@@ -406,6 +406,12 @@ function SingIn() {
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
+            <Stack.Screen name='support'
+                component={Support}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
             <Stack.Screen name='goalSummary'
                 component={GoalSummary}
                 options={{
@@ -413,7 +419,17 @@ function SingIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
-
+            <Stack.Screen name='createTicket'
+                component={CreateTicket}
+                options={{
+                    cardStyle: {
+                        backgroundColor: COLORS.MODAL
+                    },
+                    presentation: 'transparentModal',
+                    headerShown: false,
+                    cardOverlayEnabled: false,
+                    ...TransitionPresets.ModalSlideFromBottomIOS
+                }} />
         </Stack.Navigator>
     )
 }

@@ -24,14 +24,16 @@ function KYCStepProgressCard(props) {
     function calculatePercentage(currentStep, totalSteps) {
         // Checking inputs are valid
         if (totalSteps <= 0 || currentStep <= 0) {
-            return '2%';
+            // return '2%'; ///? 2% To give little fill journey started feel
+            return '0%';
         };
     
         const percentage = (currentStep / totalSteps) * 100;
         
-        if (percentage === 100) {
-            return '98%';
-        }
+        ///? To give gap for almost-completed feel
+        // if (percentage === 100) {
+        //     return '98%';
+        // }
 
         return percentage + "%";
     };
