@@ -139,7 +139,7 @@ export default function FundSummary(props) {
         setSelectedItem(id)
     }
 
-    // handel mandate
+    // handle mandate
     function _handleMandate() {
         setMandate(true);
     }
@@ -191,7 +191,7 @@ export default function FundSummary(props) {
     }, [second]);
 
     // handle resend otp
-    function _handelResendOtp() {
+    function _handleResendOtp() {
         setResend('RESEND');
         setSecond(30);
     }
@@ -336,7 +336,7 @@ export default function FundSummary(props) {
                                                 :
                                                 <View />
                                         }
-                                        <TouchableOpacity onPress={_handelResendOtp} activeOpacity={CONSTANTS.activeOpacity}>
+                                        <TouchableOpacity onPress={_handleResendOtp} activeOpacity={CONSTANTS.activeOpacity}>
                                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue, Styles.underLine]}>
                                                 Re-send OTP
                                             </Text>

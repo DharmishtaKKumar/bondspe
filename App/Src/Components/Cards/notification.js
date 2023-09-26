@@ -19,10 +19,11 @@ import { CustomHeader } from '../../../Navigator/Tab';
 export default function NotificationCard(props) {
 
     // useState variables
-    const [data, setData] = useState(props.data);
+    const [data, setData] = useState([]);
 
     useEffect(() => {
-        console.log('this is data::=>', props.data.length);
+        setData(props.data)
+        console.log('this is data::=>', JSON.stringify(props.data));
     }, [props.data]);
 
 
@@ -32,27 +33,28 @@ export default function NotificationCard(props) {
 
             <SectionList
                 sections={data}
-                keyExtractor={(item, index) => item + index}
+                keyExtractor={(item, index) => index}
                 contentContainerStyle={[Styles.paddingHorizontal16,]}
-                renderItem={({ item }) => (
-                    <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite]} >
-                        <View style={[Styles.row, Styles.padding16]}>
-                            <Image source={item.image}
-                                resizeMode='contain'
-                                style={[Styles.heightWidth42]} />
-                            <View style={[Styles.marginLeft8]}>
-                                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, Styles.paddingBottom4]}>
-                                    {item.title}
-                                </Text>
-                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight15, Styles.colorLightBlack, Styles.width242]}>
-                                    {item.description}
-                                </Text>
-                            </View>
+                renderItem={({ item, index }) => (
+                    <View style={[Styles.row, Styles.backgroundColorSmokeWhite, Styles.padding16, Styles.borderBottomWidth1, Styles.borderColorLightGrey, (index == 0) ? [Styles.backgroundColorRed, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16] : null]}>
+                        <Image source={item.image}
+                            resizeMode='contain'
+                            style={[Styles.heightWidth42]} />
+                        <View style={[Styles.marginLeft8]}>
+                            <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, Styles.paddingBottom4]}>
+                                {item.title}
+                                {console.log('item ::=>',)}
+                            </Text>
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight15, Styles.colorLightBlack, Styles.width242]}>
+                                {item.description}
+                            </Text>
                         </View>
+
                     </View>
                 )}
-                renderSectionHeader={({ section: { title } }) => (
+                renderSectionHeader={({ section: { title } },index) => (
                     <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.colorBlack, Styles.paddingVertical16]}>
+                        {console.log(' renderSectionHeader::=>', index)}
                         {title}
                     </Text>
                 )}

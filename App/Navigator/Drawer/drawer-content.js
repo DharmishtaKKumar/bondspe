@@ -62,7 +62,7 @@ export default function DrawerContent({ navigation }) {
                             color={(props.navigationId == navigationId) ? COLORS.BLUE : COLORS.BLACK} />
 
                         {/* label */}
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize16, Styles.marginLeft8, (props.navigationId == navigationId) ? Styles.colorBlue : Styles.colorOrngoonGreen,]}>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize16, Styles.marginLeft8, Styles.colorOrngoonGreen]}>
                             {props.label}
                         </Text>
                     </View>
@@ -136,7 +136,7 @@ export default function DrawerContent({ navigation }) {
                         navigationId={'personalFinance'}
                         icon={'manage-risk'} />
 
-                    {/* Refer a friend */}
+                    {/* calculator */}
                     <DrawerItem label={'Calculator'}
                         navigationId={'calculator'}
                         icon={'calculator'} />
@@ -150,7 +150,7 @@ export default function DrawerContent({ navigation }) {
 
                     {/* About us */}
                     <DrawerItem label={'About us'}
-                        navigationId={'refer'}
+                        navigationId={'aboutUs'}
                         icon={'about-us'} />
 
                     {/* Support */}

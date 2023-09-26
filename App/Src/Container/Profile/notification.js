@@ -66,6 +66,14 @@ const NOTIFICATION_DATA = [
                 image: require('../../../Assets/images/change_pin.png')
 
             },
+            {
+                id: 4,
+                title: 'Change PIN',
+                description: "Your PIN has been changed successfully.",
+                image: require('../../../Assets/images/change_pin.png')
+
+            },
+
         ],
     },
 ];

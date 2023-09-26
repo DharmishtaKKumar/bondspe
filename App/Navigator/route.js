@@ -32,7 +32,7 @@ import DrawerContent from './Drawer/drawer-content';
 import { TabElement } from './Tab';
 import { Address, BankDetails, KycSummary, NomineeDetail, VerifyPan, PersonalDetails, IpvScreen } from '../Src/Container/KYC';
 import { PersonalFinance, RiskAssessment, SelfEvaluation, RiskScore } from '../Src/Container/Risk-Profiling';
-
+import { AboutUs, Calculators } from '../Src/Container/Other';
 
 // hide warnings
 LogBox.ignoreAllLogs();
@@ -356,6 +356,12 @@ function SingIn() {
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
+            <Stack.Screen name='aboutUs'
+                component={AboutUs}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
             <Stack.Screen name='nominees'
                 component={Nominees}
                 options={{
@@ -382,6 +388,12 @@ function SingIn() {
                 }} />
             <Stack.Screen name='riskScore'
                 component={RiskScore}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='calculator'
+                component={Calculators}
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
