@@ -11,9 +11,9 @@ import { View, Text, FlatList, ScrollView, SafeAreaView, KeyboardAvoidingView, T
 import SplashScreen from "react-native-splash-screen";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Orientation from 'react-native-orientation-locker';
+import { useNavigation } from '@react-navigation/native';
 
 // manual import
-import { useNavigation } from '@react-navigation/native';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { SectionTitle, } from '../../Components/FormElement';
 import { WelcomeModal, IndexFundModal } from '../../Components/Modal';
@@ -84,7 +84,7 @@ const GOAL_DATA = [
     {
         id: 2,
         imageUrl: require('../../../Assets/images/house.png'),
-        goal: 'house'
+        goal: 'homeGoal'
     }
 ];
 
@@ -99,7 +99,7 @@ export default function Home() {
 
     // useState variables
     const [showWelcomeModal, setShowWelcomeModal] = useState(false);
-    const [showIndexFundModal,setShowIndexFundModal] = useState(false);
+    const [showIndexFundModal, setShowIndexFundModal] = useState(false);
 
     // hide splashScreen 
     useEffect(() => {
@@ -113,6 +113,9 @@ export default function Home() {
         app_installation_status = await EncryptedStorage.getItem('@ACCESS_TOKEN');
         if (app_installation_status == null) {
             signOut(false);
+        } else {
+            navigation.navigate(goalId);
+            console.log('goalId ::=>', goalId);
         }
     }
 

@@ -22,7 +22,7 @@ import { FundDetail, Funds, FundSummary } from '../Src/Container/Funds';
 import { EditSip, Listing } from '../Src/Container/SIP';
 import { OrderDetail, OrdersListing } from '../Src/Container/Order';
 import { Profile, AccountSettings, Notification } from '../Src/Container/Profile';
-import { Nominees, Refer } from '../Src/Container/Other';
+import { CreateTicket, Nominees, Refer, Support } from '../Src/Container/Other';
 import { Portfolio } from '../Src/Container/Portfolio';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin } from '../Src/Container/Auth';
 import { Store } from '../Store';
@@ -33,6 +33,7 @@ import { TabElement } from './Tab';
 import { Address, BankDetails, KycSummary, NomineeDetail, VerifyPan, PersonalDetails, IpvScreen } from '../Src/Container/KYC';
 import { PersonalFinance, RiskAssessment, SelfEvaluation, RiskScore } from '../Src/Container/Risk-Profiling';
 import { AboutUs, Calculators } from '../Src/Container/Other';
+import { HomeGoal, GoalSummary } from '../Src/Container/Goals';
 
 // hide warnings
 LogBox.ignoreAllLogs();
@@ -92,6 +93,7 @@ function Tabs() {
                     paddingBottom: CONSTANTS.Width16,
                 }
             }}>
+
 
             <Tab.Screen name='home'
                 component={Home}
@@ -367,7 +369,7 @@ function SingIn() {
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
-                }} />                
+                }} />
             <Stack.Screen name='personalFinance'
                 component={PersonalFinance}
                 options={{
@@ -397,6 +399,36 @@ function SingIn() {
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='homeGoal'
+                component={HomeGoal}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='support'
+                component={Support}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='goalSummary'
+                component={GoalSummary}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
+            <Stack.Screen name='createTicket'
+                component={CreateTicket}
+                options={{
+                    cardStyle: {
+                        backgroundColor: COLORS.MODAL
+                    },
+                    presentation: 'transparentModal',
+                    headerShown: false,
+                    cardOverlayEnabled: false,
+                    ...TransitionPresets.ModalSlideFromBottomIOS
                 }} />
         </Stack.Navigator>
     )

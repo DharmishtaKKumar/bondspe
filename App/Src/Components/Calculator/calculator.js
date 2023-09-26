@@ -31,7 +31,7 @@ export default function Calculator(props) {
     const navigation = useNavigation();
 
     // useRef variables
-    const sipRef = useRef();
+    const sipRef = useRef('');
     const selectTabRef = useRef(0);
 
     // useState variables

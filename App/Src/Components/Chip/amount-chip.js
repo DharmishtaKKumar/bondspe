@@ -16,6 +16,30 @@ import { View, Text, FlatList, TouchableOpacity } from 'react-native';
 import { Styles, CONSTANTS } from '../../../Theme';
 import { _amountInWords } from '../../../Helper';
 
+// amount data
+const AMOUNT_DATA = [
+    {
+        id: 1,
+        amount: '2000'
+    },
+    {
+        id: 2,
+        amount: '5000'
+    },
+    {
+        id: 3,
+        amount: '10000'
+    },
+    {
+        id: 4,
+        amount: '25000'
+    },
+    {
+        id: 5,
+        amount: '100000'
+    }
+]
+
 
 
 export default function AmountChip(props) {
@@ -27,7 +51,7 @@ export default function AmountChip(props) {
 
     return (
         <Fragment>
-            <FlatList data={props.data}
+            <FlatList data={AMOUNT_DATA}
                 bounces={false}
                 showsVerticalScrollIndicator={false}
                 showsHorizontalScrollIndicator={false}

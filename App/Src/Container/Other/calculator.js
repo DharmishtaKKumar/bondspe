@@ -1,7 +1,7 @@
 
 
-/* File : about-us.js
- * Description : about-us file
+/* File : calculator.js
+ * Description : calculator file
  *  Author URI : https://evoqins.com
  * Integrations :
  * Version : v1.1

@@ -146,7 +146,7 @@ export default function OrdersListing(props) {
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}>
             {/* navigation bar */}
-            <View style={[Styles.row]}>
+            <View style={[Styles.paddingBottom20]}>
                 <CustomHeader type={1}
                     label={"Orders"} />
             </View>
