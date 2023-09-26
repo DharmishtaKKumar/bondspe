@@ -66,7 +66,7 @@ export default {
     'Width31': width * (31/360),
     'Width32': width * (32/360),
     'Width33': width * (33/360),
-    'Width34': width * (30/360),
+    'Width34': width * (34/360),
     'Width35': width * (35/360),
     'Width36': width * (36/360),
     'Width38': width * (38/360),

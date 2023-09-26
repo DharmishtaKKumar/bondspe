@@ -25,6 +25,7 @@ var COLOUR = {
 	'YELLOWISH_GREEN':'#ECFCE5',
 	'DARK_MINT_GREEN':'#0DBF66',
 	'MANTIS':'#71C848',
+	'SECONDARY_GREY' : '#777E90',
 
 	'PRIMARY_COLOR': '#130727',
 	'TITAN_WHITE': '#EDF0FF',
@@ -82,7 +83,10 @@ var COLOUR = {
 	'SPEECH_GREY': 'rgba(121, 46, 192, 0.12)',
 	'SPRING_GREEN_2': '#00E66B',
 	'BLUE_VIOLET': 'rgba(156, 31, 233, 0.4)',
-	'MODAL': 'rgba(0,0,0,0.5)'
+	'MODAL': 'rgba(0,0,0,0.5)',
+	'IGUANA_GREEN': '#6EC885',
+	'ORANGE_YELLOW': '#F4D064',
+	'FUZZY_RED': '#D76A66'
 }
 
 module.exports = COLOUR

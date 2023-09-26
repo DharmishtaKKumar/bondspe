@@ -289,6 +289,15 @@ export default StyleSheet.create({
 	backhroundcolorMixedBlue: {
 		backgroundColor: COLOURS.MIXED_BLUE
 	},
+	backgroundColorIguanaGreen: {
+		backgroundColor: COLOURS.IGUANA_GREEN
+	},
+	backgroundColorOrangeYellow: {
+		backgroundColor: COLOURS.ORANGE_YELLOW
+	},
+	backgroundColorFuzzyRed: {
+		backgroundColor: COLOURS.FUZZY_RED
+	},
 
 	// font size
 	fontSize9: {
@@ -493,6 +502,9 @@ export default StyleSheet.create({
 	letterSpacingNormal: {
 		// letterSpacing: 0.2
 	},
+	letterSpacingMinus2: {
+		letterSpacing: -0.2
+	},
 	letterSpacing: {
 		letterSpacing: 1
 	},
@@ -548,6 +560,9 @@ export default StyleSheet.create({
 	},
 	colorGrey: {
 		color: COLOURS.GREY
+	},
+	colorSecondaryGrey: {
+		color: COLOURS.SECONDARY_GREY
 	},
 	colorDarkGreen: {
 		color: COLOURS.DARK_GREEN
@@ -1307,6 +1322,9 @@ heightWidth44: {
 	Width32: {
 		width: CONSTANTS.Width32
 	},
+	Width34: {
+		width: CONSTANTS.Width34
+	},
 	Width35: {
 		width: CONSTANTS.Width35
 	},
@@ -1533,6 +1551,12 @@ heightWidth44: {
 	},
 	height24: {
 		height: CONSTANTS.Width24
+	},
+	height26: {
+		height: CONSTANTS.Width26
+	},
+	height28: {
+		height: CONSTANTS.Width28
 	},
 	height30: {
 		height: CONSTANTS.Width30
