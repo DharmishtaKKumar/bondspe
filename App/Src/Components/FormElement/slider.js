@@ -52,6 +52,22 @@ function Slider(props) {
                 markerContainerStyle={[Styles.heightWidth24]}
                 customMarker={CustomMarker}
                 onValuesChange={_handleSlider} />
+
+            {/* min-max label */}
+            {
+                (props.showMinMaxLabel) &&
+                    <View style={[ Styles.row, Styles.spaceBetween]}>
+                        {/* min */}
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLiteLightGrey]}>
+                            {props.min}
+                        </Text>
+                        
+                        {/* max */}
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLiteLightGrey]}>
+                            {props.max}
+                        </Text>
+                    </View>
+            }
         </View>
     )
 }

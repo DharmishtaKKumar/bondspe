@@ -130,7 +130,11 @@ export default function DrawerContent({ navigation }) {
                     <DrawerItem label={'Reports'}
                         navigationId={'reports'}
                         icon={'reports'} />
-
+                    
+                    {/* Bank Accounts */}
+                    <DrawerItem label={'Risk profiling'}
+                        navigationId={'personalFinance'}
+                        icon={'manage-risk'} />
 
                     {/* Refer a friend */}
                     <DrawerItem label={'Calculator'}

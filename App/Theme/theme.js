@@ -15,6 +15,21 @@ export default StyleSheet.create({
 	flexTwo: {
 		...BASE.flexTwo,
 	},
+	flex30: {
+		...BASE.flex30
+	},
+	flex40: {
+		...BASE.flex40
+	},
+	flex45: {
+		...BASE.flex45
+	},
+	flex48: {
+		...BASE.flex48
+	},
+	flex50: {
+		...BASE.flex50
+	},
 	flexGrowOne: {
 		...BASE.flexGrowOne
 	},
@@ -773,8 +788,17 @@ export default StyleSheet.create({
 	marginBottomMinus16: {
 		...BASE.marginBottomMinus16
 	},
+	marginBottom4: {
+		...BASE.marginBottom4
+	},
+	marginBottom6: {
+		...BASE.marginBottom6
+	},
 	marginBottom8: {
 		...BASE.marginBottom8
+	},
+	marginBottom10: {
+		...BASE.marginBottom10
 	},
 	marginBottom12: {
 		...BASE.marginBottom12
@@ -958,6 +982,12 @@ export default StyleSheet.create({
 	},
 	paddingBottom48: {
 		...BASE.paddingBottom48
+	},
+	paddingBottom56: {
+		...BASE.paddingBottom56
+	},
+	paddingBottom64: {
+		...BASE.paddingBottom64
 	},
 	paddingBottom86: {
 		...BASE.paddingBottom86
@@ -1434,6 +1464,9 @@ export default StyleSheet.create({
 	},
 	height34: {
 		...BASE.height34
+	},
+	height35: {
+		...BASE.height35
 	},
 	height36: {
 		...BASE.height36
@@ -1915,6 +1948,18 @@ export default StyleSheet.create({
 	},
 	minWidth20: {
 		...BASE.minWidth20
+	},
+	minWidth48: {
+		...BASE.minWidth48
+	},
+	minWidth64: {
+		...BASE.minWidth64
+	},
+	minWidth94: {
+		...BASE.minWidth94
+	},
+	minWidth102: {
+		...BASE.minWidth102
 	},
 
 })
