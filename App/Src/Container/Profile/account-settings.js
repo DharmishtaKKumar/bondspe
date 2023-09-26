@@ -8,8 +8,8 @@
 */
 
 
-import React, { Fragment, memo, useEffect, useState } from "react";
-import { View, Text, SafeAreaView, TouchableOpacity, FlatList, ScrollView, KeyboardAvoidingView,Keyboard } from "react-native";
+import React, { useEffect, useState } from "react";
+import { View, Text, SafeAreaView, TouchableOpacity, FlatList, ScrollView, KeyboardAvoidingView, Keyboard } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import SplashScreen from "react-native-splash-screen";
 
@@ -17,7 +17,7 @@ import SplashScreen from "react-native-splash-screen";
 //manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { CustomHeader } from "../../../Navigator/Tab";
-import { SectionTitle, OTPInput } from "../../Components/FormElement";
+import { SectionTitle, OTPInput, Switch } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 
 
@@ -32,6 +32,8 @@ export default function AccountSettings() {
     const [confirmPinError, setConfirmPinError] = useState('');
     const [focusNewPin, setFocusNewPin] = useState(false);
     const [focusConfirmPin, setFocusConfirmPin] = useState(false);
+    const [notification, setNotification] = useState(false);
+    const [biometric, setBiometric] = useState(false);
 
 
 
@@ -39,7 +41,6 @@ export default function AccountSettings() {
     useEffect(() => {
         SplashScreen.hide();
     }, []);
-
 
     // handle update OTP
     const _handleOldPin = (status, data) => {
@@ -95,6 +96,16 @@ export default function AccountSettings() {
         return true;
     }
 
+    // handle switch change
+    function _handleChange(type) {
+        if (type == 1) {
+            setBiometric(!biometric);
+        } else {
+            setNotification(!notification);
+        }
+
+    }
+
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -102,6 +113,7 @@ export default function AccountSettings() {
             {/* custom header */}
             <CustomHeader type={1}
                 label={"Account settings"} />
+
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
@@ -147,11 +159,13 @@ export default function AccountSettings() {
                         <View style={[Styles.paddingTop16]}>
                             <SectionTitle title={'Screen lock'} />
 
-                            <View style={[Styles.row, Styles.marginHorizontal16, Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite]}>
-                                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack]}>
+                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginHorizontal16,
+                            Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite]}>
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>
                                     Unlock with Biometric
                                 </Text>
-
+                                <Switch active={biometric} // true or false
+                                    onChange={()=>{_handleChange(1)}} />
                             </View>
                         </View>
 
@@ -159,10 +173,13 @@ export default function AccountSettings() {
                         <View style={[Styles.paddingTop16, Styles.paddingBottom16]}>
                             <SectionTitle title={'Push notification settings'} />
 
-                            <View style={[Styles.row, Styles.marginHorizontal16, Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite]}>
+                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginHorizontal16,
+                            Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite]}>
                                 <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack]}>
                                     Push notification
                                 </Text>
+                                <Switch active={notification} // true or false
+                                    onChange={()=>{_handleChange(2)}} />
                             </View>
                         </View>
 

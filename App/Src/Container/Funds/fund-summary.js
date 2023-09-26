@@ -27,31 +27,6 @@ const TAB_DATA = [
     { id: 1, label: 'Lumpsum' },
 ];
 
-
-// amount data
-const AMOUNT_DATA = [
-    {
-        id: 1,
-        amount: '2000'
-    },
-    {
-        id: 2,
-        amount: '5000'
-    },
-    {
-        id: 3,
-        amount: '10000'
-    },
-    {
-        id: 4,
-        amount: '25000'
-    },
-    {
-        id: 5,
-        amount: '100000'
-    }
-]
-
 // radio button data
 const RADIO_DATA = [
     {
@@ -276,7 +251,7 @@ export default function FundSummary(props) {
                         </View>
 
                         {/* amount chip */}
-                        <AmountChip data={AMOUNT_DATA}
+                        <AmountChip 
                             onSelectAmount={_handleAmount} />
 
                         {

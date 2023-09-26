@@ -181,6 +181,7 @@ export default function PersonalFinance() {
                         prefixValue={'1. '}
                         selectedItem={selectedAnnualIncome}
                         itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
+                        textStyle={[Styles.InterMedium]}
                         onSelectItem={_handleSelectAnnualIncome}/>
                     
                     {/* outstanding loans */}
@@ -190,7 +191,8 @@ export default function PersonalFinance() {
                         data={OUTSTANDING_RADIO_DATA}
                         numColumns={2}
                         selectedItem={outStandingLoanStatus}
-                        itemStyle={[Styles.minWidth64, Styles.marginTop8, Styles.marginBottom8]}
+                        itemStyle={[Styles.minWidth64, Styles.marginTop8, Styles.marginBottom8, Styles.alignItemsCenter]}
+                        textStyle={[Styles.InterMedium]}
                         onSelectItem={_handleSelectOutStandingLoan}/>
                     
                     <RadioGroup hasPrefix={true}
@@ -200,6 +202,7 @@ export default function PersonalFinance() {
                         numColumns={2}
                         selectedItem={emergencyFundStatus}
                         itemStyle={[Styles.minWidth64, Styles.marginTop8, Styles.marginBottom8]}
+                        textStyle={[Styles.InterMedium]}
                         onSelectItem={_handleSelectEmergencyFund}/>
                     
                     {
@@ -235,6 +238,7 @@ export default function PersonalFinance() {
                         numColumns={2}
                         selectedItem={monthlySavings}
                         itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
+                        textStyle={[Styles.InterMedium]}
                         onSelectItem={_handleSelectMonthlySavings}/>
                     
                     {/* relatives are financially dependent */}
@@ -245,6 +249,7 @@ export default function PersonalFinance() {
                         numColumns={2}
                         selectedItem={relativesDependented}
                         itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
+                        textStyle={[Styles.InterMedium]}
                         onSelectItem={_handleDependentedRelativesStatus}/>
                     
                     {/* save button */}

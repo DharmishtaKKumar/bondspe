@@ -164,7 +164,6 @@ export default function DrawerContent({ navigation }) {
                         icon={'login'} />
 
 
-
                     <TouchableOpacity style={[Styles.marginTop58]} activeOpacity={CONSTANTS.activeOpacity}>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.underLine, Styles.marginLeft22]}>
                             Terms & conditions

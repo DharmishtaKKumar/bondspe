@@ -195,7 +195,7 @@ export default function Signup(props) {
                 </ScrollView>
 
 
-                <View style={[Styles.marginBottom24]}>
+                <View style={[Styles.marginBottom24,Styles.paddingHorizontal16]}>
                     {/* get otp button */}
                     <PrimaryButton label={"Get OTP"}
                         loading={apiLoading}
