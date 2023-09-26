@@ -1,0 +1,94 @@
+
+/*
+    File: refer.js
+    Description:  refer screen
+    Author URL: https://evoqins.com
+    Integration: NA
+    Version:V1.1
+*/
+
+import React from 'react';
+import { Text, View, KeyboardAvoidingView, TouchableOpacity, Linking, Image, SafeAreaView } from 'react-native';
+
+//manual imports
+import { Styles, COLORS, CONSTANTS } from '../../../Theme';
+import { Statusbar } from '../../Components/Banner';
+import { CustomHeader } from '../../../Navigator/Tab';
+
+export default function Refer() {
+
+    async function _openUrl() {
+        let url = `whatsapp://send?phone=${+91987654321}&text=${''}`
+        let indexFund_url = 'https://evoqins.com/'
+
+        const supported = await Linking.canOpenURL(url);
+        if (supported == true) {
+            await Linking.openURL(url);
+        } else {
+            await Linking.openURL(indexFund_url);
+        }
+    };
+
+    return (
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+            forceInset={CONSTANTS.forceInset}>
+            {/* status bar */}
+            <Statusbar />
+
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+                enabled={true}
+                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
+
+                {/* custom header */}
+                <CustomHeader type={1}
+                    label={"Refer a friend"} />
+
+                <View style={[Styles.paddingTop32, Styles.alignSelfCenter]}>
+                    <Image source={require('../../../Assets/images/refer.png')}
+                        resizeMode='contain'
+                        style={[Styles.heightWidth192]} />
+                </View>
+
+                <View style={[Styles.paddingTop24, Styles.paddingHorizontal16, Styles.marginRight88]}>
+                    <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                        Refer a Friend and Grow Your Wealth Together!
+                    </Text>
+                </View>
+
+                <View style={[Styles.paddingHorizontal16, Styles.paddingTop4]}>
+                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorLightBlack]}>
+                        Invite your friends to join
+                        <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                            IndexFund Sahi Hai </Text>
+                        and both of you can enjoy the journey to financial prosperity together.
+                    </Text>
+                </View>
+
+                {/* inviting links */}
+                <View style={[Styles.flexOne, Styles.justifyFlexEnd]}>
+                    <View style={[Styles.row, Styles.alignSelfCenter, Styles.alignItemsFlexEnd]}>
+                        <Icon name='share-line'
+                            size={CONSTANTS.Width24}
+                            color={COLORS.LIGHT_LITE_GREEN}
+                            style={[Styles.paddingRight8]} />
+                        <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsSemiBold, Styles.colorLightLiteGreen]}>
+                            Share invite link
+                        </Text>
+                    </View>
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        style={[Styles.row, Styles.marginBottom24, Styles.marginTop20, Styles.paddingVertical12, Styles.borderRadius24, Styles.marginHorizontal16, Styles.alignItemsCenter, Styles.justifyCenter, Styles.backgroundColorLightLiteGreen]}
+                        onPress={() => _openUrl()}>
+                        <Icon name='whatsApp'
+                            size={CONSTANTS.Width24}
+                            color={COLORS.WHITE}
+                            style={[Styles.paddingRight8]} />
+                        <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsSemiBold, Styles.colorWhite]}>
+                            Invite via whatsapp
+                        </Text>
+                    </TouchableOpacity>
+                </View>
+            </KeyboardAvoidingView>
+        </SafeAreaView>
+
+    )
+}

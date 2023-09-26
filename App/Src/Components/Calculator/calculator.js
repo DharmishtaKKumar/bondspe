@@ -35,11 +35,12 @@ export default function Calculator(props) {
     const selectTabRef = useRef(0);
 
     // useState variables
-    const [apiLoading, setApiLoading] = useState(false);
     const [sip, setSip] = useState(0);
+    const [sipTenure, setSipTenure] = useState(1);
     const [lumpsum, setLumpsum] = useState(0);
-    const [tenure, setTenure] = useState(1);
+    const [lumpsumTenure, setLumpsumTenure] = useState(1);
     const [annualStep, setAnnualStep] = useState(1);
+    const [stepSip, setStepSip] = useState(1);
     const [totalAmount, setTotalAmount] = useState(0);
     const [totalReturn, setTotalReturn] = useState(0);
     const [selectedTab, setSelectedTab] = useState(0);
@@ -54,7 +55,8 @@ export default function Calculator(props) {
     function _handleSelectTab(id) {
         selectTabRef.current = id;
         setSelectedTab(id);
-        setTenure(1);
+        setSipTenure(1);
+        setLumpsumTenure(1)
         setAnnualStep(1);
         setTotalAmount(0);
         setSip(0);
@@ -64,35 +66,37 @@ export default function Calculator(props) {
     }
 
     useEffect(() => {
-        let max_retruns = Math.max(...[indexFund,otherFund]);
-        console.log('max_retruns ::=>', max_retruns);
+        let max_retruns = Math.max(...[indexFund, otherFund]);
         setGraphHeights({
             index_fund: _getGraphHeight(indexFund, max_retruns),
             other_fund: _getGraphHeight(otherFund, max_retruns)
         })
-    }, [indexFund,otherFund]);
+    }, [indexFund, otherFund]);
 
 
+    // sip calculation
     useEffect(() => {
-        if (selectedTab == 0) {
-            let monthly_investment = sip; // Monthly investment amount
-            let annual_interest_rate_percent = 10; // Annual interest rate
-            let other_fund_interest_rate = 6; // other fund interest rate
-            let years = tenure; // Number of years
-            let step_up_rate_percent = annualStep; // Annual step-up rate
-            let inflation_rate_percent = 0; // Annual inflation rate
-            _calculateSip(monthly_investment, annual_interest_rate_percent, years, step_up_rate_percent, inflation_rate_percent);
-            _calculateSipOtherFund(monthly_investment, other_fund_interest_rate, years, step_up_rate_percent, inflation_rate_percent);
-        } else {
-            // calculate lumsum
-            let principal_amount = lumpsum;
-            let annual_interest_rate_percent = 10; // Annual interest rate
-            let other_fund_interest_rate = 6; // other fund interest rate
-            let years = tenure; // Number of years
-            _calculateLumsum(principal_amount, annual_interest_rate_percent, years);
-            _calculateLumsumOtherFund(principal_amount, other_fund_interest_rate, years);
-        }
-    }, [tenure, sip, annualStep, lumpsum]);
+        let monthly_investment = sip; // Monthly investment amount
+        let annual_interest_rate_percent = 10; // Annual interest rate
+        let other_fund_interest_rate = 6; // other fund interest rate
+        let years = sipTenure; // Number of years
+        let step_up_rate_percent = annualStep; // Annual step-up rate
+        let inflation_rate_percent = 0; // Annual inflation rate
+        _calculateSip(monthly_investment, annual_interest_rate_percent, years, step_up_rate_percent, inflation_rate_percent);
+        _calculateSipOtherFund(monthly_investment, other_fund_interest_rate, years, step_up_rate_percent, inflation_rate_percent);
+
+    }, [sipTenure, sip, annualStep]);
+
+    // lumpsum calculation
+    useEffect(() => {
+        // calculate lumsum
+        let principal_amount = lumpsum;
+        let annual_interest_rate_percent = 10; // Annual interest rate
+        let other_fund_interest_rate = 6; // other fund interest rate
+        let years = lumpsumTenure; // Number of years
+        _calculateLumsum(principal_amount, annual_interest_rate_percent, years);
+        _calculateLumsumOtherFund(principal_amount, other_fund_interest_rate, years);
+    }, [lumpsumTenure, lumpsum])
 
     // calculate sip 
     function _calculateSip(monthly_investment, annual_interest_rate, years, stepup_rate, inflation_rate) {
@@ -158,7 +162,6 @@ export default function Calculator(props) {
     function _calculateLumsumOtherFund(principal_amount, annual_rate, years) {
         // Convert the annual rate to decimal
         const rate = annual_rate / 100;
-
         // Calculate the future value
         const future_value = principal_amount * Math.pow(1 + rate, years);
         setOtherFund(future_value.toFixed(2));
@@ -170,8 +173,14 @@ export default function Calculator(props) {
     function _handleSlider(step, type) {
         if (type == 1) {
             setAnnualStep(step);
+        } else if (type == 2) {
+            if (selectedTab == 0) {
+                setSipTenure(step);
+            } else {
+                setLumpsumTenure(step);
+            }
         } else {
-            setTenure(step);
+            setStepSip(step);
         }
     }
 
@@ -191,51 +200,33 @@ export default function Calculator(props) {
         return calculated_height;
     }
 
-    function Calculator(props) {
+    function CalculateResult(props) {
         return (
-            <View style={[Styles.justifyFlexEnd, Styles.marginTop24]}>
-                <View style={[Styles.row, Styles.spaceAround, Styles.alignItemsFlexEnd, Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginTop24]}>
-                    <View style={[Styles.height109, Styles.center, Styles.justifyFlexEnd]}>
-                        <Text style={[Styles.InterMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                            ₹<Text style={[Styles.poppinsMedium]}>{props.data?.indexFund < 100000 ? _formatToRupees(props.data?.indexFund) : _amountInWords(props.data?.indexFund)}</Text>
-                        </Text>
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorSeeGreen, Styles.marginTop4]}>
-                            Avg. 14.5% returns
-                        </Text>
-
-                        <View style={[Styles.Width35, Styles.backgroundColorGreen, Styles.marginTop4, { height: (graphHeights.index_fund > 0) ? `${graphHeights.index_fund} %` : '20%' }]} />
-                    </View>
-                    <View style={[Styles.height109, Styles.center, Styles.justifyFlexEnd]}>
-                        <Text style={[Styles.InterMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                            ₹<Text style={[Styles.poppinsMedium]}>{props.data?.otherFund < 100000 ? _formatToRupees(props.data?.otherFund) : _amountInWords(props.data?.otherFund)}</Text>
-                        </Text>
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorSeeGreen, Styles.marginTop4]}>
-                            Avg. 14.5% returns
-                        </Text>
-
-                        <View style={[Styles.Width35, Styles.backgroundColorLevenderMist, Styles.marginTop4, { height: (graphHeights.other_fund > 0) ? `${graphHeights.other_fund} %` : '20%' }]} />
-                    </View>
-                </View>
-                <View style={[Styles.row, Styles.spaceAround, Styles.marginTop8]}>
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlue, Styles.paddingLeft16]}>
-                        Index funds
+            <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginTop16, Styles.marginVertical16]}>
+                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                    Invested amount
+                </Text>
+                <Text style={[Styles.InterMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>₹
+                    <Text style={[Styles.poppinsMedium,]}>
+                        {totalAmount}
                     </Text>
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLightBlack]}>
-                        Other mutual funds
-                    </Text>
-                </View>
+                </Text>
             </View>
-
         )
 
     }
-    
+
     return (
         <View>
             {/* spi/ lumpsum calculator */}
-            <SectionTitle title={props.type == 1 ? 'SIP/Lumpsum calculator' : 'Return calculator'} />
+            {
+                (props.type != 3) &&
+                <SectionTitle title={props.type == 1 ? 'SIP/Lumpsum calculator' : 'Return calculator'} />
 
-            <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.marginHorizontal16]} >
+            }
+
+
+            <View style={[(props.type != 3) && [Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.marginHorizontal16]]} >
 
                 {/* custom tab bar */}
                 <CustomTab data={TAB_DATA}
@@ -246,7 +237,7 @@ export default function Calculator(props) {
 
                     {/* sip input */}
                     <AmountTextInput id={(selectedTab == 0) ? 'sip' : 'lumpsum'}
-                        label={(selectedTab == 0) ? 'Monthly investment amount' : 'One time investment amount'}
+                        label={(selectedTab == 0) ? 'Monthly investment amount' : 'Total investment amount'}
                         placeHolder={'50,000'}
                         value={(selectedTab == 0) ? sip : lumpsum}
                         error={sipError}
@@ -265,11 +256,11 @@ export default function Calculator(props) {
 
                     {/* annual step up slider */}
                     <Fragment>
-                        {(selectedTab == 0) &&
+                        {(selectedTab == 0 || props.type == 3) &&
                             <Fragment>
                                 <View style={[Styles.row, Styles.spaceBetween]}>
                                     <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                        Annual step up(%)
+                                        {(props.type == 3) ? 'Expected return rate(p.a)' : 'Annual step up(%)'}
                                     </Text>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
                                         {annualStep}%
@@ -277,11 +268,11 @@ export default function Calculator(props) {
                                 </View>
                                 <CustomerSlider
                                     min={1}
-                                    max={100}
+                                    max={50}
                                     values={[annualStep]}
                                     type={1}
-                                    sliderLength={CONSTANTS.Width295}
-                                    step={1}
+                                    sliderLength={(props.type == 3) ? CONSTANTS.Width327 : CONSTANTS.Width295}
+                                    step={0.5}
                                     onValuesChange={(value) => _handleSlider(value, 1)} />
                             </Fragment>
                         }
@@ -291,33 +282,55 @@ export default function Calculator(props) {
 
                     {/* tenure slider*/}
                     <Fragment>
-                        <View style={[Styles.row, Styles.spaceBetween, (selectedTab == 0) && Styles.marginTop16]}>
+                        <View style={[Styles.row, Styles.spaceBetween, (selectedTab == 0 || props.type == 3) && Styles.marginTop16]}>
                             <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                Tenure
+                                {(props.type == 3) ? 'Time period' : 'Tenure'}
                             </Text>
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                {tenure}Y
+                                {(selectedTab == 0) ? sipTenure : lumpsumTenure}Y
                             </Text>
                         </View>
                         <CustomerSlider
                             min={1}
-                            max={15}
-                            values={[tenure]}
+                            max={40}
+                            values={(selectedTab == 0) ? [sipTenure] : [lumpsumTenure]}
                             type={2}
-                            sliderLength={CONSTANTS.Width295}
+                            sliderLength={(props.type == 3) ? CONSTANTS.Width327 : CONSTANTS.Width295}
                             step={1}
                             onValuesChange={(value) => _handleSlider(value, 2)} />
                     </Fragment>
 
+                    {/* step up SIP*/}
                     {
-                        props.type == 1 ?
-                            null
-                            :
-                            <Fragment>
-                                <Text style={[Styles.fontSize10, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorLiteLightGrey, Styles.marginTop8]}>
-                                    *Estimated return is calculated based on the funds 2y returns: 12.5%.
+                        (selectedTab == 0 && props.type == 3) &&
+                        <Fragment>
+                            <View style={[Styles.row, Styles.spaceBetween, (selectedTab == 0) && Styles.marginTop16]}>
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                    Step up SIP(%)
                                 </Text>
-                            </Fragment>
+                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
+                                    {stepSip}%
+                                </Text>
+                            </View>
+                            <CustomerSlider
+                                min={1}
+                                max={40}
+                                values={(selectedTab == 0) ? [sipTenure] : [lumpsumTenure]}
+                                type={2}
+                                sliderLength={CONSTANTS.Width327}
+                                step={1}
+                                onValuesChange={(value) => _handleSlider(value, 3)} />
+                        </Fragment>
+                    }
+
+
+                    {
+                        (props.type == 2) &&
+                        <Fragment>
+                            <Text style={[Styles.fontSize10, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorLiteLightGrey, Styles.marginTop8]}>
+                                *Estimated return is calculated based on the funds 2y returns: 12.5%.
+                            </Text>
+                        </Fragment>
                     }
 
                     <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginTop16, Styles.marginVertical16]}>
@@ -355,7 +368,7 @@ export default function Calculator(props) {
                 </View>
 
                 {
-                    props.type == 1 &&
+                    (props.type == 1) &&
                     <Fragment>
                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.colorBlack, Styles.lineHeight18, Styles.marginTop16, Styles.paddingHorizontal16]}>
                             Returns comparison
@@ -365,19 +378,100 @@ export default function Calculator(props) {
                         </Text>
 
                         {/* return caparison chart */}
-                        <Calculator
-                            data={{
-                                indexFund: indexFund,
-                                otherFund: otherFund
-                            }} />
+
+                        <View style={[Styles.justifyFlexEnd, Styles.marginTop24]}>
+                            <View style={[Styles.row, Styles.spaceAround, Styles.alignItemsFlexEnd, Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginTop24]}>
+                                <View style={[Styles.height109, Styles.center, Styles.justifyFlexEnd]}>
+                                    <Text style={[Styles.InterMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                        ₹<Text style={[Styles.poppinsMedium]}>{indexFund < 100000 ? _formatToRupees(indexFund) : _amountInWords(indexFund)}</Text>
+                                    </Text>
+                                    <Fragment>
+                                        {
+                                            (indexFund > 0) &&
+                                            <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorSeeGreen, Styles.marginTop4]}>
+                                                Avg. 14.5% returns
+                                            </Text>
+                                        }
+                                    </Fragment>
+                                    <View style={[Styles.Width35, Styles.backgroundColorGreen, Styles.marginTop4, { height: (graphHeights.index_fund > 0) ? `${graphHeights.index_fund} %` : '20%' }]} />
+                                </View>
+                                <View style={[Styles.height109, Styles.center, Styles.justifyFlexEnd]}>
+                                    <Text style={[Styles.InterMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                        ₹<Text style={[Styles.poppinsMedium]}>{otherFund < 100000 ? _formatToRupees(otherFund) : _amountInWords(otherFund)}</Text>
+                                    </Text>
+
+                                    <Fragment>
+                                        {
+                                            (otherFund > 0) &&
+                                            <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorSeeGreen, Styles.marginTop4]}>
+                                                Avg. 14.5% returns
+                                            </Text>
+                                        }
+                                    </Fragment>
+                                    <View style={[Styles.Width35, Styles.backgroundColorLevenderMist, Styles.marginTop4, { height: (graphHeights.other_fund > 0) ? `${graphHeights.other_fund} %` : '20%' }]} />
+                                </View>
+                            </View>
+                            <View style={[Styles.row, Styles.spaceAround, Styles.marginTop8]}>
+                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlue, Styles.paddingLeft16]}>
+                                    Index funds
+                                </Text>
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLightBlack]}>
+                                    Other mutual funds
+                                </Text>
+                            </View>
+                        </View>
+
 
                         <View style={[Styles.marginTop32, Styles.paddingHorizontal16, Styles.marginBottom16]}>
                             <PrimaryButton label={"Explore fund"}
-                                loading={apiLoading}
                                 isDisabled={false}
                                 onPress={() => _handleSignout()} />
                         </View>
                     </Fragment>
+                }
+
+                {(props.type == 3) &&
+                    <View style={[Styles.marginHorizontal16, Styles.backgroundColorSmokeWhite, Styles.padding16, Styles.borderRadius16]}>
+                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>
+                            Returns Breakdown
+                        </Text>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorLiteLightGrey, Styles.marginTop8]}>
+                            *The estimated returns are determined by analyzing {'\n'}the historical returns of the mutual funds.
+                        </Text>
+                        <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop16]}>
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLiteLightGrey]}>
+                                0
+                            </Text>
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLiteLightGrey]}>
+                                5L
+                            </Text>
+                        </View>
+
+                        <View style={[Styles.height40, Styles.fullWidth, Styles.borderRadius12, Styles.backgroundColorMantis, , Styles.marginTop8]}>
+                            <View style={[Styles.height40, , Styles.backgroundColorBlue, Styles.borderTopLeftRadius12, Styles.borderBottomLeftRadius12, { width: '80%' }]}>
+
+                            </View>
+
+                        </View>
+
+                        <View style={[Styles.row, Styles.marginTop16]}>
+                            <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                <View style={[Styles.heightWidth12, Styles.borderRadius12, Styles.backgroundColorBlue, Styles.marginRight8]}>
+                                </View>
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>
+                                    Invst. amount
+                                </Text>
+                            </View>
+                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginLeft16]}>
+                                <View style={[Styles.heightWidth12, Styles.borderRadius12, Styles.backgroundColorMantis, Styles.marginRight8]}>
+                                </View>
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>
+                                    Est. returns
+                                </Text>
+                            </View>
+                        </View>
+
+                    </View>
                 }
             </View>
         </View>

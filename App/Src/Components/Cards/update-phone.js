@@ -9,13 +9,17 @@
 
 import React, { useEffect, useState, useRef } from "react";
 import { View, Text, Image, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, ScrollView, Modal } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../Button";
-import { CustomTextInput } from "../FormElement";
+import { CustomTextInput, OTPInput, PhoneInput } from "../FormElement";
 
 export default function UpdatePhoneModal(props) {
+
+    //navigation 
+    const navigation = useNavigation();
 
     //useref variables
     const numberRef = useRef();
@@ -24,20 +28,38 @@ export default function UpdatePhoneModal(props) {
     const [apiLoading, setApiLoading] = useState(false);
     const [visible, setVisible] = useState(props.show);
     const [number, setNumber] = useState('');
+    const [numberError, setNumberError] = useState('');
     const [focusId, setFocusId] = useState('');
+    const [otp, setOtp] = useState('');
+    const [otpError, setOtpError] = useState('');
+    const [resend, setResend] = useState(null);
+    const [second, setSecond] = useState(0);
+    const [invalidOtp, setInvalidOtp] = useState(false);
+    const [validNumber, setValidNumber] = useState(false);
 
+
+    // clear number error
     useEffect(() => {
-        setVisible(props.show);
-    }, []);
+        if (/^[6-9]\d{9}$/gi.test(number)) {
+            setValidNumber(true);
+        } else {
+            setValidNumber(false);
+        }
+        setNumberError('');
+    }, [number]);
+
+    // Set seconds
+    useEffect(() => {
+        if (second > 0) {
+            setTimeout(() => setSecond(second - 1), 1000);
+        } else {
+            setResend('');
+        }
+    }, [second]);
 
     // handling go back
     const _goBack = () => {
         props.onClose();
-    }
-
-    const _handleSendOtp = () => {
-        if (number.length == 0) {
-        }
     }
 
     // text input functions for focus
@@ -48,6 +70,46 @@ export default function UpdatePhoneModal(props) {
     // text input functions for blur
     const _onBlurAnimation = () => {
         setFocusId('');
+    }
+
+
+    const _handleUpdateOtp = (status, data) => {
+        setOtpError('');
+        if (status) {
+            setOtp(data);
+        }
+    }
+
+    // handle send otp
+    function _handleSendOtp() {
+        _handleResendOtp();
+    }
+
+    // handle resend otp
+    function _handleResendOtp() {
+        setResend('RESEND');
+        setSecond(60);
+        console.log('handle resend otp');
+    }
+
+
+    const validateFields = () => {
+        if (number.length == 0) {
+            setNumberError('Number cannot be empty');
+            return false;
+        }
+        else if (/^[6-9]\d{9}$/gi.test(number) == false) {
+            setNumberError('Number is not valid');
+            return false;
+        }
+        return true;
+    }
+
+    const _handleUpdate = () => {
+        const is_valid = validateFields();
+        if (is_valid == true) {
+            // navigation.navigate('')
+        }
     }
 
     return (
@@ -62,78 +124,102 @@ export default function UpdatePhoneModal(props) {
                 <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
             </TouchableWithoutFeedback>
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 enabled={true}
-                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
+                style={[Styles.flexGrowOne, Styles.backgroundColorBlur, Styles.justifyFlexEnd]}>
 
-                <ScrollView bounces={false}
-                    overScrollMode={'never'}
-                    keyboardShouldPersistTaps={'always'}
-                    contentContainerStyle={Styles.flexGrowOne}
-                    showsVerticalScrollIndicator={false}>
-                    <View style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                        <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24, Styles.paddingHorizontal16]}>
-                            <View style={[Styles.row, Styles.spaceBetween]}>
-                                <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                    Edit phone number
+                <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24]}>
+                    <View style={[Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
+                        <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                            Edit phone number
+                        </Text>
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={() => _goBack()}>
+                            <Icon name={'close'}
+                                size={CONSTANTS.Width20}
+                                style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2, Styles.colorBlack]} />
+                        </TouchableOpacity>
+                    </View>
+
+                    <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
+                        <CustomTextInput id={'number'}
+                            label={'Phone number'}
+                            placeholder={'7878787878'}
+                            value={number}
+                            focusId={focusId}
+                            editable={true}
+                            inputRef={numberRef}
+                            placeholderTextColor={COLORS.LIGHT_GREY}
+                            onFocus={() => _onFocusAnimation('number')}
+                            onEndEditing={() => _onBlurAnimation()}
+                            onSubmitEditing={() => numberRef.current.focus()}
+                            returnKeyType={'next'}
+                            keyboardType={'number-pad'}
+                            secureTextEntry={false}
+                            autoCompleteType={'off'}
+                            selectionColor={COLORS.GREY}
+                            error={numberError}
+                            maxLength={10}
+                            validInput={false}
+                            inputbutton={true}
+                            disableButton={validNumber}
+                            onSendOtp={_handleSendOtp}
+                            onChangeText={value => {
+                                setNumber(value);
+                            }} />
+                    </View>
+
+                    {/* otp input */}
+                    {
+                        // (otp)&&
+                        <View>
+                        <OTPInput
+                            onChangeOTP={_handleUpdateOtp}
+                            label={"OTP received on phone number*"}
+                            error={otpError}
+                            pinInvalid={invalidOtp} />
+
+                        <View style={[Styles.row, Styles.paddingHorizontal16]}>
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
+                                Time remaining {second}
+                            </Text>
+
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={_handleResendOtp}
+                                style={[Styles.paddingLeft32, Styles.column, Styles.paddingTop4]}>
+                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
+                                    Resend OTP
                                 </Text>
-                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    onPress={() => _goBack()}>
-                                    <Icon name={'close'}
-                                        size={CONSTANTS.Width20}
-                                        style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2, Styles.colorBlack]} />
-                                </TouchableOpacity>
-                            </View>
+                                <View style={[Styles.borderBottomWidth1, Styles.borderColorBlue]} />
+                            </TouchableOpacity>
+                        </View>
 
-                            <View style={[Styles.paddingTop16]}>
-                                <CustomTextInput id={'number'}
-                                    label={'Phone number'}
-                                    placeholder={'7878787878'}
-                                    value={number}
-                                    autoCapitalize='none'
-                                    focusId={focusId}
-                                    editable={true}
-                                    inputRef={numberRef}
-                                    placeholderTextColor={COLORS.LIGHT_GREY}
-                                    onFocus={() => _onFocusAnimation('email')}
-                                    onEndEditing={() => _onBlurAnimation()}
-                                    onSubmitEditing={() => otpRef.current.focus()}
-                                    returnKeyType={'next'}
-                                    keyboardType={'number-pad'}
-                                    secureTextEntry={false}
-                                    autoCompleteType={'off'}
-                                    selectionColor={COLORS.GREY}
-                                    maxLength={10}
-                                    validInput={false}
-                                    inputbutton={true}
-                                    onSendOtp={_handleSendOtp}
-                                    onChangeText={value => {
-                                        setNumber(value);
-                                    }} />
+                    </View>
+                    }
+                   
+                    <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
+                        <View style={[Styles.flexOne, Styles.paddingRight8]}>
+                            <SecondaryButton
+                                label={'Cancel'}
+                                loading={apiLoading}
+                                isDisabled={false}
+                                onPress={_goBack} />
+                        </View>
 
-                            </View>
-
-
+                        <View style={[Styles.flexOne]}>
+                            <PrimaryButton
+                                label={"Update"}
+                                loading={apiLoading}
+                                isDisabled={false}
+                                onPress={_handleUpdate}
+                            />
                         </View>
                     </View>
-                </ScrollView>
-
-                <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
-                    <View style={[Styles.flexOne, Styles.paddingRight8]}>
-                        <SecondaryButton
-                            label={'Cancel'}
-                            loading={apiLoading}
-                            isDisabled={false} />
-                    </View>
-
-                    <View style={[Styles.flexOne]}>
-                        <PrimaryButton
-                            label={"Update"}
-                            loading={apiLoading}
-                            isDisabled={false} />
-                    </View>
                 </View>
+
+
+
             </KeyboardAvoidingView>
-        </Modal>
+        </Modal >
     )
 }

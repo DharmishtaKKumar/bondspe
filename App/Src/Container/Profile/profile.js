@@ -51,8 +51,9 @@ export default function Profile() {
                             style={[Styles.borderRadius16, Styles.marginHorizontal16]}>
                             <View style={[Styles.paddingVertical16, Styles.paddingHorizontal16]}>
                                 <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                    <Icon name={'profile-coloured'}
+                                    <Icon name={'user-profile'}
                                         size={CONSTANTS.Width32}
+                                        color={COLORS.BLUE}
                                         style={[Styles.backgroundColorDarkBlue, Styles.paddingHorizontal12, Styles.borderRadius12, Styles.paddingVertical8]} />
                                     <View style={[Styles.column, Styles.paddingLeft8]}>
                                         <Text style={[Styles.fontSize18, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack]}>

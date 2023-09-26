@@ -16,16 +16,13 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Provider as ReduxProvider } from 'react-redux';
 import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
 
-
-
-
-
 // manual import
-import { Home, goals } from '../Src/Container/Home';
+import { Home, Goals } from '../Src/Container/Home';
 import { FundDetail, Funds, FundSummary } from '../Src/Container/Funds';
 import { EditSip, Listing } from '../Src/Container/SIP';
 import { OrderDetail, OrdersListing } from '../Src/Container/Order';
-import { Profile } from '../Src/Container/Profile';
+import { Profile, AccountSettings, Notification } from '../Src/Container/Profile';
+import { Nominees, Refer } from '../Src/Container/Other';
 import { Portfolio } from '../Src/Container/Portfolio';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin } from '../Src/Container/Auth';
 import { Store } from '../Store';
@@ -33,12 +30,13 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 import { COLORS, CONSTANTS } from '../Theme';
 import DrawerContent from './Drawer/drawer-content';
 import { TabElement } from './Tab';
-import { Address, BankDetails, KycSummary, NomineeDetail, VerifyPan, personaldetails, IpvScreen } from '../Src/Container/KYC';
+import { Address, BankDetails, KycSummary, NomineeDetail, VerifyPan, PersonalDetails, IpvScreen } from '../Src/Container/KYC';
 import { PersonalFinance, RiskAssessment, SelfEvaluation, RiskScore } from '../Src/Container/Risk-Profiling';
-
+import { AboutUs, Calculators } from '../Src/Container/Other';
 
 // hide warnings
 LogBox.ignoreAllLogs();
+
 // import iconmoon
 import icoMoonConfig from '../../App/Assets/icomoon/selection';
 Icon = createIconSetFromIcoMoon(icoMoonConfig);
@@ -67,8 +65,6 @@ function DrawerScreen() {
                 },
                 drawerType: 'front',
                 swipeEnabled: false, // drawer swiped off
-                // swipeEdgeWidth: 100,
-
             }}>
             <Stack.Screen name='Tabs'
                 component={Tabs}
@@ -107,7 +103,7 @@ function Tabs() {
 
 
             <Tab.Screen name='lifegoals'
-                component={goals}
+                component={Goals}
                 options={({ route }) => ({
                     tabBarIcon: ({ tintColor, focused }) => (
                         <TabElement index={1} isFocused={focused} />
@@ -268,8 +264,8 @@ function SingIn() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
-            <Stack.Screen name='personaldetails'
-                component={personaldetails}
+            <Stack.Screen name='personalDetails'
+                component={PersonalDetails}
                 options={{
                     headerShown: false,
                     gestureEnabled: true,
@@ -342,6 +338,36 @@ function SingIn() {
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
+            <Stack.Screen name='accountSettings'
+                component={AccountSettings}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='notification'
+                component={Notification}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='refer'
+                component={Refer}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='aboutUs'
+                component={AboutUs}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='nominees'
+                component={Nominees}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />                
             <Stack.Screen name='personalFinance'
                 component={PersonalFinance}
                 options={{
@@ -366,10 +392,15 @@ function SingIn() {
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
+            <Stack.Screen name='calculator'
+                component={Calculators}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
         </Stack.Navigator>
     )
 }
-
 
 
 export default function App() {
@@ -452,7 +483,7 @@ export default function App() {
         try {
             await EncryptedStorage.removeItem("@ACCESS_TOKEN");
         } catch (error) {
-            console.log("error occurce to clear EncryptedStorage");
+            console.log("error occur to clear EncryptedStorage");
         }
     }
 

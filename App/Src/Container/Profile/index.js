@@ -7,5 +7,7 @@
 */
 
 import Profile from "./profile";
+import AccountSettings from "./account-settings";
+import Notification from "./notification";
 
-export { Profile };
+export { Profile, AccountSettings, Notification };

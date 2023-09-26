@@ -1,0 +1,177 @@
+
+
+/* File : account-settings.js
+ * Description :  account-settings screen
+ *  Author URI : https://evoqins.com
+ * Integrations :
+ * Version : v1.1
+*/
+
+
+import React, { Fragment, memo, useEffect, useState } from "react";
+import { View, Text, SafeAreaView, TouchableOpacity, FlatList, ScrollView, KeyboardAvoidingView,Keyboard } from "react-native";
+import { useNavigation } from "@react-navigation/native";
+import SplashScreen from "react-native-splash-screen";
+
+
+//manual imports
+import { Styles, COLORS, CONSTANTS } from "../../../Theme";
+import { CustomHeader } from "../../../Navigator/Tab";
+import { SectionTitle, OTPInput } from "../../Components/FormElement";
+import { PrimaryButton } from "../../Components/Button";
+
+
+export default function AccountSettings() {
+
+    // useState variables
+    const [oldPin, setOldPin] = useState('');
+    const [oldPinError, setOldPinError] = useState('');
+    const [newPin, setNewPin] = useState('');
+    const [newPinError, setNewPinError] = useState('');
+    const [confirmPin, setConfirmPin] = useState('');
+    const [confirmPinError, setConfirmPinError] = useState('');
+    const [focusNewPin, setFocusNewPin] = useState(false);
+    const [focusConfirmPin, setFocusConfirmPin] = useState(false);
+
+
+
+
+    useEffect(() => {
+        SplashScreen.hide();
+    }, []);
+
+
+    // handle update OTP
+    const _handleOldPin = (status, data) => {
+        if (status) {
+            setOldPin(data);
+            setFocusNewPin(true);
+        }
+        setOldPinError('');
+    }
+
+    const _handleNewPin = (status, data) => {
+        if (status) {
+            console.log('new pin data ::=>', data);
+            setNewPin(data);
+            setFocusNewPin(false);
+            setFocusConfirmPin(true);
+        }
+        setNewPinError('');
+    }
+
+    const _handleConfirmPin = (status, data) => {
+        if (status) {
+            console.log('new pin data ::=>', data);
+            setConfirmPin(data);
+            setFocusConfirmPin(true);
+        }
+        setConfirmPinError('');
+    }
+
+    // handle update pin 
+    const _handleUpdatPin = () => {
+        Keyboard.dismiss();
+        let valid = _handleValidation();
+        if (valid) {
+        }
+    }
+
+    // validation function
+    function _handleValidation() {
+        if (oldPin.length != 4) {
+            setOldPinError('Invalid old  pin');
+            return false;
+        } else if (newPin.length != 4) {
+            setNewPinError('Invalid new pin');
+            return false;
+        } else if (newPin.length == confirmPin.length) {
+            setNewPinError('new pin and confirm pin not matching');
+            return false;
+        } else if (confirmPin.length != 4) {
+            setConfirmPinError('Invalid confirm pin');
+            return false;
+        }
+        return true;
+    }
+
+    return (
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
+            forceInset={CONSTANTS.forceInset}>
+
+            {/* custom header */}
+            <CustomHeader type={1}
+                label={"Account settings"} />
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+                enabled={true}
+                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
+
+                <ScrollView style={[Styles.flexOne]}
+                    keyboardShouldPersistTaps={'always'}
+                    bounces={false}
+                    showsVerticalScrollIndicator={false}
+                    contentContainerStyle={[Styles.flexGrowOne]}
+                    overScrollMode={'never'}>
+
+                    <View style={[Styles.marginTop24]}>
+                        {/* section title */}
+                        <SectionTitle title={'Change PIN'} />
+
+                        <View style={[Styles.marginHorizontal16, Styles.borderRadius16, Styles.paddingVertical16, Styles.backgroundColorSmokeWhite]}>
+                            {/* old pin input */}
+                            <OTPInput onChangeOTP={_handleOldPin}
+                                label={"Enter your old PIN*"}
+                                error={oldPinError} />
+
+                            {/* new pin input */}
+                            <OTPInput onChangeOTP={_handleNewPin}
+                                label={"Set new 4 digit PIN*"}
+                                onFocus={focusNewPin}
+                                error={newPinError} />
+
+                            {/* confirm pin input */}
+                            <OTPInput onChangeOTP={_handleConfirmPin}
+                                label={"Confirm your 4 digit PIN*"}
+                                onFocus={focusConfirmPin}
+                                error={confirmPinError} />
+
+                            {/* update pin Button */}
+                            <View style={[Styles.paddingHorizontal16]}>
+                                {/* Continue button */}
+                                <PrimaryButton label={"Update PIN"}
+                                    onPress={_handleUpdatPin} />
+                            </View>
+                        </View>
+
+                        {/* screen lock */}
+                        <View style={[Styles.paddingTop16]}>
+                            <SectionTitle title={'Screen lock'} />
+
+                            <View style={[Styles.row, Styles.marginHorizontal16, Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite]}>
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack]}>
+                                    Unlock with Biometric
+                                </Text>
+
+                            </View>
+                        </View>
+
+                        {/* Push notification settings */}
+                        <View style={[Styles.paddingTop16, Styles.paddingBottom16]}>
+                            <SectionTitle title={'Push notification settings'} />
+
+                            <View style={[Styles.row, Styles.marginHorizontal16, Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite]}>
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack]}>
+                                    Push notification
+                                </Text>
+                            </View>
+                        </View>
+
+
+                    </View>
+                </ScrollView>
+            </KeyboardAvoidingView>
+
+        </SafeAreaView>
+
+    )
+}
