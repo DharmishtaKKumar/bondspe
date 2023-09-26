@@ -31,7 +31,8 @@ import { COLORS, CONSTANTS } from '../Theme';
 import DrawerContent from './Drawer/drawer-content';
 import { TabElement } from './Tab';
 import { Address, BankDetails, KycSummary, NomineeDetail, VerifyPan, PersonalDetails, IpvScreen } from '../Src/Container/KYC';
-
+import { PersonalFinance, RiskAssessment, SelfEvaluation, RiskScore } from '../Src/Container/Risk-Profiling';
+import { AboutUs, Calculators } from '../Src/Container/Other';
 
 // hide warnings
 LogBox.ignoreAllLogs();
@@ -64,8 +65,6 @@ function DrawerScreen() {
                 },
                 drawerType: 'front',
                 swipeEnabled: false, // drawer swiped off
-                // swipeEdgeWidth: 100,
-
             }}>
             <Stack.Screen name='Tabs'
                 component={Tabs}
@@ -357,18 +356,51 @@ function SingIn() {
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
+            <Stack.Screen name='aboutUs'
+                component={AboutUs}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
             <Stack.Screen name='nominees'
                 component={Nominees}
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
+                }} />                
+            <Stack.Screen name='personalFinance'
+                component={PersonalFinance}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
                 }} />
-
-
+            <Stack.Screen name='riskAssessment'
+                component={RiskAssessment}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='selfEvaluation'
+                component={SelfEvaluation}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='riskScore'
+                component={RiskScore}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='calculator'
+                component={Calculators}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
         </Stack.Navigator>
     )
 }
-
 
 
 export default function App() {
@@ -451,7 +483,7 @@ export default function App() {
         try {
             await EncryptedStorage.removeItem("@ACCESS_TOKEN");
         } catch (error) {
-            console.log("error occurce to clear EncryptedStorage");
+            console.log("error occur to clear EncryptedStorage");
         }
     }
 

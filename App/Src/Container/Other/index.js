@@ -1,4 +1,3 @@
-
 /*
     File: index.js
     Description:  index file for Other
@@ -9,5 +8,7 @@
 
 import Refer from "./refer";
 import Nominees from "./nominees";
+import AboutUs from "./about-us";
+import Calculators from "./calculator";
 
-export { Refer, Nominees };
+export { Refer, Nominees, AboutUs, Calculators };
