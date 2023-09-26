@@ -286,6 +286,15 @@ export default StyleSheet.create({
 	backhroundcolorMixedBlue: {
 		backgroundColor: COLOURS.MIXED_BLUE
 	},
+	backgroundColorIguanaGreen: {
+		backgroundColor: COLOURS.IGUANA_GREEN
+	},
+	backgroundColorOrangeYellow: {
+		backgroundColor: COLOURS.ORANGE_YELLOW
+	},
+	backgroundColorFuzzyRed: {
+		backgroundColor: COLOURS.FUZZY_RED
+	},
 
 	// font size
 	fontSize9: {

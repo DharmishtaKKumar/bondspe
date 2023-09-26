@@ -15,6 +15,7 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { CustomHeader } from "../../../Navigator/Tab";
 import { Statusbar } from "../../Components/Banner";
 import { KYCStepProgressCard, RateCard, ProgressBarCard } from "../../Components/Cards";
+import { RiskometerChart } from "../../Components/Chart";
 import { RadioGroup, SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 
@@ -85,10 +86,11 @@ export default function RiskScore() {
                         Lorem Ipsum is simply dummy text of the printing and typesetting industry.
                         </Text>
 
-                        <View style={[Styles.width328, Styles.height164, Styles.marginTop16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.center, Styles.borderWidth1]}>
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.colorDarkishGrey]}>
+                        <View style={[Styles.width328, Styles.height164, Styles.marginTop16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.center]}>
+                            {/* <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.colorDarkishGrey]}>
                                 {'Gauge Chart'}
-                            </Text>
+                            </Text> */}
+                            <RiskometerChart />
                         </View>
                     </View>
 

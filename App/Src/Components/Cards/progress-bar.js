@@ -63,7 +63,7 @@ function ProgressBarCard(props) {
                                 <View style={[Styles.row, Styles.spaceBetween, (index == data.length - 1) ? Styles.marginTop8 : Styles.marginVertical8, Styles.alignItemsCenter]} 
                                     key={index}>
                                         {/* legend and label */}
-                                        <View style={[Styles.row, Styles.height24, Styles.spaceBetween, Styles.alignItemsCenter]}>
+                                        <View style={[Styles.row, Styles.height24, Styles.spaceBetween,]}>
                                             <View style={[Styles.heightWidth24, Styles.center, Styles.marginRight4]}>
                                                 <View style={[Styles.heightWidth10, Styles.borderRadius24, {backgroundColor: item_color}]} />
                                             </View>

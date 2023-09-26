@@ -290,6 +290,15 @@ export default StyleSheet.create({
 	backgroundColorFireBrick: {
 		...BASE.backgroundColorFireBrick
 	},
+	backgroundColorIguanaGreen: {
+		...BASE.backgroundColorIguanaGreen
+	},
+	backgroundColorOrangeYellow: {
+		...BASE.backgroundColorOrangeYellow
+	},
+	backgroundColorFuzzyRed: {
+		...BASE.backgroundColorFuzzyRed
+	},
 
 
 	// font size

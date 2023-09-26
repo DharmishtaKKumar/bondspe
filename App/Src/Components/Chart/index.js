@@ -7,5 +7,6 @@
 */
 
 import AreaChart from "./area-chart";
+import RiskometerChart from "./riskometer"
 
-export {AreaChart}
+export {AreaChart, RiskometerChart}
