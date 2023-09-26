@@ -12,7 +12,7 @@ import { View, Text, Image, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 //manual imports 
-import { Styles, CONSTANTS } from "../../../Theme";
+import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 
 export default function OrderCard(props) {
 
@@ -50,9 +50,33 @@ export default function OrderCard(props) {
                 </Text>
                 {
                     props.type == 2 ?
-                        <Text style={[Styles.fontSize14, Styles.lineHeight22, props.status == 'Failed' ? [Styles.colorTomatoRed] : props.status == 'Pending' ? [Styles.colorOrangeYellow] : [Styles.colorGreen], Styles.poppinsMedium]}>
-                            {props.status}
-                        </Text>
+                        <View style={[Styles.row, Styles.alignItemsCenter]}>
+                            {
+                                props.status == 'Failed' ?
+                                    <Icon name={'close-circle'}
+                                        color={COLORS.TOMATO_RED}
+                                        size={CONSTANTS.Width16}
+                                        style={[Styles.paddingRight8]} />
+                                    :
+                                    props.status == 'Pending' ?
+
+                                        <Icon name={'clock'}
+                                            color={COLORS.ORANGE_YELLOW}
+                                            size={CONSTANTS.Width16}
+                                            style={[Styles.paddingRight8]} />
+                                        :
+
+                                        <Icon name={'valid-check'}
+                                            color={COLORS.DARK_GREEN}
+                                            size={CONSTANTS.Width16}
+                                            style={[Styles.paddingRight8]} />
+
+                            }
+
+                            <Text style={[Styles.fontSize14, Styles.paddingTop2, Styles.lineHeight22, props.status == 'Failed' ? [Styles.colorTomatoRed] : props.status == 'Pending' ? [Styles.colorOrangeYellow] : [Styles.colorGreen], Styles.poppinsMedium]}>
+                                {props.status}
+                            </Text>
+                        </View>
                         :
                         <View style={[Styles.row]}>
                             <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.InterMedium, Styles.colorBlack]}>
@@ -128,7 +152,11 @@ export default function OrderCard(props) {
 
                 {
                     (props.data.order == 'Failed') &&
-                    <View style={[Styles.paddingHorizontal16, Styles.backgroundColorPeach, Styles.borderRadius24, Styles.marginHorizontal16, Styles.paddingVertical4, Styles.marginBottom16]}>
+                    <View style={[Styles.paddingHorizontal16, Styles.row, Styles.alignItemsCenter, Styles.backgroundColorPeach, Styles.borderRadius24, Styles.marginHorizontal16, Styles.paddingVertical4, Styles.marginBottom16]}>
+                        <Icon name={'info-circle'}
+                            color={COLORS.TOMATO_RED}
+                            size={CONSTANTS.Width20}
+                            style={[Styles.paddingRight8]} />
                         <Text style={[Styles.fontSize12, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorTomatoRed]}>
                             Failed due to server problem
                         </Text>

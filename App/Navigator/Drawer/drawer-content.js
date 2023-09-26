@@ -155,7 +155,7 @@ export default function DrawerContent({ navigation }) {
 
                     {/* Support */}
                     <DrawerItem label={'Support'}
-                        navigationId={'Support'}
+                        navigationId={'support'}
                         icon={'supportlike'} />
 
                     {/* Login/Signup */}
