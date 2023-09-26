@@ -17,5 +17,7 @@ import Header from "./header";
 import RadioGroup from "./radio-group";
 import DatePicker from "./date-picker";
 import FileSelector from "./file-selector";
+import Switch from "./switch";
 
-export { CustomTextInput, PhoneInput, OTPInput, SectionTitle, CustomerSlider, SearchInput, Header, RadioGroup, AmountTextInput, DatePicker, FileSelector }
+export { CustomTextInput, PhoneInput, OTPInput, SectionTitle, CustomerSlider, SearchInput, Header,
+    RadioGroup, AmountTextInput, DatePicker, FileSelector, Switch }

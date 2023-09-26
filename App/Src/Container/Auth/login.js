@@ -103,6 +103,7 @@ export default function Login() {
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
+                keyboardVerticalOffset={100}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
                 <ScrollView style={[Styles.flexOne]}
