@@ -189,6 +189,9 @@ export default StyleSheet.create({
 	backgroundColorBlue: {
 		backgroundColor: COLOURS.BLUE
 	},
+	backgroundColorLightLiteGreen: {
+		backgroundColor: COLOURS.LIGHT_LITE_GREEN
+	},
 	backgroundColorDarkBlue: {
 		backgroundColor: COLOURS.DARK_BLUE
 	},
@@ -527,6 +530,9 @@ export default StyleSheet.create({
 	},
 	colorGreen: {
 		color: COLOURS.GREEN
+	},
+	colorLightLiteGreen: {
+		color: COLOURS.LIGHT_LITE_GREEN
 	},
 	colorDarkYellow: {
 		color: COLOURS.DARK_YELLOW
@@ -916,6 +922,9 @@ export default StyleSheet.create({
 	marginRight84: {
 		marginRight: CONSTANTS.Width84
 	},
+	marginRight88: {
+		marginRight: CONSTANTS.Width88
+	},
 
 	// padding right
 	paddingRight20: {
@@ -1015,6 +1024,9 @@ export default StyleSheet.create({
 	paddingTop24: {
 		paddingTop: CONSTANTS.Width24
 	},
+	paddingTop28: {
+		paddingTop: CONSTANTS.Width28
+	},
 	paddingTop32: {
 		paddingTop: CONSTANTS.Width32
 	},
@@ -1070,6 +1082,9 @@ export default StyleSheet.create({
 	},
 	paddingLeft31: {
 		paddingLeft: CONSTANTS.Width31
+	},
+	paddingLeft32: {
+		paddingLeft: CONSTANTS.Width32
 	},
 	paddingLeft52: {
 		paddingLeft: CONSTANTS.Width52
@@ -1175,6 +1190,10 @@ export default StyleSheet.create({
 	heightWidth116: {
 		width: CONSTANTS.Width116,
 		height: CONSTANTS.Width116,
+	},
+	heightWidth192: {
+		width: CONSTANTS.Width192,
+		height: CONSTANTS.Width198,
 	},
 	heightWidth290: {
 		width: CONSTANTS.Width290,
