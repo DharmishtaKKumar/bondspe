@@ -15,6 +15,7 @@ import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from '../../../Navigator/Tab';
 import { CustomTextInput, DatePicker, FileSelector, SectionTitle } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
+import { KYCStepProgressCard } from '../../Components/Cards';
 
 const addressProofId = [
     {
@@ -379,6 +380,12 @@ export default function Address() {
                     {/* custom header */}
                     <CustomHeader type={1}
                         label={"Account setup"} />
+
+                    {/* step bar */}
+                    <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
+                        <KYCStepProgressCard totalStep={5}
+                            currentStep={2} />
+                    </View>
 
                     <View style={[Styles.marginTop16]}>
                         <SectionTitle title={'Address details'} />
@@ -760,7 +767,7 @@ export default function Address() {
                     {/* file uploads */}
                     <View>
                         <FileSelector
-                            label={"Front side for name and DOB*(max. 5mb)"}
+                            label={addressProofId == 1 ? "Front side for name and DOB*(max. 5mb) ": "Upload front side*(max. 5mb)"}
                             data={dobDoc}
                             type={1}
                             docType={'image'}
@@ -768,7 +775,7 @@ export default function Address() {
                             onSelect={_handleFileSelect} />
 
                         <FileSelector
-                            label={"Back side for address*(max. 5mb)"}
+                            label={addressProofId == 1 ? "Back side for address*(max. 5mb)" : "Upload back side*(max. 5mb)"}
                             data={addressDoc}
                             type={2}
                             docType={'image'}

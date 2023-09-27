@@ -66,7 +66,7 @@ export default function DatePicker(props) {
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 onPress={() => _openCalendar(true)}>
                 <View style={[Styles.height52, Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.borderWidth1]}>
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, dateofbirth ? Styles.colorBlack : Styles.colorLightGray]}>
+                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, dateofbirth ? Styles.colorBlack : Styles.colorLavenderGrey]}>
                         {dateofbirth ? dateofbirth : props.type == 1 ? 'Choose date' : 'DD - MM - YYYY'}
                     </Text>
                     <Icon name='calendar'

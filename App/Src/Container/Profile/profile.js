@@ -7,10 +7,11 @@
 */
 
 import React, { useEffect, useState, useRef } from "react";
-import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, FlatList, ScrollView } from "react-native";
+import { View, Text, Image, SafeAreaView, TouchableOpacity, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import LinearGradient from "react-native-linear-gradient";
 
+//manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { CustomHeader } from "../../../Navigator/Tab";
 import { Statusbar } from "../../Components/Banner";
@@ -19,204 +20,202 @@ import { UpdatePhoneModal } from "../../Components/Cards";
 
 export default function Profile() {
 
+    //navigation 
+    const navigation = useNavigation();
+
     const [updatePhoneModalVisible, setUpdatephoneModalVisible] = useState(false);
 
     const _handleUpdatePhoneModalVisible = (status) => {
         setUpdatephoneModalVisible(status);
     };
 
+    const _handleAccount = () => {
+        navigation.navigate('accountSettings');
+    }
+
+    const SubHeading = (props) => {
+        return (
+            <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack]}>
+                    {props.title}
+                </Text>
+            </View>
+        )
+    }
+    //INLINE Component for profile details
+    const ProfileDetails = (props) => {
+        return (
+            <View style={[Styles.flexOne, Styles.alignItemsCenter]}>
+                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
+                    {props.title}
+                </Text>
+                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
+                    {props.value}
+                </Text>
+            </View>
+        )
+    }
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
+                
             {/* status bar */}
             <Statusbar />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
-                enabled={true}
-                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
+            <ScrollView bounces={false}
+                overScrollMode={'never'}
+                keyboardShouldPersistTaps={'always'}
+                contentContainerStyle={Styles.flexGrowOne}
+                showsVerticalScrollIndicator={false}>
 
-                <ScrollView bounces={false}
-                    overScrollMode={'never'}
-                    keyboardShouldPersistTaps={'always'}
-                    contentContainerStyle={Styles.flexGrowOne}
-                    showsVerticalScrollIndicator={false}>
+                {/* custom header */}
+                <CustomHeader type={1}
+                    label={"Profile"} />
 
-                    {/* custom header */}
-                    <CustomHeader type={1}
-                        label={"Profile"} />
+                <View style={[Styles.paddingTop20]}>
+                    <LinearGradient colors={['#E2E3FF', '#EADEFF']}
+                        style={[Styles.borderRadius16, Styles.marginHorizontal16]}>
+                        <View style={[Styles.paddingVertical16, Styles.paddingHorizontal16]}>
+                            <View style={[Styles.row, Styles.alignSelfFlexStart]}>
+                                <Image source={require('../../../Assets/images/profile.png')}
+                                    resizeMode="contain" />
 
-                    <View style={[Styles.paddingTop20]}>
-                        <LinearGradient colors={['#E2E3FF', '#EADEFF']}
-                            style={[Styles.borderRadius16, Styles.marginHorizontal16]}>
-                            <View style={[Styles.paddingVertical16, Styles.paddingHorizontal16]}>
-                                <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                    <Icon name={'user-profile'}
-                                        size={CONSTANTS.Width32}
-                                        color={COLORS.BLUE}
-                                        style={[Styles.backgroundColorDarkBlue, Styles.paddingHorizontal12, Styles.borderRadius12, Styles.paddingVertical8]} />
-                                    <View style={[Styles.column, Styles.paddingLeft8]}>
-                                        <Text style={[Styles.fontSize18, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                            Jayden Luca
-                                        </Text>
-                                        <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
-                                            User Id: IFSH0101
-                                        </Text>
-                                    </View>
-                                </View>
-
-                                <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop16]}>
-                                    <View style={[Styles.column]}>
-                                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
-                                            Date of birth
-                                        </Text>
-                                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                            24 Dec 2000
-                                        </Text>
-                                    </View>
-
-                                    <View style={[Styles.column]}>
-                                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
-                                            Gender
-                                        </Text>
-                                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                            Male
-                                        </Text>
-                                    </View>
-
-                                    <View style={[Styles.column]}>
-                                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
-                                            Marital status
-                                        </Text>
-                                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                            Married
-                                        </Text>
-                                    </View>
-
-                                </View>
-                            </View>
-                        </LinearGradient>
-
-                        <View style={[Styles.paddingTop24]}>
-                            <SectionTitle title={'Contact details'} />
-                        </View>
-                        <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16, Styles.marginHorizontal16]}>
-                            <View style={[Styles.row, Styles.spaceBetween]}>
-                                <View style={[Styles.row]}>
-                                    <Icon
-                                        name='mobile'
-                                        style={[Styles.paddingTop4,]}
-                                        size={CONSTANTS.Width18}
-                                        color={COLORS.PRIMARY_COLOR}
-                                    />
-                                    <View style={[Styles.column, Styles.paddingLeft8]}>
-                                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                            Phone number
-                                        </Text>
-                                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlack]}>
-                                            +91 9992 888 777
-                                        </Text>
-                                    </View>
-                                </View>
-
-                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    style={[Styles.marginTop4]}
-                                    onPress={() => _handleUpdatePhoneModalVisible(true)}>
-
-                                    <View style={[Styles.column, Styles.paddingTop6]}>
-                                        <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlue]}>
-                                            Edit
-                                        </Text>
-                                        <View style={[Styles.borderBottomWidth1, Styles.borderColorBlue]} />
-                                    </View>
-                                </TouchableOpacity>
-                            </View>
-
-
-                            <View style={[Styles.row, Styles.paddingTop16]}>
-                                <Icon
-                                    name='sms'
-                                    style={[Styles.paddingTop4]}
-                                    size={CONSTANTS.Width24}
-                                    color={COLORS.PRIMARY_COLOR}
-                                />
-                                <View style={[Styles.column, Styles.paddingLeft8]}>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                        Email address
+                                <View style={[Styles.flexOne, Styles.paddingLeft8]}>
+                                    <Text style={[Styles.fontSize18, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                        Jayden Luca  Jayden Luca Jayden Luca  Jayden Luca 
                                     </Text>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlack]}>
-                                        jaydenluca@gmail.com
-                                    </Text>
-                                </View>
-                            </View>
-                        </View>
-
-
-                        <View style={[Styles.paddingTop24]}>
-                            <SectionTitle title={'Other details'} />
-                        </View>
-
-                        <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16, Styles.marginHorizontal16]}>
-                            <View style={[Styles.row]}>
-                                <Icon
-                                    name='pancard'
-                                    style={[Styles.paddingTop4]}
-                                    size={CONSTANTS.Width24}
-                                    color={COLORS.PRIMARY_COLOR}
-                                />
-                                <View style={[Styles.column, Styles.paddingLeft8]}>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                        PAN card details
-                                    </Text>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlack]}>
-                                        ****076L
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
+                                        User Id: IFSH0101
                                     </Text>
                                 </View>
                             </View>
 
-                            <View style={[Styles.row, Styles.paddingTop16]}>
-                                <Icon
-                                    name='bank'
-                                    style={[Styles.paddingTop4]}
-                                    size={CONSTANTS.Width24}
-                                    color={COLORS.PRIMARY_COLOR}
-                                />
-                                <View style={[Styles.column, Styles.paddingLeft8]}>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                        Bank name
-                                    </Text>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlack]}>
-                                        Federal bank
-                                    </Text>
-                                </View>
+                            <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop16]}>
+                                <ProfileDetails title={'Date of birth'}
+                                    value={'24 Dec 2000'} />
+                                <ProfileDetails title={'Gender'}
+                                    value={'Male'} />
+                                <ProfileDetails title={'Marital status'}
+                                    value={'Married'} />
                             </View>
                         </View>
+                    </LinearGradient>
 
-
-                        {/* line */}
-                        <View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.marginTop24, Styles.marginBottom16]} />
-
-                        <View style={[Styles.row, Styles.spaceBetween]}>
-                            <SectionTitle title={'Account Settings'} />
-                            <Icon name={'child-arrow'}
-                                size={CONSTANTS.Width24}
-                                style={[Styles.colorBlack, Styles.transForm270, Styles.marginRight16, Styles.marginBottom16]} />
-                        </View>
-                        {/* line */}
-                        <View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.marginBottom16]} />
-
-
+                    <View style={[Styles.paddingTop24]}>
+                        <SubHeading title={'Contact details'} />
                     </View>
-                </ScrollView>
+                    <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16, Styles.marginHorizontal16]}>
+                        <View style={[Styles.row, Styles.spaceBetween]}>
+                            <View style={[Styles.row]}>
+                                <Icon name='mobile'
+                                    size={CONSTANTS.Width18}
+                                    color={COLORS.PRIMARY_COLOR}
+                                    style={[Styles.paddingTop4]} />
+                                <View style={[Styles.paddingLeft8]}>
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
+                                        Phone number
+                                    </Text>
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlack]}>
+                                        +91 9992 888 777
+                                    </Text>
+                                </View>
+                            </View>
 
-                {
-                    updatePhoneModalVisible == true &&
-                    <UpdatePhoneModal
-                        show={updatePhoneModalVisible}
-                        onClose={() => _handleUpdatePhoneModalVisible(false)} />
-                }
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                style={[Styles.marginTop4]}
+                                onPress={() => _handleUpdatePhoneModalVisible(true)}>
 
-            </KeyboardAvoidingView>
+                                <View style={[Styles.paddingTop6]}>
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlue]}>
+                                        Edit
+                                    </Text>
+                                    <View style={[Styles.borderBottomWidth1, Styles.borderColorBlue]} />
+                                </View>
+                            </TouchableOpacity>
+                        </View>
+
+
+                        <View style={[Styles.row, Styles.paddingTop16]}>
+                            <Icon name='sms'
+                                size={CONSTANTS.Width24}
+                                color={COLORS.PRIMARY_COLOR}
+                            />
+                            <View style={[Styles.column, Styles.paddingLeft8]}>
+                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
+                                    Email address
+                                </Text>
+                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlack]}>
+                                    jaydenluca@gmail.com
+                                </Text>
+                            </View>
+                        </View>
+                    </View>
+
+
+                    <View style={[Styles.paddingTop24]}>
+                        <SubHeading title={'Other details'} />
+                    </View>
+
+                    <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16, Styles.marginHorizontal16]}>
+                        <View style={[Styles.row]}>
+                            <Icon
+                                name='pancard'
+                                size={CONSTANTS.Width24}
+                                color={COLORS.PRIMARY_COLOR}
+                            />
+                            <View style={[Styles.column, Styles.paddingLeft8]}>
+                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
+                                    PAN card details
+                                </Text>
+                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlack]}>
+                                    ****076L
+                                </Text>
+                            </View>
+                        </View>
+
+                        <View style={[Styles.row, Styles.paddingTop16]}>
+                            <Icon
+                                name='bank'
+                                size={CONSTANTS.Width24}
+                                color={COLORS.PRIMARY_COLOR}
+                            />
+                            <View style={[Styles.column, Styles.paddingLeft8]}>
+                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
+                                    Bank name
+                                </Text>
+                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlack]}>
+                                    Federal bank
+                                </Text>
+                            </View>
+                        </View>
+                    </View>
+
+
+                    {/* line */}
+                    <View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.marginTop24, Styles.marginBottom16]} />
+
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        style={[Styles.row, Styles.spaceBetween]}
+                        onPress={() => _handleAccount()}>
+                        <SubHeading title={'Account Settings'} />
+                        <Icon name={'child-arrow'}
+                            size={CONSTANTS.Width24}
+                            style={[Styles.colorBlack, Styles.transForm270, Styles.marginRight16, Styles.marginBottom14]} />
+                    </TouchableOpacity>
+                    {/* line */}
+                    <View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.marginBottom16]} />
+
+
+                </View>
+            </ScrollView>
+
+            {
+                updatePhoneModalVisible == true &&
+                <UpdatePhoneModal
+                    show={updatePhoneModalVisible}
+                    onClose={() => _handleUpdatePhoneModalVisible(false)} />
+            }
         </SafeAreaView>
     )
 }

@@ -72,7 +72,7 @@ function Funds() {
     //useState variables
     const [searchQuery, setSearchQuery] = useState(null);
     const [fundsList, setFundsList] = useState();
-    const [amcFilteModalVisible, setAmcFilterModalVisible] = useState(false);
+    const [amcFilterModalVisible, setAmcFilterModalVisible] = useState(false);
     const [returnsFilterModalVisible, setReturnsFilterModalVisible] = useState(false);
     const [searchResults, setSearchResult] = useState([]);
 
@@ -129,7 +129,7 @@ function Funds() {
                     </View>
                     :
                     <Fragment>
-                        <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop8]}>
+                        <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop8,Styles.paddingBottom4]}>
 
                             {(searchResults.length > 0) ?
                                 null
@@ -193,9 +193,9 @@ function Funds() {
 
             {/* modal */}
             {
-                amcFilteModalVisible == true &&
+                amcFilterModalVisible == true &&
                 <AMCFilterModal
-                    show={amcFilteModalVisible}
+                    show={amcFilterModalVisible}
                     onClose={() => _closeAmcModal(false)}
                 />
             }

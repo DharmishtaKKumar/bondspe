@@ -9,21 +9,18 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, SafeAreaView, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
+import SplashScreen from 'react-native-splash-screen';
 
 // manual import
 import { AuthBanner, Statusbar } from '../../Components/Banner';
-import { Styles, COLORS, CONSTANTS } from '../../../Theme';
-import { CustomTextInput, PhoneInput } from '../../Components/FormElement';
+import { Styles, CONSTANTS } from '../../../Theme';
+import { PhoneInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
-import { Store } from '../../../Store';
-import { Service } from '../../../Service';
-import SplashScreen from 'react-native-splash-screen';
-
 
 
 export default function Login() {
 
-    // useRef and navigation  varibles
+    // useRef and navigation  variables
     const phoneRef = useRef();
     const navigation = useNavigation();
 
@@ -68,7 +65,7 @@ export default function Login() {
             setApiLoading(true);
             Keyboard.dismiss();
             setTimeout(() => {
-                navigation.navigate('verifyotp', { type: 1 });
+                navigation.push('verifyotp', { type: 1 });
                 setApiLoading(false);
             }, 1000)
 
@@ -101,9 +98,7 @@ export default function Login() {
             {/* status bar */}
             <Statusbar />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
-                enabled={true}
-                keyboardVerticalOffset={100}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
                 <ScrollView style={[Styles.flexOne]}
@@ -116,7 +111,7 @@ export default function Login() {
                     <AuthBanner
                         imageurl={require("../../../Assets/images/authbg1.png")}
                         title={"Welcome"}
-                        subtitle={`Login  using your registered phone number and start your wealth creation.`} />
+                        subtitle={`Login using your registered phone number and start your wealth creation.`} />
 
 
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
@@ -144,7 +139,7 @@ export default function Login() {
                 </ScrollView>
 
                 {/* get otp button */}
-                <View style={[Styles.marginBottom24,Styles.paddingHorizontal16]}>
+                <View style={[Styles.marginBottom24, Styles.paddingHorizontal16]}>
                     <PrimaryButton label={"Get OTP"}
                         loading={apiLoading}
                         isDisabled={false}

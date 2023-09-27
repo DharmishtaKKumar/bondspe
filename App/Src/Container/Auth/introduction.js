@@ -13,20 +13,25 @@ import React, { useEffect, useContext } from 'react';
 import { View, Text, TouchableOpacity, SafeAreaView, ImageBackground, Image } from 'react-native';
 import SplashScreen from 'react-native-splash-screen';
 import EncryptedStorage from 'react-native-encrypted-storage';
+import { useNavigation } from '@react-navigation/native';
 
 
 // manual import
-import { Styles } from '../../../Theme';
+import { CONSTANTS, Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
 import { Statusbar } from '../../Components/Banner';
 
 export default function Introduction() {
 
+    // navigation variable
+    const navigation = useNavigation();
 
-    // usecontext variable
+
+    // useContext variable
     const { signOut } = useContext(AuthContext);
 
+    // hide splashScreen
     useEffect(() => {
         SplashScreen.hide();
         _saveStatus();
@@ -41,13 +46,19 @@ export default function Introduction() {
         }
     }
 
+    // handle get start
     function _handleStart() {
         try {
             signOut(true);
-            console.log('this is sign out');
         } catch (error) {
             console.log("error", error)
         }
+    }
+
+    // handle navigation
+    function _handleNavigation() {
+        signOut(false);
+        
     }
     return (
         <SafeAreaView style={[Styles.flexOne]}>
@@ -72,9 +83,9 @@ export default function Introduction() {
 
 
                 {/* introduction content */}
-                <View style={[Styles.position, Styles.flexOne, Styles.fullWidth,Styles.bottom24]}>
+                <View style={[Styles.position, Styles.flexOne, Styles.fullWidth, Styles.bottom24]}>
                     <View style={[Styles.paddingHorizontal16]}>
-                        <Text style={[Styles.DMSansBold, Styles.fontSize40, Styles.lineHeight48, Styles.colorBlack]}>
+                        <Text style={[Styles.poppinsBold, Styles.fontSize40, Styles.lineHeight48, Styles.colorBlack]}>
                             Invest with Confidence
                         </Text>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorLightBlack, Styles.marginTop8]}>
@@ -83,7 +94,7 @@ export default function Introduction() {
                     </View>
 
                     {/* get started button */}
-                    <View style={[Styles.marginTop32,Styles.paddingHorizontal16]}>
+                    <View style={[Styles.marginTop32, Styles.paddingHorizontal16]}>
                         <PrimaryButton label={"Get Started"}
                             loading={false}
                             isDisabled={false}
@@ -95,7 +106,8 @@ export default function Introduction() {
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter]}>
                             Already have an account ?
                         </Text>
-                        <TouchableOpacity >
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={_handleNavigation}>
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue, Styles.marginLeft4]}>
                                 Login
                             </Text>

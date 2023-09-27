@@ -8,13 +8,13 @@
 
 
 import React, { useEffect, useState, useRef } from "react";
-import { View, Text, Image, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, ScrollView, Modal } from "react-native";
+import { View, Text, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, ScrollView, Modal } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../Button";
-import { CustomTextInput, OTPInput, PhoneInput } from "../FormElement";
+import { CustomTextInput, OTPInput } from "../FormElement";
 
 export default function UpdatePhoneModal(props) {
 
@@ -36,11 +36,12 @@ export default function UpdatePhoneModal(props) {
     const [second, setSecond] = useState(0);
     const [invalidOtp, setInvalidOtp] = useState(false);
     const [validNumber, setValidNumber] = useState(false);
+    const [otpPressed, setOtpPressed] = useState(false);
 
 
     // clear number error
     useEffect(() => {
-        if (/^[6-9]\d{9}$/gi.test(number)) {
+        if (/^[6-9]\d{10}$/gi.test(number)) {
             setValidNumber(true);
         } else {
             setValidNumber(false);
@@ -82,14 +83,19 @@ export default function UpdatePhoneModal(props) {
 
     // handle send otp
     function _handleSendOtp() {
-        _handleResendOtp();
+        setOtpPressed(true);
+        setSecond(60);
+        // _handleResendOtp();
     }
 
     // handle resend otp
     function _handleResendOtp() {
-        setResend('RESEND');
-        setSecond(60);
-        console.log('handle resend otp');
+        if (second == 0) {
+            setResend('RESEND');
+            setOtp('');
+            setSecond(60);
+            console.log('handle resend otp');
+        }
     }
 
 
@@ -102,13 +108,23 @@ export default function UpdatePhoneModal(props) {
             setNumberError('Number is not valid');
             return false;
         }
+        if (otp.length == 0) {
+            setOtpError('Enter the otp');
+            return false;
+        }
+        else if (otp.length != 4) {
+            setOtpError('Provide valid otp');
+            return false;
+        }
+
+
         return true;
     }
 
     const _handleUpdate = () => {
         const is_valid = validateFields();
         if (is_valid == true) {
-            // navigation.navigate('')
+            navigation.navigate('profile')
         }
     }
 
@@ -143,7 +159,7 @@ export default function UpdatePhoneModal(props) {
 
                     <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
                         <CustomTextInput id={'number'}
-                            label={'Phone number'}
+                            label={'Phone number*'}
                             placeholder={'7878787878'}
                             value={number}
                             focusId={focusId}
@@ -153,7 +169,7 @@ export default function UpdatePhoneModal(props) {
                             onFocus={() => _onFocusAnimation('number')}
                             onEndEditing={() => _onBlurAnimation()}
                             onSubmitEditing={() => numberRef.current.focus()}
-                            returnKeyType={'next'}
+                            returnKeyType={'done'}
                             keyboardType={'number-pad'}
                             secureTextEntry={false}
                             autoCompleteType={'off'}
@@ -171,32 +187,32 @@ export default function UpdatePhoneModal(props) {
 
                     {/* otp input */}
                     {
-                        // (otp)&&
+                        (otpPressed == true) &&
                         <View>
-                        <OTPInput
-                            onChangeOTP={_handleUpdateOtp}
-                            label={"OTP received on phone number*"}
-                            error={otpError}
-                            pinInvalid={invalidOtp} />
+                            <OTPInput
+                                onChangeOTP={_handleUpdateOtp}
+                                label={"OTP received on phone number*"}
+                                error={otpError}
+                                pinInvalid={invalidOtp} />
 
-                        <View style={[Styles.row, Styles.paddingHorizontal16]}>
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
-                                Time remaining {second}
-                            </Text>
-
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={_handleResendOtp}
-                                style={[Styles.paddingLeft32, Styles.column, Styles.paddingTop4]}>
-                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                    Resend OTP
+                            <View style={[Styles.row, Styles.paddingHorizontal16]}>
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
+                                    Time remaining {second}
                                 </Text>
-                                <View style={[Styles.borderBottomWidth1, Styles.borderColorBlue]} />
-                            </TouchableOpacity>
-                        </View>
 
-                    </View>
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={_handleResendOtp}
+                                    style={[Styles.paddingLeft32, Styles.column, Styles.paddingTop4]}>
+                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
+                                        Resend OTP
+                                    </Text>
+                                    <View style={[Styles.borderBottomWidth1, Styles.borderColorBlue]} />
+                                </TouchableOpacity>
+                            </View>
+
+                        </View>
                     }
-                   
+
                     <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
                         <View style={[Styles.flexOne, Styles.paddingRight8]}>
                             <SecondaryButton
@@ -216,9 +232,6 @@ export default function UpdatePhoneModal(props) {
                         </View>
                     </View>
                 </View>
-
-
-
             </KeyboardAvoidingView>
         </Modal >
     )
