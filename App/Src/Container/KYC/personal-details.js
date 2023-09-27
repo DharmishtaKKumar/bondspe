@@ -335,7 +335,7 @@ export default function PersonalDetails(props) {
                                 focusId={focusId}
                                 editable={true}
                                 inputRef={otpRef}
-                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                placeholderTextColor={COLORS.LAVENDER_GREY}
                                 onFocus={() => _onFocusAnimation('otp')}
                                 onEndEditing={() => _onBlurAnimation()}
                                 onSubmitEditing={() => nameRef.current.focus()}
@@ -382,7 +382,7 @@ export default function PersonalDetails(props) {
                                 focusId={focusId}
                                 editable={true}
                                 inputRef={nameRef}
-                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                placeholderTextColor={COLORS.LAVENDER_GREY}
                                 onFocus={() => _onFocusAnimation('name')}
                                 onEndEditing={() => _onBlurAnimation()}
                                 onSubmitEditing={() => nameRef.current.focus()}

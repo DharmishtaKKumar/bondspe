@@ -19,6 +19,10 @@ import { isAnimated } from "react-native-reanimated/lib/typescript/reanimated2/h
 
 STATUS = [
     {
+        id: 0,
+        name: 'All'
+    },
+    {
         id: 1,
         name: 'Success'
     },
@@ -37,6 +41,10 @@ STATUS = [
 ];
 
 TYPE = [
+    {
+        id: 0,
+        name: 'All'
+    },
     {
         id: 1,
         name: 'Lumpsum'
@@ -63,11 +71,16 @@ export default function OrderFilterModal(props) {
     const [selectedPayment, setSelectedPayment] = useState([]);
     const [selectedType, setSelectedType] = useState([]);
     const [apiLoading, setApiLoading] = useState(false);
+    const [selectedId, setSelectedId] = useState(props.selectedId);
 
 
     useEffect(() => {
         setVisible(props.show);
     }, [props.show]);
+
+    useEffect(() => {
+        setSelectedId(props.selectedId);
+    }, [props.selectedId]);
 
     const _onSelectPayment = (id, is_active) => {
         if (is_active == true) {
@@ -107,8 +120,9 @@ export default function OrderFilterModal(props) {
     }
 
     function _handleApplyButton() {
-
-    };
+        props.onChangeFilter(selectedId);
+        props.onClose();
+    }
 
     return (
         <Modal animationType={'fade'}
@@ -142,7 +156,7 @@ export default function OrderFilterModal(props) {
                         {/* filter list */}
                         <View style={[Styles.paddingTop16, Styles.paddingBottom8]}>
                             <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.poppinsMedium]}>
-                                Sort payment status by
+                                Payment status
                             </Text>
                         </View>
 

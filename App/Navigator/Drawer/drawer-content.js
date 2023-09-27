@@ -39,7 +39,7 @@ export default function DrawerContent({ navigation }) {
                 x: 0,
                 y: 0, // Required
                 animated: true
-            })
+            });
         }
         _getLogStatus();
     }, [isDrawerOpen]);
@@ -187,11 +187,11 @@ export default function DrawerContent({ navigation }) {
                     {/* Login / Signup */}
                     {
                         (!logStatus) &&
-                        < Fragment >
-                            < DrawerItem label={'Login/Signup'}
-                                navigationId={'login'}
-                                icon={'login'} />
-                        </Fragment>
+                            < Fragment >
+                                < DrawerItem label={'Login/Signup'}
+                                    navigationId={'login'}
+                                    icon={'login'} />
+                            </Fragment>
                     }
 
 
