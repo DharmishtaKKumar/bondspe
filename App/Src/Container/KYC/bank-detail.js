@@ -15,8 +15,9 @@ import { useNavigation } from "@react-navigation/native";
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from '../../../Navigator/Tab';
-import { CustomTextInput, RadioGroup, SectionTitle } from '../../Components/FormElement';
+import { CustomTextInput, FileSelector, RadioGroup, SectionTitle } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
+import { KYCStepProgressCard } from '../../Components/Cards';
 
 const ACCOUNT_TYPE = [
     {
@@ -49,6 +50,7 @@ export default function BankDetails() {
     const accountNoRef = useRef();
     const nameRef = useRef();
     const ifscRef = useRef();
+    const accountProofRef = useRef();
 
     //useState variables
     const [apiLoading, setApiLoading] = useState(false);
@@ -61,6 +63,10 @@ export default function BankDetails() {
     const [ifsc, setIfsc] = useState('');
     const [ifscError, setIfscError] = useState('');
     const [jointType, setJointType] = useState(1);
+    const [accountProof, setAccountProof] = useState('');
+    const [accountProofError, setAccountProofError] = useState('');
+    const [bankDoc, setBankDoc] = useState([]);
+    const [bankDocError, setBankDocError] = useState('');
 
     useEffect(() => {
         setAccountNoError('');
@@ -73,6 +79,14 @@ export default function BankDetails() {
     useEffect(() => {
         setIfscError('');
     }, [ifsc])
+
+    useEffect(() => {
+        setAccountProofError('');
+    }, [accountProof])
+
+    useEffect(() => {
+        setBankDocError('');
+    }, [bankDoc])
 
     // text input functions for focus
     const _onFocusAnimation = (data) => {
@@ -100,15 +114,33 @@ export default function BankDetails() {
             accountNoRef.current.focus();
             return false;
         }
-        if (name.length == 0) {
+        else if (name.length == 0) {
             setNameError('Name is required');
             nameRef.current.focus();
             return false;
         }
-        if (ifsc.length == 0) {
+        else if (ifsc.length == 0) {
             setIfscError('ifsc is required');
             ifscRef.current.focus();
             return false;
+        }
+        else if (accountProof.length == 0) {
+            setAccountProofError('Account proof document name is required');
+            accountProofRef.current.focus();
+            return false;
+        }
+        else if (bankDoc.length == 0) {
+            setBankDocError('Please upload the document');
+            return false;
+        }
+        return true;
+    }
+
+
+    //handling document file input
+    function _handleFileSelect(data, type) {
+        if (type == 1) {
+            setBankDoc(data);
         }
     }
 
@@ -141,96 +173,135 @@ export default function BankDetails() {
                     <CustomHeader type={1}
                         label={"Account setup"} />
 
+                    {/* step bar */}
+                    <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
+                        <KYCStepProgressCard totalStep={5}
+                            currentStep={3} />
+                    </View>
+
                     <View style={[Styles.marginTop16]}>
                         <SectionTitle title={'Bank details'} />
                     </View>
+                    <View style={[Styles.paddingBottom74]}>
+                        <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
+                            <CustomTextInput id={'accountNo'}
+                                label={'Account number*'}
+                                placeholder={'9879873232'}
+                                value={accountNo}
+                                autoCapitalize=''
+                                focusId={focusId}
+                                editable={true}
+                                inputRef={accountNoRef}
+                                keyboardType={"number-pad"}
+                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                onFocus={() => _onFocusAnimation('accountNo')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => nameRef.current.focus()}
+                                returnKeyType={'next'}
+                                autoCompleteType={'off'}
+                                error={accountNoError}
+                                selectionColor={COLORS.GREY}
+                                maxLength={null}
+                                onChangeText={value => {
+                                    setAccountNo(value);
+                                }}
+                            />
 
-                    <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
-                        <CustomTextInput id={'accountNo'}
-                            label={'Account number*'}
-                            placeholder={'Eg:9879873232'}
-                            value={accountNo}
-                            autoCapitalize=''
-                            focusId={focusId}
-                            editable={true}
-                            inputRef={accountNoRef}
-                            keyboardType={"number-pad"}
-                            placeholderTextColor={COLORS.LIGHT_GREY}
-                            onFocus={() => _onFocusAnimation('accountNo')}
-                            onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => nameRef.current.focus()}
-                            returnKeyType={'next'}
-                            autoCompleteType={'off'}
-                            error={accountNoError}
-                            selectionColor={COLORS.GREY}
-                            maxLength={null}
-                            onChangeText={value => {
-                                setAccountNo(value);
-                            }}
-                        />
+                            <CustomTextInput id={'name'}
+                                label={'Account holder name*'}
+                                placeholder={'James'}
+                                value={name}
+                                autoCapitalize=''
+                                focusId={focusId}
+                                editable={true}
+                                inputRef={nameRef}
+                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                onFocus={() => _onFocusAnimation('name')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => nameRef.current.focus()}
+                                returnKeyType={'next'}
+                                autoCompleteType={'off'}
+                                error={nameError}
+                                selectionColor={COLORS.GREY}
+                                maxLength={null}
+                                onChangeText={value => {
+                                    setName(value);
+                                }}
+                            />
+                        </View>
 
-                        <CustomTextInput id={'name'}
-                            label={'Account holder name*'}
-                            placeholder={'Eg:James'}
-                            value={name}
-                            autoCapitalize=''
-                            focusId={focusId}
-                            editable={true}
-                            inputRef={nameRef}
-                            placeholderTextColor={COLORS.LIGHT_GREY}
-                            onFocus={() => _onFocusAnimation('name')}
-                            onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => nameRef.current.focus()}
-                            returnKeyType={'next'}
-                            autoCompleteType={'off'}
-                            error={nameError}
-                            selectionColor={COLORS.GREY}
-                            maxLength={null}
-                            onChangeText={value => {
-                                setName(value);
-                            }}
-                        />
+                        <RadioGroup
+                            data={ACCOUNT_TYPE}
+                            type={1}
+                            colour={1}
+                            marginTop={1}
+                            label={"Account type*"}
+                            selectedItem={accountType}
+                            onSelectItem={_handleSelectAccountType} />
+
+                        <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
+                            <CustomTextInput id={'ifsc'}
+                                label={'IFSC code*'}
+                                placeholder={'SBIN87878'}
+                                value={ifsc}
+                                autoCapitalize=''
+                                focusId={focusId}
+                                editable={true}
+                                inputRef={ifscRef}
+                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                onFocus={() => _onFocusAnimation('name')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => accountProofRef.current.focus()}
+                                returnKeyType={'next'}
+                                autoCompleteType={'off'}
+                                error={ifscError}
+                                selectionColor={COLORS.GREY}
+                                maxLength={null}
+                                onChangeText={value => {
+                                    setIfsc(value);
+                                }}
+                            />
+
+                            <CustomTextInput id={'accountProof'}
+                                label={'Bank account proof*'}
+                                placeholder={'Cancelled check'}
+                                value={accountProof}
+                                focusId={focusId}
+                                editable={true}
+                                inputRef={accountProofRef}
+                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                onFocus={() => _onFocusAnimation('accountProof')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => accountProofRef.current.focus()}
+                                returnKeyType={'next'}
+                                icon={'child-arrow'}
+                                iconColor={COLORS.BLACK}
+                                autoCompleteType={'off'}
+                                error={accountProofError}
+                                selectionColor={COLORS.GREY}
+                                maxLength={null}
+                                onChangeText={value => {
+                                    setAccountProof(value);
+                                }}
+                            />
+                        </View>
+
+                        <FileSelector
+                            label={"Upload*(max. 5mb) "}
+                            data={bankDoc}
+                            type={1}
+                            docType={'image'}
+                            error={bankDocError}
+                            onSelect={_handleFileSelect} />
+
+                        <RadioGroup
+                            data={JOINT_TYPE}
+                            type={2}
+                            colour={1}
+                            label={"Is the bank account a joint account?"}
+                            selectedItem={jointType}
+                            onSelectItem={_handleSelectAccountType} />
                     </View>
-
-                    <RadioGroup
-                        data={ACCOUNT_TYPE}
-                        type={1}
-                        marginTop={1}
-                        label={"Account type*"}
-                        selectedItem={accountType}
-                        onSelectItem={_handleSelectAccountType} />
-
-                    <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
-                        <CustomTextInput id={'ifsc'}
-                            label={'IFSC code*'}
-                            placeholder={'Eg:SBIN87878'}
-                            value={ifsc}
-                            autoCapitalize=''
-                            focusId={focusId}
-                            editable={true}
-                            inputRef={ifscRef}
-                            placeholderTextColor={COLORS.LIGHT_GREY}
-                            onFocus={() => _onFocusAnimation('name')}
-                            onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => ifscRef.current.focus()}
-                            returnKeyType={'next'}
-                            autoCompleteType={'off'}
-                            error={ifscError}
-                            selectionColor={COLORS.GREY}
-                            maxLength={null}
-                            onChangeText={value => {
-                                setIfsc(value);
-                            }}
-                        />
-                    </View>
-
-                    <RadioGroup
-                        data={JOINT_TYPE}
-                        type={2}
-                        marginTop={1}
-                        label={"Is the bank account a joint account?"}
-                        selectedItem={jointType}
-                        onSelectItem={_handleSelectAccountType} />
 
                 </ScrollView>
 

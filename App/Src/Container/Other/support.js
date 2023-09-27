@@ -30,22 +30,22 @@ SUPPORTTAB = [
 
 const Tickets = [
     {
-        id: 1,
+        id: 0,
         title: 'KYC',
         document: 'Documents , E- sign, PAN'
     },
     {
-        id: 2,
+        id: 1,
         title: 'Indexfund account',
         document: 'Documents , E- sign, PAN'
     },
     {
-        id: 3,
+        id: 2,
         title: 'Payments',
         document: 'Documents , E- sign, PAN'
     },
     {
-        id: 4,
+        id: 3,
         title: 'Others',
         document: 'Documents , E- sign, PAN'
     }
@@ -79,10 +79,10 @@ export default function Support(props) {
         setSelectedTab(id);
     }
 
-    const _handleTicket = () => {
+    const _handleTicket = (id) => {
         navigation.navigate('createTicket', {
             data: {
-                title: data.title,
+                title: Tickets[id].title,
             }
         })
         console.log('pressed')
@@ -124,7 +124,7 @@ export default function Support(props) {
                                                             </Text>
                                                         </View>
                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                            onPress={() => _handleTicket()}>
+                                                            onPress={() => _handleTicket(item.id)}>
                                                             <Icon name={'child-arrow'}
                                                                 color={COLORS.BLACK}
                                                                 size={CONSTANTS.Width24}

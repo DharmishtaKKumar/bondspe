@@ -14,7 +14,7 @@ import { useNavigation } from "@react-navigation/native";
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { CustomHeader, CustomTab } from "../../../Navigator/Tab";
-import { FundOrderCard, OrderCard } from "../../Components/Cards";
+import { OrderCard } from "../../Components/Cards";
 import { OrderFilterModal } from "../../Components/Modal";
 
 TAB = [
@@ -33,9 +33,9 @@ LIFE_GOAL = [
         id: 0,
         image: require("../../../Assets/images/life_goal.png"),
         title: 'Life goal: Home',
-        date: '6 Oct 2023',
+        date: '12 Oct 2023',
         ind: 'IND-PN-3254',
-        amount: '27,000',
+        amount: '17,000',
         type: 'Lumpsum',
         payment: 'Failed',
         order: 'Failed',
@@ -46,7 +46,7 @@ LIFE_GOAL = [
         title: 'Life goal: Home',
         date: '8 Oct 2023',
         ind: 'IND-PN-3254',
-        amount: '27,000',
+        amount: '17,000',
         type: 'Lumpsum',
         payment: 'Successful',
         order: 'Successful',
@@ -57,7 +57,7 @@ LIFE_GOAL = [
         title: 'Life goal: Home',
         date: '10 Oct 2023',
         ind: 'IND-PN-3254',
-        amount: '27,000',
+        amount: '17,000',
         type: 'Lumpsum',
         payment: 'Pending',
         order: 'Pending',
@@ -68,7 +68,7 @@ LIFE_GOAL = [
         title: 'Life goal: Home',
         date: '12 Oct 2023',
         ind: 'IND-PN-3254',
-        amount: '27,000',
+        amount: '17,000',
         type: 'Lumpsum',
         payment: 'Successful',
         order: 'Successful',
@@ -84,7 +84,7 @@ INDIVIDUAL_FUND = [
         ind: 'IND-PN-3254',
         amount: '27,000',
         type: 'Lumpsum',
-        nav:'667.89',
+        nav: '667.89',
         payment: 'Failed',
         order: 'Failed',
     },
@@ -96,7 +96,7 @@ INDIVIDUAL_FUND = [
         ind: 'IND-PN-3254',
         amount: '27,000',
         type: 'Lumpsum',
-        nav:'123.34',
+        nav: '123.34',
         payment: 'Successful',
         order: 'Successful',
     },
@@ -108,7 +108,7 @@ INDIVIDUAL_FUND = [
         ind: 'IND-PN-3254',
         amount: '27,000',
         type: 'Lumpsum',
-        nav:'23.45',
+        nav: '23.45',
         payment: 'Failed',
         order: 'Failed',
     },
@@ -120,7 +120,7 @@ INDIVIDUAL_FUND = [
         ind: 'IND-PN-3254',
         amount: '27,000',
         type: 'Lumpsum',
-        nav:'679.89',
+        nav: '679.89',
         payment: 'Pending',
         order: 'Pending',
     },
@@ -131,6 +131,7 @@ export default function OrdersListing(props) {
     // useState variable
     const [selectedTab, setSelectedTab] = useState(0);
     const [filterModalVisible, setFilterModalVisible] = useState(false);
+    const [selectedFilterId, setSelectedFilterId] = useState(null);
 
     //handling the selection of tab
     const _handleSelectTab = (id) => {
@@ -142,11 +143,15 @@ export default function OrdersListing(props) {
         setFilterModalVisible(status);
     }
 
+    const _handleChangeFilter = (id) => {
+        setSelectedFilterId(id);
+    }
+
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}>
             {/* navigation bar */}
-            <View style={[Styles.paddingBottom20]}>
+            <View style={[Styles.paddingBottom14]}>
                 <CustomHeader type={1}
                     label={"Orders"} />
             </View>
@@ -157,7 +162,7 @@ export default function OrdersListing(props) {
                 type={1 && 2}
                 onPress={_handleSelectTab} />
 
-            <View style={[Styles.paddingTop32, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween]}>
+            <View style={[Styles.paddingTop32, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween, Styles.paddingBottom4]}>
                 <Text style={[Styles.fontSize16, Styles.paddingTop2, Styles.poppinsMedium, Styles.lineHeight25, Styles.colorBlack]}>
                     Recent orders
                 </Text>
@@ -177,42 +182,32 @@ export default function OrdersListing(props) {
                 overScrollMode={'never'}
                 showsVerticalScrollIndicator={false}>
 
-                <View style={[Styles.paddingTop16, Styles.paddingBottom80]}>
-                    {
-                        selectedTab == 0 ?
-                            <View>
-                                <FlatList data={LIFE_GOAL}
-                                    bounces={false}
-                                    showsHorizontalScrollIndicator={false}
-                                    showsVerticalScrollIndicator={false}
-                                    overScrollMode="never"
-                                    keyExtractor={(item, i) => `key-${i}`}
-                                    renderItem={({ item }) => {
-                                        return (
-                                            <View style={[Styles.flexOne]}>
+                <View style={[Styles.paddingTop16, Styles.paddingBottom32]}>
+
+                    <View>
+                        <FlatList data={(selectedTab == 0) ? LIFE_GOAL : INDIVIDUAL_FUND}
+                            bounces={false}
+                            showsHorizontalScrollIndicator={false}
+                            showsVerticalScrollIndicator={false}
+                            overScrollMode="never"
+                            keyExtractor={(item, i) => `key-${i}`}
+                            renderItem={({ item }) => {
+                                return (
+                                    <View style={[Styles.flexOne]}>
+                                        {
+                                            selectedTab == 0 ?
                                                 <OrderCard data={item}
                                                     icon={true} />
-                                            </View>
-                                        )
-                                    }} />
-                            </View>
-                            :
-                            <View>
-                                <FlatList data={INDIVIDUAL_FUND}
-                                    bounces={false}
-                                    showsHorizontalScrollIndicator={false}
-                                    showsVerticalScrollIndicator={false}
-                                    overScrollMode="never"
-                                    keyExtractor={(item, i) => `key-${i}`}
-                                    renderItem={({ item }) => {
-                                        return (
-                                            <View style={[Styles.flexOne]}>
-                                                <FundOrderCard data={item} />
-                                            </View>
-                                        )
-                                    }} />
-                            </View>
-                    }
+                                                :
+                                                <OrderCard data={item}
+                                                    fund={true} />
+                                        }
+
+                                    </View>
+                                )
+                            }} />
+                    </View>
+
                 </View>
             </ScrollView>
 
@@ -222,6 +217,8 @@ export default function OrdersListing(props) {
                 <OrderFilterModal
                     show={filterModalVisible}
                     onClose={() => _closeFilterModal(false)}
+                    selectedId = {selectedFilterId}
+                    onChangeFilter={_handleChangeFilter}
                 />
             }
         </SafeAreaView>

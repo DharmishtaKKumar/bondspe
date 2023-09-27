@@ -23,7 +23,7 @@ export default function OrderCard(props) {
     const [data, setData] = useState(props.data);
 
     useEffect(() => {
-        setData(props.data)
+        setData(props.data);
     }, []);
 
     const _handleNavigation = () => {
@@ -79,7 +79,7 @@ export default function OrderCard(props) {
                         </View>
                         :
                         <View style={[Styles.row]}>
-                            <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.InterMedium, Styles.colorBlack]}>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.InterMedium, Styles.colorBlack]}>
                                 {props.symbol}
                             </Text>
                             <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.colorBlack, Styles.poppinsSemiBold]}>
@@ -98,7 +98,7 @@ export default function OrderCard(props) {
                     <Image source={props.data.image}
                         style={[Styles.heightWidth44]} />
 
-                    <View style={[Styles.flexOne, Styles.paddingLeft8]}>
+                    <View style={[Styles.flexOne, Styles.paddingLeft8, Styles.alignSelfCenter]}>
                         <Text style={[Styles.fontSize14, Styles.poppinsSemiBold, Styles.lineHeight24, Styles.colorBlack]}>
                             {props.data.title}
                         </Text>
@@ -121,48 +121,63 @@ export default function OrderCard(props) {
                         <Details
                             type={1}
                             title={'Date: '}
-                            value={data.date} />
-                        <View style={[Styles.borderRadius16, Styles.backgroundColorMixedBlue, Styles.paddingHorizontal8]}>
-                            <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsMedium, Styles.colorWhite, Styles.marginTop4]}>
-                                {data.ind}
+                            value={props.data.date} />
+                        <View style={[Styles.borderRadius16, Styles.backgroundColorMixedBlue, Styles.paddingHorizontal8, Styles.justifyCenter]}>
+                            <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsMedium, Styles.colorWhite]}>
+                                {props.data.ind}
                             </Text>
                         </View>
                     </View>
                 </View>
 
-                <View style={[Styles.row, Styles.paddingHorizontal16, Styles.spaceBetween]}>
-                    <Details title={'Amount'}
-                        symbol={`₹`}
-                        value={data.amount} />
-                    <Details title={'Type'}
-                        value={data.type} />
-                </View>
-
-                {/* line */}
-                < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16]} />
-
-                <View style={[Styles.spaceBetween, Styles.row, Styles.padding16]}>
-                    <Details title={'Payment status'}
-                        status={data.payment}
-                        type={2} />
-                    <Details title={'Order status'}
-                        status={data.order}
-                        type={2} />
-                </View>
-
                 {
-                    (props.data.order == 'Failed') &&
-                    <View style={[Styles.paddingHorizontal16, Styles.row, Styles.alignItemsCenter, Styles.backgroundColorPeach, Styles.borderRadius24, Styles.marginHorizontal16, Styles.paddingVertical4, Styles.marginBottom16]}>
-                        <Icon name={'info-circle'}
-                            color={COLORS.TOMATO_RED}
-                            size={CONSTANTS.Width20}
-                            style={[Styles.paddingRight8]} />
-                        <Text style={[Styles.fontSize12, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorTomatoRed]}>
-                            Failed due to server problem
-                        </Text>
-                    </View>
+                    (props.fund == true) ?
+                        <View style={[Styles.row, Styles.paddingHorizontal16, Styles.spaceBetween]}>
+                            <Details title={'Amount'}
+                                symbol={`₹`}
+                                value={props.data.amount} />
+                            <Details title={'Type'}
+                                value={props.data.type} />
+                            <Details title={'NAV'}
+                                value={props.data.nav} />
+                        </View>
+                        :
+                        <View style={[Styles.row, Styles.paddingHorizontal16, Styles.spaceBetween]}>
+                            <Details title={'Amount'}
+                                symbol={`₹`}
+                                value={props.data.amount} />
+                            <Details title={'Type'}
+                                value={props.data.type} />
+                        </View>
+
                 }
+
+
+            {/* line */}
+            < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16]} />
+
+            <View style={[Styles.spaceBetween, Styles.row, Styles.padding16]}>
+                <Details title={'Payment status'}
+                    status={props.data.payment}
+                    type={2} />
+                <Details title={'Order status'}
+                    status={props.data.order}
+                    type={2} />
             </View>
+
+            {
+                (props.data.order == 'Failed') &&
+                <View style={[Styles.paddingHorizontal16, Styles.row, Styles.alignItemsCenter, Styles.backgroundColorPeach, Styles.borderRadius24, Styles.marginHorizontal16,Styles.paddingVertical8, Styles.marginBottom16]}>
+                    <Icon name={'info-circle'}
+                        color={COLORS.TOMATO_RED}
+                        size={CONSTANTS.Width20}
+                        style={[Styles.paddingRight8]} />
+                    <Text style={[Styles.fontSize12, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorTomatoRed]}>
+                        Failed due to server problem
+                    </Text>
+                </View>
+            }
         </View>
+        </View >
     )
 }
