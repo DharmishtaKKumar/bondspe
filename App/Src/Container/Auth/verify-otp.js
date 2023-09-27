@@ -32,13 +32,25 @@ export default function VerifyOtp(props) {
     const [type, setType] = useState(props.route.params.type);
 
 
-  
+    useEffect(() => {
+        const unsubscribe = navigation.addListener('focus', () => {
+            // The screen is focused
+            // Call any action
+            setType(props.route.params.type);
+            _handleResendOtp();
+        });
+
+        // Return the function to unsubscribe from the event so it gets removed on unmount
+        return unsubscribe;
+
+    }, [navigation]);
+
     useEffect(() => {
         setOtpError('');
         if (otp.length > 3) {
             _handleConfirm();
         }
-        
+
     }, [otp])
 
 
@@ -56,7 +68,7 @@ export default function VerifyOtp(props) {
     function _handleConfirm() {
         Keyboard.dismiss();
         let valid = _validateFields();
-     
+
         if (valid == true) {
             setOtp([]);
             Keyboard.dismiss();
@@ -89,12 +101,12 @@ export default function VerifyOtp(props) {
 
     // handle update OTP
     const _handleUpdateOtp = (status, data) => {
-        console.log('otp data :;=>',data);
+        console.log('otp data :;=>', data);
         setOtpError('');
         if (status) {
             setOtp(data);
         }
-        
+
     }
 
     // handle resend otp
@@ -121,7 +133,7 @@ export default function VerifyOtp(props) {
             {/* status bar */}
             <Statusbar />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
@@ -142,10 +154,11 @@ export default function VerifyOtp(props) {
 
                         {/* otp input */}
                         <View style={[Styles.marginTop16,]}>
-                            <OTPInput onChangeOTP={_handleUpdateOtp}
+                            <OTPInput
                                 label={"Enter your OTP *"}
                                 error={otpError}
-                                pinInvalid={invalidOtp} />
+                                pinInvalid={invalidOtp}
+                                onChangeOTP={_handleUpdateOtp} />
                         </View>
                     </View>
                 </ScrollView>
@@ -159,7 +172,7 @@ export default function VerifyOtp(props) {
                     </View>
 
                     {/* otp verify button */}
-                    <View style={[Styles.marginTop16,Styles.paddingHorizontal16]}>
+                    <View style={[Styles.marginTop16, Styles.paddingHorizontal16]}>
                         <PrimaryButton label={"Continue"}
                             loading={apiLoading}
                             isDisabled={false}
@@ -177,7 +190,7 @@ export default function VerifyOtp(props) {
                         {
                             (second > 0) &&
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter, Styles.marginLeft8]}>
-                                in {second} seconds
+                                in {second} {(second > 1) ? 'seconds' : 'second'}
                             </Text>
                         }
                     </View>

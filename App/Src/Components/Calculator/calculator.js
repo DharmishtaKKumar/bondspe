@@ -7,7 +7,7 @@
     Version: V1.1
 */
 
-import React, { useRef, useState, useEffect, Fragment } from "react";
+import React, { useRef, useState, useEffect, Fragment, useContext } from "react";
 import { View, Text } from "react-native";
 import { useNavigation } from '@react-navigation/native';
 
@@ -17,6 +17,7 @@ import { AmountTextInput, CustomerSlider, SectionTitle } from "../FormElement";
 import { CustomTab } from "../../../Navigator/Tab";
 import { PrimaryButton } from "../Button";
 import { _amountInWords, _formatToRupees } from "../../../Helper/converter";
+import { AuthContext } from "../../../Navigator/route";
 
 
 // tab bar data 
@@ -27,6 +28,9 @@ const TAB_DATA = [
 
 export default function Calculator(props) {
 
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
+
     // navigation variable
     const navigation = useNavigation();
 
@@ -35,10 +39,10 @@ export default function Calculator(props) {
     const selectTabRef = useRef(0);
 
     // useState variables
-    const [sip, setSip] = useState(0);
-    const [sipTenure, setSipTenure] = useState(1);
-    const [lumpsum, setLumpsum] = useState(0);
-    const [lumpsumTenure, setLumpsumTenure] = useState(1);
+    const [sip, setSip] = useState(1000);
+    const [sipTenure, setSipTenure] = useState(15);
+    const [lumpsum, setLumpsum] = useState(1000);
+    const [lumpsumTenure, setLumpsumTenure] = useState(15);
     const [annualStep, setAnnualStep] = useState(1);
     const [stepSip, setStepSip] = useState(1);
     const [totalAmount, setTotalAmount] = useState(0);
@@ -55,15 +59,15 @@ export default function Calculator(props) {
     function _handleSelectTab(id) {
         selectTabRef.current = id;
         setSelectedTab(id);
-        setSipTenure(1);
-        setLumpsumTenure(1)
-        setAnnualStep(1);
-        setTotalAmount(0);
-        setSip(0);
-        setIndexFund(0);
-        setTotalReturn(0);
-        setLumpsum(0);
     }
+
+    // initial sip and lumpsum calculation
+    useEffect(() => {
+        setSip(1000);
+        setSipTenure(15);
+        setLumpsum(1000);
+        setLumpsumTenure(15);
+    }, []);
 
     useEffect(() => {
         let max_retruns = Math.max(...[indexFund, otherFund]);
@@ -84,8 +88,7 @@ export default function Calculator(props) {
         let inflation_rate_percent = 0; // Annual inflation rate
         _calculateSip(monthly_investment, annual_interest_rate_percent, years, step_up_rate_percent, inflation_rate_percent);
         _calculateSipOtherFund(monthly_investment, other_fund_interest_rate, years, step_up_rate_percent, inflation_rate_percent);
-
-    }, [sipTenure, sip, annualStep]);
+    }, [sipTenure, sip, annualStep, selectedTab]);
 
     // lumpsum calculation
     useEffect(() => {
@@ -94,12 +97,15 @@ export default function Calculator(props) {
         let annual_interest_rate_percent = 10; // Annual interest rate
         let other_fund_interest_rate = 6; // other fund interest rate
         let years = lumpsumTenure; // Number of years
-        _calculateLumsum(principal_amount, annual_interest_rate_percent, years);
-        _calculateLumsumOtherFund(principal_amount, other_fund_interest_rate, years);
-    }, [lumpsumTenure, lumpsum])
+        if (selectedTab == 1) {
+            _calculateLumsum(principal_amount, annual_interest_rate_percent, years);
+            _calculateLumsumOtherFund(principal_amount, other_fund_interest_rate, years);
+        }
+    }, [lumpsumTenure, lumpsum, selectedTab])
 
     // calculate sip 
     function _calculateSip(monthly_investment, annual_interest_rate, years, stepup_rate, inflation_rate) {
+        console.log('years :;=>', years);
         let future_value = 0;
         let monthly_rate = (annual_interest_rate / 12) / 100;
         let totalMonths = years * 12;
@@ -124,6 +130,10 @@ export default function Calculator(props) {
         }
         let total_investment = corpus;
         let total_return = future_value - total_investment;
+
+        console.log('total_investment::=>', total_investment);
+        console.log('total_return::=>', total_return);
+        console.log('future vlaue ::=>', future_value);
         setIndexFund(future_value.toFixed(2));
         setTotalAmount(total_investment.toFixed(2));
         setTotalReturn(total_return.toFixed(2));
@@ -185,7 +195,7 @@ export default function Calculator(props) {
     }
 
     // handle sign out 
-    function _handleSignout() {
+    function _handlExplorFund() {
         navigation.navigate('fundSummary');
         // signOut(true);
     }
@@ -348,19 +358,19 @@ export default function Calculator(props) {
                         <View>
                             <Text style={[Styles.InterMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>₹
                                 <Text style={[Styles.poppinsMedium,]}>
-                                    {totalAmount}
+                                    {_formatToRupees(totalAmount)}
                                 </Text>
                             </Text>
                             <Text style={[Styles.InterMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack, Styles.marginTop16]}>
                                 ₹
                                 <Text style={[Styles.poppinsMedium,]}>
-                                    {totalReturn}
+                                    {_formatToRupees(totalReturn)}
                                 </Text>
                             </Text>
                             <Text style={[Styles.InterMedium, Styles.fontSize16, Styles.lineHeight18, Styles.colorBlue, Styles.marginTop16]}>
                                 ₹
                                 <Text style={[Styles.poppinsMedium,]}>
-                                    {indexFund}
+                                    {_formatToRupees(indexFund)}
                                 </Text>
                             </Text>
                         </View>
@@ -383,7 +393,7 @@ export default function Calculator(props) {
                             <View style={[Styles.row, Styles.spaceAround, Styles.alignItemsFlexEnd, Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginTop24]}>
                                 <View style={[Styles.height109, Styles.center, Styles.justifyFlexEnd]}>
                                     <Text style={[Styles.InterMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                        ₹<Text style={[Styles.poppinsMedium]}>{indexFund < 100000 ? _formatToRupees(indexFund) : _amountInWords(indexFund)}</Text>
+                                        ₹ <Text style={[Styles.poppinsMedium]}>{indexFund < 100000 ? _formatToRupees(indexFund) : _amountInWords(indexFund)}</Text>
                                     </Text>
                                     <Fragment>
                                         {
@@ -397,7 +407,7 @@ export default function Calculator(props) {
                                 </View>
                                 <View style={[Styles.height109, Styles.center, Styles.justifyFlexEnd]}>
                                     <Text style={[Styles.InterMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                        ₹<Text style={[Styles.poppinsMedium]}>{otherFund < 100000 ? _formatToRupees(otherFund) : _amountInWords(otherFund)}</Text>
+                                        ₹ <Text style={[Styles.poppinsMedium]}>{otherFund < 100000 ? _formatToRupees(otherFund) : _amountInWords(otherFund)}</Text>
                                     </Text>
 
                                     <Fragment>
@@ -425,7 +435,7 @@ export default function Calculator(props) {
                         <View style={[Styles.marginTop32, Styles.paddingHorizontal16, Styles.marginBottom16]}>
                             <PrimaryButton label={"Explore fund"}
                                 isDisabled={false}
-                                onPress={() => _handleSignout()} />
+                                onPress={() => _handlExplorFund()} />
                         </View>
                     </Fragment>
                 }

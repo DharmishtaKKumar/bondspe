@@ -1,8 +1,8 @@
 
-/* File : login.js
- * Description : login screen for the app
+/* File : forgot-pin.js
+ * Description : forgot pin screen for the app
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations : NA
  * Version : v1.1
 */
 
@@ -15,8 +15,6 @@ import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { PhoneInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
-
-
 
 
 export default function ForgotPin() {
@@ -32,6 +30,7 @@ export default function ForgotPin() {
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
 
+    // clear phone error and handle get otp
     useEffect(() => {
         if (phone.length >= 10) {
             _handleGetOtp();
@@ -56,7 +55,7 @@ export default function ForgotPin() {
             setApiLoading(true);
             Keyboard.dismiss();
             setTimeout(() => {
-                navigation.navigate('verifyotp', { type: 3 });
+                navigation.push('verifyotp', { type: 3 });
                 setApiLoading(false);
             }, 1000)
         }
@@ -75,12 +74,12 @@ export default function ForgotPin() {
         return true;
     }
 
-    // handle navigation 
+    // handle registration navigation 
     function _handleRegistration() {
         navigation.navigate('signup', { login: true });
     }
 
-    // handle navigation 
+    // handle go back navigation 
     function _handleNavigation() {
         navigation.goBack();
     }
@@ -109,7 +108,7 @@ export default function ForgotPin() {
                             backButton={true}
                             imageurl={require("../../../Assets/images/authbanner1.png")}
                             title={"Forgot pin"}
-                            subtitle={`Login  using your registered phone number and start your wealth creation.`}
+                            subtitle={`Login using your registered phone number and start your wealth creation.`}
                             onPress={_handleNavigation} />
 
 
