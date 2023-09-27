@@ -18,7 +18,7 @@ import { PrimaryButton, SecondaryButton } from "../Button";
 
 AMCFUNDS = [
     {
-        id: null,
+        id: 1,
         name: 'All'
     },
     {
@@ -71,7 +71,7 @@ export default function AMCFilterModal(props) {
 
     //useState variables
     const [visible, setVisible] = useState(props.show);
-    const [selectedAmc, setSelectedAmc] = useState([]);
+    const [selectedAmc, setSelectedAmc] = useState([1]);
 
     useEffect(() => {
         setVisible(props.show);

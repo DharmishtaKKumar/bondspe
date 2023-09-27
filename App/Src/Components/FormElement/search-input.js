@@ -47,12 +47,12 @@ export default function SearchInput(props) {
                                 {(props.value == null || props.value.length == 0) &&
                                     <Icon name={'search-normal'}
                                         size={CONSTANTS.Width24}
-                                        color={COLORS.LIGHT_GREY} />
+                                        color={COLORS.LITE_GREY} />
                                 }
 
 
                                 <TextInput {...inputProps}
-                                    cursorColor={COLORS.LIGHT_GREY}
+                                    cursorColor={COLORS.PRIMARY_COLOR}
                                     style={[Styles.height56, Styles.flexOne, Styles.poppinsRegular, Styles.fontSize14, Styles.paddingLeft16]} />
                             </View>
                             <View>
@@ -71,7 +71,7 @@ export default function SearchInput(props) {
                     )
                 }}
                 placeholder='Search with fund name'
-                placeholderTextColor={COLORS.LIGHT_GREY}
+                placeholderTextColor={COLORS.LITE_GREY}
                 inputContainerStyle={[Styles.borderRadius16]}
                 flatListProps={{
                     keyExtractor: (_, idx) => idx,

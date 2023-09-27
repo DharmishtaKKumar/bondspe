@@ -6,23 +6,31 @@
  *   Version : v1.1
  */
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Fragment, useEffect, useRef, useState, useContext } from 'react';
 import { View, Text, TouchableOpacity, SafeAreaView, ScrollView } from 'react-native';
 import { useDrawerStatus } from '@react-navigation/drawer';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 
 // manual import 
 import { Styles, CONSTANTS, COLORS } from '../../Theme';
+import { AuthContext } from '../route';
 
 
 export default function DrawerContent({ navigation }) {
 
+    // drawer open variable
     const isDrawerOpen = useDrawerStatus() === 'open';
 
-    // useRef variable
+    // useContext variable
+    const { signOut } = useContext(AuthContext);
 
+    // useRef variable
     const scrollRef = useRef(null);
+
+    // useState variables
     const [navigationId, setNavigationId] = useState("");
+    const [logStatus, setLogStatus] = useState(false);
 
     // scroll to top
     useEffect(() => {
@@ -33,8 +41,9 @@ export default function DrawerContent({ navigation }) {
                 animated: true
             })
         }
+        _getLogStatus();
     }, [isDrawerOpen]);
-    
+
     // close drawer
     function _closeDrawer() {
         navigation.closeDrawer();
@@ -42,11 +51,28 @@ export default function DrawerContent({ navigation }) {
 
     // handle navigation 
     function _handleNavigation(navigationId) {
-        setNavigationId(navigationId);
-        navigation.navigate(navigationId);
+        if (navigationId == 'login') {
+            signOut(false);
+        } else {
+            navigation.navigate(navigationId);
+
+        }
         _closeDrawer();
     }
 
+    // get user log status
+    async function _getLogStatus() {
+        try {
+            let user_token = null;
+            user_token = await EncryptedStorage.getItem('@ACCESS_TOKEN');
+            if (user_token != null) {
+                setLogStatus(true);
+            }
+        } catch (error) {
+            console.log('Encrypted Storage Error :: ', error)
+        }
+
+    }
     // drawer item
     function DrawerItem(props) {
 
@@ -62,7 +88,7 @@ export default function DrawerContent({ navigation }) {
                             color={(props.navigationId == navigationId) ? COLORS.BLUE : COLORS.BLACK} />
 
                         {/* label */}
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize16, Styles.marginLeft8, Styles.colorOrngoonGreen]}>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize16, Styles.marginLeft8, (props.navigationId == navigationId) ? Styles.colorBlue : Styles.colorOrngoonGreen]}>
                             {props.label}
                         </Text>
                     </View>
@@ -130,7 +156,7 @@ export default function DrawerContent({ navigation }) {
                     <DrawerItem label={'Reports'}
                         navigationId={'reports'}
                         icon={'reports'} />
-                    
+
                     {/* Bank Accounts */}
                     <DrawerItem label={'Risk profiling'}
                         navigationId={'personalFinance'}
@@ -156,12 +182,18 @@ export default function DrawerContent({ navigation }) {
                     {/* Support */}
                     <DrawerItem label={'Support'}
                         navigationId={'support'}
-                        icon={'supportlike'} />
+                        icon={'support'} />
 
-                    {/* Login/Signup */}
-                    <DrawerItem label={'Login/Signup'}
-                        navigationId={'LoginSignup'}
-                        icon={'login'} />
+                    {/* Login / Signup */}
+                    {
+                        (!logStatus) &&
+                        < Fragment >
+                            < DrawerItem label={'Login/Signup'}
+                                navigationId={'login'}
+                                icon={'login'} />
+                        </Fragment>
+                    }
+
 
 
                     <TouchableOpacity style={[Styles.marginTop58]} activeOpacity={CONSTANTS.activeOpacity}>

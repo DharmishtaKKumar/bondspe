@@ -80,7 +80,7 @@ export default function Signup(props) {
             setApiLoading(true);
             Keyboard.dismiss();
             setTimeout(() => {
-                navigation.navigate('verifyotp', { type: 2 });
+                navigation.push('verifyotp', { type: 2 });
                 setApiLoading(false);
             }, 1000)
 
@@ -195,7 +195,7 @@ export default function Signup(props) {
                 </ScrollView>
 
 
-                <View style={[Styles.marginBottom24,Styles.paddingHorizontal16]}>
+                <View style={[Styles.marginBottom24, Styles.paddingHorizontal16]}>
                     {/* get otp button */}
                     <PrimaryButton label={"Get OTP"}
                         loading={apiLoading}
