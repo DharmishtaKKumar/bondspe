@@ -7,7 +7,7 @@
     Version: V1.1
 */
 
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect, useContext, useRef } from 'react';
 import { SafeAreaView, KeyboardAvoidingView, ScrollView, View, Keyboard } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
@@ -25,8 +25,13 @@ export default function ConfigurePin(props) {
     const navigation = useNavigation();
 
 
+
+
     // context variable
     const { signIn } = useContext(AuthContext);
+
+    // useRef variables
+    const focusConfirmPinRef = useRef(false);
 
     // useState variables
 
@@ -59,11 +64,12 @@ export default function ConfigurePin(props) {
             setApiLoading(true);
             setTimeout(() => {
                 console.log('sign up status ::=>', status);
-                if (status == true) {
-                    signIn();
-                } else {
-                    navigation.navigate('unlock');
-                }
+                // if (status == true) {
+                //     signIn();
+                // } else {
+                //     navigation.navigate('unlock');
+                // }
+                navigation.navigate('unlock');
 
                 setApiLoading(false);
             }, 1000)
@@ -86,9 +92,9 @@ export default function ConfigurePin(props) {
     // handle update OTP
     const _handleNewPin = (status, data) => {
         if (status) {
+            focusConfirmPinRef.current = true;
             console.log('new pin data ::=>', data);
             setPin(data);
-            setFocusConfirmPin(true);
         }
         setPinError('');
     }
@@ -98,7 +104,7 @@ export default function ConfigurePin(props) {
         if (status) {
             console.log('confirm pin data ::=>', data);
             setConfirmPin(data);
-            setFocusConfirmPin(false);
+            focusConfirmPinRef.current = false;
         }
         setConfirmPinError('');
     }
@@ -120,7 +126,7 @@ export default function ConfigurePin(props) {
             {/* status bar */}
             <Statusbar />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
@@ -140,18 +146,18 @@ export default function ConfigurePin(props) {
 
                     {/* new pin input */}
                     <View style={[Styles.marginTop16]}>
-                        <OTPInput onChangeOTP={_handleNewPin}
-                            label={"Set your pin*"}
-                            error={pinError} />
+                        <OTPInput label={"Set your pin*"}
+                            error={pinError}
+                            onChangeOTP={_handleNewPin} />
                     </View>
 
                     {/* configure pin input */}
-                    <OTPInput onChangeOTP={_handleConfirmPin}
-                        label={"Re-enter your pin*"}
-                        onFocus={focusConfirmPin}
-                        error={confirmPinError} />
+                    <OTPInput label={"Re-enter your pin*"}
+                        onFocus={focusConfirmPinRef.current}
+                        error={confirmPinError}
+                        onChangeOTP={_handleConfirmPin} />
                 </ScrollView>
-                <View style={[Styles.marginBottom66]}>
+                <View style={[Styles.marginBottom66, Styles.paddingHorizontal16]}>
                     {/* Continue button */}
                     <PrimaryButton label={"Continue"}
                         loading={apiLoading}

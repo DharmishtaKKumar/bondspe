@@ -15,7 +15,7 @@ import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { CustomHeader, CustomTab } from '../../../Navigator/Tab';
 import { Statusbar } from '../../Components/Banner';
 import { FundCard } from '../../Components/Cards';
-import { CustomTextInput, RadioGroup, AmountTextInput, OTPInput, SectionTitle } from '../../Components/FormElement';
+import { RadioGroup, AmountTextInput, OTPInput, SectionTitle } from '../../Components/FormElement';
 import { AmountChip, Chip } from '../../Components/Chip';
 import { PrimaryButton } from '../../Components/Button';
 import { TouchableOpacity } from 'react-native-gesture-handler';
@@ -102,9 +102,9 @@ export default function FundSummary(props) {
 
     // handle amount selection
     function _handleAmount(amount) {
-        if(selectedTab==0){
+        if (selectedTab == 0) {
             setSip(amount.toString());
-        }else{
+        } else {
             setLumpsum(amount.toString());
         }
     }
@@ -182,15 +182,15 @@ export default function FundSummary(props) {
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
+                {/* custom header */}
+                <CustomHeader type={1}
+                    label={"Start Investment"} />
+
                 <ScrollView bounces={false}
                     overScrollMode={'never'}
                     keyboardShouldPersistTaps={'always'}
                     contentContainerStyle={Styles.flexGrowOne}
                     showsVerticalScrollIndicator={false}>
-
-                    {/* custom header */}
-                    <CustomHeader type={1}
-                        label={"Start investment"} />
 
                     {/* fund card */}
                     <View style={[Styles.paddingTop20, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
@@ -251,7 +251,7 @@ export default function FundSummary(props) {
                         </View>
 
                         {/* amount chip */}
-                        <AmountChip 
+                        <AmountChip
                             onSelectAmount={_handleAmount} />
 
                         {
@@ -260,7 +260,7 @@ export default function FundSummary(props) {
                                 <TouchableOpacity
                                     activeOpacity={CONSTANTS.activeOpacity}
                                     onPress={_handleSipCalender}
-                                    style={[Styles.row, Styles.paddingHorizontal16,Styles.paddingVertical4 ,Styles.backgroundColorPeriwinkle, Styles.borderRadius24, Styles.center]}>
+                                    style={[Styles.row, Styles.paddingHorizontal16, Styles.paddingVertical4, Styles.backgroundColorPeriwinkle, Styles.borderRadius24, Styles.center]}>
                                     <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
                                         SIP date {sipDate}{suffixes} of every month
                                     </Text>

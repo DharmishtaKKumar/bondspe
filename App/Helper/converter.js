@@ -11,21 +11,25 @@ export const _formatToRupees = (val) => {
     if (other_numbers != '')
         last_three = ',' + last_three;
     var res = other_numbers.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + last_three;
-    console.log('res ::=>',res);
+    console.log('res ::=>', res);
     return res;
 }
 
 // for converting amount value to amount in words
 export const _amountInWords = (val) => {
-    console.log('value for amount fix :;=>',val);
+    console.log('value for amount fix :;=>', val);
     if (val >= 10000000) {
-        val = (val / 10000000) + ' crore';
+        val = (val / 10000000);
+        val = val.toFixed(2) + ' crore';
     } else if (val >= 100000) {
-        val = (val / 100000) + ' L';
+        val = (val / 100000);
+        val = val.toFixed(2) + 'L'
     }
     else if (val >= 1000) {
-        val = (val / 1000) + ' k';
+        val = (val / 1000);
+        val = val.toFixed(2) + 'k'
     }
+    console.log('val ::=>', val)
     return val;
 }
 

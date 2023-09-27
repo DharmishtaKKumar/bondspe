@@ -42,7 +42,7 @@ export default function WelcomeModal(props) {
                         {/* need to confirm size of the image */}
                     </View>
 
-                    <Text style={[Styles.DMSansBold, Styles.fontSize24, Styles.colorBlack, Styles.marginTop8, Styles.textAlignCenter]}>
+                    <Text style={[Styles.poppinsBold, Styles.fontSize24, Styles.colorBlack, Styles.marginTop8, Styles.textAlignCenter]}>
                         Hey! Welcome
                     </Text>
 

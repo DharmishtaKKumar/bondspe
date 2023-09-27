@@ -57,75 +57,79 @@ function FundCard(props) {
     }
 
     return (
+        <Fragment>
+            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                onPress={() => _handleNavigation()}>
+                <View style={[Styles.marginBottom8, Styles.backgroundColorSkyBlue, Styles.borderRadius16, (props.lastItem == false) && Styles.marginRight8]}>
+                    {/* company information */}
+                    <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
 
-        <View style={[Styles.marginBottom8, Styles.backgroundColorSkyBlue, Styles.borderRadius16, (props.lastItem == false) && Styles.marginRight8]}>
-            {/* company information */}
-            <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
+                        {/* image */}
+                        <Image source={require('../../../Assets/images/birla.png')}
+                            style={[props.type == 3 ? [Styles.heightWidth48, Styles.alignSelfFlexStart] : [Styles.heightWidth38, Styles.alignSelfFlexStart]]}
+                            resizeMode='contain' />
 
-                {/* image */}
-                <Image source={require('../../../Assets/images/birla.png')}
-                    style={[props.type == 3 ? [Styles.heightWidth48, Styles.alignSelfFlexStart] : [Styles.heightWidth38, Styles.alignSelfFlexStart]]}
-                    resizeMode='contain'/>
+                        {/* title */}
+                        <View style={[Styles.row, Styles.paddingLeft8, Styles.paddingRight16, (props.type == 2) ? [Styles.width210] : [Styles.flexOne]]}>
 
-                {/* title */}
-                <View style={[Styles.row, Styles.paddingLeft8, Styles.paddingRight16, (props.type == 2) ? [Styles.width210] : [Styles.flexOne]]}>
+                            <Text style={[Styles.poppinsSemiBold, Styles.flexOne, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter]}
+                                numberOfLines={2}>
+                                {data.title}
+                            </Text>
 
-                    <Text style={[Styles.poppinsSemiBold, Styles.flexOne, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter]}
-                        numberOfLines={2}>
-                        {data.title}
-                    </Text>
+                            {
+                                (props.type == 1) &&
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={() => _handleNavigation()}>
+                                    <Icon name={'child-arrow'}
+                                        size={CONSTANTS.Width24}
+                                        style={[Styles.colorBlack, Styles.transForm270]} />
+                                </TouchableOpacity >
+
+                            }
+                        </View>
+
+                    </View>
+
+                    {/* equity and small cap button */}
+                    <View style={[Styles.row, Styles.marginVertical8, props.type == 3 ? [Styles.paddingLeft70] : [Styles.paddingLeft62]]}>
+
+                        <Chip
+                            name={'Equity'}
+                            disabled={true} />
+                        <View style={[Styles.marginLeft8]}>
+                            <Chip
+                                name={'Small cap'}
+                                disabled={true} />
+                        </View>
+                    </View>
+
 
                     {
-                        props.type == 1 &&
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            style={[]}
-                            onPress={() => _handleNavigation()}>
-                            <Icon name={'child-arrow'}
-                                size={CONSTANTS.Width24}
-                                style={[Styles.colorBlack, Styles.transForm270]} />
-                        </TouchableOpacity>
+                        (props.type == 3) ?
+                            null
+                            :
+                            <Fragment>
+                                {/* border */}
+                                < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey]} />
+
+                                <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop8, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                                    <Details label={'AUM'}
+                                        symbol={'₹'}
+                                        value={data.aum} />
+
+                                    <Details label={'CHGR'}
+                                        value={'36.19%'}
+                                        year={'(3Y)'} />
+
+                                    <Image source={require('../../../Assets/images/high-risk.png')}
+                                        style={[Styles.height36, Styles.width55]}
+                                        resizeMode='cover' />
+                                </View>
+                            </Fragment>
                     }
                 </View>
-
-            </View>
-
-            {/* equity and small cap button */}
-            <View style={[Styles.row, Styles.marginVertical8, props.type == 3 ? [Styles.paddingLeft70] : [Styles.paddingLeft62]]}>
-
-                <Chip
-                    name={'Equity'}
-                    disabled={true} />
-                <View style={[Styles.marginLeft8]}>
-                    <Chip
-                        name={'Small cap'}
-                        disabled={true} />
-                </View>
-            </View>
-
-
-            {
-                (props.type == 3) ?
-                    null
-                    :
-                    <Fragment>
-                        {/* border */}
-                        < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey]} />
-
-                        <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop8, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
-                            <Details label={'AUM'}
-                                symbol={'₹'}
-                                value={data.aum} />
-
-                            <Details label={'CHGR'}
-                                value={'36.19%'}
-                                year={'(3Y)'} />
-
-                            <Image source={require('../../../Assets/images/high-risk.png')}
-                                style={[Styles.height36, Styles.width55]}
-                                resizeMode='cover' />
-                        </View>
-                    </Fragment>
-            }
-        </View>
+            </TouchableOpacity >
+        </Fragment >
     )
 }
