@@ -101,7 +101,7 @@ function FileSelector(props) {
                         resizeMode="contain" />
                 }
                 <View style={[Styles.row, Styles.flexOne, (fileName) ? Styles.spaceBetween : Styles.center]}>
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.colorDarkishGrey]}>
+                    <Text style={[Styles.poppinsRegular, Styles.fontSize14,(fileName) ? [Styles.colorDarkishBlack]:  Styles.colorDarkishGrey]}>
                         {(fileName) ? fileName : 'Click here to upload(PNG or JPG)'}
                     </Text>
                     <Icon name={(fileName) ? 'close-circle' : 'file-upload'}

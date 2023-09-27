@@ -513,14 +513,14 @@ export default StyleSheet.create({
 	colorRed: {
 		color: COLOURS.RED
 	},
+	colorDarkishBlack: {
+		color:COLOURS.DARKISH_BLACK
+	},
 	colorTomatoRed: {
 		color: COLOURS.TOMATO_RED
 	},
 	colorOrangeYellow: {
 		color: COLOURS.ORANGE_YELLOW
-	},
-	colorLiver: {
-		color: COLOURS.LIVER
 	},
 	colorGoldenOrange: {
 		color: COLOURS.GOLDEN_ORANGE
@@ -579,8 +579,14 @@ export default StyleSheet.create({
 	colorLightGray: {
 		color: COLOURS.LIGHT_GREY
 	},
+	colorLavenderGrey: {
+		color: COLOURS.LAVENDER_GREY
+	},
 	colorLiteLightGrey: {
 		color: COLOURS.LITE_LIGHT_GREY
+	},
+	colorLightishGrey: {
+		color: COLOURS.LIGHTISH_GREY
 	},
 	colorElectricViolet: {
 		color: COLOURS.ELECTRIC_VIOLET
@@ -1012,6 +1018,9 @@ export default StyleSheet.create({
 	},
 	paddingBottom64: {
 		paddingBottom: CONSTANTS.Width64
+	},
+	paddingBottom74: {
+		paddingBottom: CONSTANTS.Width74
 	},
 	paddingBottom80: {
 		paddingBottom: CONSTANTS.Width80
