@@ -197,7 +197,7 @@ export default function UpdatePhoneModal(props) {
 
                             <View style={[Styles.row, Styles.paddingHorizontal16]}>
                                 <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
-                                    Time remaining {second}
+                                    Time remaining {second}s
                                 </Text>
 
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}

@@ -109,6 +109,10 @@ export default function NomineeDetail() {
             {/* status bar */}
             <Statusbar />
 
+            {/* custom header */}
+            <CustomHeader type={1}
+                label={"Account setup"} />
+
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
@@ -119,9 +123,7 @@ export default function NomineeDetail() {
                     contentContainerStyle={Styles.flexGrowOne}
                     showsVerticalScrollIndicator={false}>
 
-                    {/* custom header */}
-                    <CustomHeader type={1}
-                        label={"Account setup"} />
+
 
                     <View style={[Styles.marginTop16]}>
                         <SectionTitle title={'Nominee details'} />
@@ -163,7 +165,7 @@ export default function NomineeDetail() {
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             disabled={nomineeData.length == 3}
                             onPress={() => _addNominee()}>
-                            <Text style={[ Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlue, Styles.textAlignCenter]}>
+                            <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlue, Styles.textAlignCenter]}>
                                 +Add nominee
                             </Text>
                         </TouchableOpacity>

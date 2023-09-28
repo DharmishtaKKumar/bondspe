@@ -1134,6 +1134,9 @@ export default StyleSheet.create({
 	paddingLeft32: {
 		paddingLeft: CONSTANTS.Width32
 	},
+	paddingLeft40: {
+		paddingLeft: CONSTANTS.Width40
+	},
 	paddingLeft48: {
 		paddingLeft: CONSTANTS.Width48
 	},
@@ -1863,6 +1866,9 @@ heightWidth44: {
 	},
 	paddingVertical12: {
 		paddingVertical: CONSTANTS.Width12
+	},
+	paddingVertical14: {
+		paddingVertical: CONSTANTS.Width14
 	},
 	paddingVertical16: {
 		paddingVertical: CONSTANTS.Width16
