@@ -367,6 +367,10 @@ export default function Address() {
             {/* status bar */}
             <Statusbar />
 
+            {/* custom header */}
+            <CustomHeader type={1}
+                label={"Account setup"} />
+
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
@@ -376,10 +380,6 @@ export default function Address() {
                     keyboardShouldPersistTaps={'always'}
                     contentContainerStyle={Styles.flexGrowOne}
                     showsVerticalScrollIndicator={false}>
-
-                    {/* custom header */}
-                    <CustomHeader type={1}
-                        label={"Account setup"} />
 
                     {/* step bar */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
@@ -767,7 +767,7 @@ export default function Address() {
                     {/* file uploads */}
                     <View>
                         <FileSelector
-                            label={addressProofId == 1 ? "Front side for name and DOB*(max. 5mb) ": "Upload front side*(max. 5mb)"}
+                            label={addressProofId == 1 ? "Front side for name and DOB*(max. 5mb) " : "Upload front side*(max. 5mb)"}
                             data={dobDoc}
                             type={1}
                             docType={'image'}

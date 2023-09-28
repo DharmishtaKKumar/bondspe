@@ -159,6 +159,10 @@ export default function BankDetails() {
             {/* status bar */}
             <Statusbar />
 
+            {/* custom header */}
+            <CustomHeader type={1}
+                label={"Account setup"} />
+
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
@@ -168,10 +172,6 @@ export default function BankDetails() {
                     keyboardShouldPersistTaps={'always'}
                     contentContainerStyle={Styles.flexGrowOne}
                     showsVerticalScrollIndicator={false}>
-
-                    {/* custom header */}
-                    <CustomHeader type={1}
-                        label={"Account setup"} />
 
                     {/* step bar */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
@@ -233,7 +233,6 @@ export default function BankDetails() {
                         <RadioGroup
                             data={ACCOUNT_TYPE}
                             type={1}
-                            colour={1}
                             marginTop={1}
                             label={"Account type*"}
                             selectedItem={accountType}
@@ -297,7 +296,6 @@ export default function BankDetails() {
                         <RadioGroup
                             data={JOINT_TYPE}
                             type={2}
-                            colour={1}
                             label={"Is the bank account a joint account?"}
                             selectedItem={jointType}
                             onSelectItem={_handleSelectAccountType} />

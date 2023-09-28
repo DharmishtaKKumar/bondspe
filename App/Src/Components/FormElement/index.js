@@ -18,6 +18,7 @@ import RadioGroup from "./radio-group";
 import DatePicker from "./date-picker";
 import FileSelector from "./file-selector";
 import Switch from "./switch";
+import Dropdown from "./drop-down";
 
 export { CustomTextInput, PhoneInput, OTPInput, SectionTitle, CustomerSlider, SearchInput, Header,
-    RadioGroup, AmountTextInput, DatePicker, FileSelector, Switch }
+    RadioGroup, AmountTextInput, DatePicker, FileSelector, Switch , Dropdown}
