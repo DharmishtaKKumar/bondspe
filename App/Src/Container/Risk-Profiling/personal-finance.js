@@ -140,7 +140,7 @@ export default function PersonalFinance() {
             relatives Dependented : ${relativesDependented},
         }`);
         navigation.navigate('riskAssessment');
-    };
+            };
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
