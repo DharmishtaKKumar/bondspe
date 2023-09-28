@@ -134,7 +134,7 @@ export default function Calculator(props) {
         console.log('total_investment::=>', total_investment);
         console.log('total_return::=>', total_return);
         console.log('future vlaue ::=>', future_value);
-        setIndexFund(future_value.toFixed(2));
+        setIndexFund(future_value);
         setTotalAmount(total_investment.toFixed(2));
         setTotalReturn(total_return.toFixed(2));
     }
@@ -181,6 +181,7 @@ export default function Calculator(props) {
 
     // handle annual step
     function _handleSlider(step, type) {
+        console.log('type :;=>', type);
         if (type == 1) {
             setAnnualStep(step);
         } else if (type == 2) {
@@ -208,22 +209,6 @@ export default function Calculator(props) {
             return calculated_height = canvas_height
         }
         return calculated_height;
-    }
-
-    function CalculateResult(props) {
-        return (
-            <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginTop16, Styles.marginVertical16]}>
-                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                    Invested amount
-                </Text>
-                <Text style={[Styles.InterMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>₹
-                    <Text style={[Styles.poppinsMedium,]}>
-                        {totalAmount}
-                    </Text>
-                </Text>
-            </View>
-        )
-
     }
 
     return (
@@ -325,7 +310,7 @@ export default function Calculator(props) {
                             <CustomerSlider
                                 min={1}
                                 max={40}
-                                values={(selectedTab == 0) ? [sipTenure] : [lumpsumTenure]}
+                                values={[stepSip]}
                                 type={2}
                                 sliderLength={CONSTANTS.Width327}
                                 step={1}

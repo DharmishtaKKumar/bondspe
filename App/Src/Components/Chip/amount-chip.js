@@ -66,7 +66,7 @@ export default function AmountChip(props) {
                             onPress={() => { _handleSelectedAmount(item.amount) }}>
                             <View style={[Styles.borderWidth2, Styles.borderRadius8, Styles.borderColorBlue, Styles.marginRight8]}>
                                 <Text style={[Styles.InterMedium, Styles.fontSize14, Styles.lineHeight19, Styles.colorBlue, Styles.paddingHorizontal12, Styles.paddingVertical8]}>
-                                    ₹
+                                    ₹{' '}
                                     <Text style={[Styles.poppinsRegular]}>
                                         {_amountInWords(item.amount)}
                                     </Text>

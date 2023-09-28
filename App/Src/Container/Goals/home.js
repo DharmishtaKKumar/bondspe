@@ -56,7 +56,7 @@ export default function HomeGoal() {
     }, []);
 
     // useState variables
-    const [homeCost, setHomeCost] = useState('');
+    const [homeCost, setHomeCost] = useState(100000);
     const [homeCostError, setHomeCostError] = useState('');
     const [lumpsumAmount, setLumpsumAmout] = useState('');
     const [lumpsumAmountError, setLumpsumAmoutError] = useState('');
@@ -95,21 +95,22 @@ export default function HomeGoal() {
             {/* status bar */}
             <Statusbar />
 
+            {/* custom header */}
+            <CustomHeader type={1} />
+
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
-
                 <ScrollView bounces={false}
                     overScrollMode={'never'}
                     keyboardShouldPersistTaps={'always'}
                     contentContainerStyle={Styles.flexGrowOne}
                     showsVerticalScrollIndicator={false}>
 
-                    {/* custom header */}
-                    <CustomHeader type={1} />
-                    <View style={[Styles.paddingHorizontal16]}>
+                    
+                    <View style={[Styles.paddingHorizontal16,Styles.marginTop4]}>
                         {/* home goal card */}
-                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop16]}>
+                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
                             <Image source={require('../../../Assets/images/home_goal.png')}
                                 resizeMode="contain"
                                 style={[Styles.heightWidth44]} />

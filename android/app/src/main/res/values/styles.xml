@@ -6,13 +6,18 @@
         <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
         -->
         <item name="android:statusBarColor">#ffffff</item>
+        <item name="colorPrimaryDark">#ffffff</item>
         <item name="android:textColorHint">@color/white</item>
         <item name="colorControlNormal">@color/white</item>
         <item name="android:editTextBackground">@color/white</item>
+        <item name="android:statusBarColor">@color/primary</item>
+
+
+
     </style>
 
-
-    <style name="SplashScreenTheme" parent="SplashScreen_SplashTheme">
+    <!-- customize status bar color for splash screen -->
+     <style name="SplashTheme" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="colorPrimaryDark">@color/status_bar_color</item>
     </style>
 
