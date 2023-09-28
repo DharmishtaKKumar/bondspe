@@ -143,7 +143,7 @@ export default function OTPInput(props) {
                     returnKeyType={'done'}
                     allowFontScaling={false}
                     placeholderTextColor={COLORS.SLUGGER}
-                    style={[Styles.Width32, { color: 'transparent', height: 48 }]}
+                    style={[Styles.Width32, { color: 'transparent', height: 56 }]}
                     onSubmitEditing={() => setSelected(null)}
                     onChangeText={(text) => {
                         setValue(text);

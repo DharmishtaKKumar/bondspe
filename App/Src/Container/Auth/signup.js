@@ -20,19 +20,16 @@ import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { CustomTextInput, PhoneInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { Store } from '../../../Store';
-import { Service } from '../../../Service';
 
 
 export default function Signup(props) {
 
+    // navigation variables
+    const navigation = useNavigation();
+
     // useRef variables
     const nameRef = useRef();
     const phoneRef = useRef();
-
-    const navigation = useNavigation();
-
-
-    const ALL_TYPES = [DocumentPicker.types.pdf, DocumentPicker.types.images];
 
     // useState variables
     const [name, setName] = useState('');
@@ -153,15 +150,15 @@ export default function Signup(props) {
                             editable={true}
                             inputRef={nameRef}
                             placeholderTextColor={COLORS.LIGHT_GREY}
-                            onFocus={() => _onFocusAnimation('name')}
-                            onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => phoneRef.current.focus()}
                             returnKeyType={'next'}
                             keyboardType={'default'}
                             secureTextEntry={false}
                             autoCompleteType={'off'}
                             selectionColor={COLORS.GREY}
                             error={nameError}
+                            onFocus={() => _onFocusAnimation('name')}
+                            onEndEditing={() => _onBlurAnimation()}
+                            onSubmitEditing={() => phoneRef.current.focus()}
                             onChangeText={text => {
                                 setName(text);
                             }} />
@@ -177,18 +174,15 @@ export default function Signup(props) {
                             inputRef={phoneRef}
                             returnKeyType={'done'}
                             keyboardType={'number-pad'}
-                            onFocus={() => _onFocusAnimation('phone')}
-                            onEndEditing={() => _onBlurAnimation()}
                             multiline={false}
                             maxLength={10}
-                            numberOfLines={1}
                             error={phoneError}
                             selectionColor={COLORS.GREY}
-                            onSubmitEditing={() => {
-                                _handleGetOtp()
-                            }}
-                            onChangeText={text => {
-                                setPhone(text);
+                            onFocus={() => _onFocusAnimation('phone')}
+                            onEndEditing={() => _onBlurAnimation()}
+                            onSubmitEditing={_handleGetOtp}
+                            onChangeText={(value) => {
+                                setPhone(value);
                             }}
                         />
                     </View>

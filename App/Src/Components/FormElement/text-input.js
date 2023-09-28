@@ -22,7 +22,10 @@ export default function CustomTextInput(props) {
         props.onSendOtp();
     }
 
-    let { id, label, value, placeholder, onChangeText, onSubmitEditing, placeholderTextColor, editable, autoFocus, returnKeyType, keyboardType, secureTextEntry, autoCompleteType, autoCapitalize, maxLength, onFocus = () => { }, onBlur = () => { }, selectionColor, error, focusId, inputRef, disabled, validInput, inputbutton, disableButton } = { ...props };
+    
+    let { id, label, value, placeholder, onChangeText, onSubmitEditing, placeholderTextColor, editable, autoFocus, returnKeyType, keyboardType, secureTextEntry, autoCompleteType, autoCapitalize, maxLength, onFocus = () => { }, onBlur = () => { }, selectionColor, error, focusId, inputRef, validInput, inputButton, disableButton } = { ...props };
+    console.log('this is input button ::=>', inputButton);
+    console.log('this is input validInput ::=>', validInput);
 
     return (
         <Fragment>
@@ -38,8 +41,8 @@ export default function CustomTextInput(props) {
 
             {/* add popins font */}
             {/* text input */}
-            <View style={[(props.type == 1) ? [Styles.height148, Styles.justifyFlexStart, Styles.paddingTop16] : [Styles.height52, Styles.alignItemsCenter], Styles.row, Styles.spaceBetween,  Styles.paddingHorizontal16, Styles.borderRadius12, Styles.borderWidth1,
-            (validInput && focusId == id) ? Styles.borderColorDarkGreen : (focusId == id) ? Styles.borderColorBlue : Styles.borderColorLiteLightGrey]}>
+            <View style={[(props.type == 1) ? [Styles.height148, Styles.justifyFlexStart, Styles.paddingTop16] : [Styles.height52, Styles.alignItemsCenter], Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.borderWidth1,
+            ((validInput && focusId == id) || (validInput)) ? Styles.borderColorDarkGreen : (focusId == id) ? Styles.borderColorBlue : Styles.borderColorLiteLightGrey]}>
                 <TextInput style={[(props.type == 1) ? [Styles.justifyFlexStart] : [Styles.justifyCenter], Styles.height52, Styles.poppinsRegular, Styles.fontSize14, Styles.colorBlack, Styles.flexOne]}
                     selectionColor={selectionColor}
                     placeholderTextColor={placeholderTextColor}
@@ -48,7 +51,6 @@ export default function CustomTextInput(props) {
                     value={value}
                     editable={editable}
                     ref={inputRef}
-                    onFocus={() => onFocus(id)}
                     returnKeyType={returnKeyType}
                     secureTextEntry={secureTextEntry}
                     keyboardType={keyboardType}
@@ -62,6 +64,7 @@ export default function CustomTextInput(props) {
                     placeholder={placeholder}
                     onChangeText={onChangeText}
                     onSubmitEditing={onSubmitEditing}
+                    onFocus={() => onFocus(id)}
                     {...props} />
 
                 {(validInput) &&
@@ -81,7 +84,7 @@ export default function CustomTextInput(props) {
                 }
 
                 {
-                    (inputbutton) &&
+                    (inputButton) &&
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         disabled={disableButton}
                         onPress={_handleSendOtp}>
@@ -109,4 +112,10 @@ export default function CustomTextInput(props) {
             }
         </Fragment>
     );
+}
+
+CustomTextInput.defaultProps = {
+    disableButton: false,
+    validInput: false,
+    inputButton: false
 }

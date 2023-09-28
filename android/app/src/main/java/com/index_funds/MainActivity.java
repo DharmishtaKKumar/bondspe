@@ -21,7 +21,9 @@ public class MainActivity extends ReactActivity {
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
-    SplashScreen.show(this); // here
+    SplashScreen.show(this,R.style.SplashTheme,false); // here
+    // if add true that splashscreen take full screen and if add false splashscreen show status bar
+
     super.onCreate(savedInstanceState);
   }
 

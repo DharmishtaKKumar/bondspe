@@ -19,10 +19,9 @@ import { CustomTextInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 
 
-
 export default function VerifyPan(props) {
 
-    // navigatioin and useRef variable
+    // navigation and useRef variable
     const navigation = useNavigation();
     const panRef = useRef();
 
@@ -39,6 +38,7 @@ export default function VerifyPan(props) {
         setPanNumberError('');
         setValidInput(false);
     }, [panNumber]);
+
     // text input functions for focus
     const _onFocusAnimation = (data) => {
         setFocusId(data);
@@ -86,6 +86,10 @@ export default function VerifyPan(props) {
             {/* status bar */}
             <Statusbar />
 
+            {/* custom header */}
+            <CustomHeader type={1}
+                label={"Account setup"} />
+
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
@@ -96,12 +100,8 @@ export default function VerifyPan(props) {
                     contentContainerStyle={Styles.flexGrowOne}
                     showsVerticalScrollIndicator={false}>
 
-                    {/* custom header */}
-                    <CustomHeader type={1}
-                        label={"Account setup"} />
-
                     {/* pan input */}
-                    <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+                    <View style={[Styles.paddingHorizontal16,Styles.paddingTop4]}>
                         <CustomTextInput id={'pan'}
                             label={'Enter your PAN number*'}
                             placeholder={'EHU890IK7'}
@@ -122,7 +122,6 @@ export default function VerifyPan(props) {
                             error={panNumberError}
                             maxLength={10}
                             validInput={validInput}
-                            inputbutton={false}
                             onChangeText={value => {
                                 setPanNumber(value);
                             }} />

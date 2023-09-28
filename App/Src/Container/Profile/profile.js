@@ -6,7 +6,7 @@
  * Version : v1.1
 */
 
-import React, { useEffect, useState, useRef } from "react";
+import React, { useState } from "react";
 import { View, Text, Image, SafeAreaView, TouchableOpacity, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import LinearGradient from "react-native-linear-gradient";
@@ -15,7 +15,6 @@ import LinearGradient from "react-native-linear-gradient";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { CustomHeader } from "../../../Navigator/Tab";
 import { Statusbar } from "../../Components/Banner";
-import { SectionTitle } from "../../Components/FormElement";
 import { UpdatePhoneModal } from "../../Components/Cards";
 
 export default function Profile() {
@@ -23,16 +22,20 @@ export default function Profile() {
     //navigation 
     const navigation = useNavigation();
 
+    //useState variables
     const [updatePhoneModalVisible, setUpdatephoneModalVisible] = useState(false);
 
+    //handling modal visible
     const _handleUpdatePhoneModalVisible = (status) => {
         setUpdatephoneModalVisible(status);
     };
 
+    //handling account settings
     const _handleAccount = () => {
         navigation.navigate('accountSettings');
     }
 
+    //INLINE-COMPONENT for the sub heading
     const SubHeading = (props) => {
         return (
             <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16]}>
@@ -42,7 +45,8 @@ export default function Profile() {
             </View>
         )
     }
-    //INLINE Component for profile details
+
+    //INLINE-COMPONENT for profile details
     const ProfileDetails = (props) => {
         return (
             <View style={[Styles.flexOne, Styles.alignItemsCenter]}>
@@ -59,31 +63,34 @@ export default function Profile() {
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
-                
+
             {/* status bar */}
             <Statusbar />
+
+            {/* custom header */}
+            <CustomHeader type={1}
+                label={"Profile"} />
 
             <ScrollView bounces={false}
                 overScrollMode={'never'}
                 keyboardShouldPersistTaps={'always'}
                 contentContainerStyle={Styles.flexGrowOne}
+                style={[Styles.flexOne]}
                 showsVerticalScrollIndicator={false}>
 
-                {/* custom header */}
-                <CustomHeader type={1}
-                    label={"Profile"} />
 
-                <View style={[Styles.paddingTop20]}>
+                <View style={[Styles.marginTop4]}>
                     <LinearGradient colors={['#E2E3FF', '#EADEFF']}
                         style={[Styles.borderRadius16, Styles.marginHorizontal16]}>
                         <View style={[Styles.paddingVertical16, Styles.paddingHorizontal16]}>
+
                             <View style={[Styles.row, Styles.alignSelfFlexStart]}>
                                 <Image source={require('../../../Assets/images/profile.png')}
                                     resizeMode="contain" />
 
                                 <View style={[Styles.flexOne, Styles.paddingLeft8]}>
                                     <Text style={[Styles.fontSize18, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                        Jayden Luca  Jayden Luca Jayden Luca  Jayden Luca 
+                                        Jayden Luca  Jayden Luca Jayden Luca  Jayden Luca
                                     </Text>
                                     <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
                                         User Id: IFSH0101
@@ -99,12 +106,15 @@ export default function Profile() {
                                 <ProfileDetails title={'Marital status'}
                                     value={'Married'} />
                             </View>
+
                         </View>
                     </LinearGradient>
 
+                    {/* contact details */}
                     <View style={[Styles.paddingTop24]}>
                         <SubHeading title={'Contact details'} />
                     </View>
+
                     <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16, Styles.marginHorizontal16]}>
                         <View style={[Styles.row, Styles.spaceBetween]}>
                             <View style={[Styles.row]}>
@@ -153,6 +163,7 @@ export default function Profile() {
                     </View>
 
 
+                    {/* other details */}
                     <View style={[Styles.paddingTop24]}>
                         <SubHeading title={'Other details'} />
                     </View>
@@ -192,6 +203,7 @@ export default function Profile() {
                     </View>
 
 
+                    {/* account settings */}
                     {/* line */}
                     <View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.marginTop24, Styles.marginBottom16]} />
 
@@ -210,6 +222,7 @@ export default function Profile() {
                 </View>
             </ScrollView>
 
+            {/* update phone modal */}
             {
                 updatePhoneModalVisible == true &&
                 <UpdatePhoneModal

@@ -85,7 +85,7 @@ export default function Introduction() {
                 {/* introduction content */}
                 <View style={[Styles.position, Styles.flexOne, Styles.fullWidth, Styles.bottom24]}>
                     <View style={[Styles.paddingHorizontal16]}>
-                        <Text style={[Styles.poppinsBold, Styles.fontSize40, Styles.lineHeight48, Styles.colorBlack]}>
+                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize40, Styles.lineHeight48, Styles.colorBlack]}>
                             Invest with Confidence
                         </Text>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorLightBlack, Styles.marginTop8]}>

@@ -6,16 +6,18 @@
  * Version : v1.1
 */
 
-import React, { useState, useRef } from "react";
-import { View, Text, TouchableOpacity, SafeAreaView, FlatList, ScrollView } from "react-native";
+import React, { useState } from "react";
+import { View, SafeAreaView, FlatList, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 //manual imports 
-import { Styles, COLORS, CONSTANTS } from "../../../Theme";
-import { CustomHeader, CustomTab, SmallTab } from "../../../Navigator/Tab";
+import { Styles } from "../../../Theme";
+import { CustomHeader, CustomTab } from "../../../Navigator/Tab";
 import { CancelledSIPCard, ExecutedSIPCard, InvestedSipCard } from "../../Components/Cards";
+import { Statusbar } from "../../Components/Banner";
 
-TAB_DATA = [
+// tab data
+const TAB_DATA = [
     {
         id: 0,
         label: 'Active'
@@ -30,7 +32,8 @@ TAB_DATA = [
     },
 ];
 
-ACTIVE_DATA = [
+// active data
+const ACTIVE_DATA = [
     {
         id: 0,
         type: 'FUND',
@@ -87,7 +90,8 @@ ACTIVE_DATA = [
     },
 ]
 
-EXECUTED_DATA = [
+// executed data
+const EXECUTED_DATA = [
     {
         id: 0,
         image: require('../../../Assets/images/birla.png'),
@@ -131,7 +135,9 @@ EXECUTED_DATA = [
 
 ];
 
-CANCELLED_DATA = [
+
+// cancelled data
+const CANCELLED_DATA = [
     {
         id: 0,
         type: 'FUND',
@@ -175,7 +181,7 @@ CANCELLED_DATA = [
 ]
 export default function Listing() {
 
-    //navigation 
+    //navigation variables
     const navigation = useNavigation();
 
     // useState variable
@@ -187,17 +193,21 @@ export default function Listing() {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne,Styles.backgroundColorWhite]}>
-            <View style={[Styles.row, Styles.marginBottom12]}>
-                <CustomHeader
-                    type={1}
-                    label={"Manage SIP"} />
-            </View>
+        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}>
 
-            <CustomTab data= {TAB_DATA}
-                selectedTab= {selectedTabs}
-                type= {1}
-                onPress= {_handleSelectTab} />
+            {/* status bar */}
+            <Statusbar />
+
+            {/* custom header */}
+            <CustomHeader
+                type={1}
+                label={"Manage SIP"} />
+
+            {/* custom tab */}
+            <CustomTab data={TAB_DATA}
+                selectedTab={selectedTabs}
+                type={1}
+                onPress={_handleSelectTab} />
 
             <ScrollView bounces={false}
                 overScrollMode={'never'}

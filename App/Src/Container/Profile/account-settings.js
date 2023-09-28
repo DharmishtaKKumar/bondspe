@@ -9,16 +9,16 @@
 
 
 import React, { useEffect, useState } from "react";
-import { View, Text, SafeAreaView, TouchableOpacity, FlatList, ScrollView, KeyboardAvoidingView, Keyboard } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import { View, Text, SafeAreaView,  ScrollView, KeyboardAvoidingView, Keyboard } from "react-native";
 import SplashScreen from "react-native-splash-screen";
 
 
 //manual imports
-import { Styles, COLORS, CONSTANTS } from "../../../Theme";
+import { Styles,CONSTANTS } from "../../../Theme";
 import { CustomHeader } from "../../../Navigator/Tab";
 import { SectionTitle, OTPInput, Switch } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
+import { Statusbar } from "../../Components/Banner";
 
 
 export default function AccountSettings() {
@@ -110,6 +110,9 @@ export default function AccountSettings() {
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
 
+            {/* status bar */}
+            <Statusbar />
+
             {/* custom header */}
             <CustomHeader type={1}
                 label={"Account settings"} />
@@ -118,14 +121,15 @@ export default function AccountSettings() {
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
-                <ScrollView style={[Styles.flexOne]}
+                <ScrollView
                     keyboardShouldPersistTaps={'always'}
                     bounces={false}
                     showsVerticalScrollIndicator={false}
                     contentContainerStyle={[Styles.flexGrowOne]}
+                    style={[Styles.flexOne]}
                     overScrollMode={'never'}>
 
-                    <View style={[Styles.marginTop24]}>
+                    <View style={[Styles.marginTop4]}>
                         {/* section title */}
                         <SectionTitle title={'Change PIN'} />
 
@@ -165,7 +169,7 @@ export default function AccountSettings() {
                                     Unlock with Biometric
                                 </Text>
                                 <Switch active={biometric} // true or false
-                                    onChange={()=>{_handleChange(1)}} />
+                                    onChange={() => { _handleChange(1) }} />
                             </View>
                         </View>
 
@@ -179,7 +183,7 @@ export default function AccountSettings() {
                                     Push notification
                                 </Text>
                                 <Switch active={notification} // true or false
-                                    onChange={()=>{_handleChange(2)}} />
+                                    onChange={() => { _handleChange(2) }} />
                             </View>
                         </View>
 

@@ -786,6 +786,9 @@ export default StyleSheet.create({
 	marginTop71: {
 		marginTop: CONSTANTS.Width71
 	},
+	marginTop86: {
+		marginTop: CONSTANTS.Width86
+	},
 	marginTop88: {
 		marginTop: CONSTANTS.Width88
 	},
@@ -1149,6 +1152,9 @@ export default StyleSheet.create({
 	paddingLeft32: {
 		paddingLeft: CONSTANTS.Width32
 	},
+	paddingLeft40: {
+		paddingLeft: CONSTANTS.Width40
+	},
 	paddingLeft48: {
 		paddingLeft: CONSTANTS.Width48
 	},
@@ -1474,6 +1480,9 @@ heightWidth44: {
 	},
 	width206: {
 		width: CONSTANTS.Width206
+	},
+	width207: {
+		width: CONSTANTS.Width207
 	},
 	width231: {
 		width: CONSTANTS.Width231
@@ -1887,6 +1896,9 @@ heightWidth44: {
 	},
 	paddingVertical12: {
 		paddingVertical: CONSTANTS.Width12
+	},
+	paddingVertical14: {
+		paddingVertical: CONSTANTS.Width14
 	},
 	paddingVertical16: {
 		paddingVertical: CONSTANTS.Width16

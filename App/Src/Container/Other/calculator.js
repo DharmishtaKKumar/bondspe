@@ -77,28 +77,29 @@ export default function Calculators() {
             {/* status bar */}
             <Statusbar />
 
+            {/* custom header */}
+            <CustomHeader type={1}
+                label={"Calculator"} />
+
 
             <ScrollView bounces={false}
                 overScrollMode={'never'}
                 keyboardShouldPersistTaps={'always'}
                 contentContainerStyle={Styles.flexGrowOne}
+                style={[Styles.flexOne]}
                 showsVerticalScrollIndicator={false}>
 
-                {/* custom header */}
-                <CustomHeader type={1}
-                    label={"Calculator"} />
 
-                <View style={[Styles.marginTop16]}>
-                    {/* sip/ lumpsum calculator */}
+                {/* sip/ lumpsum calculator */}
+                <View style={[Styles.marginTop4]}>
                     <Calculator type={3} />
-
                 </View>
 
 
-               
+
                 {/* explore buttons */}
                 <View style={[Styles.row, Styles.flexOne, Styles.spaceBetween, Styles.paddingHorizontal16,
-                    Styles.paddingTop35,Styles.paddingBottom24]}>
+                Styles.paddingTop35, Styles.paddingBottom24]}>
                     <View style={[Styles.flexOne, Styles.marginRight4]}>
                         <PrimaryButton label={"Explore fund"}
                             type={2}

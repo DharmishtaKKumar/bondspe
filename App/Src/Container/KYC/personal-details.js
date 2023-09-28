@@ -9,7 +9,7 @@
 */
 
 import React, { useState, useRef, useEffect, Fragment } from 'react';
-import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text } from 'react-native';
+import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, Linking, TouchableOpacity, Text } from 'react-native';
 import SplashScreen from 'react-native-splash-screen';
 import { useNavigation } from "@react-navigation/native";
 
@@ -17,9 +17,8 @@ import { useNavigation } from "@react-navigation/native";
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { CustomHeader } from '../../../Navigator/Tab';
 import { Statusbar } from '../../Components/Banner';
-import { SectionTitle, CustomTextInput, DatePicker, RadioGroup, FileSelector } from '../../Components/FormElement';
+import { SectionTitle, CustomTextInput, DatePicker, RadioGroup, FileSelector, Dropdown } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
-import { NavigationContainer } from '@react-navigation/native';
 import { KYCStepProgressCard } from '../../Components/Cards';
 
 
@@ -71,6 +70,45 @@ const TAX_PAYING_DATA = [
     },
 ];
 
+const occupationData = [
+    {
+        id: 1,
+        name: 'Private sector'
+    },
+    {
+        id: 2,
+        name: 'Public sector'
+    },
+    {
+        id: 3,
+        name: 'Business'
+    },
+    {
+        id: 4,
+        name: 'Professional'
+    },
+    {
+        id: 5,
+        name: 'Agriculturist'
+    },
+    {
+        id: 6,
+        name: 'Retired'
+    },
+    {
+        id: 7,
+        name: 'Housewife'
+    },
+    {
+        id: 8,
+        name: 'Student'
+    },
+    {
+        id: 9,
+        name: 'Forex dealer'
+    },
+]
+
 export default function PersonalDetails(props) {
 
     // navigation declaration
@@ -80,6 +118,8 @@ export default function PersonalDetails(props) {
     const emailRef = useRef();
     const otpRef = useRef();
     const nameRef = useRef();
+    const occupationRef = useRef();
+    const incomeSourceRef = useRef();
     const incomeRef = useRef();
 
     // useState variable
@@ -91,6 +131,12 @@ export default function PersonalDetails(props) {
     const [nameError, setNameError] = useState('');
     const [dateOfBirth, setDateOfBirth] = useState('');
     const [dateOfBirthError, setDateOfBirthError] = useState('');
+    const [occupation, setOccupation] = useState('');
+    const [occupationError, setOccupationError] = useState('');
+    const [incomeSource, setIncomeSource] = useState('');
+    const [incomeSourceError, setIncomeSourceError] = useState('');
+    const [occupationId, setOccupationId] = useState(null);
+    const [occupationIdError, setOccupationIdError] = useState('');
 
 
     const [focusId, setFocusId] = useState('');
@@ -109,13 +155,14 @@ export default function PersonalDetails(props) {
     const [pan, setPan] = useState([]);
     const [panError, setPanError] = useState('');
     const [userImage, setUserImage] = useState([]);
-    const [photoError, setPhotoError] = useState('');
+    const [userImageError, setUserImageError] = useState('');
     const [signature, setSignature] = useState([]);
     const [signatureError, setSignatureError] = useState('');
     const [addressProof, setAddressProof] = useState([]);
-    const [addressError, setAddressError] = useState('');
+    const [addressProofError, setAddressProofError] = useState('');
     const [term, setTerm] = useState(false);
     const [validEmail, setValidEmail] = useState(false);
+    const [otpPressed, setOtpPressed] = useState(false);
 
 
     // hide splashScreen 
@@ -148,11 +195,22 @@ export default function PersonalDetails(props) {
         setDateOfBirthError('');
     }, [dateOfBirth]);
 
+    useEffect(() => {
+        setOccupationIdError('');
+    }, [occupationId])
+
+    useEffect(() => {
+        setOccupationError('');
+    }, [occupation]);
+
+    useEffect(() => {
+        setIncomeSourceError('');
+    }, [incomeSource]);
+
     // clear income error
     useEffect(() => {
         setIncomeError('');
     }, [income]);
-
 
 
     // Set timer
@@ -178,9 +236,16 @@ export default function PersonalDetails(props) {
     const _handleContinue = () => {
         const is_valid = validateFields();
         if (is_valid) {
-            navigation.navigate('addressDetail');
+        navigation.navigate('addressDetail');
         }
+    }
 
+    // handling occupation type dropdown data
+    const _handleOccupation = (id, status) => {
+        if (status == true) {
+            setOccupationId(id);
+            setOccupationIdError('');
+        }
     }
 
     // validating all the fields
@@ -208,26 +273,38 @@ export default function PersonalDetails(props) {
         } else if (dateOfBirth.length == 0) {
             setDateOfBirthError('Date of birth is required');
             return false;
+        } else if (occupationId == null || occupationId.length == 0) {
+            setOccupationIdError('Occupation type is required');
+            return false;
+        } else if (occupation.length == 0) {
+            setOccupationError('Occupation is required');
+            occupationRef.current.focus();
+            return false;
+        } else if (incomeSource.length == 0) {
+            setIncomeSourceError('Income is required');
+            incomeSourceRef.current.focus();
+            return false;
         } else if (income.length == 0) {
             setIncomeError('Income is required');
             return false;
-        } else {
-            return true;
         }
-
-
+        return true;
     };
 
     // handle send otp
     function _handleSendOtp() {
-        _handleResendOtp();
+        setOtpPressed(true);
+        setSecond(30);
     }
 
     // handle resend otp
     function _handleResendOtp() {
-        setResend('RESEND');
-        setSecond(30);
-        console.log('handle resend otp');
+        if (second == 0) {
+            setResend('RESEND');
+            setOtp('');
+            setSecond(30);
+            console.log('handle resend otp');
+        }
     }
 
     // handle date
@@ -259,7 +336,7 @@ export default function PersonalDetails(props) {
             setUserImage(data);
         } else if (type == 3) {
             setSignature(data);
-        } else {
+        } else if (type == 4) {
             setAddressProof(data);
         }
     }
@@ -272,12 +349,21 @@ export default function PersonalDetails(props) {
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
+
             {/* status bar */}
             <Statusbar />
+
+            {/* custom header */}
+            <CustomHeader type={1}
+                label={"Account setup"} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
+
+                {/* custom header */}
+                <CustomHeader type={1}
+                    label={"Account setup"} />
 
                 <ScrollView bounces={false}
                     overScrollMode={'never'}
@@ -285,11 +371,8 @@ export default function PersonalDetails(props) {
                     contentContainerStyle={Styles.flexGrowOne}
                     showsVerticalScrollIndicator={false}>
 
-                    {/* custom header */}
-                    <CustomHeader type={1}
-                        label={"Account setup"} />
                     {/* step bar */}
-                    <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
+                    <View style={[Styles.paddingHorizontal16, Styles.marginTop4]}>
                         <KYCStepProgressCard totalStep={5}
                             currentStep={1} />
                     </View>
@@ -298,20 +381,19 @@ export default function PersonalDetails(props) {
                         <SectionTitle title={'Personal details'} />
 
                         {/* email input */}
-                        <View style={[Styles.paddingHorizontal16, Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingBottom16]}>
+                        <View style={[Styles.paddingHorizontal16, Styles.borderBottomWidth1, Styles.borderColorLightGrey]}>
                             <CustomTextInput id={'email'}
                                 label={'Email verification via OTP is required.'}
                                 placeholder={'johndoe@gmail.com'}
                                 value={email}
-                                autoCapitalize='none'
                                 focusId={focusId}
                                 editable={true}
                                 inputRef={emailRef}
+                                autoCapitalize={'none'}
                                 placeholderTextColor={COLORS.LIGHT_GREY}
                                 onFocus={() => _onFocusAnimation('email')}
                                 onEndEditing={() => _onBlurAnimation()}
                                 onSubmitEditing={() => otpRef.current.focus()}
-                                returnKeyType={'next'}
                                 keyboardType={'email-address'}
                                 secureTextEntry={false}
                                 autoCompleteType={'off'}
@@ -319,58 +401,65 @@ export default function PersonalDetails(props) {
                                 error={emailError}
                                 maxLength={null}
                                 validInput={false}
-                                inputbutton={true}
+                                inputbutton={validEmail != true && true}
                                 disableButton={validEmail}
+                                onFocus={() => _onFocusAnimation('email')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => otpRef.current.focus()}
                                 onSendOtp={_handleSendOtp}
                                 onChangeText={value => {
                                     setEmail(value);
                                 }} />
 
                             {/* verify otp */}
-                            <CustomTextInput id={'email'}
-                                label={'OTP received on Email ID*'}
-                                placeholder={'0000'}
-                                value={otp}
-                                autoCapitalize='none'
-                                focusId={focusId}
-                                editable={true}
-                                inputRef={otpRef}
-                                placeholderTextColor={COLORS.LAVENDER_GREY}
-                                onFocus={() => _onFocusAnimation('otp')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => nameRef.current.focus()}
-                                returnKeyType={'next'}
-                                keyboardType={'number-pad'}
-                                secureTextEntry={false}
-                                autoCompleteType={'off'}
-                                selectionColor={COLORS.GREY}
-                                error={otpError}
-                                maxLength={4}
-                                validInput={false}
-                                onChangeText={value => {
-                                    setOtp(value);
-                                }} />
+                            {
+                                otpPressed == true &&
+                                <View>
+                                    <CustomTextInput id={'email'}
+                                        label={'OTP received on Email ID*'}
+                                        placeholder={'4616'}
+                                        value={otp}
+                                        focusId={focusId}
+                                        editable={true}
+                                        inputRef={otpRef}
+                                        placeholderTextColor={COLORS.LAVENDER_GREY}
+                                        onFocus={() => _onFocusAnimation('otp')}
+                                        onEndEditing={() => _onBlurAnimation()}
+                                        onSubmitEditing={() => nameRef.current.focus()}
+                                        returnKeyType={'next'}
+                                        keyboardType={'number-pad'}
+                                        secureTextEntry={false}
+                                        autoCompleteType={'off'}
+                                        selectionColor={COLORS.GREY}
+                                        error={otpError}
+                                        maxLength={4}
+                                        validInput={false}
+                                        onChangeText={value => {
+                                            setOtp(value);
+                                        }} />
 
-                            {/* resend otp */}
-                            <View style={[Styles.row, Styles.spaceBetween]}>
-                                {
-                                    (second > 0) ?
-                                        <Fragment>
-                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
-                                                Time remaining {second}
+                                    <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16]}>
+                                        {
+                                            (second > 0) ?
+                                                <Fragment>
+                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
+                                                        Time remaining {second}s
+                                                    </Text>
+                                                </Fragment>
+                                                :
+                                                <View />
+                                        }
+
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            onPress={_handleResendOtp}>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, (second == 0) ? [Styles.colorBlue] : [Styles.colorGrey]]}>
+                                                Resend OTP
                                             </Text>
-                                        </Fragment>
-                                        :
-                                        <View />
-                                }
+                                        </TouchableOpacity>
+                                    </View>
+                                </View>
+                            }
 
-                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    onPress={_handleResendOtp}>
-                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorGrey]}>
-                                        Resend OTP
-                                    </Text>
-                                </TouchableOpacity>
-                            </View>
                         </View>
 
                         <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
@@ -383,9 +472,6 @@ export default function PersonalDetails(props) {
                                 editable={true}
                                 inputRef={nameRef}
                                 placeholderTextColor={COLORS.LAVENDER_GREY}
-                                onFocus={() => _onFocusAnimation('name')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => nameRef.current.focus()}
                                 returnKeyType={'next'}
                                 keyboardType={'default'}
                                 secureTextEntry={false}
@@ -393,7 +479,9 @@ export default function PersonalDetails(props) {
                                 selectionColor={COLORS.GREY}
                                 error={nameError}
                                 maxLength={null}
-                                validInput={false}
+                                onFocus={() => _onFocusAnimation('name')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => nameRef.current.focus()}
                                 onChangeText={value => {
                                     setName(value);
                                 }} />
@@ -421,8 +509,9 @@ export default function PersonalDetails(props) {
                             selectedItem={maritalStatus}
                             onSelectItem={_handleSelectItem} />
 
-                        <View style={[Styles.marginTop8]}>
-                            <SectionTitle title={'Nationality, Tax ans Source'} />
+                        <View style={[Styles.paddingTop24]}>
+                            <SectionTitle title={'Nationality, Tax and Income source'}
+                                bottom={8} />
                         </View>
 
                         {/* nationality status */}
@@ -442,7 +531,69 @@ export default function PersonalDetails(props) {
                             onSelectItem={_handleSelectItem} />
 
                         {/* income */}
-                        <View style={[Styles.paddingHorizontal16,Styles.paddingTop16]}>
+                        <View style={[Styles.paddingHorizontal16]}>
+                            <Dropdown label={'Date of birth*'}
+                                placeholder={'Select'}
+                                title={'State'}
+                                error={occupationIdError}
+                                data={occupationData}
+                                selectedId={occupationId}
+                                onSelect={_handleOccupation}
+                            />
+                        </View>
+                        {/* <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+                            <CustomTextInput id={'occupation'}
+                                label={'Occupation*'}
+                                placeholder={'Select'}
+                                value={occupation}
+                                focusId={focusId}
+                                editable={true}
+                                inputRef={occupationRef}
+                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                onFocus={() => _onFocusAnimation('occupation')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => incomeSourceRef.current.focus()}
+                                returnKeyType={'next'}
+                                keyboardType={'default'}
+                                secureTextEntry={false}
+                                autoCompleteType={'off'}
+                                selectionColor={COLORS.GREY}
+                                error={occupationError}
+                                maxLength={null}
+                                validInput={false}
+                                onChangeText={value => {
+                                    setOccupation(value);
+                                }} />
+                        </View> */}
+
+                        {/* income */}
+                        <View style={[Styles.paddingHorizontal16]}>
+                            <CustomTextInput id={'incomeSource'}
+                                label={'Source of income*'}
+                                placeholder={'Select'}
+                                value={incomeSource}
+                                focusId={focusId}
+                                editable={true}
+                                inputRef={incomeSourceRef}
+                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                onFocus={() => _onFocusAnimation('incomeSource')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => incomeRef.current.focus()}
+                                returnKeyType={'next'}
+                                keyboardType={'default'}
+                                secureTextEntry={false}
+                                autoCompleteType={'off'}
+                                selectionColor={COLORS.GREY}
+                                error={incomeSourceError}
+                                maxLength={null}
+                                validInput={false}
+                                onChangeText={value => {
+                                    setIncomeSource(value);
+                                }} />
+                        </View>
+
+                        {/* income */}
+                        <View style={[Styles.paddingHorizontal16]}>
                             <CustomTextInput id={'income'}
                                 label={'Annual income*'}
                                 placeholder={'180000'}
@@ -454,7 +605,7 @@ export default function PersonalDetails(props) {
                                 placeholderTextColor={COLORS.LIGHT_GREY}
                                 onFocus={() => _onFocusAnimation('income')}
                                 onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => nameRef.current.focus()}
+                                onSubmitEditing={() => incomeRef.current.focus()}
                                 returnKeyType={'next'}
                                 keyboardType={'number-pad'}
                                 secureTextEntry={false}
@@ -462,7 +613,9 @@ export default function PersonalDetails(props) {
                                 selectionColor={COLORS.GREY}
                                 error={incomeError}
                                 maxLength={null}
-                                validInput={false}
+                                onFocus={() => _onFocusAnimation('income')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => nameRef.current.focus()}
                                 onChangeText={value => {
                                     setIncome(value);
                                 }} />
@@ -474,6 +627,7 @@ export default function PersonalDetails(props) {
                             type={1}
                             error={panError}
                             docType={'image'}
+                            onRemoveDoc={() => setPan('')}
                             onSelect={_handleFileSelect} />
 
                         {/* uplaod photo */}
@@ -481,8 +635,9 @@ export default function PersonalDetails(props) {
                             label={"Upload your photo*(max. 5mb)"}
                             data={userImage}
                             type={2}
-                            error={photoError}
+                            error={userImageError}
                             docType={'image'}
+                            onRemoveDoc={() => setUserImage('')}
                             onSelect={_handleFileSelect} />
 
                         {/* upload signature */}
@@ -492,6 +647,7 @@ export default function PersonalDetails(props) {
                             type={3}
                             error={signatureError}
                             docType={'image'}
+                            onRemoveDoc={() => setSignature('')}
                             onSelect={_handleFileSelect} />
 
                         {/* upload doc */}
@@ -499,25 +655,30 @@ export default function PersonalDetails(props) {
                             label={'Upload front side*(max. 5mb) '}
                             data={addressProof}
                             type={4}
-                            error={addressError}
+                            error={addressProofError}
                             docType={'pdf'}
+                            onRemoveDoc={() => setAddressProof('')}
                             onSelect={_handleFileSelect}
                         />
 
-                        <View style={[Styles.row, Styles.marginHorizontal16, Styles.marginBottom48, Styles.marginTop16]}>
+
+
+
+                        <View style={[Styles.row, Styles.marginHorizontal16, Styles.marginBottom66, Styles.marginTop16]}>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={_handleTerm}>
 
                                 <Icon name={(term) ? 'box-check' : 'box-uncheck'}
                                     size={CONSTANTS.Width24}
-                                    color={(term) ? COLORS.BLUE : COLORS.LIVER} />
+                                    color={(term) ? COLORS.BLUE : COLORS.LIVER}
+                                    style={[Styles.width24]} />
                             </TouchableOpacity>
 
-                            <View style={[Styles.paddingLeft8]}>
-                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack, Styles.width290]}>
+                            <View style={[Styles.flexOne, Styles.justifyCenter, Styles.paddingLeft8]}>
+                                <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorBlack]}>
                                     I agree to the Index Funds Sahi Hai{' '}
                                     <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlue, Styles.underLine]}
-                                        onPress={null}>
+                                        onPress={() => Linking.openURL('https://www.google.com/webhp?hl=en&sa=X&ved=0ahUKEwj905eR4MyBAxURXWwGHelTBIsQPAgJ')}>
                                         terms and conditions.
                                     </Text>
                                     {' '}Also, I assure that I will read KIM & SID of funds before investments.
@@ -527,14 +688,15 @@ export default function PersonalDetails(props) {
                         </View>
 
                     </View>
-                    {/* get otp button */}
-                    <View style={[Styles.marginBottom24, Styles.marginHorizontal16]}>
-                        <PrimaryButton label={"Save & continue"}
-                            loading={apiLoading}
-                            isDisabled={false}
-                            onPress={_handleContinue} />
-                    </View>
                 </ScrollView>
+                {/* get otp button */}
+                <View style={[Styles.marginBottom24, Styles.marginHorizontal16]}>
+                    <PrimaryButton label={"Save & continue"}
+                        loading={apiLoading}
+                        isDisabled={false}
+                        onPress={_handleContinue} />
+                </View>
+
             </KeyboardAvoidingView>
         </SafeAreaView >
     )

@@ -17,30 +17,31 @@ export default memo(KYCStatusCard);
 function KYCStatusCard(props) {
 
     // handle navigation
-    function _handleNavigation(){
+    function _handleNavigation() {
         props.onPress();
     }
 
     return (
-        <ImageBackground source={require('../../../Assets/images/kyc_status.png')}
-            style={[Styles.width328, Styles.height130, Styles.backgroundColorBlue, Styles.borderRadius12]}>
-            <View style={[Styles.marginTop24, Styles.paddingHorizontal16]}>
-                <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorWhite, Styles.width231]}>
-                    Start your wealth creation today
-                </Text>
-                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    onPress={_handleNavigation}
-                    style={[Styles.row, Styles.alignItemsCenter]}>
-                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight24, Styles.colorWhite, Styles.marginTop8]}>
-                        Create your account
+        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+            onPress={_handleNavigation}>
+            <ImageBackground source={require('../../../Assets/images/kyc_status.png')}
+                style={[Styles.width328, Styles.height130, Styles.backgroundColorBlue, Styles.borderRadius12]}>
+                <View style={[Styles.marginTop24, Styles.paddingHorizontal16]}>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorWhite, Styles.width231]}>
+                        Start your wealth creation today
                     </Text>
-                    <Icon name={'back-arrow'}
-                        size={CONSTANTS.Width8}
-                        color={COLORS.WHITE}
-                        style={[Styles.marginLeft8, Styles.marginTop6, { transform: [{ rotate: "180deg" }] }]} />
-                </TouchableOpacity>
-            </View>
-        </ImageBackground>
+                    <View style={[Styles.row, Styles.alignItemsCenter]}>
+                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight24, Styles.colorWhite, Styles.marginTop8]}>
+                            Create your account
+                        </Text>
+                        <Icon name={'back-arrow'}
+                            size={CONSTANTS.Width8}
+                            color={COLORS.WHITE}
+                            style={[Styles.marginLeft8, Styles.marginTop6, { transform: [{ rotate: "180deg" }] }]} />
+                    </View>
+                </View>
+            </ImageBackground>
+        </TouchableOpacity >
 
     )
 }

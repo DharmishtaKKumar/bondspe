@@ -14,9 +14,9 @@ import { useNavigation } from "@react-navigation/native";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { CustomHeader } from "../../../Navigator/Tab";
 import { Statusbar } from "../../Components/Banner";
-import { KYCStepProgressCard, RateCard, ProgressBarCard } from "../../Components/Cards";
+import { ProgressBarCard } from "../../Components/Cards";
 import { RiskometerChart } from "../../Components/Chart";
-import { RadioGroup, SectionTitle } from "../../Components/FormElement";
+import { SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 
 const DEMO_DATA = [
@@ -74,8 +74,8 @@ export default function RiskScore() {
         console.log('ExploreFund ==BUTTON==');
     };
 
-     // Handle - on click ExploreGoals
-     const _handleExploreGoals = () => {
+    // Handle - on click ExploreGoals
+    const _handleExploreGoals = () => {
         console.log('ExploreGoals ==BUTTON==');
     };
 
@@ -85,6 +85,10 @@ export default function RiskScore() {
             forceInset={CONSTANTS.forceInset}>
             {/* status bar */}
             <Statusbar />
+
+            {/* custom header */}
+            <CustomHeader type={1}
+                label={"Risk profiling"} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
@@ -96,15 +100,13 @@ export default function RiskScore() {
                     contentContainerStyle={[Styles.flexGrowOne]}
                     showsVerticalScrollIndicator={false}>
 
-                    {/* custom header */}
-                    <CustomHeader type={1}
-                        label={"Risk profiling"} />
-                    
+
+
 
                     {/* title */}
                     <SectionTitle style={[Styles.marginTop24, Styles.marginBottom4]}
                         title={'Recommended risk'} />
-                    
+
                     <View style={[Styles.paddingHorizontal16]}>
                         <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack]}>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</Text>
 
@@ -130,13 +132,13 @@ export default function RiskScore() {
                     {/* Progress Bar */}
                     <View style={[Styles.paddingHorizontal16]}>
                         <View style={[Styles.width328, Styles.marginTop12, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.center]}>
-                            <ProgressBarCard data={DEMO_DATA} 
-                                enableHorizontalMargin={true}/>
+                            <ProgressBarCard data={DEMO_DATA}
+                                enableHorizontalMargin={true} />
                         </View>
                     </View>
 
                     {/* explore buttons */}
-                    <View style={[ Styles.fullWidth, Styles.position, Styles.bottom0]}>
+                    <View style={[Styles.fullWidth, Styles.position, Styles.bottom0]}>
                         <View style={[Styles.marginBottom24, Styles.row, Styles.marginHorizontal16, Styles.marginTop48,]}>
                             <View style={[Styles.flexOne, Styles.marginRight4]}>
                                 <PrimaryButton label={'Explore funds'}

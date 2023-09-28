@@ -13,13 +13,13 @@ import { View, Text, SafeAreaView, SectionList, Image } from 'react-native';
 
 // manual import 
 import { Styles, CONSTANTS } from '../../../Theme';
-import { CustomHeader } from '../../../Navigator/Tab';
+
 
 
 export default function NotificationCard(props) {
 
-    // useState variables
-    const [data, setData] = useState([]);
+    // useState variables`
+    const [data, setData] = useState([]);``
 
     useEffect(() => {
         setData(props.data)

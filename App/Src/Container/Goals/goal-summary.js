@@ -23,31 +23,31 @@ import SplashScreen from "react-native-splash-screen";
 const FUND_ALLOCATION_DATA = [
     {
         id: 1,
-        fundname: 'Franklin India Flexi cap Fund Direct Growth',
+        fundName: 'Franklin India Flex cap Fund Direct Growth',
         allocation: '40%',
         amount: '40000'
     },
     {
         id: 2,
-        fundname: 'Union Flexi Cap Fund Direct Growth',
+        fundName: 'Union Flex Cap Fund Direct Growth',
         allocation: '25%',
         amount: '25000'
     },
     {
         id: 3,
-        fundname: 'Franklin India Flexi cap Fund Direct Growth',
+        fundName: 'Franklin India Flex cap Fund Direct Growth',
         allocation: '15%',
         amount: '15000'
     },
     {
         id: 4,
-        fundname: 'Franklin India Flexi cap Fund Direct Growth',
+        fundName: 'Franklin India Flex cap Fund Direct Growth',
         allocation: '40%',
         amount: '40000'
     },
     {
         id: 5,
-        fundname: 'Franklin India Flexi cap Fund Direct Growth',
+        fundName: 'Franklin India Flex cap Fund Direct Growth',
         allocation: '40%',
         amount: '40000'
     },
@@ -111,6 +111,9 @@ export default function GoalSummary(props) {
             {/* status bar */}
             <Statusbar />
 
+            {/* custom header */}
+            <CustomHeader type={1} />
+
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
@@ -121,12 +124,11 @@ export default function GoalSummary(props) {
                     contentContainerStyle={Styles.flexGrowOne}
                     showsVerticalScrollIndicator={false}>
 
-                    {/* custom header */}
-                    <CustomHeader type={1} />
+
                     <View style={[Styles.paddingHorizontal16]}>
 
                         {/* home goal card */}
-                        <View style={[Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop16]}>
+                        <View style={[Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop4]}>
                             <View style={[Styles.row, Styles.alignItemsCenter]}>
                                 <Image source={require('../../../Assets/images/home_goal.png')}
                                     resizeMode="contain"
@@ -180,8 +182,6 @@ export default function GoalSummary(props) {
                                                 Check now
                                             </Text>
                                         </TouchableOpacity>
-
-
                                     </View>
                                     <Image source={require('../../../Assets/images/profile_risk.png')}
                                         resizeMode="contain"
@@ -272,7 +272,7 @@ export default function GoalSummary(props) {
                                         return (
                                             <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter, Styles.marginBottom16]}>
                                                 <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, { flex: 6 }]}>
-                                                    {item.fundname}
+                                                    {item.fundName}
                                                 </Text>
                                                 <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.textAlignCenter, { flex: 3 }]}>
                                                     {item.allocation}
