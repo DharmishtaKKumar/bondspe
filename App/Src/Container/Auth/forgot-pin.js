@@ -122,20 +122,18 @@ export default function ForgotPin() {
                                 focusId={focusId}
                                 editable={true}
                                 inputRef={phoneRef}
+                                selectionColor={COLORS.GREY}
+                                error={phoneError}
                                 returnKeyType={'done'}
                                 keyboardType={'number-pad'}
+                                multiline={false}
+                                maxLength={10}
                                 onFocus={() => _onFocusAnimation('phone')}
                                 onEndEditing={() => _onBlurAnimation()}
                                 onSubmitEditing={() => _handleGetOtp()}
-                                multiline={false}
-                                maxLength={10}
-                                numberOfLines={1}
                                 onChangeText={text => {
                                     setPhone(text);
-                                }}
-                                error={phoneError}
-                                selectionColor={COLORS.GREY}
-                            />
+                                }} />
                         </View>
                     </View>
                 </ScrollView>

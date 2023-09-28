@@ -26,7 +26,7 @@ export default function CustomHeader(props) {
     }
 
     return (
-        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginHorizontal16, Styles.marginTop16]}>
+        <View style={[Styles.row, Styles.alignItemsCenter,Styles.padding16]}>
             {/* drawer navigation */}
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 onPress={_handleNavigation}

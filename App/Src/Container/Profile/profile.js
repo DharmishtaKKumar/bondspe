@@ -59,21 +59,23 @@ export default function Profile() {
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
-                
+
             {/* status bar */}
             <Statusbar />
+
+            {/* custom header */}
+            <CustomHeader type={1}
+                label={"Profile"} />
 
             <ScrollView bounces={false}
                 overScrollMode={'never'}
                 keyboardShouldPersistTaps={'always'}
                 contentContainerStyle={Styles.flexGrowOne}
+                style={[Styles.flexOne]}
                 showsVerticalScrollIndicator={false}>
 
-                {/* custom header */}
-                <CustomHeader type={1}
-                    label={"Profile"} />
 
-                <View style={[Styles.paddingTop20]}>
+                <View style={[Styles.marginTop4]}>
                     <LinearGradient colors={['#E2E3FF', '#EADEFF']}
                         style={[Styles.borderRadius16, Styles.marginHorizontal16]}>
                         <View style={[Styles.paddingVertical16, Styles.paddingHorizontal16]}>
@@ -83,7 +85,7 @@ export default function Profile() {
 
                                 <View style={[Styles.flexOne, Styles.paddingLeft8]}>
                                     <Text style={[Styles.fontSize18, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                        Jayden Luca  Jayden Luca Jayden Luca  Jayden Luca 
+                                        Jayden Luca  Jayden Luca Jayden Luca  Jayden Luca
                                     </Text>
                                     <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
                                         User Id: IFSH0101
