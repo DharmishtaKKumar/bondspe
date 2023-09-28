@@ -1,4 +1,9 @@
-
+// for round at most two decimal places
+function round(num, decimalPlaces = 0) {
+    var value = Math.pow(10, decimalPlaces);
+    var num = (num * value) * (1 + Number.EPSILON);
+    return Math.round(num) / value;
+}
 
 
 // for converting the numbers to rupees format
@@ -20,16 +25,15 @@ export const _amountInWords = (val) => {
     console.log('value for amount fix :;=>', val);
     if (val >= 10000000) {
         val = (val / 10000000);
-        val = val.toFixed(2) + ' crore';
+        val = round(val, 2) + ' crore';
     } else if (val >= 100000) {
         val = (val / 100000);
-        val = val.toFixed(2) + 'L'
+        val = round(val, 2) + 'L';
     }
     else if (val >= 1000) {
         val = (val / 1000);
-        val = val.toFixed(2) + 'k'
+        val = round(val, 2) + 'k';
     }
-    console.log('val ::=>', val)
     return val;
 }
 

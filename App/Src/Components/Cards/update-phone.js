@@ -176,8 +176,7 @@ export default function UpdatePhoneModal(props) {
                             selectionColor={COLORS.GREY}
                             error={numberError}
                             maxLength={10}
-                            validInput={false}
-                            inputbutton={true}
+                            inputButton={true}
                             disableButton={validNumber}
                             onSendOtp={_handleSendOtp}
                             onChangeText={value => {

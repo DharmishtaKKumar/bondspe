@@ -242,11 +242,14 @@ export default StyleSheet.create({
 	backgroundColorLavenderBlush: {
 		...BASE.backgroundColorLavenderBlush
 	},
-	backgroundColorDarkishSkublue: {
+	backgroundColorDarkishSkyblue: {
 		...BASE.backgroundColorDarkishSkyblue
 	},
 	backgroundColorOrangeYellowLight: {
 		...BASE.backgroundColorOrangeYellowLight
+	},
+	backgroundColorDarkishViolet:{
+		...BASE.backgroundColorDarkishViolet
 	},
 	backgroundColorOslaGrey: {
 		...BASE.backgroundColorOslaGrey
@@ -334,6 +337,15 @@ export default StyleSheet.create({
 	},
 	fontSize32: {
 		...BASE.fontSize32
+	},
+	fontSize34: {
+		...BASE.fontSize34
+	},
+	fontSize35: {
+		...BASE.fontSize35
+	},
+	fontSize36: {
+		...BASE.fontSize36
 	},
 	fontSize40: {
 		...BASE.fontSize40
@@ -436,6 +448,12 @@ export default StyleSheet.create({
 	},
 	lineHeight48: {
 		...BASE.lineHeight48
+	},
+	lineHeight52: {
+		...BASE.lineHeight52
+	},
+	lineHeight56: {
+		...BASE.lineHeight56
 	},
 
 	// border width
@@ -774,6 +792,9 @@ export default StyleSheet.create({
 	},
 	marginTop71: {
 		...BASE.marginTop71
+	},
+	marginTop86: {
+		...BASE.marginTop86
 	},
 	marginTop88: {
 		...BASE.marginTop88
@@ -1392,6 +1413,12 @@ export default StyleSheet.create({
 	Width130: {
 		...BASE.Width130
 	},
+	Width132: {
+		...BASE.Width132
+	},
+	Width134: {
+		...BASE.Width134
+	},
 	Width148: {
 		...BASE.Width148
 	},
@@ -1436,6 +1463,9 @@ export default StyleSheet.create({
 	},
 	width206: {
 		...BASE.width206
+	},
+	width207: {
+		...BASE.width207
 	},
 	width210: {
 		...BASE.width210
@@ -1588,6 +1618,9 @@ export default StyleSheet.create({
 	},
 	height56: {
 		...BASE.height56
+	},
+	height65: {
+		...BASE.height65
 	},
 	height70: {
 		...BASE.height70
@@ -2045,6 +2078,24 @@ export default StyleSheet.create({
 	},
 	topMinus10: {
 		...BASE.topMinus10
+	},
+	bottomMinus8: {
+		...BASE.bottomMinus8
+	},
+	bottomMinus10: {
+		...BASE.bottomMinus10
+	},
+	bottomMinus12: {
+		...BASE.bottomMinus12
+	},
+	bottomMinus13: {
+		...BASE.bottomMinus13
+	},
+	bottomMinus14: {
+		...BASE.bottomMinus14
+	},
+	bottomMinus16: {
+		...BASE.bottomMinus16
 	},
 	bottom0: {
 		bottom: 0

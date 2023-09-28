@@ -178,13 +178,13 @@ export default function FundSummary(props) {
             {/* status bar */}
             <Statusbar />
 
+            {/* custom header */}
+            <CustomHeader type={1}
+                label={"Start Investment"} />
+
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
-
-                {/* custom header */}
-                <CustomHeader type={1}
-                    label={"Start Investment"} />
 
                 <ScrollView bounces={false}
                     overScrollMode={'never'}
@@ -193,7 +193,7 @@ export default function FundSummary(props) {
                     showsVerticalScrollIndicator={false}>
 
                     {/* fund card */}
-                    <View style={[Styles.paddingTop20, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                    <View style={[Styles.paddingTop4, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
                         <View style={[Styles.backgroundColorSkyBlue, Styles.borderRadius16]}>
                             <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
 

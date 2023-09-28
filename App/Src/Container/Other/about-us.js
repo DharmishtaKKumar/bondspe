@@ -12,7 +12,7 @@ import { View, Text, SafeAreaView, ScrollView, Image, FlatList, TouchableOpacity
 import SplashScreen from "react-native-splash-screen";
 
 // manual import
-import { Styles, CONSTANTS,COLORS } from "../../../Theme";
+import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { CustomHeader } from "../../../Navigator/Tab";
 import { SectionTitle } from "../../Components/FormElement";
@@ -64,17 +64,19 @@ export default function AboutUs() {
             <Statusbar />
 
 
+            {/* custom header */}
+            <CustomHeader type={1}
+                label={"About us"} />
+
+
             <ScrollView bounces={false}
                 overScrollMode={'never'}
                 keyboardShouldPersistTaps={'always'}
                 contentContainerStyle={Styles.flexGrowOne}
                 showsVerticalScrollIndicator={false}>
 
-                {/* custom header */}
-                <CustomHeader type={1}
-                    label={"About us"} />
 
-                <View style={[Styles.paddingHorizontal16, Styles.marginTop29]}>
+                <View style={[Styles.paddingHorizontal16, Styles.marginTop4]}>
                     <Image source={require('../../../Assets/images/about_us.png')}
                         resizeMode='contain'
                         style={[Styles.width328, Styles.height177]} />
@@ -97,7 +99,7 @@ export default function AboutUs() {
                     <SectionTitle
                         title={"Our vision "} />
                     <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorLightBlack,
-                    Styles.paddingHorizontal16,Styles.marginTopMinus8]}>
+                    Styles.paddingHorizontal16, Styles.marginTopMinus8]}>
                         Our vision is to create a world where financial empowerment is within
                         reach of every individual.
                     </Text>
@@ -108,7 +110,7 @@ export default function AboutUs() {
                     <SectionTitle
                         title={"Our mission"} />
                     <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorLightBlack,
-                    Styles.paddingHorizontal16,Styles.marginTopMinus8]}>
+                    Styles.paddingHorizontal16, Styles.marginTopMinus8]}>
                         Our vision is to create a world where financial empowerment is within
                         reach of every individual.
                     </Text>
@@ -158,12 +160,12 @@ export default function AboutUs() {
                         </Text>
                         <View>
                             <Image source={require('../../../Assets/images/invite_friend.png')}
-                                style={[Styles.width118, Styles.height116, Styles.marginTopMinus14,Styles.marginRight4]}
+                                style={[Styles.width118, Styles.height116, Styles.marginTopMinus14, Styles.marginRight4]}
                                 resizeMode='contain' />
                         </View>
                     </View>
 
-                    <View style={[Styles.row,Styles.alignItemsCenter, Styles.marginBottom24]}>
+                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom24]}>
                         <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
                             Refer now
                         </Text>
@@ -176,10 +178,10 @@ export default function AboutUs() {
 
                 {/* send feedback */}
                 <View style={[Styles.center, Styles.paddingVertical24]}>
-                    <Text style={[Styles.poppinsRegular,Styles.fontSize14,Styles.lineHeight21,Styles.colorLightBlack]}>
+                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorLightBlack]}>
                         Send your feedbacks at
                     </Text>
-                    <Text style={[Styles.poppinsRegular,Styles.fontSize14,Styles.lineHeight21,Styles.colorBlue]}>
+                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorBlue]}>
                         feedbacks@indexfundsahai.com
                     </Text>
                 </View>

@@ -349,8 +349,13 @@ export default function PersonalDetails(props) {
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
+
             {/* status bar */}
             <Statusbar />
+
+            {/* custom header */}
+            <CustomHeader type={1}
+                label={"Account setup"} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
@@ -367,7 +372,7 @@ export default function PersonalDetails(props) {
                     showsVerticalScrollIndicator={false}>
 
                     {/* step bar */}
-                    <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
+                    <View style={[Styles.paddingHorizontal16, Styles.marginTop4]}>
                         <KYCStepProgressCard totalStep={5}
                             currentStep={1} />
                     </View>
@@ -398,6 +403,9 @@ export default function PersonalDetails(props) {
                                 validInput={false}
                                 inputbutton={validEmail != true && true}
                                 disableButton={validEmail}
+                                onFocus={() => _onFocusAnimation('email')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => otpRef.current.focus()}
                                 onSendOtp={_handleSendOtp}
                                 onChangeText={value => {
                                     setEmail(value);
@@ -464,9 +472,6 @@ export default function PersonalDetails(props) {
                                 editable={true}
                                 inputRef={nameRef}
                                 placeholderTextColor={COLORS.LAVENDER_GREY}
-                                onFocus={() => _onFocusAnimation('name')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => nameRef.current.focus()}
                                 returnKeyType={'next'}
                                 keyboardType={'default'}
                                 secureTextEntry={false}
@@ -474,7 +479,9 @@ export default function PersonalDetails(props) {
                                 selectionColor={COLORS.GREY}
                                 error={nameError}
                                 maxLength={null}
-                                validInput={false}
+                                onFocus={() => _onFocusAnimation('name')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => nameRef.current.focus()}
                                 onChangeText={value => {
                                     setName(value);
                                 }} />
@@ -606,7 +613,9 @@ export default function PersonalDetails(props) {
                                 selectionColor={COLORS.GREY}
                                 error={incomeError}
                                 maxLength={null}
-                                validInput={false}
+                                onFocus={() => _onFocusAnimation('income')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => nameRef.current.focus()}
                                 onChangeText={value => {
                                     setIncome(value);
                                 }} />

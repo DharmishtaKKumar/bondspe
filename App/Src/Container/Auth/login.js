@@ -98,7 +98,7 @@ export default function Login() {
             {/* status bar */}
             <Statusbar />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
                 <ScrollView style={[Styles.flexOne]}
@@ -124,16 +124,15 @@ export default function Login() {
                             focusId={focusId}
                             editable={true}
                             inputRef={phoneRef}
+                            error={phoneError}
                             returnKeyType={'done'}
                             keyboardType={'number-pad'}
                             onFocus={() => _onFocusAnimation('phone')}
                             onEndEditing={() => _onBlurAnimation()}
                             onSubmitEditing={() => _handleGetOtp()}
-                            numberOfLines={1}
-                            onChangeText={text => {
-                                setPhone(text);
-                            }}
-                            error={phoneError}
+                            onChangeText={(value) => {
+                                setPhone(value);
+                            }}      
                         />
                     </View>
                 </ScrollView>

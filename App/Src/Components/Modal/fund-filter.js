@@ -12,11 +12,12 @@ import { View, Text, Modal, TouchableWithoutFeedback, FlatList, ScrollView, Touc
 import { useNavigation } from "@react-navigation/native";
 
 //manual imports 
-import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { Styles, CONSTANTS } from "../../../Theme";
 import { FilterChip } from "../Chip";
 import { PrimaryButton, SecondaryButton } from "../Button";
 
-AMCFUNDS = [
+// amc fund data
+const AMCFUNDS = [
     {
         id: 1,
         name: 'All'
@@ -79,6 +80,7 @@ export default function AMCFilterModal(props) {
 
     useEffect(() => {
         setSelectedAmc(props.selectedAmc ? props.selectedAmc : []);
+
     }, [props.selectedAmc]);
 
     // handling go back
@@ -91,6 +93,7 @@ export default function AMCFilterModal(props) {
     }
 
     const _onSelectAmc = (id, is_active) => {
+        console.log('id, is_active ::=>', id, is_active);
         //selction of All 
         if (id == null) {
             selectedAmc([null]);
@@ -124,7 +127,6 @@ export default function AMCFilterModal(props) {
     //         existing_ids.push(selected_item)
     //         setSelectedId([...existing_ids]);
     //     }
-
     // }
 
     function _handleApplyButton() {
@@ -156,7 +158,7 @@ export default function AMCFilterModal(props) {
                                 style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2, Styles.colorBlack]} />
                         </TouchableOpacity>
                     </View>
-                    
+
                     <ScrollView showsVerticalScrollIndicator={false}
                         scrollEnabled={true}
                         bounces={false}

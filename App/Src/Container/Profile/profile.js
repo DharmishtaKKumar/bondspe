@@ -75,9 +75,11 @@ export default function Profile() {
                 overScrollMode={'never'}
                 keyboardShouldPersistTaps={'always'}
                 contentContainerStyle={Styles.flexGrowOne}
+                style={[Styles.flexOne]}
                 showsVerticalScrollIndicator={false}>
 
-                <View style={[Styles.paddingTop20]}>
+
+                <View style={[Styles.marginTop4]}>
                     <LinearGradient colors={['#E2E3FF', '#EADEFF']}
                         style={[Styles.borderRadius16, Styles.marginHorizontal16]}>
                         <View style={[Styles.paddingVertical16, Styles.paddingHorizontal16]}>
