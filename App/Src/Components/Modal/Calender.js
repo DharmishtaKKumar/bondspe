@@ -1,6 +1,6 @@
 /*
  *   File : calendar.js
- *   Author URI : https://evoqueinnovativelab.com
+ *   Author URI : https://evoqins.com
  *   Description : Component for picking the date
  *   Integrations : Nil
  *   Version : v1.1
@@ -12,6 +12,7 @@ import moment from "moment";
 import CalendarPicker from './CalendarPicker';
 
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
+import { PrimaryButton, SecondaryButton } from "../Button";
 
 export default memo(CustomCalender);
 function CustomCalender(props) {
@@ -43,7 +44,7 @@ function CustomCalender(props) {
             var hours = new Date().getHours();
             var min = new Date().getMinutes();
             var sec = new Date().getSeconds();
-            var calendarDate = new Date(parts[2], parts[1] - 1, parts[0],  hours - 6, min - 30, sec); 
+            var calendarDate = new Date(parts[2], parts[1] - 1, parts[0], hours - 6, min - 30, sec);
             setDateSelected(calendarDate);
             calendarRef.current.handleOnPressDay(calendarDate);
         } else {
@@ -71,7 +72,7 @@ function CustomCalender(props) {
         let responseDate = moment(formatDate).format("DD-MM-YYYY");
         return responseDate;
     }
-    
+
     // handling nav buttons for calendar
     const _handleNavButtons = (type) => {
         if (type == 1) {
@@ -88,7 +89,7 @@ function CustomCalender(props) {
                 onPress={() => _handleNavButtons(type)}>
                 <Icon name={'back-arrow'}
                     size={CONSTANTS.Width12}
-                    color={COLORS.PRIMARY_COLOR}
+                    color={COLORS.BLUE}
                     style={[type == 1 && Styles.transForm180]} />
             </TouchableOpacity>
         )
@@ -98,7 +99,7 @@ function CustomCalender(props) {
     const customDatesStyles = (date) => {
         return {
             textStyle: {
-                fontFamily: 'Manrope-Medium',
+                fontFamily: 'Poppins-Medium',
                 color: COLORS.THEME_BLACK,
                 fontSize: CONSTANTS.Width12
             }
@@ -112,13 +113,13 @@ function CustomCalender(props) {
             visible={true}
             onRequestClose={() => _onClose()}>
 
-            <View style={[Styles.flexOne, Styles.justifyCenter, Styles.paddingHorizontal10,Styles.backgroundColorBlur]}>
+            <View style={[Styles.flexOne, Styles.justifyCenter, Styles.paddingHorizontal10, Styles.backgroundColorBlur]}>
                 <View style={[Styles.borderRadius16, Styles.padding16, Styles.backgroundColorWhite]}>
 
                     <CalendarPicker selectedStartDate={dateSelected}
                         maxDate={props.maxDate}
                         initialDate={(dateSelected.length == 0) ? props.initialDate : dateSelected}
-                        minDate = {props.minDate}
+                        minDate={props.minDate}
                         ref={calendarRef}
                         todayBackgroundColor='transparent'
                         restrictMonthNavigation={false}
@@ -126,27 +127,27 @@ function CustomCalender(props) {
                         previousComponent={<NavButtons type={2} />}   // type 2 for previous button
                         width={CONSTANTS.Width328}
                         dayLabelsWrapper={{ borderColor: 'transparent' }}
-                        textStyle={[Styles.manropeBold, Styles.fontSize14, Styles.colorBlack]}
-                        todayTextStyle={[Styles.manropeBold, Styles.fontSize22, Styles.colorRed ]}
+                        textStyle={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack]}
+                        todayTextStyle={[Styles.poppinsSemiBold, Styles.fontSize22, Styles.colorRed]}
                         customDatesStyles={customDatesStyles}
                         dayShape={'square'}
-                        selectedDayStyle={[Styles.backgroundColorPrimary, Styles.borderRadius8]}
-                        selectedDayTextStyle={[Styles.manropeMedium, Styles.colorWhite, Styles.fontSize12]}
+                        selectedDayStyle={[Styles.backgroundColorBlue, Styles.borderRadius8]}
+                        selectedDayTextStyle={[Styles.poppinsMedium, Styles.colorWhite, Styles.fontSize12]}
                         onDateChange={(day) => {
                             if (firstRun.current == false) {
                                 setDateSelected(new Date(day));
                             } else {
                                 firstRun.current = false;
                             }
-                        }}/>
+                        }} />
 
                     <View style={[Styles.alignItemsFlexEnd, Styles.marginTop16]}>
                         <View style={[Styles.rowCenter]}>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _onClose()}
                                 disabled={false}
-                                style={[Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.borderRadius8, Styles.borderColorPrimary, Styles.borderWidth1, Styles.marginRight16]}>
-                                <Text style={[Styles.manropeBold, Styles.colorPrimary, Styles.fontSize14, Styles.lineHeight20]}>
+                                style={[Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.borderRadius8, Styles.borderColorTealishBlue, Styles.borderWidth1, Styles.marginRight16]}>
+                                <Text style={[Styles.poppinsSemiBold, Styles.colorBlack, Styles.fontSize14, Styles.lineHeight20]}>
                                     Cancel
                                 </Text>
                             </TouchableOpacity>
@@ -154,12 +155,13 @@ function CustomCalender(props) {
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _onConfirm()}
                                 disabled={dateSelected.length == 0}
-                                style={[Styles.backgroundColorPrimary, Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.borderRadius8]}>
-                                <Text style={[Styles.manropeBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
+                                style={[Styles.backgroundColorBlue, Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.borderRadius8]}>
+                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
                                     Confirm
                                 </Text>
                             </TouchableOpacity>
                         </View>
+
                     </View>
                 </View>
             </View>

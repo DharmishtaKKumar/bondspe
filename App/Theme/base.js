@@ -330,6 +330,15 @@ export default StyleSheet.create({
 	fontSize32: {
 		fontSize: CONSTANTS.Width32
 	},
+	fontSize34: {
+		fontSize: CONSTANTS.Width34
+	},
+	fontSize35: {
+		fontSize: CONSTANTS.Width35
+	},
+	fontSize36: {
+		fontSize: CONSTANTS.Width36
+	},
 	fontSize40: {
 		fontSize: CONSTANTS.Width40
 	},
@@ -391,6 +400,12 @@ export default StyleSheet.create({
 	},
 	lineHeight48: {
 		lineHeight: CONSTANTS.Width48
+	},
+	lineHeight52: {
+		lineHeight: CONSTANTS.Width52
+	},
+	lineHeight56: {
+		lineHeight: CONSTANTS.Width56
 	},
 
 	// border width
@@ -1137,6 +1152,9 @@ export default StyleSheet.create({
 	paddingLeft32: {
 		paddingLeft: CONSTANTS.Width32
 	},
+	paddingLeft40: {
+		paddingLeft: CONSTANTS.Width40
+	},
 	paddingLeft48: {
 		paddingLeft: CONSTANTS.Width48
 	},
@@ -1418,6 +1436,12 @@ heightWidth44: {
 	Width130: {
 		width: CONSTANTS.Width130
 	},
+	Width132: {
+		width: CONSTANTS.Width132
+	},
+	Width134: {
+		width: CONSTANTS.Width134
+	},
 	Width140: {
 		width: CONSTANTS.Width140
 	},
@@ -1614,6 +1638,9 @@ heightWidth44: {
 	},
 	height56: {
 		height: CONSTANTS.Width56
+	},
+	height65: {
+		height: CONSTANTS.Width65
 	},
 	height72: {
 		height: CONSTANTS.Width72
@@ -1870,6 +1897,9 @@ heightWidth44: {
 	paddingVertical12: {
 		paddingVertical: CONSTANTS.Width12
 	},
+	paddingVertical14: {
+		paddingVertical: CONSTANTS.Width14
+	},
 	paddingVertical16: {
 		paddingVertical: CONSTANTS.Width16
 	},
@@ -2061,6 +2091,24 @@ heightWidth44: {
 	},
 	topMinus10: {
 		top: CONSTANTS.WidthMinus10
+	},
+	bottomMinus8: {
+		bottom: CONSTANTS.WidthMinus8
+	},
+	bottomMinus10: {
+		bottom: CONSTANTS.WidthMinus10
+	},
+	bottomMinus12: {
+		bottom: CONSTANTS.WidthMinus12
+	},
+	bottomMinus13: {
+		bottom: CONSTANTS.WidthMinus13
+	},
+	bottomMinus14: {
+		bottom: CONSTANTS.WidthMinus14
+	},
+	bottomMinus16: {
+		bottom: CONSTANTS.WidthMinus16
 	},
 	right5: {
 		right: CONSTANTS.Width5

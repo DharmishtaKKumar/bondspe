@@ -2,7 +2,7 @@
 
 /*
  *   File : datepicker.js
- *   Author URI : https://evoqueinnovativelab.com
+ *   Author URI : https://evoqins.com
  *   Description : custom datepicker component
  *   Integrations : NA
  *   Version : v1.1
