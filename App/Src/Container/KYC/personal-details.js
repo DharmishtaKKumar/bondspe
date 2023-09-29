@@ -20,6 +20,7 @@ import { Statusbar } from '../../Components/Banner';
 import { SectionTitle, CustomTextInput, DatePicker, RadioGroup, FileSelector, Dropdown } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { KYCStepProgressCard } from '../../Components/Cards';
+import { Occupation } from '../../Components/Modal';
 
 
 // gender data
@@ -70,45 +71,6 @@ const TAX_PAYING_DATA = [
     },
 ];
 
-const occupationData = [
-    {
-        id: 1,
-        name: 'Private sector'
-    },
-    {
-        id: 2,
-        name: 'Public sector'
-    },
-    {
-        id: 3,
-        name: 'Business'
-    },
-    {
-        id: 4,
-        name: 'Professional'
-    },
-    {
-        id: 5,
-        name: 'Agriculturist'
-    },
-    {
-        id: 6,
-        name: 'Retired'
-    },
-    {
-        id: 7,
-        name: 'Housewife'
-    },
-    {
-        id: 8,
-        name: 'Student'
-    },
-    {
-        id: 9,
-        name: 'Forex dealer'
-    },
-]
-
 export default function PersonalDetails(props) {
 
     // navigation declaration
@@ -137,6 +99,8 @@ export default function PersonalDetails(props) {
     const [incomeSourceError, setIncomeSourceError] = useState('');
     const [occupationId, setOccupationId] = useState(null);
     const [occupationIdError, setOccupationIdError] = useState('');
+    const [incomeSourceId, setIncomeSourceId] = useState(null);
+    const [incomeSourceIdError, setIncomeSourceIdError] = useState('');
 
 
     const [focusId, setFocusId] = useState('');
@@ -201,11 +165,15 @@ export default function PersonalDetails(props) {
 
     useEffect(() => {
         setOccupationError('');
-    }, [occupation]);
+    }, [occupation])
 
     useEffect(() => {
         setIncomeSourceError('');
     }, [incomeSource]);
+
+    useEffect(() => {
+        setIncomeSourceIdError('')
+    }, [incomeSourceId])
 
     // clear income error
     useEffect(() => {
@@ -236,16 +204,23 @@ export default function PersonalDetails(props) {
     const _handleContinue = () => {
         const is_valid = validateFields();
         if (is_valid) {
-        navigation.navigate('addressDetail');
+            navigation.navigate('addressDetail');
         }
     }
 
     // handling occupation type dropdown data
-    const _handleOccupation = (id, status) => {
+    const _handleDropdown = (id, status, type) => {
         if (status == true) {
-            setOccupationId(id);
-            setOccupationIdError('');
+            if (type == 1) {
+                setOccupationId(id);
+                setOccupationIdError('');
+            }
+            else if (type == 2) {
+                setIncomeSourceId(id);
+                setIncomeSourceIdError('');
+            }
         }
+        console.log('handledropdown', id, status, type)
     }
 
     // validating all the fields
@@ -260,8 +235,10 @@ export default function PersonalDetails(props) {
             return false;
         } else if (otp.length == 0) {
             setOtpError('OTP is required');
+            return false;
         } else if (otp.length < 4) {
             setOtpError('Enter a valid OTP');
+            return false;
         } else if (name.length == 0) {
             setNameError('Name is required');
             nameRef.current.focus();
@@ -273,16 +250,11 @@ export default function PersonalDetails(props) {
         } else if (dateOfBirth.length == 0) {
             setDateOfBirthError('Date of birth is required');
             return false;
-        } else if (occupationId == null || occupationId.length == 0) {
+        } else if (occupationId == null) {
             setOccupationIdError('Occupation type is required');
             return false;
-        } else if (occupation.length == 0) {
-            setOccupationError('Occupation is required');
-            occupationRef.current.focus();
-            return false;
-        } else if (incomeSource.length == 0) {
-            setIncomeSourceError('Income is required');
-            incomeSourceRef.current.focus();
+        } else if (incomeSource == null) {
+            setIncomeSourceIdError('Income is required');
             return false;
         } else if (income.length == 0) {
             setIncomeError('Income is required');
@@ -310,12 +282,12 @@ export default function PersonalDetails(props) {
     // handle date
     function _handleDate(date) {
         setDateOfBirth(date.string);
-        console.log("handle date ::=>", date);
+        // console.log("handle date ::=>", date);
     }
 
     // handle selected item 
     function _handleSelectItem(data, type) {
-        console.log('type ::=>', type);
+        // console.log('type ::=>', type);
         if (type == 1) {
             setGender(data);
         } else if (type == 2) {
@@ -329,7 +301,7 @@ export default function PersonalDetails(props) {
 
     // handle file select
     function _handleFileSelect(data, type) {
-        console.log('file data :;=>', data, type);
+        // console.log('file data :;=>', data, type);
         if (type == 1) {
             setPan(data);
         } else if (type == 2) {
@@ -361,10 +333,6 @@ export default function PersonalDetails(props) {
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
-                {/* custom header */}
-                <CustomHeader type={1}
-                    label={"Account setup"} />
-
                 <ScrollView bounces={false}
                     overScrollMode={'never'}
                     keyboardShouldPersistTaps={'always'}
@@ -391,9 +359,6 @@ export default function PersonalDetails(props) {
                                 inputRef={emailRef}
                                 autoCapitalize={'none'}
                                 placeholderTextColor={COLORS.LIGHT_GREY}
-                                onFocus={() => _onFocusAnimation('email')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => otpRef.current.focus()}
                                 keyboardType={'email-address'}
                                 secureTextEntry={false}
                                 autoCompleteType={'off'}
@@ -401,7 +366,7 @@ export default function PersonalDetails(props) {
                                 error={emailError}
                                 maxLength={null}
                                 validInput={false}
-                                inputbutton={validEmail != true && true}
+                                inputButton={validEmail != true && true}
                                 disableButton={validEmail}
                                 onFocus={() => _onFocusAnimation('email')}
                                 onEndEditing={() => _onBlurAnimation()}
@@ -531,66 +496,24 @@ export default function PersonalDetails(props) {
                             onSelectItem={_handleSelectItem} />
 
                         {/* income */}
-                        <View style={[Styles.paddingHorizontal16]}>
-                            <Dropdown label={'Date of birth*'}
+                        <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+                            <Dropdown label={'Occupation*'}
+                                type={'occupation'}
                                 placeholder={'Select'}
-                                title={'State'}
+                                // title={'State'}
                                 error={occupationIdError}
-                                data={occupationData}
-                                selectedId={occupationId}
-                                onSelect={_handleOccupation}
-                            />
-                        </View>
-                        {/* <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
-                            <CustomTextInput id={'occupation'}
-                                label={'Occupation*'}
+                                onSelect={(id, status) => _handleDropdown(id, status, 1)} />
+
+                            <Dropdown label={'Source of income*'}
+                                type={'incomeSource'}
                                 placeholder={'Select'}
-                                value={occupation}
-                                focusId={focusId}
-                                editable={true}
-                                inputRef={occupationRef}
-                                placeholderTextColor={COLORS.LIGHT_GREY}
-                                onFocus={() => _onFocusAnimation('occupation')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => incomeSourceRef.current.focus()}
-                                returnKeyType={'next'}
-                                keyboardType={'default'}
-                                secureTextEntry={false}
-                                autoCompleteType={'off'}
-                                selectionColor={COLORS.GREY}
-                                error={occupationError}
-                                maxLength={null}
-                                validInput={false}
-                                onChangeText={value => {
-                                    setOccupation(value);
-                                }} />
-                        </View> */}
+                                // title={'State'}
+                                error={incomeSourceIdError}
+                                onSelect={(id, status) => _handleDropdown(id, status, 2)} />
+
+                        </View>
 
                         {/* income */}
-                        <View style={[Styles.paddingHorizontal16]}>
-                            <CustomTextInput id={'incomeSource'}
-                                label={'Source of income*'}
-                                placeholder={'Select'}
-                                value={incomeSource}
-                                focusId={focusId}
-                                editable={true}
-                                inputRef={incomeSourceRef}
-                                placeholderTextColor={COLORS.LIGHT_GREY}
-                                onFocus={() => _onFocusAnimation('incomeSource')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => incomeRef.current.focus()}
-                                returnKeyType={'next'}
-                                keyboardType={'default'}
-                                secureTextEntry={false}
-                                autoCompleteType={'off'}
-                                selectionColor={COLORS.GREY}
-                                error={incomeSourceError}
-                                maxLength={null}
-                                validInput={false}
-                                onChangeText={value => {
-                                    setIncomeSource(value);
-                                }} />
-                        </View>
 
                         {/* income */}
                         <View style={[Styles.paddingHorizontal16]}>
@@ -613,9 +536,6 @@ export default function PersonalDetails(props) {
                                 selectionColor={COLORS.GREY}
                                 error={incomeError}
                                 maxLength={null}
-                                onFocus={() => _onFocusAnimation('income')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => nameRef.current.focus()}
                                 onChangeText={value => {
                                     setIncome(value);
                                 }} />

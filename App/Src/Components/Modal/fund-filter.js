@@ -130,6 +130,8 @@ export default function AMCFilterModal(props) {
     // }
 
     function _handleApplyButton() {
+        props.onChangeFilter(selectedAmc)
+        props.onClose();
 
     };
 

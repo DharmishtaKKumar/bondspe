@@ -1085,6 +1085,9 @@ export default StyleSheet.create({
 	paddingTop10: {
 		...BASE.paddingTop10
 	},
+	paddingTop12: {
+		...BASE.paddingTop12
+	},
 	paddingTop13: {
 		...BASE.paddingTop13
 	},

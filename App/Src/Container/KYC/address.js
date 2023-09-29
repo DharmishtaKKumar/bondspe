@@ -13,7 +13,7 @@ import { useNavigation } from "@react-navigation/native";
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from '../../../Navigator/Tab';
-import { CustomTextInput, DatePicker, FileSelector, SectionTitle } from '../../Components/FormElement';
+import { CustomTextInput, DatePicker, Dropdown, FileSelector, SectionTitle } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { KYCStepProgressCard } from '../../Components/Cards';
 
@@ -68,6 +68,10 @@ export default function Address() {
     const [pincode, setPincode] = useState('');
     const [pincodeError, setPincodeError] = useState('');
     const [focusId, setFocusId] = useState('');
+    const [countryId, setCountryId] = useState(null);
+    const [countryIdError, setCountryIdError] = useState('');
+    const [stateId, setStateId] = useState(null);
+    const [stateIdError, setStateIdError] = useState('');
 
     //correspondance address useState variables
     const [correspondanceAddress, setCorresspondanceAddress] = useState(false);
@@ -83,6 +87,7 @@ export default function Address() {
     const [corresCityError, setCorresCityError] = useState('');
     const [corresPincode, setCorresPincode] = useState('');
     const [corresPincodeError, setCorresPincodeError] = useState('');
+
 
     //address proof useState variables
     const [kycCompleted, setKycCompleted] = useState(false);
@@ -361,6 +366,22 @@ export default function Address() {
         }
     }
 
+
+    // handling occupation type dropdown data
+    const _handleDropdown = (id, status, type) => {
+        if (status == true) {
+            if (type == 3) {
+                setCountryId(id);
+                setCountryIdError('');
+            }
+            if (type == 4) {
+                setStateId(id);
+                setStateIdError('');
+            }
+        }
+        console.log('handledropdown', id, status, type)
+    }
+
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -393,7 +414,14 @@ export default function Address() {
 
                     {/* address one  */}
                     <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
-                        <CustomTextInput id={'country'}
+
+                        <Dropdown label={'Country*'}
+                            type={'country'}
+                            placeholder={'Select'}
+                            title={'Country'}
+                            error={countryIdError}
+                            onSelect={(id, status) => _handleDropdown(id, status, 3)} />
+                        {/* <CustomTextInput id={'country'}
                             placeholder={'Country'}
                             value={country}
                             autoCapitalize=''
@@ -414,7 +442,7 @@ export default function Address() {
                             onChangeText={value => {
                                 setCountry(value);
                             }}
-                        />
+                        /> */}
 
                         <CustomTextInput id={'addressOne'}
                             label={'Address line 1*'}
@@ -461,28 +489,14 @@ export default function Address() {
 
                         <View style={[Styles.row]}>
                             <View style={[Styles.flexTwo]}>
-                                <CustomTextInput id={'state'}
-                                    label={'State*'}
-                                    placeholder={'Kerala'}
-                                    value={state}
-                                    autoCapitalize=''
-                                    focusId={focusId}
-                                    // editable={true}
-                                    inputRef={stateRef}
-                                    placeholderTextColor={COLORS.LIGHT_GREY}
-                                    onFocus={() => _onFocusAnimation('state')}
-                                    onEndEditing={() => _onBlurAnimation()}
-                                    onSubmitEditing={() => cityRef.current.focus()}
-                                    returnKeyType={'next'}
-                                    autoCompleteType={'off'}
-                                    icon={'child-arrow'}
-                                    iconColor={COLORS.BLACK}
-                                    error={stateError}
-                                    maxLength={null}
-                                    onChangeText={value => {
-                                        setState(value);
-                                    }}
-                                />
+
+                                <Dropdown label={'State*'}
+                                    type={'state'}
+                                    placeholder={'Select'}
+                                    // title={'State'}
+                                    error={stateIdError}
+                                    onSelect={(id, status) => _handleDropdown(id, status, 4)} />
+
                             </View>
 
                             <View style={[Styles.flexTwo, Styles.marginLeft8]}>

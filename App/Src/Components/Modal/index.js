@@ -15,5 +15,16 @@ import OrderStatusModal from "./order-status";
 import CustomCalender from "./Calender";
 import OrderFilterModal from "./order-filter";
 import IndexFundModal from "./index-fund";
-export { WelcomeModal, AMCFilterModal, FundSortModal, FundMangerModal, SIPDatesModal, OrderStatusModal, CustomCalender, OrderFilterModal, IndexFundModal }
+import HoldingsFilterModal from "./holding-filter";
+import Occupation from "./occupation";
+import IncomeSource from "./income-source";
+import Country from "./country";
+import State from "./state";
+
+
+
+export {
+    WelcomeModal, AMCFilterModal, FundSortModal, FundMangerModal, SIPDatesModal, OrderStatusModal,
+    CustomCalender, OrderFilterModal, IndexFundModal, HoldingsFilterModal, Occupation, IncomeSource, Country, State
+}
 
