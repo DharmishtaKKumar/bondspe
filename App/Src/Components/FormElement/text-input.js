@@ -58,13 +58,13 @@ export default function CustomTextInput(props) {
                     autoCapitalize={autoCapitalize}
                     autoCompleteType={autoCompleteType}
                     importantForAutofill={'no'}
-                    onBlur={onBlur()}
                     autoFocus={autoFocus}
                     textAlignVertical={props.multiline == true ? 'top' : 'center'}
                     placeholder={placeholder}
                     onChangeText={onChangeText}
                     onSubmitEditing={onSubmitEditing}
                     onFocus={() => onFocus(id)}
+                    onBlur={onBlur()}
                     {...props} />
 
                 {(validInput) &&

@@ -34,9 +34,9 @@ export default function NotificationCard(props) {
             <SectionList
                 sections={data}
                 keyExtractor={(item, index) => index}
-                contentContainerStyle={[Styles.paddingHorizontal16,]}
+                contentContainerStyle={[Styles.paddingHorizontal16,Styles.paddingBottom16]}
                 renderItem={({ item, index }) => (
-                    <View style={[Styles.row, Styles.backgroundColorSmokeWhite, Styles.padding16, Styles.borderBottomWidth1, Styles.borderColorLightGrey, (index == 0) ? [Styles.backgroundColorRed, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16] : null]}>
+                    <View style={[Styles.row, Styles.backgroundColorSmokeWhite, Styles.padding16, Styles.borderBottomWidth1, Styles.borderColorLightGrey,(index == 0) ? [Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16] : null]}>
                         <Image source={item.image}
                             resizeMode='contain'
                             style={[Styles.heightWidth42]} />

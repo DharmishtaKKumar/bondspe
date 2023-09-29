@@ -9,7 +9,7 @@
 */
 
 import React, { useState } from "react";
-import { View, Text, Modal, Image, TouchableOpacity, TouchableWithoutFeedback } from 'react-native';
+import { View, Text, Modal, Image,TouchableWithoutFeedback } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 
 // manual import
@@ -29,10 +29,12 @@ export default function WelcomeModal(props) {
             transparent
             visible={props.show}>
 
-            <TouchableOpacity style={[Styles.flexOne, Styles.center, Styles.backgroundColorBlur]}
-                activeOpacity={CONSTANTS.activeOpacityOne}
-                onPress={() => _handleClose()}>
+            {/* close modal */}
+            <TouchableWithoutFeedback onPress={_handleClose}>
+                <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur, Styles.center]} />
+            </TouchableWithoutFeedback>
 
+            <View style={[Styles.flexGrowOne,Styles.alignItemsCenter,Styles.backgroundColorBlur]}>
                 <LinearGradient colors={['#E2E3FF', '#FFF']}
                     style={[Styles.width328, Styles.borderRadius24]}>
                     <View style={[Styles.center]}>
@@ -66,7 +68,7 @@ export default function WelcomeModal(props) {
                             onPress={() => _handleClose()} />
                     </View>
                 </LinearGradient>
-            </TouchableOpacity>
+            </View>
         </Modal>
 
     )

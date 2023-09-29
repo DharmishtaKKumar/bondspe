@@ -147,6 +147,7 @@ export default function FundSummary(props) {
 
     }
 
+    
     // handle update OTP
     const _handleUpdateOtp = (status, data) => {
         setOtpError('');
@@ -241,6 +242,8 @@ export default function FundSummary(props) {
                                 keyboardType={'number-pad'}
                                 maxLength={7}
                                 returnKeyType={'done'}
+                                onFocus={() => _onFocusAnimation((selectedTab == 0) ? 'sip' : 'lumpsum')}
+                                onEndEditing={() => _onBlurAnimation()}
                                 onChangeText={(value) => {
                                     if (selectedTab == 0) {
                                         setSip(value);

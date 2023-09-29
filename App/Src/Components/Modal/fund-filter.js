@@ -17,9 +17,9 @@ import { FilterChip } from "../Chip";
 import { PrimaryButton, SecondaryButton } from "../Button";
 
 // amc fund data
-const AMCFUNDS = [
+const AMC_FUNDS = [
     {
-        id: 1,
+        id: null,
         name: 'All'
     },
     {
@@ -72,17 +72,13 @@ export default function AMCFilterModal(props) {
 
     //useState variables
     const [visible, setVisible] = useState(props.show);
-    const [selectedAmc, setSelectedAmc] = useState([1]);
+    const [selectedAmc, setSelectedAmc] = useState([null]);
 
     useEffect(() => {
         setVisible(props.show);
     }, [props.show]);
 
-    useEffect(() => {
-        setSelectedAmc(props.selectedAmc ? props.selectedAmc : []);
-
-    }, [props.selectedAmc]);
-
+    
     // handling go back
     const _goBack = () => {
         props.onClose();
@@ -92,11 +88,12 @@ export default function AMCFilterModal(props) {
         props.onClose();
     }
 
+
+    // handel selection fo amc
     const _onSelectAmc = (id, is_active) => {
-        console.log('id, is_active ::=>', id, is_active);
-        //selction of All 
+        //selection of All 
         if (id == null) {
-            selectedAmc([null]);
+            setSelectedAmc([null]);
             return false;
         }
         if (is_active == true) {
@@ -114,22 +111,14 @@ export default function AMCFilterModal(props) {
                 new_arr.splice(0, 1);
             }
             new_arr.push(id);
-            new_arr.length == AMCFUNDS.length - 1 ? setSelectedAmc([null]) : setSelectedAmc(new_arr);
+            new_arr.length == AMC_FUNDS.length - 1 ? setSelectedAmc([null]) : setSelectedAmc(new_arr);
         }
     }
-    // const _onSelectAmc = (selected_item, status) => {
-    //     let existing_ids = selectedId;
-    //     if (existing_ids.includes(selected_item) == true) {
-    //         existing_ids.slice(selected_item);
-    //         setSelectedId([...existing_ids])
-    //         // remove item have to splice it
-    //     } else {
-    //         existing_ids.push(selected_item)
-    //         setSelectedId([...existing_ids]);
-    //     }
-    // }
+    
 
+    // handle apply 
     function _handleApplyButton() {
+        console.log('handle apply');
 
     };
 
@@ -171,7 +160,7 @@ export default function AMCFilterModal(props) {
                         </View>
 
                         {/* AMC fund names */}
-                        <FlatList data={AMCFUNDS}
+                        <FlatList data={AMC_FUNDS}
                             horizontal={true}
                             keyExtractor={(item, i) => `key-${i}`}
                             showsHorizontalScrollIndicator={false}
@@ -179,8 +168,7 @@ export default function AMCFilterModal(props) {
                             renderItem={({ item, index }) => {
                                 return (
                                     <View style={[Styles.marginBottom8]}>
-                                        <FilterChip
-                                            chip={item}
+                                        <FilterChip chip={item}
                                             selections={selectedAmc}
                                             onSelect={_onSelectAmc} />
                                     </View>

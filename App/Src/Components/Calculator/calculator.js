@@ -39,6 +39,7 @@ export default function Calculator(props) {
     const selectTabRef = useRef(0);
 
     // useState variables
+    const [focusId, setFocusId] = useState('');
     const [sip, setSip] = useState(1000);
     const [sipTenure, setSipTenure] = useState(15);
     const [lumpsum, setLumpsum] = useState(1000);
@@ -101,7 +102,18 @@ export default function Calculator(props) {
             _calculateLumsum(principal_amount, annual_interest_rate_percent, years);
             _calculateLumsumOtherFund(principal_amount, other_fund_interest_rate, years);
         }
-    }, [lumpsumTenure, lumpsum, selectedTab])
+    }, [lumpsumTenure, lumpsum, selectedTab]);
+
+
+    // text input functions for focus
+    const _onFocusAnimation = (data) => {
+        setFocusId(data);
+    };
+
+    // text input functions for blur
+    const _onBlurAnimation = () => {
+        setFocusId('');
+    };
 
     // calculate sip 
     function _calculateSip(monthly_investment, annual_interest_rate, years, stepup_rate, inflation_rate) {
@@ -235,12 +247,15 @@ export default function Calculator(props) {
                         label={(selectedTab == 0) ? 'Monthly investment amount' : 'Total investment amount'}
                         placeHolder={'50,000'}
                         value={(selectedTab == 0) ? sip : lumpsum}
+                        focusId={focusId}
                         error={sipError}
                         inputRef={sipRef}
                         selectionColor={COLORS.GREY}
                         keyboardType={'number-pad'}
                         maxLength={7}
                         returnKeyType={'done'}
+                        onFocus={() => _onFocusAnimation((selectedTab == 0) ? 'sip' : 'lumpsum')}
+                        onEndEditing={() => _onBlurAnimation()}
                         onChangeText={(value) => {
                             if (selectedTab == 0) {
                                 setSip(value);
@@ -282,7 +297,7 @@ export default function Calculator(props) {
                                 {(props.type == 3) ? 'Time period' : 'Tenure'}
                             </Text>
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                {(selectedTab == 0) ? sipTenure : lumpsumTenure}Y
+                                {(selectedTab == 0) ? ((sipTenure == 1) ? sipTenure + 'Y' : sipTenure + 'Yrs') : ((lumpsumTenure == 1) ? lumpsumTenure + 'Y' : lumpsumTenure + 'Yrs')}
                             </Text>
                         </View>
                         <CustomerSlider

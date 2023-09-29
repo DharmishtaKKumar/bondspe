@@ -361,10 +361,6 @@ export default function PersonalDetails(props) {
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
-                {/* custom header */}
-                <CustomHeader type={1}
-                    label={"Account setup"} />
-
                 <ScrollView bounces={false}
                     overScrollMode={'never'}
                     keyboardShouldPersistTaps={'always'}
@@ -391,9 +387,6 @@ export default function PersonalDetails(props) {
                                 inputRef={emailRef}
                                 autoCapitalize={'none'}
                                 placeholderTextColor={COLORS.LIGHT_GREY}
-                                onFocus={() => _onFocusAnimation('email')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => otpRef.current.focus()}
                                 keyboardType={'email-address'}
                                 secureTextEntry={false}
                                 autoCompleteType={'off'}
@@ -423,9 +416,6 @@ export default function PersonalDetails(props) {
                                         editable={true}
                                         inputRef={otpRef}
                                         placeholderTextColor={COLORS.LAVENDER_GREY}
-                                        onFocus={() => _onFocusAnimation('otp')}
-                                        onEndEditing={() => _onBlurAnimation()}
-                                        onSubmitEditing={() => nameRef.current.focus()}
                                         returnKeyType={'next'}
                                         keyboardType={'number-pad'}
                                         secureTextEntry={false}
@@ -434,6 +424,9 @@ export default function PersonalDetails(props) {
                                         error={otpError}
                                         maxLength={4}
                                         validInput={false}
+                                        onFocus={() => _onFocusAnimation('otp')}
+                                        onEndEditing={() => _onBlurAnimation()}
+                                        onSubmitEditing={() => nameRef.current.focus()}
                                         onChangeText={value => {
                                             setOtp(value);
                                         }} />
@@ -576,9 +569,6 @@ export default function PersonalDetails(props) {
                                 editable={true}
                                 inputRef={incomeSourceRef}
                                 placeholderTextColor={COLORS.LIGHT_GREY}
-                                onFocus={() => _onFocusAnimation('incomeSource')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => incomeRef.current.focus()}
                                 returnKeyType={'next'}
                                 keyboardType={'default'}
                                 secureTextEntry={false}
@@ -587,6 +577,9 @@ export default function PersonalDetails(props) {
                                 error={incomeSourceError}
                                 maxLength={null}
                                 validInput={false}
+                                onFocus={() => _onFocusAnimation('incomeSource')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => incomeRef.current.focus()}
                                 onChangeText={value => {
                                     setIncomeSource(value);
                                 }} />
@@ -603,9 +596,6 @@ export default function PersonalDetails(props) {
                                 editable={true}
                                 inputRef={incomeRef}
                                 placeholderTextColor={COLORS.LIGHT_GREY}
-                                onFocus={() => _onFocusAnimation('income')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => incomeRef.current.focus()}
                                 returnKeyType={'next'}
                                 keyboardType={'number-pad'}
                                 secureTextEntry={false}
@@ -615,7 +605,7 @@ export default function PersonalDetails(props) {
                                 maxLength={null}
                                 onFocus={() => _onFocusAnimation('income')}
                                 onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => nameRef.current.focus()}
+                                onSubmitEditing={() => incomeRef.current.focus()}
                                 onChangeText={value => {
                                     setIncome(value);
                                 }} />

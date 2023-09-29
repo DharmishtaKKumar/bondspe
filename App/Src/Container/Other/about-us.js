@@ -118,9 +118,10 @@ export default function AboutUs() {
 
                 {/* our team */}
                 <View style={[Styles.marginTop16]}>
+                    
                     <SectionTitle
                         title={"Meet our team"} />
-
+                        
                     <View style={[Styles.paddingHorizontal16]}>
 
 
