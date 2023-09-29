@@ -17,7 +17,10 @@ import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 
 export default function PrimaryButton(props) {
     return (
-        <View style={[Styles.height48, Styles.borderRadius24, (props.type == 2) ? [Styles.backgroundColorWhite, Styles.borderWidth2, Styles.borderColorTealishBlue] : Styles.backgroundColorBlue, Styles.alignItemsCenter, Styles.justifyCenter]}>
+        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+            style={[Styles.height48, Styles.borderRadius24, (props.type == 2) ? [Styles.backgroundColorWhite, Styles.borderWidth2, Styles.borderColorTealishBlue] : Styles.backgroundColorBlue, Styles.alignItemsCenter, Styles.justifyCenter]}
+            onPress={() => props.onPress()}
+            disabled={props.isDisabled}>
             {(props.loading) ?
                 <View>
                     <ActivityIndicator color={COLORS.WHITE} size={'small'} />
@@ -31,7 +34,7 @@ export default function PrimaryButton(props) {
                     </Text>
                 </TouchableOpacity>
             }
-        </View>
+        </TouchableOpacity>
     )
 }
 

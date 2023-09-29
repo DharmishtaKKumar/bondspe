@@ -1529,6 +1529,9 @@ export default StyleSheet.create({
 	},
 
 	// height
+	height1: {
+		...BASE.height1
+	},
 	height2: {
 		...BASE.height2
 	},
@@ -1995,8 +1998,14 @@ export default StyleSheet.create({
 	borderBottomLeftRadius12: {
 		...BASE.borderBottomLeftRadius12
 	},
+	borderBottomLeftRadius16: {
+		...BASE.borderBottomLeftRadius16
+	},
 	borderBottomRightRadius8: {
 		...BASE.borderBottomRightRadius8
+	},
+	borderBottomRightRadius16: {
+		...BASE.borderBottomRightRadius16
 	},
 	borderBottomRightRadius24: {
 		...BASE.borderBottomRightRadius24

@@ -37,7 +37,7 @@ const NOTIFICATION_DATA = [
             {
                 id: 3,
                 title: 'You have new update',
-                description: "Version 2.9 was released as stable release and minor bugs were fixed",
+                description: "Version 2.9 was released as stable release and minor bugs were fixed.",
                 image: require('../../../Assets/images/update.png')
 
             },

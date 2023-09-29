@@ -47,7 +47,8 @@ export default function Unlock(props) {
 
     useEffect(() => {
         if (pin.length > 3) {
-            _handleConfirm();
+            Keyboard.dismiss();
+            // _handleConfirm();
         }
         setPinError('');
     }, [pin])
@@ -150,9 +151,10 @@ export default function Unlock(props) {
 
                 <View style={[Styles.marginBottom24]}>
                     {/* Continue button */}
-                    <View style={[Styles.paddingHorizontal16]}>
+                    <View style={[Styles.paddingHorizontal16, (pin.length != 4) && Styles.opacity64]}>
                         <PrimaryButton label={"Continue"}
                             loading={apiLoading}
+                            isDisabled={pin.length != 4}
                             onPress={() => _handleConfirm()} />
                     </View>
 

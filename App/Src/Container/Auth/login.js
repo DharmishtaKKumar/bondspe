@@ -8,7 +8,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, SafeAreaView, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useIsFocused } from "@react-navigation/native";
 import SplashScreen from 'react-native-splash-screen';
 
 // manual import
@@ -20,6 +20,7 @@ import { PrimaryButton } from '../../Components/Button';
 
 export default function Login() {
 
+    const isFocused= useIsFocused();
     // useRef and navigation  variables
     const phoneRef = useRef();
     const navigation = useNavigation();
@@ -36,13 +37,21 @@ export default function Login() {
 
     // hide splashScreen 
     useEffect(() => {
-        SplashScreen.hide();
-    }, []);
+		const subscribe = navigation.addListener('focus', () => {
+            SplashScreen.hide();
+			setTimeout(() => {
+                phoneRef.current.focus();
+            }, 800);
+		})
+        
+		return subscribe;
+	}, [isFocused]);
 
     // clear phone error and handle get otp
     useEffect(() => {
         if (phone.length >= 10) {
-            _handleGetOtp();
+            Keyboard.dismiss();
+            // _handleGetOtp();
         }
         setPhoneError('');
     }, [phone]);

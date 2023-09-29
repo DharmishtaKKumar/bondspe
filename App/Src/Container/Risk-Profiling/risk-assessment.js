@@ -90,6 +90,11 @@ export default function RiskAssessment() {
             {/* status bar */}
             <Statusbar />
 
+            {/* custom header */}
+            <CustomHeader type={1}
+                label={"Risk profiling"}
+                containerStyle={[Styles.backgroundColorMilkWhite]} />
+
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
@@ -99,19 +104,15 @@ export default function RiskAssessment() {
                     keyboardShouldPersistTaps={'always'}
                     contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom64]}
                     showsVerticalScrollIndicator={false}>
-
-                    {/* custom header */}
-                    <CustomHeader type={1}
-                        label={"Risk profiling"} />
                     
                     {/* step progress card */}
-                    <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
+                    <View style={[Styles.paddingHorizontal16, Styles.marginTop12]}>
                         <KYCStepProgressCard totalStep={3}
                             currentStep={2} />
                     </View>
 
                     {/* title */}
-                    <SectionTitle style={[Styles.marginTop16, Styles.marginBottom8]}
+                    <SectionTitle style={[Styles.marginTop4, Styles.marginBottom8]}
                         title={'How much risk can you take?'} />
 
                     <View style={[Styles.paddingHorizontal16]}>
