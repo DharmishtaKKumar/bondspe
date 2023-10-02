@@ -88,7 +88,8 @@ export default function RiskScore() {
 
             {/* custom header */}
             <CustomHeader type={1}
-                label={"Risk profiling"} />
+                label={"Risk profiling"}
+                containerStyle={[Styles.backgroundColorMilkWhite]} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
@@ -100,11 +101,8 @@ export default function RiskScore() {
                     contentContainerStyle={[Styles.flexGrowOne]}
                     showsVerticalScrollIndicator={false}>
 
-
-
-
                     {/* title */}
-                    <SectionTitle style={[Styles.marginTop24, Styles.marginBottom4]}
+                    <SectionTitle style={[Styles.marginTop4, Styles.marginBottom4]}
                         title={'Recommended risk'} />
 
                     <View style={[Styles.paddingHorizontal16]}>

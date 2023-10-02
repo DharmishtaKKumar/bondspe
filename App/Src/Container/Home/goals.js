@@ -8,12 +8,12 @@
 */
 
 import React from 'react';
-import { View, FlatList, SafeAreaView, Text } from 'react-native';
+import { View, SafeAreaView, Text } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 // manual import
 import { CONSTANTS, Styles } from '../../../Theme';
-import { SectionTitle } from '../../Components/FormElement';
 import { GoalCard } from '../../Components/Cards';
 
 // goals data
@@ -41,7 +41,7 @@ const GOALS_DATA = [
     {
         id: 4,
         imageUrl: require('../../../Assets/images/emergency.png'),
-        goal: 'house'
+        goal: 'homeGoal'
     }
 ];
 
@@ -56,7 +56,6 @@ export default function Goals(props) {
     async function _addGoal(goalId) {
         console.log('goal id ::=>', goalId);
         app_installation_status = await EncryptedStorage.getItem('@ACCESS_TOKEN');
-        console.log('app_installation_status ::=>', app_installation_status);
         if (app_installation_status == null) {
             signOut(false);
         } else {

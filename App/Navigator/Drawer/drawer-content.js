@@ -183,6 +183,11 @@ export default function DrawerContent({ navigation }) {
                     <DrawerItem label={'Support'}
                         navigationId={'support'}
                         icon={'support'} />
+                    
+                    {/* About us */}
+                    <DrawerItem label={'FAQ'}
+                        navigationId={'faqPage'}
+                        icon={'faq-icon'} />
 
                     {/* Login / Signup */}
                     {
@@ -193,8 +198,6 @@ export default function DrawerContent({ navigation }) {
                                     icon={'login'} />
                             </Fragment>
                     }
-
-
 
                     <TouchableOpacity style={[Styles.marginTop58]} activeOpacity={CONSTANTS.activeOpacity}>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.underLine, Styles.marginLeft22]}>

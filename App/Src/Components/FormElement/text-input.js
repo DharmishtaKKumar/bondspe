@@ -13,19 +13,14 @@ import { View, Text, TextInput, TouchableOpacity } from 'react-native';
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 
-
-
 export default function CustomTextInput(props) {
 
     // handle send otp
     function _handleSendOtp() {
         props.onSendOtp();
     }
-
     
     let { id, label, value, placeholder, onChangeText, onSubmitEditing, placeholderTextColor, editable, autoFocus, returnKeyType, keyboardType, secureTextEntry, autoCompleteType, autoCapitalize, maxLength, onFocus = () => { }, onBlur = () => { }, selectionColor, error, focusId, inputRef, validInput, inputButton, disableButton } = { ...props };
-    console.log('this is input button ::=>', inputButton);
-    console.log('this is input validInput ::=>', validInput);
 
     return (
         <Fragment>
@@ -58,13 +53,13 @@ export default function CustomTextInput(props) {
                     autoCapitalize={autoCapitalize}
                     autoCompleteType={autoCompleteType}
                     importantForAutofill={'no'}
-                    onBlur={onBlur()}
                     autoFocus={autoFocus}
                     textAlignVertical={props.multiline == true ? 'top' : 'center'}
                     placeholder={placeholder}
                     onChangeText={onChangeText}
                     onSubmitEditing={onSubmitEditing}
                     onFocus={() => onFocus(id)}
+                    onBlur={onBlur()}
                     {...props} />
 
                 {(validInput) &&

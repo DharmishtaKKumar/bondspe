@@ -142,9 +142,10 @@ export default function OTPInput(props) {
                     secureTextEntry={true}
                     returnKeyType={'done'}
                     allowFontScaling={false}
-                    placeholderTextColor={COLORS.SLUGGER}
-                    style={[Styles.Width32, { color: 'transparent', height: 56 }]}
-                    onSubmitEditing={() => setSelected(null)}
+                    maxLength= {props.maxLength}
+                    placeholderTextColor= {COLORS.SLUGGER}
+                    style= {[Styles.Width32, { color: 'transparent', height: 56 }]}
+                    onSubmitEditing= {() => setSelected(null)}
                     onChangeText={(text) => {
                         setValue(text);
                     }} />
@@ -170,3 +171,6 @@ export default function OTPInput(props) {
 }
 
 
+OTPInput.defaultProps = {
+    maxLength: 4
+}

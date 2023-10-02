@@ -21,11 +21,12 @@ export default function FilterChip(props) {
 
     useEffect(() => {
         setChip(props.chip);
+        console.log('props.chip :=>', chip);
     }, [props.chip]);
 
     useEffect(() => {
         let is_active = props.selections.includes(chip.id);
-        console.log('is_active ::=>', is_active);
+        console.log('is_active ::=>', props.selections);
         setIsActive(is_active);
     }, [props.selections])
 

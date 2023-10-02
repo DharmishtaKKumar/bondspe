@@ -22,6 +22,7 @@ import { AreaChart } from "../../Components/Chart";
 import { CalculatorCard, FundCard } from "../../Components/Cards";
 import { Chip } from "../../Components/Chip";
 import { Calculator } from '../../Components/Calculator';
+import { Statusbar } from "../../Components/Banner";
 
 // tab bar data 
 const TAB_DATA = [
@@ -115,6 +116,7 @@ export default function FundDetail(props) {
     const navigation = useNavigation();
 
     //useState variables
+    const [fundData, setFundData] = useState(props.route.params?.data);
     const [selectedTab, setSelectedTab] = useState(0);
     const [monthlyInvestment, setMonthlyInvestment] = useState(0);
     const [investmentError, setInvestmentError] = useState('');
@@ -130,10 +132,15 @@ export default function FundDetail(props) {
     const [chartFilterId, setChartFilterId] = useState(null);
     const [apiLoading, setApiLoading] = useState(false);
 
+
     // useRef variables
     const investmentRef = useRef();
     const scrollRef = useRef();
     const yPosition = useRef(0);
+
+    useEffect(() => {
+        console.log('this id data :=>', props.route.params?.data);
+    }, [props.route.params?.data]);
 
     useEffect(() => {
         let interest_rate = 8.5;
@@ -351,7 +358,15 @@ export default function FundDetail(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}>
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
+            forceInset={CONSTANTS.forceInset}>
+
+            {/* status bar */}
+            <Statusbar />
+
+            {/* custom header */}
+            <CustomHeader type={1} />
+
             <ScrollView bounces={false}
                 overScrollMode={'never'}
                 keyboardShouldPersistTaps={'always'}
@@ -359,16 +374,13 @@ export default function FundDetail(props) {
                 ref={scrollRef}
                 onScroll={_handleScroll}
                 scrollToOverflowEnabled={true}
-                contentContainerStyle={[activeSection.length == 0]}>
+                contentContainerStyle={[activeSection.length == 0]}
+                style={[Styles.flexOne]}>
 
-                <View style={[Styles.paddingTop16]}>
-                    <View style={[Styles.row, Styles.position, Styles.marginBottom22]}>
-                        <CustomHeader
-                            type={1} />
-                    </View>
+                <View style={[Styles.marginTop4]}>
 
                     {/* fund card */}
-                    <View style={[Styles.paddingTop56, Styles.paddingHorizontal16]}>
+                    <View style={[Styles.paddingHorizontal16]}>
                         <View style={[Styles.backgroundColorSkyBlue, Styles.borderRadius16]}>
                             <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
 
@@ -378,7 +390,7 @@ export default function FundDetail(props) {
                                     resizeMode='contain' />
                                 <View style={[Styles.paddingLeft14, Styles.flexOne]}>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter]}>
-                                        Aditya Birla Sun Life Digital India Fund Direct Growth
+                                        {(fundData) ? fundData.fundName : 'Aditya Birla Sun Life Digital India Fund Direct Growth'}
                                     </Text>
                                 </View>
                             </View>
@@ -446,7 +458,7 @@ export default function FundDetail(props) {
                     <View style={[Styles.paddingTop16]}>
 
                         {/* returns calculator */}
-                        <Calculator type={2}/>
+                        <Calculator type={2} />
 
                         {/* line */}
                         <View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.marginTop24]} />

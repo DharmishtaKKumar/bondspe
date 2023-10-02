@@ -24,10 +24,8 @@ import SafeAreaView from 'react-native-safe-area-view';
 
 export default function Unlock(props) {
 
-
     // navigation variable
     const navigation = useNavigation();
-
 
     // context variable
     const { signIn } = useContext(AuthContext);
@@ -47,7 +45,8 @@ export default function Unlock(props) {
 
     useEffect(() => {
         if (pin.length > 3) {
-            _handleConfirm();
+            Keyboard.dismiss();
+            // _handleConfirm();
         }
         setPinError('');
     }, [pin])
@@ -130,29 +129,28 @@ export default function Unlock(props) {
                     overScrollMode={'never'}>
                     <View style={[]}>
                         {/* auth banner */}
-                        <AuthBanner
-                            backButton={(status) ? true : false}
+                        <AuthBanner backButton={(status) ? true : false}
                             imageurl={require("../../../Assets/images/authbg3.png")}
                             title={"Glad to have you back!"}
                             subtitle={`Enter your secret pin to continue ${"\n"}You almost there`}
                             onPress={_handleNavigation} />
 
                         {/* new pin input */}
-
                         <View style={[Styles.marginTop16]}>
                             <OTPInput onChangeOTP={_handleNewPin}
+                                maxLength= {4}
                                 label={"Enter your pin*"}
-                                error={pinError}
-                            />
+                                error={pinError} />
                         </View>
                     </View>
                 </ScrollView>
 
                 <View style={[Styles.marginBottom24]}>
                     {/* Continue button */}
-                    <View style={[Styles.paddingHorizontal16]}>
-                        <PrimaryButton label={"Continue"}
-                            loading={apiLoading}
+                    <View style={[Styles.paddingHorizontal16, (pin.length != 4) && Styles.opacity64]}>
+                        <PrimaryButton label= {"Continue"}
+                            loading= {apiLoading}
+                            isDisabled= {pin.length != 4}
                             onPress={() => _handleConfirm()} />
                     </View>
 

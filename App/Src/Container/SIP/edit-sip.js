@@ -26,6 +26,7 @@ export default function EditSip(props) {
     // useRef variable
     const sipRef = useRef();
 
+    // useState variables
     const [editData, setEditData] = useState(props.route.params.data);
     const [sip, setSip] = useState(0);
     const [focusId, setFocusId] = useState('');
