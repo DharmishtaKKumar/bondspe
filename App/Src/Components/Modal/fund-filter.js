@@ -97,7 +97,7 @@ export default function AMCFilterModal(props) {
             return false;
         }
         if (is_active == true) {
-            //unselection of ids
+            //remove of ids
             let item_id = selectedAmc.indexOf(id);
             let new_arr = [...selectedAmc];
             new_arr.splice(item_id, 1);
@@ -118,8 +118,8 @@ export default function AMCFilterModal(props) {
 
     // handle apply 
     function _handleApplyButton() {
-        console.log('handle apply');
-
+        props.onChangeFilter(selectedAmc)
+        props.onClose();
     };
 
     return (

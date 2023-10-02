@@ -177,7 +177,7 @@ export default function Home() {
 
                 <ScrollView bounces={false}
                     overScrollMode={'never'}
-                    keyboardShouldPersistTaps={'never'}
+                    keyboardShouldPersistTaps= {'always'}
                     contentContainerStyle={Styles.flexGrowOne}
                     showsVerticalScrollIndicator={false}>
 
@@ -238,6 +238,7 @@ export default function Home() {
                                 bounces={false}
                                 showsVerticalScrollIndicator={false}
                                 showsHorizontalScrollIndicator={false}
+                                keyboardShouldPersistTaps= {'always'}
                                 horizontal={true}
                                 overScrollMode={'never'}
                                 keyExtractor={(item, i) => `key-${i}`}

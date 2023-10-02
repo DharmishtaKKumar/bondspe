@@ -6,7 +6,7 @@
  *   Version : v1.1
  */
 
-import React, { useState, useEffect, useRef, memo } from 'react';
+import React, { useState, useEffect, useRef, memo, Fragment } from 'react';
 import { View, FlatList, Text, TouchableOpacity } from 'react-native';
 
 // manual import
@@ -48,13 +48,14 @@ function CustomTab(props) {
     }
 
     return (
-        <View style={[]}>
+        <Fragment>
             <FlatList data={tabData}
                 showsHorizontalScrollIndicator={false}
                 ref={ref}
                 horizontal={true}
                 numColumns={0}
                 keyExtractor={(item, i) => `key-${i}`}
+                overScrollMode={'never'}
                 contentContainerStyle={props.type == 2 && [Styles.flexOne, Styles.spaceAround]}
                 style={[Styles.paddingHorizontal16, Styles.paddingTop16, Styles.zIndexTwo]}
                 renderItem={({ item, index }) => {
@@ -80,7 +81,7 @@ function CustomTab(props) {
                     )
                 }} />
             <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, { top: -1.2 }]}></View>
-        </View>
+        </Fragment>
     );
 }
 

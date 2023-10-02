@@ -1072,6 +1072,9 @@ export default StyleSheet.create({
 	paddingTop10: {
 		paddingTop: CONSTANTS.Width10
 	},
+	paddingTop12: {
+		paddingTop: CONSTANTS.Width12
+	},
 	paddingTop13: {
 		paddingTop: CONSTANTS.Width13
 	},
@@ -1549,6 +1552,9 @@ heightWidth44: {
 	},
 
 	// height
+	height1: {
+		height: StyleSheet.hairlineWidth * 1
+	},
 	height2: {
 		height: CONSTANTS.Width2
 	},
@@ -2017,8 +2023,14 @@ heightWidth44: {
 	borderBottomLeftRadius12: {
 		borderBottomLeftRadius: CONSTANTS.Width12
 	},
+	borderBottomLeftRadius16: {
+		borderBottomLeftRadius: CONSTANTS.Width16
+	},
 	borderBottomRightRadius8: {
 		borderBottomRightRadius: CONSTANTS.Width8
+	},
+	borderBottomRightRadius16: {
+		borderBottomRightRadius: CONSTANTS.Width16
 	},
 	borderBottomRightRadius24: {
 		borderBottomRightRadius: CONSTANTS.Width24

@@ -12,7 +12,7 @@ import { View, Text, TouchableOpacity, ScrollView, SafeAreaView, KeyboardAvoidin
 import SplashScreen from "react-native-splash-screen";
 import DocumentPicker from 'react-native-document-picker';
 import Config from "react-native-config";
-import { useNavigation } from "@react-navigation/native";
+import { useIsFocused, useNavigation } from "@react-navigation/native";
 
 // manual import
 import { AuthBanner, Statusbar } from '../../Components/Banner';
@@ -23,6 +23,8 @@ import { Store } from '../../../Store';
 
 
 export default function Signup(props) {
+    
+    const isFocused= useIsFocused();
 
     // navigation variables
     const navigation = useNavigation();
@@ -45,23 +47,30 @@ export default function Signup(props) {
 
     // hide splashScreen 
     useEffect(() => {
-        SplashScreen.hide();
-        console.log("config type ::=>", Config.ENV);
-        Store.dispatch({ type: 'PROFILE', data: [{ name: "user1" }] });
-    }, []);
+		const subscribe = navigation.addListener('focus', () => {
+            SplashScreen.hide();
+            Store.dispatch({ type: 'PROFILE', data: [{ name: "user1" }] });
+			setTimeout(() => {
+                nameRef.current.focus();
+            }, 800);
+		})
+        
+		return subscribe;
+	}, [isFocused]);
 
 
     // clear phone error and handle get otp
     useEffect(() => {
         if (phone.length >= 10) {
-            _handleGetOtp();
+            Keyboard.dismiss();
+            // _handleGetOtp();
         }
         setPhoneError('');
     }, [phone]);
 
     // text input functions for focus
     const _onFocusAnimation = (data) => {
-        console.log('focus id data ::=>', data);
+        // console.log('focus id data ::=>', data);
         setFocusId(data);
     };
 
@@ -180,7 +189,8 @@ export default function Signup(props) {
                             selectionColor={COLORS.GREY}
                             onFocus={() => _onFocusAnimation('phone')}
                             onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={_handleGetOtp}
+                            // onSubmitEditing={_handleGetOtp}
+                            onSubmitEditing={()=> Keyboard.dismiss()}
                             onChangeText={(value) => {
                                 setPhone(value);
                             }}

@@ -42,6 +42,11 @@ export default function SelfEvaluation() {
             {/* status bar */}
             <Statusbar />
 
+            {/* custom header */}
+            <CustomHeader type={1}
+                label={"Risk profiling"}
+                containerStyle={[Styles.backgroundColorMilkWhite]} />
+
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
@@ -51,19 +56,15 @@ export default function SelfEvaluation() {
                     keyboardShouldPersistTaps={'always'}
                     contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom64]}
                     showsVerticalScrollIndicator={false}>
-
-                    {/* custom header */}
-                    <CustomHeader type={1}
-                        label={"Risk profiling"} />
                     
                     {/* step progress card */}
-                    <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
+                    <View style={[Styles.paddingHorizontal16, Styles.marginTop12]}>
                         <KYCStepProgressCard totalStep={3}
                             currentStep={3} />
                     </View>
 
                     {/* title */}
-                    <SectionTitle style={[Styles.marginTop16, Styles.marginBottom8]}
+                    <SectionTitle style={[Styles.marginTop4, Styles.marginBottom8]}
                         title={'Personal risk view.'} />
 
                     <RateCard label={'On a scale of 1-10, how would you describe your risk tolerance?'} 

@@ -22,7 +22,7 @@ import { PrimaryButton } from "../../Components/Button";
 const STEP_DATA = [
     {
         id: 1,
-        label: 'Email verification & personal details dksddskj'
+        label: 'Email verification & personal details'
     },
     {
         id: 2,
@@ -93,12 +93,11 @@ export default function KycSummary() {
 
                 {/* step header card */}
                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop4, Styles.paddingLeft19, Styles.paddingRight16,
-                Styles.backgroundColorSmokeWhite]}>
+                    Styles.backgroundColorSmokeWhite]}>
                     <Text style={[Styles.width207, Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}>
                         Things to keep in mind when opening an account.
                     </Text>
-                    <Image
-                        source={require("../../../Assets/images/bulb.png")}
+                    <Image source={require("../../../Assets/images/bulb.png")}
                         resizeMode="contain"
                         style={[Styles.Width78, Styles.height74, Styles.marginLeft40]} />
                 </View>
@@ -127,7 +126,7 @@ export default function KycSummary() {
                                         </Text>
                                     </View>
                                     <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}
-                                        numberOfLines={1}>
+                                        numberOfLines={2}>
                                         {item.label}
                                     </Text>
                                 </View>

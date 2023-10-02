@@ -30,7 +30,7 @@ export default function RadioGroup(props) {
 
     return (
         // <View style={[Styles.paddingHorizontal16,Styles.marginBottom16]}>
-        <View style={[Styles.paddingHorizontal16, Styles.marginTop16, (props.hasPrefix) && Styles.row]}>
+        <View style={[Styles.paddingHorizontal16, Styles.marginTop16, [props.wrapperStyle && props.wrapperStyle], (props.hasPrefix) && Styles.row]}>
 
             {   // for showing prefix value for label
                 (props.hasPrefix) &&

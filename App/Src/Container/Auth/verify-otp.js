@@ -48,7 +48,8 @@ export default function VerifyOtp(props) {
     useEffect(() => {
         setOtpError('');
         if (otp.length > 3) {
-            _handleConfirm();
+            Keyboard.dismiss();
+            // _handleConfirm();
         }
 
     }, [otp])

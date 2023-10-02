@@ -148,6 +148,11 @@ export default function PersonalFinance() {
             {/* status bar */}
             <Statusbar />
 
+            {/* Nav header */}
+            <CustomHeader type={1}
+                label={"Risk profiling"} 
+                containerStyle={[Styles.backgroundColorMilkWhite]}/>
+
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
@@ -157,20 +162,17 @@ export default function PersonalFinance() {
                     keyboardShouldPersistTaps={'always'}
                     contentContainerStyle={Styles.flexGrowOne}
                     showsVerticalScrollIndicator={false}>
-
-                    {/* custom header */}
-                    <CustomHeader type={1}
-                        label={"Risk profiling"} />
                     
                     {/* step progress card */}
-                    <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
+                    <View style={[Styles.paddingHorizontal16, Styles.marginTop12]}>
                         <KYCStepProgressCard totalStep={3}
                             currentStep={1} />
                     </View>
 
                     {/* title */}
-                    <SectionTitle style={[Styles.marginTop16]}
-                        title={'Personal and financial status'} />
+                    <SectionTitle style={[Styles.marginTop4]}
+                        title={'Personal and financial status'}
+                        bottom={8} />
 
                     {/* annual income */}
                     <RadioGroup label={'What is your annual income*'} 
@@ -180,6 +182,7 @@ export default function PersonalFinance() {
                         hasPrefix={true}
                         prefixValue={'1. '}
                         selectedItem={selectedAnnualIncome}
+                        wrapperStyle={[Styles.marginTop4]}
                         itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
                         textStyle={[Styles.InterMedium]}
                         onSelectItem={_handleSelectAnnualIncome}/>
@@ -207,7 +210,7 @@ export default function PersonalFinance() {
                     
                     {
                         (emergencyFundStatus === 1) &&
-                            <View style={[Styles.flexOne, Styles.marginHorizontal16, Styles.borderRadius16, Styles.padding16, Styles.center, Styles.backgroundColorSmokeWhite]}>
+                            <View style={[Styles.flexOne, Styles.marginHorizontal16, Styles.borderRadius16, Styles.padding16, Styles.marginTop16, Styles.center, Styles.backgroundColorSmokeWhite]}>
                                 
                                 <View style={[Styles.fullWidth, Styles.row, Styles.spaceBetween]}>
                                     <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
@@ -237,6 +240,7 @@ export default function PersonalFinance() {
                         data={INCOME_SAVINGS_RADIO_DATA}
                         numColumns={2}
                         selectedItem={monthlySavings}
+                        wrapperStyle={[Styles.marginTop24]}
                         itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
                         textStyle={[Styles.InterMedium]}
                         onSelectItem={_handleSelectMonthlySavings}/>
