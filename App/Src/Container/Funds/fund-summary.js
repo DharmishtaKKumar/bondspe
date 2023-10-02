@@ -147,6 +147,7 @@ export default function FundSummary(props) {
 
     }
 
+    
     // handle update OTP
     const _handleUpdateOtp = (status, data) => {
         setOtpError('');
@@ -203,7 +204,7 @@ export default function FundSummary(props) {
                                     resizeMode='contain' />
                                 <View style={[Styles.paddingLeft14, Styles.flexOne]}>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter]}>
-                                        Aditya Birla Sun Life Digital India Fund Direct Growth
+                                        Aditya Birla Sun Life Digital India Fund Direct Growth 
                                     </Text>
                                 </View>
                             </View>
@@ -241,6 +242,8 @@ export default function FundSummary(props) {
                                 keyboardType={'number-pad'}
                                 maxLength={7}
                                 returnKeyType={'done'}
+                                onFocus={() => _onFocusAnimation((selectedTab == 0) ? 'sip' : 'lumpsum')}
+                                onEndEditing={() => _onBlurAnimation()}
                                 onChangeText={(value) => {
                                     if (selectedTab == 0) {
                                         setSip(value);

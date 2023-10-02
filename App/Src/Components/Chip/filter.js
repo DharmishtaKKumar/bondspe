@@ -21,11 +21,12 @@ export default function FilterChip(props) {
 
     useEffect(() => {
         setChip(props.chip);
+        console.log('props.chip :=>', chip);
     }, [props.chip]);
 
     useEffect(() => {
         let is_active = props.selections.includes(chip.id);
-        console.log('is_active ::=>', is_active);
+        console.log('is_active ::=>', props.selections);
         setIsActive(is_active);
     }, [props.selections])
 
@@ -36,7 +37,7 @@ export default function FilterChip(props) {
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
             onPress={() => _selectChip()}
-            style={[Styles.borderRadius16, Styles.paddingVertical2, Styles.marginTop6, Styles.paddingHorizontal10, Styles.marginRight8, isActive == true ? [Styles.backgroundColorLightViolet] : [Styles.backgroundColorDarkGrey]]}>
+            style={[Styles.borderRadius16, Styles.paddingVertical2, Styles.marginTop6, Styles.paddingHorizontal10, (props.type == 1) ? [Styles.marginRight16] : [Styles.marginRight8], isActive == true ? [Styles.backgroundColorLightViolet] : [Styles.backgroundColorDarkGrey]]}>
             <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorDarkishGrey, isActive == true ? [Styles.colorBlue] : [Styles.colorDarkishGrey]]}>
                 {chip.name}
             </Text>

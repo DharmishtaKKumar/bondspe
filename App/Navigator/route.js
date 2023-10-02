@@ -120,7 +120,7 @@ function Tabs() {
                     )
                 })} />
 
-            <Tab.Screen name='Portfolio'
+            <Tab.Screen name='portfolio'
                 component={Portfolio}
                 options={({ route }) => ({
                     tabBarIcon: ({ tintColor, focused }) => (

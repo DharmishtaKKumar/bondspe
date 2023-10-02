@@ -56,9 +56,10 @@ export default function HomeGoal() {
     }, []);
 
     // useState variables
+    const [focusId, setFocusId] = useState('');
     const [homeCost, setHomeCost] = useState(100000);
     const [homeCostError, setHomeCostError] = useState('');
-    const [lumpsumAmount, setLumpsumAmout] = useState('');
+    const [lumpsumAmount, setLumpsumAmout] = useState(5000);
     const [lumpsumAmountError, setLumpsumAmoutError] = useState('');
     const [tenure, setTenure] = useState(1);
     const [selectInflation, setSelectInflation] = useState(1);
@@ -86,8 +87,19 @@ export default function HomeGoal() {
 
     // handle calculation
     function _handleCalculation() {
-        navigation.navigate('goalSummary', { riskprofile: true });
+        navigation.navigate('goalSummary', { data: [{ goalName: 'Home', sipAmount: '5000', lumpsumAmount: '5000', riskProfile: true }] });
     }
+
+    // text input functions for focus
+    const _onFocusAnimation = (data) => {
+        setFocusId(data);
+    };
+
+
+    // text input functions for blur
+    const _onBlurAnimation = () => {
+        setFocusId('');
+    };
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
@@ -107,8 +119,8 @@ export default function HomeGoal() {
                     contentContainerStyle={Styles.flexGrowOne}
                     showsVerticalScrollIndicator={false}>
 
-                    
-                    <View style={[Styles.paddingHorizontal16,Styles.marginTop4]}>
+
+                    <View style={[Styles.paddingHorizontal16, Styles.marginTop4]}>
                         {/* home goal card */}
                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
                             <Image source={require('../../../Assets/images/home_goal.png')}
@@ -124,16 +136,19 @@ export default function HomeGoal() {
                         <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop16, Styles.paddingVertical16]}>
                             <View style={[Styles.paddingHorizontal16]}>
                                 {/* cost of house */}
-                                <AmountTextInput id={'housecost'}
+                                <AmountTextInput id={'house_cost'}
                                     label={'Cost of the house*'}
                                     placeHolder={'1,00,000'}
                                     value={homeCost}
+                                    focusId={focusId}
                                     error={homeCostError}
                                     inputRef={homeCostRef}
                                     selectionColor={COLORS.GREY}
                                     keyboardType={'number-pad'}
                                     maxLength={7}
                                     returnKeyType={'done'}
+                                    onFocus={() => _onFocusAnimation('house_cost')}
+                                    onEndEditing={() => _onBlurAnimation()}
                                     onChangeText={(value) => {
                                         setHomeCost(value);
                                     }} />
@@ -143,7 +158,7 @@ export default function HomeGoal() {
                                         {'Tenure'}
                                     </Text>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                        {tenure}Y
+                                        {(tenure == 1) ? tenure + 'Y' : tenure + 'Yrs'}
                                     </Text>
                                 </View>
                                 <CustomerSlider
@@ -152,7 +167,7 @@ export default function HomeGoal() {
                                     values={[tenure]}
                                     type={1}
                                     sliderLength={CONSTANTS.Width295}
-                                    step={0.5}
+                                    step={1}
                                     showMinMaxLabel={true}
                                     onValuesChange={(value) => _handleSlider(value, 1)} />
                                 {/* gender */}
@@ -181,16 +196,19 @@ export default function HomeGoal() {
                     <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop24, Styles.marginHorizontal16, Styles.marginBottom57]}>
                         {/* cost of house */}
                         <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
-                            <AmountTextInput id={'lumpsumamount'}
+                            <AmountTextInput id={'lumpsum_amount'}
                                 label={'Lumpsum amount'}
                                 placeHolder={'0'}
                                 value={lumpsumAmount}
+                                focusId={focusId}
                                 error={lumpsumAmountError}
                                 inputRef={lumpsumAmountRef}
                                 selectionColor={COLORS.GREY}
                                 keyboardType={'number-pad'}
                                 maxLength={7}
                                 returnKeyType={'done'}
+                                onFocus={() => _onFocusAnimation('lumpsum_amount')}
+                                onEndEditing={() => _onBlurAnimation()}
                                 onChangeText={(value) => {
                                     setLumpsumAmout(value);
                                 }} />

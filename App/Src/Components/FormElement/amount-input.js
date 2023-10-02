@@ -20,6 +20,7 @@ function AmountTextInput(props) {
     const [maxLength, setMaxLength] = useState(null);
 
     useEffect(() => {
+        console.log('this is value ::=>',props.value);
         setValue(props.value);
     }, [props.value]);
 
@@ -35,20 +36,23 @@ function AmountTextInput(props) {
         if (Number(formatted_value) != 0) {
             formatted_value = _formatToRupees(formatted_value);
             setValue(formatted_value);
-            
+
         }
         //  else {
         //     setValue('');
         // }
 
+        console.log('value ::=>', value);
     }, [value]);
 
+    // text input functions for focus
     function _onfocus() {
-        props.onFocus && props.onFocus();
+        props.onFocus();
     }
 
+    // text input functions for focus
     function _onBlur() {
-        props.onEndEditing && props.onEndEditing()
+        props.onEndEditing();
     }
 
     return (
@@ -78,6 +82,7 @@ function AmountTextInput(props) {
                     spellCheck={false}
                     cursorColor={COLORS.PRIMARY_COLOR}
                     style={[Styles.poppinsMedium, Styles.fontSize18, Styles.colorBlack, Styles.fullWidth, Styles.height48]}
+                    onSubmitEditing={props.onSubmitEditing}
                     onFocus={() => _onfocus()}
                     onBlur={() => _onBlur()}
                     onChangeText={(val) => {
@@ -86,7 +91,7 @@ function AmountTextInput(props) {
                         props.onChangeText(Number(new_val));
                         setValue(val);
                     }}
-                    onSubmitEditing={props.onSubmitEditing}
+
                 />
             </View>
             <View style={[Styles.height24]}>

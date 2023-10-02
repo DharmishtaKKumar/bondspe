@@ -100,13 +100,13 @@ export default function DatePicker(props) {
             {/* calendar modal */}
             {
                 calendarVisible == true &&
-                <CustomCalender show={calendarVisible}
-                    dateSelected={dateofbirth}
-                    selectedType={props.type}
-                    initialDate={maxDate}   // to show 18 years ago
-                    maxDate={maxDate}   // to avoid selecting under 18 years
-                    onClose={_closeCalendar}
-                    onConfirm={_confirmDate} />
+                    <CustomCalender show={calendarVisible}
+                        dateSelected={dateofbirth}
+                        selectedType={props.type}
+                        initialDate={maxDate}   // to show 18 years ago
+                        maxDate={maxDate}   // to avoid selecting under 18 years
+                        onClose={_closeCalendar}
+                        onConfirm={_confirmDate} />
             }
         </View>
     )

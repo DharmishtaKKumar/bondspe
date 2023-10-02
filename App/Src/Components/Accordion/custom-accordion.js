@@ -2,12 +2,12 @@
  *   File : custom-accordion.js
  *   Author URI : https://evoqins.com
  *   Description : Accordion component
- *   Integrations : NA
+ *   Integrations : react-native-collapsible/Accordion
  *   Version : v1.1
  */
 
-import React, { useState, Fragment } from 'react';
-import { View, Text, TouchableOpacity, FlatList,  ImageBackground } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, TouchableOpacity } from 'react-native';
 import Accordion from 'react-native-collapsible/Accordion';
 
 // manual import
@@ -55,12 +55,10 @@ export default function CustomAccordion(props) {
     // function - onChage section
     function UpdateChildSection(section) {
         console.log("section  ::", {section});
-        // setActiveParentSection(section);
     };
 
     // Section-List Header jsx
     function SectionHeader(content, index, isActive, sections) {
-        console.log("dat ||", index, isActive);
         return (
             <>
                 {/* Title and Arrow-Icon */}
@@ -82,9 +80,9 @@ export default function CustomAccordion(props) {
 
                 </View>
                 
-                {/* seperator-line */}
+                {/* separator-line */}
                 {
-                    !isActive &&
+                    (isActive == false) &&
                         <View style={[Styles.height1, Styles.width328, Styles.backgroundColorLightGrey, Styles.alignSelfCenter]}/>
                 }
             </>
@@ -93,7 +91,6 @@ export default function CustomAccordion(props) {
 
     // Section-List content jsx
     function SectionContent(content, index, isActive, sections) {
-        console.log("cont ||", index,  content.content, isActive);
         return (
             <View style={[ Styles.backgroundColorWhite, Styles.overFlow]}>
 
@@ -103,9 +100,9 @@ export default function CustomAccordion(props) {
                     </Text>
                 </View>
 
-                {/* seperator-line */}
+                {/* separator line */}
                 {
-                    isActive &&
+                    (isActive == true) &&
                         <View style={[Styles.height1, Styles.width328, Styles.backgroundColorLightGrey, Styles.marginTop16, Styles.alignSelfCenter]}/>
                 }
             </View>
@@ -119,9 +116,9 @@ export default function CustomAccordion(props) {
                 sections={SECTIONS}
                 sectionContainerStyle={[Styles.backgroundColorWhite]}
                 touchableComponent={View}
-                renderHeader={SectionHeader}
-                renderContent={SectionContent}
-                onChange={UpdateChildSection} />
+                renderHeader= {SectionHeader}
+                renderContent= {SectionContent}
+                onChange= {UpdateChildSection} />
         </View>
     );
 }

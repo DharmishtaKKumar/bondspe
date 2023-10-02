@@ -1072,6 +1072,9 @@ export default StyleSheet.create({
 	paddingTop10: {
 		paddingTop: CONSTANTS.Width10
 	},
+	paddingTop12: {
+		paddingTop: CONSTANTS.Width12
+	},
 	paddingTop13: {
 		paddingTop: CONSTANTS.Width13
 	},
@@ -1701,6 +1704,9 @@ heightWidth44: {
 	},
 	height171: {
 		height: CONSTANTS.Width171
+	},
+	height175: {
+		height: CONSTANTS.Width175
 	},
 	height177: {
 		height: CONSTANTS.Width177
