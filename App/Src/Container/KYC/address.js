@@ -338,10 +338,11 @@ export default function Address() {
 
     //handling primary button
     const _handlePrimaryButton = () => {
-        const is_valid = validateFields();
-        if (is_valid == true) {
-            navigation.navigate('bankDetail')
-        }
+        // const is_valid = validateFields();
+        // if (is_valid == true) {
+            
+        // }
+        navigation.navigate('bankDetail')
     }
 
     //handling the issue date

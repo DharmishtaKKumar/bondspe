@@ -147,12 +147,23 @@ export default function Home() {
     // handle learn index fund
     function _handleLearn() {
         setShowIndexFundModal(true);
+
     }
 
     // handle indexFund modal
-    function _handleIndexFundModal() {
+    function _handleIndexFundModal(status) {
         setShowIndexFundModal(false);
+        if (status) {
+            // navigation.navigate('fundSummary');
+            // need to confirm this navigation screen
+        }
     }
+
+    // handle your investment navigation
+    function _handelYourInvestment() {
+        navigation.navigate('portfolio');
+    }
+
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -166,7 +177,7 @@ export default function Home() {
 
                 <ScrollView bounces={false}
                     overScrollMode={'never'}
-                    keyboardShouldPersistTaps={'never'}
+                    keyboardShouldPersistTaps= {'always'}
                     contentContainerStyle={Styles.flexGrowOne}
                     showsVerticalScrollIndicator={false}>
 
@@ -182,6 +193,7 @@ export default function Home() {
                             <InvestmentSummaryCard />
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={_handelYourInvestment}
                                 style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginTop16]}>
                                 <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
                                     See details
@@ -226,6 +238,7 @@ export default function Home() {
                                 bounces={false}
                                 showsVerticalScrollIndicator={false}
                                 showsHorizontalScrollIndicator={false}
+                                keyboardShouldPersistTaps= {'always'}
                                 horizontal={true}
                                 overScrollMode={'never'}
                                 keyExtractor={(item, i) => `key-${i}`}

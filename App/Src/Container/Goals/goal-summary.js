@@ -1,7 +1,7 @@
 
 
-/* File : home.js
- * Description : home goal file
+/* File : goal-summary.js
+ * Description : goal-summary file
  *  Author URI : https://evoqins.com
  * Integrations :NA
  * Version : v1.1
@@ -9,15 +9,62 @@
 
 import React, { useEffect, useState, useRef } from "react";
 import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, FlatList, ScrollView, Fragment } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { CustomHeader } from "../../../Navigator/Tab";
-import { AmountTextInput, CustomerSlider } from "../../Components/FormElement";
+import { AmountTextInput, CustomerSlider, SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { _formatToRupees } from "../../../Helper/converter";
-import SplashScreen from "react-native-splash-screen";
+import { ProgressBarCard } from "../../Components/Cards";
+import { RiskometerChart } from "../../Components/Chart";
+
+// demo data
+const DEMO_DATA = [
+    {
+        id: 1,
+        label: 'Large cap',
+        allocation: '45%',
+        colour: '#1C359F'
+    },
+    {
+        id: 2,
+        label: 'Mid cap',
+        allocation: '25%',
+        colour: '#8B9EEB'
+    },
+    {
+        id: 3,
+        label: 'Small cap',
+        allocation: '30%',
+        colour: '#C5CEF5'
+    }
+];
+
+// guage chart data
+const GUAGE_CHART_DATA = [
+    {
+        scale: 0.40,
+        filledColor: '#6EC885',
+        emptyColor: '#6EC885',
+        data: { label: `low` }
+    },
+    {
+        scale: 0.30,
+        filledColor: '#F4D064',
+        emptyColor: '#F4D064',
+        data: { label: `medium` }
+    },
+    {
+        scale: 0.3,
+        filledColor: '#D76A66',
+        emptyColor: '#D76A66',
+        data: { label: `high` }
+    }
+];
+
 
 // fund allocation data
 const FUND_ALLOCATION_DATA = [
@@ -59,21 +106,33 @@ export default function GoalSummary(props) {
     const sipAmountRef = useRef();
     const lumpsumAmountRef = useRef();
 
-    // hide splashScreen 
-    useEffect(() => {
-        SplashScreen.hide();
-        console.log('props.route.params?.token ::=>', props.route.params.riskprofile)
-    }, []);
+    // navigation variable
+
+    const navigation = useNavigation();
+
 
     // useState variables
-    const [riskProfile, setRiskProfile] = useState(props.route.params.riskprofile)
-    const [sipAmount, setSipAmount] = useState('');
+    const [data, setData] = useState(props.route.params.data[0]);
+    const [focusId, setFocusId] = useState('');
+    const [riskProfile, setRiskProfile] = useState(props.route.params.data[0].riskProfile);
+    const [sipAmount, setSipAmount] = useState(props.route.params.data[0].sipAmount);
     const [sipAmountError, setSipAmountError] = useState('');
-    const [lumpsumAmount, setLumpsumAmout] = useState('');
-    const [lumpsumAmountError, setLumpsumAmoutError] = useState('');
-    const [tenure, setTenure] = useState(1);
-    const [type, setType] = useState(2);
+    const [lumpsumAmount, setLumpsumAmount] = useState(props.route.params.data[0].lumpsumAmount);
+    const [lumpsumAmountError, setLumpsumAmountError] = useState('');
+    const [tenure, setTenure] = useState(15);
+    const [riskScoreValue, setRiskScoreValue] = useState(73);
 
+
+
+    // text input functions for focus
+    const _onFocusAnimation = (data) => {
+        setFocusId(data);
+    };
+
+    // text input functions for blur
+    const _onBlurAnimation = () => {
+        setFocusId('');
+    };
 
 
     // handle tenure step
@@ -92,7 +151,7 @@ export default function GoalSummary(props) {
 
     // handle amount selection
     function _handleAmount(amount) {
-        setLumpsumAmout(amount);
+        setLumpsumAmount(amount);
     }
 
     // handle calculation
@@ -105,6 +164,11 @@ export default function GoalSummary(props) {
         console.log('handle profile risk');
     }
 
+    // handle fund detail
+    function _handelFundDetail(data) {
+        navigation.navigate('fundDetail', { data: data });
+
+    }
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -116,7 +180,8 @@ export default function GoalSummary(props) {
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
-                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
+                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
+                keyboardShouldPersistTaps={'always'}>
 
                 <ScrollView bounces={false}
                     overScrollMode={'never'}
@@ -135,7 +200,7 @@ export default function GoalSummary(props) {
                                     style={[Styles.heightWidth44]} />
 
                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.marginLeft8]}>
-                                    Life goal: Home
+                                    Life goal: {data.goalName}
                                 </Text>
                             </View>
 
@@ -144,7 +209,7 @@ export default function GoalSummary(props) {
                                     Recommended SIP amount
                                 </Text>
                             }
-                            <Text style={[Styles.fontSize14, Styles.colorBlack, (riskProfile) ? [Styles.marginTop4, Styles.poppinsRegular] : [Styles.poppinsMedium, Styles.marginTop8]]}>
+                            <Text style={[Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, (riskProfile) ? [Styles.marginTop4, Styles.poppinsRegular] : [Styles.poppinsMedium, Styles.marginTop8]]}>
                                 Lorem Ipsum is simply dummy text of the
                                 suggest a monthly SIP amount,
                             </Text>
@@ -196,40 +261,49 @@ export default function GoalSummary(props) {
                         <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop16, Styles.paddingVertical16, (riskProfile) ? Styles.marginBottom16 : Styles.marginBottom40]}>
                             <View style={[Styles.paddingHorizontal16]}>
 
-                                {/* sip amout */}
-                                <AmountTextInput id={'sipamount'}
+                                {/* sip amount input */}
+                                <AmountTextInput id={'sip_amount'}
                                     label={'Monthly SIP amount'}
                                     placeHolder={'5000'}
                                     value={sipAmount}
+                                    focusId={focusId}
                                     error={sipAmountError}
                                     inputRef={sipAmountRef}
                                     selectionColor={COLORS.GREY}
                                     keyboardType={'number-pad'}
                                     maxLength={7}
                                     returnKeyType={'done'}
+                                    onFocus={() => _onFocusAnimation('sip_amount')}
+                                    onEndEditing={() => _onBlurAnimation()}
                                     onChangeText={(value) => {
                                         setSipAmount(value);
                                     }} />
-                                <AmountTextInput id={'lumpsumamount'}
+
+                                {/* lumpsum amount input */}
+                                <AmountTextInput id={'lumpsum_amount'}
                                     label={'Lumpsum amount'}
                                     placeHolder={'5000'}
                                     value={lumpsumAmount}
+                                    focusId={focusId}
                                     error={lumpsumAmountError}
                                     inputRef={lumpsumAmountRef}
                                     selectionColor={COLORS.GREY}
                                     keyboardType={'number-pad'}
                                     maxLength={7}
                                     returnKeyType={'done'}
+                                    onFocus={() => _onFocusAnimation('lumpsum_amount')}
+                                    onEndEditing={() => _onBlurAnimation()}
                                     onChangeText={(value) => {
-                                        setLumpsumAmout(value);
+                                        setLumpsumAmount(value);
                                     }} />
 
+                                {/* tenure slider */}
                                 <View style={[Styles.row, Styles.spaceBetween]}>
                                     <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
                                         {'Tenure'}
                                     </Text>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                        {tenure}Y
+                                        {(tenure == 1) ? tenure + 'Y' : tenure + 'Yrs'}
                                     </Text>
                                 </View>
                                 <CustomerSlider
@@ -238,56 +312,93 @@ export default function GoalSummary(props) {
                                     values={[tenure]}
                                     type={1}
                                     sliderLength={CONSTANTS.Width295}
-                                    step={0.5}
+                                    step={1}
                                     showMinMaxLabel={true}
                                     onValuesChange={(value) => _handleSlider(value, 1)} />
-                                {/* gender */}
                             </View>
                         </View>
 
                         {/* fund allocation card */}
                         {(riskProfile) &&
-                            <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.marginBottom38]}>
-                                <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter, Styles.paddingVertical16]}>
-                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, { flex: 6 }]}>
-                                        Fund name
-                                    </Text>
-                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.textAlignCenter, { flex: 3 }]}>
-                                        Allocation
-                                    </Text>
-                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.textAlignCenter, { flex: 3 }]}>
-                                        Amount
-                                    </Text>
+                            <View>
+
+                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18,
+                                Styles.colorBlack, Styles.marginBottom16]}>
+                                    Your risk score
+                                </Text>
+
+                                {/* guage chart */}
+                                <View style={[Styles.width328, Styles.height175, Styles.borderRadius16,
+                                Styles.backgroundColorSmokeWhite, Styles.padding24, Styles.center]}>
+                                    <RiskometerChart data={GUAGE_CHART_DATA}
+                                        containerStyle={[Styles.width180, Styles.height90, Styles.marginBottom16, { overflow: 'visible' }]}
+                                        value={riskScoreValue} />
+
+                                    <View style={[Styles.marginTop16]}>
+                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>
+                                            You are high-risk, high-return investor
+                                        </Text>
+                                    </View>
                                 </View>
 
-                                <FlatList data={FUND_ALLOCATION_DATA}
-                                    bounces={false}
-                                    showsVerticalScrollIndicator={false}
-                                    showsHorizontalScrollIndicator={false}
-                                    horizontal={false}
-                                    overScrollMode={'never'}
-                                    keyExtractor={(item, i) => `key-${i}`}
-                                    renderItem={({ item }) => {
 
-                                        return (
-                                            <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter, Styles.marginBottom16]}>
-                                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, { flex: 6 }]}>
-                                                    {item.fundName}
-                                                </Text>
-                                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.textAlignCenter, { flex: 3 }]}>
-                                                    {item.allocation}
-                                                </Text>
-                                                <Text style={[Styles.InterMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.textAlignCenter, { flex: 3 }]}>
-                                                    ₹
-                                                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack]}>
-                                                        {_formatToRupees(item.amount)}
+
+                                {/* title */}
+                                <SectionTitle style={[Styles.marginTop16]}
+                                    title={'Allocations based on your risk score'} />
+
+                                {/* Progress Bar */}
+                                <View style={[Styles.width328, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.center]}>
+                                    <ProgressBarCard data={DEMO_DATA}
+                                        enableHorizontalMargin={true} />
+                                </View>
+
+                                <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.marginTop16, Styles.marginBottom38]}>
+                                    <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter, Styles.paddingVertical16]}>
+                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, { flex: 6 }]}>
+                                            Fund name
+                                        </Text>
+                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.textAlignCenter, { flex: 3 }]}>
+                                            Allocation
+                                        </Text>
+                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.textAlignCenter, { flex: 3 }]}>
+                                            Amount
+                                        </Text>
+                                    </View>
+
+                                    <FlatList data={FUND_ALLOCATION_DATA}
+                                        bounces={false}
+                                        showsVerticalScrollIndicator={false}
+                                        showsHorizontalScrollIndicator={false}
+                                        horizontal={false}
+                                        overScrollMode={'never'}
+                                        keyExtractor={(item, i) => `key-${i}`}
+                                        renderItem={({ item }) => {
+
+                                            return (
+                                                <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter, Styles.marginBottom16]}>
+                                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                        onPress={() => { _handelFundDetail(item) }}
+                                                        style={{ flex: 6 }}>
+                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack,]}>
+                                                            {item.fundName}
+                                                        </Text>
+                                                    </TouchableOpacity>
+                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.textAlignCenter, { flex: 3 }]}>
+                                                        {item.allocation}
                                                     </Text>
+                                                    <Text style={[Styles.InterMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.textAlignCenter, { flex: 3 }]}>
+                                                        ₹
+                                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack]}>
+                                                            {_formatToRupees(item.amount)}
+                                                        </Text>
 
-                                                </Text>
-                                            </View>
-                                        )
-                                    }} />
+                                                    </Text>
+                                                </View>
+                                            )
+                                        }} />
 
+                                </View>
                             </View>
                         }
                     </View>
@@ -299,9 +410,6 @@ export default function GoalSummary(props) {
                             onPress={() => _handleCalculation()} />
                     </View>
                 </ScrollView>
-
-
-
             </KeyboardAvoidingView>
         </SafeAreaView>
     )

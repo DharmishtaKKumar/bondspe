@@ -3,13 +3,12 @@
  * File : faq.js
  * Description : faq file
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations : NA
  * Version : v1.1
 */
 
-
 import React, { useState } from "react";
-import { View, Text, SafeAreaView, ScrollView, FlatList, TouchableOpacity } from "react-native";
+import { View, SafeAreaView, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 //manual imports 
@@ -20,25 +19,12 @@ import { Statusbar } from "../../Components/Banner";
 import { ChipList } from "../../Components/Chip";
 import { CustomAccordion } from "../../Components/Accordion";
 
-
-SUPPORTTAB = [
-    {
-        id: 0,
-        label: 'Create a ticket'
-    },
-    {
-        id: 1,
-        label: 'My tickets'
-    },
-];
-
 const SAMPLE_CHIP_DATA = [
     { id: null, name: 'All' },
     { id: 1, name: 'Account info' },
     { id: 2, name: 'Settings' },
     { id: 3, name: 'About app' },
-]
-
+];
 
 export default function FAQ(props) {
 

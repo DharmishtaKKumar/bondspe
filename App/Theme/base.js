@@ -1705,6 +1705,9 @@ heightWidth44: {
 	height171: {
 		height: CONSTANTS.Width171
 	},
+	height175: {
+		height: CONSTANTS.Width175
+	},
 	height177: {
 		height: CONSTANTS.Width177
 	},

@@ -247,10 +247,12 @@ export default function PersonalDetails(props) {
             setNameError('Enter a valid name')
             nameRef.current.focus();
             return false;
-        } else if (dateOfBirth.length == 0) {
-            setDateOfBirthError('Date of birth is required');
-            return false;
-        } else if (occupationId == null) {
+        } 
+        // else if (dateOfBirth.length == 0) {
+        //     setDateOfBirthError('Date of birth is required');
+        //     return false;
+        // } 
+        else if (occupationId == null) {
             setOccupationIdError('Occupation type is required');
             return false;
         } else if (incomeSource == null) {
@@ -388,9 +390,6 @@ export default function PersonalDetails(props) {
                                         editable={true}
                                         inputRef={otpRef}
                                         placeholderTextColor={COLORS.LAVENDER_GREY}
-                                        onFocus={() => _onFocusAnimation('otp')}
-                                        onEndEditing={() => _onBlurAnimation()}
-                                        onSubmitEditing={() => nameRef.current.focus()}
                                         returnKeyType={'next'}
                                         keyboardType={'number-pad'}
                                         secureTextEntry={false}
@@ -399,6 +398,9 @@ export default function PersonalDetails(props) {
                                         error={otpError}
                                         maxLength={4}
                                         validInput={false}
+                                        onFocus={() => _onFocusAnimation('otp')}
+                                        onEndEditing={() => _onBlurAnimation()}
+                                        onSubmitEditing={() => nameRef.current.focus()}
                                         onChangeText={value => {
                                             setOtp(value);
                                         }} />
@@ -454,21 +456,19 @@ export default function PersonalDetails(props) {
                             {/* date picker */}
                             <DatePicker label={'Date of birth* '}
                                 value={dateOfBirth}
-                                onConfirm={_handleDate}
-                                error={dateOfBirthError} />
+                                error={dateOfBirthError}
+                                onConfirm={_handleDate}  />
                         </View>
 
                         {/* gender */}
-                        <RadioGroup
-                            data={GENDER_DATA}
+                        <RadioGroup data={GENDER_DATA}
                             type={1}
                             label={"Your gender*"}
                             selectedItem={gender}
                             onSelectItem={_handleSelectItem} />
 
                         {/* marital status */}
-                        <RadioGroup
-                            data={MARITAL_STATUS_DATA}
+                        <RadioGroup data={MARITAL_STATUS_DATA}
                             type={2}
                             label={"Your marital status*"}
                             selectedItem={maritalStatus}
@@ -480,16 +480,14 @@ export default function PersonalDetails(props) {
                         </View>
 
                         {/* nationality status */}
-                        <RadioGroup
-                            data={NATIONALITY_DATA}
+                        <RadioGroup data={NATIONALITY_DATA}
                             type={3}
                             label={"Are you an Indian citizen?"}
                             selectedItem={taxPayingStatus}
                             onSelectItem={_handleSelectItem} />
 
                         {/* tax paying  status */}
-                        <RadioGroup
-                            data={TAX_PAYING_DATA}
+                        <RadioGroup data={TAX_PAYING_DATA}
                             type={4}
                             label={"Are you a tax-paying resident in any other country?"}
                             selectedItem={nationalityStatus}
@@ -500,20 +498,15 @@ export default function PersonalDetails(props) {
                             <Dropdown label={'Occupation*'}
                                 type={'occupation'}
                                 placeholder={'Select'}
-                                // title={'State'}
                                 error={occupationIdError}
                                 onSelect={(id, status) => _handleDropdown(id, status, 1)} />
 
                             <Dropdown label={'Source of income*'}
                                 type={'incomeSource'}
                                 placeholder={'Select'}
-                                // title={'State'}
                                 error={incomeSourceIdError}
                                 onSelect={(id, status) => _handleDropdown(id, status, 2)} />
-
                         </View>
-
-                        {/* income */}
 
                         {/* income */}
                         <View style={[Styles.paddingHorizontal16]}>
@@ -526,9 +519,6 @@ export default function PersonalDetails(props) {
                                 editable={true}
                                 inputRef={incomeRef}
                                 placeholderTextColor={COLORS.LIGHT_GREY}
-                                onFocus={() => _onFocusAnimation('income')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => incomeRef.current.focus()}
                                 returnKeyType={'next'}
                                 keyboardType={'number-pad'}
                                 secureTextEntry={false}
@@ -540,7 +530,7 @@ export default function PersonalDetails(props) {
                                     setIncome(value);
                                 }} />
                         </View>
-                        {/* upload pandcard */}
+                        {/* upload pan card */}
                         <FileSelector
                             label={"Upload PAN card image*(max. 5mb)"}
                             data={pan}
@@ -550,7 +540,7 @@ export default function PersonalDetails(props) {
                             onRemoveDoc={() => setPan('')}
                             onSelect={_handleFileSelect} />
 
-                        {/* uplaod photo */}
+                        {/* upload photo */}
                         <FileSelector
                             label={"Upload your photo*(max. 5mb)"}
                             data={userImage}
@@ -578,10 +568,7 @@ export default function PersonalDetails(props) {
                             error={addressProofError}
                             docType={'pdf'}
                             onRemoveDoc={() => setAddressProof('')}
-                            onSelect={_handleFileSelect}
-                        />
-
-
+                            onSelect={_handleFileSelect} />
 
 
                         <View style={[Styles.row, Styles.marginHorizontal16, Styles.marginBottom66, Styles.marginTop16]}>

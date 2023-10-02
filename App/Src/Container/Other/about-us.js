@@ -21,7 +21,7 @@ const TEAM_DATA = [
     {
         id: 1,
         name: 'Ishank Jay',
-        post: 'Founder & CEO',
+        post: 'Founder & CEO,',
         image: require('../../../Assets/images/ceo.png')
     },
     {
@@ -118,9 +118,10 @@ export default function AboutUs() {
 
                 {/* our team */}
                 <View style={[Styles.marginTop16]}>
+                    
                     <SectionTitle
                         title={"Meet our team"} />
-
+                        
                     <View style={[Styles.paddingHorizontal16]}>
 
 
