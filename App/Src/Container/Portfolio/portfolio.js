@@ -8,14 +8,15 @@
 */
 
 
-import React from "react";
-import { View, Text, SafeAreaView, ScrollView, FlatList } from "react-native";
+import React, { useState } from "react";
+import { View, Text, SafeAreaView, ScrollView, FlatList, TouchableOpacity } from "react-native";
 
 //manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { Header, SectionTitle } from "../../Components/FormElement";
 import { InvestmentSummaryCard } from "../../Components/Cards";
 import PortfolioCard from "../../Components/Cards/portfolio";
+import { HoldingsFilterModal } from "../../Components/Modal";
 
 HOLDINGS = [
     {
@@ -61,7 +62,26 @@ HOLDINGS = [
 
 ];
 
-export default function Portfolio() {
+
+export default function Portfolio(props) {
+
+    const [holdingsModalVisible, setHoldingsModalVisible] = useState(false);
+    const [holdingsId, setHoldingsId] = useState(null);
+    const [typeId, setTypeId] = useState(null);
+
+    const _handleHoldingModal = (status) => {
+        setHoldingsModalVisible(status);
+    }
+
+    const _closeModal = (status, id) => {
+        setHoldingsModalVisible(status);
+    }
+
+    // holding filter ID
+    const _handleChangeFilter = async (id) => {
+        setTypeId(id);
+    }
+
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -85,14 +105,17 @@ export default function Portfolio() {
                     <Text style={[Styles.fontSize16, Styles.poppinsMedium, Styles.lineHeight24, Styles.colorBlack]}>
                         My holdings
                     </Text>
-                    <View style={[Styles.row, Styles.borderRadius16, Styles.backgroundColorLightViolet, Styles.paddingHorizontal10]}>
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        style={[Styles.row, Styles.borderRadius16, Styles.backgroundColorLightViolet, Styles.paddingHorizontal10]}
+                        onPress={() => _handleHoldingModal(true)}>
                         <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlue]}>
-                            All
+                            {/* All */}
+                            {typeId == null ? 'All' : typeId == 1 ? 'Fund' : 'Goal'}
                         </Text>
                         <Icon name={'child-arrow'}
                             size={CONSTANTS.Width24}
                             color={COLORS.BLACK} />
-                    </View>
+                    </TouchableOpacity>
 
                 </View>
 
@@ -113,6 +136,14 @@ export default function Portfolio() {
                     />
                 </View>
             </ScrollView>
+
+            {
+                holdingsModalVisible == true &&
+                <HoldingsFilterModal show={holdingsModalVisible}
+                    onClose={() => _closeModal(false)}
+                    selectedId={typeId}
+                    onChangeFilter={_handleChangeFilter} />
+            }
         </SafeAreaView>
     )
 }

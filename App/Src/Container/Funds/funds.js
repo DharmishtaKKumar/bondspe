@@ -92,6 +92,11 @@ function Funds() {
         setAmcFilterModalVisible(status);
     }
 
+    // holding filter ID
+    const _handleChangeFilter = async (id) => {
+       
+    }
+
     //handling return filter modal
     const _handleReturnFilterVisible = (status) => {
         setReturnsFilterModalVisible(status);
@@ -129,7 +134,7 @@ function Funds() {
                     </View>
                     :
                     <Fragment>
-                        <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop8,Styles.paddingBottom4]}>
+                        <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop8, Styles.paddingBottom4]}>
 
                             {(searchResults.length > 0) ?
                                 null
@@ -197,6 +202,7 @@ function Funds() {
                 <AMCFilterModal
                     show={amcFilterModalVisible}
                     onClose={() => _closeAmcModal(false)}
+                    onChangeFilter={_handleChangeFilter}
                 />
             }
 

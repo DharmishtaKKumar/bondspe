@@ -64,7 +64,7 @@ export default function FundSortModal(props) {
 
 
     function _handleApplyButton() {
-
+        props.onClose();
     };
 
     return (
