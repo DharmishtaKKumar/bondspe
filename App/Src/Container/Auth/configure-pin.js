@@ -50,7 +50,8 @@ export default function ConfigurePin(props) {
 
     useEffect(() => {
         if (confirmPin.length > 3) {
-            _handleConfirm();
+            Keyboard.dismiss();
+            // _handleConfirm();
         }
         setPinError('');
     }, [confirmPin])

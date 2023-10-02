@@ -32,7 +32,7 @@ import DrawerContent from './Drawer/drawer-content';
 import { TabElement } from './Tab';
 import { Address, BankDetails, KycSummary, NomineeDetail, VerifyPan, PersonalDetails, IpvScreen } from '../Src/Container/KYC';
 import { PersonalFinance, RiskAssessment, SelfEvaluation, RiskScore } from '../Src/Container/Risk-Profiling';
-import { AboutUs, Calculators } from '../Src/Container/Other';
+import { AboutUs, Calculators, FAQ } from '../Src/Container/Other';
 import { HomeGoal, GoalSummary } from '../Src/Container/Goals';
 
 // hide warnings
@@ -360,6 +360,12 @@ function SingIn() {
                 }} />
             <Stack.Screen name='aboutUs'
                 component={AboutUs}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='faqPage'
+                component={FAQ}
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS

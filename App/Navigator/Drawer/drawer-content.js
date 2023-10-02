@@ -183,6 +183,11 @@ export default function DrawerContent({ navigation }) {
                     <DrawerItem label={'Support'}
                         navigationId={'support'}
                         icon={'support'} />
+                    
+                    {/* About us */}
+                    <DrawerItem label={'FAQ'}
+                        navigationId={'faqPage'}
+                        icon={'faq-icon'} />
 
                     {/* Login / Signup */}
                     {

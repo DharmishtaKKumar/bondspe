@@ -34,9 +34,13 @@ export default function NotificationCard(props) {
             <SectionList
                 sections={data}
                 keyExtractor={(item, index) => index}
-                contentContainerStyle={[Styles.paddingHorizontal16,]}
-                renderItem={({ item, index }) => (
-                    <View style={[Styles.row, Styles.backgroundColorSmokeWhite, Styles.padding16, Styles.borderBottomWidth1, Styles.borderColorLightGrey, (index == 0) ? [Styles.backgroundColorRed, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16] : null]}>
+                contentContainerStyle={[Styles.paddingHorizontal16, Styles.paddingBottom56]}
+                renderItem={({ item, index, section }) => (
+                    <View style={[Styles.row, Styles.backgroundColorSmokeWhite, Styles.padding16, Styles.borderColorLightGrey, (index != (section.data.length - 1)) && Styles.borderBottomWidth1,
+                                (index === 0) ? [Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16] 
+                                :   (index === (section.data.length - 1)) ? [Styles.borderBottomLeftRadius16, Styles.borderBottomRightRadius16]
+                                :   null
+                            ]}>
                         <Image source={item.image}
                             resizeMode='contain'
                             style={[Styles.heightWidth42]} />
@@ -54,7 +58,7 @@ export default function NotificationCard(props) {
                 )}
                 renderSectionHeader={({ section: { title } },index) => (
                     <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.colorBlack, Styles.paddingVertical16]}>
-                        {console.log(' renderSectionHeader::=>', index)}
+                        {/* {console.log(' renderSectionHeader::=>', title)} */}
                         {title}
                     </Text>
                 )}
