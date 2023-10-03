@@ -43,8 +43,6 @@ export default function PhoneTextInput(props) {
                     </View>
                 </View>
                 <TextInput style={[Styles.flexOne, Styles.poppinsRegular, Styles.fontSize14, Styles.colorBlack, Styles.paddingLeft8, Styles.alignItemsCenter, Styles.height52]}
-                    selectionColor={COLORS.LAVENDER_GREY}
-                    placeholderTextColor={COLORS.LAVENDER_GREY}
                     placeholder={placeholder}
                     autoCorrect={false}
                     spellCheck={false}
@@ -60,6 +58,9 @@ export default function PhoneTextInput(props) {
                     maxLength={10}
                     onChangeText={onChangeText}
                     onSubmitEditing={onSubmitEditing}
+                    selectionColor={COLORS.LAVENDER_GREY}
+                    placeholderTextColor={COLORS.LAVENDER_GREY}
+                    cursorColor={COLORS.RED}
                     onFocus={() => onFocus(id)}
                     onBlur={onBlur()}
                 />

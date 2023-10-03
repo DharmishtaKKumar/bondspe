@@ -20,7 +20,7 @@ export default function CustomTextInput(props) {
         props.onSendOtp();
     }
     
-    let { id, label, value, placeholder, onChangeText, onSubmitEditing, placeholderTextColor, editable, autoFocus, returnKeyType, keyboardType, secureTextEntry, autoCompleteType, autoCapitalize, maxLength, onFocus = () => { }, onBlur = () => { }, selectionColor, error, focusId, inputRef, validInput, inputButton, disableButton } = { ...props };
+    let { id, label, value, placeholder, onChangeText, onSubmitEditing, editable, autoFocus, returnKeyType, keyboardType, secureTextEntry, autoCompleteType, autoCapitalize, maxLength, onFocus = () => { }, onBlur = () => { },error, focusId, inputRef, validInput, inputButton, disableButton } = { ...props };
 
     return (
         <Fragment>
@@ -39,8 +39,6 @@ export default function CustomTextInput(props) {
             <View style={[(props.type == 1) ? [Styles.height148, Styles.justifyFlexStart, Styles.paddingTop16] : [Styles.height52, Styles.alignItemsCenter], Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.borderWidth1,
             ((validInput && focusId == id) || (validInput)) ? Styles.borderColorDarkGreen : (focusId == id) ? Styles.borderColorBlue : Styles.borderColorLiteLightGrey]}>
                 <TextInput style={[(props.type == 1) ? [Styles.justifyFlexStart] : [Styles.justifyCenter], Styles.height52, Styles.poppinsRegular, Styles.fontSize14, Styles.colorBlack, Styles.flexOne]}
-                    selectionColor={selectionColor}
-                    placeholderTextColor={placeholderTextColor}
                     autoCorrect={false}
                     spellCheck={false}
                     value={value}
@@ -58,6 +56,9 @@ export default function CustomTextInput(props) {
                     placeholder={placeholder}
                     onChangeText={onChangeText}
                     onSubmitEditing={onSubmitEditing}
+                    selectionColor={COLORS.LAVENDER_GREY}
+                    placeholderTextColor={COLORS.LAVENDER_GREY}
+                    cursorColor={COLORS.PRIMARY_COLOR}
                     onFocus={() => onFocus(id)}
                     onBlur={onBlur()}
                     {...props} />

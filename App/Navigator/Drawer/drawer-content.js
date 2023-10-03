@@ -79,16 +79,16 @@ export default function DrawerContent({ navigation }) {
         return (
             <View>
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginTop30, (props.navigationId == navigationId) && Styles.borderLeft4, Styles.borderColorBlue,]}
+                    style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginTop30, (props.navigationId == navigationId && false) && Styles.borderLeft4, Styles.borderColorBlue,]}
                     onPress={() => _handleNavigation(props.navigationId)}>
                     {/* icon */}
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginLeft32]}>
                         <Icon name={props.icon}
                             size={CONSTANTS.Width20}
-                            color={(props.navigationId == navigationId) ? COLORS.BLUE : COLORS.BLACK} />
+                            color={(props.navigationId == navigationId && false) ? COLORS.BLUE : COLORS.BLACK} />
 
                         {/* label */}
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize16, Styles.marginLeft8, (props.navigationId == navigationId) ? Styles.colorBlue : Styles.colorOrngoonGreen]}>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize16, Styles.marginLeft8, (props.navigationId == navigationId && false) ? Styles.colorBlue : Styles.colorOrngoonGreen]}>
                             {props.label}
                         </Text>
                     </View>
@@ -105,16 +105,19 @@ export default function DrawerContent({ navigation }) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.center]}
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.center]}
             forceInset={CONSTANTS.forceInset}>
 
 
             <ScrollView bounces={false}
                 overScrollMode={'never'}
                 showsVerticalScrollIndicator={false}
+                // contentContainerStyle= {{flexGrow: 1}}
+                // style={[Styles.flexOne1, Styles.backgroundColorRed1]}
+                style={[Styles.width258, Styles.backgroundColorWhite, Styles.borderBottomRightRadius24]}
                 ref={scrollRef}>
 
-                <View style={[Styles.width258, Styles.backgroundColorWhite, Styles.borderBottomRightRadius24]}>
+                <View >
 
                     {/* back navigation button */}
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -126,6 +129,7 @@ export default function DrawerContent({ navigation }) {
                     </TouchableOpacity>
 
 
+                  
                     {/* Profile */}
                     <DrawerItem label={'Profile'}
                         navigationId={'profile'}
@@ -134,22 +138,22 @@ export default function DrawerContent({ navigation }) {
 
                     {/* Orders */}
                     <DrawerItem label={'Orders'}
-                        navigationId={'orders'}
+                        navigationId={''}
                         icon={'orders'} />
 
                     {/* Manage SIPs */}
                     <DrawerItem label={'Manage SIPs'}
-                        navigationId={'manageSip'}
+                        navigationId={''}
                         icon={'manage-sip'} />
 
                     {/* Bank Accounts */}
                     <DrawerItem label={'Manage bank'}
-                        navigationId={'manageBank'}
+                        navigationId={''}
                         icon={'manage-bank'} />
 
                     {/* manage nominees */}
                     <DrawerItem label={'Manage nominee'}
-                        navigationId={'nominees'}
+                        navigationId={''}
                         icon={'manage-nominee'} />
 
                     {/* Reports */}
@@ -158,9 +162,9 @@ export default function DrawerContent({ navigation }) {
                         icon={'reports'} />
 
                     {/* Bank Accounts */}
-                    <DrawerItem label={'Risk profiling'}
+                    {/* <DrawerItem label={'Risk profiling'}
                         navigationId={'personalFinance'}
-                        icon={'manage-risk'} />
+                        icon={'manage-risk'} /> */}
 
                     {/* calculator */}
                     <DrawerItem label={'Calculator'}
@@ -181,35 +185,40 @@ export default function DrawerContent({ navigation }) {
 
                     {/* Support */}
                     <DrawerItem label={'Support'}
-                        navigationId={'support'}
+                        navigationId={''}
                         icon={'support'} />
-                    
-                    {/* About us */}
-                    <DrawerItem label={'FAQ'}
+
+                    {/* About us 
+                   <DrawerItem label={'FAQ'}
                         navigationId={'faqPage'}
                         icon={'faq-icon'} />
+                    */}
 
                     {/* Login / Signup */}
                     {
                         (!logStatus) &&
-                            < Fragment >
-                                < DrawerItem label={'Login/Signup'}
-                                    navigationId={'login'}
-                                    icon={'login'} />
-                            </Fragment>
+                        < Fragment >
+                            < DrawerItem label={'Login/Signup'}
+                                navigationId={'login'}
+                                icon={'login'} />
+                        </Fragment>
                     }
+                    
+                    <View>
+                        <TouchableOpacity style={[Styles.marginTop58]} activeOpacity={CONSTANTS.activeOpacity}>
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.underLine, Styles.marginLeft22]}>
+                                Terms & conditions
+                            </Text>
+                        </TouchableOpacity>
 
-                    <TouchableOpacity style={[Styles.marginTop58]} activeOpacity={CONSTANTS.activeOpacity}>
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.underLine, Styles.marginLeft22]}>
-                            Terms & conditions
-                        </Text>
-                    </TouchableOpacity>
+                        <TouchableOpacity style={[Styles.marginTop8, Styles.marginBottom59]} activeOpacity={CONSTANTS.activeOpacity}>
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.underLine, Styles.marginLeft22]}>
+                                Privacy policy & FAQ
+                            </Text>
+                        </TouchableOpacity>
 
-                    <TouchableOpacity style={[Styles.marginTop8, Styles.marginBottom59]} activeOpacity={CONSTANTS.activeOpacity}>
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.underLine, Styles.marginLeft22]}>
-                            Privacy policy & FAQ
-                        </Text>
-                    </TouchableOpacity>
+                    </View>
+
                 </View>
             </ScrollView>
         </SafeAreaView >

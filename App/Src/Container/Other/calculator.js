@@ -11,6 +11,7 @@
 import React, { useEffect } from "react";
 import { View, Text, SafeAreaView, ScrollView, Image, FlatList, TouchableOpacity } from "react-native";
 import SplashScreen from "react-native-splash-screen";
+import { useNavigation } from "@react-navigation/native";
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -48,27 +49,33 @@ const TEAM_DATA = [
 
 ]
 
-// handle refer friend
-function _handleReferFriend() {
-    console.log('refer friend');
-}
-
-// handle explore funds
-function _handleExploreFund() {
-    console.log('explore funds');
-}
-
-// handle explore goals
-function _handleExploreGoals() {
-    console.log('explore goals');
-}
-
-
 export default function Calculators() {
+
+
+    // navigation variable
+
+    const navigation = useNavigation();
 
     useEffect(() => {
         SplashScreen.hide();
     }, []);
+
+    // handle refer friend
+    function _handleReferFriend() {
+        console.log('refer friend');
+    }
+
+    // handle explore funds
+    function _handleExploreFund() {
+        navigation.navigate('explorefund');
+    }
+
+    // handle explore goals
+    function _handleExploreGoals() {
+        navigation.navigate('lifegoals');
+    }
+
+
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}

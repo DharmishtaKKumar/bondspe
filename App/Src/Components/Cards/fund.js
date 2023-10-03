@@ -23,10 +23,12 @@ function FundCard(props) {
 
     //useState variables
     const [data, setData] = useState(props.data);
+    const [type, setType] = useState(props.type);
 
     useEffect(() => {
         console.log('last item ::=>', props.lastItem);
         setData(props.data);
+        setType(props.type);
         console.log('data', data)
     }, [props.data]);
 
@@ -60,17 +62,17 @@ function FundCard(props) {
         <Fragment>
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 onPress={() => _handleNavigation()}>
-                <View style={[Styles.marginBottom8, Styles.backgroundColorSkyBlue, Styles.borderRadius16, (props.lastItem == false) && Styles.marginRight8]}>
+                <View style={[Styles.marginBottom8, Styles.backgroundColorSkyBlue, Styles.borderRadius16, (props.lastItem == false && type == 2) && Styles.marginRight8]}>
                     {/* company information */}
                     <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
 
                         {/* image */}
                         <Image source={require('../../../Assets/images/birla.png')}
-                            style={[props.type == 3 ? [Styles.heightWidth48, Styles.alignSelfFlexStart] : [Styles.heightWidth38, Styles.alignSelfFlexStart]]}
+                            style={[type == 3 ? [Styles.heightWidth48, Styles.alignSelfFlexStart] : [Styles.heightWidth38, Styles.alignSelfFlexStart]]}
                             resizeMode='contain' />
 
                         {/* title */}
-                        <View style={[Styles.row, Styles.paddingLeft8, Styles.paddingRight16, (props.type == 2) ? [Styles.width210] : [Styles.flexOne]]}>
+                        <View style={[Styles.row, Styles.paddingLeft8, Styles.paddingRight16, (type == 2) ? [Styles.width210] : [Styles.flexOne]]}>
 
                             <Text style={[Styles.poppinsSemiBold, Styles.flexOne, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter]}
                                 numberOfLines={2}>
@@ -78,7 +80,7 @@ function FundCard(props) {
                             </Text>
 
                             {
-                                (props.type == 1) &&
+                                (type == 1) &&
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                     onPress={() => _handleNavigation()}>
                                     <Icon name={'child-arrow'}
@@ -92,7 +94,7 @@ function FundCard(props) {
                     </View>
 
                     {/* equity and small cap button */}
-                    <View style={[Styles.row, Styles.marginVertical8, props.type == 3 ? [Styles.paddingLeft70] : [Styles.paddingLeft62]]}>
+                    <View style={[Styles.row, Styles.marginVertical8, type == 3 ? [Styles.paddingLeft70] : [Styles.paddingLeft62]]}>
 
                         <Chip
                             name={'Equity'}
@@ -106,7 +108,7 @@ function FundCard(props) {
 
 
                     {
-                        (props.type == 3) ?
+                        (type == 3) ?
                             null
                             :
                             <Fragment>
@@ -132,4 +134,9 @@ function FundCard(props) {
             </TouchableOpacity >
         </Fragment >
     )
+}
+
+// default prop handel
+FundCard.defaultProps = {
+    lastItem: false
 }

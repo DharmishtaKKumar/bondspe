@@ -26,6 +26,17 @@ export default function PortfolioCard(props) {
         console.log('portfolio', portfolio)
     }, []);
 
+
+    // handel redeem
+    function _handelRedeem(){
+        console.log();
+    }
+
+    // handel invest more
+
+    function _handelInvestMore(){
+        console.log();
+    }
     // INLINE COMPONENT for the card details
     const Details = (props) => {
         return (
@@ -115,14 +126,16 @@ export default function PortfolioCard(props) {
                     <SecondaryButton
                         label={'Redeem'}
                         loading={apiLoading}
-                        isDisabled={false} />
+                        isDisabled={false}
+                        onPress={_handelRedeem} />
                 </View>
 
                 <View style={[Styles.flexOne]}>
                     <PrimaryButton
                         label={"Invest more"}
                         loading={apiLoading}
-                        isDisabled={false} />
+                        isDisabled={false}
+                        onPress={_handelInvestMore} />
                 </View>
             </View>
         </View>
