@@ -212,10 +212,15 @@ export default function FundDetail(props) {
                                     <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
                                         {props.title}
                                     </Text>
-                                    <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                        <Text style={[Styles.fontSize14, Styles.lineHeight, Styles.interSemiBold, Styles.colorBlack]}>
-                                            {props.symbol}{' '}
-                                        </Text>
+
+                                    
+                                    <View style={[Styles.row, Styles.alignItemsCenter1]}>
+                                        {
+                                           (props.symbol != null) &&
+                                                <Text style={[Styles.fontSize14, Styles.lineHeight, Styles.interSemiBold, Styles.colorBlack]}>
+                                                    {props.symbol}{' '}
+                                                </Text>
+                                        }
                                         <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsSemiBold, Styles.colorBlack]}>
                                             {props.value}
                                         </Text>
@@ -424,17 +429,21 @@ export default function FundDetail(props) {
 
                             <View style={[Styles.row]}>
                                 <FundDetail title={'Expense ratio'}
+                                    symbol={null}
                                     value={`30%`} />
                                 <FundDetail title={'Stamp duty '}
+                                    symbol={null}
                                     type={1}
                                     value={`0.005%`} />
                             </View>
 
                             <View style={[Styles.row, Styles.paddingBottom16]}>
                                 <FundDetail title={'Exit load'}
+                                    symbol={null}
                                     type={1}
                                     value={`1%`} />
                                 <FundDetail type={2}
+                                    symbol={null}
                                     value={'Risk High'} />
                             </View>
                         </View>

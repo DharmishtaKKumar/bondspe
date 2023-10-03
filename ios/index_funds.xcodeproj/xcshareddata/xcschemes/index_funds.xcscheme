@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-               BuildableName = "index_funds.app"
-               BlueprintName = "index_funds"
-               ReferencedContainer = "container:index_funds.xcodeproj">
+               BuildableName = "IndexFundSahiHai.app"
+               BlueprintName = "IndexFundSahiHai"
+               ReferencedContainer = "container:IndexFundSahiHai.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -33,9 +33,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "00E356ED1AD99517003FC87E"
-               BuildableName = "index_fundsTests.xctest"
-               BlueprintName = "index_fundsTests"
-               ReferencedContainer = "container:index_funds.xcodeproj">
+               BuildableName = "IndexFundSahiHaiTests.xctest"
+               BlueprintName = "IndexFundSahiHaiTests"
+               ReferencedContainer = "container:IndexFundSahiHai.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -55,9 +55,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "index_funds.app"
-            BlueprintName = "index_funds"
-            ReferencedContainer = "container:index_funds.xcodeproj">
+            BuildableName = "IndexFundSahiHai.app"
+            BlueprintName = "IndexFundSahiHai"
+            ReferencedContainer = "container:IndexFundSahiHai.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -72,9 +72,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "index_funds.app"
-            BlueprintName = "index_funds"
-            ReferencedContainer = "container:index_funds.xcodeproj">
+            BuildableName = "IndexFundSahiHai.app"
+            BlueprintName = "IndexFundSahiHai"
+            ReferencedContainer = "container:IndexFundSahiHai.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

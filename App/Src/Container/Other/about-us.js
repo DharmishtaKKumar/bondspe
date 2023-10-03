@@ -10,6 +10,7 @@
 import React, { useEffect } from "react";
 import { View, Text, SafeAreaView, ScrollView, Image, FlatList, TouchableOpacity } from "react-native";
 import SplashScreen from "react-native-splash-screen";
+import { useNavigation } from "@react-navigation/native";
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -21,7 +22,7 @@ const TEAM_DATA = [
     {
         id: 1,
         name: 'Ishank Jay',
-        post: 'Founder & CEO,',
+        post: 'Founder & CEO',
         image: require('../../../Assets/images/ceo.png')
     },
     {
@@ -45,17 +46,23 @@ const TEAM_DATA = [
 
 ]
 
-// handle refer friend
-function _handleReferFriend() {
-    console.log('refer friend');
-}
 
 
 export default function AboutUs() {
 
+    //navigation 
+    const navigation = useNavigation();
+
     useEffect(() => {
         SplashScreen.hide();
     }, []);
+
+    // handle refer friend
+    function _handleReferFriend() {
+        navigation.navigate('refer');
+    }
+
+
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -76,14 +83,16 @@ export default function AboutUs() {
                 showsVerticalScrollIndicator={false}>
 
 
-                <View style={[Styles.paddingHorizontal16, Styles.marginTop4]}>
+                <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
                     <Image source={require('../../../Assets/images/about_us.png')}
                         resizeMode='contain'
                         style={[Styles.width328, Styles.height177]} />
 
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorBlack, Styles.paddingTop24]}>
-                        Simplifying Mutual {'\n'}Investments for You!
-                    </Text>
+                    <View style={[Styles.paddingTop32]}>
+                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorBlack]}>
+                            Simplifying Mutual {'\n'}Investments for You!
+                        </Text>
+                    </View>
 
                     <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorLightBlack,
                     Styles.paddingTop8]}>
@@ -118,18 +127,14 @@ export default function AboutUs() {
 
                 {/* our team */}
                 <View style={[Styles.marginTop16]}>
-                    
-                    <SectionTitle
-                        title={"Meet our team"} />
-                        
-                    <View >
 
+                    <SectionTitle title={"Meet our team"} />
 
-                        <FlatList
-                            data={TEAM_DATA}
+                    <View style={[Styles.paddingHorizontal16]}>
+
+                        <FlatList data={TEAM_DATA}
                             bounces={false}
                             showsVerticalScrollIndicator={false}
-                            showsHorizontalScrollIndicator={false}
                             horizontal={true}
                             overScrollMode={'never'}
                             keyExtractor={(item, i) => `key-${i}`}
@@ -140,12 +145,14 @@ export default function AboutUs() {
                                         <Image source={item.image}
                                             resizeMode="contain"
                                             style={[Styles.width104, Styles.height100]} />
-                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorOrngoonGreen, Styles.paddingTop8]}>
-                                            {item.name}
-                                        </Text>
-                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorLightBlack]}>
-                                            {item.post}
-                                        </Text>
+                                        <View style={[Styles.width104]}>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorOrngoonGreen, Styles.paddingTop8]}>
+                                                {item.name}
+                                            </Text>
+                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorLightBlack]}>
+                                                {item.post}
+                                            </Text>
+                                        </View>
                                     </View>
                                 )
                             }} />

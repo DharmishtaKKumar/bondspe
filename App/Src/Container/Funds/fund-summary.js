@@ -191,7 +191,7 @@ export default function FundSummary(props) {
 
             {/* custom header */}
             <CustomHeader type={1}
-                label={"Start Investment"} />
+                label={"Start investment"} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
@@ -287,8 +287,7 @@ export default function FundSummary(props) {
 
                         {/* radio group */}
                         {(selectedTab == 0) &&
-                            <RadioGroup
-                                data={RADIO_DATA}
+                            <RadioGroup data={RADIO_DATA}
                                 label={"Would you like to proceed with the first instalment at this time?"}
                                 selectedItem={selectedItem}
                                 onSelectItem={_handleSelectItem} />
