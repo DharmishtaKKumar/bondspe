@@ -143,7 +143,6 @@ export default function HomeGoal() {
                                     focusId={focusId}
                                     error={homeCostError}
                                     inputRef={homeCostRef}
-                                    selectionColor={COLORS.GREY}
                                     keyboardType={'number-pad'}
                                     maxLength={7}
                                     returnKeyType={'done'}
@@ -203,7 +202,6 @@ export default function HomeGoal() {
                                 focusId={focusId}
                                 error={lumpsumAmountError}
                                 inputRef={lumpsumAmountRef}
-                                selectionColor={COLORS.GREY}
                                 keyboardType={'number-pad'}
                                 maxLength={7}
                                 returnKeyType={'done'}

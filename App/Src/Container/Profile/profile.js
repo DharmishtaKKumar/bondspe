@@ -33,7 +33,7 @@ export default function Profile(props) {
 
     //handling account settings
     const _handleAccount = () => {
-        navigation.navigate('accountSettings');
+        // navigation.navigate('accountSettings');
     }
 
     //INLINE-COMPONENT for the sub heading
@@ -91,7 +91,7 @@ export default function Profile(props) {
 
                                 <View style={[Styles.flexOne, Styles.paddingLeft8]}>
                                     <Text style={[Styles.fontSize18, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                        Jayden Luca  Jayden Luca Jayden Luca  Jayden Luca
+                                        John Doe
                                     </Text>
                                     <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
                                         User Id: IFSH0101

@@ -30,7 +30,7 @@ build/
 *.iml
 *.hprof
 .cxx/
-*.keystore
+# *.keystore
 !debug.keystore
 
 # node.js

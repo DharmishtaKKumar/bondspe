@@ -143,9 +143,11 @@ export default function OTPInput(props) {
                     returnKeyType={'done'}
                     allowFontScaling={false}
                     maxLength= {props.maxLength}
-                    placeholderTextColor= {COLORS.SLUGGER}
                     style= {[Styles.Width32, { color: 'transparent', height: 56 }]}
                     onSubmitEditing= {() => setSelected(null)}
+                    selectionColor={COLORS.LAVENDER_GREY}
+                    placeholderTextColor={COLORS.LAVENDER_GREY}
+                    cursorColor={COLORS.PRIMARY_COLOR}
                     onChangeText={(text) => {
                         setValue(text);
                     }} />

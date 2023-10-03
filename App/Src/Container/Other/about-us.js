@@ -128,19 +128,17 @@ export default function AboutUs() {
                 {/* our team */}
                 <View style={[Styles.marginTop16]}>
 
-                    <SectionTitle
-                        title={"Meet our team"} />
+                    <SectionTitle title={"Meet our team"} />
 
                     <View style={[Styles.paddingHorizontal16]}>
 
-
-                        <FlatList
-                            data={TEAM_DATA}
+                        <FlatList data={TEAM_DATA}
                             bounces={false}
                             showsVerticalScrollIndicator={false}
                             horizontal={true}
                             overScrollMode={'never'}
                             keyExtractor={(item, i) => `key-${i}`}
+                            contentContainerStyle={[Styles.paddingHorizontal16]}
                             renderItem={({ item, index }) => {
                                 return (
                                     <View style={[(TEAM_DATA.length - 1 != index) ? Styles.paddingRight8 : null]}>

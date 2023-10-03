@@ -78,8 +78,8 @@ export default function OrderCard(props) {
                             </Text>
                         </View>
                         :
-                        <View style={[Styles.row]}>
-                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.InterMedium, Styles.colorBlack]}>
+                        <View style={[Styles.row,Styles.alignItemsCenter]}>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsSemiBold, Styles.colorBlack]}>
                                 {props.symbol}
                             </Text>
                             <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.colorBlack, Styles.poppinsSemiBold]}>

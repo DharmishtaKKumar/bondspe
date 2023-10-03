@@ -122,7 +122,6 @@ export default function EditSip(props) {
                             focusId={focusId}
                             inputRef={sipRef}
                             maxLength={7}
-                            selectionColor={COLORS.GREY}
                             keyboardType={'number-pad'}
                             returnKeyType={'done'}
                             onFocus={() => _onFocusAnimation('sip')}

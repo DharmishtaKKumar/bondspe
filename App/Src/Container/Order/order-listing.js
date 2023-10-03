@@ -8,7 +8,7 @@
 */
 
 import React, { useEffect, useState, useRef } from "react";
-import { View, Text, Image, SafeAreaView, TouchableOpacity, FlatList, ScrollView } from "react-native";
+import { View, Text, SafeAreaView, TouchableOpacity, FlatList, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 //manual imports
@@ -18,18 +18,19 @@ import { OrderCard } from "../../Components/Cards";
 import { OrderFilterModal } from "../../Components/Modal";
 import { Statusbar } from "../../Components/Banner";
 
-TAB = [
-    {
-        id: 0,
-        label: 'Life goals'
-    },
-    {
-        id: 1,
-        label: 'Individual funds'
-    },
-];
 
-LIFE_GOAL = [
+// tab data
+const TAB = [{
+    id: 0,
+    label: 'Life goals'
+}, {
+    id: 1,
+    label: 'Individual funds'
+}];
+
+
+// life goal data
+const LIFE_GOAL = [
     {
         id: 0,
         image: require("../../../Assets/images/life_goal.png"),
@@ -76,7 +77,8 @@ LIFE_GOAL = [
     },
 ]
 
-INDIVIDUAL_FUND = [
+// individual fund data
+const INDIVIDUAL_FUND = [
     {
         id: 0,
         image: require("../../../Assets/images/birla.png"),
@@ -132,7 +134,7 @@ export default function OrdersListing(props) {
     // useState variable
     const [selectedTab, setSelectedTab] = useState(0);
     const [filterModalVisible, setFilterModalVisible] = useState(false);
-    const [selectedFilterId, setSelectedFilterId] = useState(null);
+    const [selectedFilterId, setSelectedFilterId] = useState([null]);
 
     //handling the selection of tab
     const _handleSelectTab = (id) => {
@@ -217,9 +219,9 @@ export default function OrdersListing(props) {
                 </View>
             </ScrollView>
 
-            {/* modal */}
+            {/* order filter modal*/}
             {
-                filterModalVisible == true &&
+                (filterModalVisible) == true &&
                 <OrderFilterModal
                     show={filterModalVisible}
                     onClose={() => _closeFilterModal(false)}

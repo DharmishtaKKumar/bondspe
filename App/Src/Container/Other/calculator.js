@@ -20,6 +20,34 @@ import { CustomHeader } from "../../../Navigator/Tab";
 import { Calculator } from "../../Components/Calculator";
 import { PrimaryButton } from "../../Components/Button";
 
+const TEAM_DATA = [
+    {
+        id: 1,
+        name: 'Ishank Jay',
+        post: 'Founder & CEO',
+        image: require('../../../Assets/images/ceo.png')
+    },
+    {
+        id: 2,
+        name: 'Ananya',
+        post: 'CMO',
+        image: require('../../../Assets/images/cmo.png')
+    },
+    {
+        id: 3,
+        name: 'Laksh Raj',
+        post: 'Head of sales',
+        image: require('../../../Assets/images/hos.png')
+    },
+    {
+        id: 4,
+        name: 'Ishank Jay',
+        post: 'Founder & CEO',
+        image: require('../../../Assets/images/ceo.png')
+    },
+
+]
+
 export default function Calculators() {
 
     //navigation 
@@ -45,6 +73,7 @@ export default function Calculators() {
     }
 
 
+
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -64,7 +93,7 @@ export default function Calculators() {
                 style={[Styles.flexOne]}
                 showsVerticalScrollIndicator={false}>
 
-                {/* sip/ lumpsum calculator */}
+                {/* sip / lumpsum calculator */}
                 <View style={[Styles.marginTop4]}>
                     <Calculator type={3} />
                 </View>

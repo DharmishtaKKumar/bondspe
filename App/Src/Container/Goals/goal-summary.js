@@ -269,7 +269,6 @@ export default function GoalSummary(props) {
                                     focusId={focusId}
                                     error={sipAmountError}
                                     inputRef={sipAmountRef}
-                                    selectionColor={COLORS.GREY}
                                     keyboardType={'number-pad'}
                                     maxLength={7}
                                     returnKeyType={'done'}
@@ -287,7 +286,6 @@ export default function GoalSummary(props) {
                                     focusId={focusId}
                                     error={lumpsumAmountError}
                                     inputRef={lumpsumAmountRef}
-                                    selectionColor={COLORS.GREY}
                                     keyboardType={'number-pad'}
                                     maxLength={7}
                                     returnKeyType={'done'}

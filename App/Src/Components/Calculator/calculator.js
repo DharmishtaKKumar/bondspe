@@ -87,8 +87,11 @@ export default function Calculator(props) {
         let years = sipTenure; // Number of years
         let step_up_rate_percent = annualStep; // Annual step-up rate
         let inflation_rate_percent = 0; // Annual inflation rate
-        _calculateSip(monthly_investment, annual_interest_rate_percent, years, step_up_rate_percent, inflation_rate_percent);
-        _calculateSipOtherFund(monthly_investment, other_fund_interest_rate, years, step_up_rate_percent, inflation_rate_percent);
+        if (selectedTab == 0) {
+            _calculateSip(monthly_investment, annual_interest_rate_percent, years, step_up_rate_percent, inflation_rate_percent);
+            _calculateSipOtherFund(monthly_investment, other_fund_interest_rate, years, step_up_rate_percent, inflation_rate_percent);
+        }
+
     }, [sipTenure, sip, annualStep, selectedTab]);
 
     // lumpsum calculation
@@ -102,6 +105,7 @@ export default function Calculator(props) {
             _calculateLumsum(principal_amount, annual_interest_rate_percent, years);
             _calculateLumsumOtherFund(principal_amount, other_fund_interest_rate, years);
         }
+
     }, [lumpsumTenure, lumpsum, selectedTab]);
 
 
@@ -149,6 +153,7 @@ export default function Calculator(props) {
         setIndexFund(future_value);
         setTotalAmount(total_investment.toFixed(2));
         setTotalReturn(total_return.toFixed(2));
+     
     }
 
     // calculate lumsum 
@@ -163,6 +168,7 @@ export default function Calculator(props) {
         setIndexFund(future_value.toFixed(2));
         setTotalAmount(principal_amount.toFixed(2));
         setTotalReturn(total_return.toFixed(2));
+       
     }
 
     // calculate other fund 
@@ -209,7 +215,7 @@ export default function Calculator(props) {
 
     // handle sign out 
     function _handlExplorFund() {
-        navigation.navigate('fundSummary');
+        navigation.navigate('explorefund');
         // signOut(true);
     }
 
@@ -250,7 +256,6 @@ export default function Calculator(props) {
                         focusId={focusId}
                         error={sipError}
                         inputRef={sipRef}
-                        selectionColor={COLORS.GREY}
                         keyboardType={'number-pad'}
                         maxLength={7}
                         returnKeyType={'done'}
