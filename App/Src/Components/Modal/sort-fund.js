@@ -20,7 +20,7 @@ import { SecondaryButton, PrimaryButton } from "../Button";
 AUM = [
     {
         id: 1,
-        name: 'All'
+        name: 'High to low'
     },
 
 ];

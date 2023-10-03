@@ -8,7 +8,7 @@
 */
 
 import React, { useEffect, useState, useRef } from "react";
-import { View, Text, Image, SafeAreaView, TouchableOpacity, FlatList, ScrollView } from "react-native";
+import { View, Text, SafeAreaView, TouchableOpacity, FlatList, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 //manual imports
@@ -16,19 +16,17 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { CustomHeader, CustomTab } from "../../../Navigator/Tab";
 import { OrderCard } from "../../Components/Cards";
 import { OrderFilterModal } from "../../Components/Modal";
+import { Statusbar } from "../../Components/Banner";
 
 
 // tab data
-const TAB = [
-    {
-        id: 0,
-        label: 'Life goals'
-    },
-    {
-        id: 1,
-        label: 'Individual funds'
-    },
-];
+const TAB = [{
+    id: 0,
+    label: 'Life goals'
+}, {
+    id: 1,
+    label: 'Individual funds'
+}];
 
 
 // life goal data
@@ -155,17 +153,19 @@ export default function OrdersListing(props) {
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}>
+
+            {/* status bar */}
+            <Statusbar />
+
             {/* navigation bar */}
-            <View style={[Styles.paddingBottom14]}>
-                <CustomHeader type={1}
-                    label={"Orders"} />
-            </View>
+            <CustomHeader type={1}
+                label={"Orders"} />
 
             {/* tab bar */}
-            <View>
+            <View style={[Styles.flexGrowOne]}>
                 <CustomTab data={TAB}
+                    type={2}
                     selectedTab={selectedTab}
-                    type={1 && 2}
                     onPress={_handleSelectTab} />
             </View>
 

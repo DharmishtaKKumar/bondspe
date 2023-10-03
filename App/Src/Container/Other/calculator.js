@@ -9,7 +9,7 @@
 
 
 import React, { useEffect } from "react";
-import { View, Text, SafeAreaView, ScrollView, Image, FlatList, TouchableOpacity } from "react-native";
+import { View, SafeAreaView, ScrollView } from "react-native";
 import SplashScreen from "react-native-splash-screen";
 import { useNavigation } from "@react-navigation/native";
 
@@ -17,7 +17,6 @@ import { useNavigation } from "@react-navigation/native";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { CustomHeader } from "../../../Navigator/Tab";
-import { SectionTitle } from "../../Components/FormElement";
 import { Calculator } from "../../Components/Calculator";
 import { PrimaryButton } from "../../Components/Button";
 
@@ -51,9 +50,7 @@ const TEAM_DATA = [
 
 export default function Calculators() {
 
-
-    // navigation variable
-
+    //navigation 
     const navigation = useNavigation();
 
     useEffect(() => {
@@ -67,7 +64,7 @@ export default function Calculators() {
 
     // handle explore funds
     function _handleExploreFund() {
-        navigation.navigate('explorefund');
+        navigation.navigate('explorefund')
     }
 
     // handle explore goals
@@ -96,13 +93,10 @@ export default function Calculators() {
                 style={[Styles.flexOne]}
                 showsVerticalScrollIndicator={false}>
 
-
-                {/* sip/ lumpsum calculator */}
+                {/* sip / lumpsum calculator */}
                 <View style={[Styles.marginTop4]}>
                     <Calculator type={3} />
                 </View>
-
-
 
                 {/* explore buttons */}
                 <View style={[Styles.row, Styles.flexOne, Styles.spaceBetween, Styles.paddingHorizontal16,
@@ -122,9 +116,6 @@ export default function Calculators() {
                 </View>
 
             </ScrollView>
-
-
-
         </SafeAreaView >
 
     )

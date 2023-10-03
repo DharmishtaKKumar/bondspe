@@ -3,7 +3,7 @@
  *   File : custom-navigation.js
  *   Author URI : https://evoqins.com
  *   Description : custom navigation tab
- *   Integrations :
+ *   Integrations : @react-navigation/native
  *   Version : v1.1
  */
 
