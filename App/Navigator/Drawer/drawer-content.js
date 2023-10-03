@@ -96,7 +96,7 @@ export default function DrawerContent({ navigation }) {
 
                     <Icon name={'back-arrow'}
                         size={CONSTANTS.Width12}
-                        color={(props.navigationId == navigationId) ? COLORS.BLUE : COLORS.BLACK}
+                        color={(props.navigationId == navigationId && false) ? COLORS.BLUE : COLORS.BLACK}
                         style={[Styles.marginRight24, { transform: [{ rotate: "180deg" }] }]} />
 
                 </TouchableOpacity>

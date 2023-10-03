@@ -51,6 +51,7 @@ export default function RadioGroup(props) {
                     keyExtractor={(item, index) => `radio-${index}`}
                     horizontal={!props.numColumns}
                     numColumns={props.numColumns && props.numColumns}
+                    keyboardShouldPersistTaps= {'always'}
                     contentContainerStyle={[props.containerStyle && props.containerStyle]}
                     renderItem={({ item }) => {
                         return (
