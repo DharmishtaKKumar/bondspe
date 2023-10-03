@@ -767,6 +767,9 @@ export default StyleSheet.create({
 	marginTop48: {
 		marginTop: CONSTANTS.Width48
 	},
+	marginTop54: {
+		marginTop: CONSTANTS.Width54
+	},
 	marginTop56: {
 		marginTop: CONSTANTS.Width56
 	},
@@ -975,6 +978,9 @@ export default StyleSheet.create({
 	},
 	marginRight24: {
 		marginRight: CONSTANTS.Width24
+	},
+	marginRight32: {
+		marginRight: CONSTANTS.Width32
 	},
 	marginRight44: {
 		marginRight: CONSTANTS.Width44

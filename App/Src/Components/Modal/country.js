@@ -124,7 +124,7 @@ export default function Country(props) {
                                         />
                                     }
                                     <View style={[Styles.paddingTop6]}>
-                                        <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.paddingHorizontal16, item.id == selectedId ? [Styles.colorBlue, Styles.poppinsSemiBold] : [Styles.colorGunSmokeGrey, Styles.poppinsRegular, Styles.paddingLeft32]]}>
+                                        <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.paddingHorizontal16, item.id == selectedId ? [Styles.colorBlue, Styles.poppinsSemiBold] : [Styles.colorLiteLightGrey, Styles.poppinsRegular, Styles.paddingLeft32]]}>
                                             {item.name}
                                         </Text>
                                     </View>

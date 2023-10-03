@@ -94,7 +94,11 @@ function Funds() {
 
     // holding filter ID
     const _handleChangeFilter = async (id) => {
-       
+
+    }
+
+    const _handleFundChangeFilter = async (id) => {
+
     }
 
     //handling return filter modal
@@ -210,6 +214,7 @@ function Funds() {
                 returnsFilterModalVisible == true &&
                 <FundSortModal
                     show={returnsFilterModalVisible}
+                    onChangeFilter={_handleFundChangeFilter}
                     onClose={() => _handleReturnFilterVisible(false)} />
             }
 

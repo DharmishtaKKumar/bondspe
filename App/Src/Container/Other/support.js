@@ -15,6 +15,7 @@ import { useNavigation } from "@react-navigation/native";
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { CustomHeader, CustomTab } from "../../../Navigator/Tab";
 import { TicketCard } from "../../Components/Cards";
+import { Statusbar } from "../../Components/Banner";
 
 
 SUPPORTTAB = [
@@ -89,23 +90,32 @@ export default function Support(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}>
+        <SafeAreaView style={[Styles.flexOne1, Styles.backgroundColorWhite]}>
+
+            {/* status bar */}
+            <Statusbar />
+
             {/* navigation bar */}
-            <View style={[Styles.paddingBottom20]}>
+            <View style={[]}>
                 <CustomHeader type={1}
                     label={"Support"} />
             </View>
 
-            <CustomTab data={SUPPORTTAB}
-                selectedTab={selectedTab}
-                type={1 && 2}
-                onPress={_handleSelectTab} />
+            <View style= {[Styles.flexGrowOne]}>
+                <CustomTab data={SUPPORTTAB}
+                    selectedTab={selectedTab}
+                    type={2}
+                    // type={1 && 2}
+                    onPress={_handleSelectTab} />
+            </View>
+
+            
 
             <ScrollView bounces={false}
                 overScrollMode={'never'}
                 showsVerticalScrollIndicator={false}>
 
-                <View style={[ Styles.paddingTop16]}>
+                <View style={[Styles.paddingTop16]}>
                     {
                         selectedTab == 0 ?
                             <View>

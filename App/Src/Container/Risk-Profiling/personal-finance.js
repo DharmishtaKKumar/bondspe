@@ -170,7 +170,7 @@ export default function PersonalFinance() {
                     </View>
 
                     {/* title */}
-                    <SectionTitle style={[Styles.marginTop4]}
+                    <SectionTitle style={[Styles.marginTop16]}
                         title={'Personal and financial status'}
                         bottom={8} />
 
@@ -213,7 +213,7 @@ export default function PersonalFinance() {
                             <View style={[Styles.flexOne, Styles.marginHorizontal16, Styles.borderRadius16, Styles.padding16, Styles.marginTop16, Styles.center, Styles.backgroundColorSmokeWhite]}>
                                 
                                 <View style={[Styles.fullWidth, Styles.row, Styles.spaceBetween]}>
-                                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack]}>
                                         Time period
                                     </Text>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>

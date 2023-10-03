@@ -12,7 +12,7 @@ import { useNavigation } from "@react-navigation/native";
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { CustomHeader, CustomTab } from "../../../Navigator/Tab";
+import { CustomHeader } from "../../../Navigator/Tab";
 import { OrderCard } from "../../Components/Cards";
 
 const FUND = [

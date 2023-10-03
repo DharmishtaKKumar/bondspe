@@ -49,6 +49,45 @@ function CustomTab(props) {
 
     return (
         <Fragment>
+            {/* <FlatList data={tabData}
+                showsHorizontalScrollIndicator={false}
+                ref={ref}
+                horizontal={true}
+                numColumns={0}
+                keyExtractor={(item, i) => `key-${i}`}
+                overScrollMode={'never'}
+                contentContainerStyle={props.type == 2 && [Styles.flexOne, Styles.spaceAround]}
+                style={[Styles.paddingHorizontal16, Styles.paddingTop16, Styles.zIndexTwo]}
+                renderItem={({ item, index }) => {
+                    return (
+                        <View key={index}
+                            style={[Styles.marginRight32]}
+                        // style={props.type == 1 ? [Styles.rowCenter] : [Styles.marginRight32]}
+                        // style={props.type == 2 ? [Styles.center] : [Styles.marginRight24]}
+                        >
+
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                disabled={selectedTab == item.id}
+                                style={(props.type == 1) && [Styles.marginBottom12]}
+                                hitSlop={{ top: CONSTANTS.Width16, bottom: CONSTANTS.Width16 }}
+                                onPress={() => _onPressTab(item.id)}>
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight21, (item.id != selectedTab) ? Styles.colorDarkishGrey : Styles.colorBlue]}>
+                                    {item.label}
+                                </Text>
+                            </TouchableOpacity>
+
+                            {
+                                (item.id == selectedTab) &&
+                                <View style={[Styles.backgroundColorBlue, Styles.height32, Styles.fullWidth, Styles.borderRadius15, props.type == 1 ? [Styles.marginBottom16] : props.type==3 ? [Styles.margin]: [Styles.marginVertical16,]]} />
+                                // <View style={[ Styles.backgroundColorFireBrick, Styles.paddingTop8, Styles.marginVertical16]}/>
+                            }
+
+                        </View>
+                    )
+                }}
+            /> */}
+
+            {/* <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, props.type == 3 ? {top:16}: { top: -5 },]} /> */}
             <FlatList data={tabData}
                 showsHorizontalScrollIndicator={false}
                 ref={ref}
@@ -64,18 +103,17 @@ function CustomTab(props) {
                             style={props.type == 2 ? [Styles.center] : [Styles.marginRight24]}
 
                         >
-                            {/* tab item */}
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 disabled={selectedTab == item.id}
                                 hitSlop={{ top: CONSTANTS.Width16, bottom: CONSTANTS.Width16 }}
                                 onPress={() => _onPressTab(item.id)}>
-                                <Text style={[props.type == 1 ? [Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight16, Styles.marginBottom18] : [Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight18, Styles.marginBottom14], (item.id != selectedTab) ? Styles.colorDarkishGrey : Styles.colorBlue]}>
+                                <Text style={[props.type == 1 ? [Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight16, Styles.marginBottom18] : [Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight22, Styles.marginBottom14], (item.id != selectedTab) ? Styles.colorDarkishGrey : Styles.colorBlue]}>
                                     {item.label}
                                 </Text>
                             </TouchableOpacity>
                             {
                                 (item.id == selectedTab) &&
-                                <View style={[Styles.backgroundColorBlue,  Styles.height2, Styles.fullWidth, Styles.borderRadius15]} />
+                                <View style={[Styles.backgroundColorBlue, Styles.height2, Styles.fullWidth, Styles.borderRadius15]} />
                             }
                         </View>
                     )

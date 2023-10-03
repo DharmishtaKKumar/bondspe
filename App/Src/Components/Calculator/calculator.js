@@ -1,7 +1,7 @@
 
 /* 
     File: calculator.js
-    Description: calculator card 
+    Description: card component for calculator
     Author URI : https://evoqins.com
     Integration: NA
     Version: V1.1
@@ -229,7 +229,6 @@ export default function Calculator(props) {
             {
                 (props.type != 3) &&
                 <SectionTitle title={props.type == 1 ? 'SIP/Lumpsum calculator' : 'Return calculator'} />
-
             }
 
 
@@ -237,6 +236,7 @@ export default function Calculator(props) {
 
                 {/* custom tab bar */}
                 <CustomTab data={TAB_DATA}
+                type={1}
                     selectedTab={selectTabRef.current}
                     onPress={_handleSelectTab} />
 
@@ -335,6 +335,7 @@ export default function Calculator(props) {
 
 
                     {
+                        // calculator details for fund detail file
                         (props.type == 2) &&
                         <Fragment>
                             <Text style={[Styles.fontSize10, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorLiteLightGrey, Styles.marginTop8]}>
@@ -378,6 +379,7 @@ export default function Calculator(props) {
                 </View>
 
                 {
+                    // calculator details for the home screen
                     (props.type == 1) &&
                     <Fragment>
                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.colorBlack, Styles.lineHeight18, Styles.marginTop16, Styles.paddingHorizontal16]}>
@@ -440,7 +442,9 @@ export default function Calculator(props) {
                     </Fragment>
                 }
 
-                {(props.type == 3) &&
+                {
+                //calculator details for the calculator file
+                (props.type == 3) &&
                     <View style={[Styles.marginHorizontal16, Styles.backgroundColorSmokeWhite, Styles.padding16, Styles.borderRadius16]}>
                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>
                             Returns Breakdown
