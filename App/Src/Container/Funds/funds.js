@@ -94,7 +94,7 @@ function Funds() {
 
     // holding filter ID
     const _handleChangeFilter = async (id) => {
-       
+
     }
 
     //handling return filter modal
@@ -175,10 +175,10 @@ function Funds() {
                             showsVerticalScrollIndicator={false}>
 
                             {/* <FundCard/> */}
-                            <View style={[Styles.paddingVertical16]}>
+                            <View style={[Styles.paddingVertical16,Styles.flexOne]}>
                                 <FlatList data={(searchResults) ? searchResults : FUNDCARD}
                                     showsVerticalScrollIndicator={false}
-                                    keyExtractor={item => item.id}
+                                    keyExtractor={(item, i) => `key-${i}`}
                                     contentContainerStyle={[Styles.marginBottom86]}
                                     renderItem={({ item, index }) => {
                                         return (
@@ -198,7 +198,7 @@ function Funds() {
 
             {/* modal */}
             {
-                amcFilterModalVisible == true &&
+                (amcFilterModalVisible == true) &&
                 <AMCFilterModal
                     show={amcFilterModalVisible}
                     onClose={() => _closeAmcModal(false)}
@@ -207,7 +207,7 @@ function Funds() {
             }
 
             {
-                returnsFilterModalVisible == true &&
+                (returnsFilterModalVisible == true) &&
                 <FundSortModal
                     show={returnsFilterModalVisible}
                     onClose={() => _handleReturnFilterVisible(false)} />

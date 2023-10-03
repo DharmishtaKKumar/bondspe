@@ -60,8 +60,10 @@ export default function Dropdown(props) {
                     onPress={() => _handleModal(true)}>
                     <TextInput value={value}
                         placeholder={placeholder}
-                        placeholderTextColor={COLORS.LAVENDER_GREY}
                         editable={false}
+                        selectionColor={COLORS.LAVENDER_GREY}
+                        placeholderTextColor={COLORS.LAVENDER_GREY}
+                        cursorColor={COLORS.PRIMARY_COLOR}
                         style={[Styles.fullWidth, Styles.height52, Styles.backgroundColorWhite, Styles.poppinsMedium, Styles.fontSize14, Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorLiteLightGrey, Styles.colorBlack, Styles.paddingHorizontal16]}
                         pointerEvents='none' />
 

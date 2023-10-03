@@ -122,7 +122,7 @@ export default function AboutUs() {
                     <SectionTitle
                         title={"Meet our team"} />
                         
-                    <View style={[Styles.paddingHorizontal16]}>
+                    <View >
 
 
                         <FlatList
@@ -133,6 +133,7 @@ export default function AboutUs() {
                             horizontal={true}
                             overScrollMode={'never'}
                             keyExtractor={(item, i) => `key-${i}`}
+                            contentContainerStyle={[Styles.paddingHorizontal16]}
                             renderItem={({ item, index }) => {
                                 return (
                                     <View style={[(TEAM_DATA.length - 1 != index) ? Styles.paddingRight8 : null]}>

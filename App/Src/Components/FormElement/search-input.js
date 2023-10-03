@@ -52,8 +52,10 @@ export default function SearchInput(props) {
 
 
                                 <TextInput {...inputProps}
+                                    selectionColor={COLORS.LAVENDER_GREY}
+                                    placeholderTextColor={COLORS.LAVENDER_GREY}
                                     cursorColor={COLORS.PRIMARY_COLOR}
-                                    style={[Styles.height56, Styles.flexOne, Styles.poppinsRegular, Styles.fontSize14, Styles.paddingLeft16]} />
+                                    style={[Styles.height56, Styles.flexOne, Styles.poppinsRegular, Styles.fontSize14, Styles.paddingLeft16,Styles.colorBlack]} />
                             </View>
                             <View>
                                 {

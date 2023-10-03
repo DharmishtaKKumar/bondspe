@@ -14,7 +14,6 @@ import { View, FlatList, SafeAreaView, Image, Text, KeyboardAvoidingView, Scroll
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { CustomHeader, CustomTab } from '../../../Navigator/Tab';
 import { Statusbar } from '../../Components/Banner';
-import { FundCard } from '../../Components/Cards';
 import { RadioGroup, AmountTextInput, OTPInput, SectionTitle } from '../../Components/FormElement';
 import { AmountChip, Chip } from '../../Components/Chip';
 import { PrimaryButton } from '../../Components/Button';
@@ -93,6 +92,16 @@ export default function FundSummary(props) {
         _setSuffixesDate();
     }, [sipDate]);
 
+
+    // text input functions for focus
+    const _onFocusAnimation = (data) => {
+        setFocusId(data);
+    };
+
+    // text input functions for blur
+    const _onBlurAnimation = () => {
+        setFocusId('');
+    };
     // handle select tab 
     function _handleSelectTab(id) {
         setSelectedTab(id);
@@ -135,6 +144,7 @@ export default function FundSummary(props) {
 
     // handling sip date picker
     function _handleDatePicker(date) {
+        console.log('sip data ::=>', date);
         setSipDate(date.toString());
         setSipCalendarVisible(false);
     }
@@ -147,7 +157,7 @@ export default function FundSummary(props) {
 
     }
 
-    
+
     // handle update OTP
     const _handleUpdateOtp = (status, data) => {
         setOtpError('');
@@ -204,7 +214,7 @@ export default function FundSummary(props) {
                                     resizeMode='contain' />
                                 <View style={[Styles.paddingLeft14, Styles.flexOne]}>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter]}>
-                                        Aditya Birla Sun Life Digital India Fund Direct Growth 
+                                        Aditya Birla Sun Life Digital India Fund Direct Growth
                                     </Text>
                                 </View>
                             </View>
@@ -238,7 +248,6 @@ export default function FundSummary(props) {
                                 error={sipError}
                                 focusId={focusId}
                                 inputRef={sipRef}
-                                selectionColor={COLORS.GREY}
                                 keyboardType={'number-pad'}
                                 maxLength={7}
                                 returnKeyType={'done'}
@@ -309,7 +318,7 @@ export default function FundSummary(props) {
                                         {
                                             (second > 0) ?
                                                 <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLightBlack]}>
-                                                    Time remaining {second}
+                                                    Time remaining {second} {(second > 1) ? 'seconds' : 'second'}
                                                 </Text>
                                                 :
                                                 <View />
@@ -379,11 +388,15 @@ export default function FundSummary(props) {
                     }
 
                     {/* mandate button or invest now button */}
+
                     < View style={[Styles.marginBottom16, Styles.paddingHorizontal16, Styles.marginTop32]}>
                         <PrimaryButton label={(mandate || selectedTab == 1) ? "Invest now" : "Create mandate"}
                             loading={apiLoading}
+                            // isDisabled={((selectedTab == 0 && sip <= 0) || (selectedTab == 1 && lumpsum <= 0))}
                             onPress={() => _handleMandate()} />
                     </View>
+
+
                 </ScrollView>
 
                 {/* sip calender modal */}

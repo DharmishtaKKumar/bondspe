@@ -46,7 +46,7 @@ export default function TabHeader(props) {
                 {/* user name */}
                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack, Styles.marginLeft8]}
                     numberOfLines={1}>
-                    Hello Yeshu Gajanan Deshmukh llajajdljlk fj
+                    Hello John Doe
                 </Text>
             </View>
 

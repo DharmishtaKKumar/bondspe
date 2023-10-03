@@ -203,6 +203,7 @@ export default function PersonalDetails(props) {
     // const handle pan
     const _handleContinue = () => {
         const is_valid = validateFields();
+        navigation.navigate('addressDetail');
         if (is_valid) {
             navigation.navigate('addressDetail');
         }
@@ -405,12 +406,12 @@ export default function PersonalDetails(props) {
                                             setOtp(value);
                                         }} />
 
-                                    <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16]}>
+                                    <View style={[Styles.row,Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
                                         {
                                             (second > 0) ?
                                                 <Fragment>
                                                     <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
-                                                        Time remaining {second}s
+                                                        Time remaining {second} {(second > 1) ? 'seconds' : 'second'}
                                                     </Text>
                                                 </Fragment>
                                                 :

@@ -17,7 +17,9 @@ import { CustomHeader, CustomTab } from "../../../Navigator/Tab";
 import { OrderCard } from "../../Components/Cards";
 import { OrderFilterModal } from "../../Components/Modal";
 
-TAB = [
+
+// tab data
+const TAB = [
     {
         id: 0,
         label: 'Life goals'
@@ -28,7 +30,9 @@ TAB = [
     },
 ];
 
-LIFE_GOAL = [
+
+// life goal data
+const LIFE_GOAL = [
     {
         id: 0,
         image: require("../../../Assets/images/life_goal.png"),
@@ -75,7 +79,8 @@ LIFE_GOAL = [
     },
 ]
 
-INDIVIDUAL_FUND = [
+// individual fund data
+const INDIVIDUAL_FUND = [
     {
         id: 0,
         image: require("../../../Assets/images/birla.png"),
@@ -131,7 +136,7 @@ export default function OrdersListing(props) {
     // useState variable
     const [selectedTab, setSelectedTab] = useState(0);
     const [filterModalVisible, setFilterModalVisible] = useState(false);
-    const [selectedFilterId, setSelectedFilterId] = useState(null);
+    const [selectedFilterId, setSelectedFilterId] = useState([null]);
 
     //handling the selection of tab
     const _handleSelectTab = (id) => {
@@ -157,10 +162,13 @@ export default function OrdersListing(props) {
             </View>
 
             {/* tab bar */}
-            <CustomTab data={TAB}
-                selectedTab={selectedTab}
-                type={1 && 2}
-                onPress={_handleSelectTab} />
+            <View>
+                <CustomTab data={TAB}
+                    selectedTab={selectedTab}
+                    type={1 && 2}
+                    onPress={_handleSelectTab} />
+            </View>
+
 
             <View style={[Styles.paddingTop32, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween, Styles.paddingBottom4]}>
                 <Text style={[Styles.fontSize16, Styles.paddingTop2, Styles.poppinsMedium, Styles.lineHeight25, Styles.colorBlack]}>
@@ -211,13 +219,13 @@ export default function OrdersListing(props) {
                 </View>
             </ScrollView>
 
-            {/* modal */}
+            {/* order filter modal*/}
             {
-                filterModalVisible == true &&
+                (filterModalVisible) == true &&
                 <OrderFilterModal
                     show={filterModalVisible}
                     onClose={() => _closeFilterModal(false)}
-                    selectedId = {selectedFilterId}
+                    selectedId={selectedFilterId}
                     onChangeFilter={_handleChangeFilter}
                 />
             }

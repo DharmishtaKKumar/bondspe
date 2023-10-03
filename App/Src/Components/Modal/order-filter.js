@@ -1,7 +1,7 @@
 
 /* 
-    File: sort-fund.js
-    Description: sort fund filter modal
+    File: order-filter.js
+    Description: order filter modal
     Author URI : https://evoqins.com
     Integration: NA
     Version: V1.1
@@ -9,17 +9,18 @@
 
 import React, { useState, useEffect } from "react";
 import { View, Text, Modal, TouchableWithoutFeedback, FlatList, ScrollView, TouchableOpacity } from "react-native";
-import { useNavigation } from "@react-navigation/native";
 
 //manual imports 
-import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { Styles, CONSTANTS } from "../../../Theme";
 import { FilterChip } from "../Chip";
 import { PrimaryButton, SecondaryButton } from "../Button";
-import { isAnimated } from "react-native-reanimated/lib/typescript/reanimated2/hook/utils";
 
-STATUS = [
+
+
+// status data
+const STATUS = [
     {
-        id: 0,
+        id: null,
         name: 'All'
     },
     {
@@ -40,9 +41,11 @@ STATUS = [
     },
 ];
 
-TYPE = [
+
+// type data
+const TYPE = [
     {
-        id: 0,
+        id: null,
         name: 'All'
     },
     {
@@ -63,50 +66,76 @@ TYPE = [
 
 export default function OrderFilterModal(props) {
 
-    // navigation declaration
-    const navigation = useNavigation();
 
     //useState variables
     const [visible, setVisible] = useState(props.show);
-    const [selectedPayment, setSelectedPayment] = useState([]);
-    const [selectedType, setSelectedType] = useState([]);
+    const [selectedPayment, setSelectedPayment] = useState([null]);
+    const [selectedType, setSelectedType] = useState([null]);
     const [apiLoading, setApiLoading] = useState(false);
     const [selectedId, setSelectedId] = useState(props.selectedId);
 
 
+    // initial handel show filter modal
     useEffect(() => {
         setVisible(props.show);
     }, [props.show]);
 
+    // handel selection of tab id
     useEffect(() => {
         setSelectedId(props.selectedId);
     }, [props.selectedId]);
 
+    // handel selection payment status filter
     const _onSelectPayment = (id, is_active) => {
+        //selection of All 
+        if (id == null) {
+            setSelectedPayment([null]);
+            return false;
+        }
         if (is_active == true) {
-            //unselection of ids
+            //remove of ids
             let item_id = selectedPayment.indexOf(id);
             let new_arr = [...selectedPayment];
             new_arr.splice(item_id, 1);
+
             new_arr.length == 0 ? setSelectedPayment([null]) : setSelectedPayment(new_arr);
         } else {
             //selection of ids
-            selectedPayment.push(id);
-            setSelectedPayment([...selectedPayment]);
+            let new_arr = [...selectedPayment];
+            let select_all = new_arr.includes(null);
+            if (select_all) {
+                new_arr.splice(0, 1);
+            }
+            new_arr.push(id);
+            new_arr.length == STATUS.length - 1 ? setSelectedPayment([null]) : setSelectedPayment(new_arr);
         }
     }
 
+
+
+    // handel selection of order type filter
     const _onSelectType = (id, is_active) => {
+       //selection of All 
+        if (id == null) {
+            setSelectedType([null]);
+            return false;
+        }
         if (is_active == true) {
-            //unselection of ids
+            //remove of ids
             let item_id = selectedType.indexOf(id);
             let new_arr = [...selectedType];
             new_arr.splice(item_id, 1);
+
             new_arr.length == 0 ? setSelectedType([null]) : setSelectedType(new_arr);
         } else {
             //selection of ids
-            selectedType.push(id);
-            setSelectedType([...selectedType]);
+            let new_arr = [...selectedType];
+            let select_all = new_arr.includes(null);
+            if (select_all) {
+                new_arr.splice(0, 1);
+            }
+            new_arr.push(id);
+            new_arr.length == STATUS.length - 1 ? setSelectedType([null]) : setSelectedType(new_arr);
         }
     }
 
@@ -115,10 +144,12 @@ export default function OrderFilterModal(props) {
         props.onClose();
     }
 
+    // handle cancel
     const _handleCancel = () => {
         props.onClose();
     }
 
+    // handel apply
     function _handleApplyButton() {
         props.onChangeFilter(selectedId);
         props.onClose();
@@ -171,6 +202,7 @@ export default function OrderFilterModal(props) {
                                     <View style={[Styles.marginBottom8]}>
                                         <FilterChip
                                             chip={item}
+                                            type={1}
                                             selections={selectedPayment}
                                             onSelect={_onSelectPayment}
                                         />
@@ -195,6 +227,7 @@ export default function OrderFilterModal(props) {
                                     <View style={[Styles.marginBottom8]}>
                                         <FilterChip
                                             chip={item}
+                                            type={2}
                                             selections={selectedType}
                                             onSelect={_onSelectType}
                                         />

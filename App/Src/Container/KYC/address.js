@@ -1,15 +1,18 @@
 /*
-    File: address-details.js
-    Description:  address details screen
+    File: address.js
+    Description:  address details screen for kyc
     Author URL: https://evoqins.com
     Integration: NA
     Version:V1.1
 */
 
+
+
 import React, { useState, useRef, useEffect } from 'react';
 import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 
+// manual import
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from '../../../Navigator/Tab';
@@ -422,29 +425,7 @@ export default function Address() {
                             title={'Country'}
                             error={countryIdError}
                             onSelect={(id, status) => _handleDropdown(id, status, 3)} />
-                        {/* <CustomTextInput id={'country'}
-                            placeholder={'Country'}
-                            value={country}
-                            autoCapitalize=''
-                            focusId={focusId}
-                            editable={true}
-                            inputRef={countryRef}
-                            placeholderTextColor={COLORS.LIGHT_GREY}
-                            onFocus={() => _onFocusAnimation('country')}
-                            onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => addressOneRef.current.focus()}
-                            returnKeyType={'next'}
-                            autoCompleteType={'off'}
-                            error={countryError}
-                            icon={'child-arrow'}
-                            iconColor={COLORS.BLACK}
-                            selectionColor={COLORS.GREY}
-                            maxLength={null}
-                            onChangeText={value => {
-                                setCountry(value);
-                            }}
-                        /> */}
-
+                       
                         <CustomTextInput id={'addressOne'}
                             label={'Address line 1*'}
                             placeholder={'202, Madhav Apts, Jawahar Road.....'}
@@ -755,7 +736,7 @@ export default function Address() {
                                 />
                             }
                             {
-                                (addressProofId == 1 || setAddressProofId == 2) &&
+                                (addressProofId == 1 || addressProofId == 2) &&
 
                                 <View style={[Styles.row]}>
                                     <View style={[Styles.flexTwo]}>

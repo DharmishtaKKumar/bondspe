@@ -88,6 +88,14 @@ const GOAL_DATA = [
     }
 ];
 
+const CALCULATOR_DATA = [
+    {
+        sip: 1000,
+        lumpsum: 1000,
+        tenure: 15
+    }
+]
+
 
 export default function Home() {
 
@@ -177,7 +185,7 @@ export default function Home() {
 
                 <ScrollView bounces={false}
                     overScrollMode={'never'}
-                    keyboardShouldPersistTaps= {'always'}
+                    keyboardShouldPersistTaps={'always'}
                     contentContainerStyle={Styles.flexGrowOne}
                     showsVerticalScrollIndicator={false}>
 
@@ -233,15 +241,16 @@ export default function Home() {
                     {/* explore top funds */}
                     <View style={[Styles.marginTop24]}>
                         <SectionTitle title={'Explore top fund’s'} />
-                        <View style={[Styles.paddingHorizontal16]}>
+                        <View style={[Styles.fullWidth]}>
                             <FlatList data={FUND_DATA}
                                 bounces={false}
                                 showsVerticalScrollIndicator={false}
                                 showsHorizontalScrollIndicator={false}
-                                keyboardShouldPersistTaps= {'always'}
+                                keyboardShouldPersistTaps={'always'}
                                 horizontal={true}
                                 overScrollMode={'never'}
                                 keyExtractor={(item, i) => `key-${i}`}
+                                contentContainerStyle={[Styles.paddingHorizontal16]}
                                 renderItem={({ item }) => {
                                     return (
                                         <FundCard data={item}
@@ -293,7 +302,8 @@ export default function Home() {
 
                     {/* sip/ lumpsum calculator */}
                     <View style={[Styles.marginTop24]}>
-                        <Calculator type={1} />
+                        <Calculator type={1}
+                            />
                     </View>
 
 
