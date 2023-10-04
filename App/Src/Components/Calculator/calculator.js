@@ -153,7 +153,7 @@ export default function Calculator(props) {
         setIndexFund(future_value);
         setTotalAmount(total_investment.toFixed(2));
         setTotalReturn(total_return.toFixed(2));
-     
+
     }
 
     // calculate lumsum 
@@ -168,7 +168,7 @@ export default function Calculator(props) {
         setIndexFund(future_value.toFixed(2));
         setTotalAmount(principal_amount.toFixed(2));
         setTotalReturn(total_return.toFixed(2));
-       
+
     }
 
     // calculate other fund 
@@ -242,7 +242,6 @@ export default function Calculator(props) {
 
                 {/* custom tab bar */}
                 <CustomTab data={TAB_DATA}
-                type={1}
                     selectedTab={selectTabRef.current}
                     onPress={_handleSelectTab} />
 
@@ -448,8 +447,8 @@ export default function Calculator(props) {
                 }
 
                 {
-                //calculator details for the calculator file
-                (props.type == 3) &&
+                    //calculator details for the calculator file
+                    (props.type == 3) &&
                     <View style={[Styles.marginHorizontal16, Styles.backgroundColorSmokeWhite, Styles.padding16, Styles.borderRadius16]}>
                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>
                             Returns Breakdown

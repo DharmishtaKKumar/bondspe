@@ -136,7 +136,6 @@ export default function Home() {
     // handle navigation
     function _handleKyc() {
         navigation.navigate('verifypan');
-        // navigation.navigate('ipvScreen');
     }
 
     // handle welcome modal

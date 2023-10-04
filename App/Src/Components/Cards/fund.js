@@ -44,9 +44,12 @@ function FundCard(props) {
                     {props.label}
                 </Text>
                 <View style={[Styles.row]}>
-                    <Text style={[Styles.fontSize12, Styles.paddingTop2, Styles.lineHeight20, Styles.InterMedium, Styles.colorBlack]} >
-                        {props.symbol}
-                    </Text>
+                    {
+                        (props.symbol != null) &&
+                        <Text style={[Styles.fontSize12, Styles.paddingTop2, Styles.lineHeight20, Styles.InterMedium, Styles.colorBlack]} >
+                            {props.symbol} {''}
+                        </Text>
+                    }
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, props.value == `36.19%` ? [Styles.colorGreen] : [Styles.colorBlack]]}>
                         {props.value}
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>

@@ -388,7 +388,7 @@ export default function FundSummary(props) {
 
                     {/* mandate button or invest now button */}
 
-                    < View style={[Styles.marginBottom16, Styles.paddingHorizontal16, Styles.marginTop32]}>
+                    < View style={[Styles.paddingHorizontal16, Styles.marginVertical32]}>
                         <PrimaryButton label={(mandate || selectedTab == 1) ? "Invest now" : "Create mandate"}
                             loading={apiLoading}
                             // isDisabled={((selectedTab == 0 && sip <= 0) || (selectedTab == 1 && lumpsum <= 0))}

@@ -32,9 +32,12 @@ export default function ExecutedSIPCard(props) {
                     {props.title}
                 </Text>
                 <View style={[Styles.row]}>
-                    <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.InterMedium, Styles.colorBlack]}>
-                        {props.symbol}
-                    </Text>
+                    {
+                        (props.symbol != null) &&
+                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.InterMedium, Styles.colorBlack]}>
+                            {props.symbol} {''}
+                        </Text>
+                    }
                     <Text style={[Styles.fontSize16, Styles.poppinsSemiBold, Styles.lineHeight26, props.value == 'Success' ? Styles.colorGreen : props.value == 'Failed' ? Styles.colorTomatoRed : Styles.colorBlack]}>
                         {props.value}
                     </Text>
@@ -49,7 +52,7 @@ export default function ExecutedSIPCard(props) {
                 <Image source={props.data.image}
                     style={[Styles.heightWidth44]} />
 
-                  <View style={[Styles.flexOne, Styles.paddingLeft8]}>
+                <View style={[Styles.flexOne, Styles.paddingLeft8]}>
                     <Text style={[Styles.fontSize14, Styles.poppinsSemiBold, Styles.lineHeight24, Styles.colorBlack]}>
                         {props.data.title}
                     </Text>
@@ -73,8 +76,8 @@ export default function ExecutedSIPCard(props) {
                 <View style={[Styles.paddingHorizontal16, Styles.backgroundColorPeach, Styles.borderRadius24, Styles.marginHorizontal16, Styles.paddingVertical4, Styles.marginBottom16]}>
                     <Text style={[Styles.fontSize12, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorTomatoRed]}>
                         Failed due to server problem
-                        </Text>
-                    </View>
+                    </Text>
+                </View>
             }
         </View>
     )
