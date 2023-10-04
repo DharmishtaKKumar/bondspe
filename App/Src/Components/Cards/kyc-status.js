@@ -23,7 +23,6 @@ function KYCStatusCard(props) {
 
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-            disabled={true}
             onPress={_handleNavigation}>
             <ImageBackground source={require('../../../Assets/images/kyc_status.png')}
                 style={[Styles.width328, Styles.height130, Styles.backgroundColorBlue, Styles.borderRadius12]}>

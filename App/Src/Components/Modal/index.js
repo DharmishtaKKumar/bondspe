@@ -20,11 +20,12 @@ import Occupation from "./occupation";
 import IncomeSource from "./income-source";
 import Country from "./country";
 import State from "./state";
+import AddressProof from "./address-proof";
 
 
 
 export {
     WelcomeModal, AMCFilterModal, FundSortModal, FundMangerModal, SIPDatesModal, OrderStatusModal,
-    CustomCalender, OrderFilterModal, IndexFundModal, HoldingsFilterModal, Occupation, IncomeSource, Country, State
+    CustomCalender, OrderFilterModal, IndexFundModal, HoldingsFilterModal, Occupation, IncomeSource, Country, State, AddressProof
 }
 
