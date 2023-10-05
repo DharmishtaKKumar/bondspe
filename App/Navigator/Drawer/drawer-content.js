@@ -129,7 +129,7 @@ export default function DrawerContent({ navigation }) {
                     </TouchableOpacity>
 
 
-                  
+
                     {/* Profile */}
                     <DrawerItem label={'Profile'}
                         navigationId={'profile'}
@@ -138,12 +138,12 @@ export default function DrawerContent({ navigation }) {
 
                     {/* Orders */}
                     <DrawerItem label={'Orders'}
-                        navigationId={''}
+                        navigationId={'orders'}
                         icon={'orders'} />
 
                     {/* Manage SIPs */}
                     <DrawerItem label={'Manage SIPs'}
-                        navigationId={''}
+                        navigationId={'manageSip'}
                         icon={'manage-sip'} />
 
                     {/* Bank Accounts */}
@@ -162,9 +162,9 @@ export default function DrawerContent({ navigation }) {
                         icon={'reports'} />
 
                     {/* Bank Accounts */}
-                    {/* <DrawerItem label={'Risk profiling'}
+                    <DrawerItem label={'Risk profiling'}
                         navigationId={'personalFinance'}
-                        icon={'manage-risk'} /> */}
+                        icon={'manage-risk'} />
 
                     {/* calculator */}
                     <DrawerItem label={'Calculator'}
@@ -185,14 +185,14 @@ export default function DrawerContent({ navigation }) {
 
                     {/* Support */}
                     <DrawerItem label={'Support'}
-                        navigationId={''}
+                        navigationId={'support'}
                         icon={'support'} />
 
-                    {/* About us 
-                   <DrawerItem label={'FAQ'}
+                    {/* FAQ */}
+                    <DrawerItem label={'FAQ'}
                         navigationId={'faqPage'}
                         icon={'faq-icon'} />
-                    */}
+
 
                     {/* Login / Signup */}
                     {
@@ -203,7 +203,7 @@ export default function DrawerContent({ navigation }) {
                                 icon={'login'} />
                         </Fragment>
                     }
-                    
+
                     <View>
                         <TouchableOpacity style={[Styles.marginTop58]} activeOpacity={CONSTANTS.activeOpacity}>
                             <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.underLine, Styles.marginLeft22]}>

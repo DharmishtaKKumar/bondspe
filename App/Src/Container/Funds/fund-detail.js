@@ -217,7 +217,7 @@ export default function FundDetail(props) {
                                     <View style={[Styles.row, Styles.alignItemsCenter1]}>
                                         {
                                            (props.symbol != null) &&
-                                                <Text style={[Styles.fontSize14, Styles.lineHeight, Styles.interSemiBold, Styles.colorBlack]}>
+                                                <Text style={[Styles.fontSize14, Styles.lineHeight19, Styles.interSemiBold, Styles.colorBlack]}>
                                                     {props.symbol}{' '}
                                                 </Text>
                                         }
@@ -349,7 +349,8 @@ export default function FundDetail(props) {
             <Statusbar />
 
             {/* custom header */}
-            <CustomHeader type={1} />
+            <CustomHeader type={1}
+            label={'Fund detail'} />
 
             <ScrollView bounces={false}
                 overScrollMode={'never'}

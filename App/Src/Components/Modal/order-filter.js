@@ -135,7 +135,7 @@ export default function OrderFilterModal(props) {
                 new_arr.splice(0, 1);
             }
             new_arr.push(id);
-            new_arr.length == STATUS.length - 1 ? setSelectedType([null]) : setSelectedType(new_arr);
+            new_arr.length == TYPE.length - 1 ? setSelectedType([null]) : setSelectedType(new_arr);
         }
     }
 

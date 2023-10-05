@@ -164,7 +164,7 @@ export default function OrdersListing(props) {
             {/* tab bar */}
             <View style={[Styles.flexGrowOne]}>
                 <CustomTab data={TAB}
-                    type={2}
+                    spaceAround={true}
                     selectedTab={selectedTab}
                     onPress={_handleSelectTab} />
             </View>

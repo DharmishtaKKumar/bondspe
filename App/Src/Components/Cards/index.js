@@ -19,10 +19,14 @@ import CancelledSIPCard from "./cancelled-sip";
 import OrderCard from "./order";
 import FundOrderCard from "./fund-order";
 import KYCStepProgressCard from "./kyc-step-progress";
-// import UpdatePhoneModal from "./update-phone2";
 import NotificationCard from "./notification";
 import RateCard from './score-card';
 import ProgressBarCard from "./progress-bar";
 import TicketCard from "./ticket";
+import ExternalFundCard from "./external-fund";
 
-export { FundCard, GoalCard, FundCategoryCard, KYCStatusCard, InvestmentSummaryCard, KYCStepProgressCard, RateCard, ProgressBarCard, PortfolioCard, ExecutedSIPCard, InvestedSipCard, CancelledSIPCard, OrderCard, FundOrderCard, NotificationCard, TicketCard}
+export {
+    FundCard, GoalCard, FundCategoryCard, KYCStatusCard, InvestmentSummaryCard, KYCStepProgressCard, RateCard, ProgressBarCard,
+    PortfolioCard, ExecutedSIPCard, InvestedSipCard, CancelledSIPCard, OrderCard, FundOrderCard, NotificationCard, TicketCard,
+    ExternalFundCard
+}

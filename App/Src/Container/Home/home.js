@@ -137,7 +137,6 @@ export default function Home() {
     function _handleKyc() {
         console.log('handle kyc flow');
         navigation.navigate('verifypan');
-        // navigation.navigate('ipvScreen');
     }
 
     // handle welcome modal

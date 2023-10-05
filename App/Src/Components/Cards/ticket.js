@@ -50,7 +50,7 @@ export default function TicketCard(props) {
                     <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
                         Status
                     </Text>
-                    <Text style={[Styles.fontSize14, Styles.lineHeight22,Styles.poppinsSemiBold, props.data.status == 'Open' ? [Styles.colorDarkGreen] : [Styles.colorTomatoRed]]}>
+                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsSemiBold, props.data.status == 'Open' ? [Styles.colorDarkGreen] : [Styles.colorTomatoRed]]}>
                         {props.data.status}
                     </Text>
                 </View>

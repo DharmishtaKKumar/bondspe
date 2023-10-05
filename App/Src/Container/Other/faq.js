@@ -50,36 +50,37 @@ export default function FAQ(props) {
             <CustomHeader type={1}
                 label={"FAQ"} />
 
-            <ScrollView bounces={false}
-                overScrollMode={'never'}
-                showsVerticalScrollIndicator={false}>
 
-                {/* title */}
-                {/* <SectionTitle style={[Styles.marginTop4]}
+            {/* title */}
+            {/* <SectionTitle style={[Styles.marginTop4]}
                     bottom={8}
                     title={'Categories'} /> */}
 
-                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.paddingTop12]}>
-                    <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack]}>
-                        Categories
-                    </Text>
-                </View>
+            <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.paddingTop12]}>
+                <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack]}>
+                    Categories
+                </Text>
+            </View>
 
-                {/* chip-list card */}
-                <View>
-                    <ChipList label={''}
-                        data={SAMPLE_CHIP_DATA}
-                        selected={selectedChip}
-                        containerStyle={[Styles.fullWidth]}
-                        onSelectItem={_handleChipSelection} />
-                </View>
+            {/* chip-list card */}
+            <View style={[Styles.marginBottom4]}> 
+                <ChipList label={''}
+                    data={SAMPLE_CHIP_DATA}
+                    selected={selectedChip}
+                    containerStyle={[Styles.fullWidth]}
+                    onSelectItem={_handleChipSelection} />
+            </View>
 
+            <ScrollView bounces={false}
+                overScrollMode={'never'}
+                showsVerticalScrollIndicator={false}>
+                    
                 {/* accordion */}
                 <View style={[Styles.marginTop16]}>
                     <CustomAccordion enableMarginHorizontal={true} />
                 </View>
-
             </ScrollView>
-        </SafeAreaView>
+
+        </SafeAreaView >
     )
 }
