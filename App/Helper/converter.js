@@ -10,13 +10,11 @@ function round(num, decimalPlaces = 0) {
 export const _formatToRupees = (val) => {
     var amount = Number(val).toFixed();
     amount = amount.toString();
-    console.log("amount ::=>", amount);
     var last_three = amount.substring(amount.length - 3);
     var other_numbers = amount.substring(0, amount.length - 3);
     if (other_numbers != '')
         last_three = ',' + last_three;
     var res = other_numbers.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + last_three;
-    console.log('res ::=>', res);
     return res;
 }
 

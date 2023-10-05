@@ -12,7 +12,7 @@ import { View, Text, Modal, TouchableOpacity, TouchableWithoutFeedback, FlatList
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { Country, IncomeSource, Occupation, State, AddressProof } from "../Modal";
+import { Country, IncomeSource, Occupation, State, AddressProof, AccountProof, Relation } from "../Modal";
 
 export default function Dropdown(props) {
 
@@ -22,23 +22,41 @@ export default function Dropdown(props) {
     const [country, setCountry] = useState(null);
     const [state, setState] = useState(null);
     const [addressProof, setAddressProof] = useState(null);
+    const [bankAccountProof, setBankAccountProof] = useState(null);
+    const [relation, setRelation] = useState(null);
     const [placeholder, setPlaceholder] = useState(props.placeholder);
     const [value, setValue] = useState('');
     const [showModal, setShowModal] = useState(false);
 
 
-    // handel dropdown modal
+    useEffect(() => {
+        if (props.type == 'occupation') {
+            setOccupationId(props.selectedId);
+        } else if (props.type == 'incomeSource') {
+            setIncomeSource(props.selectedId);
+        } else if (props.type == 'country') {
+            setCountry(props.selectedId);
+        } else if (props.type == 'state') {
+            setState(props.selectedId);
+        } else if (props.type == 'bankAccountProof') {
+            setBankAccountProof(props.selectedId);
+        } else if (props.type == 'relation') {
+            setRelation(props.selectedId);
+        }
+    }, [props.selectedId]);
+
+    // handle dropdown modal
     const _handleModal = (status) => {
         setShowModal(status)
         console.log('pressed')
     }
 
-    // handel close modal
+    // handle close modal
     const _closeModal = (status, id) => {
         setShowModal(status);
     }
 
-    // handel dropdown
+    // handle dropdown
     const _handleDropdowns = (status, id, name) => {
         setValue(name);
         props.onSelect(status, id, name);
@@ -111,7 +129,19 @@ export default function Dropdown(props) {
                                                     selectedId={addressProof}
                                                     onSelect={_handleDropdowns} />
                                                 :
-                                                null
+                                                (props.type == 'bankAccountProof') ?
+                                                    <AccountProof show={showModal}
+                                                        onClose={() => _closeModal(false)}
+                                                        selectedId={bankAccountProof}
+                                                        onSelect={_handleDropdowns} />
+                                                    :
+                                                    (props.type == 'relation') ?
+                                                        <Relation show={showModal}
+                                                            onClose={() => _closeModal(false)}
+                                                            selectedId={relation}
+                                                            onSelect={_handleDropdowns} />
+                                                        :
+                                                        null
                         )
 
                     }

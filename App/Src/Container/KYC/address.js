@@ -33,19 +33,25 @@ export default function Address(props) {
     const stateRef = useRef();
     const cityRef = useRef();
     const pincodeRef = useRef();
+
+    // useRef variables for corresponding address 
     const corresCountryRef = useRef();
     const corresAddressOneRef = useRef();
     const corresAddressTwoRef = useRef();
     const corresStateRef = useRef();
     const corresCityRef = useRef();
     const corresPincodeRef = useRef();
+
+    // useRef variables for addressProof 
     const addressProofRef = useRef();
     const voterIdRef = useRef();
 
     //useState variables
     const [is_kyc_complaint, set_kyc_complaint] = useState(props.route.params.status);
     const [apiLoading, setApiLoading] = useState(false);
-    const [country, setCountry] = useState('');
+
+    // useState variables for address 
+    const [countryId, setCountryId] = useState('');
     const [countryError, setCountryError] = useState('');
     const [addressOne, setAddressOne] = useState('');
     const [addressOneError, setAddressOneError] = useState('');
@@ -58,7 +64,7 @@ export default function Address(props) {
     const [pincode, setPincode] = useState('');
     const [pincodeError, setPincodeError] = useState('');
     const [focusId, setFocusId] = useState('');
-    const [countryId, setCountryId] = useState('');
+
     const [countryIdError, setCountryIdError] = useState('');
     const [stateId, setStateId] = useState('');
     const [stateIdError, setStateIdError] = useState('');
@@ -102,7 +108,6 @@ export default function Address(props) {
     useEffect(() => {
         setCountryError('');
     }, [countryId])
-
 
     // clear address one error
     useEffect(() => {
@@ -173,7 +178,7 @@ export default function Address(props) {
     useEffect(() => {
         setIssueDateError('')
     }, [issueDate])
-   
+
     // clear expiry date error
     useEffect(() => {
         setExpiryDateError('')
@@ -204,13 +209,12 @@ export default function Address(props) {
     const validateFields = () => {
 
         //validating address details
-        if (countryId.length == 0) {
+        if (countryId == 0 || countryId == null) {
             setCountryError('Country name is required');
-            countryRef.current.focus();
             return false;
         }
         if (addressOne.length == 0) {
-            setAddressOneError('Address is required');
+            setAddressOneError('Address line 1 is required');
             addressOneRef.current.focus();
             return false;
         }
@@ -220,7 +224,7 @@ export default function Address(props) {
             return false;
         }
         if (addressTwo.length == 0) {
-            setAddressTwoError('Address is required');
+            setAddressTwoError('Address line 2 is required');
             addressTwoRef.current.focus();
             return false;
         }
@@ -229,9 +233,13 @@ export default function Address(props) {
             addressTwoRef.current.focus();
             return false;
         }
-        if (stateId.length == 0) {
+        if (stateId.length == 0 || stateId == null) {
             setStateIdError('State is required');
-            stateRef.current.focus();
+            setTimeout(() => {
+                if (stateRef.current) {
+                    stateRef.current.focus();
+                }
+            }, 700);
             return false;
         }
         if (city.length == 0) {
@@ -254,62 +262,67 @@ export default function Address(props) {
             pincodeRef.current.focus();
             return false;
         }
-        if (is_kyc_complaint == false) {
-            //correspondance address validation
-            if (correspondanceAddress == true) {
-                if (corresCountry.length == 0) {
-                    setCorresCountryError('Country is required');
-                    // corresCountryRef.current.focus();
-                    return false;
-                }
-                if (corresAddressOne.length == 0) {
-                    setCorresAddressOneError('Address is required');
-                    corresAddressOneRef.current.focus();
-                    return false;
-                }
 
-                if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(corresAddressOne) == false) {
-                    setCorresAddressOneError('Please enter a valid address');
-                    addressOneRef.current.focus();
-                    return false;
-                }
-                if (corresAddressTwo.length == 0) {
-                    setCorresAddressTwoError('Address is required');
-                    corresAddressTwoRef.current.focus();
-                    return false;
-                }
-                if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(corresAddressTwo) == false) {
-                    setCorresAddressTwoError('Please enter a valid address');
-                    corresAddressTwoRef.current.focus();
-                    return false;
-                }
-                if (corresState.length == 0) {
-                    setCorresStateError('State is required');
-                    corresStateRef.current.focus();
-                    return false;
-                }
-                if (corresCity.length == 0) {
-                    setCorresCityError('City is required');
-                    corresCityRef.current.focus();
-                    return false;
-                }
-                if (/^\s*[a-zA-Z]{1}[0-9a-zA-Z][0-9a-zA-Z '-.=#/]*$/.test(corresCity) == false) {
-                    setCorresCityError('Please a valid city name');
-                    corresCityRef.current.focus();
-                    return false;
-                }
-                if (corresPincode.length == 0) {
-                    setCorresPincodeError('Pincode is required');
-                    corresPincodeRef.current.focus();
-                    return false;
-                }
-                if (/^[1-9][0-9]{5}$/.test(corresPincode) == false) {
-                    setCorresPincodeError('Enter a valid pincode');
-                    corresPincodeRef.current.focus();
-                    return false;
-                }
+        // correspondance address validation
+        if (correspondanceAddress == true) {
+            if (corresCountry == 0 || corresCountry == null) {
+                setCorresCountryError('Country is required');
+                return false;
+            }
+            if (corresAddressOne.length == 0) {
+                setCorresAddressOneError('Address line 1 is required');
+                corresAddressOneRef.current.focus();
+                return false;
             }
 
+            if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(corresAddressOne) == false) {
+                setCorresAddressOneError('Please enter a valid address');
+                addressOneRef.current.focus();
+                return false;
+            }
+            if (corresAddressTwo.length == 0) {
+                setCorresAddressTwoError('Address line 2 is required');
+                corresAddressTwoRef.current.focus();
+                return false;
+            }
+            if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(corresAddressTwo) == false) {
+                setCorresAddressTwoError('Please enter a valid address');
+                corresAddressTwoRef.current.focus();
+                return false;
+            }
+            if (corresState.length == 0) {
+                setCorresStateError('State is required');
+                setTimeout(() => {
+                    if (corresStateRef.current) {
+                        corresStateRef.current.focus();
+                    }
+                }, 700);
+
+                return false;
+            }
+            if (corresCity.length == 0) {
+                setCorresCityError('City is required');
+                corresCityRef.current.focus();
+                return false;
+            }
+            if (/^\s*[a-zA-Z]{1}[0-9a-zA-Z][0-9a-zA-Z '-.=#/]*$/.test(corresCity) == false) {
+                setCorresCityError('Please a valid city name');
+                corresCityRef.current.focus();
+                return false;
+            }
+            if (corresPincode.length == 0) {
+                setCorresPincodeError('Pincode is required');
+                corresPincodeRef.current.focus();
+                return false;
+            }
+            if (/^[1-9][0-9]{5}$/.test(corresPincode) == false) {
+                setCorresPincodeError('Enter a valid pincode');
+                corresPincodeRef.current.focus();
+                return false;
+            }
+        }
+
+        if (is_kyc_complaint == false) {
             //address proof validation
             if (addressProofId.length == 0) {
                 setAddressProofError('Address proof is required')
@@ -381,7 +394,7 @@ export default function Address(props) {
         if (status == true) {
             if (type == 1) {
                 setCountryId(id);
-                setCountryIdError('');
+                setCountryError('');
             } else if (type == 2) {
                 setStateId(id);
                 setStateIdError('');
@@ -398,7 +411,7 @@ export default function Address(props) {
         console.log('handledropdown', id, status, type)
     }
 
-    //  handel  Correspondance address
+    //  handle  Correspondance address
     function _handleCorAddress() {
         setCorresspondanceAddress(!correspondanceAddress);
     }
@@ -406,6 +419,7 @@ export default function Address(props) {
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
+
             {/* status bar */}
             <Statusbar />
 
@@ -440,6 +454,7 @@ export default function Address(props) {
                             type={'country'}
                             placeholder={'Select'}
                             title={'Country'}
+                            selectedId={countryId}
                             error={countryError}
                             onSelect={(id, status) => _handleDropdown(id, status, 1)} />
 
@@ -492,7 +507,7 @@ export default function Address(props) {
                                 <Dropdown label={'State*'}
                                     type={'state'}
                                     placeholder={'Select'}
-                                    // title={'State'}
+                                    selectedId={stateId}
                                     error={stateIdError}
                                     onSelect={(id, status) => _handleDropdown(id, status, 2)} />
 
@@ -558,7 +573,7 @@ export default function Address(props) {
                     </View>
 
                     {
-                        (correspondanceAddress == true && is_kyc_complaint == false) &&
+                        (correspondanceAddress == true) &&
                         // correspondance address inputs
                         <View>
                             <View style={[Styles.marginTop24]}>
@@ -571,6 +586,7 @@ export default function Address(props) {
                                     type={'country'}
                                     placeholder={'Select'}
                                     title={'Country'}
+                                    selectedId={corresCountry}
                                     error={corresCountryError}
                                     onSelect={(id, status) => _handleDropdown(id, status, 3)} />
 
@@ -620,7 +636,7 @@ export default function Address(props) {
                                         <Dropdown label={'State*'}
                                             type={'state'}
                                             placeholder={'Select'}
-                                            // title={'State'}
+                                            selectedId={corresState}
                                             error={corresStateError}
                                             onSelect={(id, status) => _handleDropdown(id, status, 4)} />
                                     </View>
@@ -748,17 +764,15 @@ export default function Address(props) {
                         </View>
                     }
 
-
-
+                    {/* primary button */}
+                    <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14]}>
+                        <PrimaryButton label={'Save & continue'}
+                            loading={apiLoading}
+                            isDisabled={false}
+                            onPress={_handlePrimaryButton} />
+                    </View>
                 </ScrollView>
 
-                {/* primary button */}
-                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14]}>
-                    <PrimaryButton label={'Save & continue'}
-                        loading={apiLoading}
-                        isDisabled={false}
-                        onPress={_handlePrimaryButton} />
-                </View>
 
 
             </KeyboardAvoidingView>

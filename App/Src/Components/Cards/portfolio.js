@@ -27,12 +27,12 @@ export default function PortfolioCard(props) {
     }, []);
 
 
-    // handel redeem
+    // handle redeem
     function _handelRedeem() {
         console.log();
     }
 
-    // handel invest more
+    // handle invest more
 
     function _handelInvestMore() {
         console.log();
