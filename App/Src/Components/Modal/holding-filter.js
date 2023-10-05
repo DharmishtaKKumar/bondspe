@@ -16,6 +16,10 @@ import { PrimaryButton, SecondaryButton } from "../Button";
 
 const TYPES = [
     {
+        id: null,
+        name: 'All'
+    },
+    {
         id: 1,
         name: 'Fund'
     },
@@ -27,7 +31,9 @@ const TYPES = [
 
 export default function HoldingsFilterModal(props) {
 
+    //useState variables
     const [visible, setVisible] = useState(props.show);
+    const [filterSelect, setFilterSelect] = useState([null]);
     const [selectedId, setSelectedId] = useState(props.selectedId);
 
     useEffect(() => {
@@ -40,8 +46,28 @@ export default function HoldingsFilterModal(props) {
     }
 
     // handling selections
-    const _onSelect = (id, status) => {
-        setSelectedId(id);
+    const _onSelect = (id, is_active) => {
+        if (id == null) {
+            setFilterSelect([null]);
+            return false;
+        }
+        if (is_active == true) {
+            //remove of ids
+            let item_id = filterSelect.indexOf(id);
+            let new_arr = [...filterSelect];
+            new_arr.splice(item_id, 1);
+
+            new_arr.length == 0 ? setFilterSelect([null]) : setFilterSelect(new_arr);
+        } else {
+            //selection of ids
+            let new_arr = [...filterSelect];
+            let select_all = new_arr.includes(null);
+            if (select_all) {
+                new_arr.splice(0, 1);
+            }
+            new_arr.push(id);
+            new_arr.length == TYPES.length - 1 ? setFilterSelect([null]) : setFilterSelect(new_arr);
+        }
     }
 
     //handle cancel 
@@ -53,7 +79,6 @@ export default function HoldingsFilterModal(props) {
     const _handleApply = () => {
         props.onChangeFilter(selectedId);
         props.onClose();
-
         console.log('selectedId', selectedId)
     }
 
@@ -102,7 +127,7 @@ export default function HoldingsFilterModal(props) {
                                         <FilterChip
                                             type={1}
                                             chip={item}
-                                            selections={[selectedId]}
+                                            selections={filterSelect}
                                             onSelect={_onSelect}
                                         />
                                     </View>

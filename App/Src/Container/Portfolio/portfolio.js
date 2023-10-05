@@ -10,6 +10,7 @@
 
 import React, { useState } from "react";
 import { View, Text, SafeAreaView, ScrollView, FlatList, TouchableOpacity } from "react-native";
+import { useNavigation } from '@react-navigation/native';
 
 //manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
@@ -66,9 +67,12 @@ HOLDINGS = [
 
 export default function Portfolio(props) {
 
+    const navigation = useNavigation();
+
     const [holdingsModalVisible, setHoldingsModalVisible] = useState(false);
-    const [holdingsId, setHoldingsId] = useState(null);
     const [typeId, setTypeId] = useState(null);
+
+    console.log('typeid', typeId)
 
     const _handleHoldingModal = (status) => {
         setHoldingsModalVisible(status);
@@ -81,13 +85,20 @@ export default function Portfolio(props) {
     // holding filter ID
     const _handleChangeFilter = async (id) => {
         setTypeId(id);
+        console.log('type', id)
+    }
+
+    const _handleOrder = () => {
+        navigation.navigate('orders')
     }
 
     const ProcessingCard = () => {
         return (
-            <TouchableOpacity style={[Styles.margin16, Styles.padding16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}>
+            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                style={[Styles.margin16, Styles.padding16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}
+                onPress={() => _handleOrder()}>
                 <View style={[Styles.row, Styles.spaceBetween]}>
-                    <View style={[Styles.row, Styles.alignItemsCenter,Styles.center, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.backgroundColorOrangeYellowLight]}>
+                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.center, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.backgroundColorOrangeYellowLight]}>
                         <Icon name={'clock'}
                             size={CONSTANTS.Width16}
                             color={COLORS.ORANGE_YELLOW}
@@ -95,16 +106,14 @@ export default function Portfolio(props) {
                         <Text style={[Styles.fontSize12, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorOrangeYellow]}>
                             Processing amount
                         </Text>
+                    </View>
+                    <Icon name={'child-arrow'}
+                        size={CONSTANTS.Width28}
+                        color={COLORS.BLACK}
+                        style={[Styles.transForm270]} />
 
-                    </View>
-                    <View style={[]}>
-                        <Icon name={'child-arrow'}
-                            size={CONSTANTS.Width28}
-                            color={COLORS.BLACK} 
-                            style={[Styles.transForm270]}/>
-                    </View>
                 </View>
-                <View style={[Styles.paddingTop8]}>
+                <View style={[Styles.paddingTop8, Styles.paddingLeft2]}>
                     <Text style={[Styles.fontSize18, Styles.lineHeight22, Styles.InterMedium, Styles.colorBlue]}>
                         ₹{''} <Text style={[Styles.fontSize18, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlue]}>
                             32,000 <Text style={[Styles.fontSize10, Styles.lineHeight21, Styles.colorLiteLightGrey]}>
