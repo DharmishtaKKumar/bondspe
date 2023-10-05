@@ -186,7 +186,6 @@ export default function Signup(props) {
                             multiline={false}
                             maxLength={10}
                             error={phoneError}
-                            selectionColor={COLORS.GREY}
                             onFocus={() => _onFocusAnimation('phone')}
                             onEndEditing={() => _onBlurAnimation()}
                             // onSubmitEditing={_handleGetOtp}

@@ -8,7 +8,7 @@
 */
 
 import React, { useEffect, useState, useRef } from "react";
-import { View, Text, Image, SafeAreaView, TouchableOpacity, FlatList, ScrollView } from "react-native";
+import { View, Text, SafeAreaView, TouchableOpacity, FlatList, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 //manual imports
@@ -16,19 +16,21 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { CustomHeader, CustomTab } from "../../../Navigator/Tab";
 import { OrderCard } from "../../Components/Cards";
 import { OrderFilterModal } from "../../Components/Modal";
+import { Statusbar } from "../../Components/Banner";
 
-TAB = [
-    {
-        id: 0,
-        label: 'Life goals'
-    },
-    {
-        id: 1,
-        label: 'Individual funds'
-    },
-];
 
-LIFE_GOAL = [
+// tab data
+const TAB = [{
+    id: 0,
+    label: 'Life goals'
+}, {
+    id: 1,
+    label: 'Individual funds'
+}];
+
+
+// life goal data
+const LIFE_GOAL = [
     {
         id: 0,
         image: require("../../../Assets/images/life_goal.png"),
@@ -75,7 +77,8 @@ LIFE_GOAL = [
     },
 ]
 
-INDIVIDUAL_FUND = [
+// individual fund data
+const INDIVIDUAL_FUND = [
     {
         id: 0,
         image: require("../../../Assets/images/birla.png"),
@@ -131,7 +134,7 @@ export default function OrdersListing(props) {
     // useState variable
     const [selectedTab, setSelectedTab] = useState(0);
     const [filterModalVisible, setFilterModalVisible] = useState(false);
-    const [selectedFilterId, setSelectedFilterId] = useState(null);
+    const [selectedFilterId, setSelectedFilterId] = useState([null]);
 
     //handling the selection of tab
     const _handleSelectTab = (id) => {
@@ -150,17 +153,22 @@ export default function OrdersListing(props) {
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}>
+
+            {/* status bar */}
+            <Statusbar />
+
             {/* navigation bar */}
-            <View style={[Styles.paddingBottom14]}>
-                <CustomHeader type={1}
-                    label={"Orders"} />
-            </View>
+            <CustomHeader type={1}
+                label={"Orders"} />
 
             {/* tab bar */}
-            <CustomTab data={TAB}
-                selectedTab={selectedTab}
-                type={1 && 2}
-                onPress={_handleSelectTab} />
+            <View style={[Styles.flexGrowOne]}>
+                <CustomTab data={TAB}
+                    spaceAround={true}
+                    selectedTab={selectedTab}
+                    onPress={_handleSelectTab} />
+            </View>
+
 
             <View style={[Styles.paddingTop32, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween, Styles.paddingBottom4]}>
                 <Text style={[Styles.fontSize16, Styles.paddingTop2, Styles.poppinsMedium, Styles.lineHeight25, Styles.colorBlack]}>
@@ -211,13 +219,13 @@ export default function OrdersListing(props) {
                 </View>
             </ScrollView>
 
-            {/* modal */}
+            {/* order filter modal*/}
             {
-                filterModalVisible == true &&
+                (filterModalVisible) == true &&
                 <OrderFilterModal
                     show={filterModalVisible}
                     onClose={() => _closeFilterModal(false)}
-                    selectedId = {selectedFilterId}
+                    selectedId={selectedFilterId}
                     onChangeFilter={_handleChangeFilter}
                 />
             }

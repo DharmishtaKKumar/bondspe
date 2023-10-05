@@ -102,9 +102,9 @@ export default function RiskAssessment() {
                 <ScrollView bounces={false}
                     overScrollMode={'never'}
                     keyboardShouldPersistTaps={'always'}
-                    contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom64]}
+                    contentContainerStyle={Styles.flexGrowOne}
                     showsVerticalScrollIndicator={false}>
-                    
+
                     {/* step progress card */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop12]}>
                         <KYCStepProgressCard totalStep={3}
@@ -112,59 +112,59 @@ export default function RiskAssessment() {
                     </View>
 
                     {/* title */}
-                    <SectionTitle style={[Styles.marginTop4, Styles.marginBottom8]}
+                    <SectionTitle style={[Styles.marginTop16, Styles.marginBottom8]}
                         title={'How much risk can you take?'} />
 
                     <View style={[Styles.paddingHorizontal16]}>
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorLightBlack]}>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight22, Styles.colorLightBlack]}>
                             3 questions that can help you know your risk appetite and demographic score
                         </Text>
                     </View>
 
-                    {/* Risk status */}
-                    <RadioGroup label={'When you think of the word "risk" which of the following words comes to mind first?'} 
-                        data={RISK_RADIO_DATA}
-                        numColumns={2}
-                        hasPrefix={true}
-                        prefixValue={'1. '}
-                        selectedItem={selectedRiskStatus}
-                        itemStyle={[Styles.marginTop8, Styles.marginBottom8]}
-                        textStyle={[Styles.InterMedium]}
-                        onSelectItem={_handleSelectRiskStatus}/>
-                    
-                    {/* on stock going down consistently */}
-                    <RadioGroup hasPrefix={true}
-                        prefixValue={'2. '}
-                        label={'Consider your stock investment going down consistently for three weeks time? What will you do?'} 
-                        data={STOCK_DROPPING_RADIO_DATA}
-                        numColumns={2}
-                        selectedItem={onDropOfStock}
-                        itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
-                        textStyle={[Styles.InterMedium]}
-                        onSelectItem={_handleSelectOnDropOfStock}/>
-                    
-                    {/* on stock going down consistently */}
-                    <RadioGroup hasPrefix={true}
-                        prefixValue={'3. '}
-                        label={'Consider your stock investment going down consistently for three weeks time? What will you do?'} 
-                        data={STOCK_DROPPING_RADIO_DATA}
-                        numColumns={2}
-                        selectedItem={dropOfStock}
-                        itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
-                        textStyle={[Styles.InterMedium]}
-                        onSelectItem={_handleSelectDropOfStock}/>
+                        {/* Risk status */}
+                        <RadioGroup label={'When you think of the word "risk" which of the following words comes to mind first?'}
+                            data={RISK_RADIO_DATA}
+                            numColumns={2}
+                            hasPrefix={true}
+                            prefixValue={'1. '}
+                            selectedItem={selectedRiskStatus}
+                            itemStyle={[Styles.marginTop8, Styles.marginBottom8]}
+                            textStyle={[Styles.InterMedium]}
+                            onSelectItem={_handleSelectRiskStatus} />
+
+                        {/* on stock going down consistently */}
+                        <RadioGroup hasPrefix={true}
+                            prefixValue={'2. '}
+                            label={'Consider your stock investment going down consistently for three weeks time? What will you do?'}
+                            data={STOCK_DROPPING_RADIO_DATA}
+                            numColumns={2}
+                            selectedItem={onDropOfStock}
+                            itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
+                            textStyle={[Styles.InterMedium]}
+                            onSelectItem={_handleSelectOnDropOfStock} />
+
+                        {/* on stock going down consistently */}
+                        <RadioGroup hasPrefix={true}
+                            prefixValue={'3. '}
+                            label={'Consider your stock investment going down consistently for three weeks time? What will you do?'}
+                            data={STOCK_DROPPING_RADIO_DATA}
+                            numColumns={2}
+                            selectedItem={dropOfStock}
+                            itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
+                            textStyle={[Styles.InterMedium]}
+                            onSelectItem={_handleSelectDropOfStock} />
 
                     {/* save button */}
-                        <View style={[ Styles.fullWidth, Styles.position, Styles.bottom0]}>
-                            <View style={[Styles.marginBottom24, Styles.marginHorizontal16, Styles.marginTop48,]}>
-                                <PrimaryButton label={"Save & continue"}
-                                    loading={false}
-                                    isDisabled={false}
-                                    onPress={_handleContinue} />
-                            </View>
-                        </View>
+                    <View style={[Styles.marginBottom24, Styles.marginHorizontal16, Styles.marginTop32]}>
+                        <PrimaryButton label={"Save & continue"}
+                            loading={false}
+                            isDisabled={false}
+                            onPress={_handleContinue} />
+                    </View>
                 </ScrollView>
             </KeyboardAvoidingView>
+
+
         </SafeAreaView>
     )
 }

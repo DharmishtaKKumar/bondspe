@@ -6,7 +6,7 @@
  * Version : v1.1
 */
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { View, Text, Image, SafeAreaView, TouchableOpacity, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import LinearGradient from "react-native-linear-gradient";
@@ -15,9 +15,10 @@ import LinearGradient from "react-native-linear-gradient";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { CustomHeader } from "../../../Navigator/Tab";
 import { Statusbar } from "../../Components/Banner";
-import { UpdatePhoneModal } from "../../Components/Cards";
+import { UpdatePhoneModal } from "../Other";
+// import { UpdatePhoneModal } from "../../Components/Cards";
 
-export default function Profile() {
+export default function Profile(props) {
 
     //navigation 
     const navigation = useNavigation();
@@ -32,7 +33,7 @@ export default function Profile() {
 
     //handling account settings
     const _handleAccount = () => {
-        navigation.navigate('accountSettings');
+        // navigation.navigate('accountSettings');
     }
 
     //INLINE-COMPONENT for the sub heading
@@ -90,7 +91,7 @@ export default function Profile() {
 
                                 <View style={[Styles.flexOne, Styles.paddingLeft8]}>
                                     <Text style={[Styles.fontSize18, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                        Jayden Luca  Jayden Luca Jayden Luca  Jayden Luca
+                                        John Doe
                                     </Text>
                                     <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
                                         User Id: IFSH0101

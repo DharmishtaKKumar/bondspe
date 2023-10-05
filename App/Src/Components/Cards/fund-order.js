@@ -64,9 +64,12 @@ export default function FundOrderCard(props) {
                         </View>
                         :
                         <View style={[Styles.row]}>
-                            <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.InterMedium, Styles.colorBlack]}>
-                                {props.symbol}
-                            </Text>
+                            {
+                                (props.symbol != null) &&
+                                <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.InterMedium, Styles.colorBlack]}>
+                                    {props.symbol} {''}
+                                </Text>
+                            }
                             <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.colorBlack, Styles.poppinsSemiBold]}>
                                 {props.value}
                             </Text>

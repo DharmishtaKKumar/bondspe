@@ -71,7 +71,6 @@ function Funds() {
 
     //useState variables
     const [searchQuery, setSearchQuery] = useState(null);
-    const [fundsList, setFundsList] = useState();
     const [amcFilterModalVisible, setAmcFilterModalVisible] = useState(false);
     const [returnsFilterModalVisible, setReturnsFilterModalVisible] = useState(false);
     const [searchResults, setSearchResult] = useState([]);
@@ -94,7 +93,11 @@ function Funds() {
 
     // holding filter ID
     const _handleChangeFilter = async (id) => {
-       
+
+    }
+
+    const _handleFundChangeFilter = async (id) => {
+
     }
 
     //handling return filter modal
@@ -175,10 +178,10 @@ function Funds() {
                             showsVerticalScrollIndicator={false}>
 
                             {/* <FundCard/> */}
-                            <View style={[Styles.paddingVertical16]}>
+                            <View style={[Styles.paddingVertical16,Styles.flexOne, Styles.marginBottom32]}>
                                 <FlatList data={(searchResults) ? searchResults : FUNDCARD}
                                     showsVerticalScrollIndicator={false}
-                                    keyExtractor={item => item.id}
+                                    keyExtractor={(item, i) => `key-${i}`}
                                     contentContainerStyle={[Styles.marginBottom86]}
                                     renderItem={({ item, index }) => {
                                         return (
@@ -196,23 +199,21 @@ function Funds() {
 
 
 
-            {/* modal */}
+            {/* AMC filter */}
             {
-                amcFilterModalVisible == true &&
-                <AMCFilterModal
-                    show={amcFilterModalVisible}
-                    onClose={() => _closeAmcModal(false)}
-                    onChangeFilter={_handleChangeFilter}
-                />
+                (amcFilterModalVisible == true) &&
+                    <AMCFilterModal show={amcFilterModalVisible}
+                        onClose={() => _closeAmcModal(false)}
+                        onChangeFilter={_handleChangeFilter} />
             }
 
+            {/* returns filter */}
             {
-                returnsFilterModalVisible == true &&
-                <FundSortModal
-                    show={returnsFilterModalVisible}
-                    onClose={() => _handleReturnFilterVisible(false)} />
+                (returnsFilterModalVisible == true) &&
+                    <FundSortModal show={returnsFilterModalVisible}
+                        onChangeFilter={_handleFundChangeFilter}
+                        onClose={() => _handleReturnFilterVisible(false)} />
             }
-
         </SafeAreaView >
 
     )

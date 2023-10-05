@@ -14,9 +14,10 @@ import { View, Text, SafeAreaView, ScrollView, FlatList, TouchableOpacity } from
 //manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { Header, SectionTitle } from "../../Components/FormElement";
-import { InvestmentSummaryCard } from "../../Components/Cards";
+import { ExternalFundCard, InvestmentSummaryCard } from "../../Components/Cards";
 import PortfolioCard from "../../Components/Cards/portfolio";
 import { HoldingsFilterModal } from "../../Components/Modal";
+import COLOUR from "../../../Theme/colors";
 
 HOLDINGS = [
     {
@@ -82,6 +83,41 @@ export default function Portfolio(props) {
         setTypeId(id);
     }
 
+    const ProcessingCard = () => {
+        return (
+            <TouchableOpacity style={[Styles.margin16, Styles.padding16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}>
+                <View style={[Styles.row, Styles.spaceBetween]}>
+                    <View style={[Styles.row, Styles.alignItemsCenter,Styles.center, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.backgroundColorOrangeYellowLight]}>
+                        <Icon name={'clock'}
+                            size={CONSTANTS.Width16}
+                            color={COLORS.ORANGE_YELLOW}
+                            style={[Styles.paddingRight8]} />
+                        <Text style={[Styles.fontSize12, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorOrangeYellow]}>
+                            Processing amount
+                        </Text>
+
+                    </View>
+                    <View style={[]}>
+                        <Icon name={'child-arrow'}
+                            size={CONSTANTS.Width28}
+                            color={COLORS.BLACK} 
+                            style={[Styles.transForm270]}/>
+                    </View>
+                </View>
+                <View style={[Styles.paddingTop8]}>
+                    <Text style={[Styles.fontSize18, Styles.lineHeight22, Styles.InterMedium, Styles.colorBlue]}>
+                        ₹{''} <Text style={[Styles.fontSize18, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlue]}>
+                            32,000 <Text style={[Styles.fontSize10, Styles.lineHeight21, Styles.colorLiteLightGrey]}>
+                                (Will get invested in T+3 days)
+                            </Text>
+                        </Text>
+                    </Text>
+
+                </View>
+            </TouchableOpacity >
+        )
+    }
+
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -99,6 +135,10 @@ export default function Portfolio(props) {
                 {/* investment summary card */}
                 <View style={[Styles.paddingHorizontal16]}>
                     <InvestmentSummaryCard />
+                </View>
+
+                <View>
+                    <ProcessingCard />
                 </View>
 
                 <View style={[Styles.paddingTop24, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
@@ -135,6 +175,27 @@ export default function Portfolio(props) {
                         }}
                     />
                 </View>
+
+                <View style={[Styles.paddingHorizontal16]}>
+                    <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
+                        External funds
+                    </Text>
+                    <ExternalFundCard />
+                </View>
+
+                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                    style={[Styles.row, Styles.center, Styles.marginVertical32]}>
+                    <Icon name={'import'}
+                        size={CONSTANTS.Width20}
+                        color={COLOUR.BLUE} />
+                    <View style={[Styles.paddingLeft8]}>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.poppinsMedium, Styles.colorDarkerBlue]}>
+                            Import external fund
+                        </Text>
+                        < View style={[Styles.borderBottomWidth1, Styles.borderColorBlue]} />
+                    </View>
+                </TouchableOpacity>
+
             </ScrollView>
 
             {

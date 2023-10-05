@@ -8,7 +8,7 @@
     Version:V1.1
 */
 
-import React, { useState, useRef, useEffect, Fragment } from 'react';
+import React, { useState, useRef, useEffect, Fragment, createRef } from 'react';
 import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, Linking, TouchableOpacity, Text } from 'react-native';
 import SplashScreen from 'react-native-splash-screen';
 import { useNavigation } from "@react-navigation/native";
@@ -79,12 +79,13 @@ export default function PersonalDetails(props) {
     // useRef variable
     const emailRef = useRef();
     const otpRef = useRef();
-    const nameRef = useRef();
+    const nameRef = useRef('');
     const occupationRef = useRef();
     const incomeSourceRef = useRef();
-    const incomeRef = useRef();
+    const incomeRef = useRef('');
 
     // useState variable
+    const [is_kyc_complaint, set_kyc_complaint] = useState(props.route.params.status);
     const [email, setEmail] = useState('');
     const [emailError, setEmailError] = useState('');
     const [otp, setOtp] = useState('');
@@ -129,6 +130,8 @@ export default function PersonalDetails(props) {
     const [otpPressed, setOtpPressed] = useState(false);
 
 
+
+
     // hide splashScreen 
     useEffect(() => {
         SplashScreen.hide();
@@ -159,18 +162,12 @@ export default function PersonalDetails(props) {
         setDateOfBirthError('');
     }, [dateOfBirth]);
 
+    // clear occupation error
     useEffect(() => {
         setOccupationIdError('');
-    }, [occupationId])
+    }, [occupationId]);
 
-    useEffect(() => {
-        setOccupationError('');
-    }, [occupation])
-
-    useEffect(() => {
-        setIncomeSourceError('');
-    }, [incomeSource]);
-
+    // clear income source error
     useEffect(() => {
         setIncomeSourceIdError('')
     }, [incomeSourceId])
@@ -179,6 +176,23 @@ export default function PersonalDetails(props) {
     useEffect(() => {
         setIncomeError('');
     }, [income]);
+
+    // clear pan image error
+    useEffect(()=>{
+        setPanError('');
+    },[pan]);
+
+     // clear pan image error
+     useEffect(()=>{
+        setUserImageError('');
+    },[userImage]);
+
+     // clear pan image error
+     useEffect(()=>{
+        setSignatureError('');
+    },[signature]);
+
+
 
 
     // Set timer
@@ -190,84 +204,97 @@ export default function PersonalDetails(props) {
         }
     }, [second]);
 
-    // text input functions for focus
-    const _onFocusAnimation = (data) => {
-        setFocusId(data);
-    };
-
     // text input functions for blur
     const _onBlurAnimation = () => {
         setFocusId('');
     }
 
+
+    // text input functions for focus
+    const _onFocusAnimation = (data) => {
+        setFocusId(data);
+    };
+
+
     // const handle pan
     const _handleContinue = () => {
         const is_valid = validateFields();
         if (is_valid) {
-            navigation.navigate('addressDetail');
+            navigation.navigate('addressDetail', { status: is_kyc_complaint });
         }
     }
 
-    // handling occupation type dropdown data
-    const _handleDropdown = (id, status, type) => {
-        if (status == true) {
-            if (type == 1) {
-                setOccupationId(id);
-                setOccupationIdError('');
-            }
-            else if (type == 2) {
-                setIncomeSourceId(id);
-                setIncomeSourceIdError('');
-            }
-        }
-        console.log('handledropdown', id, status, type)
-    }
 
     // validating all the fields
     const validateFields = () => {
         if (email.length == 0) {
             setEmailError('Email is required');
-            emailRef.current.focus();
+            if (emailRef.current != null) {
+                emailRef.current.focus();
+            }
             return false;
-        } else if (!/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/.test(email)) {
+        } else if (/^\w+@[a-zA-Z_]+?\.[a-zA-Z]{2,3}$"/.test(email)) {
             setEmailError('Invalid email');
-            emailRef.current.focus();
+            if (emailRef.current) {
+                emailRef.current.focus();
+            }
             return false;
         } else if (otp.length == 0) {
             setOtpError('OTP is required');
+            otpRef.current.focus();
             return false;
         } else if (otp.length < 4) {
             setOtpError('Enter a valid OTP');
             return false;
         } else if (name.length == 0) {
             setNameError('Name is required');
-            nameRef.current.focus();
+            if (nameRef.current) {
+                nameRef.current.focus();
+            }
             return false;
         } else if (/^[a-zA-Z .]+$/.test(name) == false) {
-            setNameError('Enter a valid name')
-            nameRef.current.focus();
+            setNameError('Enter a valid name');
+            if (nameRef.current) {
+                nameRef.current.focus();
+            }
             return false;
-        } 
-        // else if (dateOfBirth.length == 0) {
-        //     setDateOfBirthError('Date of birth is required');
-        //     return false;
-        // } 
-        else if (occupationId == null) {
+        } else if (dateOfBirth.length == 0) {
+            setDateOfBirthError('Date of birth is required');
+            return false;
+        } else if (occupationId == null) {
             setOccupationIdError('Occupation type is required');
             return false;
-        } else if (incomeSource == null) {
+        } else if (incomeSourceId == null) {
             setIncomeSourceIdError('Income is required');
             return false;
         } else if (income.length == 0) {
             setIncomeError('Income is required');
             return false;
+        } else if (is_kyc_complaint == false) {
+            if (pan.length == 0) {
+                setPanError('pan image is required');
+                return false;
+            } else if (userImage.length == 0) {
+                setUserImageError('User image is required');
+                return false;
+            } else if (signature.length == 0) {
+                setSignatureError('User signature is required');
+                return false;
+            }
         }
         return true;
     };
 
     // handle send otp
     function _handleSendOtp() {
+        emailRef.current.blur();
         setOtpPressed(true);
+        setTimeout(() => {
+            if (otpRef.current) {
+                otpRef.current.focus();
+            }
+        }, 700);
+
         setSecond(30);
     }
 
@@ -284,7 +311,21 @@ export default function PersonalDetails(props) {
     // handle date
     function _handleDate(date) {
         setDateOfBirth(date.string);
-        // console.log("handle date ::=>", date);
+    }
+
+
+    // handling occupation type dropdown data
+    function _handleDropdown(id, status, type) {
+        console.log('this is drop down data ::=>', id, status, type);
+        if (status == true) {
+            console.log('handle dropdown')
+            if (type == 1) {
+                setOccupationId(id);
+            }
+            else if (type == 2) {
+                setIncomeSourceId(id);
+            }
+        }
     }
 
     // handle selected item 
@@ -343,7 +384,7 @@ export default function PersonalDetails(props) {
 
                     {/* step bar */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop4]}>
-                        <KYCStepProgressCard totalStep={5}
+                        <KYCStepProgressCard totalStep={(is_kyc_complaint == true) ? 4 : 5}
                             currentStep={1} />
                     </View>
 
@@ -370,9 +411,11 @@ export default function PersonalDetails(props) {
                                 validInput={false}
                                 inputButton={validEmail != true && true}
                                 disableButton={validEmail}
-                                onFocus={() => _onFocusAnimation('email')}
                                 onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => otpRef.current.focus()}
+                                onFocus={() => _onFocusAnimation('email')}
+                                onSubmitEditing={() => {
+                                    _handleSendOtp()
+                                }}
                                 onSendOtp={_handleSendOtp}
                                 onChangeText={value => {
                                     setEmail(value);
@@ -380,7 +423,7 @@ export default function PersonalDetails(props) {
 
                             {/* verify otp */}
                             {
-                                otpPressed == true &&
+                                (otpPressed == true) &&
                                 <View>
                                     <CustomTextInput id={'email'}
                                         label={'OTP received on Email ID*'}
@@ -390,6 +433,9 @@ export default function PersonalDetails(props) {
                                         editable={true}
                                         inputRef={otpRef}
                                         placeholderTextColor={COLORS.LAVENDER_GREY}
+                                        onFocus={() => _onFocusAnimation('otp')}
+                                        onEndEditing={() => _onBlurAnimation()}
+                                        onSubmitEditing={() => { nameRef.current.focus() }}
                                         returnKeyType={'next'}
                                         keyboardType={'number-pad'}
                                         secureTextEntry={false}
@@ -398,19 +444,16 @@ export default function PersonalDetails(props) {
                                         error={otpError}
                                         maxLength={4}
                                         validInput={false}
-                                        onFocus={() => _onFocusAnimation('otp')}
-                                        onEndEditing={() => _onBlurAnimation()}
-                                        onSubmitEditing={() => nameRef.current.focus()}
                                         onChangeText={value => {
                                             setOtp(value);
                                         }} />
 
-                                    <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16]}>
+                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
                                         {
                                             (second > 0) ?
                                                 <Fragment>
                                                     <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
-                                                        Time remaining {second}s
+                                                        Time remaining {second} {(second > 1) ? 'seconds' : 'second'}
                                                     </Text>
                                                 </Fragment>
                                                 :
@@ -448,7 +491,6 @@ export default function PersonalDetails(props) {
                                 maxLength={null}
                                 onFocus={() => _onFocusAnimation('name')}
                                 onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => nameRef.current.focus()}
                                 onChangeText={value => {
                                     setName(value);
                                 }} />
@@ -456,19 +498,21 @@ export default function PersonalDetails(props) {
                             {/* date picker */}
                             <DatePicker label={'Date of birth* '}
                                 value={dateOfBirth}
-                                error={dateOfBirthError}
-                                onConfirm={_handleDate}  />
+                                onConfirm={_handleDate}
+                                error={dateOfBirthError} />
                         </View>
 
                         {/* gender */}
-                        <RadioGroup data={GENDER_DATA}
+                        <RadioGroup
+                            data={GENDER_DATA}
                             type={1}
                             label={"Your gender*"}
                             selectedItem={gender}
                             onSelectItem={_handleSelectItem} />
 
                         {/* marital status */}
-                        <RadioGroup data={MARITAL_STATUS_DATA}
+                        <RadioGroup
+                            data={MARITAL_STATUS_DATA}
                             type={2}
                             label={"Your marital status*"}
                             selectedItem={maritalStatus}
@@ -480,14 +524,16 @@ export default function PersonalDetails(props) {
                         </View>
 
                         {/* nationality status */}
-                        <RadioGroup data={NATIONALITY_DATA}
+                        <RadioGroup
+                            data={NATIONALITY_DATA}
                             type={3}
                             label={"Are you an Indian citizen?"}
                             selectedItem={taxPayingStatus}
                             onSelectItem={_handleSelectItem} />
 
                         {/* tax paying  status */}
-                        <RadioGroup data={TAX_PAYING_DATA}
+                        <RadioGroup
+                            data={TAX_PAYING_DATA}
                             type={4}
                             label={"Are you a tax-paying resident in any other country?"}
                             selectedItem={nationalityStatus}
@@ -506,7 +552,10 @@ export default function PersonalDetails(props) {
                                 placeholder={'Select'}
                                 error={incomeSourceIdError}
                                 onSelect={(id, status) => _handleDropdown(id, status, 2)} />
+
                         </View>
+
+                        {/* income */}
 
                         {/* income */}
                         <View style={[Styles.paddingHorizontal16]}>
@@ -519,6 +568,9 @@ export default function PersonalDetails(props) {
                                 editable={true}
                                 inputRef={incomeRef}
                                 placeholderTextColor={COLORS.LIGHT_GREY}
+                                onFocus={() => _onFocusAnimation('income')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => incomeRef.current.focus()}
                                 returnKeyType={'next'}
                                 keyboardType={'number-pad'}
                                 secureTextEntry={false}
@@ -530,46 +582,53 @@ export default function PersonalDetails(props) {
                                     setIncome(value);
                                 }} />
                         </View>
-                        {/* upload pan card */}
-                        <FileSelector
-                            label={"Upload PAN card image*(max. 5mb)"}
-                            data={pan}
-                            type={1}
-                            error={panError}
-                            docType={'image'}
-                            onRemoveDoc={() => setPan('')}
-                            onSelect={_handleFileSelect} />
+                        {
+                            (is_kyc_complaint == false) &&
+                            <Fragment>
 
-                        {/* upload photo */}
-                        <FileSelector
-                            label={"Upload your photo*(max. 5mb)"}
-                            data={userImage}
-                            type={2}
-                            error={userImageError}
-                            docType={'image'}
-                            onRemoveDoc={() => setUserImage('')}
-                            onSelect={_handleFileSelect} />
+                                {/* upload pandcard  */}
+                                < FileSelector
+                                    label={"Upload PAN card image*(max. 5mb)"}
+                                    data={pan}
+                                    type={1}
+                                    error={panError}
+                                    docType={'image'}
+                                    onRemoveDoc={() => setPan('')}
+                                    onSelect={_handleFileSelect} />
 
-                        {/* upload signature */}
-                        <FileSelector
-                            label={"Upload your signature*(max. 5mb)"}
-                            data={signature}
-                            type={3}
-                            error={signatureError}
-                            docType={'image'}
-                            onRemoveDoc={() => setSignature('')}
-                            onSelect={_handleFileSelect} />
+                                {/* uplaod photo */}
+                                <FileSelector
+                                    label={"Upload your photo*(max. 5mb)"}
+                                    data={userImage}
+                                    type={2}
+                                    error={userImageError}
+                                    docType={'image'}
+                                    onRemoveDoc={() => setUserImage('')}
+                                    onSelect={_handleFileSelect} />
+
+                                {/* upload signature */}
+                                <FileSelector
+                                    label={"Upload your signature*(max. 5mb)"}
+                                    data={signature}
+                                    type={3}
+                                    error={signatureError}
+                                    docType={'image'}
+                                    onRemoveDoc={() => setSignature('')}
+                                    onSelect={_handleFileSelect} />
+                            </Fragment>
+
+                        }
 
                         {/* upload doc */}
-                        <FileSelector
+                        {/* <FileSelector
                             label={'Upload front side*(max. 5mb) '}
                             data={addressProof}
                             type={4}
                             error={addressProofError}
                             docType={'pdf'}
                             onRemoveDoc={() => setAddressProof('')}
-                            onSelect={_handleFileSelect} />
-
+                            onSelect={_handleFileSelect}
+                        /> */}
 
                         <View style={[Styles.row, Styles.marginHorizontal16, Styles.marginBottom66, Styles.marginTop16]}>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -595,14 +654,16 @@ export default function PersonalDetails(props) {
                         </View>
 
                     </View>
+
+                    {/* get otp button */}
+                    <View style={[Styles.marginBottom24, Styles.marginHorizontal16]}>
+                        <PrimaryButton label={"Save & continue"}
+                            loading={apiLoading}
+                            isDisabled={false}
+                            onPress={_handleContinue} />
+                    </View>
                 </ScrollView>
-                {/* get otp button */}
-                <View style={[Styles.marginBottom24, Styles.marginHorizontal16]}>
-                    <PrimaryButton label={"Save & continue"}
-                        loading={apiLoading}
-                        isDisabled={false}
-                        onPress={_handleContinue} />
-                </View>
+
 
             </KeyboardAvoidingView>
         </SafeAreaView >

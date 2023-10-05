@@ -20,7 +20,7 @@ import { SecondaryButton, PrimaryButton } from "../Button";
 AUM = [
     {
         id: 1,
-        name: 'All'
+        name: 'High to low'
     },
 
 ];
@@ -113,6 +113,7 @@ export default function FundSortModal(props) {
                                     <View style={[Styles.marginBottom8]}>
                                         <FilterChip
                                             chip={item}
+                                            type={1}
                                             selections={[selectedAum]}
                                             onSelect={_onSelect} />
                                     </View>
@@ -138,6 +139,7 @@ export default function FundSortModal(props) {
                                         <View style={[Styles.marginBottom8]}>
                                             <FilterChip
                                                 chip={item}
+                                                type={1}
                                                 selections={[selectedReturns]}
                                                 onSelect={_onSelectReturns} />
                                         </View>

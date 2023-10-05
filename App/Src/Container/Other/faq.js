@@ -8,7 +8,7 @@
 */
 
 import React, { useState } from "react";
-import { View, SafeAreaView, ScrollView } from "react-native";
+import { View, SafeAreaView, Text, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 //manual imports 
@@ -36,7 +36,7 @@ export default function FAQ(props) {
     // Handle - select chip item
     const _handleChipSelection = (item) => {
         setSelectedChip(item.id);
-        console.log('selectedChip ||',item);
+        console.log('selectedChip ||', item);
     };
 
     return (
@@ -45,35 +45,42 @@ export default function FAQ(props) {
 
             {/* status bar */}
             <Statusbar />
-            
+
             {/* navigation bar */}
             <CustomHeader type={1}
                 label={"FAQ"} />
 
+
+            {/* title */}
+            {/* <SectionTitle style={[Styles.marginTop4]}
+                    bottom={8}
+                    title={'Categories'} /> */}
+
+            <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.paddingTop12]}>
+                <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack]}>
+                    Categories
+                </Text>
+            </View>
+
+            {/* chip-list card */}
+            <View style={[Styles.marginBottom4]}> 
+                <ChipList label={''}
+                    data={SAMPLE_CHIP_DATA}
+                    selected={selectedChip}
+                    containerStyle={[Styles.fullWidth]}
+                    onSelectItem={_handleChipSelection} />
+            </View>
+
             <ScrollView bounces={false}
                 overScrollMode={'never'}
                 showsVerticalScrollIndicator={false}>
-                
-                {/* title */}
-                <SectionTitle style={[Styles.marginTop4]}
-                    bottom={8}
-                    title={'Categories'}/>
-
-                {/* chip-list card */}
-                <View style={[Styles.marginTop8]}>
-                    <ChipList label={''}
-                        data={SAMPLE_CHIP_DATA}
-                        selected={selectedChip}
-                        containerStyle={[Styles.fullWidth]}
-                        onSelectItem={_handleChipSelection}/>
-                </View>
-
+                    
                 {/* accordion */}
-                <View style={[ Styles.marginTop16]}>
+                <View style={[Styles.marginTop16]}>
                     <CustomAccordion enableMarginHorizontal={true} />
                 </View>
-
             </ScrollView>
-        </SafeAreaView>
+
+        </SafeAreaView >
     )
 }

@@ -56,7 +56,7 @@ export default function SelfEvaluation() {
                     keyboardShouldPersistTaps={'always'}
                     contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom64]}
                     showsVerticalScrollIndicator={false}>
-                    
+
                     {/* step progress card */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop12]}>
                         <KYCStepProgressCard totalStep={3}
@@ -64,27 +64,24 @@ export default function SelfEvaluation() {
                     </View>
 
                     {/* title */}
-                    <SectionTitle style={[Styles.marginTop4, Styles.marginBottom8]}
+                    <SectionTitle style={[Styles.marginTop16, Styles.marginBottom8]}
                         title={'Personal risk view.'} />
 
-                    <RateCard label={'On a scale of 1-10, how would you describe your risk tolerance?'} 
+                    <RateCard label={'On a scale of 1-10, how would you describe your risk tolerance?'}
                         enableHorizontalMargin={true}
                         selected={selectedRate}
-                        onSelectScore={_handleSelectScrore}/>
+                        onSelectScore={_handleSelectScrore} />
 
-                
-
-                    {/* save button */}
-                        <View style={[ Styles.fullWidth, Styles.position, Styles.bottom0]}>
-                            <View style={[Styles.marginBottom24, Styles.marginHorizontal16, Styles.marginTop48,]}>
-                                <PrimaryButton label={"Evaluate now"}
-                                    loading={false}
-                                    isDisabled={false}
-                                    onPress={_handleContinue} />
-                            </View>
-                        </View>
                 </ScrollView>
             </KeyboardAvoidingView>
+
+            {/* save button */}
+            <View style={[Styles.marginBottom24, Styles.marginHorizontal16]}>
+                <PrimaryButton label={"Evaluate now"}
+                    loading={false}
+                    isDisabled={false}
+                    onPress={_handleContinue} />
+            </View>
         </SafeAreaView>
     )
 }

@@ -8,13 +8,14 @@
 */
 
 import React from 'react';
-import { View, SafeAreaView, Text } from 'react-native';
+import { View, SafeAreaView, Text, ScrollView } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import EncryptedStorage from 'react-native-encrypted-storage';
 
 // manual import
 import { CONSTANTS, Styles } from '../../../Theme';
 import { GoalCard } from '../../Components/Cards';
+import { Header } from '../../Components/FormElement';
 
 // goals data
 const GOALS_DATA = [
@@ -67,16 +68,20 @@ export default function Goals(props) {
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
-            {/* invest life goals */}
-            <Text style={[Styles.poppinsSemiBold, Styles.fontSize20, Styles.lineHeight26, Styles.colorBlack, Styles.marginHorizontal16, Styles.marginBottom16, Styles.marginTop16]}>
-                Life goals
-            </Text>
-            <View style={[Styles.paddingHorizontal16]}>
+            {/* heading */}
+            <Header title={'Life goals'} />
 
+            <ScrollView bounces={false}
+                            overScrollMode={'never'}
+                            keyboardShouldPersistTaps={'always'}
+                            contentContainerStyle={Styles.flexGrowOne}
+                            showsVerticalScrollIndicator={false}>
+            <View style={[Styles.paddingHorizontal16, Styles.marginBottom32]}>
                 {/* goals  cards */}
                 <GoalCard data={GOALS_DATA}
                     onSelectGoal={_addGoal} />
             </View>
+            </ScrollView>
         </SafeAreaView>
     )
 }

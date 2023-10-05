@@ -182,6 +182,9 @@ export default StyleSheet.create({
 	InterMedium: {
 		...BASE.InterMedium
 	},
+	ItalicRegular: {
+		...BASE.ItalicRegular
+	},
 
 	// background Color
 	backgroundColorWhite: {
@@ -195,6 +198,9 @@ export default StyleSheet.create({
 	},
 	backgroundColorBlue: {
 		...BASE.backgroundColorBlue
+	},
+	backgroundColorExternalGreen: {
+		...BASE.backgroundColorExternalGreen
 	},
 	backgroundColorLightLiteGreen: {
 		...BASE.backgroundColorLightLiteGreen
@@ -248,7 +254,7 @@ export default StyleSheet.create({
 	backgroundColorOrangeYellowLight: {
 		...BASE.backgroundColorOrangeYellowLight
 	},
-	backgroundColorDarkishViolet:{
+	backgroundColorDarkishViolet: {
 		...BASE.backgroundColorDarkishViolet
 	},
 	backgroundColorOslaGrey: {
@@ -594,6 +600,9 @@ export default StyleSheet.create({
 	colorBlue: {
 		...BASE.colorBlue
 	},
+	colorDarkerBlue: {
+		...BASE.colorDarkerBlue
+	},
 	colorLightLiteGreen: {
 		...BASE.colorLightLiteGreen
 	},
@@ -682,6 +691,9 @@ export default StyleSheet.create({
 	},
 	marginVertical16: {
 		...BASE.marginVertical16
+	},
+	marginVertical32: {
+		...BASE.marginVertical32
 	},
 
 	// margin horizontal
@@ -775,6 +787,9 @@ export default StyleSheet.create({
 	marginTop48: {
 		...BASE.marginTop48
 	},
+	marginTop54: {
+		...BASE.marginTop54
+	},
 	marginTop56: {
 		...BASE.marginTop56
 	},
@@ -856,6 +871,9 @@ export default StyleSheet.create({
 	// marginBottom
 	marginBottomMinus16: {
 		...BASE.marginBottomMinus16
+	},
+	marginBottom2: {
+		...BASE.marginBottom2
 	},
 	marginBottom4: {
 		...BASE.marginBottom4
@@ -1009,6 +1027,9 @@ export default StyleSheet.create({
 	marginRight24: {
 		...BASE.marginRight24
 	},
+	marginRight32: {
+		...BASE.marginRight32
+	},
 	marginRight44: {
 		...BASE.marginRight44
 	},
@@ -1021,6 +1042,10 @@ export default StyleSheet.create({
 	marginRight88: {
 		...BASE.marginRight88
 	},
+	marginRight134: {
+		...BASE.marginRight134
+	},
+
 
 
 	// padding right
@@ -1176,6 +1201,9 @@ export default StyleSheet.create({
 	},
 	paddingLeft52: {
 		...BASE.paddingLeft52
+	},
+	paddingLeft82: {
+		...BASE.paddingLeft82
 	},
 
 	// height width
@@ -1446,14 +1474,17 @@ export default StyleSheet.create({
 	width188: {
 		...BASE.width188
 	},
+	width192: {
+		...BASE.width192
+	},
+	width193: {
+		...BASE.width193
+	},
 	Width194: {
 		...BASE.width194
 	},
 	Width196: {
 		...BASE.width196
-	},
-	width193: {
-		...BASE.width193
 	},
 	width197: {
 		...BASE.width197
@@ -1685,6 +1716,9 @@ export default StyleSheet.create({
 	height171: {
 		...BASE.height171
 	},
+	height172: {
+		...BASE.height172
+	},
 	height175: {
 		...BASE.height175
 	},
@@ -1808,6 +1842,9 @@ export default StyleSheet.create({
 	},
 	paddingHorizontal38: {
 		...BASE.paddingHorizontal38
+	},
+	paddingHorizontal50: {
+		...BASE.paddingHorizontal50
 	},
 	paddingHorizontal62: {
 		...BASE.paddingHorizontal62

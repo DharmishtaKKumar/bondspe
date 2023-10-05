@@ -1,7 +1,7 @@
 
 /* 
     File: calculator.js
-    Description: calculator card 
+    Description: card component for calculator
     Author URI : https://evoqins.com
     Integration: NA
     Version: V1.1
@@ -87,8 +87,11 @@ export default function Calculator(props) {
         let years = sipTenure; // Number of years
         let step_up_rate_percent = annualStep; // Annual step-up rate
         let inflation_rate_percent = 0; // Annual inflation rate
-        _calculateSip(monthly_investment, annual_interest_rate_percent, years, step_up_rate_percent, inflation_rate_percent);
-        _calculateSipOtherFund(monthly_investment, other_fund_interest_rate, years, step_up_rate_percent, inflation_rate_percent);
+        if (selectedTab == 0) {
+            _calculateSip(monthly_investment, annual_interest_rate_percent, years, step_up_rate_percent, inflation_rate_percent);
+            _calculateSipOtherFund(monthly_investment, other_fund_interest_rate, years, step_up_rate_percent, inflation_rate_percent);
+        }
+
     }, [sipTenure, sip, annualStep, selectedTab]);
 
     // lumpsum calculation
@@ -102,6 +105,7 @@ export default function Calculator(props) {
             _calculateLumsum(principal_amount, annual_interest_rate_percent, years);
             _calculateLumsumOtherFund(principal_amount, other_fund_interest_rate, years);
         }
+
     }, [lumpsumTenure, lumpsum, selectedTab]);
 
 
@@ -149,6 +153,7 @@ export default function Calculator(props) {
         setIndexFund(future_value);
         setTotalAmount(total_investment.toFixed(2));
         setTotalReturn(total_return.toFixed(2));
+
     }
 
     // calculate lumsum 
@@ -163,6 +168,7 @@ export default function Calculator(props) {
         setIndexFund(future_value.toFixed(2));
         setTotalAmount(principal_amount.toFixed(2));
         setTotalReturn(total_return.toFixed(2));
+
     }
 
     // calculate other fund 
@@ -209,7 +215,7 @@ export default function Calculator(props) {
 
     // handle sign out 
     function _handlExplorFund() {
-        navigation.navigate('fundSummary');
+        navigation.navigate('explorefund');
         // signOut(true);
     }
 
@@ -229,7 +235,6 @@ export default function Calculator(props) {
             {
                 (props.type != 3) &&
                 <SectionTitle title={props.type == 1 ? 'SIP/Lumpsum calculator' : 'Return calculator'} />
-
             }
 
 
@@ -250,7 +255,6 @@ export default function Calculator(props) {
                         focusId={focusId}
                         error={sipError}
                         inputRef={sipRef}
-                        selectionColor={COLORS.GREY}
                         keyboardType={'number-pad'}
                         maxLength={7}
                         returnKeyType={'done'}
@@ -335,6 +339,7 @@ export default function Calculator(props) {
 
 
                     {
+                        // calculator details for fund detail file
                         (props.type == 2) &&
                         <Fragment>
                             <Text style={[Styles.fontSize10, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorLiteLightGrey, Styles.marginTop8]}>
@@ -378,6 +383,7 @@ export default function Calculator(props) {
                 </View>
 
                 {
+                    // calculator details for the home screen
                     (props.type == 1) &&
                     <Fragment>
                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.colorBlack, Styles.lineHeight18, Styles.marginTop16, Styles.paddingHorizontal16]}>
@@ -440,7 +446,9 @@ export default function Calculator(props) {
                     </Fragment>
                 }
 
-                {(props.type == 3) &&
+                {
+                    //calculator details for the calculator file
+                    (props.type == 3) &&
                     <View style={[Styles.marginHorizontal16, Styles.backgroundColorSmokeWhite, Styles.padding16, Styles.borderRadius16]}>
                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>
                             Returns Breakdown

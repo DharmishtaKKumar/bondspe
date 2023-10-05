@@ -78,7 +78,7 @@ export default function AMCFilterModal(props) {
         setVisible(props.show);
     }, [props.show]);
 
-    
+
     // handling go back
     const _goBack = () => {
         props.onClose();
@@ -114,7 +114,7 @@ export default function AMCFilterModal(props) {
             new_arr.length == AMC_FUNDS.length - 1 ? setSelectedAmc([null]) : setSelectedAmc(new_arr);
         }
     }
-    
+
 
     // handle apply 
     function _handleApplyButton() {
@@ -169,6 +169,7 @@ export default function AMCFilterModal(props) {
                                 return (
                                     <View style={[Styles.marginBottom8]}>
                                         <FilterChip chip={item}
+                                            type={1}
                                             selections={selectedAmc}
                                             onSelect={_onSelectAmc} />
                                     </View>

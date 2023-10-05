@@ -10,37 +10,42 @@
 import React, { useState, useEffect } from "react";
 import { View, Text, Modal, TouchableOpacity, TouchableWithoutFeedback, FlatList, TextInput } from "react-native";
 
+// manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { Country, IncomeSource, Occupation, State } from "../Modal";
+import { Country, IncomeSource, Occupation, State, AddressProof } from "../Modal";
 
 export default function Dropdown(props) {
 
+    // useState variable
     const [occupationId, setOccupationId] = useState(null);
     const [incomeSource, setIncomeSource] = useState(null);
     const [country, setCountry] = useState(null);
     const [state, setState] = useState(null);
+    const [addressProof, setAddressProof] = useState(null);
     const [placeholder, setPlaceholder] = useState(props.placeholder);
     const [value, setValue] = useState('');
     const [showModal, setShowModal] = useState(false);
 
 
+    // handel dropdown modal
     const _handleModal = (status) => {
         setShowModal(status)
         console.log('pressed')
     }
 
+    // handel close modal
     const _closeModal = (status, id) => {
         setShowModal(status);
     }
 
+    // handel dropdown
     const _handleDropdowns = (status, id, name) => {
         setValue(name);
-        console.log('handle drop', status, id)
+        props.onSelect(status, id, name);
+        console.log('handle drop', name, status, id)
     }
 
     let { id, validInput, inputButton, error, focusId } = { ...props };
-    console.log('this is input button ::=>', inputButton);
-    console.log('this is input validInput ::=>', validInput);
 
     return (
         <View>
@@ -60,8 +65,10 @@ export default function Dropdown(props) {
                     onPress={() => _handleModal(true)}>
                     <TextInput value={value}
                         placeholder={placeholder}
-                        placeholderTextColor={COLORS.LAVENDER_GREY}
                         editable={false}
+                        selectionColor={COLORS.LAVENDER_GREY}
+                        placeholderTextColor={COLORS.LAVENDER_GREY}
+                        cursorColor={COLORS.PRIMARY_COLOR}
                         style={[Styles.fullWidth, Styles.height52, Styles.backgroundColorWhite, Styles.poppinsMedium, Styles.fontSize14, Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorLiteLightGrey, Styles.colorBlack, Styles.paddingHorizontal16]}
                         pointerEvents='none' />
 
@@ -72,33 +79,39 @@ export default function Dropdown(props) {
                     </View>
 
                     {
-                        showModal == true &&
+                        (showModal == true) &&
                         (
                             (props.type == 'occupation') ?
                                 <Occupation show={showModal}
                                     onClose={() => _closeModal(false)}
                                     selectedId={occupationId}
-                                    onSelect={(id, status, name) => _handleDropdowns(id, status, name, 1)} />
+                                    onSelect={_handleDropdowns} />
                                 :
                                 (props.type == 'incomeSource') ?
                                     <IncomeSource show={showModal}
                                         onClose={() => _closeModal(false)}
                                         selectedId={incomeSource}
-                                        onSelect={(id, status, name) => _handleDropdowns(id, status, name, 2)} />
+                                        onSelect={_handleDropdowns} />
                                     :
                                     (props.type == 'country') ?
                                         <Country show={showModal}
                                             onClose={() => _closeModal(false)}
                                             selectedId={country}
-                                            onSelect={(id, status, name) => _handleDropdowns(id, status, name, 3)} />
+                                            onSelect={_handleDropdowns} />
                                         :
                                         (props.type == 'state') ?
                                             <State show={showModal}
                                                 onClose={() => _closeModal(false)}
                                                 selectedId={state}
-                                                onSelect={(id, status, name) => _handleDropdowns(id, status, name, 4)} />
+                                                onSelect={_handleDropdowns} />
                                             :
-                                            null
+                                            (props.type == 'addressProof') ?
+                                                <AddressProof show={showModal}
+                                                    onClose={() => _closeModal(false)}
+                                                    selectedId={addressProof}
+                                                    onSelect={_handleDropdowns} />
+                                                :
+                                                null
                         )
 
                     }

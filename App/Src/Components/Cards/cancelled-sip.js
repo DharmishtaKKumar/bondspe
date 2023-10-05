@@ -32,9 +32,12 @@ export default function CancelledSIPCard(props) {
                     {props.title}
                 </Text>
                 <View style={[Styles.row]}>
-                    <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.InterMedium, Styles.colorBlack]}>
-                        {props.symbol}
-                    </Text>
+                    {
+                        (props.symbol != null) &&
+                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.InterMedium, Styles.colorBlack]}>
+                            {props.symbol} {' '}
+                        </Text>
+                    }
                     <Text style={[Styles.fontSize16, Styles.poppinsSemiBold, Styles.lineHeight26, Styles.colorBlack]}>
                         {props.value}
                     </Text>
