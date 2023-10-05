@@ -10,8 +10,8 @@ import React, { useState, useRef, useEffect } from 'react';
 import { View } from 'react-native';
 
 //manual imports
-import { Styles, CONSTANTS, COLORS } from '../../../Theme';
-import { CustomTextInput, DatePicker } from '../../Components/FormElement';
+import { Styles, COLORS } from '../../../Theme';
+import { CustomTextInput, DatePicker,Dropdown } from '../../Components/FormElement';
 export default function NomineeCard(props) {
 
 
@@ -32,20 +32,30 @@ export default function NomineeCard(props) {
     const [dateOfBirthError, setDateOfBirthError] = useState('');
     const [nomineeErrors, setNomineeErrors] = useState({});
 
+    // clear nominee name error
     useEffect(() => {
         setNameError('');
         _updateNominee();
     }, [name]);
 
+    // clear relation error
     useEffect(() => {
         setRelationError('');
         _updateNominee();
     }, [relation]);
 
+    // clear allocation error
     useEffect(() => {
         setAllocationError('');
         _updateNominee();
     }, [allocation]);
+
+    // clear date of birth error 
+    useEffect(()=>{
+        setDateOfBirthError('');
+        _updateNominee();
+    },[dateOfBirth]);
+
 
 
     // update nominee to send data back to the parent file
@@ -85,20 +95,33 @@ export default function NomineeCard(props) {
             }
             if (nomineeErrors.relation) {
                 setRelationError(nomineeErrors.relation);
-                relationRef.current.focus();
+                setTimeout(() => {
+                    if (relationRef.current) {
+                        relationRef.current.focus();
+                    }
+                }, 700);
+               
             }
             if (nomineeErrors.allocation) {
                 setAllocationError(nomineeErrors.allocation);
                 allocationRef.current.focus();
             }
-            if (nomineeErrors.dateOfBirth) { 
+            if (nomineeErrors.dateOfBirth) {
                 setDateOfBirthError(nomineeErrors.dateOfBirth);
             }
         }
     }, [nomineeErrors]);
 
+    // handle dob
     function _handleDOBDate(date) {
         setDateOfBirth(date.string);
+    }
+
+
+    // handling occupation type dropdown data
+    function _handleDropdown(id) {
+        setRelation(id)
+        setRelationError('');
     }
 
     return (
@@ -115,7 +138,7 @@ export default function NomineeCard(props) {
                     placeholderTextColor={COLORS.LIGHT_GREY}
                     onFocus={() => _onFocusAnimation('name')}
                     onEndEditing={() => _onBlurAnimation()}
-                    onSubmitEditing={() => relationRef.current.focus()}
+                    onSubmitEditing={() => nameRef.current.blur()}
                     returnKeyType={'next'}
                     secureTextEntry={false}
                     autoCompleteType={'off'}
@@ -126,6 +149,14 @@ export default function NomineeCard(props) {
                         setName(value);
                     }} />
 
+
+                <Dropdown label={'Relation'}
+                    type={'relation'}
+                    selectedId={relation}
+                    placeholder={'Select'}
+                    error={relationError}
+                    onSelect={(id, status) => _handleDropdown(id, status, 1)} />
+                {/* 
                 <CustomTextInput id={'relation'}
                     label={'Relation'}
                     placeholder={'Select '}
@@ -148,7 +179,7 @@ export default function NomineeCard(props) {
                     maxLength={null}
                     onChangeText={value => {
                         setRelation(value);
-                    }} />
+                    }} /> */}
 
                 <CustomTextInput id={'allocation'}
                     label={'Allocation%'}

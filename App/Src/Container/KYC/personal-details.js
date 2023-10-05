@@ -8,7 +8,7 @@
     Version:V1.1
 */
 
-import React, { useState, useRef, useEffect, Fragment, createRef } from 'react';
+import React, { useState, useRef, useEffect, Fragment } from 'react';
 import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, Linking, TouchableOpacity, Text } from 'react-native';
 import SplashScreen from 'react-native-splash-screen';
 import { useNavigation } from "@react-navigation/native";
@@ -20,8 +20,7 @@ import { Statusbar } from '../../Components/Banner';
 import { SectionTitle, CustomTextInput, DatePicker, RadioGroup, FileSelector, Dropdown } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { KYCStepProgressCard } from '../../Components/Cards';
-import { Occupation } from '../../Components/Modal';
-
+import { _formatToRupees } from '../../../Helper';
 
 // gender data
 const GENDER_DATA = [
@@ -38,6 +37,8 @@ const GENDER_DATA = [
         label: 'Other'
     }
 ];
+
+// marital status data
 const MARITAL_STATUS_DATA = [
     {
         id: 1,
@@ -49,6 +50,7 @@ const MARITAL_STATUS_DATA = [
     },
 ];
 
+// nationality data
 const NATIONALITY_DATA = [
     {
         id: 1,
@@ -60,6 +62,7 @@ const NATIONALITY_DATA = [
     },
 ];
 
+// tax paying data
 const TAX_PAYING_DATA = [
     {
         id: 1,
@@ -86,6 +89,12 @@ export default function PersonalDetails(props) {
 
     // useState variable
     const [is_kyc_complaint, set_kyc_complaint] = useState(props.route.params.status);
+
+    const [focusId, setFocusId] = useState('');
+    const [apiLoading, setApiLoading] = useState(false);
+    const [second, setSecond] = useState(0);
+    const [resend, setResend] = useState(null);
+
     const [email, setEmail] = useState('');
     const [emailError, setEmailError] = useState('');
     const [otp, setOtp] = useState('');
@@ -94,21 +103,11 @@ export default function PersonalDetails(props) {
     const [nameError, setNameError] = useState('');
     const [dateOfBirth, setDateOfBirth] = useState('');
     const [dateOfBirthError, setDateOfBirthError] = useState('');
-    const [occupation, setOccupation] = useState('');
-    const [occupationError, setOccupationError] = useState('');
-    const [incomeSource, setIncomeSource] = useState('');
-    const [incomeSourceError, setIncomeSourceError] = useState('');
-    const [occupationId, setOccupationId] = useState(null);
+    const [occupationId, setOccupationId] = useState('');
     const [occupationIdError, setOccupationIdError] = useState('');
-    const [incomeSourceId, setIncomeSourceId] = useState(null);
+    const [incomeSourceId, setIncomeSourceId] = useState('');
     const [incomeSourceIdError, setIncomeSourceIdError] = useState('');
 
-
-    const [focusId, setFocusId] = useState('');
-
-    const [apiLoading, setApiLoading] = useState(false);
-    const [second, setSecond] = useState(0);
-    const [resend, setResend] = useState(null);
 
     const [gender, setGender] = useState(1);
     const [maritalStatus, setMaritalStatus] = useState(1);
@@ -123,19 +122,27 @@ export default function PersonalDetails(props) {
     const [userImageError, setUserImageError] = useState('');
     const [signature, setSignature] = useState([]);
     const [signatureError, setSignatureError] = useState('');
-    const [addressProof, setAddressProof] = useState([]);
-    const [addressProofError, setAddressProofError] = useState('');
     const [term, setTerm] = useState(false);
+    const [termError, setTermError] = useState(false);
     const [validEmail, setValidEmail] = useState(false);
     const [otpPressed, setOtpPressed] = useState(false);
-
-
 
 
     // hide splashScreen 
     useEffect(() => {
         SplashScreen.hide();
     }, []);
+
+    // formate annual income
+    useEffect(() => {
+        let formatted_value = income == '' ? '' : typeof (income) != 'string' ? income.toString().replace(/[^0-9]/g, '') : income.replace(/[^0-9]/g, '');
+        let extraLength = formatted_value.length - 9;
+        formatted_value = formatted_value.length > 9 ? formatted_value.slice(0, -extraLength) : formatted_value;
+        if (Number(income) != 0) {
+            formatted_value = _formatToRupees(formatted_value);
+            setIncome(formatted_value);
+        }
+    }, [income]);
 
     // clear email error
     useEffect(() => {
@@ -178,19 +185,19 @@ export default function PersonalDetails(props) {
     }, [income]);
 
     // clear pan image error
-    useEffect(()=>{
+    useEffect(() => {
         setPanError('');
-    },[pan]);
+    }, [pan]);
 
-     // clear pan image error
-     useEffect(()=>{
+    // clear pan image error
+    useEffect(() => {
         setUserImageError('');
-    },[userImage]);
+    }, [userImage]);
 
-     // clear pan image error
-     useEffect(()=>{
+    // clear pan image error
+    useEffect(() => {
         setSignatureError('');
-    },[signature]);
+    }, [signature]);
 
 
 
@@ -227,9 +234,10 @@ export default function PersonalDetails(props) {
 
     // validating all the fields
     const validateFields = () => {
+        console.log('occupation id ::=>', occupationId.length);
         if (email.length == 0) {
             setEmailError('Email is required');
-            if (emailRef.current != null) {
+            if (emailRef.current) {
                 emailRef.current.focus();
             }
             return false;
@@ -261,11 +269,11 @@ export default function PersonalDetails(props) {
         } else if (dateOfBirth.length == 0) {
             setDateOfBirthError('Date of birth is required');
             return false;
-        } else if (occupationId == null) {
+        } else if (occupationId == null || occupationId == 0) {
             setOccupationIdError('Occupation type is required');
             return false;
-        } else if (incomeSourceId == null) {
-            setIncomeSourceIdError('Income is required');
+        } else if (incomeSourceId == null || incomeSourceId == 0) {
+            setIncomeSourceIdError('Income source is required');
             return false;
         } else if (income.length == 0) {
             setIncomeError('Income is required');
@@ -281,7 +289,11 @@ export default function PersonalDetails(props) {
                 setSignatureError('User signature is required');
                 return false;
             }
+        } else if (term == false) {
+            setTermError(true);
+            return false;
         }
+
         return true;
     };
 
@@ -294,7 +306,6 @@ export default function PersonalDetails(props) {
                 otpRef.current.focus();
             }
         }, 700);
-
         setSecond(30);
     }
 
@@ -316,9 +327,8 @@ export default function PersonalDetails(props) {
 
     // handling occupation type dropdown data
     function _handleDropdown(id, status, type) {
-        console.log('this is drop down data ::=>', id, status, type);
         if (status == true) {
-            console.log('handle dropdown')
+            console.log('occupation id ::=>', id);
             if (type == 1) {
                 setOccupationId(id);
             }
@@ -351,13 +361,12 @@ export default function PersonalDetails(props) {
             setUserImage(data);
         } else if (type == 3) {
             setSignature(data);
-        } else if (type == 4) {
-            setAddressProof(data);
         }
     }
 
     // handle term
     function _handleTerm() {
+        setTermError(false);
         setTerm(!term);
     }
 
@@ -543,12 +552,14 @@ export default function PersonalDetails(props) {
                         <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
                             <Dropdown label={'Occupation*'}
                                 type={'occupation'}
+                                selectedId={occupationId}
                                 placeholder={'Select'}
                                 error={occupationIdError}
                                 onSelect={(id, status) => _handleDropdown(id, status, 1)} />
 
                             <Dropdown label={'Source of income*'}
                                 type={'incomeSource'}
+                                selectedId={incomeSourceId}
                                 placeholder={'Select'}
                                 error={incomeSourceIdError}
                                 onSelect={(id, status) => _handleDropdown(id, status, 2)} />
@@ -577,7 +588,7 @@ export default function PersonalDetails(props) {
                                 autoCompleteType={'off'}
                                 selectionColor={COLORS.GREY}
                                 error={incomeError}
-                                maxLength={null}
+                                maxLength={8}
                                 onChangeText={value => {
                                     setIncome(value);
                                 }} />
@@ -636,7 +647,7 @@ export default function PersonalDetails(props) {
 
                                 <Icon name={(term) ? 'box-check' : 'box-uncheck'}
                                     size={CONSTANTS.Width24}
-                                    color={(term) ? COLORS.BLUE : COLORS.LIVER}
+                                    color={(term) ? COLORS.BLUE : (termError) ? COLORS.RED : COLORS.LIVER}
                                     style={[Styles.width24]} />
                             </TouchableOpacity>
 

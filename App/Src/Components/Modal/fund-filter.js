@@ -89,7 +89,7 @@ export default function AMCFilterModal(props) {
     }
 
 
-    // handel selection fo amc
+    // handle selection fo amc
     const _onSelectAmc = (id, is_active) => {
         //selection of All 
         if (id == null) {

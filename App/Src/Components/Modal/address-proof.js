@@ -42,19 +42,6 @@ export default function AddressProof(props) {
     useEffect(() => {
         setData(props.data);
         setSelectedId(props.selectedId);
-        // console.log( props.name + ' ids |', props.selectedId);
-        if (props.selectedId == null) {
-            setPlaceholder(props.placeholder);
-            setValue('');
-        } else {
-            let index = props.data.findIndex((item, ind) => item.id == props.selectedId);
-            if (index != -1) {
-                setPlaceholder(props.data[index].name);
-                setValue(props.data[index].name);
-            }
-        }
-        // console.log('selectedId', props.selectedId);
-        // console.log('value', value);
     }, [props.selectedId, props.data]);
 
 
