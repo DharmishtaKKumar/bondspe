@@ -1,4 +1,3 @@
-
 /*
     File: kyc-status.js
     Description:  kyc status card component
@@ -7,14 +6,18 @@
     Version:V1.1
 */
 
-import React, { memo } from 'react';
-import { TouchableOpacity, View, ImageBackground, Text } from 'react-native';
+
+import React, { useState } from 'react';
+import { TouchableOpacity, View, Text } from 'react-native';
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 
-export default memo(KYCStatusCard);
-function KYCStatusCard(props) {
+
+export default function KYCStatusCard(props) {
+
+    // useState variable
+    const [type, setType] = useState(props.type);
 
     // handle navigation
     function _handleNavigation() {
@@ -23,24 +26,23 @@ function KYCStatusCard(props) {
 
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-            onPress={_handleNavigation}>
-            <ImageBackground source={require('../../../Assets/images/kyc_status.png')}
-                style={[Styles.width328, Styles.height130, Styles.backgroundColorBlue, Styles.borderRadius12]}>
-                <View style={[Styles.marginTop24, Styles.paddingHorizontal16]}>
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorWhite, Styles.width231]}>
-                        Start your wealth creation today
+            onPress={_handleNavigation}
+            style={[Styles.paddingHorizontal16]}>
+            <View style={[Styles.row, Styles.alignItemsCenter, (type == 1) ? Styles.backgroundColorBlue : Styles.backgroundColorDarkBlue, Styles.borderRadius16, Styles.padding16]}>
+                <Icon name={'info-circle'}
+                    size={CONSTANTS.Width18}
+                    color={COLORS.GOLDEN_ORANGE}
+                    />
+                <Text style={[Styles.Width126, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorGoldenOrange, Styles.Width126,Styles.marginLeft12]}>
+                    Let’s start {'\n'}your first investment
+                </Text>
+                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                style={[Styles.backgroundColorDarkViolet,Styles.borderRadius32,Styles.paddingHorizontal16,Styles.paddingVertical8,Styles.marginHorizontal16]}>
+                    <Text>
+                        Explore now
                     </Text>
-                    <View style={[Styles.row, Styles.alignItemsCenter]}>
-                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight24, Styles.colorWhite, Styles.marginTop8]}>
-                            Create your account
-                        </Text>
-                        <Icon name={'back-arrow'}
-                            size={CONSTANTS.Width8}
-                            color={COLORS.WHITE}
-                            style={[Styles.marginLeft8, Styles.marginTop6, { transform: [{ rotate: "180deg" }] }]} />
-                    </View>
-                </View>
-            </ImageBackground>
+                </TouchableOpacity>
+            </View>
         </TouchableOpacity >
 
     )

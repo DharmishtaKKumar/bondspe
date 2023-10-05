@@ -8,17 +8,18 @@
 */
 
 import React, { useState, useRef, useEffect, Fragment } from 'react';
-import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text } from 'react-native';
+import { View, SafeAreaView, KeyboardAvoidingView, ScrollView } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from '../../../Navigator/Tab';
-import { CustomTextInput, FileSelector, RadioGroup, SectionTitle } from '../../Components/FormElement';
+import { CustomTextInput, FileSelector, RadioGroup, SectionTitle, Dropdown } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { KYCStepProgressCard } from '../../Components/Cards';
 
+// account type data
 const ACCOUNT_TYPE = [
     {
         id: 1,
@@ -30,6 +31,7 @@ const ACCOUNT_TYPE = [
     }
 ];
 
+// joint type data
 const JOINT_TYPE = [
     {
         id: 1,
@@ -55,9 +57,10 @@ export default function BankDetails(props) {
     //useState variables
     const [is_kyc_complaint, set_kyc_complaint] = useState(props.route.params.status);
     const [apiLoading, setApiLoading] = useState(false);
+    const [focusId, setFocusId] = useState('');
+
     const [accountNo, setAccountNo] = useState('');
     const [accountNoError, setAccountNoError] = useState('');
-    const [focusId, setFocusId] = useState('');
     const [name, setName] = useState('');
     const [nameError, setNameError] = useState('');
     const [accountType, setAccountType] = useState(1);
@@ -69,22 +72,27 @@ export default function BankDetails(props) {
     const [bankDoc, setBankDoc] = useState([]);
     const [bankDocError, setBankDocError] = useState('');
 
+    // clear account number error
     useEffect(() => {
         setAccountNoError('');
     }, [accountNo])
 
+    // clear name error
     useEffect(() => {
         setNameError('');
     }, [name])
 
+    // clear ifsc code error
     useEffect(() => {
         setIfscError('');
     }, [ifsc])
 
+    // clear account proof error
     useEffect(() => {
         setAccountProofError('');
     }, [accountProof])
 
+    // clear bank doc error
     useEffect(() => {
         setBankDocError('');
     }, [bankDoc])
@@ -99,7 +107,9 @@ export default function BankDetails(props) {
         setFocusId('');
     }
 
-    const _handleSelectAccountType = (data) => {
+    // handle account type selection 
+    const _handleSelectAccountType = (data, type) => {
+        console.log('selected item data  ::=>', data, type);
         if (type == 1) {
             setAccountType(data);
         } else if (type == 2) {
@@ -107,11 +117,15 @@ export default function BankDetails(props) {
         }
     }
 
-
     //validating 
     const validateFields = () => {
+        let IFSC_Regex = /^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]+$/;
         if (accountNo.length == 0) {
             setAccountNoError('account number is required');
+            accountNoRef.current.focus();
+            return false;
+        } else if (/[^0-9]/g.test(accountNo)) {
+            setAccountNoError('Enter a valid account number');
             accountNoRef.current.focus();
             return false;
         }
@@ -125,14 +139,20 @@ export default function BankDetails(props) {
             ifscRef.current.focus();
             return false;
         }
-        else if (accountProof.length == 0) {
-            setAccountProofError('Account proof document name is required');
-            accountProofRef.current.focus();
+        else if (IFSC_Regex.test(ifsc) == false) {
+            setIfscError('Enter a valid IFSC code');
+            ifscRef.current.focus();
             return false;
         }
-        else if (bankDoc.length == 0) {
-            setBankDocError('Please upload the document');
-            return false;
+        else if (is_kyc_complaint == false) {
+            if (accountProof.length == 0) {
+                setAccountProofError('Account proof document is required');
+                accountProofRef.current.focus();
+                return false;
+            } else if (bankDoc.length == 0) {
+                setBankDocError('Please upload the document');
+                return false;
+            }
         }
         return true;
     }
@@ -153,6 +173,11 @@ export default function BankDetails(props) {
         }
     }
 
+    // handling occupation type dropdown data
+    function _handleDropdown(id, status, type) {
+        setAccountProof(id);
+        setAccountProofError('');
+    }
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
@@ -183,6 +208,7 @@ export default function BankDetails(props) {
                     <View style={[Styles.marginTop16]}>
                         <SectionTitle title={'Bank details'} />
                     </View>
+
                     <View style={[Styles.paddingBottom74]}>
                         <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
                             <CustomTextInput id={'accountNo'}
@@ -251,7 +277,7 @@ export default function BankDetails(props) {
                                 placeholderTextColor={COLORS.LIGHT_GREY}
                                 onFocus={() => _onFocusAnimation('name')}
                                 onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => accountProofRef.current.focus()}
+                                onSubmitEditing={() => { (is_kyc_complaint == false) && accountProofRef.current.focus() }}
                                 returnKeyType={'next'}
                                 autoCompleteType={'off'}
                                 error={ifscError}
@@ -262,33 +288,21 @@ export default function BankDetails(props) {
                                 }}
                             />
 
-                            <CustomTextInput id={'accountProof'}
-                                label={'Bank account proof*'}
-                                placeholder={'Cancelled check'}
-                                value={accountProof}
-                                focusId={focusId}
-                                editable={true}
-                                inputRef={accountProofRef}
-                                placeholderTextColor={COLORS.LIGHT_GREY}
-                                onFocus={() => _onFocusAnimation('accountProof')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => accountProofRef.current.focus()}
-                                returnKeyType={'next'}
-                                icon={'child-arrow'}
-                                iconColor={COLORS.BLACK}
-                                autoCompleteType={'off'}
-                                error={accountProofError}
-                                selectionColor={COLORS.GREY}
-                                maxLength={null}
-                                onChangeText={value => {
-                                    setAccountProof(value);
-                                }}
-                            />
                         </View>
                         <Fragment>
                             {
                                 (is_kyc_complaint == false) &&
                                 <Fragment>
+                                    <View style={[Styles.paddingHorizontal16]}>
+
+                                        <Dropdown label={'Bank account proof*'}
+                                            type={'bankAccountProof'}
+                                            selectedId={accountProof}
+                                            placeholder={'Select'}
+                                            error={accountProofError}
+                                            onSelect={(id, status) => _handleDropdown(id, status, 1)} />
+                                    </View>
+
                                     < FileSelector
                                         label={"Upload*(max. 5mb) "}
                                         data={bankDoc}
@@ -297,26 +311,27 @@ export default function BankDetails(props) {
                                         error={bankDocError}
                                         onSelect={_handleFileSelect} />
 
-                                    <RadioGroup
-                                        data={JOINT_TYPE}
-                                        type={2}
-                                        label={"Is the bank account a joint account?"}
-                                        selectedItem={jointType}
-                                        onSelectItem={_handleSelectAccountType} />
                                 </Fragment>
                             }
+
+                            <RadioGroup
+                                data={JOINT_TYPE}
+                                type={2}
+                                label={"Is the bank account a joint account?"}
+                                selectedItem={jointType}
+                                onSelectItem={_handleSelectAccountType} />
                         </Fragment>
 
                     </View>
-
+                    <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14]}>
+                        <PrimaryButton label={'Save & continue'}
+                            loading={apiLoading}
+                            isDisabled={false}
+                            onPress={_handlePrimaryButton} />
+                    </View>
                 </ScrollView>
 
-                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14]}>
-                    <PrimaryButton label={'Save & continue'}
-                        loading={apiLoading}
-                        isDisabled={false}
-                        onPress={_handlePrimaryButton} />
-                </View>
+
 
             </KeyboardAvoidingView>
         </SafeAreaView>

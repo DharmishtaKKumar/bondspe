@@ -19,7 +19,7 @@ export default function FundMangerModal(props) {
     const [visible, setVisible] = useState(props.show);
     const [data, setData] = useState(props.data);
 
-    // handel modal show
+    // handle modal show
     useEffect(() => {
         setVisible(props.show);
         setData(props.data);

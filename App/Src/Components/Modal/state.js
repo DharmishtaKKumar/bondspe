@@ -14,6 +14,7 @@ import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, FlatList
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 
 
+// state data
 const STATE = [
     {
         id: 1,
@@ -55,29 +56,17 @@ const STATE = [
 
 export default function State(props) {
 
-    const [data, setData] = useState(STATE);
+
+    // useState variables
     const [selectedId, setSelectedId] = useState(props.selectedId);
     const [placeholder, setPlaceholder] = useState(props.placeholder);
     const [value, setValue] = useState('');
     const [modalVisible, setModalVisible] = useState(props.show);
 
+    // initial selected id
     useEffect(() => {
-        setData(props.data);
         setSelectedId(props.selectedId);
-        // console.log( props.name + ' ids |', props.selectedId);
-        if (props.selectedId == null) {
-            setPlaceholder(props.placeholder);
-            setValue('');
-        } else {
-            let index = props.data.findIndex((item, ind) => item.id == props.selectedId);
-            if (index != -1) {
-                setPlaceholder(props.data[index].name);
-                setValue(props.data[index].name);
-            }
-        }
-        // console.log('selectedId', props.selectedId);
-        // console.log('value', value);
-    }, [props.selectedId, props.data]);
+    }, [props.selectedId]);
 
 
     //close modal
@@ -85,10 +74,10 @@ export default function State(props) {
         props.onClose();
     }
 
+    // handel selection 
     const _handleSelect = (item) => {
         props.onSelect(item.id, true, item.name);
         props.onClose();
-        // console.log('seleted', item.id, item.name)
     }
 
     return (
@@ -96,8 +85,7 @@ export default function State(props) {
             animationType={"fade"}
             transparent={true}
             visible={modalVisible}
-            onRequestClose={() => _onClose()}
-        >
+            onRequestClose={() => _onClose()} >
 
             <TouchableWithoutFeedback onPress={() => _onClose()}>
                 <View style={[Styles.backgroundColorBlur, Styles.flexOne]} />
@@ -126,7 +114,7 @@ export default function State(props) {
                             return (
                                 //  selection of item
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    style={[Styles.row, Styles.alignItemsCenter, item.id == selectedId ? Styles.backgroundColorJungleGreen : Styles.backgroundColorWhite, Styles.paddingBottom14]}
+                                    style={[Styles.row, Styles.alignItemsCenter,Styles.paddingBottom14]}
                                     onPress={() => _handleSelect(item)}>
                                     {
                                         (item.id == selectedId) &&

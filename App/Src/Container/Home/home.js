@@ -6,7 +6,7 @@
  * Version : v1.1
 */
 
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect, useContext, Fragment } from 'react';
 import { View, Text, FlatList, ScrollView, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image } from 'react-native';
 import SplashScreen from "react-native-splash-screen";
 import EncryptedStorage from 'react-native-encrypted-storage';
@@ -17,7 +17,7 @@ import { useNavigation } from '@react-navigation/native';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { SectionTitle, } from '../../Components/FormElement';
 import { WelcomeModal, IndexFundModal } from '../../Components/Modal';
-import { FundCard, GoalCard, KYCStatusCard, InvestmentSummaryCard } from '../../Components/Cards';
+import { FundCard, GoalCard, KYCCard, InvestmentSummaryCard, KYCStatusCard } from '../../Components/Cards';
 import { AuthContext } from '../../../Navigator/route';
 import { Statusbar } from '../../Components/Banner';
 import { TabHeader } from '../../../Navigator/Tab';
@@ -214,6 +214,11 @@ export default function Home() {
 
                     </View>
 
+                    <Fragment>
+                        <KYCStatusCard
+                            type={1} />
+                    </Fragment>
+
                     {/* invest life goals */}
                     <View style={[Styles.marginTop24]}>
 
@@ -296,14 +301,14 @@ export default function Home() {
 
                     {/* kyc status */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
-                        <KYCStatusCard
+                        <KYCCard
                             onPress={_handleKyc} />
                     </View>
 
                     {/* sip/ lumpsum calculator */}
                     <View style={[Styles.marginTop24]}>
                         <Calculator type={1}
-                            />
+                        />
                     </View>
 
 

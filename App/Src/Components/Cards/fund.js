@@ -139,7 +139,7 @@ function FundCard(props) {
     )
 }
 
-// default prop handel
+// default prop handle
 FundCard.defaultProps = {
     lastItem: false
 }

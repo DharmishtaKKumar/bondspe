@@ -25,7 +25,7 @@ export default function SIPCalender(props) {
     const [datesAllowed, setDatesAllowed] = useState(props.datesAllowed);
 
 
-    // handel show modal
+    // handle show modal
     useEffect(() => {
         setVisible(props.show);
     }, [props.show]);
@@ -44,7 +44,7 @@ export default function SIPCalender(props) {
         setDatesAllowed(props.datesAllowed);
     }, [props.datesAllowed]);
 
-    // handel select item
+    // handle select item
     function _onSelect(item) {
         props.onSelectDate(item);
         setDateSelected(item);

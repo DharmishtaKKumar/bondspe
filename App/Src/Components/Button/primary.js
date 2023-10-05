@@ -39,7 +39,7 @@ export default function PrimaryButton(props) {
 }
 
 
-// default prop handel
+// default prop handle
 PrimaryButton.defaultProps = {
     isDisabled: false
 }

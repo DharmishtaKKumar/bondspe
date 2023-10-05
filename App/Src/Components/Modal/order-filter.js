@@ -75,17 +75,17 @@ export default function OrderFilterModal(props) {
     const [selectedId, setSelectedId] = useState(props.selectedId);
 
 
-    // initial handel show filter modal
+    // initial handle show filter modal
     useEffect(() => {
         setVisible(props.show);
     }, [props.show]);
 
-    // handel selection of tab id
+    // handle selection of tab id
     useEffect(() => {
         setSelectedId(props.selectedId);
     }, [props.selectedId]);
 
-    // handel selection payment status filter
+    // handle selection payment status filter
     const _onSelectPayment = (id, is_active) => {
         //selection of All 
         if (id == null) {
@@ -113,7 +113,7 @@ export default function OrderFilterModal(props) {
 
 
 
-    // handel selection of order type filter
+    // handle selection of order type filter
     const _onSelectType = (id, is_active) => {
        //selection of All 
         if (id == null) {
@@ -149,7 +149,7 @@ export default function OrderFilterModal(props) {
         props.onClose();
     }
 
-    // handel apply
+    // handle apply
     function _handleApplyButton() {
         props.onChangeFilter(selectedId);
         props.onClose();
