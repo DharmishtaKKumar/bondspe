@@ -170,6 +170,9 @@ export default StyleSheet.create({
 	InterMedium: {
 		fontFamily: 'Inter-Medium'
 	},
+	ItalicRegular: {
+		fontFamily: 'Italic-regular'
+	},
 	// background Color
 	backgroundColorWhite: {
 		backgroundColor: COLOURS.WHITE
@@ -188,6 +191,9 @@ export default StyleSheet.create({
 	},
 	backgroundColorBlue: {
 		backgroundColor: COLOURS.BLUE
+	},
+	backgroundColorExternalGreen: {
+		backgroundColor: COLOURS.EXTERNAL_GREEN
 	},
 	backgroundColorLightLiteGreen: {
 		backgroundColor: COLOURS.LIGHT_LITE_GREEN
@@ -558,6 +564,9 @@ export default StyleSheet.create({
 	colorBlue: {
 		color: COLOURS.BLUE
 	},
+	colorDarkerBlue: {
+		color: COLOURS.DARKER_BLUE
+	},
 	colorSeeGreen: {
 		color: COLOURS.SEE_GREEN
 	},
@@ -681,6 +690,9 @@ export default StyleSheet.create({
 	},
 	marginVertical16: {
 		marginVertical: CONSTANTS.Width16
+	},
+	marginVertical32: {
+		marginVertical: CONSTANTS.Width32
 	},
 
 	// margin horizontal
@@ -827,6 +839,9 @@ export default StyleSheet.create({
 	// margin bottom
 	marginBottomMinus16: {
 		marginBottom: CONSTANTS.WidthMinus16
+	},
+	marginBottom2: {
+		marginBottom: CONSTANTS.Width2
 	},
 	marginBottom4: {
 		marginBottom: CONSTANTS.Width4
@@ -994,6 +1009,10 @@ export default StyleSheet.create({
 	marginRight88: {
 		marginRight: CONSTANTS.Width88
 	},
+	marginRight134: {
+		marginRight: CONSTANTS.Width134
+	},
+
 
 	// padding right
 	paddingRight20: {
@@ -1169,6 +1188,9 @@ export default StyleSheet.create({
 	},
 	paddingLeft52: {
 		paddingLeft: CONSTANTS.Width52
+	},
+	paddingLeft82: {
+		paddingLeft: CONSTANTS.Width82
 	},
 
 	// width
@@ -1348,6 +1370,9 @@ heightWidth44: {
 	},
 	Width191: {
 		width: CONSTANTS.Width191
+	},
+	width192: {
+		width: CONSTANTS.Width192
 	},
 	width194: {
 		width: CONSTANTS.Width194
@@ -1711,6 +1736,9 @@ heightWidth44: {
 	height171: {
 		height: CONSTANTS.Width171
 	},
+	height172: {
+		height: CONSTANTS.Width172
+	},
 	height175: {
 		height: CONSTANTS.Width175
 	},
@@ -1836,6 +1864,9 @@ heightWidth44: {
 	},
 	paddingHorizontal38: {
 		paddingHorizontal: CONSTANTS.Width38
+	},
+	paddingHorizontal50: {
+		paddingHorizontal: CONSTANTS.Width50
 	},
 	paddingHorizontal62: {
 		paddingHorizontal: CONSTANTS.Width62

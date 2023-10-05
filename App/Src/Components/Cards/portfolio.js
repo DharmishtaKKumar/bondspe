@@ -28,13 +28,13 @@ export default function PortfolioCard(props) {
 
 
     // handel redeem
-    function _handelRedeem(){
+    function _handelRedeem() {
         console.log();
     }
 
     // handel invest more
 
-    function _handelInvestMore(){
+    function _handelInvestMore() {
         console.log();
     }
     // INLINE COMPONENT for the card details
@@ -45,9 +45,12 @@ export default function PortfolioCard(props) {
                     {props.title}
                 </Text>
                 <View style={[Styles.row]}>
-                    <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.InterMedium, Styles.colorBlack]}>
-                        {props.symbol}
-                    </Text>
+                    {
+                        (props.symbol != null) &&
+                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.InterMedium, Styles.colorBlack]}>
+                            {props.symbol} {''}
+                        </Text>
+                    }
                     <Text style={[Styles.fontSize16, Styles.poppinsSemiBold, Styles.lineHeight26, props.value == '53.02 +0.9%' ? Styles.colorGreen : Styles.colorBlack]}>
                         {props.value}
                     </Text>
@@ -121,7 +124,7 @@ export default function PortfolioCard(props) {
             </View>
 
             {/* redeem and invest buttons */}
-            <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
+            <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingBottom16, Styles.marginLeft73, Styles.marginRight16]}>
                 <View style={[Styles.flexOne, Styles.paddingRight8]}>
                     <SecondaryButton
                         label={'Redeem'}

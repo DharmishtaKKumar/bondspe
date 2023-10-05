@@ -95,7 +95,7 @@ function CustomTab(props) {
                 numColumns={0}
                 keyExtractor={(item, i) => `key-${i}`}
                 overScrollMode={'never'}
-                contentContainerStyle={props.type == 2 && [Styles.flexOne, Styles.spaceAround]}
+                contentContainerStyle={props.spaceAround == true && [Styles.flexOne, Styles.spaceAround]}
                 style={[Styles.paddingHorizontal16, Styles.paddingTop16, Styles.zIndexTwo]}
                 renderItem={({ item, index }) => {
                     return (
@@ -107,13 +107,13 @@ function CustomTab(props) {
                                 disabled={selectedTab == item.id}
                                 hitSlop={{ top: CONSTANTS.Width16, bottom: CONSTANTS.Width16 }}
                                 onPress={() => _onPressTab(item.id)}>
-                                <Text style={[props.type == 1 ? [Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight16, Styles.marginBottom18] : [Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight22, Styles.marginBottom14], (item.id != selectedTab) ? Styles.colorDarkishGrey : Styles.colorBlue]}>
+                                <Text style={[props.type == 1 ? [Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight16, Styles.marginBottom12] : [Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight22, Styles.marginBottom14], (item.id != selectedTab) ? Styles.colorDarkishGrey : Styles.colorBlue]}>
                                     {item.label}
                                 </Text>
                             </TouchableOpacity>
                             {
                                 (item.id == selectedTab) &&
-                                <View style={[Styles.backgroundColorBlue, Styles.height2, Styles.fullWidth, Styles.borderRadius15]} />
+                                <View style={[Styles.backgroundColorBlue, Styles.fullWidth, (props.type == 1) ? [Styles.height12, Styles.borderRadius4] : [Styles.height2, Styles.borderRadius15]]} />
                             }
                         </View>
                     )

@@ -178,7 +178,7 @@ function Funds() {
                             showsVerticalScrollIndicator={false}>
 
                             {/* <FundCard/> */}
-                            <View style={[Styles.paddingVertical16,Styles.flexOne]}>
+                            <View style={[Styles.paddingVertical16,Styles.flexOne, Styles.marginBottom32]}>
                                 <FlatList data={(searchResults) ? searchResults : FUNDCARD}
                                     showsVerticalScrollIndicator={false}
                                     keyExtractor={(item, i) => `key-${i}`}

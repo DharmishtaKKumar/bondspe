@@ -57,10 +57,13 @@ export default function OrderDetail(props) {
                 <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.colorLiteLightGrey, Styles.poppinsRegular]}>
                     {props.title}
                 </Text>
-                <View style={[Styles.row, Styles.alignItemsCenter]}>
-                    <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorBlack]}>
-                        {props.symbol}
-                    </Text>
+                <View style={[Styles.row]}>
+                    {
+                        (props.symbol != null) &&
+                        <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorBlack]}>
+                            {props.symbol} {''}
+                        </Text>
+                    }
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight22, props.value == 'Successful' ? [Styles.colorGreen] : [Styles.colorBlack]]}>
                         {props.value}
                     </Text>
