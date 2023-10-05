@@ -23,7 +23,7 @@ export default function PortfolioCard(props) {
 
     useEffect(() => {
         setPortfolio(props.portfolio)
-        console.log('portfolio', portfolio)
+        // console.log('portfolio', portfolio)
     }, []);
 
 
@@ -76,7 +76,7 @@ export default function PortfolioCard(props) {
                     </Text>
                 </View>
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    style={[Styles.paddingLeft31]}>
+                    style={[Styles.paddingLeft40]}>
                     <Icon name={'back-arrow'}
                         style={[Styles.transForm180, Styles.colorBlack]} />
                 </TouchableOpacity>
@@ -124,8 +124,8 @@ export default function PortfolioCard(props) {
             </View>
 
             {/* redeem and invest buttons */}
-            <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingBottom16, Styles.marginLeft73, Styles.marginRight16]}>
-                <View style={[Styles.flexOne, Styles.paddingRight8]}>
+            <View style={[Styles.row, Styles.alignSelfFlexEnd, Styles.justifyFlexEnd, Styles.paddingTop24, Styles.paddingBottom16, Styles.marginRight16]}>
+                <View style={[Styles.paddingRight8, Styles.width118]}>
                     <SecondaryButton
                         label={'Redeem'}
                         loading={apiLoading}
@@ -133,7 +133,7 @@ export default function PortfolioCard(props) {
                         onPress={_handelRedeem} />
                 </View>
 
-                <View style={[Styles.flexOne]}>
+                <View style={[Styles.width118]}>
                     <PrimaryButton
                         label={"Invest more"}
                         loading={apiLoading}

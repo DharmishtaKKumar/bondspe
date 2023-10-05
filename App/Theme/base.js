@@ -691,6 +691,9 @@ export default StyleSheet.create({
 	marginVertical16: {
 		marginVertical: CONSTANTS.Width16
 	},
+	marginVertical24: {
+		marginVertical: CONSTANTS.Width24
+	},
 	marginVertical32: {
 		marginVertical: CONSTANTS.Width32
 	},

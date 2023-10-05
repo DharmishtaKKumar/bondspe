@@ -14,5 +14,6 @@ import Support from "./support";
 import CreateTicket from "./create-ticket";
 import FAQ from "./faq";
 import UpdatePhoneModal from "./update-phone";
+import Reports from "./reports";
 
-export { Refer, Nominees, AboutUs, Calculators, Support, CreateTicket, FAQ, UpdatePhoneModal};
+export { Refer, Nominees, AboutUs, Calculators, Support, CreateTicket, FAQ, UpdatePhoneModal, Reports };

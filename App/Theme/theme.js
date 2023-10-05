@@ -692,6 +692,9 @@ export default StyleSheet.create({
 	marginVertical16: {
 		...BASE.marginVertical16
 	},
+	marginVertical24: {
+		...BASE.marginVertical24
+	},
 	marginVertical32: {
 		...BASE.marginVertical32
 	},

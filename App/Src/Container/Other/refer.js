@@ -8,7 +8,7 @@
 */
 
 import React from 'react';
-import { Text, View, KeyboardAvoidingView, TouchableOpacity, Linking, Image, SafeAreaView } from 'react-native';
+import { Text, View, TouchableOpacity, Linking, Image, SafeAreaView } from 'react-native';
 
 //manual imports
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
@@ -35,10 +35,6 @@ export default function Refer() {
             {/* status bar */}
             <Statusbar />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
-                enabled={true}
-                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
-
                 {/* custom header */}
                 <CustomHeader type={1}
                     label={"Refer a friend"} />
@@ -57,7 +53,7 @@ export default function Refer() {
 
                 <View style={[Styles.paddingHorizontal16, Styles.paddingTop4]}>
                     <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorLightBlack]}>
-                        Invite your friends to join
+                        Invite your friends to join {''}
                         <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack]}>
                             IndexFund Sahi Hai </Text>
                         and both of you can enjoy the journey to financial prosperity together.
@@ -66,7 +62,8 @@ export default function Refer() {
 
                 {/* inviting links */}
                 <View style={[Styles.flexOne, Styles.justifyFlexEnd]}>
-                    <View style={[Styles.row, Styles.alignSelfCenter, Styles.alignItemsFlexEnd]}>
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        style={[Styles.row, Styles.alignSelfCenter, Styles.alignItemsFlexEnd]}>
                         <Icon name='share-line'
                             size={CONSTANTS.Width24}
                             color={COLORS.LIGHT_LITE_GREEN}
@@ -74,7 +71,7 @@ export default function Refer() {
                         <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsSemiBold, Styles.colorLightLiteGreen]}>
                             Share invite link
                         </Text>
-                    </View>
+                    </TouchableOpacity>
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         style={[Styles.row, Styles.marginBottom24, Styles.marginTop20, Styles.paddingVertical12, Styles.borderRadius24, Styles.marginHorizontal16, Styles.alignItemsCenter, Styles.justifyCenter, Styles.backgroundColorLightLiteGreen]}
                         onPress={() => _openUrl()}>
@@ -87,7 +84,6 @@ export default function Refer() {
                         </Text>
                     </TouchableOpacity>
                 </View>
-            </KeyboardAvoidingView>
         </SafeAreaView>
 
     )
