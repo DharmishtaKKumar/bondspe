@@ -20,22 +20,8 @@ import { CustomTextInput, DatePicker, Dropdown, FileSelector, SectionTitle } fro
 import { PrimaryButton } from '../../Components/Button';
 import { KYCStepProgressCard } from '../../Components/Cards';
 
-const addressProofId = [
-    {
-        id: null,
-        title: 'voterId'
-    },
-    {
-        id: 1,
-        title: 'passport'
-    },
-    {
-        id: 2,
-        title: 'driving'
-    }
-];
 
-export default function Address() {
+export default function Address(props) {
 
     // navigation declaration
     const navigation = useNavigation();
@@ -57,6 +43,7 @@ export default function Address() {
     const voterIdRef = useRef();
 
     //useState variables
+    const [is_kyc_complaint, set_kyc_complaint] = useState(props.route.params.status);
     const [apiLoading, setApiLoading] = useState(false);
     const [country, setCountry] = useState('');
     const [countryError, setCountryError] = useState('');
@@ -71,9 +58,9 @@ export default function Address() {
     const [pincode, setPincode] = useState('');
     const [pincodeError, setPincodeError] = useState('');
     const [focusId, setFocusId] = useState('');
-    const [countryId, setCountryId] = useState(null);
+    const [countryId, setCountryId] = useState('');
     const [countryIdError, setCountryIdError] = useState('');
-    const [stateId, setStateId] = useState(null);
+    const [stateId, setStateId] = useState('');
     const [stateIdError, setStateIdError] = useState('');
 
     //correspondance address useState variables
@@ -114,72 +101,90 @@ export default function Address() {
     //clearing error message
     useEffect(() => {
         setCountryError('');
-    }, [country])
+    }, [countryId])
 
+
+    // clear address one error
     useEffect(() => {
         setAddressOneError('');
     }, [addressOne])
 
+    // clear address two error
     useEffect(() => {
         setAddressTwoError('');
     }, [addressTwo])
 
+    // clear state error
     useEffect(() => {
-        setStateError('');
-    }, [state]);
+        setStateIdError('');
+    }, [stateId]);
 
+    // clear city error
     useEffect(() => {
         setCityError('');
     }, [city])
 
+    // clear pin code error
     useEffect(() => {
         setPincodeError('');
     }, [pincode])
 
+    // clear corresponding county error
     useEffect(() => {
         setCorresCountryError('');
     }, [corresCountry])
 
+    // clear corresponding address one error
     useEffect(() => {
         setCorresAddressOneError('');
     }, [corresAddressOne])
 
+    // clear corresponding address two error
     useEffect(() => {
         setCorresAddressTwoError('');
     }, [corresAddressTwo])
 
+    // clear corresponding state error
     useEffect(() => {
         setCorresStateError('');
     }, [corresState])
 
+    // clear corresponding city error
     useEffect(() => {
         setCorresCityError('');
     }, [corresCity])
 
+    // clear corresponding pin error
     useEffect(() => {
         setCorresPincodeError('');
     }, [corresPincode])
 
+    // clear address proof error
     useEffect(() => {
         setAddressProofError('');
     }, [addressProof])
 
+    // clear voter id error
     useEffect(() => {
         setVoterIdError('');
     }, [voterId])
 
+    // clear date issue  error
     useEffect(() => {
         setIssueDateError('')
     }, [issueDate])
-
+   
+    // clear expiry date error
     useEffect(() => {
         setExpiryDateError('')
     }, [expiryDate])
 
+    // clear DOB date error
     useEffect(() => {
         setDobDocError('')
     }, [dobDoc])
 
+    // clear address doc error
     useEffect(() => {
         setAddressDocError('')
     }, [addressDoc])
@@ -199,7 +204,7 @@ export default function Address() {
     const validateFields = () => {
 
         //validating address details
-        if (country.length == 0) {
+        if (countryId.length == 0) {
             setCountryError('Country name is required');
             countryRef.current.focus();
             return false;
@@ -224,8 +229,8 @@ export default function Address() {
             addressTwoRef.current.focus();
             return false;
         }
-        if (state.length == 0) {
-            setStateError('State is required');
+        if (stateId.length == 0) {
+            setStateIdError('State is required');
             stateRef.current.focus();
             return false;
         }
@@ -249,109 +254,109 @@ export default function Address() {
             pincodeRef.current.focus();
             return false;
         }
+        if (is_kyc_complaint == false) {
+            //correspondance address validation
+            if (correspondanceAddress == true) {
+                if (corresCountry.length == 0) {
+                    setCorresCountryError('Country is required');
+                    // corresCountryRef.current.focus();
+                    return false;
+                }
+                if (corresAddressOne.length == 0) {
+                    setCorresAddressOneError('Address is required');
+                    corresAddressOneRef.current.focus();
+                    return false;
+                }
 
-        //correspondance address validation
-        if (correspondanceAddress == true) {
-            if (corresCountry.length == 0) {
-                setCorresCountryError('Country is required');
-                // corresCountryRef.current.focus();
-                return false;
-            }
-            if (corresAddressOne.length == 0) {
-                setCorresAddressOneError('Address is required');
-                corresAddressOneRef.current.focus();
-                return false;
+                if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(corresAddressOne) == false) {
+                    setCorresAddressOneError('Please enter a valid address');
+                    addressOneRef.current.focus();
+                    return false;
+                }
+                if (corresAddressTwo.length == 0) {
+                    setCorresAddressTwoError('Address is required');
+                    corresAddressTwoRef.current.focus();
+                    return false;
+                }
+                if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(corresAddressTwo) == false) {
+                    setCorresAddressTwoError('Please enter a valid address');
+                    corresAddressTwoRef.current.focus();
+                    return false;
+                }
+                if (corresState.length == 0) {
+                    setCorresStateError('State is required');
+                    corresStateRef.current.focus();
+                    return false;
+                }
+                if (corresCity.length == 0) {
+                    setCorresCityError('City is required');
+                    corresCityRef.current.focus();
+                    return false;
+                }
+                if (/^\s*[a-zA-Z]{1}[0-9a-zA-Z][0-9a-zA-Z '-.=#/]*$/.test(corresCity) == false) {
+                    setCorresCityError('Please a valid city name');
+                    corresCityRef.current.focus();
+                    return false;
+                }
+                if (corresPincode.length == 0) {
+                    setCorresPincodeError('Pincode is required');
+                    corresPincodeRef.current.focus();
+                    return false;
+                }
+                if (/^[1-9][0-9]{5}$/.test(corresPincode) == false) {
+                    setCorresPincodeError('Enter a valid pincode');
+                    corresPincodeRef.current.focus();
+                    return false;
+                }
             }
 
-            if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(corresAddressOne) == false) {
-                setCorresAddressOneError('Please enter a valid address');
-                addressOneRef.current.focus();
+            //address proof validation
+            if (addressProofId.length == 0) {
+                setAddressProofError('Address proof is required')
+                addressProofRef.current.focus();
                 return false;
             }
-            if (corresAddressTwo.length == 0) {
-                setCorresAddressTwoError('Address is required');
-                corresAddressTwoRef.current.focus();
+            if (voterId.length == 0) {
+                setVoterIdError('Id number is required')
+                voterIdRef.current.focus();
                 return false;
             }
-            if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(corresAddressTwo) == false) {
-                setCorresAddressTwoError('Please enter a valid address');
-                corresAddressTwoRef.current.focus();
-                return false;
+            if (addressProofId == 1 || addressProofId == 2) {
+                if (issueDate.length == 0) {
+                    setIssueDateError('Issue date is required')
+                    return false;
+                }
+                if (expiryDate.length == 0) {
+                    setExpiryDateError('Expiry date is required')
+                    return false;
+                }
             }
-            if (corresState.length == 0) {
-                setCorresStateError('State is required');
-                corresStateRef.current.focus();
-                return false;
-            }
-            if (corresCity.length == 0) {
-                setCorresCityError('City is required');
-                corresCityRef.current.focus();
-                return false;
-            }
-            if (/^\s*[a-zA-Z]{1}[0-9a-zA-Z][0-9a-zA-Z '-.=#/]*$/.test(corresCity) == false) {
-                setCorresCityError('Please a valid city name');
-                corresCityRef.current.focus();
-                return false;
-            }
-            if (corresPincode.length == 0) {
-                setCorresPincodeError('Pincode is required');
-                corresPincodeRef.current.focus();
-                return false;
-            }
-            if (/^[1-9][0-9]{5}$/.test(corresPincode) == false) {
-                setCorresPincodeError('Enter a valid pincode');
-                corresPincodeRef.current.focus();
-                return false;
-            }
-        }
 
-        //address proof validation
-        if (addressProof.length == 0) {
-            setAddressProofError('Address proof is required')
-            addressProofRef.current.focus();
-            return false;
-        }
-        if (voterId.length == 0) {
-            setVoterIdError('Id number is required')
-            voterIdRef.current.focus();
-            return false;
-        }
-        if (addressProofId == 1 || addressProofId == 2) {
-            if (issueDate.length == 0) {
-                setIssueDateError('Issue date is required')
+            //document upload validation
+            if (dobDoc.length == 0) {
+                setDobDocError('Please upload the document')
                 return false;
             }
-            if (expiryDate.length == 0) {
-                setExpiryDateError('Expiry date is required')
+            if (addressDoc.length == 0) {
+                setAddressDocError('Please upload the document')
                 return false;
             }
-        }
-
-        //document upload validation
-        if (dobDoc.length == 0) {
-            setDobDocError('Please upload the document')
-            return false;
-        }
-        if (addressDoc.length == 0) {
-            setAddressDocError('Please upload the document')
-            return false;
         }
         return true;
     }
 
     //handling primary button
     const _handlePrimaryButton = () => {
-        // const is_valid = validateFields();
-        // if (is_valid == true) {
-            
-        // }
-        navigation.navigate('bankDetail')
+        const is_valid = validateFields();
+        if (is_valid == true) {
+            navigation.navigate('bankDetail', { status: is_kyc_complaint });
+        }
+
     }
 
     //handling the issue date
     function _handleIssueDate(date) {
         setIssueDate(date.string);
-        console.log("handle date ::=>", date);
     }
 
     //handling expiry date
@@ -374,16 +379,28 @@ export default function Address() {
     // handling occupation type dropdown data
     const _handleDropdown = (id, status, type) => {
         if (status == true) {
-            if (type == 3) {
+            if (type == 1) {
                 setCountryId(id);
                 setCountryIdError('');
-            }
-            if (type == 4) {
+            } else if (type == 2) {
                 setStateId(id);
                 setStateIdError('');
+            } else if (type == 3) {
+                setCorresCountry(id);
+                setCorresCountryError('');
+                corresAddressOneRef.current.focus();
+            } else if (type == 4) {
+                setCorresState(id);
+            } else if (type == 5) {
+                setAddressProofId(id);
             }
         }
         console.log('handledropdown', id, status, type)
+    }
+
+    //  handel  Correspondance address
+    function _handleCorAddress() {
+        setCorresspondanceAddress(!correspondanceAddress);
     }
 
     return (
@@ -408,7 +425,7 @@ export default function Address() {
 
                     {/* step bar */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
-                        <KYCStepProgressCard totalStep={5}
+                        <KYCStepProgressCard totalStep={(is_kyc_complaint == true) ? 4 : 5}
                             currentStep={2} />
                     </View>
 
@@ -423,9 +440,9 @@ export default function Address() {
                             type={'country'}
                             placeholder={'Select'}
                             title={'Country'}
-                            error={countryIdError}
-                            onSelect={(id, status) => _handleDropdown(id, status, 3)} />
-                       
+                            error={countryError}
+                            onSelect={(id, status) => _handleDropdown(id, status, 1)} />
+
                         <CustomTextInput id={'addressOne'}
                             label={'Address line 1*'}
                             placeholder={'202, Madhav Apts, Jawahar Road.....'}
@@ -459,7 +476,7 @@ export default function Address() {
                             placeholderTextColor={COLORS.LIGHT_GREY}
                             onFocus={() => _onFocusAnimation('addressOne')}
                             onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => stateRef.current.focus()}
+                            onSubmitEditing={() => addressTwoRef.current.blur()}
                             returnKeyType={'next'}
                             autoCompleteType={'off'}
                             error={addressTwoError}
@@ -477,7 +494,7 @@ export default function Address() {
                                     placeholder={'Select'}
                                     // title={'State'}
                                     error={stateIdError}
-                                    onSelect={(id, status) => _handleDropdown(id, status, 4)} />
+                                    onSelect={(id, status) => _handleDropdown(id, status, 2)} />
 
                             </View>
 
@@ -528,8 +545,8 @@ export default function Address() {
                         />
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => setCorresspondanceAddress(!correspondanceAddress)}
-                            style={[Styles.rowCenter, Styles.paddingLeft4]}>
+                            onPress={_handleCorAddress}
+                            style={[Styles.rowCenter, Styles.paddingLeft4, (is_kyc_complaint == true) && Styles.marginBottom22]}>
                             <Icon name={correspondanceAddress == true ? 'box-check' : 'box-uncheck'}
                                 size={CONSTANTS.Width24}
                                 color={COLORS.BLUE}
@@ -541,7 +558,7 @@ export default function Address() {
                     </View>
 
                     {
-                        correspondanceAddress == true &&
+                        (correspondanceAddress == true && is_kyc_complaint == false) &&
                         // correspondance address inputs
                         <View>
                             <View style={[Styles.marginTop24]}>
@@ -549,28 +566,13 @@ export default function Address() {
                             </View>
 
                             <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
-                                <CustomTextInput id={'corresCountry'}
-                                    placeholder={'country'}
-                                    value={corresCountry}
-                                    autoCapitalize=''
-                                    focusId={focusId}
-                                    editable={true}
-                                    inputRef={corresCountryRef}
-                                    placeholderTextColor={COLORS.LIGHT_GREY}
-                                    onFocus={() => _onFocusAnimation('corresCountry')}
-                                    onEndEditing={() => _onBlurAnimation()}
-                                    onSubmitEditing={() => corresAddressOneRef.current.focus()}
-                                    returnKeyType={'next'}
-                                    icon={'child-arrow'}
-                                    iconColor={COLORS.BLACK}
-                                    autoCompleteType={'off'}
+
+                                <Dropdown label={'Country*'}
+                                    type={'country'}
+                                    placeholder={'Select'}
+                                    title={'Country'}
                                     error={corresCountryError}
-                                    selectionColor={COLORS.GREY}
-                                    maxLength={null}
-                                    onChangeText={value => {
-                                        setCorresCountry(value);
-                                    }}
-                                />
+                                    onSelect={(id, status) => _handleDropdown(id, status, 3)} />
 
                                 <CustomTextInput id={'corresAddressOne'}
                                     label={'Address line 1*'}
@@ -615,28 +617,12 @@ export default function Address() {
 
                                 <View style={[Styles.row]}>
                                     <View style={[Styles.flexTwo]}>
-                                        <CustomTextInput id={'corresState'}
-                                            label={'State*'}
-                                            placeholder={'Kerala'}
-                                            value={corresState}
-                                            autoCapitalize=''
-                                            focusId={focusId}
-                                            // editable={true}
-                                            inputRef={corresStateRef}
-                                            placeholderTextColor={COLORS.LIGHT_GREY}
-                                            onFocus={() => _onFocusAnimation('corresState')}
-                                            onEndEditing={() => _onBlurAnimation()}
-                                            onSubmitEditing={() => corresCityRef.current.focus()}
-                                            returnKeyType={'next'}
-                                            autoCompleteType={'off'}
-                                            icon={'child-arrow'}
-                                            iconColor={COLORS.BLACK}
+                                        <Dropdown label={'State*'}
+                                            type={'state'}
+                                            placeholder={'Select'}
+                                            // title={'State'}
                                             error={corresStateError}
-                                            maxLength={null}
-                                            onChangeText={value => {
-                                                setCorresState(value);
-                                            }}
-                                        />
+                                            onSelect={(id, status) => _handleDropdown(id, status, 4)} />
                                     </View>
 
                                     <View style={[Styles.flexTwo, Styles.marginLeft8]}>
@@ -672,7 +658,7 @@ export default function Address() {
                                     inputRef={corresPincodeRef}
                                     placeholderTextColor={COLORS.LIGHT_GREY}
                                     onFocus={() => _onFocusAnimation('corresPincode')}
-                                    onEndEditing={() => _onBlurAnimation()}
+                                    onEndEditing={() => _onBlurAnimation('corresPincode')}
                                     returnKeyType={'next'}
                                     autoCompleteType={'off'}
                                     keyboardType={'numeric'}
@@ -687,35 +673,20 @@ export default function Address() {
                     }
 
                     {
-                        kycCompleted == false &&
+                        (is_kyc_complaint == false) &&
                         // proof inputs
                         <View style={[Styles.paddingHorizontal16, Styles.paddingTop20]}>
-                            <CustomTextInput id={'addressProof'}
-                                label={'Address proof*'}
+
+                            <Dropdown label={'Address proof*'}
+                                type={'addressProof'}
                                 placeholder={'Select'}
-                                value={addressProof}
-                                autoCapitalize=''
-                                focusId={focusId}
-                                // editable={true}
-                                inputRef={addressProofRef}
-                                placeholderTextColor={COLORS.LIGHT_GREY}
-                                onFocus={() => _onFocusAnimation('addressProof')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => voterIdRef.current.focus()}
-                                returnKeyType={'done'}
-                                autoCompleteType={'off'}
-                                icon={'child-arrow'}
-                                iconColor={COLORS.BLACK}
-                                error={addressProofError}
-                                maxLength={null}
-                                onChangeText={value => {
-                                    setAddressProof(value);
-                                }}
-                            />
+                                title={'Country'}
+                                error={corresCountryError}
+                                onSelect={(id, status) => _handleDropdown(id, status, 5)} />
 
                             {
                                 <CustomTextInput id={'voterId'}
-                                    label={addressProofId == 1 ? 'Passport number*' : addressProofId == 2 ? 'Driving license*' : 'Voter ID number*'}
+                                    label={addressProofId == 1 ? 'Voter ID number*' : addressProofId == 2 ? 'Passport number*' : 'Driving license*'}
                                     placeholder={'98989IHHI'}
                                     value={voterId}
                                     autoCapitalize=''
@@ -736,7 +707,7 @@ export default function Address() {
                                 />
                             }
                             {
-                                (addressProofId == 1 || addressProofId == 2) &&
+                                (addressProofId == 2 || addressProofId == 3) &&
 
                                 <View style={[Styles.row]}>
                                     <View style={[Styles.flexTwo]}>
@@ -757,27 +728,27 @@ export default function Address() {
                                 </View>
 
                             }
+                            {/* file uploads */}
+                            <FileSelector
+                                label={addressProofId == 1 ? "Front side for name and DOB*(max. 5mb) " : "Upload front side*(max. 5mb)"}
+                                data={dobDoc}
+                                type={1}
+                                docType={'image'}
+                                error={dobDocError}
+                                onSelect={_handleFileSelect} />
+
+                            <FileSelector
+                                label={addressProofId == 1 ? "Back side for address*(max. 5mb)" : "Upload back side*(max. 5mb)"}
+                                data={addressDoc}
+                                type={2}
+                                docType={'image'}
+                                error={addressDocError}
+                                onSelect={_handleFileSelect} />
+
                         </View>
                     }
 
-                    {/* file uploads */}
-                    <View>
-                        <FileSelector
-                            label={addressProofId == 1 ? "Front side for name and DOB*(max. 5mb) " : "Upload front side*(max. 5mb)"}
-                            data={dobDoc}
-                            type={1}
-                            docType={'image'}
-                            error={dobDocError}
-                            onSelect={_handleFileSelect} />
 
-                        <FileSelector
-                            label={addressProofId == 1 ? "Back side for address*(max. 5mb)" : "Upload back side*(max. 5mb)"}
-                            data={addressDoc}
-                            type={2}
-                            docType={'image'}
-                            error={addressDocError}
-                            onSelect={_handleFileSelect} />
-                    </View>
 
                 </ScrollView>
 

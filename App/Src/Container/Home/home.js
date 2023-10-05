@@ -135,6 +135,7 @@ export default function Home() {
 
     // handle navigation
     function _handleKyc() {
+        console.log('handle kyc flow');
         navigation.navigate('verifypan');
     }
 
