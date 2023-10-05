@@ -18,6 +18,7 @@ import { CustomHeader } from '../../../Navigator/Tab';
 import { CustomTextInput, DatePicker, RadioGroup, SectionTitle } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import NomineeCard from '../../Components/Cards/nomineeCard';
+import { KYCStepProgressCard } from '../../Components/Cards';
 
 const ADD_NOMINEE = [
     {
@@ -43,7 +44,7 @@ const EMPTY_NOMINEE = [
     }
 ];
 
-export default function NomineeDetail() {
+export default function NomineeDetail(props) {
 
     // navigation declaration
     const navigation = useNavigation();
@@ -52,6 +53,7 @@ export default function NomineeDetail() {
     const nomineeRef = useRef([]);
 
     //useState variables
+    const [is_kyc_complaint, set_kyc_complaint] = useState(props.route.params.status);
     const [apiLoading, setApiLoading] = useState(false);
     const [addNominee, setAddNominee] = useState(1);
     const [nomineeData, setNomineeData] = useState(EMPTY_NOMINEE);
@@ -124,6 +126,11 @@ export default function NomineeDetail() {
                     showsVerticalScrollIndicator={false}>
 
 
+                    {/* step bar */}
+                    <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
+                        <KYCStepProgressCard totalStep={5}
+                            currentStep={4} />
+                    </View>
 
                     <View style={[Styles.marginTop16]}>
                         <SectionTitle title={'Nominee details'} />

@@ -55,7 +55,7 @@ export default function VerifyPan(props) {
         if (is_valid) {
             setValidInput(true);
             setPanNumberError('Your PAN is valid.');
-            navigation.navigate('kycSummary')
+            navigation.navigate('kycSummary', { status: true });
         }
     }
 
@@ -101,7 +101,7 @@ export default function VerifyPan(props) {
                     showsVerticalScrollIndicator={false}>
 
                     {/* pan input */}
-                    <View style={[Styles.paddingHorizontal16,Styles.paddingTop4]}>
+                    <View style={[Styles.paddingHorizontal16, Styles.paddingTop4]}>
                         <CustomTextInput id={'pan'}
                             label={'Enter your PAN number*'}
                             placeholder={'EHU890IK7'}
