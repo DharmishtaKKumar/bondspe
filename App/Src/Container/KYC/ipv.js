@@ -37,8 +37,8 @@ export default function IpvScreen(props) {
     // const navigation = useNavigation();
 
     // check if camera page is active
-    const devices = useCameraDevices();
-    const device = devices.front;
+    const devices = Camera.getAvailableCameraDevices();
+    const device = devices.find((d) => d.position === 'front')
     const cameraRef = useRef();
     const playerRef = useRef(null);
     const isRecording = useRef(false);
@@ -62,24 +62,24 @@ export default function IpvScreen(props) {
     // Set timer
     useEffect(() => {
         if (second > 0) {
+            if (second === 1) {
+                setApiLoading(true);
+            };
             setTimeout(() => setSecond(second - 1), 1000);
-        }
-    }, [second]);
+        };
 
-    useEffect(()=> {
-        console.log('PARENT status ||', isPaused);
-    },[isPaused])
+    }, [second]);
 
 
     // check permission status
     async function _checkPermission() {
-        const cameraPermission = await Camera.getCameraPermissionStatus();
-        const microphonePermission = await Camera.getMicrophonePermissionStatus();
-
-        if (cameraPermission != 'authorized' || microphonePermission != 'authorized') {
-            _requestPermission();
-        } else {
+        const cameraPermission = await Camera.getCameraPermissionStatus();  // PermissionStatus can return: 'granted' || 'not-determined' || 'denied' || 'restricted'
+        const microphonePermission = await Camera.getMicrophonePermissionStatus();  // PermissionStatus can be return: 'granted' || 'not-determined' || 'denied' || 'restricted'
+        if (cameraPermission == 'granted' && microphonePermission == 'granted') {
             setHasPermission(true);
+        } else {
+            setHasPermission(false);
+            _requestPermission();
         }
         setCameraLoader(false);
     };
@@ -89,12 +89,12 @@ export default function IpvScreen(props) {
         const CameraPermissionRequest = await Camera.requestCameraPermission();
         const MicrophonePermissionRequest = await Camera.requestMicrophonePermission();
 
-        if (CameraPermissionRequest == 'authorized' && MicrophonePermissionRequest == 'authorized') {
+        if (CameraPermissionRequest == 'granted' && MicrophonePermissionRequest == 'granted') {
             setHasPermission(true);
         } else {
             console.log('permission denied');
         }
-    }
+    };
 
     // check permission for recording
     function _handleRecording() {
@@ -119,6 +119,7 @@ export default function IpvScreen(props) {
             onRecordingFinished: (video) => {
                 console.log("Video ||", video);
                 setVideoFile(video);
+                setApiLoading(false);
             },
         }),
             isRecording.current = true,
@@ -207,7 +208,7 @@ export default function IpvScreen(props) {
                     {/* video section */}
                     <View style={[Styles.marginTop16, Styles.paddingHorizontal16, (showFullScreen) && [Styles.position, Styles.bottom0, Styles.fullHeight, Styles.fullWidth, Styles.center]]}>
                         {
-                            ((hasPermission === false) || (device == undefined) || (device == null)) ?
+                            ((hasPermission === false) || (device == undefined || device == null)) ?
                                 <View style={[Styles.width328, Styles.height336, Styles.center, Styles.backgroundColorDarkGrey]}>
                                     {   
                                         (cameraLoader) ?  // loader while checking permission
@@ -229,18 +230,19 @@ export default function IpvScreen(props) {
 
                             : (videoFile == null) ?
                                 <Camera style={[Styles.width328, Styles.height336, Styles.backgroundColorBlack]}
+                                    resizeMode={'contain'}
                                     device={device}
                                     isActive={isFocused}
                                     video={true}
                                     audio={true}
                                     onError={onError}
                                     ref={cameraRef}
-                                    videoStabilizationMode={'off'}
-                                    orientation={'portrait'} />
+                                    videoStabilizationMode={'off'}/>
                             
                             :
                                 // <View style={[Styles.width328, Styles.height336, {backgroundColor: 'red'}]} />
-                                <VideoCard type={2}
+                                <VideoCard 
+                                // type={2}
                                     ref={playerRef}
                                     style={[Styles.width328, Styles.height336, Styles.flexOne]} 
                                     videoSource={{ uri: `${videoFile.path}` }}
@@ -285,7 +287,7 @@ export default function IpvScreen(props) {
                                     {/* REC tag  */}
                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.position, Styles.top6, Styles.right12]}>
                                         <View style={[Styles.heightWidth10, Styles.borderRadius10, Styles.backgroundColorRed, Styles.alignSelfCenter, Styles.marginRight4]} />
-                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight17, Styles.colorLightBlack, Styles.textAlignCenter]}>REC</Text>
+                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight17, Styles.colorSmokeWhite, Styles.textAlignCenter]}>REC</Text>
                                     </View>
                                 </View>
                         }
@@ -336,11 +338,11 @@ export default function IpvScreen(props) {
                 
                 {
                     (showFullScreen === false) &&
-                        <View style={[ Styles.paddingHorizontal16, Styles.paddingBottom14, [(second > 0) && Styles.opacity48] ]}>
+                        <View style={[ Styles.paddingHorizontal16, Styles.paddingBottom14, [(second > 0 || apiLoading) && Styles.opacity48] ]}>
                             <PrimaryButton label={(videoFile == null) ? 'Record video' : 'Save & continue'}
                                 loading={apiLoading}
-                                isDisabled={second > 0}
-                                onPress={() => _handleButton()} />
+                                isDisabled={(second > 0 || apiLoading)}
+                                onPress={() => {!hasPermission ? _requestPermission() : _handleButton()}} />
                         </View>
                 }
         </SafeAreaView>

@@ -162,9 +162,9 @@ export default function DrawerContent({ navigation }) {
                         icon={'reports'} />
 
                     {/* Bank Accounts */}
-                    <DrawerItem label={'Risk profiling'}
-                        navigationId={''}
-                        icon={'manage-risk'} />
+                    {/* <DrawerItem label={'Risk profiling'}    //? commented for production
+                        navigationId={'personalFinance'}
+                        icon={'manage-risk'} /> */}
 
                     {/* calculator */}
                     <DrawerItem label={'Calculator'}
@@ -189,9 +189,9 @@ export default function DrawerContent({ navigation }) {
                         icon={'support'} />
 
                     {/* FAQ */}
-                    <DrawerItem label={'FAQ'}
+                    {/* <DrawerItem label={'FAQ'}   //? commented for production and navigtion done from 'Privacy policy & FAQ' click
                         navigationId={'faqPage'}
-                        icon={'faq-icon'} />
+                        icon={'faq-icon'} /> */}
 
 
                     {/* Login / Signup */}
@@ -211,7 +211,9 @@ export default function DrawerContent({ navigation }) {
                             </Text>
                         </TouchableOpacity>
 
-                        <TouchableOpacity style={[Styles.marginTop8, Styles.marginBottom59]} activeOpacity={CONSTANTS.activeOpacity}>
+                        <TouchableOpacity style={[Styles.marginTop8, Styles.marginBottom59]} 
+                            activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={()=> _handleNavigation('faqPage')}>
                             <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.underLine, Styles.marginLeft22]}>
                                 Privacy policy & FAQ
                             </Text>
