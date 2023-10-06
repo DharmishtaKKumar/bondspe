@@ -7,19 +7,21 @@
     Version:V1.1
 */
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, Fragment } from 'react';
 import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
-import { CustomHeader } from '../../../Navigator/Tab';
-import { CustomTextInput, DatePicker, RadioGroup, SectionTitle } from '../../Components/FormElement';
+import { CustomHeader } from "../../Components/Header";
+import { RadioGroup, SectionTitle } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import NomineeCard from '../../Components/Cards/nomineeCard';
 import { KYCStepProgressCard } from '../../Components/Cards';
+import { KYCStatusModal } from '../../Components/Modal';
 
+// add nominee data
 const ADD_NOMINEE = [
     {
         id: 1,
@@ -31,6 +33,7 @@ const ADD_NOMINEE = [
     }
 ];
 
+// add empty nominee data
 const EMPTY_NOMINEE = [
     {
         allocation: null,
@@ -58,8 +61,9 @@ export default function NomineeDetail(props) {
     const [addNominee, setAddNominee] = useState(1);
     const [nomineeData, setNomineeData] = useState(EMPTY_NOMINEE);
     const [nomineeErrors, setNomineeErrors] = useState([]);
+    const [showKYCStatus, setShowKYCStatus] = useState(false);
 
-
+    // handle select nominee
     function _handleSelectItem(data) {
         setAddNominee(data);
     }
@@ -73,29 +77,40 @@ export default function NomineeDetail(props) {
 
     // const handle pan
     const _handlePrimaryButton = () => {
-
         let local_nominees = [...nomineeRef.current];
+
         setNomineeErrors([]);
         let nominee_validation = [];
         let nominee_errors = {};
         for (let i = 0; i < local_nominees.length; i++) {
+            console.log('local_nominees :;=>', local_nominees[i]['dateOfBirth'].length);
             nominee_errors = {};
-            if (local_nominees[i]['name'].length == 0) {
+            if (addNominee == 2) {
+                _handleNavigation();
+            } else if (local_nominees[i]['name'].length == 0) {
                 nominee_errors = { 'name': 'Name is required' };
             } else if (local_nominees[i]['relation'].length == 0) {
                 nominee_errors = { 'relation': 'Relation is required' };
             } else if (local_nominees[i]['allocation'].length == 0) {
                 nominee_errors = { 'allocation': 'Allocation is required' };
-            } else if (local_nominees[i]['dateOfBirth'] == null) {
+            } else if (local_nominees[i]['dateOfBirth'].length == 0) {
                 nominee_errors = { 'dateOfBirth': 'Date of birth is required' }
+            } else {
+                _handleNavigation();
             }
-
             nominee_validation.push(nominee_errors);
             setNomineeErrors(nominee_validation);
-            if (Object.keys(nominee_errors).length > 0) {
-                break;
-            }
         }
+    }
+
+    // handel navigation 
+    function _handleNavigation() {
+        if (is_kyc_complaint) {
+            setShowKYCStatus(true);
+        } else {
+            navigation.navigate('ipvScreen');
+        }
+
     }
 
     // handling nominee adding
@@ -103,6 +118,13 @@ export default function NomineeDetail(props) {
         let prev_data = [...nomineeData];
         prev_data.push(EMPTY_NOMINEE);
         setNomineeData(prev_data);
+
+        console.log('this is nominee data  ::=>', prev_data);
+    }
+
+    // handel nominee modal
+    function _handleKycModal() {
+        setShowKYCStatus(false);
     }
 
     return (
@@ -128,7 +150,7 @@ export default function NomineeDetail(props) {
 
                     {/* step bar */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
-                        <KYCStepProgressCard totalStep={5}
+                        <KYCStepProgressCard totalStep={(is_kyc_complaint == true) ? 4 : 5}
                             currentStep={4} />
                     </View>
 
@@ -137,11 +159,11 @@ export default function NomineeDetail(props) {
                     </View>
 
                     <View style={[Styles.row, Styles.marginHorizontal16, Styles.paddingHorizontal12, Styles.paddingVertical8, Styles.backgroundColorLightOrange, Styles.borderRadius16]}>
-                        <Icon name={'close'}
+                        <Icon name={'info-circle'}
                             size={CONSTANTS.Width20}
                             color={COLORS.GOLDEN_ORANGE}
                             style={[Styles.marginRight8]} />
-                        <Text style={[Styles.fontSize12, Styles.lineHeight15, Styles.poppinsRegular, Styles.colorGoldenOrange, Styles.marginRight16]}>
+                        <Text style={[Styles.width258, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorGoldenOrange]}>
                             Adding a nominee ensures your chosen person will receive your assets, simplifying the transfer process when needed
                         </Text>
                     </View>
@@ -153,7 +175,7 @@ export default function NomineeDetail(props) {
                         onSelectItem={_handleSelectItem} />
 
                     {
-                        addNominee == 1 &&
+                        (addNominee == 1) &&
                         nomineeData.map((item, index) => {
                             return (
                                 <View key={index}>
@@ -168,7 +190,7 @@ export default function NomineeDetail(props) {
                     }
 
                     {
-                        nomineeData.length < 3 &&
+                        (addNominee == 1) &&
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             disabled={nomineeData.length == 3}
                             onPress={() => _addNominee()}>
@@ -178,16 +200,30 @@ export default function NomineeDetail(props) {
                         </TouchableOpacity>
                     }
 
+                    <View style={[Styles.marginBottom24, Styles.paddingHorizontal16, Styles.marginTop70]}>
+                        <PrimaryButton label={(is_kyc_complaint) ? 'Submit' : 'Save & continue'}
+                            loading={apiLoading}
+                            isDisabled={false}
+                            onPress={_handlePrimaryButton} />
+                    </View>
+
                 </ScrollView>
 
-                <View style={[Styles.marginBottom24, Styles.paddingHorizontal16]}>
-                    <PrimaryButton label={"Submit"}
-                        loading={apiLoading}
-                        isDisabled={false}
-                        onPress={_handlePrimaryButton} />
-                </View>
 
             </KeyboardAvoidingView>
+
+            {/* kyc status modal */}
+            <Fragment>
+                {
+                    (showKYCStatus) &&
+                    <KYCStatusModal show={showKYCStatus}
+                        status={2} // 1- Success, 2- Failure
+                        kycStatus={true} // kyc complaint or not
+                        onSelect={_handleKycModal}
+                    />
+                }
+            </Fragment>
+
         </SafeAreaView>
     )
 }

@@ -23,18 +23,18 @@ export default function PortfolioCard(props) {
 
     useEffect(() => {
         setPortfolio(props.portfolio)
-        console.log('portfolio', portfolio)
+        // console.log('portfolio', portfolio)
     }, []);
 
 
-    // handel redeem
-    function _handelRedeem() {
+    // handle redeem
+    function _handleRedeem() {
         console.log();
     }
 
-    // handel invest more
+    // handle invest more
 
-    function _handelInvestMore() {
+    function _handleInvestMore() {
         console.log();
     }
     // INLINE COMPONENT for the card details
@@ -76,7 +76,7 @@ export default function PortfolioCard(props) {
                     </Text>
                 </View>
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    style={[Styles.paddingLeft31]}>
+                    style={[Styles.paddingLeft40]}>
                     <Icon name={'back-arrow'}
                         style={[Styles.transForm180, Styles.colorBlack]} />
                 </TouchableOpacity>
@@ -124,21 +124,21 @@ export default function PortfolioCard(props) {
             </View>
 
             {/* redeem and invest buttons */}
-            <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingBottom16, Styles.marginLeft73, Styles.marginRight16]}>
-                <View style={[Styles.flexOne, Styles.paddingRight8]}>
+            <View style={[Styles.row, Styles.alignSelfFlexEnd, Styles.justifyFlexEnd, Styles.paddingTop24, Styles.paddingBottom16, Styles.marginRight16]}>
+                <View style={[Styles.paddingRight8, Styles.width118]}>
                     <SecondaryButton
                         label={'Redeem'}
                         loading={apiLoading}
                         isDisabled={false}
-                        onPress={_handelRedeem} />
+                        onPress={_handleRedeem} />
                 </View>
 
-                <View style={[Styles.flexOne]}>
+                <View style={[Styles.width118]}>
                     <PrimaryButton
                         label={"Invest more"}
                         loading={apiLoading}
                         isDisabled={false}
-                        onPress={_handelInvestMore} />
+                        onPress={_handleInvestMore} />
                 </View>
             </View>
         </View>

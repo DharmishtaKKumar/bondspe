@@ -14,7 +14,7 @@ import Accordion from 'react-native-collapsible/Accordion';
 
 // manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
-import { CustomHeader, CustomTab } from '../../../Navigator/Tab';
+import { CustomHeader,CustomTab } from "../../Components/Header";
 import { PrimaryButton } from "../../Components/Button";
 import { FundMangerModal } from "../../Components/Modal";
 import { AreaChart } from "../../Components/Chart";
@@ -213,13 +213,13 @@ export default function FundDetail(props) {
                                         {props.title}
                                     </Text>
 
-                                    
+
                                     <View style={[Styles.row, Styles.alignItemsCenter1]}>
                                         {
-                                           (props.symbol != null) &&
-                                                <Text style={[Styles.fontSize14, Styles.lineHeight19, Styles.interSemiBold, Styles.colorBlack]}>
-                                                    {props.symbol}{' '}
-                                                </Text>
+                                            (props.symbol != null) &&
+                                            <Text style={[Styles.fontSize14, Styles.lineHeight19, Styles.interSemiBold, Styles.colorBlack]}>
+                                                {props.symbol}{' '}
+                                            </Text>
                                         }
                                         <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsSemiBold, Styles.colorBlack]}>
                                             {props.value}
@@ -253,7 +253,8 @@ export default function FundDetail(props) {
                     (is_active == true) ?
                         null
                         :
-                        < View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.paddingTop16]} />}
+                        < View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.paddingTop16]} />
+                }
             </View>
 
         )
@@ -350,7 +351,7 @@ export default function FundDetail(props) {
 
             {/* custom header */}
             <CustomHeader type={1}
-            label={'Fund detail'} />
+                label={'Fund detail'} />
 
             <ScrollView bounces={false}
                 overScrollMode={'never'}

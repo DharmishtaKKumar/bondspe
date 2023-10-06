@@ -68,11 +68,11 @@ function InvestmentSummaryCard(props) {
                     </View>
 
                     {/* XIRR */}
-                    <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop16]}>
+                    <View style={[Styles.row, Styles.spaceBetween, Styles.textAlignCenter, Styles.marginTop16]}>
                         <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack]}>
                             XIRR
                         </Text>
-                        <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
+                        <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.colorBlack]}>
                             11%
                         </Text>
                     </View>

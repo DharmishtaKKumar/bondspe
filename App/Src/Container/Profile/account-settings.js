@@ -15,7 +15,7 @@ import SplashScreen from "react-native-splash-screen";
 
 //manual imports
 import { Styles,CONSTANTS } from "../../../Theme";
-import { CustomHeader } from "../../../Navigator/Tab";
+import { CustomHeader} from "../../Components/Header";
 import { SectionTitle, OTPInput, Switch } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { Statusbar } from "../../Components/Banner";

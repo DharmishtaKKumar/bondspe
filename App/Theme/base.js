@@ -219,6 +219,9 @@ export default StyleSheet.create({
 	backgroundColorGreen: {
 		backgroundColor: COLOURS.GREEN
 	},
+	backgroundColorDarkGreen: {
+		backgroundColor: COLOURS.DARK_GREEN
+	},
 	backgroundColorLightOrange: {
 		backgroundColor: COLOURS.LIGHT_ORANGE
 	},
@@ -246,6 +249,10 @@ export default StyleSheet.create({
 	backgroundColorHawkesBlue: {
 		backgroundColor: COLOURS.HAWKES_BLUE
 	},
+	backgroundColorHoneydew: {
+		backgroundColor: COLOURS.HONEYDEW
+	},
+	
 	backgroundColorOslaGrey: {
 		backgroundColor: COLOURS.OSLA_GREY
 	},
@@ -693,6 +700,9 @@ export default StyleSheet.create({
 	},
 	marginVertical16: {
 		marginVertical: CONSTANTS.Width16
+	},
+	marginVertical24: {
+		marginVertical: CONSTANTS.Width24
 	},
 	marginVertical32: {
 		marginVertical: CONSTANTS.Width32
@@ -1545,9 +1555,10 @@ heightWidth44: {
 	width263: {
 		width: CONSTANTS.Width263
 	},
-	width267: {
-		width: CONSTANTS.Width267
+	width268: {
+		width: CONSTANTS.Width268
 	},
+
 	width290: {
 		width: CONSTANTS.Width290
 	},

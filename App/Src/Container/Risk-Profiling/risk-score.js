@@ -12,12 +12,12 @@ import { View, Text, SafeAreaView, KeyboardAvoidingView, ScrollView } from "reac
 import { useNavigation } from "@react-navigation/native";
 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { CustomHeader } from "../../../Navigator/Tab";
+import { CustomHeader, CustomTab } from "../../Components/Header";
 import { Statusbar } from "../../Components/Banner";
 import { ProgressBarCard } from "../../Components/Cards";
 import { RiskometerChart } from "../../Components/Chart";
 import { SectionTitle } from "../../Components/FormElement";
-import { PrimaryButton } from "../../Components/Button";
+import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 
 const DEMO_DATA = [
     {
@@ -140,15 +140,13 @@ export default function RiskScore() {
                     {/* explore buttons */}
                     <View style={[Styles.row, Styles.paddingBottom24, Styles.paddingHorizontal16]}>
                         <View style={[Styles.flexOne, Styles.paddingRight8]}>
-                            <PrimaryButton label={'Explore funds'}
-                                type={2}
+                            <SecondaryButton label={'Explore funds'}
                                 isDisabled={false}
                                 onPress={() => _handleExploreFund()} />
                         </View>
 
                         <View style={[Styles.flexOne]}>
                             <PrimaryButton label={'Explore goals'}
-                                type={1}
                                 isDisabled={false}
                                 onPress={() => _handleExploreGoals()} />
                         </View>

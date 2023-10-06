@@ -12,7 +12,7 @@ import { View, Text } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 // manual import
-import { COLORS, CONSTANTS, Styles } from '../../Theme';
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 
 
@@ -26,11 +26,11 @@ export default function CustomHeader(props) {
     }
 
     return (
-        <View style={[Styles.row, Styles.alignItemsCenter,Styles.padding16, [props.containerStyle && props.containerStyle]]}>
+        <View style={[Styles.row, Styles.alignItemsCenter, (props.marginBottom == false) ? [Styles.paddingTop16, Styles.paddingHorizontal16] : [Styles.padding16], [props.containerStyle && props.containerStyle]]}>
             {/* drawer navigation */}
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 onPress={_handleNavigation}
-                style={[Styles.heightWidth32, Styles.borderRadius32, Styles.backgroundColorTealishBlue, Styles.center]}>
+                style={[Styles.heightWidth32, Styles.borderRadius32, Styles.backgroundColorTealishBlue, Styles.center, Styles.marginRight16]}>
                 <Icon name={'back-arrow'}
                     size={CONSTANTS.Width14}
                     color={COLORS.BLACK} />
@@ -38,7 +38,7 @@ export default function CustomHeader(props) {
 
             {/* user name */}
             {(props.type == 1) &&
-                <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.lineHeight26, Styles.colorBlack, Styles.marginLeft16]}>
+                <Text style={[Styles.fontSize18, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
                     {props.label}
                 </Text>
             }

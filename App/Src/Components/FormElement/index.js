@@ -19,6 +19,7 @@ import DatePicker from "./date-picker";
 import FileSelector from "./file-selector";
 import Switch from "./switch";
 import Dropdown from "./drop-down";
+import DateRangePicker from "./date-range";
 
 export { CustomTextInput, PhoneInput, OTPInput, SectionTitle, CustomerSlider, SearchInput, Header,
-    RadioGroup, AmountTextInput, DatePicker, FileSelector, Switch , Dropdown}
+    RadioGroup, AmountTextInput, DatePicker, FileSelector, Switch , Dropdown, DateRangePicker}

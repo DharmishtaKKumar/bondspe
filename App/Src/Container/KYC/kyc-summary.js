@@ -13,7 +13,7 @@ import { View, Text, Image, SafeAreaView, ScrollView, FlatList } from "react-nat
 import { useNavigation } from "@react-navigation/native";
 
 //manual import 
-import { CustomHeader } from "../../../Navigator/Tab";
+import { CustomHeader } from "../../Components/Header";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { PrimaryButton } from "../../Components/Button";
@@ -133,7 +133,7 @@ export default function KycSummary(props) {
     useEffect(() => {
         console.log('this is data', props.route.params.status);
     }, [])
-    // handel continue button
+    // handle continue button
     function _handleContinue() {
         navigation.navigate('personalDetails',{ status: is_kyc_complaint });
     }

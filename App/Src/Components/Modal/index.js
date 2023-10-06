@@ -21,11 +21,15 @@ import IncomeSource from "./income-source";
 import Country from "./country";
 import State from "./state";
 import AddressProof from "./address-proof";
+import AccountProof from "./account-proof";
+import Relation from "./relation";
+import KYCStatusModal from "./kyc-status";
 
 
 
 export {
     WelcomeModal, AMCFilterModal, FundSortModal, FundMangerModal, SIPDatesModal, OrderStatusModal,
     CustomCalender, OrderFilterModal, IndexFundModal, HoldingsFilterModal, Occupation, IncomeSource, Country, State, AddressProof
+    , AccountProof, Relation, KYCStatusModal
 }
 

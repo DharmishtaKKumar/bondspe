@@ -1,0 +1,81 @@
+/*
+ *   File : kyc-status.js
+ *   Author URI : https://evoqins.com
+ *   Description : kyc-status modal
+ *   Integrations : null
+ *   Version : v1.1
+ */
+
+import React, { useState } from "react";
+import { View, Text, Modal, ImageBackground, Image } from 'react-native';
+import { useNavigation } from "@react-navigation/native";
+
+
+// manual import
+import { Styles } from "../../../Theme";
+import { PrimaryButton } from "../Button";
+
+export default function KYCStatusModal(props) {
+
+    // navigation variable
+    const navigation = useNavigation();
+
+    // useState variables
+    const [apiLoading, setApiLoading] = useState(false);
+    const [visible, setVisible] = useState(props.show);
+    const [type, setType] = useState(props.status);
+
+    // handel modal
+    function _handleModal() {
+        if (type == 1) {
+            navigation.navigate('home');
+        } else {
+            setVisible(false);
+            console.log('navigation for update');
+        }
+        props.onSelect();
+    }
+
+    return (
+        <Modal
+            animationType={'fade'}
+            statusBarTranslucent
+            transparent
+            visible={visible}>
+            <View style={[Styles.flexOne, Styles.center, Styles.backgroundColorBlur]}>
+                <View style={[Styles.width360, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16,
+                Styles.position, Styles.bottom0, Styles.backgroundColorWhite]}>
+                    <ImageBackground
+                        source={require('../../../Assets/images/success_modal_bg.png')}
+                        style={[Styles.padding16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
+                        <View style={[Styles.center]}>
+                            <Image source={(type == 1) ? require('../../../Assets/images/success.png') : require('../../../Assets/images/failed.png')}
+                                resizeMode="contain"
+                                style={[Styles.width173, Styles.height156, Styles.marginTop8]} />
+                            {/* title */}
+                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize20, Styles.marginTop24,
+                            (type == 1) ? Styles.colorBlack : Styles.colorDarkGreen]}>
+                                {(type == 1) ? 'Congratulations!' : 'Failed'}
+                            </Text>
+
+                            {/* description */}
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.colorDarkishGrey,
+                            Styles.marginTop8, Styles.textAlignCenter, Styles.paddingHorizontal16]}>
+                                {(type == 1) ? 'The account creation process has been initiated and the process will take 1-3 business days time. We will notify over mail once it is completed.' :
+                                    'Lorem Ipsum has been the industrys standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it'}
+                            </Text>
+                        </View>
+                        {/* update or view home button */}
+                        <View style={[Styles.marginTop24]}>
+                            <PrimaryButton
+                                label={(type == 1) ? 'View home' : 'Update now'}
+                                loading={apiLoading}
+                                isDisabled={false}
+                                onPress={_handleModal} />
+                        </View>
+                    </ImageBackground>
+                </View>
+            </View>
+        </Modal>
+    )
+}

@@ -311,6 +311,12 @@ export default StyleSheet.create({
 	backgroundColorFuzzyRed: {
 		...BASE.backgroundColorFuzzyRed
 	},
+	backgroundColorHoneydew:{
+		...BASE.backgroundColorHoneydew
+	},
+	backgroundColorDarkGreen:{
+		...BASE.backgroundColorDarkGreen
+	},
 
 
 	// font size
@@ -694,6 +700,9 @@ export default StyleSheet.create({
 	},
 	marginVertical16: {
 		...BASE.marginVertical16
+	},
+	marginVertical24: {
+		...BASE.marginVertical24
 	},
 	marginVertical32: {
 		...BASE.marginVertical32
@@ -1530,6 +1539,9 @@ export default StyleSheet.create({
 	},
 	width267: {
 		...BASE.width267
+	},
+	width268:{
+		...BASE.width268
 	},
 	width263: {
 		...BASE.width263

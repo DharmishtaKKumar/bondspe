@@ -1,4 +1,3 @@
-
 /*
     File: kyc-status.js
     Description:  kyc status card component
@@ -7,40 +6,117 @@
     Version:V1.1
 */
 
-import React, { memo } from 'react';
-import { TouchableOpacity, View, ImageBackground, Text } from 'react-native';
+
+import React, { useEffect, useState } from 'react';
+import { TouchableOpacity, View, Text } from 'react-native';
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
+import { enableLegacyWebImplementation } from 'react-native-gesture-handler';
 
-export default memo(KYCStatusCard);
-function KYCStatusCard(props) {
+
+export default function KYCStatusCard(props) {
+
+    // useState variable
+    const [type, setType] = useState(props.type);
+    const [icon, setIcon] = useState('');
+    const [iconColor, setIconColor] = useState('');
+    const [label, setLabel] = useState('');
+    const [labelColor, setLabelColor] = useState('');
+    const [backgroundColor, setBackgroundColor] = useState('');
+    const [buttonLabel, setButtonLabel] = useState('');
+    const [btnBackGroundColor, setBtnBackGroundColor] = useState('');
+
 
     // handle navigation
     function _handleNavigation() {
         props.onPress();
     }
 
+    useEffect(() => {
+        if (props.type != undefined) {
+            switch (props.type) {
+                case 1:
+                    setIcon('valid-check');
+                    setIconColor(COLORS.DARK_GREEN);
+                    setLabel('Let’s start your first investment');
+                    setButtonLabel('Explore now');
+                    setLabelColor(COLORS.DARK_GREEN)
+                    setBackgroundColor(COLORS.HONEYDEW);
+                    setBtnBackGroundColor(COLORS.DARK_GREEN);
+                    break;
+                case 2:
+                    setIcon('danger');
+                    setIconColor(COLORS.ORANGE_PEEL);
+                    setLabel('You are half way to first investment.');
+                    setButtonLabel('Continue');
+                    setLabelColor(COLORS.ORANGE_PEEL)
+                    setBackgroundColor(COLORS.FLORAL_WHITE);
+                    setBtnBackGroundColor(COLORS.ORANGE_PEEL);
+                    break;
+                case 3:
+                    setIcon('info-circle');
+                    setIconColor(COLORS.OCEAN_BLUE);
+                    setLabel('You request is under review. As soon as the status changes, you will be notified');
+                    setButtonLabel('Explore now');
+                    setLabelColor(COLORS.OCEAN_BLUE)
+                    setBackgroundColor(COLORS.ALICE_BLUE);
+                    setBtnBackGroundColor(COLORS.OCEAN_BLUE);
+                    break;
+                case 4:
+                    setIcon('e-sign');
+                    setIconColor(COLORS.TYRIAN_PURPLE);
+                    setLabel('Your application now ready to E-sign');
+                    setButtonLabel('E-sign now');
+                    setLabelColor(COLORS.TYRIAN_PURPLE)
+                    setBackgroundColor(COLORS.AMOUR);
+                    setBtnBackGroundColor(COLORS.TYRIAN_PURPLE);
+                    break;
+                default:
+                    setIcon('');
+                    setIconColor('');
+                    setLabel('');
+                    setButtonLabel('');
+                    setLabelColor('')
+                    setBackgroundColor('');
+                    setBtnBackGroundColor('');
+                    break;
+            }
+        }
+        setType(props.type);
+    }, [props.type]);
+
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-            onPress={_handleNavigation}>
-            <ImageBackground source={require('../../../Assets/images/kyc_status.png')}
-                style={[Styles.width328, Styles.height130, Styles.backgroundColorBlue, Styles.borderRadius12]}>
-                <View style={[Styles.marginTop24, Styles.paddingHorizontal16]}>
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorWhite, Styles.width231]}>
-                        Start your wealth creation today
+            onPress={_handleNavigation}
+            style={[Styles.marginHorizontal16, Styles.marginTop16, Styles.borderRadius16, { backgroundColor }]}>
+            <View style={[Styles.row, Styles.spaceBetween, Styles.padding16]}>
+
+                <View style={[Styles.row]}>
+                    <Icon name={icon}
+                        size={CONSTANTS.Width20}
+                        color={iconColor} />
+
+                    <Text style={[(type != 3) && Styles.Width126, Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight17, Styles.marginLeft8, { color: labelColor }]}>
+                        {label}
                     </Text>
-                    <View style={[Styles.row, Styles.alignItemsCenter]}>
-                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight24, Styles.colorWhite, Styles.marginTop8]}>
-                            Create your account
-                        </Text>
-                        <Icon name={'back-arrow'}
-                            size={CONSTANTS.Width8}
-                            color={COLORS.WHITE}
-                            style={[Styles.marginLeft8, Styles.marginTop6, { transform: [{ rotate: "180deg" }] }]} />
-                    </View>
                 </View>
-            </ImageBackground>
+
+                <View>
+                    {
+                        (type != 3) &&
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={_handleNavigation}
+                            style={[Styles.borderRadius32, Styles.paddingHorizontal16, Styles.paddingVertical8,
+                            Styles.center, { backgroundColor: btnBackGroundColor }]}>
+                            <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight18, Styles.colorWhite]}>
+                                {buttonLabel}
+                            </Text>
+                        </TouchableOpacity>
+                    }
+                </View>
+
+            </View>
         </TouchableOpacity >
 
     )

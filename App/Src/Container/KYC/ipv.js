@@ -14,7 +14,7 @@ import { Camera, useCameraDevices } from 'react-native-vision-camera';
 
 // manual imports
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
-import { CustomHeader } from '../../../Navigator/Tab';
+import { CustomHeader } from "../../Components/Header";
 import { Statusbar } from '../../Components/Banner';
 import { VideoCard } from "../../Components/Video";
 import { KYCStepProgressCard } from "../../Components/Cards";

@@ -16,9 +16,9 @@ import { useNavigation } from "@react-navigation/native";
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
-import { CustomHeader } from "../../../Navigator/Tab";
+import { CustomHeader } from "../../Components/Header";
 import { Calculator } from "../../Components/Calculator";
-import { PrimaryButton } from "../../Components/Button";
+import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 
 const TEAM_DATA = [
     {
@@ -102,14 +102,12 @@ export default function Calculators() {
                 <View style={[Styles.row, Styles.flexOne, Styles.spaceBetween, Styles.paddingHorizontal16,
                 Styles.paddingTop35, Styles.paddingBottom24]}>
                     <View style={[Styles.flexOne, Styles.marginRight4]}>
-                        <PrimaryButton label={"Explore fund"}
-                            type={2}
+                        <SecondaryButton label={"Explore fund"}
                             isDisabled={false}
                             onPress={() => _handleExploreFund()} />
                     </View>
                     <View style={[Styles.flexOne, Styles.marginLeft4]}>
                         <PrimaryButton label={"Explore goals"}
-                            type={1}
                             isDisabled={false}
                             onPress={() => _handleExploreGoals()} />
                     </View>
