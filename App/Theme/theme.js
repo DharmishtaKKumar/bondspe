@@ -618,6 +618,9 @@ export default StyleSheet.create({
 	colorPeriwinkle: {
 		...BASE.colorPeriwinkle
 	},
+	colorSmokeWhite: {
+		...BASE.colorSmokeWhite
+	},
 	colorOrngoonGreen: {
 		...BASE.colorOrngoonGreen
 	},
@@ -2108,6 +2111,10 @@ export default StyleSheet.create({
 	// border color
 	borderColorTopaz: {
 		...BASE.borderColorTopaz
+	},
+
+	absoluteFill: {
+		...StyleSheet.absoluteFill
 	},
 
 	// height dimension styles
