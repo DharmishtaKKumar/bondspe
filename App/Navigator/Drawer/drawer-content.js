@@ -49,6 +49,10 @@ export default function DrawerContent({ navigation }) {
         navigation.closeDrawer();
     }
 
+    function _handlefaq() {
+        navigation.navigate('faqPage');
+    }
+
     // handle navigation 
     function _handleNavigation(navigationId) {
         if (navigationId == 'login') {
@@ -162,9 +166,9 @@ export default function DrawerContent({ navigation }) {
                         icon={'reports'} />
 
                     {/* Bank Accounts */}
-                    <DrawerItem label={'Risk profiling'}
+                    {/* <DrawerItem label={'Risk profiling'}
                         navigationId={'personalFinance'}
-                        icon={'manage-risk'} />
+                        icon={'manage-risk'} /> */}
 
                     {/* calculator */}
                     <DrawerItem label={'Calculator'}
@@ -189,9 +193,9 @@ export default function DrawerContent({ navigation }) {
                         icon={'support'} />
 
                     {/* FAQ */}
-                    <DrawerItem label={'FAQ'}
+                    {/* <DrawerItem label={'FAQ'}
                         navigationId={'faqPage'}
-                        icon={'faq-icon'} />
+                        icon={'faq-icon'} /> */}
 
 
                     {/* Login / Signup */}
@@ -205,14 +209,17 @@ export default function DrawerContent({ navigation }) {
                     }
 
                     <View>
-                        <TouchableOpacity style={[Styles.marginTop58]} activeOpacity={CONSTANTS.activeOpacity}>
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.underLine, Styles.marginLeft22]}>
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.marginTop58, Styles.marginLeft22]}>
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.underLine, Styles.colorSecondaryGrey]}>
                                 Terms & conditions
                             </Text>
                         </TouchableOpacity>
 
-                        <TouchableOpacity style={[Styles.marginTop8, Styles.marginBottom59]} activeOpacity={CONSTANTS.activeOpacity}>
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.underLine, Styles.marginLeft22]}>
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.marginTop8, Styles.marginBottom59, Styles.marginLeft22]}
+                            onPress={() => _handlefaq()}>
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.underLine, Styles.colorSecondaryGrey]}>
                                 Privacy policy & FAQ
                             </Text>
                         </TouchableOpacity>

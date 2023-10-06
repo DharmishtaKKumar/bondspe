@@ -205,10 +205,11 @@ export default function Listing() {
                 label={"Manage SIP"} />
 
             {/* custom tab */}
-            <CustomTab data={TAB_DATA}
-                selectedTab={selectedTabs}
-                type={1}
-                onPress={_handleSelectTab} />
+            <View style={[Styles.flexGrowOne]}>
+                <CustomTab data={TAB_DATA}
+                    selectedTab={selectedTabs}
+                    onPress={_handleSelectTab} />
+            </View>
 
             <ScrollView bounces={false}
                 overScrollMode={'never'}
@@ -266,7 +267,7 @@ export default function Listing() {
                 </View>
             </ScrollView>
 
-          
+
 
         </SafeAreaView>
     )

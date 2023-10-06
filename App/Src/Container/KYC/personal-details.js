@@ -108,6 +108,7 @@ export default function PersonalDetails(props) {
     const [incomeSourceId, setIncomeSourceId] = useState('');
     const [incomeSourceIdError, setIncomeSourceIdError] = useState('');
 
+    const [minorStatus, setMinorStatus] = useState(false);
 
     const [gender, setGender] = useState(1);
     const [maritalStatus, setMaritalStatus] = useState(1);
@@ -266,8 +267,12 @@ export default function PersonalDetails(props) {
                 nameRef.current.focus();
             }
             return false;
-        } else if (dateOfBirth.length == 0) {
+        }
+        else if (dateOfBirth.length == 0) {
             setDateOfBirthError('Date of birth is required');
+            return false;
+        } else if (minorStatus == true) {
+            setDateOfBirthError('Age must be minimum of 18 years');
             return false;
         } else if (occupationId == null || occupationId == 0) {
             setOccupationIdError('Occupation type is required');
@@ -319,9 +324,29 @@ export default function PersonalDetails(props) {
         }
     }
 
+
+    function _getAge(dateString) {
+        let today = new Date();
+        let birthDate = new Date(dateString);
+        let age = today.getFullYear() - birthDate.getFullYear();
+        let m = today.getMonth() - birthDate.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+        }
+        return age;
+    };
+
     // handle date
     function _handleDate(date) {
+        setDateOfBirthError('');
         setDateOfBirth(date.string);
+
+        let age = _getAge(date.date);  // checking minor status
+        if (age < 18) {
+            setMinorStatus(true)
+        } else {
+            setMinorStatus(false);
+        }
     }
 
 
@@ -507,8 +532,8 @@ export default function PersonalDetails(props) {
                             {/* date picker */}
                             <DatePicker label={'Date of birth* '}
                                 value={dateOfBirth}
-                                onConfirm={_handleDate}
-                                error={dateOfBirthError} />
+                                error={dateOfBirthError}
+                                onConfirm={_handleDate} />
                         </View>
 
                         {/* gender */}

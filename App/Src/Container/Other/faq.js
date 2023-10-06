@@ -13,8 +13,7 @@ import { useNavigation } from "@react-navigation/native";
 
 //manual imports 
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
-import { CustomHeader, CustomTab } from "../../../Navigator/Tab";
-import { SectionTitle } from "../../Components/FormElement";
+import { CustomHeader } from "../../../Navigator/Tab";
 import { Statusbar } from "../../Components/Banner";
 import { ChipList } from "../../Components/Chip";
 import { CustomAccordion } from "../../Components/Accordion";
@@ -49,12 +48,6 @@ export default function FAQ(props) {
             {/* navigation bar */}
             <CustomHeader type={1}
                 label={"FAQ"} />
-
-
-            {/* title */}
-            {/* <SectionTitle style={[Styles.marginTop4]}
-                    bottom={8}
-                    title={'Categories'} /> */}
 
             <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.paddingTop12]}>
                 <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack]}>
