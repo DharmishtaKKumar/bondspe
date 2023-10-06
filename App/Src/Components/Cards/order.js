@@ -79,9 +79,12 @@ export default function OrderCard(props) {
                         </View>
                         :
                         <View style={[Styles.row]}>
-                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.InterMedium, Styles.colorBlack]}>
-                                {props.symbol}
-                            </Text>
+                            {
+                                (props.symbol != null) &&
+                                <Text style={[Styles.fontSize14, Styles.lineHeight19, Styles.InterMedium, Styles.colorBlack]}>
+                                    {props.symbol} {''}
+                                </Text>
+                            }
                             <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.colorBlack, Styles.poppinsSemiBold]}>
                                 {props.value}
                             </Text>
@@ -153,31 +156,31 @@ export default function OrderCard(props) {
                 }
 
 
-            {/* line */}
-            < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16]} />
+                {/* line */}
+                < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16]} />
 
-            <View style={[Styles.spaceBetween, Styles.row, Styles.padding16]}>
-                <Details title={'Payment status'}
-                    status={props.data.payment}
-                    type={2} />
-                <Details title={'Order status'}
-                    status={props.data.order}
-                    type={2} />
-            </View>
-
-            {
-                (props.data.order == 'Failed') &&
-                <View style={[Styles.paddingHorizontal16, Styles.row, Styles.alignItemsCenter, Styles.backgroundColorPeach, Styles.borderRadius24, Styles.marginHorizontal16,Styles.paddingVertical8, Styles.marginBottom16]}>
-                    <Icon name={'info-circle'}
-                        color={COLORS.TOMATO_RED}
-                        size={CONSTANTS.Width20}
-                        style={[Styles.paddingRight8]} />
-                    <Text style={[Styles.fontSize12, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorTomatoRed]}>
-                        Failed due to server problem
-                    </Text>
+                <View style={[Styles.spaceBetween, Styles.row, Styles.padding16]}>
+                    <Details title={'Payment status'}
+                        status={props.data.payment}
+                        type={2} />
+                    <Details title={'Order status'}
+                        status={props.data.order}
+                        type={2} />
                 </View>
-            }
-        </View>
+
+                {
+                    (props.data.order == 'Failed') &&
+                    <View style={[Styles.paddingHorizontal16, Styles.row, Styles.alignItemsCenter, Styles.backgroundColorPeach, Styles.borderRadius24, Styles.marginHorizontal16, Styles.paddingVertical8, Styles.marginBottom16]}>
+                        <Icon name={'info-circle'}
+                            color={COLORS.TOMATO_RED}
+                            size={CONSTANTS.Width20}
+                            style={[Styles.paddingRight8]} />
+                        <Text style={[Styles.fontSize12, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorTomatoRed]}>
+                            Failed due to server problem
+                        </Text>
+                    </View>
+                }
+            </View>
         </View >
     )
 }

@@ -43,22 +43,22 @@ const DEMO_DATA = [
 
 const GUAGE_CHART_DATA = [
     {
-      scale: 0.40,
-      filledColor: '#6EC885',
-      emptyColor: '#6EC885',
-      data: { label: `low` }
+        scale: 0.40,
+        filledColor: '#6EC885',
+        emptyColor: '#6EC885',
+        data: { label: `low` }
     },
     {
-      scale: 0.30,
-      filledColor: '#F4D064',
-      emptyColor: '#F4D064',
-      data: { label: `medium` }
+        scale: 0.30,
+        filledColor: '#F4D064',
+        emptyColor: '#F4D064',
+        data: { label: `medium` }
     },
     {
-      scale: 0.3,
-      filledColor: '#D76A66',
-      emptyColor: '#D76A66',
-      data: { label: `high` }
+        scale: 0.3,
+        filledColor: '#D76A66',
+        emptyColor: '#D76A66',
+        data: { label: `high` }
     }
 ];
 
@@ -71,12 +71,12 @@ export default function RiskScore() {
 
     // Handle - on click ExploreFund
     const _handleExploreFund = () => {
-        console.log('ExploreFund ==BUTTON==');
+        navigation.navigate('explorefund');
     };
 
     // Handle - on click ExploreGoals
     const _handleExploreGoals = () => {
-        console.log('ExploreGoals ==BUTTON==');
+        navigation.navigate('lifegoals');
     };
 
 
@@ -111,7 +111,7 @@ export default function RiskScore() {
                         {/* guage chart */}
                         <View style={[Styles.width328, Styles.height164, Styles.marginTop16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.padding24, Styles.center]}>
                             <RiskometerChart data={GUAGE_CHART_DATA}
-                                containerStyle={[Styles.width180, Styles.height90, Styles.marginBottom16, {overflow: 'visible'}]}
+                                containerStyle={[Styles.width180, Styles.height90, Styles.marginBottom16, { overflow: 'visible' }]}
                                 value={riskScoreValue} />
 
                             <View style={[Styles.paddingTop8]}>
@@ -124,37 +124,39 @@ export default function RiskScore() {
 
 
                     {/* title */}
-                    <SectionTitle style={[Styles.marginTop24, Styles.marginBottom4]} 
+                    <SectionTitle style={[Styles.marginTop24, Styles.marginBottom4]}
                         title={'Allocations based on your risk score'} />
 
                     {/* Progress Bar */}
-                    <View style={[Styles.paddingHorizontal16]}>
+                    <View style={[Styles.paddingHorizontal16, Styles.marginBottom32]}>
                         <View style={[Styles.width328, Styles.marginTop12, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.center]}>
                             <ProgressBarCard data={DEMO_DATA}
                                 enableHorizontalMargin={true} />
                         </View>
                     </View>
 
+
+
                     {/* explore buttons */}
-                    <View style={[Styles.fullWidth, Styles.position, Styles.bottom0]}>
-                        <View style={[Styles.marginBottom24, Styles.row, Styles.marginHorizontal16, Styles.marginTop48,]}>
-                            <View style={[Styles.flexOne, Styles.marginRight4]}>
-                                <PrimaryButton label={'Explore funds'}
-                                    type={2}
-                                    isDisabled={false}
-                                    onPress={() => _handleExploreFund()} />
-                            </View>
-                            <View style={[Styles.flexOne, Styles.marginLeft4]}>
-                                <PrimaryButton label={'Explore goals'}
-                                    type={1}
-                                    isDisabled={false}
-                                    onPress={() => _handleExploreGoals()} />
-                            </View>
+                    <View style={[Styles.row, Styles.paddingBottom24, Styles.paddingHorizontal16]}>
+                        <View style={[Styles.flexOne, Styles.paddingRight8]}>
+                            <PrimaryButton label={'Explore funds'}
+                                type={2}
+                                isDisabled={false}
+                                onPress={() => _handleExploreFund()} />
+                        </View>
+
+                        <View style={[Styles.flexOne]}>
+                            <PrimaryButton label={'Explore goals'}
+                                type={1}
+                                isDisabled={false}
+                                onPress={() => _handleExploreGoals()} />
                         </View>
                     </View>
-                    
+
                 </ScrollView>
             </KeyboardAvoidingView>
+
         </SafeAreaView>
     )
 }

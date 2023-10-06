@@ -11,15 +11,19 @@ import React, { useEffect, useState } from "react";
 import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity } from "react-native";
 
 //manual imports 
-import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { Styles, CONSTANTS } from "../../../Theme";
 
 export default function FundMangerModal(props) {
 
+    // useState variable
     const [visible, setVisible] = useState(props.show);
+    const [data, setData] = useState(props.data);
 
+    // handel modal show
     useEffect(() => {
         setVisible(props.show);
-    }, []);
+        setData(props.data);
+    }, [props.data]);
 
     // handling go back
     const _goBack = () => {
@@ -44,10 +48,10 @@ export default function FundMangerModal(props) {
                     <View style={[Styles.row, Styles.spaceBetween]}>
                         <View style={[Styles.paddingTop16, Styles.paddingHorizontal16, Styles.paddingBottom8]}>
                             <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack]}>
-                                Vasav sahgal
+                                {data.name}
                             </Text>
                             <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorLightBlack]}>
-                                Oct 2022 - Present
+                                {data.date}
                             </Text>
                         </View>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -61,7 +65,7 @@ export default function FundMangerModal(props) {
 
                     <View style={[Styles.paddingHorizontal16, Styles.paddingTop8, Styles.paddingBottom16]}>
                         <Text style={[Styles.fontSize12, Styles.lineHeight20, Styles.poppinsRegular, Styles.colorLightBlack]}>
-                            Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.y text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen bo
+                            {data.description}
                         </Text>
                     </View>
                 </View>

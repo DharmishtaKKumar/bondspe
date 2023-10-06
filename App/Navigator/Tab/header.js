@@ -9,7 +9,7 @@
  */
 
 import React from 'react';
-import { View, Text } from 'react-native';
+import { View, Text, Keyboard } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 // manual import
@@ -24,19 +24,21 @@ export default function TabHeader(props) {
 
     // open drawer
     function _openDrawer() {
+        Keyboard.dismiss();
         navigation.openDrawer();
     }
 
     // navigation for notification
     function _navigateTo() {
         navigation.navigate('notification');
-        console.log('navigation to notification page');
     }
+
     return (
         <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginHorizontal16,Styles.paddingVertical8,Styles.marginTop16]}>
             <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter]}>
                 {/* drawer navigation */}
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                    hitSlop= {{ left: 10, right: 10,bottom: 10, top: 10 }}
                     onPress={_openDrawer}>
                     <Icon name={'menu'}
                         size={CONSTANTS.Width24}
@@ -46,7 +48,7 @@ export default function TabHeader(props) {
                 {/* user name */}
                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack, Styles.marginLeft8]}
                     numberOfLines={1}>
-                    Hello Yeshu Gajanan Deshmukh llajajdljlk fj
+                    Hello John Doe
                 </Text>
             </View>
 

@@ -37,7 +37,7 @@ public class MainActivity extends ReactActivity {
 
   @Override
   protected String getMainComponentName() {
-    return "index_funds";
+    return "Index Fund Sahi Hai";
   }
 
   /**

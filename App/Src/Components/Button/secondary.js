@@ -16,7 +16,11 @@ import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 
 export default function SecondaryButton(props) {
     return (
-        <View style={[Styles.height48, Styles.borderRadius24, Styles.borderWidth2, Styles.borderColorTealishBlue, Styles.backgroundColorMilkWhite, Styles.alignItemsCenter, Styles.justifyCenter]}>
+        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+            style={[Styles.height48, Styles.borderRadius24, Styles.borderWidth2, Styles.borderColorTealishBlue,
+            Styles.backgroundColorMilkWhite, Styles.alignItemsCenter, Styles.justifyCenter]}
+            onPress={() => props.onPress()}
+            disabled={props.isDisabled}>
             {(props.loading) ?
                 <View>
                     <ActivityIndicator color={COLORS.WHITE} size={'small'} />
@@ -30,7 +34,7 @@ export default function SecondaryButton(props) {
                     </Text>
                 </TouchableOpacity>
             }
-        </View>
+        </TouchableOpacity>
     )
 }
 

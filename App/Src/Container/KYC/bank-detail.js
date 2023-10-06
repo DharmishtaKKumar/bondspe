@@ -7,7 +7,7 @@
     Version:V1.1
 */
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, Fragment } from 'react';
 import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 
@@ -41,7 +41,7 @@ const JOINT_TYPE = [
     }
 ];
 
-export default function BankDetails() {
+export default function BankDetails(props) {
 
     // navigation declaration
     const navigation = useNavigation();
@@ -53,6 +53,7 @@ export default function BankDetails() {
     const accountProofRef = useRef();
 
     //useState variables
+    const [is_kyc_complaint, set_kyc_complaint] = useState(props.route.params.status);
     const [apiLoading, setApiLoading] = useState(false);
     const [accountNo, setAccountNo] = useState('');
     const [accountNoError, setAccountNoError] = useState('');
@@ -148,7 +149,7 @@ export default function BankDetails() {
     const _handlePrimaryButton = () => {
         const is_valid = validateFields();
         if (is_valid == true) {
-            navigation.navigate('nomineeDetail')
+            navigation.navigate('nomineeDetail', { status: is_kyc_complaint });
         }
     }
 
@@ -175,7 +176,7 @@ export default function BankDetails() {
 
                     {/* step bar */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
-                        <KYCStepProgressCard totalStep={5}
+                        <KYCStepProgressCard totalStep={(is_kyc_complaint == true) ? 4 : 5}
                             currentStep={3} />
                     </View>
 
@@ -284,21 +285,28 @@ export default function BankDetails() {
                                 }}
                             />
                         </View>
+                        <Fragment>
+                            {
+                                (is_kyc_complaint == false) &&
+                                <Fragment>
+                                    < FileSelector
+                                        label={"Upload*(max. 5mb) "}
+                                        data={bankDoc}
+                                        type={1}
+                                        docType={'image'}
+                                        error={bankDocError}
+                                        onSelect={_handleFileSelect} />
 
-                        <FileSelector
-                            label={"Upload*(max. 5mb) "}
-                            data={bankDoc}
-                            type={1}
-                            docType={'image'}
-                            error={bankDocError}
-                            onSelect={_handleFileSelect} />
+                                    <RadioGroup
+                                        data={JOINT_TYPE}
+                                        type={2}
+                                        label={"Is the bank account a joint account?"}
+                                        selectedItem={jointType}
+                                        onSelectItem={_handleSelectAccountType} />
+                                </Fragment>
+                            }
+                        </Fragment>
 
-                        <RadioGroup
-                            data={JOINT_TYPE}
-                            type={2}
-                            label={"Is the bank account a joint account?"}
-                            selectedItem={jointType}
-                            onSelectItem={_handleSelectAccountType} />
                     </View>
 
                 </ScrollView>

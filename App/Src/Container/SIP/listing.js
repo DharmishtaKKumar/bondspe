@@ -192,6 +192,7 @@ export default function Listing() {
         setSelectedTabs(id);
     }
 
+
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}>
 
@@ -213,7 +214,7 @@ export default function Listing() {
                 overScrollMode={'never'}
                 showsVerticalScrollIndicator={false}>
 
-                <View style={[Styles.paddingTop16, Styles.paddingBottom80]}>
+                <View style={[Styles.paddingTop16, Styles.paddingBottom32]}>
                     {
                         selectedTabs == 0 ?
                             <View>
@@ -264,6 +265,8 @@ export default function Listing() {
                     }
                 </View>
             </ScrollView>
+
+          
 
         </SafeAreaView>
     )

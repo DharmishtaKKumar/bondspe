@@ -20,7 +20,7 @@ function AmountTextInput(props) {
     const [maxLength, setMaxLength] = useState(null);
 
     useEffect(() => {
-        console.log('this is value ::=>',props.value);
+        console.log('this is value ::=>', props.value);
         setValue(props.value);
     }, [props.value]);
 
@@ -77,12 +77,13 @@ function AmountTextInput(props) {
                     editable={props.editable != undefined ? props.editable : true}
                     maxLength={props.maxLength && maxLength}
                     placeholder={props.placeHolder && props.placeHolder}
-                    placeholderTextColor={COLORS.LIGHT_GREY}
                     autoCorrect={false}
                     spellCheck={false}
-                    cursorColor={COLORS.PRIMARY_COLOR}
                     style={[Styles.poppinsMedium, Styles.fontSize18, Styles.colorBlack, Styles.fullWidth, Styles.height48]}
                     onSubmitEditing={props.onSubmitEditing}
+                    selectionColor={COLORS.LAVENDER_GREY}
+                    placeholderTextColor={COLORS.LAVENDER_GREY}
+                    cursorColor={COLORS.PRIMARY_COLOR}
                     onFocus={() => _onfocus()}
                     onBlur={() => _onBlur()}
                     onChangeText={(val) => {
