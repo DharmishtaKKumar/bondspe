@@ -14,7 +14,7 @@ import { useNavigation } from '@react-navigation/native';
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { AmountTextInput, CustomerSlider, SectionTitle } from "../FormElement";
-import { CustomTab } from "../../../Navigator/Tab";
+import { CustomTab } from "../Header";
 import { PrimaryButton } from "../Button";
 import { _amountInWords, _formatToRupees } from "../../../Helper/converter";
 import { AuthContext } from "../../../Navigator/route";
@@ -214,7 +214,7 @@ export default function Calculator(props) {
     }
 
     // handle sign out 
-    function _handlExplorFund() {
+    function _handlexplorFund() {
         navigation.navigate('explorefund');
         // signOut(true);
     }
@@ -441,7 +441,7 @@ export default function Calculator(props) {
                         <View style={[Styles.marginTop32, Styles.paddingHorizontal16, Styles.marginBottom16]}>
                             <PrimaryButton label={"Explore fund"}
                                 isDisabled={false}
-                                onPress={() => _handlExplorFund()} />
+                                onPress={() => _handlexplorFund()} />
                         </View>
                     </Fragment>
                 }

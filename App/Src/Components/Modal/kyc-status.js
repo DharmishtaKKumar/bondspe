@@ -26,7 +26,7 @@ export default function KYCStatusModal(props) {
     const [type, setType] = useState(props.status);
 
     // handel modal
-    function _handelModal() {
+    function _handleModal() {
         if (type == 1) {
             navigation.navigate('home');
         } else {
@@ -71,7 +71,7 @@ export default function KYCStatusModal(props) {
                                 label={(type == 1) ? 'View home' : 'Update now'}
                                 loading={apiLoading}
                                 isDisabled={false}
-                                onPress={_handelModal} />
+                                onPress={_handleModal} />
                         </View>
                     </ImageBackground>
                 </View>

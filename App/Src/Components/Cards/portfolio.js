@@ -28,13 +28,13 @@ export default function PortfolioCard(props) {
 
 
     // handle redeem
-    function _handelRedeem() {
+    function _handleRedeem() {
         console.log();
     }
 
     // handle invest more
 
-    function _handelInvestMore() {
+    function _handleInvestMore() {
         console.log();
     }
     // INLINE COMPONENT for the card details
@@ -130,7 +130,7 @@ export default function PortfolioCard(props) {
                         label={'Redeem'}
                         loading={apiLoading}
                         isDisabled={false}
-                        onPress={_handelRedeem} />
+                        onPress={_handleRedeem} />
                 </View>
 
                 <View style={[Styles.width118]}>
@@ -138,7 +138,7 @@ export default function PortfolioCard(props) {
                         label={"Invest more"}
                         loading={apiLoading}
                         isDisabled={false}
-                        onPress={_handelInvestMore} />
+                        onPress={_handleInvestMore} />
                 </View>
             </View>
         </View>

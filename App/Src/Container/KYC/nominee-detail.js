@@ -14,7 +14,7 @@ import { useNavigation } from "@react-navigation/native";
 //manual imports
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
-import { CustomHeader } from '../../../Navigator/Tab';
+import { CustomHeader } from "../../Components/Header";
 import { RadioGroup, SectionTitle } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import NomineeCard from '../../Components/Cards/nomineeCard';
@@ -86,7 +86,7 @@ export default function NomineeDetail(props) {
             console.log('local_nominees :;=>', local_nominees[i]['dateOfBirth'].length);
             nominee_errors = {};
             if (addNominee == 2) {
-                _handelNavigation();
+                _handleNavigation();
             } else if (local_nominees[i]['name'].length == 0) {
                 nominee_errors = { 'name': 'Name is required' };
             } else if (local_nominees[i]['relation'].length == 0) {
@@ -96,7 +96,7 @@ export default function NomineeDetail(props) {
             } else if (local_nominees[i]['dateOfBirth'].length == 0) {
                 nominee_errors = { 'dateOfBirth': 'Date of birth is required' }
             } else {
-                _handelNavigation();
+                _handleNavigation();
             }
             nominee_validation.push(nominee_errors);
             setNomineeErrors(nominee_validation);
@@ -104,7 +104,7 @@ export default function NomineeDetail(props) {
     }
 
     // handel navigation 
-    function _handelNavigation() {
+    function _handleNavigation() {
         if (is_kyc_complaint) {
             setShowKYCStatus(true);
         } else {

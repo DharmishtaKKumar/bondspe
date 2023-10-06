@@ -12,7 +12,7 @@ import { View, Text } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 // manual import
-import { COLORS, CONSTANTS, Styles } from '../../Theme';
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 
 

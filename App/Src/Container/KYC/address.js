@@ -15,7 +15,7 @@ import { useNavigation } from "@react-navigation/native";
 // manual import
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
-import { CustomHeader } from '../../../Navigator/Tab';
+import { CustomHeader } from "../../Components/Header";
 import { CustomTextInput, DatePicker, Dropdown, FileSelector, SectionTitle } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { KYCStepProgressCard } from '../../Components/Cards';

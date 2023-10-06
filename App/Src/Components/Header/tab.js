@@ -10,7 +10,7 @@ import React, { useState, useEffect, useRef, memo, Fragment } from 'react';
 import { View, FlatList, Text, TouchableOpacity } from 'react-native';
 
 // manual import
-import { Styles, CONSTANTS } from '../../Theme';
+import { Styles, CONSTANTS } from '../../../Theme';
 
 export default memo(CustomTab);
 function CustomTab(props) {

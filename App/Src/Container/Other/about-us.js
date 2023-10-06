@@ -15,7 +15,7 @@ import { useNavigation } from "@react-navigation/native";
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
-import { CustomHeader } from "../../../Navigator/Tab";
+import { CustomHeader} from "../../Components/Header";
 import { SectionTitle } from "../../Components/FormElement";
 
 const TEAM_DATA = [
@@ -130,7 +130,7 @@ export default function AboutUs() {
 
                     <SectionTitle title={"Meet our team"} />
 
-                    <View style={[Styles.paddingHorizontal16]}>
+                    <View style={[]}>
 
                         <FlatList data={TEAM_DATA}
                             bounces={false}

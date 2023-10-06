@@ -14,7 +14,7 @@ import Accordion from 'react-native-collapsible/Accordion';
 
 // manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
-import { CustomHeader, CustomTab } from '../../../Navigator/Tab';
+import { CustomHeader,CustomTab } from "../../Components/Header";
 import { PrimaryButton } from "../../Components/Button";
 import { FundMangerModal } from "../../Components/Modal";
 import { AreaChart } from "../../Components/Chart";

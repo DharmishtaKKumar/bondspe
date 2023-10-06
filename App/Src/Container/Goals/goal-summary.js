@@ -14,7 +14,7 @@ import { useNavigation } from "@react-navigation/native";
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
-import { CustomHeader } from "../../../Navigator/Tab";
+import { CustomHeader} from "../../Components/Header";
 import { AmountTextInput, CustomerSlider, SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { _formatToRupees } from "../../../Helper/converter";
@@ -165,7 +165,7 @@ export default function GoalSummary(props) {
     }
 
     // handle fund detail
-    function _handelFundDetail(data) {
+    function _handleFundDetail(data) {
         navigation.navigate('fundDetail', { data: data });
 
     }
@@ -376,7 +376,7 @@ export default function GoalSummary(props) {
                                             return (
                                                 <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter, Styles.marginBottom16]}>
                                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                        onPress={() => { _handelFundDetail(item) }}
+                                                        onPress={() => { _handleFundDetail(item) }}
                                                         style={{ flex: 6 }}>
                                                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack,]}>
                                                             {item.fundName}

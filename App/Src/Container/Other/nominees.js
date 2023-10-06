@@ -13,7 +13,7 @@ import { Text, View, KeyboardAvoidingView, SafeAreaView, TouchableOpacity } from
 //manual imports
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
-import { CustomHeader } from '../../../Navigator/Tab';
+import { CustomHeader } from "../../Components/Header";
 
 const nomineeDetail = [
     {
