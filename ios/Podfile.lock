@@ -551,7 +551,7 @@ PODS:
   - RNVectorIcons (10.0.0):
     - React-Core
   - SocketRocket (0.6.1)
-  - VisionCamera (3.1.0):
+  - VisionCamera (3.3.1):
     - React
     - React-callinvoker
     - React-Core
@@ -841,10 +841,10 @@ SPEC CHECKSUMS:
   RNSVG: d00c8f91c3cbf6d476451313a18f04d220d4f396
   RNVectorIcons: 8b5bb0fa61d54cd2020af4f24a51841ce365c7e9
   SocketRocket: f32cd54efbe0f095c4d7594881e52619cfe80b17
-  VisionCamera: 53aa6766f9aea2342d8b7ba2761e98c717be33b0
+  VisionCamera: ed0b360805f140c0108d9039fd8a58abbde2ff51
   Yoga: 3efc43e0d48686ce2e8c60f99d4e6bd349aff981
   YogaKit: f782866e155069a2cca2517aafea43200b01fd5a
 
-PODFILE CHECKSUM: f638481041df492e9b72edcec6d52db8bf9f7f3b
+PODFILE CHECKSUM: 71150f61960912f8c9a009c7cb17b0a0197662ed
 
 COCOAPODS: 1.12.1

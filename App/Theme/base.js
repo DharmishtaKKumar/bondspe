@@ -628,6 +628,9 @@ export default StyleSheet.create({
 	colorHaiti: {
 		color: COLOURS.HAITI
 	},
+	colorSmokeWhite: {
+		color: COLOURS.WHITE_SMOKE
+	},
 	colorSpringGreen: {
 		color: COLOURS.SPRING_GREEN
 	},
