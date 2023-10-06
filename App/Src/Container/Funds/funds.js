@@ -17,6 +17,7 @@ import { Header, SearchInput } from "../../Components/FormElement";
 import { AMCFilterModal, FundSortModal } from "../../Components/Modal";
 import { FundCard } from "../../Components/Cards";
 import { EmptyScreen } from "../../Components/EmptyScreen";
+import { TabHeader } from "../../Components/Header";
 
 FUNDCARD = [
     {
@@ -116,7 +117,9 @@ function Funds() {
             forceInset={CONSTANTS.forceInset}>
 
             {/* heading */}
-            <Header title={'Explore funds'} />
+            {/* <Header title={'Explore funds'} /> */}
+            <TabHeader type={2}     //? Header tab updated with 'drawer-screen' and 'notification' buttons
+                title={'Explore funds'} />
 
             {/* search input */}
             <View style={[Styles.position, Styles.marginTop40, Styles.paddingHorizontal16, searchResults.length > 0 && Styles.activeZindex]}>
