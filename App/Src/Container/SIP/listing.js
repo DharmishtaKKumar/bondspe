@@ -12,7 +12,7 @@ import { useNavigation } from "@react-navigation/native";
 
 //manual imports 
 import { Styles } from "../../../Theme";
-import { CustomHeader, CustomTab } from "../../../Navigator/Tab";
+import { CustomHeader, CustomTab } from "../../Components/Header";
 import { CancelledSIPCard, ExecutedSIPCard, InvestedSipCard } from "../../Components/Cards";
 import { Statusbar } from "../../Components/Banner";
 

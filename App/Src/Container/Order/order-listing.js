@@ -13,7 +13,7 @@ import { useNavigation } from "@react-navigation/native";
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { CustomHeader, CustomTab } from "../../../Navigator/Tab";
+import { CustomHeader, CustomTab } from "../../Components/Header";
 import { OrderCard } from "../../Components/Cards";
 import { OrderFilterModal } from "../../Components/Modal";
 import { Statusbar } from "../../Components/Banner";

@@ -12,7 +12,7 @@ import { View, Text, Image, SafeAreaView, FlatList, ScrollView } from "react-nat
 
 //manual imports
 import { Styles } from "../../../Theme";
-import { CustomHeader } from "../../../Navigator/Tab";
+import { CustomHeader } from "../../Components/Header";
 import { OrderCard } from "../../Components/Cards";
 
 // fund data
