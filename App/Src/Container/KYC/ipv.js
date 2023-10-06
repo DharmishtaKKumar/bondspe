@@ -37,8 +37,8 @@ export default function IpvScreen(props) {
     // const navigation = useNavigation();
 
     // check if camera page is active
-    const devices = useCameraDevices();
-    const device = devices.front;
+    const devices = Camera.getAvailableCameraDevices();
+    const device = devices.find((d) => d.position === 'front')
     const cameraRef = useRef();
     const playerRef = useRef(null);
     const isRecording = useRef(false);
@@ -66,17 +66,12 @@ export default function IpvScreen(props) {
         }
     }, [second]);
 
-    useEffect(()=> {
-        console.log('PARENT status ||', isPaused);
-    },[isPaused])
-
 
     // check permission status
     async function _checkPermission() {
-        const cameraPermission = await Camera.getCameraPermissionStatus();
-        const microphonePermission = await Camera.getMicrophonePermissionStatus();
-
-        if (cameraPermission != 'authorized' || microphonePermission != 'authorized') {
+        const cameraPermission = await Camera.getCameraPermissionStatus();  // PermissionStatus can return: 'granted' || 'not-determined' || 'denied' || 'restricted'
+        const microphonePermission = await Camera.getMicrophonePermissionStatus();  // PermissionStatus can be return: 'granted' || 'not-determined' || 'denied' || 'restricted'
+        if (cameraPermission != 'granted' || microphonePermission != 'granted') {
             _requestPermission();
         } else {
             setHasPermission(true);
@@ -89,7 +84,7 @@ export default function IpvScreen(props) {
         const CameraPermissionRequest = await Camera.requestCameraPermission();
         const MicrophonePermissionRequest = await Camera.requestMicrophonePermission();
 
-        if (CameraPermissionRequest == 'authorized' && MicrophonePermissionRequest == 'authorized') {
+        if (CameraPermissionRequest == 'granted' && MicrophonePermissionRequest == 'granted') {
             setHasPermission(true);
         } else {
             console.log('permission denied');
@@ -229,18 +224,19 @@ export default function IpvScreen(props) {
 
                             : (videoFile == null) ?
                                 <Camera style={[Styles.width328, Styles.height336, Styles.backgroundColorBlack]}
+                                    resizeMode={'contain'}
                                     device={device}
                                     isActive={isFocused}
                                     video={true}
                                     audio={true}
                                     onError={onError}
                                     ref={cameraRef}
-                                    videoStabilizationMode={'off'}
-                                    orientation={'portrait'} />
+                                    videoStabilizationMode={'off'}/>
                             
                             :
                                 // <View style={[Styles.width328, Styles.height336, {backgroundColor: 'red'}]} />
-                                <VideoCard type={2}
+                                <VideoCard 
+                                // type={2}
                                     ref={playerRef}
                                     style={[Styles.width328, Styles.height336, Styles.flexOne]} 
                                     videoSource={{ uri: `${videoFile.path}` }}

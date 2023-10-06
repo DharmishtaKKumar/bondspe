@@ -2098,6 +2098,10 @@ export default StyleSheet.create({
 		...BASE.borderColorTopaz
 	},
 
+	absoluteFill: {
+		...StyleSheet.absoluteFill
+	},
+
 	// height dimension styles
 	heightOnDeviceHeight256: {
 		...BASE.heightOnDeviceHeight256
