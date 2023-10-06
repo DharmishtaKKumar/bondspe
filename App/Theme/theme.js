@@ -612,6 +612,9 @@ export default StyleSheet.create({
 	colorPeriwinkle: {
 		...BASE.colorPeriwinkle
 	},
+	colorSmokeWhite: {
+		...BASE.colorSmokeWhite
+	},
 	colorOrngoonGreen: {
 		...BASE.colorOrngoonGreen
 	},
