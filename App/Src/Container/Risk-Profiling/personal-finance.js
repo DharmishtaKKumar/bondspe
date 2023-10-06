@@ -12,7 +12,7 @@ import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, TouchableOpacity
 import { useNavigation } from "@react-navigation/native";
 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { CustomHeader, CustomTab } from "../../Components/Header";
+import { CustomHeader } from "../../Components/Header";
 import { Statusbar } from "../../Components/Banner";
 import { KYCStepProgressCard } from "../../Components/Cards";
 import { RadioGroup, SectionTitle } from "../../Components/FormElement";

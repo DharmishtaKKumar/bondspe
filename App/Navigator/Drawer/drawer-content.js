@@ -88,7 +88,7 @@ export default function DrawerContent({ navigation }) {
                             color={(props.navigationId == navigationId && false) ? COLORS.BLUE : COLORS.BLACK} />
 
                         {/* label */}
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize16, Styles.marginLeft8, (props.navigationId == navigationId && false) ? Styles.colorBlue : Styles.colorOrngoonGreen]}>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize16, Styles.lineHeight20,Styles.marginLeft8, (props.navigationId == navigationId && false) ? Styles.colorBlue : Styles.colorOrngoonGreen]}>
                             {props.label}
                         </Text>
                     </View>
@@ -143,7 +143,7 @@ export default function DrawerContent({ navigation }) {
 
                     {/* Manage SIPs */}
                     <DrawerItem label={'Manage SIPs'}
-                        navigationId={'manageSip'}
+                        navigationId={''}
                         icon={'manage-sip'} />
 
                     {/* Bank Accounts */}
@@ -158,7 +158,7 @@ export default function DrawerContent({ navigation }) {
 
                     {/* Reports */}
                     <DrawerItem label={'Reports'}
-                        navigationId={'reports'}
+                        navigationId={''}
                         icon={'reports'} />
 
                     {/* Bank Accounts */}
@@ -168,7 +168,7 @@ export default function DrawerContent({ navigation }) {
 
                     {/* calculator */}
                     <DrawerItem label={'Calculator'}
-                        navigationId={'calculator'}
+                        navigationId={''}
                         icon={'calculator'} />
 
 

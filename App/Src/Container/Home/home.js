@@ -218,12 +218,12 @@ export default function Home() {
                         </View>
 
                     </View>
-
-                    <Fragment>
+                    {/* temporarily disable  */}
+                    {/* <Fragment>
                         <KYCStatusCard
                             type={1} 
                             onPress={_handleKycNavigation}/>
-                    </Fragment>
+                    </Fragment> */}
 
                     {/* invest life goals */}
                     <View style={[Styles.marginTop24]}>
