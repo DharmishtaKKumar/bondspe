@@ -183,9 +183,13 @@ export default function DrawerContent({ navigation }) {
                         navigationId={'aboutUs'}
                         icon={'about-us'} />
 
-                    {/* Support */}
+                    {/* Support 
                     <DrawerItem label={'Support'}
                         navigationId={'support'}
+                        icon={'support'} />
+                    */}
+                    <DrawerItem label={'Support'}
+                        navigationId={''}
                         icon={'support'} />
 
                     {/* FAQ */}
@@ -206,7 +210,7 @@ export default function DrawerContent({ navigation }) {
 
                     <View>
                         <TouchableOpacity style={[Styles.marginTop58]} activeOpacity={CONSTANTS.activeOpacity}>
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.underLine, Styles.marginLeft22]}>
+                            <Text style={[Styles.poppinsRegular, Styles.colorBlack, Styles.fontSize12, Styles.underLine, Styles.marginLeft22]}>
                                 Terms & conditions
                             </Text>
                         </TouchableOpacity>
@@ -214,7 +218,7 @@ export default function DrawerContent({ navigation }) {
                         <TouchableOpacity style={[Styles.marginTop8, Styles.marginBottom59]} 
                             activeOpacity={CONSTANTS.activeOpacity}
                             onPress={()=> _handleNavigation('faqPage')}>
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.underLine, Styles.marginLeft22]}>
+                            <Text style={[Styles.poppinsRegular, Styles.colorBlack, Styles.fontSize12, Styles.underLine, Styles.marginLeft22]}>
                                 Privacy policy & FAQ
                             </Text>
                         </TouchableOpacity>
