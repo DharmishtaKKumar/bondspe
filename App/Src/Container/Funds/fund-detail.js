@@ -153,9 +153,11 @@ export default function FundDetail(props) {
 
     const _handleAccordionHeader = (section, is_active) => {
         if (is_active == true) {
+            console.log('open')
             setActiveSection([]);
         } else {
             setActiveSection([section - 1]);
+            console.log('close')
             let height = Dimensions.get('window').height;
             let scroll_height = height * 0.65;           // programmatically scrolling the scrollview to avoid flickering
             scrollRef.current.scrollTo({ y: yPosition.current + scroll_height, animated: true });
@@ -469,13 +471,13 @@ export default function FundDetail(props) {
                         </Fragment>
 
                         {/* primary button */}
-                        {/* <View style={[Styles.paddingTop44, Styles.paddingHorizontal16, Styles.marginBottom38]}>
+                        <View style={[Styles.paddingTop44, Styles.paddingHorizontal16, Styles.marginBottom38]}>
                             <PrimaryButton
                                 label={'Invest now'}
                                 loading={apiLoading}
-                                isDisabled={false}
+                                isDisabled={true}
                                 onPress={() => _handleInvest()} />
-                        </View> */}
+                        </View>
                     </View>
                 </View>
             </ScrollView>

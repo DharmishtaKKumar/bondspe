@@ -1,3 +1,4 @@
+
 /*
  *   File : tab.js
  *   Author URI : https://evoqins.com
@@ -27,7 +28,6 @@ function CustomTab(props) {
         setTabData(props.data);
     }, [props.data]);
 
-
     // selected tab callback
     useEffect(() => {
         setSelectedTab(props.selectedTab != undefined ? props.selectedTab : props.data[0].id);
@@ -49,19 +49,17 @@ function CustomTab(props) {
                 numColumns={0}
                 keyExtractor={(item, i) => `key-${i}`}
                 overScrollMode={'never'}
-                contentContainerStyle={props.spaceAround == true && [Styles.flexOne, Styles.spaceAround]}
+                contentContainerStyle={props.spaceAround == true && [Styles.flexOne, Styles.spaceAround]} //tab which is aligned in center
                 style={[Styles.paddingHorizontal16, Styles.paddingTop16, Styles.zIndexTwo]}
                 renderItem={({ item, index }) => {
                     return (
                         <View key={index}
-                            style={props.type == 2 ? [Styles.center] : [Styles.marginRight24]}
-
-                        >
+                            style={props.type != 2 && [Styles.marginRight24]}>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 disabled={selectedTab == item.id}
                                 hitSlop={{ top: CONSTANTS.Width16, bottom: CONSTANTS.Width16 }}
                                 onPress={() => _onPressTab(item.id)}>
-                                <Text style={[props.type == 1 ? [Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight16, Styles.marginBottom12] : [Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight22, Styles.marginBottom14], (item.id != selectedTab) ? Styles.colorDarkishGrey : Styles.colorBlue]}>
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight22, Styles.marginBottom14, (item.id != selectedTab) ? Styles.colorDarkishGrey : Styles.colorBlue]}>
                                     {item.label}
                                 </Text>
                             </TouchableOpacity>
@@ -72,6 +70,8 @@ function CustomTab(props) {
                         </View>
                     )
                 }} />
+
+            {/* line */}
             <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, { top: -1.2 }]}></View>
         </Fragment>
     );

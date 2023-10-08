@@ -8,22 +8,29 @@
 
 
 import React, { useState, useEffect, useRef } from "react";
-import { View, Text, SafeAreaView, TouchableOpacity } from "react-native";
+import { View, Text, SafeAreaView, TouchableOpacity, KeyboardAvoidingView, ScrollView } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
-import { CustomTextInput } from "../../Components/FormElement";
+import { CustomTextInput, FileSelector } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 
 export default function CreateTicket(props) {
 
     // useRef variables
     const subjectRef = useRef();
+    const summaryRef = useRef();
+    const navigation = useNavigation();
 
     //useState variables
     const [subject, setSubject] = useState('');
     const [subjectError, setSubjectError] = useState('');
+    const [summary, setSummary] = useState('');
+    const [summaryError, setSummaryError] = useState('');
+    const [image, setImage] = useState({});
+    const [imageError, setImageError] = useState('');
     const [focusId, setFocusId] = useState('');
     const [data, setData] = useState(props.route.params.data);
     const [apiLoading, setApiLoading] = useState(false);
@@ -31,10 +38,17 @@ export default function CreateTicket(props) {
 
     useEffect(() => {
         setSubjectError('');
-        console.log('data', props.route.params.data)
-    }, [])
+    }, [subject]);
 
-    const _goBack = () => {
+    useEffect(() => {
+        setSummaryError('');
+    }, [summary]);
+
+    useEffect(() => {
+        setImageError('');
+    }, image);
+
+    const _close = () => {
         navigation.goBack();
     }
     // text input functions for focus
@@ -47,8 +61,32 @@ export default function CreateTicket(props) {
         setFocusId('');
     }
 
-    const _handlePrimaryButton = () => {
+    const _validate = () => {
+        if (subject.length == 0) {
+            setSubjectError('Please give the subject');
+            return false;
+        } else if (summary.length == 0) {
+            setSummaryError('Please summary in detail');
+            return false;
+        } else if (image.length == 0) {
+            setImageError('Image is required');
+            return false;
+        }
+        return true;
+    }
 
+    function _handleFileSelect(data, type) {
+        // console.log('file data :;=>', data, type);
+        if (type == 1) {
+            setImage(data);
+        }
+    }
+
+    const _handlePrimaryButton = () => {
+        const is_valid = _validate();
+        if (is_valid) {
+            navigation.navigate('support');
+        }
     }
 
 
@@ -58,72 +96,95 @@ export default function CreateTicket(props) {
             {/* status bar */}
             <Statusbar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} />
 
-            <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
-                <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
-                    <View style={[Styles.row, Styles.spaceBetween, Styles.padding16]}>
-                        <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
-                            {data.title}
-                        </Text>
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => _goBack()}>
-                            <Icon name={'close'}
-                                size={CONSTANTS.Width20}
-                                style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2, Styles.colorBlack]} />
-                        </TouchableOpacity>
+                <ScrollView style={[Styles.flexOne]}
+                    keyboardShouldPersistTaps={'always'}
+                    bounces={false}
+                    showsVerticalScrollIndicator={false}
+                    contentContainerStyle={[Styles.flexGrowOne]}
+                    overScrollMode={'never'}>
 
+                    <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+
+                        <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
+                            <View style={[Styles.row, Styles.spaceBetween, Styles.padding16]}>
+                                <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
+                                    {data.title}
+                                </Text>
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={() => _close()}>
+                                    <Icon name={'close'}
+                                        size={CONSTANTS.Width20}
+                                        style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2, Styles.colorBlack]} />
+                                </TouchableOpacity>
+
+                            </View>
+
+                            <View style={[Styles.paddingHorizontal16]}>
+                                <CustomTextInput id={'subject'}
+                                    label={'Subject*'}
+                                    placeholder={'Issue with KYC image'}
+                                    value={subject}
+                                    autoCapitalize=''
+                                    editable={true}
+                                    focusId={focusId}
+                                    inputRef={subjectRef}
+                                    placeholderTextColor={COLORS.LAVENDER_GREY}
+                                    onFocus={() => _onFocusAnimation('subject')}
+                                    onEndEditing={() => _onBlurAnimation()}
+                                    onSubmitEditing={() => summaryRef.current.focus()}
+                                    returnKeyType={'next'}
+                                    error={subjectError}
+                                    onChangeText={value => {
+                                        setSubject(value);
+                                    }}
+                                />
+
+                                <CustomTextInput id={'summary'}
+                                    type={1}
+                                    label={'Describe your issue in detail*'}
+                                    placeholder={'For a better response, kindly include a screenshot or photograph.'}
+                                    value={summary}
+                                    autoCapitalize=''
+                                    focusId={focusId}
+                                    inputRef={summaryRef}
+                                    placeholderTextColor={COLORS.LITE_LIGHT_GREY}
+                                    onFocus={() => _onFocusAnimation('summary')}
+                                    onEndEditing={() => _onBlurAnimation()}
+                                    onSubmitEditing={() => summaryRef.current.focus()}
+                                    returnKeyType={'done'}
+                                    multiline={true}
+                                    error={summaryError}
+                                    onChangeText={value => {
+                                        setSummary(value);
+                                    }}
+                                />
+                            </View>
+
+                            <View style={[Styles.marginBottom32]}>
+                                <FileSelector
+                                    label={"Upload*(max. 5mb)"}
+                                    data={image}
+                                    type={1}
+                                    error={imageError}
+                                    docType={'image'}
+                                    onRemoveDoc={() => setImage('')}
+                                    onSelect={_handleFileSelect} />
+                            </View>
+                        </View>
                     </View>
+                </ScrollView>
 
-                    <View style={[Styles.paddingHorizontal16]}>
-                        <CustomTextInput id={'subject'}
-                            label={'Subject'}
-                            placeholder={'issue with KYC image'}
-                            value={subject}
-                            autoCapitalize=''
-                            focusId={focusId}
-                            // editable={true}
-                            inputRef={subjectRef}
-                            placeholderTextColor={COLORS.LAVENDER_GREY}
-                            onFocus={() => _onFocusAnimation('subject')}
-                            onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => subjectRef.current.focus()}
-                            returnKeyType={'next'}
-                            error={subjectError}
-                            onChangeText={value => {
-                                setSubject(value);
-                            }}
-                        />
-
-                        <CustomTextInput id={'subject'}
-                            type={1}
-                            label={'Describe your issue in detail'}
-                            placeholder={'For a better response, kindly include a screenshot or photograph.'}
-                            value={subject}
-                            autoCapitalize=''
-                            focusId={focusId}
-                            // editable={true}
-                            inputRef={subjectRef}
-                            placeholderTextColor={COLORS.LITE_LIGHT_GREY}
-                            onFocus={() => _onFocusAnimation('subject')}
-                            onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => subjectRef.current.focus()}
-                            returnKeyType={'next'}
-                            multiline={true}
-                            error={subjectError}
-                            onChangeText={value => {
-                                setSubject(value);
-                            }}
-                        />
-                    </View>
-
-                    <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14]}>
-                        <PrimaryButton label={'Submit'}
-                            loading={apiLoading}
-                            isDisabled={false}
-                            onPress={_handlePrimaryButton} />
-                    </View>
+                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14]}>
+                    <PrimaryButton label={'Submit'}
+                        loading={apiLoading}
+                        isDisabled={false}
+                        onPress={_handlePrimaryButton} />
                 </View>
-            </View>
-        </SafeAreaView>
+
+            </KeyboardAvoidingView>
+        </SafeAreaView >
     )
 }

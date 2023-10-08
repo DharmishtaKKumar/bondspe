@@ -188,17 +188,19 @@ export default function Home() {
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
+                 {/* tab header */}
+                 <TabHeader type={2}     //? Header tab updated with 'drawer-screen' and 'notification' buttons
+                        title={'Hello John Doe,'} />
                 <ScrollView bounces={false}
                     overScrollMode={'never'}
                     keyboardShouldPersistTaps={'always'}
                     contentContainerStyle={Styles.flexGrowOne}
                     showsVerticalScrollIndicator={false}>
 
-                    {/* tab header */}
-                    <TabHeader />
+   
 
                     {/* your investment */}
-                    <View style={[Styles.marginTop16]}>
+                    <View style={[Styles.marginTop161]}>
                         <SectionTitle title={'Your investments'} />
                         <View style={[Styles.paddingHorizontal16]}>
 

@@ -66,6 +66,22 @@ HOLDINGS = [
 ];
 
 
+const TYPES = [
+    {
+        id: null,
+        name: 'All'
+    },
+    {
+        id: 1,
+        name: 'Fund'
+    },
+    {
+        id: 2,
+        name: 'Goal'
+    },
+];
+
+
 export default function Portfolio(props) {
 
     const navigation = useNavigation();
@@ -162,7 +178,7 @@ export default function Portfolio(props) {
                         onPress={() => _handleHoldingModal(true)}>
                         <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlue]}>
                             {/* All */}
-                            {typeId == null ? 'All' : typeId == 1 ? 'Fund' : 'Goal'}
+                            {typeId == null ? 'All' : typeId == 1 ? 'Fund' : typeId == 2 ? 'Goal' : 'All'}
                         </Text>
                         <Icon name={'child-arrow'}
                             size={CONSTANTS.Width24}
@@ -214,7 +230,7 @@ export default function Portfolio(props) {
                 holdingsModalVisible == true &&
                 <HoldingsFilterModal show={holdingsModalVisible}
                     onClose={() => _closeModal(false)}
-                    selectedId={typeId}
+                    types={TYPES}
                     onChangeFilter={_handleChangeFilter} />
             }
         </SafeAreaView>

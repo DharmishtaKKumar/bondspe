@@ -205,10 +205,9 @@ export default function Listing() {
                 label={"Manage SIP"} />
 
             {/* custom tab */}
-            <View>
+            <View style={[Styles.flexGrowOne]}>
                 <CustomTab data={TAB_DATA}
                     selectedTab={selectedTabs}
-                    type={1}
                     onPress={_handleSelectTab} />
             </View>
 

@@ -50,12 +50,6 @@ export default function FAQ(props) {
             <CustomHeader type={1}
                 label={"FAQ"} />
 
-
-            {/* title */}
-            {/* <SectionTitle style={[Styles.marginTop4]}
-                    bottom={8}
-                    title={'Categories'} /> */}
-
             <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.paddingTop12]}>
                 <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack]}>
                     Categories

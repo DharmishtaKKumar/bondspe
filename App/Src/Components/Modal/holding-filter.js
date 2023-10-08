@@ -34,11 +34,12 @@ export default function HoldingsFilterModal(props) {
     //useState variables
     const [visible, setVisible] = useState(props.show);
     const [filterSelect, setFilterSelect] = useState([null]);
-    const [selectedId, setSelectedId] = useState(props.selectedId);
+    const [types, setTypes] = useState(props.types);
 
     useEffect(() => {
-        setSelectedId(props.selectedId ? props.selectedId : []);
-    }, [props.selectedId]);
+        setTypes(props.types ? props.types : []);
+        console.log('types....', types)
+    }, [props.types]);
 
     //handling go back
     const _goBack = () => {
@@ -77,9 +78,9 @@ export default function HoldingsFilterModal(props) {
 
     //applying filter
     const _handleApply = () => {
-        props.onChangeFilter(selectedId);
+        props.onChangeFilter(filterSelect);
         props.onClose();
-        console.log('selectedId', selectedId)
+        console.log('applyied', filterSelect)
     }
 
     return (
