@@ -13,7 +13,7 @@ import LinearGradient from "react-native-linear-gradient";
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { CustomHeader } from "../../../Navigator/Tab";
+import { CustomHeader } from "../../Components/Header";
 import { Statusbar } from "../../Components/Banner";
 import { UpdatePhoneModal } from "../Other";
 // import { UpdatePhoneModal } from "../../Components/Cards";

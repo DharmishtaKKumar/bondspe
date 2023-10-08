@@ -11,7 +11,7 @@ import React, { useState, useEffect, useRef, memo, Fragment } from 'react';
 import { View, FlatList, Text, TouchableOpacity } from 'react-native';
 
 // manual import
-import { Styles, CONSTANTS } from '../../Theme';
+import { Styles, CONSTANTS } from '../../../Theme';
 
 export default memo(CustomTab);
 function CustomTab(props) {
@@ -33,13 +33,6 @@ function CustomTab(props) {
         setSelectedTab(props.selectedTab != undefined ? props.selectedTab : props.data[0].id);
     }, [props.selectedTab])
 
-    // useEffect(() => {
-    //     if (props.selectedTab == null) {
-    //         setSelectedTab(null);
-    //     } else {
-    //         setSelectedTab(props.selectedTab != undefined ? props.selectedTab : props.data[0].id);
-    //     }
-    // }, [props.selectedTab]);
 
     // on press tab
     function _onPressTab(id) {

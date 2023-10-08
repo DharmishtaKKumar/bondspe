@@ -19,6 +19,7 @@ import { ExternalFundCard, InvestmentSummaryCard } from "../../Components/Cards"
 import PortfolioCard from "../../Components/Cards/portfolio";
 import { HoldingsFilterModal } from "../../Components/Modal";
 import COLOUR from "../../../Theme/colors";
+import { TabHeader } from "../../Components/Header";
 
 HOLDINGS = [
     {
@@ -147,7 +148,9 @@ export default function Portfolio(props) {
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
 
-            <Header title={'Portfolio'} />
+            {/* <Header title={'Portfolio'} /> */}
+            <TabHeader type={2}     //? Header tab updated with 'drawer-screen' and 'notification' buttons
+                title={'Portfolio'} />
 
             <ScrollView bounces={false}
                 overScrollMode={'never'}

@@ -6,13 +6,14 @@
  * Version : v1.1
 */
 
-import React, { Fragment, useEffect, useState } from "react";
-import { View, Text, Image, SafeAreaView, FlatList, ScrollView } from "react-native";
+import React, { useEffect, useState } from "react";
+import { View, Text, Image, SafeAreaView, FlatList, ScrollView, TouchableOpacity } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 
 
 //manual imports
-import { Styles } from "../../../Theme";
-import { CustomHeader } from "../../../Navigator/Tab";
+import { Styles, CONSTANTS } from "../../../Theme";
+import { CustomHeader } from "../../Components/Header";
 import { OrderCard } from "../../Components/Cards";
 
 // fund data
@@ -43,12 +44,21 @@ const FUND = [
 
 export default function OrderDetail(props) {
 
+    // navigation variable
+    const navigation = useNavigation();
+
     // useState variables
     const [orderDetail, setOrderDetail] = useState(props.route.params.data);
 
     useEffect(() => {
         setOrderDetail(props.route.params.data);
     }, [props.route.params.data]);
+
+
+    // handle fund card navigation
+    function _handleNavigation() {
+        navigation.navigate('fundDetail');
+    }
 
     // INLINE COMPONENET for the fund card details
     const Details = (props) => {
@@ -76,7 +86,7 @@ export default function OrderDetail(props) {
     const Funds = ({ data }) => {
         return (
             <View style={[Styles.marginTop16, Styles.paddingVertical16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}>
-                <View style={[Styles.row, Styles.paddingHorizontal16]}>
+                <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16]}>
                     <Image source={data.image}
                         style={[Styles.heightWidth44]} />
 
@@ -85,6 +95,12 @@ export default function OrderDetail(props) {
                             {data.title}
                         </Text>
                     </View>
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={_handleNavigation}>
+                            <Icon name={'child-arrow'}
+                                size={CONSTANTS.Width24}
+                                style={[Styles.colorBlack, Styles.transForm270, Styles.marginLeft16]} />
+                        </TouchableOpacity>
                 </View>
 
                 {/* amount */}

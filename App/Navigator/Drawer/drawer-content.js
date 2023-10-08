@@ -92,7 +92,7 @@ export default function DrawerContent({ navigation }) {
                             color={(props.navigationId == navigationId && false) ? COLORS.BLUE : COLORS.BLACK} />
 
                         {/* label */}
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize16, Styles.marginLeft8, (props.navigationId == navigationId && false) ? Styles.colorBlue : Styles.colorOrngoonGreen]}>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize16, Styles.lineHeight20,Styles.marginLeft8, (props.navigationId == navigationId && false) ? Styles.colorBlue : Styles.colorOrngoonGreen]}>
                             {props.label}
                         </Text>
                     </View>
@@ -147,7 +147,7 @@ export default function DrawerContent({ navigation }) {
 
                     {/* Manage SIPs */}
                     <DrawerItem label={'Manage SIPs'}
-                        navigationId={'manageSip'}
+                        navigationId={''}
                         icon={'manage-sip'} />
 
                     {/* Bank Accounts */}
@@ -162,17 +162,17 @@ export default function DrawerContent({ navigation }) {
 
                     {/* Reports */}
                     <DrawerItem label={'Reports'}
-                        navigationId={'reports'}
+                        navigationId={''}
                         icon={'reports'} />
 
                     {/* Bank Accounts */}
-                    {/* <DrawerItem label={'Risk profiling'}
+                    {/* <DrawerItem label={'Risk profiling'}    //? commented for production
                         navigationId={'personalFinance'}
                         icon={'manage-risk'} /> */}
 
                     {/* calculator */}
                     <DrawerItem label={'Calculator'}
-                        navigationId={'calculator'}
+                        navigationId={''}
                         icon={'calculator'} />
 
 
@@ -187,9 +187,13 @@ export default function DrawerContent({ navigation }) {
                         navigationId={'aboutUs'}
                         icon={'about-us'} />
 
-                    {/* Support */}
+                    {/* Support 
                     <DrawerItem label={'Support'}
                         navigationId={'support'}
+                        icon={'support'} />
+                    */}
+                    <DrawerItem label={'Support'}
+                        navigationId={''}
                         icon={'support'} />
 
                     {/* FAQ */}
@@ -216,10 +220,10 @@ export default function DrawerContent({ navigation }) {
                             </Text>
                         </TouchableOpacity>
 
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            style={[Styles.marginTop8, Styles.marginBottom59, Styles.marginLeft22]}
-                            onPress={() => _handlefaq()}>
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.underLine, Styles.colorSecondaryGrey]}>
+                        <TouchableOpacity style={[Styles.marginTop8, Styles.marginBottom59]} 
+                            activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={()=> _handleNavigation('faqPage')}>
+                            <Text style={[Styles.poppinsRegular, Styles.colorBlack, Styles.fontSize12, Styles.underLine, Styles.marginLeft22]}>
                                 Privacy policy & FAQ
                             </Text>
                         </TouchableOpacity>

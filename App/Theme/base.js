@@ -219,6 +219,9 @@ export default StyleSheet.create({
 	backgroundColorGreen: {
 		backgroundColor: COLOURS.GREEN
 	},
+	backgroundColorDarkGreen: {
+		backgroundColor: COLOURS.DARK_GREEN
+	},
 	backgroundColorLightOrange: {
 		backgroundColor: COLOURS.LIGHT_ORANGE
 	},
@@ -246,6 +249,10 @@ export default StyleSheet.create({
 	backgroundColorHawkesBlue: {
 		backgroundColor: COLOURS.HAWKES_BLUE
 	},
+	backgroundColorHoneydew: {
+		backgroundColor: COLOURS.HONEYDEW
+	},
+	
 	backgroundColorOslaGrey: {
 		backgroundColor: COLOURS.OSLA_GREY
 	},
@@ -620,6 +627,9 @@ export default StyleSheet.create({
 	},
 	colorHaiti: {
 		color: COLOURS.HAITI
+	},
+	colorSmokeWhite: {
+		color: COLOURS.WHITE_SMOKE
 	},
 	colorSpringGreen: {
 		color: COLOURS.SPRING_GREEN

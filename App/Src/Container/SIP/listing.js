@@ -12,7 +12,7 @@ import { useNavigation } from "@react-navigation/native";
 
 //manual imports 
 import { Styles } from "../../../Theme";
-import { CustomHeader, CustomTab } from "../../../Navigator/Tab";
+import { CustomHeader, CustomTab } from "../../Components/Header";
 import { CancelledSIPCard, ExecutedSIPCard, InvestedSipCard } from "../../Components/Cards";
 import { Statusbar } from "../../Components/Banner";
 
@@ -217,7 +217,7 @@ export default function Listing() {
 
                 <View style={[Styles.paddingTop16, Styles.paddingBottom32]}>
                     {
-                        selectedTabs == 0 ?
+                        (selectedTabs == 0 )?
                             <View>
                                 <FlatList data={ACTIVE_DATA}
                                     bounces={false}
@@ -232,7 +232,7 @@ export default function Listing() {
                                     }} />
                             </View>
                             :
-                            selectedTabs == 1 ?
+                            (selectedTabs == 1) ?
                                 <View>
                                     <FlatList data={EXECUTED_DATA}
                                         bounces={false}
@@ -247,7 +247,7 @@ export default function Listing() {
                                         }} />
                                 </View>
                                 :
-                                selectedTabs == 2 ?
+                                (selectedTabs == 2) ?
                                     <View>
                                         <FlatList data={CANCELLED_DATA}
                                             bounces={false}

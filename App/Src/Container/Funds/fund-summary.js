@@ -12,7 +12,7 @@ import { View, FlatList, SafeAreaView, Image, Text, KeyboardAvoidingView, Scroll
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
-import { CustomHeader, CustomTab } from '../../../Navigator/Tab';
+import { CustomHeader, CustomTab } from "../../Components/Header";
 import { Statusbar } from '../../Components/Banner';
 import { RadioGroup, AmountTextInput, OTPInput, SectionTitle } from '../../Components/FormElement';
 import { AmountChip, Chip } from '../../Components/Chip';

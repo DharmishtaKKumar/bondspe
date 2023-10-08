@@ -13,7 +13,7 @@ import { View, Text, Keyboard } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 // manual import
-import { COLORS, CONSTANTS, Styles } from '../../Theme';
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 
 
@@ -34,7 +34,7 @@ export default function TabHeader(props) {
     }
 
     return (
-        <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginHorizontal16,Styles.paddingVertical8,Styles.marginTop16]}>
+        <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginHorizontal16,Styles.paddingVertical8, (props.type != 2) && Styles.marginTop16]}>
             <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter]}>
                 {/* drawer navigation */}
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -46,10 +46,17 @@ export default function TabHeader(props) {
                 </TouchableOpacity>
 
                 {/* user name */}
-                <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack, Styles.marginLeft8]}
-                    numberOfLines={1}>
-                    Hello John Doe
-                </Text>
+                {
+                    (props.type === 2) ?    //? TYPE-2 =>  updated Header-tab for screens in bottom-tab
+                        <Text style={[Styles.fontSize18, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack, Styles.marginHorizontal16, Styles.marginVertical16]}>
+                            {props.title}
+                        </Text>
+                    :
+                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack, Styles.marginLeft8]}
+                            numberOfLines={1}>
+                            Hello John Doe,
+                        </Text>
+                }
             </View>
 
             {/* check notification */}

@@ -13,7 +13,7 @@ import { View, Text, SafeAreaView } from 'react-native';
 
 // manual import 
 import { Styles, CONSTANTS } from '../../../Theme';
-import { CustomHeader } from '../../../Navigator/Tab';
+import { CustomHeader } from "../../Components/Header";
 import { NotificationCard } from '../../Components/Cards';
 
 

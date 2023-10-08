@@ -16,6 +16,7 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 import { CONSTANTS, Styles } from '../../../Theme';
 import { GoalCard } from '../../Components/Cards';
 import { Header } from '../../Components/FormElement';
+import { TabHeader } from '../../Components/Header';
 
 // goals data
 const GOALS_DATA = [
@@ -42,7 +43,7 @@ const GOALS_DATA = [
     {
         id: 4,
         imageUrl: require('../../../Assets/images/emergency.png'),
-        goal: 'homeGoal'
+        goal: 'emergency'
     }
 ];
 
@@ -69,7 +70,9 @@ export default function Goals(props) {
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
             {/* heading */}
-            <Header title={'Life goals'} />
+            {/* <Header title={'Life goals'} /> */}
+            <TabHeader type={2}     //? Header tab updated with 'drawer-screen' and 'notification' buttons
+                title={'Life goals'} />
 
             <ScrollView bounces={false}
                             overScrollMode={'never'}

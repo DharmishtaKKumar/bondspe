@@ -12,12 +12,12 @@ import { View, Text } from "react-native";
 import { useNavigation } from '@react-navigation/native';
 
 //manual imports
-import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { Styles, CONSTANTS } from "../../../Theme";
 import { AmountTextInput, CustomerSlider, SectionTitle } from "../FormElement";
-import { CustomTab } from "../../../Navigator/Tab";
+import { CustomTab } from "../Header";
 import { PrimaryButton } from "../Button";
 import { _amountInWords, _formatToRupees } from "../../../Helper/converter";
-import { AuthContext } from "../../../Navigator/route";
+
 
 
 // tab bar data 
@@ -28,8 +28,7 @@ const TAB_DATA = [
 
 export default function Calculator(props) {
 
-    // useContext variable
-    const { signOut } = useContext(AuthContext);
+
 
     // navigation variable
     const navigation = useNavigation();
@@ -45,6 +44,7 @@ export default function Calculator(props) {
     const [lumpsum, setLumpsum] = useState(1000);
     const [lumpsumTenure, setLumpsumTenure] = useState(15);
     const [annualStep, setAnnualStep] = useState(1);
+    const [returnRate, setReturnRate] = useState(1);
     const [stepSip, setStepSip] = useState(1);
     const [totalAmount, setTotalAmount] = useState(0);
     const [totalReturn, setTotalReturn] = useState(0);
@@ -82,7 +82,7 @@ export default function Calculator(props) {
     // sip calculation
     useEffect(() => {
         let monthly_investment = sip; // Monthly investment amount
-        let annual_interest_rate_percent = 10; // Annual interest rate
+        let annual_interest_rate_percent = (props.type == 3) ? returnRate : 10; // Annual interest rate
         let other_fund_interest_rate = 6; // other fund interest rate
         let years = sipTenure; // Number of years
         let step_up_rate_percent = annualStep; // Annual step-up rate
@@ -92,7 +92,7 @@ export default function Calculator(props) {
             _calculateSipOtherFund(monthly_investment, other_fund_interest_rate, years, step_up_rate_percent, inflation_rate_percent);
         }
 
-    }, [sipTenure, sip, annualStep, selectedTab]);
+    }, [sipTenure, sip, annualStep, selectedTab, returnRate]);
 
     // lumpsum calculation
     useEffect(() => {
@@ -201,7 +201,11 @@ export default function Calculator(props) {
     function _handleSlider(step, type) {
         console.log('type :;=>', type);
         if (type == 1) {
-            setAnnualStep(step);
+            if (props.type == 3) {
+                setReturnRate(step);
+            } else {
+                setAnnualStep(step);
+            }
         } else if (type == 2) {
             if (selectedTab == 0) {
                 setSipTenure(step);
@@ -213,10 +217,9 @@ export default function Calculator(props) {
         }
     }
 
-    // handle sign out 
-    function _handlExplorFund() {
+    // handle explore fund
+    function _handleExplorFund() {
         navigation.navigate('explorefund');
-        // signOut(true);
     }
 
     // helper function to find the graph height
@@ -277,13 +280,13 @@ export default function Calculator(props) {
                                         {(props.type == 3) ? 'Expected return rate(p.a)' : 'Annual step up(%)'}
                                     </Text>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                        {annualStep}%
+                                        {(props.type == 3) ? returnRate : annualStep}%
                                     </Text>
                                 </View>
                                 <CustomerSlider
                                     min={1}
                                     max={50}
-                                    values={[annualStep]}
+                                    values={[(props.type == 3) ? returnRate : annualStep]}
                                     type={1}
                                     sliderLength={(props.type == 3) ? CONSTANTS.Width327 : CONSTANTS.Width295}
                                     step={0.5}
@@ -441,7 +444,7 @@ export default function Calculator(props) {
                         <View style={[Styles.marginTop32, Styles.paddingHorizontal16, Styles.marginBottom16]}>
                             <PrimaryButton label={"Explore fund"}
                                 isDisabled={false}
-                                onPress={() => _handlExplorFund()} />
+                                onPress={() => _handleExplorFund()} />
                         </View>
                     </Fragment>
                 }

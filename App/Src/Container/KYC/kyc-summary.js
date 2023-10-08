@@ -13,7 +13,7 @@ import { View, Text, Image, SafeAreaView, ScrollView, FlatList } from "react-nat
 import { useNavigation } from "@react-navigation/native";
 
 //manual import 
-import { CustomHeader } from "../../../Navigator/Tab";
+import { CustomHeader } from "../../Components/Header";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { PrimaryButton } from "../../Components/Button";

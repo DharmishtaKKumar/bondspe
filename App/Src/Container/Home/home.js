@@ -20,7 +20,7 @@ import { WelcomeModal, IndexFundModal } from '../../Components/Modal';
 import { FundCard, GoalCard, KYCCard, InvestmentSummaryCard, KYCStatusCard } from '../../Components/Cards';
 import { AuthContext } from '../../../Navigator/route';
 import { Statusbar } from '../../Components/Banner';
-import { TabHeader } from '../../../Navigator/Tab';
+import { TabHeader } from '../../Components/Header';
 import { Calculator } from '../../Components/Calculator';
 
 
@@ -127,19 +127,19 @@ export default function Home() {
         }
     }
 
-    // handle goal navigation
+    // handel goal navigation
     function _handleGoalNavigation() {
         navigation.navigate('lifegoals');
     }
 
 
-    // handle navigation
+    // handel navigation
     function _handleKyc() {
-        console.log('handle kyc flow');
+        console.log('handel kyc flow');
         navigation.navigate('verifypan');
     }
 
-    // handle welcome modal
+    // handel welcome modal
     async function _handleWelcomeModal() {
         let today_date = new Date().toLocaleDateString();
         let welcome_modal_date = await EncryptedStorage.getItem('@WELCOME_MODAL');
@@ -152,13 +152,13 @@ export default function Home() {
         }
     }
 
-    // handle learn index fund
+    // handel learn index fund
     function _handleLearn() {
         setShowIndexFundModal(true);
 
     }
 
-    // handle indexFund modal
+    // handel indexFund modal
     function _handleIndexFundModal(status) {
         setShowIndexFundModal(false);
         if (status) {
@@ -167,9 +167,14 @@ export default function Home() {
         }
     }
 
-    // handle your investment navigation
-    function _handelYourInvestment() {
+    // handel your investment navigation
+    function _handleYourInvestment() {
         navigation.navigate('portfolio');
+    }
+
+    // handel kyc navigation
+    function _handleKycNavigation(){
+        console.log('handel kyc navigation ');
     }
 
     return (
@@ -183,17 +188,19 @@ export default function Home() {
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
+                 {/* tab header */}
+                 <TabHeader type={2}     //? Header tab updated with 'drawer-screen' and 'notification' buttons
+                        title={'Hello John Doe,'} />
                 <ScrollView bounces={false}
                     overScrollMode={'never'}
                     keyboardShouldPersistTaps={'always'}
                     contentContainerStyle={Styles.flexGrowOne}
                     showsVerticalScrollIndicator={false}>
 
-                    {/* tab header */}
-                    <TabHeader />
+   
 
                     {/* your investment */}
-                    <View style={[Styles.marginTop16]}>
+                    <View style={[Styles.marginTop161]}>
                         <SectionTitle title={'Your investments'} />
                         <View style={[Styles.paddingHorizontal16]}>
 
@@ -201,7 +208,7 @@ export default function Home() {
                             <InvestmentSummaryCard />
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={_handelYourInvestment}
+                                onPress={_handleYourInvestment}
                                 style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginTop16]}>
                                 <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
                                     See details
@@ -213,11 +220,12 @@ export default function Home() {
                         </View>
 
                     </View>
-
-                    <Fragment>
+                    {/* temporarily disable  */}
+                    {/* <Fragment>
                         <KYCStatusCard
-                            type={1} />
-                    </Fragment>
+                            type={1} 
+                            onPress={_handleKycNavigation}/>
+                    </Fragment> */}
 
                     {/* invest life goals */}
                     <View style={[Styles.marginTop24]}>

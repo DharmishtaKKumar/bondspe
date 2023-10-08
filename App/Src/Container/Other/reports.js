@@ -15,7 +15,7 @@ import { useNavigation } from "@react-navigation/native";
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
-import { CustomHeader } from "../../../Navigator/Tab";
+import { CustomHeader} from "../../Components/Header";
 import Accordion from 'react-native-collapsible/Accordion';
 import { DateRangePicker } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";

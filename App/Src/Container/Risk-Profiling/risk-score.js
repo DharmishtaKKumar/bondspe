@@ -12,7 +12,7 @@ import { View, Text, SafeAreaView, KeyboardAvoidingView, ScrollView } from "reac
 import { useNavigation } from "@react-navigation/native";
 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { CustomHeader } from "../../../Navigator/Tab";
+import { CustomHeader } from "../../Components/Header";
 import { Statusbar } from "../../Components/Banner";
 import { ProgressBarCard } from "../../Components/Cards";
 import { RiskometerChart } from "../../Components/Chart";
