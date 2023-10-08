@@ -1729,6 +1729,9 @@ heightWidth44: {
 	height116: {
 		height: CONSTANTS.Width116
 	},
+	height120: {
+		height: CONSTANTS.Width120
+	},
 	height123: {
 		height: CONSTANTS.Width123
 	},

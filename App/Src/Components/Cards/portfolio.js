@@ -126,7 +126,7 @@ export default function PortfolioCard(props) {
             {/* redeem and invest buttons */}
             <View style={[Styles.row, Styles.alignSelfFlexEnd, Styles.justifyFlexEnd, Styles.paddingTop24, Styles.paddingBottom16, Styles.marginRight16]}>
                 <View style={[Styles.paddingRight8, Styles.width118]}>
-                    <SecondaryButton
+                    <SecondaryButton type={1}
                         label={'Redeem'}
                         loading={apiLoading}
                         isDisabled={false}
@@ -134,7 +134,7 @@ export default function PortfolioCard(props) {
                 </View>
 
                 <View style={[Styles.width118]}>
-                    <PrimaryButton
+                    <PrimaryButton type={1}
                         label={"Invest more"}
                         loading={apiLoading}
                         isDisabled={false}

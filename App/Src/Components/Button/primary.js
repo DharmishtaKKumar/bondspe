@@ -1,5 +1,4 @@
 
-
 /* 
     File: primary.js
     Description:  primary button 
@@ -18,7 +17,7 @@ import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 export default function PrimaryButton(props) {
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-            style={[Styles.height48, Styles.borderRadius24, (props.type == 2) ? [Styles.backgroundColorWhite, Styles.borderWidth2, Styles.borderColorTealishBlue] : Styles.backgroundColorBlue, Styles.alignItemsCenter, Styles.justifyCenter]}
+            style={[Styles.height48, Styles.borderRadius24, Styles.backgroundColorBlue, Styles.alignItemsCenter, Styles.justifyCenter]}
             onPress={() => props.onPress()}
             disabled={props.isDisabled}>
             {(props.loading) ?
@@ -29,9 +28,10 @@ export default function PrimaryButton(props) {
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     onPress={() => props.onPress()}
                     disabled={props.isDisabled}>
-                    <Text style={[Styles.poppinsSemiBold, Styles.textAlignCenter, Styles.fontSize16, Styles.lineHeight24, (props.type == 2) ? Styles.colorBlack : Styles.colorWhite]}>
+                    <Text style={[Styles.poppinsSemiBold, Styles.textAlignCenter, Styles.colorWhite, (props.type == 1) ? [Styles.fontSize14, Styles.lineHeight18,] :[Styles.fontSize16, Styles.lineHeight20]]}> 
                         {props.label}
                     </Text>
+                    {/* type =1 for order and sip card  */}
                 </TouchableOpacity>
             }
         </TouchableOpacity>

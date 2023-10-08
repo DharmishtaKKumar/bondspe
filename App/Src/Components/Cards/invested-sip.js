@@ -8,7 +8,7 @@
 */
 
 import React, { useState, useEffect } from "react";
-import { View, Text, Image, TouchableOpacity } from "react-native";
+import { View, Text, Image } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 //manual imports 
@@ -29,6 +29,7 @@ export default function InvestedSipCard(props) {
     useEffect(() => {
         setData(props.data);
     }, [])
+
 
     const _cancelSip = () => {
         setCancelSipmodal(true)
@@ -56,9 +57,12 @@ export default function InvestedSipCard(props) {
                 </Text>
 
                 <View style={[Styles.row]}>
-                    <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.InterMedium, Styles.colorBlack]}>
-                        {props.symbol}
-                    </Text>
+                    {
+                        (props.symbol != null) &&
+                        <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.InterMedium, Styles.colorBlack]}>
+                            {props.symbol} {''}
+                        </Text>
+                    }
                     <Text style={[Styles.fontSize16, Styles.poppinsSemiBold, Styles.lineHeight26, Styles.colorBlack]}>
                         {props.value}
                     </Text>
@@ -110,8 +114,8 @@ export default function InvestedSipCard(props) {
                             Amount
                         </Text>
                         <View style={[Styles.row]}>
-                            <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.InterMedium, Styles.colorBlack]}>
-                                ₹
+                            <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.InterMedium, Styles.colorBlack]}>
+                                ₹ {''}
                             </Text>
                             <Text style={[Styles.fontSize16, Styles.poppinsSemiBold, Styles.lineHeight26, Styles.colorBlack]}>
                                 {props.data.amount}
@@ -122,14 +126,15 @@ export default function InvestedSipCard(props) {
                     {/* buttons for cancel and edit the SIPs */}
                     <View style={[Styles.row, Styles.paddingTop24, Styles.paddingBottom24, Styles.paddingLeft82, Styles.paddingRight16]}>
                         <View style={[Styles.flexOne, Styles.paddingRight8]}>
-                            <SecondaryButton label={'Cancel SIP'}
+                            <SecondaryButton type={1}
+                                label={'Cancel SIP'}
                                 loading={apiLoading}
                                 isDisabled={false}
                                 onPress={() => _cancelSip()} />
                         </View>
 
                         <View style={[Styles.flexOne]}>
-                            <PrimaryButton
+                            <PrimaryButton type={1}
                                 label={"Edit SIP"}
                                 loading={apiLoading}
                                 isDisabled={false}

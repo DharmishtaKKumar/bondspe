@@ -29,9 +29,10 @@ export default function SecondaryButton(props) {
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     onPress={() => props.onPress()}
                     disabled={props.isDisabled}>
-                    <Text style={[Styles.poppinsSemiBold, Styles.lineHeight20, Styles.textAlignCenter, Styles.fontSize16, Styles.colorBlack]}>
+                    <Text style={[Styles.textAlignCenter, Styles.colorBlack, Styles.poppinsSemiBold, (props.type == 1) ? [Styles.fontSize14, Styles.lineHeight18] : [Styles.lineHeight20, Styles.fontSize16]]}>
                         {props.label}
                     </Text>
+                    {/* type =1 for order and sip card  */}
                 </TouchableOpacity>
             }
         </TouchableOpacity>

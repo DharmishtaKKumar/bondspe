@@ -100,8 +100,8 @@ function CustomCalender(props) {
         return {
             textStyle: {
                 fontFamily: 'Poppins-Medium',
-                color: COLORS.THEME_BLACK,
-                fontSize: CONSTANTS.Width12
+                color: COLORS.BLACK,
+                fontSize: CONSTANTS.Width12,
             }
         }
     }

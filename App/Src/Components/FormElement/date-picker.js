@@ -20,7 +20,7 @@ export default function DatePicker(props) {
 
     // useState variables
     const [calendarVisible, setCalendarVisible] = useState(false);
-    const [maxDate, setMaxDate] = useState('');
+    const [maxDate, setMaxDate] = useState(props.maxDate);
     const [dateofbirth, setDateofbirth] = useState(props.value);
 
     useEffect(() => {

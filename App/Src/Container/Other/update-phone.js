@@ -141,10 +141,10 @@ export default function UpdatePhoneModal(props) {
 
                 {/* close modal */}
                 <TouchableWithoutFeedback>
-                    <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur, Styles.justifyFlexEnd]} />
+                    <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd]} />
                 </TouchableWithoutFeedback>
 
-                <View style={[Styles.backgroundColorBlue, Styles.maxHeightFull70, Styles.justifyFlexEnd]}>
+                <View style={[ Styles.maxHeightFull70, Styles.justifyFlexEnd]}>
                     <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.justifyFlexEnd, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24,]}>
                         <View style={[Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                             <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>

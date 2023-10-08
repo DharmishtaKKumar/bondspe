@@ -49,6 +49,10 @@ export default function DrawerContent({ navigation }) {
         navigation.closeDrawer();
     }
 
+    function _handlefaq() {
+        navigation.navigate('faqPage');
+    }
+
     // handle navigation 
     function _handleNavigation(navigationId) {
         if (navigationId == 'login') {
@@ -193,7 +197,7 @@ export default function DrawerContent({ navigation }) {
                         icon={'support'} />
 
                     {/* FAQ */}
-                    {/* <DrawerItem label={'FAQ'}   //? commented for production and navigtion done from 'Privacy policy & FAQ' click
+                    {/* <DrawerItem label={'FAQ'}
                         navigationId={'faqPage'}
                         icon={'faq-icon'} /> */}
 
@@ -209,8 +213,9 @@ export default function DrawerContent({ navigation }) {
                     }
 
                     <View>
-                        <TouchableOpacity style={[Styles.marginTop58]} activeOpacity={CONSTANTS.activeOpacity}>
-                            <Text style={[Styles.poppinsRegular, Styles.colorBlack, Styles.fontSize12, Styles.underLine, Styles.marginLeft22]}>
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.marginTop58, Styles.marginLeft22]}>
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.underLine, Styles.colorSecondaryGrey]}>
                                 Terms & conditions
                             </Text>
                         </TouchableOpacity>

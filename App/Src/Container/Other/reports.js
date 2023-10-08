@@ -9,9 +9,10 @@
 
 
 import React, { useState, useRef, Fragment } from "react";
-import { View, Text, SafeAreaView, ScrollView, TouchableOpacity, Dimensions } from "react-native";
-import { NavigationContainer, useNavigation } from "@react-navigation/native";
+import { View, Text, SafeAreaView, ScrollView, TouchableOpacity } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 
+//manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { CustomHeader} from "../../Components/Header";
@@ -38,21 +39,16 @@ const REPORT_DETAILS = [
 
 export default function Reports(props) {
 
+    //useRef variables
     const navigation = useNavigation();
-
     const scrollRef = useRef();
     const yPosition = useRef(0);
 
+    //useState variables
     const [activeSection, setActiveSection] = useState([]);
     const [apiLoading, setApiLoading] = useState(false);
     const [startDate, setStartDate] = useState('');
     const [endDate, setEndDate] = useState('');
-
-
-    // handling accordion
-    const _updateAccordion = (data) => {
-        setActiveSection(data);
-    }
 
     // function - handle open & close Accordion
     function _handleAccordionHeader(content, index, id, is_active, data) {
@@ -65,11 +61,14 @@ export default function Reports(props) {
     }
 
     const _handleStartDate = (start_date) => {
+        console.log('startdate')
         setStartDate(start_date);
     }
 
     const _handleEndDate = (end_date) => {
+        console.log('enddate')
         setEndDate(end_date);
+        console.log('enddate', end_date)
     }
 
     const validateField = () => {
@@ -91,7 +90,7 @@ export default function Reports(props) {
     const _handleDownload = () => {
         let is_valid = validateField();
         if (is_valid == true) {
-            navigation.navigate('');
+            // navigation.goBack();
         }
     }
 
@@ -99,7 +98,7 @@ export default function Reports(props) {
         return (
             <Fragment>
                 <View>
-                    <View style={[Styles.height1, Styles.width328, Styles.backgroundColorLightGrey, Styles.marginTop16, Styles.alignSelfCenter]} />
+                    < View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.marginTop16]} />
                     <TouchableOpacity style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.paddingTop16, Styles.spaceBetween]}
                         activeOpacity={CONSTANTS.activeOpacity}
                         onPress={() => _handleAccordionHeader(data, id, is_active)}>
@@ -111,11 +110,12 @@ export default function Reports(props) {
                             size={CONSTANTS.Width24}
                             style={[Styles.colorBlack]} />
                     </TouchableOpacity>
+
+                    {
+                        data.isDate != true &&
+                        < View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.paddingTop16]} />
+                    }
                 </View>
-                {/* {
-                    (is_active == true) &&
-                    < View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.paddingTop16]} />
-                } */}
             </Fragment>
 
         )
