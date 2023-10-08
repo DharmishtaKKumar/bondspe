@@ -43,7 +43,7 @@ const GOALS_DATA = [
     {
         id: 4,
         imageUrl: require('../../../Assets/images/emergency.png'),
-        goal: 'homeGoal'
+        goal: 'emergency'
     }
 ];
 

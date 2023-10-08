@@ -32,8 +32,9 @@ export default function EditSip(props) {
     const [focusId, setFocusId] = useState('');
     const [sipError, setSipError] = useState('');
     const [sipCalendarVisible, setSipCalendarVisible] = useState(false);
-    const [sipDatesAllowed, setSipDatesAllowed] = useState([2, 5, 8]);
-    const [sipDate, setSipDate] = useState(5);
+    const [sipDatesAllowed, setSipDatesAllowed] = useState(SIP_DATES);
+    const [sipDate, setSipDate] = useState(1);
+    const [suffixes, setSuffixes] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
 
     useEffect(() => {
@@ -46,6 +47,11 @@ export default function EditSip(props) {
         const backHandler = BackHandler.addEventListener('hardwareBackPress', () => true)
         return () => backHandler.remove()
     }, [])
+
+    // initial call for set suffix date
+    useEffect(() => {
+        _setSuffixesDate();
+    }, [sipDate]);
 
     const _goBack = () => {
         navigation.goBack();
@@ -72,6 +78,24 @@ export default function EditSip(props) {
     function _handleDatePicker(date) {
         setSipDate(date.toString());
         setSipCalendarVisible(false);
+    }
+
+    // handle edit sip
+    function _handlEditSip(){
+        console.log('this is edit sip button');
+    }
+
+    // function to set the suffixes after the date
+    const _setSuffixesDate = () => {
+        if (sipDate == 1 || sipDate == 21) {
+            setSuffixes('st');
+        } else if (sipDate == 2 || sipDate == 22) {
+            setSuffixes('nd');
+        } else if (sipDate == 3 || sipDate == 23) {
+            setSuffixes('rd');
+        } else {
+            setSuffixes('th');
+        }
     }
 
     return (
@@ -132,26 +156,26 @@ export default function EditSip(props) {
                             }} />
                     </View>
 
-                    <View style={[Styles.backgroundColorPeriwinkle, Styles.marginHorizontal62, Styles.borderRadius24]}>
-
-                        <TouchableOpacity
-                            activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={_handleSipCalender}
-                            style={[Styles.row, Styles.paddingHorizontal16]}>
-                            <Text style={[Styles.fontSize12, Styles.paddingVertical8, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorBlack]}>
-                                SIP date 20th of every month
-                            </Text>
-                            <Icon name={'child-arrow'}
-                                size={CONSTANTS.Width24}
-                                style={[Styles.colorBlack, Styles.paddingLeft8, Styles.paddingTop4]} />
-                        </TouchableOpacity>
-
-                    </View>
+                    <View style={[Styles.alignItemsCenter]}>
+                                <TouchableOpacity
+                                    activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={_handleSipCalender}
+                                    style={[Styles.row, Styles.paddingHorizontal16, Styles.paddingVertical4, Styles.backgroundColorPeriwinkle, Styles.borderRadius24, Styles.center]}>
+                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                        SIP date {sipDate}{suffixes} of every month
+                                    </Text>
+                                    <Icon name={'child-arrow'}
+                                        size={CONSTANTS.Width24}
+                                        color={COLORS.BLACK}
+                                        style={[Styles.marginLeft8]} />
+                                </TouchableOpacity>
+                            </View>
 
                     <View style={[Styles.marginTop32, Styles.marginBottom16, Styles.paddingHorizontal16]}>
                         <PrimaryButton label={"Save"}
                             loading={apiLoading}
-                            isDisabled={false} />
+                            isDisabled={false}
+                            onPress={_handlEditSip}/>
                     </View>
                 </View>
             </View>

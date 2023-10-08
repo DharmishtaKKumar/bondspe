@@ -205,10 +205,11 @@ export default function Listing() {
                 label={"Manage SIP"} />
 
             {/* custom tab */}
-            <CustomTab data={TAB_DATA}
-                selectedTab={selectedTabs}
-                type={1}
-                onPress={_handleSelectTab} />
+            <View style={[Styles.flexGrowOne]}>
+                <CustomTab data={TAB_DATA}
+                    selectedTab={selectedTabs}
+                    onPress={_handleSelectTab} />
+            </View>
 
             <ScrollView bounces={false}
                 overScrollMode={'never'}
@@ -216,7 +217,7 @@ export default function Listing() {
 
                 <View style={[Styles.paddingTop16, Styles.paddingBottom32]}>
                     {
-                        selectedTabs == 0 ?
+                        (selectedTabs == 0 )?
                             <View>
                                 <FlatList data={ACTIVE_DATA}
                                     bounces={false}
@@ -231,7 +232,7 @@ export default function Listing() {
                                     }} />
                             </View>
                             :
-                            selectedTabs == 1 ?
+                            (selectedTabs == 1) ?
                                 <View>
                                     <FlatList data={EXECUTED_DATA}
                                         bounces={false}
@@ -246,7 +247,7 @@ export default function Listing() {
                                         }} />
                                 </View>
                                 :
-                                selectedTabs == 2 ?
+                                (selectedTabs == 2) ?
                                     <View>
                                         <FlatList data={CANCELLED_DATA}
                                             bounces={false}
@@ -266,7 +267,7 @@ export default function Listing() {
                 </View>
             </ScrollView>
 
-          
+
 
         </SafeAreaView>
     )

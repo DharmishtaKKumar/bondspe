@@ -97,7 +97,7 @@ export default function OrderCard(props) {
     return (
         <View style={[Styles.paddingHorizontal16]}>
             <View style={[Styles.borderRadius16, Styles.marginBottom16, Styles.backgroundColorSmokeWhite]}>
-                <View style={[Styles.paddingTop16, Styles.row, Styles.paddingHorizontal18]}>
+                <View style={[Styles.row,Styles.alignItemsCenter,Styles.paddingTop16,Styles.paddingHorizontal18]}>
                     <Image source={props.data.image}
                         style={[Styles.heightWidth44]} />
 
@@ -108,7 +108,7 @@ export default function OrderCard(props) {
                     </View>
 
                     {
-                        props.icon == true &&
+                        (props.icon == true) &&
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => _handleNavigation()}>
                             <Icon name={'child-arrow'}
@@ -120,13 +120,13 @@ export default function OrderCard(props) {
                 </View>
 
                 <View style={[Styles.padding16]}>
-                    <View style={[Styles.row, Styles.spaceBetween]}>
+                    <View style={[Styles.row, Styles.spaceBetween,Styles.alignItemsCenter]}>
                         <Details
                             type={1}
                             title={'Date: '}
                             value={props.data.date} />
-                        <View style={[Styles.borderRadius16, Styles.backgroundColorMixedBlue, Styles.paddingHorizontal8, Styles.justifyCenter]}>
-                            <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsMedium, Styles.colorWhite]}>
+                        <View style={[Styles.borderRadius16, Styles.backgroundColorMixedBlue, Styles.paddingHorizontal8,Styles.paddingVertical4, Styles.center]}>
+                            <Text style={[Styles.fontSize12,Styles.lineHeight16, Styles.poppinsMedium, Styles.colorWhite]}>
                                 {props.data.ind}
                             </Text>
                         </View>
