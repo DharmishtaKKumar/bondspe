@@ -15,6 +15,7 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 // manual import 
 import { Styles, CONSTANTS, COLORS } from '../../Theme';
 import { AuthContext } from '../route';
+import { Store } from '../../Store';
 
 
 export default function DrawerContent({ navigation }) {
@@ -68,7 +69,8 @@ export default function DrawerContent({ navigation }) {
     async function _getLogStatus() {
         try {
             let user_token = null;
-            user_token = await EncryptedStorage.getItem('@ACCESS_TOKEN');
+            // user_token = await EncryptedStorage.getItem('@ACCESS_TOKEN');
+            user_token = await Store.getState().EQPLUS.USER_TOKEN;
             if (user_token != null) {
                 setLogStatus(true);
             }

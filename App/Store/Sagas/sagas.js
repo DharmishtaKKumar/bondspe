@@ -16,10 +16,53 @@ function* _profile(data) {
     }
 }
 
+// access token
+function* _signIn(data) {
+    // console.log("data=>>", {data});
+    try {
+        //Dispatch Action To Redux Store
+        yield put({ 
+            type: 'SIGN_IN',
+            payload: data.payload,
+        });
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
+
+// refresh token
+function* _UpdateRefreshTok(data) {
+    // console.log("data=>>", {data});
+    try {
+        //Dispatch Action To Redux Store
+        yield put({ 
+            type: 'UPDATE_REFRESH_TOK',
+            payload: data.payload,
+        });
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
+
+
 // Generator: Watch profile
 export function* watchProfile() {
     // Take Every Action
     yield takeEvery('USER_DATA', _profile);
+}
+
+// Generator: Watch access token
+export function* watchSignIn() {
+    // Take Every Action
+    yield takeEvery('USER_TOKEN', _signIn);
+}
+
+// Generator: Watch refresh token
+export function* watchRefreshTok() {
+    // Take Every Action
+    yield takeEvery('REFRESH_TOKEN', _UpdateRefreshTok);
 }
 
 

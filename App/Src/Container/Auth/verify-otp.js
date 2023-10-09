@@ -8,10 +8,11 @@
 */
 
 import React, { useState, useEffect } from 'react';
-import { SafeAreaView, KeyboardAvoidingView, ScrollView, View, Text, TouchableOpacity, Keyboard, Platform } from 'react-native';
+import { SafeAreaView, KeyboardAvoidingView, ScrollView, View, Text, TouchableOpacity, Keyboard, Platform, Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 // manual import
+import { Service } from '../../../Service';
 import { Styles, CONSTANTS } from '../../../Theme';
 import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { OTPInput } from '../../Components/FormElement';
@@ -30,6 +31,7 @@ export default function VerifyOtp(props) {
     const [second, setSecond] = useState(0);
     const [resend, setResend] = useState(null);
     const [type, setType] = useState(props.route.params.type);
+    const [phone, setPhone] = useState(props.route.params.phone);
 
 
     useEffect(() => {
@@ -74,18 +76,19 @@ export default function VerifyOtp(props) {
             setOtp([]);
             Keyboard.dismiss();
             setApiLoading(true);
-            setTimeout(() => {
-                console.log("type ::=>", type);
-                if (type == 1) {
-                    navigation.navigate('unlock', { login: true });
-                } else if (type == 2) {
-                    navigation.navigate('configurePin', { signup: true });
-                } else {
-                    navigation.navigate('configurePin', { signup: false });
-                }
-                setApiLoading(false);
+            _verifyOtp();
+            // setTimeout(() => {
+            //     console.log("type ::=>", type, {otp});
+            //     if (type == 1) {
+            //         // navigation.navigate('unlock', { login: true });
+            //     } else if (type == 2) {
+            //         // navigation.navigate('configurePin', { signup: true });
+            //     } else {
+            //         // navigation.navigate('configurePin', { signup: false });
+            //     }
+            //     setApiLoading(false);
 
-            }, 1000)
+            // }, 1000)
 
         }
     }
@@ -125,6 +128,62 @@ export default function VerifyOtp(props) {
             navigation.goBack();
         }
 
+    };
+
+    async function _navigateToUnlock(refresh_token) {
+        await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
+        navigation.replace('unlock', { 
+            token: refresh_token, 
+            isLoggedIn: true, 
+            is_configured_user: false
+        });
+    };
+
+    // API - Verify otp
+    async function _verifyOtp() {
+        // console.log("props.route.params.name }||", {name}, props.route.params.name);
+        let country_code = '+91';
+        let get = false;
+        let api = 'auth/verify-phone-otp';
+        let token = null;
+        let params = {
+            country_code: country_code,
+            phone_number: phone,
+            otp: otp,
+        };
+
+        try {
+            let response = await Service(get, api, params, token);
+            console.log("res OTP verified ||", {params}, JSON.stringify(response));
+
+            if (response.status_code == 200) {
+                let refresh_token = response.data.refresh_token;
+                try {
+                    if (props.route.params.isLogin && props.route.params.isReset === false) {
+                        //  Block to handle log-in flow to unlock
+                        _navigateToUnlock(refresh_token)
+                    } else {
+                        // Block to handle sign-up flow to set the PIN
+                        navigation.replace('configurePin', {
+                            token: refresh_token,
+                            phone: phone,
+                            signup: true 
+                        });
+                    };
+                    setApiLoading(false);
+                } catch (err) {
+                    console.log('Failed to set access token', err);
+                    setApiLoading(false);
+                }
+            } else {
+                console.log('Failed !!!', response.message);
+                Alert.alert('Failed', response.message)
+                setApiLoading(false);
+            }
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
     }
 
     return (
