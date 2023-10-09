@@ -103,7 +103,7 @@ export default function State(props) {
                             onPress={() => _onClose()}
                             size={CONSTANTS.Width20}
                             color={COLORS.BLACK}
-                            style={[Styles.backgroundColorTealishBlue, Styles.marginRight16, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
+                            style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
                     </View>
 
                     <FlatList data={STATE}
@@ -114,7 +114,7 @@ export default function State(props) {
                             return (
                                 //  selection of item
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    style={[Styles.row, Styles.alignItemsCenter,Styles.paddingBottom14]}
+                                    style={[Styles.row, Styles.alignItemsCenter, Styles.paddingBottom14]}
                                     onPress={() => _handleSelect(item)}>
                                     {
                                         (item.id == selectedId) &&

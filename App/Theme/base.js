@@ -171,7 +171,7 @@ export default StyleSheet.create({
 		fontFamily: 'Inter-Medium'
 	},
 	ItalicRegular: {
-		fontFamily: 'Italic-regular'
+		fontFamily: 'Italic-Regular'
 	},
 	// background Color
 	backgroundColorWhite: {

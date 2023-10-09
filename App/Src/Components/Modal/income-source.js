@@ -43,7 +43,7 @@ const INCOME_SOURCE = [
 
 export default function IncomeSource(props) {
 
-   // useState variables 
+    // useState variables 
     const [selectedId, setSelectedId] = useState(props.selectedId);
     const [modalVisible, setModalVisible] = useState(props.show);
 
@@ -87,7 +87,7 @@ export default function IncomeSource(props) {
                             onPress={() => _onClose()}
                             size={CONSTANTS.Width20}
                             color={COLORS.BLACK}
-                            style={[Styles.backgroundColorTealishBlue, Styles.marginRight16, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
+                            style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
                     </View>
 
                     <FlatList data={INCOME_SOURCE}

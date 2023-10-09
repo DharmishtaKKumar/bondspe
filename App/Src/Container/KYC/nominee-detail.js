@@ -101,6 +101,7 @@ export default function NomineeDetail(props) {
             nominee_validation.push(nominee_errors);
             setNomineeErrors(nominee_validation);
         }
+        console.log('submit', nomineeData)
     }
 
     // handel navigation 
@@ -110,7 +111,6 @@ export default function NomineeDetail(props) {
         } else {
             navigation.navigate('ipvScreen');
         }
-
     }
 
     // handling nominee adding
@@ -118,13 +118,24 @@ export default function NomineeDetail(props) {
         let prev_data = [...nomineeData];
         prev_data.push(EMPTY_NOMINEE);
         setNomineeData(prev_data);
-
         console.log('this is nominee data  ::=>', prev_data);
     }
 
     // handel nominee modal
     function _handleKycModal() {
         setShowKYCStatus(false);
+    }
+
+    const _deleteNominee = (id, index) => {
+        console.log('delete', id, nomineeData)
+        let prev_data = [...nomineeData];
+        let delete_index = prev_data.findIndex((item, index) => index == id);
+        if (delete_index != -1) {
+            prev_data.splice(delete_index, 1);
+            setNomineeData([...prev_data]);
+            nomineeRef.current = [...prev_data];
+        }
+        console.log('prev_data', prev_data)
     }
 
     return (
@@ -146,7 +157,6 @@ export default function NomineeDetail(props) {
                     keyboardShouldPersistTaps={'always'}
                     contentContainerStyle={Styles.flexGrowOne}
                     showsVerticalScrollIndicator={false}>
-
 
                     {/* step bar */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
@@ -179,6 +189,21 @@ export default function NomineeDetail(props) {
                         nomineeData.map((item, index) => {
                             return (
                                 <View key={index}>
+                                    {
+                                        <View style={[Styles.row, Styles.marginTop24, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.alignItemsCenter]}>
+                                            <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                                Nominee {index + 1}
+                                            </Text>
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                onPress={() => _deleteNominee(index - 1)}
+                                                style={[Styles.backgroundColorPeach, Styles.borderRadius24, Styles.padding10]}>
+                                                <Icon name={'delete'}
+                                                    size={CONSTANTS.Width18}
+                                                    style={[Styles.colorTomatoRed]} />
+                                            </TouchableOpacity>
+                                        </View>
+                                    }
+
                                     <NomineeCard data={item}
                                         index={index}
                                         dataCallback={_onHandleDataCallback}
@@ -190,15 +215,19 @@ export default function NomineeDetail(props) {
                     }
 
                     {
-                        (addNominee == 1) &&
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            disabled={nomineeData.length == 3}
-                            onPress={() => _addNominee()}>
-                            <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlue, Styles.textAlignCenter]}>
-                                +Add nominee
-                            </Text>
-                        </TouchableOpacity>
+                        (nomineeData.length < 3) ?
+                            (addNominee == 1) &&
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                // disabled={nomineeData.length == 3}
+                                onPress={() => _addNominee()}>
+                                <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlue, Styles.textAlignCenter]}>
+                                    +Add nominee
+                                </Text>
+                            </TouchableOpacity>
+                            :
+                            null
                     }
+
 
                     <View style={[Styles.marginBottom24, Styles.paddingHorizontal16, Styles.marginTop70]}>
                         <PrimaryButton label={(is_kyc_complaint) ? 'Submit' : 'Save & continue'}
@@ -217,7 +246,7 @@ export default function NomineeDetail(props) {
                 {
                     (showKYCStatus) &&
                     <KYCStatusModal show={showKYCStatus}
-                        status={2} // 1- Success, 2- Failure
+                        status={1} // 1- Success, 2- Failure
                         kycStatus={true} // kyc complaint or not
                         onSelect={_handleKycModal}
                     />

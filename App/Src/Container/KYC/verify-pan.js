@@ -55,7 +55,7 @@ export default function VerifyPan(props) {
         if (is_valid) {
             setValidInput(true);
             setPanNumberError('Your PAN is valid.');
-            navigation.navigate('kycSummary', { status: true });
+            navigation.navigate('kycSummary', { status: false });
         }
     }
 

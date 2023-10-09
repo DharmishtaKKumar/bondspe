@@ -238,7 +238,7 @@ export default function BankDetails(props) {
                                 label={'Account holder name*'}
                                 placeholder={'James'}
                                 value={name}
-                                autoCapitalize=''
+                                autoCapitalize='words'
                                 focusId={focusId}
                                 editable={true}
                                 inputRef={nameRef}
@@ -270,7 +270,7 @@ export default function BankDetails(props) {
                                 label={'IFSC code*'}
                                 placeholder={'SBIN87878'}
                                 value={ifsc}
-                                autoCapitalize=''
+                                autoCapitalize='characters'
                                 focusId={focusId}
                                 editable={true}
                                 inputRef={ifscRef}
@@ -309,6 +309,7 @@ export default function BankDetails(props) {
                                         type={1}
                                         docType={'image'}
                                         error={bankDocError}
+                                        onRemoveDoc={() => setBankDoc('')}
                                         onSelect={_handleFileSelect} />
 
                                 </Fragment>

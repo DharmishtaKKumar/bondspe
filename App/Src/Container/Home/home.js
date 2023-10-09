@@ -79,7 +79,7 @@ const GOAL_DATA = [
     {
         id: 1,
         imageUrl: require('../../../Assets/images/studies.png'),
-        goal: 'studies'
+        goal: 'kidsEducation'
     },
     {
         id: 2,
@@ -112,7 +112,7 @@ export default function Home() {
     // hide splashScreen 
     useEffect(() => {
         SplashScreen.hide();
-        Orientation.lockToPortrait();   // lock App orientation to protrait mode 
+        Orientation.lockToPortrait();   // lock App orientation to portrait mode 
         _handleWelcomeModal();
     }, []);
 
@@ -173,7 +173,7 @@ export default function Home() {
     }
 
     // handel kyc navigation
-    function _handleKycNavigation(){
+    function _handleKycNavigation() {
         console.log('handel kyc navigation ');
     }
 
@@ -188,20 +188,21 @@ export default function Home() {
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
-                 {/* tab header */}
-                 <TabHeader type={2}     //? Header tab updated with 'drawer-screen' and 'notification' buttons
-                        title={'Hello John Doe,'} />
+                {/* tab header */}
+                <TabHeader type={2}     //? Header tab updated with 'drawer-screen' and 'notification' buttons
+                    title={'Hello John Doe,'} />
                 <ScrollView bounces={false}
                     overScrollMode={'never'}
                     keyboardShouldPersistTaps={'always'}
                     contentContainerStyle={Styles.flexGrowOne}
                     showsVerticalScrollIndicator={false}>
 
-   
+
 
                     {/* your investment */}
-                    <View style={[Styles.marginTop161]}>
+                    {/* <View style={[Styles.marginTop161]}> */}
                         <SectionTitle title={'Your investments'} />
+                        
                         <View style={[Styles.paddingHorizontal16]}>
 
                             {/* investment summary card */}
@@ -219,7 +220,7 @@ export default function Home() {
                             </TouchableOpacity>
                         </View>
 
-                    </View>
+                    {/* </View> */}
                     {/* temporarily disable  */}
                     {/* <Fragment>
                         <KYCStatusCard

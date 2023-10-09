@@ -133,7 +133,7 @@ export default function Portfolio(props) {
                 <View style={[Styles.paddingTop8, Styles.paddingLeft2]}>
                     <Text style={[Styles.fontSize18, Styles.lineHeight22, Styles.InterMedium, Styles.colorBlue]}>
                         ₹{''} <Text style={[Styles.fontSize18, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlue]}>
-                            32,000 <Text style={[Styles.fontSize10, Styles.lineHeight21, Styles.colorLiteLightGrey]}>
+                            32,000 <Text style={[Styles.fontSize10, Styles.lineHeight21, Styles.ItalicRegular, Styles.colorLiteLightGrey]}>
                                 (Will get invested in T+3 days)
                             </Text>
                         </Text>
