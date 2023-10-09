@@ -147,7 +147,7 @@ export default function DrawerContent({ navigation }) {
 
                     {/* Manage SIPs */}
                     <DrawerItem label={'Manage SIPs'}
-                        navigationId={''}
+                        navigationId={'manageSip'}
                         icon={'manage-sip'} />
 
                     {/* Bank Accounts */}
@@ -172,7 +172,7 @@ export default function DrawerContent({ navigation }) {
 
                     {/* calculator */}
                     <DrawerItem label={'Calculator'}
-                        navigationId={''}
+                        navigationId={'calculator'}
                         icon={'calculator'} />
 
 

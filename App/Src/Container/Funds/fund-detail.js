@@ -14,7 +14,7 @@ import Accordion from 'react-native-collapsible/Accordion';
 
 // manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
-import { CustomHeader,CustomTab } from "../../Components/Header";
+import { CustomHeader, CustomTab } from "../../Components/Header";
 import { PrimaryButton } from "../../Components/Button";
 import { FundMangerModal } from "../../Components/Modal";
 import { AreaChart } from "../../Components/Chart";
@@ -116,6 +116,7 @@ export default function FundDetail(props) {
 
     //useState variables
     const [fundData, setFundData] = useState(props.route.params?.data);
+    const [status, setStatus] = useState(props.route.params?.status)
     const [selectedTab, setSelectedTab] = useState(0);
     const [chartFilterData, setChartFilterData] = useState([]);
     const [activeSection, setActiveSection] = useState([]);
@@ -131,8 +132,9 @@ export default function FundDetail(props) {
     const yPosition = useRef(0);
 
     useEffect(() => {
-        console.log('this id data :=>', props.route.params?.data);
-    }, [props.route.params?.data]);
+        // console.log('this id data :=>', props.route.params?.data);
+        console.log('this id data :=>', props.route.params?.status);
+    }, [props.route.params?.status]);
 
     // handle fund manager modal show
     const _handleFundMangerModalVisible = (data) => {
@@ -456,28 +458,36 @@ export default function FundDetail(props) {
                     <View style={[Styles.paddingTop16]}>
 
                         {/* returns calculator */}
-                        <Calculator type={2} />
+                        {
+                            (status != true) &&
+                            <Calculator type={2} />
+                        }
+
 
                         {/* line */}
                         <View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.marginTop24]} />
 
-                        <Fragment>
+                        <View style={[ (status == true) && Styles.paddingBottom24]}>
                             <Accordion activeSections={activeSection}
                                 sections={detailsData}
                                 touchableComponent={View}
                                 renderHeader={_renderHeader}
                                 renderContent={_renderContent}
                                 onChange={_updateAccordion} />
-                        </Fragment>
+                        </View>
 
                         {/* primary button */}
-                        <View style={[Styles.paddingTop44, Styles.paddingHorizontal16, Styles.marginBottom38]}>
-                            <PrimaryButton
-                                label={'Invest now'}
-                                loading={apiLoading}
-                                isDisabled={true}
-                                onPress={() => _handleInvest()} />
-                        </View>
+                        {
+                            (status != true) &&
+                            <View style={[Styles.paddingTop44, Styles.paddingHorizontal16, Styles.marginBottom38]}>
+                                <PrimaryButton
+                                    label={'Invest now'}
+                                    loading={apiLoading}
+                                    isDisabled={false}
+                                    onPress={() => _handleInvest()} />
+                            </View>
+                        }
+
                     </View>
                 </View>
             </ScrollView>
