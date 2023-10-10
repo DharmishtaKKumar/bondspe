@@ -71,10 +71,17 @@ export default function AMCFilterModal(props) {
     const navigation = useNavigation();
 
     //useState variables
+    const [data, setData] = useState();
     const [visible, setVisible] = useState(props.show);
     const [selectedAmc, setSelectedAmc] = useState([null]);
 
+
+    // show modal
     useEffect(() => {
+        props.data.forEach((item, i) => {
+            item.id = i + 1;
+        });
+        setData(props.data);
         setVisible(props.show);
     }, [props.show]);
 
@@ -160,7 +167,7 @@ export default function AMCFilterModal(props) {
                         </View>
 
                         {/* AMC fund names */}
-                        <FlatList data={AMC_FUNDS}
+                        <FlatList data={data}
                             horizontal={true}
                             keyExtractor={(item, i) => `key-${i}`}
                             showsHorizontalScrollIndicator={false}

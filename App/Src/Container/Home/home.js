@@ -2,7 +2,7 @@
 /* File : home.js
  * Description : home screen for the app
  *  Author URI : https://evoqins.com
- * Integrations :NA
+ * Integrations : '@react-native-community/netinfo, react-native-orientation-locker, react-native-splash-screen
  * Version : v1.1
 */
 
@@ -12,6 +12,7 @@ import SplashScreen from "react-native-splash-screen";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Orientation from 'react-native-orientation-locker';
 import { useNavigation } from '@react-navigation/native';
+import NetInfo from '@react-native-community/netinfo';
 
 // manual import
 import { Store } from '../../../Store';
@@ -20,10 +21,11 @@ import { SectionTitle, } from '../../Components/FormElement';
 import { WelcomeModal, IndexFundModal } from '../../Components/Modal';
 import { FundCard, GoalCard, KYCCard, InvestmentSummaryCard, KYCStatusCard } from '../../Components/Cards';
 import { AuthContext } from '../../../Navigator/route';
-import { Statusbar } from '../../Components/Banner';
+import { HomeBanner, Statusbar } from '../../Components/Banner';
 import { TabHeader } from '../../Components/Header';
 import { Calculator } from '../../Components/Calculator';
-
+import { _getGoalList } from '../../../Helper/api';
+import { Service } from '../../../Service';
 
 
 // fund data
@@ -106,6 +108,29 @@ export default function Home() {
     const [showWelcomeModal, setShowWelcomeModal] = useState(false);
     const [showIndexFundModal, setShowIndexFundModal] = useState(false);
     const [calculatorData, setCalculatorData] = useState([{ sip: 1000, lumpsum: 1000, sip_tenure: 15, lumpsum_tenure: 15, annual_step: 0 }]);
+    const [invested, setInvested] = useState(true);
+    const [goals, setGoals] = useState();
+
+
+    useEffect(() => {
+        // setGoals();
+        console.log('goals', goals)
+    },[])
+
+    // console.log('goalssss', goals)
+
+
+    useEffect(() => {
+        console.log('no internet')
+        SplashScreen.hide();
+        const unsubscribe = NetInfo.addEventListener(state => {
+            if (!state.isConnected) {
+                navigation.push('connectivityError');
+            }
+        });
+
+        return unsubscribe;
+    }, []);
 
     // hide splashScreen 
     useEffect(() => {
@@ -113,6 +138,16 @@ export default function Home() {
         Orientation.lockToPortrait();   // lock App orientation to portrait mode 
         _handleWelcomeModal();
     }, []);
+
+    useEffect(() => {
+        _getListOfGoals();
+    }, [])
+
+    async function _getListOfGoals() {
+        let goallist = await _getGoalList();
+        Store.dispatch({ type: 'GOAL_LIST', payload: goallist.goallist });
+        console.log('goallist from home,',  goallist)
+    };
 
     // add goal
     async function _addGoal(goalId) {
@@ -122,9 +157,31 @@ export default function Home() {
             signOut(false);
         } else {
             navigation.navigate(goalId);
-            console.log('goalId ::=>', goalId);
+            // console.log('goalId ::=>', goalId);
         }
     }
+
+    // handle search
+    // async function _getList() { 
+    //     let is_get = true;
+    //     let api = 'goal/list';
+    //     let auth_token = null;
+    //     let params = null;
+    //     try {
+    //         let response = await Service(is_get, api, params, auth_token);
+    //         if (response.status_code == 200) {
+
+    //             console.log('response....', response)
+
+    //         } else {
+
+    //         }
+
+    //     } catch (error) {
+    //         console.log('api error');
+    //     }
+    // }
+
 
     // handel goal navigation
     function _handleGoalNavigation() {
@@ -187,9 +244,9 @@ export default function Home() {
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
-                {/* tab header */}
-                <TabHeader type={2}     //? Header tab updated with 'drawer-screen' and 'notification' buttons
-                    title={'Hello John Doe,'} />
+                {/* tab header =>  //? Header tab updated with 'drawer-screen' and 'notification' buttons*/}
+                <TabHeader />
+
                 <ScrollView bounces={false}
                     overScrollMode={'never'}
                     keyboardShouldPersistTaps={'always'}
@@ -197,29 +254,37 @@ export default function Home() {
                     showsVerticalScrollIndicator={false}>
 
 
-
-                    {/* your investment */}
                     {/* <View style={[Styles.marginTop161]}> */}
-                        <SectionTitle title={'Your investments'} />
-                        
-                        <View style={[Styles.paddingHorizontal16]}>
+                    {
+                        invested == true ?
+                            <HomeBanner />
+                            :
+                            <View>
+                                {/* your investment */}
+                                <SectionTitle title={'Your investments'} />
 
-                            {/* investment summary card */}
-                            <InvestmentSummaryCard />
+                                <View style={[Styles.paddingHorizontal16]}>
 
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={_handleYourInvestment}
-                                style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginTop16]}>
-                                <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
-                                    See details
-                                </Text>
-                                <Icon name={'back-arrow'}
-                                    color={COLORS.BLACK}
-                                    style={[Styles.fontSize10, Styles.marginLeft8, Styles.transForm180]} />
-                            </TouchableOpacity>
-                        </View>
+                                    {/* investment summary card */}
+                                    <InvestmentSummaryCard />
+
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        onPress={_handleYourInvestment}
+                                        style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginTop16]}>
+                                        <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
+                                            See details
+                                        </Text>
+                                        <Icon name={'back-arrow'}
+                                            color={COLORS.BLACK}
+                                            style={[Styles.fontSize10, Styles.marginLeft8, Styles.transForm180]} />
+                                    </TouchableOpacity>
+                                </View>
+                            </View>
+                    }
+
 
                     {/* </View> */}
+
                     {/* temporarily disable  */}
                     {/* <Fragment>
                         <KYCStatusCard

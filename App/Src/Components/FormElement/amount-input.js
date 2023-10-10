@@ -38,8 +38,6 @@ function AmountTextInput(props) {
             setValue(formatted_value);
 
         }
-       
-
         // console.log('value ::=>', value);
     }, [value]);
 

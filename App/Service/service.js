@@ -17,8 +17,7 @@ var Service = async function (isGet, api, params, auth_token) {
     }
 
     try {
-        var API_URL= Config.API_URL_AUTH+api;
-        
+        var API_URL = Config.API_URL_AUTH + api;
         if (isGet) {  // get request
             return await await axios.get(API_URL, {
                 headers: {
@@ -26,51 +25,52 @@ var Service = async function (isGet, api, params, auth_token) {
                     'Content-Type': 'application/json',
                 }
             })
-            .then(function (response) {
-                return (response.data)
-            })
-            .catch(function (error) {
+                .then(function (response) {
+                    return (response.data)
+                })
+                .catch(function (error) {
 
-                if (error.response.status === 400) {
-                    return (error.response.data);
-                } else if (error.response.status === 401) {
-                    // sign out code goes here
-                    return (error.response.data);
-                } else if (error.response.status === 422) {
-                    // sign out code goes here
-                    return (error.response.data);
-                } else if (error.response.status === 500) {
-                    // internal server error
-                    return {
-                        'status': 'error',
-                        'message': 'Something went wrong',
-                        'data': null
+                    if (error.response.status === 400) {
+                        return (error.response.data);
+                    } else if (error.response.status === 401) {
+                        // sign out code goes here
+                        return (error.response.data);
+                    } else if (error.response.status === 422) {
+                        // sign out code goes here
+                        return (error.response.data);
+                    } else if (error.response.status === 500) {
+                        // internal server error
+                        return {
+                            'status': 'error',
+                            'message': 'Something went wrong',
+                            'data': null
+                        }
+                    } else if (error.response.status === 504) {
+                        // sign out code goes here
+                        return {
+                            'status': 'error',
+                            'message': 'We are facing issues with our third-party service providers. Please try later.',
+                            'data': null
+                        };
+                    } else {
+                        // request not found
+                        return {
+                            'status': 'error',
+                            'message': 'We are facing a server outage error now. Please try later or contact our support team.',
+                            'data': null
+                        }
                     }
-                } else if (error.response.status === 504) {
-                    // sign out code goes here
-                    return {
-                        'status': 'error', 
-                        'message' : 'We are facing issues with our third-party service providers. Please try later.',
-                        'data': null
-                    };
-                }  else {
-                    // request not found
-                    return {
-                        'status': 'error',
-                        'message': 'We are facing a server outage error now. Please try later or contact our support team.',
-                        'data': null
-                    }
-                }
-            });
+                });
         } else {  // post methods
             return await await axios.post(API_URL, params, {
                 headers: {
-                    'Authorization': "bearer " + auth_token,
+                    'Authorization': "bearer "+ auth_token,
                     'Content-Type': 'application/json',
                 }
             })
                 .then(function (response) {
                     return (response.data)
+                    console.log('this is response data ::=>', response.data);
                 }).catch(function (error) {
                     // console.log("error", error)
                     if (error.response.status === 400) {
@@ -84,20 +84,20 @@ var Service = async function (isGet, api, params, auth_token) {
                     } else if (error.response.status === 504) {
                         // sign out code goes here
                         return {
-                            'status': 'error', 
-                            'message' : 'We are facing issues with our third-party service providers. Please try again later.',
+                            'status': 'error',
+                            'message': 'We are facing issues with our third-party service providers. Please try again later.',
                             'data': null
                         };
                     } else if (error.response.status === 500) {
                         // internal server error
                         return {
-                            'status': 'error',
+                        'status': 'error',
                             'message': 'Something went wrong',
                             'data': null
                         }
                     } else {
                         // request not found
-                        // console.log("err : ", error, API_URL)
+                        // console.log(“err : “, error, API_URL)
                         return {
                             'status': 'error',
                             'message': 'Something went wrong',
@@ -114,5 +114,6 @@ var Service = async function (isGet, api, params, auth_token) {
         }
     }
 };
-
 module.exports = Service;
+
+
