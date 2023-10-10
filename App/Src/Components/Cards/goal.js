@@ -21,7 +21,7 @@ function GoalCard(props) {
     // handle navigation 
     function _handleNavigation(goalId) {
         // console.log("navigation goal ::=>", data);
-        props.onSelectGoal(goalId);
+        props.onPress(goalId);
     }
 
     return (

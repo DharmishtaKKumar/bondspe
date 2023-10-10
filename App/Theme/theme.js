@@ -1516,6 +1516,9 @@ export default StyleSheet.create({
 	width210: {
 		...BASE.width210
 	},
+	width216: {
+		...BASE.width216
+	},
 	width231: {
 		...BASE.width231
 	},
@@ -1731,6 +1734,9 @@ export default StyleSheet.create({
 	height156: {
 		...BASE.height156
 	},
+	height158: {
+		...BASE.height158
+	},
 	height171: {
 		...BASE.height171
 	},
@@ -1742,6 +1748,9 @@ export default StyleSheet.create({
 	},
 	height177: {
 		...BASE.height177
+	},
+	height178: {
+		...BASE.height178
 	},
 	height186: {
 		...BASE.height186

@@ -122,7 +122,7 @@ function Funds() {
                 title={'Explore funds'} />
 
             {/* search input */}
-            <View style={[Styles.position, Styles.marginTop40, Styles.paddingHorizontal16, searchResults.length > 0 && Styles.activeZindex]}>
+            <View style={[Styles.position, Styles.marginTop56, Styles.paddingHorizontal16, searchResults.length > 0 && Styles.activeZindex]}>
                 <View style={[Styles.paddingBottom16]}>
                     <SearchInput value={searchQuery}
                         onChange={(val) => setSearchQuery(val)}

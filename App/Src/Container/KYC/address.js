@@ -381,7 +381,7 @@ export default function Address(props) {
     function _handleFileSelect(data, type) {
         if (type == 1) {
             setFrontSideDoc(data);
-            console.log('data', data)
+            // console.log('data', data)
         }
         else if (type == 2) {
             setBackSideDoc(data);

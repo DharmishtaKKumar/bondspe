@@ -7,27 +7,29 @@
  */
 
 import axios from 'axios';
-
-var Service = async function (isGet, api, params) {
-
+import Config from 'react-native-config';
+import { Store } from '../Store';
+var Service = async function (isGet, api, params, auth_token) {
+    // if (auth_token == undefined) {
+    //     auth_token = Store.getState().EQPLUS.USER_TOKEN;
+    // 
+    auth_token = null;
     try {
+        var API_URL = Config.API_URL_AUTH + api;
         if (isGet) {  // get request
-            return await await axios.get(api, {
-                // headers: {
-                //     'Authorization': 'Bearer ' + auth_token,
-                //     'Content-Type': 'application/json',
-                // }
+            return await await axios.get(API_URL, {
+                headers: {
+                    'Authorization': 'Bearer ' + auth_token,
+                    'Content-Type': 'application/json',
+                }
             })
                 .then(function (response) {
                     return (response.data)
                 })
                 .catch(function (error) {
-
                     if (error.response.status === 400) {
                         return (error.response.data);
                     } else if (error.response.status === 401) {
-
-                        console.log('this is service error');
                         // sign out code goes here
                         return (error.response.data);
                     } else if (error.response.status === 422) {
@@ -40,19 +42,26 @@ var Service = async function (isGet, api, params) {
                             'message': 'Something went wrong',
                             'data': null
                         }
+                    } else if (error.response.status === 504) {
+                        // sign out code goes here
+                        return {
+                            'status': 'error',
+                            'message': 'We are facing issues with our third-party service providers. Please try later.',
+                            'data': null
+                        };
                     } else {
                         // request not found
                         return {
                             'status': 'error',
-                            'message': 'Something went wrong',
-                            'data': null
+                            'message': 'We are facing a server outage error now. Please try later or contact our support team.',
+                        'data': null
                         }
                     }
                 });
-        } else {  // post method
+        } else {  // post methods
             return await await axios.post(API_URL, params, {
                 headers: {
-                    'Authorization': "bearer " + auth_token,
+                    'Authorization': "bearer "+ auth_token,
                     'Content-Type': 'application/json',
                 }
             })
@@ -68,16 +77,23 @@ var Service = async function (isGet, api, params) {
                     } else if (error.response.status === 422) {
                         // sign out code goes here
                         return (error.response.data);
+                    } else if (error.response.status === 504) {
+                        // sign out code goes here
+                        return {
+                            'status': 'error',
+                            'message': 'We are facing issues with our third-party service providers. Please try again later.',
+                            'data': null
+                        };
                     } else if (error.response.status === 500) {
                         // internal server error
                         return {
-                            'status': 'error',
+                        'status': 'error',
                             'message': 'Something went wrong',
                             'data': null
                         }
                     } else {
                         // request not found
-                        // console.log("err : ", error, API_URL)
+                        // console.log(“err : “, error, API_URL)
                         return {
                             'status': 'error',
                             'message': 'Something went wrong',
@@ -94,5 +110,6 @@ var Service = async function (isGet, api, params) {
         }
     }
 };
-
 module.exports = Service;
+
+

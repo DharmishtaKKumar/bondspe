@@ -126,6 +126,7 @@ export default function NomineeDetail(props) {
         setShowKYCStatus(false);
     }
 
+    //deleting the nominee
     const _deleteNominee = (id, index) => {
         console.log('delete', id, nomineeData)
         let prev_data = [...nomineeData];
@@ -228,7 +229,6 @@ export default function NomineeDetail(props) {
                             null
                     }
 
-
                     <View style={[Styles.marginBottom24, Styles.paddingHorizontal16, Styles.marginTop70]}>
                         <PrimaryButton label={(is_kyc_complaint) ? 'Submit' : 'Save & continue'}
                             loading={apiLoading}
@@ -237,8 +237,6 @@ export default function NomineeDetail(props) {
                     </View>
 
                 </ScrollView>
-
-
             </KeyboardAvoidingView>
 
             {/* kyc status modal */}
