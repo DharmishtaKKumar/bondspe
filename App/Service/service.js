@@ -6,14 +6,16 @@
  *   Version : v1.1
  */
 
-import axios from 'axios';
 import Config from 'react-native-config';
+import axios from 'axios';
+
 import { Store } from '../Store';
+
 var Service = async function (isGet, api, params, auth_token) {
-    // if (auth_token == undefined) {
-    //     auth_token = Store.getState().EQPLUS.USER_TOKEN;
-    // 
-    auth_token = null;
+    if (auth_token == undefined) {
+        auth_token = Store.getState().Reducer.USER_TOKEN;
+    }
+
     try {
         var API_URL = Config.API_URL_AUTH + api;
         if (isGet) {  // get request
@@ -27,6 +29,7 @@ var Service = async function (isGet, api, params, auth_token) {
                     return (response.data)
                 })
                 .catch(function (error) {
+
                     if (error.response.status === 400) {
                         return (error.response.data);
                     } else if (error.response.status === 401) {
@@ -54,7 +57,7 @@ var Service = async function (isGet, api, params, auth_token) {
                         return {
                             'status': 'error',
                             'message': 'We are facing a server outage error now. Please try later or contact our support team.',
-                        'data': null
+                            'data': null
                         }
                     }
                 });
@@ -67,8 +70,9 @@ var Service = async function (isGet, api, params, auth_token) {
             })
                 .then(function (response) {
                     return (response.data)
+                    console.log('this is response data ::=>', response.data);
                 }).catch(function (error) {
-                    console.log("error", error)
+                    // console.log("error", error)
                     if (error.response.status === 400) {
                         return (error.response.data);
                     } else if (error.response.status === 401) {

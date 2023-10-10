@@ -2,7 +2,7 @@
 /* File : home.js
  * Description : home screen for the app
  *  Author URI : https://evoqins.com
- * Integrations :NA
+ * Integrations : '@react-native-community/netinfo, react-native-orientation-locker, react-native-splash-screen
  * Version : v1.1
 */
 
@@ -13,9 +13,9 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 import Orientation from 'react-native-orientation-locker';
 import { useNavigation } from '@react-navigation/native';
 import NetInfo from '@react-native-community/netinfo';
-import { Store } from '../../../Store';
 
 // manual import
+import { Store } from '../../../Store';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { SectionTitle, } from '../../Components/FormElement';
 import { WelcomeModal, IndexFundModal } from '../../Components/Modal';
@@ -26,7 +26,6 @@ import { TabHeader } from '../../Components/Header';
 import { Calculator } from '../../Components/Calculator';
 import { _getGoalList } from '../../../Helper/api';
 import { Service } from '../../../Service';
-
 
 
 // fund data
@@ -92,13 +91,9 @@ const GOAL_DATA = [
     }
 ];
 
-const CALCULATOR_DATA = [
-    {
-        sip: 1000,
-        lumpsum: 1000,
-        tenure: 15
-    }
-]
+
+
+
 
 
 export default function Home() {
@@ -112,12 +107,13 @@ export default function Home() {
     // useState variables
     const [showWelcomeModal, setShowWelcomeModal] = useState(false);
     const [showIndexFundModal, setShowIndexFundModal] = useState(false);
+    const [calculatorData, setCalculatorData] = useState([{ sip: 1000, lumpsum: 1000, sip_tenure: 15, lumpsum_tenure: 15, annual_step: 0 }]);
     const [invested, setInvested] = useState(true);
     const [goals, setGoals] = useState();
 
 
     useEffect(() => {
-        setGoals();
+        // setGoals();
         console.log('goals', goals)
     },[])
 
@@ -155,7 +151,8 @@ export default function Home() {
 
     // add goal
     async function _addGoal(goalId) {
-        app_installation_status = await EncryptedStorage.getItem('@ACCESS_TOKEN');
+        let app_installation_status = await Store.getState().Reducer.USER_TOKEN;
+        
         if (app_installation_status == null) {
             signOut(false);
         } else {
@@ -383,8 +380,7 @@ export default function Home() {
 
                     {/* sip/ lumpsum calculator */}
                     <View style={[Styles.marginTop24]}>
-                        <Calculator type={1}
-                        />
+                        <Calculator type={1}/>
                     </View>
 
 

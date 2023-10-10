@@ -22,7 +22,7 @@ export default function FilterChip(props) {
 
     useEffect(() => {
         setChip(props.chip);
-        // console.log('props.chip :=>', chip);
+        console.log('props.chip :=>', chip);
         setType(props.type);
     }, [props.chip]);
 

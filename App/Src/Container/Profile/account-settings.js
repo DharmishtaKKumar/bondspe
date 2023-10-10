@@ -10,7 +10,7 @@
 
 import React, { useEffect, useState } from "react";
 import { View, Text, SafeAreaView,  ScrollView, KeyboardAvoidingView, Keyboard } from "react-native";
-import SplashScreen from "react-native-splash-screen";
+
 
 
 //manual imports
@@ -36,11 +36,12 @@ export default function AccountSettings() {
     const [biometric, setBiometric] = useState(false);
 
 
-
-
-    useEffect(() => {
-        SplashScreen.hide();
-    }, []);
+    useEffect(() =>{
+        setTimeout(() => {
+            Keyboard.dismiss();
+            // console.log('gg');
+        }, 600);
+    },[])
 
     // handle update OTP
     const _handleOldPin = (status, data) => {
@@ -53,7 +54,7 @@ export default function AccountSettings() {
 
     const _handleNewPin = (status, data) => {
         if (status) {
-            console.log('new pin data ::=>', data);
+            // console.log('new pin data ::=>', data);
             setNewPin(data);
             setFocusNewPin(false);
             setFocusConfirmPin(true);
@@ -63,7 +64,7 @@ export default function AccountSettings() {
 
     const _handleConfirmPin = (status, data) => {
         if (status) {
-            console.log('new pin data ::=>', data);
+            // console.log('new pin data ::=>', data);
             setConfirmPin(data);
             setFocusConfirmPin(true);
         }
@@ -137,6 +138,7 @@ export default function AccountSettings() {
                             {/* old pin input */}
                             <OTPInput onChangeOTP={_handleOldPin}
                                 label={"Enter your old PIN*"}
+                                onFocus={null}
                                 error={oldPinError} />
 
                             {/* new pin input */}

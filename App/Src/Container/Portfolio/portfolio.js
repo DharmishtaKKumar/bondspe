@@ -90,7 +90,7 @@ export default function Portfolio(props) {
     const [holdingsModalVisible, setHoldingsModalVisible] = useState(false);
     const [typeId, setTypeId] = useState(null);
 
-    console.log('typeid', typeId)
+    // console.log('typeid', typeId)
 
     const _handleHoldingModal = (status) => {
         setHoldingsModalVisible(status);
@@ -103,7 +103,7 @@ export default function Portfolio(props) {
     // holding filter ID
     const _handleChangeFilter = async (id) => {
         setTypeId(id);
-        console.log('type', id)
+        // console.log('type', id)
     }
 
     const _handleOrder = () => {

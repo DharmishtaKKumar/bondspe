@@ -59,7 +59,7 @@ export default function SearchInput(props) {
                             </View>
                             <View>
                                 {
-                                    props.value != null && props.value.length != 0 &&
+                                    (props.value != null && props.value.length != 0) &&
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                         onPress={() => _handleQuery('')}
                                         style={[]}>

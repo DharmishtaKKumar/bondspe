@@ -131,7 +131,7 @@ export default function KycSummary(props) {
 
 
     useEffect(() => {
-        console.log('this is data', props.route.params.status);
+        // console.log('this is data', props.route.params.status);
     }, [])
     // handle continue button
     function _handleContinue() {

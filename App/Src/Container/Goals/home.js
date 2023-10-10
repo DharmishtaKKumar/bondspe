@@ -59,7 +59,7 @@ export default function HomeGoal() {
     const [focusId, setFocusId] = useState('');
     const [homeCost, setHomeCost] = useState(100000);
     const [homeCostError, setHomeCostError] = useState('');
-    const [lumpsumAmount, setLumpsumAmout] = useState(5000);
+    const [lumpsumAmount, setLumpsumAmount] = useState(5000);
     const [lumpsumAmountError, setLumpsumAmoutError] = useState('');
     const [tenure, setTenure] = useState(1);
     const [selectInflation, setSelectInflation] = useState(1);
@@ -82,12 +82,12 @@ export default function HomeGoal() {
 
     // handle amount selection
     function _handleAmount(amount) {
-        setLumpsumAmout(amount);
+        setLumpsumAmount(amount);
     }
 
     // handle calculation
     function _handleCalculation() {
-        navigation.navigate('goalSummary', { data: [{ goalName: 'Home', sipAmount: '5000', lumpsumAmount: '5000', riskProfile: true }] });
+        navigation.navigate('goalSummary', { data: [{ goalName: 'Home', sipAmount: '5000', lumpsumAmount: '5000',tenure:tenure ,riskProfile: true }] });
     }
 
     // text input functions for focus

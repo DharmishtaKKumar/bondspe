@@ -14,13 +14,14 @@ import Accordion from 'react-native-collapsible/Accordion';
 
 // manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
-import { CustomHeader,CustomTab } from "../../Components/Header";
+import { CustomHeader, CustomTab } from "../../Components/Header";
 import { PrimaryButton } from "../../Components/Button";
 import { FundMangerModal } from "../../Components/Modal";
 import { AreaChart } from "../../Components/Chart";
 import { Chip } from "../../Components/Chip";
 import { Calculator } from '../../Components/Calculator';
 import { Statusbar } from "../../Components/Banner";
+import { Service } from "../../../Service";
 
 
 // fund tab data
@@ -115,7 +116,9 @@ export default function FundDetail(props) {
     const navigation = useNavigation();
 
     //useState variables
-    const [fundData, setFundData] = useState(props.route.params?.data);
+    const [fundData, setFundData] = useState([]);
+    const [status, setStatus] = useState(props.route.params.status);
+    const [fundId, setFundId] = useState(props.route.params.fundId);
     const [selectedTab, setSelectedTab] = useState(0);
     const [chartFilterData, setChartFilterData] = useState([]);
     const [activeSection, setActiveSection] = useState([]);
@@ -124,6 +127,7 @@ export default function FundDetail(props) {
     const [chartFilterId, setChartFilterId] = useState(null);
     const [apiLoading, setApiLoading] = useState(false);
     const [fundManagerData, setFundManagerData] = useState();
+    const [chartData, setChartData] = useState([]);
 
 
     // useRef variables
@@ -131,8 +135,16 @@ export default function FundDetail(props) {
     const yPosition = useRef(0);
 
     useEffect(() => {
-        console.log('this id data :=>', props.route.params?.data);
-    }, [props.route.params?.data]);
+        console.log('this id data :=>');
+        _getFundDetail();
+        _getFundPreformace(1);
+    }, []);
+
+    // handle chartFilter
+    useEffect(() => {
+        setApiLoading(true);
+        _getFundPreformace(chartFilterId);
+    }, [chartFilterId])
 
     // handle fund manager modal show
     const _handleFundMangerModalVisible = (data) => {
@@ -174,6 +186,7 @@ export default function FundDetail(props) {
         setSelectedTab(id);
     }
 
+    // handle chart filter
     const _handleChartFilter = (id) => {
         setChartFilterId(id);
     }
@@ -186,6 +199,57 @@ export default function FundDetail(props) {
         });
     }
 
+
+    // get fund detail
+    async function _getFundDetail() {
+        let is_get = false;
+        let api = 'scheme/detail';
+        let auth_token = null;
+        let params = {
+            "mf_id": fundId,
+            "isin": null
+        }
+
+        try {
+            let response = await Service(is_get, api, params, auth_token);
+            console.log('response data ::=>', response);
+            if (response.status_code == 200) {
+                setFundData(response.data);
+                console.log('response data ::=>', response.data);
+            }
+
+        } catch (error) {
+            console.log('api error', error);
+
+        }
+
+    }
+
+    // get fund performance
+
+    async function _getFundPreformace(id) {
+        let is_get = false;
+        let api = 'fund/performance';
+        let auth_token = null;
+        let params = {
+            "mf_id": fundId,
+            "filter_type": id
+        }
+
+        try {
+            let response = await Service(is_get, api, params, auth_token);
+            console.log('fund performace data -----------::=>', response);
+            if (response.status_code == 200) {
+                setChartData(response.data);
+                setApiLoading(false);
+            }
+
+        } catch (error) {
+            console.log('api error', error);
+
+        }
+
+    }
     // handle calculator
     const _handleCalculator = (data) => {
         console.log('calculator data ::=>', data);
@@ -344,6 +408,9 @@ export default function FundDetail(props) {
         )
     }
 
+
+    console.log('chart data ::=>', chartData?.datasets?.length);
+
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -373,12 +440,12 @@ export default function FundDetail(props) {
                             <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
 
                                 {/* image */}
-                                <Image source={require('../../../Assets/images/birla.png')}
-                                    style={[Styles.heightWidth48, Styles.alignSelfFlexStart]}
+                                <Image source={{ uri: fundData.image }}
+                                    style={[Styles.heightWidth48, Styles.borderRadius8, Styles.alignSelfFlexStart]}
                                     resizeMode='contain' />
                                 <View style={[Styles.paddingLeft14, Styles.flexOne]}>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter]}>
-                                        {(fundData) ? fundData.fundName : 'Aditya Birla Sun Life Digital India Fund Direct Growth'}
+                                        {fundData.amc_name}
                                     </Text>
                                 </View>
                             </View>
@@ -397,12 +464,17 @@ export default function FundDetail(props) {
                     </View>
 
                     {/* area chart */}
-                    <View>
-                        <AreaChart
-                            filterId={chartFilterId}
-                            filterData={chartFilterData}
-                            handleFilter={_handleChartFilter} />
-                    </View>
+                    {
+                        (chartData.datasets?.length > 0) &&
+                        <View>
+                            <AreaChart
+                                data={chartData.datasets}
+                                apiLoading={apiLoading}
+                                filterId={chartFilterId}
+                                handleFilter={_handleChartFilter} />
+                        </View>
+
+                    }
 
                     {/* fund detail card */}
                     <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
@@ -456,28 +528,36 @@ export default function FundDetail(props) {
                     <View style={[Styles.paddingTop16]}>
 
                         {/* returns calculator */}
-                        <Calculator type={2} />
+                        {
+                            (status != true) &&
+                            <Calculator type={2} />
+                        }
+
 
                         {/* line */}
                         <View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.marginTop24]} />
 
-                        <Fragment>
+                        <View style={[(status == true) && Styles.paddingBottom24]}>
                             <Accordion activeSections={activeSection}
                                 sections={detailsData}
                                 touchableComponent={View}
                                 renderHeader={_renderHeader}
                                 renderContent={_renderContent}
                                 onChange={_updateAccordion} />
-                        </Fragment>
+                        </View>
 
                         {/* primary button */}
-                        <View style={[Styles.paddingTop44, Styles.paddingHorizontal16, Styles.marginBottom38]}>
-                            <PrimaryButton
-                                label={'Invest now'}
-                                loading={apiLoading}
-                                isDisabled={true}
-                                onPress={() => _handleInvest()} />
-                        </View>
+                        {
+                            (status != true) &&
+                            <View style={[Styles.paddingTop44, Styles.paddingHorizontal16, Styles.marginBottom38]}>
+                                <PrimaryButton
+                                    label={'Invest now'}
+                                    loading={apiLoading}
+                                    isDisabled={false}
+                                    onPress={() => _handleInvest()} />
+                            </View>
+                        }
+
                     </View>
                 </View>
             </ScrollView>

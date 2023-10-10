@@ -43,11 +43,13 @@ export default function Calculator(props) {
     const [sipTenure, setSipTenure] = useState(15);
     const [lumpsum, setLumpsum] = useState(1000);
     const [lumpsumTenure, setLumpsumTenure] = useState(15);
-    const [annualStep, setAnnualStep] = useState(1);
-    const [returnRate, setReturnRate] = useState(1);
-    const [stepSip, setStepSip] = useState(1);
+    const [annualStep, setAnnualStep] = useState(0);
+    const [sipReturnRate, setSipReturnRate] = useState(0);
+    const [lumpsumReturnRate, setLumpsumReturnRate] = useState(0);
+    const [stepSip, setStepSip] = useState(0);
     const [totalAmount, setTotalAmount] = useState(0);
     const [totalReturn, setTotalReturn] = useState(0);
+    const [investAmountPercent, setInvestAmountPercent] = useState(0);
     const [selectedTab, setSelectedTab] = useState(0);
     const [selectedItem, setSelectedItem] = useState(1);
     const [indexFund, setIndexFund] = useState(0);
@@ -56,12 +58,7 @@ export default function Calculator(props) {
     const [graphHeights, setGraphHeights] = useState({});
 
 
-    // handle selected tab
-    function _handleSelectTab(id) {
-        selectTabRef.current = id;
-        setSelectedTab(id);
-    }
-
+    
     // initial sip and lumpsum calculation
     useEffect(() => {
         setSip(1000);
@@ -82,31 +79,31 @@ export default function Calculator(props) {
     // sip calculation
     useEffect(() => {
         let monthly_investment = sip; // Monthly investment amount
-        let annual_interest_rate_percent = (props.type == 3) ? returnRate : 10; // Annual interest rate
+        let interest_rate = (props.type == 3) ? sipReturnRate : 10; // Annual interest rate
         let other_fund_interest_rate = 6; // other fund interest rate
         let years = sipTenure; // Number of years
-        let step_up_rate_percent = annualStep; // Annual step-up rate
-        let inflation_rate_percent = 0; // Annual inflation rate
+        let step_up_percent = annualStep; // Annual step-up rate
+        let inflation_rate = 0; // Annual inflation rate
         if (selectedTab == 0) {
-            _calculateSip(monthly_investment, annual_interest_rate_percent, years, step_up_rate_percent, inflation_rate_percent);
-            _calculateSipOtherFund(monthly_investment, other_fund_interest_rate, years, step_up_rate_percent, inflation_rate_percent);
+            _calculateSip(monthly_investment, interest_rate, years, step_up_percent, inflation_rate);
+            _calculateSipOtherFund(monthly_investment, other_fund_interest_rate, years, step_up_percent, inflation_rate);
         }
 
-    }, [sipTenure, sip, annualStep, selectedTab, returnRate]);
+    }, [sipTenure, sip, annualStep, selectedTab, sipReturnRate]);
 
     // lumpsum calculation
     useEffect(() => {
         // calculate lumsum
         let principal_amount = lumpsum;
-        let annual_interest_rate_percent = 10; // Annual interest rate
+        let interest_rate = (props.type == 3) ? lumpsumReturnRate : 10; // Annual interest rate
         let other_fund_interest_rate = 6; // other fund interest rate
         let years = lumpsumTenure; // Number of years
         if (selectedTab == 1) {
-            _calculateLumsum(principal_amount, annual_interest_rate_percent, years);
+            _calculateLumsum(principal_amount, interest_rate, years);
             _calculateLumsumOtherFund(principal_amount, other_fund_interest_rate, years);
         }
 
-    }, [lumpsumTenure, lumpsum, selectedTab]);
+    }, [lumpsumTenure, lumpsum, selectedTab, lumpsumReturnRate]);
 
 
     // text input functions for focus
@@ -119,9 +116,17 @@ export default function Calculator(props) {
         setFocusId('');
     };
 
+    // handle selected tab
+    function _handleSelectTab(id) {
+        selectTabRef.current = id;
+        setSelectedTab(id);
+    }
+
+
     // calculate sip 
+    // https://www.advisorkhoj.com/tools-and-calculators/sip-with-annual-increase
     function _calculateSip(monthly_investment, annual_interest_rate, years, stepup_rate, inflation_rate) {
-        console.log('years :;=>', years);
+        // console.log('sip calculation variables  :;=>', monthly_investment, annual_interest_rate, years, stepup_rate);
         let future_value = 0;
         let monthly_rate = (annual_interest_rate / 12) / 100;
         let totalMonths = years * 12;
@@ -147,20 +152,20 @@ export default function Calculator(props) {
         let total_investment = corpus;
         let total_return = future_value - total_investment;
 
-        console.log('total_investment::=>', total_investment);
-        console.log('total_return::=>', total_return);
-        console.log('future vlaue ::=>', future_value);
+     
         setIndexFund(future_value);
         setTotalAmount(total_investment.toFixed(2));
         setTotalReturn(total_return.toFixed(2));
 
+        let invest_amount_percent = (total_investment / future_value) * 100;
+        setInvestAmountPercent((invest_amount_percent == 'NaN') ? 100 : invest_amount_percent.toFixed(2));
+        // console.log('invest_amount_percent ::=>', invest_amount_percent);
+
     }
 
-    // calculate lumsum 
+    // calculate Lumpsum 
     function _calculateLumsum(principal_amount, annual_rate, years) {
-        // Convert the annual rate to decimal
         const rate = annual_rate / 100;
-
         // Calculate the future value
         const future_value = principal_amount * Math.pow(1 + rate, years);
         let total_return = future_value - principal_amount;
@@ -168,6 +173,9 @@ export default function Calculator(props) {
         setIndexFund(future_value.toFixed(2));
         setTotalAmount(principal_amount.toFixed(2));
         setTotalReturn(total_return.toFixed(2));
+        let invest_amount_percent = (principal_amount / future_value) * 100;
+        // console.log('invest_amount_percent ::=>', invest_amount_percent);
+        setInvestAmountPercent(invest_amount_percent.toFixed(2));
 
     }
 
@@ -199,10 +207,13 @@ export default function Calculator(props) {
 
     // handle annual step
     function _handleSlider(step, type) {
-        console.log('type :;=>', type);
         if (type == 1) {
             if (props.type == 3) {
-                setReturnRate(step);
+                if (selectedTab == 0) {
+                    setSipReturnRate(step);
+                } else {
+                    setLumpsumReturnRate(step);
+                }
             } else {
                 setAnnualStep(step);
             }
@@ -218,7 +229,7 @@ export default function Calculator(props) {
     }
 
     // handle explore fund
-    function _handleExplorFund() {
+    function _handleExploreFund() {
         navigation.navigate('explorefund');
     }
 
@@ -280,13 +291,13 @@ export default function Calculator(props) {
                                         {(props.type == 3) ? 'Expected return rate(p.a)' : 'Annual step up(%)'}
                                     </Text>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                        {(props.type == 3) ? returnRate : annualStep}%
+                                        {(props.type == 3) ? ((selectedTab == 0) ? sipReturnRate : lumpsumReturnRate) : annualStep}%
                                     </Text>
                                 </View>
                                 <CustomerSlider
-                                    min={1}
-                                    max={50}
-                                    values={[(props.type == 3) ? returnRate : annualStep]}
+                                    min={0}
+                                    max={(props.type == 3) ? 30 : 50}
+                                    values={[(props.type == 3) ? ((selectedTab == 0) ? sipReturnRate : lumpsumReturnRate) : annualStep]}
                                     type={1}
                                     sliderLength={(props.type == 3) ? CONSTANTS.Width327 : CONSTANTS.Width295}
                                     step={0.5}
@@ -330,8 +341,8 @@ export default function Calculator(props) {
                                 </Text>
                             </View>
                             <CustomerSlider
-                                min={1}
-                                max={40}
+                                min={0}
+                                max={50}
                                 values={[stepSip]}
                                 type={2}
                                 sliderLength={CONSTANTS.Width327}
@@ -444,7 +455,7 @@ export default function Calculator(props) {
                         <View style={[Styles.marginTop32, Styles.paddingHorizontal16, Styles.marginBottom16]}>
                             <PrimaryButton label={"Explore fund"}
                                 isDisabled={false}
-                                onPress={() => _handleExplorFund()} />
+                                onPress={() => _handleExploreFund()} />
                         </View>
                     </Fragment>
                 }
@@ -463,16 +474,14 @@ export default function Calculator(props) {
                             <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLiteLightGrey]}>
                                 0
                             </Text>
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLiteLightGrey]}>
-                                5L
+                            <Text style={[Styles.interRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLiteLightGrey]}>
+                                ₹ <Text style={[Styles.poppinsRegular]}>{indexFund < 100000 ? _formatToRupees(indexFund) : _amountInWords(indexFund)}</Text>
                             </Text>
                         </View>
 
-                        <View style={[Styles.height40, Styles.fullWidth, Styles.borderRadius12, Styles.backgroundColorMantis, , Styles.marginTop8]}>
-                            <View style={[Styles.height40, , Styles.backgroundColorBlue, Styles.borderTopLeftRadius12, Styles.borderBottomLeftRadius12, { width: '80%' }]}>
-
+                        <View style={[Styles.height40, Styles.fullWidth, Styles.borderRadius12, Styles.backgroundColorMantis, Styles.marginTop8]}>
+                            <View style={[Styles.height40, Styles.backgroundColorBlue, Styles.borderTopLeftRadius12, Styles.borderBottomLeftRadius12, (investAmountPercent >= 99 || totalAmount == 0) && [Styles.borderTopRightRadius12, Styles.borderBottomRightRadius12], { width: investAmountPercent + '%' }]}>
                             </View>
-
                         </View>
 
                         <View style={[Styles.row, Styles.marginTop16]}>

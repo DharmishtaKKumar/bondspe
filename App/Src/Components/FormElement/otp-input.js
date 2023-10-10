@@ -46,7 +46,9 @@ export default function OTPInput(props) {
     }, []);
 
     useEffect(() => {
-        if (props.onFocus) {
+        if (props.onFocus == null) {
+            setKeyboardVisible(false);
+        }else{
             inputRef.current.focus();
         }
     }, [props.onFocus])
@@ -142,9 +144,9 @@ export default function OTPInput(props) {
                     secureTextEntry={true}
                     returnKeyType={'done'}
                     allowFontScaling={false}
-                    maxLength= {props.maxLength}
-                    style= {[Styles.Width32, { color: 'transparent', height: 56 }]}
-                    onSubmitEditing= {() => setSelected(null)}
+                    maxLength={props.maxLength}
+                    style={[Styles.Width32, { color: 'transparent', height: 56 }]}
+                    onSubmitEditing={() => setSelected(null)}
                     selectionColor={COLORS.LAVENDER_GREY}
                     placeholderTextColor={COLORS.LAVENDER_GREY}
                     cursorColor={COLORS.PRIMARY_COLOR}

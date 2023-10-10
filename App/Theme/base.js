@@ -2071,6 +2071,9 @@ heightWidth44: {
 	borderTopLeftRadius16: {
 		borderTopLeftRadius: CONSTANTS.Width16
 	},
+	borderTopRightRadius12: {
+		borderTopRightRadius: CONSTANTS.Width12
+	},
 	borderTopRightRadius16: {
 		borderTopRightRadius: CONSTANTS.Width16
 	},
@@ -2091,6 +2094,9 @@ heightWidth44: {
 	},
 	borderBottomRightRadius8: {
 		borderBottomRightRadius: CONSTANTS.Width8
+	},
+	borderBottomRightRadius12: {
+		borderBottomRightRadius: CONSTANTS.Width12
 	},
 	borderBottomRightRadius16: {
 		borderBottomRightRadius: CONSTANTS.Width16

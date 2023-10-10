@@ -86,7 +86,7 @@ export default function Support(props) {
                 title: Tickets[id].title,
             }
         })
-        console.log('pressed')
+        // console.log('pressed')
     }
 
     return (
