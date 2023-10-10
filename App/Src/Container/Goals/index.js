@@ -10,6 +10,9 @@
 
 import HomeGoal from "./home";
 import GoalSummary from "./goal-summary";
+import CarGoal from "./car";
+import EmergencyFund from "./emergency-fund";
+import KidsEducationGoal from "./kids-education";
 
 
-export { HomeGoal, GoalSummary }
+export { HomeGoal, GoalSummary, CarGoal, EmergencyFund, KidsEducationGoal }

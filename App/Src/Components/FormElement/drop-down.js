@@ -42,6 +42,8 @@ export default function Dropdown(props) {
             setBankAccountProof(props.selectedId);
         } else if (props.type == 'relation') {
             setRelation(props.selectedId);
+        } else if (props.type == 'addressProof') {
+            setAddressProof(props.selectedId);
         }
     }, [props.selectedId]);
 

@@ -15,7 +15,7 @@ import { useNavigation } from "@react-navigation/native";
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
-import { CustomHeader} from "../../Components/Header";
+import { CustomHeader } from "../../Components/Header";
 import Accordion from 'react-native-collapsible/Accordion';
 import { DateRangePicker } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
@@ -91,6 +91,10 @@ export default function Reports(props) {
         let is_valid = validateField();
         if (is_valid == true) {
             // navigation.goBack();
+            console.log('capital download')
+
+            setStartDate('');
+            setEndDate('');
         }
     }
 
