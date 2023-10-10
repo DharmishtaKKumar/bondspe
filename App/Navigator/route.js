@@ -33,7 +33,7 @@ import { TabElement } from './Tab';
 import { Address, BankDetails, KycSummary, NomineeDetail, VerifyPan, PersonalDetails, IpvScreen } from '../Src/Container/KYC';
 import { PersonalFinance, RiskAssessment, SelfEvaluation, RiskScore } from '../Src/Container/Risk-Profiling';
 import { AboutUs, Calculators, FAQ } from '../Src/Container/Other';
-import { HomeGoal, GoalSummary } from '../Src/Container/Goals';
+import { HomeGoal, GoalSummary, CarGoal, EmergencyFund, KidsEducationGoal } from '../Src/Container/Goals';
 
 // hide warnings
 LogBox.ignoreAllLogs();
@@ -414,6 +414,24 @@ function SingIn() {
                 }} />
             <Stack.Screen name='homeGoal'
                 component={HomeGoal}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='carGoal'
+                component={CarGoal}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='emergencyFund'
+                component={EmergencyFund}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='kidsEducation'
+                component={KidsEducationGoal}
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS

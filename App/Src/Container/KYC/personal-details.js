@@ -248,9 +248,10 @@ export default function PersonalDetails(props) {
                 emailRef.current.focus();
             }
             return false;
-        } else if (otp.length == 0) {
+        }
+        if (otp.length == 0) {
             setOtpError('OTP is required');
-            otpRef.current.focus();
+            // otpRef.current.focus();
             return false;
         } else if (otp.length < 4) {
             setOtpError('Enter a valid OTP');
@@ -294,7 +295,7 @@ export default function PersonalDetails(props) {
                 setSignatureError('User signature is required');
                 return false;
             }
-        } else if (term == false) {
+        }  if (term == false) {
             setTermError(true);
             return false;
         }
@@ -443,13 +444,13 @@ export default function PersonalDetails(props) {
                                 error={emailError}
                                 maxLength={null}
                                 validInput={false}
-                                inputButton={validEmail != true && true}
-                                disableButton={validEmail}
+                                // inputButton={validEmail != true && true}
+                                // disableButton={validEmail == true && true}
+                                inputButton= {validEmail != true && true}
+                                disableButton = {validEmail}
                                 onEndEditing={() => _onBlurAnimation()}
                                 onFocus={() => _onFocusAnimation('email')}
-                                onSubmitEditing={() => {
-                                    _handleSendOtp()
-                                }}
+                                // onSubmitEditing={() => {otpRef.current.focus()}}
                                 onSendOtp={_handleSendOtp}
                                 onChangeText={value => {
                                     setEmail(value);

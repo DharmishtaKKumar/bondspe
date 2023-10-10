@@ -7,11 +7,13 @@
 */
 
 import React, { useState, useRef, useEffect } from 'react';
-import { View } from 'react-native';
+import { View, TouchableOpacity, Text } from 'react-native';
 
 //manual imports
-import { Styles, COLORS } from '../../../Theme';
-import { CustomTextInput, DatePicker,Dropdown } from '../../Components/FormElement';
+import { Styles, COLORS, CONSTANTS } from '../../../Theme';
+import { CustomTextInput, DatePicker, Dropdown } from '../../Components/FormElement';
+
+
 export default function NomineeCard(props) {
 
 
@@ -51,10 +53,10 @@ export default function NomineeCard(props) {
     }, [allocation]);
 
     // clear date of birth error 
-    useEffect(()=>{
+    useEffect(() => {
         setDateOfBirthError('');
         _updateNominee();
-    },[dateOfBirth]);
+    }, [dateOfBirth]);
 
 
 
@@ -100,7 +102,7 @@ export default function NomineeCard(props) {
                         relationRef.current.focus();
                     }
                 }, 700);
-               
+
             }
             if (nomineeErrors.allocation) {
                 setAllocationError(nomineeErrors.allocation);
@@ -112,10 +114,11 @@ export default function NomineeCard(props) {
         }
     }, [nomineeErrors]);
 
+
     // handle dob
     function _handleDOBDate(date) {
         setDateOfBirth(date.string);
-    }
+    }   
 
 
     // handling occupation type dropdown data
@@ -156,30 +159,6 @@ export default function NomineeCard(props) {
                     placeholder={'Select'}
                     error={relationError}
                     onSelect={(id, status) => _handleDropdown(id, status, 1)} />
-                {/* 
-                <CustomTextInput id={'relation'}
-                    label={'Relation'}
-                    placeholder={'Select '}
-                    value={relation}
-                    autoCapitalize=''
-                    focusId={focusId}
-                    editable={true}
-                    inputRef={relationRef}
-                    placeholderTextColor={COLORS.LIGHT_GREY}
-                    onFocus={() => _onFocusAnimation('relation')}
-                    onEndEditing={() => _onBlurAnimation()}
-                    onSubmitEditing={() => allocationRef.current.focus()}
-                    returnKeyType={'next'}
-                    secureTextEntry={false}
-                    autoCompleteType={'off'}
-                    selectionColor={COLORS.GREY}
-                    error={relationError}
-                    icon={'child-arrow'}
-                    iconColor={COLORS.BLACK}
-                    maxLength={null}
-                    onChangeText={value => {
-                        setRelation(value);
-                    }} /> */}
 
                 <CustomTextInput id={'allocation'}
                     label={'Allocation%'}
@@ -209,6 +188,6 @@ export default function NomineeCard(props) {
                     error={dateOfBirthError}
                     onConfirm={_handleDOBDate} />
             </View>
-        </View>
+        </View >
     )
 }

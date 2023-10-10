@@ -94,7 +94,7 @@ export default function DrawerContent({ navigation }) {
                             color={(props.navigationId == navigationId && false) ? COLORS.BLUE : COLORS.BLACK} />
 
                         {/* label */}
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize16, Styles.lineHeight20,Styles.marginLeft8, (props.navigationId == navigationId && false) ? Styles.colorBlue : Styles.colorOrngoonGreen]}>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize16, Styles.lineHeight20, Styles.marginLeft8, (props.navigationId == navigationId && false) ? Styles.colorBlue : Styles.colorOrngoonGreen]}>
                             {props.label}
                         </Text>
                     </View>
@@ -149,7 +149,7 @@ export default function DrawerContent({ navigation }) {
 
                     {/* Manage SIPs */}
                     <DrawerItem label={'Manage SIPs'}
-                        navigationId={''}
+                        navigationId={'manageSip'}
                         icon={'manage-sip'} />
 
                     {/* Bank Accounts */}
@@ -159,12 +159,12 @@ export default function DrawerContent({ navigation }) {
 
                     {/* manage nominees */}
                     <DrawerItem label={'Manage nominee'}
-                        navigationId={''}
+                        navigationId={'nominees'}
                         icon={'manage-nominee'} />
 
                     {/* Reports */}
                     <DrawerItem label={'Reports'}
-                        navigationId={''}
+                        navigationId={'reports'}
                         icon={'reports'} />
 
                     {/* Bank Accounts */}
@@ -174,7 +174,7 @@ export default function DrawerContent({ navigation }) {
 
                     {/* calculator */}
                     <DrawerItem label={'Calculator'}
-                        navigationId={''}
+                        navigationId={'calculator'}
                         icon={'calculator'} />
 
 
@@ -189,13 +189,9 @@ export default function DrawerContent({ navigation }) {
                         navigationId={'aboutUs'}
                         icon={'about-us'} />
 
-                    {/* Support 
+                    {/* Support  */}
                     <DrawerItem label={'Support'}
                         navigationId={'support'}
-                        icon={'support'} />
-                    */}
-                    <DrawerItem label={'Support'}
-                        navigationId={''}
                         icon={'support'} />
 
                     {/* FAQ */}
@@ -217,15 +213,15 @@ export default function DrawerContent({ navigation }) {
                     <View>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             style={[Styles.marginTop58, Styles.marginLeft22]}>
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.underLine, Styles.colorSecondaryGrey]}>
+                            <Text style={[Styles.fontSize12, Styles.poppinsRegular, Styles.underLine, Styles.colorSecondaryGrey]}>
                                 Terms & conditions
                             </Text>
                         </TouchableOpacity>
 
-                        <TouchableOpacity style={[Styles.marginTop8, Styles.marginBottom59]} 
+                        <TouchableOpacity style={[Styles.marginTop8, Styles.marginBottom59]}
                             activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={()=> _handleNavigation('faqPage')}>
-                            <Text style={[Styles.poppinsRegular, Styles.colorBlack, Styles.fontSize12, Styles.underLine, Styles.marginLeft22]}>
+                            onPress={() => _handleNavigation('faqPage')}>
+                            <Text style={[Styles.fontSize12, Styles.poppinsRegular, Styles.colorSecondaryGrey, Styles.underLine, Styles.marginLeft22]}>
                                 Privacy policy & FAQ
                             </Text>
                         </TouchableOpacity>
@@ -235,6 +231,5 @@ export default function DrawerContent({ navigation }) {
                 </View>
             </ScrollView>
         </SafeAreaView >
-
     )
 }

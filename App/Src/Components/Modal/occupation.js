@@ -99,7 +99,7 @@ export default function Occupation(props) {
                             onPress={() => _onClose()}
                             size={CONSTANTS.Width20}
                             color={COLORS.BLACK}
-                            style={[Styles.backgroundColorTealishBlue, Styles.marginRight16, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
+                            style={[Styles.backgroundColorTealishBlue,  Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
                     </View>
 
                     <FlatList data={OCCUPATION}

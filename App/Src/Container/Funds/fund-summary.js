@@ -87,7 +87,7 @@ export default function FundSummary(props) {
     const [invalidOtp, setInvalidOtp] = useState(false);
     const [second, setSecond] = useState(0);
     const [resend, setResend] = useState(null);
-
+    const [showModal, setShoModal] = useState(false);
     useEffect(() => {
         _setSuffixesDate();
     }, [sipDate]);
@@ -107,6 +107,9 @@ export default function FundSummary(props) {
         setSelectedTab(id);
         setSip(0);
         setLumpsum(0);
+        if (id == 1) {
+            setShoModal(true);
+        }
     }
 
     // handle amount selection
@@ -180,6 +183,11 @@ export default function FundSummary(props) {
     function _handleResendOtp() {
         setResend('RESEND');
         setSecond(30);
+    }
+
+    // handle order modal
+    function _handelOrderModal() {
+        setShoModal(false);
     }
 
     return (
@@ -408,9 +416,14 @@ export default function FundSummary(props) {
                     onSelectDate={_handleDatePicker} />
 
                 {/* order status modal */}
-                <OrderStatusModal
-                    type={2}
-                    show={false} />
+                {
+                    (showModal) &&
+                    <OrderStatusModal
+                        type={1}
+                        show={showModal}
+                        onClose={_handelOrderModal} />
+                }
+
             </KeyboardAvoidingView>
         </SafeAreaView >
     )

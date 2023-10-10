@@ -2044,6 +2044,9 @@ export default StyleSheet.create({
 	borderTopLeftRadius12: {
 		...BASE.borderTopLeftRadius12
 	},
+	borderTopRightRadius12: {
+		...BASE.borderTopRightRadius12
+	},
 	borderTopRightRadius16: {
 		...BASE.borderTopRightRadius16
 	},
@@ -2064,6 +2067,9 @@ export default StyleSheet.create({
 	},
 	borderBottomRightRadius8: {
 		...BASE.borderBottomRightRadius8
+	},
+	borderBottomRightRadius12: {
+		...BASE.borderBottomRightRadius12
 	},
 	borderBottomRightRadius16: {
 		...BASE.borderBottomRightRadius16
