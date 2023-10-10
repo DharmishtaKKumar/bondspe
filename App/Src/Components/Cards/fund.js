@@ -30,11 +30,12 @@ function FundCard(props) {
         setData(props.data);
         setType(props.type);
         // console.log('data', data)
+        console.log('fund card ::=>', data)
     }, [props.data]);
 
     //navigating to fund detail
-    const _handleNavigation = () => {
-        navigation.navigate('fundDetail')
+    const _handleNavigation = (id) => {
+        navigation.navigate('fundDetail', { fundId: id });
     }
 
     const Details = (props) => {
@@ -64,14 +65,15 @@ function FundCard(props) {
     return (
         <Fragment>
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                onPress={() => _handleNavigation()}>
+                onPress={() => _handleNavigation(data.mf_id)}>
                 <View style={[Styles.marginBottom8, Styles.backgroundColorSkyBlue, Styles.borderRadius16, (props.lastItem == false && type == 2) && Styles.marginRight8]}>
                     {/* company information */}
                     <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
 
                         {/* image */}
-                        <Image source={require('../../../Assets/images/birla.png')}
-                            style={[type == 3 ? [Styles.heightWidth48, Styles.alignSelfFlexStart] : [Styles.heightWidth38, Styles.alignSelfFlexStart]]}
+
+                        <Image source={{ uri: (data.logo) ? data.logo : `${data.image}` }}
+                            style={[Styles.borderRadius8,(type == 3) ? [Styles.heightWidth48, Styles.alignSelfFlexStart] : [Styles.heightWidth38, Styles.alignSelfFlexStart]]}
                             resizeMode='contain' />
 
                         {/* title */}
@@ -79,13 +81,13 @@ function FundCard(props) {
 
                             <Text style={[Styles.poppinsSemiBold, Styles.flexOne, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter]}
                                 numberOfLines={2}>
-                                {data.title}
+                                {data.amc_name}
                             </Text>
 
                             {
                                 (type == 1) &&
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    onPress={() => _handleNavigation()}>
+                                    onPress={() => _handleNavigation(data.mf_id)}>
                                     <Icon name={'child-arrow'}
                                         size={CONSTANTS.Width24}
                                         style={[Styles.colorBlack, Styles.transForm270]} />
@@ -97,7 +99,7 @@ function FundCard(props) {
                     </View>
 
                     {/* equity and small cap button */}
-                    <View style={[Styles.row, Styles.marginVertical8, type == 3 ? [Styles.paddingLeft70] : [Styles.paddingLeft62]]}>
+                    <View style={[Styles.row, Styles.marginVertical8, (type == 3) ? [Styles.paddingLeft70] : [Styles.paddingLeft62]]}>
 
                         <Chip
                             name={'Equity'}
