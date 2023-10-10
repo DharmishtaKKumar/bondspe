@@ -235,7 +235,7 @@ export default function PersonalDetails(props) {
 
     // validating all the fields
     const validateFields = () => {
-        console.log('occupation id ::=>', occupationId.length);
+        // console.log('occupation id ::=>', occupationId.length);
         if (email.length == 0) {
             setEmailError('Email is required');
             if (emailRef.current) {
@@ -321,7 +321,7 @@ export default function PersonalDetails(props) {
             setResend('RESEND');
             setOtp('');
             setSecond(30);
-            console.log('handle resend otp');
+            // console.log('handle resend otp');
         }
     }
 
@@ -354,7 +354,7 @@ export default function PersonalDetails(props) {
     // handling occupation type dropdown data
     function _handleDropdown(id, status, type) {
         if (status == true) {
-            console.log('occupation id ::=>', id);
+            // console.log('occupation id ::=>', id);
             if (type == 1) {
                 setOccupationId(id);
             }

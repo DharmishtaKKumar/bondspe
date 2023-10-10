@@ -7,7 +7,7 @@
 */
 
 import React, { useEffect, useState, useRef } from "react";
-import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, ScrollView } from "react-native";
+import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, ScrollView, Fragment } from "react-native";
 import { useNavigation } from '@react-navigation/native';
 
 // manual import
@@ -191,34 +191,34 @@ export default function HomeGoal() {
                         onSelectItem={_handleSelectItem} />
 
                     {/* lumpsum amout card */}
-
-                    <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop24, Styles.marginHorizontal16, Styles.marginBottom57]}>
-                        {/* cost of house */}
-                        <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
-                            <AmountTextInput id={'lumpsum_amount'}
-                                label={'Lumpsum amount'}
-                                placeHolder={'0'}
-                                value={lumpsumAmount}
-                                focusId={focusId}
-                                error={lumpsumAmountError}
-                                inputRef={lumpsumAmountRef}
-                                keyboardType={'number-pad'}
-                                maxLength={7}
-                                returnKeyType={'done'}
-                                onFocus={() => _onFocusAnimation('lumpsum_amount')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onChangeText={(value) => {
-                                    setLumpsumAmount(value);
-                                }} />
+                    {
+                        (selectLumpsum == 1) &&
+                        <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop24, Styles.marginHorizontal16]}>
+                            <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+                                <AmountTextInput id={'lumpsum_amount'}
+                                    label={'Lumpsum amount'}
+                                    placeHolder={'0'}
+                                    value={lumpsumAmount}
+                                    focusId={focusId}
+                                    error={lumpsumAmountError}
+                                    inputRef={lumpsumAmountRef}
+                                    keyboardType={'number-pad'}
+                                    maxLength={7}
+                                    returnKeyType={'done'}
+                                    onFocus={() => _onFocusAnimation('lumpsum_amount')}
+                                    onEndEditing={() => _onBlurAnimation()}
+                                    onChangeText={(value) => {
+                                        setLumpsumAmout(value);
+                                    }} />
+                            </View>
+                            {/* amount chip */}
+                            <AmountChip
+                                onSelectAmount={_handleAmount} />
                         </View>
-                        {/* amount chip */}
-                        <AmountChip
-                            onSelectAmount={_handleAmount} />
-                    </View>
-
+                    }
 
                     {/* handle calculation button */}
-                    <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                    <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.marginTop56]}>
                         <PrimaryButton label={"Calculate"}
                             loading={null}
                             onPress={() => _handleCalculation()} />
@@ -226,6 +226,6 @@ export default function HomeGoal() {
                 </ScrollView>
 
             </KeyboardAvoidingView>
-        </SafeAreaView>
+        </SafeAreaView >
     )
 }

@@ -50,7 +50,7 @@ export default function Dropdown(props) {
     // handle dropdown modal
     const _handleModal = (status) => {
         setShowModal(status)
-        console.log('pressed')
+        // console.log('pressed')
     }
 
     // handle close modal
@@ -62,7 +62,7 @@ export default function Dropdown(props) {
     const _handleDropdowns = (status, id, name) => {
         setValue(name);
         props.onSelect(status, id, name);
-        console.log('handle drop', name, status, id)
+        // console.log('handle drop', name, status, id)
     }
 
     let { id, validInput, inputButton, error, focusId } = { ...props };

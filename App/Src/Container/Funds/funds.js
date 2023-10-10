@@ -10,7 +10,6 @@ import React, { Fragment, memo, useEffect, useState } from "react";
 import { View, Text, SafeAreaView, TouchableOpacity, FlatList, ScrollView, ActivityIndicator } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
-
 //manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { Header, SearchInput } from "../../Components/FormElement";
@@ -191,8 +190,7 @@ function Funds() {
             forceInset={CONSTANTS.forceInset}>
 
             {/* heading */}
-            {/* <Header title={'Explore funds'} /> */}
-            <TabHeader type={2}     //? Header tab updated with 'drawer-screen' and 'notification' buttons
+            <TabHeader type={2}    
                 title={'Explore funds'} />
 
             {/* search input */}

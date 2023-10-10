@@ -12,11 +12,9 @@ import axios from 'axios';
 import { Store } from '../Store';
 
 var Service = async function (isGet, api, params, auth_token) {
-    // if (auth_token == undefined) {
-    //     auth_token = Store.getState().EQPLUS.USER_TOKEN;
-    // }
-    
-    auth_token ="eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0eXBlIjoxLCJ0b2tlbl90eXBlIjoiYWNjZXNzX3Rva2VuIiwiaWQiOjI0MSwiY3JlYXRlZCI6IjIwMjMtMTAtMTAgMDU6MDQ6NDcuMTA4Nzk0IiwiZXhwIjoxNjk3MDAwNjg3fQ.n8ocgU7Xr6CrMlgbMVAkmjfBxynaf_992DkJcg8tRT8"
+    if (auth_token == undefined) {
+        auth_token = Store.getState().Reducer.USER_TOKEN;
+    }
 
     try {
         var API_URL = Config.API_URL_AUTH + api;
@@ -66,7 +64,7 @@ var Service = async function (isGet, api, params, auth_token) {
         } else {  // post methods
             return await await axios.post(API_URL, params, {
                 headers: {
-                    'Authorization': "bearer " + auth_token,
+                    'Authorization': "bearer "+ auth_token,
                     'Content-Type': 'application/json',
                 }
             })
@@ -74,7 +72,7 @@ var Service = async function (isGet, api, params, auth_token) {
                     return (response.data)
                     console.log('this is response data ::=>', response.data);
                 }).catch(function (error) {
-                    console.log("error", error)
+                    // console.log("error", error)
                     if (error.response.status === 400) {
                         return (error.response.data);
                     } else if (error.response.status === 401) {
@@ -93,13 +91,13 @@ var Service = async function (isGet, api, params, auth_token) {
                     } else if (error.response.status === 500) {
                         // internal server error
                         return {
-                            'status': 'error',
+                        'status': 'error',
                             'message': 'Something went wrong',
                             'data': null
                         }
                     } else {
                         // request not found
-                        // console.log("err : ", error, API_URL)
+                        // console.log(“err : “, error, API_URL)
                         return {
                             'status': 'error',
                             'message': 'Something went wrong',
@@ -116,5 +114,6 @@ var Service = async function (isGet, api, params, auth_token) {
         }
     }
 };
-
 module.exports = Service;
+
+

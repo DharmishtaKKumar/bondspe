@@ -7,7 +7,7 @@
  */
 
 import React, { Fragment, useEffect, useRef, useState, useContext } from 'react';
-import { View, Text, TouchableOpacity, SafeAreaView, ScrollView } from 'react-native';
+import { View, Text, TouchableOpacity, SafeAreaView, ScrollView, Alert } from 'react-native';
 import { useDrawerStatus } from '@react-navigation/drawer';
 import EncryptedStorage from 'react-native-encrypted-storage';
 
@@ -15,6 +15,7 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 // manual import 
 import { Styles, CONSTANTS, COLORS } from '../../Theme';
 import { AuthContext } from '../route';
+import { Store } from '../../Store';
 
 
 export default function DrawerContent({ navigation }) {
@@ -55,7 +56,9 @@ export default function DrawerContent({ navigation }) {
 
     // handle navigation 
     function _handleNavigation(navigationId) {
-        if (navigationId == 'login') {
+        if (navigationId == null) {
+            _logOut();
+        } else if (navigationId == 'login') {
             signOut(false);
         } else {
             navigation.navigate(navigationId);
@@ -68,7 +71,8 @@ export default function DrawerContent({ navigation }) {
     async function _getLogStatus() {
         try {
             let user_token = null;
-            user_token = await EncryptedStorage.getItem('@ACCESS_TOKEN');
+            // user_token = await EncryptedStorage.getItem('@ACCESS_TOKEN');
+            user_token = await Store.getState().Reducer.USER_TOKEN;
             if (user_token != null) {
                 setLogStatus(true);
             }
@@ -77,6 +81,22 @@ export default function DrawerContent({ navigation }) {
         }
 
     }
+
+    // function - handle log-out
+    async function _logOut() {
+        try {
+            await EncryptedStorage.clear();
+            Store.dispatch({ type: 'SIGN_IN', payload: null });
+            Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: null});
+            Store.dispatch({ type: 'PROFILE', data: {} });
+            await EncryptedStorage.setItem("@NEW_USER", "false");
+            signOut();
+            
+        } catch (e) {
+            Alert.alert('Failed', 'error on logout');
+        }
+    };
+
     // drawer item
     function DrawerItem(props) {
 
@@ -200,12 +220,18 @@ export default function DrawerContent({ navigation }) {
 
                     {/* Login / Signup */}
                     {
-                        (!logStatus) &&
-                        < Fragment >
-                            < DrawerItem label={'Login/Signup'}
-                                navigationId={'login'}
-                                icon={'login'} />
-                        </Fragment>
+                        (!logStatus) ?
+                            <Fragment >
+                                <DrawerItem label={'Login/Signup'}
+                                    navigationId={'login'}
+                                    icon={'login'} />
+                            </Fragment>
+                        :
+                            <Fragment >
+                                <DrawerItem label={'Logout'}
+                                    navigationId={null}
+                                    icon={'login'} />
+                            </Fragment>
                     }
 
                     <View>

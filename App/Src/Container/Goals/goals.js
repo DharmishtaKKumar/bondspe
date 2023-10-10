@@ -55,14 +55,14 @@ export default function Goals(props) {
     // navigation variable
     const navigation = useNavigation();
     // add goal
-    async function _addGoal(goalId) {
+    async function _handleGoal(goalId) {
         console.log('goal id ::=>', goalId);
         app_installation_status = await EncryptedStorage.getItem('@ACCESS_TOKEN');
         if (app_installation_status == null) {
             signOut(false);
         } else {
             navigation.navigate(goalId);
-            console.log('goalId ::=>', goalId);
+            // console.log('goalId ::=>', goalId);
         }
     }
 
@@ -82,7 +82,7 @@ export default function Goals(props) {
             <View style={[Styles.paddingHorizontal16, Styles.marginBottom32]}>
                 {/* goals  cards */}
                 <GoalCard data={GOALS_DATA}
-                    onSelectGoal={_addGoal} />
+                    onPress={_handleGoal} />
             </View>
             </ScrollView>
         </SafeAreaView>

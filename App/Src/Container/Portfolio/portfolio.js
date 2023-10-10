@@ -20,6 +20,7 @@ import PortfolioCard from "../../Components/Cards/portfolio";
 import { HoldingsFilterModal } from "../../Components/Modal";
 import COLOUR from "../../../Theme/colors";
 import { TabHeader } from "../../Components/Header";
+import { EmptyScreen } from "../../Components/EmptyScreen";
 
 HOLDINGS = [
     {
@@ -89,7 +90,7 @@ export default function Portfolio(props) {
     const [holdingsModalVisible, setHoldingsModalVisible] = useState(false);
     const [typeId, setTypeId] = useState(null);
 
-    console.log('typeid', typeId)
+    // console.log('typeid', typeId)
 
     const _handleHoldingModal = (status) => {
         setHoldingsModalVisible(status);
@@ -102,7 +103,7 @@ export default function Portfolio(props) {
     // holding filter ID
     const _handleChangeFilter = async (id) => {
         setTypeId(id);
-        console.log('type', id)
+        // console.log('type', id)
     }
 
     const _handleOrder = () => {
@@ -194,6 +195,14 @@ export default function Portfolio(props) {
                         overScrollMode={'never'}
                         showsVerticalScrollIndicator={false}
                         keyExtractor={(item, i) => `key-${i}`}
+                        // ListEmptyComponent={() => {
+                        //     return (
+                        //         <EmptyScreen 
+                        //         image={require("../../../Assets/images/pending.png")}
+                        //         title={'No portfolio !'}
+                        //         message={'Lorem Ipsum has been the industry's standard dummy text ever since the 1500s'} />
+                        //     )
+                        // }}
                         renderItem={({ item, index }) => {
                             return (
                                 <View style={[Styles.flexOne, Styles.paddingBottom16]}>

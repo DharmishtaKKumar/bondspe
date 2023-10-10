@@ -55,7 +55,7 @@ export default function ForgotPin() {
             setApiLoading(true);
             Keyboard.dismiss();
             setTimeout(() => {
-                navigation.push('verifyotp', { type: 3 });
+                navigation.push('verifyotp', { type: 3, phone: phone });
                 setApiLoading(false);
             }, 1000)
         }
