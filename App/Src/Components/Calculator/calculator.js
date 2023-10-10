@@ -79,14 +79,14 @@ export default function Calculator(props) {
     // sip calculation
     useEffect(() => {
         let monthly_investment = sip; // Monthly investment amount
-        let annual_interest_rate_percent = (props.type == 3) ? sipReturnRate : 10; // Annual interest rate
+        let interest_rate = (props.type == 3) ? sipReturnRate : 10; // Annual interest rate
         let other_fund_interest_rate = 6; // other fund interest rate
         let years = sipTenure; // Number of years
-        let step_up_rate_percent = annualStep; // Annual step-up rate
-        let inflation_rate_percent = 0; // Annual inflation rate
+        let step_up_percent = annualStep; // Annual step-up rate
+        let inflation_rate = 0; // Annual inflation rate
         if (selectedTab == 0) {
-            _calculateSip(monthly_investment, annual_interest_rate_percent, years, step_up_rate_percent, inflation_rate_percent);
-            _calculateSipOtherFund(monthly_investment, other_fund_interest_rate, years, step_up_rate_percent, inflation_rate_percent);
+            _calculateSip(monthly_investment, interest_rate, years, step_up_percent, inflation_rate);
+            _calculateSipOtherFund(monthly_investment, other_fund_interest_rate, years, step_up_percent, inflation_rate);
         }
 
     }, [sipTenure, sip, annualStep, selectedTab, sipReturnRate]);
@@ -95,11 +95,11 @@ export default function Calculator(props) {
     useEffect(() => {
         // calculate lumsum
         let principal_amount = lumpsum;
-        let annual_interest_rate_percent = (props.type == 3) ? lumpsumReturnRate : 10; // Annual interest rate
+        let interest_rate = (props.type == 3) ? lumpsumReturnRate : 10; // Annual interest rate
         let other_fund_interest_rate = 6; // other fund interest rate
         let years = lumpsumTenure; // Number of years
         if (selectedTab == 1) {
-            _calculateLumsum(principal_amount, annual_interest_rate_percent, years);
+            _calculateLumsum(principal_amount, interest_rate, years);
             _calculateLumsumOtherFund(principal_amount, other_fund_interest_rate, years);
         }
 
@@ -124,8 +124,9 @@ export default function Calculator(props) {
 
 
     // calculate sip 
+    // https://www.advisorkhoj.com/tools-and-calculators/sip-with-annual-increase
     function _calculateSip(monthly_investment, annual_interest_rate, years, stepup_rate, inflation_rate) {
-        // console.log('sip calculation variables  :;=>', monthly_investment, annual_interest_rate, years, stepup_rate, inflation_rate);
+        // console.log('sip calculation variables  :;=>', monthly_investment, annual_interest_rate, years, stepup_rate);
         let future_value = 0;
         let monthly_rate = (annual_interest_rate / 12) / 100;
         let totalMonths = years * 12;
@@ -151,9 +152,7 @@ export default function Calculator(props) {
         let total_investment = corpus;
         let total_return = future_value - total_investment;
 
-        // console.log('total_investment::=>', total_investment);
-        // console.log('total_return::=>', total_return);
-        // console.log('future vlaue ::=>', future_value);
+     
         setIndexFund(future_value);
         setTotalAmount(total_investment.toFixed(2));
         setTotalReturn(total_return.toFixed(2));
@@ -164,11 +163,9 @@ export default function Calculator(props) {
 
     }
 
-    // calculate lumsum 
+    // calculate Lumpsum 
     function _calculateLumsum(principal_amount, annual_rate, years) {
-        // Convert the annual rate to decimal
         const rate = annual_rate / 100;
-
         // Calculate the future value
         const future_value = principal_amount * Math.pow(1 + rate, years);
         let total_return = future_value - principal_amount;
@@ -210,7 +207,6 @@ export default function Calculator(props) {
 
     // handle annual step
     function _handleSlider(step, type) {
-        // console.log('type :;=>', type);
         if (type == 1) {
             if (props.type == 3) {
                 if (selectedTab == 0) {
@@ -233,7 +229,7 @@ export default function Calculator(props) {
     }
 
     // handle explore fund
-    function _handleExplorFund() {
+    function _handleExploreFund() {
         navigation.navigate('explorefund');
     }
 
@@ -459,7 +455,7 @@ export default function Calculator(props) {
                         <View style={[Styles.marginTop32, Styles.paddingHorizontal16, Styles.marginBottom16]}>
                             <PrimaryButton label={"Explore fund"}
                                 isDisabled={false}
-                                onPress={() => _handleExplorFund()} />
+                                onPress={() => _handleExploreFund()} />
                         </View>
                     </Fragment>
                 }
