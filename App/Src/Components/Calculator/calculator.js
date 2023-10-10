@@ -125,7 +125,7 @@ export default function Calculator(props) {
 
     // calculate sip 
     function _calculateSip(monthly_investment, annual_interest_rate, years, stepup_rate, inflation_rate) {
-        console.log('sip calculation variables  :;=>', monthly_investment, annual_interest_rate, years, stepup_rate, inflation_rate);
+        // console.log('sip calculation variables  :;=>', monthly_investment, annual_interest_rate, years, stepup_rate, inflation_rate);
         let future_value = 0;
         let monthly_rate = (annual_interest_rate / 12) / 100;
         let totalMonths = years * 12;
@@ -151,16 +151,16 @@ export default function Calculator(props) {
         let total_investment = corpus;
         let total_return = future_value - total_investment;
 
-        console.log('total_investment::=>', total_investment);
-        console.log('total_return::=>', total_return);
-        console.log('future vlaue ::=>', future_value);
+        // console.log('total_investment::=>', total_investment);
+        // console.log('total_return::=>', total_return);
+        // console.log('future vlaue ::=>', future_value);
         setIndexFund(future_value);
         setTotalAmount(total_investment.toFixed(2));
         setTotalReturn(total_return.toFixed(2));
 
         let invest_amount_percent = (total_investment / future_value) * 100;
         setInvestAmountPercent((invest_amount_percent == 'NaN') ? 100 : invest_amount_percent.toFixed(2));
-        console.log('invest_amount_percent ::=>', invest_amount_percent);
+        // console.log('invest_amount_percent ::=>', invest_amount_percent);
 
     }
 
@@ -177,7 +177,7 @@ export default function Calculator(props) {
         setTotalAmount(principal_amount.toFixed(2));
         setTotalReturn(total_return.toFixed(2));
         let invest_amount_percent = (principal_amount / future_value) * 100;
-        console.log('invest_amount_percent ::=>', invest_amount_percent);
+        // console.log('invest_amount_percent ::=>', invest_amount_percent);
         setInvestAmountPercent(invest_amount_percent.toFixed(2));
 
     }
@@ -210,7 +210,7 @@ export default function Calculator(props) {
 
     // handle annual step
     function _handleSlider(step, type) {
-        console.log('type :;=>', type);
+        // console.log('type :;=>', type);
         if (type == 1) {
             if (props.type == 3) {
                 if (selectedTab == 0) {

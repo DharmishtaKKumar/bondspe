@@ -47,7 +47,7 @@ function FileSelector(props) {
                     uri: document.assets[0].uri,
                     type: document.assets[0].type,
                 }
-                console.log('doc :: ',file,type)
+                // console.log('doc :: ',file,type)
                 props.onSelect(file, type);
             } catch (error) {
                 console.log('failed');

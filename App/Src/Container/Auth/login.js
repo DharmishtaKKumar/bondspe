@@ -7,18 +7,19 @@
 */
 
 import React, { useState, useEffect, useRef } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, SafeAreaView, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, SafeAreaView, KeyboardAvoidingView, Keyboard, Platform, Alert } from 'react-native';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import SplashScreen from 'react-native-splash-screen';
 
 // manual import
+import { Service } from '../../../Service';
 import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { Styles, CONSTANTS } from '../../../Theme';
 import { PhoneInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 
 
-export default function Login() {
+export default function Login(props) {
 
     const isFocused= useIsFocused();
     // useRef and navigation  variables
@@ -27,7 +28,7 @@ export default function Login() {
 
 
     // useState variables
-    const [phone, setPhone] = useState('');
+    const [phone, setPhone] = useState(props.route.params?.phone ? props?.route.params?.phone : '');
     const [phoneError, setPhoneError] = useState('');
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
@@ -46,6 +47,7 @@ export default function Login() {
         
 		return subscribe;
 	}, [isFocused]);
+
 
     // clear phone error and handle get otp
     useEffect(() => {
@@ -71,15 +73,12 @@ export default function Login() {
         setFocusId('');
         let valid = _validate();
         if (valid == true) {
-            setApiLoading(true);
             Keyboard.dismiss();
-            setTimeout(() => {
-                navigation.push('verifyotp', { type: 1 });
-                setApiLoading(false);
-            }, 1000)
-
-        }
-    }
+            setApiLoading(true);
+            _login();
+        };
+    };
+    
     // validate 
     function _validate() {
         if (!phone) {
@@ -92,12 +91,52 @@ export default function Login() {
             return false;
         }
         return true;
-    }
+    };
 
     // handle navigation 
     function _handleNavigation() {
-        navigation.navigate('signup', { login: true });
-    }
+        navigation.navigate('signup', { login: true, phone: phone });
+    };
+
+    // API - auth login
+    async function _login() {
+        let country_code= '+91';
+        let get= false;
+        let api= 'auth/get-login-otp';
+        let token = null;
+        let params = {
+            country_code: country_code,     // ==>> Mandatory fields
+            phone_number:  phone,       // ==>> Mandatory fields
+            type: null,     //? 'RESET' -To reset app PIN,   'null' -For normal flow
+        };
+
+        try {
+            let response = await Service(get, api, params, token, true);
+
+            console.log("LogIn response ||", JSON.stringify(response));
+            if (response.status_code == 200) {
+                navigation.navigate('verifyotp', { type: 1, phone: phone, isLogin: true, isReset: false });
+            } else {
+                if (response.status_code != 400) {
+                    Alert.alert('Failed', response.message);
+                    console.log("log-in Failed !!! ||", response.message);
+                };
+
+                //  mobile number is not registered on FINVESTO, navigate to sigUp flow
+                if (response.status_code == 400 && response?.data?.flow == 'SIGNUP') {
+                    navigation.replace('signup', {phone: phone});
+                };
+            };
+
+            setTimeout(()=>{
+                setApiLoading(false);
+            }, 500)
+
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
+    };
 
 
     return (

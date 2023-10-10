@@ -8,10 +8,13 @@
 */
 
 import React, { useState, useEffect, useContext, useRef } from 'react';
-import { SafeAreaView, KeyboardAvoidingView, ScrollView, View, Keyboard } from 'react-native';
+import { SafeAreaView, KeyboardAvoidingView, ScrollView, View, Keyboard, Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 // manual import
+import { Store } from '../../../Store';
+import { Service } from '../../../Service';
 import { Styles, CONSTANTS } from '../../../Theme';
 import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { OTPInput } from '../../Components/FormElement';
@@ -42,6 +45,8 @@ export default function ConfigurePin(props) {
     const [confirmPinError, setConfirmPinError] = useState('');
     const [focusConfirmPin, setFocusConfirmPin] = useState(false);
     const [status, setStatus] = useState(props.route.params.signup);
+    const [refreshToken, setUserRefreshToken] = useState(props.route.params.token);
+    const [isAuthEnrolled, setIsAuthEnrolled] = useState(false);    // to set biometric auth config status
 
 
     useEffect(() => {
@@ -63,17 +68,18 @@ export default function ConfigurePin(props) {
         let valid = _validateFields();
         if (valid) {
             setApiLoading(true);
-            setTimeout(() => {
-                console.log('sign up status ::=>', status);
-                // if (status == true) {
-                //     signIn();
-                // } else {
-                //     navigation.navigate('unlock');
-                // }
-                navigation.navigate('unlock');
+            _onHandleSetPin();
+            // setTimeout(() => {
+            //     console.log('sign up status ::=>', status);
+            //     // if (status == true) {
+            //     //     signIn();
+            //     // } else {
+            //     //     navigation.navigate('unlock');
+            //     // }
+            //     navigation.navigate('unlock');
 
-                setApiLoading(false);
-            }, 1000)
+            //     setApiLoading(false);
+            // }, 1000)
         }
     }
 
@@ -85,6 +91,9 @@ export default function ConfigurePin(props) {
             return false;
         } else if (confirmPin.length != 4) {
             setConfirmPinError('Invalid pin')
+            return false;
+        } else if (confirmPin != pin) {
+            setConfirmPinError("PIN's are not matching")
             return false;
         }
         return true;
@@ -119,6 +128,52 @@ export default function ConfigurePin(props) {
             navigation.navigate('signup');
         }
 
+    };
+
+    async function _navigateToUnlock(refresh_token) {
+        // await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
+        navigation.replace('unlock', { 
+            token: refresh_token, 
+            isLoggedIn: true, 
+            is_configured_user: false
+        });
+    };
+
+    // API - Set pin 
+    async function _onHandleSetPin() {
+            setApiLoading(true);
+            Keyboard.dismiss();
+            let get = false;
+            let api = 'auth/set-pin';
+            let authToken = refreshToken;
+            let params = { pin: pin };
+
+            try {
+                let response = await Service(get, api, params, authToken);
+                console.log('set-pin res ||', {params}, JSON.stringify(response));
+
+                if (response.status_code == 200) {
+                    try {
+                        let refresh_token= refreshToken;
+                        let access_token= response.data.access_token;
+
+                        Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: refresh_token});
+                        Store.dispatch({type: 'SIGN_IN', payload: access_token})
+                        await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
+                        signIn();   // navigating to to signIn stack
+                    } catch (err) {
+                        console.log('Failed to set access token', err);
+                        setApiLoading(false);
+                    }
+                } else {
+                    // show error tost
+                    Alert.alert('Failed', response.message);
+                    setApiLoading(false);
+                }
+            } catch (err) {
+                console.log('Something went wrong while fetching data. ', err);
+                setApiLoading(false);
+            }
     }
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}

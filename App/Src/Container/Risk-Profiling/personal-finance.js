@@ -132,15 +132,15 @@ export default function PersonalFinance() {
 
     // Handle - on continue
     const _handleContinue = () => {
-        console.log('save and continue ==>', `{
-            selected Annual Income : ${selectedAnnualIncome},
-            outStanding Loan Status : ${outStandingLoanStatus},
-            emergency Fund Status : ${emergencyFundStatus} ${emergencyFundStatus === 1 && emergencyTimePeriod}
-            monthly Savings : ${monthlySavings},
-            relatives Dependented : ${relativesDependented},
-        }`);
+        // console.log('save and continue ==>', `{
+        //     selected Annual Income : ${selectedAnnualIncome},
+        //     outStanding Loan Status : ${outStandingLoanStatus},
+        //     emergency Fund Status : ${emergencyFundStatus} ${emergencyFundStatus === 1 && emergencyTimePeriod}
+        //     monthly Savings : ${monthlySavings},
+        //     relatives Dependented : ${relativesDependented},
+        // }`);
         navigation.navigate('riskAssessment');
-            };
+    };
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}

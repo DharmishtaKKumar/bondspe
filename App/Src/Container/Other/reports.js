@@ -61,14 +61,14 @@ export default function Reports(props) {
     }
 
     const _handleStartDate = (start_date) => {
-        console.log('startdate')
+        // console.log('startdate')
         setStartDate(start_date);
     }
 
     const _handleEndDate = (end_date) => {
-        console.log('enddate')
+        // console.log('enddate')
         setEndDate(end_date);
-        console.log('enddate', end_date)
+        // console.log('enddate', end_date)
     }
 
     const validateField = () => {

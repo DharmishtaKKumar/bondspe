@@ -15,11 +15,12 @@ import Config from "react-native-config";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
 
 // manual import
+import { Store } from '../../../Store';
+import { Service } from '../../../Service';
 import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { CustomTextInput, PhoneInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
-import { Store } from '../../../Store';
 
 
 export default function Signup(props) {
@@ -36,7 +37,7 @@ export default function Signup(props) {
     // useState variables
     const [name, setName] = useState('');
     const [nameError, setNameError] = useState('');
-    const [phone, setPhone] = useState('');
+    const [phone, setPhone] = useState(props.route.params?.phone ? props.route.params?.phone : '');
     const [phoneError, setPhoneError] = useState('');
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
@@ -70,7 +71,6 @@ export default function Signup(props) {
 
     // text input functions for focus
     const _onFocusAnimation = (data) => {
-        // console.log('focus id data ::=>', data);
         setFocusId(data);
     };
 
@@ -85,13 +85,10 @@ export default function Signup(props) {
         if (valid == true) {
             setApiLoading(true);
             Keyboard.dismiss();
-            setTimeout(() => {
-                navigation.push('verifyotp', { type: 2 });
-                setApiLoading(false);
-            }, 1000)
-
+            _signIn();
         }
-    }
+    };
+
     // validate 
     function _validate() {
         if (!name) {
@@ -109,16 +106,55 @@ export default function Signup(props) {
             return false;
         }
         return true;
-    }
+    };
 
     // handle navigation 
     function _handleNavigation() {
-        navigation.navigate('login');
-    }
+        navigation.navigate('login', { phone: phone});
+    };
 
     // handle back navigation
     function _handleBackNavigation() {
         navigation.goBack();
+    };
+
+    // API - auth login
+    async function _signIn() {
+        let country_code= '+91';
+        let get= false;
+        let api= 'auth/get-signin-otp';
+        let token = null;
+        let params = {
+            name:  name.trim().replace(/\s{2,}/g, ' '),     // Mandatory fields
+            country_code: country_code,     // Mandatory fields
+            phone_number:  phone,     // Mandatory fields
+            type: null  // 'RESEND' -For resend OTP,   'null' -For normal flow
+        };
+
+        try {
+            let response = await Service(get, api, params, token, true);
+            console.log(" API res ||", {params},     JSON.stringify(response));
+
+            if (response.status_code == 200) {
+                navigation.navigate('verifyotp', { type: 2, phone: phone, isLogin: false, isReset: false });
+            } else {
+
+                if (response.status_code != 400) {
+                    console.log("failure ||", response.message);
+                }
+
+                if (response.status_code == 400 && response?.data?.flow == 'LOGIN') {
+                    navigation.replace('login', {phone: phone});
+                }
+            }
+            setTimeout(()=>{
+                setApiLoading(false);
+            }, 500);
+
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
     }
 
 

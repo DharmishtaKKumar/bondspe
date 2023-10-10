@@ -26,7 +26,7 @@ function FundCard(props) {
     const [type, setType] = useState(props.type);
 
     useEffect(() => {
-        console.log('last item ::=>', props.lastItem);
+        // console.log('last item ::=>', props.lastItem);
         setData(props.data);
         setType(props.type);
         // console.log('data', data)

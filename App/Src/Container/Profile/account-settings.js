@@ -39,7 +39,7 @@ export default function AccountSettings() {
     useEffect(() =>{
         setTimeout(() => {
             Keyboard.dismiss();
-            console.log('gg');
+            // console.log('gg');
         }, 600);
     },[])
 
@@ -54,7 +54,7 @@ export default function AccountSettings() {
 
     const _handleNewPin = (status, data) => {
         if (status) {
-            console.log('new pin data ::=>', data);
+            // console.log('new pin data ::=>', data);
             setNewPin(data);
             setFocusNewPin(false);
             setFocusConfirmPin(true);
@@ -64,7 +64,7 @@ export default function AccountSettings() {
 
     const _handleConfirmPin = (status, data) => {
         if (status) {
-            console.log('new pin data ::=>', data);
+            // console.log('new pin data ::=>', data);
             setConfirmPin(data);
             setFocusConfirmPin(true);
         }

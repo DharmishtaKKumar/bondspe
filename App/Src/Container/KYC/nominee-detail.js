@@ -83,7 +83,7 @@ export default function NomineeDetail(props) {
         let nominee_validation = [];
         let nominee_errors = {};
         for (let i = 0; i < local_nominees.length; i++) {
-            console.log('local_nominees :;=>', local_nominees[i]['dateOfBirth'].length);
+            // console.log('local_nominees :;=>', local_nominees[i]['dateOfBirth'].length);
             nominee_errors = {};
             if (addNominee == 2) {
                 _handleNavigation();
@@ -101,7 +101,7 @@ export default function NomineeDetail(props) {
             nominee_validation.push(nominee_errors);
             setNomineeErrors(nominee_validation);
         }
-        console.log('submit', nomineeData)
+        // console.log('submit', nomineeData)
     }
 
     // handel navigation 
@@ -118,7 +118,7 @@ export default function NomineeDetail(props) {
         let prev_data = [...nomineeData];
         prev_data.push(EMPTY_NOMINEE);
         setNomineeData(prev_data);
-        console.log('this is nominee data  ::=>', prev_data);
+        // console.log('this is nominee data  ::=>', prev_data);
     }
 
     // handel nominee modal
@@ -128,7 +128,7 @@ export default function NomineeDetail(props) {
 
     //deleting the nominee
     const _deleteNominee = (id, index) => {
-        console.log('delete', id, nomineeData)
+        // console.log('delete', id, nomineeData)
         let prev_data = [...nomineeData];
         let delete_index = prev_data.findIndex((item, index) => index == id);
         if (delete_index != -1) {
@@ -136,7 +136,7 @@ export default function NomineeDetail(props) {
             setNomineeData([...prev_data]);
             nomineeRef.current = [...prev_data];
         }
-        console.log('prev_data', prev_data)
+        // console.log('prev_data', prev_data)
     }
 
     return (

@@ -533,7 +533,9 @@ export default function App() {
 
     const authContext = React.useMemo(() => ({
         signIn: async data => {
-            dispatch({ type: 'SIGN_IN', token: 'dummy-auth-token' });
+            let auth_token= await Store.getState().Reducer.USER_TOKEN;
+
+            dispatch({ type: 'SIGN_IN', token: auth_token });
         },
         signOut: async (is_force_logout) => {
             console.log('sign out function is working');
@@ -560,10 +562,12 @@ export default function App() {
             let app_installation_status = null;
             try {
                 app_installation_status = await EncryptedStorage.getItem('@NEW_USER');
-                user_token = await EncryptedStorage.getItem('@ACCESS_TOKEN');
+                user_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
                 if (user_token != null) {
+                    await Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: user_token});
                     dispatch({ type: 'UNLOCK', unlock: true, token: user_token });
                 } else {
+                    console.log('app_installation_status ||', app_installation_status);
                     dispatch({ type: 'RESTORE_TOKEN', token: null, appInstallationStatus: app_installation_status });
                 }
 
@@ -573,7 +577,7 @@ export default function App() {
         };
         bootstrapAsync();
     }, []);
-
+    console.log("state.appInstallationStatus ||", state.appInstallationStatus);
     return (
         <ReduxProvider store={Store}>
             <AuthContext.Provider value={authContext}>
