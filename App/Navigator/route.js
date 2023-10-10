@@ -22,7 +22,7 @@ import { FundDetail, Funds, FundSummary } from '../Src/Container/Funds';
 import { EditSip, Listing } from '../Src/Container/SIP';
 import { OrderDetail, OrdersListing } from '../Src/Container/Order';
 import { Profile, AccountSettings, Notification } from '../Src/Container/Profile';
-import { CreateTicket, Nominees, Refer, Reports, Support } from '../Src/Container/Other';
+import { ConnectivityError, CreateTicket, Nominees, Refer, Reports, Support } from '../Src/Container/Other';
 import { Portfolio } from '../Src/Container/Portfolio';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin } from '../Src/Container/Auth';
 import { Store } from '../Store';
@@ -448,7 +448,12 @@ function SingIn() {
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
-
+            <Stack.Screen name='connectivityError'
+                component={ConnectivityError}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
             <Stack.Screen name='createTicket'
                 component={CreateTicket}
                 options={{

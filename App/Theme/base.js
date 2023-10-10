@@ -1516,9 +1516,6 @@ heightWidth44: {
 	width197: {
 		width: CONSTANTS.Width197
 	},
-	width210: {
-		width: CONSTANTS.Width210
-	},
 	width200: {
 		width: CONSTANTS.Width200
 	},
@@ -1530,6 +1527,12 @@ heightWidth44: {
 	},
 	width207: {
 		width: CONSTANTS.Width207
+	},
+	width210: {
+		width: CONSTANTS.Width210
+	},
+	width216: {
+		width: CONSTANTS.Width216
 	},
 	width231: {
 		width: CONSTANTS.Width231
@@ -1750,6 +1753,9 @@ heightWidth44: {
 	height156: {
 		height: CONSTANTS.Width156
 	},
+	height158: {
+		height: CONSTANTS.Width158
+	},
 	height171: {
 		height: CONSTANTS.Width171
 	},
@@ -1761,6 +1767,9 @@ heightWidth44: {
 	},
 	height177: {
 		height: CONSTANTS.Width177
+	},
+	height178: {
+		height: CONSTANTS.Width178
 	},
 	height186: {
 		height: CONSTANTS.Width186

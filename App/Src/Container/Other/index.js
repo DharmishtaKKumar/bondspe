@@ -15,5 +15,6 @@ import CreateTicket from "./create-ticket";
 import FAQ from "./faq";
 import UpdatePhoneModal from "./update-phone";
 import Reports from "./reports";
+import ConnectivityError from "./connectivity-error";
 
-export { Refer, Nominees, AboutUs, Calculators, Support, CreateTicket, FAQ, UpdatePhoneModal, Reports };
+export { Refer, Nominees, AboutUs, Calculators, Support, CreateTicket, FAQ, UpdatePhoneModal, Reports, ConnectivityError };

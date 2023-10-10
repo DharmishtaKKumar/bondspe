@@ -4,10 +4,11 @@
  * Description : index file for the banner
  * Author URI : https://evoqins.com
  * Integrations :
- * Veriosn : v1.1
+ * Version : v1.1
 */
 
 import AuthBanner from "./auth-banner";
 import Statusbar from "../Banner/status-bar";
+import HomeBanner from "./home-banner";
 
-export { AuthBanner, Statusbar }
+export { AuthBanner, Statusbar, HomeBanner}

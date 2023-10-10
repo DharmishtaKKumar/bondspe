@@ -34,11 +34,11 @@ export default function TabHeader(props) {
     }
 
     return (
-        <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginHorizontal16,Styles.paddingVertical8, (props.type != 2) && Styles.marginTop16]}>
+        <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginHorizontal16, Styles.paddingVertical8, (props.type != 2) && Styles.marginTop16]}>
             <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter]}>
                 {/* drawer navigation */}
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    hitSlop= {{ left: 10, right: 10,bottom: 10, top: 10 }}
+                    hitSlop={{ left: 10, right: 10, bottom: 10, top: 10 }}
                     onPress={_openDrawer}>
                     <Icon name={'menu'}
                         size={CONSTANTS.Width24}
@@ -51,7 +51,7 @@ export default function TabHeader(props) {
                         <Text style={[Styles.fontSize18, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack, Styles.marginHorizontal16, Styles.marginVertical16]}>
                             {props.title}
                         </Text>
-                    :
+                        :
                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack, Styles.marginLeft8]}
                             numberOfLines={1}>
                             Hello John Doe,
@@ -60,12 +60,19 @@ export default function TabHeader(props) {
             </View>
 
             {/* check notification */}
-            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                onPress={_navigateTo}>
-                <Icon name={'notification'}
-                    size={CONSTANTS.Width24}
-                    color={COLORS.BLACK} />
-            </TouchableOpacity>
+            {
+                (props.type != 2) &&
+                <View>
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        onPress={_navigateTo}>
+                        <Icon name={'notification'}
+                            size={CONSTANTS.Width24}
+                            color={COLORS.BLACK} />
+                    </TouchableOpacity>
+                </View>
+            }
+
+
         </View>
     )
 }

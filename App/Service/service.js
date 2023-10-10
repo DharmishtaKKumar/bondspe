@@ -65,7 +65,7 @@ var Service = async function (isGet, api, params, auth_token) {
         } else {  // post methods
             return await await axios.post(API_URL, params, {
                 headers: {
-                    'Authorization': "bearer " + auth_token,
+                    'Authorization': "bearer "+ auth_token,
                     'Content-Type': 'application/json',
                 }
             })
@@ -91,13 +91,13 @@ var Service = async function (isGet, api, params, auth_token) {
                     } else if (error.response.status === 500) {
                         // internal server error
                         return {
-                            'status': 'error',
+                        'status': 'error',
                             'message': 'Something went wrong',
                             'data': null
                         }
                     } else {
                         // request not found
-                        // console.log("err : ", error, API_URL)
+                        // console.log(“err : “, error, API_URL)
                         return {
                             'status': 'error',
                             'message': 'Something went wrong',
@@ -114,5 +114,6 @@ var Service = async function (isGet, api, params, auth_token) {
         }
     }
 };
-
 module.exports = Service;
+
+
