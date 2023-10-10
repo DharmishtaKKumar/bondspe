@@ -28,7 +28,7 @@ const GOALS_DATA = [
     {
         id: 1,
         imageUrl: require('../../../Assets/images/studies.png'),
-        goal: 'studies'
+        goal: 'kidsEducation'
     },
     {
         id: 2,
@@ -38,12 +38,12 @@ const GOALS_DATA = [
     {
         id: 3,
         imageUrl: require('../../../Assets/images/car_goal.png'),
-        goal: 'studies'
+        goal: 'carGoal'
     },
     {
         id: 4,
         imageUrl: require('../../../Assets/images/emergency.png'),
-        goal: 'emergency'
+        goal: 'emergencyFund'
     }
 ];
 

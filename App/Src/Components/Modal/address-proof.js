@@ -40,9 +40,8 @@ export default function AddressProof(props) {
     const [modalVisible, setModalVisible] = useState(props.show);
 
     useEffect(() => {
-        setData(props.data);
         setSelectedId(props.selectedId);
-    }, [props.selectedId, props.data]);
+    }, [props.selectedId]);
 
 
     //close modal
@@ -80,7 +79,7 @@ export default function AddressProof(props) {
                             onPress={() => _onClose()}
                             size={CONSTANTS.Width20}
                             color={COLORS.BLACK}
-                            style={[Styles.backgroundColorTealishBlue, Styles.marginRight16, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
+                            style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
                     </View>
 
                     <FlatList data={ADDRESS_PROOF}
@@ -91,7 +90,7 @@ export default function AddressProof(props) {
                             return (
                                 //  selection of item
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    style={[Styles.row, Styles.alignItemsCenter, item.id == selectedId ? Styles.backgroundColorJungleGreen : Styles.backgroundColorWhite, Styles.paddingBottom14]}
+                                    style={[Styles.row, Styles.alignItemsCenter, Styles.paddingBottom14]}
                                     onPress={() => _handleSelect(item)}>
                                     {
                                         (item.id == selectedId) &&
