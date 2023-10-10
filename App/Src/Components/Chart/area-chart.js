@@ -7,7 +7,7 @@
 */
 
 import React, { useRef, memo, useState, useEffect, Fragment } from "react";
-import { View, Text, Image, FlatList, TouchableOpacity } from 'react-native';
+import { View, Text, Image, FlatList, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { Chart, VerticalAxis, HorizontalAxis, Line } from 'react-native-responsive-linechart'
 
 const data1 = [
@@ -102,10 +102,37 @@ function AreaChart(props) {
     const lineRef = useRef();
 
     //useState variables
-    const [selectedTenure, setSelectedTenure] = useState(null)
+    const [selectedTenure, setSelectedTenure] = useState(null);
+    const [maxValue, setMaxValue] = useState('');
+    const [minValue, setMinValue] = useState('');
+    const [chartData, setChartData] = useState([]);
+    const [isApiLoading, setApiLoading] = useState(props.apiLoading)
 
+
+    useEffect(() => {
+        console.log('this is props data :=>', props.data);
+        let max_value = Math.max.apply(null, props.data);
+        let min_value = Math.min.apply(null, props.data);
+        console.log('max_value ::=>', max_value);
+
+        let data = props.data;
+        let temp_array = [];
+        for (let i = 0; i < data.length; i++) {
+            temp_array.push({ 'x': i, 'y': data[i] });
+        }
+        setChartData(temp_array);
+        console.log('temp_array :=>', temp_array);
+    }, [props.data]);
+
+
+    // handle chart loading
+
+    useEffect(() => {
+        setApiLoading(props.apiLoading);
+    }, [props.apiLoading])
 
     const _handleTenure = (id) => {
+        props.handleFilter(id);
         setSelectedTenure(id);
         lineRef.current?.setTooltipIndex(0);
     }
@@ -129,71 +156,79 @@ function AreaChart(props) {
     return (
         <View style={[Styles.height288, Styles.margin16, Styles.marginLeft16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
 
-            <View style={[Styles.marginTop16, Styles.row, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
-                <Text style={[Styles.fontSize24, Styles.lineHeight29, Styles.poppinsMedium, Styles.colorLiteGreen]}>
-                    78.98%
-                </Text>
-                <View style={[Styles.paddingLeft8, Styles.alignSelfFlexEnd]}>
-                    <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack]}>
-                        3Y Returns
-                    </Text>
-                </View>
-            </View>
+            {
+                (isApiLoading) ?
+                    <View style={[Styles.flexOne, Styles.center]}>
+                        <ActivityIndicator size="large" />
+                    </View>
 
-            <Fragment>
-                <Chart
-                    style={[Styles.height164, Styles.marginRight8]}
-                    xDomain={{ min: 0, max: 10 }}
-                    yDomain={{ min: 0, max: 30 }}
-                    padding={{ left: 20, top: 10, bottom: 10, right: 10 }}
-                    disableGestures={true}>
+                    :
+                    <View>
+                        <View style={[Styles.marginTop16, Styles.row, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                            <Text style={[Styles.fontSize24, Styles.lineHeight29, Styles.poppinsMedium, Styles.colorLiteGreen]}>
+                                78.98%
+                            </Text>
+                            <View style={[Styles.paddingLeft8, Styles.alignSelfFlexEnd]}>
+                                <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack]}>
+                                    3Y Returns
+                                </Text>
+                            </View>
+                        </View>
+
+                        <Fragment>
+                            <Chart
+                                style={[Styles.height164, Styles.marginRight8]}
+                                xDomain={{ min: 0, max: 10 }}
+                                yDomain={{ min: 0, max: 20 }}
+                                padding={{ left: 20, top: 10, bottom: 10, right: 10 }}
+                                disableGestures={true}>
 
 
-                    <VerticalAxis
-                        theme={{
-                            axis: {
-                                stroke: { color: COLORS.LIGHT_GREYISH, width: 1 }
-                            },
-                            labels: { visible: false },
-                            ticks: { visible: false },
+                                <VerticalAxis
+                                    theme={{
+                                        axis: {
+                                            stroke: { color: COLORS.LIGHT_GREYISH, width: 1 }
+                                        },
+                                        labels: { visible: false },
+                                        ticks: { visible: false },
 
-                        }}
-                    />
+                                    }}
+                                />
 
-                    <HorizontalAxis
-                        tickCount={7}
-                        theme={{
-                            axis: {
-                                stroke: { color: COLORS.LIGHT_GREYISH, width: 1 }
-                            },
-                            labels: { visible: false },
-                            ticks: { visible: false },
-                            grid: {
-                                stroke: { color: COLORS.LIGHT_GREYISH, width: 1, dashArray: [5] }
-                            }
-                        }}
-                    />
+                                <HorizontalAxis
+                                    tickCount={7}
+                                    theme={{
+                                        axis: {
+                                            stroke: { color: COLORS.LIGHT_GREYISH, width: 1 }
+                                        },
+                                        labels: { visible: false },
+                                        ticks: { visible: false },
+                                        grid: {
+                                            stroke: { color: COLORS.LIGHT_GREYISH, width: 1, dashArray: [5] }
+                                        }
+                                    }}
+                                />
 
-                    <Line data={data1}
-                        smoothing={'cubic-spline'}
-                        ref={lineRef}
-                        theme={{
-                            stroke: { color: COLORS.BLUE, width: 2 },
-                            // scatter: {
-                            //     selected: { width: 1, height: 100, rx: 8, color: COLORS.BLUE, dashArray: [7]},
-                            // },
+                                <Line data={chartData}
+                                    smoothing={'cubic-spline'}
+                                    ref={lineRef}
+                                    theme={{
+                                        stroke: { color: COLORS.BLUE, width: 2 },
+                                        labels: { visible: false },
+                                        ticks: { visible: false },
+                                    }}
+                                    initialTooltipIndex={0}
+                                    tooltipComponent={<CustomToolTip />}
+                                />
+                            </Chart>
 
-                            labels: { visible: false },
-                            ticks: { visible: false },
-                        }}
-                        initialTooltipIndex={0}
-                        tooltipComponent={<CustomToolTip />}
-                    />
-                </Chart>
+                        </Fragment>
 
-            </Fragment>
 
-            <View style={[Styles.paddingVertical8, Styles.height52, Styles.marginHorizontal16, Styles.alignSelfCenter, Styles.backgroundColorWhite, Styles.borderRadius16]}>
+                    </View>
+            }
+
+            <View style={[Styles.paddingVertical8, Styles.height52, Styles.marginHorizontal16, Styles.alignSelfCenter, Styles.backgroundColorWhite, Styles.borderRadius16,(isApiLoading)&& Styles.marginBottom12]}>
                 <FlatList data={FILTERDATA}
                     horizontal={true}
                     keyExtractor={(item, i) => `key-${i}`}
@@ -213,6 +248,7 @@ function AreaChart(props) {
                         )
                     }} />
             </View>
+
 
         </View>
 
