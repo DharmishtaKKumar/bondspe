@@ -6,7 +6,7 @@
  *   Version : v1.1
  */
 
-import React, { useState} from "react";
+import React, { useState } from "react";
 import { View, Text, TouchableOpacity, Modal, ImageBackground, Image } from 'react-native';
 
 import { CONSTANTS, Styles } from "../../../Theme";
@@ -16,6 +16,11 @@ export default function OrderStatusModal(props) {
     const [visible, setVisible] = useState(props.show);
     const [type, setType] = useState(props.type);
 
+
+    // handle  modal
+    function _handleModal(){
+        props.onClose();
+    }
 
     return (
         <Modal
@@ -34,7 +39,7 @@ export default function OrderStatusModal(props) {
                                 resizeMode="contain"
                                 style={[Styles.width173, Styles.height156, Styles.marginTop8]} />
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize20, Styles.marginTop16,
-                                (type == 1) ? Styles.colorDarkGreen : (type == 2) ? Styles.colorTomatoRed : Styles.colorOrangeYellow]}>
+                            (type == 1) ? Styles.colorDarkGreen : (type == 2) ? Styles.colorTomatoRed : Styles.colorOrangeYellow]}>
                                 {(type == 1) ? 'Payment successful' : (type == 2) ? 'Payment  failed' : 'Payment Pending'}
                             </Text>
                             <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.colorDarkishGrey, Styles.marginTop8, Styles.textAlignCenter, Styles.paddingHorizontal16]}>
@@ -45,6 +50,7 @@ export default function OrderStatusModal(props) {
                         </View>
                         <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24]}>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={_handleModal}
                                 style={[Styles.width160, Styles.height48, Styles.borderWidth1,
                                 Styles.borderRadius24, Styles.borderColorTealishBlue, Styles.center]}>
                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18, Styles.colorBlack, Styles.paddingVertical6]}>
@@ -52,6 +58,7 @@ export default function OrderStatusModal(props) {
                                 </Text>
                             </TouchableOpacity>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={_handleModal}
                                 style={[Styles.width160, Styles.height48, Styles.borderWidth1, Styles.borderRadius24,
                                 Styles.center, Styles.backgroundColorBlue]}>
                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18, Styles.colorWhite, Styles.paddingVertical6]}>

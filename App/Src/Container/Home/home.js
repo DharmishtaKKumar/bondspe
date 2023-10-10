@@ -88,13 +88,9 @@ const GOAL_DATA = [
     }
 ];
 
-const CALCULATOR_DATA = [
-    {
-        sip: 1000,
-        lumpsum: 1000,
-        tenure: 15
-    }
-]
+
+
+
 
 
 export default function Home() {
@@ -108,6 +104,7 @@ export default function Home() {
     // useState variables
     const [showWelcomeModal, setShowWelcomeModal] = useState(false);
     const [showIndexFundModal, setShowIndexFundModal] = useState(false);
+    const [calculatorData, setCalculatorData] = useState([{ sip: 1000, lumpsum: 1000, sip_tenure: 15, lumpsum_tenure: 15, annual_step: 0 }]);
 
     // hide splashScreen 
     useEffect(() => {
@@ -173,7 +170,7 @@ export default function Home() {
     }
 
     // handel kyc navigation
-    function _handleKycNavigation(){
+    function _handleKycNavigation() {
         console.log('handel kyc navigation ');
     }
 
@@ -188,9 +185,9 @@ export default function Home() {
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
-                 {/* tab header */}
-                 <TabHeader type={2}     //? Header tab updated with 'drawer-screen' and 'notification' buttons
-                        title={'Hello John Doe,'} />
+                {/* tab header */}
+                <TabHeader type={2}     //? Header tab updated with 'drawer-screen' and 'notification' buttons
+                    title={'Hello John Doe,'} />
                 <ScrollView bounces={false}
                     overScrollMode={'never'}
                     keyboardShouldPersistTaps={'always'}
@@ -315,8 +312,7 @@ export default function Home() {
 
                     {/* sip/ lumpsum calculator */}
                     <View style={[Styles.marginTop24]}>
-                        <Calculator type={1}
-                        />
+                        <Calculator type={1}/>
                     </View>
 
 

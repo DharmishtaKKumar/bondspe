@@ -14,7 +14,7 @@ import { useNavigation } from "@react-navigation/native";
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
-import { CustomHeader} from "../../Components/Header";
+import { CustomHeader } from "../../Components/Header";
 import { AmountTextInput, CustomerSlider, SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { _formatToRupees } from "../../../Helper/converter";
@@ -155,8 +155,11 @@ export default function GoalSummary(props) {
     }
 
     // handle calculation
-    function _handleCalculation() {
-        console.log('handle calculation');
+    function _handleInvestNow() {
+        navigation.navigate('fundSummary', {
+            data: {
+            }
+        });
     }
 
     // handle profile risk 
@@ -166,7 +169,7 @@ export default function GoalSummary(props) {
 
     // handle fund detail
     function _handleFundDetail(data) {
-        navigation.navigate('fundDetail', { data: data });
+        navigation.navigate('fundDetail', { data: data, status: true });
 
     }
     return (
@@ -405,7 +408,7 @@ export default function GoalSummary(props) {
                     <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16]}>
                         <PrimaryButton label={"Invest now"}
                             loading={null}
-                            onPress={() => _handleCalculation()} />
+                            onPress={() => _handleInvestNow()} />
                     </View>
                 </ScrollView>
             </KeyboardAvoidingView>
