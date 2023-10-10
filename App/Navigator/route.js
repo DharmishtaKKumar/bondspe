@@ -528,7 +528,8 @@ export default function App() {
 
     const authContext = React.useMemo(() => ({
         signIn: async data => {
-            let auth_token= Store.getState().EQPLUS.USER_TOKEN;
+            let auth_token= await Store.getState().Reducer.USER_TOKEN;
+            console.log('ss ||', auth_token);
             dispatch({ type: 'SIGN_IN', token: auth_token });
         },
         signOut: async (is_force_logout) => {

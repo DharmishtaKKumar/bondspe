@@ -70,7 +70,7 @@ export default function DrawerContent({ navigation }) {
         try {
             let user_token = null;
             // user_token = await EncryptedStorage.getItem('@ACCESS_TOKEN');
-            user_token = await Store.getState().EQPLUS.USER_TOKEN;
+            user_token = await Store.getState().Reducer.USER_TOKEN;
             if (user_token != null) {
                 setLogStatus(true);
             }

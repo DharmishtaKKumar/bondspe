@@ -13,7 +13,7 @@ import { Store } from '../Store';
 
 var Service = async function (isGet, api, params, auth_token) {
     if (auth_token == undefined) {
-        auth_token = Store.getState().EQPLUS.USER_TOKEN;
+        auth_token = Store.getState().Reducer.USER_TOKEN;
     }
 
     try {

@@ -14,6 +14,7 @@ import Orientation from 'react-native-orientation-locker';
 import { useNavigation } from '@react-navigation/native';
 
 // manual import
+import { Store } from '../../../Store';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { SectionTitle, } from '../../Components/FormElement';
 import { WelcomeModal, IndexFundModal } from '../../Components/Modal';
@@ -115,7 +116,8 @@ export default function Home() {
 
     // add goal
     async function _addGoal(goalId) {
-        app_installation_status = await EncryptedStorage.getItem('@ACCESS_TOKEN');
+        let app_installation_status = await Store.getState().Reducer.USER_TOKEN;
+        
         if (app_installation_status == null) {
             signOut(false);
         } else {

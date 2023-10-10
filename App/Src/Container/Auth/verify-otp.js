@@ -10,6 +10,7 @@
 import React, { useState, useEffect } from 'react';
 import { SafeAreaView, KeyboardAvoidingView, ScrollView, View, Text, TouchableOpacity, Keyboard, Platform, Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 // manual import
 import { Service } from '../../../Service';

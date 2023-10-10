@@ -8,14 +8,14 @@
 */
 
 import React, { useState, useEffect, useContext } from 'react';
-import { Text, TouchableOpacity, View, KeyboardAvoidingView, ScrollView, Keyboard, Platform, Alert } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { Text, TouchableOpacity, View, KeyboardAvoidingView, ScrollView, Keyboard, Platform, Alert, ActivityIndicator } from 'react-native';
+import { useNavigation, useIsFocused } from '@react-navigation/native';
 import EncryptedStorage from 'react-native-encrypted-storage';
 
 // manual import
 import { Store } from '../../../Store';
 import { Service } from '../../../Service';
-import { Styles, CONSTANTS } from '../../../Theme';
+import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
@@ -24,10 +24,13 @@ import SplashScreen from 'react-native-splash-screen';
 import SafeAreaView from 'react-native-safe-area-view';
 
 
+
 export default function Unlock(props) {
 
     // navigation variable
     const navigation = useNavigation();
+    const isFocused = useIsFocused();
+
 
     // context variable
     const { signIn } = useContext(AuthContext);
@@ -39,7 +42,6 @@ export default function Unlock(props) {
     const [loading, setLoading] = useState(true);
     const [pinError, setPinError] = useState('');
     const [status, setStatus] = useState(props.route.params?.login);
-    const [authToken, setAuthToken] = useState(Store.getState().EQPLUS.USER_TOKEN);
     const [refreshToken, setUserRefreshToken] = useState(props.route.params?.token ? props.route.params.token : null);
     const [validatingToken, setTokenStatus] = useState(false);
 
@@ -48,6 +50,14 @@ export default function Unlock(props) {
         SplashScreen.hide();
         setPin('');
     }, [])
+
+    useEffect(() => {
+		const subscribe = navigation.addListener('focus', () => {
+            setLoading(true)
+            _getRefreshToken();
+		})
+		return subscribe;
+	}, [isFocused]);
 
     useEffect(() => {
         if (pin.length > 3) {
@@ -65,24 +75,17 @@ export default function Unlock(props) {
     //         _getRefreshToken();
     //     } else if (props.route.params?.is_configured_user == true) {
     //         setTokenStatus(true);
-    //         _verifyRefreshToken(props.route.params.token); // verify the refresh token
+    //         _validateRefreshToken(props.route.params.token); // verify the refresh token
     //     }
     // }, [props.route.params]);
 
-    useEffect(()=> {
-        setLoading(true)
-        _getRefreshToken();
-    },[])
 
     // function - get refresh-token
     async function _getRefreshToken() {     
-        let refresh_token = null;
-        try {
-            refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
-            _verifyRefreshToken(refresh_token); // verify the refresh token
-        } catch (error) {
-            console.log('Unable to find refresh token ::', error);
-            _forceLogin();
+        let refresh_token = refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
+    
+        if (refresh_token != null) {
+            _validateRefreshToken(refresh_token); // verify the refresh token
         }
     };
 
@@ -100,11 +103,6 @@ export default function Unlock(props) {
             setApiLoading(true);
 
             _confirmPIN();
-            // setTimeout(() => {
-            //     signIn();
-            //     setApiLoading(false);
-            //     _handleToken();
-            // }, 1000)
         }
     }
 
@@ -153,35 +151,31 @@ export default function Unlock(props) {
     };
 
     // API - Create access token
-    async function _verifyRefreshToken(refresh_token) {
-        let unlock_status = await EncryptedStorage.getItem('@UNLOCK_STATUS');
+    async function _validateRefreshToken(refresh_token) {
         let get = true;
         let api = 'auth/validate-refresh-token';
         let authToken = refresh_token;
         let params= null
-        // let params = {
-        //     'refresh_token': refresh_token
-        // };
 
         try {
             let response = await Service(get, api, params, authToken);
-            console.log("tok || ",{params}, JSON.stringify(response));
+
             if (response.status_code == 200) {
-                setTokenStatus(false);
+                Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: refreshToken});
+                setUserRefreshToken(refresh_token);
+                setLoading(false);
 
             } else {
-                // try {
-                //     await EncryptedStorage.removeItem('@REFRESH_TOKEN');
-                // } catch (e) {
-                //     console.log("Error in refresh token --- ", e)
-                // }
-                // await EncryptedStorage.clear();
-                // Store.dispatch({ type: 'SIGN_IN', payload: null });
-                // Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: null});
-                // Store.dispatch({ type: 'PROFILE', data: {} });
-                // Store.dispatch({ type: 'SIGNUP_DATA', payload: [] });
-                // _forceLogin()
-               
+                try {
+                    await EncryptedStorage.removeItem('@REFRESH_TOKEN');
+                } catch (e) {
+                    console.log("Error in refresh token --- ", e)
+                }
+                await EncryptedStorage.clear();
+                Store.dispatch({ type: 'SIGN_IN', payload: null });
+                Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: null});
+                Store.dispatch({ type: 'PROFILE', data: {} });
+                _forceLogin() 
             }
             setLoading(false);
         } catch (err) {
@@ -192,7 +186,6 @@ export default function Unlock(props) {
 
     // API - Confirm PIN
     async function _confirmPIN() {
-        // setInvalidPin(false)
         let get = false;
         let api = 'auth/verify-pin';
         let token = refreshToken;
@@ -206,17 +199,10 @@ export default function Unlock(props) {
 
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'SIGN_IN', payload: response.data.access_token });
+                await EncryptedStorage.setItem('@REFRESH_TOKEN', refreshToken );
 
-                // ---------- UNLOCK FLOW ------------ //
-                await Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: props.route.params.token});
-                await EncryptedStorage.setItem('@REFRESH_TOKEN', props.route.params.token );
-
-                setTimeout(() => {
-                    // navigation.navigate('home');
-                    signIn();
-                    setApiLoading(false);   // prevent loader get false navigation get delay from timeOut
-                }, 300);
-
+                signIn();
+                setApiLoading(false);   // prevent loader get false navigation get delay from timeOut
             } else if (response.status_code == 400) {
                 Alert.alert('Failed', response.message)
                 // setInvalidPin(true);
@@ -244,52 +230,62 @@ export default function Unlock(props) {
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
+                    {
+                        !loading ?
+                            <>
+                                <ScrollView style={[Styles.flexOne]}
+                                    keyboardShouldPersistTaps={'always'}
+                                    bounces={false}
+                                    showsVerticalScrollIndicator={false}
+                                    contentContainerStyle={[Styles.flexGrowOne]}
+                                    overScrollMode={'never'}>
+                                        <View style={[]}>
+                                            {/* auth banner */}
+                                            <AuthBanner backButton={(status) ? true : false}
+                                                imageurl={require("../../../Assets/images/authbg3.png")}
+                                                title={"Glad to have you back!"}
+                                                subtitle={`Enter your secret pin to continue ${"\n"}You almost there`}
+                                                onPress={_handleNavigation} />
 
-                <ScrollView style={[Styles.flexOne]}
-                    keyboardShouldPersistTaps={'always'}
-                    bounces={false}
-                    showsVerticalScrollIndicator={false}
-                    contentContainerStyle={[Styles.flexGrowOne]}
-                    overScrollMode={'never'}>
-                    <View style={[]}>
-                        {/* auth banner */}
-                        <AuthBanner backButton={(status) ? true : false}
-                            imageurl={require("../../../Assets/images/authbg3.png")}
-                            title={"Glad to have you back!"}
-                            subtitle={`Enter your secret pin to continue ${"\n"}You almost there`}
-                            onPress={_handleNavigation} />
+                                            {/* new pin input */}
+                                            <View style={[Styles.marginTop16]}>
+                                                <OTPInput onChangeOTP={_handleNewPin}
+                                                    maxLength={4}
+                                                    label={"Enter your pin*"}
+                                                    error={pinError} />
+                                            </View>
+                                        </View>
+                                </ScrollView>
+                                <View style={[Styles.marginBottom24]}>
+                                    {/* Continue button */}
+                                    <View style={[Styles.paddingHorizontal16, (pin.length != 4) && Styles.opacity64]}>
+                                        <PrimaryButton label={"Continue"}
+                                            loading={apiLoading}
+                                            isDisabled={pin.length != 4}
+                                            onPress={() => _handleConfirm()} />
+                                    </View>
 
-                        {/* new pin input */}
-                        <View style={[Styles.marginTop16]}>
-                            <OTPInput onChangeOTP={_handleNewPin}
-                                maxLength= {4}
-                                label={"Enter your pin*"}
-                                error={pinError} />
-                        </View>
-                    </View>
-                </ScrollView>
+                                    <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
+                                        <TouchableOpacity onPress={_handleForgotPin} activeOpacity={CONSTANTS.activeOpacity}>
+                                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue]}>
+                                                Forgot pin?
+                                            </Text>
+                                        </TouchableOpacity>
 
-                <View style={[Styles.marginBottom24]}>
-                    {/* Continue button */}
-                    <View style={[Styles.paddingHorizontal16, (pin.length != 4) && Styles.opacity64]}>
-                        <PrimaryButton label= {"Continue"}
-                            loading= {apiLoading}
-                            isDisabled= {pin.length != 4}
-                            onPress={() => _handleConfirm()} />
-                    </View>
-
-                    <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
-                        <TouchableOpacity onPress={_handleForgotPin} activeOpacity={CONSTANTS.activeOpacity}>
-                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue]}>
-                                Forgot pin?
-                            </Text>
-                        </TouchableOpacity>
-
-                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter, Styles.marginLeft8]}>
-                            Need help
-                        </Text>
-                    </View>
-                </View>
+                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter, Styles.marginLeft8]}>
+                                            Need help
+                                        </Text>
+                                    </View>
+                                </View>
+                            </>
+                        :
+                            <View style={[Styles.flexGrowOne, Styles.center]}>
+                                <ActivityIndicator color={COLORS.BLUE}
+                                    size={'small'} />
+                            </View>
+                    }
+                    <>
+                    </>
             </KeyboardAvoidingView>
         </SafeAreaView >
     )

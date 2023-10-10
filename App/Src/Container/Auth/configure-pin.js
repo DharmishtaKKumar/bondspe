@@ -158,22 +158,9 @@ export default function ConfigurePin(props) {
                         let access_token= response.data.access_token;
 
                         Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: refresh_token});
+                        Store.dispatch({type: 'SIGN_IN', payload: access_token})
                         await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
-
-                        // if (isAuthEnrolled) {
-                        //     // await await LocalAuthentication.authenticateAsync().then((authentication) => {
-
-                        //     //     if (authentication.success == true) {
-                        //     //         // _getLocalAuthToken(response.data.access_token);
-                        //     //         return;
-                        //     //     } else {
-                        //             // _navigateToUnlock(refresh_token)
-                        //     //     }
-                        //     // });
-                        // } else {
-                        //     _navigateToUnlock(refresh_token)
-                        // }
-                        _navigateToUnlock(refresh_token);
+                        signIn();   // navigating to to signIn stack
                     } catch (err) {
                         console.log('Failed to set access token', err);
                         setApiLoading(false);
