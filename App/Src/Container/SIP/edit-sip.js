@@ -40,7 +40,7 @@ export default function EditSip(props) {
     useEffect(() => {
         setEditData(props.route.params.data);
     }, [props.route.params.data]);
-    console.log('editData', editData)
+    // console.log('editData', editData)
 
     // preventing hardware back button when api is in progress
     useEffect(() => {

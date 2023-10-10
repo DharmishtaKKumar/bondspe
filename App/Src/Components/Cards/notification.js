@@ -23,7 +23,7 @@ export default function NotificationCard(props) {
 
     useEffect(() => {
         setData(props.data)
-        console.log('this is data::=>', JSON.stringify(props.data));
+        // console.log('this is data::=>', JSON.stringify(props.data));
     }, [props.data]);
 
 
@@ -47,7 +47,7 @@ export default function NotificationCard(props) {
                         <View style={[Styles.marginLeft8]}>
                             <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, Styles.paddingBottom4]}>
                                 {item.title}
-                                {console.log('item ::=>',)}
+                                {/* {console.log('item ::=>',)} */}
                             </Text>
                             <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight15, Styles.colorLightBlack, Styles.width242]}>
                                 {item.description}

@@ -117,7 +117,7 @@ export default function IpvScreen(props) {
                 _stopRecording();
             },
             onRecordingFinished: (video) => {
-                console.log("Video ||", video);
+                // console.log("Video ||", video);
                 setVideoFile(video);
                 setApiLoading(false);
             },
@@ -133,11 +133,11 @@ export default function IpvScreen(props) {
     async function _stopRecording() {
         {
             if (cameraRef.current == null) {
-                console.log('cameraRef status on stop', cameraRef.current);
+                // console.log('cameraRef status on stop', cameraRef.current);
                 return;
             };
             await cameraRef.current.stopRecording();
-            console.log('recording stoped');
+            // console.log('recording stoped');
         }
     }
 
@@ -252,7 +252,7 @@ export default function IpvScreen(props) {
                                         setFullScreenStatus(val);
                                     }}
                                     onChangePauseStatus={(x) => {
-                                        console.log("x ||", x);
+                                        // console.log("x ||", x);
                                         setPausedStatus(x);
                                     }}
                                     />

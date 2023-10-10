@@ -54,7 +54,7 @@ export default function CustomAccordion(props) {
 
     // function - onChage section
     function UpdateChildSection(section) {
-        console.log("section  ::", {section});
+        // console.log("section  ::", {section});
     };
 
     // Section-List Header jsx

@@ -58,29 +58,29 @@ export default function RiskAssessment() {
 
     // Handle - Risk status
     const _handleSelectRiskStatus = (item) => {
-        console.log('Risk Status ||', item);
+        // console.log('Risk Status ||', item);
         setSelectedRiskStatus(item);
     };
 
     // Handle - outstanding loans status
     const _handleSelectOnDropOfStock = (item) => {
-        console.log('stocks dropping ||', item);
+        // console.log('stocks dropping ||', item);
         setOnDropOfStock(item);
     };
 
     // Handle - outstanding loans status
     const _handleSelectDropOfStock = (item) => {
-        console.log('drop of stocks ||', item);
+        // console.log('drop of stocks ||', item);
         setDropOfStock(item);
     };
 
     // Handle - on continue
     const _handleContinue = () => {
-        console.log('save and continue ==>', `{
-            Risk Status : ${selectedRiskStatus},
-            on Drop Of Stock : ${onDropOfStock},
-            drop Of Stock : ${dropOfStock},
-        }`);
+        // console.log('save and continue ==>', `{
+        //     Risk Status : ${selectedRiskStatus},
+        //     on Drop Of Stock : ${onDropOfStock},
+        //     drop Of Stock : ${dropOfStock},
+        // }`);
         navigation.navigate('selfEvaluation');
     };
 

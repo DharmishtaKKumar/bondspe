@@ -20,7 +20,7 @@ function AmountTextInput(props) {
     const [maxLength, setMaxLength] = useState(null);
 
     useEffect(() => {
-        console.log('this is value ::=>', props.value);
+        // console.log('this is value ::=>', props.value);
         setValue(props.value);
     }, [props.value]);
 
@@ -40,7 +40,7 @@ function AmountTextInput(props) {
         }
        
 
-        console.log('value ::=>', value);
+        // console.log('value ::=>', value);
     }, [value]);
 
     // text input functions for focus
