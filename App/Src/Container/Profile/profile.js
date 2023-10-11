@@ -8,10 +8,12 @@
 
 import React, { useEffect, useState } from "react";
 import { View, Text, Image, SafeAreaView, TouchableOpacity, ScrollView } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useIsFocused } from "@react-navigation/native";
 import LinearGradient from "react-native-linear-gradient";
 
 //manual imports
+import { Store } from "../../../Store";
+import { Service } from "../../../Service";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { CustomHeader } from "../../Components/Header";
 import { Statusbar } from "../../Components/Banner";
@@ -22,9 +24,21 @@ export default function Profile(props) {
 
     //navigation 
     const navigation = useNavigation();
+    const isFocused= useIsFocused();
 
     //useState variables
     const [updatePhoneModalVisible, setUpdatephoneModalVisible] = useState(false);
+    const [profileData, setProfileData] = useState(Store.getState().Reducer.USER_DATA)
+    const [pageLoading, setPageLoadingStatus] = useState(true);
+
+    // Callback  - initial_callback on screen_focused
+    useEffect(() => {
+		const subscribe = navigation.addListener('focus', () => {
+            setPageLoadingStatus(true);
+            _getProfile();
+		})
+		return subscribe;
+	}, [isFocused]);
 
     //handling modal visible
     const _handleUpdatePhoneModalVisible = (status) => {
@@ -35,6 +49,39 @@ export default function Profile(props) {
     const _handleAccount = () => {
         // navigation.navigate('accountSettings');
     }
+
+    // API  - GET: Profile data
+    async function _getProfile() {
+        let get= true;
+        let api= 'profile/get';
+        let params= null;
+
+        try {
+            let response= await Service(get, api, params);
+            console.log("Profile || profile/get || response ||", JSON.stringify(response));
+            if (response.status_code == 200) {
+                let data= response.data;
+
+                // Update-Redux - user profile details
+                Store.dispatch({
+                    type: 'PROFILE',
+                    payload: data
+                });
+                
+                // update variables
+                setProfileData(data);
+
+            } else {
+                // response fail with 400, 401, etc
+                console.log('failed !!!', response.message);
+            };
+
+            setPageLoadingStatus(false);
+        } catch (error) {
+            console.log('error_in_'+api, {error});
+            setPageLoadingStatus(false);
+        }
+    };
 
     //INLINE-COMPONENT for the sub heading
     const SubHeading = (props) => {
@@ -91,8 +138,10 @@ export default function Profile(props) {
 
                                 <View style={[Styles.flexOne, Styles.paddingLeft8]}>
                                     <Text style={[Styles.fontSize18, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                        John Doe
+                                        {profileData.name}
                                     </Text>
+                                    
+                                    {/* //TODO:  User Id pending*/}
                                     <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
                                         User Id: IFSH0101
                                     </Text>
@@ -101,11 +150,11 @@ export default function Profile(props) {
 
                             <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop16]}>
                                 <ProfileDetails title={'Date of birth'}
-                                    value={'24 Dec 2000'} />
+                                    value={profileData.dob != null ? profileData.dob : '-'} />
                                 <ProfileDetails title={'Gender'}
-                                    value={'Male'} />
+                                    value={profileData.gender != null ? profileData.gender : '-'} />
                                 <ProfileDetails title={'Marital status'}
-                                    value={'Married'} />
+                                    value={profileData.marital_status != null ? profileData.marital_status : '-'} />
                             </View>
 
                         </View>
@@ -128,7 +177,7 @@ export default function Profile(props) {
                                         Phone number
                                     </Text>
                                     <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlack]}>
-                                        +91 9992 888 777
+                                        {profileData.phone ? profileData.phone.country_code +' '+profileData.phone.number : '-'}
                                     </Text>
                                 </View>
                             </View>
@@ -157,7 +206,7 @@ export default function Profile(props) {
                                     Email address
                                 </Text>
                                 <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlack]}>
-                                    jaydenluca@gmail.com
+                                    {profileData.email != null ? profileData.email : '-'}
                                 </Text>
                             </View>
                         </View>
@@ -169,6 +218,7 @@ export default function Profile(props) {
                         <SubHeading title={'Other details'} />
                     </View>
 
+                    {/* //TODO:  PAN card details & Bank name pending*/}
                     <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16, Styles.marginHorizontal16]}>
                         <View style={[Styles.row]}>
                             <Icon
