@@ -30,7 +30,7 @@ function FundCard(props) {
         setData(props.data);
         setType(props.type);
         // console.log('data', data)
-        console.log('fund card ::=>', data)
+        // console.log('fund card ::=>', data)
     }, [props.data]);
 
     //navigating to fund detail
