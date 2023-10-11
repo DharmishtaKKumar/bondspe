@@ -17,6 +17,7 @@ import { CustomHeader } from "../../Components/Header";
 import { Statusbar } from '../../Components/Banner';
 import { CustomTextInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
+import { Service } from '../../../Service';
 
 
 export default function VerifyPan(props) {
@@ -53,9 +54,9 @@ export default function VerifyPan(props) {
     const _handleVerifyPan = () => {
         const is_valid = validateFields();
         if (is_valid) {
-            setValidInput(true);
-            setPanNumberError('Your PAN is valid.');
-            navigation.navigate('kycSummary', { status: false });
+            setApiLoading(true);
+            _checkKycStatus();
+
         }
     }
 
@@ -79,6 +80,33 @@ export default function VerifyPan(props) {
         }
         return true;
     };
+
+
+    //  check  kyc status 
+    async function _checkKycStatus() {
+        let is_get = false;
+        let api = 'kyc/check-kyc-status';
+        let params = {
+            "pan": panNumber
+        };
+        try {
+            let response = await Service(is_get, api, params);
+            console.log('kyc status ::=>', response.data);
+            if (response.status_code == 200) {
+                setValidInput(true);
+                setPanNumberError('Your PAN is valid.');
+                navigation.navigate('kycSummary', { status: response.data.is_kyc_compliant });
+            } else if (response.status_code == 400) {
+                setPanNumberError(response.message);
+            }
+            setApiLoading(false);
+        } catch (error) {
+            console.log('api error')
+
+        }
+
+    }
+
     return (
 
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}

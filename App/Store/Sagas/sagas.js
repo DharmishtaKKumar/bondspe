@@ -1,12 +1,12 @@
 // Imports: Dependencies
-import { delay, takeEvery, takeLatest, put , throttle} from 'redux-saga/effects';
+import { delay, takeEvery, takeLatest, put, throttle } from 'redux-saga/effects';
 
 
 
 function* _profile(data) {
     try {
         // Dispatch Action To Redux Store
-        yield put({ 
+        yield put({
             type: 'PROFILE',
             data: data.data
         });
@@ -21,7 +21,7 @@ function* _signIn(data) {
     // console.log("data=>>", {data});
     try {
         //Dispatch Action To Redux Store
-        yield put({ 
+        yield put({
             type: 'SIGN_IN',
             payload: data.payload,
         });
@@ -36,7 +36,7 @@ function* _UpdateRefreshTok(data) {
     // console.log("data=>>", {data});
     try {
         //Dispatch Action To Redux Store
-        yield put({ 
+        yield put({
             type: 'UPDATE_REFRESH_TOK',
             payload: data.payload,
         });
@@ -75,6 +75,21 @@ function* _quizProgress(data) {
 }
 
 
+// general info
+function* _generalInfo(data) {
+    try {
+        //Dispatch Action To Redux Store
+        yield put({
+            type: 'GENERAL_KYC_INFO',
+            payload: data.data,
+        });
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
+
+
 // Generator: Watch profile
 export function* watchProfile() {
     // Take Every Action
@@ -103,6 +118,11 @@ export function* watchNotifStatus() {
 export function* watchQuizStatus() {
     // Take Every Action
     yield takeEvery('QUIZ_DATA', _quizProgress);
+}
+// Generator :Watch general information
+export function* watchGeneralInfo() {
+    // take Every Action 
+    yield takeEvery('USER_KYC_DATA', _generalInfo);
 }
 
 
