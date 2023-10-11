@@ -24,7 +24,7 @@ import { AuthContext } from '../../../Navigator/route';
 import { HomeBanner, Statusbar } from '../../Components/Banner';
 import { TabHeader } from '../../Components/Header';
 import { Calculator } from '../../Components/Calculator';
-import { _getGoalList } from '../../../Helper/api';
+import { _findGoalName, _getGoalList } from '../../../Helper/api';
 import { Service } from '../../../Service';
 
 
@@ -73,26 +73,23 @@ const FUND_DATA = [
 ];
 
 // goal data
-const GOAL_DATA = [
-    {
-        id: 0,
-        imageUrl: require('../../../Assets/images/retirement.png'),
-        goal: 'retirement'
-    },
-    {
-        id: 1,
-        imageUrl: require('../../../Assets/images/studies.png'),
-        goal: 'kidsEducation'
-    },
-    {
-        id: 2,
-        imageUrl: require('../../../Assets/images/house.png'),
-        goal: 'homeGoal'
-    }
-];
-
-
-
+// const GOAL_DATA = [
+//     {
+//         id: 0,
+//         imageUrl: require('../../../Assets/images/retirement.png'),
+//         goal: 'retirement'
+//     },
+//     {
+//         id: 1,
+//         imageUrl: require('../../../Assets/images/studies.png'),
+//         goal: 'kidsEducation'
+//     },
+//     {
+//         id: 2,
+//         imageUrl: require('../../../Assets/images/house.png'),
+//         goal: 'homeGoal'
+//     }
+// ];
 
 
 
@@ -109,19 +106,31 @@ export default function Home() {
     const [showIndexFundModal, setShowIndexFundModal] = useState(false);
     const [calculatorData, setCalculatorData] = useState([{ sip: 1000, lumpsum: 1000, sip_tenure: 15, lumpsum_tenure: 15, annual_step: 0 }]);
     const [invested, setInvested] = useState(true);
-    const [goals, setGoals] = useState();
+    const [goalListData, setGoalListData] = useState([{
+        "active": true,
+        "description": "College, Abroad",
+        "goal_id": 4,
+        "icon": "https://finvesto-static-assets.s3.ap-south-1.amazonaws.com/goals/icon/kid.png",
+        "is_goal": true,
+        "name": "Invest for my kid's eduction",
+        "short_name": "Kids Education"
+    },  {
+        "active": true,
+        "description": "Villa, Apartment",
+        "goal_id": 1,
+        "icon": "https://finvesto-static-assets.s3.ap-south-1.amazonaws.com/goals/icon/house.png",
+        "is_goal": true,
+        "name": "Invest for buying your dream home ",
+        "short_name": "House"
+    },]);
+
+    useEffect(() => {
+        _getGoalList();
+        console.log('goallistdata', goalListData)
+    }, [])
 
 
     useEffect(() => {
-        // setGoals();
-        console.log('goals', goals)
-    },[])
-
-    // console.log('goalssss', goals)
-
-
-    useEffect(() => {
-        console.log('no internet')
         SplashScreen.hide();
         const unsubscribe = NetInfo.addEventListener(state => {
             if (!state.isConnected) {
@@ -139,20 +148,11 @@ export default function Home() {
         _handleWelcomeModal();
     }, []);
 
-    useEffect(() => {
-        _getListOfGoals();
-    }, [])
-
-    async function _getListOfGoals() {
-        let goallist = await _getGoalList();
-        Store.dispatch({ type: 'GOAL_LIST', payload: goallist.goallist });
-        console.log('goallist from home,',  goallist)
-    };
 
     // add goal
     async function _addGoal(goalId) {
         let app_installation_status = await Store.getState().Reducer.USER_TOKEN;
-        
+
         if (app_installation_status == null) {
             signOut(false);
         } else {
@@ -160,6 +160,22 @@ export default function Home() {
             // console.log('goalId ::=>', goalId);
         }
     }
+
+    // const _goalList = async (data) => {
+    //     // let status = await _authStatus();
+    //     // let goal_screen_name = await _findGoalName(data.short_name);
+    //     let goal_screen_name = await _findGoalName('Car');
+    //     console.log('pressed///', goal_screen_name)
+
+
+    //     if (goal_screen_name != null) {
+    //         navigation.navigate(goal_screen_name, {
+    //             // goalId: data.goal_id,
+    //             // isInvested: false,
+    //             // subGoalId: data.parent_goal == false && data.sub_goal_id
+    //         });
+    //     }
+    // };
 
     // handle search
     // async function _getList() { 
@@ -300,8 +316,8 @@ export default function Home() {
                         <View style={[Styles.paddingHorizontal16]}>
 
                             {/* goal card */}
-                            <GoalCard data={GOAL_DATA}
-                                onSelectGoal={_addGoal} />
+                            <GoalCard data={goalListData}
+                                onPress={_addGoal} />
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={_handleGoalNavigation}
@@ -380,7 +396,7 @@ export default function Home() {
 
                     {/* sip/ lumpsum calculator */}
                     <View style={[Styles.marginTop24]}>
-                        <Calculator type={1}/>
+                        <Calculator type={1} />
                     </View>
 
 
