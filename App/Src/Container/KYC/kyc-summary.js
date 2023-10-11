@@ -17,6 +17,8 @@ import { CustomHeader } from "../../Components/Header";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { PrimaryButton } from "../../Components/Button";
+import { Service } from "../../../Service";
+import { Store } from "../../../Store";
 
 // step data for kyc
 const STEP_DATA_KYC = [
@@ -57,12 +59,12 @@ const STEP_DATA_NON_KYC = [
         label: 'Nominee addition'
     },
     {
-        id:5,
-        label:'In-person verification'
+        id: 5,
+        label: 'In-person verification'
     },
     {
-        id:6,
-        label:'E-sign'
+        id: 6,
+        label: 'E-sign'
     }
 ]
 
@@ -129,13 +131,34 @@ export default function KycSummary(props) {
     // navigation declaration
     const navigation = useNavigation();
 
+    // initial get general data
+    useEffect(() => {
+        _getGeneralData();
+    }, []);
+
 
     useEffect(() => {
-        // console.log('this is data', props.route.params.status);
+        console.log('this is data', props.route.params.status);
     }, [])
     // handle continue button
     function _handleContinue() {
-        navigation.navigate('personalDetails',{ status: is_kyc_complaint });
+        navigation.navigate('personalDetails', { status: is_kyc_complaint });
+    }
+
+    // get general data
+    async function _getGeneralData() {
+        let is_get = true;
+        let api = 'general/get';
+        let params = null;
+        try {
+            let response = await Service(is_get, api, params);
+            console.log('state data ::=>', response);
+            if (response.status_code == 200) {
+                Store.dispatch({ type: 'GENERAL_KYC_INFO', data: response.data });
+            }
+        } catch (error) {
+            console.log('api error')
+        }
     }
 
     return (

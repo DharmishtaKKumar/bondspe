@@ -19,7 +19,7 @@ import { CustomHeader } from "../../Components/Header";
 import { CustomTextInput, DatePicker, Dropdown, FileSelector, SectionTitle } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { KYCStepProgressCard } from '../../Components/Cards';
-
+import { Service } from '../../../Service';
 
 export default function Address(props) {
 
@@ -101,6 +101,13 @@ export default function Address(props) {
     const [frontSideDocError, setFrontSideDocError] = useState('')
     const [backSideDoc, setBackSideDoc] = useState([]);
     const [backSideDocError, setBackSideDocError] = useState('');
+    const [stateData, setStateData] = useState([]);
+
+
+    // get initial data
+    useState(() => {
+        _getState();
+    }, []);
 
 
     //clearing error message
@@ -323,8 +330,13 @@ export default function Address(props) {
         if (is_kyc_complaint == false) {
             //address proof validation
             if (addressProofId == null || addressProofId == 0) {
-                setAddressProofError('Address proof is required')
-                addressProofRef.current.focus();
+                setAddressProofIdError('Address proof is required')
+                setTimeout(() => {
+                    if (addressProofRef.current) {
+                        addressProofRef.current.focus();
+                    }
+                }, 700);
+
                 return false;
             }
             if (proofNumber.length == 0) {
@@ -358,10 +370,12 @@ export default function Address(props) {
     }
 
     //handling primary button
-    const _handlePrimaryButton = () => {
+    const _handleSave = () => {
         const is_valid = validateFields();
+        console.log('this is validation :;=>', is_valid);
         if (is_valid == true) {
-            navigation.navigate('bankDetail', { status: is_kyc_complaint });
+            setApiLoading(true);
+            _handleAddressDetail();
         }
 
     }
@@ -426,6 +440,69 @@ export default function Address(props) {
     //  handle  Correspondance address
     function _handleCorAddress() {
         setCorresspondanceAddress(!correspondanceAddress);
+    }
+
+    // get state data
+    async function _getState() {
+        let is_get = true;
+        let api = 'general/states';
+        let params = null;
+        try {
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                setStateData(response.data);
+                console.log('state data ::=>', response.data);
+            }
+        } catch (error) {
+            console.log('api error')
+        }
+
+    }
+
+    // handle address details
+    async function _handleAddressDetail() {
+        let is_get = true;
+        let api = 'kyc/save-address';
+        let params = {
+            "address": {
+                "permanent_address": {
+                    "address_line1": "Evoqins",
+                    "address_line2": "JP Nagar",
+                    "pincode": "686635",
+                    "country_id": 7,
+                    "city": "new york",
+                    "state_name": "california",
+                    "state_id": null,
+                    "city_id": null
+                },
+                "corresponding_address": {
+                }
+            },
+            "is_same_corresponding_address": true,
+            "country_code": null,
+            "address_proof": {
+                "proof_id": 26,
+                "address_proof_url": "https://index-funds-dev-bucket.s3.ap-south-1.amazonaws.com/1.JPG?response-content-disposition=inline&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEK3%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCmFwLXNvdXRoLTEiSDBGAiEApaPkPsSDBMYTAdPx6S3Xp%2FHUVY0d28kjBo4Z2An0aLkCIQCyZjEcj6Ho8CHPu6riM0yFJlHwvnCpBG74JoMd89oBpyqGAwi2%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDEyMTQ2MzQyMDE5MyIMYzmr5ZoC6n8LkPPYKtoCAijdub2L3pZ8VMQSGaSrxCNvYWYn5DlDEVJ2oHRWWmdBdBnoAimsBE%2Fa37T2lgP2S56vYq7MvrwHA3xqbHsWnO%2ByLMufdUf7OIK9HFVKaF6INPMwBh6%2FPs8eLMUNtpsfH48ccUPSDDXp2n5X1jqG8WoC0CEQzOaTRkzPqvKcE5W6HYglYbBbaNuqH7%2BWINhLLtgJcEGOPFnSiK57u%2BTVBYmw2ToQfcRRVNrLjJLnSw9dPkS%2Fe6u1mgK2ZCnY08rI07ilZDXalI0fsLfROu%2F7Ogjy0%2F%2BdbhrisahUPKZJ4hh7zW9iy7y3oZtTD1LDGlxmYH8qj2mHpYcUCnFnANvWKyBWW%2FfRqHAH2mS0BPoO1HrI4j3YXmmt%2BeHq5%2Fof5%2FAKSg4rN8M%2BjnGZDfWuWQ1BhB4Ld0zvC3E7ykRt2oq17n5PGQZDkg0SxacQC7Cd%2B1qcuV2WPyzPNZy9jzDsiI6pBjqyAgYxNUx7sOTIdQP1cqFAeEDsZRbK7n43FmaNNFulcoRJzoyolDg4DcLLiww7LRxpoOBelaF6Pj2gkL8YTVDJZRFz5WVKAySArGgT8xuSzvxpdmtRLcytY%2F8x3mrUBGYcVT21YAIOzVV7ASQBCZF6yeioyWP0XrReg%2BAAX%2Fqatu4qnfd05KYsFFPnPG2kwbxWg4pc66xTeXnBxsP2gBB1EVLypErbKnvzjfPJzGu944oXBCA25s8YnxCKCGuLoK%2BY6%2BnGo1X8TO%2BmV9Mu4kyisPsvUDKTOTLyFMEO0020PUTRFprP7cj9u9XKMtclmiLdT%2BUOctK%2FeMwU%2FJFG3bRWNd0L4GvIzkocSG3TAi7OQPrznnr9mAqz%2FVIpCPVcSTmHf0Ojl9BHq5eQoW8FxSHeCKi%2B1A%3D%3D&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20231009T044308Z&X-Amz-SignedHeaders=host&X-Amz-Expires=43200&X-Amz-Credential=ASIARYR6IWUQUIG5QE4P%2F20231009%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Signature=77ae4efc1b94648717af832b515db4303490bc465df37be2e17e74513103c266",
+                "proof_back": "https://index-funds-dev-bucket.s3.ap-south-1.amazonaws.com/1.JPG?response-content-disposition=inline&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEK3%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCmFwLXNvdXRoLTEiSDBGAiEApaPkPsSDBMYTAdPx6S3Xp%2FHUVY0d28kjBo4Z2An0aLkCIQCyZjEcj6Ho8CHPu6riM0yFJlHwvnCpBG74JoMd89oBpyqGAwi2%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDEyMTQ2MzQyMDE5MyIMYzmr5ZoC6n8LkPPYKtoCAijdub2L3pZ8VMQSGaSrxCNvYWYn5DlDEVJ2oHRWWmdBdBnoAimsBE%2Fa37T2lgP2S56vYq7MvrwHA3xqbHsWnO%2ByLMufdUf7OIK9HFVKaF6INPMwBh6%2FPs8eLMUNtpsfH48ccUPSDDXp2n5X1jqG8WoC0CEQzOaTRkzPqvKcE5W6HYglYbBbaNuqH7%2BWINhLLtgJcEGOPFnSiK57u%2BTVBYmw2ToQfcRRVNrLjJLnSw9dPkS%2Fe6u1mgK2ZCnY08rI07ilZDXalI0fsLfROu%2F7Ogjy0%2F%2BdbhrisahUPKZJ4hh7zW9iy7y3oZtTD1LDGlxmYH8qj2mHpYcUCnFnANvWKyBWW%2FfRqHAH2mS0BPoO1HrI4j3YXmmt%2BeHq5%2Fof5%2FAKSg4rN8M%2BjnGZDfWuWQ1BhB4Ld0zvC3E7ykRt2oq17n5PGQZDkg0SxacQC7Cd%2B1qcuV2WPyzPNZy9jzDsiI6pBjqyAgYxNUx7sOTIdQP1cqFAeEDsZRbK7n43FmaNNFulcoRJzoyolDg4DcLLiww7LRxpoOBelaF6Pj2gkL8YTVDJZRFz5WVKAySArGgT8xuSzvxpdmtRLcytY%2F8x3mrUBGYcVT21YAIOzVV7ASQBCZF6yeioyWP0XrReg%2BAAX%2Fqatu4qnfd05KYsFFPnPG2kwbxWg4pc66xTeXnBxsP2gBB1EVLypErbKnvzjfPJzGu944oXBCA25s8YnxCKCGuLoK%2BY6%2BnGo1X8TO%2BmV9Mu4kyisPsvUDKTOTLyFMEO0020PUTRFprP7cj9u9XKMtclmiLdT%2BUOctK%2FeMwU%2FJFG3bRWNd0L4GvIzkocSG3TAi7OQPrznnr9mAqz%2FVIpCPVcSTmHf0Ojl9BHq5eQoW8FxSHeCKi%2B1A%3D%3D&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20231009T044308Z&X-Amz-SignedHeaders=host&X-Amz-Expires=43200&X-Amz-Credential=ASIARYR6IWUQUIG5QE4P%2F20231009%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Signature=77ae4efc1b94648717af832b515db4303490bc465df37be2e17e74513103c266",
+                "proof_number": "HR-0619850034761",
+                "issue_date": "02-06-2022",
+                "expiry_date": "09-12-2023"
+            }
+        };
+
+        console.log('this is address  :;=>', params);
+        try {
+            let response = await Service(is_get, api, params);
+            console.log('this is address save respons ::=>', response);
+            if (response.status_code == 200) {
+                setStateData(response.data);
+                console.log('state data ::=>', response.data);
+            }
+            setApiLoading(false);
+        } catch (error) {
+            console.log('api error')
+        }
+
     }
 
     return (
@@ -518,6 +595,7 @@ export default function Address(props) {
 
                                 <Dropdown label={'State*'}
                                     type={'state'}
+                                    data={stateData}
                                     placeholder={'Select'}
                                     selectedId={stateId}
                                     error={stateIdError}
@@ -645,6 +723,7 @@ export default function Address(props) {
                                 <View style={[Styles.row]}>
                                     <View style={[Styles.flexTwo]}>
                                         <Dropdown label={'State*'}
+                                            data={stateData}
                                             type={'state'}
                                             placeholder={'Select'}
                                             selectedId={corresState}
@@ -723,7 +802,7 @@ export default function Address(props) {
                                         placeholderTextColor={COLORS.LIGHT_GREY}
                                         onFocus={() => _onFocusAnimation('proofNumber')}
                                         onEndEditing={() => _onBlurAnimation()}
-                                        onSubmitEditing={() => ProofNumberRef.current.focus()}
+                                        onSubmitEditing={() => proofNumberRef.current.focus()}
                                         returnKeyType={'next'}
                                         autoCompleteType={'off'}
                                         error={proofNumberError}
@@ -782,7 +861,7 @@ export default function Address(props) {
                         <PrimaryButton label={'Save & continue'}
                             loading={apiLoading}
                             isDisabled={false}
-                            onPress={_handlePrimaryButton} />
+                            onPress={_handleSave} />
                     </View>
                 </ScrollView>
 

@@ -2,7 +2,7 @@
 /* File : home.js
  * Description : home screen for the app
  *  Author URI : https://evoqins.com
- * Integrations : '@react-native-community/netinfo, react-native-orientation-locker, react-native-splash-screen
+ * Integrations : '@react-native-community/netinfo, react-native-orientation-locker,react-native-splash-screen
  * Version : v1.1
 */
 
