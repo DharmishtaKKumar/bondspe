@@ -15,6 +15,7 @@ import { useNavigation } from '@react-navigation/native';
 // manual import
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { TouchableOpacity } from 'react-native-gesture-handler';
+import { Store } from '../../../Store';
 
 
 export default function TabHeader(props) {
@@ -32,7 +33,7 @@ export default function TabHeader(props) {
     function _navigateTo() {
         navigation.navigate('notification');
     }
-
+    // console.log("notification count ||", Store.getState().Reducer.NOTIFICATION_COUNT);
     return (
         <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginHorizontal16, Styles.paddingVertical8, (props.type != 2) && Styles.marginTop16]}>
             <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter]}>
