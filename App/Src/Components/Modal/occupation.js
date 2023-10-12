@@ -57,8 +57,15 @@ export default function Occupation(props) {
 
     
     // useState variables
+    const [data, setData] = useState(props.data);
     const [selectedId, setSelectedId] = useState(props.selectedId);
     const [modalVisible, setModalVisible] = useState(props.show);
+
+    // initial data 
+    useEffect(()=>{
+        setData(props.data);
+        console.log('occupation data  ::=>',props.data);
+    },[props.data]);
 
     // initial selected id
     useEffect(() => {
@@ -102,7 +109,7 @@ export default function Occupation(props) {
                             style={[Styles.backgroundColorTealishBlue,  Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
                     </View>
 
-                    <FlatList data={OCCUPATION}
+                    <FlatList data={data}
                         vertical={true}
                         showsVerticalScrollIndicator={false}
                         keyExtractor={(item, i) => `key-${i}`}

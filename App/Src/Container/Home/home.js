@@ -2,7 +2,7 @@
 /* File : home.js
  * Description : home screen for the app
  *  Author URI : https://evoqins.com
- * Integrations : '@react-native-community/netinfo, react-native-orientation-locker, react-native-splash-screen
+ * Integrations : '@react-native-community/netinfo, react-native-orientation-locker,react-native-splash-screen
  * Version : v1.1
 */
 
@@ -24,7 +24,7 @@ import { AuthContext } from '../../../Navigator/route';
 import { HomeBanner, Statusbar } from '../../Components/Banner';
 import { TabHeader } from '../../Components/Header';
 import { Calculator } from '../../Components/Calculator';
-import { _getGoalList } from '../../../Helper/api';
+import { _findGoalName, _getGoalList } from '../../../Helper/api';
 import { Service } from '../../../Service';
 
 
@@ -108,6 +108,29 @@ export default function Home() {
     const [isInvested, setInvestedStatus] = useState(true);
     const [pageLoading, setPageLoadingStatus] = useState(true);
     const [goals, setGoals] = useState();
+    const [invested, setInvested] = useState(true);
+    const [goalListData, setGoalListData] = useState([{
+        "active": true,
+        "description": "College, Abroad",
+        "goal_id": 4,
+        "icon": "https://finvesto-static-assets.s3.ap-south-1.amazonaws.com/goals/icon/kid.png",
+        "is_goal": true,
+        "name": "Invest for my kid's eduction",
+        "short_name": "Kids Education"
+    },  {
+        "active": true,
+        "description": "Villa, Apartment",
+        "goal_id": 1,
+        "icon": "https://finvesto-static-assets.s3.ap-south-1.amazonaws.com/goals/icon/house.png",
+        "is_goal": true,
+        "name": "Invest for buying your dream home ",
+        "short_name": "House"
+    },]);
+
+    useEffect(() => {
+        _getGoalList();
+        console.log('goallistdata', goalListData)
+    }, [])
 
     const [goalList, setGoalList] = useState([]);   // goal-list array
     const [pendingGoalList, setPendingGoalList] = useState([]);    // pending_goal  array
@@ -116,13 +139,6 @@ export default function Home() {
     const [bannerData, setBannerData] = useState([]);  // Banner-list array
     const [kycData, setKycData] = useState(null);   // KYC status related data object
 
-
-    useEffect(() => {
-        // setGoals();
-        console.log('goals', goals)
-    },[])
-
-    // console.log('goalssss', goals)
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
@@ -135,8 +151,8 @@ export default function Home() {
 
     // Callback  - check_network_status
     useEffect(() => {
-        console.log('no internet')
-        SplashScreen.hide();
+        Orientation.lockToPortrait();   // lock App orientation to portrait mode 
+        _handleWelcomeModal();
         const unsubscribe = NetInfo.addEventListener(state => {
             if (!state.isConnected) {
                 navigation.push('connectivityError');
@@ -146,27 +162,11 @@ export default function Home() {
         return unsubscribe;
     }, []);
 
-    // hide splashScreen 
-    useEffect(() => {
-        SplashScreen.hide();
-        Orientation.lockToPortrait();   // lock App orientation to portrait mode 
-        _handleWelcomeModal();
-    }, []);
-
-    useEffect(() => {
-        _getListOfGoals();
-    }, [])
-
-    async function _getListOfGoals() {
-        let goallist = await _getGoalList();
-        Store.dispatch({ type: 'GOAL_LIST', payload: goallist.goallist });
-        console.log('goallist from home,',  goallist)
-    };
 
     // add goal
     async function _addGoal(goalId) {
         let app_installation_status = await Store.getState().Reducer.USER_TOKEN;
-        
+
         if (app_installation_status == null) {
             signOut(false);
         } else {
@@ -174,6 +174,22 @@ export default function Home() {
             // console.log('goalId ::=>', goalId);
         }
     }
+
+    // const _goalList = async (data) => {
+    //     // let status = await _authStatus();
+    //     // let goal_screen_name = await _findGoalName(data.short_name);
+    //     let goal_screen_name = await _findGoalName('Car');
+    //     console.log('pressed///', goal_screen_name)
+
+
+    //     if (goal_screen_name != null) {
+    //         navigation.navigate(goal_screen_name, {
+    //             // goalId: data.goal_id,
+    //             // isInvested: false,
+    //             // subGoalId: data.parent_goal == false && data.sub_goal_id
+    //         });
+    //     }
+    // };
 
     // handle search
     // async function _getList() { 
