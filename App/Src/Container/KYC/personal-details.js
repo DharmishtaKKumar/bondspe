@@ -10,7 +10,6 @@
 
 import React, { useState, useRef, useEffect, Fragment } from 'react';
 import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, Linking, TouchableOpacity, Text } from 'react-native';
-import SplashScreen from 'react-native-splash-screen';
 import { useNavigation } from "@react-navigation/native";
 
 // manual import
@@ -21,6 +20,8 @@ import { SectionTitle, CustomTextInput, DatePicker, RadioGroup, FileSelector, Dr
 import { PrimaryButton } from '../../Components/Button';
 import { KYCStepProgressCard } from '../../Components/Cards';
 import { _formatToRupees } from '../../../Helper';
+import { Service } from '../../../Service';
+import { Store } from '../../../Store';
 
 // gender data
 const GENDER_DATA = [
@@ -83,12 +84,15 @@ export default function PersonalDetails(props) {
     const emailRef = useRef();
     const otpRef = useRef();
     const nameRef = useRef('');
+    const fatherNameRef = useRef('');
+    const motherNameRef = useRef('');
     const occupationRef = useRef();
     const incomeSourceRef = useRef();
     const incomeRef = useRef('');
 
     // useState variable
     const [is_kyc_complaint, set_kyc_complaint] = useState(props.route.params.status);
+    const [userGeneralData, setUserGeneralData] = useState([]);
 
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
@@ -101,6 +105,10 @@ export default function PersonalDetails(props) {
     const [otpError, setOtpError] = useState('');
     const [name, setName] = useState('');
     const [nameError, setNameError] = useState('');
+    const [fatherName, setFatherName] = useState('');
+    const [fatherNameError, setFatherNameError] = useState('');
+    const [motherName, setMotherName] = useState('');
+    const [motherNameError, setMotherNameError] = useState('');
     const [dateOfBirth, setDateOfBirth] = useState('');
     const [dateOfBirthError, setDateOfBirthError] = useState('');
     const [occupationId, setOccupationId] = useState('');
@@ -131,7 +139,9 @@ export default function PersonalDetails(props) {
 
     // hide splashScreen 
     useEffect(() => {
-        SplashScreen.hide();
+        let general_info = Store.getState().Reducer.USER_KYC_DATA;
+        setUserGeneralData(general_info);
+        console.log('general_info ::=>', general_info.occupation);
     }, []);
 
     // formate annual income
@@ -164,6 +174,17 @@ export default function PersonalDetails(props) {
     useEffect(() => {
         setNameError('');
     }, [name]);
+
+    // clear father name error
+    useEffect(() => {
+        setFatherNameError('');
+    }, [fatherName]);
+
+    // clear mother name error
+    useEffect(() => {
+        setMotherNameError('');
+    }, [motherName]);
+
 
     // clear date of birth error
     useEffect(() => {
@@ -228,14 +249,15 @@ export default function PersonalDetails(props) {
     const _handleContinue = () => {
         const is_valid = validateFields();
         if (is_valid) {
-            navigation.navigate('addressDetail', { status: is_kyc_complaint });
+            _handlePersonalDetails();
+            setApiLoading(true);
         }
     }
 
 
     // validating all the fields
     const validateFields = () => {
-        // console.log('occupation id ::=>', occupationId.length);
+        console.log('occupation id ::=>', dateOfBirth.length);
         if (email.length == 0) {
             setEmailError('Email is required');
             if (emailRef.current) {
@@ -248,10 +270,13 @@ export default function PersonalDetails(props) {
                 emailRef.current.focus();
             }
             return false;
-        }
-        if (otp.length == 0) {
+        } else if (otp.length == 0) {
             setOtpError('OTP is required');
-            // otpRef.current.focus();
+            setTimeout(() => {
+                if (otpRef.current) {
+                    otpRef.current.focus();
+                }
+            }, 700);
             return false;
         } else if (otp.length < 4) {
             setOtpError('Enter a valid OTP');
@@ -268,8 +293,27 @@ export default function PersonalDetails(props) {
                 nameRef.current.focus();
             }
             return false;
+        } else if (is_kyc_complaint === false) {
+            if (fatherName.length == 0) {
+                setFatherNameError('Father name is required');
+                fatherNameRef.current.focus();
+                return false;
+            } else if (/^[a-zA-Z .]+$/.test(fatherName) == false) {
+                setFatherNameError('Enter a valid father name');
+                fatherNameRef.current.focus();
+                return false;
+            } else if (motherName.length == 0) {
+                setMotherNameError('Mother name is required');
+                motherNameRef.current.focus();
+                return false;
+            } else if (/^[a-zA-Z .]+$/.test(motherName) == false) {
+                setFatherNameError('Enter a valid mother name');
+                motherNameRef.current.focus();
+                return false;
+            }
+            console.log("dateOfBirth.length ::=>", dateOfBirth.length);
         }
-        else if (dateOfBirth.length == 0) {
+        if (dateOfBirth.length == 0) {
             setDateOfBirthError('Date of birth is required');
             return false;
         } else if (minorStatus == true) {
@@ -295,11 +339,10 @@ export default function PersonalDetails(props) {
                 setSignatureError('User signature is required');
                 return false;
             }
-        }  if (term == false) {
+        } if (term == false) {
             setTermError(true);
             return false;
         }
-
         return true;
     };
 
@@ -307,6 +350,7 @@ export default function PersonalDetails(props) {
     function _handleSendOtp() {
         emailRef.current.blur();
         setOtpPressed(true);
+        _sendOtp('null');
         setTimeout(() => {
             if (otpRef.current) {
                 otpRef.current.focus();
@@ -318,7 +362,7 @@ export default function PersonalDetails(props) {
     // handle resend otp
     function _handleResendOtp() {
         if (second == 0) {
-            setResend('RESEND');
+            _sendOtp('RESEND');
             setOtp('');
             setSecond(30);
             // console.log('handle resend otp');
@@ -344,7 +388,7 @@ export default function PersonalDetails(props) {
 
         let age = _getAge(date.date);  // checking minor status
         if (age < 18) {
-            setMinorStatus(true)
+            setMinorStatus(true);
         } else {
             setMinorStatus(false);
         }
@@ -354,7 +398,7 @@ export default function PersonalDetails(props) {
     // handling occupation type dropdown data
     function _handleDropdown(id, status, type) {
         if (status == true) {
-            // console.log('occupation id ::=>', id);
+            console.log('occupation id ::=>', id);
             if (type == 1) {
                 setOccupationId(id);
             }
@@ -395,6 +439,67 @@ export default function PersonalDetails(props) {
         setTermError(false);
         setTerm(!term);
     }
+
+    // send otp 
+    async function _sendOtp(type) {
+        console.log('email  ::=>', typeof (email), typeof (type));
+        let is_get = false;
+        let api = 'kyc/send-otp';
+        let params = {
+            "email": email,
+            "type": type  // null : send otp, RESEND: resend otp
+        }
+        try {
+            let response = await Service(is_get, api, params);
+            console.log('send otp response ::=>', response);
+            if (response.status_code == 200) {
+
+            }
+        } catch (error) {
+            console.log('api error')
+        }
+    }
+
+    // handle personal details
+    async function _handlePersonalDetails() {
+        console.log('dob ::=>', dateOfBirth);
+        let is_get = false;
+        let api = 'kyc/save-personal-data';
+        let params = {
+            "name": name,
+            "email_otp": otp,
+            "father_name": fatherName,
+            "mother_name": motherName,
+            "dob": dateOfBirth,
+            "gender_id": 28,
+            "marital_status_id": 31,
+            "is_indian_citizen": (nationalityStatus == 1) ? true : false,
+            "is_indian_tax_payer": (taxPayingStatus == 1) ? true : false,
+            "reference_proof_id": null,
+            "tax_reference_number": null,
+            "tax_country_id": null,
+            "occupation_id": occupationId,
+            "income_source_id": incomeSourceId,
+            "annual_income": "10000",
+            "aadhaar_card_number": "1234",
+            "photo_proof_url": "https://index-funds-dev-bucket.s3.ap-south-1.amazonaws.com/1.JPG?response-content-disposition=inline&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEK3%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCmFwLXNvdXRoLTEiSDBGAiEApaPkPsSDBMYTAdPx6S3Xp%2FHUVY0d28kjBo4Z2An0aLkCIQCyZjEcj6Ho8CHPu6riM0yFJlHwvnCpBG74JoMd89oBpyqGAwi2%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDEyMTQ2MzQyMDE5MyIMYzmr5ZoC6n8LkPPYKtoCAijdub2L3pZ8VMQSGaSrxCNvYWYn5DlDEVJ2oHRWWmdBdBnoAimsBE%2Fa37T2lgP2S56vYq7MvrwHA3xqbHsWnO%2ByLMufdUf7OIK9HFVKaF6INPMwBh6%2FPs8eLMUNtpsfH48ccUPSDDXp2n5X1jqG8WoC0CEQzOaTRkzPqvKcE5W6HYglYbBbaNuqH7%2BWINhLLtgJcEGOPFnSiK57u%2BTVBYmw2ToQfcRRVNrLjJLnSw9dPkS%2Fe6u1mgK2ZCnY08rI07ilZDXalI0fsLfROu%2F7Ogjy0%2F%2BdbhrisahUPKZJ4hh7zW9iy7y3oZtTD1LDGlxmYH8qj2mHpYcUCnFnANvWKyBWW%2FfRqHAH2mS0BPoO1HrI4j3YXmmt%2BeHq5%2Fof5%2FAKSg4rN8M%2BjnGZDfWuWQ1BhB4Ld0zvC3E7ykRt2oq17n5PGQZDkg0SxacQC7Cd%2B1qcuV2WPyzPNZy9jzDsiI6pBjqyAgYxNUx7sOTIdQP1cqFAeEDsZRbK7n43FmaNNFulcoRJzoyolDg4DcLLiww7LRxpoOBelaF6Pj2gkL8YTVDJZRFz5WVKAySArGgT8xuSzvxpdmtRLcytY%2F8x3mrUBGYcVT21YAIOzVV7ASQBCZF6yeioyWP0XrReg%2BAAX%2Fqatu4qnfd05KYsFFPnPG2kwbxWg4pc66xTeXnBxsP2gBB1EVLypErbKnvzjfPJzGu944oXBCA25s8YnxCKCGuLoK%2BY6%2BnGo1X8TO%2BmV9Mu4kyisPsvUDKTOTLyFMEO0020PUTRFprP7cj9u9XKMtclmiLdT%2BUOctK%2FeMwU%2FJFG3bRWNd0L4GvIzkocSG3TAi7OQPrznnr9mAqz%2FVIpCPVcSTmHf0Ojl9BHq5eQoW8FxSHeCKi%2B1A%3D%3D&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20231009T044308Z&X-Amz-SignedHeaders=host&X-Amz-Expires=43200&X-Amz-Credential=ASIARYR6IWUQUIG5QE4P%2F20231009%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Signature=77ae4efc1b94648717af832b515db4303490bc465df37be2e17e74513103c266",
+            "signature_proof_url": "https://index-funds-dev-bucket.s3.ap-south-1.amazonaws.com/1.JPG?response-content-disposition=inline&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEK3%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCmFwLXNvdXRoLTEiSDBGAiEApaPkPsSDBMYTAdPx6S3Xp%2FHUVY0d28kjBo4Z2An0aLkCIQCyZjEcj6Ho8CHPu6riM0yFJlHwvnCpBG74JoMd89oBpyqGAwi2%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDEyMTQ2MzQyMDE5MyIMYzmr5ZoC6n8LkPPYKtoCAijdub2L3pZ8VMQSGaSrxCNvYWYn5DlDEVJ2oHRWWmdBdBnoAimsBE%2Fa37T2lgP2S56vYq7MvrwHA3xqbHsWnO%2ByLMufdUf7OIK9HFVKaF6INPMwBh6%2FPs8eLMUNtpsfH48ccUPSDDXp2n5X1jqG8WoC0CEQzOaTRkzPqvKcE5W6HYglYbBbaNuqH7%2BWINhLLtgJcEGOPFnSiK57u%2BTVBYmw2ToQfcRRVNrLjJLnSw9dPkS%2Fe6u1mgK2ZCnY08rI07ilZDXalI0fsLfROu%2F7Ogjy0%2F%2BdbhrisahUPKZJ4hh7zW9iy7y3oZtTD1LDGlxmYH8qj2mHpYcUCnFnANvWKyBWW%2FfRqHAH2mS0BPoO1HrI4j3YXmmt%2BeHq5%2Fof5%2FAKSg4rN8M%2BjnGZDfWuWQ1BhB4Ld0zvC3E7ykRt2oq17n5PGQZDkg0SxacQC7Cd%2B1qcuV2WPyzPNZy9jzDsiI6pBjqyAgYxNUx7sOTIdQP1cqFAeEDsZRbK7n43FmaNNFulcoRJzoyolDg4DcLLiww7LRxpoOBelaF6Pj2gkL8YTVDJZRFz5WVKAySArGgT8xuSzvxpdmtRLcytY%2F8x3mrUBGYcVT21YAIOzVV7ASQBCZF6yeioyWP0XrReg%2BAAX%2Fqatu4qnfd05KYsFFPnPG2kwbxWg4pc66xTeXnBxsP2gBB1EVLypErbKnvzjfPJzGu944oXBCA25s8YnxCKCGuLoK%2BY6%2BnGo1X8TO%2BmV9Mu4kyisPsvUDKTOTLyFMEO0020PUTRFprP7cj9u9XKMtclmiLdT%2BUOctK%2FeMwU%2FJFG3bRWNd0L4GvIzkocSG3TAi7OQPrznnr9mAqz%2FVIpCPVcSTmHf0Ojl9BHq5eQoW8FxSHeCKi%2B1A%3D%3D&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20231009T044308Z&X-Amz-SignedHeaders=host&X-Amz-Expires=43200&X-Amz-Credential=ASIARYR6IWUQUIG5QE4P%2F20231009%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Signature=77ae4efc1b94648717af832b515db4303490bc465df37be2e17e74513103c266",
+            "identity_proof_url": "https://index-funds-dev-bucket.s3.ap-south-1.amazonaws.com/1.JPG?response-content-di",
+        }
+        console.log('personal data params ::=>', params);
+        try {
+            let response = await Service(is_get, api, params);
+            console.log('send otp response ::=>', response);
+            if (response.status_code == 200) {
+                navigation.navigate('addressDetail', { status: is_kyc_complaint });
+            }
+            setApiLoading(false);
+        } catch (error) {
+            console.log('api error')
+        }
+
+    }
+
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
@@ -446,8 +551,8 @@ export default function PersonalDetails(props) {
                                 validInput={false}
                                 // inputButton={validEmail != true && true}
                                 // disableButton={validEmail == true && true}
-                                inputButton= {validEmail != true && true}
-                                disableButton = {validEmail}
+                                inputButton={validEmail != true && true}
+                                disableButton={validEmail}
                                 onEndEditing={() => _onBlurAnimation()}
                                 onFocus={() => _onFocusAnimation('email')}
                                 // onSubmitEditing={() => {otpRef.current.focus()}}
@@ -524,11 +629,65 @@ export default function PersonalDetails(props) {
                                 selectionColor={COLORS.GREY}
                                 error={nameError}
                                 maxLength={null}
-                                onFocus={() => _onFocusAnimation('name')}
+                                onFocus={() => _onFocusAnimation('fatherName')}
                                 onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => { fatherNameRef.current.focus() }}
                                 onChangeText={value => {
                                     setName(value);
                                 }} />
+                            <Fragment>
+                                {
+                                    (is_kyc_complaint == false) &&
+                                    <Fragment>
+
+                                        {/* father name input */}
+                                        <CustomTextInput id={'fatherName'}
+                                            label={`Father's name`}
+                                            placeholder={'Jack Honai'}
+                                            value={fatherName}
+                                            autoCapitalize='words'
+                                            focusId={focusId}
+                                            editable={true}
+                                            inputRef={fatherNameRef}
+                                            placeholderTextColor={COLORS.LAVENDER_GREY}
+                                            returnKeyType={'next'}
+                                            keyboardType={'default'}
+                                            secureTextEntry={false}
+                                            autoCompleteType={'off'}
+                                            selectionColor={COLORS.GREY}
+                                            error={fatherNameError}
+                                            maxLength={null}
+                                            onFocus={() => _onFocusAnimation('motherName')}
+                                            onEndEditing={() => _onBlurAnimation()}
+                                            onSubmitEditing={() => { motherNameRef.current.focus() }}
+                                            onChangeText={value => {
+                                                setFatherName(value);
+                                            }} />
+                                        {/* mother name input */}
+                                        <CustomTextInput id={'motherName'}
+                                            label={`Mother's name`}
+                                            placeholder={'Dayna Honai'}
+                                            value={motherName}
+                                            autoCapitalize='words'
+                                            focusId={focusId}
+                                            editable={true}
+                                            inputRef={motherNameRef}
+                                            placeholderTextColor={COLORS.LAVENDER_GREY}
+                                            returnKeyType={'next'}
+                                            keyboardType={'default'}
+                                            secureTextEntry={false}
+                                            autoCompleteType={'off'}
+                                            selectionColor={COLORS.GREY}
+                                            error={motherNameError}
+                                            maxLength={null}
+                                            onFocus={() => _onFocusAnimation('motherName')}
+                                            onEndEditing={() => _onBlurAnimation()}
+                                            onChangeText={value => {
+                                                setMotherName(value);
+                                            }} />
+                                    </Fragment>
+                                }
+                            </Fragment>
 
                             {/* date picker */}
                             <DatePicker label={'Date of birth* '}
@@ -578,6 +737,7 @@ export default function PersonalDetails(props) {
                         <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
                             <Dropdown label={'Occupation*'}
                                 type={'occupation'}
+                                data={userGeneralData?.occupation}
                                 selectedId={occupationId}
                                 placeholder={'Select'}
                                 error={occupationIdError}
@@ -585,6 +745,7 @@ export default function PersonalDetails(props) {
 
                             <Dropdown label={'Source of income*'}
                                 type={'incomeSource'}
+                                data={userGeneralData?.source_of_wealths}
                                 selectedId={incomeSourceId}
                                 placeholder={'Select'}
                                 error={incomeSourceIdError}

@@ -81,7 +81,7 @@ function FundCard(props) {
 
                             <Text style={[Styles.poppinsSemiBold, Styles.flexOne, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter]}
                                 numberOfLines={2}>
-                                {data.amc_name}
+                                {props.type === 2 ? data.name : data.amc_name}
                             </Text>
 
                             {

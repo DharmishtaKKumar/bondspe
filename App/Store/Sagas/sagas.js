@@ -1,12 +1,12 @@
 // Imports: Dependencies
-import { delay, takeEvery, takeLatest, put , throttle} from 'redux-saga/effects';
+import { delay, takeEvery, takeLatest, put, throttle } from 'redux-saga/effects';
 
 
 
 function* _profile(data) {
     try {
         // Dispatch Action To Redux Store
-        yield put({ 
+        yield put({
             type: 'PROFILE',
             data: data.data
         });
@@ -21,7 +21,7 @@ function* _signIn(data) {
     // console.log("data=>>", {data});
     try {
         //Dispatch Action To Redux Store
-        yield put({ 
+        yield put({
             type: 'SIGN_IN',
             payload: data.payload,
         });
@@ -36,9 +36,52 @@ function* _UpdateRefreshTok(data) {
     // console.log("data=>>", {data});
     try {
         //Dispatch Action To Redux Store
-        yield put({ 
+        yield put({
             type: 'UPDATE_REFRESH_TOK',
             payload: data.payload,
+        });
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
+
+// get notification count
+function* _notificationStatus(data) {
+    try {
+        //Dispatch Action To Redux Store
+        yield put({ 
+            type: 'NOTIFICATION',
+            payload: data.payload,
+        });
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
+
+// get investment style data
+function* _quizProgress(data) {
+    try {
+        //Dispatch Action To Redux Store
+        yield put({ 
+            type: 'RISK_PROFILLING',
+            payload: data.payload,
+        });
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
+
+
+// general info
+function* _generalInfo(data) {
+    try {
+        //Dispatch Action To Redux Store
+        yield put({
+            type: 'GENERAL_KYC_INFO',
+            payload: data.data,
         });
     }
     catch (error) {
@@ -63,6 +106,23 @@ export function* watchSignIn() {
 export function* watchRefreshTok() {
     // Take Every Action
     yield takeEvery('REFRESH_TOKEN', _UpdateRefreshTok);
+}
+
+// Generator: Watch notifStatus
+export function* watchNotifStatus() {
+    // Take Every Action
+    yield takeEvery('NOTIFICATION_COUNT', _notificationStatus);
+}
+
+// Generator: Watch risk profilling progress
+export function* watchQuizStatus() {
+    // Take Every Action
+    yield takeEvery('QUIZ_DATA', _quizProgress);
+}
+// Generator :Watch general information
+export function* watchGeneralInfo() {
+    // take Every Action 
+    yield takeEvery('USER_KYC_DATA', _generalInfo);
 }
 
 
