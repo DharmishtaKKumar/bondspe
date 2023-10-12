@@ -76,6 +76,21 @@ function* _quizProgress(data) {
 
 
 // general info
+function* _signupProgress(data) {
+    try {
+        //Dispatch Action To Redux Store
+        yield put({
+            type: 'SINGUP_PROGRESS',
+            payload: data.data,
+        });
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
+
+
+// signup progress
 function* _generalInfo(data) {
     try {
         //Dispatch Action To Redux Store
@@ -124,6 +139,15 @@ export function* watchGeneralInfo() {
     // take Every Action 
     yield takeEvery('USER_KYC_DATA', _generalInfo);
 }
+
+// Generator :Watch signup progress
+export function* watchSignupProgress() {
+    // take Every Action 
+    yield takeEvery('SINGUP_PROGRESS_DATA', _signupProgress);
+}
+
+
+
 
 
 

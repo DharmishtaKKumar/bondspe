@@ -12,7 +12,7 @@ import axios from 'axios';
 import { Store } from '../Store';
 
 var Service = async function (isGet, api, params, auth_token) {
-    if (auth_token == undefined ) {
+    if (auth_token == undefined) {
         auth_token = Store.getState().Reducer.USER_TOKEN;
     }
     console.log('auth_token >>', auth_token);
@@ -26,10 +26,11 @@ var Service = async function (isGet, api, params, auth_token) {
                 }
             })
                 .then(function (response) {
+                   
                     return (response.data)
                 })
                 .catch(function (error) {
-
+                    
                     if (error.response.status === 400) {
                         return (error.response.data);
                     } else if (error.response.status === 401) {
@@ -68,10 +69,9 @@ var Service = async function (isGet, api, params, auth_token) {
                     'Content-Type': 'application/json',
                 }
             })
-                .then(function (response) {
+                .then(function (response) { 
                     return (response.data);
                 }).catch(function (error) {
-                    // console.log("error", error)
                     if (error.response.status === 400) {
                         return (error.response.data);
                     } else if (error.response.status === 401) {

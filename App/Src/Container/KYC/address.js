@@ -20,6 +20,7 @@ import { CustomTextInput, DatePicker, Dropdown, FileSelector, SectionTitle } fro
 import { PrimaryButton } from '../../Components/Button';
 import { KYCStepProgressCard } from '../../Components/Cards';
 import { Service } from '../../../Service';
+import { Store } from '../../../Store';
 
 export default function Address(props) {
 
@@ -48,17 +49,20 @@ export default function Address(props) {
 
     //useState variables
     const [is_kyc_complaint, set_kyc_complaint] = useState(props.route.params.status);
+    const [userGeneralData, setUserGeneralData] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
 
     // useState variables for address 
-    const [countryId, setCountryId] = useState('');
+    const [countryId, setCountryId] = useState(null);
     const [countryError, setCountryError] = useState('');
+    const [countryCode, setCountryCode] = useState('');
     const [addressOne, setAddressOne] = useState('');
     const [addressOneError, setAddressOneError] = useState('');
     const [addressTwo, setAddressTwo] = useState('');
     const [addressTwoError, setAddressTwoError] = useState('');
-    const [state, setState] = useState('');
-    const [stateError, setStateError] = useState('');
+    const [stateId, setStateId] = useState(null);
+    const [stateIdError, setStateIdError] = useState('');
+    const [stateName, setStateName] = useState('');
     const [city, setCity] = useState('');
     const [cityError, setCityError] = useState('');
     const [pincode, setPincode] = useState('');
@@ -66,8 +70,7 @@ export default function Address(props) {
     const [focusId, setFocusId] = useState('');
 
     const [countryIdError, setCountryIdError] = useState('');
-    const [stateId, setStateId] = useState('');
-    const [stateIdError, setStateIdError] = useState('');
+
 
     //correspondance address useState variables
     const [correspondanceAddress, setCorresspondanceAddress] = useState(false);
@@ -78,6 +81,7 @@ export default function Address(props) {
     const [corresAddressTwo, setCorresAddressTwo] = useState('');
     const [corresAddressTwoError, setCorresAddressTwoError] = useState('');
     const [corresState, setCorresState] = useState('');
+    const [corresStateName, setCorresStateName] = useState('');
     const [corresStateError, setCorresStateError] = useState('');
     const [corresCity, setCorresCity] = useState('');
     const [corresCityError, setCorresCityError] = useState('');
@@ -87,7 +91,7 @@ export default function Address(props) {
 
     //address proof useState variables
     const [kycCompleted, setKycCompleted] = useState(false);
-    const [addressProofId, setAddressProofId] = useState('');
+    const [addressProofId, setAddressProofId] = useState(null);
     const [addressProofIdError, setAddressProofIdError] = useState('');
     const [proofNumber, setProofNumber] = useState('');
     const [proofNumberError, setProofNumberError] = useState('');
@@ -101,13 +105,19 @@ export default function Address(props) {
     const [frontSideDocError, setFrontSideDocError] = useState('')
     const [backSideDoc, setBackSideDoc] = useState([]);
     const [backSideDocError, setBackSideDocError] = useState('');
+    const [countryData, setCountryData] = useState([]);
     const [stateData, setStateData] = useState([]);
 
-
-    // get initial data
-    useState(() => {
+    // get initial user general data
+    useEffect(() => {
+        _getCountry();
         _getState();
+        let general_info = Store.getState().Reducer.USER_KYC_DATA;
+        let signup_progress = Store.getState().Reducer.SINGUP_PROGRESS_DATA;
+        setUserGeneralData(general_info);
     }, []);
+
+
 
 
     //clearing error message
@@ -214,7 +224,7 @@ export default function Address(props) {
     const validateFields = () => {
 
         //validating address details
-        if (countryId == 0 || countryId == null) {
+        if (countryId == null) {
             setCountryError('Country name is required');
             return false;
         }
@@ -238,7 +248,7 @@ export default function Address(props) {
             addressTwoRef.current.focus();
             return false;
         }
-        if (stateId.length == 0 || stateId == null) {
+        if (stateId == null) {
             setStateIdError('State is required');
             setTimeout(() => {
                 if (stateRef.current) {
@@ -329,7 +339,7 @@ export default function Address(props) {
 
         if (is_kyc_complaint == false) {
             //address proof validation
-            if (addressProofId == null || addressProofId == 0) {
+            if (addressProofId == null) {
                 setAddressProofIdError('Address proof is required')
                 setTimeout(() => {
                     if (addressProofRef.current) {
@@ -375,7 +385,7 @@ export default function Address(props) {
         console.log('this is validation :;=>', is_valid);
         if (is_valid == true) {
             setApiLoading(true);
-            _handleAddressDetail();
+            _saveAddressDetail();
         }
 
     }
@@ -404,23 +414,27 @@ export default function Address(props) {
 
 
     // handling occupation type dropdown data
-    const _handleDropdown = (id, status, type) => {
+    const _handleDropdown = (data, status, type) => {
+        console.log('data ::=>', data.name);
         if (status == true) {
             if (type == 1) {
-                setCountryId(id);
+                setCountryId(data.id);
+                setCountryCode(data.ansi_code);
                 setCountryError('');
             } else if (type == 2) {
-                setStateId(id);
+                setStateId(data.id);
+                setStateName(data.name);
                 setStateIdError('');
             } else if (type == 3) {
-                setCorresCountry(id);
+                setCorresCountry(data.id);
                 setCorresCountryError('');
                 corresAddressOneRef.current.focus();
             } else if (type == 4) {
-                setCorresState(id);
+                setCorresState(data.id);
+                setCorresStateName(data.name);
                 setCorresStateError('')
             } else if (type == 5) {
-                setAddressProofId(id);
+                setAddressProofId(data);
                 setAddressProofIdError('');
                 setProofNumber('');
                 setProofNumberError('');
@@ -434,7 +448,7 @@ export default function Address(props) {
                 setBackSideDocError('');
             }
         }
-        console.log('handledropdown', id, status, type)
+
     }
 
     //  handle  Correspondance address
@@ -442,7 +456,22 @@ export default function Address(props) {
         setCorresspondanceAddress(!correspondanceAddress);
     }
 
-    // get state data
+    // API - get country data
+    async function _getCountry() {
+        let is_get = true;
+        let api = 'general/countries';
+        let params = null;
+        try {
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                setCountryData(response.data.countries);
+            }
+        } catch (error) {
+            console.log('api error')
+        }
+    }
+
+    // API - get state data
     async function _getState() {
         let is_get = true;
         let api = 'general/states';
@@ -459,44 +488,62 @@ export default function Address(props) {
 
     }
 
-    // handle address details
-    async function _handleAddressDetail() {
-        let is_get = true;
+    // save address details
+    async function _saveAddressDetail() {
+        let corresponding_address;
+        let permanent_address = {
+            "address_line1": addressOne,
+            "address_line2": addressTwo,
+            "pincode": pincode,
+            "country_id": Number(countryId),
+            "city": city,
+            "state_name": stateName,
+            "state_id": Number(stateId),
+            "city_id": null
+        }
+
+        if (correspondanceAddress == false) {
+            corresponding_address = {}
+        } else {
+            corresponding_address = {
+                "address_line1": corresAddressOne,
+                "address_line2": corresAddressTwo,
+                "pincode": corresPincode,
+                "country_id": Number(corresCountry),
+                "city": corresCity,
+                "state_name": corresStateName,
+                "state_id": Number(corresState),
+                "city_id": null
+            }
+        }
+
+        let is_get = false;
         let api = 'kyc/save-address';
         let params = {
             "address": {
-                "permanent_address": {
-                    "address_line1": "Evoqins",
-                    "address_line2": "JP Nagar",
-                    "pincode": "686635",
-                    "country_id": 7,
-                    "city": "new york",
-                    "state_name": "california",
-                    "state_id": null,
-                    "city_id": null
-                },
-                "corresponding_address": {
-                }
+                "permanent_address": permanent_address,
+                "corresponding_address": corresponding_address
             },
-            "is_same_corresponding_address": true,
-            "country_code": null,
+            "is_same_corresponding_address": !correspondanceAddress,
+            "country_code": 251,
             "address_proof": {
-                "proof_id": 26,
-                "address_proof_url": "https://index-funds-dev-bucket.s3.ap-south-1.amazonaws.com/1.JPG?response-content-disposition=inline&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEK3%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCmFwLXNvdXRoLTEiSDBGAiEApaPkPsSDBMYTAdPx6S3Xp%2FHUVY0d28kjBo4Z2An0aLkCIQCyZjEcj6Ho8CHPu6riM0yFJlHwvnCpBG74JoMd89oBpyqGAwi2%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDEyMTQ2MzQyMDE5MyIMYzmr5ZoC6n8LkPPYKtoCAijdub2L3pZ8VMQSGaSrxCNvYWYn5DlDEVJ2oHRWWmdBdBnoAimsBE%2Fa37T2lgP2S56vYq7MvrwHA3xqbHsWnO%2ByLMufdUf7OIK9HFVKaF6INPMwBh6%2FPs8eLMUNtpsfH48ccUPSDDXp2n5X1jqG8WoC0CEQzOaTRkzPqvKcE5W6HYglYbBbaNuqH7%2BWINhLLtgJcEGOPFnSiK57u%2BTVBYmw2ToQfcRRVNrLjJLnSw9dPkS%2Fe6u1mgK2ZCnY08rI07ilZDXalI0fsLfROu%2F7Ogjy0%2F%2BdbhrisahUPKZJ4hh7zW9iy7y3oZtTD1LDGlxmYH8qj2mHpYcUCnFnANvWKyBWW%2FfRqHAH2mS0BPoO1HrI4j3YXmmt%2BeHq5%2Fof5%2FAKSg4rN8M%2BjnGZDfWuWQ1BhB4Ld0zvC3E7ykRt2oq17n5PGQZDkg0SxacQC7Cd%2B1qcuV2WPyzPNZy9jzDsiI6pBjqyAgYxNUx7sOTIdQP1cqFAeEDsZRbK7n43FmaNNFulcoRJzoyolDg4DcLLiww7LRxpoOBelaF6Pj2gkL8YTVDJZRFz5WVKAySArGgT8xuSzvxpdmtRLcytY%2F8x3mrUBGYcVT21YAIOzVV7ASQBCZF6yeioyWP0XrReg%2BAAX%2Fqatu4qnfd05KYsFFPnPG2kwbxWg4pc66xTeXnBxsP2gBB1EVLypErbKnvzjfPJzGu944oXBCA25s8YnxCKCGuLoK%2BY6%2BnGo1X8TO%2BmV9Mu4kyisPsvUDKTOTLyFMEO0020PUTRFprP7cj9u9XKMtclmiLdT%2BUOctK%2FeMwU%2FJFG3bRWNd0L4GvIzkocSG3TAi7OQPrznnr9mAqz%2FVIpCPVcSTmHf0Ojl9BHq5eQoW8FxSHeCKi%2B1A%3D%3D&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20231009T044308Z&X-Amz-SignedHeaders=host&X-Amz-Expires=43200&X-Amz-Credential=ASIARYR6IWUQUIG5QE4P%2F20231009%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Signature=77ae4efc1b94648717af832b515db4303490bc465df37be2e17e74513103c266",
-                "proof_back": "https://index-funds-dev-bucket.s3.ap-south-1.amazonaws.com/1.JPG?response-content-disposition=inline&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEK3%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCmFwLXNvdXRoLTEiSDBGAiEApaPkPsSDBMYTAdPx6S3Xp%2FHUVY0d28kjBo4Z2An0aLkCIQCyZjEcj6Ho8CHPu6riM0yFJlHwvnCpBG74JoMd89oBpyqGAwi2%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDEyMTQ2MzQyMDE5MyIMYzmr5ZoC6n8LkPPYKtoCAijdub2L3pZ8VMQSGaSrxCNvYWYn5DlDEVJ2oHRWWmdBdBnoAimsBE%2Fa37T2lgP2S56vYq7MvrwHA3xqbHsWnO%2ByLMufdUf7OIK9HFVKaF6INPMwBh6%2FPs8eLMUNtpsfH48ccUPSDDXp2n5X1jqG8WoC0CEQzOaTRkzPqvKcE5W6HYglYbBbaNuqH7%2BWINhLLtgJcEGOPFnSiK57u%2BTVBYmw2ToQfcRRVNrLjJLnSw9dPkS%2Fe6u1mgK2ZCnY08rI07ilZDXalI0fsLfROu%2F7Ogjy0%2F%2BdbhrisahUPKZJ4hh7zW9iy7y3oZtTD1LDGlxmYH8qj2mHpYcUCnFnANvWKyBWW%2FfRqHAH2mS0BPoO1HrI4j3YXmmt%2BeHq5%2Fof5%2FAKSg4rN8M%2BjnGZDfWuWQ1BhB4Ld0zvC3E7ykRt2oq17n5PGQZDkg0SxacQC7Cd%2B1qcuV2WPyzPNZy9jzDsiI6pBjqyAgYxNUx7sOTIdQP1cqFAeEDsZRbK7n43FmaNNFulcoRJzoyolDg4DcLLiww7LRxpoOBelaF6Pj2gkL8YTVDJZRFz5WVKAySArGgT8xuSzvxpdmtRLcytY%2F8x3mrUBGYcVT21YAIOzVV7ASQBCZF6yeioyWP0XrReg%2BAAX%2Fqatu4qnfd05KYsFFPnPG2kwbxWg4pc66xTeXnBxsP2gBB1EVLypErbKnvzjfPJzGu944oXBCA25s8YnxCKCGuLoK%2BY6%2BnGo1X8TO%2BmV9Mu4kyisPsvUDKTOTLyFMEO0020PUTRFprP7cj9u9XKMtclmiLdT%2BUOctK%2FeMwU%2FJFG3bRWNd0L4GvIzkocSG3TAi7OQPrznnr9mAqz%2FVIpCPVcSTmHf0Ojl9BHq5eQoW8FxSHeCKi%2B1A%3D%3D&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20231009T044308Z&X-Amz-SignedHeaders=host&X-Amz-Expires=43200&X-Amz-Credential=ASIARYR6IWUQUIG5QE4P%2F20231009%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Signature=77ae4efc1b94648717af832b515db4303490bc465df37be2e17e74513103c266",
-                "proof_number": "HR-0619850034761",
-                "issue_date": "02-06-2022",
-                "expiry_date": "09-12-2023"
+                "proof_id": Number(addressProofId),
+                "address_proof_url": frontSideDoc,
+                "proof_back": backSideDoc,
+                "proof_number": proofNumber,
+                "issue_date": issueDate,
+                "expiry_date": expiryDate
             }
         };
 
-        console.log('this is address  :;=>', params);
+        console.log('this is address  ========>', params);
         try {
             let response = await Service(is_get, api, params);
             console.log('this is address save respons ::=>', response);
             if (response.status_code == 200) {
-                setStateData(response.data);
                 console.log('state data ::=>', response.data);
+            } else {
+
             }
             setApiLoading(false);
         } catch (error) {
@@ -541,11 +588,11 @@ export default function Address(props) {
 
                         <Dropdown label={'Country*'}
                             type={'country'}
+                            data={countryData}
                             placeholder={'Select'}
-                            title={'Country'}
                             selectedId={countryId}
                             error={countryError}
-                            onSelect={(id, status) => _handleDropdown(id, status, 1)} />
+                            onSelect={(data, status) => _handleDropdown(data, status, 1)} />
 
                         <CustomTextInput id={'addressOne'}
                             label={'Address line 1*'}
@@ -672,9 +719,9 @@ export default function Address(props) {
                             <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
 
                                 <Dropdown label={'Country*'}
+                                    data={countryData}
                                     type={'country'}
                                     placeholder={'Select'}
-                                    title={'Country'}
                                     selectedId={corresCountry}
                                     error={corresCountryError}
                                     onSelect={(id, status) => _handleDropdown(id, status, 3)} />
@@ -785,14 +832,17 @@ export default function Address(props) {
 
                                 <Dropdown label={'Address proof*'}
                                     type={'addressProof'}
+                                    data={userGeneralData.individual_identity_proof}
                                     selectedId={addressProofId}
                                     placeholder={'Select'}
                                     error={addressProofIdError}
                                     onSelect={(id, status) => _handleDropdown(id, status, 5)} />
 
+
                                 {
-                                    <CustomTextInput id={'proofNumber'}
-                                        label={addressProofId == 1 ? 'Voter ID number*' : addressProofId == 2 ? 'Passport number*' : 'Driving license*'}
+                                    (addressProofId != null) &&
+                                    < CustomTextInput id={'proofNumber'}
+                                        label={addressProofId == 24 ? 'Voter ID number*' : addressProofId == 25 ? 'Passport number*' : 'Driving license*'}
                                         placeholder={'98989IHHI'}
                                         value={proofNumber}
                                         autoCapitalize='words'
@@ -811,9 +861,12 @@ export default function Address(props) {
                                             setProofNumber(value);
                                         }}
                                     />
+
                                 }
+
+
                                 {
-                                    (addressProofId == 2 || addressProofId == 3) &&
+                                    (addressProofId == 25 || addressProofId == 26) &&
 
                                     <View style={[Styles.row]}>
                                         <View style={[Styles.flexTwo]}>
@@ -837,8 +890,7 @@ export default function Address(props) {
 
                             {/* file uploads */}
                             <FileSelector
-                                label={addressProofId == 1 ? "Front side for name and DOB*(max. 5mb) " : "Upload front side*(max. 5mb)"}
-                                data={frontSideDoc}
+                                label={addressProofId == 24 ? "Front side for name and DOB*(max. 5mb) " : "Upload front side*(max. 5mb)"}
                                 type={1}
                                 docType={'image'}
                                 error={frontSideDocError}
@@ -846,8 +898,7 @@ export default function Address(props) {
                                 onSelect={_handleFileSelect} />
 
                             <FileSelector
-                                label={addressProofId == 1 ? "Back side for address*(max. 5mb)" : "Upload back side*(max. 5mb)"}
-                                data={backSideDoc}
+                                label={addressProofId == 24 ? "Back side for address*(max. 5mb)" : "Upload back side*(max. 5mb)"}
                                 type={2}
                                 docType={'image'}
                                 error={backSideDocError}

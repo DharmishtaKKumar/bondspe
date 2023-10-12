@@ -133,6 +133,7 @@ export default function KycSummary(props) {
 
     // initial get general data
     useEffect(() => {
+        _getSignupProgress();
         _getGeneralData();
     }, []);
 
@@ -145,7 +146,7 @@ export default function KycSummary(props) {
         navigation.navigate('personalDetails', { status: is_kyc_complaint });
     }
 
-    // get general data
+    // API - get general data
     async function _getGeneralData() {
         let is_get = true;
         let api = 'general/get';
@@ -155,6 +156,23 @@ export default function KycSummary(props) {
             console.log('state data ::=>', response);
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'GENERAL_KYC_INFO', data: response.data });
+            }
+        } catch (error) {
+            console.log('api error')
+        }
+    }
+
+
+    //API - get signup progress
+    async function _getSignupProgress() {
+        let is_get = true;
+        let api = 'profile/signup-progress';
+        let params = null;
+        try {
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                Store.dispatch({ type: 'SINGUP_PROGRESS', data: response.data });
+                
             }
         } catch (error) {
             console.log('api error')
