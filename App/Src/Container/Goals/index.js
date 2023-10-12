@@ -13,7 +13,7 @@ import GoalSummary from "./goal-summary";
 import CarGoal from "./car";
 import EmergencyFund from "./emergency-fund";
 import KidsEducationGoal from "./kids-education";
-import Goals from "./goals";
+import Goals from "./goals-listing";
 
 
 export { HomeGoal, GoalSummary, CarGoal, EmergencyFund, KidsEducationGoal, Goals}

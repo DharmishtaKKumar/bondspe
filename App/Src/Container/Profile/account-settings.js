@@ -9,11 +9,13 @@
 
 
 import React, { useEffect, useState } from "react";
-import { View, Text, SafeAreaView,  ScrollView, KeyboardAvoidingView, Keyboard } from "react-native";
+import { View, Text, SafeAreaView,  ScrollView, KeyboardAvoidingView, Keyboard, Alert } from "react-native";
 
 
 
 //manual imports
+import { Store } from "../../../Store";
+import { Service } from "../../../Service";
 import { Styles,CONSTANTS } from "../../../Theme";
 import { CustomHeader} from "../../Components/Header";
 import { SectionTitle, OTPInput, Switch } from "../../Components/FormElement";
@@ -24,6 +26,8 @@ import { Statusbar } from "../../Components/Banner";
 export default function AccountSettings() {
 
     // useState variables
+    const [apiLoading, setApiLoading] = useState(false);
+
     const [oldPin, setOldPin] = useState('');
     const [oldPinError, setOldPinError] = useState('');
     const [newPin, setNewPin] = useState('');
@@ -34,7 +38,10 @@ export default function AccountSettings() {
     const [focusConfirmPin, setFocusConfirmPin] = useState(false);
     const [notification, setNotification] = useState(false);
     const [biometric, setBiometric] = useState(false);
-
+    const [clearOldPin, setClearOldPinStatus] = useState(false);
+    const [clearNewPin, setClearNewPinStatus] = useState(false);
+    const [clearConfirmPin, setClearConfirmPinStatus] = useState(false);
+    
 
     useEffect(() =>{
         setTimeout(() => {
@@ -50,6 +57,7 @@ export default function AccountSettings() {
             setFocusNewPin(true);
         }
         setOldPinError('');
+        setClearOldPinStatus(false);
     }
 
     const _handleNewPin = (status, data) => {
@@ -60,6 +68,7 @@ export default function AccountSettings() {
             setFocusConfirmPin(true);
         }
         setNewPinError('');
+        setClearNewPinStatus(false);
     }
 
     const _handleConfirmPin = (status, data) => {
@@ -69,6 +78,7 @@ export default function AccountSettings() {
             setFocusConfirmPin(true);
         }
         setConfirmPinError('');
+        setClearConfirmPinStatus(false);
     }
 
     // handle update pin 
@@ -76,6 +86,8 @@ export default function AccountSettings() {
         Keyboard.dismiss();
         let valid = _handleValidation();
         if (valid) {
+            setApiLoading(true);
+            _updatePin();
         }
     }
 
@@ -87,7 +99,7 @@ export default function AccountSettings() {
         } else if (newPin.length != 4) {
             setNewPinError('Invalid new pin');
             return false;
-        } else if (newPin.length == confirmPin.length) {
+        } else if (newPin != confirmPin) {
             setNewPinError('new pin and confirm pin not matching');
             return false;
         } else if (confirmPin.length != 4) {
@@ -105,7 +117,46 @@ export default function AccountSettings() {
             setNotification(!notification);
         }
 
-    }
+    };
+
+    // API - Set pin 
+    async function _updatePin() {
+        setApiLoading(true);
+        Keyboard.dismiss();
+        let get = false;
+        let api = 'profile/update-pin';
+        let params = { 
+            current_pin: oldPin,
+            new_pin: newPin
+        };
+
+        try {
+            let response = await Service(get, api, params);
+            console.log('set-pin res ||', {params}, JSON.stringify(response));
+
+            if (response.status_code == 200) {
+                try {
+                    Alert.alert('Success', 'Pin updated successfully!');
+
+                    // reset field
+                    setClearOldPinStatus(true);
+                    setClearNewPinStatus(true);
+                    setClearConfirmPinStatus(true);
+
+                } catch (err) {
+                    console.log('Failed to set access token', err);
+                }
+                setApiLoading(false);
+            } else {
+                // show error tost
+                Alert.alert('Failed', response.message);
+                setApiLoading(false);
+            }
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
+    };
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
@@ -139,24 +190,29 @@ export default function AccountSettings() {
                             <OTPInput onChangeOTP={_handleOldPin}
                                 label={"Enter your old PIN*"}
                                 onFocus={null}
-                                error={oldPinError} />
+                                error={oldPinError}
+                                pinInvalid={clearOldPin} />
 
                             {/* new pin input */}
                             <OTPInput onChangeOTP={_handleNewPin}
                                 label={"Set new 4 digit PIN*"}
                                 onFocus={focusNewPin}
-                                error={newPinError} />
+                                error={newPinError}
+                                pinInvalid={clearNewPin} />
 
                             {/* confirm pin input */}
                             <OTPInput onChangeOTP={_handleConfirmPin}
                                 label={"Confirm your 4 digit PIN*"}
                                 onFocus={focusConfirmPin}
-                                error={confirmPinError} />
+                                error={confirmPinError}
+                                pinInvalid={clearConfirmPin} />
 
                             {/* update pin Button */}
                             <View style={[Styles.paddingHorizontal16]}>
                                 {/* Continue button */}
                                 <PrimaryButton label={"Update PIN"}
+                                    isDisabled={apiLoading}
+                                    loading={apiLoading}
                                     onPress={_handleUpdatPin} />
                             </View>
                         </View>

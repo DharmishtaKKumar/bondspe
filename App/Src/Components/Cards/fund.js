@@ -30,7 +30,7 @@ function FundCard(props) {
         setData(props.data);
         setType(props.type);
         // console.log('data', data)
-        console.log('fund card ::=>', data)
+        // console.log('fund card ::=>', data)
     }, [props.data]);
 
     //navigating to fund detail
@@ -81,7 +81,7 @@ function FundCard(props) {
 
                             <Text style={[Styles.poppinsSemiBold, Styles.flexOne, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter]}
                                 numberOfLines={2}>
-                                {data.amc_name}
+                                {props.type === 2 ? data.name : data.amc_name}
                             </Text>
 
                             {

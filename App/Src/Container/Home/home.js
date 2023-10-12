@@ -7,11 +7,11 @@
 */
 
 import React, { useState, useEffect, useContext, Fragment } from 'react';
-import { View, Text, FlatList, ScrollView, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image } from 'react-native';
+import { View, Text, FlatList, ScrollView, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image, ActivityIndicator } from 'react-native';
 import SplashScreen from "react-native-splash-screen";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Orientation from 'react-native-orientation-locker';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useIsFocused } from '@react-navigation/native';
 import NetInfo from '@react-native-community/netinfo';
 
 // manual import
@@ -24,7 +24,7 @@ import { AuthContext } from '../../../Navigator/route';
 import { HomeBanner, Statusbar } from '../../Components/Banner';
 import { TabHeader } from '../../Components/Header';
 import { Calculator } from '../../Components/Calculator';
-import { _getGoalList } from '../../../Helper/api';
+import { _findGoalName, _getGoalList } from '../../../Helper/api';
 import { Service } from '../../../Service';
 
 
@@ -92,14 +92,11 @@ const GOAL_DATA = [
 ];
 
 
-
-
-
-
 export default function Home() {
 
     // navigation variable
     const navigation = useNavigation();
+    const isFocused= useIsFocused();
 
     // useContext variables
     const { signOut } = useContext(AuthContext);
@@ -108,21 +105,54 @@ export default function Home() {
     const [showWelcomeModal, setShowWelcomeModal] = useState(false);
     const [showIndexFundModal, setShowIndexFundModal] = useState(false);
     const [calculatorData, setCalculatorData] = useState([{ sip: 1000, lumpsum: 1000, sip_tenure: 15, lumpsum_tenure: 15, annual_step: 0 }]);
-    const [invested, setInvested] = useState(true);
+    const [isInvested, setInvestedStatus] = useState(true);
+    const [pageLoading, setPageLoadingStatus] = useState(true);
     const [goals, setGoals] = useState();
-
+    const [invested, setInvested] = useState(true);
+    const [goalListData, setGoalListData] = useState([{
+        "active": true,
+        "description": "College, Abroad",
+        "goal_id": 4,
+        "icon": "https://finvesto-static-assets.s3.ap-south-1.amazonaws.com/goals/icon/kid.png",
+        "is_goal": true,
+        "name": "Invest for my kid's eduction",
+        "short_name": "Kids Education"
+    },  {
+        "active": true,
+        "description": "Villa, Apartment",
+        "goal_id": 1,
+        "icon": "https://finvesto-static-assets.s3.ap-south-1.amazonaws.com/goals/icon/house.png",
+        "is_goal": true,
+        "name": "Invest for buying your dream home ",
+        "short_name": "House"
+    },]);
 
     useEffect(() => {
-        // setGoals();
-        console.log('goals', goals)
-    },[])
+        _getGoalList();
+        console.log('goallistdata', goalListData)
+    }, [])
 
-    // console.log('goalssss', goals)
+    const [goalList, setGoalList] = useState([]);   // goal-list array
+    const [pendingGoalList, setPendingGoalList] = useState([]);    // pending_goal  array
+    const [mutualFundList, setMutualFundList] = useState([]);   // mf_categories array
+    const [fundList, setFundList] = useState([]);   // Fund-list data
+    const [bannerData, setBannerData] = useState([]);  // Banner-list array
+    const [kycData, setKycData] = useState(null);   // KYC status related data object
 
 
+    // Callback  - initial_callback on screen_focused
     useEffect(() => {
-        console.log('no internet')
-        SplashScreen.hide();
+		const subscribe = navigation.addListener('focus', () => {
+            setPageLoadingStatus(true);
+            _getInitialHomeData();
+		})
+		return subscribe;
+	}, [isFocused]);
+
+    // Callback  - check_network_status
+    useEffect(() => {
+        Orientation.lockToPortrait();   // lock App orientation to portrait mode 
+        _handleWelcomeModal();
         const unsubscribe = NetInfo.addEventListener(state => {
             if (!state.isConnected) {
                 navigation.push('connectivityError');
@@ -132,27 +162,11 @@ export default function Home() {
         return unsubscribe;
     }, []);
 
-    // hide splashScreen 
-    useEffect(() => {
-        SplashScreen.hide();
-        Orientation.lockToPortrait();   // lock App orientation to portrait mode 
-        _handleWelcomeModal();
-    }, []);
-
-    useEffect(() => {
-        _getListOfGoals();
-    }, [])
-
-    async function _getListOfGoals() {
-        let goallist = await _getGoalList();
-        Store.dispatch({ type: 'GOAL_LIST', payload: goallist.goallist });
-        console.log('goallist from home,',  goallist)
-    };
 
     // add goal
     async function _addGoal(goalId) {
         let app_installation_status = await Store.getState().Reducer.USER_TOKEN;
-        
+
         if (app_installation_status == null) {
             signOut(false);
         } else {
@@ -160,6 +174,22 @@ export default function Home() {
             // console.log('goalId ::=>', goalId);
         }
     }
+
+    // const _goalList = async (data) => {
+    //     // let status = await _authStatus();
+    //     // let goal_screen_name = await _findGoalName(data.short_name);
+    //     let goal_screen_name = await _findGoalName('Car');
+    //     console.log('pressed///', goal_screen_name)
+
+
+    //     if (goal_screen_name != null) {
+    //         navigation.navigate(goal_screen_name, {
+    //             // goalId: data.goal_id,
+    //             // isInvested: false,
+    //             // subGoalId: data.parent_goal == false && data.sub_goal_id
+    //         });
+    //     }
+    // };
 
     // handle search
     // async function _getList() { 
@@ -233,6 +263,50 @@ export default function Home() {
         console.log('handel kyc navigation ');
     }
 
+    // API  - GET: home_screen default_data
+    async function _getInitialHomeData() {
+        let get= true;
+        let api= 'home/get';
+        let params= null;
+
+        try {
+            let response= await Service(get, api, params);
+            
+            if (response.status_code == 200) {
+                let data= response.data;
+                let kyc_data= response.data.kyc;
+
+                // update variables
+                setGoalList(data.goal);
+                setPendingGoalList(data.pending_goal);
+                setMutualFundList(data.mf_categories);
+                setFundList(data.fund_list);
+                setBannerData(data.banner_data);
+
+                // update notification-count to redux
+                Store.dispatch({
+                    type: 'NOTIFICATION',
+                    payload: data.notification_count
+                });
+
+                // update kyc-status if it's not empty
+				if (Object.keys(kyc_data).length != 0) {
+					setKycData(kyc_data);
+                };
+
+            } else {
+                // response fail with 400, 401, etc
+                console.log('failed !!!', response.message);
+            };
+
+            setPageLoadingStatus(false);
+
+        } catch (error) {
+            console.log('error_in_'+api, {error});
+            setPageLoadingStatus(false);
+        }
+    };
+
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -244,35 +318,74 @@ export default function Home() {
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
-                {/* tab header =>  //? Header tab updated with 'drawer-screen' and 'notification' buttons*/}
+                {/* Header  - navigation tab =>  //? 'drawer-screen-button', 'user-name' and 'notification-button' */}
                 <TabHeader />
 
-                <ScrollView bounces={false}
-                    overScrollMode={'never'}
-                    keyboardShouldPersistTaps={'always'}
-                    contentContainerStyle={Styles.flexGrowOne}
-                    showsVerticalScrollIndicator={false}>
+                {
+                    (pageLoading) ?     // fullscreen loader
+                        <View style={[Styles.flexGrowOne, Styles.center]}>
+                            <ActivityIndicator color={COLORS.BLUE}
+                                size={CONSTANTS.Width24} />
+                        </View>
+                    :
+                        <ScrollView bounces={false}
+                            overScrollMode={'never'}
+                            keyboardShouldPersistTaps={'always'}
+                            contentContainerStyle={Styles.flexGrowOne}
+                            showsVerticalScrollIndicator={false}>
 
 
-                    {/* <View style={[Styles.marginTop161]}> */}
-                    {
-                        invested == true ?
-                            <HomeBanner />
-                            :
-                            <View>
-                                {/* your investment */}
-                                <SectionTitle title={'Your investments'} />
+                            {/* Header  -Banner || Investment-Summary-Card */}
+                            {
+                                isInvested == true ?
+                                    <HomeBanner />
+                                    :
+                                    <View>
+                                        {/* your investment */}
+                                        <SectionTitle title={'Your investments'} />
+
+                                        <View style={[Styles.paddingHorizontal16]}>
+
+                                            {/* investment summary card */}
+                                            <InvestmentSummaryCard />
+
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                onPress={_handleYourInvestment}
+                                                style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginTop16]}>
+                                                <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
+                                                    See details
+                                                </Text>
+                                                <Icon name={'back-arrow'}
+                                                    color={COLORS.BLACK}
+                                                    style={[Styles.fontSize10, Styles.marginLeft8, Styles.transForm180]} />
+                                            </TouchableOpacity>
+                                        </View>
+                                    </View>
+                            }
+
+                            {/* temporarily disable  */}
+                            {/* <Fragment>
+                                <KYCStatusCard
+                                    type={1} 
+                                    onPress={_handleKycNavigation}/>
+                            </Fragment> */}
+
+                            {/* invest life goals */}
+                            <View style={[Styles.marginTop24]}>
+
+                                <SectionTitle title={'Invest in life goals'} />
 
                                 <View style={[Styles.paddingHorizontal16]}>
 
-                                    {/* investment summary card */}
-                                    <InvestmentSummaryCard />
+                                    {/* goal card */}
+                                    <GoalCard data={goalList}
+                                        onSelectGoal={_addGoal} />
 
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        onPress={_handleYourInvestment}
-                                        style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginTop16]}>
+                                        onPress={_handleGoalNavigation}
+                                        style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter]}>
                                         <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
-                                            See details
+                                            See all
                                         </Text>
                                         <Icon name={'back-arrow'}
                                             color={COLORS.BLACK}
@@ -280,150 +393,117 @@ export default function Home() {
                                     </TouchableOpacity>
                                 </View>
                             </View>
-                    }
 
+                            {/* explore top funds */}
+                            <View style={[Styles.marginTop24]}>
+                                <SectionTitle title={'Explore top fund’s'} />
+                                <View style={[Styles.fullWidth]}>
+                                    <FlatList data={fundList}
+                                        bounces={false}
+                                        showsVerticalScrollIndicator={false}
+                                        showsHorizontalScrollIndicator={false}
+                                        keyboardShouldPersistTaps={'always'}
+                                        horizontal={true}
+                                        overScrollMode={'never'}
+                                        keyExtractor={(item, i) => `key-${i}`}
+                                        contentContainerStyle={[Styles.paddingHorizontal16]}
+                                        renderItem={({ item }) => {
+                                            console.log('i ===>>', item);
+                                            return (
+                                                <FundCard data={item}
+                                                    type={2}
+                                                    lastItem={fundList.length == item.id} />
+                                            )
+                                        }} />
 
-                    {/* </View> */}
-
-                    {/* temporarily disable  */}
-                    {/* <Fragment>
-                        <KYCStatusCard
-                            type={1} 
-                            onPress={_handleKycNavigation}/>
-                    </Fragment> */}
-
-                    {/* invest life goals */}
-                    <View style={[Styles.marginTop24]}>
-
-                        <SectionTitle title={'Invest in life goals'} />
-
-                        <View style={[Styles.paddingHorizontal16]}>
-
-                            {/* goal card */}
-                            <GoalCard data={GOAL_DATA}
-                                onSelectGoal={_addGoal} />
-
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={_handleGoalNavigation}
-                                style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter]}>
-                                <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
-                                    See all
-                                </Text>
-                                <Icon name={'back-arrow'}
-                                    color={COLORS.BLACK}
-                                    style={[Styles.fontSize10, Styles.marginLeft8, Styles.transForm180]} />
-                            </TouchableOpacity>
-                        </View>
-                    </View>
-
-                    {/* explore top funds */}
-                    <View style={[Styles.marginTop24]}>
-                        <SectionTitle title={'Explore top fund’s'} />
-                        <View style={[Styles.fullWidth]}>
-                            <FlatList data={FUND_DATA}
-                                bounces={false}
-                                showsVerticalScrollIndicator={false}
-                                showsHorizontalScrollIndicator={false}
-                                keyboardShouldPersistTaps={'always'}
-                                horizontal={true}
-                                overScrollMode={'never'}
-                                keyExtractor={(item, i) => `key-${i}`}
-                                contentContainerStyle={[Styles.paddingHorizontal16]}
-                                renderItem={({ item }) => {
-                                    return (
-                                        <FundCard data={item}
-                                            type={2}
-                                            lastItem={FUND_DATA.length == item.id} />
-                                    )
-                                }} />
-
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginTop16]}>
-                                <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
-                                    See all
-                                </Text>
-                                <Icon name={'back-arrow'}
-                                    color={COLORS.BLACK}
-                                    style={[Styles.fontSize10, Styles.marginLeft8, Styles.transForm180]} />
-                            </TouchableOpacity>
-                        </View>
-                    </View>
-
-                    {/* learn card */}
-                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        onPress={_handleLearn}
-                        style={[Styles.borderRadius16, Styles.width328, Styles.marginHorizontal16, Styles.marginTop24, Styles.backgroundColorOrangeYellowLight]}>
-                        <ImageBackground source={require('../../../Assets/images/learnbg.png')}>
-                            <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.padding16]}>
-                                <Image source={require('../../../Assets/images/learnlogo.png')}
-                                    style={[Styles.heightWidth48]} />
-                                <View>
-                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>
-                                        Learn how index fund works
-                                    </Text>
-                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack, Styles.marginTop4]}>
-                                        Start your investment journey here
-                                    </Text>
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginTop16]}>
+                                        <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
+                                            See all
+                                        </Text>
+                                        <Icon name={'back-arrow'}
+                                            color={COLORS.BLACK}
+                                            style={[Styles.fontSize10, Styles.marginLeft8, Styles.transForm180]} />
+                                    </TouchableOpacity>
                                 </View>
-                                <Icon name={'back-arrow'}
-                                    color={COLORS.BLACK}
-                                    style={[Styles.fontSize10, Styles.marginLeft8, Styles.transForm180]} />
                             </View>
-                        </ImageBackground>
-                    </TouchableOpacity>
 
-                    {/* kyc status */}
-                    <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
-                        <KYCCard
-                            onPress={_handleKyc} />
-                    </View>
-
-                    {/* sip/ lumpsum calculator */}
-                    <View style={[Styles.marginTop24]}>
-                        <Calculator type={1}/>
-                    </View>
-
-
-                    <View style={[Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginHorizontal16, Styles.marginTop24, Styles.marginBottom40, Styles.backgroundColorHawkesBlue]}>
-                        <View style={[Styles.Width194]}>
-                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight18, Styles.colorBlack]}>
-                                Import external portfolio
-                            </Text>
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorLightBlack]}>
-                                Import & manage your external portfolio in just 5 minutes.
-                            </Text>
+                            {/* learn card */}
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                style={[Styles.borderRadius16, Styles.backgroundColorBlue, Styles.Width90, Styles.height30, Styles.marginTop24]}>
-                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.paddingVertical8, Styles.textAlignCenter]}>
-                                    Import
-                                </Text>
+                                onPress={_handleLearn}
+                                style={[Styles.borderRadius16, Styles.width328, Styles.marginHorizontal16, Styles.marginTop24, Styles.backgroundColorOrangeYellowLight]}>
+                                <ImageBackground source={require('../../../Assets/images/learnbg.png')}>
+                                    <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.padding16]}>
+                                        <Image source={require('../../../Assets/images/learnlogo.png')}
+                                            style={[Styles.heightWidth48]} />
+                                        <View>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>
+                                                Learn how index fund works
+                                            </Text>
+                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack, Styles.marginTop4]}>
+                                                Start your investment journey here
+                                            </Text>
+                                        </View>
+                                        <Icon name={'back-arrow'}
+                                            color={COLORS.BLACK}
+                                            style={[Styles.fontSize10, Styles.marginLeft8, Styles.transForm180]} />
+                                    </View>
+                                </ImageBackground>
                             </TouchableOpacity>
-                        </View>
-                        <View style={[Styles.marginTopMinus24]}>
-                            <Image source={require('../../../Assets/images/cloud_money.png')}
-                                resizeMode='contain'
-                                style={[Styles.width104, Styles.height84]} />
-                        </View>
-                    </View>
+
+                            {/* kyc status */}
+                            <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
+                                <KYCCard
+                                    onPress={_handleKyc} />
+                            </View>
+
+                            {/* sip/ lumpsum calculator */}
+                            <View style={[Styles.marginTop24]}>
+                                <Calculator type={1}/>
+                            </View>
 
 
-                    {/* welcome modal */}
-                    {(showWelcomeModal) &&
-                        <WelcomeModal
-                            show={showWelcomeModal}
-                            onClose={_handleWelcomeModal} />
-                    }
+                            <View style={[Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginHorizontal16, Styles.marginTop24, Styles.marginBottom40, Styles.backgroundColorHawkesBlue]}>
+                                <View style={[Styles.Width194]}>
+                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight18, Styles.colorBlack]}>
+                                        Import external portfolio
+                                    </Text>
+                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorLightBlack]}>
+                                        Import & manage your external portfolio in just 5 minutes.
+                                    </Text>
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        style={[Styles.borderRadius16, Styles.backgroundColorBlue, Styles.Width90, Styles.height30, Styles.marginTop24]}>
+                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.paddingVertical8, Styles.textAlignCenter]}>
+                                            Import
+                                        </Text>
+                                    </TouchableOpacity>
+                                </View>
+                                <View style={[Styles.marginTopMinus24]}>
+                                    <Image source={require('../../../Assets/images/cloud_money.png')}
+                                        resizeMode='contain'
+                                        style={[Styles.width104, Styles.height84]} />
+                                </View>
+                            </View>
 
-                    {/* index fund modal */}
-                    {
-                        (showIndexFundModal) &&
-                        <IndexFundModal
-                            show={showIndexFundModal}
-                            onClose={_handleIndexFundModal} />
-                    }
+
+                            {/* welcome modal */}
+                            {(showWelcomeModal) &&
+                                <WelcomeModal
+                                    show={showWelcomeModal}
+                                    onClose={_handleWelcomeModal} />
+                            }
+
+                            {/* index fund modal */}
+                            {
+                                (showIndexFundModal) &&
+                                <IndexFundModal
+                                    show={showIndexFundModal}
+                                    onClose={_handleIndexFundModal} />
+                            }
 
 
-                </ScrollView>
+                        </ScrollView>
+                }
             </KeyboardAvoidingView>
         </SafeAreaView >
     )

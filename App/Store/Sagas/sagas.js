@@ -46,6 +46,34 @@ function* _UpdateRefreshTok(data) {
     }
 }
 
+// get notification count
+function* _notificationStatus(data) {
+    try {
+        //Dispatch Action To Redux Store
+        yield put({ 
+            type: 'NOTIFICATION',
+            payload: data.payload,
+        });
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
+
+// get investment style data
+function* _quizProgress(data) {
+    try {
+        //Dispatch Action To Redux Store
+        yield put({ 
+            type: 'RISK_PROFILLING',
+            payload: data.payload,
+        });
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
+
 
 // general info
 function* _generalInfo(data) {
@@ -80,6 +108,17 @@ export function* watchRefreshTok() {
     yield takeEvery('REFRESH_TOKEN', _UpdateRefreshTok);
 }
 
+// Generator: Watch notifStatus
+export function* watchNotifStatus() {
+    // Take Every Action
+    yield takeEvery('NOTIFICATION_COUNT', _notificationStatus);
+}
+
+// Generator: Watch risk profilling progress
+export function* watchQuizStatus() {
+    // Take Every Action
+    yield takeEvery('QUIZ_DATA', _quizProgress);
+}
 // Generator :Watch general information
 export function* watchGeneralInfo() {
     // take Every Action 

@@ -312,7 +312,7 @@ export default function FundDetail(props) {
 
                     <Icon name={'child-arrow'}
                         size={CONSTANTS.Width24}
-                        style={[Styles.colorBlack]} />
+                        style={[Styles.colorBlack,  is_active && { transform: [{ rotate: "180deg" }]} ]} />
                 </TouchableOpacity>
 
                 {

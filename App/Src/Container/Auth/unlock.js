@@ -67,19 +67,6 @@ export default function Unlock(props) {
         setPinError('');
     }, [pin])
 
-    // callback for user-token from parent      //! need to fix
-    // useEffect(() => {
-    //     console.log("props.route.params ||", JSON.stringify(props));
-    //     if (props.route.params?.isLoggedIn === true) {
-    //         setTokenStatus(true);
-    //         _getRefreshToken();
-    //     } else if (props.route.params?.is_configured_user == true) {
-    //         setTokenStatus(true);
-    //         _validateRefreshToken(props.route.params.token); // verify the refresh token
-    //     }
-    // }, [props.route.params]);
-
-
     // function - get refresh-token
     async function _getRefreshToken() {     
         let refresh_token = refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');

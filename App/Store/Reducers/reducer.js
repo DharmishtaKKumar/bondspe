@@ -1,9 +1,11 @@
 // Initial State
 const initialState = {
-    USER_DATA: {},
-    USER_TOKEN: null,
-    REFRESH_TOKEN: null,
-    USER_KYC_DATA: {}
+   USER_DATA: {},
+   USER_TOKEN: null,
+   REFRESH_TOKEN: null,
+   NOTIFICATION_COUNT: null,
+   QUIZ_DATA: [],
+   USER_KYC_DATA: {}
 };
 
 // Redux: Reducer
@@ -27,6 +29,18 @@ const Reducer = (state = initialState, action) => {
             return {
                 ...state,
                 REFRESH_TOKEN: action.payload
+            };
+        }
+        case 'NOTIFICATION': {
+            return { 
+                ...state,
+                NOTIFICATION_COUNT: action.payload
+            };
+        }
+        case 'RISK_PROFILLING': {
+            return { 
+                ...state,
+                QUIZ_DATA: action.payload
             };
         }
         case 'GENERAL_KYC_INFO': {
