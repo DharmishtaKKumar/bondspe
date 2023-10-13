@@ -16,28 +16,20 @@ import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, FlatList
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 
 
-const ADDRESS_PROOF = [
-    {
-        id: 1,
-        name: 'Voter ID number'
-    },
-    {
-        id: 2,
-        name: 'Passport'
-    },
-    {
-        id: 3,
-        name: 'Driving license'
-    }
-];
-
 export default function AddressProof(props) {
 
-    const [data, setData] = useState(ADDRESS_PROOF);
+    const [data, setData] = useState('');
     const [selectedId, setSelectedId] = useState(props.selectedId);
     const [placeholder, setPlaceholder] = useState(props.placeholder);
     const [value, setValue] = useState('');
     const [modalVisible, setModalVisible] = useState(props.show);
+
+
+    // initial data 
+    useEffect(() => {
+        setData(props.data);
+        console.log('this is state data  ::=>', props.data);
+    }, [props.data]);
 
     useEffect(() => {
         setSelectedId(props.selectedId);
@@ -50,7 +42,7 @@ export default function AddressProof(props) {
     }
 
     const _handleSelect = (item) => {
-        props.onSelect(item.id, true, item.name);
+        props.onSelect(item.id, true, item.display_name);
         props.onClose();
         // console.log('seleted', item.id, item.name)
     }
@@ -82,7 +74,7 @@ export default function AddressProof(props) {
                             style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
                     </View>
 
-                    <FlatList data={ADDRESS_PROOF}
+                    <FlatList data={data}
                         vertical={true}
                         showsVerticalScrollIndicator={false}
                         keyExtractor={(item, i) => `key-${i}`}
@@ -101,7 +93,7 @@ export default function AddressProof(props) {
                                     }
                                     <View style={[Styles.paddingTop6]}>
                                         <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.paddingHorizontal16, item.id == selectedId ? [Styles.colorBlue, Styles.poppinsSemiBold] : [Styles.colorLiteLightGrey, Styles.poppinsRegular, Styles.paddingLeft32]]}>
-                                            {item.name}
+                                            {item.display_name}
                                         </Text>
                                     </View>
 

@@ -17,7 +17,7 @@ import { Country, IncomeSource, Occupation, State, AddressProof, AccountProof, R
 export default function Dropdown(props) {
 
     // useState variable
-    const [data, setData] = useState(props.data);
+    const [data, setData] = useState([]);
     const [occupationId, setOccupationId] = useState(null);
     const [incomeSource, setIncomeSource] = useState(null);
     const [country, setCountry] = useState(null);
@@ -28,11 +28,26 @@ export default function Dropdown(props) {
     const [placeholder, setPlaceholder] = useState(props.placeholder);
     const [value, setValue] = useState('');
     const [showModal, setShowModal] = useState(false);
+    const [selectedId, setSelectedId] = useState(null);
 
     // initial data
     useEffect(() => {
         setData(props.data);
-    }, [props.data])
+        setSelectedId(props.selectedId);
+
+    }, [props.data, props.selectedId]);
+
+    // initial find select id
+    useEffect(() => {
+        console.log('data ::=>', props.data);
+        if (props.data != undefined) {
+            let index = props.data.findIndex((item) => item.id == selectedId);
+            if (index != -1) {
+                let temp_item = data[index]
+                setValue(temp_item.display_name);
+            }
+        }
+    }, [data, selectedId]);
 
     //
     useEffect(() => {
@@ -126,8 +141,9 @@ export default function Dropdown(props) {
                                     :
                                     (props.type == 'country') ?
                                         <Country show={showModal}
-                                            onClose={() => _closeModal(false)}
+                                            data={data}
                                             selectedId={country}
+                                            onClose={() => _closeModal(false)}
                                             onSelect={_handleDropdowns} />
                                         :
                                         (props.type == 'state') ?
@@ -139,8 +155,9 @@ export default function Dropdown(props) {
                                             :
                                             (props.type == 'addressProof') ?
                                                 <AddressProof show={showModal}
-                                                    onClose={() => _closeModal(false)}
+                                                    data={data}
                                                     selectedId={addressProof}
+                                                    onClose={() => _closeModal(false)}
                                                     onSelect={_handleDropdowns} />
                                                 :
                                                 (props.type == 'bankAccountProof') ?

@@ -13,40 +13,19 @@ import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, FlatList
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 
-// country data
-const COUNTRY = [
-    {
-        id: 1,
-        name: 'India'
-    },
-    {
-        id: 2,
-        name: 'Albania'
-    },
-    {
-        id: 3,
-        name: 'Andorra'
-    },
-    {
-        id: 4,
-        name: 'Argentina'
-    },
-    {
-        id: 5,
-        name: 'Bahamas'
-    },
-    {
-        id: 6,
-        name: 'Bahrain'
-    }
-];
-
 export default function Country(props) {
 
     // useState variables
+    const [data, setData] = useState(props.data);
     const [selectedId, setSelectedId] = useState(props.selectedId);
-    const [value, setValue] = useState('');
     const [modalVisible, setModalVisible] = useState(props.show);
+
+
+    // initial data 
+    useEffect(() => {
+        setData(props.data);
+        console.log('country data  dropwon ::=>', props.data);
+    }, [props.data]);
 
 
     // initial set selected id
@@ -62,7 +41,7 @@ export default function Country(props) {
 
     // handle selection
     const _handleSelect = (item) => {
-        props.onSelect(item.id, true, item.name);
+        props.onSelect(item, true, item.name);
         props.onClose();
     }
 
@@ -80,7 +59,7 @@ export default function Country(props) {
 
             {/* name of the  dropdown and list*/}
             <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
+                <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16,{maxHeight:'80%'}]}>
 
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16]}>
                         <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack, Styles.paddingTop4]}>
@@ -93,7 +72,7 @@ export default function Country(props) {
                             style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
                     </View>
 
-                    <FlatList data={COUNTRY}
+                    <FlatList data={data}
                         vertical={true}
                         showsVerticalScrollIndicator={false}
                         keyExtractor={(item, i) => `key-${i}`}

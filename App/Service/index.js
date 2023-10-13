@@ -7,5 +7,6 @@
 */
 
 import Service from './service';
+import AwsService from './aws-service';
 
-export { Service };
+export { Service, AwsService };
