@@ -14,45 +14,6 @@ import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, FlatList
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 
 
-const OCCUPATION = [
-    {
-        id: 1,
-        name: 'Private sector'
-    },
-    {
-        id: 2,
-        name: 'Public sector'
-    },
-    {
-        id: 3,
-        name: 'Business'
-    },
-    {
-        id: 4,
-        name: 'Professional'
-    },
-    {
-        id: 5,
-        name: 'Agriculturist'
-    },
-    {
-        id: 6,
-        name: 'Retired'
-    },
-    {
-        id: 7,
-        name: 'Housewife'
-    },
-    {
-        id: 8,
-        name: 'Student'
-    },
-    {
-        id: 9,
-        name: 'Forex dealer'
-    },
-];
-
 export default function Occupation(props) {
 
     
@@ -79,7 +40,7 @@ export default function Occupation(props) {
 
     // handle selected item
     const _handleSelect = (item) => {
-        props.onSelect(item.id, true, item.name);
+        props.onSelect(item.id, true, item.display_name);
         props.onClose();
     }
 
@@ -128,7 +89,7 @@ export default function Occupation(props) {
                                     }
                                     <View style={[Styles.paddingTop6]}>
                                         <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.paddingHorizontal16, item.id == selectedId ? [Styles.colorBlue, Styles.poppinsSemiBold] : [Styles.colorLiteLightGrey, Styles.poppinsRegular, Styles.paddingLeft32]]}>
-                                            {item.name}
+                                            {item.display_name}
                                         </Text>
                                     </View>
 

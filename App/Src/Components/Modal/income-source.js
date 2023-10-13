@@ -13,33 +13,6 @@ import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, FlatList
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 
-// income source variables
-const INCOME_SOURCE = [
-    {
-        id: 1,
-        name: 'Ancestral property'
-    },
-    {
-        id: 2,
-        name: 'Gift'
-    },
-    {
-        id: 3,
-        name: 'Price money'
-    },
-    {
-        id: 4,
-        name: 'Rental income'
-    },
-    {
-        id: 5,
-        name: 'Royalty'
-    },
-    {
-        id: 6,
-        name: 'Salary'
-    },
-]
 
 export default function IncomeSource(props) {
 
@@ -68,7 +41,7 @@ export default function IncomeSource(props) {
 
     // handle selection item
     const _handleSelect = (item) => {
-        props.onSelect(item.id, true, item.name);
+        props.onSelect(item.id, true, item.display_name);
         props.onClose();
     }
 
@@ -117,7 +90,7 @@ export default function IncomeSource(props) {
                                     }
                                     <View style={[Styles.paddingTop6]}>
                                         <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.paddingHorizontal16, (item.id == selectedId) ? [Styles.colorBlue, Styles.poppinsSemiBold] : [Styles.colorLiteLightGrey, Styles.poppinsRegular, Styles.paddingLeft32]]}>
-                                            {item.name}
+                                            {item.display_name}
                                         </Text>
                                     </View>
 

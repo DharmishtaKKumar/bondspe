@@ -20,6 +20,28 @@ export async function _getGoalList(params) {
         }
 
     })
+};
+
+// API - Get user profile data
+export async function _getProfile(token) {
+    return new Promise (async (resolve, reject) => {
+        let get= true;
+        let api= 'profile/get';
+        let params= null;
+
+        try {
+            let response = await Service(get, api, params, token);
+
+            if (response.status_code === 200) {
+                Store.dispatch({ type: 'PROFILE', data: response.data });
+            };
+            resolve(response);
+            
+        } catch (err) {
+            console.log('catch_err || _getProfile', err);  
+            resolve({ 'status' : 'error' });
+        }
+    });
 }
 
 export async function _findGoalName(goal_name) {

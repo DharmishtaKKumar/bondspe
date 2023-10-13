@@ -51,7 +51,7 @@ function FundCard(props) {
                             {props.symbol} {''}
                         </Text>
                     }
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, props.value == `36.19%` ? [Styles.colorGreen] : [Styles.colorBlack]]}>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (props.label == `CHGR`) ? [Styles.colorGreen] : [Styles.colorBlack]]}>
                         {props.value}
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
                             {props.year}
@@ -81,7 +81,7 @@ function FundCard(props) {
 
                             <Text style={[Styles.poppinsSemiBold, Styles.flexOne, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter]}
                                 numberOfLines={2}>
-                                {props.type === 2 ? data.name : data.amc_name}
+                                {props.type === 2 ? data.scheme_name : data.amc_name}
                             </Text>
 
                             {
@@ -123,11 +123,11 @@ function FundCard(props) {
                                 <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop8, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
                                     <Details label={'AUM'}
                                         symbol={'₹'}
-                                        value={data.aum} />
+                                        value={data.fund_size} />
 
                                     <Details label={'CHGR'}
-                                        value={'36.19%'}
-                                        year={'(3Y)'} />
+                                        value={data.returns?.returns_percentage_text}
+                                        year={`(${data.returns?.tenure_text})`} />
 
                                     <Image source={require('../../../Assets/images/high-risk.png')}
                                         style={[Styles.height36, Styles.width55]}
