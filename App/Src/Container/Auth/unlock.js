@@ -15,6 +15,7 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 // manual import
 import { Store } from '../../../Store';
 import { Service } from '../../../Service';
+import { _getProfile } from '../../../Helper';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { OTPInput } from '../../Components/FormElement';
@@ -88,7 +89,6 @@ export default function Unlock(props) {
         let valid = _validateFields();
         if (valid) {
             setApiLoading(true);
-
             _confirmPIN();
         }
     }
@@ -102,9 +102,15 @@ export default function Unlock(props) {
         catch (error) {
             console.log('this is error ');
         }
-    }
-    // validation function
+    };
 
+    // Function - update user profile details
+    async function _updateProfileData(params) {
+        let profile_details= await _getProfile();
+        console.log("_updateProfileData || ", profile_details);
+    };
+
+    // validation function
     function _validateFields() {
         if (pin.length != 4) {
             setPinError('Invalid pin')
@@ -182,12 +188,13 @@ export default function Unlock(props) {
 
         try {
             let response = await Service(get, api, params, token);
-            console.log("on confirm unlock-pin ||", {params}, JSON.stringify(response));
+            // console.log("on confirm unlock-pin ||", {params}, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'SIGN_IN', payload: response.data.access_token });
                 await EncryptedStorage.setItem('@REFRESH_TOKEN', refreshToken );
 
+                _updateProfileData();   // trigger function for update user Profile
                 signIn();
                 setApiLoading(false);   // prevent loader get false navigation get delay from timeOut
             } else if (response.status_code == 400) {
