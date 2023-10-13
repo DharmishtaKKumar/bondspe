@@ -138,6 +138,7 @@ export default function Home() {
     const [fundList, setFundList] = useState([]);   // Fund-list data
     const [bannerData, setBannerData] = useState([]);  // Banner-list array
     const [kycData, setKycData] = useState(null);   // KYC status related data object
+    const [userName, setUserName] = useState(null);   // KYC status related data object
 
 
     // Callback  - initial_callback on screen_focused
@@ -277,6 +278,7 @@ export default function Home() {
                 let kyc_data= response.data.kyc;
 
                 // update variables
+                setUserName(data.name); // user name
                 setGoalList(data.goal);
                 setPendingGoalList(data.pending_goal);
                 setMutualFundList(data.mf_categories);
@@ -319,7 +321,7 @@ export default function Home() {
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
                 {/* Header  - navigation tab =>  //? 'drawer-screen-button', 'user-name' and 'notification-button' */}
-                <TabHeader />
+                <TabHeader userName={userName} />
 
                 {
                     (pageLoading) ?     // fullscreen loader
@@ -379,6 +381,7 @@ export default function Home() {
 
                                     {/* goal card */}
                                     <GoalCard data={goalList}
+                                        type= {2}
                                         onSelectGoal={_addGoal} />
 
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -408,7 +411,7 @@ export default function Home() {
                                         keyExtractor={(item, i) => `key-${i}`}
                                         contentContainerStyle={[Styles.paddingHorizontal16]}
                                         renderItem={({ item }) => {
-                                            console.log('i ===>>', item);
+                                            console.log("item +++++++", item);
                                             return (
                                                 <FundCard data={item}
                                                     type={2}

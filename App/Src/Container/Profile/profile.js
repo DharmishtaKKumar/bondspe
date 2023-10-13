@@ -141,9 +141,8 @@ export default function Profile(props) {
                                         {profileData.name}
                                     </Text>
                                     
-                                    {/* //TODO:  User Id pending*/}
                                     <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
-                                        User Id: IFSH0101
+                                        User Id: {profileData.customer_id}
                                     </Text>
                                 </View>
                             </View>
@@ -218,7 +217,7 @@ export default function Profile(props) {
                         <SubHeading title={'Other details'} />
                     </View>
 
-                    {/* //TODO:  PAN card details & Bank name pending*/}
+
                     <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16, Styles.marginHorizontal16]}>
                         <View style={[Styles.row]}>
                             <Icon
@@ -231,7 +230,7 @@ export default function Profile(props) {
                                     PAN card details
                                 </Text>
                                 <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlack]}>
-                                    ****076L
+                                    {profileData.pan != null ? `******${String(profileData.pan).slice(-4)}` : '-'}
                                 </Text>
                             </View>
                         </View>
@@ -246,8 +245,9 @@ export default function Profile(props) {
                                 <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
                                     Bank name
                                 </Text>
+                                {/* //TODO: Bank plotting pending */}
                                 <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlack]}>
-                                    Federal bank
+                                {profileData.bank == null ? '-' : 'Federal bank'}
                                 </Text>
                             </View>
                         </View>

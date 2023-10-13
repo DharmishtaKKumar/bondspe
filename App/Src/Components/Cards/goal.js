@@ -47,19 +47,19 @@ function GoalCard(props) {
                 overScrollMode={'never'}
                 keyExtractor={(item, i) => `key-${i}`}
                 renderItem={({ item }) => {
-                    // console.log('item   ||', item);
+                    // console.log('item   ||', item.image);
                     return (
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             style={[Styles.marginBottom16]}
                             // onPress={() => { _handleNavigation(item.goal) }}>
                             onPress={() => _goalList(item.short_name)}>
-                            <Text style={[Styles.colorBlack]}>
+                            {/* <Text style={[Styles.colorBlack]}>
                                 {item.name}
-                            </Text>
-                            {/* <Image source={item.icon}
+                            </Text> */}
+                            <Image source={{uri : item.image}}
                                 style={[Styles.width328, Styles.height90]}
                                 resizeMode='contain'>
-                            </Image> */}
+                            </Image>
                         </TouchableOpacity>
                     )
                 }} />

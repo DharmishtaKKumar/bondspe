@@ -55,7 +55,7 @@ export default function TabHeader(props) {
                         :
                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack, Styles.marginLeft8]}
                             numberOfLines={1}>
-                            Hello John Doe,
+                                {props.userName != null ? `Hello ${props.userName},` : 'Hello,'}
                         </Text>
                 }
             </View>
