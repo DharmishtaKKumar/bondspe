@@ -91,7 +91,7 @@ export default function VerifyPan(props) {
         };
         try {
             let response = await Service(is_get, api, params);
-            console.log('kyc status ::=>', response.data);
+            // console.log('kyc status ::=>', response.data);
             if (response.status_code == 200) {
                 setValidInput(true);
                 setPanNumberError('Your PAN is valid.');

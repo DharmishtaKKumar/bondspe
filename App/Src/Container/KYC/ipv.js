@@ -7,12 +7,13 @@
  */
 
 import React, { useRef, useState, useEffect, Fragment } from "react";
-import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { Camera, useCameraDevices } from 'react-native-vision-camera';
 
 // manual imports
+import { Service, AwsService } from "../../../Service";
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { CustomHeader } from "../../Components/Header";
 import { Statusbar } from '../../Components/Banner';
@@ -26,7 +27,7 @@ export default function IpvScreen(props) {
     const [cameraLoader, setCameraLoader] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
     const [videoFile, setVideoFile] = useState(null);
-    const [otp, setOtp] = useState(props.route.params?.otp ? props.route.params.otp : 2526);
+    const [otp, setOtp] = useState(props.route.params?.otp ? props.route.params.otp : '');
     const [second, setSecond] = useState(0);
     const [videoUrl, setVideoUrl] = useState('');
     const [showFullScreen, setFullScreenStatus] = useState(false);
@@ -160,11 +161,96 @@ export default function IpvScreen(props) {
 
     //handle "Save and proceed" button
     function _handleButton() {
-        if (videoFile == null) {
-           _handleRecording();
+        // console.log("veido ||", videoFile);
+        if (videoFile != null) {
+            setApiLoading(true);
+            _getPresignedUrl(videoFile)
+        } else {
+            _handleRecording();
         }
     };
 
+    async function _getPresignedUrl(file) {
+        console.log('file ||', file);
+        let get = false;
+        let api = 'file/upload';
+        let token = null;
+        let params = {
+            type: "CUSTOMER",
+            file: "ipv.mp4",
+            is_public: true
+        };
+
+        try {
+            let response = await Service(get, api, params, token);
+            let aws_URL = '';
+
+            if (response.status_code == 200) {
+                aws_URL = response.data.upload_info.url;
+                let uri = response.data.view_info
+                let file_param = {
+                    uri: file.path,
+                    type: 'video/mp4',
+                    name: 'ipv.mp4'
+                }
+
+                try {
+                    let awsResponse = await await AwsService(response.data.upload_info.fields, file_param, aws_URL);
+                    console.log("awsResponse______ ;;", response.data.upload_info.fields, {file_param}, {aws_URL}, JSON.stringify(awsResponse));
+
+                    if (awsResponse.status == 'ok') {
+                        // setVideoUrl(uri);
+                        _submitVideo(uri);
+                        // _onSaved(uri);
+                    } else {
+                        // console.log("else_awsResponse :: ", { awsResponse });
+                        Alert.alert(`AWS_Failed`, awsResponse.message);
+                        setApiLoading(false);
+                    }
+                } catch (err) {
+                    console.log("awsResponse__err :: ", { err });
+                    Alert.alert(`Failed`, 'File upload failed, try again.');
+                    setApiLoading(false);
+                }
+            } else {
+                Alert.alert(`Failed`, response.message);
+                setApiLoading(false);
+            }
+        } catch (err) {
+            console.log('failed to fetch ipv-video', err);
+            setApiLoading(false);
+        }
+    };
+
+    // submit video
+    async function _submitVideo(url) {
+        setApiLoading(true);
+        console.log('submit_url ::>>>>', url);
+        let get = false;
+        let api = 'kyc/save-ipv-video';
+        let params = {
+            video_url: url,
+        };
+
+        try {
+            let response = await Service(get, api, params);
+            console.log("response_on_videoSubmit ::: ---- ",{token},{params}, JSON.stringify(response) );
+            // console.log("params_on_videoSubmit :: ", params)
+
+            if (response.status_code == 200) {
+                // setApiLoading(false);
+                // _generateUrl();
+                // navigation.goBack();
+            } else {
+                Alert.alert(`Failed`, "Server is busy. Please try again after a few minutes.");
+            };
+
+            setApiLoading(false);
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
+    };
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
@@ -172,6 +258,9 @@ export default function IpvScreen(props) {
             {/* status bar */}
             <Statusbar />
 
+                {
+                    
+                }
                 <ScrollView bounces={false}
                     overScrollMode={'never'}
                     keyboardShouldPersistTaps={'always'}
@@ -338,10 +427,10 @@ export default function IpvScreen(props) {
                 
                 {
                     (showFullScreen === false) &&
-                        <View style={[ Styles.paddingHorizontal16, Styles.paddingBottom14, [(second > 0 || apiLoading) && Styles.opacity48] ]}>
+                        <View style={[ Styles.paddingHorizontal16, Styles.paddingBottom14, [(second > 0 || apiLoading || loading) && Styles.opacity48] ]}>
                             <PrimaryButton label={(videoFile == null) ? 'Record video' : 'Save & continue'}
-                                loading={apiLoading}
-                                isDisabled={(second > 0 || apiLoading)}
+                                loading={apiLoading || loading}
+                                isDisabled={(second > 0 || apiLoading || loading)}
                                 onPress={() => {!hasPermission ? _requestPermission() : _handleButton()}} />
                         </View>
                 }
