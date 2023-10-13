@@ -126,14 +126,13 @@ const CHECKLIST_DATA_NON_KYC = [
 export default function KycSummary(props) {
 
     // useState variable
-    const [is_kyc_complaint, set_is_kyc_complaint] = useState(props.route.params.status);
+    const [isKycComplaint, setKycComplaint] = useState(props.route.params.status);
 
     // navigation declaration
     const navigation = useNavigation();
 
     // initial get general data
     useEffect(() => {
-        _getSignupProgress();
         _getGeneralData();
     }, []);
 
@@ -143,7 +142,7 @@ export default function KycSummary(props) {
     }, [])
     // handle continue button
     function _handleContinue() {
-        navigation.navigate('personalDetails', { status: is_kyc_complaint });
+        navigation.navigate('personalDetails', { status: isKycComplaint });
     }
 
     // API - get general data
@@ -156,23 +155,6 @@ export default function KycSummary(props) {
             console.log('state data ::=>', response);
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'GENERAL_KYC_INFO', data: response.data });
-            }
-        } catch (error) {
-            console.log('api error')
-        }
-    }
-
-
-    //API - get signup progress
-    async function _getSignupProgress() {
-        let is_get = true;
-        let api = 'profile/signup-progress';
-        let params = null;
-        try {
-            let response = await Service(is_get, api, params);
-            if (response.status_code == 200) {
-                Store.dispatch({ type: 'SINGUP_PROGRESS', data: response.data });
-                
             }
         } catch (error) {
             console.log('api error')
@@ -223,7 +205,7 @@ export default function KycSummary(props) {
                     </View>
 
                     {/* step list for kyc */}
-                    <FlatList data={(is_kyc_complaint == true) ? STEP_DATA_KYC : STEP_DATA_NON_KYC}
+                    <FlatList data={(isKycComplaint == true) ? STEP_DATA_KYC : STEP_DATA_NON_KYC}
                         horizontal={false}
                         keyExtractor={(item, i) => `key-${i}`}
                         contentContainerStyle={[Styles.flexOne]}
@@ -264,7 +246,7 @@ export default function KycSummary(props) {
                         Details below are needed for a smooth account opening process.
                     </Text>
 
-                    <FlatList data={(is_kyc_complaint == true) ? CHECKLIST_DATA_KYC : CHECKLIST_DATA_NON_KYC}
+                    <FlatList data={(isKycComplaint == true) ? CHECKLIST_DATA_KYC : CHECKLIST_DATA_NON_KYC}
                         horizontal={false}
                         keyExtractor={(item, i) => `key-${i}`}
                         contentContainerStyle={[Styles.flexOne]}
