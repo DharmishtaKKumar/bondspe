@@ -8,12 +8,14 @@
  */
 
 import React, { useEffect, useState, memo } from "react";
-import { View, Text, TouchableOpacity, Image } from 'react-native';
+import { View, Text, TouchableOpacity, Image, ActivityIndicator, Fragment } from 'react-native';
 import { launchImageLibrary } from 'react-native-image-picker';
 import DocumentPicker from 'react-native-document-picker';
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
+import { Service } from "../../../Service";
+import { AwsService } from "../../../Service";
 
 export default memo(FileSelector);
 function FileSelector(props) {
@@ -21,15 +23,18 @@ function FileSelector(props) {
     const DOC_TYPE = DocumentPicker.types.pdf;
 
     // useState variable
-    const [data, setData] = useState(props.data);
     const [type, setType] = useState(props.type);
-    const [fileName, setFileName] = useState(props.data.name);
+    const [fileName, setFileName] = useState('');
+    const [fileLoading, setFileLoading] = useState(false);
+
 
     useEffect(() => {
-        setFileName(props.data.name);
-        setData(props.data);
-    }, [props.data]);
+        setType(props.type);
+    }, [props.type]);
 
+    useEffect(()=>{
+
+    },[])
     // handle file selection 
     async function _handleFileSelection() {
         const options = {
@@ -48,7 +53,7 @@ function FileSelector(props) {
                     type: document.assets[0].type,
                 }
                 // console.log('doc :: ',file,type)
-                props.onSelect(file, type);
+                _uploadFile(file);
             } catch (error) {
                 console.log('failed');
             }
@@ -63,7 +68,7 @@ function FileSelector(props) {
                         name: document[0].name,
                         uri: document[0].uri,
                     }
-                    props.onSelect(file, type);
+                    _uploadFile(file);
                 })
                     .catch((err) => {
                         if (DocumentPicker.isCancel(err)) {
@@ -76,6 +81,51 @@ function FileSelector(props) {
             }
         }
     }
+
+
+
+    // API - api to upload the file to server
+    const _uploadFile = async (file) => {
+
+        console.log('this is file url ::=>', file);
+        let api = 'file/upload';
+        let isGet = false;
+        let params = {
+            type: file.type,
+            file: file.name,
+            is_public: false
+        }
+
+        try {
+            setFileLoading(true);
+            let response = await Service(isGet, api, params);
+            console.log(api + ' response |', JSON.stringify(response), params);
+            if (response.status_code == 200) {
+                let aws_fields = response.data.upload_info.fields;
+                let aws_url = response.data.upload_info.url;
+                console.log('this is aws_url ::=>', aws_url);
+                try {
+                    let awsResponse = await await AwsService(aws_fields, file, aws_url);
+                    console.log('aws response ::=>', awsResponse);
+                    if (awsResponse.status == 'ok') {
+                        setFileName(file.name);
+                        setFileLoading(false);
+                        props.onSelect(response.data.view_info, type);
+                    } else {
+                        setFileLoading(false);
+                    }
+                } catch (error) {
+                    setFileLoading(false);
+                }
+            } else {
+                setFileLoading(false);
+            }
+        } catch (error) {
+            console.log(api + ' error |', error);
+            setFileLoading(false);
+        }
+    }
+
 
     //handling the deleting of image/pdf 
     const _handleClose = () => {
@@ -94,49 +144,55 @@ function FileSelector(props) {
                     </Text>
                 </View>
             }
-            <TouchableOpacity
-                onPress={_handleFileSelection}
-                activeOpacity={CONSTANTS.activeOpacity}
-                style={[Styles.height48, Styles.row, Styles.alignItemsCenter, Styles.borderRadius12, Styles.paddingHorizontal16, Styles.backgroundColorDarkGrey]}>
+
+            <View style={[Styles.height48, Styles.row, Styles.alignItemsCenter, Styles.borderRadius12, Styles.paddingHorizontal16, Styles.backgroundColorDarkGrey]}>
                 {
-                    // document image
-                    (fileName) &&
-                    <Image source={require('../../../Assets/images/file.png')}
-                        style={[Styles.heightWidth20, Styles.marginRight11]}
-                        resizeMode="contain" />
+                    (fileLoading) ?
+                        <View style={[Styles.flexOne, Styles.center]}>
+                            <ActivityIndicator size={'small'} />
+                        </View>
+                        :
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={_handleFileSelection}
+                            style={[Styles.row]}>
+                            {
+                                // document image
+                                (fileName) &&
+                                <Image source={require('../../../Assets/images/file.png')}
+                                    style={[Styles.heightWidth20, Styles.marginRight11]}
+                                    resizeMode="contain" />
+                            }
+
+
+                            <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter, (fileName) ? Styles.spaceBetween : Styles.center]}>
+                                {/* file name */}
+                                <View style={[Styles.width236]}>
+                                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, (fileName) ? [Styles.colorDarkishBlack] : Styles.colorDarkishGrey]}>
+                                        {(fileName) ? fileName : 'Click here to upload(PNG or JPG)'}
+                                    </Text>
+                                </View>
+                                {
+                                    fileName ?
+                                        <TouchableOpacity onPress={() => _handleClose()}>
+                                            <Icon name={'close-circle'}
+                                                size={CONSTANTS.Width24}
+                                                color={COLORS.TOMATO_RED}
+                                                style={[Styles.marginLeft8]} />
+                                        </TouchableOpacity>
+
+                                        :
+                                        <Icon name={'file-upload'}
+                                            size={CONSTANTS.Width24}
+                                            color={COLORS.LIVER}
+                                            style={[Styles.marginLeft8]} />
+                                }
+                            </View>
+                        </TouchableOpacity>
                 }
+            </View>
 
 
-                <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter, (fileName) ? Styles.spaceBetween : Styles.center]}>
-                    {/* file name */}
-                    <View style={[Styles.width236]}>
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, (fileName) ? [Styles.colorDarkishBlack] : Styles.colorDarkishGrey]}>
-                            {(fileName) ? fileName : 'Click here to upload(PNG or JPG)'}
-                        </Text>
-                    </View>
-                    {
-                        fileName ?
-                            <TouchableOpacity onPress={() => _handleClose()}>
-                                <Icon name={'close-circle'}
-                                    size={CONSTANTS.Width24}
-                                    color={COLORS.TOMATO_RED}
-                                    style={[Styles.marginLeft8]} />
-                            </TouchableOpacity>
 
-                            :
-                            <Icon name={'file-upload'}
-                                size={CONSTANTS.Width24}
-                                color={COLORS.LIVER}
-                                style={[Styles.marginLeft8]} />
-
-                    }
-                    {/* <Icon name={(fileName) ? 'close-circle' : 'file-upload'}
-                        size={CONSTANTS.Width24}
-                        color={(fileName) ? COLORS.TOMATO_RED : COLORS.LIVER}
-                        style={[Styles.marginLeft8]} /> */}
-                </View>
-
-            </TouchableOpacity>
             <View style={[Styles.height24]}>
                 {/* error message */}
                 {

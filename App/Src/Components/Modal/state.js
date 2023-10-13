@@ -81,7 +81,7 @@ export default function State(props) {
 
     // handel selection 
     const _handleSelect = (item) => {
-        props.onSelect(item.id, true, item.name);
+        props.onSelect(item, true, item.name);
         props.onClose();
     }
 

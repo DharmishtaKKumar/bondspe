@@ -17,11 +17,16 @@ import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 export default function RadioGroup(props) {
 
     // useState variable
+    const [data, setData] = useState(props.data);
     const [type, setType] = useState(props.type);
 
+
+    // 
     useEffect(() => {
+        console.log('props data ::=>', props.data);
         setType(props.type);
-    }, [props.type])
+        setData(props.data);
+    }, [props.data, props.type]);
 
     // handle radio button selection
     function _handleSelection(id) {
@@ -47,23 +52,24 @@ export default function RadioGroup(props) {
                     </Text>
                 }
                 {/* <View style={[Styles.row]}> */}
-                <FlatList data={props.data}
+                <FlatList data={data}
                     keyExtractor={(item, index) => `radio-${index}`}
                     horizontal={!props.numColumns}
                     numColumns={props.numColumns && props.numColumns}
-                    keyboardShouldPersistTaps= {'always'}
+                    keyboardShouldPersistTaps={'always'}
                     contentContainerStyle={[props.containerStyle && props.containerStyle]}
                     renderItem={({ item }) => {
                         return (
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 style={[Styles.row, Styles.alignItemsCenter, Styles.marginRight16, [props.itemStyle && props.itemStyle]]}
-                                onPress={() => { _handleSelection((props.itemLabel) ? item : item.id) }}>
-                                    <Icon name={(props.selectedItem == [props.itemid ? item[props.itemid] : item.id]) ? 'active-radio' : 'radio'}
-                                        color={(props.selectedItem == [props.itemid ? item[props.itemid] : item.id]) ? COLORS.BLUE : COLORS.LITE_LIGHT_GREY}
-                                        size={CONSTANTS.Width18} />
-                                    <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight19, Styles.marginLeft6, [props.textStyle && props.textStyle], (props.selectedItem == [props.itemid ? item[props.itemid] : item.id]) ? Styles.colorBlue : Styles.colorLiteLightGrey]}>
-                                        {props.itemLabel ? item[props.itemLabel] : item.label}
-                                    </Text>
+                                onPress={() => { _handleSelection(item.id) }}>
+                                <Icon name={(props.selectedItem == item.id) ? 'active-radio' : 'radio'}
+                                    color={(props.selectedItem == item.id) ? COLORS.BLUE : COLORS.LITE_LIGHT_GREY}
+                                    size={CONSTANTS.Width18} />
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight19, Styles.marginLeft6, [props.textStyle && props.textStyle], (props.selectedItem == [props.itemid ? item[props.itemid] : item.id]) ? Styles.colorBlue : Styles.colorLiteLightGrey]}>
+                                    {/* {props.itemLabel ? item[props.itemLabel] : item.label} */}
+                                    {item.display_name}
+                                </Text>
                             </TouchableOpacity>
                         )
                     }} />

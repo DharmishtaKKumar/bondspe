@@ -23,43 +23,15 @@ import { _formatToRupees } from '../../../Helper';
 import { Service } from '../../../Service';
 import { Store } from '../../../Store';
 
-// gender data
-const GENDER_DATA = [
-    {
-        id: 1,
-        label: 'Male'
-    },
-    {
-        id: 2,
-        label: 'Female'
-    },
-    {
-        id: 3,
-        label: 'Other'
-    }
-];
-
-// marital status data
-const MARITAL_STATUS_DATA = [
-    {
-        id: 1,
-        label: 'Married'
-    },
-    {
-        id: 2,
-        label: 'Single'
-    },
-];
-
 // nationality data
 const NATIONALITY_DATA = [
     {
         id: 1,
-        label: 'Yes'
+        display_name: 'Yes'
     },
     {
         id: 2,
-        label: 'No'
+        display_name: 'No'
     },
 ];
 
@@ -67,11 +39,11 @@ const NATIONALITY_DATA = [
 const TAX_PAYING_DATA = [
     {
         id: 1,
-        label: 'Yes'
+        display_name: 'Yes'
     },
     {
         id: 2,
-        label: 'No'
+        display_name: 'No'
     },
 ];
 
@@ -89,10 +61,11 @@ export default function PersonalDetails(props) {
     const occupationRef = useRef();
     const incomeSourceRef = useRef();
     const incomeRef = useRef('');
-
+    const aadharNumberRef = useRef('');
     // useState variable
     const [is_kyc_complaint, set_kyc_complaint] = useState(props.route.params.status);
     const [userGeneralData, setUserGeneralData] = useState([]);
+    const [signupProData, setSignupProData] = useState([]);
 
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
@@ -118,11 +91,12 @@ export default function PersonalDetails(props) {
 
     const [minorStatus, setMinorStatus] = useState(false);
 
-    const [gender, setGender] = useState(1);
-    const [maritalStatus, setMaritalStatus] = useState(1);
+    const [gender, setGender] = useState(29);
+    const [maritalStatus, setMaritalStatus] = useState(30);
     const [taxPayingStatus, setTaxPayingStatus] = useState(1);
     const [nationalityStatus, setNationalityStatus] = useState(1);
     const [income, setIncome] = useState('');
+    const [incomeAmount, setIncomAmout] = useState('');
     const [incomeError, setIncomeError] = useState('');
 
     const [pan, setPan] = useState([]);
@@ -137,11 +111,41 @@ export default function PersonalDetails(props) {
     const [otpPressed, setOtpPressed] = useState(false);
 
 
-    // hide splashScreen 
+    const [aadharNumber, setAadharNumber] = useState('');
+    const [aadharNumberError, setAadharNumberError] = useState('');
+
+
+    // initial get user general data
     useEffect(() => {
+        // _getSignupProgress();
         let general_info = Store.getState().Reducer.USER_KYC_DATA;
+        let signup_progress = Store.getState().Reducer.SINGUP_PROGRESS_DATA;
         setUserGeneralData(general_info);
-        console.log('general_info ::=>', general_info.occupation);
+        setSignupProData(signup_progress);
+        console.log('signup_progress.name ::=>', signup_progress.data);
+        if (signup_progress) {
+            setEmail(signup_progress.kyc_data.email);
+            setName(signup_progress.kyc_data.name);
+            setFatherName(signup_progress.kyc_data.father_name);
+            setMotherName(signup_progress.kyc_data.mother_name);
+            setAadharNumber(signup_progress.kyc_data.aadhaar_card_number);
+            setDateOfBirth(signup_progress.kyc_data.dob);
+            setGender(signup_progress.kyc_data.gender_id);
+            setMaritalStatus(signup_progress.kyc_data.marital_status_id);
+            setNationalityStatus((signup_progress.kyc_data.is_indian_citizen == true) ? 1 : 2);
+            setTaxPayingStatus((signup_progress.kyc_data.is_indian_tax_payer == true) ? 1 : 2);
+            setOccupationId(signup_progress.kyc_data.occupation_id);
+            setIncomeSourceId(signup_progress.kyc_data.income_source_id);
+            setIncome(signup_progress.kyc_data.anual_income);
+            let defaultUrl = signup_progress.kyc_data.address_proof.address_proof_url;
+
+
+            // setFileName();
+
+            console.log((defaultUrl != null) && defaultUrl.substring(defaultUrl.lastIndexOf('/') + 1, defaultUrl.length).split('?')[0].trim());
+
+        }
+
     }, []);
 
     // formate annual income
@@ -149,10 +153,14 @@ export default function PersonalDetails(props) {
         let formatted_value = income == '' ? '' : typeof (income) != 'string' ? income.toString().replace(/[^0-9]/g, '') : income.replace(/[^0-9]/g, '');
         let extraLength = formatted_value.length - 9;
         formatted_value = formatted_value.length > 9 ? formatted_value.slice(0, -extraLength) : formatted_value;
+        console.log('this is formated vlaue::=>', formatted_value);
         if (Number(income) != 0) {
             formatted_value = _formatToRupees(formatted_value);
             setIncome(formatted_value);
         }
+
+        let income_amount = formatted_value.replaceAll(',', '');
+        setIncomAmout(income_amount);
     }, [income]);
 
     // clear email error
@@ -184,6 +192,12 @@ export default function PersonalDetails(props) {
     useEffect(() => {
         setMotherNameError('');
     }, [motherName]);
+
+
+    // clear mother name error
+    useEffect(() => {
+        setAadharNumberError('');
+    }, [aadharNumber]);
 
 
     // clear date of birth error
@@ -264,7 +278,7 @@ export default function PersonalDetails(props) {
                 emailRef.current.focus();
             }
             return false;
-        } else if (/^\w+@[a-zA-Z_]+?\.[a-zA-Z]{2,3}$"/.test(email)) {
+        } else if (!/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/.test(email)) {
             setEmailError('Invalid email');
             if (emailRef.current) {
                 emailRef.current.focus();
@@ -310,7 +324,17 @@ export default function PersonalDetails(props) {
                 setFatherNameError('Enter a valid mother name');
                 motherNameRef.current.focus();
                 return false;
+            } else if (aadharNumber.length == 0) {
+                setAadharNumberError('Aadhar number is required');
+                aadharNumberRef.current.focus();
+                return false;
+            } else if (aadharNumber.length < 4) {
+                setAadharNumberError('Enter a valid aadhar number');
+                aadharNumberRef.current.focus();
+                return false;
             }
+
+
             console.log("dateOfBirth.length ::=>", dateOfBirth.length);
         }
         if (dateOfBirth.length == 0) {
@@ -410,7 +434,7 @@ export default function PersonalDetails(props) {
 
     // handle selected item 
     function _handleSelectItem(data, type) {
-        // console.log('type ::=>', type);
+        console.log('type ::=>', data);
         if (type == 1) {
             setGender(data);
         } else if (type == 2) {
@@ -424,7 +448,7 @@ export default function PersonalDetails(props) {
 
     // handle file select
     function _handleFileSelect(data, type) {
-        // console.log('file data :;=>', data, type);
+        console.log('file data :;=>', data, type);
         if (type == 1) {
             setPan(data);
         } else if (type == 2) {
@@ -440,7 +464,7 @@ export default function PersonalDetails(props) {
         setTerm(!term);
     }
 
-    // send otp 
+    // API - send otp 
     async function _sendOtp(type) {
         console.log('email  ::=>', typeof (email), typeof (type));
         let is_get = false;
@@ -460,7 +484,7 @@ export default function PersonalDetails(props) {
         }
     }
 
-    // handle personal details
+    // API - handle personal details
     async function _handlePersonalDetails() {
         console.log('dob ::=>', dateOfBirth);
         let is_get = false;
@@ -471,8 +495,8 @@ export default function PersonalDetails(props) {
             "father_name": fatherName,
             "mother_name": motherName,
             "dob": dateOfBirth,
-            "gender_id": 28,
-            "marital_status_id": 31,
+            "gender_id": gender,
+            "marital_status_id": maritalStatus,
             "is_indian_citizen": (nationalityStatus == 1) ? true : false,
             "is_indian_tax_payer": (taxPayingStatus == 1) ? true : false,
             "reference_proof_id": null,
@@ -480,11 +504,11 @@ export default function PersonalDetails(props) {
             "tax_country_id": null,
             "occupation_id": occupationId,
             "income_source_id": incomeSourceId,
-            "annual_income": "10000",
-            "aadhaar_card_number": "1234",
-            "photo_proof_url": "https://index-funds-dev-bucket.s3.ap-south-1.amazonaws.com/1.JPG?response-content-disposition=inline&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEK3%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCmFwLXNvdXRoLTEiSDBGAiEApaPkPsSDBMYTAdPx6S3Xp%2FHUVY0d28kjBo4Z2An0aLkCIQCyZjEcj6Ho8CHPu6riM0yFJlHwvnCpBG74JoMd89oBpyqGAwi2%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDEyMTQ2MzQyMDE5MyIMYzmr5ZoC6n8LkPPYKtoCAijdub2L3pZ8VMQSGaSrxCNvYWYn5DlDEVJ2oHRWWmdBdBnoAimsBE%2Fa37T2lgP2S56vYq7MvrwHA3xqbHsWnO%2ByLMufdUf7OIK9HFVKaF6INPMwBh6%2FPs8eLMUNtpsfH48ccUPSDDXp2n5X1jqG8WoC0CEQzOaTRkzPqvKcE5W6HYglYbBbaNuqH7%2BWINhLLtgJcEGOPFnSiK57u%2BTVBYmw2ToQfcRRVNrLjJLnSw9dPkS%2Fe6u1mgK2ZCnY08rI07ilZDXalI0fsLfROu%2F7Ogjy0%2F%2BdbhrisahUPKZJ4hh7zW9iy7y3oZtTD1LDGlxmYH8qj2mHpYcUCnFnANvWKyBWW%2FfRqHAH2mS0BPoO1HrI4j3YXmmt%2BeHq5%2Fof5%2FAKSg4rN8M%2BjnGZDfWuWQ1BhB4Ld0zvC3E7ykRt2oq17n5PGQZDkg0SxacQC7Cd%2B1qcuV2WPyzPNZy9jzDsiI6pBjqyAgYxNUx7sOTIdQP1cqFAeEDsZRbK7n43FmaNNFulcoRJzoyolDg4DcLLiww7LRxpoOBelaF6Pj2gkL8YTVDJZRFz5WVKAySArGgT8xuSzvxpdmtRLcytY%2F8x3mrUBGYcVT21YAIOzVV7ASQBCZF6yeioyWP0XrReg%2BAAX%2Fqatu4qnfd05KYsFFPnPG2kwbxWg4pc66xTeXnBxsP2gBB1EVLypErbKnvzjfPJzGu944oXBCA25s8YnxCKCGuLoK%2BY6%2BnGo1X8TO%2BmV9Mu4kyisPsvUDKTOTLyFMEO0020PUTRFprP7cj9u9XKMtclmiLdT%2BUOctK%2FeMwU%2FJFG3bRWNd0L4GvIzkocSG3TAi7OQPrznnr9mAqz%2FVIpCPVcSTmHf0Ojl9BHq5eQoW8FxSHeCKi%2B1A%3D%3D&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20231009T044308Z&X-Amz-SignedHeaders=host&X-Amz-Expires=43200&X-Amz-Credential=ASIARYR6IWUQUIG5QE4P%2F20231009%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Signature=77ae4efc1b94648717af832b515db4303490bc465df37be2e17e74513103c266",
-            "signature_proof_url": "https://index-funds-dev-bucket.s3.ap-south-1.amazonaws.com/1.JPG?response-content-disposition=inline&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEK3%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCmFwLXNvdXRoLTEiSDBGAiEApaPkPsSDBMYTAdPx6S3Xp%2FHUVY0d28kjBo4Z2An0aLkCIQCyZjEcj6Ho8CHPu6riM0yFJlHwvnCpBG74JoMd89oBpyqGAwi2%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F8BEAAaDDEyMTQ2MzQyMDE5MyIMYzmr5ZoC6n8LkPPYKtoCAijdub2L3pZ8VMQSGaSrxCNvYWYn5DlDEVJ2oHRWWmdBdBnoAimsBE%2Fa37T2lgP2S56vYq7MvrwHA3xqbHsWnO%2ByLMufdUf7OIK9HFVKaF6INPMwBh6%2FPs8eLMUNtpsfH48ccUPSDDXp2n5X1jqG8WoC0CEQzOaTRkzPqvKcE5W6HYglYbBbaNuqH7%2BWINhLLtgJcEGOPFnSiK57u%2BTVBYmw2ToQfcRRVNrLjJLnSw9dPkS%2Fe6u1mgK2ZCnY08rI07ilZDXalI0fsLfROu%2F7Ogjy0%2F%2BdbhrisahUPKZJ4hh7zW9iy7y3oZtTD1LDGlxmYH8qj2mHpYcUCnFnANvWKyBWW%2FfRqHAH2mS0BPoO1HrI4j3YXmmt%2BeHq5%2Fof5%2FAKSg4rN8M%2BjnGZDfWuWQ1BhB4Ld0zvC3E7ykRt2oq17n5PGQZDkg0SxacQC7Cd%2B1qcuV2WPyzPNZy9jzDsiI6pBjqyAgYxNUx7sOTIdQP1cqFAeEDsZRbK7n43FmaNNFulcoRJzoyolDg4DcLLiww7LRxpoOBelaF6Pj2gkL8YTVDJZRFz5WVKAySArGgT8xuSzvxpdmtRLcytY%2F8x3mrUBGYcVT21YAIOzVV7ASQBCZF6yeioyWP0XrReg%2BAAX%2Fqatu4qnfd05KYsFFPnPG2kwbxWg4pc66xTeXnBxsP2gBB1EVLypErbKnvzjfPJzGu944oXBCA25s8YnxCKCGuLoK%2BY6%2BnGo1X8TO%2BmV9Mu4kyisPsvUDKTOTLyFMEO0020PUTRFprP7cj9u9XKMtclmiLdT%2BUOctK%2FeMwU%2FJFG3bRWNd0L4GvIzkocSG3TAi7OQPrznnr9mAqz%2FVIpCPVcSTmHf0Ojl9BHq5eQoW8FxSHeCKi%2B1A%3D%3D&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20231009T044308Z&X-Amz-SignedHeaders=host&X-Amz-Expires=43200&X-Amz-Credential=ASIARYR6IWUQUIG5QE4P%2F20231009%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Signature=77ae4efc1b94648717af832b515db4303490bc465df37be2e17e74513103c266",
-            "identity_proof_url": "https://index-funds-dev-bucket.s3.ap-south-1.amazonaws.com/1.JPG?response-content-di",
+            "annual_income": incomeAmount,
+            "aadhaar_card_number": aadharNumber,
+            "photo_proof_url": userImage,
+            "signature_proof_url": signature,
+            "identity_proof_url": pan,
         }
         console.log('personal data params ::=>', params);
         try {
@@ -680,10 +704,33 @@ export default function PersonalDetails(props) {
                                             selectionColor={COLORS.GREY}
                                             error={motherNameError}
                                             maxLength={null}
-                                            onFocus={() => _onFocusAnimation('motherName')}
+                                            onFocus={() => _onFocusAnimation('aadharNumber')}
                                             onEndEditing={() => _onBlurAnimation()}
+                                            onSubmitEditing={() => { aadharNumberRef.current.focus() }}
                                             onChangeText={value => {
                                                 setMotherName(value);
+                                            }} />
+                                        {/* mother name input */}
+                                        <CustomTextInput id={'aadharNumber'}
+                                            label={'Last 4 digit of your aadhaar'}
+                                            placeholder={'4843'}
+                                            value={aadharNumber}
+                                            autoCapitalize='words'
+                                            focusId={focusId}
+                                            editable={true}
+                                            inputRef={aadharNumberRef}
+                                            placeholderTextColor={COLORS.LAVENDER_GREY}
+                                            returnKeyType={'next'}
+                                            keyboardType={'number-pad'}
+                                            secureTextEntry={false}
+                                            autoCompleteType={'off'}
+                                            selectionColor={COLORS.GREY}
+                                            error={aadharNumberError}
+                                            maxLength={4}
+                                            onFocus={() => _onFocusAnimation('')}
+                                            onEndEditing={() => _onBlurAnimation()}
+                                            onChangeText={value => {
+                                                setAadharNumber(value);
                                             }} />
                                     </Fragment>
                                 }
@@ -698,7 +745,7 @@ export default function PersonalDetails(props) {
 
                         {/* gender */}
                         <RadioGroup
-                            data={GENDER_DATA}
+                            data={userGeneralData.genders}
                             type={1}
                             label={"Your gender*"}
                             selectedItem={gender}
@@ -706,7 +753,7 @@ export default function PersonalDetails(props) {
 
                         {/* marital status */}
                         <RadioGroup
-                            data={MARITAL_STATUS_DATA}
+                            data={userGeneralData.marital_statuses}
                             type={2}
                             label={"Your marital status*"}
                             selectedItem={maritalStatus}
@@ -737,7 +784,7 @@ export default function PersonalDetails(props) {
                         <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
                             <Dropdown label={'Occupation*'}
                                 type={'occupation'}
-                                data={userGeneralData?.occupation}
+                                data={userGeneralData.occupation}
                                 selectedId={occupationId}
                                 placeholder={'Select'}
                                 error={occupationIdError}
@@ -745,7 +792,7 @@ export default function PersonalDetails(props) {
 
                             <Dropdown label={'Source of income*'}
                                 type={'incomeSource'}
-                                data={userGeneralData?.source_of_wealths}
+                                data={userGeneralData.source_of_wealths}
                                 selectedId={incomeSourceId}
                                 placeholder={'Select'}
                                 error={incomeSourceIdError}
@@ -787,7 +834,6 @@ export default function PersonalDetails(props) {
                                 {/* upload pandcard  */}
                                 < FileSelector
                                     label={"Upload PAN card image*(max. 5mb)"}
-                                    data={pan}
                                     type={1}
                                     error={panError}
                                     docType={'image'}
@@ -797,7 +843,6 @@ export default function PersonalDetails(props) {
                                 {/* uplaod photo */}
                                 <FileSelector
                                     label={"Upload your photo*(max. 5mb)"}
-                                    data={userImage}
                                     type={2}
                                     error={userImageError}
                                     docType={'image'}
@@ -807,7 +852,6 @@ export default function PersonalDetails(props) {
                                 {/* upload signature */}
                                 <FileSelector
                                     label={"Upload your signature*(max. 5mb)"}
-                                    data={signature}
                                     type={3}
                                     error={signatureError}
                                     docType={'image'}
@@ -816,17 +860,6 @@ export default function PersonalDetails(props) {
                             </Fragment>
 
                         }
-
-                        {/* upload doc */}
-                        {/* <FileSelector
-                            label={'Upload front side*(max. 5mb) '}
-                            data={addressProof}
-                            type={4}
-                            error={addressProofError}
-                            docType={'pdf'}
-                            onRemoveDoc={() => setAddressProof('')}
-                            onSelect={_handleFileSelect}
-                        /> */}
 
                         <View style={[Styles.row, Styles.marginHorizontal16, Styles.marginBottom66, Styles.marginTop16]}>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}

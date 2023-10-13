@@ -5,7 +5,8 @@ const initialState = {
    REFRESH_TOKEN: null,
    NOTIFICATION_COUNT: null,
    QUIZ_DATA: [],
-   USER_KYC_DATA: {}
+   USER_KYC_DATA: {},
+   SINGUP_PROGRESS_DATA:{}
 };
 
 // Redux: Reducer
@@ -47,6 +48,12 @@ const Reducer = (state = initialState, action) => {
             return {
                 ...state,
                 USER_KYC_DATA: action.data
+            }
+        }
+        case 'SINGUP_PROGRESS': {
+            return {
+                ...state,
+                SINGUP_PROGRESS_DATA: action.data
             }
         }
         default: {
