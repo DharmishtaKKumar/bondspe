@@ -22,18 +22,21 @@ export default function FilterChip(props) {
 
     useEffect(() => {
         setChip(props.chip);
-        console.log('props.chip :=>', chip);
+        // console.log('props.chip :=>', chip);
         setType(props.type);
     }, [props.chip]);
 
     useEffect(() => {
-        let is_active = props.selections.includes(chip.id);
+        let is_active = props.selections.includes(props.type ==1 ? chip.amc_code : chip.id);
         // console.log('is_active ::=>', props.selections);
         setIsActive(is_active);
+
+        // console.log('chip.amc_code', chip.amc_code)
     }, [props.selections])
 
     const _selectChip = (id) => {
-        props.onSelect(id, isActive, type);
+        // console.log('chip.amc_code', chip.amc_code)
+        props.onSelect( props.type == 1 ? chip.amc_code : id, isActive, type);
     }
 
     return (
