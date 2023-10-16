@@ -18,6 +18,7 @@ import { Statusbar } from '../../Components/Banner';
 import { CustomTextInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { Service } from '../../../Service';
+import { Store } from '../../../Store';
 
 
 export default function VerifyPan(props) {
@@ -32,6 +33,12 @@ export default function VerifyPan(props) {
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
     const [validInput, setValidInput] = useState(false);
+
+
+    // get initial data
+    useEffect(() => {
+        _getSignupProgress();
+    }, []);
 
 
     // clear error message
@@ -82,7 +89,7 @@ export default function VerifyPan(props) {
     };
 
 
-    //  check  kyc status 
+    // API - check  kyc status 
     async function _checkKycStatus() {
         let is_get = false;
         let api = 'kyc/check-kyc-status';
@@ -105,6 +112,23 @@ export default function VerifyPan(props) {
 
         }
 
+    }
+
+    //API - get signup progress
+    async function _getSignupProgress() {
+        let is_get = true;
+        let api = 'profile/signup-progress';
+        let params = null;
+        try {
+            let response = await Service(is_get, api, params);
+            console.log('response :: ',response.data)
+            if (response.status_code == 200) {
+                Store.dispatch({ type: 'SINGUP_PROGRESS', data: response.data });
+                setPanNumber(response.data.kyc_data.pan);
+            }
+        } catch (error) {
+            console.log('api error')
+        }
     }
 
     return (
