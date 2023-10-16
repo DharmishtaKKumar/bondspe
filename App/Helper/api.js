@@ -22,6 +22,28 @@ export async function _getGoalList(params) {
     })
 };
 
+//API - get signup progress
+export async function _getSignupProgress() {
+    return new Promise (async (resolve, reject) => {
+        let get = true;
+        let api = 'profile/signup-progress';
+        let params = null;
+
+        try {
+            let response = await Service(get, api, params);
+
+            if (response.status_code === 200) {
+                Store.dispatch({ type: 'SINGUP_PROGRESS', data: response.data });
+            };
+            resolve(response);
+            
+        } catch (err) {
+            console.log('catch_err || _getSignupProgress ||', err);  
+            resolve({ 'status' : 'error' });
+        }
+    });
+};
+
 // API - Get user profile data
 export async function _getProfile(token) {
     return new Promise (async (resolve, reject) => {
@@ -42,7 +64,7 @@ export async function _getProfile(token) {
             resolve({ 'status' : 'error' });
         }
     });
-}
+};
 
 export async function _findGoalName(goal_name) {
     // console.log('goal_name', goal_name)
@@ -60,5 +82,5 @@ export async function _findGoalName(goal_name) {
         default:
             return null;
     }
-}
+};
 

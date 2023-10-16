@@ -24,12 +24,13 @@ import AddressProof from "./address-proof";
 import AccountProof from "./account-proof";
 import Relation from "./relation";
 import KYCStatusModal from "./kyc-status";
+import TaxProof from "./tax-proof";
 
 
 
 export {
     WelcomeModal, AMCFilterModal, FundSortModal, FundMangerModal, SIPDatesModal, OrderStatusModal,
     CustomCalender, OrderFilterModal, IndexFundModal, HoldingsFilterModal, Occupation, IncomeSource, Country, State, AddressProof
-    , AccountProof, Relation, KYCStatusModal
+    , AccountProof, Relation, KYCStatusModal,TaxProof
 }
 

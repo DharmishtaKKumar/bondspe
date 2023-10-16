@@ -28,13 +28,19 @@ function FileSelector(props) {
     const [fileLoading, setFileLoading] = useState(false);
 
 
+    // initial set type of file selector
     useEffect(() => {
         setType(props.type);
     }, [props.type]);
 
-    useEffect(()=>{
+    // initial set file name 
+    useEffect(() => {
+        
+        let defaultUrl = props.fileName;
+        console.log('file url ::=>',defaultUrl);
+        setFileName((defaultUrl != null) && defaultUrl.substring(defaultUrl.lastIndexOf('/') + 1, defaultUrl.length).split('?')[0].trim());
+    }, [props.fileName]);
 
-    },[])
     // handle file selection 
     async function _handleFileSelection() {
         const options = {
