@@ -59,16 +59,21 @@ export default function RadioGroup(props) {
                     keyboardShouldPersistTaps={'always'}
                     contentContainerStyle={[props.containerStyle && props.containerStyle]}
                     renderItem={({ item }) => {
+                        let item_name= (props.itemLabel) ? item[props.itemLabel]    // (if) Label-name mentioned in'props.itemLabel' item-name will be item[props.itemLabel
+                                        :   (item.display_name) ? item.display_name  // (else-if) "item" have 'display_name' then item-name will be "item.display_name"
+                                            :   item.label;     // (else) "item.label"
+                        let item_detail= (props.itemLabel) ? item : item.id;
+                        let item_id= (props.itemid) ? item[props.itemid] : item.id;
+
                         return (
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 style={[Styles.row, Styles.alignItemsCenter, Styles.marginRight16, [props.itemStyle && props.itemStyle]]}
-                                onPress={() => { _handleSelection(item.id) }}>
-                                <Icon name={(props.selectedItem == item.id) ? 'active-radio' : 'radio'}
-                                    color={(props.selectedItem == item.id) ? COLORS.BLUE : COLORS.LITE_LIGHT_GREY}
+                                onPress={() => { _handleSelection(item_detail) }}>
+                                <Icon name={(props.selectedItem == item_id) ? 'active-radio' : 'radio'}
+                                    color={(props.selectedItem == item_id) ? COLORS.BLUE : COLORS.LITE_LIGHT_GREY}
                                     size={CONSTANTS.Width18} />
-                                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight19, Styles.marginLeft6, [props.textStyle && props.textStyle], (props.selectedItem == [props.itemid ? item[props.itemid] : item.id]) ? Styles.colorBlue : Styles.colorLiteLightGrey]}>
-                                    {/* {props.itemLabel ? item[props.itemLabel] : item.label} */}
-                                    {item.display_name}
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight19, Styles.marginLeft6, [props.textStyle && props.textStyle], (props.selectedItem == item_id) ? Styles.colorBlue : Styles.colorLiteLightGrey]}>
+                                    {item_name}
                                 </Text>
                             </TouchableOpacity>
                         )

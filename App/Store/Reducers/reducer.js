@@ -11,7 +11,7 @@ const initialState = {
 
 // Redux: Reducer
 const Reducer = (state = initialState, action) => {
-    console.log('reducer data data ::=>', action.type);
+    // console.log('reducer data data ::=>', action.type);
 
     switch (action.type) {
         case 'PROFILE': {

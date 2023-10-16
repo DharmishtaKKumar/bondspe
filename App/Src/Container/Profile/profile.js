@@ -7,7 +7,7 @@
 */
 
 import React, { useEffect, useState } from "react";
-import { View, Text, Image, SafeAreaView, TouchableOpacity, ScrollView } from "react-native";
+import { View, Text, Image, SafeAreaView, TouchableOpacity, ScrollView, ActivityIndicator } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import LinearGradient from "react-native-linear-gradient";
 
@@ -58,7 +58,7 @@ export default function Profile(props) {
 
         try {
             let response= await Service(get, api, params);
-            console.log("Profile || profile/get || response ||", JSON.stringify(response));
+            // console.log("Profile || profile/get || response ||", JSON.stringify(response));
             if (response.status_code == 200) {
                 let data= response.data;
 
@@ -118,160 +118,168 @@ export default function Profile(props) {
             {/* custom header */}
             <CustomHeader type={1}
                 label={"Profile"} />
-
-            <ScrollView bounces={false}
-                overScrollMode={'never'}
-                keyboardShouldPersistTaps={'always'}
-                contentContainerStyle={Styles.flexGrowOne}
-                style={[Styles.flexOne]}
-                showsVerticalScrollIndicator={false}>
-
-
-                <View style={[Styles.marginTop4]}>
-                    <LinearGradient colors={['#E2E3FF', '#EADEFF']}
-                        style={[Styles.borderRadius16, Styles.marginHorizontal16]}>
-                        <View style={[Styles.paddingVertical16, Styles.paddingHorizontal16]}>
-
-                            <View style={[Styles.row, Styles.alignSelfFlexStart]}>
-                                <Image source={require('../../../Assets/images/profile.png')}
-                                    resizeMode="contain" />
-
-                                <View style={[Styles.flexOne, Styles.paddingLeft8]}>
-                                    <Text style={[Styles.fontSize18, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                        {profileData.name}
-                                    </Text>
-                                    
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
-                                        User Id: {profileData.customer_id}
-                                    </Text>
-                                </View>
-                            </View>
-
-                            <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop16]}>
-                                <ProfileDetails title={'Date of birth'}
-                                    value={profileData.dob != null ? profileData.dob : '-'} />
-                                <ProfileDetails title={'Gender'}
-                                    value={profileData.gender != null ? profileData.gender : '-'} />
-                                <ProfileDetails title={'Marital status'}
-                                    value={profileData.marital_status != null ? profileData.marital_status : '-'} />
-                            </View>
-
-                        </View>
-                    </LinearGradient>
-
-                    {/* contact details */}
-                    <View style={[Styles.paddingTop24]}>
-                        <SubHeading title={'Contact details'} />
+            
+            {
+                (pageLoading) ?
+                    <View style={[Styles.flexGrowOne, Styles.center]}>
+                        <ActivityIndicator color={COLORS.BLUE}
+                            size={CONSTANTS.Width24} />
                     </View>
+                :
+                    <ScrollView bounces={false}
+                        overScrollMode={'never'}
+                        keyboardShouldPersistTaps={'always'}
+                        contentContainerStyle={Styles.flexGrowOne}
+                        style={[Styles.flexOne]}
+                        showsVerticalScrollIndicator={false}>
 
-                    <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16, Styles.marginHorizontal16]}>
-                        <View style={[Styles.row, Styles.spaceBetween]}>
-                            <View style={[Styles.row]}>
-                                <Icon name='mobile'
-                                    size={CONSTANTS.Width18}
-                                    color={COLORS.PRIMARY_COLOR}
-                                    style={[Styles.paddingTop4]} />
-                                <View style={[Styles.paddingLeft8]}>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                        Phone number
-                                    </Text>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlack]}>
-                                        {profileData.phone ? profileData.phone.country_code +' '+profileData.phone.number : '-'}
-                                    </Text>
+
+                        <View style={[Styles.marginTop4]}>
+                            <LinearGradient colors={['#E2E3FF', '#EADEFF']}
+                                style={[Styles.borderRadius16, Styles.marginHorizontal16]}>
+                                <View style={[Styles.paddingVertical16, Styles.paddingHorizontal16]}>
+
+                                    <View style={[Styles.row, Styles.alignSelfFlexStart]}>
+                                        <Image source={require('../../../Assets/images/profile.png')}
+                                            resizeMode="contain" />
+
+                                        <View style={[Styles.flexOne, Styles.paddingLeft8]}>
+                                            <Text style={[Styles.fontSize18, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                                {profileData.name ? profileData.name : ''}
+                                            </Text>
+                                            
+                                            <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
+                                                User Id: {profileData.customer_id}
+                                            </Text>
+                                        </View>
+                                    </View>
+
+                                    <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop16]}>
+                                        <ProfileDetails title={'Date of birth'}
+                                            value={profileData.dob != null ? profileData.dob : '-'} />
+                                        <ProfileDetails title={'Gender'}
+                                            value={profileData.gender != null ? profileData.gender : '-'} />
+                                        <ProfileDetails title={'Marital status'}
+                                            value={profileData.marital_status != null ? profileData.marital_status : '-'} />
+                                    </View>
+
+                                </View>
+                            </LinearGradient>
+
+                            {/* contact details */}
+                            <View style={[Styles.paddingTop24]}>
+                                <SubHeading title={'Contact details'} />
+                            </View>
+
+                            <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16, Styles.marginHorizontal16]}>
+                                <View style={[Styles.row, Styles.spaceBetween]}>
+                                    <View style={[Styles.row]}>
+                                        <Icon name='mobile'
+                                            size={CONSTANTS.Width18}
+                                            color={COLORS.PRIMARY_COLOR}
+                                            style={[Styles.paddingTop4]} />
+                                        <View style={[Styles.paddingLeft8]}>
+                                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
+                                                Phone number
+                                            </Text>
+                                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlack]}>
+                                                {profileData.phone ? profileData.phone.country_code +' '+profileData.phone.number : '-'}
+                                            </Text>
+                                        </View>
+                                    </View>
+
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        style={[Styles.marginTop4]}
+                                        onPress={() => _handleUpdatePhoneModalVisible(true)}>
+
+                                        <View style={[Styles.paddingTop6]}>
+                                            <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlue]}>
+                                                Edit
+                                            </Text>
+                                            <View style={[Styles.borderBottomWidth1, Styles.borderColorBlue]} />
+                                        </View>
+                                    </TouchableOpacity>
+                                </View>
+
+
+                                <View style={[Styles.row, Styles.paddingTop16]}>
+                                    <Icon name='sms'
+                                        size={CONSTANTS.Width24}
+                                        color={COLORS.PRIMARY_COLOR}
+                                    />
+                                    <View style={[Styles.column, Styles.paddingLeft8]}>
+                                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
+                                            Email address
+                                        </Text>
+                                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlack]}>
+                                            {profileData.email != null ? profileData.email : '-'}
+                                        </Text>
+                                    </View>
                                 </View>
                             </View>
+
+
+                            {/* other details */}
+                            <View style={[Styles.paddingTop24]}>
+                                <SubHeading title={'Other details'} />
+                            </View>
+
+
+                            <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16, Styles.marginHorizontal16]}>
+                                <View style={[Styles.row]}>
+                                    <Icon
+                                        name='pancard'
+                                        size={CONSTANTS.Width24}
+                                        color={COLORS.PRIMARY_COLOR}
+                                    />
+                                    <View style={[Styles.column, Styles.paddingLeft8]}>
+                                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
+                                            PAN card details
+                                        </Text>
+                                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlack]}>
+                                            {profileData.pan != null ? `******${String(profileData.pan).slice(-4)}` : '-'}
+                                        </Text>
+                                    </View>
+                                </View>
+
+                                <View style={[Styles.row, Styles.paddingTop16]}>
+                                    <Icon
+                                        name='bank'
+                                        size={CONSTANTS.Width24}
+                                        color={COLORS.PRIMARY_COLOR}
+                                    />
+                                    <View style={[Styles.column, Styles.paddingLeft8]}>
+                                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
+                                            Bank name
+                                        </Text>
+                                        {/* //TODO: Bank plotting pending */}
+                                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlack]}>
+                                        {(profileData.bank != null && profileData.bank?.bank_name) ? profileData.bank?.bank_name : '-'}
+                                        </Text>
+                                    </View>
+                                </View>
+                            </View>
+
+
+                            {/* account settings */}
+                            {/* line */}
+                            <View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.marginTop24, Styles.marginBottom16]} />
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                style={[Styles.marginTop4]}
-                                onPress={() => _handleUpdatePhoneModalVisible(true)}>
-
-                                <View style={[Styles.paddingTop6]}>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlue]}>
-                                        Edit
-                                    </Text>
-                                    <View style={[Styles.borderBottomWidth1, Styles.borderColorBlue]} />
-                                </View>
+                                style={[Styles.row, Styles.spaceBetween]}
+                                onPress={() => _handleAccount()}>
+                                <SubHeading title={'Account Settings'} />
+                                <Icon name={'child-arrow'}
+                                    size={CONSTANTS.Width24}
+                                    style={[Styles.colorBlack, Styles.transForm270, Styles.marginRight16, Styles.marginBottom14]} />
                             </TouchableOpacity>
+                            {/* line */}
+                            <View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.marginBottom16]} />
+
+
                         </View>
-
-
-                        <View style={[Styles.row, Styles.paddingTop16]}>
-                            <Icon name='sms'
-                                size={CONSTANTS.Width24}
-                                color={COLORS.PRIMARY_COLOR}
-                            />
-                            <View style={[Styles.column, Styles.paddingLeft8]}>
-                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                    Email address
-                                </Text>
-                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlack]}>
-                                    {profileData.email != null ? profileData.email : '-'}
-                                </Text>
-                            </View>
-                        </View>
-                    </View>
-
-
-                    {/* other details */}
-                    <View style={[Styles.paddingTop24]}>
-                        <SubHeading title={'Other details'} />
-                    </View>
-
-
-                    <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16, Styles.marginHorizontal16]}>
-                        <View style={[Styles.row]}>
-                            <Icon
-                                name='pancard'
-                                size={CONSTANTS.Width24}
-                                color={COLORS.PRIMARY_COLOR}
-                            />
-                            <View style={[Styles.column, Styles.paddingLeft8]}>
-                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                    PAN card details
-                                </Text>
-                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlack]}>
-                                    {profileData.pan != null ? `******${String(profileData.pan).slice(-4)}` : '-'}
-                                </Text>
-                            </View>
-                        </View>
-
-                        <View style={[Styles.row, Styles.paddingTop16]}>
-                            <Icon
-                                name='bank'
-                                size={CONSTANTS.Width24}
-                                color={COLORS.PRIMARY_COLOR}
-                            />
-                            <View style={[Styles.column, Styles.paddingLeft8]}>
-                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                    Bank name
-                                </Text>
-                                {/* //TODO: Bank plotting pending */}
-                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlack]}>
-                                {profileData.bank == null ? '-' : 'Federal bank'}
-                                </Text>
-                            </View>
-                        </View>
-                    </View>
-
-
-                    {/* account settings */}
-                    {/* line */}
-                    <View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.marginTop24, Styles.marginBottom16]} />
-
-                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        style={[Styles.row, Styles.spaceBetween]}
-                        onPress={() => _handleAccount()}>
-                        <SubHeading title={'Account Settings'} />
-                        <Icon name={'child-arrow'}
-                            size={CONSTANTS.Width24}
-                            style={[Styles.colorBlack, Styles.transForm270, Styles.marginRight16, Styles.marginBottom14]} />
-                    </TouchableOpacity>
-                    {/* line */}
-                    <View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.marginBottom16]} />
-
-
-                </View>
-            </ScrollView>
+                    </ScrollView>
+            }
 
             {/* update phone modal */}
             {

@@ -413,7 +413,7 @@ export default function Address(props) {
     //handling primary button
     const _handleSave = () => {
         const is_valid = validateFields();
-        console.log('this is validation :;=>', is_valid);
+        // console.log('this is validation :;=>', is_valid);
         if (is_valid == true) {
             setApiLoading(true);
             _saveAddressDetail();
@@ -429,7 +429,7 @@ export default function Address(props) {
     //handling expiry date
     function _handleExpiryDate(date) {
         setExpiryDate(date.string);
-        console.log('expiry', expiryDate)
+        // console.log('expiry', expiryDate)
     }
 
     //handling document file input
@@ -446,7 +446,7 @@ export default function Address(props) {
 
     // handling occupation type dropdown data
     const _handleDropdown = (data, status, type) => {
-        console.log('data drop down ::=>', data.name);
+        // console.log('data ::=>', data.name);
         if (status == true) {
             if (type == 1) {
                 setCountryId(data.id);
@@ -513,9 +513,7 @@ export default function Address(props) {
             let response = await Service(is_get, api, params);
             if (response.status_code == 200) {
                 setStateData(response.data);
-                console.log('state data ::=>', response.data);
-            } else {
-                Alert.alert(response.message);
+                // console.log('state data ::=>', response.data);
             }
         } catch (error) {
             console.log('api error')
@@ -576,8 +574,8 @@ export default function Address(props) {
             let response = await Service(is_get, api, params);
             console.log('this is address save respons ::=>', response);
             if (response.status_code == 200) {
-                _updateDetails();
-                navigation.navigate('bankDetail', { status: isKycComplaint });
+                // console.log('state data ::=>', response.data);
+                navigation.navigate('bankDetail', { status: is_kyc_complaint });
             } else {
                 Alert.alert(response.message);
             }

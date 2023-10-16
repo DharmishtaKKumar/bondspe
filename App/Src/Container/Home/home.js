@@ -411,7 +411,7 @@ export default function Home() {
                                         keyExtractor={(item, i) => `key-${i}`}
                                         contentContainerStyle={[Styles.paddingHorizontal16]}
                                         renderItem={({ item }) => {
-                                            console.log("item +++++++", item);
+                                            // console.log("item +++++++", item);
                                             return (
                                                 <FundCard data={item}
                                                     type={2}

@@ -7,11 +7,12 @@
     Version:V1.1
 */
 
-import React, { useState, useRef, Fragment } from 'react';
-import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text } from 'react-native';
+import React, { useState, useRef, Fragment, useEffect } from 'react';
+import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text, Alert } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 
 //manual imports
+import { Service } from '../../../Service';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from "../../Components/Header";
@@ -63,6 +64,10 @@ export default function NomineeDetail(props) {
     const [nomineeErrors, setNomineeErrors] = useState([]);
     const [showKYCStatus, setShowKYCStatus] = useState(false);
 
+    useEffect(() => {
+        console.log("nomineeData ======>>", nomineeData);
+    },[nomineeData]);
+
     // handle select nominee
     function _handleSelectItem(data) {
         setAddNominee(data);
@@ -71,8 +76,11 @@ export default function NomineeDetail(props) {
     // handle nominee list on save data
     const _onHandleDataCallback = (data, index) => {
         let temp_data = nomineeRef.current;
+        console.log("nominee | list ||", temp_data);
+
         temp_data[index] = data;
         nomineeRef.current = [...temp_data];
+        setNomineeData([...temp_data]);
     };
 
     // const handle pan
@@ -83,20 +91,23 @@ export default function NomineeDetail(props) {
         let nominee_validation = [];
         let nominee_errors = {};
         for (let i = 0; i < local_nominees.length; i++) {
-            // console.log('local_nominees :;=>', local_nominees[i]['dateOfBirth'].length);
+            console.log('local_nominees :;=>', local_nominees);
             nominee_errors = {};
             if (addNominee == 2) {
                 _handleNavigation();
-            } else if (local_nominees[i]['name'].length == 0) {
-                nominee_errors = { 'name': 'Name is required' };
-            } else if (local_nominees[i]['relation'].length == 0) {
-                nominee_errors = { 'relation': 'Relation is required' };
-            } else if (local_nominees[i]['allocation'].length == 0) {
-                nominee_errors = { 'allocation': 'Allocation is required' };
-            } else if (local_nominees[i]['dateOfBirth'].length == 0) {
-                nominee_errors = { 'dateOfBirth': 'Date of birth is required' }
+
             } else {
-                _handleNavigation();
+                if (local_nominees[i]['name'].length == 0) {
+                    nominee_errors = { 'name': 'Name is required' };
+                } else if (local_nominees[i]['relation'].length == 0) {
+                    nominee_errors = { 'relation': 'Relation is required' };
+                } else if (local_nominees[i]['allocation'].length == 0) {
+                    nominee_errors = { 'allocation': 'Allocation is required' };
+                } else if (local_nominees[i]['dateOfBirth'].length == 0) {
+                    nominee_errors = { 'dateOfBirth': 'Date of birth is required' }
+                } else {
+                    _handleNavigation();
+                }
             }
             nominee_validation.push(nominee_errors);
             setNomineeErrors(nominee_validation);
@@ -109,7 +120,8 @@ export default function NomineeDetail(props) {
         if (is_kyc_complaint) {
             setShowKYCStatus(true);
         } else {
-            navigation.navigate('ipvScreen');
+            _updateNominee();
+            // navigation.navigate('ipvScreen');
         }
     }
 
@@ -118,7 +130,7 @@ export default function NomineeDetail(props) {
         let prev_data = [...nomineeData];
         prev_data.push(EMPTY_NOMINEE);
         setNomineeData(prev_data);
-        // console.log('this is nominee data  ::=>', prev_data);
+        console.log('this is nominee data  ::=>', prev_data);
     }
 
     // handel nominee modal
@@ -133,11 +145,44 @@ export default function NomineeDetail(props) {
         let delete_index = prev_data.findIndex((item, index) => index == id);
         if (delete_index != -1) {
             prev_data.splice(delete_index, 1);
+            console.log("removed-data ||", prev_data);
             setNomineeData([...prev_data]);
             nomineeRef.current = [...prev_data];
         }
         // console.log('prev_data', prev_data)
-    }
+    };
+
+    // API - update Nominee details
+	async function _updateNominee() {
+        setApiLoading(true);
+        let nominee_list= addNominee === 1 ? nomineeData : [];
+
+        let get= false;
+        let api= 'kyc/add-nominee';
+        let params = {
+            nominee: nominee_list,
+            is_nominee_available: (addNominee === 1),
+        };
+
+        try {
+            let response = await Service(get, api, params); 
+            console.log(" submit NOMINEE !!! ", JSON.stringify(params), JSON.stringify(response));
+            
+            if (response.status_code == 200) {
+                navigation.navigate('ipvScreen', {otp: response.data.otp});
+            } else {
+                // 401
+                Alert.alert('Failed', response.message)
+				if (response.status_code == 401) {
+					_refreshToken(navigation);
+				}
+			}
+            setApiLoading(false);
+        } catch (err) {
+            console.log('err', err);
+            setApiLoading(false);
+        }
+    };
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
