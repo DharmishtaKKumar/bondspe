@@ -48,7 +48,7 @@ export default function Address(props) {
     const proofNumberRef = useRef();
 
     //useState variables
-    const [is_kyc_complaint, set_kyc_complaint] = useState(props.route.params.status);
+    const [isKycComplaint, setKycComplaint] = useState(props.route.params.status);
     const [userGeneralData, setUserGeneralData] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
 
@@ -101,9 +101,9 @@ export default function Address(props) {
     const [expiryDateError, setExpiryDateError] = useState('');
 
     //document upload useState variables
-    const [frontSideDoc, setFrontSideDoc] = useState([]);
+    const [frontSideDoc, setFrontSideDoc] = useState('');
     const [frontSideDocError, setFrontSideDocError] = useState('')
-    const [backSideDoc, setBackSideDoc] = useState([]);
+    const [backSideDoc, setBackSideDoc] = useState('');
     const [backSideDocError, setBackSideDocError] = useState('');
     const [countryData, setCountryData] = useState([]);
     const [stateData, setStateData] = useState([]);
@@ -113,8 +113,39 @@ export default function Address(props) {
         _getCountry();
         _getState();
         let general_info = Store.getState().Reducer.USER_KYC_DATA;
-        let signup_progress = Store.getState().Reducer.SINGUP_PROGRESS_DATA;
         setUserGeneralData(general_info);
+        let signup_progress = Store.getState().Reducer.SINGUP_PROGRESS_DATA;
+        console.log('signup_progress kyc data ::=>', signup_progress.kyc_data.is_same_corresponding_address);
+        if (signup_progress.current_step > 1) {
+            setCountryId(signup_progress.kyc_data.address.permanent_address.country_id);
+            setAddressOne(signup_progress.kyc_data.address.permanent_address.address_line1);
+            setAddressTwo(signup_progress.kyc_data.address.permanent_address.address_line2);
+            setCity(signup_progress.kyc_data.address.permanent_address.city);
+            setStateId(signup_progress.kyc_data.address.permanent_address.state_id);
+            setStateName(signup_progress.kyc_data.address.permanent_address.state);
+            setPincode(signup_progress.kyc_data.address.permanent_address.pincode);
+            if (signup_progress.kyc_data.is_same_corresponding_address == false) {
+                setCorresspondanceAddress(true);
+                setCorresCountry(signup_progress.kyc_data.address.corresponding_address.country_id);
+                setCorresAddressOne(signup_progress.kyc_data.address.corresponding_address.address_line1);
+                setCorresAddressTwo(signup_progress.kyc_data.address.corresponding_address.address_line2);
+                setCorresState(signup_progress.kyc_data.address.corresponding_address.state_id);
+                setCorresStateName(signup_progress.kyc_data.address.corresponding_address.state)
+                setCorresCity(signup_progress.kyc_data.address.corresponding_address.city);
+                setCorresPincode(signup_progress.kyc_data.address.corresponding_address.pincode);
+
+            }
+            setAddressProofId(signup_progress.kyc_data.address_proof.proof_id);
+            setProofNumber(signup_progress.kyc_data.address_proof.proof_number);
+            setFrontSideDoc(signup_progress.kyc_data.address_proof.address_proof_url);
+            setBackSideDoc(signup_progress.kyc_data.address_proof.proof_back);
+
+
+
+
+
+        }
+
     }, []);
 
 
@@ -143,71 +174,71 @@ export default function Address(props) {
     // clear city error
     useEffect(() => {
         setCityError('');
-    }, [city])
+    }, [city]);
 
     // clear pin code error
     useEffect(() => {
         setPincodeError('');
-    }, [pincode])
+    }, [pincode]);
 
     // clear corresponding county error
     useEffect(() => {
         setCorresCountryError('');
-    }, [corresCountry])
+    }, [corresCountry]);
 
     // clear corresponding address one error
     useEffect(() => {
         setCorresAddressOneError('');
-    }, [corresAddressOne])
+    }, [corresAddressOne]);
 
     // clear corresponding address two error
     useEffect(() => {
         setCorresAddressTwoError('');
-    }, [corresAddressTwo])
+    }, [corresAddressTwo]);
 
     // clear corresponding state error
     useEffect(() => {
         setCorresStateError('');
-    }, [corresState])
+    }, [corresState]);
 
     // clear corresponding city error
     useEffect(() => {
         setCorresCityError('');
-    }, [corresCity])
+    }, [corresCity]);
 
     // clear corresponding pin error
     useEffect(() => {
         setCorresPincodeError('');
-    }, [corresPincode])
+    }, [corresPincode]);
 
     // clear voter id error
     useEffect(() => {
         setProofNumberError('');
-    }, [proofNumber])
+    }, [proofNumber]);
 
     // clear date issue  error
     useEffect(() => {
         setIssueDateError('')
-    }, [issueDate])
+    }, [issueDate]);
 
     // clear expiry date error
     useEffect(() => {
         setExpiryDateError('')
-    }, [expiryDate])
+    }, [expiryDate]);
 
     // clear DOB date error
     useEffect(() => {
         setFrontSideDocError('')
-    }, [frontSideDoc])
+    }, [frontSideDoc]);
 
     useEffect(() => {
         setAddressProofIdError('');
-    }, [addressProofId])
+    }, [addressProofId]);
 
     // clear address doc error
     useEffect(() => {
         setBackSideDocError('')
-    }, [backSideDoc])
+    }, [backSideDoc]);
 
 
     // text input functions for focus
@@ -337,7 +368,7 @@ export default function Address(props) {
             }
         }
 
-        if (is_kyc_complaint == false) {
+        if (isKycComplaint == false) {
             //address proof validation
             if (addressProofId == null) {
                 setAddressProofIdError('Address proof is required')
@@ -354,7 +385,7 @@ export default function Address(props) {
                 proofNumberRef.current.focus();
                 return false;
             }
-            if (addressProofId == 1 || addressProofId == 2) {
+            if (addressProofId == 25 || addressProofId == 26) {
                 if (issueDate.length == 0) {
                     setIssueDateError('Issue date is required')
                     return false;
@@ -436,16 +467,16 @@ export default function Address(props) {
             } else if (type == 5) {
                 setAddressProofId(data);
                 setAddressProofIdError('');
-                setProofNumber('');
-                setProofNumberError('');
-                setIssueDate('');
-                setIssueDateError('');
-                setExpiryDate('');
-                setExpiryDateError('');
-                setFrontSideDoc([]);
-                setFrontSideDocError('');
-                setBackSideDoc([]);
-                setBackSideDocError('');
+                // setProofNumber('');
+                // setProofNumberError('');
+                // setIssueDate('');
+                // setIssueDateError('');
+                // setExpiryDate('');
+                // setExpiryDateError('');
+                // setFrontSideDoc('');
+                // setFrontSideDocError('');
+                // setBackSideDoc('');
+                // setBackSideDocError('');
             }
         }
 
@@ -465,6 +496,8 @@ export default function Address(props) {
             let response = await Service(is_get, api, params);
             if (response.status_code == 200) {
                 setCountryData(response.data.countries);
+            } else {
+                Alert.alert(response.message);
             }
         } catch (error) {
             console.log('api error')
@@ -488,7 +521,7 @@ export default function Address(props) {
 
     }
 
-    // save address details
+    // API - save address details
     async function _saveAddressDetail() {
         let corresponding_address;
         let permanent_address = {
@@ -544,13 +577,31 @@ export default function Address(props) {
                 // console.log('state data ::=>', response.data);
                 navigation.navigate('bankDetail', { status: is_kyc_complaint });
             } else {
-
+                Alert.alert(response.message);
             }
             setApiLoading(false);
         } catch (error) {
             console.log('api error')
         }
 
+    }
+
+
+    //API - get signup progress
+    async function _updateDetails() {
+        let is_get = true;
+        let api = 'profile/signup-progress';
+        let params = null;
+        try {
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                Store.dispatch({ type: 'SINGUP_PROGRESS', data: response.data });
+            } else {
+                Alert.alert(response.message);
+            }
+        } catch (error) {
+            console.log('api error')
+        }
     }
 
     return (
@@ -576,7 +627,7 @@ export default function Address(props) {
 
                     {/* step bar */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
-                        <KYCStepProgressCard totalStep={(is_kyc_complaint == true) ? 4 : 5}
+                        <KYCStepProgressCard totalStep={(isKycComplaint == true) ? 4 : 5}
                             currentStep={2} />
                     </View>
 
@@ -626,7 +677,7 @@ export default function Address(props) {
                             // editable={true}
                             inputRef={addressTwoRef}
                             placeholderTextColor={COLORS.LIGHT_GREY}
-                            onFocus={() => _onFocusAnimation('addressOne')}
+                            onFocus={() => _onFocusAnimation('addressTwo')}
                             onEndEditing={() => _onBlurAnimation()}
                             onSubmitEditing={() => addressTwoRef.current.blur()}
                             returnKeyType={'next'}
@@ -640,7 +691,6 @@ export default function Address(props) {
 
                         <View style={[Styles.row]}>
                             <View style={[Styles.flexTwo]}>
-
                                 <Dropdown label={'State*'}
                                     type={'state'}
                                     data={stateData}
@@ -685,7 +735,7 @@ export default function Address(props) {
                             inputRef={pincodeRef}
                             keyboardType={'numeric'}
                             placeholderTextColor={COLORS.LIGHT_GREY}
-                            onFocus={() => _onFocusAnimation('city')}
+                            onFocus={() => _onFocusAnimation('pincode')}
                             onEndEditing={() => _onBlurAnimation()}
                             onSubmitEditing={() => pincodeRef.current.focus()}
                             returnKeyType={'done'}
@@ -698,7 +748,7 @@ export default function Address(props) {
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={_handleCorAddress}
-                            style={[Styles.rowCenter, Styles.paddingLeft4, (is_kyc_complaint == true) && Styles.marginBottom22]}>
+                            style={[Styles.rowCenter, Styles.paddingLeft4, (isKycComplaint == true) && Styles.marginBottom22]}>
                             <Icon name={correspondanceAddress == true ? 'box-check' : 'box-uncheck'}
                                 size={CONSTANTS.Width24}
                                 color={COLORS.BLUE}
@@ -758,7 +808,6 @@ export default function Address(props) {
                                     placeholderTextColor={COLORS.LIGHT_GREY}
                                     onFocus={() => _onFocusAnimation('corresAddressTwo')}
                                     onEndEditing={() => _onBlurAnimation()}
-                                    onSubmitEditing={() => corresStateRef.current.focus()}
                                     returnKeyType={'next'}
                                     autoCompleteType={'off'}
                                     error={corresAddressTwoError}
@@ -826,7 +875,7 @@ export default function Address(props) {
                     }
 
                     {
-                        (is_kyc_complaint == false) &&
+                        (isKycComplaint == false) &&
                         // proof inputs
                         <View style={[Styles.paddingBottom32]}>
                             <View style={[Styles.paddingHorizontal16, Styles.paddingTop20]}>
@@ -891,16 +940,18 @@ export default function Address(props) {
 
                             {/* file uploads */}
                             <FileSelector
-                                label={addressProofId == 24 ? "Front side for name and DOB*(max. 5mb) " : "Upload front side*(max. 5mb)"}
+                                label={(addressProofId == 24) ? "Front side for name and DOB*(max. 5mb) " : "Upload front side*(max. 5mb)"}
                                 type={1}
+                                fileName={frontSideDoc}
                                 docType={'image'}
                                 error={frontSideDocError}
                                 onRemoveDoc={() => setFrontSideDoc('')}
                                 onSelect={_handleFileSelect} />
 
                             <FileSelector
-                                label={addressProofId == 24 ? "Back side for address*(max. 5mb)" : "Upload back side*(max. 5mb)"}
+                                label={(addressProofId == 24) ? "Back side for address*(max. 5mb)" : "Upload back side*(max. 5mb)"}
                                 type={2}
+                                fileName={backSideDoc}
                                 docType={'image'}
                                 error={backSideDocError}
                                 onRemoveDoc={() => setBackSideDoc('')}

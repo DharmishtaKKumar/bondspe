@@ -24,13 +24,18 @@ export default function DatePicker(props) {
     const [dateofbirth, setDateofbirth] = useState(props.value);
 
     useEffect(() => {
-        let today = new Date();
-        let year = today.getFullYear();
-        let month = today.getMonth();
-        let day = today.getDate() - 1;
-        let max_date = new Date(year, month, day);
-        setMaxDate(max_date);
-    }, []);
+        if (props.maxDate) {
+            setMaxDate(props.maxDate);
+        } else {
+            let today = new Date();
+            let year = today.getFullYear();
+            let month = today.getMonth();
+            let day = today.getDate() - 1;
+            let max_date = new Date(year, month, day);
+            setMaxDate(max_date);
+        }
+
+    }, [props.maxDate]);
 
     useEffect(() => {
         setDateofbirth(props.value);
@@ -50,7 +55,7 @@ export default function DatePicker(props) {
         setCalendarVisible(false);
     }
 
-    let { label, error, validInput} = { ...props };
+    let { label, error, validInput } = { ...props };
 
     return (
         <View>
@@ -100,13 +105,13 @@ export default function DatePicker(props) {
             {/* calendar modal */}
             {
                 calendarVisible == true &&
-                    <CustomCalender show={calendarVisible}
-                        dateSelected={dateofbirth}
-                        selectedType={props.type}
-                        initialDate={maxDate}   // to show 18 years ago
-                        maxDate={maxDate}   // to avoid selecting under 18 years
-                        onClose={_closeCalendar}
-                        onConfirm={_confirmDate} />
+                <CustomCalender show={calendarVisible}
+                    dateSelected={dateofbirth}
+                    selectedType={props.type}
+                    initialDate={maxDate}   // to show 18 years ago
+                    maxDate={maxDate}   // to avoid selecting under 18 years
+                    onClose={_closeCalendar}
+                    onConfirm={_confirmDate} />
             }
         </View>
     )

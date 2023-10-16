@@ -12,7 +12,7 @@ import { View, Text, Modal, TouchableOpacity, TouchableWithoutFeedback, FlatList
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { Country, IncomeSource, Occupation, State, AddressProof, AccountProof, Relation } from "../Modal";
+import { Country, IncomeSource, Occupation, State, AddressProof, AccountProof, Relation, TaxProof } from "../Modal";
 
 export default function Dropdown(props) {
 
@@ -24,6 +24,7 @@ export default function Dropdown(props) {
     const [state, setState] = useState(null);
     const [addressProof, setAddressProof] = useState(null);
     const [bankAccountProof, setBankAccountProof] = useState(null);
+    const [taxProof, setTaxProof] = useState(null);
     const [relation, setRelation] = useState(null);
     const [placeholder, setPlaceholder] = useState(props.placeholder);
     const [value, setValue] = useState('');
@@ -34,17 +35,24 @@ export default function Dropdown(props) {
     useEffect(() => {
         setData(props.data);
         setSelectedId(props.selectedId);
-
     }, [props.data, props.selectedId]);
 
     // initial find select id
     useEffect(() => {
-        console.log('data ::=>', props.data);
+        // console.log('data ::=>', props.data);
+        console.log('selectedId ::=>', selectedId);
         if (props.data != undefined) {
             let index = props.data.findIndex((item) => item.id == selectedId);
             if (index != -1) {
                 let temp_item = data[index]
-                setValue(temp_item.display_name);
+                if (props.type == 'country' || props.type == 'state') {
+                    setValue(temp_item.name);
+                    console.log('dispalay value :;=>', temp_item.name);
+                } else {
+                    setValue(temp_item.display_name);
+                    console.log('dispalay value :;=>', temp_item.display_name);
+                }
+
             }
         }
     }, [data, selectedId]);
@@ -65,6 +73,8 @@ export default function Dropdown(props) {
             setRelation(props.selectedId);
         } else if (props.type == 'addressProof') {
             setAddressProof(props.selectedId);
+        } else if (props.type == 'taxProof') {
+            setTaxProof(props.taxProof);
         }
     }, [props.selectedId]);
 
@@ -172,7 +182,14 @@ export default function Dropdown(props) {
                                                             selectedId={relation}
                                                             onSelect={_handleDropdowns} />
                                                         :
-                                                        null
+                                                        (props.type == 'taxProof') ?
+                                                            <TaxProof show={showModal}
+                                                                data={data}
+                                                                selectedId={taxProof}
+                                                                onClose={() => _closeModal(false)}
+                                                                onSelect={_handleDropdowns} />
+                                                            :
+                                                            null
                         )
 
                     }
