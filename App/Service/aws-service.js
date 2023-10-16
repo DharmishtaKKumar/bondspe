@@ -21,8 +21,7 @@ var awsService = async function (params, file, url) {
         formData.append('file', { uri: file.uri, type: file.type, name: file.name })
         formData.append('Content-Type', file.type); 
 
-
-        console.log('form data ::=>', formData);
+        // console.log('form data ::=>', formData);
 
         //config
         var config = {
@@ -31,8 +30,10 @@ var awsService = async function (params, file, url) {
             headers: {
                 'Content-Type': 'multipart/form-data',
                 'Accept': "application/json",
+                'cache-control': "no-cache",
             },
             data: formData,
+            timeout: 60000, // Set a timeout of 60 seconds
             transformRequest: formData => formData,
         };
 

@@ -8,16 +8,19 @@
 */
 
 import React, { useState, useRef, useEffect, Fragment } from 'react';
-import { View, SafeAreaView, KeyboardAvoidingView, ScrollView } from 'react-native';
+import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, Alert } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
+import { useSelector } from 'react-redux';
 
 //manual imports
+import { Service } from '../../../Service';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from "../../Components/Header";
 import { CustomTextInput, FileSelector, RadioGroup, SectionTitle, Dropdown } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { KYCStepProgressCard } from '../../Components/Cards';
+import { _getSignupProgress } from '../../../Helper';
 
 // account type data
 const ACCOUNT_TYPE = [
@@ -54,22 +57,29 @@ export default function BankDetails(props) {
     const ifscRef = useRef();
     const accountProofRef = useRef();
 
+    const signUpProgessData= useSelector( (state) =>  state.Reducer.SINGUP_PROGRESS_DATA ? state.Reducer.SINGUP_PROGRESS_DATA : null );
+    const bankProgressData= signUpProgessData.kyc_data?.bank_details != undefined ? signUpProgessData.kyc_data?.bank_details : null;
+    
+    // Drop-down list data
+    const accountTypeList= useSelector( (state) =>  state.Reducer.USER_KYC_DATA.bank_account_types ? state.Reducer.USER_KYC_DATA.bank_account_types : [] );
+    // const bankProofList= useSelector( (state) =>  state.Reducer.USER_KYC_DATA.bank_account_types ? state.Reducer.USER_KYC_DATA.bank_account_types : [] );
+
     //useState variables
-    const [is_kyc_complaint, set_kyc_complaint] = useState(props.route.params.status);
+    const [isKycComplaint, setKycComplaint] = useState(props.route.params.status);
     const [apiLoading, setApiLoading] = useState(false);
     const [focusId, setFocusId] = useState('');
 
-    const [accountNo, setAccountNo] = useState('');
+    const [bankDoc, setBankDoc] = useState(( !isKycComplaint && signUpProgessData != null && signUpProgessData.kyc_data?.bank_proof_url)? signUpProgessData.kyc_data?.bank_proof_url : '' );
+    const [accountNo, setAccountNo] = useState( (bankProgressData != null && bankProgressData.account_number)? bankProgressData.account_number : '' );
+    const [name, setName] = useState((bankProgressData != null && bankProgressData.account_holder_name)? bankProgressData.account_holder_name : '' );
+    const [accountType, setAccountType] = useState((bankProgressData != null && bankProgressData.account_type_id)? bankProgressData.account_type_id : accountTypeList[0]?.id );
+    const [ifsc, setIfsc] = useState((bankProgressData != null && bankProgressData.ifsc)? bankProgressData.ifsc : '' );
     const [accountNoError, setAccountNoError] = useState('');
-    const [name, setName] = useState('');
     const [nameError, setNameError] = useState('');
-    const [accountType, setAccountType] = useState(1);
-    const [ifsc, setIfsc] = useState('');
     const [ifscError, setIfscError] = useState('');
     const [jointType, setJointType] = useState(1);
     const [accountProof, setAccountProof] = useState('');
     const [accountProofError, setAccountProofError] = useState('');
-    const [bankDoc, setBankDoc] = useState([]);
     const [bankDocError, setBankDocError] = useState('');
 
     // clear account number error
@@ -77,6 +87,10 @@ export default function BankDetails(props) {
         setAccountNoError('');
     }, [accountNo])
 
+    // useEffect(()=> {  // for testing purpose
+    //     _getProgressData();
+    // },[])
+    
     // clear name error
     useEffect(() => {
         setNameError('');
@@ -109,7 +123,7 @@ export default function BankDetails(props) {
 
     // handle account type selection 
     const _handleSelectAccountType = (data, type) => {
-        console.log('selected item data  ::=>', data, type);
+        // console.log('selected item data  ::=>', data, type);
         if (type == 1) {
             setAccountType(data);
         } else if (type == 2) {
@@ -144,12 +158,12 @@ export default function BankDetails(props) {
             ifscRef.current.focus();
             return false;
         }
-        else if (is_kyc_complaint == false) {
-            if (accountProof.length == 0) {
+        else if (isKycComplaint === false) {
+            if (accountProof.length === 0) {
                 setAccountProofError('Account proof document is required');
-                accountProofRef.current.focus();
+                // accountProofRef.current.focus();      //? accountProof section is dropDown so "accountProofRef.current.focus()" is getting undefined error
                 return false;
-            } else if (bankDoc.length == 0) {
+            } else if (bankDoc.length === 0) {
                 setBankDocError('Please upload the document');
                 return false;
             }
@@ -161,15 +175,17 @@ export default function BankDetails(props) {
     //handling document file input
     function _handleFileSelect(data, type) {
         if (type == 1) {
+            // console.log('dd ||',data)
             setBankDoc(data);
         }
-    }
+    };
 
     //handling primary button
     const _handlePrimaryButton = () => {
         const is_valid = validateFields();
-        if (is_valid == true) {
-            navigation.navigate('nomineeDetail', { status: is_kyc_complaint });
+        if (is_valid) {
+            setApiLoading(true);
+            _updateBankDetails();
         }
     }
 
@@ -177,7 +193,55 @@ export default function BankDetails(props) {
     function _handleDropdown(id, status, type) {
         setAccountProof(id);
         setAccountProofError('');
-    }
+    };
+
+    //TODO: INITIAL SETTING done for testing purpose
+    // async function _getProgressData() {
+    //     let updated_data= await _getSignupProgress();
+
+    //     if (updated_data.status_code === 200) {     
+    //         setBankDoc(updated_data.data.kyc_data?.bank_proof_url);
+    //         setAccountNo(updated_data.data.kyc_data?.bank_details?.account_number);
+    //         setName(updated_data.data.kyc_data?.bank_details?.account_holder_name);
+    //         setAccountType(updated_data.data.kyc_data?.bank_details?.account_type_id);
+    //         setIfsc(updated_data.data.kyc_data?.bank_details?.ifsc);
+    //     };
+    // };
+
+    // API - handle personal details
+    async function _updateBankDetails() {
+        let is_get = false;
+        let api = 'kyc/save-bank';
+        let params = {
+            account_number: accountNo,
+            account_holder_name: name,
+            account_type: accountType,
+            ifsc: ifsc,
+            is_joint_account: (jointType === 1),
+        }
+
+        // adding bank_proof_url to params for NON-KYC user
+        if (isKycComplaint === false) {
+            params.bank_proof_url = bankDoc;
+        };
+
+        try {
+            let response = await Service(is_get, api, params);
+            // console.log('submit bank response ::=>', {params}, JSON.stringify(response));
+            if (response.status_code == 200) {
+                let update_signup_progress= await _getSignupProgress();
+                // console.log("_getSignupProgress ||", update_signup_progress);
+                navigation.navigate('nomineeDetail', { status: isKycComplaint });
+            } else {
+                Alert.alert(`Failed ${response.status_code}`, response.message);
+            }
+            setApiLoading(false);
+        } catch (error) {
+            console.log('api error');
+            // setApiLoading(false);
+        }
+
+    };
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
@@ -201,7 +265,7 @@ export default function BankDetails(props) {
 
                     {/* step bar */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
-                        <KYCStepProgressCard totalStep={(is_kyc_complaint == true) ? 4 : 5}
+                        <KYCStepProgressCard totalStep={(isKycComplaint == true) ? 4 : 5}
                             currentStep={3} />
                     </View>
 
@@ -215,7 +279,6 @@ export default function BankDetails(props) {
                                 label={'Account number*'}
                                 placeholder={'9879873232'}
                                 value={accountNo}
-                                autoCapitalize=''
                                 focusId={focusId}
                                 editable={true}
                                 inputRef={accountNoRef}
@@ -257,11 +320,12 @@ export default function BankDetails(props) {
                             />
                         </View>
 
-                        <RadioGroup
-                            data={ACCOUNT_TYPE}
+                        <RadioGroup label={"Account type*"}
                             type={1}
-                            marginTop={1}
-                            label={"Account type*"}
+                            data={accountTypeList}
+                            numColumns={2}
+                            wrapperStyle={[Styles.marginTop4]}
+                                itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
                             selectedItem={accountType}
                             onSelectItem={_handleSelectAccountType} />
 
@@ -277,7 +341,7 @@ export default function BankDetails(props) {
                                 placeholderTextColor={COLORS.LIGHT_GREY}
                                 onFocus={() => _onFocusAnimation('name')}
                                 onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => { (is_kyc_complaint == false) && accountProofRef.current.focus() }}
+                                // onSubmitEditing={() => { (isKycComplaint == false) && accountProofRef.current.focus() }}     //? accountProof section is dropDown so "accountProofRef.current.focus()" is getting undefined error
                                 returnKeyType={'next'}
                                 autoCompleteType={'off'}
                                 error={ifscError}
@@ -291,11 +355,12 @@ export default function BankDetails(props) {
                         </View>
                         <Fragment>
                             {
-                                (is_kyc_complaint == false) &&
+                                (isKycComplaint == false) &&
                                 <Fragment>
                                     <View style={[Styles.paddingHorizontal16]}>
 
                                         <Dropdown label={'Bank account proof*'}
+                                            // data={}
                                             type={'bankAccountProof'}
                                             selectedId={accountProof}
                                             placeholder={'Select'}
@@ -305,13 +370,12 @@ export default function BankDetails(props) {
 
                                     < FileSelector
                                         label={"Upload*(max. 5mb) "}
-                                        data={bankDoc}
+                                        fileName={bankDoc}
                                         type={1}
                                         docType={'image'}
                                         error={bankDocError}
                                         onRemoveDoc={() => setBankDoc('')}
                                         onSelect={_handleFileSelect} />
-
                                 </Fragment>
                             }
 

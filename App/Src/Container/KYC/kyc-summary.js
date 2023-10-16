@@ -153,7 +153,7 @@ export default function KycSummary(props) {
         let params = null;
         try {
             let response = await Service(is_get, api, params);
-            console.log('state data ::=>', response);
+            // console.log('state data ::=>', response);
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'GENERAL_KYC_INFO', data: response.data });
             }

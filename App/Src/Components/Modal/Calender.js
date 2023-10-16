@@ -38,7 +38,7 @@ function CustomCalender(props) {
     useEffect(() => {
         var date = props.dateSelected;
         console.log(dateSelected)
-        if (date.length != 0) {
+        if (date != null && date?.length != 0) {
             console.log('date', date)
             var parts = date.split('-');
             var hours = new Date().getHours();

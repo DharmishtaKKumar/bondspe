@@ -11,6 +11,7 @@
 import React from 'react';
 import { View, Text, Keyboard } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useSelector } from 'react-redux';
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
@@ -21,6 +22,15 @@ import { Store } from '../../../Store';
 export default function TabHeader(props) {
 
     const navigation = useNavigation();
+
+    // user-name from redux
+    const userName = useSelector( (state) => { 
+        if (props.type != 2) {
+            return state.Reducer.USER_DATA?.name != undefined ? state.Reducer.USER_DATA?.name : null 
+        } else {
+            return '';
+        }
+    });
 
 
     // open drawer
@@ -55,7 +65,7 @@ export default function TabHeader(props) {
                         :
                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack, Styles.marginLeft8]}
                             numberOfLines={1}>
-                                {props.userName != null ? `Hello ${props.userName},` : 'Hello,'}
+                                Hello {userName !== null ? userName : ''},
                         </Text>
                 }
             </View>
