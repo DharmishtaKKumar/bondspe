@@ -10,6 +10,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { View, SafeAreaView, KeyboardAvoidingView, ScrollView } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
+import Toast from 'react-native-toast-message';
+
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
@@ -19,6 +21,7 @@ import { CustomTextInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { Service } from '../../../Service';
 import { Store } from '../../../Store';
+import { ToastView } from "../../Components/Toast";
 
 
 export default function VerifyPan(props) {
@@ -98,13 +101,14 @@ export default function VerifyPan(props) {
         };
         try {
             let response = await Service(is_get, api, params);
-            // console.log('kyc status ::=>', response.data);
             if (response.status_code == 200) {
                 setValidInput(true);
                 setPanNumberError('Your PAN is valid.');
                 navigation.navigate('kycSummary', { status: response.data.is_kyc_compliant });
             } else if (response.status_code == 400) {
                 setPanNumberError(response.message);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
             }
             setApiLoading(false);
         } catch (error) {
@@ -121,10 +125,11 @@ export default function VerifyPan(props) {
         let params = null;
         try {
             let response = await Service(is_get, api, params);
-            console.log('response :: ',response.data)
             if (response.status_code == 200) {
-                Store.dispatch({ type: 'SINGUP_PROGRESS', data: response.data });
+                Store.dispatch({ type: 'SIGNUP_PROGRESS', data: response.data });
                 setPanNumber(response.data.kyc_data.pan);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
             }
         } catch (error) {
             console.log('api error')
@@ -189,6 +194,9 @@ export default function VerifyPan(props) {
                         onPress={_handleVerifyPan} />
                 </View>
 
+
+                {/* toast view */}
+                <ToastView />
             </KeyboardAvoidingView>
         </SafeAreaView >
     )

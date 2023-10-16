@@ -11,6 +11,8 @@
 import React, { useState, useEffect } from "react";
 import { View, Text, Image, SafeAreaView, ScrollView, FlatList } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import { useSelector } from 'react-redux';
+import Toast from 'react-native-toast-message';
 
 //manual import 
 import { CustomHeader } from "../../Components/Header";
@@ -19,54 +21,8 @@ import { Statusbar } from "../../Components/Banner";
 import { PrimaryButton } from "../../Components/Button";
 import { Service } from "../../../Service";
 import { Store } from "../../../Store";
-
-// step data for kyc
-const STEP_DATA_KYC = [
-    {
-        id: 1,
-        label: 'Email verification & personal details'
-    },
-    {
-        id: 2,
-        label: 'Address details'
-    },
-    {
-        id: 3,
-        label: 'Bank verification'
-    },
-    {
-        id: 4,
-        label: 'Nominee addition'
-    },
-]
-
-//step data for non kyc
-const STEP_DATA_NON_KYC = [
-    {
-        id: 1,
-        label: 'Email verification & personal details'
-    },
-    {
-        id: 2,
-        label: 'Address details'
-    },
-    {
-        id: 3,
-        label: 'Bank verification'
-    },
-    {
-        id: 4,
-        label: 'Nominee addition'
-    },
-    {
-        id: 5,
-        label: 'In-person verification'
-    },
-    {
-        id: 6,
-        label: 'E-sign'
-    }
-]
+import { _getSignupProgress } from '../../../Helper';
+import { ToastView } from "../../Components/Toast";
 
 // checklist data
 const CHECKLIST_DATA_KYC = [
@@ -125,8 +81,12 @@ const CHECKLIST_DATA_NON_KYC = [
 
 export default function KycSummary(props) {
 
+    // useSelector variable
+    const signUpProgressData = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+
     // useState variable
     const [isKycComplaint, setKycComplaint] = useState(props.route.params.status);
+    const [kycStepData, setKycStepData] = useState((signUpProgressData != null && signUpProgressData?.step_detail) ? signUpProgressData.step_detail : '');
 
     // navigation declaration
     const navigation = useNavigation();
@@ -136,12 +96,9 @@ export default function KycSummary(props) {
         _getGeneralData();
     }, []);
 
-
-    useEffect(() => {
-        console.log('this is data', props.route.params.status);
-    }, [])
     // handle continue button
-    function _handleContinue() {
+    async function _handleContinue() {
+        let update_signup_progress = await _getSignupProgress();
         navigation.navigate('personalDetails', { status: isKycComplaint });
     }
 
@@ -152,9 +109,10 @@ export default function KycSummary(props) {
         let params = null;
         try {
             let response = await Service(is_get, api, params);
-            // console.log('state data ::=>', response);
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'GENERAL_KYC_INFO', data: response.data });
+            }else{
+                Toast.show({ type: 'failure', text1: response.message });
             }
         } catch (error) {
             console.log('api error')
@@ -200,12 +158,12 @@ export default function KycSummary(props) {
                                 color={COLORS.BLACK} />
                         </View>
                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight20, Styles.colorBlack]}>
-                            Invest in 6 simple steps
+                            Invest in {kycStepData.length} simple steps
                         </Text>
                     </View>
 
                     {/* step list for kyc */}
-                    <FlatList data={(isKycComplaint == true) ? STEP_DATA_KYC : STEP_DATA_NON_KYC}
+                    <FlatList data={kycStepData}
                         horizontal={false}
                         keyExtractor={(item, i) => `key-${i}`}
                         contentContainerStyle={[Styles.flexOne]}
@@ -214,12 +172,12 @@ export default function KycSummary(props) {
                                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
                                     <View style={[Styles.heightWidth24, Styles.center, Styles.backgroundColorDarkishViolet, Styles.borderRadius6, Styles.marginRight8]}>
                                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
-                                            {item.id}
+                                            {index + 1}
                                         </Text>
                                     </View>
                                     <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}
                                         numberOfLines={2}>
-                                        {item.label}
+                                        {item.step_name}
                                     </Text>
                                 </View>
                             )
@@ -276,6 +234,8 @@ export default function KycSummary(props) {
                 </View>
 
             </ScrollView>
+
+           
 
         </SafeAreaView>
     )

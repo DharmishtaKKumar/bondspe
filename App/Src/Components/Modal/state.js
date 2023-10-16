@@ -97,7 +97,7 @@ export default function State(props) {
             </TouchableWithoutFeedback>
 
             {/* name of the  dropdown and list*/}
-            <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur,{height:'50%'}]}>
+            <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur,{maxHeight:'80%'}]}>
                 <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal24,Styles.paddingTop24, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
 
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16]}>

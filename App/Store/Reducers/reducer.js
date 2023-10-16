@@ -6,7 +6,7 @@ const initialState = {
    NOTIFICATION_COUNT: null,
    QUIZ_DATA: [],
    USER_KYC_DATA: {},
-   SINGUP_PROGRESS_DATA:{}
+   SIGNUP_PROGRESS_DATA:{}
 };
 
 // Redux: Reducer
@@ -50,10 +50,10 @@ const Reducer = (state = initialState, action) => {
                 USER_KYC_DATA: action.data
             }
         }
-        case 'SINGUP_PROGRESS': {
+        case 'SIGNUP_PROGRESS': {
             return {
                 ...state,
-                SINGUP_PROGRESS_DATA: action.data
+                SIGNUP_PROGRESS_DATA: action.data
             }
         }
         default: {
