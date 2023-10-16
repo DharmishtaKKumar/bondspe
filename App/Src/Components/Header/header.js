@@ -25,13 +25,11 @@ export default function TabHeader(props) {
 
     // user-name from redux
     const userName = useSelector( (state) => { 
-        if (props.type != 2) {
-            return state.Reducer.USER_DATA?.name != undefined ? state.Reducer.USER_DATA?.name : null 
-        } else {
+        if (props.type === 2) {
             return '';
         }
+        return state.Reducer.USER_DATA?.name != undefined ? state.Reducer.USER_DATA?.name : null 
     });
-
 
     // open drawer
     function _openDrawer() {
