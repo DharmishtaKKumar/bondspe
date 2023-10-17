@@ -129,7 +129,7 @@ export default function Home() {
 
     useEffect(() => {
         _getGoalList();
-        console.log('goallistdata', goalListData)
+        // console.log('goallistdata', goalListData)
     }, [])
 
     const [goalList, setGoalList] = useState([]);   // goal-list array
@@ -138,7 +138,6 @@ export default function Home() {
     const [fundList, setFundList] = useState([]);   // Fund-list data
     const [bannerData, setBannerData] = useState([]);  // Banner-list array
     const [kycData, setKycData] = useState(null);   // KYC status related data object
-    const [userName, setUserName] = useState(null);   // KYC status related data object
 
 
     // Callback  - initial_callback on screen_focused
@@ -222,7 +221,7 @@ export default function Home() {
 
     // handel navigation
     function _handleKyc() {
-        console.log('handel kyc flow');
+        // console.log('handel kyc flow');
         navigation.navigate('verifypan');
     }
 
@@ -261,7 +260,7 @@ export default function Home() {
 
     // handel kyc navigation
     function _handleKycNavigation() {
-        console.log('handel kyc navigation ');
+        // console.log('handel kyc navigation ');
     }
 
     // API  - GET: home_screen default_data
@@ -278,12 +277,11 @@ export default function Home() {
                 let kyc_data= response.data.kyc;
 
                 // update variables
-                setUserName(data.name); // user name
                 setGoalList(data.goal);
-                setPendingGoalList(data.pending_goal);
-                setMutualFundList(data.mf_categories);
                 setFundList(data.fund_list);
                 setBannerData(data.banner_data);
+                setPendingGoalList(data.pending_goal);
+                setMutualFundList(data.mf_categories);
 
                 // update notification-count to redux
                 Store.dispatch({
@@ -321,7 +319,7 @@ export default function Home() {
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
                 {/* Header  - navigation tab =>  //? 'drawer-screen-button', 'user-name' and 'notification-button' */}
-                <TabHeader userName={userName} />
+                <TabHeader />
 
                 {
                     (pageLoading) ?     // fullscreen loader
