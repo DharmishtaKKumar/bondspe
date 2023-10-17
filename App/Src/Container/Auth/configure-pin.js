@@ -20,6 +20,7 @@ import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
+import { _getProfile } from '../../../Helper';
 
 export default function ConfigurePin(props) {
 
@@ -59,10 +60,15 @@ export default function ConfigurePin(props) {
             // _handleConfirm();
         }
         setPinError('');
-    }, [confirmPin])
+    }, [confirmPin]);
+
+    // Function - update user profile details with API call
+    async function _updateProfileData(params) {
+        let profile_details= await _getProfile();
+        console.log("_updateProfileData || set-pin || ", profile_details);
+    };
 
     // sample handle button function 
-
     function _handleConfirm() {
         Keyboard.dismiss();
         let valid = _validateFields();
@@ -160,6 +166,8 @@ export default function ConfigurePin(props) {
                         Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: refresh_token});
                         Store.dispatch({type: 'SIGN_IN', payload: access_token})
                         await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
+
+                        _updateProfileData(); // trigger function to update profile details
                         signIn();   // navigating to to signIn stack
                     } catch (err) {
                         console.log('Failed to set access token', err);

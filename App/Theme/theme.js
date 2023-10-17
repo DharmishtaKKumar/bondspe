@@ -2142,6 +2142,12 @@ export default StyleSheet.create({
 	borderColorTopaz: {
 		...BASE.borderColorTopaz
 	},
+	borderColorRed:{
+		...BASE.borderColorRed
+	},
+	borderColorGreen:{
+		...BASE.borderColorGreen
+	},
 
 	absoluteFill: {
 		...StyleSheet.absoluteFill

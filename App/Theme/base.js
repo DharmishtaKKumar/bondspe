@@ -1278,7 +1278,7 @@ export default StyleSheet.create({
 		width: CONSTANTS.Width43,
 		height: CONSTANTS.Width43,
 	},
-heightWidth44: {
+    heightWidth44: {
 		width: CONSTANTS.Width44,
 		height: CONSTANTS.Width44,
 	},
@@ -2157,6 +2157,12 @@ heightWidth44: {
 	},
 	borderColorBlur: {
 		borderColor: COLOURS.BLUR
+	},
+	borderColorRed: {
+		borderColor: COLOURS.RED
+	},
+	borderColorGreen: {
+		borderColor: COLOURS.GREEN
 	},
 
 

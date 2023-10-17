@@ -57,7 +57,7 @@ export default function BankDetails(props) {
     const ifscRef = useRef();
     const accountProofRef = useRef();
 
-    const signUpProgessData= useSelector( (state) =>  state.Reducer.SINGUP_PROGRESS_DATA ? state.Reducer.SINGUP_PROGRESS_DATA : null );
+    const signUpProgessData= useSelector( (state) =>  state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null );
     const bankProgressData= signUpProgessData.kyc_data?.bank_details != undefined ? signUpProgessData.kyc_data?.bank_details : null;
     
     // Drop-down list data
@@ -159,11 +159,12 @@ export default function BankDetails(props) {
             return false;
         }
         else if (isKycComplaint === false) {
-            if (accountProof.length === 0) {
-                setAccountProofError('Account proof document is required');
-                // accountProofRef.current.focus();      //? accountProof section is dropDown so "accountProofRef.current.focus()" is getting undefined error
-                return false;
-            } else if (bankDoc.length === 0) {
+            // if (accountProof.length === 0) {     //? Validation removed for Bank account proof dropDown
+            //     setAccountProofError('Account proof document is required');
+            //     // accountProofRef.current.focus();      //? accountProof section is dropDown so "accountProofRef.current.focus()" is getting undefined error
+            //     return false;
+            // } else 
+            if (bankDoc.length === 0) {
                 setBankDocError('Please upload the document');
                 return false;
             }
@@ -357,7 +358,7 @@ export default function BankDetails(props) {
                             {
                                 (isKycComplaint == false) &&
                                 <Fragment>
-                                    <View style={[Styles.paddingHorizontal16]}>
+                                    {/* <View style={[Styles.paddingHorizontal16]}>     //? Bank account proof removed for current phase
 
                                         <Dropdown label={'Bank account proof*'}
                                             // data={}
@@ -366,10 +367,10 @@ export default function BankDetails(props) {
                                             placeholder={'Select'}
                                             error={accountProofError}
                                             onSelect={(id, status) => _handleDropdown(id, status, 1)} />
-                                    </View>
+                                    </View> */}
 
                                     < FileSelector
-                                        label={"Upload*(max. 5mb) "}
+                                        label={"Upload Bank account proof*(max. 5mb) "}
                                         fileName={bankDoc}
                                         type={1}
                                         docType={'image'}

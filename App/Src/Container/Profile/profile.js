@@ -62,12 +62,6 @@ export default function Profile(props) {
             if (response.status_code == 200) {
                 let data= response.data;
 
-                // Update-Redux - user profile details
-                Store.dispatch({
-                    type: 'PROFILE',
-                    payload: data
-                });
-                
                 // update variables
                 setProfileData(data);
 
@@ -97,7 +91,7 @@ export default function Profile(props) {
     //INLINE-COMPONENT for profile details
     const ProfileDetails = (props) => {
         return (
-            <View style={[Styles.flexOne, Styles.alignItemsCenter]}>
+            <View style={[Styles.alignItemsFlexStart]}>
                 <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
                     {props.title}
                 </Text>

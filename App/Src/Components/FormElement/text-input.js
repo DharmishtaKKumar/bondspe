@@ -17,10 +17,10 @@ export default function CustomTextInput(props) {
 
     // handle send otp
     function _handleSendOtp() {
-        props.onSendOtp();
+        props.onSendOtp(buttonType);
     }
 
-    let { id, label, value, placeholder, onChangeText, onSubmitEditing, editable, autoFocus, returnKeyType, keyboardType, secureTextEntry, autoCompleteType, autoCapitalize, maxLength, onFocus = () => { }, onBlur = () => { }, error, focusId, inputRef, validInput, inputButton, disableButton } = { ...props };
+    let { id, label, value, placeholder, onChangeText, onSubmitEditing, editable, autoFocus, returnKeyType, keyboardType, secureTextEntry, autoCompleteType, autoCapitalize, maxLength, onFocus = () => { }, onBlur = () => { }, error, focusId, inputRef, validInput, inputButton, buttonType, disableButton } = { ...props };
 
     return (
         <Fragment>
@@ -85,7 +85,7 @@ export default function CustomTextInput(props) {
                         disabled={disableButton}
                         onPress={_handleSendOtp}>
                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue,
-                        Styles.borderBottomWidth1, Styles.borderColorBlue]}>Send OTP</Text>
+                        Styles.borderBottomWidth1, Styles.borderColorBlue]}>{(buttonType == 1) ? 'Send OTP' : 'Edit'}</Text>
                     </TouchableOpacity>
                 }
 
@@ -113,5 +113,6 @@ export default function CustomTextInput(props) {
 CustomTextInput.defaultProps = {
     disableButton: false,
     validInput: false,
-    inputButton: false
+    inputButton: false,
+    buttonType: 1
 }
