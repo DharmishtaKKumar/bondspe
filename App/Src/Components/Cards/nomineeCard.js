@@ -12,6 +12,7 @@ import { View, TouchableOpacity, Text } from 'react-native';
 //manual imports
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { CustomTextInput, DatePicker, Dropdown } from '../../Components/FormElement';
+import { _getAge } from '../../../Helper';
 
 
 export default function NomineeCard(props) {
@@ -20,17 +21,20 @@ export default function NomineeCard(props) {
     //useRef variables
     const nameRef = useRef();
     const guardianNameRef = useRef();
+    const guardianPanRef = useRef();
     const relationRef = useRef();
     const allocationRef = useRef();
 
     //useState variables
     const [focusId, setFocusId] = useState('');
     const [name, setName] = useState('');
+    const [nomineeId, setNomineeId] = useState(null);
     const [dateOfBirth, setDateOfBirth] = useState('');
-    const [guardianName, setGuardianName] = useState('');
+    const [guardianName, setGuardianName] = useState(props.data.guardian_name ? props.data.guardian_name : null);
     const [relation, setRelation] = useState('');
     const [allocation, setAllocation] = useState('');
     const [guardianRelation, setGuardianRelation] = useState('');
+    const [guardianPanNumber, setGuardianPanNumber] = useState('');
     
     const [nameError, setNameError] = useState('');
     const [relationError, setRelationError] = useState('');
@@ -38,6 +42,7 @@ export default function NomineeCard(props) {
     const [dateOfBirthError, setDateOfBirthError] = useState('');
     const [guardianNameError, setGuardianNameError] = useState('');
     const [guardianRelationError, setGuardianRelationError] = useState('');
+    const [guardianPanNumberError, setGuardianPanNumberError] = useState('');
     const [nomineeErrors, setNomineeErrors] = useState({});
     const [showGuardianSection, setGuardianSectionStatus] = useState(false);
 
@@ -65,16 +70,37 @@ export default function NomineeCard(props) {
         _updateNominee();
     }, [dateOfBirth]);
 
+    // clear guardian name error
+    useEffect(() => {
+        setGuardianNameError('');
+        _updateNominee();
+    }, [guardianName]);
+
+    // clear guardian relation error
+    useEffect(() => {
+        setGuardianRelationError('');
+        _updateNominee();
+    }, [guardianRelation]);
+
 
 
     // update nominee to send data back to the parent file
     const _updateNominee = () => {
         let data = {
+            nomineeId: nomineeId,
             name: name,
-            relation: relation,
+            relation_id: relation,
+            dob: dateOfBirth,
             allocation: allocation,
-            dateOfBirth: dateOfBirth,
         }
+
+        // adding guardian detail for minor
+        if (showGuardianSection) {
+            data.guardian_name= guardianName,
+            data.guardian_relationship_id= guardianRelation,
+            data.guardian_pan= guardianPanNumber
+        };
+
         props.dataCallback(data, props.index);
     }
 
@@ -123,9 +149,16 @@ export default function NomineeCard(props) {
 
     // handle dob
     function _handleDOBDate(date) {
+        let age= _getAge(date.date);
         setDateOfBirth(date.string);
-    }   
 
+        if (age < 18) {   // handle guardian section for minor condinationally
+            setGuardianSectionStatus(true);
+        } else {
+            setGuardianName(null);
+            setGuardianSectionStatus(false);
+        };
+    };
 
     // handling Relation dropdown data
     function _handleDropdown(id, status, type) {
@@ -216,7 +249,7 @@ export default function NomineeCard(props) {
                                 onFocus={() => _onFocusAnimation('guardian_name')}
                                 onEndEditing={() => _onBlurAnimation()}
                                 onSubmitEditing={() => guardianNameRef.current.blur()}
-                                returnKeyType={'next'}
+                                returnKeyType={'done'}
                                 secureTextEntry={false}
                                 autoCompleteType={'off'}
                                 selectionColor={COLORS.GREY}
@@ -232,6 +265,31 @@ export default function NomineeCard(props) {
                                 placeholder={'Select'}
                                 error={guardianRelationError}
                                 onSelect={(id, status) => _handleDropdown(id, status, 2)} />
+                            
+                            {/* pan input */}
+
+                                <CustomTextInput id={'guardian_pan'}
+                                    label={'Guardian PAN number*'}
+                                    placeholder={'AZPBH8976S'}
+                                    value={guardianPanNumber}
+                                    autoCapitalize='characters'
+                                    focusId={focusId}
+                                    editable={true}
+                                    inputRef={guardianPanRef}
+                                    placeholderTextColor={COLORS.LIGHT_GREY}
+                                    onFocus={() => _onFocusAnimation('guardian_pan')}
+                                    onEndEditing={() => _onBlurAnimation()}
+                                    onSubmitEditing={() => guardianPanRef.current.blur()}
+                                    returnKeyType={'done'}
+                                    keyboardType={'default'}
+                                    secureTextEntry={false}
+                                    autoCompleteType={'off'}
+                                    selectionColor={COLORS.GREY}
+                                    error={guardianPanNumberError}
+                                    maxLength={10}
+                                    onChangeText={value => {
+                                        setGuardianPanNumber(value);
+                                    }} />
                         </>
                 }
             </View>
