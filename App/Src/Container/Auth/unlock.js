@@ -3,14 +3,15 @@
     File: unlock.js
     Description: unlock use pin page
     Author URI : https://evoqueinnovativelab.com
-    Integration: NA
+    Integration: @react-navigation/native,react-native-encrypted-storage,react-native-toast-message
     Version: V1.1
 */
 
 import React, { useState, useEffect, useContext } from 'react';
-import { Text, TouchableOpacity, View, KeyboardAvoidingView, ScrollView, Keyboard, Platform, Alert, ActivityIndicator } from 'react-native';
+import { Text, TouchableOpacity, View, KeyboardAvoidingView, ScrollView, Keyboard, Platform, ActivityIndicator } from 'react-native';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
 import EncryptedStorage from 'react-native-encrypted-storage';
+import Toast from 'react-native-toast-message';
 
 // manual import
 import { Store } from '../../../Store';
@@ -23,6 +24,7 @@ import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
 import SplashScreen from 'react-native-splash-screen';
 import SafeAreaView from 'react-native-safe-area-view';
+import { ToastView } from "../../Components/Toast";
 
 
 
@@ -44,7 +46,7 @@ export default function Unlock(props) {
     const [pinError, setPinError] = useState('');
     const [status, setStatus] = useState(props.route.params?.login);
     const [refreshToken, setUserRefreshToken] = useState(props.route.params?.token ? props.route.params.token : null);
-    const [validatingToken, setTokenStatus] = useState(false);
+
 
     // hide splashscreen
     useEffect(() => {
@@ -53,12 +55,12 @@ export default function Unlock(props) {
     }, [])
 
     useEffect(() => {
-		const subscribe = navigation.addListener('focus', () => {
+        const subscribe = navigation.addListener('focus', () => {
             setLoading(true)
             _getRefreshToken();
-		})
-		return subscribe;
-	}, [isFocused]);
+        })
+        return subscribe;
+    }, [isFocused]);
 
     useEffect(() => {
         if (pin.length > 3) {
@@ -69,9 +71,9 @@ export default function Unlock(props) {
     }, [pin])
 
     // function - get refresh-token
-    async function _getRefreshToken() {     
+    async function _getRefreshToken() {
         let refresh_token = refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
-    
+
         if (refresh_token != null) {
             _validateRefreshToken(refresh_token); // verify the refresh token
         }
@@ -106,8 +108,7 @@ export default function Unlock(props) {
 
     // Function - update user profile details with API call
     async function _updateProfileData(params) {
-        let profile_details= await _getProfile();
-        console.log("_updateProfileData || ", profile_details);
+        let profile_details = await _getProfile();
     };
 
     // validation function
@@ -148,13 +149,13 @@ export default function Unlock(props) {
         let get = true;
         let api = 'auth/validate-refresh-token';
         let authToken = refresh_token;
-        let params= null
+        let params = null
 
         try {
             let response = await Service(get, api, params, authToken);
 
             if (response.status_code == 200) {
-                Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: refreshToken});
+                Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: refreshToken });
                 setUserRefreshToken(refresh_token);
                 setLoading(false);
 
@@ -166,9 +167,9 @@ export default function Unlock(props) {
                 }
                 await EncryptedStorage.clear();
                 Store.dispatch({ type: 'SIGN_IN', payload: null });
-                Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: null});
+                Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: null });
                 Store.dispatch({ type: 'PROFILE', data: {} });
-                _forceLogin() 
+                _forceLogin()
             }
             setLoading(false);
         } catch (err) {
@@ -188,22 +189,21 @@ export default function Unlock(props) {
 
         try {
             let response = await Service(get, api, params, token);
-            // console.log("on confirm unlock-pin ||", {params}, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'SIGN_IN', payload: response.data.access_token });
-                await EncryptedStorage.setItem('@REFRESH_TOKEN', refreshToken );
+                await EncryptedStorage.setItem('@REFRESH_TOKEN', refreshToken);
 
                 _updateProfileData();   // trigger function for update user Profile
                 signIn();
                 setApiLoading(false);   // prevent loader get false navigation get delay from timeOut
             } else if (response.status_code == 400) {
-                Alert.alert('Failed', response.message)
+                Toast.show({ type: 'failure', text1: response.message });
                 // setInvalidPin(true);
                 setApiLoading(false);
 
             } else {
-                Alert.alert('Failed', response.message)
+                Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
             }
 
@@ -224,63 +224,69 @@ export default function Unlock(props) {
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
-                    {
-                        !loading ?
-                            <>
-                                <ScrollView style={[Styles.flexOne]}
-                                    keyboardShouldPersistTaps={'always'}
-                                    bounces={false}
-                                    showsVerticalScrollIndicator={false}
-                                    contentContainerStyle={[Styles.flexGrowOne]}
-                                    overScrollMode={'never'}>
-                                        <View style={[]}>
-                                            {/* auth banner */}
-                                            <AuthBanner backButton={(status) ? true : false}
-                                                imageurl={require("../../../Assets/images/authbg3.png")}
-                                                title={"Glad to have you back!"}
-                                                subtitle={`Enter your secret pin to continue ${"\n"}You almost there`}
-                                                onPress={_handleNavigation} />
+                {
+                    !loading ?
+                        <>
+                            <ScrollView style={[Styles.flexOne]}
+                                keyboardShouldPersistTaps={'always'}
+                                bounces={false}
+                                showsVerticalScrollIndicator={false}
+                                contentContainerStyle={[Styles.flexGrowOne]}
+                                overScrollMode={'never'}>
+                                <View style={[]}>
+                                    {/* auth banner */}
+                                    <AuthBanner backButton={(status) ? true : false}
+                                        imageurl={require("../../../Assets/images/authbg3.png")}
+                                        title={"Glad to have you back!"}
+                                        subtitle={`Enter your secret pin to continue ${"\n"}You almost there`}
+                                        onPress={_handleNavigation} />
 
-                                            {/* new pin input */}
-                                            <View style={[Styles.marginTop16]}>
-                                                <OTPInput onChangeOTP={_handleNewPin}
-                                                    maxLength={4}
-                                                    label={"Enter your pin*"}
-                                                    error={pinError} />
-                                            </View>
-                                        </View>
-                                </ScrollView>
-                                <View style={[Styles.marginBottom24]}>
-                                    {/* Continue button */}
-                                    <View style={[Styles.paddingHorizontal16, (pin.length != 4) && Styles.opacity64]}>
-                                        <PrimaryButton label={"Continue"}
-                                            loading={apiLoading}
-                                            isDisabled={pin.length != 4}
-                                            onPress={() => _handleConfirm()} />
-                                    </View>
-
-                                    <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
-                                        <TouchableOpacity onPress={_handleForgotPin} activeOpacity={CONSTANTS.activeOpacity}>
-                                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue]}>
-                                                Forgot pin?
-                                            </Text>
-                                        </TouchableOpacity>
-
-                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter, Styles.marginLeft8]}>
-                                            Need help
-                                        </Text>
+                                    {/* new pin input */}
+                                    <View style={[Styles.marginTop16]}>
+                                        <OTPInput onChangeOTP={_handleNewPin}
+                                            maxLength={4}
+                                            label={"Enter your pin*"}
+                                            error={pinError} />
                                     </View>
                                 </View>
-                            </>
-                        :
-                            <View style={[Styles.flexGrowOne, Styles.center]}>
-                                <ActivityIndicator color={COLORS.BLUE}
-                                    size={'small'} />
+                            </ScrollView>
+                            <View style={[Styles.marginBottom24]}>
+                                {/* Continue button */}
+                                <View style={[Styles.paddingHorizontal16, (pin.length != 4) && Styles.opacity64]}>
+                                    <PrimaryButton label={"Continue"}
+                                        loading={apiLoading}
+                                        isDisabled={pin.length != 4}
+                                        onPress={() => _handleConfirm()} />
+                                </View>
+
+                                <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
+                                    <TouchableOpacity onPress={_handleForgotPin} activeOpacity={CONSTANTS.activeOpacity}>
+                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue]}>
+                                            Forgot pin?
+                                        </Text>
+                                    </TouchableOpacity>
+
+                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter, Styles.marginLeft8]}>
+                                        Need help
+                                    </Text>
+                                </View>
                             </View>
-                    }
-                    <>
-                    </>
+                        </>
+                        :
+                        <View style={[Styles.flexGrowOne, Styles.center]}>
+                            <ActivityIndicator color={COLORS.BLUE}
+                                size={'small'} />
+                        </View>
+                }
+                <>
+                </>
+                {/* toast View */}
+                <ToastView />
             </KeyboardAvoidingView>
+
+
+
+
         </SafeAreaView >
     )
 }

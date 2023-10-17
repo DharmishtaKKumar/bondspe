@@ -60,7 +60,7 @@ export default function PhoneTextInput(props) {
                     onSubmitEditing={onSubmitEditing}
                     selectionColor={COLORS.LAVENDER_GREY}
                     placeholderTextColor={COLORS.LAVENDER_GREY}
-                    cursorColor={COLORS.RED}
+                    cursorColor={COLORS.LAVENDER_GREY}
                     onFocus={() => onFocus(id)}
                     onBlur={onBlur()}
                 />
@@ -73,7 +73,7 @@ export default function PhoneTextInput(props) {
                     {
                         (error != undefined && error.length != 0) &&
                         <View>
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize9, Styles.colorRed, Styles.lineHeight14]}
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24,Styles.colorRed]}
                                 numberOfLines={1}>
                                 {'* '}{error}
                             </Text>
