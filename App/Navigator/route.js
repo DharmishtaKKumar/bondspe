@@ -615,7 +615,7 @@ export default function App() {
                     dispatch({ type: 'UNLOCK', unlock: true, token: user_token });
                 } else {
                     console.log('app_installation_status ||', app_installation_status);
-                    dispatch({ type: 'RESTORE_TOKEN', token: null, appInstallationStatus: app_installation_status });
+                    dispatch({ type: 'SIGN_OUT', token: null, isSignup: false, unlock: true }); 
                 }
 
             } catch (error) {

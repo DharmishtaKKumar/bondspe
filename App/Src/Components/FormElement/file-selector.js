@@ -3,19 +3,21 @@
  *   File : file-selector.js
  *   Author URI : https://evoqins.com
  *   Description : file selector component
- *   Integrations : NA
+ *   Integrations : react-native-image-picker,react-native-document-picker,react-native-toast-message
  *   Version : v1.1
  */
 
 import React, { useEffect, useState, memo } from "react";
-import { View, Text, TouchableOpacity, Image, ActivityIndicator, Fragment } from 'react-native';
+import { View, Text, TouchableOpacity, Image, ActivityIndicator } from 'react-native';
 import { launchImageLibrary } from 'react-native-image-picker';
 import DocumentPicker from 'react-native-document-picker';
+import Toast from "react-native-toast-message";
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Service } from "../../../Service";
 import { AwsService } from "../../../Service";
+import { ToastView } from "../Toast";
 
 export default memo(FileSelector);
 function FileSelector(props) {
@@ -35,9 +37,7 @@ function FileSelector(props) {
 
     // initial set file name 
     useEffect(() => {
-        
         let defaultUrl = props.fileName;
-        console.log('file url ::=>',defaultUrl);
         setFileName((defaultUrl != null) && defaultUrl.substring(defaultUrl.lastIndexOf('/') + 1, defaultUrl.length).split('?')[0].trim());
     }, [props.fileName]);
 
@@ -92,8 +92,6 @@ function FileSelector(props) {
 
     // API - api to upload the file to server
     const _uploadFile = async (file) => {
-
-        console.log('this is file url ::=>', file);
         let api = 'file/upload';
         let isGet = false;
         let params = {
@@ -101,26 +99,24 @@ function FileSelector(props) {
             file: file.name,
             is_public: false
         }
-
         try {
             setFileLoading(true);
             let response = await Service(isGet, api, params);
-            console.log(api + ' response |', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 let aws_fields = response.data.upload_info.fields;
                 let aws_url = response.data.upload_info.url;
-                console.log('this is aws_url ::=>', aws_url);
                 try {
                     let awsResponse = await await AwsService(aws_fields, file, aws_url);
-                    console.log('aws response ::=>', awsResponse);
                     if (awsResponse.status == 'ok') {
                         setFileName(file.name);
                         setFileLoading(false);
                         props.onSelect(response.data.view_info, type);
                     } else {
+                        Toast.show({ type: 'failure', text1: response.message });
                         setFileLoading(false);
                     }
                 } catch (error) {
+                    Toast.show({ type: 'failure', text1: error });
                     setFileLoading(false);
                 }
             } else {
@@ -138,7 +134,6 @@ function FileSelector(props) {
         setFileName('')
         props.onRemoveDoc();
     }
-
 
     return (
         <View style={[Styles.paddingHorizontal16]}>
@@ -211,6 +206,9 @@ function FileSelector(props) {
                         null
                 }
             </View>
+
+            {/* toast view */}
+            <ToastView />
         </View>
     );
 }

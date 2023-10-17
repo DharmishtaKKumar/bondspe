@@ -4,7 +4,7 @@
 /* File : introduction.js
  * Description : introduction screen for the app
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations :react-native-splash-screen,react-native-encrypted-storage,@react-navigation/native'
  * Version : v1.1
 */
 

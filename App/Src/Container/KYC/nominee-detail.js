@@ -21,6 +21,7 @@ import { PrimaryButton } from '../../Components/Button';
 import NomineeCard from '../../Components/Cards/nomineeCard';
 import { KYCStepProgressCard } from '../../Components/Cards';
 import { KYCStatusModal } from '../../Components/Modal';
+import { _getAge, _formatDate } from '../../../Helper';
 
 // add nominee data
 const ADD_NOMINEE = [
@@ -37,13 +38,14 @@ const ADD_NOMINEE = [
 // add empty nominee data
 const EMPTY_NOMINEE = [
     {
-        allocation: null,
+        nominee_id: null,
+        name: null,
+        relation_id: null,
         dob: null,
+        allocation: null,
         guardian_name: null,
         guardian_relationship_id: null,
-        name: null,
-        nominee_id: null,
-        relation_id: null,
+        guardian_pan: null,
         is_valid: null
     }
 ];
@@ -60,13 +62,13 @@ export default function NomineeDetail(props) {
     const [is_kyc_complaint, set_kyc_complaint] = useState(props.route.params.status);
     const [apiLoading, setApiLoading] = useState(false);
     const [addNominee, setAddNominee] = useState(1);
-    const [nomineeData, setNomineeData] = useState(EMPTY_NOMINEE);
+    const [nomineeData, setNomineeData] = useState(addNominee === 1 ? [...EMPTY_NOMINEE] : []);
     const [nomineeErrors, setNomineeErrors] = useState([]);
     const [showKYCStatus, setShowKYCStatus] = useState(false);
 
-    useEffect(() => {
-        console.log("nomineeData ======>>", nomineeData);
-    },[nomineeData]);
+    // useEffect(() => {
+    //     console.log("nomineeData ======>>", nomineeData);
+    // },[nomineeData]);
 
     // handle select nominee
     function _handleSelectItem(data) {
@@ -75,10 +77,11 @@ export default function NomineeDetail(props) {
 
     // handle nominee list on save data
     const _onHandleDataCallback = (data, index) => {
-        let temp_data = nomineeRef.current;
-        console.log("nominee | list ||", temp_data);
-
+        // let temp_data = nomineeRef.current;
+        let temp_data = [...nomineeData];
+        
         temp_data[index] = data;
+        // console.log("nominee | PARENT | _onHandleDataCallback ====>>", {index}, {data});
         nomineeRef.current = [...temp_data];
         setNomineeData([...temp_data]);
     };
@@ -91,21 +94,29 @@ export default function NomineeDetail(props) {
         let nominee_validation = [];
         let nominee_errors = {};
         for (let i = 0; i < local_nominees.length; i++) {
-            console.log('local_nominees :;=>', local_nominees);
+            // console.log('local_nominees :;=>', local_nominees, {nomineeData});
             nominee_errors = {};
             if (addNominee == 2) {
                 _handleNavigation();
 
             } else {
-                if (local_nominees[i]['name'].length == 0) {
+                if (local_nominees[i]['name'] && local_nominees[i]['name'].length == 0) {
                     nominee_errors = { 'name': 'Name is required' };
-                } else if (local_nominees[i]['relation'].length == 0) {
+
+                } else if (local_nominees[i]['relation_id'] && local_nominees[i]['relation_id'].length == 0) {
                     nominee_errors = { 'relation': 'Relation is required' };
-                } else if (local_nominees[i]['allocation'].length == 0) {
+
+                } else if (local_nominees[i]['allocation'] && local_nominees[i]['allocation'].length == 0) {
                     nominee_errors = { 'allocation': 'Allocation is required' };
-                } else if (local_nominees[i]['dateOfBirth'].length == 0) {
-                    nominee_errors = { 'dateOfBirth': 'Date of birth is required' }
+
+                } else if (local_nominees[i]['dob'] && local_nominees[i]['dob'].length == 0) {
+                    nominee_errors = { 'date Of Birth': 'Date of birth is required' }
+
                 } else {
+                    // let new_date= _formatDate(local_nominees[i]['dob']);
+                    // new_date= new Date(`${local_nominees[i]['dob']}`);
+                    // new_date= _formatDate(new_date);
+                    // console.log("NEW !!!! ", local_nominees[i]['dob'], new_date,  _getAge(new_date));
                     _handleNavigation();
                 }
             }

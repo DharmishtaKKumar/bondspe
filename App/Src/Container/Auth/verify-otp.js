@@ -3,14 +3,15 @@
     File: verify-otp.js
     Description:  verify otp page
     Author URI :  https://evoqins.com
-    Integration: NA
+    Integration: @react-navigation/native,react-native-encrypted-storage,react-native-toast-message
     Version: V1.1
 */
 
 import React, { useState, useEffect } from 'react';
-import { SafeAreaView, KeyboardAvoidingView, ScrollView, View, Text, TouchableOpacity, Keyboard, Platform, Alert } from 'react-native';
+import { SafeAreaView, KeyboardAvoidingView, ScrollView, View, Text, TouchableOpacity, Keyboard, Platform } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import EncryptedStorage from 'react-native-encrypted-storage';
+import Toast from 'react-native-toast-message';
 
 // manual import
 import { Service } from '../../../Service';
@@ -18,6 +19,7 @@ import { Styles, CONSTANTS } from '../../../Theme';
 import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
+import { ToastView } from "../../Components/Toast";
 
 export default function VerifyOtp(props) {
 
@@ -33,6 +35,7 @@ export default function VerifyOtp(props) {
     const [resend, setResend] = useState(null);
     const [type, setType] = useState(props.route.params.type);
     const [phone, setPhone] = useState(props.route.params.phone);
+
 
 
     useEffect(() => {
@@ -78,19 +81,6 @@ export default function VerifyOtp(props) {
             Keyboard.dismiss();
             setApiLoading(true);
             _verifyOtp();
-            // setTimeout(() => {
-            //     console.log("type ::=>", type, {otp});
-            //     if (type == 1) {
-            //         // navigation.navigate('unlock', { login: true });
-            //     } else if (type == 2) {
-            //         // navigation.navigate('configurePin', { signup: true });
-            //     } else {
-            //         // navigation.navigate('configurePin', { signup: false });
-            //     }
-            //     setApiLoading(false);
-
-            // }, 1000)
-
         }
     }
 
@@ -106,7 +96,6 @@ export default function VerifyOtp(props) {
 
     // handle update OTP
     const _handleUpdateOtp = (status, data) => {
-        console.log('otp data :;=>', data);
         setOtpError('');
         if (status) {
             setOtp(data);
@@ -122,7 +111,6 @@ export default function VerifyOtp(props) {
 
     // handle navigation 
     function _handleNavigation() {
-        console.log('handle navigation ::=>', type);
         if (type == 3) {
             navigation.navigate('forgotpin');
         } else {
@@ -133,16 +121,17 @@ export default function VerifyOtp(props) {
 
     async function _navigateToUnlock(refresh_token) {
         await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
-        navigation.replace('unlock', { 
-            token: refresh_token, 
-            isLoggedIn: true, 
+        navigation.replace('unlock', {
+            token: refresh_token,
+            isLoggedIn: true,
             is_configured_user: false
         });
     };
 
+
+
     // API - Verify otp
     async function _verifyOtp() {
-        // console.log("props.route.params.name }||", {name}, props.route.params.name);
         let country_code = '+91';
         let get = false;
         let api = 'auth/verify-phone-otp';
@@ -155,8 +144,6 @@ export default function VerifyOtp(props) {
 
         try {
             let response = await Service(get, api, params, token);
-            console.log("res OTP verified ||", {params}, JSON.stringify(response));
-
             if (response.status_code == 200) {
                 let refresh_token = response.data.refresh_token;
                 try {
@@ -168,17 +155,16 @@ export default function VerifyOtp(props) {
                         navigation.replace('configurePin', {
                             token: refresh_token,
                             phone: phone,
-                            signup: true 
+                            signup: true
                         });
                     };
                     setApiLoading(false);
                 } catch (err) {
-                    console.log('Failed to set access token', err);
+                    Toast.show({ type: 'failure', text1: err });
                     setApiLoading(false);
                 }
             } else {
-                console.log('Failed !!!', response.message);
-                Alert.alert('Failed', response.message)
+                Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
             }
         } catch (err) {
@@ -257,6 +243,9 @@ export default function VerifyOtp(props) {
                     </View>
                 </View>
             </KeyboardAvoidingView>
+
+            {/* toast View */}
+            <ToastView />
         </SafeAreaView >
     )
 }

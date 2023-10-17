@@ -22,6 +22,7 @@ import { PrimaryButton } from '../../Components/Button';
 import { Service } from '../../../Service';
 import { Store } from '../../../Store';
 import { ToastView } from "../../Components/Toast";
+import { _getSignupProgress } from '../../../Helper';
 
 
 export default function VerifyPan(props) {
@@ -36,11 +37,13 @@ export default function VerifyPan(props) {
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
     const [validInput, setValidInput] = useState(false);
+    const [currentSet, setCurrentStep] = useState(0);
 
 
     // get initial data
     useEffect(() => {
-        _getSignupProgress();
+        _getGeneralData();
+        _signupProgress();
     }, []);
 
 
@@ -91,6 +94,33 @@ export default function VerifyPan(props) {
         return true;
     };
 
+    // get signup progress
+    async function _signupProgress() {
+        let update_signup_progress = await _getSignupProgress();
+        let pan_number = update_signup_progress.data.kyc_data.pan
+        setPanNumber((pan_number != null) ? pan_number : '');
+        setCurrentStep(update_signup_progress.data.current_step);
+    }
+    
+
+
+    // API - get general data
+    async function _getGeneralData() {
+        let is_get = true;
+        let api = 'general/get';
+        let params = null;
+        try {
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                Store.dispatch({ type: 'GENERAL_KYC_INFO', data: response.data });
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (error) {
+            console.log('api error')
+        }
+    }
+
 
     // API - check  kyc status 
     async function _checkKycStatus() {
@@ -104,7 +134,13 @@ export default function VerifyPan(props) {
             if (response.status_code == 200) {
                 setValidInput(true);
                 setPanNumberError('Your PAN is valid.');
-                navigation.navigate('kycSummary', { status: response.data.is_kyc_compliant });
+                console.log('current set  ::=>', currentSet);
+                if (currentSet > 0) {
+                    navigation.navigate('personalDetails', { status: response.data.is_kyc_compliant });
+                } else {
+                    navigation.navigate('kycSummary', { status: response.data.is_kyc_compliant });
+                }
+
             } else if (response.status_code == 400) {
                 setPanNumberError(response.message);
             } else {
@@ -118,23 +154,6 @@ export default function VerifyPan(props) {
 
     }
 
-    //API - get signup progress
-    async function _getSignupProgress() {
-        let is_get = true;
-        let api = 'profile/signup-progress';
-        let params = null;
-        try {
-            let response = await Service(is_get, api, params);
-            if (response.status_code == 200) {
-                Store.dispatch({ type: 'SIGNUP_PROGRESS', data: response.data });
-                setPanNumber(response.data.kyc_data.pan);
-            } else {
-                Toast.show({ type: 'failure', text1: response.message });
-            }
-        } catch (error) {
-            console.log('api error')
-        }
-    }
 
     return (
 

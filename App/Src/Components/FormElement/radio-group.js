@@ -23,7 +23,7 @@ export default function RadioGroup(props) {
 
     // 
     useEffect(() => {
-        console.log('props data ::=>', props.data);
+        // console.log('props data ::=>', props.data);
         setType(props.type);
         setData(props.data);
     }, [props.data, props.type]);
