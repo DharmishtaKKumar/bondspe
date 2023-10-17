@@ -195,6 +195,9 @@ export default StyleSheet.create({
 	backgroundColorExternalGreen: {
 		backgroundColor: COLOURS.EXTERNAL_GREEN
 	},
+	backgroundColorDarkestBlue: {
+		backgroundColor: COLOURS.DARKEST_BLUE
+	},
 	backgroundColorLightLiteGreen: {
 		backgroundColor: COLOURS.LIGHT_LITE_GREEN
 	},
@@ -1275,7 +1278,7 @@ export default StyleSheet.create({
 		width: CONSTANTS.Width43,
 		height: CONSTANTS.Width43,
 	},
-heightWidth44: {
+    heightWidth44: {
 		width: CONSTANTS.Width44,
 		height: CONSTANTS.Width44,
 	},
@@ -2074,6 +2077,9 @@ heightWidth44: {
 	borderTopRightRadius12: {
 		borderTopRightRadius: CONSTANTS.Width12
 	},
+	borderTopRightRadius6: {
+		borderTopRightRadius: CONSTANTS.Width6
+	},
 	borderTopRightRadius16: {
 		borderTopRightRadius: CONSTANTS.Width16
 	},
@@ -2083,6 +2089,12 @@ heightWidth44: {
 	borderTopLeftRadius8: {
 		borderTopLeftRadius: CONSTANTS.Width8
 	},
+	borderTopLeftRadius6: {
+		borderTopLeftRadius: CONSTANTS.Width6
+	},
+	borderBottomLeftRadius6: {
+		borderBottomLeftRadius: CONSTANTS.Width6
+	},
 	borderBottomLeftRadius8: {
 		borderBottomLeftRadius: CONSTANTS.Width8
 	},
@@ -2091,6 +2103,9 @@ heightWidth44: {
 	},
 	borderBottomLeftRadius16: {
 		borderBottomLeftRadius: CONSTANTS.Width16
+	},
+	borderBottomRightRadius6: {
+		borderBottomRightRadius: CONSTANTS.Width6
 	},
 	borderBottomRightRadius8: {
 		borderBottomRightRadius: CONSTANTS.Width8
@@ -2142,6 +2157,12 @@ heightWidth44: {
 	},
 	borderColorBlur: {
 		borderColor: COLOURS.BLUR
+	},
+	borderColorRed: {
+		borderColor: COLOURS.RED
+	},
+	borderColorGreen: {
+		borderColor: COLOURS.GREEN
 	},
 
 

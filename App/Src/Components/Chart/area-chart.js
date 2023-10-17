@@ -94,6 +94,7 @@ FILTERDATA = [
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { ActivityIndicators } from "../Activity-Indicator";
 
 export default memo(AreaChart);
 function AreaChart(props) {
@@ -106,14 +107,17 @@ function AreaChart(props) {
     const [maxValue, setMaxValue] = useState('');
     const [minValue, setMinValue] = useState('');
     const [chartData, setChartData] = useState([]);
-    const [isApiLoading, setApiLoading] = useState(props.apiLoading)
+    const [isApiLoading, setApiLoading] = useState(props.apiLoading);
+    const [data, setData] = useState(props.data);
+    const [permissableX, setPermissableX] = useState(0);
 
 
+    // console.log('data', data)
     useEffect(() => {
-        console.log('this is props data :=>', props.data);
+        // console.log('this is props data :=>', props.data);
         let max_value = Math.max.apply(null, props.data);
         let min_value = Math.min.apply(null, props.data);
-        console.log('max_value ::=>', max_value);
+        // console.log('max_value ::=>', max_value);
 
         let data = props.data;
         let temp_array = [];
@@ -121,7 +125,7 @@ function AreaChart(props) {
             temp_array.push({ 'x': i, 'y': data[i] });
         }
         setChartData(temp_array);
-        console.log('temp_array :=>', temp_array);
+        // console.log('temp_array :=>', temp_array);
     }, [props.data]);
 
 
@@ -142,6 +146,11 @@ function AreaChart(props) {
         let { x, y } = tooltipProps.position;
         return (
             <View>
+                <View style={[Styles.backgroundColorDarkestBlue, Styles.padding4, Styles.borderTopLeftRadius6, Styles.borderTopRightRadius6,Styles.borderBottomRightRadiu6, Styles.position, { top: tooltipProps.position.y - 30, left: tooltipProps.position.x +22 + permissableX }]}>
+                    <Text style={[Styles.fontSize10, Styles.poppinsRegular, Styles.colorWhite]}>
+                        NAV ₹{'256 (24 Jun ‘23) '}
+                    </Text>
+                </View>
                 <View style={[{ width: 6, height: 6, top: tooltipProps.position.y - 16, left: tooltipProps.position.x - 4 }]}>
                     <View style={[{ backgroundColor: 'transparent' }, Styles.solidBorder, Styles.borderTriangleWidth, Styles.borderTriangleColorTransparent, Styles.borderBottomColorRaisinBlack, { transform: [{ rotate: '180deg' }] }]} />
                 </View>
@@ -157,11 +166,8 @@ function AreaChart(props) {
         <View style={[Styles.height288, Styles.margin16, Styles.marginLeft16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
 
             {
-                (isApiLoading) ?
-                    <View style={[Styles.flexOne, Styles.center]}>
-                        <ActivityIndicator size="large" />
-                    </View>
-
+                (isApiLoading == true) ?
+                    <ActivityIndicators />
                     :
                     <View>
                         <View style={[Styles.marginTop16, Styles.row, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
@@ -177,6 +183,7 @@ function AreaChart(props) {
 
                         <Fragment>
                             <Chart
+                                data={chartData}
                                 style={[Styles.height164, Styles.marginRight8]}
                                 xDomain={{ min: 0, max: 10 }}
                                 yDomain={{ min: 0, max: 20 }}
@@ -228,7 +235,7 @@ function AreaChart(props) {
                     </View>
             }
 
-            <View style={[Styles.paddingVertical8, Styles.height52, Styles.marginHorizontal16, Styles.alignSelfCenter, Styles.backgroundColorWhite, Styles.borderRadius16,(isApiLoading)&& Styles.marginBottom12]}>
+            <View style={[Styles.paddingVertical8, Styles.height52, Styles.marginHorizontal16, Styles.alignSelfCenter, Styles.backgroundColorWhite, Styles.borderRadius16, (isApiLoading) && Styles.marginBottom12]}>
                 <FlatList data={FILTERDATA}
                     horizontal={true}
                     keyExtractor={(item, i) => `key-${i}`}

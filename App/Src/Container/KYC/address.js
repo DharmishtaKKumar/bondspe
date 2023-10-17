@@ -8,9 +8,11 @@
 
 
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, Fragment } from 'react';
 import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
+import { useSelector } from 'react-redux';
+import Toast from 'react-native-toast-message';
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
@@ -21,11 +23,16 @@ import { PrimaryButton } from '../../Components/Button';
 import { KYCStepProgressCard } from '../../Components/Cards';
 import { Service } from '../../../Service';
 import { Store } from '../../../Store';
+import { _getSignupProgress } from '../../../Helper';
+import { ToastView } from "../../Components/Toast";
 
 export default function Address(props) {
 
     // navigation declaration
     const navigation = useNavigation();
+
+    // useSelector variable
+    const signUpProgressData = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
 
     // useRef variables
     const countryRef = useRef();
@@ -61,7 +68,7 @@ export default function Address(props) {
     const [addressTwo, setAddressTwo] = useState('');
     const [addressTwoError, setAddressTwoError] = useState('');
     const [stateId, setStateId] = useState(null);
-    const [stateIdError, setStateIdError] = useState('');
+    const [stateError, setStateError] = useState('');
     const [stateName, setStateName] = useState('');
     const [city, setCity] = useState('');
     const [cityError, setCityError] = useState('');
@@ -69,11 +76,9 @@ export default function Address(props) {
     const [pincodeError, setPincodeError] = useState('');
     const [focusId, setFocusId] = useState('');
 
-    const [countryIdError, setCountryIdError] = useState('');
-
 
     //correspondance address useState variables
-    const [correspondanceAddress, setCorresspondanceAddress] = useState(false);
+    const [correspondenceAddress, setCorrespondenceAddress] = useState(false);
     const [corresCountry, setCorresCountry] = useState('');
     const [corresCountryError, setCorresCountryError] = useState('');
     const [corresAddressOne, setCorresAddressOne] = useState('');
@@ -90,7 +95,6 @@ export default function Address(props) {
 
 
     //address proof useState variables
-    const [kycCompleted, setKycCompleted] = useState(false);
     const [addressProofId, setAddressProofId] = useState(null);
     const [addressProofIdError, setAddressProofIdError] = useState('');
     const [proofNumber, setProofNumber] = useState('');
@@ -114,39 +118,36 @@ export default function Address(props) {
         _getState();
         let general_info = Store.getState().Reducer.USER_KYC_DATA;
         setUserGeneralData(general_info);
-        let signup_progress = Store.getState().Reducer.SINGUP_PROGRESS_DATA;
-        console.log('signup_progress kyc data ::=>', signup_progress.kyc_data.is_same_corresponding_address);
-        if (signup_progress.current_step > 1) {
-            setCountryId(signup_progress.kyc_data.address.permanent_address.country_id);
-            setAddressOne(signup_progress.kyc_data.address.permanent_address.address_line1);
-            setAddressTwo(signup_progress.kyc_data.address.permanent_address.address_line2);
-            setCity(signup_progress.kyc_data.address.permanent_address.city);
-            setStateId(signup_progress.kyc_data.address.permanent_address.state_id);
-            setStateName(signup_progress.kyc_data.address.permanent_address.state);
-            setPincode(signup_progress.kyc_data.address.permanent_address.pincode);
-            if (signup_progress.kyc_data.is_same_corresponding_address == false) {
-                setCorresspondanceAddress(true);
-                setCorresCountry(signup_progress.kyc_data.address.corresponding_address.country_id);
-                setCorresAddressOne(signup_progress.kyc_data.address.corresponding_address.address_line1);
-                setCorresAddressTwo(signup_progress.kyc_data.address.corresponding_address.address_line2);
-                setCorresState(signup_progress.kyc_data.address.corresponding_address.state_id);
-                setCorresStateName(signup_progress.kyc_data.address.corresponding_address.state)
-                setCorresCity(signup_progress.kyc_data.address.corresponding_address.city);
-                setCorresPincode(signup_progress.kyc_data.address.corresponding_address.pincode);
+    }, []);
+
+
+    useEffect(() => {
+        if (signUpProgressData.current_step > 1) {
+            setCountryId(signUpProgressData.kyc_data.address.permanent_address.country_id);
+            setAddressOne(signUpProgressData.kyc_data.address.permanent_address.address_line1);
+            setAddressTwo(signUpProgressData.kyc_data.address.permanent_address.address_line2);
+            setCity(signUpProgressData.kyc_data.address.permanent_address.city);
+            setStateId(signUpProgressData.kyc_data.address.permanent_address.state_id);
+            setStateName(signUpProgressData.kyc_data.address.permanent_address.state);
+            setPincode(signUpProgressData.kyc_data.address.permanent_address.pincode);
+            if (signUpProgressData.kyc_data.is_same_corresponding_address == false) {
+                setCorrespondenceAddress(true);
+                setCorresCountry(signUpProgressData.kyc_data.address.corresponding_address.country_id);
+                setCorresAddressOne(signUpProgressData.kyc_data.address.corresponding_address.address_line1);
+                setCorresAddressTwo(signUpProgressData.kyc_data.address.corresponding_address.address_line2);
+                setCorresState(signUpProgressData.kyc_data.address.corresponding_address.state_id);
+                setCorresStateName(signUpProgressData.kyc_data.address.corresponding_address.state)
+                setCorresCity(signUpProgressData.kyc_data.address.corresponding_address.city);
+                setCorresPincode(signUpProgressData.kyc_data.address.corresponding_address.pincode);
 
             }
-            setAddressProofId(signup_progress.kyc_data.address_proof.proof_id);
-            setProofNumber(signup_progress.kyc_data.address_proof.proof_number);
-            setFrontSideDoc(signup_progress.kyc_data.address_proof.address_proof_url);
-            setBackSideDoc(signup_progress.kyc_data.address_proof.proof_back);
-
-
-
-
-
+            setAddressProofId(signUpProgressData.kyc_data.address_proof.proof_id);
+            setProofNumber(signUpProgressData.kyc_data.address_proof.proof_number);
+            setFrontSideDoc(signUpProgressData.kyc_data.address_proof.address_proof_url);
+            setBackSideDoc(signUpProgressData.kyc_data.address_proof.proof_back);
         }
 
-    }, []);
+    }, [signUpProgressData]);
 
 
 
@@ -168,8 +169,8 @@ export default function Address(props) {
 
     // clear state error
     useEffect(() => {
-        setStateIdError('');
-    }, [stateId]);
+        setStateError('');
+    }, [stateName]);
 
     // clear city error
     useEffect(() => {
@@ -199,7 +200,7 @@ export default function Address(props) {
     // clear corresponding state error
     useEffect(() => {
         setCorresStateError('');
-    }, [corresState]);
+    }, [corresStateName]);
 
     // clear corresponding city error
     useEffect(() => {
@@ -279,8 +280,8 @@ export default function Address(props) {
             addressTwoRef.current.focus();
             return false;
         }
-        if (stateId == null) {
-            setStateIdError('State is required');
+        if (stateName.length == 0) {
+            setStateError('State is required');
             setTimeout(() => {
                 if (stateRef.current) {
                     stateRef.current.focus();
@@ -310,7 +311,7 @@ export default function Address(props) {
         }
 
         // correspondance address validation
-        if (correspondanceAddress == true) {
+        if (correspondenceAddress == true) {
             if (corresCountry == 0 || corresCountry == null) {
                 setCorresCountryError('Country is required');
                 return false;
@@ -336,7 +337,7 @@ export default function Address(props) {
                 corresAddressTwoRef.current.focus();
                 return false;
             }
-            if (corresState.length == 0) {
+            if (corresStateName.length == 0) {
                 setCorresStateError('State is required');
                 setTimeout(() => {
                     if (corresStateRef.current) {
@@ -413,7 +414,6 @@ export default function Address(props) {
     //handling primary button
     const _handleSave = () => {
         const is_valid = validateFields();
-        // console.log('this is validation :;=>', is_valid);
         if (is_valid == true) {
             setApiLoading(true);
             _saveAddressDetail();
@@ -429,14 +429,12 @@ export default function Address(props) {
     //handling expiry date
     function _handleExpiryDate(date) {
         setExpiryDate(date.string);
-        // console.log('expiry', expiryDate)
     }
 
     //handling document file input
     function _handleFileSelect(data, type) {
         if (type == 1) {
             setFrontSideDoc(data);
-            // console.log('data', data)
         }
         else if (type == 2) {
             setBackSideDoc(data);
@@ -446,7 +444,6 @@ export default function Address(props) {
 
     // handling occupation type dropdown data
     const _handleDropdown = (data, status, type) => {
-        // console.log('data ::=>', data.name);
         if (status == true) {
             if (type == 1) {
                 setCountryId(data.id);
@@ -455,7 +452,7 @@ export default function Address(props) {
             } else if (type == 2) {
                 setStateId(data.id);
                 setStateName(data.name);
-                setStateIdError('');
+                setStateError('');
             } else if (type == 3) {
                 setCorresCountry(data.id);
                 setCorresCountryError('');
@@ -467,24 +464,14 @@ export default function Address(props) {
             } else if (type == 5) {
                 setAddressProofId(data);
                 setAddressProofIdError('');
-                // setProofNumber('');
-                // setProofNumberError('');
-                // setIssueDate('');
-                // setIssueDateError('');
-                // setExpiryDate('');
-                // setExpiryDateError('');
-                // setFrontSideDoc('');
-                // setFrontSideDocError('');
-                // setBackSideDoc('');
-                // setBackSideDocError('');
             }
         }
 
     }
 
-    //  handle  Correspondance address
+    //  handle  Correspondence address
     function _handleCorAddress() {
-        setCorresspondanceAddress(!correspondanceAddress);
+        setCorrespondenceAddress(!correspondenceAddress);
     }
 
     // API - get country data
@@ -497,7 +484,7 @@ export default function Address(props) {
             if (response.status_code == 200) {
                 setCountryData(response.data.countries);
             } else {
-                Alert.alert(response.message);
+                Toast.show({ type: 'failure', text1: response.message });
             }
         } catch (error) {
             console.log('api error')
@@ -513,7 +500,8 @@ export default function Address(props) {
             let response = await Service(is_get, api, params);
             if (response.status_code == 200) {
                 setStateData(response.data);
-                // console.log('state data ::=>', response.data);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
             }
         } catch (error) {
             console.log('api error')
@@ -535,7 +523,7 @@ export default function Address(props) {
             "city_id": null
         }
 
-        if (correspondanceAddress == false) {
+        if (correspondenceAddress == false) {
             corresponding_address = {}
         } else {
             corresponding_address = {
@@ -557,7 +545,7 @@ export default function Address(props) {
                 "permanent_address": permanent_address,
                 "corresponding_address": corresponding_address
             },
-            "is_same_corresponding_address": !correspondanceAddress,
+            "is_same_corresponding_address": !correspondenceAddress,
             "country_code": 251,
             "address_proof": {
                 "proof_id": Number(addressProofId),
@@ -568,16 +556,13 @@ export default function Address(props) {
                 "expiry_date": expiryDate
             }
         };
-
-        console.log('this is address  ========>', params);
         try {
             let response = await Service(is_get, api, params);
-            console.log('this is address save respons ::=>', response);
             if (response.status_code == 200) {
-                // console.log('state data ::=>', response.data);
-                navigation.navigate('bankDetail', { status: is_kyc_complaint });
+                let update_signup_progress = await _getSignupProgress();
+                navigation.navigate('bankDetail', { status: isKycComplaint });
             } else {
-                Alert.alert(response.message);
+                Toast.show({ type: 'failure', text1: response.message });
             }
             setApiLoading(false);
         } catch (error) {
@@ -586,23 +571,6 @@ export default function Address(props) {
 
     }
 
-
-    //API - get signup progress
-    async function _updateDetails() {
-        let is_get = true;
-        let api = 'profile/signup-progress';
-        let params = null;
-        try {
-            let response = await Service(is_get, api, params);
-            if (response.status_code == 200) {
-                Store.dispatch({ type: 'SINGUP_PROGRESS', data: response.data });
-            } else {
-                Alert.alert(response.message);
-            }
-        } catch (error) {
-            console.log('api error')
-        }
-    }
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
@@ -691,13 +659,41 @@ export default function Address(props) {
 
                         <View style={[Styles.row]}>
                             <View style={[Styles.flexTwo]}>
-                                <Dropdown label={'State*'}
-                                    type={'state'}
-                                    data={stateData}
-                                    placeholder={'Select'}
-                                    selectedId={stateId}
-                                    error={stateIdError}
-                                    onSelect={(id, status) => _handleDropdown(id, status, 2)} />
+                                {
+                                    (countryId == 251) ?
+                                        <Fragment>
+                                            <Dropdown label={'State*'}
+                                                type={'state'}
+                                                data={stateData}
+                                                placeholder={'Select'}
+                                                selectedId={stateId}
+                                                error={stateError}
+                                                onSelect={(id, status) => _handleDropdown(id, status, 2)} />
+                                        </Fragment>
+                                        :
+                                        <Fragment>
+                                            <CustomTextInput id={'state'}
+                                                label={'State*'}
+                                                placeholder={'Kannur'}
+                                                value={stateName}
+                                                autoCapitalize='words'
+                                                focusId={focusId}
+                                                // editable={true}
+                                                inputRef={stateRef}
+                                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                                onFocus={() => _onFocusAnimation('state')}
+                                                onEndEditing={() => _onBlurAnimation()}
+                                                onSubmitEditing={() => cityRef.current.focus()}
+                                                returnKeyType={'next'}
+                                                autoCompleteType={'off'}
+                                                error={stateError}
+                                                maxLength={null}
+                                                onChangeText={value => {
+                                                    setStateName(value);
+                                                }} />
+                                        </Fragment>
+
+                                }
 
                             </View>
 
@@ -726,11 +722,10 @@ export default function Address(props) {
                         </View>
 
                         <CustomTextInput id={'pincode'}
-                            label={'Pincode*'}
+                            label={(countryId == 251) ? 'Pincode*' : 'Zipcode*'}
                             placeholder={'787878'}
                             value={pincode}
                             focusId={focusId}
-                            maxLength={6}
                             // editable={true}
                             inputRef={pincodeRef}
                             keyboardType={'numeric'}
@@ -741,6 +736,7 @@ export default function Address(props) {
                             returnKeyType={'done'}
                             autoCompleteType={'off'}
                             error={pincodeError}
+                            maxLength={(countryId == 251) ? 6 : null}
                             onChangeText={value => {
                                 setPincode(value);
                             }}
@@ -749,7 +745,7 @@ export default function Address(props) {
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={_handleCorAddress}
                             style={[Styles.rowCenter, Styles.paddingLeft4, (isKycComplaint == true) && Styles.marginBottom22]}>
-                            <Icon name={correspondanceAddress == true ? 'box-check' : 'box-uncheck'}
+                            <Icon name={correspondenceAddress == true ? 'box-check' : 'box-uncheck'}
                                 size={CONSTANTS.Width24}
                                 color={COLORS.BLUE}
                                 style={[Styles.paddingRight8]} />
@@ -760,7 +756,7 @@ export default function Address(props) {
                     </View>
 
                     {
-                        (correspondanceAddress == true) &&
+                        (correspondenceAddress == true) &&
                         // correspondance address inputs
                         <View>
                             <View style={[Styles.marginTop24]}>
@@ -819,13 +815,38 @@ export default function Address(props) {
 
                                 <View style={[Styles.row]}>
                                     <View style={[Styles.flexTwo]}>
-                                        <Dropdown label={'State*'}
-                                            data={stateData}
-                                            type={'state'}
-                                            placeholder={'Select'}
-                                            selectedId={corresState}
-                                            error={corresStateError}
-                                            onSelect={(id, status) => _handleDropdown(id, status, 4)} />
+                                        {(countryId == 251) ?
+                                            (
+                                                <Dropdown label={'State*'}
+                                                    data={stateData}
+                                                    type={'state'}
+                                                    placeholder={'Select'}
+                                                    selectedId={corresState}
+                                                    error={corresStateError}
+                                                    onSelect={(id, status) => _handleDropdown(id, status, 4)} />
+                                            ) :
+                                            <CustomTextInput id={'state'}
+                                                label={'State*'}
+                                                placeholder={'Kannur'}
+                                                value={corresStateName}
+                                                autoCapitalize='words'
+                                                focusId={focusId}
+                                                // editable={true}
+                                                inputRef={corresCityRef}
+                                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                                onFocus={() => _onFocusAnimation('state')}
+                                                onSubmitEditing={() => corresStateRef.current.focus()}
+                                                onEndEditing={() => _onBlurAnimation()}
+                                                returnKeyType={'next'}
+                                                autoCompleteType={'off'}
+                                                error={corresStateError}
+                                                maxLength={null}
+                                                onChangeText={value => {
+                                                    setCorresStateName(value);
+                                                }}
+                                            />
+                                        }
+
                                     </View>
 
                                     <View style={[Styles.flexTwo, Styles.marginLeft8]}>
@@ -852,7 +873,7 @@ export default function Address(props) {
                                     </View>
                                 </View>
                                 <CustomTextInput id={'corresPincode'}
-                                    label={'Pincode*'}
+                                    label={(countryId == 251) ? 'Pincode*' : 'Zipcode*'}
                                     placeholder={'787878'}
                                     value={corresPincode}
                                     focusId={focusId}
@@ -865,7 +886,7 @@ export default function Address(props) {
                                     autoCompleteType={'off'}
                                     keyboardType={'numeric'}
                                     error={corresPincodeError}
-                                    maxLength={6}
+                                    maxLength={(countryId == 251) ? 6 : null}
                                     onChangeText={value => {
                                         setCorresPincode(value);
                                     }}
@@ -966,8 +987,11 @@ export default function Address(props) {
                             isDisabled={false}
                             onPress={_handleSave} />
                     </View>
-                </ScrollView>
 
+                    {/* toast view */}
+                    <ToastView />
+
+                </ScrollView>
 
 
             </KeyboardAvoidingView>

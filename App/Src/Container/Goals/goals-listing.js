@@ -63,7 +63,7 @@ export default function Goals(props) {
     async function _goalList() {
         try {
             let response = await _getGoalList();
-            console.log('Response :: ', response)
+            // console.log('Response :: ', response)
             if (response.status_code == 200) {
                 setGoals(response.data);
             } else {
