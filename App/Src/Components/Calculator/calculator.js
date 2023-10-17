@@ -39,9 +39,9 @@ export default function Calculator(props) {
 
     // useState variables
     const [focusId, setFocusId] = useState('');
-    const [sip, setSip] = useState(1000);
+    const [sip, setSip] = useState('');
     const [sipTenure, setSipTenure] = useState(15);
-    const [lumpsum, setLumpsum] = useState(1000);
+    const [lumpsum, setLumpsum] = useState('');
     const [lumpsumTenure, setLumpsumTenure] = useState(15);
     const [annualStep, setAnnualStep] = useState(0);
     const [sipReturnRate, setSipReturnRate] = useState(0);
@@ -58,14 +58,21 @@ export default function Calculator(props) {
     const [graphHeights, setGraphHeights] = useState({});
 
 
-    
+
     // initial sip and lumpsum calculation
     useEffect(() => {
-        setSip(1000);
+        setSip('');
         setSipTenure(15);
-        setLumpsum(1000);
+        setLumpsum('');
         setLumpsumTenure(15);
     }, []);
+
+
+    useEffect(() => {
+         if ( props.error != null) {
+            sipSetError(props.error);
+         }
+    }, [props.error])
 
     useEffect(() => {
         let max_retruns = Math.max(...[indexFund, otherFund]);
@@ -152,7 +159,7 @@ export default function Calculator(props) {
         let total_investment = corpus;
         let total_return = future_value - total_investment;
 
-     
+
         setIndexFund(future_value);
         setTotalAmount(total_investment.toFixed(2));
         setTotalReturn(total_return.toFixed(2));
@@ -233,6 +240,12 @@ export default function Calculator(props) {
         navigation.navigate('explorefund');
     }
 
+    function _handleSIP(value) {
+        setSip(value);
+        props.onChange(value);
+        console.log('value', value)
+    }
+
     // helper function to find the graph height
     function _getGraphHeight(item_returns, max_returns) {
         let canvas_height = CONSTANTS.Width81;
@@ -276,7 +289,8 @@ export default function Calculator(props) {
                         onEndEditing={() => _onBlurAnimation()}
                         onChangeText={(value) => {
                             if (selectedTab == 0) {
-                                setSip(value);
+                                _handleSIP(value)
+                                // setSip(value);
                             } else {
                                 setLumpsum(value);
                             }
