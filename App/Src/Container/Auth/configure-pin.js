@@ -1,16 +1,17 @@
 
 /* 
-    File: configure.js
+    File: configure-pin.js
     Description: configure use pin page
-    Author URI : https://evoqueinnovativelab.com
-    Integration: NA
+    Author URI : https://evoqins.com
+    Integration: @react-navigation/native,react-native-encrypted-storage,react-native-toast-message,redux
     Version: V1.1
 */
 
 import React, { useState, useEffect, useContext, useRef } from 'react';
-import { SafeAreaView, KeyboardAvoidingView, ScrollView, View, Keyboard, Alert } from 'react-native';
+import { SafeAreaView, KeyboardAvoidingView, ScrollView, View, Keyboard} from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import EncryptedStorage from 'react-native-encrypted-storage';
+import Toast from 'react-native-toast-message';
 
 // manual import
 import { Store } from '../../../Store';
@@ -21,14 +22,13 @@ import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
 import { _getProfile } from '../../../Helper';
+import {ToastView} from '../../Components/Toast';
 
 export default function ConfigurePin(props) {
 
 
     // navigation variable
     const navigation = useNavigation();
-
-
 
 
     // context variable
@@ -50,10 +50,12 @@ export default function ConfigurePin(props) {
     const [isAuthEnrolled, setIsAuthEnrolled] = useState(false);    // to set biometric auth config status
 
 
+    // clear pin error
     useEffect(() => {
         setPinError('');
     }, [pin])
 
+    // auth click continue button
     useEffect(() => {
         if (confirmPin.length > 3) {
             Keyboard.dismiss();
@@ -75,17 +77,6 @@ export default function ConfigurePin(props) {
         if (valid) {
             setApiLoading(true);
             _onHandleSetPin();
-            // setTimeout(() => {
-            //     console.log('sign up status ::=>', status);
-            //     // if (status == true) {
-            //     //     signIn();
-            //     // } else {
-            //     //     navigation.navigate('unlock');
-            //     // }
-            //     navigation.navigate('unlock');
-
-            //     setApiLoading(false);
-            // }, 1000)
         }
     }
 
@@ -109,7 +100,6 @@ export default function ConfigurePin(props) {
     const _handleNewPin = (status, data) => {
         if (status) {
             focusConfirmPinRef.current = true;
-            console.log('new pin data ::=>', data);
             setPin(data);
         }
         setPinError('');
@@ -118,7 +108,6 @@ export default function ConfigurePin(props) {
     // handle confirm pin error
     const _handleConfirmPin = (status, data) => {
         if (status) {
-            console.log('confirm pin data ::=>', data);
             setConfirmPin(data);
             focusConfirmPinRef.current = false;
         }
@@ -156,8 +145,6 @@ export default function ConfigurePin(props) {
 
             try {
                 let response = await Service(get, api, params, authToken);
-                console.log('set-pin res ||', {params}, JSON.stringify(response));
-
                 if (response.status_code == 200) {
                     try {
                         let refresh_token= refreshToken;
@@ -166,16 +153,14 @@ export default function ConfigurePin(props) {
                         Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: refresh_token});
                         Store.dispatch({type: 'SIGN_IN', payload: access_token})
                         await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
-
                         _updateProfileData(); // trigger function to update profile details
                         signIn();   // navigating to to signIn stack
                     } catch (err) {
-                        console.log('Failed to set access token', err);
+                        Toast.show({ type: 'failure', text1: err });
                         setApiLoading(false);
                     }
                 } else {
-                    // show error tost
-                    Alert.alert('Failed', response.message);
+                    Toast.show({ type: 'failure', text1: response.message });  
                     setApiLoading(false);
                 }
             } catch (err) {
@@ -228,6 +213,9 @@ export default function ConfigurePin(props) {
                         onPress={() => _handleConfirm()} />
                 </View>
             </KeyboardAvoidingView>
+
+            {/* toast modal */}
+            <ToastView/>
         </SafeAreaView >
     )
 }

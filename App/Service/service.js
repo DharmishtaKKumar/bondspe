@@ -72,6 +72,7 @@ var Service = async function (isGet, api, params, auth_token) {
                 .then(function (response) { 
                     return (response.data);
                 }).catch(function (error) {
+                    console.log('auth_token >>', error);
                     if (error.response.status === 400) {
                         return (error.response.data);
                     } else if (error.response.status === 401) {

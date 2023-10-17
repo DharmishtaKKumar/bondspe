@@ -138,10 +138,11 @@ export default function PersonalDetails(props) {
         _maxDate();
         _getCountry();
         let general_info = Store.getState().Reducer.USER_KYC_DATA;
+        console.log('general_info ::=>',general_info);
         setUserGeneralData(general_info);
-
     }, []);
 
+    // set initial data
     useEffect(() => {
         if (signUpProgressData.current_step > 0) {
             setVerifiedUser(signUpProgressData.kyc_data.is_email_verified);
@@ -164,10 +165,12 @@ export default function PersonalDetails(props) {
             setUserImage(signUpProgressData.kyc_data.photo_proof_url);
             setSignature(signUpProgressData.kyc_data.signature_proof_url);
             setTerm(true);
+            console.log('signUpProgressData.kyc_data.email ::=>',signUpProgressData.kyc_data.email);
         }
         if (signUpProgressData.kyc_data.is_email_verified == true) {
             setEditButtonStatus(true);
         }
+        console.log('signup progress data ::=>', signUpProgressData);
     }, [signUpProgressData]);
 
 
@@ -195,9 +198,10 @@ export default function PersonalDetails(props) {
         setEmailError('');
     }, [email]);
 
+    // check old and new email
     useEffect(() => {
         if (email.length != 0) {
-            if (email == oldEmail) {
+            if (email == oldEmail && verifiedUser) {
                 setEditButtonStatus(true);
             } else {
                 setEditButtonStatus(false);
@@ -301,7 +305,7 @@ export default function PersonalDetails(props) {
     };
 
     // const handle pan
-    const _handleContinue = () => {
+    const _handleSave = () => {
         const is_valid = validateFields();
         if (is_valid) {
             _savePersonalDetails();
@@ -444,7 +448,7 @@ export default function PersonalDetails(props) {
             _sendOtp('RESEND');
             setOtp('');
             setSecond(30);
-           
+
         }
     }
 
@@ -473,10 +477,11 @@ export default function PersonalDetails(props) {
         }
     }
 
+    // get 18 year ago date
     function _maxDate() {
-        var eighteenYearsAgo = new Date();
-        eighteenYearsAgo.setTime(eighteenYearsAgo.valueOf() - 18 * 365 * 24 * 60 * 60 * 1000);
-        setMaxDate(eighteenYearsAgo);
+        var eighteen_year_ago = new Date();
+        eighteen_year_ago.setTime(eighteen_year_ago.valueOf() - 18 * 365 * 24 * 60 * 60 * 1000);
+        setMaxDate(eighteen_year_ago);
     }
 
 
@@ -489,6 +494,7 @@ export default function PersonalDetails(props) {
             else if (type == 2) {
                 setIncomeSourceId(id);
             } else if (type == 3) {
+                console.log('this is country id  ::=>', id.id);
                 setCountryId(id.id);
             } else if (type == 4) {
                 setTaxProofId(id);
@@ -589,10 +595,13 @@ export default function PersonalDetails(props) {
             "signature_proof_url": signature,
             "identity_proof_url": pan,
         }
+        console.log('params data ::=>', params);
         try {
             let response = await Service(is_get, api, params);
             if (response.status_code == 200) {
+                console.log('response data ::=>', response);
                 let update_signup_progress = await _getSignupProgress();
+                console.log('signup_progress ::=>', update_signup_progress);
                 navigation.navigate('addressDetail', { status: isKycComplaint });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -1039,7 +1048,7 @@ export default function PersonalDetails(props) {
                             <PrimaryButton label={"Save & continue"}
                                 loading={apiLoading}
                                 isDisabled={false}
-                                onPress={_handleContinue} />
+                                onPress={_handleSave} />
                         </View>
                     }
 

@@ -23,7 +23,7 @@ export default function ToastView(props) {
                         <BaseToast {...props}
                             style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderColorDarkGreen,Styles.backgroundColorGreen]}
                             contentContainerStyle={[Styles.paddingHorizontal16, Styles.borderColorGreen]}
-                            text1Style={[Styles.poppinsRegular,Styles.fontSize14,Styles.lineHeight22, Styles.colorWhite]}
+                            text1Style={[Styles.poppinsRegular,Styles.fontSize12,Styles.lineHeight14, Styles.colorWhite]}
                             text1NumberOfLines={10}
                             renderTrailingIcon={() =>
                                 <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.backgroundColorGreen,Styles.borderBottomRightRadius8,Styles.borderTopRightRadius8]}>
@@ -42,7 +42,7 @@ export default function ToastView(props) {
                 <BaseToast {...props}
                     style={[Styles.fullWidth, Styles.fullHeight, Styles.row,Styles.borderColorRed,Styles.backgroundColorRed]}
                     contentContainerStyle={[Styles.paddingHorizontal16,Styles.backgroundColorRed]}
-                    text1Style={[Styles.poppinsRegular,Styles.fontSize14, Styles.lineHeight22, Styles.colorWhite,]}
+                    text1Style={[Styles.poppinsRegular,Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite,]}
                     text1NumberOfLines={10}
                     renderTrailingIcon={() =>
                         <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.borderTopRightRadius8, Styles.borderBottomRightRadius8,Styles.backgroundColorRed]}>

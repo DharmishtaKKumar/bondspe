@@ -120,7 +120,7 @@ export default function Address(props) {
         setUserGeneralData(general_info);
     }, []);
 
-
+    // initial set data
     useEffect(() => {
         if (signUpProgressData.current_step > 1) {
             setCountryId(signUpProgressData.kyc_data.address.permanent_address.country_id);
@@ -146,9 +146,9 @@ export default function Address(props) {
             setFrontSideDoc(signUpProgressData.kyc_data.address_proof.address_proof_url);
             setBackSideDoc(signUpProgressData.kyc_data.address_proof.proof_back);
         }
+        console.log('signUpProgressData for address ::=>',signUpProgressData);
 
     }, [signUpProgressData]);
-
 
 
 
@@ -304,7 +304,7 @@ export default function Address(props) {
             pincodeRef.current.focus();
             return false;
         }
-        if (/^[1-9][0-9]{5}$/.test(pincode) == false) {
+        if (/^[1-9][0-9]{5}$/.test(pincode) == false && countryId == 251) {
             setPincodeError('Enter a valid pincode');
             pincodeRef.current.focus();
             return false;
@@ -362,7 +362,7 @@ export default function Address(props) {
                 corresPincodeRef.current.focus();
                 return false;
             }
-            if (/^[1-9][0-9]{5}$/.test(corresPincode) == false) {
+            if (/^[1-9][0-9]{5}$/.test(corresPincode) == false && corresCountry == 251) {
                 setCorresPincodeError('Enter a valid pincode');
                 corresPincodeRef.current.focus();
                 return false;

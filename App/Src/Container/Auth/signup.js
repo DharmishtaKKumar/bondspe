@@ -1,18 +1,17 @@
 
 
 /* File : signup.js
- * Description : home screen for the app
+ * Description : signup screen for the app
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations :react-native-splash-screen,@react-navigation/native
  * Versions : v1.1
 */
 
 import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, SafeAreaView, KeyboardAvoidingView, Keyboard } from 'react-native';
 import SplashScreen from "react-native-splash-screen";
-import DocumentPicker from 'react-native-document-picker';
-import Config from "react-native-config";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
+import Toast from 'react-native-toast-message';
 
 // manual import
 import { Store } from '../../../Store';
@@ -21,11 +20,13 @@ import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { CustomTextInput, PhoneInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
+import { ToastView } from '../../Components/Toast';
 
 
 export default function Signup(props) {
-    
-    const isFocused= useIsFocused();
+
+    // useIsFocused variable
+    const isFocused = useIsFocused();
 
     // navigation variables
     const navigation = useNavigation();
@@ -44,22 +45,24 @@ export default function Signup(props) {
     const [loginFlow, setLoginFlow] = useState(props.route.params?.login);
 
 
-
-
     // hide splashScreen 
     useEffect(() => {
-		const subscribe = navigation.addListener('focus', () => {
+        const subscribe = navigation.addListener('focus', () => {
             SplashScreen.hide();
             Store.dispatch({ type: 'PROFILE', data: [{ name: "user1" }] });
-			setTimeout(() => {
+            setTimeout(() => {
                 nameRef.current.focus();
             }, 800);
-		})
-        
-		return subscribe;
-	}, [isFocused]);
+        })
+
+        return subscribe;
+    }, [isFocused]);
 
 
+    // clear name error
+    useEffect(() => {
+        setNameError('');
+    }, [name])
     // clear phone error and handle get otp
     useEffect(() => {
         if (phone.length >= 10) {
@@ -93,16 +96,16 @@ export default function Signup(props) {
     function _validate() {
         if (!name) {
             nameRef.current.focus();
-            setNameError('Name can not be empty.');
+            setNameError('Name can not be empty');
             return false;
         }
         else if (!phone) {
             phoneRef.current.focus();
-            setPhoneError('Phone number can not be empty.');
+            setPhoneError('Phone number can not be empty');
             return false;
         } else if (phone.length != 10) {
             phoneRef.current.focus();
-            setPhoneError('Phone number can only be ten digits.');
+            setPhoneError('Phone number can only be ten digits');
             return false;
         }
         return true;
@@ -110,7 +113,7 @@ export default function Signup(props) {
 
     // handle navigation 
     function _handleNavigation() {
-        navigation.navigate('login', { phone: phone});
+        navigation.navigate('login', { phone: phone });
     };
 
     // handle back navigation
@@ -120,34 +123,33 @@ export default function Signup(props) {
 
     // API - auth login
     async function _signIn() {
-        let country_code= '+91';
-        let get= false;
-        let api= 'auth/get-signin-otp';
+        let country_code = '+91';
+        let get = false;
+        let api = 'auth/get-signin-otp';
         let token = null;
         let params = {
-            name:  name.trim().replace(/\s{2,}/g, ' '),     // Mandatory fields
+            name: name.trim().replace(/\s{2,}/g, ' '),     // Mandatory fields
             country_code: country_code,     // Mandatory fields
-            phone_number:  phone,     // Mandatory fields
+            phone_number: phone,     // Mandatory fields
             type: null  // 'RESEND' -For resend OTP,   'null' -For normal flow
         };
 
         try {
             let response = await Service(get, api, params, token, true);
-            console.log(" API res ||", {params},     JSON.stringify(response));
 
             if (response.status_code == 200) {
                 navigation.navigate('verifyotp', { type: 2, phone: phone, isLogin: false, isReset: false });
             } else {
 
                 if (response.status_code != 400) {
-                    console.log("failure ||", response.message);
+                    Toast.show({ type: 'failure', text1: response.message });
                 }
 
                 if (response.status_code == 400 && response?.data?.flow == 'LOGIN') {
-                    navigation.replace('login', {phone: phone});
+                    navigation.replace('login', { phone: phone });
                 }
             }
-            setTimeout(()=>{
+            setTimeout(() => {
                 setApiLoading(false);
             }, 500);
 
@@ -225,7 +227,7 @@ export default function Signup(props) {
                             onFocus={() => _onFocusAnimation('phone')}
                             onEndEditing={() => _onBlurAnimation()}
                             // onSubmitEditing={_handleGetOtp}
-                            onSubmitEditing={()=> Keyboard.dismiss()}
+                            onSubmitEditing={() => Keyboard.dismiss()}
                             onChangeText={(value) => {
                                 setPhone(value);
                             }}
@@ -255,9 +257,11 @@ export default function Signup(props) {
                     </View>
 
                 </View>
-
-
             </KeyboardAvoidingView>
+
+            {/* toast View */}
+            <ToastView />
+
         </SafeAreaView >
     )
 }

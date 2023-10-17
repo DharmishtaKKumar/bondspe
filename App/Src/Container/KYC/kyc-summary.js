@@ -8,74 +8,19 @@
 */
 
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { View, Text, Image, SafeAreaView, ScrollView, FlatList } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { useSelector } from 'react-redux';
-import Toast from 'react-native-toast-message';
 
 //manual import 
 import { CustomHeader } from "../../Components/Header";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { PrimaryButton } from "../../Components/Button";
-import { Service } from "../../../Service";
-import { Store } from "../../../Store";
 import { _getSignupProgress } from '../../../Helper';
-import { ToastView } from "../../Components/Toast";
-
-// checklist data
-const CHECKLIST_DATA_KYC = [
-    {
-        id: 1,
-        label: 'Email account logged in for OTP verification.'
-    },
-    {
-        id: 2,
-        label: 'Income details'
-    },
-    {
-        id: 3,
-        label: 'Permanent and correspondence address.'
-    },
-    {
-        id: 4,
-        label: 'Bank details such as account number, account type, and IFSC.'
-    },
-    {
-        id: 5,
-        label: 'Nominee name, relation, age and allocation percentage.'
-    }
-]
 
 
-// checklist data
-const CHECKLIST_DATA_NON_KYC = [
-    {
-        id: 1,
-        label: 'Email account logged in for OTP verification.'
-    },
-    {
-        id: 2,
-        label: 'Your PAN, photo and signature in image format.'
-    },
-    {
-        id: 3,
-        label: 'Income details.'
-    },
-    {
-        id: 4,
-        label: 'Permanent and correspondence address with proof(voter ID, DL, or utility bills).'
-    },
-    {
-        id: 5,
-        label: 'Bank details such as account number, account type, and IFSC with proof (3 months account statements or cancelled cheque )'
-    },
-    {
-        id: 6,
-        label: 'Nominee name, relation, age and allocation percentage.'
-    }
-]
 
 
 
@@ -87,14 +32,10 @@ export default function KycSummary(props) {
     // useState variable
     const [isKycComplaint, setKycComplaint] = useState(props.route.params.status);
     const [kycStepData, setKycStepData] = useState((signUpProgressData != null && signUpProgressData?.step_detail) ? signUpProgressData.step_detail : '');
+    const [kycCheckList, setKycCheckList] = useState((signUpProgressData != null && signUpProgressData?.check_list) ? signUpProgressData.check_list : '');
 
     // navigation declaration
     const navigation = useNavigation();
-
-    // initial get general data
-    useEffect(() => {
-        _getGeneralData();
-    }, []);
 
     // handle continue button
     async function _handleContinue() {
@@ -102,22 +43,7 @@ export default function KycSummary(props) {
         navigation.navigate('personalDetails', { status: isKycComplaint });
     }
 
-    // API - get general data
-    async function _getGeneralData() {
-        let is_get = true;
-        let api = 'general/get';
-        let params = null;
-        try {
-            let response = await Service(is_get, api, params);
-            if (response.status_code == 200) {
-                Store.dispatch({ type: 'GENERAL_KYC_INFO', data: response.data });
-            }else{
-                Toast.show({ type: 'failure', text1: response.message });
-            }
-        } catch (error) {
-            console.log('api error')
-        }
-    }
+
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
@@ -204,20 +130,20 @@ export default function KycSummary(props) {
                         Details below are needed for a smooth account opening process.
                     </Text>
 
-                    <FlatList data={(isKycComplaint == true) ? CHECKLIST_DATA_KYC : CHECKLIST_DATA_NON_KYC}
+                    <FlatList data={kycCheckList}
                         horizontal={false}
                         keyExtractor={(item, i) => `key-${i}`}
                         contentContainerStyle={[Styles.flexOne]}
                         renderItem={({ item, index }) => {
                             return (
-                                <View style={[Styles.row, (CHECKLIST_DATA_KYC.length - 1 != index) && Styles.paddingBottom8]}>
+                                <View style={[Styles.row, (kycCheckList.length - 1 != index) && Styles.paddingBottom8]}>
                                     <View style={[Styles.heightWidth24, Styles.center, Styles.marginRight4]}>
                                         <Icon name={'bullet'}
                                             size={CONSTANTS.Width24}
                                             color={COLORS.BLACK} />
                                     </View>
                                     <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.width270]}>
-                                        {item.label}
+                                        {item}
                                     </Text>
                                 </View>
                             )
@@ -232,10 +158,7 @@ export default function KycSummary(props) {
                         isDisabled={false}
                         onPress={_handleContinue} />
                 </View>
-
             </ScrollView>
-
-           
 
         </SafeAreaView>
     )

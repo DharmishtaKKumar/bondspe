@@ -177,7 +177,7 @@ export default function Home() {
         }
     }
 
- 
+
 
     // handel goal navigation
     function _handleGoalNavigation() {
@@ -187,13 +187,7 @@ export default function Home() {
 
     // handel kyc card navigation
     async function _handleKyc() {
-        auth_token = await Store.getState().Reducer.USER_TOKEN;
-        console.log('user token ::=>', auth_token);
-        if (auth_token == null) {
-            signOut(false);
-        } else {
-            navigation.navigate('verifypan');
-        }
+        navigation.navigate('verifypan');
     }
 
     // handel welcome modal
