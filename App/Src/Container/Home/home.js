@@ -96,7 +96,7 @@ export default function Home() {
 
     // navigation variable
     const navigation = useNavigation();
-    const isFocused= useIsFocused();
+    const isFocused = useIsFocused();
 
     // useContext variables
     const { signOut } = useContext(AuthContext);
@@ -117,7 +117,7 @@ export default function Home() {
         "is_goal": true,
         "name": "Invest for my kid's eduction",
         "short_name": "Kids Education"
-    },  {
+    }, {
         "active": true,
         "description": "Villa, Apartment",
         "goal_id": 1,
@@ -127,10 +127,6 @@ export default function Home() {
         "short_name": "House"
     },]);
 
-    useEffect(() => {
-        _getGoalList();
-        // console.log('goallistdata', goalListData)
-    }, [])
 
     const [goalList, setGoalList] = useState([]);   // goal-list array
     const [pendingGoalList, setPendingGoalList] = useState([]);    // pending_goal  array
@@ -139,15 +135,19 @@ export default function Home() {
     const [bannerData, setBannerData] = useState([]);  // Banner-list array
     const [kycData, setKycData] = useState(null);   // KYC status related data object
 
+    useEffect(() => {
+        SplashScreen.hide();
+        _getGoalList();
+    }, [])
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
-		const subscribe = navigation.addListener('focus', () => {
+        const subscribe = navigation.addListener('focus', () => {
             setPageLoadingStatus(true);
             _getInitialHomeData();
-		})
-		return subscribe;
-	}, [isFocused]);
+        })
+        return subscribe;
+    }, [isFocused]);
 
     // Callback  - check_network_status
     useEffect(() => {
@@ -165,9 +165,11 @@ export default function Home() {
 
     // add goal
     async function _addGoal(goalId) {
-        let app_installation_status = await Store.getState().Reducer.USER_TOKEN;
+        auth_token = await Store.getState().Reducer.USER_TOKEN;
+        console.log('user token ::=>', auth_token);
 
-        if (app_installation_status == null) {
+        if (auth_token == null) {
+            console.log('this is not working');
             signOut(false);
         } else {
             navigation.navigate(goalId);
@@ -219,10 +221,15 @@ export default function Home() {
     }
 
 
-    // handel navigation
-    function _handleKyc() {
-        // console.log('handel kyc flow');
-        navigation.navigate('verifypan');
+    // handel kyc card navigation
+    async function _handleKyc() {
+        auth_token = await Store.getState().Reducer.USER_TOKEN;
+        console.log('user token ::=>', auth_token);
+        if (auth_token == null) {
+            signOut(false);
+        } else {
+            navigation.navigate('verifypan');
+        }
     }
 
     // handel welcome modal
@@ -265,16 +272,16 @@ export default function Home() {
 
     // API  - GET: home_screen default_data
     async function _getInitialHomeData() {
-        let get= true;
-        let api= 'home/get';
-        let params= null;
+        let get = true;
+        let api = 'home/get';
+        let params = null;
 
         try {
-            let response= await Service(get, api, params);
-            
+            let response = await Service(get, api, params);
+
             if (response.status_code == 200) {
-                let data= response.data;
-                let kyc_data= response.data.kyc;
+                let data = response.data;
+                let kyc_data = response.data.kyc;
 
                 // update variables
                 setGoalList(data.goal);
@@ -290,8 +297,8 @@ export default function Home() {
                 });
 
                 // update kyc-status if it's not empty
-				if (Object.keys(kyc_data).length != 0) {
-					setKycData(kyc_data);
+                if (Object.keys(kyc_data).length != 0) {
+                    setKycData(kyc_data);
                 };
 
             } else {
@@ -302,7 +309,7 @@ export default function Home() {
             setPageLoadingStatus(false);
 
         } catch (error) {
-            console.log('error_in_'+api, {error});
+            console.log('error_in_' + api, { error });
             setPageLoadingStatus(false);
         }
     };
@@ -327,7 +334,7 @@ export default function Home() {
                             <ActivityIndicator color={COLORS.BLUE}
                                 size={CONSTANTS.Width24} />
                         </View>
-                    :
+                        :
                         <ScrollView bounces={false}
                             overScrollMode={'never'}
                             keyboardShouldPersistTaps={'always'}
@@ -379,7 +386,7 @@ export default function Home() {
 
                                     {/* goal card */}
                                     <GoalCard data={goalList}
-                                        type= {2}
+                                        type={2}
                                         onSelectGoal={_addGoal} />
 
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -460,7 +467,7 @@ export default function Home() {
 
                             {/* sip/ lumpsum calculator */}
                             <View style={[Styles.marginTop24]}>
-                                <Calculator type={1}/>
+                                <Calculator type={1} />
                             </View>
 
 

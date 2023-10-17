@@ -11,6 +11,8 @@
 import React, { useState, useRef, useEffect, Fragment } from 'react';
 import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, Linking, TouchableOpacity, Text, Alert } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
+import { useSelector } from 'react-redux';
+import Toast from 'react-native-toast-message';
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
@@ -22,6 +24,8 @@ import { KYCStepProgressCard } from '../../Components/Cards';
 import { _formatToRupees } from '../../../Helper';
 import { Service } from '../../../Service';
 import { Store } from '../../../Store';
+import { _getSignupProgress } from '../../../Helper';
+import { ToastView } from "../../Components/Toast";
 
 // nationality data
 const NATIONALITY_DATA = [
@@ -52,6 +56,10 @@ export default function PersonalDetails(props) {
     // navigation declaration
     const navigation = useNavigation();
 
+
+    // useSelector variable
+    const signUpProgressData = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+
     // useRef variable
     const emailRef = useRef();
     const otpRef = useRef();
@@ -68,6 +76,7 @@ export default function PersonalDetails(props) {
     const [maxDate, setMaxDate] = useState('');
     const [verifiedUser, setVerifiedUser] = useState(false);
 
+
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
     const [second, setSecond] = useState(0);
@@ -75,6 +84,7 @@ export default function PersonalDetails(props) {
 
     const [email, setEmail] = useState('');
     const [emailError, setEmailError] = useState('');
+    const [oldEmail, setOldEmail] = useState('');
     const [otp, setOtp] = useState('');
     const [otpError, setOtpError] = useState('');
     const [name, setName] = useState('');
@@ -97,7 +107,7 @@ export default function PersonalDetails(props) {
     const [taxPayingStatus, setTaxPayingStatus] = useState(1);
     const [nationalityStatus, setNationalityStatus] = useState(1);
     const [income, setIncome] = useState('');
-    const [incomeAmount, setIncomAmout] = useState('');
+    const [incomeAmount, setIncomeAmount] = useState('');
     const [incomeError, setIncomeError] = useState('');
     const [countryData, setCountryData] = useState([]);
     const [countryId, setCountryId] = useState(null);
@@ -120,6 +130,7 @@ export default function PersonalDetails(props) {
 
     const [aadharNumber, setAadharNumber] = useState('');
     const [aadharNumberError, setAadharNumberError] = useState('');
+    const [editButtonStatus, setEditButtonStatus] = useState(false);
 
 
     // initial get user general data
@@ -127,32 +138,37 @@ export default function PersonalDetails(props) {
         _maxDate();
         _getCountry();
         let general_info = Store.getState().Reducer.USER_KYC_DATA;
-        let signup_progress = Store.getState().Reducer.SINGUP_PROGRESS_DATA;
-        console.log('signup_progress data ::=>', signup_progress);
         setUserGeneralData(general_info);
-        if (signup_progress.current_step > 0) {
-            setVerifiedUser(signup_progress.kyc_data.is_email_verified);
-            setEmail(signup_progress.kyc_data.email);
-            setName(signup_progress.kyc_data.name);
-            setFatherName(signup_progress.kyc_data.father_name);
-            setMotherName(signup_progress.kyc_data.mother_name);
-            setAadharNumber(signup_progress.kyc_data.aadhaar_card_number);
-            setDateOfBirth(signup_progress.kyc_data.dob);
-            setGender(signup_progress.kyc_data.gender_id);
-            setMaritalStatus(signup_progress.kyc_data.marital_status_id);
-            setNationalityStatus((signup_progress.kyc_data.is_indian_citizen == true) ? 1 : 2);
-            setTaxPayingStatus((signup_progress.kyc_data.is_indian_tax_payer == true) ? 1 : 2);
-            setCountryId(signup_progress.kyc_data.tax_country_id)
-            setOccupationId(signup_progress.kyc_data.occupation_id);
-            setIncomeSourceId(signup_progress.kyc_data.income_source_id);
-            setIncome(signup_progress.kyc_data.anual_income);
-            setPan(signup_progress.kyc_data.identity_proof_url);
-            setUserImage(signup_progress.kyc_data.photo_proof_url);
-            setSignature(signup_progress.kyc_data.signature_proof_url);
-            setTerm(true);
 
-        }
     }, []);
+
+    useEffect(() => {
+        if (signUpProgressData.current_step > 0) {
+            setVerifiedUser(signUpProgressData.kyc_data.is_email_verified);
+            setEmail(signUpProgressData.kyc_data.email);
+            setOldEmail(signUpProgressData.kyc_data.email);
+            setName(signUpProgressData.kyc_data.name);
+            setFatherName(signUpProgressData.kyc_data.father_name);
+            setMotherName(signUpProgressData.kyc_data.mother_name);
+            setAadharNumber(signUpProgressData.kyc_data.aadhaar_card_number);
+            setDateOfBirth(signUpProgressData.kyc_data.dob);
+            setGender(signUpProgressData.kyc_data.gender_id);
+            setMaritalStatus(signUpProgressData.kyc_data.marital_status_id);
+            setNationalityStatus((signUpProgressData.kyc_data.is_indian_citizen == true) ? 1 : 2);
+            setTaxPayingStatus((signUpProgressData.kyc_data.is_indian_tax_payer == true) ? 1 : 2);
+            setCountryId(signUpProgressData.kyc_data.tax_country_id)
+            setOccupationId(signUpProgressData.kyc_data.occupation_id);
+            setIncomeSourceId(signUpProgressData.kyc_data.income_source_id);
+            setIncome(signUpProgressData.kyc_data.anual_income);
+            setPan(signUpProgressData.kyc_data.identity_proof_url);
+            setUserImage(signUpProgressData.kyc_data.photo_proof_url);
+            setSignature(signUpProgressData.kyc_data.signature_proof_url);
+            setTerm(true);
+        }
+        if (signUpProgressData.kyc_data.is_email_verified == true) {
+            setEditButtonStatus(true);
+        }
+    }, [signUpProgressData]);
 
 
     // formate annual income
@@ -160,14 +176,13 @@ export default function PersonalDetails(props) {
         let formatted_value = income == '' ? '' : typeof (income) != 'string' ? income.toString().replace(/[^0-9]/g, '') : income.replace(/[^0-9]/g, '');
         let extraLength = formatted_value.length - 9;
         formatted_value = formatted_value.length > 9 ? formatted_value.slice(0, -extraLength) : formatted_value;
-        console.log('this is formated vlaue::=>', formatted_value);
         if (Number(income) != 0) {
             formatted_value = _formatToRupees(formatted_value);
             setIncome(formatted_value);
         }
 
         let income_amount = formatted_value.replaceAll(',', '');
-        setIncomAmout(income_amount);
+        setIncomeAmount(income_amount);
     }, [income]);
 
     // clear email error
@@ -178,6 +193,16 @@ export default function PersonalDetails(props) {
             setValidEmail(false);
         }
         setEmailError('');
+    }, [email]);
+
+    useEffect(() => {
+        if (email.length != 0) {
+            if (email == oldEmail) {
+                setEditButtonStatus(true);
+            } else {
+                setEditButtonStatus(false);
+            }
+        }
     }, [email]);
 
     // clear otp error
@@ -279,7 +304,7 @@ export default function PersonalDetails(props) {
     const _handleContinue = () => {
         const is_valid = validateFields();
         if (is_valid) {
-            _handlePersonalDetails();
+            _savePersonalDetails();
             setApiLoading(true);
         }
     }
@@ -298,7 +323,7 @@ export default function PersonalDetails(props) {
                 emailRef.current.focus();
             }
             return false;
-        } else if (otp.length == 0) {
+        } else if (otp.length == 0 && editButtonStatus == false) {
             setOtpError('OTP is required');
             setTimeout(() => {
                 if (otpRef.current) {
@@ -306,7 +331,7 @@ export default function PersonalDetails(props) {
                 }
             }, 700);
             return false;
-        } else if (otp.length < 4) {
+        } else if (otp.length < 4 && editButtonStatus == false) {
             setOtpError('Enter a valid OTP');
             return false;
         } else if (name.length == 0) {
@@ -379,13 +404,13 @@ export default function PersonalDetails(props) {
             return false;
         } else if (isKycComplaint == false) {
             if (pan.length == 0) {
-                setPanError('pan image is required');
+                setPanError(`pan photo can't be empty`);
                 return false;
             } else if (userImage.length == 0) {
-                setUserImageError('User image is required');
+                setUserImageError(`Photo can't be empty`);
                 return false;
             } else if (signature.length == 0) {
-                setSignatureError('User signature is required');
+                setSignatureError(`signature photo can't be empty`);
                 return false;
             }
         } if (term == false) {
@@ -396,16 +421,21 @@ export default function PersonalDetails(props) {
     };
 
     // handle send otp
-    function _handleSendOtp() {
-        emailRef.current.blur();
-        setOtpPressed(true);
-        _sendOtp('null');
-        setTimeout(() => {
-            if (otpRef.current) {
-                otpRef.current.focus();
-            }
-        }, 700);
-        setSecond(30);
+    function _handleSendOtp(type) {
+        if (type == 1) {
+            emailRef.current.blur();
+            setOtpPressed(true);
+            _sendOtp('null');
+            setTimeout(() => {
+                if (otpRef.current) {
+                    otpRef.current.focus();
+                }
+            }, 700);
+            setSecond(30);
+        } else {
+            setEditButtonStatus(false);
+        }
+
     }
 
     // handle resend otp
@@ -414,7 +444,7 @@ export default function PersonalDetails(props) {
             _sendOtp('RESEND');
             setOtp('');
             setSecond(30);
-            // console.log('handle resend otp');
+           
         }
     }
 
@@ -453,7 +483,6 @@ export default function PersonalDetails(props) {
     // handling occupation type dropdown data
     function _handleDropdown(id, status, type) {
         if (status == true) {
-            console.log('occupation id ::=>', id.id);
             if (type == 1) {
                 setOccupationId(id);
             }
@@ -469,7 +498,6 @@ export default function PersonalDetails(props) {
 
     // handle selected item 
     function _handleSelectItem(data, type) {
-        console.log('type ::=>', data);
         if (type == 1) {
             setGender(data);
         } else if (type == 2) {
@@ -483,7 +511,6 @@ export default function PersonalDetails(props) {
 
     // handle file select
     function _handleFileSelect(data, type) {
-        console.log('file data :;=>', data, type);
         if (type == 1) {
             setPan(data);
         } else if (type == 2) {
@@ -509,7 +536,7 @@ export default function PersonalDetails(props) {
             if (response.status_code == 200) {
                 setCountryData(response.data.countries);
             } else {
-                Alert.alert(response.message);
+                Toast.show({ type: 'failure', text1: response.message });
             }
         } catch (error) {
             console.log('api error')
@@ -527,10 +554,9 @@ export default function PersonalDetails(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log('send otp response ::=>', response);
             if (response.status_code == 200) {
             } else {
-                Alert.alert(response.message);
+                Toast.show({ type: 'failure', text1: response.message });
             }
         } catch (error) {
             console.log('api error')
@@ -538,8 +564,7 @@ export default function PersonalDetails(props) {
     }
 
     // API - handle personal details
-    async function _handlePersonalDetails() {
-        console.log('dob ::=>', dateOfBirth);
+    async function _savePersonalDetails() {
         let is_get = false;
         let api = 'kyc/save-personal-data';
         let params = {
@@ -566,12 +591,11 @@ export default function PersonalDetails(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log('this is response data ::=>', response);
             if (response.status_code == 200) {
-                _updateDetails();
+                let update_signup_progress = await _getSignupProgress();
                 navigation.navigate('addressDetail', { status: isKycComplaint });
             } else {
-                Alert.alert(response.message);
+                Toast.show({ type: 'failure', text1: response.message });
             }
             setApiLoading(false);
         } catch (error) {
@@ -580,22 +604,6 @@ export default function PersonalDetails(props) {
 
     }
 
-    //API - update signup progress
-    async function _updateDetails() {
-        let is_get = true;
-        let api = 'profile/signup-progress';
-        let params = null;
-        try {
-            let response = await Service(is_get, api, params);
-            if (response.status_code == 200) {
-                Store.dispatch({ type: 'SINGUP_PROGRESS', data: response.data });
-            } else {
-                Alert.alert(response.message);
-            }
-        } catch (error) {
-            console.log('api error')
-        }
-    }
 
 
     return (
@@ -635,7 +643,7 @@ export default function PersonalDetails(props) {
                                 placeholder={'johndoe@gmail.com'}
                                 value={email}
                                 focusId={focusId}
-                                editable={true}
+                                editable={editButtonStatus == false}
                                 inputRef={emailRef}
                                 autoCapitalize={'none'}
                                 placeholderTextColor={COLORS.LIGHT_GREY}
@@ -646,7 +654,8 @@ export default function PersonalDetails(props) {
                                 error={emailError}
                                 maxLength={null}
                                 validInput={false}
-                                inputButton={validEmail != true && verifiedUser != true}
+                                inputButton={validEmail != true}
+                                buttonType={(editButtonStatus != true) ? 1 : 2}
                                 disableButton={validEmail}
                                 onEndEditing={() => _onBlurAnimation()}
                                 onFocus={() => _onFocusAnimation('email')}
@@ -696,6 +705,7 @@ export default function PersonalDetails(props) {
                                         }
 
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            disabled={second > 0 || validEmail == true}
                                             onPress={_handleResendOtp}>
                                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, (second == 0) ? [Styles.colorBlue] : [Styles.colorGrey]]}>
                                                 Resend OTP
@@ -708,7 +718,7 @@ export default function PersonalDetails(props) {
                         </View>
 
                         {
-                            (otp || verifiedUser) &&
+                            (otpPressed || verifiedUser) &&
                             <Fragment>
                                 <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
                                     <CustomTextInput id={'name'}
@@ -864,7 +874,7 @@ export default function PersonalDetails(props) {
                                 }
 
                                 {/* tax paying  status */}
-                                <View style={[Styles.marginTopMinus16]}>
+                                <View style={[(nationalityStatus == 2) ? Styles.marginTopMinus16 : null]}>
                                     <RadioGroup
                                         data={TAX_PAYING_DATA}
                                         type={4}
@@ -873,7 +883,7 @@ export default function PersonalDetails(props) {
                                         onSelectItem={_handleSelectItem} />
                                 </View>
                                 {
-                                    (taxPayingStatus == 2) &&
+                                    (taxPayingStatus == 1) &&
                                     <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
 
                                         <Dropdown label={'Tax proof*'}
@@ -910,7 +920,7 @@ export default function PersonalDetails(props) {
                                 }
 
                                 {/* income */}
-                                <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+                                <View style={[Styles.paddingHorizontal16, (taxPayingStatus == 2) ? Styles.paddingTop16 : null]}>
                                     <Dropdown label={'Occupation*'}
                                         type={'occupation'}
                                         data={userGeneralData.occupation}
@@ -1024,7 +1034,7 @@ export default function PersonalDetails(props) {
 
                     {/* get otp button */}
                     {
-                        (otp || verifiedUser) &&
+                        (otpPressed || verifiedUser) &&
                         <View style={[Styles.marginBottom24, Styles.marginHorizontal16]}>
                             <PrimaryButton label={"Save & continue"}
                                 loading={apiLoading}
@@ -1032,6 +1042,9 @@ export default function PersonalDetails(props) {
                                 onPress={_handleContinue} />
                         </View>
                     }
+
+                    {/* toast view */}
+                    <ToastView />
 
                 </ScrollView>
 

@@ -80,7 +80,7 @@ function* _signupProgress(data) {
     try {
         //Dispatch Action To Redux Store
         yield put({
-            type: 'SINGUP_PROGRESS',
+            type: 'SIGNUP_PROGRESS',
             payload: data.data,
         });
     }
@@ -143,7 +143,7 @@ export function* watchGeneralInfo() {
 // Generator :Watch signup progress
 export function* watchSignupProgress() {
     // take Every Action 
-    yield takeEvery('SINGUP_PROGRESS_DATA', _signupProgress);
+    yield takeEvery('SIGNUP_PROGRESS_DATA', _signupProgress);
 }
 
 

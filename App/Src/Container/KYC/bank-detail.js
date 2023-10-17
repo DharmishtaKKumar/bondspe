@@ -57,7 +57,7 @@ export default function BankDetails(props) {
     const ifscRef = useRef();
     const accountProofRef = useRef();
 
-    const signUpProgessData= useSelector( (state) =>  state.Reducer.SINGUP_PROGRESS_DATA ? state.Reducer.SINGUP_PROGRESS_DATA : null );
+    const signUpProgessData= useSelector( (state) =>  state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null );
     const bankProgressData= signUpProgessData.kyc_data?.bank_details != undefined ? signUpProgessData.kyc_data?.bank_details : null;
     
     // Drop-down list data

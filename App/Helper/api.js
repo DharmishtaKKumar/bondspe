@@ -33,7 +33,7 @@ export async function _getSignupProgress() {
             let response = await Service(get, api, params);
 
             if (response.status_code === 200) {
-                Store.dispatch({ type: 'SINGUP_PROGRESS', data: response.data });
+                Store.dispatch({ type: 'SIGNUP_PROGRESS', data: response.data });
             };
             resolve(response);
             
