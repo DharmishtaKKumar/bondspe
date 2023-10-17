@@ -15,6 +15,7 @@ import { useNavigation } from "@react-navigation/native";
 import { Styles, CONSTANTS } from "../../../Theme";
 import { FilterChip } from "../Chip";
 import { PrimaryButton, SecondaryButton } from "../Button";
+import { Store } from "../../../Store";
 
 // amc fund data
 const AMC_FUNDS = [
@@ -74,8 +75,7 @@ export default function AMCFilterModal(props) {
     const [data, setData] = useState();
     const [visible, setVisible] = useState(props.show);
     const [selectedAmc, setSelectedAmc] = useState([null]);
-
-
+    
     // show modal
     useEffect(() => {
         props.data.forEach((item, i) => {
@@ -118,7 +118,7 @@ export default function AMCFilterModal(props) {
                 new_arr.splice(0, 1);
             }
             new_arr.push(id);
-            new_arr.length == AMC_FUNDS.length - 1 ? setSelectedAmc([null]) : setSelectedAmc(new_arr);
+            new_arr.length == data.length - 1 ? setSelectedAmc([null]) : setSelectedAmc(new_arr);
         }
     }
 

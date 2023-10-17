@@ -1,0 +1,19 @@
+/*
+ *   File : activity-indicator.js
+ *   Author URI : https://evoqins.com
+ *   Description : Activity indicator component
+ *   Integrations : react-native-collapsible/Accordion
+ *   Version : v1.1
+ */
+
+import React from "react";
+import { View, Text, ActivityIndicator } from "react-native";
+import { COLORS, Styles } from "../../../Theme";
+
+export default function ActivityIndicators(props) {
+    return (
+        <View style={[Styles.flexOne, Styles.center]}>
+            <ActivityIndicator size={'small'} color={COLORS.RED} />
+        </View>
+    )
+}

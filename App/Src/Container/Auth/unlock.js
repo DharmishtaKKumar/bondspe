@@ -104,7 +104,7 @@ export default function Unlock(props) {
         }
     };
 
-    // Function - update user profile details
+    // Function - update user profile details with API call
     async function _updateProfileData(params) {
         let profile_details= await _getProfile();
         console.log("_updateProfileData || ", profile_details);

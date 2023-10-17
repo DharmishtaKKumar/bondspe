@@ -19,20 +19,27 @@ export default function NomineeCard(props) {
 
     //useRef variables
     const nameRef = useRef();
+    const guardianNameRef = useRef();
     const relationRef = useRef();
     const allocationRef = useRef();
 
     //useState variables
-    const [name, setName] = useState('');
-    const [nameError, setNameError] = useState('');
     const [focusId, setFocusId] = useState('');
-    const [relation, setRelation] = useState('');
-    const [relationError, setRelationError] = useState('');
-    const [allocation, setAllocation] = useState('');
-    const [allocationError, setAllocationError] = useState('');
+    const [name, setName] = useState('');
     const [dateOfBirth, setDateOfBirth] = useState('');
+    const [guardianName, setGuardianName] = useState('');
+    const [relation, setRelation] = useState('');
+    const [allocation, setAllocation] = useState('');
+    const [guardianRelation, setGuardianRelation] = useState('');
+    
+    const [nameError, setNameError] = useState('');
+    const [relationError, setRelationError] = useState('');
+    const [allocationError, setAllocationError] = useState('');
     const [dateOfBirthError, setDateOfBirthError] = useState('');
+    const [guardianNameError, setGuardianNameError] = useState('');
+    const [guardianRelationError, setGuardianRelationError] = useState('');
     const [nomineeErrors, setNomineeErrors] = useState({});
+    const [showGuardianSection, setGuardianSectionStatus] = useState(false);
 
     // clear nominee name error
     useEffect(() => {
@@ -70,7 +77,6 @@ export default function NomineeCard(props) {
         }
         props.dataCallback(data, props.index);
     }
-
 
     // text input functions for focus
     const _onFocusAnimation = (data) => {
@@ -121,10 +127,17 @@ export default function NomineeCard(props) {
     }   
 
 
-    // handling occupation type dropdown data
-    function _handleDropdown(id) {
-        setRelation(id)
-        setRelationError('');
+    // handling Relation dropdown data
+    function _handleDropdown(id, status, type) {
+        if (type === 1) {   // nominee relation
+            setRelation(id)
+            setRelationError('');
+        };
+
+        if (type === 2) {   // guardian relation
+            setGuardianRelation(id)
+            setGuardianRelationError('');
+        };
     }
 
     return (
@@ -187,6 +200,40 @@ export default function NomineeCard(props) {
                     value={dateOfBirth}
                     error={dateOfBirthError}
                     onConfirm={_handleDOBDate} />
+
+                {
+                    (showGuardianSection) &&
+                        <>
+                            <CustomTextInput id={'guardian_name'}
+                                label={'Guardian name'}
+                                placeholder={'Eg:John Doe '}
+                                value={guardianName}
+                                autoCapitalize=''
+                                focusId={focusId}
+                                editable={true}
+                                inputRef={guardianNameRef}
+                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                onFocus={() => _onFocusAnimation('guardian_name')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => guardianNameRef.current.blur()}
+                                returnKeyType={'next'}
+                                secureTextEntry={false}
+                                autoCompleteType={'off'}
+                                selectionColor={COLORS.GREY}
+                                error={guardianNameError}
+                                maxLength={null}
+                                onChangeText={value => {
+                                    setGuardianName(value);
+                                }} />
+            
+                            <Dropdown label={'Relation'}
+                                type={'relation'}
+                                selectedId={guardianRelation}
+                                placeholder={'Select'}
+                                error={guardianRelationError}
+                                onSelect={(id, status) => _handleDropdown(id, status, 2)} />
+                        </>
+                }
             </View>
         </View >
     )

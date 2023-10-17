@@ -127,10 +127,6 @@ export default function Home() {
         "short_name": "House"
     },]);
 
-    useEffect(() => {
-        SplashScreen.hide();
-        _getGoalList();
-    }, [])
 
     const [goalList, setGoalList] = useState([]);   // goal-list array
     const [pendingGoalList, setPendingGoalList] = useState([]);    // pending_goal  array
@@ -138,8 +134,11 @@ export default function Home() {
     const [fundList, setFundList] = useState([]);   // Fund-list data
     const [bannerData, setBannerData] = useState([]);  // Banner-list array
     const [kycData, setKycData] = useState(null);   // KYC status related data object
-    const [userName, setUserName] = useState(null);   // KYC status related data object
 
+    useEffect(() => {
+        SplashScreen.hide();
+        _getGoalList();
+    }, [])
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
@@ -178,43 +177,7 @@ export default function Home() {
         }
     }
 
-    // const _goalList = async (data) => {
-    //     // let status = await _authStatus();
-    //     // let goal_screen_name = await _findGoalName(data.short_name);
-    //     let goal_screen_name = await _findGoalName('Car');
-    //     console.log('pressed///', goal_screen_name)
-
-
-    //     if (goal_screen_name != null) {
-    //         navigation.navigate(goal_screen_name, {
-    //             // goalId: data.goal_id,
-    //             // isInvested: false,
-    //             // subGoalId: data.parent_goal == false && data.sub_goal_id
-    //         });
-    //     }
-    // };
-
-    // handle search
-    // async function _getList() { 
-    //     let is_get = true;
-    //     let api = 'goal/list';
-    //     let auth_token = null;
-    //     let params = null;
-    //     try {
-    //         let response = await Service(is_get, api, params, auth_token);
-    //         if (response.status_code == 200) {
-
-    //             console.log('response....', response)
-
-    //         } else {
-
-    //         }
-
-    //     } catch (error) {
-    //         console.log('api error');
-    //     }
-    // }
-
+ 
 
     // handel goal navigation
     function _handleGoalNavigation() {
@@ -268,7 +231,7 @@ export default function Home() {
 
     // handel kyc navigation
     function _handleKycNavigation() {
-        console.log('handel kyc navigation ');
+        // console.log('handel kyc navigation ');
     }
 
     // API  - GET: home_screen default_data
@@ -285,12 +248,11 @@ export default function Home() {
                 let kyc_data = response.data.kyc;
 
                 // update variables
-                setUserName(data.name); // user name
                 setGoalList(data.goal);
-                setPendingGoalList(data.pending_goal);
-                setMutualFundList(data.mf_categories);
                 setFundList(data.fund_list);
                 setBannerData(data.banner_data);
+                setPendingGoalList(data.pending_goal);
+                setMutualFundList(data.mf_categories);
 
                 // update notification-count to redux
                 Store.dispatch({
@@ -328,7 +290,7 @@ export default function Home() {
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
                 {/* Header  - navigation tab =>  //? 'drawer-screen-button', 'user-name' and 'notification-button' */}
-                <TabHeader userName={userName} />
+                <TabHeader />
 
                 {
                     (pageLoading) ?     // fullscreen loader
