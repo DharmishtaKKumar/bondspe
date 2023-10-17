@@ -126,16 +126,18 @@ export default function FundDetail(props) {
     const [fundMangerModalVisible, setFundMangerModalVisible] = useState(false);
     const [chartFilterId, setChartFilterId] = useState(null);
     const [apiLoading, setApiLoading] = useState(false);
-    const [fundManagerData, setFundManagerData] = useState();
+    const [fundManagerData, setFundManagerData] = useState([]);
     const [chartData, setChartData] = useState([]);
-
+    const [fundManger, setFundManager] = useState([{ name: 'Vasav sahgal', date: ' Oct 2022 - Present' }, { name: 'Rajesh Gupta', date: ' Nov 2022 - Present' }]);
+    const [holdingsData, setHoldingsData] = useState([{ name: 'ITC Ltd', assest: '9.39%' }, { name: 'Jindal stainless Ltd', assest: '9.39%' }]);
+    const [sectorData, setSectorData] = useState([{ name: 'Financial services', assest: '6.39%' }, { name: 'Technology', assest: '7.39%' }]);
 
     // useRef variables
     const scrollRef = useRef();
     const yPosition = useRef(0);
 
     useEffect(() => {
-        console.log('this id data :=>');
+        // console.log('this id data :=>');
         _getFundDetail();
         _getFundPreformace(1);
     }, []);
@@ -165,11 +167,10 @@ export default function FundDetail(props) {
 
     const _handleAccordionHeader = (section, is_active) => {
         if (is_active == true) {
-            console.log('open')
+            // console.log('open')
             setActiveSection([]);
         } else {
             setActiveSection([section - 1]);
-            console.log('close')
             let height = Dimensions.get('window').height;
             let scroll_height = height * 0.65;           // programmatically scrolling the scrollview to avoid flickering
             scrollRef.current.scrollTo({ y: yPosition.current + scroll_height, animated: true });
@@ -212,10 +213,10 @@ export default function FundDetail(props) {
 
         try {
             let response = await Service(is_get, api, params, auth_token);
-            console.log('response data ::=>', response);
+            // console.log('response of scheme details', response);
             if (response.status_code == 200) {
                 setFundData(response.data);
-                console.log('response data ::=>', response.data);
+                // console.log('response data ::=>', response.data);
             }
 
         } catch (error) {
@@ -238,7 +239,7 @@ export default function FundDetail(props) {
 
         try {
             let response = await Service(is_get, api, params, auth_token);
-            console.log('fund performace data -----------::=>', response);
+            console.log('fund performace data -----------', response);
             if (response.status_code == 200) {
                 setChartData(response.data);
                 setApiLoading(false);
@@ -252,7 +253,7 @@ export default function FundDetail(props) {
     }
     // handle calculator
     const _handleCalculator = (data) => {
-        console.log('calculator data ::=>', data);
+        // console.log('calculator data ::=>', data);
     }
 
     //INLINE component 
@@ -265,7 +266,7 @@ export default function FundDetail(props) {
                         {
                             (props.type == 2) ?
                                 <View>
-                                    <Image source={require("../../../Assets/images/high_risk.png")}
+                                    <Image source={{ uri: fundData.risk_icon }}
                                         style={[Styles.Width44, Styles.height22]} />
 
                                     <Text style={[Styles.fontSize10, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorRed]}>
@@ -312,7 +313,7 @@ export default function FundDetail(props) {
 
                     <Icon name={'child-arrow'}
                         size={CONSTANTS.Width24}
-                        style={[Styles.colorBlack,  is_active && { transform: [{ rotate: "180deg" }]} ]} />
+                        style={[Styles.colorBlack, is_active && { transform: [{ rotate: "180deg" }] }]} />
                 </TouchableOpacity>
 
                 {
@@ -350,7 +351,7 @@ export default function FundDetail(props) {
                     </View>
 
                     <FlatList
-                        data={(selectedTab == 0) ? HOLDINGS : SECTORS}
+                        data={(selectedTab == 0) ? holdingsData : sectorData}
                         showsHorizontalScrollIndicator={false}
                         keyExtractor={(item, i) => `key-${i}`}
                         overScrollMode={'never'}
@@ -378,7 +379,7 @@ export default function FundDetail(props) {
 
                     <View style={[Styles.paddingTop16, Styles.marginTop16, Styles.paddingHorizontal16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}>
                         <FlatList
-                            data={FUND_MANAGER}
+                            data={fundManger}
                             showsHorizontalScrollIndicator={false}
                             keyExtractor={(item, i) => `key-${i}`}
                             overScrollMode={'never'}
@@ -409,7 +410,6 @@ export default function FundDetail(props) {
     }
 
 
-    console.log('chart data ::=>', chartData?.datasets?.length);
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
@@ -486,17 +486,17 @@ export default function FundDetail(props) {
                                 <FundDetail title={'NAV (24 Jun 2023)'}
                                     symbol={`₹`}
                                     type={1}
-                                    value={`256`} />
+                                    value={fundData.nav} />
                                 <FundDetail title={'Fund size'}
                                     symbol={`₹`}
                                     type={1}
-                                    value={`580 Cr`} />
+                                    value={fundData.fund_size} />
                             </View>
                             <View style={[Styles.row]}>
                                 <FundDetail title={'Min SIP'}
                                     symbol={`₹`}
                                     type={1}
-                                    value={`580 Cr`} />
+                                    value={fundData.min_investment?.min_invest_sip} />
                                 <FundDetail title={'Min Lumpsum'}
                                     symbol={`₹`}
                                     type={1}
@@ -510,7 +510,7 @@ export default function FundDetail(props) {
                                 <FundDetail title={'Stamp duty '}
                                     symbol={null}
                                     type={1}
-                                    value={`0.005%`} />
+                                    value={fundData.stamp_duty} />
                             </View>
 
                             <View style={[Styles.row, Styles.paddingBottom16]}>
@@ -520,7 +520,8 @@ export default function FundDetail(props) {
                                     value={`1%`} />
                                 <FundDetail type={2}
                                     symbol={null}
-                                    value={'Risk High'} />
+                                // value={fundData.risk}
+                                />
                             </View>
                         </View>
                     </View>

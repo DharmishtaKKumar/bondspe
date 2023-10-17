@@ -195,6 +195,9 @@ export default StyleSheet.create({
 	backgroundColorExternalGreen: {
 		backgroundColor: COLOURS.EXTERNAL_GREEN
 	},
+	backgroundColorDarkestBlue: {
+		backgroundColor: COLOURS.DARKEST_BLUE
+	},
 	backgroundColorLightLiteGreen: {
 		backgroundColor: COLOURS.LIGHT_LITE_GREEN
 	},
@@ -2074,6 +2077,9 @@ export default StyleSheet.create({
 	borderTopRightRadius12: {
 		borderTopRightRadius: CONSTANTS.Width12
 	},
+	borderTopRightRadius6: {
+		borderTopRightRadius: CONSTANTS.Width6
+	},
 	borderTopRightRadius16: {
 		borderTopRightRadius: CONSTANTS.Width16
 	},
@@ -2083,6 +2089,12 @@ export default StyleSheet.create({
 	borderTopLeftRadius8: {
 		borderTopLeftRadius: CONSTANTS.Width8
 	},
+	borderTopLeftRadius6: {
+		borderTopLeftRadius: CONSTANTS.Width6
+	},
+	borderBottomLeftRadius6: {
+		borderBottomLeftRadius: CONSTANTS.Width6
+	},
 	borderBottomLeftRadius8: {
 		borderBottomLeftRadius: CONSTANTS.Width8
 	},
@@ -2091,6 +2103,9 @@ export default StyleSheet.create({
 	},
 	borderBottomLeftRadius16: {
 		borderBottomLeftRadius: CONSTANTS.Width16
+	},
+	borderBottomRightRadius6: {
+		borderBottomRightRadius: CONSTANTS.Width6
 	},
 	borderBottomRightRadius8: {
 		borderBottomRightRadius: CONSTANTS.Width8

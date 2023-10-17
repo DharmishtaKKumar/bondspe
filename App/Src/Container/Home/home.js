@@ -177,43 +177,7 @@ export default function Home() {
         }
     }
 
-    // const _goalList = async (data) => {
-    //     // let status = await _authStatus();
-    //     // let goal_screen_name = await _findGoalName(data.short_name);
-    //     let goal_screen_name = await _findGoalName('Car');
-    //     console.log('pressed///', goal_screen_name)
-
-
-    //     if (goal_screen_name != null) {
-    //         navigation.navigate(goal_screen_name, {
-    //             // goalId: data.goal_id,
-    //             // isInvested: false,
-    //             // subGoalId: data.parent_goal == false && data.sub_goal_id
-    //         });
-    //     }
-    // };
-
-    // handle search
-    // async function _getList() { 
-    //     let is_get = true;
-    //     let api = 'goal/list';
-    //     let auth_token = null;
-    //     let params = null;
-    //     try {
-    //         let response = await Service(is_get, api, params, auth_token);
-    //         if (response.status_code == 200) {
-
-    //             console.log('response....', response)
-
-    //         } else {
-
-    //         }
-
-    //     } catch (error) {
-    //         console.log('api error');
-    //     }
-    // }
-
+ 
 
     // handel goal navigation
     function _handleGoalNavigation() {

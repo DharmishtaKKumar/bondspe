@@ -7,7 +7,7 @@
 
 
 import React, { Fragment, memo, useEffect, useState } from "react";
-import { View, Text, SafeAreaView, TouchableOpacity, FlatList, ScrollView, ActivityIndicator } from "react-native";
+import { View, Text, SafeAreaView, TouchableOpacity, FlatList, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 //manual imports
@@ -18,51 +18,8 @@ import { FundCard } from "../../Components/Cards";
 import { EmptyScreen } from "../../Components/EmptyScreen";
 import { TabHeader } from "../../Components/Header";
 import { Service } from "../../../Service";
+import { ActivityIndicators } from "../../Components/Activity-Indicator";
 
-FUNDCARD = [
-    {
-        id: 1,
-        image: require('../../../Assets/images/birla.png'),
-        title: 'Adity Birla Sun Life Digital India Fund Direct Growth',
-        aum: '2,755.89 Cr',
-    },
-    {
-        id: 2,
-        image: require('../../../Assets/images/birla.png'),
-        title: 'Unio Flexi Cap Fund Direct Growth',
-        aum: '4,755.89 Cr',
-
-    },
-    {
-        id: 3,
-        image: require('../../../Assets/images/birla.png'),
-        title: 'Navi Flexi Cap Fund Direct Growth',
-        aum: '1,755.89 Cr'
-
-    },
-    {
-        id: 4,
-        image: require('../../../Assets/images/birla.png'),
-        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
-        aum: '3,755.89 Cr'
-
-    },
-];
-const FUND_LIST = [
-    {
-        id: 1,
-        image: require('../../../Assets/images/birla.png'),
-        title: 'Adity Birla Sun Life Digital India Fund Direct Growth',
-        aum: '2,755.89 Cr',
-    },
-    {
-        id: 2,
-        image: require('../../../Assets/images/birla.png'),
-        title: 'Unio Flexi Cap Fund Direct Growth',
-        aum: '4,755.89 Cr',
-
-    },
-];
 
 export default memo(Funds);
 function Funds() {
@@ -77,9 +34,14 @@ function Funds() {
     const [returnsFilterModalVisible, setReturnsFilterModalVisible] = useState(false);
     const [searchResults, setSearchResult] = useState([]);
     const [apiLoading, setApiLoading] = useState(false);
+    const [pageNum, setPageNum] = useState(0);
     const [amcFilterData, setAmcFilterData] = useState([]);
+    const [pageLoading, setPageLoading] = useState(false);
+    const [endReached, setEndReached] = useState(false);
+    
 
 
+    // console.log('amcFilterData...', amcFilterData)
     // get initial data
     useEffect(() => {
         _getExploreFundList();
@@ -93,8 +55,16 @@ function Funds() {
     }
 
     // holding filter ID
-    const _handleChangeFilter = async (id) => {
-
+    const _handleChangeFilter = async (filterSelection) => {
+        setPageLoading(true);
+        setFundData([]);
+        setAmcFilterData(filterSelection);
+        setAmcFilterModalVisible(false);
+        setEndReached(false);
+        setPageNum(0);
+        // setCategorySelections(catSelections);
+        // setFundHouseSelections(fundSelections);
+      
     }
 
     const _handleFundChangeFilter = async (id) => {
@@ -111,26 +81,11 @@ function Funds() {
         navigation.navigate('fundDetail')
     }
 
-    // get explore fund
-    async function _getExploreFundList() {
-        let is_get = false;
-        let api = 'scheme/list';
-        let auth_token = null;
-        let params = {
-            "page_num": 1,
-            "page_size": 10,
-            "scheme_name": ""
-        };
-        try {
-            let response = await Service(is_get, api, params, auth_token);
-            console.log('this is explore data ::=>', response.data.funds);
-            if (response.status_code == 200) {
-                setFundData(response.data.funds)
-            } else {
-
-            }
-        } catch (error) {
-            console.log('api error')
+    // handling the pagination
+    const _handlepagination = () => {
+        if (pageLoading == false && endReached == false) {
+            setPageNum(pageNum + 1);
+            setPageLoading(true);
         }
     }
 
@@ -141,6 +96,7 @@ function Funds() {
         let auth_token = null;
         let params = null;
         try {
+            setApiLoading(true)
             let response = await Service(is_get, api, params, auth_token);
             // console.log('this is explore data ::=>', response.data.amc);
             if (response.status_code == 200) {
@@ -148,18 +104,42 @@ function Funds() {
             } else {
                 setAmcFilterData('');
             }
-
+            setApiLoading(false)
         } catch (error) {
+            setApiLoading(false);
             console.log('api error')
 
         }
+    }
 
+    // get explore fund
+    async function _getExploreFundList() {
+        let is_get = false;
+        let api = 'scheme/list';
+        let auth_token = null;
+        let params = {
+            page_num: 1,
+            page_size: 10,
+            scheme_name: ""
+        };
+
+        try {
+            let response = await Service(is_get, api, params, auth_token);
+            // console.log('explore fund list data', response.data.funds);
+            if (response.status_code == 200) {
+                setFundData(response.data.funds)
+            } else {
+
+            }
+        } catch (error) {
+            console.log('api error')
+        }
     }
 
     // handle search 
     async function _handleSearch(data) {
         setSearchQuery(data);
-        console.log('search query data ::=>', data.length);
+        // console.log('search query data ::=>', data.length);
         setApiLoading(true);
         let is_get = false;
         let api = 'amc/search';
@@ -168,17 +148,28 @@ function Funds() {
             "search_text": data
         }
 
+        let search_params = {
+            page_num: 1,
+            page_size: 10,
+            scheme_name: searchQuery,
+        }
+
         try {
-            let response = await Service(is_get, api, params, auth_token);
+            if (is_search == false) {
+                setPageLoading(true);
+            }
+            // apiLoading(true)
+            let response = await Service(is_get, api, auth_token, is_search == true ? search_params : params);
             if (response.status_code == 200) {
                 setSearchResult(response.data.data.amc);
-                console.log('responce data ::=>', response.data.data.amc);
+                // console.log('response data ::=>', response.data.data.amc);
             } else {
                 setSearchResult('');
             }
             setApiLoading(false);
 
         } catch (error) {
+            setApiLoading(false)
             console.log('api error')
 
         }
@@ -190,94 +181,136 @@ function Funds() {
             forceInset={CONSTANTS.forceInset}>
 
             {/* heading */}
-            <TabHeader type={2}    
+            <TabHeader type={2}
                 title={'Explore funds'} />
 
             {/* search input */}
             <View style={[Styles.position, Styles.marginTop40, Styles.paddingHorizontal16, Styles.paddingTop16, (searchResults.length > 0) && Styles.activeZindex]}>
                 <View style={[Styles.paddingBottom16]}>
                     <SearchInput value={searchQuery}
-                        onChange={_handleSearch}
+                        // onChange={_handleSearch}
+                        onChange={(val) => setSearchQuery(val)}
                         list={searchResults}
                         onPressFund={_handleFund} />
                 </View>
             </View>
 
             <View style={[Styles.flexOne, Styles.marginTop70, Styles.paddingHorizontal16]}>
-                {(apiLoading) ?
-                    <View style={[Styles.flexOne, Styles.center]}>
-                        <ActivityIndicator size="large" />
-                    </View>
-                    :
-                    <Fragment>
-                        {(searchQuery.length > 0 && searchResults.length == 0) ?
-                            <View style={[Styles.fullHeight]}>
-                                <EmptyScreen
-                                    title={"No result found !"}
-                                    message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
-                            </View>
-                            :
-                            <Fragment>
-                                <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop8, Styles.paddingBottom4]}>
-                                    <Fragment>
-                                        {
-                                            (!searchResults) &&
-                                            <Fragment>
-                                                {/* filter modal */}
-                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                    onPress={() => _closeAmcModal(true)}
-                                                    style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
-                                                    <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
-                                                        Filter
-                                                    </Text>
-                                                    <Icon name={'child-arrow'}
-                                                        color={COLORS.LIVER}
-                                                        size={CONSTANTS.Width24} />
-                                                </TouchableOpacity>
 
-                                                {/* returns modal */}
-                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                    onPress={() => _handleReturnFilterVisible(true)}
-                                                    style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
-                                                    <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
-                                                        Returns
-                                                    </Text>
-                                                    <Icon name={'child-arrow'}
-                                                        color={COLORS.LIVER}
-                                                        size={CONSTANTS.Width24} />
-                                                </TouchableOpacity>
-                                            </Fragment>
-                                        }
+                {
+                    (apiLoading) == true ? (
+                        <ActivityIndicators />
+                    )
+                        :
 
-                                    </Fragment>
-
-                                </View>
-
-                                <ScrollView bounces={false}
-                                    overScrollMode={'never'}
-                                    keyboardShouldPersistTaps={'always'}
-                                    contentContainerStyle={Styles.flexGrowOne}
-                                    showsVerticalScrollIndicator={false}>
-
-                                    {/* <FundCard/> */}
-                                    <View style={[Styles.paddingVertical16, Styles.flexOne]}>
-                                        <FlatList data={(searchQuery.length > 0 && searchResults.length > 0) ? searchResults : fundData}
-                                            showsVerticalScrollIndicator={false}
-                                            keyExtractor={(item, i) => `key-${i}`}
-                                            contentContainerStyle={[Styles.marginBottom86]}
-                                            renderItem={({ item, index }) => {
-                                                return (
-                                                    <View style={[Styles.flexOne]}>
-                                                        <FundCard data={item}
-                                                            type={1} />
-                                                    </View>
-                                                )
-                                            }} />
+                        <View>
+                            {
+                                (searchQuery.length > 0 && searchResults.length == 0) ?
+                                    <View style={[Styles.fullHeight]}>
+                                        <EmptyScreen
+                                            title={"No result found !"}
+                                            message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
                                     </View>
-                                </ScrollView>
-                            </Fragment>
-                        }
-                    </Fragment>
+                                    :
+                                    <Fragment>
+                                        <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop8, Styles.paddingBottom4]}>
+                                            <Fragment>
+                                                {/* {
+                                            (!searchResults) && */}
+                                                <Fragment>
+                                                    {/* filter modal */}
+                                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                        onPress={() => _closeAmcModal(true)}
+                                                        style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorLightViolet, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
+                                                        <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorBlue, Styles.lineHeight24]}>
+                                                            Filter
+                                                        </Text>
+                                                        <Icon name={'child-arrow'}
+                                                            color={COLORS.LIVER}
+                                                            size={CONSTANTS.Width24} />
+                                                    </TouchableOpacity>
+
+                                                    {/* returns modal */}
+                                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                        onPress={() => _handleReturnFilterVisible(true)}
+                                                        style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorLightViolet, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
+                                                        <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorBlue, Styles.lineHeight24]}>
+                                                            Returns
+                                                        </Text>
+                                                        <Icon name={'child-arrow'}
+                                                            color={COLORS.LIVER}
+                                                            size={CONSTANTS.Width24} />
+                                                    </TouchableOpacity>
+                                                </Fragment>
+                                                {/* } */}
+
+                                            </Fragment>
+
+                                        </View>
+
+                                        <ScrollView bounces={false}
+                                            overScrollMode={'never'}
+                                            keyboardShouldPersistTaps={'always'}
+                                            contentContainerStyle={Styles.flexGrowOne}
+                                            showsVerticalScrollIndicator={false}>
+
+                                            {/* <FundCard/> */}
+                                            <View style={[Styles.paddingVertical16, Styles.flexOne]}>
+                                                <FlatList data={(searchQuery.length > 0 && searchResults.length > 0) ? searchResults : fundData}
+                                                    bounces={false}
+                                                    overScrollMode="never"
+                                                    showsVerticalScrollIndicator={false}
+                                                    keyExtractor={(item, i) => `key-${i}`}
+                                                    contentContainerStyle={[Styles.marginBottom86]}
+                                                    scrollEnabled={searchQuery != null ? false : true}
+                                                    onEndReachedThreshold={0.7}
+                                                    onEndReached={_handlepagination}
+                                                    ListEmptyComponent={() => {
+                                                        return (
+                                                            <View style={[Styles.alignItemsCenter]}>
+                                                                <EmptyScreen
+                                                                    text='Nothing in here'
+                                                                    description='There is nothing to show right now ' />
+                                                            </View>
+                                                        )
+                                                    }}
+                                                    renderItem={({ item, index }) => {
+                                                        return (
+                                                            <FundCard data={item}
+                                                                type={1} />
+                                                        )
+                                                    }}
+                                                    ListFooterComponent={() => {
+                                                        return (
+                                                            <View style={[Styles.marginBottom10]}>
+                                                                {
+                                                                    pageLoading == true
+                                                                        ? (
+                                                                            <ActivityIndicators />
+                                                                        ) : null
+                                                                }
+                                                            </View>
+                                                        )
+                                                    }} />
+
+                                                {/* //  data={(searchQuery.length > 0 && searchResults.length > 0) ? searchResults : fundData}
+                                                //     showsVerticalScrollIndicator={false}
+                                                //     keyExtractor={(item, i) => `key-${i}`}
+                                                //     contentContainerStyle={[Styles.marginBottom86]}
+                                                //     renderItem={({ item, index }) => {
+                                                //         return (
+                                                //             <View style={[Styles.flexOne]}>
+                                                //                 <FundCard data={item}
+                                                //                     type={1} />
+                                                //             </View>
+                                                //         )
+                                                //     }} /> */}
+
+                                            </View>
+                                        </ScrollView>
+                                    </Fragment>
+                            }
+                        </View>
                 }
             </View >
 

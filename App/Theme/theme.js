@@ -202,6 +202,9 @@ export default StyleSheet.create({
 	backgroundColorExternalGreen: {
 		...BASE.backgroundColorExternalGreen
 	},
+	backgroundColorDarkestBlue: {
+		...BASE.backgroundColorDarkestBlue
+	},
 	backgroundColorLightLiteGreen: {
 		...BASE.backgroundColorLightLiteGreen
 	},
@@ -2062,6 +2065,12 @@ export default StyleSheet.create({
 	borderTopRightRadius8: {
 		...BASE.borderTopRightRadius8
 	},
+	borderTopRightRadius6: {
+		...BASE.borderTopRightRadius6
+	},
+	borderTopLeftRadius6: {
+		...BASE.borderTopLeftRadius6
+	},
 	borderTopLeftRadius8: {
 		...BASE.borderTopLeftRadius8
 	},
@@ -2091,6 +2100,9 @@ export default StyleSheet.create({
 	},
 	borderTopLeftRadius24: {
 		...BASE.borderTopLeftRadius24
+	},
+	borderBottomRightRadiu6: {
+		...BASE.borderBottomRightRadius6
 	},
 
 	// maxWidth
