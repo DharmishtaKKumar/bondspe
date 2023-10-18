@@ -38,80 +38,6 @@ const FUND_TAB_DATA = [
     },
 ];
 
-// holdings data
-const HOLDINGS = [
-    {
-        id: 1,
-        name: 'ITC Ltd',
-        assest: '9.39%'
-    },
-    {
-        id: 2,
-        name: 'Jindal stainless Ltd',
-        assest: '9.39%'
-    },
-    {
-        id: 3,
-        name: 'IRB Infrastructure developers Ltd',
-        assest: '9.39%'
-    },
-    {
-        id: 4,
-        name: 'Punjab National Bank',
-        assest: '9.39%'
-    },
-    {
-        id: 5,
-        name: 'RBL Bank Ltd',
-        assest: '9.39%'
-    },
-];
-
-//sectors data
-const SECTORS = [
-    {
-        id: 1,
-        name: 'Financial services',
-        assest: '6.39%'
-    },
-    {
-        id: 2,
-        name: 'Technology',
-        assest: '7.39%'
-    },
-    {
-        id: 3,
-        name: 'Energy',
-        assest: '8.39%'
-    },
-    {
-        id: 4,
-        name: 'Consumer defensive',
-        assest: '9.39%'
-    },
-    {
-        id: 5,
-        name: 'Industrial',
-        assest: '10.39%'
-    },
-
-];
-
-// fund manager data
-const FUND_MANAGER = [
-    {
-        name: 'Vasav sahgal',
-        date: ' Oct 2022 - Present',
-        description: 'Lorem Ipsum has been the industry standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.y text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen bo'
-    },
-    {
-        name: 'Rajesh Gupta',
-        date: ' Nov 2022 - Present',
-        description: 'Lorem Ipsum has been the industry standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.y text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen bo'
-    }
-]
-
-
 export default function FundDetail(props) {
 
     // navigation declaration
@@ -236,11 +162,9 @@ export default function FundDetail(props) {
                 }
             });
         }
-
     }
 
-
-    // get fund detail
+    // API - get fund detail
     async function _getFundDetail() {
         let is_get = false;
         let api = 'scheme/detail';
@@ -283,10 +207,11 @@ export default function FundDetail(props) {
         try {
             setChartLoading(true);
             let response = await Service(is_get, api, params, auth_token);
-            // console.log('fund performace data ???', response);
+            console.log('fund performace data ???', response.data);
             if (response.status_code == 200) {
                 setChartData(response.data);
-
+            } else {
+                // show empty screen 
             }
 
             setChartLoading(false);
@@ -396,8 +321,7 @@ export default function FundDetail(props) {
                         </Text>
                     </View>
 
-                    <FlatList
-                        data={(selectedTab == 0) ? holdingsData : sectorData}
+                    <FlatList  data={(selectedTab == 0) ? holdingsData : sectorData}
                         showsHorizontalScrollIndicator={false}
                         keyExtractor={(item, i) => `key-${i}`}
                         overScrollMode={'never'}
@@ -444,8 +368,7 @@ export default function FundDetail(props) {
                     </Text>
 
                     <View style={[Styles.paddingTop16, Styles.marginTop16, Styles.paddingHorizontal16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}>
-                        <FlatList
-                            data={fundManger}
+                        <FlatList  data={fundManger}
                             showsHorizontalScrollIndicator={false}
                             keyExtractor={(item, i) => `key-${i}`}
                             overScrollMode={'never'}
@@ -522,12 +445,10 @@ export default function FundDetail(props) {
                                     </View>
 
                                     <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, Styles.paddingLeft70]}>
-                                        <Chip
-                                            name={'Equity'}
+                                        <Chip name={'Equity'}
                                             disabled={true} />
                                         <View style={[Styles.marginLeft8]}>
-                                            <Chip
-                                                name={'Small cap'}
+                                            <Chip name={'Small cap'}
                                                 disabled={true} />
                                         </View>
                                     </View>
@@ -540,13 +461,13 @@ export default function FundDetail(props) {
                                 //     <ActivityIndicators />
                                 //     :
                                 (chartData.datasets?.length > 0) &&
-                                <View>
-                                    <AreaChart
-                                        data={chartData.datasets}
-                                        apiLoading={chartLoading || screenLoading}
-                                        filterId={chartFilterId}
-                                        handleFilter={_handleChartFilter} />
-                                </View>
+                                    <View>
+                                        <AreaChart data= {chartData.datasets} // dates
+                                            labels= {chartData.labels} // nav data
+                                            apiLoading= {chartLoading || screenLoading}
+                                            filterId= {chartFilterId}
+                                            handleFilter= {_handleChartFilter} />
+                                    </View>
                             }
 
                             {/* fund detail card */}
