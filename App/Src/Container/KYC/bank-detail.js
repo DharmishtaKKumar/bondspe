@@ -158,11 +158,12 @@ export default function BankDetails(props) {
             return false;
         }
         else if (isKycComplaint === false) {
-            if (accountProof.length === 0) {
-                setAccountProofError('Account proof document is required');
-                // accountProofRef.current.focus();      //? accountProof section is dropDown so "accountProofRef.current.focus()" is getting undefined error
-                return false;
-            } else if (bankDoc.length === 0) {
+            // if (accountProof.length === 0) {
+            //     setAccountProofError('Account proof document is required');
+            //     // accountProofRef.current.focus();      //? accountProof section is dropDown so "accountProofRef.current.focus()" is getting undefined error
+            //     return false;
+            // } else 
+            if (bankDoc.length === 0) {
                 setBankDocError('Please upload the document');
                 return false;
             }
@@ -343,7 +344,7 @@ export default function BankDetails(props) {
                             {
                                 (isKycComplaint == false) &&
                                 <Fragment>
-                                    <View style={[Styles.paddingHorizontal16]}>
+                                    {/* <View style={[Styles.paddingHorizontal16]}>     //? commented for this phase
 
                                         <Dropdown label={'Bank account proof*'}
                                             // data={}
@@ -352,10 +353,10 @@ export default function BankDetails(props) {
                                             placeholder={'Select'}
                                             error={accountProofError}
                                             onSelect={(id, status) => _handleDropdown(id, status, 1)} />
-                                    </View>
+                                    </View> */}
 
                                     < FileSelector
-                                        label={"Upload*(max. 5mb) "}
+                                        label={"Upload Bank account proof*(max. 5mb) "}
                                         fileName={bankDoc}
                                         type={1}
                                         docType={'image'}

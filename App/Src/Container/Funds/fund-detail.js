@@ -231,8 +231,8 @@ export default function FundDetail(props) {
         const is_valid = validateField();
         if (is_valid == true) {
             navigation.navigate('fundSummary', {
+                mf_id: fundId,
                 data: {
-
                 }
             });
         }
@@ -270,7 +270,6 @@ export default function FundDetail(props) {
     }
 
     // get fund performance
-
     async function _getFundPreformace(id) {
         let is_get = false;
         let api = 'fund/performance';

@@ -51,7 +51,6 @@ export default function Relation(props) {
         setSelectedId(props.selectedId);
     }, [props.selectedId]);
 
-
     //close modal
     const _onClose = () => {
         props.onClose();
@@ -89,7 +88,7 @@ export default function Relation(props) {
                             style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
                     </View>
 
-                    <FlatList data={RELATION_DATA}
+                    <FlatList data={props.data}
                         vertical={true}
                         showsVerticalScrollIndicator={false}
                         keyExtractor={(item, i) => `key-${i}`}

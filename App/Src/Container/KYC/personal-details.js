@@ -138,7 +138,7 @@ export default function PersonalDetails(props) {
         _maxDate();
         _getCountry();
         let general_info = Store.getState().Reducer.USER_KYC_DATA;
-        console.log('general_info ::=>',general_info);
+        // console.log('general_info ::=>',general_info);
         setUserGeneralData(general_info);
     }, []);
 
@@ -165,12 +165,12 @@ export default function PersonalDetails(props) {
             setUserImage(signUpProgressData.kyc_data.photo_proof_url);
             setSignature(signUpProgressData.kyc_data.signature_proof_url);
             setTerm(true);
-            console.log('signUpProgressData.kyc_data.email ::=>',signUpProgressData.kyc_data.email);
+            // console.log('signUpProgressData.kyc_data.email ::=>',signUpProgressData.kyc_data.email);
         }
         if (signUpProgressData.kyc_data.is_email_verified == true) {
             setEditButtonStatus(true);
         }
-        console.log('signup progress data ::=>', signUpProgressData);
+        // console.log('signup progress data ::=>', signUpProgressData);
     }, [signUpProgressData]);
 
 
