@@ -9,6 +9,7 @@
 
 import React, { useState, useEffect } from "react";
 import { View, Text, Modal, TouchableOpacity, TouchableWithoutFeedback, FlatList, TextInput } from "react-native";
+import { useSelector } from "react-redux";
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -16,6 +17,8 @@ import { Country, IncomeSource, Occupation, State, AddressProof, AccountProof, R
 
 export default function Dropdown(props) {
 
+    const KYC_RELATIONSHIP_DATA= useSelector( (state) =>  state.Reducer.USER_KYC_DATA.kyc_relationship ? state.Reducer.USER_KYC_DATA.kyc_relationship : [] );
+    const NOMINEE_MINOR_RELATIONSHIP_DATA= useSelector( (state) =>  state.Reducer.USER_KYC_DATA.nominee_minor_relation ? state.Reducer.USER_KYC_DATA.nominee_minor_relation : [] );
     // useState variable
     const [data, setData] = useState([]);
     const [occupationId, setOccupationId] = useState(null);
@@ -41,9 +44,10 @@ export default function Dropdown(props) {
     // initial find select id
     useEffect(() => {
         // console.log('data ::=>', props.data);
-        console.log('selectedId ::=>', selectedId);
+        console.log('selectedId =======||::=>', selectedId, props.data);
         if (props.data != undefined) {
             let index = props.data.findIndex((item) => item.id == selectedId);
+        console.log('index =======||::=>', index);
             if (index != -1) {
                 let temp_item = data[index]
                 if (props.type == 'country' || props.type == 'state') {
@@ -181,6 +185,7 @@ export default function Dropdown(props) {
                                                     :
                                                     (props.type == 'relation') ?
                                                         <Relation show={showModal}
+                                                            data={KYC_RELATIONSHIP_DATA}
                                                             onClose={() => _closeModal(false)}
                                                             selectedId={relation}
                                                             onSelect={_handleDropdowns} />
@@ -188,6 +193,7 @@ export default function Dropdown(props) {
                                                         (props.type == 'guardianRelation') ?
                                                         <Relation show={showModal}
                                                             type={2}
+                                                            data={NOMINEE_MINOR_RELATIONSHIP_DATA}
                                                             onClose={() => _closeModal(false)}
                                                             selectedId={guardianRelation}
                                                             onSelect={_handleDropdowns} />

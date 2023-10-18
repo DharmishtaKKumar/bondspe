@@ -138,7 +138,7 @@ export default function PersonalDetails(props) {
         _maxDate();
         _getCountry();
         let general_info = Store.getState().Reducer.USER_KYC_DATA;
-        console.log('general_info ::=>',general_info);
+        // console.log('general_info ::=>',general_info);
         setUserGeneralData(general_info);
     }, []);
 

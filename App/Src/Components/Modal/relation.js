@@ -92,7 +92,7 @@ export default function Relation(props) {
                             style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
                     </View>
 
-                    <FlatList data={(props.type === 2) ? nomineeMinorRelationList : kycRelationshipList}
+                    <FlatList data={props.data}
                         vertical={true}
                         showsVerticalScrollIndicator={false}
                         keyExtractor={(item, i) => `key-${i}`}

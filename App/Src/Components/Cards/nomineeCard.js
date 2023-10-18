@@ -8,6 +8,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { View, TouchableOpacity, Text } from 'react-native';
+import { useSelector } from 'react-redux';
 
 //manual imports
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
@@ -25,13 +26,16 @@ export default function NomineeCard(props) {
     const relationRef = useRef();
     const allocationRef = useRef();
 
+    const KYC_RELATIONSHIP_DATA= useSelector( (state) =>  state.Reducer.USER_KYC_DATA.kyc_relationship ? state.Reducer.USER_KYC_DATA.kyc_relationship : [] );
+    const NOMINEE_MINOR_RELATIONSHIP_DATA= useSelector( (state) =>  state.Reducer.USER_KYC_DATA.nominee_minor_relation ? state.Reducer.USER_KYC_DATA.nominee_minor_relation : [] );
+
     //useState variables
     const [focusId, setFocusId] = useState('');
     const [name, setName] = useState(props.data.name ? props.data.name : '');
     const [nomineeId, setNomineeId] = useState(props.data.nominee_id ? props.data.nominee_id : null);
     const [dateOfBirth, setDateOfBirth] = useState(props.data.dob ? props.data.dob : '');
     const [relation, setRelation] = useState(props.data.relation_id ? props.data.relation_id : '');
-    const [allocation, setAllocation] = useState(props.data.allocation ? props.data.allocation : '');
+    const [allocation, setAllocation] = useState(props.data.allocation ? String(props.data.allocation) : '');
     const [guardianName, setGuardianName] = useState(props.data.guardian_name ? props.data.guardian_name : null);
     const [guardianRelation, setGuardianRelation] = useState(props.data.guardian_relationship_id ? props.data.guardian_relationship_id : '');
     const [guardianPanNumber, setGuardianPanNumber] = useState(props.data.guardian_pan ? props.data.guardian_pan : '');
@@ -49,8 +53,8 @@ export default function NomineeCard(props) {
     // initial callback 
     useEffect(()=> {
         if (props.data != undefined) { 
-            setAllocation(props.data.allocation);
-            console.log("props.data ||", props.data);
+            setAllocation(String(props.data.allocation));
+
             if (props.data.dob) {
                 let date= props.data.dob
                 let selected_date = date.split("-").reverse().join("-");
@@ -64,12 +68,13 @@ export default function NomineeCard(props) {
                 }
             } else {
                 setDateOfBirth('');
-            }
+            };
+
+            setName(props.data.name);
+            setNomineeId(props.data.nominee_id ? props.data.nominee_id : null);
             setRelation(props.data.relation_id ? props.data.relation_id : null);
             setGuardianName(props.data.guardian_name ? props.data.guardian_name : null);
             setGuardianRelation(props.data.guardian_relationship_id ? props.data.guardian_relationship_id : null);
-            setName(props.data.name);
-            setNomineeId(props.data.nominee_id ? props.data.nominee_id : null);
         }
     }, [props.data]);
 
@@ -246,6 +251,7 @@ console.log("in NoMINEE CARD =====", {relation}, {guardianRelation} );
 
 
                 <Dropdown label={'Relation'}
+                    data={KYC_RELATIONSHIP_DATA}
                     type={'relation'}
                     selectedId={relation}
                     placeholder={'Select'}
@@ -306,6 +312,7 @@ console.log("in NoMINEE CARD =====", {relation}, {guardianRelation} );
                                 }} />
             
                             <Dropdown label={'Relation'}
+                                data={NOMINEE_MINOR_RELATIONSHIP_DATA}
                                 type={'guardianRelation'}
                                 selectedId={guardianRelation}
                                 placeholder={'Select'}
