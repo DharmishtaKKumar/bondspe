@@ -624,7 +624,7 @@ export default function App() {
         };
         bootstrapAsync();
     }, []);
-    console.log("state.appInstallationStatus ||", state.appInstallationStatus);
+    
     return (
         <ReduxProvider store={Store}>
             <AuthContext.Provider value={authContext}>

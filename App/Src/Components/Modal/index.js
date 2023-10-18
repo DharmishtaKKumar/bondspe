@@ -22,15 +22,14 @@ import Country from "./country";
 import State from "./state";
 import AddressProof from "./address-proof";
 import AccountProof from "./account-proof";
-import Relation from "./relation";
+import RelationModal from "./relation";
 import KYCStatusModal from "./kyc-status";
-import TaxProof from "./tax-proof";
-
+import TaxProofModal from "./tax-proof";
 
 
 export {
     WelcomeModal, AMCFilterModal, FundSortModal, FundMangerModal, SIPDatesModal, OrderStatusModal,
     CustomCalender, OrderFilterModal, IndexFundModal, HoldingsFilterModal, Occupation, IncomeSource, Country, State, AddressProof
-    , AccountProof, Relation, KYCStatusModal,TaxProof
+    , AccountProof, RelationModal, KYCStatusModal,TaxProofModal
 }
 

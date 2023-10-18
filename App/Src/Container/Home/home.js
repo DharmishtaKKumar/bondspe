@@ -26,6 +26,7 @@ import { TabHeader } from '../../Components/Header';
 import { Calculator } from '../../Components/Calculator';
 import { _findGoalName, _getGoalList } from '../../../Helper/api';
 import { Service } from '../../../Service';
+import { _getSignupProgress } from '../../../Helper';
 
 
 // fund data
@@ -136,9 +137,28 @@ export default function Home() {
     const [kycData, setKycData] = useState(null);   // KYC status related data object
 
     useEffect(() => {
+        _getSignupProgress();
         SplashScreen.hide();
         _getGoalList();
+        _getGeneralData();
     }, [])
+
+        // API - get general data
+        async function _getGeneralData() {
+            let is_get = true;
+            let api = 'general/get';
+            let params = null;
+            try {
+                let response = await Service(is_get, api, params);
+                if (response.status_code == 200) {
+                    Store.dispatch({ type: 'GENERAL_KYC_INFO', data: response.data });
+                } else {
+                    // Toast.show({ type: 'failure', text1: response.message });
+                }
+            } catch (error) {
+                console.log('api error')
+            }
+        }
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
@@ -185,6 +205,7 @@ export default function Home() {
     // handle kyc card navigation
     async function _handleKyc() {
         navigation.navigate('verifypan');
+        // navigation.navigate('nomineeDetail', { status: true });
     }
 
     // handle welcome modal
@@ -202,7 +223,6 @@ export default function Home() {
     // handle learn index fund
     function _handleLearn() {
         setShowIndexFundModal(true);
-
     }
 
     // handel indexFund modal
