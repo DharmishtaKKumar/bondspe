@@ -2,14 +2,15 @@
 /* File : login.js
  * Description : login screen for the app
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations :@react-navigation/native,react-native-splash-screen,react-native-toast-message
  * version : v1.1
 */
 
 import React, { useState, useEffect, useRef } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, SafeAreaView, KeyboardAvoidingView, Keyboard, Platform, Alert } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, SafeAreaView, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import SplashScreen from 'react-native-splash-screen';
+import Toast  from 'react-native-toast-message';
 
 // manual import
 import { Service } from '../../../Service';
@@ -17,11 +18,12 @@ import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { Styles, CONSTANTS } from '../../../Theme';
 import { PhoneInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
+import { ToastView } from '../../Components/Toast';
 
 
 export default function Login(props) {
 
-    const isFocused= useIsFocused();
+    const isFocused = useIsFocused();
     // useRef and navigation  variables
     const phoneRef = useRef();
     const navigation = useNavigation();
@@ -33,20 +35,17 @@ export default function Login(props) {
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
 
-
-
-
     // hide splashScreen 
     useEffect(() => {
-		const subscribe = navigation.addListener('focus', () => {
+        const subscribe = navigation.addListener('focus', () => {
             SplashScreen.hide();
-			setTimeout(() => {
+            setTimeout(() => {
                 phoneRef.current.focus();
             }, 800);
-		})
-        
-		return subscribe;
-	}, [isFocused]);
+        })
+
+        return subscribe;
+    }, [isFocused]);
 
 
     // clear phone error and handle get otp
@@ -78,16 +77,16 @@ export default function Login(props) {
             _login();
         };
     };
-    
+
     // validate 
     function _validate() {
         if (!phone) {
             phoneRef.current.focus();
-            setPhoneError('Phone number can not be empty.');
+            setPhoneError('Phone number can not be empty');
             return false;
         } else if (phone.length != 10) {
             phoneRef.current.focus();
-            setPhoneError('Phone number can only be ten digits.');
+            setPhoneError('Phone number can only be ten digits');
             return false;
         }
         return true;
@@ -100,35 +99,32 @@ export default function Login(props) {
 
     // API - auth login
     async function _login() {
-        let country_code= '+91';
-        let get= false;
-        let api= 'auth/get-login-otp';
+        let country_code = '+91';
+        let get = false;
+        let api = 'auth/get-login-otp';
         let token = null;
         let params = {
             country_code: country_code,     // ==>> Mandatory fields
-            phone_number:  phone,       // ==>> Mandatory fields
+            phone_number: phone,       // ==>> Mandatory fields
             type: null,     //? 'RESET' -To reset app PIN,   'null' -For normal flow
         };
 
         try {
             let response = await Service(get, api, params, token, true);
-
-            console.log("LogIn response ||", JSON.stringify(response));
             if (response.status_code == 200) {
                 navigation.navigate('verifyotp', { type: 1, phone: phone, isLogin: true, isReset: false });
             } else {
                 if (response.status_code != 400) {
-                    Alert.alert('Failed', response.message);
-                    console.log("log-in Failed !!! ||", response.message);
+                    Toast.show({ type: 'failure', text1: response.message });  
                 };
 
                 //  mobile number is not registered on FINVESTO, navigate to sigUp flow
                 if (response.status_code == 400 && response?.data?.flow == 'SIGNUP') {
-                    navigation.replace('signup', {phone: phone});
+                    navigation.replace('signup', { phone: phone });
                 };
             };
 
-            setTimeout(()=>{
+            setTimeout(() => {
                 setApiLoading(false);
             }, 500)
 
@@ -180,7 +176,7 @@ export default function Login(props) {
                             onSubmitEditing={() => _handleGetOtp()}
                             onChangeText={(value) => {
                                 setPhone(value);
-                            }}      
+                            }}
                         />
                     </View>
                 </ScrollView>
@@ -206,6 +202,9 @@ export default function Login(props) {
                     </View>
                 </View>
             </KeyboardAvoidingView>
+
+            {/* toast modal */}
+            <ToastView />
         </SafeAreaView >
     )
 }

@@ -177,26 +177,17 @@ export default function Home() {
         }
     }
 
- 
-
-    // handel goal navigation
+    // handle goal navigation
     function _handleGoalNavigation() {
         navigation.navigate('lifegoals');
     }
 
-
-    // handel kyc card navigation
+    // handle kyc card navigation
     async function _handleKyc() {
-        auth_token = await Store.getState().Reducer.USER_TOKEN;
-        console.log('user token ::=>', auth_token);
-        if (auth_token == null) {
-            signOut(false);
-        } else {
-            navigation.navigate('verifypan');
-        }
+        navigation.navigate('verifypan');
     }
 
-    // handel welcome modal
+    // handle welcome modal
     async function _handleWelcomeModal() {
         let today_date = new Date().toLocaleDateString();
         let welcome_modal_date = await EncryptedStorage.getItem('@WELCOME_MODAL');
@@ -204,12 +195,11 @@ export default function Home() {
             setShowWelcomeModal(true);
             await EncryptedStorage.setItem('@WELCOME_MODAL', today_date);
         } else {
-
             setShowWelcomeModal(false);
         }
     }
 
-    // handel learn index fund
+    // handle learn index fund
     function _handleLearn() {
         setShowIndexFundModal(true);
 

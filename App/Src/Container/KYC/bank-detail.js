@@ -123,7 +123,6 @@ export default function BankDetails(props) {
 
     // handle account type selection 
     const _handleSelectAccountType = (data, type) => {
-        // console.log('selected item data  ::=>', data, type);
         if (type == 1) {
             setAccountType(data);
         } else if (type == 2) {
@@ -159,12 +158,11 @@ export default function BankDetails(props) {
             return false;
         }
         else if (isKycComplaint === false) {
-            // if (accountProof.length === 0) {     //? Validation removed for Bank account proof dropDown
-            //     setAccountProofError('Account proof document is required');
-            //     // accountProofRef.current.focus();      //? accountProof section is dropDown so "accountProofRef.current.focus()" is getting undefined error
-            //     return false;
-            // } else 
-            if (bankDoc.length === 0) {
+            if (accountProof.length === 0) {
+                setAccountProofError('Account proof document is required');
+                // accountProofRef.current.focus();      //? accountProof section is dropDown so "accountProofRef.current.focus()" is getting undefined error
+                return false;
+            } else if (bankDoc.length === 0) {
                 setBankDocError('Please upload the document');
                 return false;
             }
@@ -176,7 +174,6 @@ export default function BankDetails(props) {
     //handling document file input
     function _handleFileSelect(data, type) {
         if (type == 1) {
-            // console.log('dd ||',data)
             setBankDoc(data);
         }
     };
@@ -196,18 +193,6 @@ export default function BankDetails(props) {
         setAccountProofError('');
     };
 
-    //TODO: INITIAL SETTING done for testing purpose
-    // async function _getProgressData() {
-    //     let updated_data= await _getSignupProgress();
-
-    //     if (updated_data.status_code === 200) {     
-    //         setBankDoc(updated_data.data.kyc_data?.bank_proof_url);
-    //         setAccountNo(updated_data.data.kyc_data?.bank_details?.account_number);
-    //         setName(updated_data.data.kyc_data?.bank_details?.account_holder_name);
-    //         setAccountType(updated_data.data.kyc_data?.bank_details?.account_type_id);
-    //         setIfsc(updated_data.data.kyc_data?.bank_details?.ifsc);
-    //     };
-    // };
 
     // API - handle personal details
     async function _updateBankDetails() {
@@ -358,7 +343,7 @@ export default function BankDetails(props) {
                             {
                                 (isKycComplaint == false) &&
                                 <Fragment>
-                                    {/* <View style={[Styles.paddingHorizontal16]}>     //? Bank account proof removed for current phase
+                                    <View style={[Styles.paddingHorizontal16]}>
 
                                         <Dropdown label={'Bank account proof*'}
                                             // data={}
@@ -367,10 +352,10 @@ export default function BankDetails(props) {
                                             placeholder={'Select'}
                                             error={accountProofError}
                                             onSelect={(id, status) => _handleDropdown(id, status, 1)} />
-                                    </View> */}
+                                    </View>
 
                                     < FileSelector
-                                        label={"Upload Bank account proof*(max. 5mb) "}
+                                        label={"Upload*(max. 5mb) "}
                                         fileName={bankDoc}
                                         type={1}
                                         docType={'image'}

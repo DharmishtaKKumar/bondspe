@@ -33,8 +33,8 @@ function Funds() {
     const [amcFilterModalVisible, setAmcFilterModalVisible] = useState(false);
     const [returnsFilterModalVisible, setReturnsFilterModalVisible] = useState(false);
     const [searchResults, setSearchResult] = useState([]);
-    const [apiLoading, setApiLoading] = useState(false);
-    const [pageNum, setPageNum] = useState(0);
+    const [apiLoading, setApiLoading] = useState(true);
+    const [pageNum, setPageNum] = useState(1);
     const [amcFilterData, setAmcFilterData] = useState([]);
     const [pageLoading, setPageLoading] = useState(false);
     const [endReached, setEndReached] = useState(false);
@@ -43,10 +43,17 @@ function Funds() {
 
     // console.log('amcFilterData...', amcFilterData)
     // get initial data
-    useEffect(() => {
-        _getExploreFundList();
+    useEffect(()=> {
         _getAMCfilterData();
+        _getExploreFundList();
     }, []);
+
+    useEffect(() => {
+        if (pageNum != 1) {
+            _getExploreFundList();
+        }
+        
+    }, [setPageNum]);
 
 
     // handling filter visibility
@@ -83,20 +90,22 @@ function Funds() {
 
     // handling the pagination
     const _handlepagination = () => {
+            
         if (pageLoading == false && endReached == false) {
+            console.log('Pagination :: ',pageNum)
             setPageNum(pageNum + 1);
             setPageLoading(true);
         }
     }
 
-    // get explore data
+    // API : get explore data
     async function _getAMCfilterData() {
         let is_get = true;
         let api = 'scheme/filter-data';
         let auth_token = null;
         let params = null;
         try {
-            setApiLoading(true)
+            
             let response = await Service(is_get, api, params, auth_token);
             // console.log('this is explore data ::=>', response.data.amc);
             if (response.status_code == 200) {
@@ -104,39 +113,44 @@ function Funds() {
             } else {
                 setAmcFilterData('');
             }
-            setApiLoading(false)
         } catch (error) {
-            setApiLoading(false);
             console.log('api error')
-
         }
     }
 
-    // get explore fund
+    // API : Fund list
     async function _getExploreFundList() {
+        console.log('pageNum ::',pageNum)
+        let fund_data = fundData;
         let is_get = false;
         let api = 'scheme/list';
         let auth_token = null;
         let params = {
-            page_num: 1,
+            page_num: pageNum,
             page_size: 10,
             scheme_name: ""
         };
 
         try {
             let response = await Service(is_get, api, params, auth_token);
-            // console.log('explore fund list data', response.data.funds);
+            console.log('explore fund list data', response.status_code, pageNum);
             if (response.status_code == 200) {
-                setFundData(response.data.funds)
+                setFundData(fund_data.concat(response.data.funds));
+                
+                // setFundData(...fundData, response.data.funds);
+                setPageLoading(false);
+                setApiLoading(false);
+                console.log(fund_data.concat(response.data.funds).length);
             } else {
 
             }
+            
         } catch (error) {
             console.log('api error')
         }
     }
 
-    // handle search 
+    // API : Scheme search
     async function _handleSearch(data) {
         setSearchQuery(data);
         // console.log('search query data ::=>', data.length);
@@ -171,7 +185,6 @@ function Funds() {
         } catch (error) {
             setApiLoading(false)
             console.log('api error')
-
         }
 
     }
@@ -188,7 +201,6 @@ function Funds() {
             <View style={[Styles.position, Styles.marginTop40, Styles.paddingHorizontal16, Styles.paddingTop16, (searchResults.length > 0) && Styles.activeZindex]}>
                 <View style={[Styles.paddingBottom16]}>
                     <SearchInput value={searchQuery}
-                        // onChange={_handleSearch}
                         onChange={(val) => setSearchQuery(val)}
                         list={searchResults}
                         onPressFund={_handleFund} />
@@ -198,12 +210,10 @@ function Funds() {
             <View style={[Styles.flexOne, Styles.marginTop70, Styles.paddingHorizontal16]}>
 
                 {
-                    (apiLoading) == true ? (
+                    (apiLoading) == true ? 
                         <ActivityIndicators />
-                    )
-                        :
-
-                        <View>
+                    :
+                        <Fragment>
                             {
                                 (searchQuery.length > 0 && searchResults.length == 0) ?
                                     <View style={[Styles.fullHeight]}>
@@ -211,7 +221,7 @@ function Funds() {
                                             title={"No result found !"}
                                             message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
                                     </View>
-                                    :
+                                :
                                     <Fragment>
                                         <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop8, Styles.paddingBottom4]}>
                                             <Fragment>
@@ -254,7 +264,6 @@ function Funds() {
                                             contentContainerStyle={Styles.flexGrowOne}
                                             showsVerticalScrollIndicator={false}>
 
-                                            {/* <FundCard/> */}
                                             <View style={[Styles.paddingVertical16, Styles.flexOne]}>
                                                 <FlatList data={(searchQuery.length > 0 && searchResults.length > 0) ? searchResults : fundData}
                                                     bounces={false}
@@ -263,8 +272,12 @@ function Funds() {
                                                     keyExtractor={(item, i) => `key-${i}`}
                                                     contentContainerStyle={[Styles.marginBottom86]}
                                                     scrollEnabled={searchQuery != null ? false : true}
-                                                    onEndReachedThreshold={0.7}
-                                                    onEndReached={_handlepagination}
+                                                    onEndReachedThreshold={0.9}
+                                                    onEndReached={()=>{
+                                                        console.log('1111');
+                                                        _handlepagination();
+                                                    }}
+                                                    
                                                     ListEmptyComponent={() => {
                                                         return (
                                                             <View style={[Styles.alignItemsCenter]}>
@@ -275,6 +288,7 @@ function Funds() {
                                                         )
                                                     }}
                                                     renderItem={({ item, index }) => {
+                                                        // console.log('item :: ',item)
                                                         return (
                                                             <FundCard data={item}
                                                                 type={1} />
@@ -310,7 +324,7 @@ function Funds() {
                                         </ScrollView>
                                     </Fragment>
                             }
-                        </View>
+                        </Fragment>
                 }
             </View >
 

@@ -111,6 +111,7 @@ function AreaChart(props) {
     const [data, setData] = useState(props.data);
     const [permissableX, setPermissableX] = useState(0);
 
+    // console.log('chartdata......, ', data)
 
     // console.log('data', data)
     useEffect(() => {
@@ -124,6 +125,7 @@ function AreaChart(props) {
         for (let i = 0; i < data.length; i++) {
             temp_array.push({ 'x': i, 'y': data[i] });
         }
+        // console.log('rempy areey', temp_array)
         setChartData(temp_array);
         // console.log('temp_array :=>', temp_array);
     }, [props.data]);

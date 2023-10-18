@@ -11,6 +11,7 @@ import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, Alert } fr
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { Camera, useCameraDevices } from 'react-native-vision-camera';
+import  Toast  from "react-native-toast-message";
 
 // manual imports
 import { Service, AwsService } from "../../../Service";
@@ -20,6 +21,7 @@ import { Statusbar } from '../../Components/Banner';
 import { VideoCard } from "../../Components/Video";
 import { KYCStepProgressCard } from "../../Components/Cards";
 import { PrimaryButton } from '../../Components/Button';
+import { ToastView } from "../../Components/Toast";
 
 export default function IpvScreen(props) {
     const [hasPermission, setHasPermission] = useState(false);
@@ -112,22 +114,30 @@ export default function IpvScreen(props) {
 
     // start recording function
     async function _startRecording() {
-        await cameraRef.current.startRecording({
+        cameraRef.current.startRecording({
             onRecordingError: (error) => {
                 console.error("Recording failed_ERR ------- ", error);
                 _stopRecording();
             },
-            onRecordingFinished: (video) => {
-                // console.log("Video ||", video);
+            onRecordingFinished:  (video) => {
+                const path = video.path
+                //  CameraRoll.save(`file://${path}`, {
+                //   type: 'video',
+                // })
                 setVideoFile(video);
                 setApiLoading(false);
+                console.log('PATH :: ',path)
             },
+            // onRecordingFinished: (video) => {
+            //     console.log("Video ||", video);
+               
+            // },
         }),
             isRecording.current = true,
 
             setTimeout(() => {
                 _stopRecording();
-            }, 10000)
+            }, 10000);
     }
 
     // onStop recording
@@ -163,7 +173,7 @@ export default function IpvScreen(props) {
     function _handleButton() {
         // console.log("veido ||", videoFile);
         if (videoFile != null) {
-            setApiLoading(true);
+            // setApiLoading(true);
             _getPresignedUrl(videoFile)
         } else {
             _handleRecording();
@@ -184,19 +194,19 @@ export default function IpvScreen(props) {
         try {
             let response = await Service(get, api, params, token);
             let aws_URL = '';
-
+            console.log('response    ----',response);
             if (response.status_code == 200) {
                 aws_URL = response.data.upload_info.url;
                 let uri = response.data.view_info
                 let file_param = {
-                    uri: file.path,
+                    uri:  `file://+${videoFile.path}`, 
                     type: 'video/mp4',
                     name: 'ipv.mp4'
                 }
-
+               
                 try {
                     let awsResponse = await await AwsService(response.data.upload_info.fields, file_param, aws_URL);
-                    console.log("awsResponse______ ;;", response.data.upload_info.fields, {file_param}, {aws_URL}, JSON.stringify(awsResponse));
+                    console.log("awsResponse______ ;;", awsResponse);
 
                     if (awsResponse.status == 'ok') {
                         // setVideoUrl(uri);
@@ -204,16 +214,18 @@ export default function IpvScreen(props) {
                         // _onSaved(uri);
                     } else {
                         // console.log("else_awsResponse :: ", { awsResponse });
-                        Alert.alert(`AWS_Failed`, awsResponse.message);
+                        Toast.show({ type: 'failure', text1: awsResponse.message });
+                        
                         setApiLoading(false);
                     }
                 } catch (err) {
                     console.log("awsResponse__err :: ", { err });
-                    Alert.alert(`Failed`, 'File upload failed, try again.');
+                    Toast.show({ type: 'failure', text1:`File upload failed, try again.` });
+               
                     setApiLoading(false);
                 }
             } else {
-                Alert.alert(`Failed`, response.message);
+                Toast.show({ type: 'failure', text1:response.message });
                 setApiLoading(false);
             }
         } catch (err) {
@@ -234,15 +246,14 @@ export default function IpvScreen(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log("response_on_videoSubmit ::: ---- ",{token},{params}, JSON.stringify(response) );
-            // console.log("params_on_videoSubmit :: ", params)
 
             if (response.status_code == 200) {
                 // setApiLoading(false);
                 // _generateUrl();
                 // navigation.goBack();
             } else {
-                Alert.alert(`Failed`, "Server is busy. Please try again after a few minutes.");
+                Toast.show({ type: 'failure', text1: "Server is busy. Please try again after a few minutes." });
+               
             };
 
             setApiLoading(false);
@@ -258,64 +269,62 @@ export default function IpvScreen(props) {
             {/* status bar */}
             <Statusbar />
 
-                {
-                    
-                }
-                <ScrollView bounces={false}
-                    overScrollMode={'never'}
-                    keyboardShouldPersistTaps={'always'}
-                    contentContainerStyle={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
-                    showsVerticalScrollIndicator={false}>
 
-                    {/* custom header */}
-                    <CustomHeader type={1}
-                        label={"Account setup"} />
+            <ScrollView bounces={false}
+                overScrollMode={'never'}
+                keyboardShouldPersistTaps={'always'}
+                contentContainerStyle={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
+                showsVerticalScrollIndicator={false}>
 
-                    {/* step card */}
-                    <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
-                        <KYCStepProgressCard totalStep={5}
-                            currentStep={5} />
+                {/* custom header */}
+                <CustomHeader type={1}
+                    label={"Account setup"} />
+
+                {/* step card */}
+                <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
+                    <KYCStepProgressCard totalStep={5}
+                        currentStep={5} />
+                </View>
+
+                {/* content - Label, Description, OTP preview */}
+                <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>In person verification</Text>
+
+                    <View style={[Styles.marginTop8]}>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorLightBlack]}>
+                            Copy the code below clearly on a white paper and hold it up while recording the video
+                        </Text>
                     </View>
 
-                    {/* content - Label, Description, OTP preview */}
-                    <View  style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
-                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>In person verification</Text>
-
-                        <View style={[Styles.marginTop8]}>
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorLightBlack]}>
-                                Copy the code below clearly on a white paper and hold it up while recording the video
-                            </Text>
-                        </View>
-
-                        <View style={[ Styles.width89, Styles.height44, Styles.marginTop16, Styles.borderRadius6, Styles.borderWidth2, Styles.center, {borderStyle: 'dashed', borderCurve: 'circular'}]}>
-                            <Text style={[Styles.poppinsBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorLightBlack]}>
-                                {otp}
-                            </Text>
-                        </View>
+                    <View style={[Styles.width89, Styles.height44, Styles.marginTop16, Styles.borderRadius6, Styles.borderWidth2, Styles.center, { borderStyle: 'dashed', borderCurve: 'circular' }]}>
+                        <Text style={[Styles.poppinsBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorLightBlack]}>
+                            {otp}
+                        </Text>
                     </View>
+                </View>
 
-                    {/* video section */}
-                    <View style={[Styles.marginTop16, Styles.paddingHorizontal16, (showFullScreen) && [Styles.position, Styles.bottom0, Styles.fullHeight, Styles.fullWidth, Styles.center]]}>
-                        {
-                            ((hasPermission === false) || (device == undefined || device == null)) ?
-                                <View style={[Styles.width328, Styles.height336, Styles.center, Styles.backgroundColorDarkGrey]}>
-                                    {   
-                                        (cameraLoader) ?  // loader while checking permission
-                                            <>
-                                                <ActivityIndicator color={COLORS.BLUE} size={'large'} style={[Styles.marginBottom8]} />
-                                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorBlack, Styles.textAlignCenter]}>
-                                                    Checking permissions...
-                                                </Text>
-                                            </>
+                {/* video section */}
+                <View style={[Styles.marginTop16, Styles.paddingHorizontal16, (showFullScreen) && [Styles.position, Styles.bottom0, Styles.fullHeight, Styles.fullWidth, Styles.center]]}>
+                    {
+                        ((hasPermission === false) || (device == undefined || device == null)) ?
+                            <View style={[Styles.width328, Styles.height336, Styles.center, Styles.backgroundColorDarkGrey]}>
+                                {
+                                    (cameraLoader) ?  // loader while checking permission
+                                        <>
+                                            <ActivityIndicator color={COLORS.BLUE} size={'large'} style={[Styles.marginBottom8]} />
+                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorBlack, Styles.textAlignCenter]}>
+                                                Checking permissions...
+                                            </Text>
+                                        </>
 
                                         :   // permission required  warning text
-                                            <View style={[Styles.width290, Styles.marginTop8]}>
-                                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorBlack, Styles.textAlignCenter]}>
-                                                    Camera and Microphone permissions required to continue.
-                                                </Text>
-                                            </View>
-                                    }
-                                </View>
+                                        <View style={[Styles.width290, Styles.marginTop8]}>
+                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorBlack, Styles.textAlignCenter]}>
+                                                Camera and Microphone permissions required to continue.
+                                            </Text>
+                                        </View>
+                                }
+                            </View>
 
                             : (videoFile == null) ?
                                 <Camera style={[Styles.width328, Styles.height336, Styles.backgroundColorBlack]}
@@ -326,15 +335,15 @@ export default function IpvScreen(props) {
                                     audio={true}
                                     onError={onError}
                                     ref={cameraRef}
-                                    videoStabilizationMode={'off'}/>
-                            
-                            :
+                                    videoStabilizationMode={'off'} />
+
+                                :
                                 // <View style={[Styles.width328, Styles.height336, {backgroundColor: 'red'}]} />
-                                <VideoCard 
-                                // type={2}
+                                <VideoCard
+                                    // type={2}
                                     ref={playerRef}
-                                    style={[Styles.width328, Styles.height336, Styles.flexOne]} 
-                                    videoSource={{ uri: `${videoFile.path}` }}
+                                    style={[Styles.width328, Styles.height336, Styles.flexOne]}
+                                    videoSource={{ uri: `file://+${videoFile.path}` }}
                                     fullScreen={showFullScreen}
                                     isPause={isPaused}
                                     onChangeFullScreen={(val) => {
@@ -344,96 +353,99 @@ export default function IpvScreen(props) {
                                         // console.log("x ||", x);
                                         setPausedStatus(x);
                                     }}
-                                    />
-                        }
-                        
-                        {   // FRAME
-                            (second > 0) &&     // frame while recording
-                                <View style={[Styles.width328, Styles.height336, Styles.spaceBetween, Styles.position, Styles.bottom0, Styles.right16, Styles.padding24]}>
-                                    {/* top section */}
-                                    <View style={[Styles.row, Styles.height31, Styles.fullWidth, Styles.spaceBetween]}>
-                                        <View style={[Styles.heightWidth31, Styles.backgroundTransparent, Styles.borderTopWidth2, Styles.borderLeft2, Styles.borderColorWhite]} />
+                                />
+                    }
 
-                                        {/* timer */}
-                                        <View style={[Styles.marginTopMinus16]}>
-                                            <View style={[Styles.borderRadius4, Styles.width89, Styles.padding4, Styles.center, { backgroundColor: 'rgba(18, 18, 18, 0.20)' }]}>
-                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorWhite, Styles.textAlignCenter]}>
-                                                    00:{second < 10 ? '0' : ''}{second} sec
-                                                </Text>
-                                            </View>
-                                        </View>
+                    {   // FRAME
+                        (second > 0) &&     // frame while recording
+                        <View style={[Styles.width328, Styles.height336, Styles.spaceBetween, Styles.position, Styles.bottom0, Styles.right16, Styles.padding24]}>
+                            {/* top section */}
+                            <View style={[Styles.row, Styles.height31, Styles.fullWidth, Styles.spaceBetween]}>
+                                <View style={[Styles.heightWidth31, Styles.backgroundTransparent, Styles.borderTopWidth2, Styles.borderLeft2, Styles.borderColorWhite]} />
 
-                                        <View style={[Styles.heightWidth31, Styles.backgroundTransparent, Styles.borderTopWidth2, Styles.borderRight2, Styles.borderColorWhite]} />
-                                    </View>
-
-                                    {/* bottom section */}
-                                    <View style={[Styles.row, Styles.height31, Styles.fullWidth, Styles.spaceBetween]}>
-                                        <View style={[Styles.heightWidth31, Styles.backgroundTransparent, Styles.borderBottomWidth2, Styles.borderLeft2, Styles.borderColorWhite]} />
-
-                                        <View style={[Styles.heightWidth31, Styles.backgroundTransparent, Styles.borderBottomWidth2, Styles.borderRight2, Styles.borderColorWhite]} />
-                                    </View>
-
-                                    {/* REC tag  */}
-                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.position, Styles.top6, Styles.right12]}>
-                                        <View style={[Styles.heightWidth10, Styles.borderRadius10, Styles.backgroundColorRed, Styles.alignSelfCenter, Styles.marginRight4]} />
-                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight17, Styles.colorSmokeWhite, Styles.textAlignCenter]}>REC</Text>
+                                {/* timer */}
+                                <View style={[Styles.marginTopMinus16]}>
+                                    <View style={[Styles.borderRadius4, Styles.width89, Styles.padding4, Styles.center, { backgroundColor: 'rgba(18, 18, 18, 0.20)' }]}>
+                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorWhite, Styles.textAlignCenter]}>
+                                            00:{second < 10 ? '0' : ''}{second} sec
+                                        </Text>
                                     </View>
                                 </View>
-                        }
-                    </View>
 
-                    { // note for video recording
-                        (videoFile == null) ?
-                            <View style={[Styles.marginTop14, Styles.paddingHorizontal16]}>
-                                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlue]}>
-                                    Note:{' '}
-                                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorLiteLightGrey]}>
-                                        Video recording should be minimum 10 sec. It should be clear too. Otherwise, chances of getting rejection is high.
-                                    </Text>
-                                </Text>
+                                <View style={[Styles.heightWidth31, Styles.backgroundTransparent, Styles.borderTopWidth2, Styles.borderRight2, Styles.borderColorWhite]} />
                             </View>
-                        
+
+                            {/* bottom section */}
+                            <View style={[Styles.row, Styles.height31, Styles.fullWidth, Styles.spaceBetween]}>
+                                <View style={[Styles.heightWidth31, Styles.backgroundTransparent, Styles.borderBottomWidth2, Styles.borderLeft2, Styles.borderColorWhite]} />
+
+                                <View style={[Styles.heightWidth31, Styles.backgroundTransparent, Styles.borderBottomWidth2, Styles.borderRight2, Styles.borderColorWhite]} />
+                            </View>
+
+                            {/* REC tag  */}
+                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.position, Styles.top6, Styles.right12]}>
+                                <View style={[Styles.heightWidth10, Styles.borderRadius10, Styles.backgroundColorRed, Styles.alignSelfCenter, Styles.marginRight4]} />
+                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight17, Styles.colorSmokeWhite, Styles.textAlignCenter]}>REC</Text>
+                            </View>
+                        </View>
+                    }
+                </View>
+
+                { // note for video recording
+                    (videoFile == null) ?
+                        <View style={[Styles.marginTop14, Styles.paddingHorizontal16]}>
+                            <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlue]}>
+                                Note:{' '}
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorLiteLightGrey]}>
+                                    Video recording should be minimum 10 sec. It should be clear too. Otherwise, chances of getting rejection is high.
+                                </Text>
+                            </Text>
+                        </View>
+
                         : showFullScreen ? null
 
-                        :   // Re-record && Preview button
+                            :   // Re-record && Preview button
                             <View style={[Styles.row, Styles.fullWidth, Styles.spaceBetween, Styles.marginTop8, Styles.paddingHorizontal16]}>
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                     style={[Styles.row, Styles.alignItemsCenter]}
                                     onPress={() => _recordAgain()}>
-                                        <Icon name={'re-record'} 
-                                            color={COLORS.BLUE} 
-                                            style={[Styles.fontSize16, Styles.marginRight4]} />
+                                    <Icon name={'re-record'}
+                                        color={COLORS.BLUE}
+                                        style={[Styles.fontSize16, Styles.marginRight4]} />
 
-                                        <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight21, Styles.colorBlue, Styles.underLine]}>
-                                            Re - record
-                                        </Text>
+                                    <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight21, Styles.colorBlue, Styles.underLine]}>
+                                        Re - record
+                                    </Text>
                                 </TouchableOpacity>
 
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                     disabled={!isPaused}
                                     style={[Styles.row, Styles.alignItemsCenter, !isPaused && Styles.opacity48]}
                                     onPress={() => _onPreview()}>
-                                        <Icon name={'video-preview'} 
-                                            color={COLORS.BLUE} 
-                                            style={[Styles.fontSize16, Styles.marginRight4]} />
+                                    <Icon name={'video-preview'}
+                                        color={COLORS.BLUE}
+                                        style={[Styles.fontSize16, Styles.marginRight4]} />
 
-                                        <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight21, Styles.colorBlue]}>
-                                            Preview
-                                        </Text>
+                                    <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight21, Styles.colorBlue]}>
+                                        Preview
+                                    </Text>
                                 </TouchableOpacity>
                             </View>
-                    }
-                </ScrollView>
-                
+                }
+
                 {
                     (showFullScreen === false) &&
-                        <View style={[ Styles.paddingHorizontal16, Styles.paddingBottom14, [(second > 0 || apiLoading || loading) && Styles.opacity48] ]}>
-                            <PrimaryButton label={(videoFile == null) ? 'Record video' : 'Save & continue'}
-                                loading={apiLoading || loading}
-                                isDisabled={(second > 0 || apiLoading || loading)}
-                                onPress={() => {!hasPermission ? _requestPermission() : _handleButton()}} />
-                        </View>
+                    <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14,Styles.marginTop24, [(second > 0 || apiLoading || loading) && Styles.opacity48]]}>
+                        <PrimaryButton label={(videoFile == null) ? 'Record video' : 'Save & continue'}
+                            loading={apiLoading || loading}
+                            isDisabled={(second > 0 || apiLoading || loading)}
+                            onPress={() => { !hasPermission ? _requestPermission() : _handleButton() }} />
+                    </View>
                 }
+               <ToastView/>
+            </ScrollView>
+
+
         </SafeAreaView>
     )
 }

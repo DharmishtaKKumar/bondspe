@@ -2,7 +2,7 @@
 /* File : forgot-pin.js
  * Description : forgot pin screen for the app
  *  Author URI : https://evoqins.com
- * Integrations : NA
+ * Integrations : @react-navigation/native
  * Version : v1.1
 */
 
@@ -12,7 +12,7 @@ import { useNavigation } from "@react-navigation/native";
 
 // manual import
 import { AuthBanner, Statusbar } from '../../Components/Banner';
-import { Styles, COLORS, CONSTANTS } from '../../../Theme';
+import { Styles, CONSTANTS } from '../../../Theme';
 import { PhoneInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 
@@ -64,11 +64,11 @@ export default function ForgotPin() {
     function _validate() {
         if (!phone) {
             phoneRef.current.focus();
-            setPhoneError('Phone number can not be empty.');
+            setPhoneError('Phone number can not be empty');
             return false;
         } else if (phone.length != 10) {
             phoneRef.current.focus();
-            setPhoneError('Phone number can only be ten digits.');
+            setPhoneError('Phone number can only be ten digits');
             return false;
         }
         return true;

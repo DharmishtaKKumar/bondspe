@@ -10,6 +10,8 @@ import axios from 'axios';
 
 // AWS service 
 var awsService = async function (params, file, url) {
+
+    console.log('params, file, url ::=>',file)
     try {
 
         let AWS_BASE_URL = url;
@@ -38,7 +40,7 @@ var awsService = async function (params, file, url) {
         };
 
         // api call
-        return await await axios(config)
+        return  await axios(config)
             .then(function (response) {
                 console.log("response in AWS ::", JSON.stringify(response));
                 return ({ status: 'ok' }); // when successful
