@@ -7,7 +7,7 @@
     Version: V1.1
 */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { SafeAreaView, KeyboardAvoidingView, ScrollView, View, Text, TouchableOpacity, Keyboard, Platform } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import EncryptedStorage from 'react-native-encrypted-storage';
@@ -19,12 +19,17 @@ import { Styles, CONSTANTS } from '../../../Theme';
 import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
+import { AuthContext } from '../../../Navigator/route';
 import { ToastView } from "../../Components/Toast";
 
 export default function VerifyOtp(props) {
 
     // navigation variable
     const navigation = useNavigation();
+
+
+    // context variable
+    const { unlock } = useContext(AuthContext);
 
     // useState variable
     const [otp, setOtp] = useState('');
@@ -50,6 +55,9 @@ export default function VerifyOtp(props) {
         return unsubscribe;
 
     }, [navigation]);
+
+
+
 
     useEffect(() => {
         setOtpError('');
@@ -120,7 +128,10 @@ export default function VerifyOtp(props) {
     };
 
     async function _navigateToUnlock(refresh_token) {
-        await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
+        console.log('navigation to unlock screen')
+        // await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
+        // unlock(refresh_token);
+
         navigation.replace('unlock', {
             token: refresh_token,
             isLoggedIn: true,

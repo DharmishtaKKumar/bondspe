@@ -80,7 +80,10 @@ export default function Dropdown(props) {
     // handle dropdown modal
     const _handleModal = (status) => {
         setShowModal(status);
-        props.updateModalStatus(status);
+        // new block
+        if (props.updateModalStatus != undefined) {
+            props.updateModalStatus(status);
+        }
     }
 
     // handle close modal

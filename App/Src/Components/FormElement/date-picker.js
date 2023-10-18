@@ -21,6 +21,7 @@ export default function DatePicker(props) {
     // useState variables
     const [calendarVisible, setCalendarVisible] = useState(false);
     const [maxDate, setMaxDate] = useState(props.maxDate);
+    const [minDate, setMinDate] = useState(props.minDate);
     const [dateofbirth, setDateofbirth] = useState(props.value);
 
     useEffect(() => {
@@ -34,8 +35,14 @@ export default function DatePicker(props) {
             let max_date = new Date(year, month, day);
             setMaxDate(max_date);
         }
+        console.log('max data ::=>',props.maxDate)
 
-    }, [props.maxDate]);
+        if (props.minDate) {
+            console.log('this is mindate ::=>', props.minDate);
+            setMinDate(props.minDate);
+        }
+
+    }, [props.maxDate, props.minDate]);
 
     useEffect(() => {
         setDateofbirth(props.value);
@@ -110,6 +117,7 @@ export default function DatePicker(props) {
                     selectedType={props.type}
                     initialDate={maxDate}   // to show 18 years ago
                     maxDate={maxDate}   // to avoid selecting under 18 years
+                    minDate={minDate}
                     onClose={_closeCalendar}
                     onConfirm={_confirmDate} />
             }
