@@ -3,7 +3,7 @@
     File: search-input.js
     Description: file for search input box 
     Author URI : https://evoqins.com
-    Integration: NA
+    Integration: react-native-autocomplete-input
     Version: V1.1
 */
 
@@ -15,13 +15,11 @@ import Autocomplete from 'react-native-autocomplete-input';
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 
-
 export default function SearchInput(props) {
 
     //useState variables
     const [fundsData, setFundsData] = useState(props.list);
 
-    console.log('list', fundsData)
     useEffect(() => {
         setFundsData(props.list);
     }, [props.list]);
@@ -76,25 +74,26 @@ export default function SearchInput(props) {
                 placeholder='Search with fund name'
                 placeholderTextColor={COLORS.LITE_GREY}
                 inputContainerStyle={[Styles.borderRadius16]}
-                flatListProps={{
-                    keyExtractor: (_, idx) => idx,
-                    renderItem: ({ item, index }) => {
-                        return (
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => _handleFund(item.mf_id)}>
-                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack, index != fundsData.length - 1 && Styles.marginBottom8]}
-                                    numberOfLines={2}>
-                                    {item.title}
-                                </Text>
-                            </TouchableOpacity>
-                        )
-                    },
-                    style: [Styles.borderRadius8, Styles.borderWidth1, , Styles.marginTop8, Styles.maxHeightFull70],
-                    contentContainerStyle: [Styles.padding16, Styles.borderWidth1, Styles.borderRadius8, Styles.backgroundColorWhite],
-                    overScrollMode: 'never',
-                    showsVerticalScrollIndicator: false,
-                    keyboardShouldPersistTaps: 'always'
-                }} />
+                // flatListProps={{
+                //     keyExtractor: (_, idx) => idx,
+                //     renderItem: ({ item, index }) => {
+                //         return (
+                //             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                //                 onPress={() => _handleFund(item.mf_id)}>
+                //                 <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack, index != fundsData.length - 1 && Styles.marginBottom8]}
+                //                     numberOfLines={2}>
+                //                     {item.title}
+                //                 </Text>
+                //             </TouchableOpacity>
+                //         )
+                //     },
+                //     style: [Styles.borderRadius8, Styles.borderWidth1, , Styles.marginTop8, Styles.maxHeightFull70],
+                //     contentContainerStyle: [Styles.padding16, Styles.borderWidth1, Styles.borderRadius8, Styles.backgroundColorWhite],
+                //     overScrollMode: 'never',
+                //     showsVerticalScrollIndicator: false,
+                //     keyboardShouldPersistTaps: 'always'
+                // }} 
+                />
         </View>
     )
 }
