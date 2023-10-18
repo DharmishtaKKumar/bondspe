@@ -59,7 +59,7 @@ export default function InvestedSipCard(props) {
                 <View style={[Styles.row]}>
                     {
                         (props.symbol != null) &&
-                        <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.InterMedium, Styles.colorBlack]}>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.interMedium, Styles.colorBlack]}>
                             {props.symbol} {''}
                         </Text>
                     }
@@ -114,7 +114,7 @@ export default function InvestedSipCard(props) {
                             Amount
                         </Text>
                         <View style={[Styles.row]}>
-                            <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.InterMedium, Styles.colorBlack]}>
+                            <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.interMedium, Styles.colorBlack]}>
                                 ₹ {''}
                             </Text>
                             <Text style={[Styles.fontSize16, Styles.poppinsSemiBold, Styles.lineHeight26, Styles.colorBlack]}>

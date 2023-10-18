@@ -44,7 +44,7 @@ function FundCard(props) {
                 <View style={[Styles.row]}>
                     {
                         (props.symbol != null) &&
-                        <Text style={[Styles.fontSize12, Styles.paddingTop2, Styles.lineHeight20, Styles.InterMedium, Styles.colorBlack]} >
+                        <Text style={[Styles.fontSize12, Styles.paddingTop2, Styles.lineHeight20, Styles.interMedium, Styles.colorBlack]} >
                             {props.symbol} {''}
                         </Text>
                     }

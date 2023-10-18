@@ -135,7 +135,7 @@ console.log("NEW !!!!!!!", JSON.stringify(quizData[1]));
                             prefixValue={'1. '}
                             selectedItem={selectedRiskStatus}
                             itemStyle={[Styles.marginTop8, Styles.marginBottom8]}
-                            textStyle={[Styles.InterMedium]}
+                            textStyle={[Styles.interMedium]}
                             onSelectItem={_handleSelectRiskStatus} />
 
                         {/* on stock going down consistently */}
@@ -146,7 +146,7 @@ console.log("NEW !!!!!!!", JSON.stringify(quizData[1]));
                             numColumns={2}
                             selectedItem={onDropOfStock}
                             itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
-                            textStyle={[Styles.InterMedium]}
+                            textStyle={[Styles.interMedium]}
                             onSelectItem={_handleSelectOnDropOfStock} />
 
                         {/* on stock going down consistently */}
@@ -157,7 +157,7 @@ console.log("NEW !!!!!!!", JSON.stringify(quizData[1]));
                             numColumns={2}
                             selectedItem={dropOfStock}
                             itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
-                            textStyle={[Styles.InterMedium]}
+                            textStyle={[Styles.interMedium]}
                             onSelectItem={_handleSelectDropOfStock} />
 
                     {/* save button */}

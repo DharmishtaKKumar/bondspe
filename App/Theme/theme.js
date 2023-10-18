@@ -179,8 +179,11 @@ export default StyleSheet.create({
 	interSemiBold: {
 		...BASE.interSemiBold
 	},
-	InterMedium: {
-		...BASE.InterMedium
+	interRegular: {
+		...BASE.interRegular
+	},
+	interMedium: {
+		...BASE.interMedium
 	},
 	ItalicRegular: {
 		...BASE.ItalicRegular
