@@ -8,8 +8,10 @@
 */
 
 import React, { useState, useRef, Fragment, useEffect } from 'react';
-import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text, Alert } from 'react-native';
+import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
+import { useSelector } from 'react-redux';
+import Toast from 'react-native-toast-message';
 
 //manual imports
 import { Service } from '../../../Service';
@@ -22,6 +24,7 @@ import NomineeCard from '../../Components/Cards/nomineeCard';
 import { KYCStepProgressCard } from '../../Components/Cards';
 import { KYCStatusModal } from '../../Components/Modal';
 import { _getAge, _formatDate } from '../../../Helper';
+import { ToastView } from '../../Components/Toast';
 
 // add nominee data
 const ADD_NOMINEE = [
@@ -58,17 +61,54 @@ export default function NomineeDetail(props) {
     // useRef variables
     const nomineeRef = useRef([]);
 
+    const signUpProgessData= useSelector( (state) =>  state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null );
+    const NomineeProgressData= signUpProgessData.kyc_data?.nominee != undefined ? signUpProgessData.kyc_data?.nominee : [];
+
     //useState variables
     const [is_kyc_complaint, set_kyc_complaint] = useState(props.route.params.status);
     const [apiLoading, setApiLoading] = useState(false);
     const [addNominee, setAddNominee] = useState(1);
-    const [nomineeData, setNomineeData] = useState(addNominee === 1 ? [...EMPTY_NOMINEE] : []);
+    const [nomineeData, setNomineeData] = useState([]);
     const [nomineeErrors, setNomineeErrors] = useState([]);
     const [showKYCStatus, setShowKYCStatus] = useState(false);
+    const [saveData, setSaveData ] = useState(false);
 
-    // useEffect(() => {
-    //     console.log("nomineeData ======>>", nomineeData);
-    // },[nomineeData]);
+    // console.log("NomineeProgressData ||", JSON.stringify(NomineeProgressData));
+    useEffect(()=> {
+        if (addNominee === 1) {
+            if (NomineeProgressData != null && NomineeProgressData.length > 0) {
+                setNomineeData([...NomineeProgressData]);
+            } else {
+                setNomineeData([...EMPTY_NOMINEE]);
+            }
+        };
+    },[])
+    // callback
+    useEffect(()=> {
+        if (saveData == true) {
+            setApiLoading(true);
+            setSaveData(false);
+
+            if (addNominee == 2) {
+                _handleNavigation();
+            } else {
+                let valid= _validateNomineeData();
+
+                if (valid) {
+                    _handleNavigation();
+                }else {
+                    setApiLoading(false);
+                };
+            };
+        };
+
+    }, [nomineeData, saveData, addNominee]);
+
+    // handle on save data
+    function _proceedToSave() {
+        setSaveData(true);
+    };
+
 
     // handle select nominee
     function _handleSelectItem(data) {
@@ -77,61 +117,110 @@ export default function NomineeDetail(props) {
 
     // handle nominee list on save data
     const _onHandleDataCallback = (data, index) => {
-        // let temp_data = nomineeRef.current;
         let temp_data = [...nomineeData];
-        
         temp_data[index] = data;
-        // console.log("nominee | PARENT | _onHandleDataCallback ====>>", {index}, {data});
-        nomineeRef.current = [...temp_data];
+
         setNomineeData([...temp_data]);
     };
 
     // const handle pan
-    const _handlePrimaryButton = () => {
-        let local_nominees = [...nomineeRef.current];
+    const _validateNomineeData = () => {
+        let local_nominees = [...nomineeData];
 
         setNomineeErrors([]);
         let nominee_validation = [];
         let nominee_errors = {};
+        let validation_status= false;
+
         for (let i = 0; i < local_nominees.length; i++) {
-            // console.log('local_nominees :;=>', local_nominees, {nomineeData});
+            const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
             nominee_errors = {};
-            if (addNominee == 2) {
-                _handleNavigation();
-
-            } else {
-                if (local_nominees[i]['name'] && local_nominees[i]['name'].length == 0) {
-                    nominee_errors = { 'name': 'Name is required' };
-
-                } else if (local_nominees[i]['relation_id'] && local_nominees[i]['relation_id'].length == 0) {
-                    nominee_errors = { 'relation': 'Relation is required' };
-
-                } else if (local_nominees[i]['allocation'] && local_nominees[i]['allocation'].length == 0) {
-                    nominee_errors = { 'allocation': 'Allocation is required' };
-
-                } else if (local_nominees[i]['dob'] && local_nominees[i]['dob'].length == 0) {
-                    nominee_errors = { 'date Of Birth': 'Date of birth is required' }
-
+            
+            if (local_nominees[i]['name'].length == 0) {
+                nominee_errors = { 
+                    index: i,
+                    name: 'Name is required' 
+                };
+            } else if (local_nominees[i]['relation_id'].length == 0) {
+                nominee_errors = { 
+                    index: i,
+                    relation: 'Relation is required' 
+                };
+            } else if (local_nominees[i]['allocation'].length == 0) {
+                nominee_errors = { 
+                    index: i,
+                    allocation: 'Allocation is required' 
+                };
+                
+            } else if (local_nominees[i]['dob'] != null) {
+                if (local_nominees[i]['dob'].length == 0) {
+                    nominee_errors = { 
+                        index: i,
+                        dateOfBirth: 'Date of birth is required' 
+                    }
                 } else {
-                    // let new_date= _formatDate(local_nominees[i]['dob']);
-                    // new_date= new Date(`${local_nominees[i]['dob']}`);
-                    // new_date= _formatDate(new_date);
-                    // console.log("NEW !!!! ", local_nominees[i]['dob'], new_date,  _getAge(new_date));
-                    _handleNavigation();
+                    let new_date= _formatDate(local_nominees[i]['dob']);
+                    new_date= new Date(new_date);
+                    let nominee_age= _getAge(new_date);
+
+                    if (nominee_age <= 17) {
+                        if ((local_nominees[i]['guardian_name'] == undefined) || (local_nominees[i]['guardian_name'] == null) || (local_nominees[i]['guardian_name'].length == 0)) {
+                            nominee_errors = { 
+                                index: i,
+                                guardianName: 'Guardian name is required' 
+                            }
+                        } else if ((local_nominees[i]['guardian_relationship_id'] == undefined) || (local_nominees[i]['guardian_relationship_id'] == null) || (local_nominees[i]['guardian_relationship_id'].length == 0)) {
+                            nominee_errors = { 
+                                index: i,
+                                guardianRelation: 'Choose relation with nominee' 
+                            }
+                        } else if ((local_nominees[i]['guardian_pan'] == undefined) || (local_nominees[i]['guardian_pan'] == null) || (local_nominees[i]['guardian_pan'].length == 0)) {
+                            nominee_errors = { 
+                                index: i,
+                                guardianPan: 'PAN number is required' 
+                            }
+                        } else if (local_nominees[i]['guardian_pan'].length != 10) {
+                            nominee_errors = { 
+                                index: i,
+                                guardianPan: 'Enter a valid PAN number' 
+                            }
+                        } else if (!pan_regex.test(local_nominees[i]['guardian_pan'])) {
+                            nominee_errors = { 
+                                index: i,
+                                guardianPan: 'PAN number is invalid' 
+                            }
+                        }
+                    }
                 }
             }
-            nominee_validation.push(nominee_errors);
-            setNomineeErrors(nominee_validation);
+
+            
+            if (Object.keys(nominee_errors).length != 0) {
+                nominee_validation.push(nominee_errors);
+            };
         }
-        // console.log('submit', nomineeData)
+
+        validation_status= (nominee_validation.length === 0);
+        setNomineeErrors(nominee_validation);
+        // console.log('nominee_validation ||', nominee_validation);
+        return validation_status;
     }
 
     // handel navigation 
     function _handleNavigation() {
         if (is_kyc_complaint) {
             setShowKYCStatus(true);
+            setApiLoading(false);
         } else {
-            _updateNominee();
+
+            let total_allocation= nomineeData.reduce((total, item) => total + Number(item.allocation), 0);  // total allocation using the reduce function
+            let  isValidAllocation = total_allocation == 100;   // Check if the total allocation is 100
+            console.log("total_allocation ||", total_allocation);
+            if (!isValidAllocation) {
+                Toast.show({ type: 'failure', text1: 'Total allocation must be 100' });
+            } else {
+                _updateNominee();
+            }
             // navigation.navigate('ipvScreen');
         }
     }
@@ -141,7 +230,6 @@ export default function NomineeDetail(props) {
         let prev_data = [...nomineeData];
         prev_data.push(EMPTY_NOMINEE);
         setNomineeData(prev_data);
-        console.log('this is nominee data  ::=>', prev_data);
     }
 
     // handel nominee modal
@@ -150,23 +238,20 @@ export default function NomineeDetail(props) {
     }
 
     //deleting the nominee
-    const _deleteNominee = (id, index) => {
-        // console.log('delete', id, nomineeData)
+    const _deleteNominee = (index_id) => {
         let prev_data = [...nomineeData];
-        let delete_index = prev_data.findIndex((item, index) => index == id);
+        let delete_index = prev_data.findIndex((item, index) => index == index_id);
         if (delete_index != -1) {
             prev_data.splice(delete_index, 1);
-            console.log("removed-data ||", prev_data);
             setNomineeData([...prev_data]);
-            nomineeRef.current = [...prev_data];
-        }
-        // console.log('prev_data', prev_data)
+            // nomineeRef.current = [...prev_data];
+        };
     };
 
     // API - update Nominee details
 	async function _updateNominee() {
-        setApiLoading(true);
-        let nominee_list= addNominee === 1 ? nomineeData : [];
+        
+        let nominee_list= (addNominee === 1) ? nomineeData : [];
 
         let get= false;
         let api= 'kyc/add-nominee';
@@ -183,7 +268,7 @@ export default function NomineeDetail(props) {
                 navigation.navigate('ipvScreen', {otp: response.data.otp});
             } else {
                 // 401
-                Alert.alert('Failed', response.message)
+                Toast.show({ type: 'failure', text1: response.message });
 				if (response.status_code == 401) {
 					_refreshToken(navigation);
 				}
@@ -252,7 +337,7 @@ export default function NomineeDetail(props) {
                                                 Nominee {index + 1}
                                             </Text>
                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                onPress={() => _deleteNominee(index - 1)}
+                                                onPress={() => _deleteNominee(index)}
                                                 style={[Styles.backgroundColorPeach, Styles.borderRadius24, Styles.padding10]}>
                                                 <Icon name={'delete'}
                                                     size={CONSTANTS.Width18}
@@ -289,7 +374,7 @@ export default function NomineeDetail(props) {
                         <PrimaryButton label={(is_kyc_complaint) ? 'Submit' : 'Save & continue'}
                             loading={apiLoading}
                             isDisabled={false}
-                            onPress={_handlePrimaryButton} />
+                            onPress={_proceedToSave} />
                     </View>
 
                 </ScrollView>
@@ -306,6 +391,9 @@ export default function NomineeDetail(props) {
                     />
                 }
             </Fragment>
+            
+            {/* toast view */}
+            <ToastView />
 
         </SafeAreaView>
     )

@@ -26,6 +26,7 @@ export default function Dropdown(props) {
     const [bankAccountProof, setBankAccountProof] = useState(null);
     const [taxProof, setTaxProof] = useState(null);
     const [relation, setRelation] = useState(null);
+    const [guardianRelation, setGuardianRelation] = useState(null);
     const [placeholder, setPlaceholder] = useState(props.placeholder);
     const [value, setValue] = useState('');
     const [showModal, setShowModal] = useState(false);
@@ -71,6 +72,8 @@ export default function Dropdown(props) {
             setBankAccountProof(props.selectedId);
         } else if (props.type == 'relation') {
             setRelation(props.selectedId);
+        } else if (props.type == 'guardianRelation') {
+            setGuardianRelation(props.selectedId);
         } else if (props.type == 'addressProof') {
             setAddressProof(props.selectedId);
         } else if (props.type == 'taxProof') {
@@ -182,14 +185,21 @@ export default function Dropdown(props) {
                                                             selectedId={relation}
                                                             onSelect={_handleDropdowns} />
                                                         :
-                                                        (props.type == 'taxProof') ?
-                                                            <TaxProof show={showModal}
-                                                                data={data}
-                                                                selectedId={taxProof}
-                                                                onClose={() => _closeModal(false)}
-                                                                onSelect={_handleDropdowns} />
-                                                            :
-                                                            null
+                                                        (props.type == 'guardianRelation') ?
+                                                        <Relation show={showModal}
+                                                            type={2}
+                                                            onClose={() => _closeModal(false)}
+                                                            selectedId={guardianRelation}
+                                                            onSelect={_handleDropdowns} />
+                                                        :
+                                                            (props.type == 'taxProof') ?
+                                                                <TaxProof show={showModal}
+                                                                    data={data}
+                                                                    selectedId={taxProof}
+                                                                    onClose={() => _closeModal(false)}
+                                                                    onSelect={_handleDropdowns} />
+                                                                :
+                                                                null
                         )
 
                     }

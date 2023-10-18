@@ -27,14 +27,14 @@ export default function NomineeCard(props) {
 
     //useState variables
     const [focusId, setFocusId] = useState('');
-    const [name, setName] = useState('');
-    const [nomineeId, setNomineeId] = useState(null);
-    const [dateOfBirth, setDateOfBirth] = useState('');
+    const [name, setName] = useState(props.data.name ? props.data.name : '');
+    const [nomineeId, setNomineeId] = useState(props.data.nominee_id ? props.data.nominee_id : null);
+    const [dateOfBirth, setDateOfBirth] = useState(props.data.dob ? props.data.dob : '');
+    const [relation, setRelation] = useState(props.data.relation_id ? props.data.relation_id : '');
+    const [allocation, setAllocation] = useState(props.data.allocation ? props.data.allocation : '');
     const [guardianName, setGuardianName] = useState(props.data.guardian_name ? props.data.guardian_name : null);
-    const [relation, setRelation] = useState('');
-    const [allocation, setAllocation] = useState('');
-    const [guardianRelation, setGuardianRelation] = useState('');
-    const [guardianPanNumber, setGuardianPanNumber] = useState('');
+    const [guardianRelation, setGuardianRelation] = useState(props.data.guardian_relationship_id ? props.data.guardian_relationship_id : '');
+    const [guardianPanNumber, setGuardianPanNumber] = useState(props.data.guardian_pan ? props.data.guardian_pan : '');
     
     const [nameError, setNameError] = useState('');
     const [relationError, setRelationError] = useState('');
@@ -45,6 +45,32 @@ export default function NomineeCard(props) {
     const [guardianPanNumberError, setGuardianPanNumberError] = useState('');
     const [nomineeErrors, setNomineeErrors] = useState({});
     const [showGuardianSection, setGuardianSectionStatus] = useState(false);
+
+    // initial callback 
+    useEffect(()=> {
+        if (props.data != undefined) { 
+            setAllocation(props.data.allocation);
+            if (props.data.dob) {
+                let date= props.data.dob
+                let selected_date = date.split("-").reverse().join("-");
+                let age= _getAge(selected_date);
+
+                if (age < 18) {
+                    setGuardianSectionStatus(true);
+                } else {
+                    setGuardianName(null);
+                    setGuardianSectionStatus(false);
+                }
+            } else {
+                setDateOfBirth('');
+            }
+            setRelation(props.data.relation_id);
+            setGuardianName(props.data.guardian_name ? props.data.guardian_name : null);
+            setGuardianRelation(props.data.guardian_relationship_id);
+            setName(props.data.name);
+            setNomineeId(props.data.nominee_id ? props.data.nominee_id : null);
+        }
+    }, [props.data]);
 
     // clear nominee name error
     useEffect(() => {
@@ -60,6 +86,7 @@ export default function NomineeCard(props) {
 
     // clear allocation error
     useEffect(() => {
+        console.log('alloooc ::', allocation);
         setAllocationError('');
         _updateNominee();
     }, [allocation]);
@@ -82,6 +109,11 @@ export default function NomineeCard(props) {
         _updateNominee();
     }, [guardianRelation]);
 
+    // clear guardian relation error
+    useEffect(() => {
+        setGuardianPanNumberError('');
+        _updateNominee();
+    }, [guardianPanNumber]);
 
 
     // update nominee to send data back to the parent file
@@ -116,6 +148,7 @@ export default function NomineeCard(props) {
 
     useEffect(() => {
         setNomineeErrors(props.error[props.index] == undefined ? {} : props.error[props.index]);
+        console.log("ERRORS ||", props.error);
     }, [props.error]);
 
 
@@ -123,11 +156,13 @@ export default function NomineeCard(props) {
         if (Object.keys(nomineeErrors).length == 0) {
             setNameError('');
         } else if (nomineeErrors != undefined) {
-            if (nomineeErrors.name) {
+            let current_nominee= (props.index == nomineeErrors.index);
+
+            if (current_nominee && nomineeErrors.name) {
                 setNameError(nomineeErrors.name);
                 nameRef.current.focus();
             }
-            if (nomineeErrors.relation) {
+            if (current_nominee && nomineeErrors.relation) {
                 setRelationError(nomineeErrors.relation);
                 setTimeout(() => {
                     if (relationRef.current) {
@@ -136,12 +171,22 @@ export default function NomineeCard(props) {
                 }, 700);
 
             }
-            if (nomineeErrors.allocation) {
+            console.log("ddd", nomineeErrors);
+            if (current_nominee &&nomineeErrors.allocation) {
                 setAllocationError(nomineeErrors.allocation);
                 allocationRef.current.focus();
             }
-            if (nomineeErrors.dateOfBirth) {
+            if (current_nominee && nomineeErrors.dateOfBirth) {
                 setDateOfBirthError(nomineeErrors.dateOfBirth);
+            }
+            if (current_nominee && nomineeErrors.guardianName) {
+                setGuardianNameError(nomineeErrors.guardianName);
+            }
+            if (current_nominee && nomineeErrors.guardianRelation) {
+                setGuardianRelationError(nomineeErrors.guardianRelation);
+            }
+            if (current_nominee && nomineeErrors.guardianPan) {
+                setGuardianPanNumberError(nomineeErrors.guardianPan);
             }
         }
     }, [nomineeErrors]);
@@ -172,7 +217,7 @@ export default function NomineeCard(props) {
             setGuardianRelationError('');
         };
     }
-
+// console.log("jj =====", guardianRelation);
     return (
         <View>
             <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
@@ -260,7 +305,7 @@ export default function NomineeCard(props) {
                                 }} />
             
                             <Dropdown label={'Relation'}
-                                type={'relation'}
+                                type={'guardianRelation'}
                                 selectedId={guardianRelation}
                                 placeholder={'Select'}
                                 error={guardianRelationError}
