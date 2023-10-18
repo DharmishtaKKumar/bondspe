@@ -50,6 +50,7 @@ export default function NomineeCard(props) {
     useEffect(()=> {
         if (props.data != undefined) { 
             setAllocation(props.data.allocation);
+            console.log("props.data ||", props.data);
             if (props.data.dob) {
                 let date= props.data.dob
                 let selected_date = date.split("-").reverse().join("-");
@@ -64,9 +65,9 @@ export default function NomineeCard(props) {
             } else {
                 setDateOfBirth('');
             }
-            setRelation(props.data.relation_id);
+            setRelation(props.data.relation_id ? props.data.relation_id : null);
             setGuardianName(props.data.guardian_name ? props.data.guardian_name : null);
-            setGuardianRelation(props.data.guardian_relationship_id);
+            setGuardianRelation(props.data.guardian_relationship_id ? props.data.guardian_relationship_id : null);
             setName(props.data.name);
             setNomineeId(props.data.nominee_id ? props.data.nominee_id : null);
         }
@@ -217,7 +218,7 @@ export default function NomineeCard(props) {
             setGuardianRelationError('');
         };
     }
-// console.log("jj =====", guardianRelation);
+console.log("in NoMINEE CARD =====", {relation}, {guardianRelation} );
     return (
         <View>
             <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>

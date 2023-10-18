@@ -146,7 +146,7 @@ export default function Address(props) {
             setFrontSideDoc(signUpProgressData.kyc_data.address_proof.address_proof_url);
             setBackSideDoc(signUpProgressData.kyc_data.address_proof.proof_back);
         }
-        console.log('signUpProgressData for address ::=>',signUpProgressData);
+        // console.log('signUpProgressData for address ::=>',signUpProgressData);
 
     }, [signUpProgressData]);
 
