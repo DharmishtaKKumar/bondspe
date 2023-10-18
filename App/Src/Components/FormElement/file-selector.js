@@ -168,7 +168,8 @@ function FileSelector(props) {
                             <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter, (fileName) ? Styles.spaceBetween : Styles.center]}>
                                 {/* file name */}
                                 <View style={[Styles.width236]}>
-                                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, (fileName) ? [Styles.colorDarkishBlack] : Styles.colorDarkishGrey]}>
+                                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, (fileName) ? [Styles.colorDarkishBlack] : Styles.colorDarkishGrey]}
+                                        numberOfLines={1}>
                                         {(fileName) ? fileName : 'Click here to upload(PNG or JPG)'}
                                     </Text>
                                 </View>

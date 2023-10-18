@@ -110,7 +110,7 @@ export default function PersonalDetails(props) {
     const [incomeAmount, setIncomeAmount] = useState('');
     const [incomeError, setIncomeError] = useState('');
     const [countryData, setCountryData] = useState([]);
-    const [countryId, setCountryId] = useState(null);
+    const [countryId, setCountryId] = useState(251);
     const [countryError, setCountryError] = useState('');
     const [taxRefNumber, setTaxRefNumber] = useState('');
     const [taxRefNumberError, setTaxRefNumberError] = useState('');
@@ -138,7 +138,7 @@ export default function PersonalDetails(props) {
         _maxDate();
         _getCountry();
         let general_info = Store.getState().Reducer.USER_KYC_DATA;
-        console.log('general_info ::=>',general_info);
+        console.log('general_info ::=>', general_info);
         setUserGeneralData(general_info);
     }, []);
 
@@ -156,8 +156,8 @@ export default function PersonalDetails(props) {
             setGender(signUpProgressData.kyc_data.gender_id);
             setMaritalStatus(signUpProgressData.kyc_data.marital_status_id);
             setNationalityStatus((signUpProgressData.kyc_data.is_indian_citizen == true) ? 1 : 2);
-            setTaxPayingStatus((signUpProgressData.kyc_data.is_indian_tax_payer == true) ? 1 : 2);
-            setCountryId(signUpProgressData.kyc_data.tax_country_id)
+            setTaxPayingStatus((signUpProgressData.kyc_data.is_indian_tax_payer == true) ? 2 : 1);
+            setCountryId(signUpProgressData.kyc_data.country_code)
             setOccupationId(signUpProgressData.kyc_data.occupation_id);
             setIncomeSourceId(signUpProgressData.kyc_data.income_source_id);
             setIncome(signUpProgressData.kyc_data.anual_income);
@@ -165,7 +165,7 @@ export default function PersonalDetails(props) {
             setUserImage(signUpProgressData.kyc_data.photo_proof_url);
             setSignature(signUpProgressData.kyc_data.signature_proof_url);
             setTerm(true);
-            console.log('signUpProgressData.kyc_data.email ::=>',signUpProgressData.kyc_data.email);
+            console.log('signUpProgressData.kyc_data.email ::=>', signUpProgressData.kyc_data.email);
         }
         if (signUpProgressData.kyc_data.is_email_verified == true) {
             setEditButtonStatus(true);
@@ -509,6 +509,10 @@ export default function PersonalDetails(props) {
         } else if (type == 2) {
             setMaritalStatus(data);
         } else if (type == 3) {
+            if (data == 1) {
+                // this id for india
+                setCountryId(251);
+            }
             setNationalityStatus(data);
         } else {
             setTaxPayingStatus(data);
@@ -582,10 +586,10 @@ export default function PersonalDetails(props) {
             "gender_id": gender,
             "marital_status_id": maritalStatus,
             "is_indian_citizen": (nationalityStatus == 1) ? true : false,
-            "is_indian_tax_payer": (taxPayingStatus == 1) ? true : false,
+            "is_indian_tax_payer": (taxPayingStatus == 2) ? true : false,
             "reference_proof_id": null,
             "tax_reference_number": taxRefNumber,
-            "tax_country_id": countryId,
+            "tax_country_id": null,
             "country_id": countryId,
             "occupation_id": occupationId,
             "income_source_id": incomeSourceId,

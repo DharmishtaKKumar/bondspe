@@ -20,7 +20,6 @@ import { Statusbar } from '../../Components/Banner';
 import { CustomTextInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { Service } from '../../../Service';
-import { Store } from '../../../Store';
 import { ToastView } from "../../Components/Toast";
 import { _getSignupProgress } from '../../../Helper';
 
@@ -42,7 +41,6 @@ export default function VerifyPan(props) {
 
     // get initial data
     useEffect(() => {
-        _getGeneralData();
         _signupProgress();
     }, []);
 
@@ -99,25 +97,9 @@ export default function VerifyPan(props) {
         let update_signup_progress = await _getSignupProgress();
         let pan_number = update_signup_progress.data.kyc_data.pan
         setPanNumber((pan_number != null) ? pan_number : '');
-        setCurrentStep(update_signup_progress.data.current_step);
-    }
-    
-
-
-    // API - get general data
-    async function _getGeneralData() {
-        let is_get = true;
-        let api = 'general/get';
-        let params = null;
-        try {
-            let response = await Service(is_get, api, params);
-            if (response.status_code == 200) {
-                Store.dispatch({ type: 'GENERAL_KYC_INFO', data: response.data });
-            } else {
-                Toast.show({ type: 'failure', text1: response.message });
-            }
-        } catch (error) {
-            console.log('api error')
+        if(pan_number){
+            setValidInput(true);
+            setPanNumberError('Your PAN is valid.');
         }
     }
 
@@ -134,12 +116,8 @@ export default function VerifyPan(props) {
             if (response.status_code == 200) {
                 setValidInput(true);
                 setPanNumberError('Your PAN is valid.');
-                console.log('current set  ::=>', currentSet);
-                if (currentSet > 0) {
-                    navigation.navigate('personalDetails', { status: response.data.is_kyc_compliant });
-                } else {
-                    navigation.navigate('kycSummary', { status: response.data.is_kyc_compliant });
-                }
+                navigation.navigate('kycSummary', { status: response.data.is_kyc_compliant });
+
 
             } else if (response.status_code == 400) {
                 setPanNumberError(response.message);
@@ -212,7 +190,6 @@ export default function VerifyPan(props) {
                         isDisabled={false}
                         onPress={_handleVerifyPan} />
                 </View>
-
 
                 {/* toast view */}
                 <ToastView />

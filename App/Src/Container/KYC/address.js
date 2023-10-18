@@ -23,8 +23,9 @@ import { PrimaryButton } from '../../Components/Button';
 import { KYCStepProgressCard } from '../../Components/Cards';
 import { Service } from '../../../Service';
 import { Store } from '../../../Store';
-import { _getSignupProgress } from '../../../Helper';
+import { _getSignupProgress, _formatDate } from '../../../Helper';
 import { ToastView } from "../../Components/Toast";
+
 
 export default function Address(props) {
 
@@ -60,7 +61,8 @@ export default function Address(props) {
     const [apiLoading, setApiLoading] = useState(false);
 
     // useState variables for address 
-    const [countryId, setCountryId] = useState(null);
+    const [countryId, setCountryId] = useState('');
+    const [countryName, setCountryName] = useState('');
     const [countryError, setCountryError] = useState('');
     const [countryCode, setCountryCode] = useState('');
     const [addressOne, setAddressOne] = useState('');
@@ -122,8 +124,9 @@ export default function Address(props) {
 
     // initial set data
     useEffect(() => {
+        setCountryId(signUpProgressData.kyc_data.country_code);
+        setCountryName(signUpProgressData.kyc_data.country);
         if (signUpProgressData.current_step > 1) {
-            setCountryId(signUpProgressData.kyc_data.address.permanent_address.country_id);
             setAddressOne(signUpProgressData.kyc_data.address.permanent_address.address_line1);
             setAddressTwo(signUpProgressData.kyc_data.address.permanent_address.address_line2);
             setCity(signUpProgressData.kyc_data.address.permanent_address.city);
@@ -146,16 +149,12 @@ export default function Address(props) {
             setFrontSideDoc(signUpProgressData.kyc_data.address_proof.address_proof_url);
             setBackSideDoc(signUpProgressData.kyc_data.address_proof.proof_back);
         }
-        console.log('signUpProgressData for address ::=>',signUpProgressData);
+        console.log('signUpProgressData for address ::=>', signUpProgressData);
 
     }, [signUpProgressData]);
 
 
 
-    //clearing error message
-    useEffect(() => {
-        setCountryError('');
-    }, [countryId])
 
     // clear address one error
     useEffect(() => {
@@ -256,10 +255,6 @@ export default function Address(props) {
     const validateFields = () => {
 
         //validating address details
-        if (countryId == null) {
-            setCountryError('Country name is required');
-            return false;
-        }
         if (addressOne.length == 0) {
             setAddressOneError('Address line 1 is required');
             addressOneRef.current.focus();
@@ -410,6 +405,20 @@ export default function Address(props) {
 
         return true;
     }
+
+
+    // function - get future year
+    function getFutureYear(year) {
+        var centuryFromNow = new Date();
+        let d = (centuryFromNow.getUTCDate() < 10 ? '0' : '') + centuryFromNow.getUTCDate();
+        let y = centuryFromNow.getUTCFullYear() + year;
+        let m = ((centuryFromNow.getUTCMonth()) < 10 ? '0' : '') + (centuryFromNow.getUTCMonth());
+
+        let js_date = [d, m, y].join('-');
+        js_date = _formatDate(js_date);
+        return new Date(js_date + 'T00:00:00.000Z');;
+    }
+
 
     //handling primary button
     const _handleSave = () => {
@@ -606,13 +615,31 @@ export default function Address(props) {
                     {/* address one  */}
                     <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
 
-                        <Dropdown label={'Country*'}
-                            type={'country'}
-                            data={countryData}
-                            placeholder={'Select'}
-                            selectedId={countryId}
-                            error={countryError}
-                            onSelect={(data, status) => _handleDropdown(data, status, 1)} />
+                        {(countryId != 251) &&
+                            <CustomTextInput id={'country'}
+                                label={'Country*'}
+                                placeholder={'India'}
+                                value={countryName}
+                                autoCapitalize='words'
+                                focusId={focusId}
+                                isMandatory={true}
+                                editable={false}
+                                inputRef={countryRef}
+                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                onFocus={() => _onFocusAnimation('country')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => addressTwoRef.current.focus()}
+                                returnKeyType={'next'}
+                                autoCompleteType={'off'}
+                                error={addressOneError}
+                                maxLength={null}
+                                onChangeText={value => {
+                                    setCountryName(value);
+                                }}
+                            />
+                        }
+
+
 
                         <CustomTextInput id={'addressOne'}
                             label={'Address line 1*'}
@@ -916,7 +943,7 @@ export default function Address(props) {
                                         label={addressProofId == 24 ? 'Voter ID number*' : addressProofId == 25 ? 'Passport number*' : 'Driving license*'}
                                         placeholder={'98989IHHI'}
                                         value={proofNumber}
-                                        autoCapitalize='words'
+                                        autoCapitalize='characters'
                                         focusId={focusId}
                                         // editable={true}
                                         inputRef={proofNumberRef}
@@ -951,6 +978,8 @@ export default function Address(props) {
                                         <View style={[Styles.flexTwo, Styles.paddingLeft8]}>
                                             <DatePicker label={'Expire date* '}
                                                 value={expiryDate}
+                                                maxDate={getFutureYear(18)}
+                                                minDate={_formatDate(issueDate)}
                                                 type={1}
                                                 error={expiryDateError}
                                                 onConfirm={_handleExpiryDate} />
