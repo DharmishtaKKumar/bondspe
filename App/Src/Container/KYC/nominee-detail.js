@@ -85,22 +85,22 @@ export default function NomineeDetail(props) {
     },[])
     // callback
     useEffect(()=> {
-        if (saveData == true) {
-            setApiLoading(true);
-            setSaveData(false);
+        // if (saveData == true) {
+        //     setApiLoading(true);
+        //     setSaveData(false);
 
-            if (addNominee == 2) {
-                _handleNavigation();
-            } else {
-                let valid= _validateNomineeData();
+        //     if (addNominee === 2) {
+        //         _handleNavigation();
+        //     } else {
+        //         let valid= _validateNomineeData();
 
-                if (valid) {
-                    _handleNavigation();
-                }else {
-                    setApiLoading(false);
-                };
-            };
-        };
+        //         if (valid) {
+        //             _handleNavigation();
+        //         }else {
+        //             setApiLoading(false);
+        //         };
+        //     };
+        // };
 
     }, [nomineeData, saveData, addNominee]);
 
@@ -126,13 +126,13 @@ export default function NomineeDetail(props) {
     // const handle pan
     const _validateNomineeData = () => {
         let local_nominees = [...nomineeData];
-
+        // console.log("eee!!", JSON.stringify(local_nominees));
         setNomineeErrors([]);
         let nominee_validation = [];
         let nominee_errors = {};
         let validation_status= false;
 
-        for (let i = 0; i < local_nominees.length; i++) {
+        for (let i = 0; i < (local_nominees.length -1) ; i++) {
             const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
             nominee_errors = {};
             

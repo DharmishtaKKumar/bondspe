@@ -154,7 +154,7 @@ export default function NomineeCard(props) {
 
     useEffect(() => {
         setNomineeErrors(props.error[props.index] == undefined ? {} : props.error[props.index]);
-        console.log("ERRORS ||", props.error);
+        // console.log("ERRORS ||", props.error);
     }, [props.error]);
 
 

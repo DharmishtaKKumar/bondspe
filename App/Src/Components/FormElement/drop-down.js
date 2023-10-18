@@ -37,6 +37,7 @@ export default function Dropdown(props) {
 
     // initial data
     useEffect(() => {
+        // console.log('props.data rel:: ',props.data)
         setData(props.data);
         setSelectedId(props.selectedId);
     }, [props.data, props.selectedId]);
@@ -44,7 +45,7 @@ export default function Dropdown(props) {
     // initial find select id
     useEffect(() => {
         // console.log('data ::=>', props.data);
-        console.log('selectedId =======||::=>', selectedId, props.data);
+        // console.log('selectedId =======||::=>', selectedId, props.data);
         if (props.data != undefined) {
             let index = props.data.findIndex((item) => item.id == selectedId);
         console.log('index =======||::=>', index);
@@ -185,7 +186,7 @@ export default function Dropdown(props) {
                                                     :
                                                     (props.type == 'relation') ?
                                                         <Relation show={showModal}
-                                                            data={KYC_RELATIONSHIP_DATA}
+                                                            data={data}
                                                             onClose={() => _closeModal(false)}
                                                             selectedId={relation}
                                                             onSelect={_handleDropdowns} />
@@ -193,7 +194,7 @@ export default function Dropdown(props) {
                                                         (props.type == 'guardianRelation') ?
                                                         <Relation show={showModal}
                                                             type={2}
-                                                            data={NOMINEE_MINOR_RELATIONSHIP_DATA}
+                                                            data={data}
                                                             onClose={() => _closeModal(false)}
                                                             selectedId={guardianRelation}
                                                             onSelect={_handleDropdowns} />

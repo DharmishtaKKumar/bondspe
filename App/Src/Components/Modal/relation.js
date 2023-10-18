@@ -10,7 +10,6 @@
 
 import React, { useEffect, useState } from "react";
 import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, FlatList } from "react-native";
-import { useSelector } from "react-redux";
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -43,9 +42,6 @@ const RELATION_DATA = [
 export default function Relation(props) {
 
     // useState variables
-    const kycRelationshipList= useSelector( (state) =>  state.Reducer.USER_KYC_DATA.kyc_relationship ? state.Reducer.USER_KYC_DATA.kyc_relationship : [] );
-    const nomineeMinorRelationList= useSelector( (state) =>  state.Reducer.USER_KYC_DATA.nominee_minor_relation ? state.Reducer.USER_KYC_DATA.nominee_minor_relation : [] );
-
     const [selectedId, setSelectedId] = useState(props.selectedId);
     const [value, setValue] = useState('');
     const [modalVisible, setModalVisible] = useState(props.show);
