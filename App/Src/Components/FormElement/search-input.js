@@ -21,6 +21,7 @@ export default function SearchInput(props) {
     //useState variables
     const [fundsData, setFundsData] = useState(props.list);
 
+    console.log('list', fundsData)
     useEffect(() => {
         setFundsData(props.list);
     }, [props.list]);

@@ -8,7 +8,7 @@
 
 import React, { Fragment, memo, useEffect, useState } from "react";
 import { View, Text, SafeAreaView, TouchableOpacity, FlatList, ScrollView } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useIsFocused } from "@react-navigation/native";
 
 //manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
@@ -26,6 +26,7 @@ function Funds() {
 
     // navigation declaration
     const navigation = useNavigation();
+    const isFocused = useIsFocused();
 
     //useState variables
     const [fundData, setFundData] = useState([]);
@@ -34,20 +35,32 @@ function Funds() {
     const [returnsFilterModalVisible, setReturnsFilterModalVisible] = useState(false);
     const [searchResults, setSearchResult] = useState([]);
     const [apiLoading, setApiLoading] = useState(false);
-    const [pageNum, setPageNum] = useState(0);
+    const [pageNum, setPageNum] = useState(1);
     const [amcFilterData, setAmcFilterData] = useState([]);
     const [pageLoading, setPageLoading] = useState(false);
     const [endReached, setEndReached] = useState(false);
-    
 
 
-    // console.log('amcFilterData...', amcFilterData)
-    // get initial data
     useEffect(() => {
-        _getExploreFundList();
-        _getAMCfilterData();
+        const unsubscribe = navigation.addListener('focus', () => {
+            _getExploreFundList();
+            _getAMCfilterData();
+        });
+
+        // Return the function to unsubscribe from the event so it gets removed on unmount
+        return unsubscribe;
+    }, [isFocused]);
+
+    useEffect(() => {
+
+        // _handleSearch()
     }, []);
 
+    useEffect(() => {
+        if (pageNum != 1) {
+            _getExploreFundList();
+        }
+    }, [setPageNum]);
 
     // handling filter visibility
     const _closeAmcModal = (status) => {
@@ -62,9 +75,7 @@ function Funds() {
         setAmcFilterModalVisible(false);
         setEndReached(false);
         setPageNum(0);
-        // setCategorySelections(catSelections);
-        // setFundHouseSelections(fundSelections);
-      
+
     }
 
     const _handleFundChangeFilter = async (id) => {
@@ -86,6 +97,7 @@ function Funds() {
         if (pageLoading == false && endReached == false) {
             setPageNum(pageNum + 1);
             setPageLoading(true);
+            setFundData([...fundData]);
         }
     }
 
@@ -114,22 +126,29 @@ function Funds() {
 
     // get explore fund
     async function _getExploreFundList() {
+        let fund_data = fundData;
         let is_get = false;
         let api = 'scheme/list';
         let auth_token = null;
         let params = {
-            page_num: 1,
+            page_num: pageNum,
             page_size: 10,
-            scheme_name: ""
+            scheme_name: null
         };
 
         try {
             let response = await Service(is_get, api, params, auth_token);
-            // console.log('explore fund list data', response.data.funds);
+            console.log('explore fund list data ::=>', response, pageNum);
             if (response.status_code == 200) {
-                setFundData(response.data.funds)
-            } else {
+                // setFundData(response.data.funds)
+                setFundData(fund_data.concat(response.data.funds));
+                // setFundData(...fundData, response.data.funds);
 
+                setPageLoading(false);
+                setApiLoading(false);
+                console.log(fund_data.concat(response.data.funds).length);
+            } else if (response.status_code == 400) {
+                setEndReached(true);
             }
         } catch (error) {
             console.log('api error')
@@ -160,6 +179,7 @@ function Funds() {
             }
             // apiLoading(true)
             let response = await Service(is_get, api, auth_token, is_search == true ? search_params : params);
+            // console.log('search response', response)
             if (response.status_code == 200) {
                 setSearchResult(response.data.data.amc);
                 // console.log('response data ::=>', response.data.data.amc);
@@ -255,65 +275,56 @@ function Funds() {
                                             showsVerticalScrollIndicator={false}>
 
                                             {/* <FundCard/> */}
-                                            <View style={[Styles.paddingVertical16, Styles.flexOne]}>
-                                                <FlatList data={(searchQuery.length > 0 && searchResults.length > 0) ? searchResults : fundData}
-                                                    bounces={false}
-                                                    overScrollMode="never"
-                                                    showsVerticalScrollIndicator={false}
-                                                    keyExtractor={(item, i) => `key-${i}`}
-                                                    contentContainerStyle={[Styles.marginBottom86]}
-                                                    scrollEnabled={searchQuery != null ? false : true}
-                                                    onEndReachedThreshold={0.7}
-                                                    onEndReached={_handlepagination}
-                                                    ListEmptyComponent={() => {
-                                                        return (
-                                                            <View style={[Styles.alignItemsCenter]}>
-                                                                <EmptyScreen
-                                                                    text='Nothing in here'
-                                                                    description='There is nothing to show right now ' />
-                                                            </View>
-                                                        )
-                                                    }}
-                                                    renderItem={({ item, index }) => {
-                                                        return (
-                                                            <FundCard data={item}
-                                                                type={1} />
-                                                        )
-                                                    }}
-                                                    ListFooterComponent={() => {
-                                                        return (
-                                                            <View style={[Styles.marginBottom10]}>
-                                                                {
-                                                                    pageLoading == true
-                                                                        ? (
-                                                                            <ActivityIndicators />
-                                                                        ) : null
-                                                                }
-                                                            </View>
-                                                        )
-                                                    }} />
+                                            {/* <View style={[Styles.paddingVertical16]}> */}
+                                            <FlatList
+                                                data={(searchQuery.length > 0 && searchResults.length > 0) ? searchResults : fundData}
+                                                bounces={false}
+                                                overScrollMode="never"
+                                                showsVerticalScrollIndicator={false}
+                                                keyExtractor={(item, i) => `key-${i}`}
+                                                contentContainerStyle={[Styles.marginBottom50, Styles.flexOne]}
+                                                scrollEnabled={searchQuery != null ? false : true}
+                                                onEndReachedThreshold={0.7}
+                                                onEndReached={() => {
+                                                    _handlepagination();
+                                                }}
+                                                ListEmptyComponent={() => {
 
-                                                {/* //  data={(searchQuery.length > 0 && searchResults.length > 0) ? searchResults : fundData}
-                                                //     showsVerticalScrollIndicator={false}
-                                                //     keyExtractor={(item, i) => `key-${i}`}
-                                                //     contentContainerStyle={[Styles.marginBottom86]}
-                                                //     renderItem={({ item, index }) => {
-                                                //         return (
-                                                //             <View style={[Styles.flexOne]}>
-                                                //                 <FundCard data={item}
-                                                //                     type={1} />
-                                                //             </View>
-                                                //         )
-                                                //     }} /> */}
+                                                    return (
+                                                        <View style={[Styles.alignItemsCenter]}>
+                                                            <EmptyScreen
+                                                                text='Nothing in here'
+                                                                description='There is nothing to show right now ' />
+                                                        </View>
+                                                    )
+                                                }}
+                                                renderItem={({ item, index }) => {
+                                                    if (item.image == null) {
+                                                        return
+                                                    }
+                                                    return (
+                                                        <FundCard data={item}
+                                                            type={1} />
+                                                    )
+                                                }}
+                                                ListFooterComponent={() => {
+                                                    return (
+                                                        <View>
+                                                            {
+                                                                (pageLoading == true) &&
+                                                                <ActivityIndicators />
+                                                            }
+                                                        </View>
+                                                    )
+                                                }} />
 
-                                            </View>
+                                            {/* </View> */}
                                         </ScrollView>
                                     </Fragment>
                             }
                         </View>
                 }
             </View >
-
 
 
             {/* AMC filter */}
