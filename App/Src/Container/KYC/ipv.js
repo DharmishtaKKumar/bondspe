@@ -114,22 +114,30 @@ export default function IpvScreen(props) {
 
     // start recording function
     async function _startRecording() {
-        await cameraRef.current.startRecording({
+        cameraRef.current.startRecording({
             onRecordingError: (error) => {
                 console.error("Recording failed_ERR ------- ", error);
                 _stopRecording();
             },
-            onRecordingFinished: (video) => {
-                console.log("Video ||", video);
+            onRecordingFinished:  (video) => {
+                const path = video.path
+                //  CameraRoll.save(`file://${path}`, {
+                //   type: 'video',
+                // })
                 setVideoFile(video);
                 setApiLoading(false);
+                console.log('PATH :: ',path)
             },
+            // onRecordingFinished: (video) => {
+            //     console.log("Video ||", video);
+               
+            // },
         }),
             isRecording.current = true,
 
             setTimeout(() => {
                 _stopRecording();
-            }, 10000)
+            }, 10000);
     }
 
     // onStop recording
@@ -165,7 +173,7 @@ export default function IpvScreen(props) {
     function _handleButton() {
         // console.log("veido ||", videoFile);
         if (videoFile != null) {
-            setApiLoading(true);
+            // setApiLoading(true);
             _getPresignedUrl(videoFile)
         } else {
             _handleRecording();
@@ -187,16 +195,15 @@ export default function IpvScreen(props) {
             let response = await Service(get, api, params, token);
             let aws_URL = '';
             console.log('response    ----',response);
-
             if (response.status_code == 200) {
                 aws_URL = response.data.upload_info.url;
                 let uri = response.data.view_info
                 let file_param = {
-                    uri: file.path,
+                    uri:  `file://+${videoFile.path}`, 
                     type: 'video/mp4',
                     name: 'ipv.mp4'
                 }
-
+               
                 try {
                     let awsResponse = await await AwsService(response.data.upload_info.fields, file_param, aws_URL);
                     console.log("awsResponse______ ;;", awsResponse);
@@ -239,8 +246,6 @@ export default function IpvScreen(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log("response_on_videoSubmit ::: ---- ", { token }, { params }, JSON.stringify(response));
-            // console.log("params_on_videoSubmit :: ", params)
 
             if (response.status_code == 200) {
                 // setApiLoading(false);

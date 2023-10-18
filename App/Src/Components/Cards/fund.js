@@ -26,11 +26,8 @@ function FundCard(props) {
     const [type, setType] = useState(props.type);
 
     useEffect(() => {
-        // console.log('last item ::=>', props.lastItem);
         setData(props.data);
         setType(props.type);
-        // console.log('data', data)
-        // console.log('fund card ::=>', data)
     }, [props.data]);
 
     //navigating to fund detail
@@ -71,7 +68,6 @@ function FundCard(props) {
                     <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
 
                         {/* image */}
-
                         <Image source={{ uri: (data.logo) ? data.logo : `${data.image}` }}
                             style={[Styles.borderRadius8,(type == 3) ? [Styles.heightWidth48, Styles.alignSelfFlexStart] : [Styles.heightWidth38, Styles.alignSelfFlexStart]]}
                             resizeMode='contain' />
@@ -101,8 +97,7 @@ function FundCard(props) {
                     {/* equity and small cap button */}
                     <View style={[Styles.row, Styles.marginVertical8, (type == 3) ? [Styles.paddingLeft70] : [Styles.paddingLeft62]]}>
 
-                        <Chip
-                            name={'Equity'}
+                        <Chip name={'Equity'}
                             disabled={true} />
                         <View style={[Styles.marginLeft8]}>
                             <Chip
