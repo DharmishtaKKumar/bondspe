@@ -389,18 +389,18 @@ export default function Calculator(props) {
                             </Text>
                         </View>
                         <View>
-                            <Text style={[Styles.InterMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>₹
+                            <Text style={[Styles.interMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>₹
                                 <Text style={[Styles.poppinsMedium,]}>
                                     {_formatToRupees(totalAmount)}
                                 </Text>
                             </Text>
-                            <Text style={[Styles.InterMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack, Styles.marginTop16]}>
+                            <Text style={[Styles.interMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack, Styles.marginTop16]}>
                                 ₹
                                 <Text style={[Styles.poppinsMedium,]}>
                                     {_formatToRupees(totalReturn)}
                                 </Text>
                             </Text>
-                            <Text style={[Styles.InterMedium, Styles.fontSize16, Styles.lineHeight18, Styles.colorBlue, Styles.marginTop16]}>
+                            <Text style={[Styles.interMedium, Styles.fontSize16, Styles.lineHeight18, Styles.colorBlue, Styles.marginTop16]}>
                                 ₹
                                 <Text style={[Styles.poppinsMedium,]}>
                                     {_formatToRupees(indexFund)}
@@ -426,7 +426,7 @@ export default function Calculator(props) {
                         <View style={[Styles.justifyFlexEnd, Styles.marginTop24]}>
                             <View style={[Styles.row, Styles.spaceAround, Styles.alignItemsFlexEnd, Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginTop24]}>
                                 <View style={[Styles.height109, Styles.center, Styles.justifyFlexEnd]}>
-                                    <Text style={[Styles.InterMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                    <Text style={[Styles.interMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
                                         ₹ <Text style={[Styles.poppinsMedium]}>{indexFund < 100000 ? _formatToRupees(indexFund) : _amountInWords(indexFund)}</Text>
                                     </Text>
                                     <Fragment>
@@ -440,7 +440,7 @@ export default function Calculator(props) {
                                     <View style={[Styles.Width35, Styles.backgroundColorGreen, Styles.marginTop4, { height: (graphHeights.index_fund > 0) ? `${graphHeights.index_fund} %` : '20%' }]} />
                                 </View>
                                 <View style={[Styles.height109, Styles.center, Styles.justifyFlexEnd]}>
-                                    <Text style={[Styles.InterMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                    <Text style={[Styles.interMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
                                         ₹ <Text style={[Styles.poppinsMedium]}>{otherFund < 100000 ? _formatToRupees(otherFund) : _amountInWords(otherFund)}</Text>
                                     </Text>
 

@@ -129,7 +129,7 @@ export default function RiskAssessment() {
                             prefixValue={'1. '}
                             selectedItem={selectedRiskStatus}
                             itemStyle={[Styles.marginTop8, Styles.marginBottom8]}
-                            textStyle={[Styles.InterMedium]}
+                            textStyle={[Styles.interMedium]}
                             onSelectItem={_handleSelectRiskStatus} />
 
                         {/* on stock going down consistently */}
@@ -140,7 +140,7 @@ export default function RiskAssessment() {
                             numColumns={2}
                             selectedItem={onDropOfStock}
                             itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
-                            textStyle={[Styles.InterMedium]}
+                            textStyle={[Styles.interMedium]}
                             onSelectItem={_handleSelectOnDropOfStock} />
 
                         {/* on stock going down consistently */}
@@ -151,7 +151,7 @@ export default function RiskAssessment() {
                             numColumns={2}
                             selectedItem={dropOfStock}
                             itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
-                            textStyle={[Styles.InterMedium]}
+                            textStyle={[Styles.interMedium]}
                             onSelectItem={_handleSelectDropOfStock} />
 
                     {/* save button */}

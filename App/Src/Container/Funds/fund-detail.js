@@ -464,6 +464,7 @@ export default function FundDetail(props) {
                                     <View>
                                         <AreaChart data= {chartData.datasets} // dates
                                             labels= {chartData.labels} // nav data
+                                            periods = {fundData}
                                             apiLoading= {chartLoading || screenLoading}
                                             filterId= {chartFilterId}
                                             handleFilter= {_handleChartFilter} />

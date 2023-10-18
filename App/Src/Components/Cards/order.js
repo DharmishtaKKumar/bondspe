@@ -81,7 +81,7 @@ export default function OrderCard(props) {
                         <View style={[Styles.row]}>
                             {
                                 (props.symbol != null) &&
-                                <Text style={[Styles.fontSize14, Styles.lineHeight19, Styles.InterMedium, Styles.colorBlack]}>
+                                <Text style={[Styles.fontSize14, Styles.lineHeight19, Styles.interMedium, Styles.colorBlack]}>
                                     {props.symbol} {''}
                                 </Text>
                             }

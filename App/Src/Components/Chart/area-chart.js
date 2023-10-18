@@ -60,11 +60,19 @@ function AreaChart(props) {
     const lineRef = useRef();
 
     //useState variables
-    const [selectedTenure, setSelectedTenure] = useState(null);
+    const [periods, setPeriods] = useState(props.periods.fund_perf_filters);
+    const [returns, setReturns] = useState(props.periods);
+    const [selectedPeriod, setSelectedPeriod] = useState(props.periods.fund_perf_filters[0].period);
     const [chartData, setChartData] = useState([]);
     const [isApiLoading, setApiLoading] = useState(true);
     const [permissableX, setPermissableX] = useState(0);
     const [labels, setLabel] = useState(props.labels);
+
+
+    useEffect(() => {
+        setSelectedPeriod(props.periods.fund_perf_filters)
+
+    }, []);
 
     useEffect(() => {
         let data = props.data;
@@ -83,7 +91,7 @@ function AreaChart(props) {
 
     const _handleTenure = (id) => {
         props.handleFilter(id);
-        setSelectedTenure(id);
+        setSelectedPeriod(id);
         lineRef.current?.setTooltipIndex(0);
     }
 
@@ -94,13 +102,15 @@ function AreaChart(props) {
         let nav_date = labels[selected_index];
         let nav = tooltip_props.value.y;
         // console.log(tooltip_props.position)
+
         return (
             <View>
-                <View style={[Styles.backgroundColorDarkestBlue, Styles.padding4, Styles.borderTopLeftRadius6, Styles.borderTopRightRadius6,Styles.borderBottomRightRadiu6, Styles.position, { 
-                    top: tooltip_props.position.y - 30, 
-                    left: (tooltip_props.position.x)>191?  192: tooltip_props.position.x +22 + permissableX }
-                    ]}>
-                    <Text style={[Styles.fontSize10, Styles.InterMedium, Styles.colorWhite]}>
+                <View style={[Styles.backgroundColorDarkestBlue, Styles.padding4, Styles.borderTopLeftRadius6, Styles.borderTopRightRadius6, Styles.borderBottomRightRadiu6, Styles.position, {
+                    top: tooltip_props.position.y - 30,
+                    left: (tooltip_props.position.x) > 192 ? 192 : tooltip_props.position.x + 22 + permissableX
+                }
+                ]}>
+                    <Text style={[Styles.fontSize10, Styles.interRegular, Styles.colorWhite]}>
                         NAV ₹ {nav.toFixed(3)}{' '}{nav_date}
                     </Text>
                 </View>
@@ -111,7 +121,7 @@ function AreaChart(props) {
                 <Image source={require('../../../Assets/images/graph_point.png')}
                     style={[Styles.heightWidth16, Styles.position, { top: tooltip_props.position.y - 1, left: tooltip_props.position.x - -12 }]} />
 
-                <View style={[{ borderLeftColor: 'blue', height: CONSTANTS.Width156, left: x + CONSTANTS.Width20, borderStyle: 'dashed' }, Styles.borderLeft1, Styles.position]} />
+                <View style={[{ borderLeftColor: COLORS.PRIMARY_COLOR, height: CONSTANTS.Width156, left: x + CONSTANTS.Width20, borderStyle: 'dashed' }, Styles.borderLeft1, Styles.position]} />
             </View>
         )
     }
@@ -122,11 +132,11 @@ function AreaChart(props) {
             {
                 (isApiLoading == true) ?
                     <ActivityIndicators />
-                :
+                    :
                     <View>
                         <View style={[Styles.marginTop16, Styles.row, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
                             <Text style={[Styles.fontSize24, Styles.lineHeight29, Styles.poppinsMedium, Styles.colorLiteGreen]}>
-                                78.98%
+                                {returns.returns_percentage}
                             </Text>
                             <View style={[Styles.paddingLeft8, Styles.alignSelfFlexEnd]}>
                                 <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack]}>
@@ -136,7 +146,7 @@ function AreaChart(props) {
                         </View>
 
                         <Fragment>
-                            <Chart data= {chartData}
+                            <Chart data={chartData}
                                 style={[Styles.height164, Styles.marginRight8]}
                                 xDomain={{ min: 0, max: 10 }}
                                 yDomain={{ min: 0, max: 20 }}
@@ -188,18 +198,18 @@ function AreaChart(props) {
             }
 
             <View style={[Styles.paddingVertical8, Styles.height52, Styles.marginHorizontal16, Styles.alignSelfCenter, Styles.backgroundColorWhite, Styles.borderRadius16, (isApiLoading) && Styles.marginBottom12]}>
-                <FlatList data={FILTER_DATA}
-                    horizontal= {true}
+                <FlatList data={periods}
+                    horizontal={true}
                     keyExtractor={(item, i) => `key-${i}`}
                     contentContainerStyle={[Styles.paddingHorizontal10]}
                     renderItem={({ item, index }) => {
                         return (
-                            <TouchableOpacity style= {[Styles.row]}
-                                activeOpacity= {CONSTANTS.activeOpacity}
-                                hitSlop= {Styles.hitSlop5}
-                                onPress= {() => _handleTenure(item.id)}>
+                            <TouchableOpacity style={[Styles.row]}
+                                activeOpacity={CONSTANTS.activeOpacity}
+                                hitSlop={Styles.hitSlop5}
+                                onPress={() => _handleTenure(item.id)}>
                                 <View style={[Styles.marginRight16, Styles.borderRadius8]}>
-                                    <Text style={[Styles.fontSize12, Styles.lineHeight17, Styles.textAlignCenter, Styles.paddingHorizontal12, selectedTenure == item.id ? [Styles.backgroundColorLightViolet] : [Styles.backgroundColorWhite], Styles.paddingVertical8, Styles.borderRadius8, Styles.poppinsRegular, Styles.colorBlack]}>
+                                    <Text style={[Styles.fontSize12, Styles.lineHeight17, Styles.colorBlack, Styles.textAlignCenter, Styles.paddingHorizontal12, selectedPeriod == item.id ? [Styles.backgroundColorLightViolet] : [Styles.backgroundColorWhite], Styles.paddingVertical8, Styles.borderRadius8, Styles.poppinsRegular]}>
                                         {item.period}
                                     </Text>
                                 </View>
