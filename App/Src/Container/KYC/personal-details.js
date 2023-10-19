@@ -9,7 +9,7 @@
 */
 
 import React, { useState, useRef, useEffect, Fragment } from 'react';
-import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, Linking, TouchableOpacity, Text, Alert } from 'react-native';
+import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, Linking, TouchableOpacity, Text } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 import { useSelector } from 'react-redux';
 import Toast from 'react-native-toast-message';
@@ -26,26 +26,24 @@ import { Service } from '../../../Service';
 import { Store } from '../../../Store';
 import { _getSignupProgress } from '../../../Helper';
 import { ToastView } from "../../Components/Toast";
+import { KYCStatusModal } from '../../Components/Modal';
 
 // nationality data
 const NATIONALITY_DATA = [
     {
         id: 1,
         display_name: 'Yes'
-    },
-    {
+    }, {
         id: 2,
         display_name: 'No'
     },
 ];
 
 // tax paying data
-const TAX_PAYING_DATA = [
-    {
+const TAX_PAYING_DATA = [ {
         id: 1,
         display_name: 'Yes'
-    },
-    {
+    }, {
         id: 2,
         display_name: 'No'
     },
@@ -58,7 +56,7 @@ export default function PersonalDetails(props) {
 
 
     // useSelector variable
-    const signUpProgressData = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+    const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
 
     // useRef variable
     const emailRef = useRef();
@@ -110,7 +108,7 @@ export default function PersonalDetails(props) {
     const [incomeAmount, setIncomeAmount] = useState('');
     const [incomeError, setIncomeError] = useState('');
     const [countryData, setCountryData] = useState([]);
-    const [countryId, setCountryId] = useState(null);
+    const [countryId, setCountryId] = useState(251);
     const [countryError, setCountryError] = useState('');
     const [taxRefNumber, setTaxRefNumber] = useState('');
     const [taxRefNumberError, setTaxRefNumberError] = useState('');
@@ -132,46 +130,49 @@ export default function PersonalDetails(props) {
     const [aadharNumberError, setAadharNumberError] = useState('');
     const [editButtonStatus, setEditButtonStatus] = useState(false);
 
+    const [showTaxProofModal, setTaxProofStatus] = useState(false);
+
+
 
     // initial get user general data
     useEffect(() => {
         _maxDate();
         _getCountry();
         let general_info = Store.getState().Reducer.USER_KYC_DATA;
-        // console.log('general_info ::=>',general_info);
+        console.log('general_info ::=>', general_info);
         setUserGeneralData(general_info);
     }, []);
 
     // set initial data
     useEffect(() => {
-        if (signUpProgressData.current_step > 0) {
-            setVerifiedUser(signUpProgressData.kyc_data.is_email_verified);
-            setEmail(signUpProgressData.kyc_data.email);
-            setOldEmail(signUpProgressData.kyc_data.email);
-            setName(signUpProgressData.kyc_data.name);
-            setFatherName(signUpProgressData.kyc_data.father_name);
-            setMotherName(signUpProgressData.kyc_data.mother_name);
-            setAadharNumber(signUpProgressData.kyc_data.aadhaar_card_number);
-            setDateOfBirth(signUpProgressData.kyc_data.dob);
-            setGender(signUpProgressData.kyc_data.gender_id);
-            setMaritalStatus(signUpProgressData.kyc_data.marital_status_id);
-            setNationalityStatus((signUpProgressData.kyc_data.is_indian_citizen == true) ? 1 : 2);
-            setTaxPayingStatus((signUpProgressData.kyc_data.is_indian_tax_payer == true) ? 1 : 2);
-            setCountryId(signUpProgressData.kyc_data.tax_country_id)
-            setOccupationId(signUpProgressData.kyc_data.occupation_id);
-            setIncomeSourceId(signUpProgressData.kyc_data.income_source_id);
-            setIncome(signUpProgressData.kyc_data.anual_income);
-            setPan(signUpProgressData.kyc_data.identity_proof_url);
-            setUserImage(signUpProgressData.kyc_data.photo_proof_url);
-            setSignature(signUpProgressData.kyc_data.signature_proof_url);
+        if (SIGNUP_PROGRESS_DATA.current_step > 0) {
+            setVerifiedUser(SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified);
+            setEmail(SIGNUP_PROGRESS_DATA.kyc_data.email);
+            setOldEmail(SIGNUP_PROGRESS_DATA.kyc_data.email);
+            setName(SIGNUP_PROGRESS_DATA.kyc_data.name);
+            setFatherName(SIGNUP_PROGRESS_DATA.kyc_data.father_name);
+            setMotherName(SIGNUP_PROGRESS_DATA.kyc_data.mother_name);
+            setAadharNumber(SIGNUP_PROGRESS_DATA.kyc_data.aadhaar_card_number);
+            setDateOfBirth(SIGNUP_PROGRESS_DATA.kyc_data.dob);
+            setGender(SIGNUP_PROGRESS_DATA.kyc_data.gender_id);
+            setMaritalStatus(SIGNUP_PROGRESS_DATA.kyc_data.marital_status_id);
+            setNationalityStatus((SIGNUP_PROGRESS_DATA.kyc_data.is_indian_citizen == true) ? 1 : 2);
+            setTaxPayingStatus((SIGNUP_PROGRESS_DATA.kyc_data.is_indian_tax_payer == true) ? 2 : 1);
+            setCountryId(SIGNUP_PROGRESS_DATA.kyc_data.country_code)
+            setOccupationId(SIGNUP_PROGRESS_DATA.kyc_data.occupation_id);
+            setIncomeSourceId(SIGNUP_PROGRESS_DATA.kyc_data.income_source_id);
+            setIncome(SIGNUP_PROGRESS_DATA.kyc_data.anual_income);
+            setPan(SIGNUP_PROGRESS_DATA.kyc_data.identity_proof_url);
+            setUserImage(SIGNUP_PROGRESS_DATA.kyc_data.photo_proof_url);
+            setSignature(SIGNUP_PROGRESS_DATA.kyc_data.signature_proof_url);
             setTerm(true);
-            // console.log('signUpProgressData.kyc_data.email ::=>',signUpProgressData.kyc_data.email);
+            console.log('SIGNUP_PROGRESS_DATA.kyc_data.email ::=>', SIGNUP_PROGRESS_DATA.kyc_data.email);
         }
-        if (signUpProgressData.kyc_data.is_email_verified == true) {
+        if (SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified == true) {
             setEditButtonStatus(true);
         }
-        // console.log('signup progress data ::=>', signUpProgressData);
-    }, [signUpProgressData]);
+        // console.log('signup progress data ::=>', SIGNUP_PROGRESS_DATA);
+    }, [SIGNUP_PROGRESS_DATA]);
 
 
     // formate annual income
@@ -509,6 +510,10 @@ export default function PersonalDetails(props) {
         } else if (type == 2) {
             setMaritalStatus(data);
         } else if (type == 3) {
+            if (data == 1) {
+                // this id for india
+                setCountryId(251);
+            }
             setNationalityStatus(data);
         } else {
             setTaxPayingStatus(data);
@@ -532,6 +537,18 @@ export default function PersonalDetails(props) {
         setTerm(!term);
     }
 
+
+
+    const _closeModal = (type) => {
+        if (type == 1) {
+            setTaxProofStatus(false);
+        } else {
+        }
+    }
+    const _handleProofModal = () => {
+
+    }
+    
     // API - get country data
     async function _getCountry() {
         let is_get = true;
@@ -582,10 +599,10 @@ export default function PersonalDetails(props) {
             "gender_id": gender,
             "marital_status_id": maritalStatus,
             "is_indian_citizen": (nationalityStatus == 1) ? true : false,
-            "is_indian_tax_payer": (taxPayingStatus == 1) ? true : false,
+            "is_indian_tax_payer": (taxPayingStatus == 2) ? true : false,
             "reference_proof_id": null,
             "tax_reference_number": taxRefNumber,
-            "tax_country_id": countryId,
+            "tax_country_id": null,
             "country_id": countryId,
             "occupation_id": occupationId,
             "income_source_id": incomeSourceId,
@@ -901,6 +918,7 @@ export default function PersonalDetails(props) {
                                             selectedId={taxProofId}
                                             placeholder={'Select'}
                                             error={taxProofError}
+                                            updateModalStatus= {_handleProofModal}
                                             onSelect={(data, status) => _handleDropdown(data, status, 4)} />
 
                                         <CustomTextInput id={'taxRefNumber'}
@@ -979,9 +997,8 @@ export default function PersonalDetails(props) {
                                     (isKycComplaint == false) &&
                                     <Fragment>
 
-                                        {/* upload pandcard  */}
-                                        < FileSelector
-                                            label={"Upload PAN card image*(max. 5mb)"}
+                                        {/* upload pan card  */}
+                                        < FileSelector  label={"Upload PAN card image*(max. 5mb)"}
                                             type={1}
                                             fileName={pan}
                                             error={panError}
@@ -989,9 +1006,8 @@ export default function PersonalDetails(props) {
                                             onRemoveDoc={() => setPan('')}
                                             onSelect={_handleFileSelect} />
 
-                                        {/* uplaod photo */}
-                                        <FileSelector
-                                            label={"Upload your photo*(max. 5mb)"}
+                                        {/* upload photo */}
+                                        <FileSelector label={"Upload your photo*(max. 5mb)"}
                                             type={2}
                                             fileName={userImage}
                                             error={userImageError}
@@ -1000,8 +1016,7 @@ export default function PersonalDetails(props) {
                                             onSelect={_handleFileSelect} />
 
                                         {/* upload signature */}
-                                        <FileSelector
-                                            label={"Upload your signature*(max. 5mb)"}
+                                        <FileSelector label={"Upload your signature*(max. 5mb)"}
                                             type={3}
                                             fileName={signature}
                                             error={signatureError}
@@ -1048,16 +1063,26 @@ export default function PersonalDetails(props) {
                             <PrimaryButton label={"Save & continue"}
                                 loading={apiLoading}
                                 isDisabled={false}
-                                onPress={_handleSave} />
+                                onPress= {_handleSave} />
                         </View>
                     }
 
                     {/* toast view */}
                     <ToastView />
-
                 </ScrollView>
 
 
+                
+                {/* tax proof modal */}
+                {
+                    showTaxProofModal == true &&
+                        <RelationModal show={showTaxProofModal}
+                            title= {'Relation to guardian'}
+                            data= {userGeneralData.occupation}
+                            selectedId= {taxProof}
+                            onClose= {() => _closeModal(1)}
+                            onSelect= {_handleGuardianRelation} />
+                }
             </KeyboardAvoidingView>
         </SafeAreaView >
     )

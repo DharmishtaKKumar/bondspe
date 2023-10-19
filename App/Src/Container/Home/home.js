@@ -2,17 +2,17 @@
 /* File : home.js
  * Description : home screen for the app
  *  Author URI : https://evoqins.com
- * Integrations : '@react-native-community/netinfo, react-native-orientation-locker,react-native-splash-screen
+ * Integrations : react-native-encrypted-storage,react-native-orientation-locker,@react-navigation/native,@react-native-community/netinfo,react-native-toast-message
  * Version : v1.1
 */
 
-import React, { useState, useEffect, useContext, Fragment } from 'react';
+import React, { useState, useEffect, Fragment } from 'react';
 import { View, Text, FlatList, ScrollView, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image, ActivityIndicator } from 'react-native';
-import SplashScreen from "react-native-splash-screen";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Orientation from 'react-native-orientation-locker';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
 import NetInfo from '@react-native-community/netinfo';
+import Toast from 'react-native-toast-message';
 
 // manual import
 import { Store } from '../../../Store';
@@ -20,76 +20,12 @@ import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { SectionTitle, } from '../../Components/FormElement';
 import { WelcomeModal, IndexFundModal } from '../../Components/Modal';
 import { FundCard, GoalCard, KYCCard, InvestmentSummaryCard, KYCStatusCard } from '../../Components/Cards';
-import { AuthContext } from '../../../Navigator/route';
 import { HomeBanner, Statusbar } from '../../Components/Banner';
 import { TabHeader } from '../../Components/Header';
 import { Calculator } from '../../Components/Calculator';
-import { _findGoalName, _getGoalList } from '../../../Helper/api';
 import { Service } from '../../../Service';
-
-
-// fund data
-const FUND_DATA = [
-    {
-        id: 1,
-        image: require('../../../Assets/images/birla.png'),
-        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
-        current: ' ₹25,000',
-        invested: ' ₹16,000',
-        returns: ' 53.02 +0.9%',
-        aum: '3,755.89 Cr',
-        xirr: '  7.98%'
-    },
-    {
-        id: 2,
-        image: require('../../../Assets/images/birla.png'),
-        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
-        current: ' ₹25,000',
-        invested: ' ₹16,000',
-        returns: ' 53.02 +0.9%',
-        xirr: '  7.98%',
-        aum: '6,755.89 Cr',
-    },
-    {
-        id: 3,
-        image: require('../../../Assets/images/house_goal.png'),
-        title: 'Life goal: Home',
-        current: ' ₹25,000',
-        invested: ' ₹16,000',
-        returns: ' 53.02 +0.9%',
-        xirr: '  7.98%',
-        aum: '1,755.89 Cr',
-    },
-    {
-        id: 4,
-        image: require('../../../Assets/images/birla.png'),
-        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
-        current: ' ₹25,000',
-        invested: ' ₹16,000',
-        returns: ' 53.02 +0.9%',
-        xirr: '  7.98%',
-        aum: '2,755.89 Cr',
-    },
-];
-
-// goal data
-const GOAL_DATA = [
-    {
-        id: 0,
-        imageUrl: require('../../../Assets/images/retirement.png'),
-        goal: 'retirement'
-    },
-    {
-        id: 1,
-        imageUrl: require('../../../Assets/images/studies.png'),
-        goal: 'kidsEducation'
-    },
-    {
-        id: 2,
-        imageUrl: require('../../../Assets/images/house.png'),
-        goal: 'homeGoal'
-    }
-];
+import { _getSignupProgress } from '../../../Helper';
+import { ToastView } from "../../Components/Toast";
 
 
 export default function Home() {
@@ -98,47 +34,41 @@ export default function Home() {
     const navigation = useNavigation();
     const isFocused = useIsFocused();
 
-    // useContext variables
-    const { signOut } = useContext(AuthContext);
 
     // useState variables
     const [showWelcomeModal, setShowWelcomeModal] = useState(false);
     const [showIndexFundModal, setShowIndexFundModal] = useState(false);
-    const [calculatorData, setCalculatorData] = useState([{ sip: 1000, lumpsum: 1000, sip_tenure: 15, lumpsum_tenure: 15, annual_step: 0 }]);
     const [isInvested, setInvestedStatus] = useState(true);
     const [pageLoading, setPageLoadingStatus] = useState(true);
-    const [goals, setGoals] = useState();
-    const [invested, setInvested] = useState(true);
-    const [goalListData, setGoalListData] = useState([{
-        "active": true,
-        "description": "College, Abroad",
-        "goal_id": 4,
-        "icon": "https://finvesto-static-assets.s3.ap-south-1.amazonaws.com/goals/icon/kid.png",
-        "is_goal": true,
-        "name": "Invest for my kid's eduction",
-        "short_name": "Kids Education"
-    }, {
-        "active": true,
-        "description": "Villa, Apartment",
-        "goal_id": 1,
-        "icon": "https://finvesto-static-assets.s3.ap-south-1.amazonaws.com/goals/icon/house.png",
-        "is_goal": true,
-        "name": "Invest for buying your dream home ",
-        "short_name": "House"
-    },]);
-
-
     const [goalList, setGoalList] = useState([]);   // goal-list array
     const [pendingGoalList, setPendingGoalList] = useState([]);    // pending_goal  array
     const [mutualFundList, setMutualFundList] = useState([]);   // mf_categories array
     const [fundList, setFundList] = useState([]);   // Fund-list data
     const [bannerData, setBannerData] = useState([]);  // Banner-list array
-    const [kycData, setKycData] = useState(null);   // KYC status related data object
+    const [kycStatus, setKycStatus] = useState(false);
+    const [kycData, setKycData] = useState([]);   // KYC status related data object
 
+    // initial get signup progress data
     useEffect(() => {
-        SplashScreen.hide();
-        _getGoalList();
+        _signupProgress();
     }, [])
+
+    // API - get general data
+    async function _getGeneralData() {
+        let is_get = true;
+        let api = 'general/get';
+        let params = null;
+        try {
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                Store.dispatch({ type: 'GENERAL_KYC_INFO', data: response.data });
+            } else {
+                // Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (error) {
+            console.log('api error')
+        }
+    }
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
@@ -163,18 +93,14 @@ export default function Home() {
     }, []);
 
 
+    // get signup progress
+    async function _signupProgress() {
+        let update_signup_progress = await _getSignupProgress();
+        setKycStatus(update_signup_progress.data.kyc_data.is_kyc_compliant);
+    }
     // add goal
     async function _addGoal(goalId) {
-        auth_token = await Store.getState().Reducer.USER_TOKEN;
-        console.log('user token ::=>', auth_token);
-
-        if (auth_token == null) {
-            console.log('this is not working');
-            signOut(false);
-        } else {
-            navigation.navigate(goalId);
-            // console.log('goalId ::=>', goalId);
-        }
+        navigation.navigate(goalId);
     }
 
     // handle goal navigation
@@ -184,7 +110,11 @@ export default function Home() {
 
     // handle kyc card navigation
     async function _handleKyc() {
-        navigation.navigate('verifypan');
+        if (kycData.status == 0) {
+            navigation.navigate('verifypan');
+        } else {
+            navigation.navigate('kycSummary', { status: kycStatus });
+        }
     }
 
     // handle welcome modal
@@ -202,7 +132,6 @@ export default function Home() {
     // handle learn index fund
     function _handleLearn() {
         setShowIndexFundModal(true);
-
     }
 
     // handel indexFund modal
@@ -220,8 +149,17 @@ export default function Home() {
     }
 
     // handel kyc navigation
-    function _handleKycNavigation() {
-        // console.log('handel kyc navigation ');
+    function _handleKycNavigation(type) {
+        if (type == 0) {
+            navigation.navigate('verifypan');
+        } else if (type == 1) {
+            navigation.navigate('kycSummary', { status: kycStatus });
+        } else if (type == 2) {
+            _getEsignUrl();
+        } else {
+            console.log('type ==> 3');
+        }
+
     }
 
     // API  - GET: home_screen default_data
@@ -236,6 +174,7 @@ export default function Home() {
             if (response.status_code == 200) {
                 let data = response.data;
                 let kyc_data = response.data.kyc;
+                console.log('kyc_data ::=>', Object.keys(kyc_data).length);
 
                 // update variables
                 setGoalList(data.goal);
@@ -244,29 +183,51 @@ export default function Home() {
                 setPendingGoalList(data.pending_goal);
                 setMutualFundList(data.mf_categories);
 
+                // update kyc-status if it's not empty
+                if (Object.keys(kyc_data).length != 0) {
+                    console.log('kyc_data ::=>', kyc_data);
+                    setKycData(kyc_data);
+                };
+
                 // update notification-count to redux
                 Store.dispatch({
                     type: 'NOTIFICATION',
                     payload: data.notification_count
                 });
 
-                // update kyc-status if it's not empty
-                if (Object.keys(kyc_data).length != 0) {
-                    setKycData(kyc_data);
-                };
+
 
             } else {
-                // response fail with 400, 401, etc
-                console.log('failed !!!', response.message);
+                console.log('response.message ::=>', response.message);
+                Toast.show({ type: 'failure', text1: response.message });
             };
-
             setPageLoadingStatus(false);
 
         } catch (error) {
-            console.log('error_in_' + api, { error });
+            console.log('error ::=>', error);
+            Toast.show({ type: 'failure', text1: error });
             setPageLoadingStatus(false);
         }
     };
+
+    // API  - GET: E-sign url
+    async function _getEsignUrl() {
+        let get = true;
+        let api = 'kyc/create-esign';
+        let params = null;
+        try {
+            let response = await Service(get, api, params);
+            if (response.status_code == 200) {
+                console.log('E-sign url ::=>', response.data.redirect_url);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (error) {
+            Toast.show({ type: 'failure', text1: error });
+
+        }
+    }
+
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
@@ -324,12 +285,15 @@ export default function Home() {
                                     </View>
                             }
 
-                            {/* temporarily disable  */}
-                            {/* <Fragment>
-                                <KYCStatusCard
-                                    type={1} 
-                                    onPress={_handleKycNavigation}/>
-                            </Fragment> */}
+                            {/* kyc status card */}
+                            <Fragment>
+                                {
+                                    (kycData.status != 0) &&
+                                    <KYCStatusCard
+                                        type={kycData.status}
+                                        onPress={_handleKycNavigation} />
+                                }
+                            </Fragment>
 
                             {/* invest life goals */}
                             <View style={[Styles.marginTop24]}>
@@ -463,9 +427,10 @@ export default function Home() {
                                     onClose={_handleIndexFundModal} />
                             }
 
-
                         </ScrollView>
                 }
+                {/* toast view */}
+                <ToastView />
             </KeyboardAvoidingView>
         </SafeAreaView >
     )

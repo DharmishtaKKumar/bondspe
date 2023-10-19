@@ -34,7 +34,7 @@ export default function ExecutedSIPCard(props) {
                 <View style={[Styles.row]}>
                     {
                         (props.symbol != null) &&
-                        <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.InterMedium, Styles.colorBlack]}>
+                        <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.interMedium, Styles.colorBlack]}>
                             {props.symbol} {''}
                         </Text>
                     }

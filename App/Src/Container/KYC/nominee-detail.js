@@ -3,7 +3,7 @@
     File: nominee-details.js
     Description:  nominee details screen
     Author URL: https://evoqins.com
-    Integration: NA
+    Integration: react-native-toast-message
     Version:V1.1
 */
 
@@ -20,7 +20,7 @@ import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from "../../Components/Header";
 import { RadioGroup, SectionTitle } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
-import NomineeCard from '../../Components/Cards/nomineeCard';
+import NomineeCard from '../../Components/Cards/nominee';
 import { KYCStepProgressCard } from '../../Components/Cards';
 import { KYCStatusModal } from '../../Components/Modal';
 import { _getAge, _formatDate } from '../../../Helper';
@@ -53,6 +53,7 @@ const EMPTY_NOMINEE = [
     }
 ];
 
+
 export default function NomineeDetail(props) {
 
     // navigation declaration
@@ -61,48 +62,55 @@ export default function NomineeDetail(props) {
     // useRef variables
     const nomineeRef = useRef([]);
 
-    const signUpProgessData= useSelector( (state) =>  state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null );
-    const NomineeProgressData= signUpProgessData.kyc_data?.nominee != undefined ? signUpProgessData.kyc_data?.nominee : [];
+    const SIGNUP_PROGRESS_DATA= useSelector( (state) =>  state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null );
+    const NOMINEE_DATA= SIGNUP_PROGRESS_DATA.kyc_data?.nominee != undefined ? SIGNUP_PROGRESS_DATA.kyc_data?.nominee : [];
+
+    const KYC_RELATIONSHIP_DATA= useSelector( (state) =>  state.Reducer.USER_KYC_DATA.kyc_relationship ? state.Reducer.USER_KYC_DATA.kyc_relationship : [] );
+    const NOMINEE_MINOR_RELATIONSHIP_DATA= useSelector( (state) =>  state.Reducer.USER_KYC_DATA.nominee_minor_relation ? state.Reducer.USER_KYC_DATA.nominee_minor_relation : [] );
 
     //useState variables
     const [is_kyc_complaint, set_kyc_complaint] = useState(props.route.params.status);
     const [apiLoading, setApiLoading] = useState(false);
-    const [addNominee, setAddNominee] = useState(1);
+    const [optInNominee, setOptInNominee] = useState(1);
     const [nomineeData, setNomineeData] = useState([]);
     const [nomineeErrors, setNomineeErrors] = useState([]);
     const [showKYCStatus, setShowKYCStatus] = useState(false);
     const [saveData, setSaveData ] = useState(false);
 
-    // console.log("NomineeProgressData ||", JSON.stringify(NomineeProgressData));
+    
     useEffect(()=> {
-        if (addNominee === 1) {
-            if (NomineeProgressData != null && NomineeProgressData.length > 0) {
-                setNomineeData([...NomineeProgressData]);
+        if (optInNominee === 1) {
+            if (NOMINEE_DATA != null && NOMINEE_DATA.length > 0) {
+                setNomineeData([...NOMINEE_DATA]);
+                nomineeRef.current = [...NOMINEE_DATA];
             } else {
                 setNomineeData([...EMPTY_NOMINEE]);
+                // nomineeRef.current = [...EMPTY_NOMINEE]
             }
         };
     },[])
+
+
     // callback
     useEffect(()=> {
-        // if (saveData == true) {
-        //     setApiLoading(true);
-        //     setSaveData(false);
+        if (saveData == true) {
+            setApiLoading(true);
+            setSaveData(false);
 
-        //     if (addNominee === 2) {
-        //         _handleNavigation();
-        //     } else {
-        //         let valid= _validateNomineeData();
+            if (optInNominee === 2) {
+                _handleNavigation();
+            } else {
+                let valid= _validateNomineeData();
 
-        //         if (valid) {
-        //             _handleNavigation();
-        //         }else {
-        //             setApiLoading(false);
-        //         };
-        //     };
-        // };
+                if (valid) {
+                    _handleNavigation();
+                }else {
+                    setApiLoading(false);
+                };
+            };
+        };
 
-    }, [nomineeData, saveData, addNominee]);
+    }, [nomineeData, saveData, optInNominee]);
 
     // handle on save data
     function _proceedToSave() {
@@ -112,27 +120,30 @@ export default function NomineeDetail(props) {
 
     // handle select nominee
     function _handleSelectItem(data) {
-        setAddNominee(data);
+        setOptInNominee(data);
     }
 
     // handle nominee list on save data
     const _onHandleDataCallback = (data, index) => {
+
+
         let temp_data = [...nomineeData];
         temp_data[index] = data;
 
         setNomineeData([...temp_data]);
+        // console.log('temp_data:: ',temp_data)
     };
 
     // const handle pan
     const _validateNomineeData = () => {
         let local_nominees = [...nomineeData];
-        // console.log("eee!!", JSON.stringify(local_nominees));
         setNomineeErrors([]);
         let nominee_validation = [];
         let nominee_errors = {};
         let validation_status= false;
 
-        for (let i = 0; i < (local_nominees.length -1) ; i++) {
+        for (let i = 0; i < (local_nominees.length) ; i++) {
+            console.log('Item :: ',local_nominees[i])
             const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
             nominee_errors = {};
             
@@ -141,12 +152,12 @@ export default function NomineeDetail(props) {
                     index: i,
                     name: 'Name is required' 
                 };
-            } else if (local_nominees[i]['relation_id'].length == 0) {
+            } else if (local_nominees[i]['relation_id'] == null) {
                 nominee_errors = { 
                     index: i,
                     relation: 'Relation is required' 
                 };
-            } else if (local_nominees[i]['allocation'].length == 0) {
+            } else if (local_nominees[i]['allocation'] ==  null || local_nominees[i]['allocation'] == 0) {
                 nominee_errors = { 
                     index: i,
                     allocation: 'Allocation is required' 
@@ -162,14 +173,13 @@ export default function NomineeDetail(props) {
                     let new_date= _formatDate(local_nominees[i]['dob']);
                     new_date= new Date(new_date);
                     let nominee_age= _getAge(new_date);
-
                     if (nominee_age <= 17) {
                         if ((local_nominees[i]['guardian_name'] == undefined) || (local_nominees[i]['guardian_name'] == null) || (local_nominees[i]['guardian_name'].length == 0)) {
                             nominee_errors = { 
                                 index: i,
                                 guardianName: 'Guardian name is required' 
                             }
-                        } else if ((local_nominees[i]['guardian_relationship_id'] == undefined) || (local_nominees[i]['guardian_relationship_id'] == null) || (local_nominees[i]['guardian_relationship_id'].length == 0)) {
+                        } else if ((local_nominees[i]['guardian_relationship_id'] == null) || (local_nominees[i]['guardian_relationship_id'].length == 0)) {
                             nominee_errors = { 
                                 index: i,
                                 guardianRelation: 'Choose relation with nominee' 
@@ -177,7 +187,7 @@ export default function NomineeDetail(props) {
                         } else if ((local_nominees[i]['guardian_pan'] == undefined) || (local_nominees[i]['guardian_pan'] == null) || (local_nominees[i]['guardian_pan'].length == 0)) {
                             nominee_errors = { 
                                 index: i,
-                                guardianPan: 'PAN number is required' 
+                                guardianPan: 'Guardian PAN number is required' 
                             }
                         } else if (local_nominees[i]['guardian_pan'].length != 10) {
                             nominee_errors = { 
@@ -199,7 +209,7 @@ export default function NomineeDetail(props) {
                 nominee_validation.push(nominee_errors);
             };
         }
-
+        console.log('nominee_validation:: ',nominee_validation)
         validation_status= (nominee_validation.length === 0);
         setNomineeErrors(nominee_validation);
         // console.log('nominee_validation ||', nominee_validation);
@@ -226,7 +236,7 @@ export default function NomineeDetail(props) {
     }
 
     // handling nominee adding
-    const _addNominee = () => {
+    const _optInNominee = () => {
         let prev_data = [...nomineeData];
         prev_data.push(EMPTY_NOMINEE);
         setNomineeData(prev_data);
@@ -251,13 +261,13 @@ export default function NomineeDetail(props) {
     // API - update Nominee details
 	async function _updateNominee() {
         
-        let nominee_list= (addNominee === 1) ? nomineeData : [];
+        let nominee_list= (optInNominee === 1) ? nomineeData : [];
 
         let get= false;
         let api= 'kyc/add-nominee';
         let params = {
             nominee: nominee_list,
-            is_nominee_available: (addNominee === 1),
+            is_nominee_available: (optInNominee === 1),
         };
 
         try {
@@ -279,7 +289,7 @@ export default function NomineeDetail(props) {
             setApiLoading(false);
         }
     };
-
+    
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -320,14 +330,13 @@ export default function NomineeDetail(props) {
                         </Text>
                     </View>
 
-                    <RadioGroup
-                        data={ADD_NOMINEE}
-                        label={"Do you want to add a nominee to your investment account?"}
-                        selectedItem={addNominee}
+                    <RadioGroup data={ADD_NOMINEE}
+                        label={"Do you want to add a nominee to your investment account?"+nomineeData.length}
+                        selectedItem={optInNominee}
                         onSelectItem={_handleSelectItem} />
 
                     {
-                        (addNominee == 1) &&
+                        (optInNominee == 1) &&
                         nomineeData.map((item, index) => {
                             return (
                                 <View key={index}>
@@ -346,11 +355,12 @@ export default function NomineeDetail(props) {
                                         </View>
                                     }
 
-                                    <NomineeCard data={item}
+                                    <NomineeCard data= {item}
+                                        nomineeRelation= {KYC_RELATIONSHIP_DATA}
+                                        minorNomineeRelation= {NOMINEE_MINOR_RELATIONSHIP_DATA}
                                         index={index}
-                                        dataCallback={_onHandleDataCallback}
                                         error={nomineeErrors}
-                                    />
+                                        dataCallback={_onHandleDataCallback} />
                                 </View>
                             )
                         })
@@ -358,10 +368,10 @@ export default function NomineeDetail(props) {
 
                     {
                         (nomineeData.length < 3) ?
-                            (addNominee == 1) &&
+                            (optInNominee == 1) &&
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 // disabled={nomineeData.length == 3}
-                                onPress={() => _addNominee()}>
+                                onPress={() => _optInNominee()}>
                                 <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlue, Styles.textAlignCenter]}>
                                     +Add nominee
                                 </Text>
@@ -383,7 +393,7 @@ export default function NomineeDetail(props) {
             {/* kyc status modal */}
             <Fragment>
                 {
-                    (showKYCStatus) &&
+                    (showKYCStatus && false) &&
                     <KYCStatusModal show={showKYCStatus}
                         status={1} // 1- Success, 2- Failure
                         kycStatus={true} // kyc complaint or not

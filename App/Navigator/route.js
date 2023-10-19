@@ -59,30 +59,30 @@ const toastConfig = {
       by modifying the existing `BaseToast` component
     */
     success: (props) => (
-      <BaseToast
-        {...props}
-        style={{ borderLeftColor: 'pink' }}
-        contentContainerStyle={{ paddingHorizontal: 15 }}
-        text1Style={{
-          fontSize: 15,
-          fontWeight: '400'
-        }}
-      />
+        <BaseToast
+            {...props}
+            style={{ borderLeftColor: 'pink' }}
+            contentContainerStyle={{ paddingHorizontal: 15 }}
+            text1Style={{
+                fontSize: 15,
+                fontWeight: '400'
+            }}
+        />
     ),
     /*
       Overwrite 'error' type,
       by modifying the existing `ErrorToast` component
     */
     error: (props) => (
-      <ErrorToast
-        {...props}
-        text1Style={{
-          fontSize: 17
-        }}
-        text2Style={{
-          fontSize: 15
-        }}
-      />
+        <ErrorToast
+            {...props}
+            text1Style={{
+                fontSize: 17
+            }}
+            text2Style={{
+                fontSize: 15
+            }}
+        />
     ),
     /*
       Or create a completely new type - `tomatoToast`,
@@ -92,12 +92,12 @@ const toastConfig = {
       They will be passed when calling the `show` method (see below)
     */
     tomatoToast: ({ text1, props }) => (
-      <View style={{ height: 60, width: '100%', backgroundColor: 'tomato' }}>
-        <Text>{text1}</Text>
-        <Text>{props.uuid}</Text>
-      </View>
+        <View style={{ height: 60, width: '100%', backgroundColor: 'tomato' }}>
+            <Text>{text1}</Text>
+            <Text>{props.uuid}</Text>
+        </View>
     )
-  };
+};
 
 
 // Drawer navigation 
@@ -521,6 +521,7 @@ export default function App() {
 
     const [state, dispatch] = React.useReducer(
         (prevState, action) => {
+            console.log('type of action ::=>', action.type,action.token,action.unlock);
             switch (action.type) {
                 case 'RESTORE_TOKEN':
                     return {
@@ -579,8 +580,13 @@ export default function App() {
 
 
     const authContext = React.useMemo(() => ({
+        // unlock: async data => {
+        //     user_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
+        //     dispatch({ type: 'UNLOCK', unlock: true, token: user_token });
+        // },
+
         signIn: async data => {
-            let auth_token= await Store.getState().Reducer.USER_TOKEN;
+            let auth_token = await Store.getState().Reducer.USER_TOKEN;
 
             dispatch({ type: 'SIGN_IN', token: auth_token });
         },
@@ -593,6 +599,7 @@ export default function App() {
                 dispatch({ type: 'SIGN_OUT', token: null, isSignup: false, unlock: true });
             }
         },
+
     }), []);
 
     async function _clearAll() {
@@ -611,11 +618,11 @@ export default function App() {
                 app_installation_status = await EncryptedStorage.getItem('@NEW_USER');
                 user_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
                 if (user_token != null) {
-                    await Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: user_token});
+                    await Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: user_token });
                     dispatch({ type: 'UNLOCK', unlock: true, token: user_token });
                 } else {
-                    console.log('app_installation_status ||', app_installation_status);
-                    dispatch({ type: 'SIGN_OUT', token: null, isSignup: false, unlock: true }); 
+                    console.log('app_installation_status ||',);
+                    dispatch({ type: 'SIGN_OUT', token: null, isSignup: false, unlock: true });
                 }
 
             } catch (error) {
@@ -624,7 +631,7 @@ export default function App() {
         };
         bootstrapAsync();
     }, []);
-    console.log("state.appInstallationStatus ||", state.appInstallationStatus);
+    
     return (
         <ReduxProvider store={Store}>
             <AuthContext.Provider value={authContext}>

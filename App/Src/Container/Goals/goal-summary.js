@@ -388,7 +388,7 @@ export default function GoalSummary(props) {
                                                     <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.textAlignCenter, { flex: 3 }]}>
                                                         {item.allocation}
                                                     </Text>
-                                                    <Text style={[Styles.InterMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.textAlignCenter, { flex: 3 }]}>
+                                                    <Text style={[Styles.interMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.textAlignCenter, { flex: 3 }]}>
                                                         ₹
                                                         <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack]}>
                                                             {_formatToRupees(item.amount)}

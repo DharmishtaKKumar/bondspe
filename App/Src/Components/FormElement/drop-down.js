@@ -13,12 +13,10 @@ import { useSelector } from "react-redux";
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { Country, IncomeSource, Occupation, State, AddressProof, AccountProof, Relation, TaxProof } from "../Modal";
+import { Country, IncomeSource, Occupation, State, AddressProof, AccountProof, RelationModal, TaxProofModal } from "../Modal";
 
 export default function Dropdown(props) {
 
-    const KYC_RELATIONSHIP_DATA= useSelector( (state) =>  state.Reducer.USER_KYC_DATA.kyc_relationship ? state.Reducer.USER_KYC_DATA.kyc_relationship : [] );
-    const NOMINEE_MINOR_RELATIONSHIP_DATA= useSelector( (state) =>  state.Reducer.USER_KYC_DATA.nominee_minor_relation ? state.Reducer.USER_KYC_DATA.nominee_minor_relation : [] );
     // useState variable
     const [data, setData] = useState([]);
     const [occupationId, setOccupationId] = useState(null);
@@ -28,8 +26,6 @@ export default function Dropdown(props) {
     const [addressProof, setAddressProof] = useState(null);
     const [bankAccountProof, setBankAccountProof] = useState(null);
     const [taxProof, setTaxProof] = useState(null);
-    const [relation, setRelation] = useState(null);
-    const [guardianRelation, setGuardianRelation] = useState(null);
     const [placeholder, setPlaceholder] = useState(props.placeholder);
     const [value, setValue] = useState('');
     const [showModal, setShowModal] = useState(false);
@@ -37,7 +33,6 @@ export default function Dropdown(props) {
 
     // initial data
     useEffect(() => {
-        // console.log('props.data rel:: ',props.data)
         setData(props.data);
         setSelectedId(props.selectedId);
     }, [props.data, props.selectedId]);
@@ -45,20 +40,17 @@ export default function Dropdown(props) {
     // initial find select id
     useEffect(() => {
         // console.log('data ::=>', props.data);
-        // console.log('selectedId =======||::=>', selectedId, props.data);
+        // console.log('****************************', selectedId, props.data);
         if (props.data != undefined) {
             let index = props.data.findIndex((item) => item.id == selectedId);
-        console.log('index =======||::=>', index);
+        // console.log('index =======||::=>', index);
             if (index != -1) {
                 let temp_item = data[index]
                 if (props.type == 'country' || props.type == 'state') {
                     setValue(temp_item.name);
-                    console.log('dispalay value :;=>', temp_item.name);
                 } else {
                     setValue(temp_item.display_name);
-                    console.log('dispalay value :;=>', temp_item.display_name);
                 }
-
             }
         }
     }, [data, selectedId]);
@@ -75,10 +67,6 @@ export default function Dropdown(props) {
             setState(props.selectedId);
         } else if (props.type == 'bankAccountProof') {
             setBankAccountProof(props.selectedId);
-        } else if (props.type == 'relation') {
-            setRelation(props.selectedId);
-        } else if (props.type == 'guardianRelation') {
-            setGuardianRelation(props.selectedId);
         } else if (props.type == 'addressProof') {
             setAddressProof(props.selectedId);
         } else if (props.type == 'taxProof') {
@@ -91,8 +79,11 @@ export default function Dropdown(props) {
 
     // handle dropdown modal
     const _handleModal = (status) => {
-        setShowModal(status)
-        // console.log('pressed')
+        setShowModal(status);
+        // new block
+        if (props.updateModalStatus != undefined) {
+            props.updateModalStatus(status);
+        }
     }
 
     // handle close modal
@@ -104,7 +95,6 @@ export default function Dropdown(props) {
     const _handleDropdowns = (status, id, name) => {
         setValue(name);
         props.onSelect(status, id, name);
-        // console.log('handle drop', name, status, id)
     }
 
     let { id, validInput, inputButton, error, focusId } = { ...props };
@@ -131,7 +121,7 @@ export default function Dropdown(props) {
                         selectionColor={COLORS.LAVENDER_GREY}
                         placeholderTextColor={COLORS.LAVENDER_GREY}
                         cursorColor={COLORS.PRIMARY_COLOR}
-                        style={[Styles.fullWidth, Styles.height52, Styles.backgroundColorWhite, Styles.poppinsMedium, Styles.fontSize14, Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorLiteLightGrey, Styles.colorBlack, Styles.paddingHorizontal16]}
+                        style={[Styles.fullWidth, Styles.height52, Styles.backgroundColorWhite, Styles.poppinsRegular, Styles.fontSize14, Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorLiteLightGrey, Styles.colorBlack, Styles.paddingHorizontal16]}
                         pointerEvents='none' />
 
                     <View style={[Styles.position, Styles.alignSelfFlexEnd, Styles.paddingHorizontal16, Styles.paddingVertical14]}>
@@ -183,24 +173,9 @@ export default function Dropdown(props) {
                                                         onClose={() => _closeModal(false)}
                                                         selectedId={bankAccountProof}
                                                         onSelect={_handleDropdowns} />
-                                                    :
-                                                    (props.type == 'relation') ?
-                                                        <Relation show={showModal}
-                                                            data={data}
-                                                            onClose={() => _closeModal(false)}
-                                                            selectedId={relation}
-                                                            onSelect={_handleDropdowns} />
-                                                        :
-                                                        (props.type == 'guardianRelation') ?
-                                                        <Relation show={showModal}
-                                                            type={2}
-                                                            data={data}
-                                                            onClose={() => _closeModal(false)}
-                                                            selectedId={guardianRelation}
-                                                            onSelect={_handleDropdowns} />
                                                         :
                                                             (props.type == 'taxProof') ?
-                                                                <TaxProof show={showModal}
+                                                                <TaxProofModal show={showModal}
                                                                     data={data}
                                                                     selectedId={taxProof}
                                                                     onClose={() => _closeModal(false)}
