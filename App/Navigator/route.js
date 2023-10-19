@@ -578,10 +578,10 @@ export default function App() {
 
 
     const authContext = React.useMemo(() => ({
-        // unlock: async data => {
-        //     user_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
-        //     dispatch({ type: 'UNLOCK', unlock: true, token: user_token });
-        // },
+        unlock: async data => {
+            user_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
+            dispatch({ type: 'UNLOCK', unlock: true, token: user_token });
+        },
 
         signIn: async data => {
             let auth_token = await Store.getState().Reducer.USER_TOKEN;
