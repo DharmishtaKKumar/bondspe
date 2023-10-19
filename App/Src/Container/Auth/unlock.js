@@ -70,7 +70,7 @@ export default function Unlock(props) {
 
     // function - get refresh-token
     async function _getRefreshToken() {
-        let refresh_token = refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
+        let refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
 
         if (refresh_token != null) {
             _validateRefreshToken(refresh_token); // verify the refresh token

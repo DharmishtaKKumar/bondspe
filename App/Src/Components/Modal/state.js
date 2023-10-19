@@ -102,7 +102,7 @@ export default function State(props) {
 
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16]}>
                         <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack, Styles.paddingTop4]}>
-                            State
+                            {(props.type == 2) ? 'City' : 'State'}
                         </Text>
                         <Icon name={'close'}
                             onPress={() => _onClose()}

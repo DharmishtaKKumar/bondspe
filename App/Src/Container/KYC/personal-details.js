@@ -765,7 +765,7 @@ export default function PersonalDetails(props) {
                                         maxLength={null}
                                         onFocus={() => _onFocusAnimation('name')}
                                         onEndEditing={() => _onBlurAnimation()}
-                                        onSubmitEditing={() => { fatherNameRef.current.focus() }}
+                                        onSubmitEditing={() => { !isKycComplaint && fatherNameRef.current.focus() }}
                                         onChangeText={value => {
                                             setName(value);
                                         }} />

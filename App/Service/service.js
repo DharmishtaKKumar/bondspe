@@ -16,7 +16,7 @@ var Service = async function (isGet, api, params, auth_token) {
         auth_token = Store.getState().Reducer.USER_TOKEN;
     }
     // console.log('auth_token >>', auth_token);
-    auth_token = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0eXBlIjoxLCJ0b2tlbl90eXBlIjoiYWNjZXNzX3Rva2VuIiwiaWQiOjI1NSwiY3JlYXRlZCI6IjIwMjMtMTAtMTggMTE6NDY6MTIuMjUyNTQ1IiwiZXhwIjoxNjk3NzE1OTcyfQ.kGNGNUaxPa2XlqN-T_gNj49zMSzvY9EcGSkcQ7MuYyY'
+    // auth_token = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0eXBlIjoxLCJ0b2tlbl90eXBlIjoiYWNjZXNzX3Rva2VuIiwiaWQiOjI1NSwiY3JlYXRlZCI6IjIwMjMtMTAtMTggMTE6NDY6MTIuMjUyNTQ1IiwiZXhwIjoxNjk3NzE1OTcyfQ.kGNGNUaxPa2XlqN-T_gNj49zMSzvY9EcGSkcQ7MuYyY'
     try {
         var API_URL = Config.API_URL_AUTH + api;
         if (isGet) {  // get request
