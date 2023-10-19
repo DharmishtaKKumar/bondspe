@@ -167,7 +167,10 @@ export default StyleSheet.create({
 	interSemiBold: {
 		fontFamily: 'Inter-SemiBold'
 	},
-	InterMedium: {
+	interRegular: {
+		fontFamily: 'Inter-Regular'
+	},
+	interMedium: {
 		fontFamily: 'Inter-Medium'
 	},
 	ItalicRegular: {

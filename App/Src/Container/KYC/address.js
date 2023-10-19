@@ -9,7 +9,7 @@
 
 
 import React, { useState, useRef, useEffect, Fragment } from 'react';
-import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text } from 'react-native';
+import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text, Keyboard } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 import { useSelector } from 'react-redux';
 import Toast from 'react-native-toast-message';
@@ -33,7 +33,7 @@ export default function Address(props) {
     const navigation = useNavigation();
 
     // useSelector variable
-    const signUpProgressData = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+    const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
 
     // useRef variables
     const countryRef = useRef();
@@ -79,7 +79,7 @@ export default function Address(props) {
     const [focusId, setFocusId] = useState('');
 
 
-    //correspondance address useState variables
+    //correspondence address useState variables
     const [correspondenceAddress, setCorrespondenceAddress] = useState(false);
     const [corresCountry, setCorresCountry] = useState('');
     const [corresCountryError, setCorresCountryError] = useState('');
@@ -124,37 +124,32 @@ export default function Address(props) {
 
     // initial set data
     useEffect(() => {
-        setCountryId(signUpProgressData.kyc_data.country_code);
-        setCountryName(signUpProgressData.kyc_data.country);
-        if (signUpProgressData.current_step > 1) {
-            setAddressOne(signUpProgressData.kyc_data.address.permanent_address.address_line1);
-            setAddressTwo(signUpProgressData.kyc_data.address.permanent_address.address_line2);
-            setCity(signUpProgressData.kyc_data.address.permanent_address.city);
-            setStateId(signUpProgressData.kyc_data.address.permanent_address.state_id);
-            setStateName(signUpProgressData.kyc_data.address.permanent_address.state);
-            setPincode(signUpProgressData.kyc_data.address.permanent_address.pincode);
-            if (signUpProgressData.kyc_data.is_same_corresponding_address == false) {
+        setCountryId(SIGNUP_PROGRESS_DATA.kyc_data.country_code);
+        setCountryName(SIGNUP_PROGRESS_DATA.kyc_data.country);
+        if (SIGNUP_PROGRESS_DATA.current_step > 1) {
+            setAddressOne(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.address_line1);
+            setAddressTwo(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.address_line2);
+            setCity(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.city);
+            setStateId(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.state_id);
+            setStateName(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.state);
+            setPincode(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.pincode);
+            if (SIGNUP_PROGRESS_DATA.kyc_data.is_same_corresponding_address == false) {
                 setCorrespondenceAddress(true);
-                setCorresCountry(signUpProgressData.kyc_data.address.corresponding_address.country_id);
-                setCorresAddressOne(signUpProgressData.kyc_data.address.corresponding_address.address_line1);
-                setCorresAddressTwo(signUpProgressData.kyc_data.address.corresponding_address.address_line2);
-                setCorresState(signUpProgressData.kyc_data.address.corresponding_address.state_id);
-                setCorresStateName(signUpProgressData.kyc_data.address.corresponding_address.state)
-                setCorresCity(signUpProgressData.kyc_data.address.corresponding_address.city);
-                setCorresPincode(signUpProgressData.kyc_data.address.corresponding_address.pincode);
+                setCorresCountry(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.country_id);
+                setCorresAddressOne(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.address_line1);
+                setCorresAddressTwo(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.address_line2);
+                setCorresState(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.state_id);
+                setCorresStateName(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.state)
+                setCorresCity(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.city);
+                setCorresPincode(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.pincode);
 
             }
-            setAddressProofId(signUpProgressData.kyc_data.address_proof.proof_id);
-            setProofNumber(signUpProgressData.kyc_data.address_proof.proof_number);
-            setFrontSideDoc(signUpProgressData.kyc_data.address_proof.address_proof_url);
-            setBackSideDoc(signUpProgressData.kyc_data.address_proof.proof_back);
+            setAddressProofId(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.proof_id);
+            setProofNumber(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.proof_number);
+            setFrontSideDoc(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.address_proof_url);
+            setBackSideDoc(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.proof_back);
         }
-        console.log('signUpProgressData for address ::=>', signUpProgressData);
-
-    }, [signUpProgressData]);
-
-
-
+    }, [SIGNUP_PROGRESS_DATA]);
 
     // clear address one error
     useEffect(() => {
@@ -424,10 +419,10 @@ export default function Address(props) {
     const _handleSave = () => {
         const is_valid = validateFields();
         if (is_valid == true) {
+            Keyboard.dismiss();
             setApiLoading(true);
             _saveAddressDetail();
         }
-
     }
 
     //handling the issue date
@@ -565,6 +560,7 @@ export default function Address(props) {
                 "expiry_date": expiryDate
             }
         };
+        console.log('PRAMS :: ',params)
         try {
             let response = await Service(is_get, api, params);
             if (response.status_code == 200) {

@@ -160,7 +160,7 @@ export default function PersonalFinance() {
         //     monthly Savings : ${monthlySavings},
         //     relatives Dependented : ${relativesDependented},
         // }`);
-        navigation.navigate('riskAssessment');
+        navigation.navigate('riskAssessment', {data: questionData} );
     };
 
     // API  - GET: Quiz questions data
@@ -171,7 +171,7 @@ export default function PersonalFinance() {
 
         try {
             let response= await Service(get, api, params);
-
+            
             if (response.status_code == 200) {
                 let data= response.data;
                 setQuestionData(data);  // update variables
@@ -270,7 +270,7 @@ export default function PersonalFinance() {
                                 selectedItem={selectedAnnualIncome}
                                 wrapperStyle={[Styles.marginTop4]}
                                 itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
-                                textStyle={[Styles.InterMedium]}
+                                textStyle={[Styles.interMedium]}
                                 onSelectItem={_handleSelectAnnualIncome}/>
                             
                             {/* outstanding loans */}
@@ -284,7 +284,7 @@ export default function PersonalFinance() {
                                 itemid={'answer_id'}
                                 selectedItem={outStandingLoanStatus}
                                 itemStyle={[Styles.minWidth64, Styles.marginTop8, Styles.marginBottom8, Styles.alignItemsCenter]}
-                                textStyle={[Styles.InterMedium]}
+                                textStyle={[Styles.interMedium]}
                                 onSelectItem={_handleSelectOutStandingLoan}/>
                             
                             <RadioGroup hasPrefix={true}
@@ -296,7 +296,7 @@ export default function PersonalFinance() {
                                 numColumns={2}
                                 selectedItem={emergencyFundStatus}
                                 itemStyle={[Styles.minWidth64, Styles.marginTop8, Styles.marginBottom8]}
-                                textStyle={[Styles.InterMedium]}
+                                textStyle={[Styles.interMedium]}
                                 onSelectItem={_handleSelectEmergencyFund}/>
                             
                             {
@@ -336,7 +336,7 @@ export default function PersonalFinance() {
                                 selectedItem={monthlySavings}
                                 wrapperStyle={[Styles.marginTop24]}
                                 itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
-                                textStyle={[Styles.InterMedium]}
+                                textStyle={[Styles.interMedium]}
                                 onSelectItem={_handleSelectMonthlySavings}/>
                             
                             {/* relatives are financially dependent */}
@@ -350,7 +350,7 @@ export default function PersonalFinance() {
                                 numColumns={2}
                                 selectedItem={relativesDependented}
                                 itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
-                                textStyle={[Styles.InterMedium]}
+                                textStyle={[Styles.interMedium]}
                                 onSelectItem={_handleDependentedRelativesStatus}/>
                             
                             {/* save button */}

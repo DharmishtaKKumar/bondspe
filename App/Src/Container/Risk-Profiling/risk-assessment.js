@@ -46,18 +46,21 @@ const STOCK_DROPPING_RADIO_DATA = [
 ]
 
 
-export default function RiskAssessment() {
+export default function RiskAssessment(props) {
 
     // navigation declaration
     const navigation = useNavigation();
 
-    const [selectedRiskStatus, setSelectedRiskStatus] = useState(RISK_RADIO_DATA[1].id);
-    const [onDropOfStock, setOnDropOfStock] = useState(STOCK_DROPPING_RADIO_DATA[1].id);
+    const [quizData, setQuizData] = useState(props.route.params?.data);
+
+    const [selectedRiskStatus, setSelectedRiskStatus] = useState(quizData[1].questions[0].answers[1].answer_id);
+    const [onDropOfStock, setOnDropOfStock] = useState(quizData[1].questions[1].answers[1].answer_id);
     const [dropOfStock, setDropOfStock] = useState(STOCK_DROPPING_RADIO_DATA[1].id);
 
 
+console.log("NEW !!!!!!!", JSON.stringify(quizData[1]));
     // Handle - Risk status
-    const _handleSelectRiskStatus = (item) => {
+    const _handleSelectRiskStatus = (item, q_id) => {
         // console.log('Risk Status ||', item);
         setSelectedRiskStatus(item);
     };
@@ -113,7 +116,7 @@ export default function RiskAssessment() {
 
                     {/* title */}
                     <SectionTitle style={[Styles.marginTop16, Styles.marginBottom8]}
-                        title={'How much risk can you take?'} />
+                        title={quizData[1].name} />
 
                     <View style={[Styles.paddingHorizontal16]}>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight22, Styles.colorLightBlack]}>
@@ -122,14 +125,17 @@ export default function RiskAssessment() {
                     </View>
 
                         {/* Risk status */}
-                        <RadioGroup label={'When you think of the word "risk" which of the following words comes to mind first?'}
-                            data={RISK_RADIO_DATA}
+                        <RadioGroup label={quizData[1].questions[0].question}
                             numColumns={2}
+                            data={quizData[1].questions[0].answers}
+                            type={quizData[1].questions[0].question_id}
+                            itemLabel={'answer'}
+                            itemid={'answer_id'}
                             hasPrefix={true}
                             prefixValue={'1. '}
                             selectedItem={selectedRiskStatus}
                             itemStyle={[Styles.marginTop8, Styles.marginBottom8]}
-                            textStyle={[Styles.InterMedium]}
+                            textStyle={[Styles.interMedium]}
                             onSelectItem={_handleSelectRiskStatus} />
 
                         {/* on stock going down consistently */}
@@ -140,7 +146,7 @@ export default function RiskAssessment() {
                             numColumns={2}
                             selectedItem={onDropOfStock}
                             itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
-                            textStyle={[Styles.InterMedium]}
+                            textStyle={[Styles.interMedium]}
                             onSelectItem={_handleSelectOnDropOfStock} />
 
                         {/* on stock going down consistently */}
@@ -151,7 +157,7 @@ export default function RiskAssessment() {
                             numColumns={2}
                             selectedItem={dropOfStock}
                             itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
-                            textStyle={[Styles.InterMedium]}
+                            textStyle={[Styles.interMedium]}
                             onSelectItem={_handleSelectDropOfStock} />
 
                     {/* save button */}

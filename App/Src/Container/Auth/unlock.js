@@ -2,8 +2,8 @@
 /* 
     File: unlock.js
     Description: unlock use pin page
-    Author URI : https://evoqueinnovativelab.com
-    Integration: @react-navigation/native,react-native-encrypted-storage,react-native-toast-message
+    Author URI : https://evoqins.com
+    Integration: @react-navigation/native, react-native-encrypted-storage, react-native-toast-message, react-native-safe-area-view, react-native-splash-screen
     Version: V1.1
 */
 
@@ -12,6 +12,8 @@ import { Text, TouchableOpacity, View, KeyboardAvoidingView, ScrollView, Keyboar
 import { useNavigation, useIsFocused } from '@react-navigation/native';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Toast from 'react-native-toast-message';
+import SplashScreen from 'react-native-splash-screen';
+import SafeAreaView from 'react-native-safe-area-view';
 
 // manual import
 import { Store } from '../../../Store';
@@ -22,11 +24,7 @@ import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
-import SplashScreen from 'react-native-splash-screen';
-import SafeAreaView from 'react-native-safe-area-view';
 import { ToastView } from "../../Components/Toast";
-
-
 
 export default function Unlock(props) {
 
@@ -95,17 +93,6 @@ export default function Unlock(props) {
         }
     }
 
-
-    // temp function to handle token
-    async function _handleToken() {
-        try {
-            await EncryptedStorage.setItem('@ACCESS_TOKEN', 'dummy_token');
-        }
-        catch (error) {
-            console.log('this is error ');
-        }
-    };
-
     // Function - update user profile details with API call
     async function _updateProfileData(params) {
         let profile_details = await _getProfile();
@@ -114,7 +101,7 @@ export default function Unlock(props) {
     // validation function
     function _validateFields() {
         if (pin.length != 4) {
-            setPinError('Invalid pin')
+            setPinError('Invalid pin');
             return false;
         }
         return true;
@@ -136,7 +123,6 @@ export default function Unlock(props) {
         } else {
             navigation.goBack();
         }
-
     }
 
     // handle forgot pin
@@ -206,9 +192,7 @@ export default function Unlock(props) {
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
             }
-
         } catch (err) {
-
             console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }
@@ -225,7 +209,7 @@ export default function Unlock(props) {
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
                 {
-                    !loading ?
+                    loading == false ?
                         <>
                             <ScrollView style={[Styles.flexOne]}
                                 keyboardShouldPersistTaps={'always'}
@@ -250,6 +234,7 @@ export default function Unlock(props) {
                                     </View>
                                 </View>
                             </ScrollView>
+
                             <View style={[Styles.marginBottom24]}>
                                 {/* Continue button */}
                                 <View style={[Styles.paddingHorizontal16, (pin.length != 4) && Styles.opacity64]}>
@@ -260,7 +245,8 @@ export default function Unlock(props) {
                                 </View>
 
                                 <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
-                                    <TouchableOpacity onPress={_handleForgotPin} activeOpacity={CONSTANTS.activeOpacity}>
+                                    <TouchableOpacity  activeOpacity={CONSTANTS.activeOpacity}
+                                        onPress={_handleForgotPin}>
                                         <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue]}>
                                             Forgot pin?
                                         </Text>
@@ -272,21 +258,15 @@ export default function Unlock(props) {
                                 </View>
                             </View>
                         </>
-                        :
+                    :
                         <View style={[Styles.flexGrowOne, Styles.center]}>
                             <ActivityIndicator color={COLORS.BLUE}
                                 size={'small'} />
                         </View>
                 }
-                <>
-                </>
                 {/* toast View */}
                 <ToastView />
             </KeyboardAvoidingView>
-
-
-
-
         </SafeAreaView >
     )
 }

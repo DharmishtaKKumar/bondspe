@@ -53,6 +53,23 @@ export default function Home() {
         _signupProgress();
     }, [])
 
+    // API - get general data
+    async function _getGeneralData() {
+        let is_get = true;
+        let api = 'general/get';
+        let params = null;
+        try {
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                Store.dispatch({ type: 'GENERAL_KYC_INFO', data: response.data });
+            } else {
+                // Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (error) {
+            console.log('api error')
+        }
+    }
+
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {

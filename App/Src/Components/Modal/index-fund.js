@@ -84,7 +84,7 @@ export default function IndexFundModal(props) {
                             <View style={[Styles.justifyFlexEnd, Styles.marginTop24]}>
                                 <View style={[Styles.row, Styles.spaceAround, Styles.alignItemsFlexEnd, Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginTop24]}>
                                     <View style={[Styles.height109, Styles.center, Styles.justifyFlexEnd]}>
-                                        <Text style={[Styles.InterMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                        <Text style={[Styles.interMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
                                             ₹<Text style={[Styles.poppinsMedium]}>3.56L </Text>
                                         </Text>
 
@@ -95,7 +95,7 @@ export default function IndexFundModal(props) {
                                         <View style={[Styles.Width35, Styles.backgroundColorGreen, Styles.marginTop4, { height: '80%' }]} />
                                     </View>
                                     <View style={[Styles.height109, Styles.center, Styles.justifyFlexEnd]}>
-                                        <Text style={[Styles.InterMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                        <Text style={[Styles.interMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
                                             ₹<Text style={[Styles.poppinsMedium]}>1.56L</Text>
                                         </Text>
                                         <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorSeeGreen, Styles.marginTop4]}>

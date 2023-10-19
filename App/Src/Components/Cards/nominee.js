@@ -7,13 +7,13 @@
 */
 
 import React, { useState, useRef, useEffect } from 'react';
-import { View, TouchableOpacity, Text } from 'react-native';
+import { View,  } from 'react-native';
 
 //manual imports
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
-import { CustomTextInput, DatePicker, Dropdown } from '../../Components/FormElement';
+import { CustomTextInput, DatePicker, Dropdown } from '../FormElement';
 import { _getAge } from '../../../Helper';
-
+import  {RelationModal} from "../Modal";
 
 export default function NomineeCard(props) {
 
@@ -27,14 +27,14 @@ export default function NomineeCard(props) {
 
     //useState variables
     const [focusId, setFocusId] = useState('');
-    const [name, setName] = useState('');
-    const [nomineeId, setNomineeId] = useState(null);
-    const [dateOfBirth, setDateOfBirth] = useState('');
+    const [name, setName] = useState(props.data.name ? props.data.name : '');
+    const [nomineeId, setNomineeId] = useState(props.data.nominee_id ? props.data.nominee_id : null);
+    const [dateOfBirth, setDateOfBirth] = useState(props.data.dob ? props.data.dob : '');
+    const [relation, setRelation] = useState(props.data.relation_id ? props.data.relation_id : '');
+    const [allocation, setAllocation] = useState(props.data.allocation != null ? String(props.data.allocation) : null);
     const [guardianName, setGuardianName] = useState(props.data.guardian_name ? props.data.guardian_name : null);
-    const [relation, setRelation] = useState('');
-    const [allocation, setAllocation] = useState('');
-    const [guardianRelation, setGuardianRelation] = useState('');
-    const [guardianPanNumber, setGuardianPanNumber] = useState('');
+    const [guardianRelation, setGuardianRelation] = useState(props.data.guardian_relationship_id ? props.data.guardian_relationship_id : '');
+    const [guardianPanNumber, setGuardianPanNumber] = useState(props.data.guardian_pan ? props.data.guardian_pan : '');
     
     const [nameError, setNameError] = useState('');
     const [relationError, setRelationError] = useState('');
@@ -46,42 +46,91 @@ export default function NomineeCard(props) {
     const [nomineeErrors, setNomineeErrors] = useState({});
     const [showGuardianSection, setGuardianSectionStatus] = useState(false);
 
+    // dropdown component handlers
+    const [showRelationModal, setRelationModalStatus] = useState(false);
+    const [showGuardianRelationModal, setGuardianRelationModalStatus] = useState(false);
+
+    // initial callback 
+    useEffect(()=> {
+        if (props.data != undefined) { 
+            setAllocation(String(props.data.allocation));
+
+            if (props.data.dob) {
+                let date= props.data.dob
+                let selected_date = date.split("-").reverse().join("-");
+                let age= _getAge(selected_date);
+
+                if (age < 18) {
+                    setGuardianSectionStatus(true);
+                } 
+            } else {
+                setDateOfBirth('');
+            };
+
+            setName(props.data.name);
+            setNomineeId(props.data.nominee_id ? props.data.nominee_id : null);
+            setRelation(props.data.relation_id ? props.data.relation_id : null);
+            setGuardianName(props.data.guardian_name ? props.data.guardian_name : null);
+            setGuardianRelation(props.data.guardian_relationship_id ? props.data.guardian_relationship_id : null);
+            setAllocation(props.data.allocation != null ? String(props.data.allocation) : null);
+        }
+    }, [props.data]);
+
     // clear nominee name error
     useEffect(() => {
         setNameError('');
-        _updateNominee();
+        if (name != null) {
+            _updateNominee();
+        }
     }, [name]);
 
     // clear relation error
     useEffect(() => {
         setRelationError('');
-        _updateNominee();
-    }, [relation]);
+        if (relation != null) {
+            _updateNominee();
+        }
+    }, [relation]); 
 
     // clear allocation error
     useEffect(() => {
         setAllocationError('');
-        _updateNominee();
+        if (allocation != null) {
+            _updateNominee();
+        }
     }, [allocation]);
 
     // clear date of birth error 
     useEffect(() => {
         setDateOfBirthError('');
-        _updateNominee();
+        if (dateOfBirth != null) {
+            _updateNominee();
+        }
     }, [dateOfBirth]);
 
     // clear guardian name error
     useEffect(() => {
         setGuardianNameError('');
-        _updateNominee();
+        if (guardianName != null) {
+            _updateNominee();
+        }
     }, [guardianName]);
 
     // clear guardian relation error
     useEffect(() => {
         setGuardianRelationError('');
-        _updateNominee();
+        if (guardianRelation != null) {
+            _updateNominee();
+        }
     }, [guardianRelation]);
 
+    // clear guardian relation error
+    useEffect(() => {
+        setGuardianPanNumberError('');
+        if (guardianPanNumber != null) {
+            _updateNominee();
+        }
+    }, [guardianPanNumber]);
 
 
     // update nominee to send data back to the parent file
@@ -92,13 +141,9 @@ export default function NomineeCard(props) {
             relation_id: relation,
             dob: dateOfBirth,
             allocation: allocation,
-        }
-
-        // adding guardian detail for minor
-        if (showGuardianSection) {
-            data.guardian_name= guardianName,
-            data.guardian_relationship_id= guardianRelation,
-            data.guardian_pan= guardianPanNumber
+            guardian_name: guardianName,
+            guardian_relationship_id: guardianRelation,
+            guardian_pan: guardianPanNumber
         };
 
         props.dataCallback(data, props.index);
@@ -115,7 +160,12 @@ export default function NomineeCard(props) {
     }
 
     useEffect(() => {
-        setNomineeErrors(props.error[props.index] == undefined ? {} : props.error[props.index]);
+        let error_message_index = props.error.findIndex((item) => item.index == props.index);
+        if (error_message_index != -1) {
+            setNomineeErrors(props.error[error_message_index]);
+        } else {
+            setNomineeErrors({});
+        }
     }, [props.error]);
 
 
@@ -123,25 +173,36 @@ export default function NomineeCard(props) {
         if (Object.keys(nomineeErrors).length == 0) {
             setNameError('');
         } else if (nomineeErrors != undefined) {
-            if (nomineeErrors.name) {
+            let current_nominee= (props.index == nomineeErrors.index);
+
+            if (current_nominee && nomineeErrors.name) {
                 setNameError(nomineeErrors.name);
                 nameRef.current.focus();
             }
-            if (nomineeErrors.relation) {
+            if (current_nominee && nomineeErrors.relation) {
                 setRelationError(nomineeErrors.relation);
                 setTimeout(() => {
                     if (relationRef.current) {
                         relationRef.current.focus();
                     }
                 }, 700);
-
             }
-            if (nomineeErrors.allocation) {
+            
+            if (current_nominee &&nomineeErrors.allocation) {
                 setAllocationError(nomineeErrors.allocation);
                 allocationRef.current.focus();
             }
-            if (nomineeErrors.dateOfBirth) {
+            if (current_nominee && nomineeErrors.dateOfBirth) {
                 setDateOfBirthError(nomineeErrors.dateOfBirth);
+            }
+            if (current_nominee && nomineeErrors.guardianName) {
+                setGuardianNameError(nomineeErrors.guardianName);
+            }
+            if (current_nominee && nomineeErrors.guardianRelation) {
+                setGuardianRelationError(nomineeErrors.guardianRelation);
+            }
+            if (current_nominee && nomineeErrors.guardianPan) {
+                setGuardianPanNumberError(nomineeErrors.guardianPan);
             }
         }
     }, [nomineeErrors]);
@@ -160,25 +221,54 @@ export default function NomineeCard(props) {
         };
     };
 
+    const _handleNomineeRelationModal = (relation_modal_status) => {
+        setRelationModalStatus(relation_modal_status);
+    }
+    const _handleGuardianRelationModal = (relation_modal_status) => {
+        setGuardianRelationModalStatus(relation_modal_status);
+    }
+    
     // handling Relation dropdown data
     function _handleDropdown(id, status, type) {
-        if (type === 1) {   // nominee relation
-            setRelation(id)
-            setRelationError('');
-        };
+        // if (type === 1) {   // nominee relation
+        //     setRelation(id);
+        //     setRelationError('');
+        //     setRelationModalStatus(status);
+        // };
 
-        if (type === 2) {   // guardian relation
-            setGuardianRelation(id)
-            setGuardianRelationError('');
-        };
+        // if (type === 2) {   // guardian relation
+        //     setGuardianRelation(id)
+        //     setGuardianRelationError('');
+        // };
+        
+    }
+
+    const _handleNomineeRelation = (selected_id, status, type) => {
+        setRelation(selected_id);
+        setRelationError('');
+        setRelationModalStatus(status);
+    }
+
+    const _handleGuardianRelation = (selected_id, status, type) => {
+        setGuardianRelation(selected_id)
+        setGuardianRelationError('');
+        setGuardianRelationModalStatus(status);
+    }
+
+    const _closeModal = (type) => {
+        if (type == 1) {
+            setRelationModalStatus(false);
+        } else {
+            setGuardianRelationModalStatus(false);
+        }
     }
 
     return (
         <View>
             <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
                 <CustomTextInput id={'name'}
-                    label={'Nominee name'}
-                    placeholder={'Eg:James '}
+                    label={'Nominee name*'}
+                    placeholder={'Jane Doe'}
                     value={name}
                     autoCapitalize=''
                     focusId={focusId}
@@ -199,20 +289,23 @@ export default function NomineeCard(props) {
                     }} />
 
 
-                <Dropdown label={'Relation'}
+                <Dropdown label={'Relation*'}
+                    data={props.nomineeRelation}
                     type={'relation'}
                     selectedId={relation}
                     placeholder={'Select'}
                     error={relationError}
+                    updateModalStatus= {_handleNomineeRelationModal}
                     onSelect={(id, status) => _handleDropdown(id, status, 1)} />
 
                 <CustomTextInput id={'allocation'}
-                    label={'Allocation%'}
-                    placeholder={'Eg:24%'}
+                    label={'Allocation%*'}
+                    placeholder={'24'}
                     value={allocation}
                     autoCapitalize=''
                     focusId={focusId}
                     editable={true}
+                    maxLength= {3}
                     inputRef={allocationRef}
                     keyboardType={"number-pad"}
                     placeholderTextColor={COLORS.LIGHT_GREY}
@@ -224,7 +317,6 @@ export default function NomineeCard(props) {
                     autoCompleteType={'off'}
                     selectionColor={COLORS.GREY}
                     error={allocationError}
-                    maxLength={null}
                     onChangeText={value => {
                         setAllocation(value);
                     }} />
@@ -238,8 +330,8 @@ export default function NomineeCard(props) {
                     (showGuardianSection) &&
                         <>
                             <CustomTextInput id={'guardian_name'}
-                                label={'Guardian name'}
-                                placeholder={'Eg:John Doe '}
+                                label={'Guardian name*'}
+                                placeholder={'John Doe '}
                                 value={guardianName}
                                 autoCapitalize=''
                                 focusId={focusId}
@@ -259,11 +351,13 @@ export default function NomineeCard(props) {
                                     setGuardianName(value);
                                 }} />
             
-                            <Dropdown label={'Relation'}
-                                type={'relation'}
+                            <Dropdown label={'Relation*'}
+                                data={props.minorNomineeRelation}
+                                type={'guardianRelation'}
                                 selectedId={guardianRelation}
                                 placeholder={'Select'}
                                 error={guardianRelationError}
+                                updateModalStatus= {_handleGuardianRelationModal}
                                 onSelect={(id, status) => _handleDropdown(id, status, 2)} />
                             
                             {/* pan input */}
@@ -293,6 +387,28 @@ export default function NomineeCard(props) {
                         </>
                 }
             </View>
+
+            {/* nominee relation */}
+            {
+                showRelationModal == true &&
+                    <RelationModal show={showRelationModal}
+                        title= {'Nominee relation'}
+                        data={props.nomineeRelation}
+                        selectedId={relation}
+                        onClose={() => _closeModal(1)}
+                        onSelect={_handleNomineeRelation}  />
+            }
+
+            {/* guardian relation */}
+            {
+                showGuardianRelationModal == true &&
+                    <RelationModal show={showGuardianRelationModal}
+                        title= {'Relation to guardian'}
+                        data={props.minorNomineeRelation}
+                        selectedId={guardianRelation}
+                        onClose={() => _closeModal(2)}
+                        onSelect={_handleGuardianRelation}  />
+            }
         </View >
     )
 }

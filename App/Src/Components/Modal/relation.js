@@ -2,7 +2,7 @@
 
 /* 
     File: relation.js
-    Description: relation modal
+    Description: Relation modal used in Nominee screen 
     Author URI : https://evoqins.com
     Integration: NA
     Version: V1.1
@@ -13,31 +13,6 @@ import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, FlatList
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-
-
-// account proof data
-const RELATION_DATA = [
-    {
-        id: 1,
-        name: 'Daughter'
-    },
-    {
-        id: 2,
-        name: 'Father'
-    },
-    {
-        id: 3,
-        name: 'Mother'
-    },
-    {
-        id: 4,
-        name: 'Son'
-    },
-    {
-        id: 5,
-        name: 'Spouse'
-    },
-];
 
 export default function Relation(props) {
 
@@ -50,7 +25,6 @@ export default function Relation(props) {
     useEffect(() => {
         setSelectedId(props.selectedId);
     }, [props.selectedId]);
-
 
     //close modal
     const _onClose = () => {
@@ -80,7 +54,7 @@ export default function Relation(props) {
 
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16]}>
                         <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack, Styles.paddingTop4]}>
-                            Bank account proof
+                            {props.title}
                         </Text>
                         <Icon name={'close'}
                             onPress={() => _onClose()}
@@ -89,13 +63,12 @@ export default function Relation(props) {
                             style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
                     </View>
 
-                    <FlatList data={RELATION_DATA}
+                    <FlatList data={props.data}
                         vertical={true}
                         showsVerticalScrollIndicator={false}
                         keyExtractor={(item, i) => `key-${i}`}
                         renderItem={({ item, index }) => {
                             return (
-                                //  selection of item
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                     style={[Styles.row, Styles.alignItemsCenter, Styles.paddingBottom14]}
                                     onPress={() => _handleSelect(item)}>
@@ -103,8 +76,7 @@ export default function Relation(props) {
                                         (item.id == selectedId) &&
                                         <Icon name={'tick'}
                                             size={CONSTANTS.Width12}
-                                            style={[Styles.paddingTop8, Styles.colorBlue]}
-                                        />
+                                            style={[Styles.paddingTop8, Styles.colorBlue]}/>
                                     }
                                     <View style={[Styles.paddingTop6]}>
                                         <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.paddingHorizontal16, item.id == selectedId ? [Styles.colorBlue, Styles.poppinsSemiBold] : [Styles.colorLiteLightGrey, Styles.poppinsRegular, Styles.paddingLeft32]]}>
