@@ -16,7 +16,7 @@ var Service = async function (isGet, api, params, auth_token) {
         auth_token = Store.getState().Reducer.USER_TOKEN;
     }
     // console.log('auth_token >>', auth_token);
-    auth_token = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0eXBlIjoxLCJ0b2tlbl90eXBlIjoiYWNjZXNzX3Rva2VuIiwiaWQiOjI1NSwiY3JlYXRlZCI6IjIwMjMtMTAtMTggMTE6NDY6MTIuMjUyNTQ1IiwiZXhwIjoxNjk3NzE1OTcyfQ.kGNGNUaxPa2XlqN-T_gNj49zMSzvY9EcGSkcQ7MuYyY'
+    // auth_token = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0eXBlIjoxLCJ0b2tlbl90eXBlIjoiYWNjZXNzX3Rva2VuIiwiaWQiOjI1NSwiY3JlYXRlZCI6IjIwMjMtMTAtMTggMTE6NDY6MTIuMjUyNTQ1IiwiZXhwIjoxNjk3NzE1OTcyfQ.kGNGNUaxPa2XlqN-T_gNj49zMSzvY9EcGSkcQ7MuYyY'
     try {
         var API_URL = Config.API_URL_AUTH + api;
         if (isGet) {  // get request
@@ -31,7 +31,7 @@ var Service = async function (isGet, api, params, auth_token) {
                     return (response.data)
                 })
                 .catch(function (error) {
-                    
+                
                     if (error.response.status === 400) {
                         return (error.response.data);
                     } else if (error.response.status === 401) {
@@ -98,7 +98,7 @@ var Service = async function (isGet, api, params, auth_token) {
                         }
                     } else {
                         // request not found
-                        // console.log(“err : “, error, API_URL)
+                        console.log( "error", error, API_URL)
                         return {
                             'status': 'error',
                             'message': 'Something went wrong',

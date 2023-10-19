@@ -97,6 +97,7 @@ export default function VerifyPan(props) {
         let update_signup_progress = await _getSignupProgress();
         let pan_number = update_signup_progress.data.kyc_data.pan
         setPanNumber((pan_number != null) ? pan_number : '');
+        console.log('update_signup_progress pan verify::=>',update_signup_progress);
         if(pan_number){
             setValidInput(true);
             setPanNumberError('Your PAN is valid.');
@@ -120,7 +121,7 @@ export default function VerifyPan(props) {
 
 
             } else if (response.status_code == 400) {
-                setPanNumberError(response.message);
+                Toast.show({ type: 'failure', text1: response.message });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }

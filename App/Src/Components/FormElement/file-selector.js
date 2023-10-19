@@ -112,7 +112,7 @@ function FileSelector(props) {
                         setFileLoading(false);
                         props.onSelect(response.data.view_info, type);
                     } else {
-                        Toast.show({ type: 'failure', text1: response.message });
+                        Toast.show({ type: 'failure', text1: awsResponse.message });
                         setFileLoading(false);
                     }
                 } catch (error) {

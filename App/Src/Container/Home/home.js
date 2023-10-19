@@ -174,7 +174,6 @@ export default function Home() {
             if (response.status_code == 200) {
                 let data = response.data;
                 let kyc_data = response.data.kyc;
-                console.log('kyc_data ::=>', Object.keys(kyc_data).length);
 
                 // update variables
                 setGoalList(data.goal);

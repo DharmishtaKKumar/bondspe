@@ -119,6 +119,7 @@ export default function Address(props) {
         _getCountry();
         _getState();
         let general_info = Store.getState().Reducer.USER_KYC_DATA;
+        console.log('general_info ::=>', general_info);
         setUserGeneralData(general_info);
     }, []);
 
@@ -148,7 +149,10 @@ export default function Address(props) {
             setProofNumber(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.proof_number);
             setFrontSideDoc(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.address_proof_url);
             setBackSideDoc(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.proof_back);
+            setIssueDate(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.issue_date);
+            setExpiryDate(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.expiry_date);
         }
+        console.log('SIGNUP_PROGRESS_DATA ::=>', SIGNUP_PROGRESS_DATA);
     }, [SIGNUP_PROGRESS_DATA]);
 
     // clear address one error
@@ -250,6 +254,10 @@ export default function Address(props) {
     const validateFields = () => {
 
         //validating address details
+        if (countryId == null) {
+            setCountryError('Country name is required');
+            return false;
+        }
         if (addressOne.length == 0) {
             setAddressOneError('Address line 1 is required');
             addressOneRef.current.focus();
@@ -560,7 +568,7 @@ export default function Address(props) {
                 "expiry_date": expiryDate
             }
         };
-        console.log('PRAMS :: ',params)
+        console.log('PRAMS :: ', params)
         try {
             let response = await Service(is_get, api, params);
             if (response.status_code == 200) {
@@ -612,27 +620,13 @@ export default function Address(props) {
                     <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
 
                         {(countryId != 251) &&
-                            <CustomTextInput id={'country'}
-                                label={'Country*'}
-                                placeholder={'India'}
-                                value={countryName}
-                                autoCapitalize='words'
-                                focusId={focusId}
-                                isMandatory={true}
-                                editable={false}
-                                inputRef={countryRef}
-                                placeholderTextColor={COLORS.LIGHT_GREY}
-                                onFocus={() => _onFocusAnimation('country')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => addressTwoRef.current.focus()}
-                                returnKeyType={'next'}
-                                autoCompleteType={'off'}
-                                error={addressOneError}
-                                maxLength={null}
-                                onChangeText={value => {
-                                    setCountryName(value);
-                                }}
-                            />
+                            <Dropdown label={'Country*'}
+                                type={'country'}
+                                data={countryData}
+                                placeholder={'Select'}
+                                selectedId={countryId}
+                                error={countryError}
+                                onSelect={(data, status) => _handleDropdown(data, status, 1)} />
                         }
 
 
