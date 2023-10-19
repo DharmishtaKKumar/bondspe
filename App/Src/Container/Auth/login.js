@@ -191,7 +191,7 @@ export default function Login(props) {
                     {/* Registration option */}
                     <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter]}>
-                            New to Index fund ?
+                            New to Index fund?
                         </Text>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={_handleNavigation}>
