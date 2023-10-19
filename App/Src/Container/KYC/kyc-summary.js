@@ -8,7 +8,7 @@
 */
 
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { View, Text, Image, SafeAreaView, ScrollView, FlatList } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { useSelector } from 'react-redux';
@@ -19,6 +19,8 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { PrimaryButton } from "../../Components/Button";
 import { _getSignupProgress } from '../../../Helper';
+import { Store } from "../../../Store";
+import { Service } from "../../../Service";
 
 
 
@@ -34,6 +36,10 @@ export default function KycSummary(props) {
     const [kycStepData, setKycStepData] = useState((signUpProgressData != null && signUpProgressData?.step_detail) ? signUpProgressData.step_detail : '');
     const [kycCheckList, setKycCheckList] = useState((signUpProgressData != null && signUpProgressData?.check_list) ? signUpProgressData.check_list : '');
 
+    // get initial data
+    useEffect(() => {
+        _getGeneralData();
+    }, []);
     // navigation declaration
     const navigation = useNavigation();
 
@@ -41,6 +47,23 @@ export default function KycSummary(props) {
     async function _handleContinue() {
         let update_signup_progress = await _getSignupProgress();
         navigation.navigate('personalDetails', { status: isKycComplaint });
+    }
+
+    // API - get general data
+    async function _getGeneralData() {
+        let is_get = true;
+        let api = 'general/get';
+        let params = null;
+        try {
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                Store.dispatch({ type: 'GENERAL_KYC_INFO', data: response.data });
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (error) {
+            Toast.show({ type: 'failure', text1: error });
+        }
     }
 
 

@@ -103,6 +103,7 @@ function Funds() {
     // handling the pagination
     const _handlePagination = () => {
         if (pageLoading == false && endReached == false) {
+            console.log('Pagination :: ',pageNum)
             setPageNum(pageNum + 1);
             setPageLoading(true);
         }

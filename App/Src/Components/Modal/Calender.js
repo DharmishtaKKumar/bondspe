@@ -27,11 +27,13 @@ function CustomCalender(props) {
 
     useEffect(() => {
         setMaxDate(props.maxDate);
+        console.log('max date new ::=>',props.maxDate);
     }, [props.maxDate]);
 
 
     useEffect(() => {
         setMinDate(props.minDate);
+        console.log('min data new ::=>',props.minDate);
     }, [props.minDate]);
 
     // programmetically selecting the date if the selected date is available
@@ -117,9 +119,9 @@ function CustomCalender(props) {
                 <View style={[Styles.borderRadius16, Styles.padding16, Styles.backgroundColorWhite]}>
 
                     <CalendarPicker selectedStartDate={dateSelected}
-                        maxDate={props.maxDate}
+                        maxDate={maxDate}
+                        minDate={minDate}
                         initialDate={(dateSelected.length == 0) ? props.initialDate : dateSelected}
-                        minDate={props.minDate}
                         ref={calendarRef}
                         todayBackgroundColor='transparent'
                         restrictMonthNavigation={false}

@@ -160,7 +160,7 @@ export default function PersonalFinance() {
         //     monthly Savings : ${monthlySavings},
         //     relatives Dependented : ${relativesDependented},
         // }`);
-        navigation.navigate('riskAssessment');
+        navigation.navigate('riskAssessment', {data: questionData} );
     };
 
     // API  - GET: Quiz questions data
@@ -171,7 +171,7 @@ export default function PersonalFinance() {
 
         try {
             let response= await Service(get, api, params);
-
+            
             if (response.status_code == 200) {
                 let data= response.data;
                 setQuestionData(data);  // update variables

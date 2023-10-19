@@ -12,7 +12,6 @@ import { TouchableOpacity, View, Text } from 'react-native';
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
-import { enableLegacyWebImplementation } from 'react-native-gesture-handler';
 
 
 export default function KYCStatusCard(props) {
@@ -30,22 +29,22 @@ export default function KYCStatusCard(props) {
 
     // handle navigation
     function _handleNavigation() {
-        props.onPress();
+        props.onPress(type);
     }
 
     useEffect(() => {
         if (props.type != undefined) {
             switch (props.type) {
-                case 1:
+                case 0:
                     setIcon('valid-check');
                     setIconColor(COLORS.DARK_GREEN);
-                    setLabel('Let’s start your first investment');
+                    setLabel(`Let’s start ${'\n'}your first investment`);
                     setButtonLabel('Explore now');
                     setLabelColor(COLORS.DARK_GREEN)
                     setBackgroundColor(COLORS.HONEYDEW);
                     setBtnBackGroundColor(COLORS.DARK_GREEN);
                     break;
-                case 2:
+                case 1:
                     setIcon('danger');
                     setIconColor(COLORS.ORANGE_PEEL);
                     setLabel('You are half way to first investment.');
@@ -63,7 +62,7 @@ export default function KYCStatusCard(props) {
                     setBackgroundColor(COLORS.ALICE_BLUE);
                     setBtnBackGroundColor(COLORS.OCEAN_BLUE);
                     break;
-                case 4:
+                case 2:
                     setIcon('e-sign');
                     setIconColor(COLORS.TYRIAN_PURPLE);
                     setLabel('Your application now ready to E-sign');
@@ -90,31 +89,35 @@ export default function KYCStatusCard(props) {
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
             onPress={_handleNavigation}
             style={[Styles.marginHorizontal16, Styles.marginTop16, Styles.borderRadius16, { backgroundColor }]}>
-            <View style={[Styles.row, Styles.spaceBetween, Styles.padding16]}>
+            <View style={[Styles.row, Styles.spaceBetween, Styles.padding16, Styles.alignItemsCenter]}>
 
                 <View style={[Styles.row]}>
                     <Icon name={icon}
                         size={CONSTANTS.Width20}
                         color={iconColor} />
 
-                    <Text style={[(type != 3) && Styles.Width126, Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight17, Styles.marginLeft8, { color: labelColor }]}>
+                    <Text style={[(type != 3) && Styles.Width130, Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.marginLeft8, { color: labelColor }]}>
                         {label}
                     </Text>
                 </View>
 
-                <View>
-                    {
-                        (type != 3) &&
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={_handleNavigation}
-                            style={[Styles.borderRadius32, Styles.paddingHorizontal16, Styles.paddingVertical8,
-                            Styles.center, { backgroundColor: btnBackGroundColor }]}>
-                            <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight18, Styles.colorWhite]}>
-                                {buttonLabel}
-                            </Text>
-                        </TouchableOpacity>
-                    }
-                </View>
+
+                {
+                    (type != 3) &&
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        onPress={_handleNavigation}
+                        style={[Styles.center, Styles.borderRadius32, Styles.paddingHorizontal16,Styles.paddingVertical8,
+                        { backgroundColor: btnBackGroundColor }]}>
+
+                        <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight20, Styles.colorWhite]}>
+                            {buttonLabel}
+                        </Text>
+
+
+
+                    </TouchableOpacity>
+                }
+
 
             </View>
         </TouchableOpacity >
