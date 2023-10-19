@@ -69,9 +69,9 @@ export default function Calculator(props) {
 
 
     useEffect(() => {
-         if ( props.error != null) {
+        if (props.error != null) {
             sipSetError(props.error);
-         }
+        }
     }, [props.error])
 
     useEffect(() => {
@@ -242,8 +242,11 @@ export default function Calculator(props) {
 
     function _handleSIP(value) {
         setSip(value);
-        props.onChange(value);
-        console.log('value', value)
+        if (props.onChange != undefined) {
+            props.onChange(value);
+            console.log('value', value);
+        }
+
     }
 
     // helper function to find the graph height
@@ -276,6 +279,7 @@ export default function Calculator(props) {
 
                     {/* sip input */}
                     <AmountTextInput id={(selectedTab == 0) ? 'sip' : 'lumpsum'}
+                        type={1}
                         label={(selectedTab == 0) ? 'Monthly investment amount' : 'Total investment amount'}
                         placeHolder={'50,000'}
                         value={(selectedTab == 0) ? sip : lumpsum}

@@ -137,6 +137,7 @@ export default function CarGoal() {
                             <View style={[Styles.paddingHorizontal16]}>
                                 {/* cost of house */}
                                 <AmountTextInput id={'car_cost'}
+                                    type ={1}
                                     label={'Cost of the car*'}
                                     placeHolder={'1,00,000'}
                                     value={carCost}
@@ -197,6 +198,7 @@ export default function CarGoal() {
                             {/* cost of house */}
                             <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
                                 <AmountTextInput id={'lumpsum_amount'}
+                                    type ={1}
                                     label={'Lumpsum amount'}
                                     placeHolder={'0'}
                                     value={lumpsumAmount}

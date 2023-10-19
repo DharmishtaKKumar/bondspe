@@ -35,7 +35,7 @@ export default function KYCStatusCard(props) {
     useEffect(() => {
         if (props.type != undefined) {
             switch (props.type) {
-                case 0:
+                case 5:
                     setIcon('valid-check');
                     setIconColor(COLORS.DARK_GREEN);
                     setLabel(`Let’s start ${'\n'}your first investment`);

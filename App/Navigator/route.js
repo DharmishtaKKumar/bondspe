@@ -16,7 +16,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Provider as ReduxProvider } from 'react-redux';
 import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
 import Toast, { BaseToast, ErrorToast } from 'react-native-toast-message';
-
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 // manual import
 import { Home, Goals } from '../Src/Container/Home';
@@ -28,7 +28,6 @@ import { ConnectivityError, CreateTicket, Nominees, Refer, Reports, Support } fr
 import { Portfolio } from '../Src/Container/Portfolio';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin } from '../Src/Container/Auth';
 import { Store } from '../Store';
-import EncryptedStorage from 'react-native-encrypted-storage';
 import { COLORS, CONSTANTS } from '../Theme';
 import DrawerContent from './Drawer/drawer-content';
 import { TabElement } from './Tab';
@@ -92,7 +91,7 @@ const toastConfig = {
       They will be passed when calling the `show` method (see below)
     */
     tomatoToast: ({ text1, props }) => (
-        <View style={{ height: 60, width: '100%', backgroundColor: 'tomato' }}>
+        <View style={{ height: 60, width: '100%', backgroundColor: '#ff3333' }}>
             <Text>{text1}</Text>
             <Text>{props.uuid}</Text>
         </View>
@@ -521,7 +520,6 @@ export default function App() {
 
     const [state, dispatch] = React.useReducer(
         (prevState, action) => {
-            console.log('type of action ::=>', action.type,action.token,action.unlock);
             switch (action.type) {
                 case 'RESTORE_TOKEN':
                     return {
@@ -572,7 +570,7 @@ export default function App() {
             isLoading: true,
             userToken: null,
             loadingCompleted: false,
-            appInstallationStatus: true,
+            appInstallationStatus: false,
             isSignup: false,
             unlock: false
         }
@@ -616,13 +614,18 @@ export default function App() {
             let app_installation_status = null;
             try {
                 app_installation_status = await EncryptedStorage.getItem('@NEW_USER');
-                user_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
-                if (user_token != null) {
-                    await Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: user_token });
-                    dispatch({ type: 'UNLOCK', unlock: true, token: user_token });
+               
+                if (app_installation_status == null) {
+                    dispatch({ type: 'RESTORE_TOKEN', appInstallationStatus: null });
                 } else {
-                    console.log('app_installation_status ||',);
-                    dispatch({ type: 'SIGN_OUT', token: null, isSignup: false, unlock: true });
+                    user_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
+                    if (user_token != null) {
+                        await Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: user_token });
+                        dispatch({ type: 'UNLOCK', unlock: true, token: user_token });
+                    } else {
+                        console.log('app_installation_status ||',);
+                        dispatch({ type: 'SIGN_OUT', token: null, isSignup: false, unlock: true });
+                    }
                 }
 
             } catch (error) {

@@ -18,7 +18,7 @@ import { CustomHeader } from "../../Components/Header";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { PrimaryButton } from "../../Components/Button";
-import { _getSignupProgress } from '../../../Helper';
+// import { _getSignupProgress } from '../../../Helper';
 import { Store } from "../../../Store";
 import { Service } from "../../../Service";
 
@@ -45,7 +45,7 @@ export default function KycSummary(props) {
 
     // handle continue button
     async function _handleContinue() {
-        let update_signup_progress = await _getSignupProgress();
+        // let update_signup_progress = await _getSignupProgress();
         navigation.navigate('personalDetails', { status: isKycComplaint });
     }
 
@@ -175,7 +175,7 @@ export default function KycSummary(props) {
                 </View>
 
                 {/* continue button */}
-                <View style={[Styles.paddingHorizontal16, Styles.marginTop86, Styles.marginBottom14]}>
+                <View style={[Styles.paddingHorizontal16, Styles.marginTop40, Styles.marginBottom14]}>
                     <PrimaryButton label={'Continue'}
                         loading={null}
                         isDisabled={false}

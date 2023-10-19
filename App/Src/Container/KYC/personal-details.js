@@ -26,7 +26,7 @@ import { Service } from '../../../Service';
 import { Store } from '../../../Store';
 import { _getSignupProgress } from '../../../Helper';
 import { ToastView } from "../../Components/Toast";
-import { KYCStatusModal } from '../../Components/Modal';
+import { AmountTextInput } from '../../Components/FormElement';
 
 // nationality data
 const NATIONALITY_DATA = [
@@ -40,13 +40,13 @@ const NATIONALITY_DATA = [
 ];
 
 // tax paying data
-const TAX_PAYING_DATA = [ {
-        id: 1,
-        display_name: 'Yes'
-    }, {
-        id: 2,
-        display_name: 'No'
-    },
+const TAX_PAYING_DATA = [{
+    id: 1,
+    display_name: 'Yes'
+}, {
+    id: 2,
+    display_name: 'No'
+},
 ];
 
 export default function PersonalDetails(props) {
@@ -105,12 +105,11 @@ export default function PersonalDetails(props) {
     const [taxPayingStatus, setTaxPayingStatus] = useState(1);
     const [nationalityStatus, setNationalityStatus] = useState(1);
     const [income, setIncome] = useState('');
-    const [incomeAmount, setIncomeAmount] = useState('');
     const [incomeError, setIncomeError] = useState('');
     const [countryData, setCountryData] = useState([]);
     const [countryId, setCountryId] = useState(251);
     const [countryError, setCountryError] = useState('');
-    const [taxRefNumber, setTaxRefNumber] = useState('');
+    const [taxRefNumber, setTaxRefNumber] = useState(null);
     const [taxRefNumberError, setTaxRefNumberError] = useState('');
     const [taxProofId, setTaxProofId] = useState(null);
     const [taxProofError, setTaxProofError] = useState('');
@@ -165,9 +164,11 @@ export default function PersonalDetails(props) {
             setPan(SIGNUP_PROGRESS_DATA.kyc_data.identity_proof_url);
             setUserImage(SIGNUP_PROGRESS_DATA.kyc_data.photo_proof_url);
             setSignature(SIGNUP_PROGRESS_DATA.kyc_data.signature_proof_url);
+            setTaxProofId(SIGNUP_PROGRESS_DATA.kyc_data.reference_proof_id);
+            setTaxRefNumber(SIGNUP_PROGRESS_DATA.kyc_data.tax_reference_number);
             setTerm(true);
-            console.log('SIGNUP_PROGRESS_DATA.kyc_data.email ::=>', SIGNUP_PROGRESS_DATA.kyc_data.email);
         }
+        console.log('SIGNUP_PROGRESS_DATA.kyc_data.email ::=>', SIGNUP_PROGRESS_DATA.kyc_data);
         if (SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified == true) {
             setEditButtonStatus(true);
         }
@@ -177,16 +178,10 @@ export default function PersonalDetails(props) {
 
     // formate annual income
     useEffect(() => {
-        let formatted_value = income == '' ? '' : typeof (income) != 'string' ? income.toString().replace(/[^0-9]/g, '') : income.replace(/[^0-9]/g, '');
-        let extraLength = formatted_value.length - 9;
-        formatted_value = formatted_value.length > 9 ? formatted_value.slice(0, -extraLength) : formatted_value;
-        if (Number(income) != 0) {
-            formatted_value = _formatToRupees(formatted_value);
-            setIncome(formatted_value);
-        }
-
-        let income_amount = formatted_value.replaceAll(',', '');
-        setIncomeAmount(income_amount);
+        console.log('income ::=>', income);
+        // if(icome)
+        // let income_amount = income.replaceAll(',', '');
+        // setIncomeAmount(income_amount);
     }, [income]);
 
     // clear email error
@@ -387,7 +382,7 @@ export default function PersonalDetails(props) {
                 return false;
             }
         }
-        if (taxPayingStatus == 2) {
+        if (taxPayingStatus == 1) {
             if (taxProofId == null) {
                 setTaxProofError('Tax proof is required');
             } else if (taxRefNumber.length == 0) {
@@ -404,7 +399,7 @@ export default function PersonalDetails(props) {
         } else if (incomeSourceId == null) {
             setIncomeSourceIdError('Income source is required');
             return false;
-        } else if (income.length == 0) {
+        } else if (income.length == 0 || income == 0) {
             setIncomeError('Income is required');
             return false;
         } else if (isKycComplaint == false) {
@@ -548,7 +543,7 @@ export default function PersonalDetails(props) {
     const _handleProofModal = () => {
 
     }
-    
+
     // API - get country data
     async function _getCountry() {
         let is_get = true;
@@ -582,7 +577,7 @@ export default function PersonalDetails(props) {
                 Toast.show({ type: 'failure', text1: response.message });
             }
         } catch (error) {
-            console.log('api error')
+            Toast.show({ type: 'failure', text1: error });
         }
     }
 
@@ -600,13 +595,13 @@ export default function PersonalDetails(props) {
             "marital_status_id": maritalStatus,
             "is_indian_citizen": (nationalityStatus == 1) ? true : false,
             "is_indian_tax_payer": (taxPayingStatus == 2) ? true : false,
-            "reference_proof_id": null,
+            "reference_proof_id": taxProofId,
             "tax_reference_number": taxRefNumber,
-            "tax_country_id": null,
+            "tax_country_id": countryId,
             "country_id": countryId,
             "occupation_id": occupationId,
             "income_source_id": incomeSourceId,
-            "annual_income": incomeAmount,
+            "annual_income": income,
             "aadhaar_card_number": aadharNumber,
             "photo_proof_url": userImage,
             "signature_proof_url": signature,
@@ -615,8 +610,8 @@ export default function PersonalDetails(props) {
         console.log('params data ::=>', params);
         try {
             let response = await Service(is_get, api, params);
+            console.log('response data ::=>', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
-                console.log('response data ::=>', response);
                 let update_signup_progress = await _getSignupProgress();
                 console.log('signup_progress ::=>', update_signup_progress);
                 navigation.navigate('addressDetail', { status: isKycComplaint });
@@ -765,7 +760,7 @@ export default function PersonalDetails(props) {
                                         maxLength={null}
                                         onFocus={() => _onFocusAnimation('name')}
                                         onEndEditing={() => _onBlurAnimation()}
-                                        onSubmitEditing={() => { fatherNameRef.current.focus() }}
+                                        onSubmitEditing={() => { (isKycComplaint == false) && fatherNameRef.current.focus() }}
                                         onChangeText={value => {
                                             setName(value);
                                         }} />
@@ -875,8 +870,8 @@ export default function PersonalDetails(props) {
                                     onSelectItem={_handleSelectItem} />
 
                                 <View style={[Styles.paddingTop24]}>
-                                    <SectionTitle title={'Nationality, Tax and Income source'}
-                                        bottom={8} />
+                                    <SectionTitle style={[Styles.marginBottom8]}
+                                        title={'Nationality, Tax and Income source'} />
                                 </View>
 
                                 {/* nationality status */}
@@ -900,54 +895,54 @@ export default function PersonalDetails(props) {
                                 }
 
                                 {/* tax paying  status */}
-                                <View style={[(nationalityStatus == 2) ? Styles.marginTopMinus16 : null]}>
+                                <View style={[(nationalityStatus == 2) && Styles.marginTopMinus16]}>
                                     <RadioGroup
                                         data={TAX_PAYING_DATA}
                                         type={4}
                                         label={"Are you a tax-paying resident in any other country?"}
                                         selectedItem={taxPayingStatus}
                                         onSelectItem={_handleSelectItem} />
+                                    {
+                                        (taxPayingStatus == 1) &&
+                                        <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
+
+                                            <Dropdown label={'Tax proof*'}
+                                                type={'taxProof'}
+                                                data={userGeneralData.fatca_verification}
+                                                selectedId={taxProofId}
+                                                placeholder={'Select'}
+                                                error={taxProofError}
+                                                updateModalStatus={_handleProofModal}
+                                                onSelect={(data, status) => _handleDropdown(data, status, 4)} />
+
+                                            <CustomTextInput id={'taxRefNumber'}
+                                                label={'Tax Reference number'}
+                                                placeholder={'AYHE12345'}
+                                                value={taxRefNumber}
+                                                autoCapitalize='characters'
+                                                focusId={focusId}
+                                                editable={true}
+                                                inputRef={taxRefNumberRef}
+                                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                                returnKeyType={'next'}
+                                                keyboardType={'default'}
+                                                secureTextEntry={false}
+                                                autoCompleteType={'off'}
+                                                selectionColor={COLORS.GREY}
+                                                error={taxRefNumberError}
+                                                maxLength={null}
+                                                onFocus={() => _onFocusAnimation('taxRefNumber')}
+                                                onEndEditing={() => _onBlurAnimation()}
+                                                onChangeText={value => {
+                                                    setTaxRefNumber(value);
+                                                }} />
+                                        </View>
+
+                                    }
                                 </View>
-                                {
-                                    (taxPayingStatus == 1) &&
-                                    <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
-
-                                        <Dropdown label={'Tax proof*'}
-                                            type={'taxProof'}
-                                            data={userGeneralData.occupation}
-                                            selectedId={taxProofId}
-                                            placeholder={'Select'}
-                                            error={taxProofError}
-                                            updateModalStatus= {_handleProofModal}
-                                            onSelect={(data, status) => _handleDropdown(data, status, 4)} />
-
-                                        <CustomTextInput id={'taxRefNumber'}
-                                            label={'Tax Reference number'}
-                                            placeholder={'AYHE12345'}
-                                            value={taxRefNumber}
-                                            autoCapitalize='characters'
-                                            focusId={focusId}
-                                            editable={true}
-                                            inputRef={taxRefNumberRef}
-                                            placeholderTextColor={COLORS.LIGHT_GREY}
-                                            returnKeyType={'next'}
-                                            keyboardType={'default'}
-                                            secureTextEntry={false}
-                                            autoCompleteType={'off'}
-                                            selectionColor={COLORS.GREY}
-                                            error={taxRefNumberError}
-                                            maxLength={null}
-                                            onFocus={() => _onFocusAnimation('taxRefNumber')}
-                                            onEndEditing={() => _onBlurAnimation()}
-                                            onChangeText={value => {
-                                                setTaxRefNumber(value);
-                                            }} />
-                                    </View>
-
-                                }
 
                                 {/* income */}
-                                <View style={[Styles.paddingHorizontal16, (taxPayingStatus == 2) ? Styles.paddingTop16 : null]}>
+                                <View style={[Styles.paddingHorizontal16, (taxPayingStatus == 2) && Styles.paddingTop16]}>
                                     <Dropdown label={'Occupation*'}
                                         type={'occupation'}
                                         data={userGeneralData.occupation}
@@ -970,9 +965,11 @@ export default function PersonalDetails(props) {
 
                                 {/* income */}
                                 <View style={[Styles.paddingHorizontal16]}>
-                                    <CustomTextInput id={'income'}
+
+                                    <AmountTextInput id={'income'}
                                         label={'Annual income*'}
-                                        placeholder={'180000'}
+                                        placeHolder={'180000'}
+                                        type={2}
                                         value={income}
                                         autoCapitalize='none'
                                         focusId={focusId}
@@ -998,7 +995,7 @@ export default function PersonalDetails(props) {
                                     <Fragment>
 
                                         {/* upload pan card  */}
-                                        < FileSelector  label={"Upload PAN card image*(max. 5mb)"}
+                                        < FileSelector label={"Upload PAN card image*(max. 5mb)"}
                                             type={1}
                                             fileName={pan}
                                             error={panError}
@@ -1063,7 +1060,7 @@ export default function PersonalDetails(props) {
                             <PrimaryButton label={"Save & continue"}
                                 loading={apiLoading}
                                 isDisabled={false}
-                                onPress= {_handleSave} />
+                                onPress={_handleSave} />
                         </View>
                     }
 
@@ -1072,16 +1069,16 @@ export default function PersonalDetails(props) {
                 </ScrollView>
 
 
-                
+
                 {/* tax proof modal */}
                 {
                     showTaxProofModal == true &&
-                        <RelationModal show={showTaxProofModal}
-                            title= {'Relation to guardian'}
-                            data= {userGeneralData.occupation}
-                            selectedId= {taxProof}
-                            onClose= {() => _closeModal(1)}
-                            onSelect= {_handleGuardianRelation} />
+                    <RelationModal show={showTaxProofModal}
+                        title={'Relation to guardian'}
+                        data={userGeneralData.occupation}
+                        selectedId={taxProof}
+                        onClose={() => _closeModal(1)}
+                        onSelect={_handleGuardianRelation} />
                 }
             </KeyboardAvoidingView>
         </SafeAreaView >
