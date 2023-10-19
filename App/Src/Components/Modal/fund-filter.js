@@ -72,10 +72,11 @@ export default function AMCFilterModal(props) {
     const navigation = useNavigation();
 
     //useState variables
-    const [data, setData] = useState();
     const [visible, setVisible] = useState(props.show);
     const [selectedAmc, setSelectedAmc] = useState([null]);
-    
+    const [data, setData] = useState(props.data);
+    const [amcFilterSelection, setAmcFilterSelection] = useState(props.amcFilterSelection);
+
     // show modal
     useEffect(() => {
         props.data.forEach((item, i) => {
@@ -84,6 +85,10 @@ export default function AMCFilterModal(props) {
         setData(props.data);
         setVisible(props.show);
     }, [props.show]);
+
+    useEffect(() => {
+        setAmcFilterSelection(props.amcFilterSelection);
+    },[props.amcFilterSelection])
 
 
     // handling go back
@@ -100,32 +105,32 @@ export default function AMCFilterModal(props) {
     const _onSelectAmc = (id, is_active) => {
         //selection of All 
         if (id == null) {
-            setSelectedAmc([null]);
+            setAmcFilterSelection([null]);
             return false;
         }
         if (is_active == true) {
             //remove of ids
-            let item_id = selectedAmc.indexOf(id);
-            let new_arr = [...selectedAmc];
+            let item_id = amcFilterSelection.indexOf(id);
+            let new_arr = [...amcFilterSelection];
             new_arr.splice(item_id, 1);
 
-            new_arr.length == 0 ? setSelectedAmc([null]) : setSelectedAmc(new_arr);
+            new_arr.length == 0 ? setAmcFilterSelection([null]) : setAmcFilterSelection(new_arr);
         } else {
             //selection of ids
-            let new_arr = [...selectedAmc];
+            let new_arr = [...amcFilterSelection];
             let select_all = new_arr.includes(null);
             if (select_all) {
                 new_arr.splice(0, 1);
             }
             new_arr.push(id);
-            new_arr.length == data.length - 1 ? setSelectedAmc([null]) : setSelectedAmc(new_arr);
+            new_arr.length == data.length - 1 ? setAmcFilterSelection([null]) : setAmcFilterSelection(new_arr);
         }
     }
 
 
     // handle apply 
     function _handleApplyButton() {
-        props.onChangeFilter(selectedAmc)
+        props.onChangeFilter(amcFilterSelection)
         props.onClose();
     };
 
@@ -177,7 +182,7 @@ export default function AMCFilterModal(props) {
                                     <View style={[Styles.marginBottom8]}>
                                         <FilterChip chip={item}
                                             type={1}
-                                            selections={selectedAmc}
+                                            selections={amcFilterSelection}
                                             onSelect={_onSelectAmc} />
                                     </View>
                                 )
