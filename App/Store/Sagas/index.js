@@ -2,7 +2,7 @@
 import { all, fork } from 'redux-saga/effects';
 
 // Imports: Redux Sagas
-import { watchProfile, watchSignIn, watchRefreshTok, watchNotifStatus, watchQuizStatus, } from './sagas';
+import { watchProfile, watchSignIn, watchRefreshTok, watchNotifStatus, watchQuizStatus, watchCountryList } from './sagas';
 
 // Redux Saga: Root Saga
 export function* rootSaga() {
@@ -12,5 +12,6 @@ export function* rootSaga() {
         fork(watchRefreshTok),
         fork(watchNotifStatus),
         fork(watchQuizStatus),
+        fork(watchCountryList)
     ]);
 };

@@ -27,7 +27,6 @@ export default function VerifyOtp(props) {
     // navigation variable
     const navigation = useNavigation();
 
-
     // context variable
     const { unlock } = useContext(AuthContext);
 
@@ -128,15 +127,15 @@ export default function VerifyOtp(props) {
     };
 
     async function _navigateToUnlock(refresh_token) {
-        // console.log('navigation to unlock screen')
+        console.log('navigation to unlock screen')
         await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
-        // unlock(refresh_token);
+        unlock(refresh_token);
 
-        navigation.replace('unlock', {
-            token: refresh_token,
-            isLoggedIn: true,
-            is_configured_user: false
-        });
+        // navigation.replace('unlock', {
+        //     token: refresh_token,
+        //     isLoggedIn: true,
+        //     is_configured_user: false
+        // });
     };
 
 
@@ -155,14 +154,15 @@ export default function VerifyOtp(props) {
 
         try {
             let response = await Service(get, api, params, token);
-            console.log('Verification Response :: ---- ',response);
+            console.log('Verification Response :: ---- ', {params}, response);
             if (response.status_code == 200) {
                 let refresh_token = response.data.refresh_token;
                 try {
                    
                     if (response.data.is_auth_configured == true && props.route.params.isLogin && props.route.params.isReset === false) {
                         //  Block to handle log-in flow to unlock
-                        _navigateToUnlock(refresh_token)
+                        _navigateToUnlock(refresh_token);
+                        alert('Unlock!!!')
                     } else {
                         // Block to handle sign-up flow to set the PIN
                         navigation.replace('configurePin', {

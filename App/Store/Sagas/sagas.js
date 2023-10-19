@@ -74,6 +74,20 @@ function* _quizProgress(data) {
     }
 }
 
+// get country list data
+function* _updateCountryList(data) {
+    try {
+        //Dispatch Action To Redux Store
+        yield put({ 
+            type: 'UPDATE_COUNTRY_DATA',
+            payload: data.payload,
+        });
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
+
 
 // general info
 function* _signupProgress(data) {
@@ -134,6 +148,13 @@ export function* watchQuizStatus() {
     // Take Every Action
     yield takeEvery('QUIZ_DATA', _quizProgress);
 }
+
+// Generator: Watch risk profilling progress
+export function* watchCountryList() {
+    // Take Every Action
+    yield takeEvery('COUNTRY_LIST', _updateCountryList);
+}
+
 // Generator :Watch general information
 export function* watchGeneralInfo() {
     // take Every Action 

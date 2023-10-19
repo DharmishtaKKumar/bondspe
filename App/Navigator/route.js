@@ -81,6 +81,7 @@ const toastConfig = {
             text2Style={{
                 fontSize: 15
             }}
+            contentContainerStyle={{ paddingHorizontal: 15, backgroundColor: 'green' }}
         />
     ),
     /*
@@ -90,12 +91,12 @@ const toastConfig = {
       I can consume any custom `props` I want.
       They will be passed when calling the `show` method (see below)
     */
-    tomatoToast: ({ text1, props }) => (
-        <View style={{ height: 60, width: '100%', backgroundColor: '#ff3333' }}>
-            <Text>{text1}</Text>
-            <Text>{props.uuid}</Text>
-        </View>
-    )
+    // tomatoToast: ({ text1, props }) => (
+    //     <View style={{ height: 60, width: '100%', backgroundColor: '#ff3333' }}>
+    //         <Text>{text1}</Text>
+    //         <Text>{props.uuid}</Text>
+    //     </View>
+    // )
 };
 
 
@@ -578,10 +579,10 @@ export default function App() {
 
 
     const authContext = React.useMemo(() => ({
-        // unlock: async data => {
-        //     user_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
-        //     dispatch({ type: 'UNLOCK', unlock: true, token: user_token });
-        // },
+        unlock: async data => {
+            user_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
+            dispatch({ type: 'UNLOCK', unlock: true, token: user_token });
+        },
 
         signIn: async data => {
             let auth_token = await Store.getState().Reducer.USER_TOKEN;

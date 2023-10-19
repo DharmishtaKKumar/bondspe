@@ -54,9 +54,10 @@ export default function PersonalDetails(props) {
     // navigation declaration
     const navigation = useNavigation();
 
-
+    // user-name from redux
     // useSelector variable
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+    const CUSTOMER_NAME = useSelector( (state) =>  state.Reducer.USER_DATA?.name != undefined ? state.Reducer.USER_DATA?.name : null);
 
     // useRef variable
     const emailRef = useRef();
@@ -85,7 +86,7 @@ export default function PersonalDetails(props) {
     const [oldEmail, setOldEmail] = useState('');
     const [otp, setOtp] = useState('');
     const [otpError, setOtpError] = useState('');
-    const [name, setName] = useState('');
+    const [name, setName] = useState(CUSTOMER_NAME);
     const [nameError, setNameError] = useState('');
     const [fatherName, setFatherName] = useState('');
     const [fatherNameError, setFatherNameError] = useState('');
@@ -102,7 +103,7 @@ export default function PersonalDetails(props) {
 
     const [gender, setGender] = useState(29);
     const [maritalStatus, setMaritalStatus] = useState(30);
-    const [taxPayingStatus, setTaxPayingStatus] = useState(1);
+    const [taxPayingStatus, setTaxPayingStatus] = useState(2);
     const [nationalityStatus, setNationalityStatus] = useState(1);
     const [income, setIncome] = useState('');
     const [incomeError, setIncomeError] = useState('');
@@ -138,7 +139,7 @@ export default function PersonalDetails(props) {
         _maxDate();
         _getCountry();
         let general_info = Store.getState().Reducer.USER_KYC_DATA;
-        console.log('general_info ::=>', general_info);
+        // console.log('general_info ::=>', general_info);
         setUserGeneralData(general_info);
     }, []);
 
@@ -167,6 +168,7 @@ export default function PersonalDetails(props) {
             setTaxProofId(SIGNUP_PROGRESS_DATA.kyc_data.reference_proof_id);
             setTaxRefNumber(SIGNUP_PROGRESS_DATA.kyc_data.tax_reference_number);
             setTerm(true);
+            // console.log('SIGNUP_PROGRESS_DATA.kyc_data.email ::=>', SIGNUP_PROGRESS_DATA.kyc_data.email);
         }
         console.log('SIGNUP_PROGRESS_DATA.kyc_data.email ::=>', SIGNUP_PROGRESS_DATA.kyc_data);
         if (SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified == true) {
@@ -551,7 +553,10 @@ export default function PersonalDetails(props) {
         let params = null;
         try {
             let response = await Service(is_get, api, params);
+            // console.log(" COUNTRY +++++++++",  JSON.stringify(response));
+
             if (response.status_code == 200) {
+                await Store.dispatch({ type: 'UPDATE_COUNTRY_DATA', payload: response.data.countries_for_address});
                 setCountryData(response.data.countries);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -607,13 +612,12 @@ export default function PersonalDetails(props) {
             "signature_proof_url": signature,
             "identity_proof_url": pan,
         }
-        console.log('params data ::=>', params);
+        // console.log('params data ::=>', params);
         try {
             let response = await Service(is_get, api, params);
             console.log('response data ::=>', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
-                console.log('signup_progress ::=>', update_signup_progress);
                 navigation.navigate('addressDetail', { status: isKycComplaint });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -760,7 +764,7 @@ export default function PersonalDetails(props) {
                                         maxLength={null}
                                         onFocus={() => _onFocusAnimation('name')}
                                         onEndEditing={() => _onBlurAnimation()}
-                                        onSubmitEditing={() => { (isKycComplaint == false) && fatherNameRef.current.focus() }}
+                                        onSubmitEditing={() => { !isKycComplaint && fatherNameRef.current.focus() }}
                                         onChangeText={value => {
                                             setName(value);
                                         }} />
@@ -916,7 +920,7 @@ export default function PersonalDetails(props) {
                                                 onSelect={(data, status) => _handleDropdown(data, status, 4)} />
 
                                             <CustomTextInput id={'taxRefNumber'}
-                                                label={'Tax Reference number'}
+                                                label={'Tax Reference number*'}
                                                 placeholder={'AYHE12345'}
                                                 value={taxRefNumber}
                                                 autoCapitalize='characters'
@@ -968,7 +972,7 @@ export default function PersonalDetails(props) {
 
                                     <AmountTextInput id={'income'}
                                         label={'Annual income*'}
-                                        placeHolder={'180000'}
+                                        placeHolder={'1,80,000'}
                                         type={2}
                                         value={income}
                                         autoCapitalize='none'
@@ -1035,9 +1039,9 @@ export default function PersonalDetails(props) {
                                     </TouchableOpacity>
 
                                     <View style={[Styles.flexOne, Styles.justifyCenter, Styles.paddingLeft8]}>
-                                        <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorBlack]}>
+                                        <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsRegular, Styles.colorBlack]}>
                                             I agree to the Index Funds Sahi Hai{' '}
-                                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlue, Styles.underLine]}
+                                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlue, Styles.underLine]}
                                                 onPress={() => Linking.openURL('https://www.google.com/webhp?hl=en&sa=X&ved=0ahUKEwj905eR4MyBAxURXWwGHelTBIsQPAgJ')}>
                                                 terms and conditions.
                                             </Text>

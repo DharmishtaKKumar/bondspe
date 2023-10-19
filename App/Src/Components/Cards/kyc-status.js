@@ -101,23 +101,18 @@ export default function KYCStatusCard(props) {
                     </Text>
                 </View>
 
-
                 {
                     (type != 3) &&
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         onPress={_handleNavigation}
-                        style={[Styles.center, Styles.borderRadius32, Styles.paddingHorizontal16,Styles.paddingVertical8,
+                        style={[Styles.center, Styles.borderRadius32, Styles.paddingHorizontal16, Styles.paddingVertical8,
                         { backgroundColor: btnBackGroundColor }]}>
 
-                        <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight20, Styles.colorWhite]}>
+                        <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
                             {buttonLabel}
                         </Text>
-
-
-
                     </TouchableOpacity>
                 }
-
 
             </View>
         </TouchableOpacity >
