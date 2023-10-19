@@ -139,7 +139,7 @@ export default function PersonalDetails(props) {
         _maxDate();
         _getCountry();
         let general_info = Store.getState().Reducer.USER_KYC_DATA;
-        console.log('general_info ::=>', general_info);
+        // console.log('general_info ::=>', general_info);
         setUserGeneralData(general_info);
     }, []);
 
@@ -166,7 +166,7 @@ export default function PersonalDetails(props) {
             setUserImage(SIGNUP_PROGRESS_DATA.kyc_data.photo_proof_url);
             setSignature(SIGNUP_PROGRESS_DATA.kyc_data.signature_proof_url);
             setTerm(true);
-            console.log('SIGNUP_PROGRESS_DATA.kyc_data.email ::=>', SIGNUP_PROGRESS_DATA.kyc_data.email);
+            // console.log('SIGNUP_PROGRESS_DATA.kyc_data.email ::=>', SIGNUP_PROGRESS_DATA.kyc_data.email);
         }
         if (SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified == true) {
             setEditButtonStatus(true);
@@ -556,7 +556,10 @@ export default function PersonalDetails(props) {
         let params = null;
         try {
             let response = await Service(is_get, api, params);
+            // console.log(" COUNTRY +++++++++",  JSON.stringify(response));
+
             if (response.status_code == 200) {
+                await Store.dispatch({ type: 'UPDATE_COUNTRY_DATA', payload: response.data.countries_for_address});
                 setCountryData(response.data.countries);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -612,13 +615,13 @@ export default function PersonalDetails(props) {
             "signature_proof_url": signature,
             "identity_proof_url": pan,
         }
-        console.log('params data ::=>', params);
+        // console.log('params data ::=>', params);
         try {
             let response = await Service(is_get, api, params);
             if (response.status_code == 200) {
-                console.log('response data ::=>', response);
+                // console.log('response data ::=>', response);
                 let update_signup_progress = await _getSignupProgress();
-                console.log('signup_progress ::=>', update_signup_progress);
+                // console.log('signup_progress ::=>', update_signup_progress);
                 navigation.navigate('addressDetail', { status: isKycComplaint });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });

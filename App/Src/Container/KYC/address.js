@@ -34,6 +34,7 @@ export default function Address(props) {
 
     // useSelector variable
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+    const COUNTRY_LIST= useState([...Store.getState().Reducer.COUNTRY_LIST]);
 
     // useRef variables
     const countryRef = useRef();
@@ -128,7 +129,6 @@ export default function Address(props) {
 
     // initial set data
     useEffect(() => {
-        console.log("progress ||", SIGNUP_PROGRESS_DATA.kyc_data);
         setCountryId(SIGNUP_PROGRESS_DATA.kyc_data.country_code);
         setCountryName(SIGNUP_PROGRESS_DATA.kyc_data.country);
         if (SIGNUP_PROGRESS_DATA.current_step > 1) {
@@ -500,6 +500,8 @@ export default function Address(props) {
                 setCountryId(data.id);
                 setCountryCode(data.ansi_code);
                 setCountryError('');
+                setCity('');
+                setStateName('');
             } else if (type == 2) {
                 if (data.id !== stateId) {
                     _getCityList(data.id, 1);
@@ -507,9 +509,12 @@ export default function Address(props) {
                 setStateId(data.id);
                 setStateName(data.name);
                 setStateError('');
+                setCity('');
             } else if (type == 3) {
                 setCorresCountry(data.id);
                 setCorresCountryError('');
+                setCorresCity('');
+                setCorresStateName('');
                 corresAddressOneRef.current.focus();
             } else if (type == 4) {
                 if (data.id !== corresState) {
@@ -517,17 +522,18 @@ export default function Address(props) {
                 }
                 setCorresState(data.id);
                 setCorresStateName(data.name);
-                setCorresStateError('')
+                setCorresStateError('');
+                setCorresCity('');
             } else if (type == 5) {
                 setAddressProofId(data);
                 setAddressProofIdError('');
             } else if (type == 6) {
                 setCityId(data.id);
-                setCity(data.name)
+                setCity(data.name);
                 setCityError('');
             } else if (type == 7) {
                 setCorresCityId(data.id);
-                setCorresCity(data.name)
+                setCorresCity(data.name);
                 setCityError('');
             }
         }
@@ -546,7 +552,7 @@ export default function Address(props) {
         let params = null;
         try {
             let response = await Service(is_get, api, params);
-            console.log("get-country || res || -----------------", JSON.stringify(response.data.countries), '-----------------');
+
             if (response.status_code == 200) {
                 setCountryData(response.data.countries);
             } else {
@@ -625,7 +631,7 @@ export default function Address(props) {
                 "state_name": (Number(corresCountry) == 251) ? null : corresStateName,
                 "city": corresCity,
                 "state_id": (Number(corresCountry) == 251) ? Number(corresState) : null,
-                "city_id": (Number(corresCountry) == 251) ? cityId : null
+                "city_id": (Number(corresCountry) == 251) ? corresCityId : null
             }
         }
 
@@ -647,9 +653,10 @@ export default function Address(props) {
                 "expiry_date": expiryDate
             }
         };
-        console.log('PRAMS :: ',params)
         try {
             let response = await Service(is_get, api, params);
+            // console.log('PRAMS :: ',{params}, JSON.stringify(response) )
+            
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
                 navigation.navigate('bankDetail', { status: isKycComplaint });
@@ -891,7 +898,7 @@ export default function Address(props) {
                             <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
 
                                 <Dropdown label={'Country*'}
-                                    data={countryData}
+                                    data={COUNTRY_LIST[0]}
                                     type={'country'}
                                     placeholder={'Select'}
                                     selectedId={corresCountry}
@@ -982,6 +989,7 @@ export default function Address(props) {
                                                 data={corresCityData}
                                                 placeholder={'Select'}
                                                 selectedId={corresCityId }
+                                                selectedName={corresCity}
                                                 disabled={corresState == null}
                                                 error={corresCityError}
                                                 onSelect={(id, status) => _handleDropdown(id, status, 7)} />

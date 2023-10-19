@@ -68,7 +68,7 @@ export default function KYCStatusModal(props) {
                         {/* update or view home button */}
                         <View style={[Styles.marginTop24]}>
                             <PrimaryButton
-                                label={(type == 1) ? 'View home' : 'Update now'}
+                                label={(type == 1) ? 'View Home' : 'Update now'}
                                 loading={apiLoading}
                                 isDisabled={false}
                                 onPress={_handleModal} />

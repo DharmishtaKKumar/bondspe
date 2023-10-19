@@ -101,7 +101,7 @@ export default function NomineeDetail(props) {
                 _handleNavigation();
             } else {
                 let valid= _validateNomineeData();
-
+                
                 if (valid) {
                     _handleNavigation();
                 }else {
@@ -218,11 +218,6 @@ export default function NomineeDetail(props) {
 
     // handel navigation 
     function _handleNavigation() {
-        if (is_kyc_complaint) {
-            setShowKYCStatus(true);
-            setApiLoading(false);
-        } else {
-
             let total_allocation= nomineeData.reduce((total, item) => total + Number(item.allocation), 0);  // total allocation using the reduce function
             let  isValidAllocation = total_allocation == 100;   // Check if the total allocation is 100
             console.log("total_allocation ||", total_allocation);
@@ -232,7 +227,6 @@ export default function NomineeDetail(props) {
                 _updateNominee();
             }
             // navigation.navigate('ipvScreen');
-        }
     }
 
     // handling nominee adding
@@ -245,6 +239,7 @@ export default function NomineeDetail(props) {
     // handel nominee modal
     function _handleKycModal() {
         setShowKYCStatus(false);
+        navigation.navigate('home');
     }
 
     //deleting the nominee
@@ -275,7 +270,13 @@ export default function NomineeDetail(props) {
             console.log(" submit NOMINEE !!! ", JSON.stringify(params), JSON.stringify(response));
             
             if (response.status_code == 200) {
-                navigation.navigate('ipvScreen', {otp: response.data.otp});
+                
+                if (is_kyc_complaint) {
+                    setShowKYCStatus(true);
+                    setApiLoading(false);
+                } else {
+                    navigation.navigate('ipvScreen', {otp: response.data.otp});
+                }
             } else {
                 // 401
                 Toast.show({ type: 'failure', text1: response.message });
@@ -393,7 +394,7 @@ export default function NomineeDetail(props) {
             {/* kyc status modal */}
             <Fragment>
                 {
-                    (showKYCStatus && false) &&
+                    (showKYCStatus) &&
                     <KYCStatusModal show={showKYCStatus}
                         status={1} // 1- Success, 2- Failure
                         kycStatus={true} // kyc complaint or not

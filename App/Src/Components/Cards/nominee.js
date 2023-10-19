@@ -33,8 +33,8 @@ export default function NomineeCard(props) {
     const [relation, setRelation] = useState(props.data.relation_id ? props.data.relation_id : '');
     const [allocation, setAllocation] = useState(props.data.allocation != null ? String(props.data.allocation) : null);
     const [guardianName, setGuardianName] = useState(props.data.guardian_name ? props.data.guardian_name : null);
-    const [guardianRelation, setGuardianRelation] = useState(props.data.guardian_relationship_id ? props.data.guardian_relationship_id : '');
-    const [guardianPanNumber, setGuardianPanNumber] = useState(props.data.guardian_pan ? props.data.guardian_pan : '');
+    const [guardianRelation, setGuardianRelation] = useState(props.data.guardian_relationship_id ? props.data.guardian_relationship_id : null);
+    const [guardianPanNumber, setGuardianPanNumber] = useState(props.data.guardian_pan ? props.data.guardian_pan : null);
     
     const [nameError, setNameError] = useState('');
     const [relationError, setRelationError] = useState('');
@@ -72,6 +72,7 @@ export default function NomineeCard(props) {
             setRelation(props.data.relation_id ? props.data.relation_id : null);
             setGuardianName(props.data.guardian_name ? props.data.guardian_name : null);
             setGuardianRelation(props.data.guardian_relationship_id ? props.data.guardian_relationship_id : null);
+            setGuardianPanNumber(props.data.guardian_pan ? props.data.guardian_pan : null);
             setAllocation(props.data.allocation != null ? String(props.data.allocation) : null);
         }
     }, [props.data]);
