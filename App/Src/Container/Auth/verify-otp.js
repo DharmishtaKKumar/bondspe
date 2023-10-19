@@ -155,10 +155,12 @@ export default function VerifyOtp(props) {
 
         try {
             let response = await Service(get, api, params, token);
+            console.log('Verification Response :: ---- ',response);
             if (response.status_code == 200) {
                 let refresh_token = response.data.refresh_token;
                 try {
-                    if (props.route.params.isLogin && props.route.params.isReset === false) {
+                   
+                    if (response.data.is_auth_configured == true && props.route.params.isLogin && props.route.params.isReset === false) {
                         //  Block to handle log-in flow to unlock
                         _navigateToUnlock(refresh_token)
                     } else {

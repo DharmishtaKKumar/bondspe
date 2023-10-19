@@ -26,7 +26,7 @@ import { Service } from '../../../Service';
 import { Store } from '../../../Store';
 import { _getSignupProgress } from '../../../Helper';
 import { ToastView } from "../../Components/Toast";
-import { KYCStatusModal } from '../../Components/Modal';
+import { AmountTextInput } from '../../Components/FormElement';
 
 // nationality data
 const NATIONALITY_DATA = [
@@ -105,7 +105,6 @@ export default function PersonalDetails(props) {
     const [taxPayingStatus, setTaxPayingStatus] = useState(1);
     const [nationalityStatus, setNationalityStatus] = useState(1);
     const [income, setIncome] = useState('');
-    const [incomeAmount, setIncomeAmount] = useState('');
     const [incomeError, setIncomeError] = useState('');
     const [countryData, setCountryData] = useState([]);
     const [countryId, setCountryId] = useState(251);
@@ -165,6 +164,8 @@ export default function PersonalDetails(props) {
             setPan(SIGNUP_PROGRESS_DATA.kyc_data.identity_proof_url);
             setUserImage(SIGNUP_PROGRESS_DATA.kyc_data.photo_proof_url);
             setSignature(SIGNUP_PROGRESS_DATA.kyc_data.signature_proof_url);
+            setTaxProofId(SIGNUP_PROGRESS_DATA.kyc_data.reference_proof_id);
+            setTaxRefNumber(SIGNUP_PROGRESS_DATA.kyc_data.tax_reference_number);
             setTerm(true);
         }
         console.log('SIGNUP_PROGRESS_DATA.kyc_data.email ::=>', SIGNUP_PROGRESS_DATA.kyc_data);
@@ -177,16 +178,10 @@ export default function PersonalDetails(props) {
 
     // formate annual income
     useEffect(() => {
-        let formatted_value = income == '' ? '' : typeof (income) != 'string' ? income.toString().replace(/[^0-9]/g, '') : income.replace(/[^0-9]/g, '');
-        let extraLength = formatted_value.length - 9;
-        formatted_value = formatted_value.length > 9 ? formatted_value.slice(0, -extraLength) : formatted_value;
-        if (Number(income) != 0) {
-            formatted_value = _formatToRupees(formatted_value);
-            setIncome(formatted_value);
-        }
-
-        let income_amount = formatted_value.replaceAll(',', '');
-        setIncomeAmount(income_amount);
+        console.log('income ::=>', income);
+        // if(icome)
+        // let income_amount = income.replaceAll(',', '');
+        // setIncomeAmount(income_amount);
     }, [income]);
 
     // clear email error
@@ -387,7 +382,7 @@ export default function PersonalDetails(props) {
                 return false;
             }
         }
-        if (nationalityStatus == 1) {
+        if (taxPayingStatus == 1) {
             if (taxProofId == null) {
                 setTaxProofError('Tax proof is required');
             } else if (taxRefNumber.length == 0) {
@@ -404,7 +399,7 @@ export default function PersonalDetails(props) {
         } else if (incomeSourceId == null) {
             setIncomeSourceIdError('Income source is required');
             return false;
-        } else if (income.length == 0) {
+        } else if (income.length == 0 || income == 0) {
             setIncomeError('Income is required');
             return false;
         } else if (isKycComplaint == false) {
@@ -606,7 +601,7 @@ export default function PersonalDetails(props) {
             "country_id": countryId,
             "occupation_id": occupationId,
             "income_source_id": incomeSourceId,
-            "annual_income": incomeAmount,
+            "annual_income": income,
             "aadhaar_card_number": aadharNumber,
             "photo_proof_url": userImage,
             "signature_proof_url": signature,
@@ -875,8 +870,8 @@ export default function PersonalDetails(props) {
                                     onSelectItem={_handleSelectItem} />
 
                                 <View style={[Styles.paddingTop24]}>
-                                    <SectionTitle title={'Nationality, Tax and Income source'}
-                                        bottom={8} />
+                                    <SectionTitle style={[Styles.marginBottom8]}
+                                        title={'Nationality, Tax and Income source'} />
                                 </View>
 
                                 {/* nationality status */}
@@ -900,7 +895,7 @@ export default function PersonalDetails(props) {
                                 }
 
                                 {/* tax paying  status */}
-                                <View style={[Styles.marginTopMinus16]}>
+                                <View style={[(nationalityStatus == 2) && Styles.marginTopMinus16]}>
                                     <RadioGroup
                                         data={TAX_PAYING_DATA}
                                         type={4}
@@ -947,7 +942,7 @@ export default function PersonalDetails(props) {
                                 </View>
 
                                 {/* income */}
-                                <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+                                <View style={[Styles.paddingHorizontal16, (taxPayingStatus == 2) && Styles.paddingTop16]}>
                                     <Dropdown label={'Occupation*'}
                                         type={'occupation'}
                                         data={userGeneralData.occupation}
@@ -970,9 +965,11 @@ export default function PersonalDetails(props) {
 
                                 {/* income */}
                                 <View style={[Styles.paddingHorizontal16]}>
-                                    <CustomTextInput id={'income'}
+
+                                    <AmountTextInput id={'income'}
                                         label={'Annual income*'}
-                                        placeholder={'180000'}
+                                        placeHolder={'180000'}
+                                        type={2}
                                         value={income}
                                         autoCapitalize='none'
                                         focusId={focusId}

@@ -253,9 +253,8 @@ export default function PersonalFinance() {
                             </View>
 
                             {/* title - quiz category_name */}
-                            <SectionTitle style={[Styles.marginTop16]}
-                                title={questionData[0].name}
-                                bottom={8} />
+                            <SectionTitle style={[Styles.marginTop16,Styles.marginBottom8]}
+                                title={questionData[0].name} />
 
                             {/* annual income */}
                             <RadioGroup hasPrefix={true}

@@ -175,7 +175,7 @@ export default function KycSummary(props) {
                 </View>
 
                 {/* continue button */}
-                <View style={[Styles.paddingHorizontal16, Styles.marginTop86, Styles.marginBottom14]}>
+                <View style={[Styles.paddingHorizontal16, Styles.marginTop40, Styles.marginBottom14]}>
                     <PrimaryButton label={'Continue'}
                         loading={null}
                         isDisabled={false}

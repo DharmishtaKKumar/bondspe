@@ -310,6 +310,7 @@ console.log("fundId || ", fundId);
                                     <View style={[Styles.marginTop24, Styles.paddingHorizontal16]}>
                                         {/* sip input */}
                                         <AmountTextInput id={(selectedTab == 0) ? 'sip' : 'lumpsum'}
+                                            type ={1}
                                             label={(selectedTab == 0) ? 'SIP amount' : 'Lumpsum amount'}
                                             placeHolder={'0'}
                                             value={(selectedTab == 0) ? sip : lumpsum}

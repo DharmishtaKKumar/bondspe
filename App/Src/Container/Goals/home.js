@@ -137,6 +137,7 @@ export default function HomeGoal() {
                             <View style={[Styles.paddingHorizontal16]}>
                                 {/* cost of house */}
                                 <AmountTextInput id={'house_cost'}
+                                    type ={1}
                                     label={'Cost of the house*'}
                                     placeHolder={'1,00,000'}
                                     value={homeCost}
@@ -196,6 +197,7 @@ export default function HomeGoal() {
                         <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop24, Styles.marginHorizontal16]}>
                             <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
                                 <AmountTextInput id={'lumpsum_amount'}
+                                    type ={1}
                                     label={'Lumpsum amount'}
                                     placeHolder={'0'}
                                     value={lumpsumAmount}

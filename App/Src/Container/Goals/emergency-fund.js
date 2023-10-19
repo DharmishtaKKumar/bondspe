@@ -137,6 +137,7 @@ export default function EmergencyFund() {
                             <View style={[Styles.paddingHorizontal16]}>
                                 {/* cost of house */}
                                 <AmountTextInput id={'emergency_goal'}
+                                    type ={1}
                                     label={'Emergency amount*'}
                                     placeHolder={'1,00,000'}
                                     value={emergency}
@@ -197,6 +198,7 @@ export default function EmergencyFund() {
                             {/* cost of house */}
                             <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
                                 <AmountTextInput id={'lumpsum_amount'}
+                                    type ={1}
                                     label={'Lumpsum amount'}
                                     placeHolder={'0'}
                                     value={lumpsumAmount}
