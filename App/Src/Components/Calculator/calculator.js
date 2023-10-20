@@ -178,7 +178,7 @@ export default function Calculator(props) {
         let total_return = future_value - principal_amount;
 
         setIndexFund(future_value.toFixed(2));
-        setTotalAmount(principal_amount.toFixed(2));
+        setTotalAmount(principal_amount && principal_amount.toFixed(2)); 
         setTotalReturn(total_return.toFixed(2));
         let invest_amount_percent = (principal_amount / future_value) * 100;
         // console.log('invest_amount_percent ::=>', invest_amount_percent);
@@ -249,6 +249,14 @@ export default function Calculator(props) {
 
     }
 
+    function _handleLumpsum (value) {
+        setLumpsum(value);
+        if(props.onchangeLumpsum != undefined) {
+            props.onchangeLumpsum(value);
+            console.log('lumpsump value', value);
+        }
+    }
+
     // helper function to find the graph height
     function _getGraphHeight(item_returns, max_returns) {
         let canvas_height = CONSTANTS.Width81;
@@ -296,7 +304,8 @@ export default function Calculator(props) {
                                 _handleSIP(value)
                                 // setSip(value);
                             } else {
-                                setLumpsum(value);
+                                // setLumpsum(value);
+                                _handleLumpsum(value);
                             }
                         }} />
 
