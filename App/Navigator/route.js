@@ -233,7 +233,8 @@ function Login() {
 function Unlock() {
     console.log('Form Unlock stack!!!')
     return (
-        <Stack.Navigator headerShown='none'>
+        <Stack.Navigator headerShown='none'
+        initialRouteName='unlock'>
 
             <Stack.Screen name='unlock'
                 component={unlock}
@@ -269,6 +270,13 @@ function Unlock() {
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
+            <Stack.Screen name='loginsignup'
+                component={login}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+
         </Stack.Navigator>
     )
 }
@@ -561,7 +569,7 @@ export default function App() {
                         userToken: action.token,
                         isLoading: false,
                         loadingCompleted: true,
-                        appInstallationStatus: true, 
+                        appInstallationStatus: true,
                         isSignup: false,
                         unlock: action.unlock
 
@@ -582,7 +590,7 @@ export default function App() {
 
     const authContext = React.useMemo(() => ({
         unlock: async (data) => {
-            console.log('status data ;;=>',data);
+            console.log('status data ;;=>', data);
             user_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
             dispatch({ type: 'UNLOCK', unlock: true, token: data });
         },
@@ -618,7 +626,7 @@ export default function App() {
             let app_installation_status = null;
             try {
                 app_installation_status = await EncryptedStorage.getItem('@NEW_USER');
-               
+
                 if (app_installation_status == null) {
                     dispatch({ type: 'RESTORE_TOKEN', appInstallationStatus: null });
                 } else {
@@ -638,11 +646,11 @@ export default function App() {
         };
         bootstrapAsync();
     }, []);
-    
+
     return (
         <ReduxProvider store={Store}>
             <AuthContext.Provider value={authContext}>
-        {console.log('State :: ',state)}
+                {console.log('State :: ', state)}
                 <NavigationContainer>
                     {
                         state.isLoading == false && (

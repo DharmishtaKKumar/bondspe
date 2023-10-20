@@ -136,17 +136,21 @@ export default function Signup(props) {
 
         try {
             let response = await Service(get, api, params, token, true);
-
+            console.log('error massage :;=>',response);
             if (response.status_code == 200) {
                 navigation.navigate('verifyotp', { type: 2, phone: phone, isLogin: false, isReset: false });
             } else {
 
-                if (response.status_code != 400) {
-                    Toast.show({ type: 'failure', text1: response.message });
-                }
+                // if (response.status_code != 400) {
+                // }
+                Toast.show({ type: 'failure', text1: response.message });
 
                 if (response.status_code == 400 && response?.data?.flow == 'LOGIN') {
-                    navigation.replace('login', { phone: phone });
+                    setTimeout(() => {
+                        navigation.replace('login', { phone: phone });
+                        
+                    }, 1500);
+                   
                 }
             }
             setTimeout(() => {

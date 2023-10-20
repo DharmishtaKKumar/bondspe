@@ -49,7 +49,7 @@ export default function Introduction() {
     // handle get start
     function _handleStart() {
         try {
-            signOut(true);
+            signOut(false);
         } catch (error) {
             console.log("error", error)
         }
