@@ -7,15 +7,17 @@
  */
 
 import React, { Fragment, useEffect, useRef, useState, useContext } from 'react';
-import { View, Text, TouchableOpacity, SafeAreaView, ScrollView, Alert } from 'react-native';
+import { View, Text, TouchableOpacity, SafeAreaView, ScrollView } from 'react-native';
 import { useDrawerStatus } from '@react-navigation/drawer';
 import EncryptedStorage from 'react-native-encrypted-storage';
+import Toast from 'react-native-toast-message';
 
 
 // manual import 
+import { Store } from '../../Store';
 import { Styles, CONSTANTS, COLORS } from '../../Theme';
 import { AuthContext } from '../route';
-import { Store } from '../../Store';
+import { ToastView } from '../../Src/Components/Toast';
 
 
 export default function DrawerContent({ navigation }) {
@@ -93,7 +95,7 @@ export default function DrawerContent({ navigation }) {
             signOut();
             
         } catch (e) {
-            Alert.alert('Failed', 'error on logout');
+            Toast.show({ type: 'failure', text1: 'error on logout' });
         }
     };
 
@@ -254,6 +256,9 @@ export default function DrawerContent({ navigation }) {
 
                 </View>
             </ScrollView>
+
+            {/* toast modal */}
+            <ToastView />
         </SafeAreaView >
     )
 }
