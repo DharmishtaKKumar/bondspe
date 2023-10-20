@@ -124,13 +124,13 @@ export default function Address(props) {
         _getCountry();
         _getState();
         let general_info = Store.getState().Reducer.USER_KYC_DATA;
-        console.log('general_info ::=>', general_info);
+        // console.log('general_info ::=>', general_info);
         setUserGeneralData(general_info);
     }, []);
 
     // initial set data
     useEffect(() => {
-        console.log('SIGNUP_PROGRESS_DATA.current_step :: ',SIGNUP_PROGRESS_DATA.current_step)
+        // console.log('SIGNUP_PROGRESS_DATA.current_step :: ',SIGNUP_PROGRESS_DATA.current_step)
         if (SIGNUP_PROGRESS_DATA.current_step > 1) {
             setCountryId(SIGNUP_PROGRESS_DATA.kyc_data.country_code);
             setCountryName(SIGNUP_PROGRESS_DATA.kyc_data.country);
@@ -598,7 +598,7 @@ export default function Address(props) {
         };
         try {
             let response = await Service(is_get, api, params);
-            console.log("jj ||", JSON.stringify(response));
+
             if (response.status_code == 200) {
                 if (type === 1) {  // set perminantAddreess CityList
                     setCityData(response.data);

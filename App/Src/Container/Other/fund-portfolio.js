@@ -82,7 +82,7 @@ export default function FundPortfolio(props) {
                                     }}
 
                                     renderItem={({ item, index }) => {
-                                        console.log('item :: ', item)
+                                        // console.log('item :: ', item)
                                         return (
                                             <View style={[Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween]}>
                                                 <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
