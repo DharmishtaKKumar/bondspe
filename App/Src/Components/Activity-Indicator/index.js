@@ -8,4 +8,4 @@
 */
 import ActivityIndicators from "./activity-indicator";
 
-export {ActivityIndicators};
+export { ActivityIndicators };
