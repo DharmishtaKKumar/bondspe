@@ -323,6 +323,12 @@ export default StyleSheet.create({
 	backgroundColorDarkGreen:{
 		...BASE.backgroundColorDarkGreen
 	},
+	backgroundColorToastGreen:{
+		...BASE.backgroundColorToastGreen
+	},
+	backgroundColorToastRed:{
+		...BASE.backgroundColorToastRed
+	},
 
 
 	// font size
@@ -520,7 +526,12 @@ export default StyleSheet.create({
 	},
 
 	// border Color
-
+	borderLeftColorGreen: {
+		...BASE.borderLeftColorGreen,
+	},
+	borderLeftColorRed: {
+		...BASE.borderLeftColorRed,
+	},
 	borderColorGrey: {
 		...BASE.borderColorGrey
 	},

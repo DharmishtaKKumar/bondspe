@@ -47,7 +47,7 @@ export default function Profile(props) {
 
     //handling account settings
     const _handleAccount = () => {
-        // navigation.navigate('accountSettings');
+        navigation.navigate('accountSettings');
     }
 
     // API  - GET: Profile data

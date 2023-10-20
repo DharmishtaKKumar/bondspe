@@ -228,6 +228,12 @@ export default StyleSheet.create({
 	backgroundColorDarkGreen: {
 		backgroundColor: COLOURS.DARK_GREEN
 	},
+	backgroundColorToastGreen: {
+		backgroundColor: COLOURS.TOAST_GREEN
+	},
+	backgroundColorToastRed: {
+		backgroundColor: COLOURS.TOAST_RED
+	},
 	backgroundColorLightOrange: {
 		backgroundColor: COLOURS.LIGHT_ORANGE
 	},
@@ -505,6 +511,12 @@ export default StyleSheet.create({
 	},
 	borderColorDarkGreen: {
 		borderColor: COLOURS.DARK_GREEN
+	},
+	borderLeftColorGreen: {
+		borderLeftColor: COLOURS.TOAST_GREEN,
+	},
+	borderLeftColorRed: {
+		borderLeftColor: COLOURS.TOAST_RED,
 	},
 
 
