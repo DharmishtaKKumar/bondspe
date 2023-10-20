@@ -357,9 +357,9 @@ export default function Home() {
                             </TouchableOpacity>
 
                             {/* kyc status */}
-                            {(true) &&
+                            {(kycData.status == 0 || kycData.status == 1) &&
                                 // 0 : YET_TO_START   1: PENDING    3:KYC_REJECTED
-                                //   kycData.status == 0 || kycData.status == 1 || kycData.status == 3
+                                
                                 <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
                                     <KYCCard
                                         onPress={_handleKyc} />
