@@ -49,8 +49,8 @@ function AreaChart(props) {
             temp_array.push({ 'x': i, 'y': data[i] });
         }
         setChartData(temp_array);
-        setApiLoading(false);
-        setYaxisMax(props.data.reduce((a, b) => Math.max(a, b),0));
+        setApiLoading(false)
+        setYaxisMax(props.data.reduce((a, b) => Math.max(a, b), 0));
     }, [props.data]);
 
 
@@ -70,23 +70,23 @@ function AreaChart(props) {
 
         return (
             <View>
-                <View style={[Styles.backgroundColorDarkestBlue, Styles.padding4, Styles.borderTopLeftRadius6, Styles.borderTopRightRadius6, Styles.borderBottomRightRadiu6, Styles.position, {
-                    top: tooltip_props.position.y - 30,
-                    left: (tooltip_props.position.x) > 192 ? 192 : tooltip_props.position.x + 22 + permissableX
-                }
-                ]}>
-                    <Text style={[Styles.fontSize10, Styles.interRegular, Styles.colorWhite]}>
-                        NAV ₹ {nav.toFixed(3)}{' '}{nav_date}
-                    </Text>
-                </View>
+                    <View style={[Styles.backgroundColorDarkestBlue, Styles.padding4, Styles.borderTopLeftRadius6, Styles.borderTopRightRadius6, Styles.borderBottomRightRadiu6, Styles.position, {
+                        top: tooltip_props.position.y - 30,
+                        left: (tooltip_props.position.x) > 192 ? 192 : tooltip_props.position.x + 22 + permissableX
+                    }
+                    ]}>
+                        <Text style={[Styles.fontSize10, Styles.interRegular, Styles.colorWhite]}>
+                            NAV ₹ {nav.toFixed(3)}{' '}{nav_date}
+                        </Text>
+                    </View>
 
-                <View style={[{ width: 6, height: 6, top: tooltip_props.position.y - 16, left: tooltip_props.position.x - 4 }]}>
+                <View style={[{ width: 6, height: 6, top: tooltip_props.position.y - 2, left: tooltip_props.position.x - 4 }]}>
                     <View style={[{ backgroundColor: 'transparent' }, Styles.solidBorder, Styles.borderTriangleWidth, Styles.borderTriangleColorTransparent, Styles.borderBottomColorRaisinBlack, { transform: [{ rotate: '180deg' }] }]} />
                 </View>
                 <Image source={require('../../../Assets/images/graph_point.png')}
                     style={[Styles.heightWidth16, Styles.position, { top: tooltip_props.position.y - 1, left: tooltip_props.position.x - -12 }]} />
 
-                <View style={[{ borderLeftColor: COLORS.PRIMARY_COLOR, height: CONSTANTS.Width156, left: x + CONSTANTS.Width20, borderStyle: 'dashed' }, Styles.borderLeft1, Styles.position]} />
+                <View style={[Styles.position,{ borderLeftColor: COLORS.PRIMARY_COLOR, height: CONSTANTS.Width156, left: x + CONSTANTS.Width20,  borderStyle: 'dashed' }, Styles.borderLeft1, Styles.position]} />
             </View>
         )
     }
@@ -100,8 +100,13 @@ function AreaChart(props) {
                     :
                     <View>
                         <View style={[Styles.marginTop16, Styles.row, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+<<<<<<< HEAD
                             <Text style={[Styles.fontSize24, Styles.lineHeight29, Styles.poppinsMedium, Styles.colorLiteGreen]}>
                                 {returns.toFixed(2)}
+=======
+                            <Text style={[Styles.fontSize24, Styles.lineHeight29, Styles.poppinsMedium, (returns.returns_percentage >= '0%') ? [Styles.colorLiteGreen] : [Styles.colorRed]]}>
+                                {returns.returns_percentage}
+>>>>>>> remotes/origin/dharmishta-dev
                             </Text>
                             <View style={[Styles.paddingLeft8, Styles.alignSelfFlexEnd]}>
                                 <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack]}>
@@ -113,8 +118,8 @@ function AreaChart(props) {
                         <Fragment>
                             <Chart data={chartData}
                                 style={[Styles.height164, Styles.marginRight8]}
-                                xDomain={{ min: 0, max: labels.length }}
-                                yDomain={{ min: 0, max: yaxis+ 20}}
+                                xDomain={{ min: 0, max: labels.length -1 }}
+                                yDomain={{ min: 0, max: yaxis + 20 }}
                                 padding={{ left: 20, top: 10, bottom: 10, right: 10 }}
                                 disableGestures={false}>
 
@@ -178,7 +183,7 @@ function AreaChart(props) {
                                         {item.period} 
                                     </Text>
                                 </View>
-                            </TouchableOpacity> 
+                            </TouchableOpacity>
                         )
                     }} />
             </View>
