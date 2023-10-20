@@ -71,7 +71,9 @@ export default function Unlock(props) {
     // function - get refresh-token
     async function _getRefreshToken() {
         let refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
-console.log('refresh', refresh_token);
+        if (refreshToken != null) {
+            refresh_token = refreshToken;
+        }
         if (refresh_token != null) {
             _validateRefreshToken(refresh_token); // verify the refresh token
         }
@@ -132,6 +134,7 @@ console.log('refresh', refresh_token);
 
     // API - Create access token
     async function _validateRefreshToken(refresh_token) {
+        console.log()
         let get = true;
         let api = 'auth/validate-refresh-token';
         let authToken = refresh_token;
@@ -139,7 +142,7 @@ console.log('refresh', refresh_token);
 
         try {
             let response = await Service(get, api, params, authToken);
-            console.log('response', response)
+
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: refreshToken });
                 setUserRefreshToken(refresh_token);

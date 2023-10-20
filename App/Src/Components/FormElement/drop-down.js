@@ -9,7 +9,6 @@
 
 import React, { useState, useEffect } from "react";
 import { View, Text, Modal, TouchableOpacity, TouchableWithoutFeedback, FlatList, TextInput } from "react-native";
-import { useSelector } from "react-redux";
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -23,6 +22,7 @@ export default function Dropdown(props) {
     const [incomeSource, setIncomeSource] = useState(null);
     const [country, setCountry] = useState(null);
     const [state, setState] = useState(null);
+    const [city, setCity] = useState(null);
     const [addressProof, setAddressProof] = useState(null);
     const [bankAccountProof, setBankAccountProof] = useState(null);
     const [taxProof, setTaxProof] = useState(null);
@@ -53,6 +53,10 @@ export default function Dropdown(props) {
                 }
             }
         }
+
+        if (props.selectedName != undefined) {
+            setValue(props.selectedName);
+        }
     }, [data, selectedId]);
 
     //
@@ -65,6 +69,9 @@ export default function Dropdown(props) {
             setCountry(props.selectedId);
         } else if (props.type == 'state') {
             setState(props.selectedId);
+        } else if (props.type == 'city') {
+            setValue(props.selectedName);
+            setCity(props.selectedId);
         } else if (props.type == 'bankAccountProof') {
             setBankAccountProof(props.selectedId);
         } else if (props.type == 'addressProof') {
@@ -114,17 +121,20 @@ export default function Dropdown(props) {
                 ((validInput && focusId == id) || (validInput)) ? Styles.borderColorDarkGreen : (focusId == id) ? Styles.borderColorBlue : Styles.borderColorLiteLightGrey]}>
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     disabled={props.disabled && props.disabled}
-                    onPress={() => _handleModal(true)}>
+                    onPress={() => _handleModal(true)}
+                    style={[Styles.row,Styles.spaceBetween,Styles.paddingHorizontal16,Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorLiteLightGrey, ]}>
                     <TextInput value={value}
+                        numberOfLines={1}
                         placeholder={placeholder}
+                        selection={{start:0}}
                         editable={false}
                         selectionColor={COLORS.LAVENDER_GREY}
                         placeholderTextColor={COLORS.LAVENDER_GREY}
                         cursorColor={COLORS.PRIMARY_COLOR}
-                        style={[Styles.fullWidth, Styles.height52, Styles.backgroundColorWhite, Styles.poppinsRegular, Styles.fontSize14, Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorLiteLightGrey, Styles.colorBlack, Styles.paddingHorizontal16]}
+                        style={[Styles.fullWidth, Styles.height52, Styles.backgroundColorWhite, Styles.poppinsRegular, Styles.fontSize14, Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorLiteLightGrey, Styles.colorBlack, Styles.paddingHorizontal16, (props.disabled) && Styles.opacity48]}
                         pointerEvents='none' />
 
-                    <View style={[Styles.position, Styles.alignSelfFlexEnd, Styles.paddingHorizontal16, Styles.paddingVertical14]}>
+                    <View style={[Styles.alignSelfFlexEnd, Styles.paddingVertical14]}>
                         <Icon name={'child-arrow'}
                             size={CONSTANTS.Width24}
                             color={COLORS.BLACK} />
@@ -161,27 +171,35 @@ export default function Dropdown(props) {
                                                 onClose={() => _closeModal(false)}
                                                 onSelect={_handleDropdowns} />
                                             :
-                                            (props.type == 'addressProof') ?
-                                                <AddressProof show={showModal}
+                                            (props.type == 'city') ?
+                                                <State show={showModal}
                                                     data={data}
-                                                    selectedId={addressProof}
+                                                    type={2}
+                                                    selectedId={city}
                                                     onClose={() => _closeModal(false)}
                                                     onSelect={_handleDropdowns} />
                                                 :
-                                                (props.type == 'bankAccountProof') ?
-                                                    <AccountProof show={showModal}
+                                                (props.type == 'addressProof') ?
+                                                    <AddressProof show={showModal}
+                                                        data={data}
+                                                        selectedId={addressProof}
                                                         onClose={() => _closeModal(false)}
-                                                        selectedId={bankAccountProof}
                                                         onSelect={_handleDropdowns} />
-                                                        :
-                                                            (props.type == 'taxProof') ?
-                                                                <TaxProofModal show={showModal}
-                                                                    data={data}
-                                                                    selectedId={taxProof}
-                                                                    onClose={() => _closeModal(false)}
-                                                                    onSelect={_handleDropdowns} />
-                                                                :
-                                                                null
+                                                    :
+                                                    (props.type == 'bankAccountProof') ?
+                                                        <AccountProof show={showModal}
+                                                            onClose={() => _closeModal(false)}
+                                                            selectedId={bankAccountProof}
+                                                            onSelect={_handleDropdowns} />
+                                                            :
+                                                                (props.type == 'taxProof') ?
+                                                                    <TaxProofModal show={showModal}
+                                                                        data={data}
+                                                                        selectedId={taxProof}
+                                                                        onClose={() => _closeModal(false)}
+                                                                        onSelect={_handleDropdowns} />
+                                                                    :
+                                                                    null
                         )
 
                     }

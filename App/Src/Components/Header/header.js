@@ -16,19 +16,17 @@ import { useSelector } from 'react-redux';
 // manual import
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import { Store } from '../../../Store';
-
 
 export default function TabHeader(props) {
 
     const navigation = useNavigation();
 
     // user-name from redux
-    const userName = useSelector( (state) => { 
+    const CUSTOMER_NAME = useSelector( (state) => { 
         if (props.type === 2) {
             return '';
         }
-        return state.Reducer.USER_DATA?.name != undefined ? state.Reducer.USER_DATA?.name : null 
+        return state.Reducer.USER_DATA?.name != undefined ? state.Reducer.USER_DATA?.name : null;
     });
 
     // open drawer
@@ -41,7 +39,7 @@ export default function TabHeader(props) {
     function _navigateTo() {
         navigation.navigate('notification');
     }
-    // console.log("notification count ||", Store.getState().Reducer.NOTIFICATION_COUNT);
+    
     return (
         <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginHorizontal16, Styles.paddingVertical8, (props.type != 2) && Styles.marginTop16]}>
             <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter]}>
@@ -63,7 +61,7 @@ export default function TabHeader(props) {
                         :
                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack, Styles.marginLeft8]}
                             numberOfLines={1}>
-                                Hello {userName !== null ? userName : ''},
+                                Hello {CUSTOMER_NAME !== null ? CUSTOMER_NAME : ''},
                         </Text>
                 }
             </View>

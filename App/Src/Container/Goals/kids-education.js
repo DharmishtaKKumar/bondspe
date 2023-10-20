@@ -137,6 +137,7 @@ export default function KidsEducationGoal() {
                             <View style={[Styles.paddingHorizontal16]}>
                                 {/* cost of house */}
                                 <AmountTextInput id={'kids_education'}
+                                    type ={1}
                                     label={'Cost for kids education*'}
                                     placeHolder={'1,00,000'}
                                     value={educationCost}
@@ -197,6 +198,7 @@ export default function KidsEducationGoal() {
                             {/* cost of house */}
                             <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
                                 <AmountTextInput id={'lumpsum_amount'}
+                                    type ={1}
                                     label={'Lumpsum amount'}
                                     placeHolder={'0'}
                                     value={lumpsumAmount}

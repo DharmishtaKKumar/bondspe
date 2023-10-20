@@ -15,56 +15,6 @@ import { useNavigation } from "@react-navigation/native";
 import { Styles, CONSTANTS } from "../../../Theme";
 import { FilterChip } from "../Chip";
 import { PrimaryButton, SecondaryButton } from "../Button";
-import { Store } from "../../../Store";
-
-// amc fund data
-const AMC_FUNDS = [
-    {
-        id: null,
-        name: 'All'
-    },
-    {
-        id: 2,
-        name: 'Nippon'
-    },
-    {
-        id: 3,
-        name: 'ICICI'
-    },
-    {
-        id: 4,
-        name: 'Quant'
-    },
-    {
-        id: 5,
-        name: 'HSBC Mutual Fund'
-    },
-    {
-        id: 6,
-        name: 'Invesco Mutual Fund'
-    },
-    {
-        id: 7,
-        name: 'Quant Mutual Fund'
-    },
-    {
-        id: 8,
-        name: 'SBI Mutual Fund'
-    },
-    {
-        id: 9,
-        name: 'DSP Mutual Fund'
-    },
-    {
-        id: 10,
-        name: 'Axis Mutual Fund'
-    },
-    {
-        id: 11,
-        name: 'Canara Rebeca Mutual Fund'
-    },
-];
-
 
 export default function AMCFilterModal(props) {
 
@@ -103,6 +53,7 @@ export default function AMCFilterModal(props) {
 
     // handle selection fo amc
     const _onSelectAmc = (id, is_active) => {
+        console.log('Selected Id :: ',id)
         //selection of All 
         if (id == null) {
             setAmcFilterSelection([null]);
@@ -131,7 +82,7 @@ export default function AMCFilterModal(props) {
     // handle apply 
     function _handleApplyButton() {
         props.onChangeFilter(amcFilterSelection)
-        props.onClose();
+        // props.onClose();
     };
 
     return (

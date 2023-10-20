@@ -22,7 +22,7 @@ export default function DatePicker(props) {
     const [calendarVisible, setCalendarVisible] = useState(false);
     const [maxDate, setMaxDate] = useState(props.maxDate);
     const [minDate, setMinDate] = useState(props.minDate);
-    const [dateofbirth, setDateofbirth] = useState(props.value);
+    const [selectedDate, setSelectedDate] = useState(null);
 
     useEffect(() => {
         if (props.maxDate) {
@@ -35,17 +35,14 @@ export default function DatePicker(props) {
             let max_date = new Date(year, month, day);
             setMaxDate(max_date);
         }
-        console.log('max data ::=>',props.maxDate)
-
         if (props.minDate) {
-            console.log('this is mindate ::=>', props.minDate);
             setMinDate(props.minDate);
         }
 
     }, [props.maxDate, props.minDate]);
 
     useEffect(() => {
-        setDateofbirth(props.value);
+        setSelectedDate(props.value);
     }, [props.value]);
 
     const _openCalendar = () => {
@@ -78,8 +75,8 @@ export default function DatePicker(props) {
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 onPress={() => _openCalendar(true)}>
                 <View style={[Styles.height52, Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.borderWidth1]}>
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, dateofbirth ? Styles.colorBlack : Styles.colorLavenderGrey]}>
-                        {dateofbirth ? dateofbirth : props.type == 1 ? 'Choose date' : 'DD - MM - YYYY'}
+                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, selectedDate ? Styles.colorBlack : Styles.colorLavenderGrey]}>
+                        {selectedDate ? selectedDate : props.type == 1 ? 'Choose date' : 'DD - MM - YYYY'}
                     </Text>
                     <Icon name='calendar'
                         size={CONSTANTS.Width24}
@@ -113,7 +110,7 @@ export default function DatePicker(props) {
             {
                 calendarVisible == true &&
                 <CustomCalender show={calendarVisible}
-                    dateSelected={dateofbirth}
+                    dateSelected={selectedDate}
                     selectedType={props.type}
                     initialDate={maxDate}   // to show 18 years ago
                     maxDate={maxDate}   // to avoid selecting under 18 years
