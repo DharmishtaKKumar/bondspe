@@ -9,7 +9,7 @@
 
 
 import React, { useEffect, useState } from "react";
-import { View, Text, SafeAreaView,  ScrollView, KeyboardAvoidingView, Keyboard, Alert } from "react-native";
+import { View, Text, SafeAreaView,  ScrollView, KeyboardAvoidingView, Keyboard } from "react-native";
 import Toast from "react-native-toast-message";
 
 //manual imports
@@ -136,8 +136,7 @@ export default function AccountSettings() {
 
             if (response.status_code == 200) {
                 try {
-                    Alert.alert('Success', 'Pin updated successfully!');
-
+                    Toast.show({ type: 'success', text1: 'Pin updated successfully!' });
                     // reset field
                     setClearOldPinStatus(true);
                     setClearNewPinStatus(true);
@@ -149,7 +148,7 @@ export default function AccountSettings() {
                 setApiLoading(false);
             } else {
                 // show error toast
-                Alert.alert('Failed', response.message);
+                Toast.show({ type: 'failure', text1: response.message});
                 setApiLoading(false);
             }
         } catch (err) {
