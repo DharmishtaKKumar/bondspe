@@ -35,10 +35,7 @@ export default function DatePicker(props) {
             let max_date = new Date(year, month, day);
             setMaxDate(max_date);
         }
-        console.log('max data ::=>', props.maxDate)
-
         if (props.minDate) {
-            console.log('this is mindate ::=>', props.minDate);
             setMinDate(props.minDate);
         }
 

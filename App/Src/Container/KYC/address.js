@@ -34,6 +34,7 @@ export default function Address(props) {
 
     // useSelector variable
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+    const COUNTRY_LIST= useState([...Store.getState().Reducer.COUNTRY_LIST]);
 
     // useRef variables
     const countryRef = useRef();
@@ -70,6 +71,7 @@ export default function Address(props) {
     const [addressTwo, setAddressTwo] = useState('');
     const [addressTwoError, setAddressTwoError] = useState('');
     const [stateId, setStateId] = useState(null);
+    const [cityId, setCityId] = useState(null);
     const [stateError, setStateError] = useState('');
     const [stateName, setStateName] = useState('');
     const [city, setCity] = useState('');
@@ -77,8 +79,8 @@ export default function Address(props) {
     const [pincode, setPincode] = useState('');
     const [pincodeError, setPincodeError] = useState('');
     const [focusId, setFocusId] = useState('');
-
-
+    
+    
     //correspondence address useState variables
     const [correspondenceAddress, setCorrespondenceAddress] = useState(false);
     const [corresCountry, setCorresCountry] = useState('');
@@ -87,8 +89,9 @@ export default function Address(props) {
     const [corresAddressOneError, setCorresAddressOneError] = useState('');
     const [corresAddressTwo, setCorresAddressTwo] = useState('');
     const [corresAddressTwoError, setCorresAddressTwoError] = useState('');
-    const [corresState, setCorresState] = useState('');
+    const [corresState, setCorresState] = useState(null);
     const [corresStateName, setCorresStateName] = useState('');
+    const [corresCityId, setCorresCityId] = useState(null);
     const [corresStateError, setCorresStateError] = useState('');
     const [corresCity, setCorresCity] = useState('');
     const [corresCityError, setCorresCityError] = useState('');
@@ -113,6 +116,8 @@ export default function Address(props) {
     const [backSideDocError, setBackSideDocError] = useState('');
     const [countryData, setCountryData] = useState([]);
     const [stateData, setStateData] = useState([]);
+    const [cityData, setCityData] = useState([]);
+    const [corresCityData, setCorresCityData] = useState([]);
 
     // get initial user general data
     useEffect(() => {
@@ -125,24 +130,38 @@ export default function Address(props) {
 
     // initial set data
     useEffect(() => {
-        setCountryId(SIGNUP_PROGRESS_DATA.kyc_data.country_code);
-        setCountryName(SIGNUP_PROGRESS_DATA.kyc_data.country);
+        console.log('SIGNUP_PROGRESS_DATA.current_step :: ',SIGNUP_PROGRESS_DATA.current_step)
         if (SIGNUP_PROGRESS_DATA.current_step > 1) {
+            setCountryId(SIGNUP_PROGRESS_DATA.kyc_data.country_code);
+            setCountryName(SIGNUP_PROGRESS_DATA.kyc_data.country);
             setAddressOne(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.address_line1);
             setAddressTwo(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.address_line2);
+
+            if (SIGNUP_PROGRESS_DATA.kyc_data.country_code == 251) {
+                let state_id= SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.state_id
+                _getCityList(state_id, 1);
+                setStateId(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.state_id);
+                setCityId(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.city_id);
+            }
+
             setCity(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.city);
-            setStateId(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.state_id);
             setStateName(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.state);
             setPincode(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.pincode);
             if (SIGNUP_PROGRESS_DATA.kyc_data.is_same_corresponding_address == false) {
                 setCorrespondenceAddress(true);
-                setCorresCountry(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.country_id);
+                setCorresCountry(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.country_id ? SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.country_id : 251);
                 setCorresAddressOne(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.address_line1);
                 setCorresAddressTwo(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.address_line2);
-                setCorresState(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.state_id);
                 setCorresStateName(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.state)
                 setCorresCity(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.city);
                 setCorresPincode(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.pincode);
+                
+                if (SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.country_id == 251) {
+                    let corres_state_id= SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.state_id
+                    _getCityList(corres_state_id, 2);
+                    setCorresState(corres_state_id);
+                    setCorresCityId(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.city_id);
+                }
 
             }
             setAddressProofId(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.proof_id);
@@ -152,7 +171,6 @@ export default function Address(props) {
             setIssueDate(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.issue_date);
             setExpiryDate(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.expiry_date);
         }
-        console.log('SIGNUP_PROGRESS_DATA ::=>', SIGNUP_PROGRESS_DATA);
     }, [SIGNUP_PROGRESS_DATA]);
 
     // clear address one error
@@ -278,25 +296,37 @@ export default function Address(props) {
             addressTwoRef.current.focus();
             return false;
         }
-        if (stateName.length == 0) {
-            setStateError('State is required');
-            setTimeout(() => {
-                if (stateRef.current) {
-                    stateRef.current.focus();
-                }
-            }, 700);
-            return false;
-        }
-        if (city.length == 0) {
-            setCityError('City is required');
-            cityRef.current.focus();
-            return false;
-        }
-        if (/^\s*[a-zA-Z]{1}[0-9a-zA-Z][0-9a-zA-Z '-.=#/]*$/.test(city) == false) {
-            setCityError('Please enter a valid city name');
-            cityRef.current.focus();
-            return false;
-        }
+
+        if (countryId == 251) {       // validation on permenent country is INDIA
+            if (stateId === null) {
+                setStateError('State is required');
+                return false;
+            };
+            if (cityId === null && city.trim().length === 0) {
+                setCityError('City is required');
+                return false;
+            };
+        } else {
+            if (stateName.trim().length === 0) {
+                setStateError('State is required');
+                setTimeout(() => {
+                    if (stateRef.current) {
+                        stateRef.current.focus();
+                    }
+                }, 700);
+                return false;
+            };
+            if (city.trim().length === 0) {
+                setCityError('City is required');
+                setTimeout(() => {
+                    if (cityRef.current) {
+                        cityRef.current.focus();
+                    }
+                }, 700);
+                return false;
+            };
+        };
+
         if (pincode.length == 0) {
             setPincodeError('Pincode is required');
             pincodeRef.current.focus();
@@ -335,21 +365,38 @@ export default function Address(props) {
                 corresAddressTwoRef.current.focus();
                 return false;
             }
-            if (corresStateName.length == 0) {
-                setCorresStateError('State is required');
-                setTimeout(() => {
-                    if (corresStateRef.current) {
-                        corresStateRef.current.focus();
-                    }
-                }, 700);
+            if (corresCountry == 251) {
+                if (corresState == null) {
+                    setcorrespondingStateNameErr('State can not be empty');
+                    _scrollTo(3);
+                    return false;
+                };
+                if (corresCityId == null && corresCity.trim().length == 0) {
+                    setCorrespondingcityIdErr('City can not be empty');
+                    _scrollTo(3);
+                    return false;
+                };
+            } else {
+                if (corresStateName.trim().length == 0) {
+                    setCorresStateError('State is required');
+                    setTimeout(() => {
+                        if (corresStateRef.current) {
+                            corresStateRef.current.focus();
+                        }
+                    }, 700);
+                    return false;
+                };
+                if (corresCity.trim().length == 0) {
+                    setCorresCityError('City is required');
+                    setTimeout(() => {
+                        if (corresCityRef.current) {
+                            corresCityRef.current.focus();
+                        }
+                    }, 700);
+                    return false;
+                };
+            };
 
-                return false;
-            }
-            if (corresCity.length == 0) {
-                setCorresCityError('City is required');
-                corresCityRef.current.focus();
-                return false;
-            }
             if (/^\s*[a-zA-Z]{1}[0-9a-zA-Z][0-9a-zA-Z '-.=#/]*$/.test(corresCity) == false) {
                 setCorresCityError('Please a valid city name');
                 corresCityRef.current.focus();
@@ -461,21 +508,41 @@ export default function Address(props) {
                 setCountryId(data.id);
                 setCountryCode(data.ansi_code);
                 setCountryError('');
+                setCity('');
+                setStateName('');
             } else if (type == 2) {
+                if (data.id !== stateId) {
+                    _getCityList(data.id, 1);
+                }
                 setStateId(data.id);
                 setStateName(data.name);
                 setStateError('');
+                setCity('');
             } else if (type == 3) {
                 setCorresCountry(data.id);
                 setCorresCountryError('');
+                setCorresCity('');
+                setCorresStateName('');
                 corresAddressOneRef.current.focus();
             } else if (type == 4) {
+                if (data.id !== corresState) {
+                    _getCityList(data.id, 2);
+                }
                 setCorresState(data.id);
                 setCorresStateName(data.name);
-                setCorresStateError('')
+                setCorresStateError('');
+                setCorresCity('');
             } else if (type == 5) {
                 setAddressProofId(data);
                 setAddressProofIdError('');
+            } else if (type == 6) {
+                setCityId(data.id);
+                setCity(data.name);
+                setCityError('');
+            } else if (type == 7) {
+                setCorresCityId(data.id);
+                setCorresCity(data.name);
+                setCityError('');
             }
         }
 
@@ -493,6 +560,7 @@ export default function Address(props) {
         let params = null;
         try {
             let response = await Service(is_get, api, params);
+
             if (response.status_code == 200) {
                 setCountryData(response.data.countries);
             } else {
@@ -519,6 +587,31 @@ export default function Address(props) {
             console.log('api error')
         }
 
+    };
+
+    // API - get city data
+    async function _getCityList(state_id, type) {
+        let is_get = false;
+        let api = 'general/cities';
+        let params = {
+            state_id: state_id
+        };
+        try {
+            let response = await Service(is_get, api, params);
+            console.log("jj ||", JSON.stringify(response));
+            if (response.status_code == 200) {
+                if (type === 1) {  // set perminantAddreess CityList
+                    setCityData(response.data);
+                } else {    // set corresspondingAddreess CityList
+                    setCorresCityData(response.data);
+                }
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (error) {
+            console.log('api error')
+        }
+
     }
 
     // API - save address details
@@ -529,10 +622,10 @@ export default function Address(props) {
             "address_line2": addressTwo,
             "pincode": pincode,
             "country_id": Number(countryId),
+            "state_name": (Number(countryId) == 251) ? null : stateName,
             "city": city,
-            "state_name": stateName,
-            "state_id": Number(stateId),
-            "city_id": null
+            "state_id": (Number(countryId) == 251) ? Number(stateId) : null,
+            "city_id": (Number(countryId) == 251) ? cityId : null
         }
 
         if (correspondenceAddress == false) {
@@ -543,10 +636,10 @@ export default function Address(props) {
                 "address_line2": corresAddressTwo,
                 "pincode": corresPincode,
                 "country_id": Number(corresCountry),
+                "state_name": (Number(corresCountry) == 251) ? null : corresStateName,
                 "city": corresCity,
-                "state_name": corresStateName,
-                "state_id": Number(corresState),
-                "city_id": null
+                "state_id": (Number(corresCountry) == 251) ? Number(corresState) : null,
+                "city_id": (Number(corresCountry) == 251) ? corresCityId : null
             }
         }
 
@@ -558,7 +651,6 @@ export default function Address(props) {
                 "corresponding_address": corresponding_address
             },
             "is_same_corresponding_address": !correspondenceAddress,
-            "country_code": 251,
             "address_proof": {
                 "proof_id": Number(addressProofId),
                 "address_proof_url": frontSideDoc,
@@ -568,9 +660,9 @@ export default function Address(props) {
                 "expiry_date": expiryDate
             }
         };
-        console.log('PRAMS :: ', params)
         try {
             let response = await Service(is_get, api, params);
+            
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
                 navigation.navigate('bankDetail', { status: isKycComplaint });
@@ -691,7 +783,7 @@ export default function Address(props) {
                                         <Fragment>
                                             <CustomTextInput id={'state'}
                                                 label={'State*'}
-                                                placeholder={'Kannur'}
+                                                placeholder={'Karnataka'}
                                                 value={stateName}
                                                 autoCapitalize='words'
                                                 focusId={focusId}
@@ -715,26 +807,41 @@ export default function Address(props) {
                             </View>
 
                             <View style={[Styles.flexTwo, Styles.marginLeft8]}>
-                                <CustomTextInput id={'city'}
-                                    label={'City*'}
-                                    placeholder={'Kannur'}
-                                    value={city}
-                                    autoCapitalize='words'
-                                    focusId={focusId}
-                                    // editable={true}
-                                    inputRef={cityRef}
-                                    placeholderTextColor={COLORS.LIGHT_GREY}
-                                    onFocus={() => _onFocusAnimation('city')}
-                                    onEndEditing={() => _onBlurAnimation()}
-                                    onSubmitEditing={() => pincodeRef.current.focus()}
-                                    returnKeyType={'next'}
-                                    autoCompleteType={'off'}
-                                    error={cityError}
-                                    maxLength={null}
-                                    onChangeText={value => {
-                                        setCity(value);
-                                    }}
-                                />
+                            {
+                                    (countryId == 251) ?
+                                        <Fragment>
+                                            <Dropdown label={'City*'}
+                                                type={'city'}
+                                                data={cityData}
+                                                placeholder={'Select'}
+                                                selectedId={cityId }
+                                                selectedName={city}
+                                                disabled={stateId == null}
+                                                error={cityError}
+                                                onSelect={(id, status) => _handleDropdown(id, status, 6)} />
+                                        </Fragment>
+                                    :
+                                        <CustomTextInput id={'city'}
+                                            label={'City*'}
+                                            placeholder={'Kannur'}
+                                            value={city}
+                                            autoCapitalize='words'
+                                            focusId={focusId}
+                                            // editable={true}
+                                            inputRef={cityRef}
+                                            placeholderTextColor={COLORS.LIGHT_GREY}
+                                            onFocus={() => _onFocusAnimation('city')}
+                                            onEndEditing={() => _onBlurAnimation()}
+                                            onSubmitEditing={() => pincodeRef.current.focus()}
+                                            returnKeyType={'next'}
+                                            autoCompleteType={'off'}
+                                            error={cityError}
+                                            maxLength={null}
+                                            onChangeText={value => {
+                                                setCity(value);
+                                            }}
+                                        />
+                            }
                             </View>
                         </View>
 
@@ -783,7 +890,7 @@ export default function Address(props) {
                             <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
 
                                 <Dropdown label={'Country*'}
-                                    data={countryData}
+                                    data={COUNTRY_LIST[0]}
                                     type={'country'}
                                     placeholder={'Select'}
                                     selectedId={corresCountry}
@@ -832,7 +939,7 @@ export default function Address(props) {
 
                                 <View style={[Styles.row]}>
                                     <View style={[Styles.flexTwo]}>
-                                        {(countryId == 251) ?
+                                        {(corresCountry == 251) ?
                                             (
                                                 <Dropdown label={'State*'}
                                                     data={stateData}
@@ -867,26 +974,39 @@ export default function Address(props) {
                                     </View>
 
                                     <View style={[Styles.flexTwo, Styles.marginLeft8]}>
-                                        <CustomTextInput id={'corresCity'}
-                                            label={'City*'}
-                                            placeholder={'Kannur'}
-                                            value={corresCity}
-                                            autoCapitalize='words'
-                                            focusId={focusId}
-                                            // editable={true}
-                                            inputRef={corresCityRef}
-                                            placeholderTextColor={COLORS.LIGHT_GREY}
-                                            onFocus={() => _onFocusAnimation('corresCity')}
-                                            onSubmitEditing={() => corresPincodeRef.current.focus()}
-                                            onEndEditing={() => _onBlurAnimation()}
-                                            returnKeyType={'next'}
-                                            autoCompleteType={'off'}
-                                            error={corresCityError}
-                                            maxLength={null}
-                                            onChangeText={value => {
-                                                setCorresCity(value);
-                                            }}
-                                        />
+                                    {
+                                        (corresCountry == 251) ?
+                                            <Dropdown label={'City*'}
+                                                type={'city'}
+                                                data={corresCityData}
+                                                placeholder={'Select'}
+                                                selectedId={corresCityId }
+                                                selectedName={corresCity}
+                                                disabled={corresState == null}
+                                                error={corresCityError}
+                                                onSelect={(id, status) => _handleDropdown(id, status, 7)} />
+                                        :
+                                            <CustomTextInput id={'corresCity'}
+                                                label={'City*'}
+                                                placeholder={'Kannur'}
+                                                value={corresCity}
+                                                autoCapitalize='words'
+                                                focusId={focusId}
+                                                // editable={true}
+                                                inputRef={corresCityRef}
+                                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                                onFocus={() => _onFocusAnimation('corresCity')}
+                                                onSubmitEditing={() => corresPincodeRef.current.focus()}
+                                                onEndEditing={() => _onBlurAnimation()}
+                                                returnKeyType={'next'}
+                                                autoCompleteType={'off'}
+                                                error={corresCityError}
+                                                maxLength={null}
+                                                onChangeText={value => {
+                                                    setCorresCity(value);
+                                                }}
+                                            />
+                                    }
                                     </View>
                                 </View>
                                 <CustomTextInput id={'corresPincode'}
@@ -1011,8 +1131,6 @@ export default function Address(props) {
                     <ToastView />
 
                 </ScrollView>
-
-
             </KeyboardAvoidingView>
         </SafeAreaView >
     )

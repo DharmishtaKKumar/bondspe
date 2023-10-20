@@ -5,6 +5,7 @@ const initialState = {
    REFRESH_TOKEN: null,
    NOTIFICATION_COUNT: null,
    QUIZ_DATA: [],
+   COUNTRY_LIST: [],
    USER_KYC_DATA: {},
    SIGNUP_PROGRESS_DATA:{}
 };
@@ -42,6 +43,12 @@ const Reducer = (state = initialState, action) => {
             return { 
                 ...state,
                 QUIZ_DATA: action.payload
+            };
+        }
+        case 'UPDATE_COUNTRY_DATA': {
+            return { 
+                ...state,
+                COUNTRY_LIST: action.payload
             };
         }
         case 'GENERAL_KYC_INFO': {

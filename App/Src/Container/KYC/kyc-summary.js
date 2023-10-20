@@ -18,28 +18,27 @@ import { CustomHeader } from "../../Components/Header";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { PrimaryButton } from "../../Components/Button";
-// import { _getSignupProgress } from '../../../Helper';
 import { Store } from "../../../Store";
 import { Service } from "../../../Service";
-
-
-
-
 
 export default function KycSummary(props) {
 
     // useSelector variable
-    const signUpProgressData = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+    const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
 
     // useState variable
     const [isKycComplaint, setKycComplaint] = useState(props.route.params.status);
-    const [kycStepData, setKycStepData] = useState((signUpProgressData != null && signUpProgressData?.step_detail) ? signUpProgressData.step_detail : '');
-    const [kycCheckList, setKycCheckList] = useState((signUpProgressData != null && signUpProgressData?.check_list) ? signUpProgressData.check_list : '');
+    const [kycStepData, setKycStepData] = useState((SIGNUP_PROGRESS_DATA != null && SIGNUP_PROGRESS_DATA?.step_detail) ? SIGNUP_PROGRESS_DATA.step_detail : '');
+    const [kycCheckList, setKycCheckList] = useState((SIGNUP_PROGRESS_DATA != null && SIGNUP_PROGRESS_DATA?.check_list) ? SIGNUP_PROGRESS_DATA.check_list : '');
 
     // get initial data
     useEffect(() => {
         _getGeneralData();
     }, []);
+
+    useEffect(()=> {
+        console.log('KYC Data :: ',kycStepData);
+    }, [kycStepData]);
     // navigation declaration
     const navigation = useNavigation();
 
