@@ -81,7 +81,7 @@ export default function Unlock(props) {
     // function - force logout & navigate to login screen
     function _forceLogin() {
         navigation.popToTop();
-        navigation.navigate('login'); // navigate to login
+        navigation.navigate('loginsignup'); // navigate to login
     };
 
     // Handle button function 
@@ -120,7 +120,7 @@ export default function Unlock(props) {
     // handle navigation 
     function _handleNavigation() {
         if (status == true) {
-            navigation.navigate('login');
+            navigation.navigate('loginsignup');
         } else {
             navigation.goBack();
         }

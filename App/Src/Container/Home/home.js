@@ -139,8 +139,8 @@ export default function Home() {
             navigation.navigate('kycSummary', { status: kycStatus });
         } else if (type == 2) {
             _getEsignUrl();
-        } else {
-            console.log('type ==> 3');
+        } else if (type == 5) {
+            navigation.navigate('explorefund');
         }
 
     }
@@ -357,15 +357,21 @@ export default function Home() {
                             </TouchableOpacity>
 
                             {/* kyc status */}
-                            <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
-                                <KYCCard
-                                    onPress={_handleKyc} />
-                            </View>
+                            {(true) &&
+                                // 0 : YET_TO_START   1: PENDING    3:KYC_REJECTED
+                                //   kycData.status == 0 || kycData.status == 1 || kycData.status == 3
+                                <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
+                                    <KYCCard
+                                        onPress={_handleKyc} />
+                                </View>
+
+                            }
+
 
                             {/* sip/ lumpsum calculator */}
                             <View style={[Styles.marginTop24]}>
                                 <Calculator type={1}
-                                 />
+                                />
                             </View>
 
 
