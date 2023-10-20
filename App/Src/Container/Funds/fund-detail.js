@@ -42,6 +42,9 @@ export default function FundDetail(props) {
 
     // navigation declaration
     const navigation = useNavigation();
+    // useRef variables
+    const scrollRef = useRef();
+    const yPosition = useRef(0);
 
     //useState variables
     const [screenLoading, setScreenLoading] = useState(true);
@@ -55,7 +58,7 @@ export default function FundDetail(props) {
     const [activeSection, setActiveSection] = useState([]);
     const [detailsData, setDetailsData] = useState([1]);
     const [fundMangerModalVisible, setFundMangerModalVisible] = useState(false);
-    const [chartFilterId, setChartFilterId] = useState(null);
+    const [chartFilterId, setChartFilterId] = useState(1);
     const [fundManagerData, setFundManagerData] = useState([]);
     const [chartData, setChartData] = useState([]);
     const [fundManger, setFundManager] = useState([fundData]);
@@ -64,21 +67,19 @@ export default function FundDetail(props) {
     const [sip, setSIP] = useState('');
     const [sipError, setSIPError] = useState(null);
     const [portfolioVisible, setPortfolioVisible] = useState(false);
-
-
-    console.log('holdingsData', holdingsData)
-    console.log('sector', sectorData)
-    // useRef variables
-    const scrollRef = useRef();
-    const yPosition = useRef(0);
+    
 
     useEffect(() => {
         _getFundDetail();
-        _getFundPreformace(1)
     }, []);
 
     useEffect(() => {
-        setSIPError('')
+        setChartLoading(true);
+        _getFundPerformance();
+    }, [chartFilterId]);
+
+    useEffect(() => {
+        setSIPError('');
     }, [sip]);
 
     // handle fund manager modal show
@@ -127,11 +128,10 @@ export default function FundDetail(props) {
 
     // handle chart filter
     const _handleChartFilter = (id) => {
-        // console.log('id????', id)
+        
         setChartFilterId(id);
-        _getFundPreformace(id);
     }
-
+    
     const validateField = () => {
         if (sip.length == 0) {
             setSIPError('Amount is required');
@@ -160,16 +160,17 @@ export default function FundDetail(props) {
             "mf_id": fundId,
             "isin": null
         }
-
+        
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params, auth_token);
-            // console.log('response of scheme details', response);
+            console.log('response of scheme details', JSON.stringify(response.data.fund_perf_filters[0].filter_type));
             if (response.status_code == 200) {
                 setFundData(response.data);
                 setHoldingsData(response.data.portfolio.holdings.slice(0, 6));
                 setHoldingsData(response.data.portfolio.sector.slice(0, 6));
-                // console.log('response data ::=>', response.data);
+                setChartFilterId(response.data.fund_perf_filters[0].filter_type);
+                // console.log('response data ::=>', response.data.trailing_returns[0].id);
             }
             setScreenLoading(false);
         } catch (error) {
@@ -181,26 +182,26 @@ export default function FundDetail(props) {
     }
 
     // get fund performance
-    async function _getFundPreformace(id) {
+    async function _getFundPerformance(id) {
         // console.log('id', id)
         let is_get = false;
         let api = 'fund/performance';
         let auth_token = null;
         let params = {
             mf_id: fundId,
-            filter_type: id
-        }
+            filter_type: chartFilterId
+        };
 
         try {
-            setChartLoading(true);
+            
             let response = await Service(is_get, api, params, auth_token);
-            // console.log('fund performace data ???', response.data);
+            
             if (response.status_code == 200) {
                 setChartData(response.data);
             } else {
                 // show empty screen 
+                setChartData([]);
             }
-
             setChartLoading(false);
         } catch (error) {
             setChartLoading(false);
@@ -555,19 +556,17 @@ export default function FundDetail(props) {
             {/* fund manager modal */}
             {
                 (fundMangerModalVisible) &&
-                <FundMangerModal
-                    data={fundManagerData}
-                    show={fundMangerModalVisible}
-                    onClose={_handleFundMagerModal} />
+                    <FundMangerModal  data={fundManagerData}
+                        show={fundMangerModalVisible}
+                        onClose={_handleFundMagerModal} />
             }
 
             {
                 portfolioVisible == true &&
-                <FundPortfolio
-                    title={(selectedTab == 0) ? 'Holdings' : 'Sector'}
-                    data={(selectedTab == 0) ? holdingsData : sectorData}
-                    show={portfolioVisible}
-                    onClose={() => _handlePortfolioModalVisible(false)} />
+                    <FundPortfolio  title={(selectedTab == 0) ? 'Holdings' : 'Sector'}
+                        data={(selectedTab == 0) ? holdingsData : sectorData}
+                        show={portfolioVisible}
+                        onClose={() => _handlePortfolioModalVisible(false)} />
             }
         </SafeAreaView >
     )
