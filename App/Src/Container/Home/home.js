@@ -184,7 +184,7 @@ export default function Home() {
 
                 // update kyc-status if it's not empty
                 if (Object.keys(kyc_data).length != 0) {
-                    console.log('kyc_data ::=>', kyc_data);
+                    // console.log('kyc_data ::=>', kyc_data);
                     setKycData(kyc_data);
                 };
 

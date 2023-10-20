@@ -271,7 +271,7 @@ export default function NomineeDetail(props) {
 
         try {
             let response = await Service(get, api, params); 
-            console.log(" submit NOMINEE !!! ", JSON.stringify(params), JSON.stringify(response));
+            // console.log(" submit NOMINEE !!! ", JSON.stringify(params), JSON.stringify(response));
             
             if (response.status_code == 200) {
                 
