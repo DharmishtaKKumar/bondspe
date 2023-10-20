@@ -190,7 +190,7 @@ function Login() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
-            <Stack.Screen name='verifyoptreset'
+            <Stack.Screen name='verifyotp'
                 component={verifyOtp}
                 options={{
                     headerShown: false,
@@ -249,7 +249,7 @@ function Unlock() {
                     gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
-            <Stack.Screen name='verify'
+            <Stack.Screen name='verifyoptreset'
                 component={verifyOtp}
                 options={{
                     headerShown: false,

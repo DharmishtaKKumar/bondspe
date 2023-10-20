@@ -38,7 +38,7 @@ export default function SearchInput(props) {
     return (
         <View style={[Styles.marginTop16]}>
             <Autocomplete value={props.value}
-                hideResults={true}
+                // hideResults={true}
                 data={[]}
                 placeholder='Search with fund name'
                 placeholderTextColor={COLORS.LITE_GREY}

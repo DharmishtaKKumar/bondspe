@@ -111,6 +111,7 @@ export default function Login(props) {
 
         try {
             let response = await Service(get, api, params, token, true);
+            console.log("request OTP !!! ", {params}, JSON.stringify(response));
             if (response.status_code == 200) {
                 navigation.navigate('verifyotp', { type: 1, phone: phone, isLogin: true, isReset: false });
             } else {

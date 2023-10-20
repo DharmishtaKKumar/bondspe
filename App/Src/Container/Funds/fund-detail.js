@@ -45,7 +45,6 @@ export default function FundDetail(props) {
     // useRef variables
     const scrollRef = useRef();
     const yPosition = useRef(0);
-
     //useState variables
     const [screenLoading, setScreenLoading] = useState(true);
     const [chartLoading, setChartLoading] = useState(true);
