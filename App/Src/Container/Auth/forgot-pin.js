@@ -9,15 +9,18 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, SafeAreaView, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
+import Toast from 'react-native-toast-message';
 
 // manual import
+import { Service } from '../../../Service';
 import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { Styles, CONSTANTS } from '../../../Theme';
 import { PhoneInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
+import { ToastView } from '../../Components/Toast';
 
 
-export default function ForgotPin() {
+export default function ForgotPin(props) {
 
     // useRef variables
     const phoneRef = useRef();
@@ -25,7 +28,7 @@ export default function ForgotPin() {
 
 
     // useState variables
-    const [phone, setPhone] = useState('');
+    const [phone, setPhone] = useState(props.route.params?.phone ? props?.route.params?.phone : '');
     const [phoneError, setPhoneError] = useState('');
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
@@ -50,14 +53,12 @@ export default function ForgotPin() {
 
     // handle otp
     const _handleGetOtp = () => {
+        Keyboard.dismiss();
         let valid = _validate();
+
         if (valid == true) {
             setApiLoading(true);
-            Keyboard.dismiss();
-            setTimeout(() => {
-                navigation.push('verifyotp', { type: 3, phone: phone });
-                setApiLoading(false);
-            }, 1000)
+            _login();
         }
     }
     // validate 
@@ -82,7 +83,46 @@ export default function ForgotPin() {
     // handle go back navigation 
     function _handleNavigation() {
         navigation.goBack();
-    }
+    };
+
+    // API - auth login
+    async function _login() {
+        let country_code = '+91';
+        let get = false;
+        let api = 'auth/get-login-otp';
+        let token = null;
+        let params = {
+            country_code: country_code,     // ==>> Mandatory fields
+            phone_number: phone,       // ==>> Mandatory fields
+            type: 'RESET'   // 'RESET' -To reset app PIN,
+        };
+
+        try {
+            let response = await Service(get, api, params, token, true);
+            console.log("response ||", {params}, JSON.stringify(response));
+            if (response.status_code == 200) {
+                navigation.push('verifyotp', { type: 3, phone: phone, isLogin: false, isReset: true, is_auth_configured: true });
+            } else {
+                if (response.status_code != 400) {
+                    Toast.show({ type: 'failure', text1: response.message });  
+                };
+
+                //  mobile number is not registered on FINVESTO, navigate to sigUp flow
+                if (response.status_code == 400 && response?.data?.flow == 'SIGNUP') {
+                    navigation.replace('signup', { phone: phone });
+                };
+            };
+
+            setTimeout(() => {
+                setApiLoading(false);
+            }, 500)
+
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
+    };
+
 
 
     return (
@@ -159,6 +199,9 @@ export default function ForgotPin() {
                 </View>
 
             </KeyboardAvoidingView>
+
+            {/* toast View */}
+            <ToastView />
         </SafeAreaView >
     )
 }
