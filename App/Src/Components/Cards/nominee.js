@@ -191,19 +191,33 @@ export default function NomineeCard(props) {
             
             if (current_nominee &&nomineeErrors.allocation) {
                 setAllocationError(nomineeErrors.allocation);
-                allocationRef.current.focus();
+                setTimeout(() => {
+                    if (allocationRef.current) {
+                        allocationRef.current.focus();
+                    }
+                }, 700);
             }
             if (current_nominee && nomineeErrors.dateOfBirth) {
                 setDateOfBirthError(nomineeErrors.dateOfBirth);
             }
             if (current_nominee && nomineeErrors.guardianName) {
                 setGuardianNameError(nomineeErrors.guardianName);
+                setTimeout(() => {
+                    if (guardianNameRef.current) {
+                        guardianNameRef.current.focus();
+                    }
+                }, 700);
             }
             if (current_nominee && nomineeErrors.guardianRelation) {
                 setGuardianRelationError(nomineeErrors.guardianRelation);
             }
             if (current_nominee && nomineeErrors.guardianPan) {
                 setGuardianPanNumberError(nomineeErrors.guardianPan);
+                setTimeout(() => {
+                    if (guardianPanRef.current) {
+                        guardianPanRef.current.focus();
+                    }
+                }, 700);
             }
         }
     }, [nomineeErrors]);

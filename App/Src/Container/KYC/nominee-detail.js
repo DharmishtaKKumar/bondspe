@@ -142,8 +142,8 @@ export default function NomineeDetail(props) {
         let nominee_errors = {};
         let validation_status = false;
 
-        for (let i = 0; i < (local_nominees.length); i++) {
-            console.log('Item :: ', local_nominees[i])
+        for (let i = 0; i < (local_nominees.length) ; i++) {
+            // console.log('Item :: ',local_nominees[i])
             const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
             nominee_errors = {};
 
@@ -209,8 +209,8 @@ export default function NomineeDetail(props) {
                 nominee_validation.push(nominee_errors);
             };
         }
-        console.log('nominee_validation:: ', nominee_validation)
-        validation_status = (nominee_validation.length === 0);
+        // console.log('nominee_validation:: ',nominee_validation)
+        validation_status= (nominee_validation.length === 0);
         setNomineeErrors(nominee_validation);
         // console.log('nominee_validation ||', nominee_validation);
         return validation_status;
@@ -218,16 +218,19 @@ export default function NomineeDetail(props) {
 
     // handel navigation 
     function _handleNavigation() {
-        let total_allocation = nomineeData.reduce((total, item) => total + Number(item.allocation), 0);  // total allocation using the reduce function
-        let isValidAllocation = total_allocation == 100;   // Check if the total allocation is 100
-        console.log("total_allocation ||", total_allocation);
-        if (!isValidAllocation) {
-            Toast.show({ type: 'failure', text1: 'Total allocation must be 100' });
-            setApiLoading(false);
-        } else {
-            _updateNominee();
-        }
-        // navigation.navigate('ipvScreen');
+            let total_allocation= nomineeData.reduce((total, item) => total + Number(item.allocation), 0);  // total allocation using the reduce function
+            let  isValidAllocation = total_allocation == 100;   // Check if the total allocation is 100
+
+            if (nomineeData.length === 0) {
+                Toast.show({ type: 'failure', text1: 'Nominee details are required if you choose to opt-nominee' });
+                setApiLoading(false);
+            } else if (!isValidAllocation) {
+                Toast.show({ type: 'failure', text1: 'Total allocation must be 100' });
+                setApiLoading(false);
+            } else {
+                _updateNominee();
+            }
+            // navigation.navigate('ipvScreen');
     }
 
     // handling nominee adding
@@ -374,7 +377,7 @@ export default function NomineeDetail(props) {
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 // disabled={nomineeData.length == 3}
                                 onPress={() => _optInNominee()}>
-                                <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlue, Styles.textAlignCenter]}>
+                                <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlue, Styles.textAlignCenter, (nomineeData.length === 0) ? [Styles.marginTop32] : [Styles.marginTop16]]}>
                                     +Add nominee
                                 </Text>
                             </TouchableOpacity>
@@ -382,7 +385,7 @@ export default function NomineeDetail(props) {
                             null
                     }
 
-                    <View style={[Styles.marginBottom24, Styles.paddingHorizontal16, Styles.marginTop70]}>
+                    <View style={[Styles.marginBottom24, Styles.paddingHorizontal16, (nomineeData.length === 0) ? Styles.marginTop32 : Styles.marginTop70]}>
                         <PrimaryButton label={(is_kyc_complaint) ? 'Submit' : 'Save & continue'}
                             loading={apiLoading}
                             isDisabled={false}

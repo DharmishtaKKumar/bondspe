@@ -119,7 +119,7 @@ export default function VerifyOtp(props) {
     // handle navigation 
     function _handleNavigation() {
         if (type == 3) {
-            navigation.navigate('forgotpin');
+            navigation.navigate('forgotpin', { phone: phone });
         } else {
             navigation.goBack();
         }
@@ -128,12 +128,21 @@ export default function VerifyOtp(props) {
 
     async function _navigateToUnlock(refresh_token) {
         console.log('navigation to unlock screen')
-        // await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
-        unlock(refresh_token);
+        await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
+
+        setTimeout(()=> {
+            unlock(refresh_token);
+        }, 200);
     };
 
     // API - Verify otp
     async function _verifyOtp() {
+        let type= null;
+
+        if (props.route.params.is_auth_configured == true && props.route.params.isReset === true) {
+            type='RESET'
+        }
+
         let country_code = '+91';
         let get = false;
         let api = 'auth/verify-phone-otp';
@@ -142,6 +151,7 @@ export default function VerifyOtp(props) {
             country_code: country_code,
             phone_number: phone,
             otp: otp,
+            type: type  // 'RESET' for forget pin flow && "null" for other flow
         };
 
         try {
