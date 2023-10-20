@@ -240,7 +240,6 @@ function Funds() {
                                         <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop8, Styles.paddingBottom81, { marginBottom: 12 }]}>
                                             <Fragment>
                                                 {
-                                                    (searchQuery.length == 0) &&
                                                     <Fragment>
                                                         {/* filter modal */}
                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
