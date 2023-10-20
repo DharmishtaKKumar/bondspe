@@ -8,7 +8,7 @@
 */
 
 import React, { useEffect } from 'react';
-import { LogBox } from 'react-native';
+import { LogBox, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
@@ -57,33 +57,59 @@ const toastConfig = {
       Overwrite 'success' type,
       by modifying the existing `BaseToast` component
     */
-    success: (props) => (
-        <BaseToast
-            {...props}
-            style={{ borderLeftColor: 'pink' }}
-            contentContainerStyle={{ paddingHorizontal: 15 }}
-            text1Style={{
-                fontSize: 15,
-                fontWeight: '400'
-            }}
-        />
+      success: (props) => (
+        <View>
+            {
+                props.text1 != undefined && // block to avoid unwanted toast while initiating RP SDK. https://github.com/calintamas/react-native-toast-message/issues/428
+                <View style={[Styles.row, Styles.backgroundColorToastGreen, Styles.borderRadius8, Styles.margin8, Styles.height48,Styles.marginHorizontal16]}>
+                    <BaseToast {...props}
+                        style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorGreen,Styles.backgroundColorToastGreen]}
+                        contentContainerStyle={[Styles.paddingHorizontal16]}
+                        text1Style={[Styles.fontSize12,Styles.lineHeight14, Styles.colorWhite, {fontFamily: 'Inter-Medium', fontWeight: '500'}]}
+                        text1NumberOfLines={10}
+                        renderTrailingIcon={() =>
+                            <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.backgroundColorToastGreen,Styles.borderBottomRightRadius8,Styles.borderTopRightRadius8]}>
+                                <Icon name={'close'}
+                                    size={CONSTANTS.Width24}
+                                    color={COLORS.WHITE} />
+                            </View>
+                        } />
+                </View>
+            }
+        </View>
     ),
+    failure: (props) => (
+        <View style={[Styles.row, Styles.borderRadius8, Styles.margin8, Styles.height48,Styles.marginHorizontal16,Styles.backgroundColorToastRed]}>
+            <BaseToast {...props}
+                style={[Styles.fullWidth, Styles.fullHeight, Styles.row,Styles.borderLeftColorRed]}
+                contentContainerStyle={[Styles.paddingHorizontal16, Styles.backgroundColorToastRed]}
+                text1Style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, {fontFamily: 'Inter-Medium', fontWeight: '500'}]}
+                text1NumberOfLines={10}
+                renderTrailingIcon={() =>
+                    <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.borderTopRightRadius8, Styles.borderBottomRightRadius8,Styles.backgroundColorToastRed]}>
+                        <Icon name={'close'}
+                            size={CONSTANTS.Width24}
+                            color={COLORS.WHITE} />
+                    </View>
+                } />
+        </View>
+    )
     /*
       Overwrite 'error' type,
       by modifying the existing `ErrorToast` component
     */
-    error: (props) => (
-        <ErrorToast
-            {...props}
-            text1Style={{
-                fontSize: 17
-            }}
-            text2Style={{
-                fontSize: 15
-            }}
-            contentContainerStyle={{ paddingHorizontal: 15, backgroundColor: 'green' }}
-        />
-    ),
+    // error: (props) => (
+    //     <ErrorToast
+    //         {...props}
+    //         text1Style={{
+    //             fontSize: 17
+    //         }}
+    //         text2Style={{
+    //             fontSize: 15
+    //         }}
+    //         contentContainerStyle={{ paddingHorizontal: 15, backgroundColor: 'green' }}
+    //     />
+    // ),
     /*
       Or create a completely new type - `tomatoToast`,
       building the layout from scratch.
