@@ -21,16 +21,28 @@ function AreaChart(props) {
     const lineRef = useRef();
 
     //useState variables
-    const [returns, setReturns] = useState(props.periods);
+    const [returns, setReturns] = useState(0);
     const [periods, setPeriods] = useState(props.periods.fund_perf_filters);
-    const [selectedPeriod, setSelectedPeriod] = useState();
+    const [selectedPeriod, setSelectedPeriod] = useState(props.filterId);
     const [chartData, setChartData] = useState([]);
-    const [isApiLoading, setApiLoading] = useState(true);
+    const [isApiLoading, setApiLoading] = useState(props.chartLoading);
     const [permissableX, setPermissableX] = useState(0);
     const [labels, setLabel] = useState(props.labels);
     const [yaxis, setYaxisMax] = useState(0);
+    const [tenure, setTenure] =  useState('');
+    
+    useEffect(()=> {
+        setSelectedPeriod(props.filterId);
+        let selected_tenure = props.periods.fund_perf_filters.findIndex(
+            (item) => item.filter_type == props.filterId);
+        if (selected_tenure != -1) {
+            setTenure(props.periods.fund_perf_filters[selected_tenure].period);
+            setReturns(props.periods.trailing_returns[selected_tenure].fund);
+        }
+    }, [props.filterId]);
 
     useEffect(() => {
+        setApiLoading(true);
         let data = props.data;
         let temp_array = [];
         for (let i = 0; i < data.length; i++) {
@@ -38,15 +50,12 @@ function AreaChart(props) {
         }
         setChartData(temp_array);
         setApiLoading(false)
-
         setYaxisMax(props.data.reduce((a, b) => Math.max(a, b), 0));
-        console.log('props.temp_array', temp_array)
-
     }, [props.data]);
 
 
     const _handleTenure = (item) => {
-        // console.log('item',item);
+        setApiLoading(true);
         props.handleFilter(item.filter_type);
         setSelectedPeriod(item.period);
         lineRef.current?.setTooltipIndex(0);
@@ -91,12 +100,17 @@ function AreaChart(props) {
                     :
                     <View>
                         <View style={[Styles.marginTop16, Styles.row, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+<<<<<<< HEAD
+                            <Text style={[Styles.fontSize24, Styles.lineHeight29, Styles.poppinsMedium, Styles.colorLiteGreen]}>
+                                {returns.toFixed(2)}
+=======
                             <Text style={[Styles.fontSize24, Styles.lineHeight29, Styles.poppinsMedium, (returns.returns_percentage >= '0%') ? [Styles.colorLiteGreen] : [Styles.colorRed]]}>
                                 {returns.returns_percentage}
+>>>>>>> remotes/origin/dharmishta-dev
                             </Text>
                             <View style={[Styles.paddingLeft8, Styles.alignSelfFlexEnd]}>
                                 <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack]}>
-                                    {selectedPeriod}
+                                    {tenure}
                                 </Text>
                             </View>
                         </View>
@@ -165,8 +179,8 @@ function AreaChart(props) {
                                 hitSlop={Styles.hitSlop5}
                                 onPress={() => _handleTenure(item)}>
                                 <View style={[Styles.marginRight16, Styles.borderRadius8]}>
-                                    <Text style={[Styles.fontSize12, Styles.lineHeight17, Styles.colorBlack, Styles.textAlignCenter, Styles.paddingHorizontal12, selectedPeriod == item.period ? [Styles.backgroundColorLightViolet] : [Styles.backgroundColorWhite], Styles.paddingVertical8, Styles.borderRadius8, Styles.poppinsRegular]}>
-                                        {item.period}
+                                    <Text style={[Styles.fontSize12, Styles.lineHeight17, Styles.colorBlack, Styles.textAlignCenter, Styles.paddingHorizontal12, selectedPeriod == item.filter_type ? [Styles.backgroundColorLightViolet] : [Styles.backgroundColorWhite], Styles.paddingVertical8, Styles.borderRadius8, Styles.poppinsRegular]}>
+                                        {item.period} 
                                     </Text>
                                 </View>
                             </TouchableOpacity>
