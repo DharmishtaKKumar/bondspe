@@ -130,15 +130,7 @@ export default function VerifyOtp(props) {
         console.log('navigation to unlock screen')
         await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
         unlock(refresh_token);
-
-        // navigation.replace('unlock', {
-        //     token: refresh_token,
-        //     isLoggedIn: true,
-        //     is_configured_user: false
-        // });
     };
-
-
 
     // API - Verify otp
     async function _verifyOtp() {

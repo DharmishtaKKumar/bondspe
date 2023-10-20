@@ -15,56 +15,6 @@ import { useNavigation } from "@react-navigation/native";
 import { Styles, CONSTANTS } from "../../../Theme";
 import { FilterChip } from "../Chip";
 import { PrimaryButton, SecondaryButton } from "../Button";
-import { Store } from "../../../Store";
-
-// amc fund data
-const AMC_FUNDS = [
-    {
-        id: null,
-        name: 'All'
-    },
-    {
-        id: 2,
-        name: 'Nippon'
-    },
-    {
-        id: 3,
-        name: 'ICICI'
-    },
-    {
-        id: 4,
-        name: 'Quant'
-    },
-    {
-        id: 5,
-        name: 'HSBC Mutual Fund'
-    },
-    {
-        id: 6,
-        name: 'Invesco Mutual Fund'
-    },
-    {
-        id: 7,
-        name: 'Quant Mutual Fund'
-    },
-    {
-        id: 8,
-        name: 'SBI Mutual Fund'
-    },
-    {
-        id: 9,
-        name: 'DSP Mutual Fund'
-    },
-    {
-        id: 10,
-        name: 'Axis Mutual Fund'
-    },
-    {
-        id: 11,
-        name: 'Canara Rebeca Mutual Fund'
-    },
-];
-
 
 export default function AMCFilterModal(props) {
 
@@ -72,10 +22,11 @@ export default function AMCFilterModal(props) {
     const navigation = useNavigation();
 
     //useState variables
-    const [data, setData] = useState();
     const [visible, setVisible] = useState(props.show);
     const [selectedAmc, setSelectedAmc] = useState([null]);
-    
+    const [data, setData] = useState(props.data);
+    const [amcFilterSelection, setAmcFilterSelection] = useState(props.amcFilterSelection);
+
     // show modal
     useEffect(() => {
         props.data.forEach((item, i) => {
@@ -84,6 +35,10 @@ export default function AMCFilterModal(props) {
         setData(props.data);
         setVisible(props.show);
     }, [props.show]);
+
+    useEffect(() => {
+        setAmcFilterSelection(props.amcFilterSelection);
+    },[props.amcFilterSelection])
 
 
     // handling go back
@@ -98,35 +53,36 @@ export default function AMCFilterModal(props) {
 
     // handle selection fo amc
     const _onSelectAmc = (id, is_active) => {
+        console.log('Selected Id :: ',id)
         //selection of All 
         if (id == null) {
-            setSelectedAmc([null]);
+            setAmcFilterSelection([null]);
             return false;
         }
         if (is_active == true) {
             //remove of ids
-            let item_id = selectedAmc.indexOf(id);
-            let new_arr = [...selectedAmc];
+            let item_id = amcFilterSelection.indexOf(id);
+            let new_arr = [...amcFilterSelection];
             new_arr.splice(item_id, 1);
 
-            new_arr.length == 0 ? setSelectedAmc([null]) : setSelectedAmc(new_arr);
+            new_arr.length == 0 ? setAmcFilterSelection([null]) : setAmcFilterSelection(new_arr);
         } else {
             //selection of ids
-            let new_arr = [...selectedAmc];
+            let new_arr = [...amcFilterSelection];
             let select_all = new_arr.includes(null);
             if (select_all) {
                 new_arr.splice(0, 1);
             }
             new_arr.push(id);
-            new_arr.length == data.length - 1 ? setSelectedAmc([null]) : setSelectedAmc(new_arr);
+            new_arr.length == data.length - 1 ? setAmcFilterSelection([null]) : setAmcFilterSelection(new_arr);
         }
     }
 
 
     // handle apply 
     function _handleApplyButton() {
-        props.onChangeFilter(selectedAmc)
-        props.onClose();
+        props.onChangeFilter(amcFilterSelection)
+        // props.onClose();
     };
 
     return (
@@ -177,7 +133,7 @@ export default function AMCFilterModal(props) {
                                     <View style={[Styles.marginBottom8]}>
                                         <FilterChip chip={item}
                                             type={1}
-                                            selections={selectedAmc}
+                                            selections={amcFilterSelection}
                                             onSelect={_onSelectAmc} />
                                     </View>
                                 )
