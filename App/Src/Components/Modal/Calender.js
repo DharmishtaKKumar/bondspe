@@ -77,6 +77,7 @@ function CustomCalender(props) {
 
     // handling nav buttons for calendar
     const _handleNavButtons = (type) => {
+        console.log('type of navigation button ::=>',type);
         if (type == 1) {
             calendarRef.current.handleOnPressPrevious();
         } else {
@@ -86,6 +87,7 @@ function CustomCalender(props) {
 
     // INLINE COMPONENT - previous and next button components
     const NavButtons = ({ type }) => {
+        console.log('type navbutton ::=>',type);
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 onPress={() => _handleNavButtons(type)}>
@@ -125,8 +127,8 @@ function CustomCalender(props) {
                         ref={calendarRef}
                         todayBackgroundColor='transparent'
                         restrictMonthNavigation={false}
-                        nextComponent={<NavButtons type={1} />}       // type 1 for next button
-                        previousComponent={<NavButtons type={2} />}   // type 2 for previous button
+                        // nextComponent={<NavButtons type={1} />}       // type 1 for next button
+                        // previousComponent={<NavButtons type={2} />}   // type 2 for previous button
                         width={CONSTANTS.Width328}
                         dayLabelsWrapper={{ borderColor: 'transparent' }}
                         textStyle={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack]}

@@ -128,7 +128,7 @@ export default function VerifyOtp(props) {
 
     async function _navigateToUnlock(refresh_token) {
         console.log('navigation to unlock screen')
-        await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
+        // await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
         unlock(refresh_token);
     };
 
@@ -161,7 +161,7 @@ export default function VerifyOtp(props) {
                     if (response.data.is_auth_configured == true && props.route.params.isLogin && props.route.params.isReset === false) {
                         //  Block to handle log-in flow to unlock
                         _navigateToUnlock(refresh_token);
-                        alert('Unlock!!!')
+                        // alert('Unlock!!!')
                     } else {
                         // Block to handle sign-up flow to set the PIN
                         navigation.replace('configurePin', {

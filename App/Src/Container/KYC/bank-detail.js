@@ -125,7 +125,7 @@ export default function BankDetails(props) {
     const validateFields = () => {
         let IFSC_Regex = /^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]+$/;
         if (accountNo.length == 0) {
-            setAccountNoError('account number is required');
+            setAccountNoError('Account number is required');
             accountNoRef.current.focus();
             return false;
         } else if (/[^0-9]/g.test(accountNo)) {
@@ -266,7 +266,7 @@ export default function BankDetails(props) {
                                 autoCompleteType={'off'}
                                 error={accountNoError}
                                 selectionColor={COLORS.GREY}
-                                maxLength={16}
+                                maxLength={18}
                                 onFocus={() => _onFocusAnimation('accountNo')}
                                 onEndEditing={() => _onBlurAnimation()}
                                 onSubmitEditing={() => nameRef.current.focus()}
