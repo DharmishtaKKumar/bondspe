@@ -27,6 +27,7 @@ import { Store } from '../../../Store';
 import { _getSignupProgress } from '../../../Helper';
 import { ToastView } from "../../Components/Toast";
 import { AmountTextInput } from '../../Components/FormElement';
+import { ActivityIndicators } from '../../Components/Activity-Indicator';
 
 // nationality data
 const NATIONALITY_DATA = [
@@ -57,7 +58,7 @@ export default function PersonalDetails(props) {
     // user-name from redux
     // useSelector variable
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
-    const CUSTOMER_NAME = useSelector( (state) =>  state.Reducer.USER_DATA?.name != undefined ? state.Reducer.USER_DATA?.name : null);
+    const CUSTOMER_NAME = useSelector((state) => state.Reducer.USER_DATA?.name != undefined ? state.Reducer.USER_DATA?.name : null);
 
     // useRef variable
     const emailRef = useRef();
@@ -110,7 +111,7 @@ export default function PersonalDetails(props) {
     const [countryData, setCountryData] = useState([]);
     const [countryId, setCountryId] = useState(251);
     const [countryError, setCountryError] = useState('');
-    const [taxRefNumber, setTaxRefNumber] = useState(null);
+    const [taxRefNumber, setTaxRefNumber] = useState('');
     const [taxRefNumberError, setTaxRefNumberError] = useState('');
     const [taxProofId, setTaxProofId] = useState(null);
     const [taxProofError, setTaxProofError] = useState('');
@@ -139,7 +140,6 @@ export default function PersonalDetails(props) {
         _maxDate();
         _getCountry();
         let general_info = Store.getState().Reducer.USER_KYC_DATA;
-        // console.log('general_info ::=>', general_info);
         setUserGeneralData(general_info);
     }, []);
 
@@ -168,13 +168,11 @@ export default function PersonalDetails(props) {
             setTaxProofId(SIGNUP_PROGRESS_DATA.kyc_data.reference_proof_id);
             setTaxRefNumber(SIGNUP_PROGRESS_DATA.kyc_data.tax_reference_number);
             setTerm(true);
-            // console.log('SIGNUP_PROGRESS_DATA.kyc_data.email ::=>', SIGNUP_PROGRESS_DATA.kyc_data.email);
         }
-        console.log('SIGNUP_PROGRESS_DATA.kyc_data.email ::=>', SIGNUP_PROGRESS_DATA.kyc_data);
+
         if (SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified == true) {
             setEditButtonStatus(true);
         }
-        // console.log('signup progress data ::=>', SIGNUP_PROGRESS_DATA);
     }, [SIGNUP_PROGRESS_DATA]);
 
 
@@ -305,6 +303,7 @@ export default function PersonalDetails(props) {
     // const handle pan
     const _handleSave = () => {
         const is_valid = validateFields();
+        console.log('is_valid status   ::=>', is_valid);
         if (is_valid) {
             _savePersonalDetails();
             setApiLoading(true);
@@ -379,7 +378,7 @@ export default function PersonalDetails(props) {
             setDateOfBirthError('Date of birth is required');
             return false;
         } else if (nationalityStatus == 2) {
-            if (countryId == null) {
+            if (countryId == null || countryId == 251) {
                 setCountryError('Country name is required');
                 return false;
             }
@@ -387,9 +386,11 @@ export default function PersonalDetails(props) {
         if (taxPayingStatus == 1) {
             if (taxProofId == null) {
                 setTaxProofError('Tax proof is required');
-            } else if (taxRefNumber.length == 0) {
+                return false;
+            } else if (taxRefNumber.length == 0 || taxRefNumber == null) {
                 setTaxRefNumberError('Tax ref number is required');
                 taxRefNumberRef.current.focus();
+                return false;
             }
         }
         if (minorStatus == true) {
@@ -425,20 +426,31 @@ export default function PersonalDetails(props) {
     // handle send otp
     function _handleSendOtp(type) {
         if (type == 1) {
-            emailRef.current.blur();
-            setOtpPressed(true);
-            _sendOtp('null');
-            setTimeout(() => {
-                if (otpRef.current) {
-                    otpRef.current.focus();
-                }
-            }, 700);
-            setSecond(30);
+            if (email == oldEmail && verifiedUser) {
+                setEditButtonStatus(true);
+            } else {
+                setApiLoading(true);
+                _sendOtp('null');
+            }
+
         } else {
             setEditButtonStatus(false);
         }
-
     }
+
+    // handle show otp input
+    function _showOtpInput() {
+        emailRef.current.blur();
+        setOtpPressed(true);
+        setTimeout(() => {
+            if (otpRef.current) {
+                otpRef.current.focus();
+            }
+        }, 700);
+        setSecond(30);
+    }
+
+
 
     // handle resend otp
     function _handleResendOtp() {
@@ -449,7 +461,6 @@ export default function PersonalDetails(props) {
 
         }
     }
-
 
     function _getAge(dateString) {
         let today = new Date();
@@ -466,7 +477,6 @@ export default function PersonalDetails(props) {
     function _handleDate(date) {
         setDateOfBirthError('');
         setDateOfBirth(date.string);
-
         let age = _getAge(date.date);  // checking minor status
         if (age < 18) {
             setMinorStatus(true);
@@ -492,7 +502,6 @@ export default function PersonalDetails(props) {
             else if (type == 2) {
                 setIncomeSourceId(id);
             } else if (type == 3) {
-                console.log('this is country id  ::=>', id.id);
                 setCountryId(id.id);
             } else if (type == 4) {
                 setTaxProofId(id);
@@ -534,8 +543,6 @@ export default function PersonalDetails(props) {
         setTerm(!term);
     }
 
-
-
     const _closeModal = (type) => {
         if (type == 1) {
             setTaxProofStatus(false);
@@ -553,10 +560,8 @@ export default function PersonalDetails(props) {
         let params = null;
         try {
             let response = await Service(is_get, api, params);
-            // console.log(" COUNTRY +++++++++",  JSON.stringify(response));
-
             if (response.status_code == 200) {
-                await Store.dispatch({ type: 'UPDATE_COUNTRY_DATA', payload: response.data.countries_for_address});
+                await Store.dispatch({ type: 'UPDATE_COUNTRY_DATA', payload: response.data.countries_for_address });
                 setCountryData(response.data.countries);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -577,10 +582,14 @@ export default function PersonalDetails(props) {
         }
         try {
             let response = await Service(is_get, api, params);
+            console
             if (response.status_code == 200) {
+                setApiLoading(false);
+                _showOtpInput();
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
+            setApiLoading(false);
         } catch (error) {
             Toast.show({ type: 'failure', text1: error });
         }
@@ -615,7 +624,6 @@ export default function PersonalDetails(props) {
         // console.log('params data ::=>', params);
         try {
             let response = await Service(is_get, api, params);
-            console.log('response data ::=>', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
                 navigation.navigate('addressDetail', { status: isKycComplaint });
@@ -691,55 +699,65 @@ export default function PersonalDetails(props) {
                                 }} />
 
                             {/* verify otp */}
+
                             {
-                                (otpPressed == true) &&
-                                <View>
-                                    <CustomTextInput id={'otp'}
-                                        label={'OTP received on Email ID*'}
-                                        placeholder={'4616'}
-                                        value={otp}
-                                        focusId={focusId}
-                                        editable={true}
-                                        inputRef={otpRef}
-                                        placeholderTextColor={COLORS.LAVENDER_GREY}
-                                        onFocus={() => _onFocusAnimation('otp')}
-                                        onEndEditing={() => _onBlurAnimation()}
-                                        onSubmitEditing={() => { nameRef.current.focus() }}
-                                        returnKeyType={'next'}
-                                        keyboardType={'number-pad'}
-                                        secureTextEntry={false}
-                                        autoCompleteType={'off'}
-                                        selectionColor={COLORS.GREY}
-                                        error={otpError}
-                                        maxLength={4}
-                                        validInput={false}
-                                        onChangeText={value => {
-                                            setOtp(value);
-                                        }} />
-
-                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
-                                        {
-                                            (second > 0) ?
-                                                <Fragment>
-                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
-                                                        Time remaining {second} {(second > 1) ? 'seconds' : 'second'}
-                                                    </Text>
-                                                </Fragment>
-                                                :
-                                                <View />
-                                        }
-
-                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            disabled={second > 0 || validEmail == true}
-                                            onPress={_handleResendOtp}>
-                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, (second == 0) ? [Styles.colorBlue] : [Styles.colorGrey]]}>
-                                                Resend OTP
-                                            </Text>
-                                        </TouchableOpacity>
+                                (apiLoading) ?
+                                    <View style={[Styles.padding16]}>
+                                        <ActivityIndicators />
                                     </View>
-                                </View>
-                            }
 
+                                    :
+                                    <Fragment>
+                                        {
+                                            (otpPressed == true) &&
+                                            <View>
+                                                <CustomTextInput id={'otp'}
+                                                    label={'OTP received on Email ID*'}
+                                                    placeholder={'4616'}
+                                                    value={otp}
+                                                    focusId={focusId}
+                                                    editable={true}
+                                                    inputRef={otpRef}
+                                                    placeholderTextColor={COLORS.LAVENDER_GREY}
+                                                    onFocus={() => _onFocusAnimation('otp')}
+                                                    onEndEditing={() => _onBlurAnimation()}
+                                                    onSubmitEditing={() => { nameRef.current.focus() }}
+                                                    returnKeyType={'next'}
+                                                    keyboardType={'number-pad'}
+                                                    secureTextEntry={false}
+                                                    autoCompleteType={'off'}
+                                                    selectionColor={COLORS.GREY}
+                                                    error={otpError}
+                                                    maxLength={4}
+                                                    validInput={false}
+                                                    onChangeText={value => {
+                                                        setOtp(value);
+                                                    }} />
+
+                                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
+                                                    {
+                                                        (second > 0) ?
+                                                            <Fragment>
+                                                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
+                                                                    Time remaining {second} {(second > 1) ? 'seconds' : 'second'}
+                                                                </Text>
+                                                            </Fragment>
+                                                            :
+                                                            <View />
+                                                    }
+
+                                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                        disabled={second > 0 || validEmail == true}
+                                                        onPress={_handleResendOtp}>
+                                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, (second == 0) ? [Styles.colorBlue] : [Styles.colorGrey]]}>
+                                                            Resend OTP
+                                                        </Text>
+                                                    </TouchableOpacity>
+                                                </View>
+                                            </View>
+                                        }
+                                    </Fragment>
+                            }
                         </View>
 
                         {
@@ -1053,24 +1071,23 @@ export default function PersonalDetails(props) {
                             </Fragment>
                         }
 
-
-
+                        {/* get otp button */}
+                        {
+                            (otpPressed || verifiedUser) &&
+                            <View style={[Styles.marginBottom24, Styles.marginHorizontal16]}>
+                                <PrimaryButton label={"Save & continue"}
+                                    loading={apiLoading}
+                                    isDisabled={false}
+                                    onPress={_handleSave} />
+                            </View>
+                        }
                     </View>
-
-                    {/* get otp button */}
-                    {
-                        (otpPressed || verifiedUser) &&
-                        <View style={[Styles.marginBottom24, Styles.marginHorizontal16]}>
-                            <PrimaryButton label={"Save & continue"}
-                                loading={apiLoading}
-                                isDisabled={false}
-                                onPress={_handleSave} />
-                        </View>
-                    }
 
                     {/* toast view */}
                     <ToastView />
+
                 </ScrollView>
+
 
 
 
