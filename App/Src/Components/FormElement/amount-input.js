@@ -56,15 +56,17 @@ function AmountTextInput(props) {
             {
                 props.label &&
                 <View style={[Styles.marginBottom8]}>
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                    <Text style={[(props.type == 1)?[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14]:[Styles.poppinsMedium, Styles.fontSize14,Styles.lineHeight24],Styles.colorBlack]}>
                         {props.label}
                     </Text>
                 </View>
             }
             <View style={[Styles.height48, Styles.row, Styles.alignItemsCenter, Styles.borderWidth1, Styles.borderRadius12, Styles.paddingHorizontal16, (props.focusId == props.id) ? Styles.borderColorBlue : Styles.borderColorGrey]}>
-                <Text style={[Styles.interMedium, Styles.fontSize18, Styles.lineHeight20, Styles.colorBlack, Styles.marginRight8]}>
-                    ₹
-                </Text>
+                {(props.type == 1) &&
+                    <Text style={[Styles.interMedium, Styles.fontSize18, Styles.lineHeight20, Styles.colorBlack, Styles.marginRight8]}>
+                        ₹
+                    </Text>
+                }
 
                 <TextInput value={value}
                     ref={props.inputRef}
@@ -75,7 +77,7 @@ function AmountTextInput(props) {
                     placeholder={props.placeHolder && props.placeHolder}
                     autoCorrect={false}
                     spellCheck={false}
-                    style={[Styles.poppinsMedium, Styles.fontSize18, Styles.colorBlack, Styles.fullWidth, Styles.height48]}
+                    style={[ Styles.colorBlack, Styles.fullWidth, Styles.height48,(props.type == 1) ? [Styles.poppinsMedium, Styles.fontSize18] : [ Styles.poppinsRegular,Styles.fontSize14]]}
                     onSubmitEditing={props.onSubmitEditing}
                     selectionColor={COLORS.LAVENDER_GREY}
                     placeholderTextColor={COLORS.LAVENDER_GREY}
@@ -94,7 +96,7 @@ function AmountTextInput(props) {
             <View style={[Styles.height24]}>
                 {
                     props.error.length != 0 &&
-                    <Text style={[Styles.manropeRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorRed]}
+                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorRed]}
                         numberOfLines={1}>
                         {'* '}{props.error}
                     </Text>

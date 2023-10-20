@@ -71,7 +71,6 @@ export default function Unlock(props) {
     // function - get refresh-token
     async function _getRefreshToken() {
         let refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
-        console.log('refresh_token:: ',refresh_token)
         if (refreshToken != null) {
             refresh_token = refreshToken;
         }
@@ -135,6 +134,7 @@ export default function Unlock(props) {
 
     // API - Create access token
     async function _validateRefreshToken(refresh_token) {
+        console.log()
         let get = true;
         let api = 'auth/validate-refresh-token';
         let authToken = refresh_token;
@@ -248,7 +248,7 @@ export default function Unlock(props) {
                                 </View>
 
                                 <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
-                                    <TouchableOpacity  activeOpacity={CONSTANTS.activeOpacity}
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                         onPress={_handleForgotPin}>
                                         <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue]}>
                                             Forgot pin?
@@ -261,7 +261,7 @@ export default function Unlock(props) {
                                 </View>
                             </View>
                         </>
-                    :
+                        :
                         <View style={[Styles.flexGrowOne, Styles.center]}>
                             <ActivityIndicator color={COLORS.BLUE}
                                 size={'small'} />

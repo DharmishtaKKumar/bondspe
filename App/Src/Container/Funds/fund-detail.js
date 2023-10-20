@@ -65,13 +65,14 @@ export default function FundDetail(props) {
     const [sipError, setSIPError] = useState(null);
     const [portfolioVisible, setPortfolioVisible] = useState(false);
 
-    // console.log('chartdata', chartData)
+
+    console.log('holdingsData', holdingsData)
+    console.log('sector', sectorData)
     // useRef variables
     const scrollRef = useRef();
     const yPosition = useRef(0);
 
     useEffect(() => {
-        // console.log('this id data :=>');
         _getFundDetail();
         _getFundPreformace(1)
     }, []);
@@ -79,21 +80,6 @@ export default function FundDetail(props) {
     useEffect(() => {
         setSIPError('')
     }, [sip]);
-
-
-    // handle chartFilter
-    // useEffect(() => {
-    //     setApiLoading(true);
-    //     _getFundPreformace(chartFilterId);
-    // }, [chartFilterId])
-
-    // useEffect(() => {
-    //     setApiLoading(true);
-    //     _getFundDetail();
-    //     // if (initialRender.current == false) {
-    //         _getFundPerformance();
-    //     // }
-    // }, [chartFilterId]);
 
     // handle fund manager modal show
     const _handleFundMangerModalVisible = (data) => {
@@ -120,7 +106,6 @@ export default function FundDetail(props) {
 
     const _handleAccordionHeader = (section, is_active) => {
         if (is_active == true) {
-            // console.log('open')
             setActiveSection([]);
         } else {
             setActiveSection([section - 1]);
@@ -142,7 +127,9 @@ export default function FundDetail(props) {
 
     // handle chart filter
     const _handleChartFilter = (id) => {
+        // console.log('id????', id)
         setChartFilterId(id);
+        _getFundPreformace(id);
     }
 
     const validateField = () => {
@@ -177,12 +164,12 @@ export default function FundDetail(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params, auth_token);
-            console.log('response of scheme details', response);
+            // console.log('response of scheme details', response);
             if (response.status_code == 200) {
                 setFundData(response.data);
                 setHoldingsData(response.data.portfolio.holdings.slice(0, 6));
                 setHoldingsData(response.data.portfolio.sector.slice(0, 6));
-                console.log('response data ::=>', response.data);
+                // console.log('response data ::=>', response.data);
             }
             setScreenLoading(false);
         } catch (error) {
@@ -195,18 +182,19 @@ export default function FundDetail(props) {
 
     // get fund performance
     async function _getFundPreformace(id) {
+        // console.log('id', id)
         let is_get = false;
         let api = 'fund/performance';
         let auth_token = null;
         let params = {
-            "mf_id": fundId,
-            "filter_type": id
+            mf_id: fundId,
+            filter_type: id
         }
 
         try {
             setChartLoading(true);
             let response = await Service(is_get, api, params, auth_token);
-            console.log('fund performace data ???', response.data);
+            // console.log('fund performace data ???', response.data);
             if (response.status_code == 200) {
                 setChartData(response.data);
             } else {
@@ -222,7 +210,6 @@ export default function FundDetail(props) {
     }
     // handle calculator
     const _handleCalculator = (data) => {
-        // console.log('calculator data ::=>', data);
     }
 
     //INLINE component 
@@ -320,7 +307,7 @@ export default function FundDetail(props) {
                         </Text>
                     </View>
 
-                    <FlatList  data={(selectedTab == 0) ? holdingsData : sectorData}
+                    <FlatList data={(selectedTab == 0) ? holdingsData : sectorData}
                         showsHorizontalScrollIndicator={false}
                         keyExtractor={(item, i) => `key-${i}`}
                         overScrollMode={'never'}
@@ -340,18 +327,21 @@ export default function FundDetail(props) {
                             return (
                                 <View>
                                     {
-                                        (holdingsData.length > 1 || sectorData.length > 1) &&
-                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            style={[Styles.marginTop4]}
-                                            onPress={() => _handlePortfolioModalVisible(true)}>
+                                        (holdingsData.length > 6 || sectorData.length > 6) &&
+                                        <>
 
-                                            <View style={[Styles.paddingTop6, Styles.alignSelfFlexEnd]}>
-                                                <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlue]}>
-                                                    Show more
-                                                </Text>
-                                                <View style={[Styles.borderBottomWidth1, Styles.borderColorBlue]} />
-                                            </View>
-                                        </TouchableOpacity>
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                style={[Styles.marginTop4]}
+                                                onPress={() => _handlePortfolioModalVisible(true)}>
+
+                                                <View style={[Styles.paddingTop6, Styles.alignSelfFlexEnd]}>
+                                                    <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlue]}>
+                                                        Show more
+                                                    </Text>
+                                                    <View style={[Styles.borderBottomWidth1, Styles.borderColorBlue]} />
+                                                </View>
+                                            </TouchableOpacity>
+                                        </>
                                     }
 
                                 </View>
@@ -367,7 +357,7 @@ export default function FundDetail(props) {
                     </Text>
 
                     <View style={[Styles.paddingTop16, Styles.marginTop16, Styles.paddingHorizontal16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}>
-                        <FlatList  data={fundManger}
+                        <FlatList data={fundManger}
                             showsHorizontalScrollIndicator={false}
                             keyExtractor={(item, i) => `key-${i}`}
                             overScrollMode={'never'}
@@ -460,14 +450,14 @@ export default function FundDetail(props) {
                                 //     <ActivityIndicators />
                                 //     :
                                 (chartData.datasets?.length > 0) &&
-                                    <View>
-                                        <AreaChart data= {chartData.datasets} // dates
-                                            labels= {chartData.labels} // nav data
-                                            periods = {fundData}
-                                            apiLoading= {chartLoading || screenLoading}
-                                            filterId= {chartFilterId}
-                                            handleFilter= {_handleChartFilter} />
-                                    </View>
+                                <View>
+                                    <AreaChart data={chartData.datasets} // dates
+                                        labels={chartData.labels} // nav data
+                                        periods={fundData}
+                                        apiLoading={chartLoading || screenLoading}
+                                        filterId={chartFilterId}
+                                        handleFilter={_handleChartFilter} />
+                                </View>
                             }
 
                             {/* fund detail card */}

@@ -59,9 +59,15 @@ export default function KYCStatusModal(props) {
                             </Text>
 
                             {/* description */}
+                            {/* 
+
+                                Non-KYC
+                                ----
+                                The account creation process has been initiated and the process will take 1-3 business days time. We will notify over mail once it is completed.
+                            */}
                             <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.colorDarkishGrey,
                             Styles.marginTop8, Styles.textAlignCenter, Styles.paddingHorizontal16]}>
-                                {(type == 1) ? 'The account creation process has been initiated and the process will take 1-3 business days time. We will notify over mail once it is completed.' :
+                                {(type == 1) ? 'The account creation process has been completed successfully. Happy investing!' :
                                     'Lorem Ipsum has been the industrys standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it'}
                             </Text>
                         </View>

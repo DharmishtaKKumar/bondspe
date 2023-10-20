@@ -83,7 +83,7 @@ export default function Address(props) {
     
     //correspondence address useState variables
     const [correspondenceAddress, setCorrespondenceAddress] = useState(false);
-    const [corresCountry, setCorresCountry] = useState(251);
+    const [corresCountry, setCorresCountry] = useState('');
     const [corresCountryError, setCorresCountryError] = useState('');
     const [corresAddressOne, setCorresAddressOne] = useState('');
     const [corresAddressOneError, setCorresAddressOneError] = useState('');
@@ -124,14 +124,16 @@ export default function Address(props) {
         _getCountry();
         _getState();
         let general_info = Store.getState().Reducer.USER_KYC_DATA;
+        console.log('general_info ::=>', general_info);
         setUserGeneralData(general_info);
     }, []);
 
     // initial set data
     useEffect(() => {
-        setCountryId(SIGNUP_PROGRESS_DATA.kyc_data.country_code);
-        setCountryName(SIGNUP_PROGRESS_DATA.kyc_data.country);
+        console.log('SIGNUP_PROGRESS_DATA.current_step :: ',SIGNUP_PROGRESS_DATA.current_step)
         if (SIGNUP_PROGRESS_DATA.current_step > 1) {
+            setCountryId(SIGNUP_PROGRESS_DATA.kyc_data.country_code);
+            setCountryName(SIGNUP_PROGRESS_DATA.kyc_data.country);
             setAddressOne(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.address_line1);
             setAddressTwo(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.address_line2);
 
@@ -166,6 +168,8 @@ export default function Address(props) {
             setProofNumber(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.proof_number);
             setFrontSideDoc(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.address_proof_url);
             setBackSideDoc(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.proof_back);
+            setIssueDate(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.issue_date);
+            setExpiryDate(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.expiry_date);
         }
     }, [SIGNUP_PROGRESS_DATA]);
 
@@ -268,6 +272,10 @@ export default function Address(props) {
     const validateFields = () => {
 
         //validating address details
+        if (countryId == null) {
+            setCountryError('Country name is required');
+            return false;
+        }
         if (addressOne.length == 0) {
             setAddressOneError('Address line 1 is required');
             addressOneRef.current.focus();
@@ -643,7 +651,6 @@ export default function Address(props) {
                 "corresponding_address": corresponding_address
             },
             "is_same_corresponding_address": !correspondenceAddress,
-            "country_code": 251,
             "address_proof": {
                 "proof_id": Number(addressProofId),
                 "address_proof_url": frontSideDoc,
@@ -655,7 +662,6 @@ export default function Address(props) {
         };
         try {
             let response = await Service(is_get, api, params);
-            // console.log('PRAMS :: ',{params}, JSON.stringify(response) )
             
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
@@ -706,27 +712,13 @@ export default function Address(props) {
                     <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
 
                         {(countryId != 251) &&
-                            <CustomTextInput id={'country'}
-                                label={'Country*'}
-                                placeholder={'India'}
-                                value={countryName}
-                                autoCapitalize='words'
-                                focusId={focusId}
-                                isMandatory={true}
-                                editable={false}
-                                inputRef={countryRef}
-                                placeholderTextColor={COLORS.LIGHT_GREY}
-                                onFocus={() => _onFocusAnimation('country')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => addressTwoRef.current.focus()}
-                                returnKeyType={'next'}
-                                autoCompleteType={'off'}
-                                error={addressOneError}
-                                maxLength={null}
-                                onChangeText={value => {
-                                    setCountryName(value);
-                                }}
-                            />
+                            <Dropdown label={'Country*'}
+                                type={'country'}
+                                data={countryData}
+                                placeholder={'Select'}
+                                selectedId={countryId}
+                                error={countryError}
+                                onSelect={(data, status) => _handleDropdown(data, status, 1)} />
                         }
 
 
@@ -1139,8 +1131,6 @@ export default function Address(props) {
                     <ToastView />
 
                 </ScrollView>
-
-
             </KeyboardAvoidingView>
         </SafeAreaView >
     )

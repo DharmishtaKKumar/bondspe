@@ -266,6 +266,7 @@ export default function GoalSummary(props) {
 
                                 {/* sip amount input */}
                                 <AmountTextInput id={'sip_amount'}
+                                    type ={1}
                                     label={'Monthly SIP amount'}
                                     placeHolder={'5000'}
                                     value={sipAmount}
@@ -283,6 +284,7 @@ export default function GoalSummary(props) {
 
                                 {/* lumpsum amount input */}
                                 <AmountTextInput id={'lumpsum_amount'}
+                                    type ={1}
                                     label={'Lumpsum amount'}
                                     placeHolder={'5000'}
                                     value={lumpsumAmount}

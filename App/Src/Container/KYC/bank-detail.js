@@ -11,6 +11,7 @@ import React, { useState, useRef, useEffect, Fragment } from 'react';
 import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, Alert } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 import { useSelector } from 'react-redux';
+import Toast from 'react-native-toast-message';
 
 //manual imports
 import { Service } from '../../../Service';
@@ -21,21 +22,11 @@ import { CustomTextInput, FileSelector, RadioGroup, SectionTitle, Dropdown } fro
 import { PrimaryButton } from '../../Components/Button';
 import { KYCStepProgressCard } from '../../Components/Cards';
 import { _getSignupProgress } from '../../../Helper';
+import { ToastView } from "../../Components/Toast";
 
-// account type data
-const ACCOUNT_TYPE = [
-    {
-        id: 1,
-        label: 'Savings'
-    },
-    {
-        id: 2,
-        label: 'Current'
-    }
-];
 
 // joint type data
-const JOINT_TYPE = [
+const JOINT_ACCOUNT_TYPE = [
     {
         id: 1,
         label: 'Yes'
@@ -77,7 +68,7 @@ export default function BankDetails(props) {
     const [accountNoError, setAccountNoError] = useState('');
     const [nameError, setNameError] = useState('');
     const [ifscError, setIfscError] = useState('');
-    const [jointType, setJointType] = useState(1);
+    const [jointType, setJointType] = useState(2);
     const [accountProof, setAccountProof] = useState('');
     const [accountProofError, setAccountProofError] = useState('');
     const [bankDocError, setBankDocError] = useState('');
@@ -207,24 +198,24 @@ export default function BankDetails(props) {
             is_joint_account: (jointType === 1),
         }
 
-        // adding bank_proof_url to params for NON-KYC user
+        
         if (isKycComplaint === false) {
             params.bank_proof_url = bankDoc;
         };
 
         try {
             let response = await Service(is_get, api, params);
-            // console.log('submit bank response ::=>', {params}, JSON.stringify(response));
+            
             if (response.status_code == 200) {
                 let update_signup_progress= await _getSignupProgress();
-                // console.log("_getSignupProgress ||", update_signup_progress);
                 navigation.navigate('nomineeDetail', { status: isKycComplaint });
             } else {
-                Alert.alert(`Failed ${response.status_code}`, response.message);
+                Toast.show({ type: 'failure', text1: response.message });
+                // Alert.alert(`Failed ${response.status_code}`, response.message);
             }
             setApiLoading(false);
         } catch (error) {
-            console.log('api error');
+            console.log('api error',error);
             // setApiLoading(false);
         }
 
@@ -264,21 +255,21 @@ export default function BankDetails(props) {
                         <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
                             <CustomTextInput id={'accountNo'}
                                 label={'Account number*'}
-                                placeholder={'9879873232'}
+                                placeholder={'5011997610'}
                                 value={accountNo}
                                 focusId={focusId}
                                 editable={true}
                                 inputRef={accountNoRef}
                                 keyboardType={"number-pad"}
                                 placeholderTextColor={COLORS.LIGHT_GREY}
-                                onFocus={() => _onFocusAnimation('accountNo')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => nameRef.current.focus()}
                                 returnKeyType={'next'}
                                 autoCompleteType={'off'}
                                 error={accountNoError}
                                 selectionColor={COLORS.GREY}
-                                maxLength={null}
+                                maxLength={16}
+                                onFocus={() => _onFocusAnimation('accountNo')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => nameRef.current.focus()}
                                 onChangeText={value => {
                                     setAccountNo(value);
                                 }}
@@ -293,14 +284,14 @@ export default function BankDetails(props) {
                                 editable={true}
                                 inputRef={nameRef}
                                 placeholderTextColor={COLORS.LIGHT_GREY}
-                                onFocus={() => _onFocusAnimation('name')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => nameRef.current.focus()}
                                 returnKeyType={'next'}
                                 autoCompleteType={'off'}
                                 error={nameError}
                                 selectionColor={COLORS.GREY}
                                 maxLength={null}
+                                onFocus={() => _onFocusAnimation('name')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => nameRef.current.focus()}
                                 onChangeText={value => {
                                     setName(value);
                                 }}
@@ -312,7 +303,7 @@ export default function BankDetails(props) {
                             data={accountTypeList}
                             numColumns={2}
                             wrapperStyle={[Styles.marginTop4]}
-                                itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
+                            itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
                             selectedItem={accountType}
                             onSelectItem={_handleSelectAccountType} />
 
@@ -326,14 +317,13 @@ export default function BankDetails(props) {
                                 editable={true}
                                 inputRef={ifscRef}
                                 placeholderTextColor={COLORS.LIGHT_GREY}
-                                onFocus={() => _onFocusAnimation('name')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                // onSubmitEditing={() => { (isKycComplaint == false) && accountProofRef.current.focus() }}     //? accountProof section is dropDown so "accountProofRef.current.focus()" is getting undefined error
-                                returnKeyType={'next'}
+                                returnKeyType={'done'}
                                 autoCompleteType={'off'}
                                 error={ifscError}
                                 selectionColor={COLORS.GREY}
-                                maxLength={null}
+                                maxLength={11}
+                                onFocus={() => _onFocusAnimation('name')}
+                                onEndEditing={() => _onBlurAnimation()}
                                 onChangeText={value => {
                                     setIfsc(value);
                                 }}
@@ -355,8 +345,7 @@ export default function BankDetails(props) {
                                             onSelect={(id, status) => _handleDropdown(id, status, 1)} />
                                     </View> */}
 
-                                    < FileSelector
-                                        label={"Upload Bank account proof*(max. 5mb) "}
+                                    <FileSelector label={"Upload Bank account proof*(max. 5mb) "}
                                         fileName={bankDoc}
                                         type={1}
                                         docType={'image'}
@@ -366,15 +355,15 @@ export default function BankDetails(props) {
                                 </Fragment>
                             }
 
-                            <RadioGroup
-                                data={JOINT_TYPE}
+                            <RadioGroup  data={JOINT_ACCOUNT_TYPE}
                                 type={2}
                                 label={"Is the bank account a joint account?"}
                                 selectedItem={jointType}
                                 onSelectItem={_handleSelectAccountType} />
                         </Fragment>
-
                     </View>
+
+
                     <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14]}>
                         <PrimaryButton label={'Save & continue'}
                             loading={apiLoading}
@@ -382,9 +371,9 @@ export default function BankDetails(props) {
                             onPress={_handlePrimaryButton} />
                     </View>
                 </ScrollView>
-
-
-
+                
+                {/* toast view */}
+                <ToastView />
             </KeyboardAvoidingView>
         </SafeAreaView>
     )

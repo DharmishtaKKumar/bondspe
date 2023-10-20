@@ -20,14 +20,14 @@ export default function SearchInput(props) {
     //useState variables
     const [fundsData, setFundsData] = useState(props.list);
 
-    console.log('list', fundsData)
+    // console.log('list', fundsData)
 
     useEffect(() => {
         setFundsData(props.list);
     }, [props.list]);
 
     const _handleQuery = (val) => {
-        console.log('val',val)
+        console.log('val', val)
         props.onChange(val);
     }
 
@@ -38,47 +38,45 @@ export default function SearchInput(props) {
     return (
         <View style={[Styles.marginTop16]}>
             <Autocomplete value={props.value}
-                data={fundsData}
+                hideResults={true}
+                data={[]}
+                placeholder='Search with fund name'
+                placeholderTextColor={COLORS.LITE_GREY}
+                inputContainerStyle={[Styles.borderRadius16]} 
                 onChangeText={(val) => _handleQuery(val)}
                 renderTextInput={(inputProps) => {
                     return (
-                        <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.borderColorTealishBlue, { width: CONSTANTS.Width - CONSTANTS.Width32 }]}>
-                            <View style={[Styles.row, Styles.alignItemsCenter]}>
+                        <View style={[Styles.row, Styles.flexOne, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.borderColorTealishBlue, { width: CONSTANTS.Width - CONSTANTS.Width32 }]}>
+                            <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter]}>
 
                                 {/* search icon */}
-                                {/* {(props.value == null || props.value.length == 0) && */}
-                                    <Icon name={'search-normal'}
-                                        size={CONSTANTS.Width24}
-                                        color={COLORS.LITE_GREY} />
-                                {/* } */}
-
-
+                                <Icon name={'search-normal'}
+                                    size={CONSTANTS.Width24}
+                                    color={COLORS.LITE_GREY} />
+                                
                                 <TextInput {...inputProps}
                                     selectionColor={COLORS.LAVENDER_GREY}
                                     placeholderTextColor={COLORS.LAVENDER_GREY}
                                     cursorColor={COLORS.PRIMARY_COLOR}
-                                    style={[Styles.height56, Styles.poppinsRegular, Styles.fontSize14, Styles.paddingLeft16, Styles.colorBlack]} />
-                            </View>
-                            <View>
-                                {
-                                    (props.value != null && props.value.length != 0) &&
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        onPress={() => _handleQuery('')}
-                                        style={[]}>
-                                        <Icon name={'close'}
-                                            size={CONSTANTS.Width24}
-                                            color={COLORS.BLACK} />
-                                    </TouchableOpacity>
-                                }
+                                    style={[Styles.height56, Styles.poppinsRegular, Styles.fontSize14, Styles.paddingLeft16, Styles.colorBlack, { width: '80%', textAlign:'justify'}]} />
+                            
+                                <View style={[Styles.marginLeft161]}>
+                                    {
+                                        (props.value != null && props.value.length != 0) &&
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                onPress={() => _handleQuery('')}>
+                                                <Icon name={'close'}
+                                                    size={CONSTANTS.Width24}
+                                                    color={COLORS.BLACK}
+                                                    style={[Styles.flexOne, Styles.marginLeft16]} />
+                                            </TouchableOpacity>
+                                    }
+                                </View>
                             </View>
                         </View>
                     )
                 }}
-                placeholder='Search with fund name'
-                placeholderTextColor={COLORS.LITE_GREY}
-                inputContainerStyle={[Styles.borderRadius16]}
-              
-            />
+           />
         </View>
     )
 }

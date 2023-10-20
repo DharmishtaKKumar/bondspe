@@ -147,7 +147,7 @@ export default function NomineeDetail(props) {
             const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
             nominee_errors = {};
             
-            if (local_nominees[i]['name'].length == 0) {
+            if (local_nominees[i]['name'] == null || local_nominees[i]['name'].length == 0) {
                 nominee_errors = { 
                     index: i,
                     name: 'Name is required' 
@@ -332,7 +332,7 @@ export default function NomineeDetail(props) {
                     </View>
 
                     <RadioGroup data={ADD_NOMINEE}
-                        label={"Do you want to add a nominee to your investment account?"+nomineeData.length}
+                        label={"Do you want to add a nominee to your investment account?"}
                         selectedItem={optInNominee}
                         onSelectItem={_handleSelectItem} />
 

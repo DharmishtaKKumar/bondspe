@@ -139,6 +139,7 @@ export default function EditSip(props) {
                             Monthly SIP amount
                         </Text>
                         <AmountTextInput id={'sip'}
+                            type ={1}
                             placeHolder={'0'}
                             value={sip}
                             error={sipError}

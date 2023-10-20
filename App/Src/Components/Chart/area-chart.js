@@ -8,50 +8,11 @@
 
 import React, { useRef, memo, useState, useEffect, Fragment } from "react";
 import { View, Text, Image, FlatList, TouchableOpacity, ActivityIndicator } from 'react-native';
-import { Chart, VerticalAxis, HorizontalAxis, Line } from 'react-native-responsive-linechart'
+import { Chart, VerticalAxis, HorizontalAxis, Line } from 'react-native-responsive-linechart';
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { ActivityIndicators } from "../Activity-Indicator";
-
-const FILTER_DATA = [
-    {
-        id: 1,
-        period: '3M'
-    },
-    {
-        id: 2,
-        period: '6M'
-    },
-    {
-        id: 3,
-        period: '1Y'
-    },
-    {
-        id: 4,
-        period: '3Y'
-    },
-    {
-        id: 5,
-        period: '5Y'
-    },
-    {
-        id: 6,
-        period: 'All'
-    },
-    {
-        id: 7,
-        period: 'All'
-    },
-    {
-        id: 8,
-        period: 'All'
-    },
-    {
-        id: 9,
-        period: 'All'
-    }
-]
 
 export default memo(AreaChart);
 function AreaChart(props) {
@@ -60,19 +21,14 @@ function AreaChart(props) {
     const lineRef = useRef();
 
     //useState variables
-    const [periods, setPeriods] = useState(props.periods.fund_perf_filters);
     const [returns, setReturns] = useState(props.periods);
-    const [selectedPeriod, setSelectedPeriod] = useState(props.periods.fund_perf_filters[0].period);
+    const [periods, setPeriods] = useState(props.periods.fund_perf_filters);
+    const [selectedPeriod, setSelectedPeriod] = useState();
     const [chartData, setChartData] = useState([]);
     const [isApiLoading, setApiLoading] = useState(true);
     const [permissableX, setPermissableX] = useState(0);
     const [labels, setLabel] = useState(props.labels);
-
-
-    useEffect(() => {
-        setSelectedPeriod(props.periods.fund_perf_filters)
-
-    }, []);
+    const [yaxis, setYaxisMax] = useState(0);
 
     useEffect(() => {
         let data = props.data;
@@ -82,16 +38,15 @@ function AreaChart(props) {
         }
         setChartData(temp_array);
         setApiLoading(false)
+
+        setYaxisMax(props.data.reduce((a, b) => Math.max(a, b),0));
     }, [props.data]);
 
-    // handle chart loading
-    // useEffect(() => {
-    //     setApiLoading(props.apiLoading);
-    // }, [props.apiLoading]);
 
-    const _handleTenure = (id) => {
-        props.handleFilter(id);
-        setSelectedPeriod(id);
+    const _handleTenure = (item) => {
+        // console.log('item',item);
+        props.handleFilter(item.filter_type);
+        setSelectedPeriod(item.period);
         lineRef.current?.setTooltipIndex(0);
     }
 
@@ -101,7 +56,6 @@ function AreaChart(props) {
         let selected_index = tooltip_props.value.x;
         let nav_date = labels[selected_index];
         let nav = tooltip_props.value.y;
-        // console.log(tooltip_props.position)
 
         return (
             <View>
@@ -140,7 +94,7 @@ function AreaChart(props) {
                             </Text>
                             <View style={[Styles.paddingLeft8, Styles.alignSelfFlexEnd]}>
                                 <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack]}>
-                                    3Y Returns
+                                    {selectedPeriod}
                                 </Text>
                             </View>
                         </View>
@@ -148,10 +102,10 @@ function AreaChart(props) {
                         <Fragment>
                             <Chart data={chartData}
                                 style={[Styles.height164, Styles.marginRight8]}
-                                xDomain={{ min: 0, max: 10 }}
-                                yDomain={{ min: 0, max: 20 }}
+                                xDomain={{ min: 0, max: labels.length }}
+                                yDomain={{ min: 0, max: yaxis+ 10 }}
                                 padding={{ left: 20, top: 10, bottom: 10, right: 10 }}
-                                disableGestures={true}>
+                                disableGestures={false}>
 
                                 <VerticalAxis
                                     theme={{
@@ -207,13 +161,13 @@ function AreaChart(props) {
                             <TouchableOpacity style={[Styles.row]}
                                 activeOpacity={CONSTANTS.activeOpacity}
                                 hitSlop={Styles.hitSlop5}
-                                onPress={() => _handleTenure(item.id)}>
+                                onPress={() => _handleTenure(item)}>
                                 <View style={[Styles.marginRight16, Styles.borderRadius8]}>
-                                    <Text style={[Styles.fontSize12, Styles.lineHeight17, Styles.colorBlack, Styles.textAlignCenter, Styles.paddingHorizontal12, selectedPeriod == item.id ? [Styles.backgroundColorLightViolet] : [Styles.backgroundColorWhite], Styles.paddingVertical8, Styles.borderRadius8, Styles.poppinsRegular]}>
+                                    <Text style={[Styles.fontSize12, Styles.lineHeight17, Styles.colorBlack, Styles.textAlignCenter, Styles.paddingHorizontal12, selectedPeriod == item.period ? [Styles.backgroundColorLightViolet] : [Styles.backgroundColorWhite], Styles.paddingVertical8, Styles.borderRadius8, Styles.poppinsRegular]}>
                                         {item.period}
                                     </Text>
                                 </View>
-                            </TouchableOpacity>
+                            </TouchableOpacity> 
                         )
                     }} />
             </View>

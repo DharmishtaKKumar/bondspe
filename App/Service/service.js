@@ -15,6 +15,8 @@ var Service = async function (isGet, api, params, auth_token) {
     if (auth_token == undefined) {
         auth_token = Store.getState().Reducer.USER_TOKEN;
     }
+    // console.log('auth_token >>', auth_token);
+    
     try {
         var API_URL = Config.API_URL_AUTH + api;
         if (isGet) {  // get request
@@ -29,7 +31,7 @@ var Service = async function (isGet, api, params, auth_token) {
                     return (response.data)
                 })
                 .catch(function (error) {
-                    
+                
                     if (error.response.status === 400) {
                         return (error.response.data);
                     } else if (error.response.status === 401) {
@@ -96,7 +98,7 @@ var Service = async function (isGet, api, params, auth_token) {
                         }
                     } else {
                         // request not found
-                        // console.log(“err : “, error, API_URL)
+                        console.log( "error", error, API_URL)
                         return {
                             'status': 'error',
                             'message': 'Something went wrong',

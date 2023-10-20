@@ -9,7 +9,6 @@
 
 import React, { useState, useEffect } from "react";
 import { View, Text, Modal, TouchableOpacity, TouchableWithoutFeedback, FlatList, TextInput } from "react-native";
-import { useSelector } from "react-redux";
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -122,9 +121,12 @@ export default function Dropdown(props) {
                 ((validInput && focusId == id) || (validInput)) ? Styles.borderColorDarkGreen : (focusId == id) ? Styles.borderColorBlue : Styles.borderColorLiteLightGrey]}>
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     disabled={props.disabled && props.disabled}
-                    onPress={() => _handleModal(true)}>
+                    onPress={() => _handleModal(true)}
+                    style={[Styles.row,Styles.spaceBetween,Styles.paddingHorizontal16,Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorLiteLightGrey, ]}>
                     <TextInput value={value}
+                        numberOfLines={1}
                         placeholder={placeholder}
+                        selection={{start:0}}
                         editable={false}
                         selectionColor={COLORS.LAVENDER_GREY}
                         placeholderTextColor={COLORS.LAVENDER_GREY}
@@ -132,7 +134,7 @@ export default function Dropdown(props) {
                         style={[Styles.fullWidth, Styles.height52, Styles.backgroundColorWhite, Styles.poppinsRegular, Styles.fontSize14, Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorLiteLightGrey, Styles.colorBlack, Styles.paddingHorizontal16, (props.disabled) && Styles.opacity48]}
                         pointerEvents='none' />
 
-                    <View style={[Styles.position, Styles.alignSelfFlexEnd, Styles.paddingHorizontal16, Styles.paddingVertical14]}>
+                    <View style={[Styles.alignSelfFlexEnd, Styles.paddingVertical14]}>
                         <Icon name={'child-arrow'}
                             size={CONSTANTS.Width24}
                             color={COLORS.BLACK} />
