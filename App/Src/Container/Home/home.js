@@ -51,24 +51,7 @@ export default function Home() {
     // initial get signup progress data
     useEffect(() => {
         _signupProgress();
-    }, [])
-
-    // API - get general data
-    async function _getGeneralData() {
-        let is_get = true;
-        let api = 'general/get';
-        let params = null;
-        try {
-            let response = await Service(is_get, api, params);
-            if (response.status_code == 200) {
-                Store.dispatch({ type: 'GENERAL_KYC_INFO', data: response.data });
-            } else {
-                // Toast.show({ type: 'failure', text1: response.message });
-            }
-        } catch (error) {
-            console.log('api error')
-        }
-    }
+    }, []);
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
@@ -184,7 +167,7 @@ export default function Home() {
 
                 // update kyc-status if it's not empty
                 if (Object.keys(kyc_data).length != 0) {
-                    console.log('kyc_data ::=>', kyc_data);
+                    // console.log('kyc_data ::=>', kyc_data);
                     setKycData(kyc_data);
                 };
 
@@ -194,10 +177,7 @@ export default function Home() {
                     payload: data.notification_count
                 });
 
-
-
             } else {
-                console.log('response.message ::=>', response.message);
                 Toast.show({ type: 'failure', text1: response.message });
             };
             setPageLoadingStatus(false);

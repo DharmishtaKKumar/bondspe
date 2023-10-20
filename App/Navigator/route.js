@@ -231,6 +231,7 @@ function Login() {
 
 // unlock function 
 function Unlock() {
+    console.log('Form Unlock stack!!!')
     return (
         <Stack.Navigator headerShown='none'>
 
@@ -248,7 +249,7 @@ function Unlock() {
                     gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
-            <Stack.Screen name='verifyotp'
+            <Stack.Screen name='verifyoptreset'
                 component={verifyOtp}
                 options={{
                     headerShown: false,
@@ -521,6 +522,7 @@ export default function App() {
 
     const [state, dispatch] = React.useReducer(
         (prevState, action) => {
+            console.log(action)
             switch (action.type) {
                 case 'RESTORE_TOKEN':
                     return {
@@ -559,7 +561,7 @@ export default function App() {
                         userToken: action.token,
                         isLoading: false,
                         loadingCompleted: true,
-                        appInstallationStatus: true,
+                        appInstallationStatus: true, 
                         isSignup: false,
                         unlock: action.unlock
 
@@ -579,9 +581,10 @@ export default function App() {
 
 
     const authContext = React.useMemo(() => ({
-        unlock: async data => {
+        unlock: async (data) => {
+            console.log('status data ;;=>',data);
             user_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
-            dispatch({ type: 'UNLOCK', unlock: true, token: user_token });
+            dispatch({ type: 'UNLOCK', unlock: true, token: data });
         },
 
         signIn: async data => {
@@ -639,6 +642,7 @@ export default function App() {
     return (
         <ReduxProvider store={Store}>
             <AuthContext.Provider value={authContext}>
+        {console.log('State :: ',state)}
                 <NavigationContainer>
                     {
                         state.isLoading == false && (

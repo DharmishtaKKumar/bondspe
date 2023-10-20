@@ -45,7 +45,6 @@ export default function Unlock(props) {
     const [status, setStatus] = useState(props.route.params?.login);
     const [refreshToken, setUserRefreshToken] = useState(props.route.params?.token ? props.route.params.token : null);
 
-
     // hide splashscreen
     useEffect(() => {
         SplashScreen.hide();

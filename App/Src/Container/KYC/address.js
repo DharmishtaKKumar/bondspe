@@ -124,15 +124,15 @@ export default function Address(props) {
         _getCountry();
         _getState();
         let general_info = Store.getState().Reducer.USER_KYC_DATA;
-        console.log('general_info ::=>', general_info);
+        // console.log('general_info ::=>', general_info);
         setUserGeneralData(general_info);
     }, []);
 
     // initial set data
     useEffect(() => {
-        console.log('SIGNUP_PROGRESS_DATA.current_step :: ',SIGNUP_PROGRESS_DATA.current_step)
+        console.log('SIGNUP_PROGRESS_DATA.current_step :: ',SIGNUP_PROGRESS_DATA)
+        setCountryId(SIGNUP_PROGRESS_DATA.kyc_data.country_code);
         if (SIGNUP_PROGRESS_DATA.current_step > 1) {
-            setCountryId(SIGNUP_PROGRESS_DATA.kyc_data.country_code);
             setCountryName(SIGNUP_PROGRESS_DATA.kyc_data.country);
             setAddressOne(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.address_line1);
             setAddressTwo(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.address_line2);
@@ -328,7 +328,7 @@ export default function Address(props) {
         };
 
         if (pincode.length == 0) {
-            setPincodeError('Pincode is required');
+            setPincodeError((countryId == 251) ?'Pincode is required':'Zip code is required');
             pincodeRef.current.focus();
             return false;
         }
@@ -367,12 +367,12 @@ export default function Address(props) {
             }
             if (corresCountry == 251) {
                 if (corresState == null) {
-                    setcorrespondingStateNameErr('State can not be empty');
+                    setcorrespondingStateNameErr('State is required');
                     _scrollTo(3);
                     return false;
                 };
                 if (corresCityId == null && corresCity.trim().length == 0) {
-                    setCorrespondingcityIdErr('City can not be empty');
+                    setCorrespondingcityIdErr('City is required');
                     _scrollTo(3);
                     return false;
                 };
@@ -598,7 +598,7 @@ export default function Address(props) {
         };
         try {
             let response = await Service(is_get, api, params);
-            console.log("jj ||", JSON.stringify(response));
+
             if (response.status_code == 200) {
                 if (type === 1) {  // set perminantAddreess CityList
                     setCityData(response.data);
@@ -1120,7 +1120,7 @@ export default function Address(props) {
                     }
 
                     {/* primary button */}
-                    <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14]}>
+                    <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14,Styles.marginTop54]}>
                         <PrimaryButton label={'Save & continue'}
                             loading={apiLoading}
                             isDisabled={false}

@@ -62,11 +62,11 @@ export default function NomineeDetail(props) {
     // useRef variables
     const nomineeRef = useRef([]);
 
-    const SIGNUP_PROGRESS_DATA= useSelector( (state) =>  state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null );
-    const NOMINEE_DATA= SIGNUP_PROGRESS_DATA.kyc_data?.nominee != undefined ? SIGNUP_PROGRESS_DATA.kyc_data?.nominee : [];
+    const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+    const NOMINEE_DATA = SIGNUP_PROGRESS_DATA.kyc_data?.nominee != undefined ? SIGNUP_PROGRESS_DATA.kyc_data?.nominee : [];
 
-    const KYC_RELATIONSHIP_DATA= useSelector( (state) =>  state.Reducer.USER_KYC_DATA.kyc_relationship ? state.Reducer.USER_KYC_DATA.kyc_relationship : [] );
-    const NOMINEE_MINOR_RELATIONSHIP_DATA= useSelector( (state) =>  state.Reducer.USER_KYC_DATA.nominee_minor_relation ? state.Reducer.USER_KYC_DATA.nominee_minor_relation : [] );
+    const KYC_RELATIONSHIP_DATA = useSelector((state) => state.Reducer.USER_KYC_DATA.kyc_relationship ? state.Reducer.USER_KYC_DATA.kyc_relationship : []);
+    const NOMINEE_MINOR_RELATIONSHIP_DATA = useSelector((state) => state.Reducer.USER_KYC_DATA.nominee_minor_relation ? state.Reducer.USER_KYC_DATA.nominee_minor_relation : []);
 
     //useState variables
     const [is_kyc_complaint, set_kyc_complaint] = useState(props.route.params.status);
@@ -75,10 +75,10 @@ export default function NomineeDetail(props) {
     const [nomineeData, setNomineeData] = useState([]);
     const [nomineeErrors, setNomineeErrors] = useState([]);
     const [showKYCStatus, setShowKYCStatus] = useState(false);
-    const [saveData, setSaveData ] = useState(false);
+    const [saveData, setSaveData] = useState(false);
 
-    
-    useEffect(()=> {
+
+    useEffect(() => {
         if (optInNominee === 1) {
             if (NOMINEE_DATA != null && NOMINEE_DATA.length > 0) {
                 setNomineeData([...NOMINEE_DATA]);
@@ -88,11 +88,11 @@ export default function NomineeDetail(props) {
                 // nomineeRef.current = [...EMPTY_NOMINEE]
             }
         };
-    },[])
+    }, [])
 
 
     // callback
-    useEffect(()=> {
+    useEffect(() => {
         if (saveData == true) {
             setApiLoading(true);
             setSaveData(false);
@@ -100,11 +100,11 @@ export default function NomineeDetail(props) {
             if (optInNominee === 2) {
                 _handleNavigation();
             } else {
-                let valid= _validateNomineeData();
-                
+                let valid = _validateNomineeData();
+
                 if (valid) {
                     _handleNavigation();
-                }else {
+                } else {
                     setApiLoading(false);
                 };
             };
@@ -140,76 +140,76 @@ export default function NomineeDetail(props) {
         setNomineeErrors([]);
         let nominee_validation = [];
         let nominee_errors = {};
-        let validation_status= false;
+        let validation_status = false;
 
         for (let i = 0; i < (local_nominees.length) ; i++) {
-            console.log('Item :: ',local_nominees[i])
+            // console.log('Item :: ',local_nominees[i])
             const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
             nominee_errors = {};
-            
+
             if (local_nominees[i]['name'] == null || local_nominees[i]['name'].length == 0) {
-                nominee_errors = { 
+                nominee_errors = {
                     index: i,
-                    name: 'Name is required' 
+                    name: 'Name is required'
                 };
             } else if (local_nominees[i]['relation_id'] == null) {
-                nominee_errors = { 
+                nominee_errors = {
                     index: i,
-                    relation: 'Relation is required' 
+                    relation: 'Relation is required'
                 };
-            } else if (local_nominees[i]['allocation'] ==  null || local_nominees[i]['allocation'] == 0) {
-                nominee_errors = { 
+            } else if (local_nominees[i]['allocation'] == null || local_nominees[i]['allocation'] == 0) {
+                nominee_errors = {
                     index: i,
-                    allocation: 'Allocation is required' 
+                    allocation: 'Allocation is required'
                 };
-                
+
             } else if (local_nominees[i]['dob'] != null) {
                 if (local_nominees[i]['dob'].length == 0) {
-                    nominee_errors = { 
+                    nominee_errors = {
                         index: i,
-                        dateOfBirth: 'Date of birth is required' 
+                        dateOfBirth: 'Date of birth is required'
                     }
                 } else {
-                    let new_date= _formatDate(local_nominees[i]['dob']);
-                    new_date= new Date(new_date);
-                    let nominee_age= _getAge(new_date);
+                    let new_date = _formatDate(local_nominees[i]['dob']);
+                    new_date = new Date(new_date);
+                    let nominee_age = _getAge(new_date);
                     if (nominee_age <= 17) {
                         if ((local_nominees[i]['guardian_name'] == undefined) || (local_nominees[i]['guardian_name'] == null) || (local_nominees[i]['guardian_name'].length == 0)) {
-                            nominee_errors = { 
+                            nominee_errors = {
                                 index: i,
-                                guardianName: 'Guardian name is required' 
+                                guardianName: 'Guardian name is required'
                             }
                         } else if ((local_nominees[i]['guardian_relationship_id'] == null) || (local_nominees[i]['guardian_relationship_id'].length == 0)) {
-                            nominee_errors = { 
+                            nominee_errors = {
                                 index: i,
-                                guardianRelation: 'Choose relation with nominee' 
+                                guardianRelation: 'Choose relation with nominee'
                             }
                         } else if ((local_nominees[i]['guardian_pan'] == undefined) || (local_nominees[i]['guardian_pan'] == null) || (local_nominees[i]['guardian_pan'].length == 0)) {
-                            nominee_errors = { 
+                            nominee_errors = {
                                 index: i,
-                                guardianPan: 'Guardian PAN number is required' 
+                                guardianPan: 'Guardian PAN number is required'
                             }
                         } else if (local_nominees[i]['guardian_pan'].length != 10) {
-                            nominee_errors = { 
+                            nominee_errors = {
                                 index: i,
-                                guardianPan: 'Enter a valid PAN number' 
+                                guardianPan: 'Enter a valid PAN number'
                             }
                         } else if (!pan_regex.test(local_nominees[i]['guardian_pan'])) {
-                            nominee_errors = { 
+                            nominee_errors = {
                                 index: i,
-                                guardianPan: 'PAN number is invalid' 
+                                guardianPan: 'PAN number is invalid'
                             }
                         }
                     }
                 }
             }
 
-            
+
             if (Object.keys(nominee_errors).length != 0) {
                 nominee_validation.push(nominee_errors);
             };
         }
-        console.log('nominee_validation:: ',nominee_validation)
+        // console.log('nominee_validation:: ',nominee_validation)
         validation_status= (nominee_validation.length === 0);
         setNomineeErrors(nominee_validation);
         // console.log('nominee_validation ||', nominee_validation);
@@ -220,9 +220,13 @@ export default function NomineeDetail(props) {
     function _handleNavigation() {
             let total_allocation= nomineeData.reduce((total, item) => total + Number(item.allocation), 0);  // total allocation using the reduce function
             let  isValidAllocation = total_allocation == 100;   // Check if the total allocation is 100
-            console.log("total_allocation ||", total_allocation);
-            if (!isValidAllocation) {
+
+            if (nomineeData.length === 0) {
+                Toast.show({ type: 'failure', text1: 'Nominee details are required if you choose to opt-nominee' });
+                setApiLoading(false);
+            } else if (!isValidAllocation) {
                 Toast.show({ type: 'failure', text1: 'Total allocation must be 100' });
+                setApiLoading(false);
             } else {
                 _updateNominee();
             }
@@ -254,43 +258,43 @@ export default function NomineeDetail(props) {
     };
 
     // API - update Nominee details
-	async function _updateNominee() {
-        
-        let nominee_list= (optInNominee === 1) ? nomineeData : [];
+    async function _updateNominee() {
 
-        let get= false;
-        let api= 'kyc/add-nominee';
+        let nominee_list = (optInNominee === 1) ? nomineeData : [];
+
+        let get = false;
+        let api = 'kyc/add-nominee';
         let params = {
             nominee: nominee_list,
             is_nominee_available: (optInNominee === 1),
         };
 
         try {
-            let response = await Service(get, api, params); 
+            let response = await Service(get, api, params);
             console.log(" submit NOMINEE !!! ", JSON.stringify(params), JSON.stringify(response));
-            
+
             if (response.status_code == 200) {
-                
+
                 if (is_kyc_complaint) {
                     setShowKYCStatus(true);
                     setApiLoading(false);
                 } else {
-                    navigation.navigate('ipvScreen', {otp: response.data.otp});
+                    navigation.navigate('ipvScreen', { otp: response.data.otp });
                 }
             } else {
                 // 401
                 Toast.show({ type: 'failure', text1: response.message });
-				if (response.status_code == 401) {
-					_refreshToken(navigation);
-				}
-			}
+                if (response.status_code == 401) {
+                    _refreshToken(navigation);
+                }
+            }
             setApiLoading(false);
         } catch (err) {
             console.log('err', err);
             setApiLoading(false);
         }
     };
-    
+
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -356,9 +360,9 @@ export default function NomineeDetail(props) {
                                         </View>
                                     }
 
-                                    <NomineeCard data= {item}
-                                        nomineeRelation= {KYC_RELATIONSHIP_DATA}
-                                        minorNomineeRelation= {NOMINEE_MINOR_RELATIONSHIP_DATA}
+                                    <NomineeCard data={item}
+                                        nomineeRelation={KYC_RELATIONSHIP_DATA}
+                                        minorNomineeRelation={NOMINEE_MINOR_RELATIONSHIP_DATA}
                                         index={index}
                                         error={nomineeErrors}
                                         dataCallback={_onHandleDataCallback} />
@@ -373,7 +377,7 @@ export default function NomineeDetail(props) {
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 // disabled={nomineeData.length == 3}
                                 onPress={() => _optInNominee()}>
-                                <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlue, Styles.textAlignCenter]}>
+                                <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlue, Styles.textAlignCenter, (nomineeData.length === 0) ? [Styles.marginTop32] : [Styles.marginTop16]]}>
                                     +Add nominee
                                 </Text>
                             </TouchableOpacity>
@@ -381,7 +385,7 @@ export default function NomineeDetail(props) {
                             null
                     }
 
-                    <View style={[Styles.marginBottom24, Styles.paddingHorizontal16, Styles.marginTop70]}>
+                    <View style={[Styles.marginBottom24, Styles.paddingHorizontal16, (nomineeData.length === 0) ? Styles.marginTop32 : Styles.marginTop70]}>
                         <PrimaryButton label={(is_kyc_complaint) ? 'Submit' : 'Save & continue'}
                             loading={apiLoading}
                             isDisabled={false}
@@ -402,7 +406,7 @@ export default function NomineeDetail(props) {
                     />
                 }
             </Fragment>
-            
+
             {/* toast view */}
             <ToastView />
 
