@@ -122,7 +122,7 @@ export default function Dropdown(props) {
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     disabled={props.disabled && props.disabled}
                     onPress={() => _handleModal(true)}
-                    style={[Styles.row,Styles.spaceBetween,Styles.paddingHorizontal16,Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorLiteLightGrey, ]}>
+                    style={[Styles.row,Styles.flexOne,Styles.spaceBetween,Styles.paddingHorizontal16,Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorLiteLightGrey, ]}>
                     <TextInput value={value}
                         numberOfLines={1}
                         placeholder={placeholder}
@@ -131,7 +131,7 @@ export default function Dropdown(props) {
                         selectionColor={COLORS.LAVENDER_GREY}
                         placeholderTextColor={COLORS.LAVENDER_GREY}
                         cursorColor={COLORS.PRIMARY_COLOR}
-                        style={[Styles.fullWidth, Styles.height52, Styles.backgroundColorWhite, Styles.poppinsRegular, Styles.fontSize14, Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorLiteLightGrey, Styles.colorBlack, Styles.paddingHorizontal16, (props.disabled) && Styles.opacity48]}
+                        style={[Styles.height52,Styles.flexOne, Styles.backgroundColorWhite, Styles.poppinsRegular, Styles.fontSize14,Styles.borderColorLiteLightGrey, Styles.colorBlack,(props.disabled) && Styles.opacity48]}
                         pointerEvents='none' />
 
                     <View style={[Styles.alignSelfFlexEnd, Styles.paddingVertical14]}>
