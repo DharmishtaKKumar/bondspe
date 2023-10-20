@@ -130,12 +130,8 @@ export default function Address(props) {
 
     // initial set data
     useEffect(() => {
-<<<<<<< HEAD
-        // console.log('SIGNUP_PROGRESS_DATA.current_step :: ',SIGNUP_PROGRESS_DATA.current_step)
-=======
         console.log('SIGNUP_PROGRESS_DATA.current_step :: ',SIGNUP_PROGRESS_DATA)
         setCountryId(SIGNUP_PROGRESS_DATA.kyc_data.country_code);
->>>>>>> remotes/origin/yeshu-dev
         if (SIGNUP_PROGRESS_DATA.current_step > 1) {
             setCountryName(SIGNUP_PROGRESS_DATA.kyc_data.country);
             setAddressOne(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.address_line1);
