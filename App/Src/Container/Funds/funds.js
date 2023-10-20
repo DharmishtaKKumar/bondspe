@@ -237,7 +237,6 @@ function Funds() {
                                     </View>
                                     :
                                     <View>
-                                        <ActivityIndicators/>
                                         <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop8, Styles.paddingBottom81, { marginBottom: 12 }]}>
                                             <Fragment>
                                                 {
