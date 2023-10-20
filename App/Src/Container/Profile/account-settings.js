@@ -10,8 +10,7 @@
 
 import React, { useEffect, useState } from "react";
 import { View, Text, SafeAreaView,  ScrollView, KeyboardAvoidingView, Keyboard, Alert } from "react-native";
-
-
+import Toast from "react-native-toast-message";
 
 //manual imports
 import { Store } from "../../../Store";
@@ -21,6 +20,7 @@ import { CustomHeader} from "../../Components/Header";
 import { SectionTitle, OTPInput, Switch } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { Statusbar } from "../../Components/Banner";
+import { ToastView } from "../../Components/Toast";
 
 
 export default function AccountSettings() {
@@ -148,7 +148,7 @@ export default function AccountSettings() {
                 }
                 setApiLoading(false);
             } else {
-                // show error tost
+                // show error toast
                 Alert.alert('Failed', response.message);
                 setApiLoading(false);
             }
@@ -250,6 +250,8 @@ export default function AccountSettings() {
                 </ScrollView>
             </KeyboardAvoidingView>
 
+            {/* toast modal */}
+            <ToastView />
         </SafeAreaView>
 
     )

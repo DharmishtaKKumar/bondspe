@@ -1117,6 +1117,12 @@ export default StyleSheet.create({
 	paddingBottom153: {
 		...BASE.paddingBottom153
 	},
+	paddingBottom180: {
+		...BASE.paddingBottom180
+	},
+	paddingBottom184: {
+		...BASE.paddingBottom184
+	},
 
 	// padding top
 	paddingTop2: {

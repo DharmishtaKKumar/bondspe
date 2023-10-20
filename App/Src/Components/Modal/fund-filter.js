@@ -27,13 +27,15 @@ export default function AMCFilterModal(props) {
     const [data, setData] = useState(props.data);
     const [amcFilterSelection, setAmcFilterSelection] = useState(props.amcFilterSelection);
 
+
     // show modal
     useEffect(() => {
-        props.data.forEach((item, i) => {
-            item.id = i + 1;
-        });
+        // props.data.forEach((item, i) => {
+        //     item.id = i + 1;
+        // });
         setData(props.data);
         setVisible(props.show);
+        // console.log('data', data)
     }, [props.show]);
 
     useEffect(() => {

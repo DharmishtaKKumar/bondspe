@@ -66,8 +66,8 @@ export default function FundDetail(props) {
     const [portfolioVisible, setPortfolioVisible] = useState(false);
 
 
-    console.log('holdingsData', holdingsData)
-    console.log('sector', sectorData)
+    // console.log('holdingsData', holdingsData)
+    // console.log('sector', sectorData)
     // useRef variables
     const scrollRef = useRef();
     const yPosition = useRef(0);

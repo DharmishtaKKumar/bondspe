@@ -41,13 +41,19 @@ export default function FundSortModal(props) {
     //useState variables
     const [visible, setVisible] = useState(props.show);
     const [selectedAum, setSelectedAum] = useState(props.selectedAum);
-    const [selectedReturns, setSelectedReturns] = useState(props.selectedReturns);
+    const [data, setData] = useState(props.data);
+    const [selectedReturns, setSelectedReturns] = useState(props.returnsSelection);
     const [apiLoading, setApiLoading] = useState(false);
 
+    useEffect(() => {
+        // setData(props.data);
+        setVisible(props.show);
+
+    }, [props.show]);
 
     useEffect(() => {
-        setVisible(props.show);
-    }, [props.show]);
+        console.log('data', data);
+    }, [props.data]);
 
     const _onSelect = (id) => {
         setSelectedAum(id);
