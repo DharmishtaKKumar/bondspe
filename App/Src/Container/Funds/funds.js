@@ -59,6 +59,7 @@ function Funds() {
         if (searchQuery.length != 0) {
             if (initialRender.current == false) {
                 searchEnabled.current = true;
+                setApiLoading(true);
                 _handleSearch();
             } else {
                 initialRender.current = false;
@@ -193,6 +194,7 @@ function Funds() {
             // console.log('!!!! _handleSearch Search???', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 setSearchResult([...response.data.funds]);
+                setApiLoading(false);
                 setPageLoading(false);
             } else if (response.status_code == 400) {
                 setSearchResult([]);
