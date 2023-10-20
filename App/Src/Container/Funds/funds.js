@@ -127,13 +127,12 @@ function Funds() {
         let params = null;
         try {
             let response = await Service(is_get, api, params, auth_token);
-            console.log('scheme filter data????', JSON.stringify(response), params);
-            console.log('response,,,,,', response.data.category)
+            // console.log('scheme filter data????', JSON.stringify(response), params);
+            // console.log('response,,,,,', response.data.category)
             if (response.status_code == 200) {
                 setAmcFilterData(response.data.amc);
             } else {
                 setAmcFilterData('');
-                setReturnsData('');
             }
             setApiLoading(false);
         } catch (error) {
@@ -146,7 +145,7 @@ function Funds() {
     async function _getExploreFundList() {
 
         let fund_data = fundData;
-        console.log('*****', fund_data.length)
+        // console.log('*****', fund_data.length)
         let is_get = false;
         let api = 'scheme/list';
         let auth_token = null;

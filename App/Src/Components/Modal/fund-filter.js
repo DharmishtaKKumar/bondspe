@@ -35,7 +35,7 @@ export default function AMCFilterModal(props) {
         // });
         setData(props.data);
         setVisible(props.show);
-        console.log('data', data)
+        // console.log('data', data)
     }, [props.show]);
 
     useEffect(() => {
