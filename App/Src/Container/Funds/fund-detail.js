@@ -145,8 +145,7 @@ export default function FundDetail(props) {
         if (is_valid == true) {
             navigation.navigate('fundSummary', {
                 mf_id: fundId,
-                data: {
-                }
+                amount: sip
             });
         }
     }
