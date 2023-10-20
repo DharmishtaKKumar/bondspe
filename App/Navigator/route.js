@@ -616,14 +616,11 @@ export default function App() {
 
     const authContext = React.useMemo(() => ({
         unlock: async (data) => {
-            console.log('status data ;;=>', data);
             user_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
             dispatch({ type: 'UNLOCK', unlock: true, token: data });
         },
-
         signIn: async data => {
             let auth_token = await Store.getState().Reducer.USER_TOKEN;
-
             dispatch({ type: 'SIGN_IN', token: auth_token });
         },
         signOut: async (is_force_logout) => {
@@ -634,8 +631,7 @@ export default function App() {
             } else {
                 dispatch({ type: 'SIGN_OUT', token: null, isSignup: false, unlock: true });
             }
-        },
-
+        }
     }), []);
 
     async function _clearAll() {
@@ -676,7 +672,6 @@ export default function App() {
     return (
         <ReduxProvider store={Store}>
             <AuthContext.Provider value={authContext}>
-                {console.log('State :: ', state)}
                 <NavigationContainer>
                     {
                         state.isLoading == false && (

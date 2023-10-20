@@ -72,7 +72,7 @@ function AreaChart(props) {
             <View>
                     <View style={[Styles.backgroundColorDarkestBlue, Styles.padding4, Styles.borderTopLeftRadius6, Styles.borderTopRightRadius6, Styles.borderBottomRightRadiu6, Styles.position, {
                         top: tooltip_props.position.y - 30,
-                        left: (tooltip_props.position.x) > 192 ? 192 : tooltip_props.position.x + 22 + permissableX
+                        left: (tooltip_props.position.x) > CONSTANTS.Width192 ? CONSTANTS.Width210 : tooltip_props.position.x + 22 + permissableX
                     }
                     ]}>
                         <Text style={[Styles.fontSize10, Styles.interRegular, Styles.colorWhite]}>
@@ -99,18 +99,13 @@ function AreaChart(props) {
                     <ActivityIndicators />
                     :
                     <View>
-                        <View style={[Styles.marginTop16, Styles.row, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
-<<<<<<< HEAD
-                            <Text style={[Styles.fontSize24, Styles.lineHeight29, Styles.poppinsMedium, Styles.colorLiteGreen]}>
-                                {returns.toFixed(2)}
-=======
-                            <Text style={[Styles.fontSize24, Styles.lineHeight29, Styles.poppinsMedium, (returns.returns_percentage >= '0%') ? [Styles.colorLiteGreen] : [Styles.colorRed]]}>
-                                {returns.returns_percentage}
->>>>>>> remotes/origin/dharmishta-dev
+                        <View style={[Styles.marginTop16, Styles.row, Styles.paddingHorizontal16, Styles.paddingBottom16]}> 
+                            <Text style={[Styles.fontSize24, Styles.lineHeight29, Styles.poppinsMedium, (returns>0)? Styles.colorLiteGreen : Styles.colorRed]}>
+                                {returns.toFixed(2)}%
                             </Text>
                             <View style={[Styles.paddingLeft8, Styles.alignSelfFlexEnd]}>
                                 <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack]}>
-                                    {tenure}
+                                    {tenure} Returns
                                 </Text>
                             </View>
                         </View>
@@ -131,8 +126,7 @@ function AreaChart(props) {
                                         labels: { visible: false },
                                         ticks: { visible: false },
 
-                                    }}
-                                />
+                                    }} />
 
                                 <HorizontalAxis
                                     tickCount={7}

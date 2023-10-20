@@ -93,9 +93,6 @@ function Funds() {
         setAmcFilterModalVisible(false);
     }
 
-    useEffect(() => {
-        console.log("Page Num :: ", pageNum)
-    }, [pageNum]);
     const _handleFundChangeFilter = async (id) => {
 
     }
@@ -112,9 +109,7 @@ function Funds() {
 
     // handling the pagination
     const _handlePagination = () => {
-        console.log('endReached :: ', endReached)
         if (pageLoading == false && endReached == false) {
-            // console.log('Pagination :: ', pageNum)
             setPageNum(pageNum + 1);
             setPageLoading(true);
         }
@@ -128,8 +123,7 @@ function Funds() {
         let params = null;
         try {
             let response = await Service(is_get, api, params, auth_token);
-            // console.log('scheme filter data????', JSON.stringify(response), params);
-            // console.log('response,,,,,', response.data.category)
+
             if (response.status_code == 200) {
                 setAmcFilterData(response.data.amc);
             } else {
@@ -146,7 +140,6 @@ function Funds() {
     async function _getExploreFundList() {
 
         let fund_data = fundData;
-        // console.log('*****', fund_data.length)
         let is_get = false;
         let api = 'scheme/list';
         let auth_token = null;
@@ -161,7 +154,7 @@ function Funds() {
 
         try {
             let response = await Service(is_get, api, params, auth_token);
-            // console.log('!!!  params', { params }, JSON.stringify(response))
+            
             if (response.status_code == 200) {
                 setFundData(fund_data.concat(response.data.funds));
                 setPageLoading(false);
