@@ -1102,6 +1102,12 @@ export default StyleSheet.create({
 	paddingBottom162: {
 		paddingBottom: CONSTANTS.Width162
 	},
+	paddingBottom180: {
+		paddingBottom: CONSTANTS.Width180
+	},
+	paddingBottom184: {
+		paddingBottom: CONSTANTS.Width184
+	},
 
 	// padding top
 	paddingTop2: {
