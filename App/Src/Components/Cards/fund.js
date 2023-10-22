@@ -65,7 +65,7 @@ function FundCard(props) {
                 onPress={() => _handleNavigation(data.mf_id)}>
                 <View style={[Styles.marginBottom8, Styles.backgroundColorSkyBlue, Styles.borderRadius16, (props.lastItem == false && type == 2) && Styles.marginRight8]}>
                     {/* company information */}
-                    <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
+                    <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter1, Styles.paddingTop16, Styles.paddingLeft16]}>
 
                         {/* image */}
                         <Image source={{ uri: (data.logo) ? data.logo : `${data.image}` }}
@@ -75,7 +75,7 @@ function FundCard(props) {
                         {/* title */}
                         <View style={[Styles.row, Styles.paddingLeft8, Styles.paddingRight16, (type == 2) ? [Styles.width210] : [Styles.flexOne]]}>
 
-                            <Text style={[Styles.poppinsSemiBold, Styles.flexOne, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter]}
+                            <Text style={[Styles.poppinsSemiBold, Styles.flexOne, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter1]}
                                 numberOfLines={2}>
                                 {props.type === 2 ? data.scheme_name : data.amc_name}
                             </Text>
@@ -83,6 +83,7 @@ function FundCard(props) {
                             {
                                 (type == 1) &&
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    style= {[Styles.justifyCenter]}
                                     onPress={() => _handleNavigation(data.mf_id)}>
                                     <Icon name={'child-arrow'}
                                         size={CONSTANTS.Width24}
@@ -96,12 +97,10 @@ function FundCard(props) {
 
                     {/* equity and small cap button */}
                     <View style={[Styles.row, Styles.marginVertical8, (type == 3) ? [Styles.paddingLeft70] : [Styles.paddingLeft62]]}>
-
-                        <Chip name={'Equity'}
+                        <Chip name= {data.asset_category}
                             disabled={true} />
                         <View style={[Styles.marginLeft8]}>
-                            <Chip
-                                name={'Small cap'}
+                            <Chip name={data.asset_sub_category}
                                 disabled={true} />
                         </View>
                     </View>
