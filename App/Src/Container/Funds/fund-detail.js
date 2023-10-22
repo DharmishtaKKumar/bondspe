@@ -45,6 +45,7 @@ export default function FundDetail(props) {
     // useRef variables
     const scrollRef = useRef();
     const yPosition = useRef(0);
+
     //useState variables
     const [screenLoading, setScreenLoading] = useState(true);
     const [chartLoading, setChartLoading] = useState(true);
@@ -53,7 +54,6 @@ export default function FundDetail(props) {
     const [status, setStatus] = useState(props.route.params.status);
     const [fundId, setFundId] = useState(props.route.params.fundId);
     const [selectedTab, setSelectedTab] = useState(0);
-    const [chartFilterData, setChartFilterData] = useState([]);
     const [activeSection, setActiveSection] = useState([]);
     const [detailsData, setDetailsData] = useState([1]);
     const [fundMangerModalVisible, setFundMangerModalVisible] = useState(false);
@@ -66,7 +66,6 @@ export default function FundDetail(props) {
     const [sip, setSIP] = useState('');
     const [sipError, setSIPError] = useState(null);
     const [portfolioVisible, setPortfolioVisible] = useState(false);
-    
 
     useEffect(() => {
         _getFundDetail();
@@ -162,7 +161,7 @@ export default function FundDetail(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params, auth_token);
-            console.log('response of scheme details', JSON.stringify(response.data.fund_perf_filters[0].filter_type));
+            console.log('response of scheme details', JSON.stringify(response.data));
             if (response.status_code == 200) {
                 setFundData(response.data);
                 setHoldingsData(response.data.portfolio.holdings.slice(0, 6));
@@ -419,24 +418,24 @@ export default function FundDetail(props) {
                             {/* fund card */}
                             <View style={[Styles.paddingHorizontal16]}>
                                 <View style={[Styles.backgroundColorSkyBlue, Styles.borderRadius16]}>
-                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
+                                    <View style={[Styles.row,  Styles.paddingTop16, Styles.paddingLeft16]}>
 
                                         {/* image */}
                                         <Image source={{ uri: fundData.image }}
                                             style={[Styles.heightWidth48, Styles.borderRadius8, Styles.alignSelfFlexStart]}
                                             resizeMode='contain' />
                                         <View style={[Styles.paddingLeft14, Styles.flexOne]}>
-                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter]}>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, ]}>
                                                 {fundData.amc_name}
                                             </Text>
                                         </View>
                                     </View>
 
-                                    <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, Styles.paddingLeft70]}>
-                                        <Chip name={'Equity'}
+                                    <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, {paddingLeft: 80}]}>
+                                        <Chip name={fundData.option_name}
                                             disabled={true} />
                                         <View style={[Styles.marginLeft8]}>
-                                            <Chip name={'Small cap'}
+                                            <Chip name={fundData.asset_category}
                                                 disabled={true} />
                                         </View>
                                     </View>
@@ -445,18 +444,15 @@ export default function FundDetail(props) {
 
                             {/* area chart */}
                             {
-                                // chartLoading == true ?
-                                //     <ActivityIndicators />
-                                //     :
-                                (chartData.datasets?.length > 0) &&
-                                <View>
-                                    <AreaChart data={chartData.datasets} // dates
-                                        labels={chartData.labels} // nav data
-                                        periods={fundData}
-                                        apiLoading={chartLoading || screenLoading}
-                                        filterId={chartFilterId}
-                                        handleFilter={_handleChartFilter} />
-                                </View>
+                                (screenLoading == false) &&
+                                    <View>
+                                        <AreaChart data={chartData.datasets} // dates
+                                            labels={chartData.labels} // nav data
+                                            periods={fundData}
+                                            apiLoading={chartLoading}
+                                            filterId={chartFilterId}
+                                            handleFilter={_handleChartFilter} />
+                                    </View>
                             }
 
                             {/* fund detail card */}
