@@ -45,7 +45,7 @@ function AreaChart(props) {
         setApiLoading(true);
         let data = props.data;
         let temp_array = [];
-        for (let i = 0; i < data.length; i++) {
+        for (let i = 0; i < data?.length; i++) {
             temp_array.push({ 'x': i, 'y': data[i] });
         }
         setChartData(temp_array);
@@ -113,7 +113,7 @@ function AreaChart(props) {
                         <Fragment>
                             <Chart data={chartData}
                                 style={[Styles.height164, Styles.marginRight8]}
-                                xDomain={{ min: 0, max: labels.length -1 }}
+                                xDomain={{ min: 0, max: labels?.length -1 }}
                                 yDomain={{ min: 0, max: yaxis + 20 }}
                                 padding={{ left: 20, top: 10, bottom: 10, right: 10 }}
                                 disableGestures={false}>

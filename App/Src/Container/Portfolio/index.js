@@ -8,5 +8,6 @@
 */
 
 import Portfolio from "./portfolio";
+import ExternalFundsModal from "./external-portfolio";
 
-export {Portfolio}
+export {Portfolio, ExternalFundsModal}

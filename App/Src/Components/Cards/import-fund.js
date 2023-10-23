@@ -1,0 +1,60 @@
+
+/*
+    File: import-fund.js
+    Description: import external fund card component
+    Author URL: https://evoqins.com
+    Integration: NA
+    Version:V1.1
+*/
+
+
+import React from "react";
+import { View, Text, TouchableOpacity, Image, SafeAreaView } from "react-native";
+
+
+//manual imports
+import { Styles, CONSTANTS } from "../../../Theme";
+
+export default function ImportFundCard(props) {
+
+
+    return (
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
+            <View style={[Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginHorizontal16, Styles.marginTop24, Styles.marginBottom40, Styles.backgroundColorHawkesBlue]}>
+                <View style={[Styles.Width194]}>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight18, Styles.colorBlack]}>
+                        Import external portfolio
+                    </Text>
+                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorLightBlack]}>
+                        Import & manage your external portfolio in just 5 minutes.
+                    </Text>
+                    {
+                        (props.type == 1) ?
+
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                style={[Styles.borderRadius16, Styles.backgroundColorBlue, Styles.Width90, Styles.height30, Styles.marginTop24]}
+                                onPress={props.onPress}>
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.paddingVertical8, Styles.textAlignCenter]}>
+                                    Import
+                                </Text>
+                            </TouchableOpacity>
+                            :
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                style={[Styles.borderRadius16, Styles.backgroundColorBlue, Styles.Width90, Styles.height30, Styles.marginTop24]}
+                            >
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.paddingVertical8, Styles.textAlignCenter]}>
+                                    Refresh
+                                </Text>
+                            </TouchableOpacity>
+                    }
+                </View>
+                <View style={[Styles.marginTopMinus24]}>
+                    <Image source={require('../../../Assets/images/cloud_money.png')}
+                        resizeMode='contain'
+                        style={[Styles.width104, Styles.height84]} />
+                </View>
+            </View>
+
+        </SafeAreaView >
+    )
+}
