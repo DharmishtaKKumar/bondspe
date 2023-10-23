@@ -390,7 +390,6 @@ export default function FundSummary(props) {
             } else {
                 setApiLoading(false);
                 Toast.show({type: 'failure', text1: response.message});
-                setShoModal(true);
 				// 401 or 400
 			}
 
