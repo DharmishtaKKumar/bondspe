@@ -11,6 +11,7 @@ import React, { useEffect, useState, useRef, Fragment } from "react";
 import { View, Text, SafeAreaView, Image, ScrollView, Dimensions, FlatList, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Accordion from 'react-native-collapsible/Accordion';
+import Toast from "react-native-toast-message";
 
 // manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -24,6 +25,7 @@ import { Statusbar } from "../../Components/Banner";
 import { Service } from "../../../Service";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 import { FundPortfolio } from "../Other";
+import { ToastView } from "../../Components/Toast";
 
 
 // fund tab data
@@ -54,6 +56,7 @@ export default function FundDetail(props) {
     const [status, setStatus] = useState(props.route.params.status);
     const [fundId, setFundId] = useState(props.route.params.fundId);
     const [selectedTab, setSelectedTab] = useState(0);
+    const [selectedCalculatorTab, setSelectedCalculatorTab] = useState(0);
     const [activeSection, setActiveSection] = useState([]);
     const [detailsData, setDetailsData] = useState([1]);
     const [fundMangerModalVisible, setFundMangerModalVisible] = useState(false);
@@ -64,8 +67,11 @@ export default function FundDetail(props) {
     const [holdingsData, setHoldingsData] = useState([]);
     const [sectorData, setSectorData] = useState([]);
     const [sip, setSIP] = useState('');
+    const [lumpsum, setLumpsum] = useState('');
     const [sipError, setSIPError] = useState(null);
+    const [lumpsumError, setLumpsumError] = useState(null);
     const [portfolioVisible, setPortfolioVisible] = useState(false);
+    const [tenure, setTenure] = useState(15);
 
     useEffect(() => {
         _getFundDetail();
@@ -77,8 +83,16 @@ export default function FundDetail(props) {
     }, [chartFilterId]);
 
     useEffect(() => {
-        setSIPError('');
+        if (selectedCalculatorTab == 0) {
+            setSIPError('');
+        }
     }, [sip]);
+
+    useEffect(() => {
+        if (selectedCalculatorTab == 1) {
+            setLumpsumError('');
+        }
+    }, [lumpsum]);
 
     // handle fund manager modal show
     const _handleFundMangerModalVisible = (data) => {
@@ -117,7 +131,12 @@ export default function FundDetail(props) {
     const _handleScroll = (event) => {
         let { y } = event.nativeEvent.contentOffset;
         yPosition.current = y;
-    }
+    };
+
+    // Function - handle selected Tab on calculator     // id={0} ==> SIP,  id={1} ==> LUMPSUM
+    const _handleCalculatorSelectedTab = (id) => {
+        setSelectedCalculatorTab(id)
+    };
 
     // handle selected tab
     function _handleSelectTab(id) {
@@ -125,15 +144,36 @@ export default function FundDetail(props) {
     }
 
     // handle chart filter
-    const _handleChartFilter = (id) => {
-        
+    const _handleChartFilter = (id) => {   
         setChartFilterId(id);
     }
     
     const validateField = () => {
-        if (sip.length == 0) {
-            setSIPError('Amount is required');
-            return false;
+        let min_lumpsum= fundData.min_investment.min_invest;
+        let min_sip= fundData.min_investment?.min_invest_sip;
+        
+        if (selectedCalculatorTab == 0) {
+            if (String(sip).trim().length == 0) {
+                setSIPError('SIP amount is required');
+                Toast.show({ type: 'failure', text1: 'SIP amount is required' });
+                return false;
+            }
+            if (Number(sip) < Number(min_sip)) {
+                setSIPError(`Minimum SIP amount of ${min_sip} required`);
+                Toast.show({ type: 'failure', text1: `Minimum SIP amount of ${min_sip} required` });
+                return false;
+            }
+        } else {
+            if (String(lumpsum).trim().length == 0) {
+                setLumpsumError('Lumpsum amount is required');
+                Toast.show({ type: 'failure', text1: 'Lumpsum amount is required' });
+                return false;
+            }
+            if (Number(lumpsum) < Number(min_lumpsum)) {
+                setSIPError(`Minimum Lumpsum amount of ${min_lumpsum} required`);
+                Toast.show({ type: 'failure', text1: `Minimum Lumpsum amount of ${min_lumpsum} required` });
+                return false;
+            }
         }
         return true;
     }
@@ -143,7 +183,11 @@ export default function FundDetail(props) {
         if (is_valid == true) {
             navigation.navigate('fundSummary', {
                 mf_id: fundId,
-                amount: sip
+                // amount: sip
+                selected_tab: selectedCalculatorTab,
+                lumpsum: (selectedCalculatorTab === 0) ? 0 : (parseInt(lumpsum) || 0),
+                sip: (selectedCalculatorTab === 1) ? 0 : (parseInt(sip) || 0),
+                tenure: tenure,
             });
         }
     }
@@ -219,9 +263,9 @@ export default function FundDetail(props) {
 
                         {
                             (props.type == 2) ?
-                                <View>
+                                <View style={[Styles.height44, Styles.Width59, Styles.justifyFlexStart]}>
                                     <Image source={{ uri: fundData.risk_icon }}
-                                        style={[Styles.Width44, Styles.height22]}
+                                        style={[Styles.fullWidth, Styles.fullHeight]}
                                         resizeMode="contain" />
 
                                     <Text style={[Styles.fontSize10, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorRed]}>
@@ -444,7 +488,7 @@ export default function FundDetail(props) {
 
                             {/* area chart */}
                             {
-                                (screenLoading == false) &&
+                                ((screenLoading == false) && (chartData.length > 0)) &&
                                     <View>
                                         <AreaChart data={chartData.datasets} // dates
                                             labels={chartData.labels} // nav data
@@ -512,8 +556,15 @@ export default function FundDetail(props) {
                                     (status != true) &&
                                     <Calculator type={2}
                                         error={sipError}
-                                        onChange={(value) =>
-                                            setSIP(value)}
+                                        errorLumpsum={lumpsumError}
+                                        minSIP={fundData.min_investment?.min_invest_sip}
+                                        minLumpsum={fundData.min_investment?.min_invest}
+                                        tenure={tenure}
+                                        placeholder={(selectedCalculatorTab == 0) ? fundData.min_investment?.min_invest_sip : fundData.min_investment?.min_invest}
+                                        onChange={(value) => setSIP(value)}
+                                        onchangeLumpsum= { (value) => setLumpsum(value)}
+                                        onchangeTenure= { (value) => setTenure(value)}
+                                        onSwitchTab={ (id) => _handleCalculatorSelectedTab(id)}
                                     />
                                 }
 
@@ -562,6 +613,9 @@ export default function FundDetail(props) {
                         show={portfolioVisible}
                         onClose={() => _handlePortfolioModalVisible(false)} />
             }
+
+            {/* toast view */}
+            <ToastView />
         </SafeAreaView >
     )
 }

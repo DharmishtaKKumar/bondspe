@@ -27,7 +27,7 @@ function AreaChart(props) {
     const [chartData, setChartData] = useState([]);
     const [isApiLoading, setApiLoading] = useState(props.chartLoading);
     const [permissableX, setPermissableX] = useState(0);
-    const [labels, setLabel] = useState(props.labels);
+    const [labels, setLabel] = useState(props.labels ? props.labels : []);
     const [yaxis, setYaxisMax] = useState(0);
     const [tenure, setTenure] =  useState('');
     
@@ -43,14 +43,17 @@ function AreaChart(props) {
 
     useEffect(() => {
         setApiLoading(true);
-        let data = props.data;
+        let data = props.data ? props.data : [];
         let temp_array = [];
-        for (let i = 0; i < data.length; i++) {
-            temp_array.push({ 'x': i, 'y': data[i] });
+
+        if (data.length > 0) {     
+            for (let i = 0; i < data.length; i++) {
+                temp_array.push({ 'x': i, 'y': data[i] });
+            }
+            setChartData(temp_array);
+            setApiLoading(false)
+            setYaxisMax(props.data.reduce((a, b) => Math.max(a, b), 0));
         }
-        setChartData(temp_array);
-        setApiLoading(false)
-        setYaxisMax(props.data.reduce((a, b) => Math.max(a, b), 0));
     }, [props.data]);
 
 
@@ -113,7 +116,7 @@ function AreaChart(props) {
                         <Fragment>
                             <Chart data={chartData}
                                 style={[Styles.height164, Styles.marginRight8]}
-                                xDomain={{ min: 0, max: labels.length -1 }}
+                                xDomain={{ min: 0, max: (labels.length -1) }}
                                 yDomain={{ min: 0, max: yaxis + 20 }}
                                 padding={{ left: 20, top: 10, bottom: 10, right: 10 }}
                                 disableGestures={false}>

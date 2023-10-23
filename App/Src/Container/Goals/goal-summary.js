@@ -157,8 +157,8 @@ export default function GoalSummary(props) {
     // handle calculation
     function _handleInvestNow() {
         navigation.navigate('fundSummary', {
-            data: {
-            }
+            lumpsum: parseInt(lumpsumAmount) || 0,
+            sip: parseInt(sipAmount) || 0,
         });
     }
 

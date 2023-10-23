@@ -10,6 +10,7 @@
 import React, { useState, useEffect, useRef, Fragment } from 'react';
 import { View, FlatList, SafeAreaView, Image, Text, KeyboardAvoidingView, ScrollView, ActivityIndicator } from 'react-native';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
+import Toast from 'react-native-toast-message';
 
 // manual import
 import { Service } from '../../../Service';
@@ -21,6 +22,7 @@ import { AmountChip, Chip } from '../../Components/Chip';
 import { PrimaryButton } from '../../Components/Button';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { SIPDatesModal, OrderStatusModal } from '../../Components/Modal';
+import { ToastView } from '../../Components/Toast';
 
 // tab bar data 
 const TAB_DATA = [
@@ -78,23 +80,27 @@ export default function FundSummary(props) {
     const [pageLoading, setPageLoadingStatus] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
 
-    const [selectedTab, setSelectedTab] = useState(0);
-    const [sip, setSip] = useState(props.route.params.amount);
-    const [lumpsum, setLumpsum] = useState(0);
+    const [selectedTab, setSelectedTab] = useState(props.route.params?.selected_tab ? props.route.params.selected_tab : 0);
+    const [sip, setSip] = useState(String(props.route.params.sip));
+    const [lumpsum, setLumpsum] = useState(String(props.route.params.lumpsum));
     const [focusId, setFocusId] = useState('');
     const [sipError, setSipError] = useState('');
     const [selectedItem, setSelectedItem] = useState(1);
     const [sipDatesAllowed, setSipDatesAllowed] = useState(SIP_DATES);
     const [sipDate, setSipDate] = useState(1);
     const [suffixes, setSuffixes] = useState('');
-    const [sipCalendarVisible, setSipCalendarVisible] = useState(false);
     const [mandate, setMandate] = useState(false);
     const [otp, setOtp] = useState('');
     const [otpError, setOtpError] = useState('');
-    const [invalidOtp, setInvalidOtp] = useState(false);
     const [second, setSecond] = useState(0);
+    const [tenure, setTenure] = useState(props.route.params.tenure ? props.route.params.tenure : 1);
     const [resend, setResend] = useState(null);
     const [showModal, setShoModal] = useState(false);
+    const [invalidOtp, setInvalidOtp] = useState(false);
+    const [sipCalendarVisible, setSipCalendarVisible] = useState(false);
+    const [paymentMethodList, setPaymentMethodList] = useState([]);
+    const [paymentMethod, setPaymentMethod] = useState(0);
+    const [isLumpsumInvestment, setLumpsumInvestmentStatus] = useState((props.route.params.lumpsum > 0));
 
     const [summaryData, setSummaryData] = useState({});
     const [fundId, setFundId] = useState(props.route.params.mf_id);
@@ -115,7 +121,13 @@ export default function FundSummary(props) {
         _setSuffixesDate();
     }, [sipDate]);
 
-    console.log("fundId || ", fundId);
+
+    useEffect(() => {
+        if (isLumpsumInvestment || mandate) {
+            _requestOtp();
+        }
+    },[isLumpsumInvestment, mandate])
+
     // text input functions for focus
     const _onFocusAnimation = (data) => {
         setFocusId(data);
@@ -130,8 +142,12 @@ export default function FundSummary(props) {
         setSelectedTab(id);
         setSip(0);
         setLumpsum(0);
+
         if (id == 1) {
-            setShoModal(true);
+            setLumpsumInvestmentStatus(true);
+            // setShoModal(true); // modal for success
+        } else {
+            setLumpsumInvestmentStatus(false);
         }
     }
 
@@ -151,8 +167,12 @@ export default function FundSummary(props) {
 
     // handle mandate
     function _handleMandate() {
-        setMandate(true);
-    }
+        if (!isLumpsumInvestment && !mandate) { 
+            _checkMandate();
+        } else {
+            _continueToInvest();
+        }
+    };
 
     // function to set the suffixes after the date
     const _setSuffixesDate = () => {
@@ -170,7 +190,6 @@ export default function FundSummary(props) {
 
     // handling sip date picker
     function _handleDatePicker(date) {
-        console.log('sip data ::=>', date);
         setSipDate(date.toString());
         setSipCalendarVisible(false);
     }
@@ -208,8 +227,18 @@ export default function FundSummary(props) {
         setSecond(30);
     }
 
+    // handle radio button for payment type
+    const _handlePaymentMethod = (item) => {
+        setPaymentMethod(item.id)
+    };
+
     // handle order modal
-    function _handelOrderModal() {
+    function _handelOrderModal(type) {
+        if (type== 1) {
+            navigation.navigate('orders');
+        } else {
+            navigation.navigate('home');
+        }
         setShoModal(false);
     };
 
@@ -232,6 +261,8 @@ export default function FundSummary(props) {
 
                 setSummaryData(data);
                 setMandate(data.mandate_status);
+                setPaymentMethodList(data.payment_types);
+                setPaymentMethod(data.payment_types[0].id);
 
 
             }
@@ -242,7 +273,171 @@ export default function FundSummary(props) {
             console.log('api error', error);
         }
 
+    };
+
+    // API - check mandate-url
+	async function _checkMandate() {
+        setApiLoading(true);
+        let get= false;
+        let api= 'mandate/check';
+        let params = {
+            create: true,
+        };
+        
+        try {
+            let response = await Service(get, api, params);
+            console.log("mandate_status_using::"+ JSON.stringify(params), JSON.stringify(response));
+
+            if (response.status_code == 200) {
+                // setMandate(response.data.status);
+                if (response.data.mandate_url != null) {
+                    // navigation.navigate("webview", {
+                    //         url: response.data.mandate_url,
+                    //         title: 'Create Bank Mandate for SIP',
+                    //         successUrl: "https://mira-money-payment.netlify.app?status=SUCCESS",
+                    //         failUrl: "https://mira-money-payment.netlify.app?status=FAILURE",
+                    //         navigateId: "invest",
+                    //         isGoback: false,
+                    //         paramsData: {
+                    //             goalId: goalId,
+                    //             lumpsum: lumpsumAmount,
+                    //             sip: sipAmount,
+                    //             mandateStatus: false,
+                    //             additionalInvestment: additionalInvestmentStatus,
+                    //             basket: (basket === "Optima") ? "BASKET_ONE" : "BASKET_TWO",
+                    //             paymentType : paymentMethod == 1 ? "NETBANKING" : "UPI",
+                    //             date: sipDate,
+                    //             calculated_sip: calculatedSipAmount,
+                    //             isInvested: isEdit
+                    //         },
+                    // });
+                    setApiLoading(false);
+                } else {
+                    // _generatePaymentUrl();
+                    console.log("fail BLOCK !!");
+                }
+            } else {
+                setApiLoading(false);
+                Toast.show({type: 'failure', text1: response.message});
+				// 401 or 400
+			}
+
+        } catch (err) {
+            console.log('err', err);
+            setApiLoading(false);
+        }
+    };
+
+    // API - get otp
+    async function _requestOtp() {
+        let get = false;
+        let api = 'consent/generate-2fa';
+        let params = {
+            type: 'MF'     // 'Goal' => For goal level investments || 'MF' => For fund level investments || 'Edit SIP' => To edit SIP
+        };
+
+        try {
+            let response = await Service(get, api, params);
+            console.log('otp massage :;=>',response);
+            if (response.status_code == 200) {
+
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setTimeout(() => {
+                setApiLoading(false);
+            }, 500);
+
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
     }
+
+    // API - check mandate-url
+	async function _continueToInvest() {
+        setApiLoading(true);
+        let get= false;
+        let api= 'mf/invest';
+        let params = {
+            payment_type: (paymentMethod == 1) ? "NETBANKING" : "UPI",
+            otp: otp,
+            mf_id: fundId,
+            type: null,  // null => For initial investment  || REINVEST => For reinvesting (Only for lumpsum)
+        }
+            
+        if (isLumpsumInvestment) {
+            params.lumpsum= {
+                amount: lumpsum,
+                tenure: tenure
+            }
+        } else {
+            params.sip={
+                amount: sip, 
+                date: sipDate, 
+                tenure: tenure, 
+                // step_sip: step_up
+            }
+        }
+
+        try {
+            let response = await Service(get, api, params);
+            console.log("submit::"+ JSON.stringify(params), JSON.stringify(response));
+
+            if (response.status_code == 200) {
+                setShoModal(true);
+                setApiLoading(false);
+            } else {
+                setApiLoading(false);
+                Toast.show({type: 'failure', text1: response.message});
+                setShoModal(true);
+				// 401 or 400
+			}
+
+        } catch (err) {
+            console.log('err', err);
+            setApiLoading(false);
+        }
+    };
+
+    function PaymentTypeCard(props) {
+        let item= props.data;
+
+        return (
+            <TouchableOpacity activeOpacity= {CONSTANTS.activeOpacity}
+                style= {[ Styles.row, Styles.height65, Styles.width155, Styles.borderRadius16, Styles.alignItemsCenter, Styles.paddingHorizontal12, 
+                    {borderColor:  (paymentMethod == item.id) ? COLORS.SPRING_GREEN_2 : COLORS.LITE_GREY},
+                    (paymentMethod == item.id) ? Styles.borderWidth2 : Styles.borderWidth1,
+                ]}
+                key={props.index}
+                onPress={()=> _handlePaymentMethod(item)}>
+                    {/* selection icon */}
+                    <Icon name= {(paymentMethod == item.id) ? 'active-radio' : 'radio'}
+                        color=  {(paymentMethod == item.id) ? COLORS.PRIMARY_COLOR : COLORS.LITE_GREY}
+                        size= {CONSTANTS.Width18}/>
+
+                    {   // net banking
+                        (item.slug == 'NETBANKING') &&
+                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.height44, Styles.marginLeft8]}>
+                                <Text style= {[ Styles.semiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkishGrey]}>{'Net\nbanking '}</Text>
+                                <Image style= {[ Styles.heightWidth24, Styles.marginLeft2]}
+                                    resizeMode={'cover'}
+                                    source={require('../../../Assets/images/net_banking.png')}
+                                    defaultSource={require('../../../Assets/images/net_banking.png')} />
+                            </View>
+                    }
+
+                    {   // UPI
+                        (item.slug == 'UPI') &&
+                            <Image style= {[ Styles.width84, Styles.height28, Styles.marginLeft8 ]}
+                                resizeMode={'cover'}
+                                source={require('../../../Assets/images/upi_payment_icon.png')}
+                                defaultSource={require('../../../Assets/images/upi_payment_icon.png')} />
+                    }
+
+            </TouchableOpacity>
+        )
+    };
 
     return (
 
@@ -366,6 +561,18 @@ export default function FundSummary(props) {
                             </View>
 
                             {
+                                <View style={[Styles.marginTop16, Styles.marginBottom16]}>
+                                    <SectionTitle title={'Payment methods'} />
+                                    <View style= {[ Styles.flexOne, Styles.row, Styles.width328, Styles.spaceBetween, Styles.marginTop10, Styles.marginHorizontal16]}>
+                                        {paymentMethodList.map((item, index) => (
+                                                <PaymentTypeCard data={item} 
+                                                index={index} />
+                                        ))}
+                                    </View>
+                                </View>
+                            }
+
+                            {
                                 (mandate || selectedTab == 1) ?
                                     <View style={[Styles.marginTop16, Styles.marginBottom16]}>
                                         <SectionTitle title={'Purchase confirmation OTP'} />
@@ -459,7 +666,7 @@ export default function FundSummary(props) {
                             {/* mandate button or invest now button */}
 
                             < View style={[Styles.paddingHorizontal16, Styles.marginVertical32]}>
-                                <PrimaryButton label={(mandate == false) ? "Create mandate" : selectedTab == 1 ? "Invest lumpsum" : "Invest SIP"}
+                                <PrimaryButton label={(mandate === false && !isLumpsumInvestment) ? "Create mandate" : selectedTab == 1 ? "Invest lumpsum" : "Invest SIP"}
                                     // label={(mandate || selectedTab == 1) ? "Invest now" : "Create mandate"}
                                     loading={apiLoading}
                                     // isDisabled={((selectedTab == 0 && sip <= 0) || (selectedTab == 1 && lumpsum <= 0))}
@@ -488,6 +695,9 @@ export default function FundSummary(props) {
                 }
 
             </KeyboardAvoidingView>
+
+            {/* toast view */}
+            <ToastView />
         </SafeAreaView >
     )
 }
