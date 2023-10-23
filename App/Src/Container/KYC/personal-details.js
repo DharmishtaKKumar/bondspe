@@ -1088,9 +1088,6 @@ export default function PersonalDetails(props) {
 
                 </ScrollView>
 
-
-
-
                 {/* tax proof modal */}
                 {
                     showTaxProofModal == true &&

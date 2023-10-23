@@ -367,7 +367,6 @@ export default function Home() {
 
                             }
 
-
                             {/* sip/ lumpsum calculator */}
                             <View style={[Styles.marginTop24]}>
                                 <Calculator type={1}

@@ -2132,6 +2132,9 @@ export default StyleSheet.create({
 	maxWidth114: {
 		...BASE.maxWidth114
 	},
+	width272: {
+		...BASE.width272
+	},
 	width270: {
 		...BASE.width270
 	},

@@ -85,12 +85,13 @@ const TYPES = [
 
 export default function Portfolio(props) {
 
+    // navigation variables
     const navigation = useNavigation();
 
+    // useState variables
     const [holdingsModalVisible, setHoldingsModalVisible] = useState(false);
     const [typeId, setTypeId] = useState(null);
 
-    // console.log('typeid', typeId)
 
     const _handleHoldingModal = (status) => {
         setHoldingsModalVisible(status);
@@ -103,11 +104,16 @@ export default function Portfolio(props) {
     // holding filter ID
     const _handleChangeFilter = async (id) => {
         setTypeId(id);
-        // console.log('type', id)
     }
 
     const _handleOrder = () => {
         navigation.navigate('orders')
+    }
+
+    // handle redeem
+    function _handleRedeem() {
+        navigation.navigate('fundRedeem');
+
     }
 
     const ProcessingCard = () => {
@@ -195,18 +201,11 @@ export default function Portfolio(props) {
                         overScrollMode={'never'}
                         showsVerticalScrollIndicator={false}
                         keyExtractor={(item, i) => `key-${i}`}
-                        // ListEmptyComponent={() => {
-                        //     return (
-                        //         <EmptyScreen 
-                        //         image={require("../../../Assets/images/pending.png")}
-                        //         title={'No portfolio !'}
-                        //         message={'Lorem Ipsum has been the industry's standard dummy text ever since the 1500s'} />
-                        //     )
-                        // }}
                         renderItem={({ item, index }) => {
                             return (
                                 <View style={[Styles.flexOne, Styles.paddingBottom16]}>
-                                    <PortfolioCard portfolio={item} />
+                                    <PortfolioCard portfolio={item}
+                                        onPress={_handleRedeem} />
                                 </View>
                             )
                         }}

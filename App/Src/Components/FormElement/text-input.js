@@ -20,7 +20,7 @@ export default function CustomTextInput(props) {
         props.onSendOtp(buttonType);
     }
 
-    let { id, label, value, placeholder, onChangeText, onSubmitEditing, editable, autoFocus, returnKeyType, keyboardType, secureTextEntry, autoCompleteType, autoCapitalize, maxLength, onFocus = () => { }, onBlur = () => { }, error, focusId, inputRef, validInput, inputButton, buttonType, disableButton } = { ...props };
+    let { id, label, value, placeholder, onChangeText, onSubmitEditing, editable, autoFocus, returnKeyType, keyboardType, secureTextEntry, autoCompleteType, autoCapitalize, maxLength, onFocus = () => { }, onBlur = () => { }, error, focusId, inputRef, validInput, inputButton, buttonType, disableButton, approxInput, approxValue } = { ...props };
 
     return (
         <Fragment>
@@ -88,6 +88,23 @@ export default function CustomTextInput(props) {
                         Styles.borderBottomWidth1, Styles.borderColorBlue]}>{(buttonType == 1) ? 'Send OTP' : 'Edit'}</Text>
                     </TouchableOpacity>
                 }
+                {
+
+                    (approxInput) &&
+                    <View style={[Styles.row, Styles.alignItemsCenter]}>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight22, Styles.colorLiteLightGrey]}>
+                            Approx.{' '}
+                        </Text>
+                        <Text style={[Styles.poppinsInter, Styles.fontSize12, Styles.lineHeight22, Styles.colorBlack]}>
+                            ₹ {''}
+                            <Text style={[Styles.poppinsRegular]}>
+                                {approxValue}
+                            </Text>
+                        </Text>
+
+                    </View>
+
+                }
 
             </View>
 
@@ -114,5 +131,7 @@ CustomTextInput.defaultProps = {
     disableButton: false,
     validInput: false,
     inputButton: false,
-    buttonType: 1
+    buttonType: 1,
+    approxInput: false,
+    approxValue: 0
 }

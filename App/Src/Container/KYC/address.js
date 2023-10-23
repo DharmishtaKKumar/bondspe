@@ -2,10 +2,9 @@
     File: address.js
     Description:  address details screen for kyc
     Author URL: https://evoqins.com
-    Integration: NA
+    Integration: @react-navigation/native,react-redux,react-native-toast-message
     Version:V1.1
 */
-
 
 
 import React, { useState, useRef, useEffect, Fragment } from 'react';
@@ -216,12 +215,12 @@ export default function Address(props) {
     // clear corresponding state error
     useEffect(() => {
         setCorresStateError('');
-    }, [corresStateName]);
+    }, [corresStateName,corresState]);
 
     // clear corresponding city error
     useEffect(() => {
         setCorresCityError('');
-    }, [corresCity]);
+    }, [corresCity,corresCityId]);
 
     // clear corresponding pin error
     useEffect(() => {
@@ -367,13 +366,11 @@ export default function Address(props) {
             }
             if (corresCountry == 251) {
                 if (corresState == null) {
-                    setcorrespondingStateNameErr('State is required');
-                    _scrollTo(3);
+                    setCorresStateError('State is required');
                     return false;
                 };
                 if (corresCityId == null && corresCity.trim().length == 0) {
-                    setCorrespondingcityIdErr('City is required');
-                    _scrollTo(3);
+                    setCorresCityError('City is required');
                     return false;
                 };
             } else {
@@ -1010,7 +1007,7 @@ export default function Address(props) {
                                     </View>
                                 </View>
                                 <CustomTextInput id={'corresPincode'}
-                                    label={(countryId == 251) ? 'Pincode*' : 'Zipcode*'}
+                                    label={(corresCountry == 251) ? 'Pincode*' : 'Zipcode*'}
                                     placeholder={'787878'}
                                     value={corresPincode}
                                     focusId={focusId}
@@ -1023,7 +1020,7 @@ export default function Address(props) {
                                     autoCompleteType={'off'}
                                     keyboardType={'numeric'}
                                     error={corresPincodeError}
-                                    maxLength={(countryId == 251) ? 6 : null}
+                                    maxLength={(corresCountry == 251) ? 6 : null}
                                     onChangeText={value => {
                                         setCorresPincode(value);
                                     }}

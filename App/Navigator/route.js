@@ -25,7 +25,7 @@ import { EditSip, Listing } from '../Src/Container/SIP';
 import { OrderDetail, OrdersListing } from '../Src/Container/Order';
 import { Profile, AccountSettings, Notification } from '../Src/Container/Profile';
 import { ConnectivityError, CreateTicket, Nominees, Refer, Reports, Support } from '../Src/Container/Other';
-import { Portfolio } from '../Src/Container/Portfolio';
+import { Portfolio, FundRedeem } from '../Src/Container/Portfolio';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin } from '../Src/Container/Auth';
 import { Store } from '../Store';
 import { COLORS, CONSTANTS } from '../Theme';
@@ -35,6 +35,7 @@ import { Address, BankDetails, KycSummary, NomineeDetail, VerifyPan, PersonalDet
 import { PersonalFinance, RiskAssessment, SelfEvaluation, RiskScore } from '../Src/Container/Risk-Profiling';
 import { AboutUs, Calculators, FAQ } from '../Src/Container/Other';
 import { HomeGoal, GoalSummary, CarGoal, EmergencyFund, KidsEducationGoal } from '../Src/Container/Goals';
+import { Detail } from '../Src/Container/Basket';
 
 // hide warnings
 LogBox.ignoreAllLogs();
@@ -57,18 +58,18 @@ const toastConfig = {
       Overwrite 'success' type,
       by modifying the existing `BaseToast` component
     */
-      success: (props) => (
+    success: (props) => (
         <View>
             {
                 props.text1 != undefined && // block to avoid unwanted toast while initiating RP SDK. https://github.com/calintamas/react-native-toast-message/issues/428
-                <View style={[Styles.row, Styles.backgroundColorToastGreen, Styles.borderRadius8, Styles.margin8, Styles.height48,Styles.marginHorizontal16]}>
+                <View style={[Styles.row, Styles.backgroundColorToastGreen, Styles.borderRadius8, Styles.margin8, Styles.height48, Styles.marginHorizontal16]}>
                     <BaseToast {...props}
-                        style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorGreen,Styles.backgroundColorToastGreen]}
+                        style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorGreen, Styles.backgroundColorToastGreen]}
                         contentContainerStyle={[Styles.paddingHorizontal16]}
-                        text1Style={[Styles.fontSize12,Styles.lineHeight14, Styles.colorWhite, {fontFamily: 'Inter-Medium', fontWeight: '500'}]}
+                        text1Style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, { fontFamily: 'Inter-Medium', fontWeight: '500' }]}
                         text1NumberOfLines={10}
                         renderTrailingIcon={() =>
-                            <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.backgroundColorToastGreen,Styles.borderBottomRightRadius8,Styles.borderTopRightRadius8]}>
+                            <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.backgroundColorToastGreen, Styles.borderBottomRightRadius8, Styles.borderTopRightRadius8]}>
                                 <Icon name={'close'}
                                     size={CONSTANTS.Width24}
                                     color={COLORS.WHITE} />
@@ -79,14 +80,14 @@ const toastConfig = {
         </View>
     ),
     failure: (props) => (
-        <View style={[Styles.row, Styles.borderRadius8, Styles.margin8, Styles.height48,Styles.marginHorizontal16,Styles.backgroundColorToastRed]}>
+        <View style={[Styles.row, Styles.borderRadius8, Styles.margin8, Styles.height48, Styles.marginHorizontal16, Styles.backgroundColorToastRed]}>
             <BaseToast {...props}
-                style={[Styles.fullWidth, Styles.fullHeight, Styles.row,Styles.borderLeftColorRed]}
+                style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorRed]}
                 contentContainerStyle={[Styles.paddingHorizontal16, Styles.backgroundColorToastRed]}
-                text1Style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, {fontFamily: 'Inter-Medium', fontWeight: '500'}]}
+                text1Style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, { fontFamily: 'Inter-Medium', fontWeight: '500' }]}
                 text1NumberOfLines={10}
                 renderTrailingIcon={() =>
-                    <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.borderTopRightRadius8, Styles.borderBottomRightRadius8,Styles.backgroundColorToastRed]}>
+                    <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.borderTopRightRadius8, Styles.borderBottomRightRadius8, Styles.backgroundColorToastRed]}>
                         <Icon name={'close'}
                             size={CONSTANTS.Width24}
                             color={COLORS.WHITE} />
@@ -166,7 +167,13 @@ function Tabs() {
                     paddingBottom: CONSTANTS.Width16,
                 }
             }}>
-
+            {/* <Tab.Screen name='detail'
+                component={Detail}
+                options={({ route }) => ({
+                    tabBarIcon: ({ tintColor, focused }) => (
+                        <TabElement index={0} isFocused={focused} />
+                    )
+                })} /> */}
 
             <Tab.Screen name='home'
                 component={Home}
@@ -260,7 +267,7 @@ function Unlock() {
     console.log('Form Unlock stack!!!')
     return (
         <Stack.Navigator headerShown='none'
-        initialRouteName='unlock'>
+            initialRouteName='unlock'>
 
             <Stack.Screen name='unlock'
                 component={unlock}
@@ -538,6 +545,18 @@ function SingIn() {
                 }} />
             <Stack.Screen name='createTicket'
                 component={CreateTicket}
+                options={{
+                    cardStyle: {
+                        backgroundColor: COLORS.MODAL
+                    },
+                    presentation: 'transparentModal',
+                    headerShown: false,
+                    cardOverlayEnabled: false,
+                    ...TransitionPresets.ModalSlideFromBottomIOS
+                }} />
+
+            <Stack.Screen name='fundRedeem'
+                component={FundRedeem}
                 options={{
                     cardStyle: {
                         backgroundColor: COLORS.MODAL
