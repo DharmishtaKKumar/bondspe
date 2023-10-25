@@ -25,7 +25,7 @@ import { EditSip, Listing } from '../Src/Container/SIP';
 import { OrderDetail, OrdersListing } from '../Src/Container/Order';
 import { Profile, AccountSettings, Notification } from '../Src/Container/Profile';
 import { ConnectivityError, CreateTicket, Nominees, Refer, Reports, Support } from '../Src/Container/Other';
-import { Portfolio, FundRedeem } from '../Src/Container/Portfolio';
+import { ExternalFundsModal, Portfolio, FundRedeem } from '../Src/Container/Portfolio';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin } from '../Src/Container/Auth';
 import { Store } from '../Store';
 import { COLORS, CONSTANTS } from '../Theme';
@@ -414,6 +414,17 @@ function SingIn() {
                 }} />
             <Stack.Screen name='editSip'
                 component={EditSip}
+                options={{
+                    cardStyle: {
+                        backgroundColor: COLORS.MODAL
+                    },
+                    presentation: 'transparentModal',
+                    headerShown: false,
+                    cardOverlayEnabled: false,
+                    ...TransitionPresets.ModalSlideFromBottomIOS
+                }} />
+            <Stack.Screen name='external-portfolio'
+                component={ExternalFundsModal}
                 options={{
                     cardStyle: {
                         backgroundColor: COLORS.MODAL

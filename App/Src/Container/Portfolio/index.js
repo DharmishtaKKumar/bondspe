@@ -9,5 +9,7 @@
 
 import Portfolio from "./portfolio";
 import FundRedeem from "./fund-redeem";
+import ExternalFundsModal from "./external-portfolio";
 
-export { Portfolio, FundRedeem }
+export { Portfolio, FundRedeem, ExternalFundsModal }
+

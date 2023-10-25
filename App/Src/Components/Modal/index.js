@@ -25,12 +25,21 @@ import AccountProof from "./account-proof";
 import RelationModal from "./relation";
 import KYCStatusModal from "./kyc-status";
 import TaxProofModal from "./tax-proof";
+<<<<<<< HEAD
 import VerifyRedeemOTPModal from "./verify-redeem-otp";
+=======
+import PortfolioModal from "./portfolio";
+import ExternalFundOtp from "./externalfund-otp";
+>>>>>>> remotes/origin/dharmishta-dev
 
 
 export {
     WelcomeModal, AMCFilterModal, FundSortModal, FundMangerModal, SIPDatesModal, OrderStatusModal,
     CustomCalender, OrderFilterModal, IndexFundModal, HoldingsFilterModal, Occupation, IncomeSource, Country, State, AddressProof
+<<<<<<< HEAD
     , AccountProof, RelationModal, KYCStatusModal,TaxProofModal,VerifyRedeemOTPModal
+=======
+    , AccountProof, RelationModal, KYCStatusModal, TaxProofModal, PortfolioModal, ExternalFundOtp
+>>>>>>> remotes/origin/dharmishta-dev
 }
 

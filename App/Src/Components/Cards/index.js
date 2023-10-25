@@ -25,9 +25,10 @@ import ProgressBarCard from "./progress-bar";
 import TicketCard from "./ticket";
 import KYCStatusCard from "./kyc-status";
 import ExternalFundCard from "./external-fund";
+import ImportFundCard from "./import-fund";
 
 export {
     FundCard, GoalCard, FundCategoryCard, KYCCard, KYCStatusCard,InvestmentSummaryCard, KYCStepProgressCard, RateCard, ProgressBarCard,
     PortfolioCard, ExecutedSIPCard, InvestedSipCard, CancelledSIPCard, OrderCard, FundOrderCard, NotificationCard, TicketCard,
-    ExternalFundCard
+    ExternalFundCard, ImportFundCard
 }

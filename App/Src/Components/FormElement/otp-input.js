@@ -48,7 +48,7 @@ export default function OTPInput(props) {
     useEffect(() => {
         if (props.onFocus == null) {
             setKeyboardVisible(false);
-        }else{
+        } else {
             inputRef.current.focus();
         }
     }, [props.onFocus])
@@ -94,10 +94,10 @@ export default function OTPInput(props) {
     }
 
     return (
-        <View style={[Styles.paddingHorizontal16]}>
+        <View style={[props.type == 1 ? null : Styles.paddingHorizontal16]}>
             {
                 (props.label != undefined) &&
-                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, Styles.paddingBottom8]}
+                <Text style={[Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, Styles.paddingBottom8, (props.type == 1) ? [Styles.poppinsSemiBold] : [Styles.poppinsMedium]]}
                     numberOfLines={1}
                     ellipsizeMode={'tail'}>
                     {props.label}
