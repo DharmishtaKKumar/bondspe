@@ -55,6 +55,7 @@ export default function Calculator(props) {
     const [indexFund, setIndexFund] = useState(0);
     const [otherFund, setOtherFund] = useState(0);
     const [sipError, sipSetError] = useState('');
+    const [lumpsumError, SetLumpsumError] = useState('');
     const [graphHeights, setGraphHeights] = useState({});
 
 
@@ -72,7 +73,13 @@ export default function Calculator(props) {
         if (props.error != null) {
             sipSetError(props.error);
         }
-    }, [props.error])
+    }, [props.error]);
+
+    useEffect(() => {
+        if (props.errorLumpsum != null) {
+            SetLumpsumError(props.errorLumpsum);
+        }
+    }, [props.errorLumpsum])
 
     useEffect(() => {
         let max_retruns = Math.max(...[indexFund, otherFund]);
@@ -126,6 +133,10 @@ export default function Calculator(props) {
     // handle selected tab
     function _handleSelectTab(id) {
         selectTabRef.current = id;
+
+        if (props.onSwitchTab) {
+            props.onSwitchTab(id);      // id={0} ==> SIP,  id={1} ==> LUMPSUM
+        }
         setSelectedTab(id);
     }
 
@@ -225,6 +236,11 @@ export default function Calculator(props) {
                 setAnnualStep(step);
             }
         } else if (type == 2) {
+            
+            if (props.onchangeTenure) {
+                props.onchangeTenure(step);
+            }
+
             if (selectedTab == 0) {
                 setSipTenure(step);
             } else {
@@ -289,10 +305,10 @@ export default function Calculator(props) {
                     <AmountTextInput id={(selectedTab == 0) ? 'sip' : 'lumpsum'}
                         type={1}
                         label={(selectedTab == 0) ? 'Monthly investment amount' : 'Total investment amount'}
-                        placeHolder={'50,000'}
+                        placeHolder={props.placeholder ? String(props.placeholder) : '50,000'}
                         value={(selectedTab == 0) ? sip : lumpsum}
                         focusId={focusId}
-                        error={sipError}
+                        error={(selectedTab == 0) ? sipError : lumpsumError}
                         inputRef={sipRef}
                         keyboardType={'number-pad'}
                         maxLength={7}
