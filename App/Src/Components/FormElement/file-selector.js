@@ -28,12 +28,18 @@ function FileSelector(props) {
     const [type, setType] = useState(props.type);
     const [fileName, setFileName] = useState('');
     const [fileLoading, setFileLoading] = useState(false);
+    const [error, setError] = useState('');
 
 
     // initial set type of file selector
     useEffect(() => {
         setType(props.type);
     }, [props.type]);
+
+    // handle error
+    useEffect(() => {
+        setError(props.error);
+    }, [props.error]);
 
     // initial set file name 
     useEffect(() => {
@@ -58,12 +64,15 @@ function FileSelector(props) {
                     uri: document.assets[0].uri,
                     type: document.assets[0].type,
                 }
-                // console.log('doc :: ',file,type)
-                _uploadFile(file);
+                if (document.assets[0].fileSize > 5000000) {
+                    Toast.show({ type: 'failure', text1: "Image should not be greater than 5mb." });
+                    // setError("Image should not be greater than 5mb.");
+                } else {
+                    _uploadFile(file);
+                }
             } catch (error) {
                 console.log('failed');
             }
-
         } else {
             // pdf upload
             try {
@@ -74,7 +83,7 @@ function FileSelector(props) {
                         name: document[0].name,
                         uri: document[0].uri,
                     }
-                    _uploadFile(file);
+                    // _uploadFile(file);
                 })
                     .catch((err) => {
                         if (DocumentPicker.isCancel(err)) {
@@ -107,6 +116,7 @@ function FileSelector(props) {
                 let aws_url = response.data.upload_info.url;
                 try {
                     let awsResponse = await await AwsService(aws_fields, file, aws_url);
+                    console.log('awsResponse  ::=>',awsResponse);
                     if (awsResponse.status == 'ok') {
                         setFileName(file.name);
                         setFileLoading(false);
@@ -198,10 +208,10 @@ function FileSelector(props) {
             <View style={[Styles.height24]}>
                 {/* error message */}
                 {
-                    (props.error != undefined && props.error.length != 0) ?
+                    (error != undefined && error.length != 0) ?
                         <Text style={[Styles.manropeRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorRed]}
                             numberOfLines={1}>
-                            {'* '}{props.error}
+                            {'* '}{error}
                         </Text>
                         :
                         null

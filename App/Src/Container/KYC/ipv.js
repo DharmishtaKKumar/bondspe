@@ -2,16 +2,16 @@
  *   File : ipv.js
  *   Author URI : https://evoqins.com
  *   Description : Video verifcation screen for KYC
- *   Integrations : react-native-vision-camera,
+ *   Integrations : react-navigation/native,react-native-vision-camera,react-native-toast-message
  *   Version : v1.1
  */
 
 import React, { useRef, useState, useEffect, Fragment } from "react";
-import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
-import SafeAreaView from 'react-native-safe-area-view';
+import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, SafeAreaView } from 'react-native';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
-import { Camera, useCameraDevices } from 'react-native-vision-camera';
-import  Toast  from "react-native-toast-message";
+import { Camera } from 'react-native-vision-camera';
+import Toast from "react-native-toast-message";
+
 
 // manual imports
 import { Service, AwsService } from "../../../Service";
@@ -22,8 +22,14 @@ import { VideoCard } from "../../Components/Video";
 import { KYCStepProgressCard } from "../../Components/Cards";
 import { PrimaryButton } from '../../Components/Button';
 import { ToastView } from "../../Components/Toast";
+import { KYCStatusModal } from "../../Components/Modal";
 
 export default function IpvScreen(props) {
+
+    // navigation variable
+    const navigation = useNavigation();
+
+    // useState variable 
     const [hasPermission, setHasPermission] = useState(false);
     const [loading, setLoading] = useState(false);
     const [cameraLoader, setCameraLoader] = useState(true);
@@ -34,10 +40,7 @@ export default function IpvScreen(props) {
     const [videoUrl, setVideoUrl] = useState('');
     const [showFullScreen, setFullScreenStatus] = useState(false);
     const [isPaused, setPausedStatus] = useState(true);
-    // const [errors, setErrors] = useState(props.route.params.error_list);
-
-
-    // const navigation = useNavigation();
+    const [showKYCStatus, setShowKYCStatus] = useState(false);
 
     // check if camera page is active
     const devices = Camera.getAvailableCameraDevices();
@@ -47,14 +50,8 @@ export default function IpvScreen(props) {
     const isRecording = useRef(false);
     const isFocused = useIsFocused();
 
-    // Change the state every second or the time given by User.
-    // useEffect(() => {
-    //     const interval = setInterval(() => {
-    //         setShowText((showText) => !showText);
-    //     }, 800);
-    //     return () => clearInterval(interval);
-    // }, []);
 
+    // set timeout for check mobile permission 
     useEffect(() => {
         const timer = setTimeout(() => {
             _checkPermission();
@@ -116,22 +113,15 @@ export default function IpvScreen(props) {
     async function _startRecording() {
         cameraRef.current.startRecording({
             onRecordingError: (error) => {
-                console.error("Recording failed_ERR ------- ", error);
                 _stopRecording();
             },
-            onRecordingFinished:  (video) => {
+            onRecordingFinished: (video) => {
                 const path = video.path
-                //  CameraRoll.save(`file://${path}`, {
-                //   type: 'video',
-                // })
                 setVideoFile(video);
                 setApiLoading(false);
-                console.log('PATH :: ',path)
+                console.log('PATH :: ', path)
             },
-            // onRecordingFinished: (video) => {
-            //     console.log("Video ||", video);
-               
-            // },
+
         }),
             isRecording.current = true,
 
@@ -144,11 +134,9 @@ export default function IpvScreen(props) {
     async function _stopRecording() {
         {
             if (cameraRef.current == null) {
-                // console.log('cameraRef status on stop', cameraRef.current);
                 return;
             };
             await cameraRef.current.stopRecording();
-            // console.log('recording stoped');
         }
     }
 
@@ -160,8 +148,6 @@ export default function IpvScreen(props) {
     // record again
     const _onPreview = () => {
         setPausedStatus(false);
-        // console.log('playerRef :: ',playerRef.current)
-        // playerRef.current._togglePlayPause();
     };
 
     // camera error
@@ -171,14 +157,19 @@ export default function IpvScreen(props) {
 
     //handle "Save and proceed" button
     function _handleButton() {
-        // console.log("veido ||", videoFile);
         if (videoFile != null) {
-            // setApiLoading(true);
+            setApiLoading(true);
             _getPresignedUrl(videoFile)
         } else {
             _handleRecording();
         }
     };
+
+    // handel kyc status modal
+    function _handleKycModal() {
+        setShowKYCStatus(false);
+        navigation.navigate('home');
+    }
 
     async function _getPresignedUrl(file) {
         console.log('file ||', file);
@@ -190,42 +181,34 @@ export default function IpvScreen(props) {
             file: "ipv.mp4",
             is_public: true
         };
-
+        
         try {
             let response = await Service(get, api, params, token);
             let aws_URL = '';
-            console.log('response    ----',response);
             if (response.status_code == 200) {
                 aws_URL = response.data.upload_info.url;
                 let uri = response.data.view_info
                 let file_param = {
-                    uri:  `file://+${videoFile.path}`, 
+                    uri: `file://+${videoFile.path}`,
                     type: 'video/mp4',
                     name: 'ipv.mp4'
                 }
-               
-                try {
-                    let awsResponse = await await AwsService(response.data.upload_info.fields, file_param, aws_URL);
-                    console.log("awsResponse______ ;;", awsResponse);
 
+                try {
+                    let awsResponse = await await AwsService(response.data.upload_info.fields, file_param, aws_URL); 
                     if (awsResponse.status == 'ok') {
-                        // setVideoUrl(uri);
                         _submitVideo(uri);
-                        // _onSaved(uri);
                     } else {
-                        // console.log("else_awsResponse :: ", { awsResponse });
                         Toast.show({ type: 'failure', text1: awsResponse.message });
-                        
+
                         setApiLoading(false);
                     }
                 } catch (err) {
-                    console.log("awsResponse__err :: ", { err });
-                    Toast.show({ type: 'failure', text1:`File upload failed, try again.` });
-               
+                    Toast.show({ type: 'failure', text1: `File upload failed, try again.` });
                     setApiLoading(false);
                 }
             } else {
-                Toast.show({ type: 'failure', text1:response.message });
+                Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
             }
         } catch (err) {
@@ -237,7 +220,6 @@ export default function IpvScreen(props) {
     // submit video
     async function _submitVideo(url) {
         setApiLoading(true);
-        console.log('submit_url ::>>>>', url);
         let get = false;
         let api = 'kyc/save-ipv-video';
         let params = {
@@ -248,14 +230,10 @@ export default function IpvScreen(props) {
             let response = await Service(get, api, params);
 
             if (response.status_code == 200) {
-                // setApiLoading(false);
-                // _generateUrl();
-                // navigation.goBack();
+                setShowKYCStatus(true);
             } else {
                 Toast.show({ type: 'failure', text1: "Server is busy. Please try again after a few minutes." });
-               
             };
-
             setApiLoading(false);
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);
@@ -332,7 +310,7 @@ export default function IpvScreen(props) {
                                     device={device}
                                     isActive={isFocused}
                                     video={true}
-                                    audio={true}
+                                    audio={false}
                                     onError={onError}
                                     ref={cameraRef}
                                     videoStabilizationMode={'off'} />
@@ -435,14 +413,26 @@ export default function IpvScreen(props) {
 
                 {
                     (showFullScreen === false) &&
-                    <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14,Styles.marginTop24, [(second > 0 || apiLoading || loading) && Styles.opacity48]]}>
+                    <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14, Styles.marginTop24, [(second > 0 || apiLoading || loading) && Styles.opacity48]]}>
                         <PrimaryButton label={(videoFile == null) ? 'Record video' : 'Save & continue'}
                             loading={apiLoading || loading}
                             isDisabled={(second > 0 || apiLoading || loading)}
                             onPress={() => { !hasPermission ? _requestPermission() : _handleButton() }} />
                     </View>
                 }
-               <ToastView/>
+
+                {/* kyc status modal */}
+                <Fragment>
+                    {
+                        (showKYCStatus) &&
+                        <KYCStatusModal show={showKYCStatus}
+                            status={1} // 1- Success, 2- Failure
+                            kycStatus={true} // kyc complaint or not
+                            onSelect={_handleKycModal}
+                        />
+                    }
+                </Fragment>
+                <ToastView />
             </ScrollView>
 
 

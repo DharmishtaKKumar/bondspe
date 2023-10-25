@@ -19,7 +19,7 @@ import { Store } from '../../../Store';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { SectionTitle, } from '../../Components/FormElement';
 import { WelcomeModal, IndexFundModal } from '../../Components/Modal';
-import { FundCard, GoalCard, KYCCard, InvestmentSummaryCard, KYCStatusCard } from '../../Components/Cards';
+import { FundCard, GoalCard, KYCCard, InvestmentSummaryCard, KYCStatusCard, ImportFundCard } from '../../Components/Cards';
 import { HomeBanner, Statusbar } from '../../Components/Banner';
 import { TabHeader } from '../../Components/Header';
 import { Calculator } from '../../Components/Calculator';
@@ -75,6 +75,10 @@ export default function Home() {
         return unsubscribe;
     }, []);
 
+
+    const _handleImport = () => {
+        navigation.navigate('external-portfolio');
+    }
 
     // get signup progress
     async function _signupProgress() {
@@ -359,7 +363,7 @@ export default function Home() {
                             {/* kyc status */}
                             {(kycData.status == 0 || kycData.status == 1) &&
                                 // 0 : YET_TO_START   1: PENDING    3:KYC_REJECTED
-                                
+
                                 <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
                                     <KYCCard
                                         onPress={_handleKyc} />
@@ -367,15 +371,18 @@ export default function Home() {
 
                             }
 
-
                             {/* sip/ lumpsum calculator */}
                             <View style={[Styles.marginTop24]}>
                                 <Calculator type={1}
                                 />
                             </View>
 
-
-                            <View style={[Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginHorizontal16, Styles.marginTop24, Styles.marginBottom40, Styles.backgroundColorHawkesBlue]}>
+                            <View>
+                                <ImportFundCard
+                                    type={1}
+                                    onPress={_handleImport} />
+                            </View>
+                            {/* <View style={[Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginHorizontal16, Styles.marginTop24, Styles.marginBottom40, Styles.backgroundColorHawkesBlue]}>
                                 <View style={[Styles.Width194]}>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight18, Styles.colorBlack]}>
                                         Import external portfolio
@@ -395,7 +402,7 @@ export default function Home() {
                                         resizeMode='contain'
                                         style={[Styles.width104, Styles.height84]} />
                                 </View>
-                            </View>
+                            </View> */}
 
 
                             {/* welcome modal */}

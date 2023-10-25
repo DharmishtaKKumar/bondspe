@@ -75,7 +75,9 @@ export default function FundDetail(props) {
 
     useEffect(() => {
         _getFundDetail();
-    }, []);
+        setChartData('');
+        console.log('chartdata????', chartData)
+    }, [chartData]);
 
     useEffect(() => {
         setChartLoading(true);
@@ -144,10 +146,10 @@ export default function FundDetail(props) {
     }
 
     // handle chart filter
-    const _handleChartFilter = (id) => {   
+    const _handleChartFilter = (id) => {
         setChartFilterId(id);
     }
-    
+
     const validateField = () => {
         let min_lumpsum= fundData.min_investment.min_invest;
         let min_sip= fundData.min_investment?.min_invest_sip;
@@ -201,7 +203,7 @@ export default function FundDetail(props) {
             "mf_id": fundId,
             "isin": null
         }
-        
+
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params, auth_token);
@@ -234,9 +236,9 @@ export default function FundDetail(props) {
         };
 
         try {
-            
+
             let response = await Service(is_get, api, params, auth_token);
-            
+
             if (response.status_code == 200) {
                 setChartData(response.data);
             } else {
@@ -462,20 +464,20 @@ export default function FundDetail(props) {
                             {/* fund card */}
                             <View style={[Styles.paddingHorizontal16]}>
                                 <View style={[Styles.backgroundColorSkyBlue, Styles.borderRadius16]}>
-                                    <View style={[Styles.row,  Styles.paddingTop16, Styles.paddingLeft16]}>
+                                    <View style={[Styles.row, Styles.paddingTop16, Styles.paddingLeft16]}>
 
                                         {/* image */}
                                         <Image source={{ uri: fundData.image }}
                                             style={[Styles.heightWidth48, Styles.borderRadius8, Styles.alignSelfFlexStart]}
                                             resizeMode='contain' />
                                         <View style={[Styles.paddingLeft14, Styles.flexOne]}>
-                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, ]}>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack,]}>
                                                 {fundData.amc_name}
                                             </Text>
                                         </View>
                                     </View>
 
-                                    <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, {paddingLeft: 80}]}>
+                                    <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, { paddingLeft: 80 }]}>
                                         <Chip name={fundData.option_name}
                                             disabled={true} />
                                         <View style={[Styles.marginLeft8]}>
@@ -488,15 +490,16 @@ export default function FundDetail(props) {
 
                             {/* area chart */}
                             {
-                                ((screenLoading == false) && (chartData.length > 0)) &&
-                                    <View>
-                                        <AreaChart data={chartData.datasets} // dates
-                                            labels={chartData.labels} // nav data
-                                            periods={fundData}
-                                            apiLoading={chartLoading}
-                                            filterId={chartFilterId}
-                                            handleFilter={_handleChartFilter} />
-                                    </View>
+                                (screenLoading == false && chartData.length > 0) &&
+                                // (screenLoading == false) &&
+                                <View>
+                                    <AreaChart data={chartData.datasets} // dates
+                                        labels={chartData.labels} // nav data
+                                        periods={fundData}
+                                        apiLoading={chartLoading}
+                                        filterId={chartFilterId}
+                                        handleFilter={_handleChartFilter} />
+                                </View>
                             }
 
                             {/* fund detail card */}
@@ -601,17 +604,17 @@ export default function FundDetail(props) {
             {/* fund manager modal */}
             {
                 (fundMangerModalVisible) &&
-                    <FundMangerModal  data={fundManagerData}
-                        show={fundMangerModalVisible}
-                        onClose={_handleFundMagerModal} />
+                <FundMangerModal data={fundManagerData}
+                    show={fundMangerModalVisible}
+                    onClose={_handleFundMagerModal} />
             }
 
             {
                 portfolioVisible == true &&
-                    <FundPortfolio  title={(selectedTab == 0) ? 'Holdings' : 'Sector'}
-                        data={(selectedTab == 0) ? holdingsData : sectorData}
-                        show={portfolioVisible}
-                        onClose={() => _handlePortfolioModalVisible(false)} />
+                <FundPortfolio title={(selectedTab == 0) ? 'Holdings' : 'Sector'}
+                    data={(selectedTab == 0) ? holdingsData : sectorData}
+                    show={portfolioVisible}
+                    onClose={() => _handlePortfolioModalVisible(false)} />
             }
 
             {/* toast view */}

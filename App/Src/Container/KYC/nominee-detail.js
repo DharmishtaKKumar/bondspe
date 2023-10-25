@@ -79,6 +79,7 @@ export default function NomineeDetail(props) {
 
 
     useEffect(() => {
+        console.log('this is sign up data ::=>',SIGNUP_PROGRESS_DATA);
         if (optInNominee === 1) {
             if (NOMINEE_DATA != null && NOMINEE_DATA.length > 0) {
                 setNomineeData([...NOMINEE_DATA]);
@@ -98,7 +99,7 @@ export default function NomineeDetail(props) {
             setSaveData(false);
 
             if (optInNominee === 2) {
-                _handleNavigation();
+                _updateNominee();
             } else {
                 let valid = _validateNomineeData();
 
