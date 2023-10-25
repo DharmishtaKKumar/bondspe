@@ -6,7 +6,7 @@
  *   Version : v1.1
  */
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { View, Text, Modal, ImageBackground, Image } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 
@@ -22,8 +22,13 @@ export default function KYCStatusModal(props) {
 
     // useState variables
     const [apiLoading, setApiLoading] = useState(false);
-    const [visible, setVisible] = useState(props.show);
+    const [visible, setVisible] = useState(false);
     const [type, setType] = useState(props.status);
+
+    // handle show and hide modal 
+    useEffect(() => {
+        setVisible(props.show);
+    }, [props.show]);
 
     // handel modal
     function _handleModal() {
@@ -36,6 +41,7 @@ export default function KYCStatusModal(props) {
         props.onSelect();
     }
 
+    console.log("visible", visible);
     return (
         <Modal
             animationType={'fade'}
@@ -55,7 +61,7 @@ export default function KYCStatusModal(props) {
                             {/* title */}
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize20, Styles.marginTop24,
                             (type == 1) ? Styles.colorBlack : Styles.colorDarkGreen]}>
-                                {(type == 1) ? 'Congratulations!' : 'Failed'}
+                                {(props.kycStatus) ? [(type == 1) ? 'Congratulations!' : 'Failed'] : props.title}
                             </Text>
 
                             {/* description */}
@@ -67,8 +73,10 @@ export default function KYCStatusModal(props) {
                             */}
                             <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.colorDarkishGrey,
                             Styles.marginTop8, Styles.textAlignCenter, Styles.paddingHorizontal16]}>
-                                {(type == 1) ? 'The account creation process has been completed successfully. Happy investing!' :
-                                    'Lorem Ipsum has been the industrys standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it'}
+                                {(props.kycStatus) ? [(type == 1) ? 'The account creation process has been completed successfully. Happy investing!' :
+                                    'Lorem Ipsum has been the industrys standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it']
+                                    : props.description
+                                }
                             </Text>
                         </View>
                         {/* update or view home button */}

@@ -12,6 +12,15 @@ export default StyleSheet.create({
 	flexTwo: {
 		flex: 2
 	},
+	flexThree: {
+		flex: 3
+	},
+	flexSix: {
+		flex: 6
+	},
+	flexSeven: {
+		flex: 7
+	},
 	flex30: {
 		flex: 0.3
 	},
@@ -322,6 +331,9 @@ export default StyleSheet.create({
 	},
 	backgroundColorFuzzyRed: {
 		backgroundColor: COLOURS.FUZZY_RED
+	},
+	backgroundCOlorTitanWhite:{
+		backgroundColor:COLOURS.TITAN_WHITE
 	},
 
 	// font size
@@ -706,6 +718,9 @@ export default StyleSheet.create({
 	backgroundColorRed: {
 		backgroundColor: COLOURS.RED
 	},
+	backgroundColorBluePurple:{
+		backgroundColor:COLOURS.BLUE_PURPLE
+	},
 
 	//margin 
 	margin16: {
@@ -1001,6 +1016,9 @@ export default StyleSheet.create({
 	},
 	marginLeft73: {
 		marginLeft: CONSTANTS.Width73
+	},
+	marginLeft75: {
+		marginLeft: CONSTANTS.Width75
 	},
 	marginLeft210: {
 		marginLeft: CONSTANTS.Width210
@@ -1480,6 +1498,9 @@ export default StyleSheet.create({
 	width96: {
 		width: CONSTANTS.Width96
 	},
+	width97: {
+		width: CONSTANTS.Width97
+	},
 	Width98: {
 		width: CONSTANTS.Width98
 	},
@@ -1494,6 +1515,9 @@ export default StyleSheet.create({
 	},
 	Width106: {
 		width: CONSTANTS.Width106
+	},
+	width107: {
+		width: CONSTANTS.Width107
 	},
 	Width110: {
 		width: CONSTANTS.Width110
