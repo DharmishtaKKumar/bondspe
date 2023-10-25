@@ -29,7 +29,7 @@ export default function PortfolioCard(props) {
 
     // handle redeem
     function _handleRedeem() {
-        console.log();
+        props.onPress(true)
     }
 
     // handle invest more

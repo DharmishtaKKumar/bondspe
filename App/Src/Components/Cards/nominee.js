@@ -7,13 +7,13 @@
 */
 
 import React, { useState, useRef, useEffect } from 'react';
-import { View,  } from 'react-native';
+import { View, } from 'react-native';
 
 //manual imports
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { CustomTextInput, DatePicker, Dropdown } from '../FormElement';
 import { _getAge } from '../../../Helper';
-import  {RelationModal} from "../Modal";
+import { RelationModal } from "../Modal";
 
 export default function NomineeCard(props) {
 
@@ -35,7 +35,7 @@ export default function NomineeCard(props) {
     const [guardianName, setGuardianName] = useState(props.data.guardian_name ? props.data.guardian_name : null);
     const [guardianRelation, setGuardianRelation] = useState(props.data.guardian_relationship_id ? props.data.guardian_relationship_id : null);
     const [guardianPanNumber, setGuardianPanNumber] = useState(props.data.guardian_pan ? props.data.guardian_pan : null);
-    
+
     const [nameError, setNameError] = useState('');
     const [relationError, setRelationError] = useState('');
     const [allocationError, setAllocationError] = useState('');
@@ -51,18 +51,18 @@ export default function NomineeCard(props) {
     const [showGuardianRelationModal, setGuardianRelationModalStatus] = useState(false);
 
     // initial callback 
-    useEffect(()=> {
-        if (props.data != undefined) { 
+    useEffect(() => {
+        if (props.data != undefined) {
             setAllocation(String(props.data.allocation));
 
             if (props.data.dob) {
-                let date= props.data.dob
+                let date = props.data.dob
                 let selected_date = date.split("-").reverse().join("-");
-                let age= _getAge(selected_date);
+                let age = _getAge(selected_date);
 
                 if (age < 18) {
                     setGuardianSectionStatus(true);
-                } 
+                }
             } else {
                 setDateOfBirth('');
             };
@@ -91,7 +91,7 @@ export default function NomineeCard(props) {
         if (relation != null) {
             _updateNominee();
         }
-    }, [relation]); 
+    }, [relation]);
 
     // clear allocation error
     useEffect(() => {
@@ -174,7 +174,7 @@ export default function NomineeCard(props) {
         if (Object.keys(nomineeErrors).length == 0) {
             setNameError('');
         } else if (nomineeErrors != undefined) {
-            let current_nominee= (props.index == nomineeErrors.index);
+            let current_nominee = (props.index == nomineeErrors.index);
 
             if (current_nominee && nomineeErrors.name) {
                 setNameError(nomineeErrors.name);
@@ -188,8 +188,8 @@ export default function NomineeCard(props) {
                     }
                 }, 700);
             }
-            
-            if (current_nominee &&nomineeErrors.allocation) {
+
+            if (current_nominee && nomineeErrors.allocation) {
                 setAllocationError(nomineeErrors.allocation);
                 setTimeout(() => {
                     if (allocationRef.current) {
@@ -225,7 +225,7 @@ export default function NomineeCard(props) {
 
     // handle dob
     function _handleDOBDate(date) {
-        let age= _getAge(date.date);
+        let age = _getAge(date.date);
         setDateOfBirth(date.string);
 
         if (age < 18) {   // handle guardian section for minor condinationally
@@ -242,7 +242,7 @@ export default function NomineeCard(props) {
     const _handleGuardianRelationModal = (relation_modal_status) => {
         setGuardianRelationModalStatus(relation_modal_status);
     }
-    
+
     // handling Relation dropdown data
     function _handleDropdown(id, status, type) {
         // if (type === 1) {   // nominee relation
@@ -255,7 +255,7 @@ export default function NomineeCard(props) {
         //     setGuardianRelation(id)
         //     setGuardianRelationError('');
         // };
-        
+
     }
 
     const _handleNomineeRelation = (selected_id, status, type) => {
@@ -310,7 +310,7 @@ export default function NomineeCard(props) {
                     selectedId={relation}
                     placeholder={'Select'}
                     error={relationError}
-                    updateModalStatus= {_handleNomineeRelationModal}
+                    updateModalStatus={_handleNomineeRelationModal}
                     onSelect={(id, status) => _handleDropdown(id, status, 1)} />
 
                 <CustomTextInput id={'allocation'}
@@ -320,7 +320,7 @@ export default function NomineeCard(props) {
                     autoCapitalize=''
                     focusId={focusId}
                     editable={true}
-                    maxLength= {3}
+                    maxLength={3}
                     inputRef={allocationRef}
                     keyboardType={"number-pad"}
                     placeholderTextColor={COLORS.LIGHT_GREY}
@@ -343,86 +343,86 @@ export default function NomineeCard(props) {
 
                 {
                     (showGuardianSection) &&
-                        <>
-                            <CustomTextInput id={'guardian_name'}
-                                label={'Guardian name*'}
-                                placeholder={'John Doe '}
-                                value={guardianName}
-                                autoCapitalize=''
-                                focusId={focusId}
-                                editable={true}
-                                inputRef={guardianNameRef}
-                                placeholderTextColor={COLORS.LIGHT_GREY}
-                                onFocus={() => _onFocusAnimation('guardian_name')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => guardianNameRef.current.blur()}
-                                returnKeyType={'done'}
-                                secureTextEntry={false}
-                                autoCompleteType={'off'}
-                                selectionColor={COLORS.GREY}
-                                error={guardianNameError}
-                                maxLength={null}
-                                onChangeText={value => {
-                                    setGuardianName(value);
-                                }} />
-            
-                            <Dropdown label={'Relation*'}
-                                data={props.minorNomineeRelation}
-                                type={'guardianRelation'}
-                                selectedId={guardianRelation}
-                                placeholder={'Select'}
-                                error={guardianRelationError}
-                                updateModalStatus= {_handleGuardianRelationModal}
-                                onSelect={(id, status) => _handleDropdown(id, status, 2)} />
-                            
-                            {/* pan input */}
+                    <>
+                        <CustomTextInput id={'guardian_name'}
+                            label={'Guardian name*'}
+                            placeholder={'John Doe '}
+                            value={guardianName}
+                            autoCapitalize=''
+                            focusId={focusId}
+                            editable={true}
+                            inputRef={guardianNameRef}
+                            placeholderTextColor={COLORS.LIGHT_GREY}
+                            onFocus={() => _onFocusAnimation('guardian_name')}
+                            onEndEditing={() => _onBlurAnimation()}
+                            onSubmitEditing={() => guardianNameRef.current.blur()}
+                            returnKeyType={'done'}
+                            secureTextEntry={false}
+                            autoCompleteType={'off'}
+                            selectionColor={COLORS.GREY}
+                            error={guardianNameError}
+                            maxLength={null}
+                            onChangeText={value => {
+                                setGuardianName(value);
+                            }} />
 
-                                <CustomTextInput id={'guardian_pan'}
-                                    label={'Guardian PAN number*'}
-                                    placeholder={'AZPBH8976S'}
-                                    value={guardianPanNumber}
-                                    autoCapitalize='characters'
-                                    focusId={focusId}
-                                    editable={true}
-                                    inputRef={guardianPanRef}
-                                    placeholderTextColor={COLORS.LIGHT_GREY}
-                                    onFocus={() => _onFocusAnimation('guardian_pan')}
-                                    onEndEditing={() => _onBlurAnimation()}
-                                    onSubmitEditing={() => guardianPanRef.current.blur()}
-                                    returnKeyType={'done'}
-                                    keyboardType={'default'}
-                                    secureTextEntry={false}
-                                    autoCompleteType={'off'}
-                                    selectionColor={COLORS.GREY}
-                                    error={guardianPanNumberError}
-                                    maxLength={10}
-                                    onChangeText={value => {
-                                        setGuardianPanNumber(value);
-                                    }} />
-                        </>
+                        <Dropdown label={'Relation*'}
+                            data={props.minorNomineeRelation}
+                            type={'guardianRelation'}
+                            selectedId={guardianRelation}
+                            placeholder={'Select'}
+                            error={guardianRelationError}
+                            updateModalStatus={_handleGuardianRelationModal}
+                            onSelect={(id, status) => _handleDropdown(id, status, 2)} />
+
+                        {/* pan input */}
+
+                        <CustomTextInput id={'guardian_pan'}
+                            label={'Guardian PAN number*'}
+                            placeholder={'AZPBH8976S'}
+                            value={guardianPanNumber}
+                            autoCapitalize='characters'
+                            focusId={focusId}
+                            editable={true}
+                            inputRef={guardianPanRef}
+                            placeholderTextColor={COLORS.LIGHT_GREY}
+                            onFocus={() => _onFocusAnimation('guardian_pan')}
+                            onEndEditing={() => _onBlurAnimation()}
+                            onSubmitEditing={() => guardianPanRef.current.blur()}
+                            returnKeyType={'done'}
+                            keyboardType={'default'}
+                            secureTextEntry={false}
+                            autoCompleteType={'off'}
+                            selectionColor={COLORS.GREY}
+                            error={guardianPanNumberError}
+                            maxLength={10}
+                            onChangeText={value => {
+                                setGuardianPanNumber(value);
+                            }} />
+                    </>
                 }
             </View>
 
             {/* nominee relation */}
             {
                 showRelationModal == true &&
-                    <RelationModal show={showRelationModal}
-                        title= {'Nominee relation'}
-                        data={props.nomineeRelation}
-                        selectedId={relation}
-                        onClose={() => _closeModal(1)}
-                        onSelect={_handleNomineeRelation}  />
+                <RelationModal show={showRelationModal}
+                    title={'Nominee relation'}
+                    data={props.nomineeRelation}
+                    selectedId={relation}
+                    onClose={() => _closeModal(1)}
+                    onSelect={_handleNomineeRelation} />
             }
 
             {/* guardian relation */}
             {
                 showGuardianRelationModal == true &&
-                    <RelationModal show={showGuardianRelationModal}
-                        title= {'Relation to guardian'}
-                        data={props.minorNomineeRelation}
-                        selectedId={guardianRelation}
-                        onClose={() => _closeModal(2)}
-                        onSelect={_handleGuardianRelation}  />
+                <RelationModal show={showGuardianRelationModal}
+                    title={'Relation to guardian'}
+                    data={props.minorNomineeRelation}
+                    selectedId={guardianRelation}
+                    onClose={() => _closeModal(2)}
+                    onSelect={_handleGuardianRelation} />
             }
         </View >
     )

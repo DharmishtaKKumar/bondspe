@@ -56,6 +56,7 @@ export default function Signup(props) {
         })
 
         return subscribe;
+        console.log('login flow ::=>', loginFlow);
     }, [isFocused]);
 
 
@@ -136,7 +137,7 @@ export default function Signup(props) {
 
         try {
             let response = await Service(get, api, params, token, true);
-            console.log('error massage :;=>',response);
+            console.log('error massage :;=>', response);
             if (response.status_code == 200) {
                 navigation.navigate('verifyotp', { type: 2, phone: phone, isLogin: false, isReset: false });
             } else {
@@ -148,9 +149,9 @@ export default function Signup(props) {
                 if (response.status_code == 400 && response?.data?.flow == 'LOGIN') {
                     setTimeout(() => {
                         navigation.replace('login', { phone: phone });
-                        
+
                     }, 1500);
-                   
+
                 }
             }
             setTimeout(() => {
