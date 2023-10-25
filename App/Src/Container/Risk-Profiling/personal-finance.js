@@ -100,12 +100,12 @@ export default function PersonalFinance() {
     const [questionData, setQuestionData] = useState([]);
     const [quizProgress, setQuizProgress] = useState(Store.getState().Reducer.QUIZ_DATA.length > 0 ? Store.getState().Reducer.QUIZ_DATA : []);
 
-    const [selectedAnnualIncome, setSelectedAnnualIncome] = useState(INCOME_RADIO_DATA[0].id);
-    const [outStandingLoanStatus, setOutStandingLoanStatus] = useState(OUTSTANDING_RADIO_DATA[1].id);
-    const [emergencyFundStatus, setEmergencyFundStatus] = useState(OUTSTANDING_RADIO_DATA[0].id);
+    const [selectedAnnualIncome, setSelectedAnnualIncome] = useState(questionData[0]?.questions[0]?.answers[0]?.answer_id ? questionData[0]?.questions[0]?.answers[0]?.answer_id : 0);
+    const [outStandingLoanStatus, setOutStandingLoanStatus] = useState(questionData[0]?.questions[1]?.answers[0]?.answer_id ? questionData[0]?.questions[1]?.answers[0]?.answer_id : 0);
+    const [emergencyFundStatus, setEmergencyFundStatus] = useState(OUTSTANDING_RADIO_DATA[0].answer_id);
     const [emergencyTimePeriod, setEmergencyTimePeriod] = useState(1);
-    const [monthlySavings, setMonthlySavings] = useState(INCOME_SAVINGS_RADIO_DATA[0].id);
-    const [relativesDependented, setRelativesDependented] = useState(DEPENDENT_RELATIVES_RADIO_DATA[0].id);
+    const [monthlySavings, setMonthlySavings] = useState(questionData[0]?.questions[3]?.answers[0]?.answer_id ? questionData[0]?.questions[3]?.answers[0]?.answer_id : 0);
+    const [relativesDependented, setRelativesDependented] = useState(questionData[0]?.questions[4]?.answers[0]?.answer_id ? questionData[0]?.questions[4]?.answers[0]?.answer_id : 0);
 
 
     // Callback  - initial_callback on screen_focused
@@ -122,6 +122,16 @@ export default function PersonalFinance() {
         console.log("item ||", {q_id}, item);
         setSelectedAnnualIncome(item.answer_id);
     };
+
+    // function _setDefaultValue() {
+    //     if ((questionData.length > 0) && (questionData[0]?.questions[0]?.answers.length > 0)) {
+    //         console.log("SET !!! ", questionData[0]?.questions[0]?.answers[0]);
+    //         setSelectedAnnualIncome(questionData[0]?.questions[0]?.answers[0]?.answer_id);
+    //         setOutStandingLoanStatus(questionData[0]?.questions[1]?.answers[0]?.answer_id);
+    //         setMonthlySavings(questionData[0]?.questions[3]?.answers[0]?.answer_id);
+    //         setRelativesDependented(questionData[0]?.questions[4]?.answers[0]?.answer_id);
+    //     }
+    // };
 
     // Handle - outstanding loans status
     const _handleSelectOutStandingLoan = (item, q_id) => {
@@ -175,6 +185,16 @@ export default function PersonalFinance() {
             if (response.status_code == 200) {
                 let data= response.data;
                 setQuestionData(data);  // update variables
+
+                // _setDefaultValue();
+                if ((data.length > 0) && (data[0]?.questions[0]?.answers.length > 0)) {
+                    console.log("SET !!! ", data[0]?.questions[0]?.answers[0]);
+                    setSelectedAnnualIncome(data[0]?.questions[0]?.answers[0]?.answer_id);
+                    setOutStandingLoanStatus(data[0]?.questions[1]?.answers[0]?.answer_id);
+                    setEmergencyTimePeriod(1);
+                    setMonthlySavings(data[0]?.questions[3]?.answers[0]?.answer_id);
+                    setRelativesDependented(data[0]?.questions[4]?.answers[0]?.answer_id);
+                }
                 setPageLoadingStatus(false);
 
             } else {
