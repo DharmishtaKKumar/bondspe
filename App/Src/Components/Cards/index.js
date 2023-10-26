@@ -21,14 +21,14 @@ import FundOrderCard from "./fund-order";
 import KYCStepProgressCard from "./kyc-step-progress";
 import NotificationCard from "./notification";
 import RateCard from './score-card';
-import ProgressBarCard from "./progress-bar";
 import TicketCard from "./ticket";
 import KYCStatusCard from "./kyc-status";
 import ExternalFundCard from "./external-fund";
 import ImportFundCard from "./import-fund";
+import FundAllocationCard from './fund-allocation';
 
 export {
-    FundCard, GoalCard, FundCategoryCard, KYCCard, KYCStatusCard,InvestmentSummaryCard, KYCStepProgressCard, RateCard, ProgressBarCard,
+    FundCard, GoalCard, FundCategoryCard, KYCCard, KYCStatusCard, InvestmentSummaryCard, KYCStepProgressCard, RateCard,
     PortfolioCard, ExecutedSIPCard, InvestedSipCard, CancelledSIPCard, OrderCard, FundOrderCard, NotificationCard, TicketCard,
-    ExternalFundCard, ImportFundCard
+    ExternalFundCard, ImportFundCard, FundAllocationCard
 }

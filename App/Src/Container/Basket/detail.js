@@ -8,7 +8,7 @@
 */
 
 import React, { useState } from "react";
-import { View, Text, FlatList, TouchableOpacity, SafeAreaView, KeyboardAvoidingView, ScrollView } from "react-native";
+import { View, Text, FlatList, TouchableOpacity, SafeAreaView, KeyboardAvoidingView, ScrollView, Image } from "react-native";
 
 
 
@@ -18,7 +18,9 @@ import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from "../../Components/Header";
 import { PrimaryButton } from "../../Components/Button";
 import { SectionTitle } from "../../Components/FormElement";
-import { ProgressBarCard } from "../../Components/Cards";
+import { FundAllocationCard } from "../../Components/Cards";
+import { MFTable } from "../../Components/Table";
+
 
 // demo data
 const DEMO_DATA = [
@@ -97,6 +99,35 @@ export default function Detail() {
         // navigation.navigate('fundDetail', { data: data, status: true });
 
     }
+
+    // INLINE COMPONENT for the card details
+    const Details = (props) => {
+        return (
+            <View style={[Styles.width107]}>
+                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorLiteLightGrey]}>
+                    {props.label}
+                </Text>
+                <View style={[Styles.row, Styles.alignItemsCenter]}>
+                    {
+                        (props.symbol != null) &&
+                        <Text style={[Styles.interSemiBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorBlack]} >
+                            {props.symbol} {''}
+                        </Text>
+                    }
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight22, Styles.marginTop4, (props.label == 'Avg returns') ? [Styles.colorGreen] : [Styles.colorBlack]]}>
+                        {props.value}{(props.label == 'Avg returns') && '%'}
+                        {
+                            (props.year) &&
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight22, Styles.colorBlack]}>
+                                ({props.year}Y)
+                            </Text>
+                        }
+
+                    </Text>
+                </View>
+            </View>
+        )
+    }
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -118,12 +149,67 @@ export default function Detail() {
                     contentContainerStyle={Styles.flexGrowOne}
                     showsVerticalScrollIndicator={false}>
 
-                    {/* title */}
-                    
+
+                    {/* beta card */}
+                    <View style={[Styles.borderRadius16, Styles.marginHorizontal16, Styles.padding16, Styles.backgroundCOlorTitanWhite, Styles.marginBottom24]}>
+                        <View style={[Styles.row]}>
+                            <Image source={require('../../../Assets/images/birla.png')}
+                                resizeMode="contain"
+                                style={[Styles.heightWidth48, Styles.borderRadius8]} />
+                            <View style={[Styles.paddingLeft12]}>
+                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight18, Styles.colorBlack]}>
+                                    Smart Beta
+                                </Text>
+                                <Text style={[Styles.width236, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkishGrey]}>
+                                    Lorem Ipsum has been the industry's standard ipsum.
+                                </Text>
+                            </View>
+                        </View>
+
+                        <View style={[Styles.row, Styles.marginTop12]}>
+                            <Details label={'Min investment'}
+                                symbol={'₹'}
+                                value={2000} />
+                            <View style={[Styles.marginLeft73]}>
+                                <Details label={'Avg returns'}
+                                    value={'9-12'}
+                                    year={`3`} />
+                            </View>
+                        </View>
+                        <View style={[Styles.row, Styles.marginTop20]}>
+                            <Details label={'Min SIP'}
+                                symbol={'₹'}
+                                value={500} />
+                            <View style={[Styles.marginLeft73]}>
+                                <Image source={require('../../../Assets/images/high-risk.png')}
+                                    style={[Styles.height36, Styles.width55]}
+                                    resizeMode='cover' />
+                            </View>
+
+
+                        </View>
+
+
+                    </View>
+
+                    {/* invest in smart beta card */}
+                    <View style={[Styles.borderRadius16, Styles.marginHorizontal16, Styles.padding16, Styles.backgroundColorBluePurple]}>
+                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.lineHeight26, Styles.marginBottom4, Styles.colorWhite]}>
+                            Why Invest in Smart Beta?
+                        </Text>
+                        <Text style={[Styles.width268, Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight24, Styles.colorWhite]}>
+                            Smart beta funds can provide a more stable investment experience.
+                        </Text>
+                        <TouchableOpacity style={[Styles.width97, Styles.center, Styles.backgroundColorWhite, Styles.paddingVertical8, Styles.borderRadius16, Styles.marginTop39]}>
+                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack]}>
+                                View more
+                            </Text>
+                        </TouchableOpacity>
+                    </View>
 
                     {/* Progress Bar */}
-                    <View style={[Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginHorizontal16]}>
-                        <ProgressBarCard data={DEMO_DATA}
+                    <View style={[Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginHorizontal16, Styles.marginTop24]}>
+                        <FundAllocationCard data={DEMO_DATA}
                             type={2}
                             enableHorizontalMargin={true} />
                     </View>
@@ -132,41 +218,10 @@ export default function Detail() {
                     <SectionTitle style={[Styles.marginTop24]}
                         title={'Mutual funds & allocations'} />
 
-                    <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.marginHorizontal16]}>
-                        <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter, Styles.paddingVertical16]}>
-                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, { flex: 6 }]}>
-                                Fund name
-                            </Text>
-                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.textAlignCenter, { flex: 3 }]}>
-                                Allocation
-                            </Text>
-                        </View>
-
-                        <FlatList data={FUND_ALLOCATION_DATA}
-                            bounces={false}
-                            showsVerticalScrollIndicator={false}
-                            showsHorizontalScrollIndicator={false}
-                            horizontal={false}
-                            overScrollMode={'never'}
-                            keyExtractor={(item, i) => `key-${i}`}
-                            renderItem={({ item }) => {
-
-                                return (
-                                    <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter, Styles.marginBottom16]}>
-                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            onPress={() => { _handleFundDetail(item) }}
-                                            style={{ flex: 6 }}>
-                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack,]}>
-                                                {item.fundName}
-                                            </Text>
-                                        </TouchableOpacity>
-                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.textAlignCenter, { flex: 3 }]}>
-                                            {item.allocation}
-                                        </Text>
-                                    </View>
-                                )
-                            }} />
-
+                    {/* fund allocation card */}
+                    <View style={[Styles.marginHorizontal16]}>
+                        <MFTable data={FUND_ALLOCATION_DATA}
+                            type={2} />
                     </View>
 
                     {/* invest now button */}

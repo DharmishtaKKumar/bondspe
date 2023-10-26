@@ -1,10 +1,10 @@
 
-/*
- * File: progress-bar.js
- * Description:  progress-bar with label
- * Author URL: https://evoqins.com
- * Integration: NA
- * Version:V1.1
+/* 
+    File: fund-allocation.js
+    Description: fund allocation card
+    Author URI : https://evoqins.com
+    Integration: @react-navigation/native
+    Version: V1.1
 */
 
 import React, { memo, useState, useEffect } from 'react';
@@ -13,8 +13,8 @@ import { TouchableOpacity, View, ImageBackground, Text } from 'react-native';
 // manual import
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 
-export default memo(ProgressBarCard);
-function ProgressBarCard(props) {
+export default memo(FundAllocationCard);
+function FundAllocationCard(props) {
 
     const [data, setData] = useState(props.data);
     const [type, setType] = useState(props.type);
@@ -74,7 +74,7 @@ function ProgressBarCard(props) {
                             <View style={[Styles.row, Styles.spaceBetween, (index == data.length - 1) ? Styles.marginTop8 : Styles.marginVertical8, Styles.alignItemsCenter]}
                                 key={index}>
                                 {/* legend and label */}
-                                <View style={[Styles.row, Styles.height24, Styles.spaceBetween]}>
+                                <View style={[Styles.flexSeven,Styles.row,Styles.flexSeven, Styles.height24]}>
                                     <View style={[Styles.heightWidth24, Styles.center, Styles.marginRight4]}>
                                         <View style={[Styles.heightWidth10, Styles.borderRadius24, { backgroundColor: item_color }]} />
                                     </View>
@@ -84,7 +84,7 @@ function ProgressBarCard(props) {
                                 </View>
 
                                 {/* allocation_% */}
-                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack]}>
+                                <Text style={[Styles.flexThree,Styles.poppinsRegular,Styles.textAlignCenter,Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack]}>
                                     {item_allocation}
                                 </Text>
                             </View>
