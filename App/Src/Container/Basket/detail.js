@@ -7,8 +7,8 @@
  * Version : v1.1
 */
 
-import React, { useState } from "react";
-import { View, Text, FlatList, TouchableOpacity, SafeAreaView, KeyboardAvoidingView, ScrollView, Image } from "react-native";
+import React, { useState, useEffect } from "react";
+import { View, Text, TouchableOpacity, SafeAreaView, KeyboardAvoidingView, ScrollView, Image } from "react-native";
 
 
 
@@ -20,7 +20,7 @@ import { PrimaryButton } from "../../Components/Button";
 import { SectionTitle } from "../../Components/FormElement";
 import { FundAllocationCard } from "../../Components/Cards";
 import { MFTable } from "../../Components/Table";
-
+import { BasketInfoModal } from "../../Components/Modal";
 
 // demo data
 const DEMO_DATA = [
@@ -84,11 +84,16 @@ const FUND_ALLOCATION_DATA = [
     },
 ]
 
-export default function Detail() {
+export default function Detail(props) {
 
     // useState variable
     const [apiLoading, setApiLoading] = useState(false);
+    const [data, setData] = useState(props.route.params.data);
+    const [showBasketModal, setShowBasketModal] = useState(false);
 
+    useEffect(() => {
+        console.log('rote data ::=>', props.route.params.data);
+    }, [props.route.params.data]);
     // handle invest now
     function _handleInvestNow() {
         console.log('this is handle now button');
@@ -99,6 +104,17 @@ export default function Detail() {
         // navigation.navigate('fundDetail', { data: data, status: true });
 
     }
+
+    // handle info card
+    function _handleInfoCard() {
+        setShowBasketModal(true);
+    }
+
+    // handle basket info modal
+    function _handleBasketModal(){
+        setShowBasketModal(false);
+    }
+
 
     // INLINE COMPONENT for the card details
     const Details = (props) => {
@@ -136,7 +152,7 @@ export default function Detail() {
 
             {/* custom header */}
             <CustomHeader type={1}
-                label={"Invest in Smart Beta"} />
+                label={`Invest in ${data.short_name}`} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
@@ -158,7 +174,7 @@ export default function Detail() {
                                 style={[Styles.heightWidth48, Styles.borderRadius8]} />
                             <View style={[Styles.paddingLeft12]}>
                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight18, Styles.colorBlack]}>
-                                    Smart Beta
+                                    {data.short_name}
                                 </Text>
                                 <Text style={[Styles.width236, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkishGrey]}>
                                     Lorem Ipsum has been the industry's standard ipsum.
@@ -193,7 +209,9 @@ export default function Detail() {
                     </View>
 
                     {/* invest in smart beta card */}
-                    <View style={[Styles.borderRadius16, Styles.marginHorizontal16, Styles.padding16, Styles.backgroundColorBluePurple]}>
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        onPress={_handleInfoCard}
+                        style={[Styles.borderRadius16, Styles.marginHorizontal16, Styles.padding16, Styles.backgroundColorBluePurple]}>
                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.lineHeight26, Styles.marginBottom4, Styles.colorWhite]}>
                             Why Invest in Smart Beta?
                         </Text>
@@ -205,7 +223,7 @@ export default function Detail() {
                                 View more
                             </Text>
                         </TouchableOpacity>
-                    </View>
+                    </TouchableOpacity>
 
                     {/* Progress Bar */}
                     <View style={[Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginHorizontal16, Styles.marginTop24]}>
@@ -230,6 +248,16 @@ export default function Detail() {
                             loading={apiLoading}
                             onPress={_handleInvestNow} />
                     </View>
+
+
+                    {/* basket info modal */}
+                    {
+                        (showBasketModal) &&
+                        <BasketInfoModal show={showBasketModal}
+                        onClose={_handleBasketModal} />
+                    }
+
+
                 </ScrollView>
             </KeyboardAvoidingView>
         </SafeAreaView>

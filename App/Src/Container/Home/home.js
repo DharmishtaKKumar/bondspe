@@ -47,6 +47,7 @@ export default function Home() {
     const [bannerData, setBannerData] = useState([]);  // Banner-list array
     const [kycStatus, setKycStatus] = useState(false);
     const [kycData, setKycData] = useState([]);   // KYC status related data object
+    const [basketData, setBasketData] = useState([]); // basket data
 
     // initial get signup progress data
     useEffect(() => {
@@ -149,6 +150,11 @@ export default function Home() {
 
     }
 
+    // handle basket navigation
+    function _handleBasketNavigation(data) {
+        navigation.navigate('detail', { data: data });
+    }
+
     // API  - GET: home_screen default_data
     async function _getInitialHomeData() {
         let get = true;
@@ -157,6 +163,7 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
+            console.log('home/get response >>', JSON.stringify(response.data));
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -168,6 +175,7 @@ export default function Home() {
                 setBannerData(data.banner_data);
                 setPendingGoalList(data.pending_goal);
                 setMutualFundList(data.mf_categories);
+                setBasketData(data.basket);
 
                 // update kyc-status if it's not empty
                 if (Object.keys(kyc_data).length != 0) {
@@ -211,6 +219,37 @@ export default function Home() {
         }
     }
 
+    // INLINE COMPONENT for the basket card 
+    function BasketCard(props) {
+        return (
+            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                onPress={() => { _handleBasketNavigation(props.data) }}
+                style={[Styles.borderRadius16, Styles.paddingVertical12, Styles.paddingHorizontal8, Styles.backgroundColorBlue, (props.lastItem) ? null : Styles.marginRight8]}>
+                <View style={[Styles.heightWidth38, Styles.borderRadius38, Styles.backgroundColorBlur]}>
+                    {console.log(props.lastItem)}
+                    <Image source={{ uri: props.data.icon }}
+                        resizeMode='contain'
+                        style={[Styles.flexOne, Styles.center]} />
+                </View>
+                <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.marginTop4]}>
+                    {props.data.short_name}
+                </Text>
+                <View style={[Styles.row, Styles.marginTop16]}>
+                    <View>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
+                            Avg returns
+                        </Text>
+                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkGreen]}>
+                            {props.data.returns.returns_percentage_text}
+                        </Text>
+                    </View>
+                    <Icon name={'child-arrow'}
+                        size={CONSTANTS.Width24}
+                        style={[Styles.colorWhite, Styles.transForm270, Styles.marginLeft6]} />
+                </View>
+            </TouchableOpacity>
+        )
+    }
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
@@ -268,10 +307,31 @@ export default function Home() {
                                     </View>
                             }
 
+                            {/* basket card */}
+                            <View style={[Styles.marginTop24]}>
+                                <SectionTitle title={'Invest in baskets'} />
+                                <FlatList data={basketData}
+                                    bounces={false}
+                                    showsVerticalScrollIndicator={false}
+                                    showsHorizontalScrollIndicator={false}
+                                    keyboardShouldPersistTaps={'always'}
+                                    horizontal={true}
+                                    overScrollMode={'never'}
+                                    keyExtractor={(item, i) => `key-${i}`}
+                                    contentContainerStyle={[Styles.paddingHorizontal16]}
+                                    renderItem={({ item, index }) => {
+                                        return (
+                                            <BasketCard data={item}
+                                                lastItem={basketData.length - 1 == index} />
+                                        )
+                                    }} />
+
+                            </View>
+
                             {/* kyc status card */}
                             <Fragment>
                                 {
-                                    (kycData.status != 0) &&
+                                    (kycData.status != 0 && kycData.status != null) &&
                                     <KYCStatusCard
                                         type={kycData.status}
                                         onPress={_handleKycNavigation} />

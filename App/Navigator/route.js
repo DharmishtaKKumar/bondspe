@@ -168,13 +168,7 @@ function Tabs() {
                 }
             }}>
 
-            <Tab.Screen name='detail'
-                component={Detail}
-                options={({ route }) => ({
-                    tabBarIcon: ({ tintColor, focused }) => (
-                        <TabElement index={0} isFocused={focused} />
-                    )
-                })} />
+
 
             <Tab.Screen name='home'
                 component={Home}
@@ -556,7 +550,12 @@ function SingIn() {
                         headerShown: false,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
-
+                <Stack.Screen name='detail'
+                    component={Detail}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
             </Stack.Group>
 
             <Stack.Group screenOptions={{ presentation: 'modal' }}>
