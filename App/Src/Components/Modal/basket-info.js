@@ -8,16 +8,24 @@
  */
 
 import React, { Fragment, useState } from 'react';
-import { View, Text, Modal, TouchableWithoutFeedback } from 'react-native';
+import { View, Text, Modal, TouchableWithoutFeedback, FlatList } from 'react-native';
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
+import { FundAllocationCard } from '../Cards';
 
 
 export default function BasketInfoModal(props) {
 
     // useState variable
     const [show, setShow] = useState(props.show);
+    const [data, setData] = useState(props.data);
+
+    // initial set data
+    useState(() => {
+        console.log('props data ;;=>', props.data);
+        setData(props.data);
+    }, [props.data]);
 
     // handle onclose modal
     function _onClose() {
@@ -26,16 +34,27 @@ export default function BasketInfoModal(props) {
 
     // INLINE COMPONENT 
     function Detail(props) {
+        console.log(props.title);
         return (
-            <Fragment>
-                <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.lineHeight26, Styles.colorBlack, Styles.marginTop16]}>
-                    {props.title}
-                </Text>
+            <View>
+                <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingTop16]}>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.lineHeight26, Styles.colorBlack]}>
+                        {props.title}
+                    </Text>
+                    {(props.index == 0) &&
+                        <View style={[Styles.heightWidth34, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}>
+                            <Icon name={'close'}
+                                onPress={_onClose}
+                                size={CONSTANTS.Width20}
+                                color={COLORS.BLACK} />
+                        </View>
+                    }
+                </View>
 
                 <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorDarkishGrey, Styles.marginTop16]}>
                     {props.description}
                 </Text>
-            </Fragment>
+            </View>
         )
     }
 
@@ -51,36 +70,36 @@ export default function BasketInfoModal(props) {
             </TouchableWithoutFeedback>
 
             <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.paddingHorizontal16,Styles.paddingBottom16]}>
+                <View style={[Styles.flexOne,Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
 
                     {/* modal title and close button  */}
-                    <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingTop16]}>
-                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.lineHeight26, Styles.colorBlack]}>
-                            Why Invest in Smart Beta?
-                        </Text>
-                        <View style={[Styles.heightWidth34, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}>
-                            <Icon name={'close'}
-                                onPress={_onClose}
-                                size={CONSTANTS.Width20}
-                                color={COLORS.BLACK} />
-                        </View>
-                    </View>
 
-                    {/* description  */}
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorDarkishGrey, Styles.marginTop16]}>
-                        These strategies can be used to manage risk.
-                        For example, low-volatility smart beta funds
-                        can provide a more stable investment
-                        experience, which may be appealing to
-                        risk-averse investors.
-                    </Text>
-
-                    <Detail title={'More benefits than the benchmark?'}
-                        description={'These strategies can be used to manage risk. For example, low-volatility smart beta funds can provide a more stable investment experience, which may be appealing to risk-averse investors.'} />
-
-                    <Detail title={'Why Index funds?'}
-                        description={'These strategies can be used to manage risk.For example. chart will show more details'} />
-
+                    <FlatList data={data}
+                        bounces={false}
+                        showsVerticalScrollIndicator={false}
+                        showsHorizontalScrollIndicator={false}
+                        keyboardShouldPersistTaps={'always'}
+                        horizontal={false}
+                        overScrollMode={'never'}
+                        keyExtractor={(item, i) => `key-${i}`}
+                        renderItem={({ item, index }) => {
+                            console.log('this is data ::=>', item,index);
+                            return (
+                                <View>
+                                    <Detail index={index}
+                                        title={item.title}
+                                        description={item.description} />
+                                    {
+                                        (item.allocation != null) &&
+                                        < View style={[Styles.paddingTop16]}>
+                                            <FundAllocationCard data={item.allocation}
+                                                type={3}
+                                                enableHorizontalMargin={false} />
+                                        </View>
+                                    }
+                                </View>
+                            )
+                        }} />
                 </View>
 
             </View>

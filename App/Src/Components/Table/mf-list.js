@@ -64,12 +64,12 @@ export default function MFTable(props) {
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => { _handleFundDetail(item) }}
                                 style={[Styles.flexSix]}>
-                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack,]}>
-                                    {item.fundName}
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack,]}>
+                                    {(item.fundName) ? item.fundName : item.scheme_name}
                                 </Text>
                             </TouchableOpacity>
-                            <Text style={[Styles.flexThree, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.textAlignCenter]}>
-                                {item.allocation}
+                            <Text style={[Styles.flexThree, Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.textAlignCenter]}>
+                                {(item.allocation) ? item.allocation :item.percentage}%
                             </Text>
                             {
                                 (props.type == 1) &&
