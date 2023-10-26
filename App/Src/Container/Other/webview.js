@@ -50,20 +50,26 @@ export default function Webview(props) {
             setTimeout(() => {
                 setPaymentSuccesModalStatus(true);
             }, 1600);
+        } else if (props.route.params.title == 'Create Bank Mandate for SIP') {
+            if (status == 'SUCCESS') {
+                Toast.show({type: 'success', text1: 'Your mandate got created successfully'});
+            } else if (status == 'FAILURE') {
+                Toast.show({type: 'failure', text1: "Failed to create mandate"});
+            }
         }
     };
 
     //  handle create mandate success             =>  [ on complete create bank mandate ]
-    // function _onFinishMandate() {
-    //     if (props.route.params?.navigateId) {   // navigate to 'navigatioId'
-    //         let nav_id= props.route.params?.navigateId;
-    //         navigation.navigate(`${nav_id}`, {
-    //             // create_mandate: true,
-    //             // additional_investment: props.route.params?.paramsData?.additionalInvestment
-    //         } );
-    //     } else 
-    //         navigation.goBack();
-    // };
+    function _onFinishMandate() {
+        if (props.route.params?.navigateId) {   // navigate to 'navigatioId'
+            let nav_id= props.route.params?.navigateId;
+            navigation.navigate(`${nav_id}`, {
+                // create_mandate: true,
+                // additional_investment: props.route.params?.paramsData?.additionalInvestment
+            } );
+        } else 
+            navigation.goBack();
+    };
 
     // handle order modal
     function _handelOrderModal(type) {
@@ -122,9 +128,11 @@ export default function Webview(props) {
                                         setMandateStatus(true);
                                     };
 
-                                    // if (title !== 'Account setup') {
-                                    //     _onFinishMandate();
-                                    // }
+                                    if (title === 'Create Bank Mandate for SIP') {
+                                        setTimeout(() => {
+                                            _onFinishMandate();
+                                        }, 2000);
+                                    }
                                 }, 1200);
                             } else if (url.length > 1 &&  url_status == 'FAILURE') {
                                 setTimeout(() => {

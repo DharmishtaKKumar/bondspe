@@ -150,7 +150,7 @@ export default function OrdersListing(props) {
         setPageLoadingStatus(true);
         _getOrderList();
         _getFilterData();
-    },[])
+    },[]);
 
     useEffect(()=> {
         if (!pageLoading) {
@@ -253,7 +253,7 @@ export default function OrdersListing(props) {
 
             {/* tab bar */}
              {/*!pageLoading && Styles.flexGrowOne  */}
-            <View style={[]}>
+            <View>
                 <CustomTab data={TAB}
                     spaceAround={true}
                     type={2}
@@ -312,7 +312,7 @@ export default function OrdersListing(props) {
                             }}
                             ListEmptyComponent={() => {
                                 return (
-                                    <View style={[Styles.flexGrowOne, {backgroundColor: 'red'}]}>
+                                    <View style={[Styles.flexGrowOne]}>
                                         <EmptyScreen
                                             image={require("../../../Assets/images/empty_screen.png")}
                                             title={"No result found !"}
