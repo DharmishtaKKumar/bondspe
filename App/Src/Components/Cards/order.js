@@ -20,24 +20,16 @@ export default function OrderCard(props) {
     const navigation = useNavigation();
 
     //useState variables
-    const [data, setData] = useState(props.data);
+    const [data, setData] = useState([]);
 
     useEffect(() => {
         setData(props.data);
     }, []);
 
+
     const _handleNavigation = () => {
         navigation.navigate('orderDetail', {
-            data: {
-                image: props.data.image,
-                title: props.data.title,
-                ind: props.data.ind,
-                date: props.data.date,
-                amount: props.data.amount,
-                type: props.data.type,
-                payment: props.data.payment,
-                order: props.data.order
-            }
+            data: data
         })
     }
 
@@ -58,7 +50,7 @@ export default function OrderCard(props) {
                                         size={CONSTANTS.Width16}
                                         style={[Styles.paddingRight8]} />
                                     :
-                                    props.status == 'Pending' ?
+                                    (props.status == 'Processing') || (props.status == 'Partially Success') ?
 
                                         <Icon name={'clock'}
                                             color={COLORS.ORANGE_YELLOW}
@@ -73,7 +65,7 @@ export default function OrderCard(props) {
 
                             }
 
-                            <Text style={[Styles.fontSize14, Styles.paddingTop2, Styles.lineHeight22, props.status == 'Failed' ? [Styles.colorTomatoRed] : props.status == 'Pending' ? [Styles.colorOrangeYellow] : [Styles.colorGreen], Styles.poppinsMedium]}>
+                            <Text style={[Styles.fontSize14, Styles.paddingTop2, Styles.lineHeight22, props.status == 'Failed' ? [Styles.colorTomatoRed] : ((props.status == 'Processing') || (props.status == 'Partially Success')) ? [Styles.colorOrangeYellow] : [Styles.colorGreen], Styles.poppinsMedium]}>
                                 {props.status}
                             </Text>
                         </View>
@@ -98,17 +90,20 @@ export default function OrderCard(props) {
         <View style={[Styles.paddingHorizontal16]}>
             <View style={[Styles.borderRadius16, Styles.marginBottom16, Styles.backgroundColorSmokeWhite]}>
                 <View style={[Styles.row,Styles.alignItemsCenter,Styles.paddingTop16,Styles.paddingHorizontal18]}>
-                    <Image source={props.data.image}
-                        style={[Styles.heightWidth44]} />
+                    {
+                        (data?.icon != null) &&
+                            <Image source={{uri: data.icon}}
+                                style={[Styles.heightWidth44]} />
+                    }
 
-                    <View style={[Styles.flexOne, Styles.paddingLeft8, Styles.alignSelfCenter]}>
+                    <View style={[Styles.flexOne, Styles.alignSelfCenter, (data?.icon != null) && Styles.paddingLeft8]}>
                         <Text style={[Styles.fontSize14, Styles.poppinsSemiBold, Styles.lineHeight24, Styles.colorBlack]}>
-                            {props.data.title}
+                            {data.name}
                         </Text>
                     </View>
 
-                    {
-                        (props.icon == true) &&
+                    {   // for Goal related orders
+                        (props.icon == true) &&  // data.icon will be 'null' for Fund related order
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => _handleNavigation()}>
                             <Icon name={'child-arrow'}
@@ -124,10 +119,10 @@ export default function OrderCard(props) {
                         <Details
                             type={1}
                             title={'Date: '}
-                            value={props.data.date} />
+                            value={data.order_date} />
                         <View style={[Styles.borderRadius16, Styles.backgroundColorMixedBlue, Styles.paddingHorizontal8,Styles.paddingVertical4, Styles.center]}>
                             <Text style={[Styles.fontSize12,Styles.lineHeight16, Styles.poppinsMedium, Styles.colorWhite]}>
-                                {props.data.ind}
+                                {data.order_no}
                             </Text>
                         </View>
                     </View>
@@ -138,19 +133,19 @@ export default function OrderCard(props) {
                         <View style={[Styles.row, Styles.paddingHorizontal16, Styles.spaceBetween]}>
                             <Details title={'Amount'}
                                 symbol={`₹`}
-                                value={props.data.amount} />
+                                value={data.amount != null ? data.amount : '-'} />
                             <Details title={'Type'}
-                                value={props.data.type} />
+                                value={data.type != null ? data.type : '-'} />
                             <Details title={'NAV'}
-                                value={props.data.nav} />
+                                value={data.nav != null ? data.nav : '-'} />
                         </View>
                         :
                         <View style={[Styles.row, Styles.paddingHorizontal16, Styles.spaceBetween]}>
                             <Details title={'Amount'}
                                 symbol={`₹`}
-                                value={props.data.amount} />
+                                value={data.amount != null ? data.amount : '-'} />
                             <Details title={'Type'}
-                                value={props.data.type} />
+                                value={data.type != null ? data.type : '-'} />
                         </View>
 
                 }
@@ -161,24 +156,24 @@ export default function OrderCard(props) {
 
                 <View style={[Styles.spaceBetween, Styles.row, Styles.padding16]}>
                     <Details title={'Payment status'}
-                        status={props.data.payment}
+                        status={data.payment_status}
                         type={2} />
                     <Details title={'Order status'}
-                        status={props.data.order}
+                        status={data.order_status}
                         type={2} />
                 </View>
 
                 {
-                    (props.data.order == 'Failed') &&
-                    <View style={[Styles.paddingHorizontal16, Styles.row, Styles.alignItemsCenter, Styles.backgroundColorPeach, Styles.borderRadius24, Styles.marginHorizontal16, Styles.paddingVertical8, Styles.marginBottom16]}>
-                        <Icon name={'info-circle'}
-                            color={COLORS.TOMATO_RED}
-                            size={CONSTANTS.Width20}
-                            style={[Styles.paddingRight8]} />
-                        <Text style={[Styles.fontSize12, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorTomatoRed]}>
-                            Failed due to server problem
-                        </Text>
-                    </View>
+                    (data.payment_status == 'Failed') &&
+                        <View style={[Styles.paddingHorizontal16, Styles.row, Styles.alignItemsCenter, Styles.backgroundColorPeach, Styles.borderRadius24, Styles.marginHorizontal16, Styles.paddingVertical8, Styles.marginBottom16]}>
+                            <Icon name={'info-circle'}
+                                color={COLORS.TOMATO_RED}
+                                size={CONSTANTS.Width20}
+                                style={[Styles.paddingRight8]} />
+                            <Text style={[Styles.fontSize12, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorTomatoRed]}>
+                                {data.failure_reason}
+                            </Text>
+                        </View>
                 }
             </View>
         </View >
