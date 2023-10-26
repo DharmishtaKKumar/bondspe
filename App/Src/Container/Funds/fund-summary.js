@@ -385,7 +385,29 @@ export default function FundSummary(props) {
             console.log("submit::"+ JSON.stringify(params), JSON.stringify(response));
 
             if (response.status_code == 200) {
-                setShoModal(true);
+                // setShoModal(true);
+                if (response.data.payment_url != null) {
+                    navigation.navigate("webview", {
+                        url: response.data.payment_url,
+                        title: 'Payment',
+                        // successUrl: "https://mira-money-payment.netlify.app?status=SUCCESS",
+                        // failUrl: "https://mira-money-payment.netlify.app?status=FAILURE",
+                        // navigateId: "orders",
+                        // isGoback: false,
+                        paramsData: {
+                            // goalId: goalId,
+                            // lumpsum: lumpsumAmount,
+                            // sip: sipAmount,
+                            // mandateStatus: false,
+                            // additionalInvestment: additionalInvestmentStatus,
+                            // basket: (basket === "Optima") ? "BASKET_ONE" : "BASKET_TWO",
+                            // paymentType : paymentMethod == 1 ? "NETBANKING" : "UPI",
+                            // date: sipDate,
+                            // calculated_sip: calculatedSipAmount,
+                            // isInvested: isEdit
+                        },
+                    });
+                }
                 setApiLoading(false);
             } else {
                 setApiLoading(false);

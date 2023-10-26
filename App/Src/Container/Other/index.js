@@ -17,5 +17,6 @@ import UpdatePhoneModal from "./update-phone";
 import Reports from "./reports";
 import ConnectivityError from "./connectivity-error";
 import FundPortfolio from "./fund-portfolio";
+import Webview from "./webview";
 
-export { Refer, Nominees, AboutUs, Calculators, Support, CreateTicket, FAQ, UpdatePhoneModal, Reports, ConnectivityError, FundPortfolio };
+export { Refer, Nominees, AboutUs, Calculators, Support, CreateTicket, FAQ, UpdatePhoneModal, Reports, ConnectivityError, FundPortfolio, Webview };
