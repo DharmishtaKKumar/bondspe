@@ -8,7 +8,8 @@
 */
 
 import React, { useEffect, useState, useRef } from "react";
-import { View, Text, SafeAreaView, TouchableOpacity, FlatList, ScrollView, ActivityIndicator } from "react-native";
+import { View, Text, TouchableOpacity, FlatList, ScrollView, ActivityIndicator } from "react-native";
+import SafeAreaView from "react-native-safe-area-view";
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 
@@ -137,21 +138,25 @@ export default function OrdersListing(props) {
 
     // useState variable
     const [pageLoading, setPageLoadingStatus] = useState(true);
+    const [apiLoading, setAPILoadingStatus] = useState(false);
     const [selectedTab, setSelectedTab] = useState(0);
     const [filterModalVisible, setFilterModalVisible] = useState(false);
-    const [selectedFilterId, setSelectedFilterId] = useState([null]);
+    const [orderFilterData, setOrderFilterData] = useState(null);
+    const [selectedFilterId, setSelectedFilterId] = useState(null);
     const [goalOrderList, setGoalOrderList] = useState([]);
     const [fundOrderList, setFundOrderList] = useState([]);
     
     useEffect(()=> {
         setPageLoadingStatus(true);
         _getOrderList();
-    },[])
+        _getFilterData();
+    },[]);
 
     useEffect(()=> {
         if (!pageLoading) {
             setPageLoadingStatus(true);
             _getOrderList();
+            _getFilterData();
         }
     },[selectedTab])
 
@@ -165,8 +170,9 @@ export default function OrdersListing(props) {
         setFilterModalVisible(status);
     }
 
-    const _handleChangeFilter = (id) => {
-        setSelectedFilterId(id);
+    const _handleChangeFilter = (selected_list) => {
+        // console.log('selected ||', selected_list);
+        setSelectedFilterId(selected_list);
     };
 
     // API : get order-List
@@ -207,8 +213,36 @@ export default function OrdersListing(props) {
         }
     };
 
+    // API : get order filter data
+    async function _getFilterData() {
+        setAPILoadingStatus(true);
+        let is_get = true;
+        let api = 'order/filter-data';
+        let params = null
+
+
+        try {
+            let response = await Service(is_get, api, params);
+            console.log("order-filter-dat ||",JSON.stringify(response) );
+            
+            if (response.status_code == 200) {
+                let data= response.data;
+
+                setOrderFilterData(data)
+                setAPILoadingStatus(false);
+            } else if (response.status_code == 400) {
+                // Toast.show({ type: 'failure', text1: response.message });
+                setAPILoadingStatus(false);
+            }
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setAPILoadingStatus(false);
+        }
+    };
+
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}>
+        <SafeAreaView forceInset={CONSTANTS.forceInset}
+            style={[Styles.container]}>
 
             {/* status bar */}
             <Statusbar />
@@ -219,7 +253,7 @@ export default function OrdersListing(props) {
 
             {/* tab bar */}
              {/*!pageLoading && Styles.flexGrowOne  */}
-            <View style={[]}>
+            <View>
                 <CustomTab data={TAB}
                     spaceAround={true}
                     type={2}
@@ -253,52 +287,47 @@ export default function OrdersListing(props) {
                             </TouchableOpacity>
                         </View>
 
-                        <ScrollView bounces={false}
-                            overScrollMode={'never'}
-                            showsVerticalScrollIndicator={false}>
+                        <FlatList data={(selectedTab == 0) ? goalOrderList : fundOrderList}  
+                            bounces={false}
+                            showsHorizontalScrollIndicator={false}
+                            showsVerticalScrollIndicator={false}
+                            style={[Styles.flexOne, Styles.paddingTop16]}
+                            contentContainerStyle={[ Styles.flexGrowOne, Styles.paddingBottom32]}
+                            overScrollMode="never"
+                            keyExtractor={(item, i) => `key-${i}`}
+                            renderItem={({ item, index }) => {
+                                return (
+                                    <View style={[Styles.flexOne]}>
+                                        {
+                                            selectedTab == 0 ?
+                                                <OrderCard data={item}
+                                                    icon={true} />
+                                                :
+                                                <OrderCard data={item}
+                                                    fund={true} />
+                                        }
 
-                            <View style={[Styles.flexOne, Styles.paddingTop16, Styles.paddingBottom32]}>
-                                <FlatList data={(selectedTab == 0) ? goalOrderList : fundOrderList}  
-                                    bounces={false}
-                                    showsHorizontalScrollIndicator={false}
-                                    showsVerticalScrollIndicator={false}
-                                    overScrollMode="never"
-                                    keyExtractor={(item, i) => `key-${i}`}
-                                    renderItem={({ item, index }) => {
-                                        return (
-                                            <View style={[Styles.flexOne]}>
-                                                {
-                                                    selectedTab == 0 ?
-                                                        <OrderCard data={item}
-                                                            icon={true} />
-                                                        :
-                                                        <OrderCard data={item}
-                                                            fund={true} />
-                                                }
-
-                                            </View>
-                                        )
-                                    }}
-                                    ListEmptyComponent={() => {
-                                        return (
-                                            <View style={[Styles.flexOne]}>
-                                                <EmptyScreen
-                                                    image={require("../../../Assets/images/empty_screen.png")}
-                                                    title={"No result found !"}
-                                                    message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
-                                            </View>
-                                        )
-                                    }} 
-                                    />
-                            </View>
-                        </ScrollView>
+                                    </View>
+                                )
+                            }}
+                            ListEmptyComponent={() => {
+                                return (
+                                    <View style={[Styles.flexGrowOne]}>
+                                        <EmptyScreen
+                                            image={require("../../../Assets/images/empty_screen.png")}
+                                            title={"No result found !"}
+                                            message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                                    </View>
+                                )
+                            }} 
+                            />
                     </>
             }
 
             {/* order filter modal*/}
             {
                 (filterModalVisible) == true &&
-                <OrderFilterModal
+                <OrderFilterModal data={orderFilterData}
                     show={filterModalVisible}
                     onClose={() => _closeFilterModal(false)}
                     selectedId={selectedFilterId}
