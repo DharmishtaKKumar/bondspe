@@ -207,7 +207,7 @@ export default function FundDetail(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params, auth_token);
-            console.log('response of scheme details', JSON.stringify(response.data));
+            // console.log('response of scheme details', JSON.stringify(response.data));
             if (response.status_code == 200) {
                 setFundData(response.data);
                 setHoldingsData(response.data.portfolio.holdings.slice(0, 6));
@@ -622,3 +622,8 @@ export default function FundDetail(props) {
         </SafeAreaView >
     )
 }
+
+// setting default props
+FundDetail.defaultProps = {
+    status : false
+ };
