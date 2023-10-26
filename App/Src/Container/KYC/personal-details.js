@@ -582,7 +582,6 @@ export default function PersonalDetails(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console
             if (response.status_code == 200) {
                 setApiLoading(false);
                 _showOtpInput();

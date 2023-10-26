@@ -1,0 +1,109 @@
+
+/**
+ * File : basket-info.js
+ * Description: basket-info modal
+ * Auth url:https://evoqins.com
+ * Integration:NA
+ * Version:V1.1
+ */
+
+import React, { Fragment, useState } from 'react';
+import { View, Text, Modal, TouchableWithoutFeedback, FlatList } from 'react-native';
+
+// manual import
+import { Styles, CONSTANTS, COLORS } from '../../../Theme';
+import { FundAllocationCard } from '../Cards';
+
+
+export default function BasketInfoModal(props) {
+
+    // useState variable
+    const [show, setShow] = useState(props.show);
+    const [data, setData] = useState(props.data);
+
+    // initial set data
+    useState(() => {
+        console.log('props data ;;=>', props.data);
+        setData(props.data);
+    }, [props.data]);
+
+    // handle onclose modal
+    function _onClose() {
+        props.onClose();
+    }
+
+    // INLINE COMPONENT 
+    function Detail(props) {
+        console.log(props.title);
+        return (
+            <View>
+                <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingTop16]}>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.lineHeight26, Styles.colorBlack]}>
+                        {props.title}
+                    </Text>
+                    {(props.index == 0) &&
+                        <View style={[Styles.heightWidth34, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}>
+                            <Icon name={'close'}
+                                onPress={_onClose}
+                                size={CONSTANTS.Width20}
+                                color={COLORS.BLACK} />
+                        </View>
+                    }
+                </View>
+
+                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorDarkishGrey, Styles.marginTop16]}>
+                    {props.description}
+                </Text>
+            </View>
+        )
+    }
+
+
+    return (
+        <Modal
+            animationType={"fade"}
+            transparent={true}
+            visible={show}>
+
+            <TouchableWithoutFeedback onPress={_onClose}>
+                <View style={[Styles.backgroundColorBlur, Styles.flexOne]} />
+            </TouchableWithoutFeedback>
+
+            <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                <View style={[Styles.flexOne,Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+
+                    {/* modal title and close button  */}
+
+                    <FlatList data={data}
+                        bounces={false}
+                        showsVerticalScrollIndicator={false}
+                        showsHorizontalScrollIndicator={false}
+                        keyboardShouldPersistTaps={'always'}
+                        horizontal={false}
+                        overScrollMode={'never'}
+                        keyExtractor={(item, i) => `key-${i}`}
+                        renderItem={({ item, index }) => {
+                            console.log('this is data ::=>', item,index);
+                            return (
+                                <View>
+                                    <Detail index={index}
+                                        title={item.title}
+                                        description={item.description} />
+                                    {
+                                        (item.allocation != null) &&
+                                        < View style={[Styles.paddingTop16]}>
+                                            <FundAllocationCard data={item.allocation}
+                                                type={3}
+                                                enableHorizontalMargin={false} />
+                                        </View>
+                                    }
+                                </View>
+                            )
+                        }} />
+                </View>
+
+            </View>
+
+        </Modal>
+    )
+}

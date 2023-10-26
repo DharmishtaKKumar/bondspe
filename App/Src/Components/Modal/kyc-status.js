@@ -60,7 +60,7 @@ export default function KYCStatusModal(props) {
                                 style={[Styles.width173, Styles.height156, Styles.marginTop8]} />
                             {/* title */}
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize20, Styles.marginTop24,
-                            (type == 1) ? Styles.colorBlack : Styles.colorDarkGreen]}>
+                            (type == 1) ?  Styles.colorDarkGreen:Styles.colorLightRed]}>
                                 {(props.kycStatus) ? [(type == 1) ? 'Congratulations!' : 'Failed'] : props.title}
                             </Text>
 

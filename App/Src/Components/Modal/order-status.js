@@ -1,7 +1,7 @@
 /*
- *   File : sip-calender.js
+ *   File : order-status.js
  *   Author URI : https://evoqins.com
- *   Description : modal component for sip date picker
+ *   Description : order-status modal
  *   Integrations : null
  *   Version : v1.1
  */
