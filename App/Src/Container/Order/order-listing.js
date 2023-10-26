@@ -223,7 +223,7 @@ export default function OrdersListing(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            // console.log("order-filter-dat ||",JSON.stringify(response) );
+            console.log("order-filter-dat ||",JSON.stringify(response) );
             
             if (response.status_code == 200) {
                 let data= response.data;

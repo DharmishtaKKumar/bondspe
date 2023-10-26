@@ -31,7 +31,7 @@ export default function InvestedSipCard(props) {
     }, [])
 
 
-    const _cancelSip = () => {
+    const _onCancelSip = () => {
         setCancelSipmodal(true)
     }
 
@@ -44,8 +44,15 @@ export default function InvestedSipCard(props) {
         })
     };
 
-    const _closeCancelSipModal = (status) => {
-        setCancelSipmodal(status);
+    const _closeCancelSipModal = (status, sip_id) => {
+        if (status == 'CANCEL') {
+            setCancelSipmodal(status);
+        };
+
+        if (status == 'CONTINUE') {
+            props.onCancelSip(sip_id);
+            setCancelSipmodal(status);
+        }
     }
 
     //  INLINE COMPONENT for the card details
@@ -90,20 +97,20 @@ export default function InvestedSipCard(props) {
                         {/* fund or goal name */}
                         <View style={[Styles.flexOne, Styles.paddingLeft8]}>
                             <Text style={[Styles.fontSize14, Styles.poppinsSemiBold, Styles.lineHeight24, Styles.colorBlack]}>
-                                {props.data.title}
+                                {props.data.name}
                             </Text>
                         </View>
                     </View>
 
                     <View style={[Styles.row, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.paddingTop16]}>
-                        <Details title={'Created on'}
+                        <Details title={'Created on'}   //TODO: created_date to be updated
                             value={props.data.created} />
 
                         <View style={[Styles.width1, Styles.backgroundColorLightViolet, Styles.height18, Styles.marginTop16]} />
 
                         <Details title={'Next SIP date'}
                             titleStyle={[Styles.colorGreen]}
-                            value={props.data.sipdate} />
+                            value={props.data.next_sip_date} />
                     </View>
                     {/* line */}
                     < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16]} />
@@ -130,7 +137,7 @@ export default function InvestedSipCard(props) {
                                 label={'Cancel SIP'}
                                 loading={apiLoading}
                                 isDisabled={false}
-                                onPress={() => _cancelSip()} />
+                                onPress={() => _onCancelSip()} />
                         </View>
 
                         <View style={[Styles.flexOne]}>
@@ -147,7 +154,8 @@ export default function InvestedSipCard(props) {
             {
                 cancelSipmodal == true &&
                 <CancelSIPModal show={cancelSipmodal}
-                    onClose={() => _closeCancelSipModal(false)} />
+                    data={data}
+                    onClose={_closeCancelSipModal} />
             }
         </View>
     )

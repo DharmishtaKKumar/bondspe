@@ -70,8 +70,8 @@ export default function OrderFilterModal(props) {
     //useState variables
     const [visible, setVisible] = useState(props.show);
     const [selectedGoal, setSelectedGoal] = useState(null);
-    const [selectedPayment, setSelectedPayment] = useState([null]);
-    const [selectedType, setSelectedType] = useState([null]);
+    const [selectedPayment, setSelectedPayment] = useState(null);
+    const [selectedType, setSelectedType] = useState(null);
     const [apiLoading, setApiLoading] = useState(false);
     const [selectedId, setSelectedId] = useState(props.selectedId);
     const [data, setData] = useState(props.data);
@@ -91,25 +91,25 @@ export default function OrderFilterModal(props) {
     const _onSelectPayment = (id, is_active) => {
         //selection of All 
         if (id == null) {
-            setSelectedPayment([null]);
+            setSelectedPayment(null);
             return false;
         }
         if (is_active == true) {
             //remove of ids
-            let item_id = selectedPayment.indexOf(id);
-            let new_arr = [...selectedPayment];
+            let item_id = selectedPayment != null && selectedPayment.indexOf(id);
+            let new_arr = (selectedPayment != null && selectedPayment.length > 0) ? [...selectedPayment] : [];
             new_arr.splice(item_id, 1);
 
-            new_arr.length == 0 ? setSelectedPayment([null]) : setSelectedPayment(new_arr);
+            new_arr.length == 0 ? setSelectedPayment(null) : setSelectedPayment(new_arr);
         } else {
             //selection of ids
-            let new_arr = [...selectedPayment];
+            let new_arr = (selectedPayment != null && selectedPayment.length > 0) ? [...selectedPayment] : [];
             let select_all = new_arr.includes(null);
             if (select_all) {
                 new_arr.splice(0, 1);
             }
             new_arr.push(id);
-            new_arr.length == data.payment_status.length - 1 ? setSelectedPayment([null]) : setSelectedPayment(new_arr);
+            new_arr.length == data.payment_status.length - 1 ? setSelectedPayment(null) : setSelectedPayment(new_arr);
         }
     }
 
@@ -117,19 +117,19 @@ export default function OrderFilterModal(props) {
     const _onSelectGoal = (id, is_active) => {
         //selection of All 
         if (id == null) {
-            setSelectedGoal([null]);
+            setSelectedGoal(null);
             return false;
         }
         if (is_active == true) {
             //remove of ids
-            let item_id = selectedGoal.indexOf(id);
-            let new_arr = [...selectedGoal];
+            let item_id = selectedGoal != null && selectedGoal.indexOf(id);
+            let new_arr = (selectedGoal != null && selectedGoal.length > 0) ? [...selectedGoal] : [];
             new_arr.splice(item_id, 1);
 
-            new_arr.length == 0 ? setSelectedGoal([null]) : setSelectedGoal(new_arr);
+            new_arr.length == 0 ? setSelectedGoal(null) : setSelectedGoal(new_arr);
         } else {
             //selection of ids
-            let new_arr = [...selectedGoal];
+            let new_arr = (selectedGoal != null && selectedGoal.length > 0) ? [...selectedGoal] : [];
             let select_all = new_arr.includes(null);
             if (select_all) {
                 new_arr.splice(0, 1);
@@ -145,25 +145,25 @@ export default function OrderFilterModal(props) {
     const _onSelectType = (id, is_active) => {
        //selection of All 
         if (id == null) {
-            setSelectedType([null]);
+            setSelectedType(null);
             return false;
         }
         if (is_active == true) {
             //remove of ids
-            let item_id = selectedType.indexOf(id);
-            let new_arr = [...selectedType];
+            let item_id = (selectedType != null) && selectedType.indexOf(id);
+            let new_arr = (selectedType != null && selectedType.length > 0) ? [...selectedType] : [];
             new_arr.splice(item_id, 1);
 
-            new_arr.length == 0 ? setSelectedType([null]) : setSelectedType(new_arr);
+            new_arr.length == 0 ? setSelectedType(null) : setSelectedType(new_arr);
         } else {
             //selection of ids
-            let new_arr = [...selectedType];
+            let new_arr = (selectedType != null && selectedType.length > 0) ? [...selectedType] : [];
             let select_all = new_arr.includes(null);
             if (select_all) {
                 new_arr.splice(0, 1);
             }
             new_arr.push(id);
-            new_arr.length == data.order_status.length - 1 ? setSelectedType([null]) : setSelectedType(new_arr);
+            new_arr.length == data.order_type.length - 1 ? setSelectedType(null) : setSelectedType(new_arr);
         }
     }
 
@@ -183,7 +183,7 @@ export default function OrderFilterModal(props) {
         props.onChangeFilter({
             goals: (selectedGoal != null && selectedGoal.length > 0) ? selectedGoal : null,
             payment_status: (selectedPayment != null && selectedPayment.length > 0) ? selectedPayment : null,
-            order_status: (selectedType != null && selectedType.length > 0) ? selectedType : null,
+            order_type: (selectedType != null && selectedType.length > 0) ? selectedType : null,
         });
         props.onClose();
     }
@@ -284,7 +284,7 @@ export default function OrderFilterModal(props) {
                         </View>
 
                         {/* type */}
-                        <FlatList data={data.order_status}
+                        <FlatList data={data.order_type}
                             horizontal={true}
                             keyExtractor={(item, i) => `key-${i}`}
                             showsHorizontalScrollIndicator={false}

@@ -211,64 +211,29 @@ export default function Listing() {
         }
     },[]);
 
-    useEffect(()=>{
-        if (!pageLoading) {
-            if (selectedTabs === 0) {   // active list
-                _getActiveSipList();
-            } else if (selectedTabs === 1) {    // executed list
-                _getExecutedSipList();
-            } else {    // cancelled list
-                // _getCancelledSipList();
-            }
-        }
-    },[selectedTabs])
 
     //handling the selection of tab
     const _handleSelectTab = (id) => {
         setSelectedTabs(id);
+
+        if (id === 0) {   // active list
+            activeSipData.length = 0;
+            setActiveSipData([]);
+            _getActiveSipList();
+        } else if (id === 1) {    // executed list
+            executedSipData.length = 0;
+            setExecutedSipData([]);
+            _getExecutedSipList();
+        } else {    // cancelled list
+            cancelledSipData.length = 0;
+            setCancelledSipData([]);
+            // _getCancelledSipList();
+        };
     }
 
-    // API : get order-List
-    // async function _getSipList() {
-    //     let is_get = false;
-    //     let api = 'order/list';
-    //     let params = {
-    //         is_goal: (selectedTab == 0) ? true : false      // 'is_goal'={true}  => Goal level  || 'is_goal'={false} => Fund level
-    //     };
-
-
-    //     try {
-    //         let response = await Service(is_get, api, params);
-    //         // console.log("order-list ||", {params}, JSON.stringify(response) );
-            
-    //         if (response.status_code == 200) {
-    //             let data= response.data;
-                
-                
-    //             if (selectedTab == 0) {
-    //                 let goal_list = data.length > 0 ? data.map(item => [...item.data]) : [];
-    //                 let merged_goal_array = [].concat(...goal_list);  
-    //                 setGoalOrderList(merged_goal_array);
-
-    //             } else {
-    //                 let fund_order_list = data.length > 0 ? data.map(item => [...item.data]) : [];
-    //                 let merged_fund_order = [].concat(...fund_order_list);
-    //                 setFundOrderList(merged_fund_order);
-    //             }
-    //             setPageLoadingStatus(false);
-    //         } else if (response.status_code == 400) {
-    //             // Toast.show({ type: 'failure', text1: response.message });
-    //             setPageLoadingStatus(false);
-    //         }
-    //     } catch (err) {
-    //         console.log('Something went wrong while fetching data. ', err);
-    //         setPageLoadingStatus(false);
-    //     }
-    // };
 
     // API - Get Active sip_list
 	async function _getActiveSipList() {
-        console.log(" hieeeeee  ");
         let get= true;
         let api= 'sip/active-list';
         let params = null
@@ -283,7 +248,10 @@ export default function Listing() {
             } else {
                 setActiveSipData([]);
                 setPageLoadingStatus(false);
-                Toast.show({ type: 'failure', text1: response.message });
+
+                if (response.status_code != 400) {
+                    Toast.show({ type: 'failure', text1: response.message });
+                }
 				// 401
 			}
             setPageLoadingStatus(false);
@@ -309,7 +277,10 @@ export default function Listing() {
             } else {
                 setExecutedSipData([]);
                 setPageLoadingStatus(false);
-                Toast.show({ type: 'failure', text1: response.message });
+
+                if (response.status_code != 400) {
+                    Toast.show({ type: 'failure', text1: response.message });
+                }
 				// 401
 			}
             setPageLoadingStatus(false);
@@ -334,7 +305,9 @@ export default function Listing() {
     //             setPageLoadingStatus(false);
     //         } else {
     //             setPageLoadingStatus(false);
-    //              Toast.show({ type: 'failure', text1: response.message });
+    //              if (response.status_code != 400) {
+                        // Toast.show({ type: 'failure', text1: response.message });
+                    // }
 	// 			// 401
 	// 		}
     //         setPageLoadingStatus(false);
@@ -343,6 +316,35 @@ export default function Listing() {
     //         console.log('err', err);  
     //     }
     // };
+
+    // API - Cancel sip
+	async function _cancelSip(id) {
+        setPageLoadingStatus(true);
+        let get= false;
+        let api= 'sip/cancel';
+        let params = {
+            sip_id: id
+        }
+
+        try {
+            let response = await Service(get, api, params);
+            console.log("respo cancell !!!!   ||", {params}, JSON.stringify(response));
+
+            if (response.status_code == 200) {
+                activeSipData.length = 0;
+                setActiveSipData([]);
+                _getActiveSipList();
+                Toast.show({ type: 'success', text1: 'SIP cancelled successfully' });
+            } else {
+                setPageLoadingStatus(false);
+                Toast.show({ type: 'failure', text1: response.message });
+				// 401
+			}
+        } catch (err) {
+            setPageLoadingStatus(false);
+            console.log('err', err);  
+        }
+    };
 
     return (
         <SafeAreaView forceInset={CONSTANTS.forceInset}
@@ -382,7 +384,8 @@ export default function Listing() {
                                 keyExtractor={(item, i) => `key-${i}`}
                                 renderItem={({ item }) => {
                                     return (
-                                        <InvestedSipCard data={item} />
+                                        <InvestedSipCard data={item} 
+                                            onCancelSip={_cancelSip}/>
                                     )
                                 }}
                                 ListEmptyComponent={() => {

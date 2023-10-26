@@ -27,8 +27,10 @@ export default function FilterChip(props) {
     }, [props.chip]);
 
     useEffect(() => {
-        let is_active = props.selections.includes(props.type ==1 ? chip.amc_code : chip.id);
-        setIsActive(is_active);
+        if (props.selections != null) {     
+            let is_active = props.selections.includes(props.type ==1 ? chip.amc_code : chip.id);
+            setIsActive(is_active);
+        }
     }, [props.selections])
 
     const _selectChip = (id) => {
