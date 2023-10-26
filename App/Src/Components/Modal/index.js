@@ -25,13 +25,14 @@ import AccountProof from "./account-proof";
 import RelationModal from "./relation";
 import KYCStatusModal from "./kyc-status";
 import TaxProofModal from "./tax-proof";
+import VerifyRedeemOTPModal from "./verify-redeem-otp";
 import PortfolioModal from "./portfolio";
 import ExternalFundOtp from "./externalfund-otp";
-
+import BasketInfoModal from "./basket-info";
 
 export {
     WelcomeModal, AMCFilterModal, FundSortModal, FundMangerModal, SIPDatesModal, OrderStatusModal,
     CustomCalender, OrderFilterModal, IndexFundModal, HoldingsFilterModal, Occupation, IncomeSource, Country, State, AddressProof
-    , AccountProof, RelationModal, KYCStatusModal, TaxProofModal, PortfolioModal, ExternalFundOtp
+    , AccountProof, RelationModal, KYCStatusModal,TaxProofModal,VerifyRedeemOTPModal,  PortfolioModal, ExternalFundOtp,BasketInfoModal
 }
 

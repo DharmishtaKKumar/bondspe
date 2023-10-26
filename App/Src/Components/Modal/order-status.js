@@ -1,7 +1,7 @@
 /*
- *   File : sip-calender.js
+ *   File : order-status.js
  *   Author URI : https://evoqins.com
- *   Description : modal component for sip date picker
+ *   Description : order-status modal
  *   Integrations : null
  *   Version : v1.1
  */
@@ -18,8 +18,8 @@ export default function OrderStatusModal(props) {
 
 
     // handle  modal
-    function _handleModal(){
-        props.onClose();
+    function _handleModal(val){
+        props.onClose(val);
     }
 
     return (
@@ -43,14 +43,17 @@ export default function OrderStatusModal(props) {
                                 {(type == 1) ? 'Payment successful' : (type == 2) ? 'Payment  failed' : 'Payment Pending'}
                             </Text>
                             <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.colorDarkishGrey, Styles.marginTop8, Styles.textAlignCenter, Styles.paddingHorizontal16]}>
-                                {(type == 1) ? 'Your order is in the process; it will reflect in your account in T+3 days.' :
-                                    (type == 2) ? 'Your payment has been failed.Please try again' :
-                                        'Your order is in the process; it will reflect in your account in T+3 days.'}
+                                {
+                                    (props.message) ? props.message :
+                                        (type == 1) ? 'Your order is in the process; it will reflect in your account in T+3 days.' :
+                                            (type == 2) ? 'Your payment has been failed.Please try again' :
+                                                'Your order is in the process; it will reflect in your account in T+3 days.'
+                                }
                             </Text>
                         </View>
                         <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24]}>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={_handleModal}
+                                onPress={()=> _handleModal(1)}
                                 style={[Styles.width160, Styles.height48, Styles.borderWidth1,
                                 Styles.borderRadius24, Styles.borderColorTealishBlue, Styles.center]}>
                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18, Styles.colorBlack, Styles.paddingVertical6]}>
@@ -58,11 +61,11 @@ export default function OrderStatusModal(props) {
                                 </Text>
                             </TouchableOpacity>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={_handleModal}
+                                onPress={() => _handleModal(2)}
                                 style={[Styles.width160, Styles.height48, Styles.borderWidth1, Styles.borderRadius24,
                                 Styles.center, Styles.backgroundColorBlue]}>
                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18, Styles.colorWhite, Styles.paddingVertical6]}>
-                                    Dashboard
+                                    Home
                                 </Text>
                             </TouchableOpacity>
                         </View>

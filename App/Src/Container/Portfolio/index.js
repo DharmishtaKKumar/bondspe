@@ -8,6 +8,8 @@
 */
 
 import Portfolio from "./portfolio";
+import FundRedeem from "./fund-redeem";
 import ExternalFundsModal from "./external-portfolio";
 
-export {Portfolio, ExternalFundsModal}
+export { Portfolio, FundRedeem, ExternalFundsModal }
+

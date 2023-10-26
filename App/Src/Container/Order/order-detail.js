@@ -7,12 +7,14 @@
 */
 
 import React, { useEffect, useState } from "react";
-import { View, Text, Image, SafeAreaView, FlatList, ScrollView, TouchableOpacity } from "react-native";
+import { View, Text, Image, FlatList, ScrollView, TouchableOpacity, ActivityIndicator } from "react-native";
+import SafeAreaView from "react-native-safe-area-view";
 import { useNavigation } from "@react-navigation/native";
 
 
 //manual imports
-import { Styles, CONSTANTS } from "../../../Theme";
+import { Service } from "../../../Service";
+import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { CustomHeader } from "../../Components/Header";
 import { OrderCard } from "../../Components/Cards";
 
@@ -49,16 +51,61 @@ export default function OrderDetail(props) {
 
     // useState variables
     const [orderDetail, setOrderDetail] = useState(props.route.params.data);
+    const [fundData, setFundData] = useState(null);
+    const [pageLoading, setPageLoadingStatus] = useState(true);
 
-    useEffect(() => {
-        setOrderDetail(props.route.params.data);
-    }, [props.route.params.data]);
+    // useEffect(() => {
+    //     setOrderDetail(props.route.params.data);
+    // }, [props.route.params.data]);
+
+    useEffect(()=> {
+        setPageLoadingStatus(true);
+        _getOrderDetail();
+    },[])
 
 
     // handle fund card navigation
-    function _handleNavigation() {
-        navigation.navigate('fundDetail');
+    function _handleNavigation(mf_id) {
+        navigation.navigate('fundDetail', {fundId: mf_id, status: false});
     }
+
+    // API : get order-List
+    async function _getOrderDetail() {
+        let is_get = false;
+        let api = 'order/detail';
+        let params = {
+            order_id: orderDetail.order_id,     // 'is_goal'={true}  => Goal level  || 'is_goal'={false} => Fund level,     orderDetail.order_id
+        };
+
+
+        try {
+            let response = await Service(is_get, api, params);
+            // console.log("order-details ||", JSON.stringify(response) );
+            
+            if (response.status_code == 200) {
+                let data= response.data;
+                let order_summary= data.summary;
+                let fund_list= data.funds;
+
+
+                if (Object.keys(order_summary).length != 0) {
+                    setOrderDetail(order_summary);
+				};
+
+                if (Object.keys(fund_list).length != 0) {
+                    setFundData(fund_list);
+				};
+
+                setPageLoadingStatus(false);
+            } else if (response.status_code == 400) {
+                // Toast.show({ type: 'failure', text1: response.message });
+                setPageLoadingStatus(false);
+            }
+        } catch (error) {
+            console.log('api error || order/detail');
+            setPageLoadingStatus(false);
+        }
+    };
 
     // INLINE COMPONENET for the fund card details
     const Details = (props) => {
@@ -74,9 +121,41 @@ export default function OrderDetail(props) {
                             {props.symbol} {''}
                         </Text>
                     }
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight22, props.value == 'Successful' ? [Styles.colorGreen] : [Styles.colorBlack]]}>
-                        {props.value}
-                    </Text>
+
+                    {
+                        (props.status === true) ?
+                            <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                {
+                                    props.status == 'Failed' ?
+                                        <Icon name={'close-circle'}
+                                            color={COLORS.TOMATO_RED}
+                                            size={CONSTANTS.Width16}
+                                            style={[Styles.paddingRight4]} />
+                                        :
+                                        (props.status == 'Processing') || (props.status == 'Partially Success') ?
+
+                                            <Icon name={'clock'}
+                                                color={COLORS.ORANGE_YELLOW}
+                                                size={CONSTANTS.Width16}
+                                                style={[Styles.paddingRight4]} />
+                                            :
+
+                                            <Icon name={'valid-check'}
+                                                color={COLORS.DARK_GREEN}
+                                                size={CONSTANTS.Width16}
+                                                style={[Styles.paddingRight4]} />
+
+                                }
+
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.paddingTop2, Styles.lineHeight22, props.value == 'Failed' ? [Styles.colorTomatoRed] : ((props.value == 'Processing') || (props.value == 'Partially Success')) ? [Styles.colorOrangeYellow] : [Styles.colorGreen]]}>
+                                    {props.value}
+                                </Text>
+                            </View>
+                        :
+                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorBlack]}>
+                                {props.value}
+                            </Text>
+                    }
                 </View>
             </View >
         )
@@ -87,16 +166,17 @@ export default function OrderDetail(props) {
         return (
             <View style={[Styles.marginTop16, Styles.paddingVertical16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}>
                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16]}>
-                    <Image source={data.image}
-                        style={[Styles.heightWidth44]} />
+                    <Image source={{uri: data.icon}}
+                        style={[Styles.heightWidth44]} 
+                        resizeMode={'contain'}/>
 
                     <View style={[Styles.flexOne, Styles.paddingLeft8]}>
                         <Text style={[Styles.fontSize14, Styles.lineHeight20, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                            {data.title}
+                            {data.fund_name}
                         </Text>
                     </View>
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={_handleNavigation}>
+                            onPress={()=> _handleNavigation(data.mf_id)}>
                             <Icon name={'child-arrow'}
                                 size={CONSTANTS.Width24}
                                 style={[Styles.colorBlack, Styles.transForm270, Styles.marginLeft16]} />
@@ -125,67 +205,74 @@ export default function OrderDetail(props) {
                         <Details type={2}
                             title={'NAV'}
                             symbol={`₹`}
-                            value={data.nav} />
+                            value={data.nav_value} />
                     </View>
                     <View style={[Styles.width100]}>
                         <Details type={2}
                             title={'Transaction ID'}
-                            value={data.transaction} />
+                            value={data.transaction_id} />
                     </View>
                 </View>
 
                 <View style={[Styles.row, Styles.paddingTop16, Styles.paddingHorizontal16, Styles.spaceBetween]}>
                     <Details type={2}
                         title={'Allocated date'}
-                        value={data.allocated} />
+                        value={data.portfolio_updated} />
 
                     <Details type={2}
                         title={'Order status'}
-                        value={data.order} />
+                        status={true}
+                        value={data.order_status} />
                 </View>
             </View>
         )
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne]}>
-            <View style={[Styles.backgroundColorWhite]}>
+        <SafeAreaView forceInset={CONSTANTS.forceInset}
+            style={[Styles.container]}>
 
                 {/* order detail title */}
                 <CustomHeader
                     type={1}
                     label={"Order details"} />
+                {
+                    (pageLoading) ?
+                        <View style={[Styles.flexOne, Styles.center]}>
+                            <ActivityIndicator color={COLORS.BLUE}
+                                size={CONSTANTS.Width24} />
+                        </View>
+                    :
+                        <ScrollView bounces={false}
+                            overScrollMode={'never'}
+                            showsVerticalScrollIndicator={false}>
 
-                <ScrollView bounces={false}
-                    overScrollMode={'never'}
-                    showsVerticalScrollIndicator={false}>
+                            {/* order detail card */}
+                            <View style={[Styles.paddingTop16]}>
+                                <OrderCard data={orderDetail} />
+                            </View>
 
-                    {/* order detail card */}
-                    <View style={[Styles.paddingTop16]}>
-                        <OrderCard data={orderDetail} />
-                    </View>
+                            {/* invest card */}
+                            <View style={[Styles.paddingHorizontal16, Styles.paddingBottom162]}>
+                                <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlack]}>
+                                    {`Funds(${fundData.length})`}
+                                </Text>
 
-                    {/* invest card */}
-                    <View style={[Styles.paddingHorizontal16, Styles.paddingBottom162]}>
-                        <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlack]}>
-                            Funds(2)
-                        </Text>
+                                <FlatList data={fundData}
+                                    bounces={false}
+                                    showsHorizontalScrollIndicator={false}
+                                    showsVerticalScrollIndicator={false}
+                                    overScrollMode="never"
+                                    keyExtractor={(item, i) => `key-${i}`}
+                                    renderItem={({ item, index }) => {
+                                        return (
+                                            <Funds data={item} />
+                                        )
+                                    }} />
 
-                        <FlatList data={FUND}
-                            bounces={false}
-                            showsHorizontalScrollIndicator={false}
-                            showsVerticalScrollIndicator={false}
-                            overScrollMode="never"
-                            keyExtractor={(item, i) => `key-${i}`}
-                            renderItem={({ item, index }) => {
-                                return (
-                                    <Funds data={item} />
-                                )
-                            }} />
-
-                    </View>
-                </ScrollView>
-            </View>
+                            </View>
+                        </ScrollView>
+                }
         </SafeAreaView>
     )
 }

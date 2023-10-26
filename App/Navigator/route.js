@@ -25,7 +25,7 @@ import { EditSip, Listing } from '../Src/Container/SIP';
 import { OrderDetail, OrdersListing } from '../Src/Container/Order';
 import { Profile, AccountSettings, Notification } from '../Src/Container/Profile';
 import { ConnectivityError, CreateTicket, Nominees, Refer, Reports, Support } from '../Src/Container/Other';
-import { ExternalFundsModal, Portfolio } from '../Src/Container/Portfolio';
+import { ExternalFundsModal, Portfolio, FundRedeem } from '../Src/Container/Portfolio';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin } from '../Src/Container/Auth';
 import { Store } from '../Store';
 import { COLORS, CONSTANTS } from '../Theme';
@@ -33,8 +33,9 @@ import DrawerContent from './Drawer/drawer-content';
 import { TabElement } from './Tab';
 import { Address, BankDetails, KycSummary, NomineeDetail, VerifyPan, PersonalDetails, IpvScreen } from '../Src/Container/KYC';
 import { PersonalFinance, RiskAssessment, SelfEvaluation, RiskScore } from '../Src/Container/Risk-Profiling';
-import { AboutUs, Calculators, FAQ } from '../Src/Container/Other';
+import { AboutUs, Calculators, FAQ, Webview } from '../Src/Container/Other';
 import { HomeGoal, GoalSummary, CarGoal, EmergencyFund, KidsEducationGoal } from '../Src/Container/Goals';
+import { Detail } from '../Src/Container/Basket';
 
 // hide warnings
 LogBox.ignoreAllLogs();
@@ -167,6 +168,13 @@ function Tabs() {
                 }
             }}>
 
+            {/* <Tab.Screen name='detail'
+                component={Detail}
+                options={({ route }) => ({
+                    tabBarIcon: ({ tintColor, focused }) => (
+                        <TabElement index={0} isFocused={focused} />
+                    )
+                })} /> */}
 
             <Tab.Screen name='home'
                 component={Home}
@@ -310,254 +318,285 @@ function Unlock() {
 function SingIn() {
     return (
         <Stack.Navigator headerShown='none'>
-            <Stack.Screen name='DrawerScreen'
-                component={DrawerScreen}
-                options={{
-                    headerShown: false,
-                    gestureEnabled: true,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='fundDetail'
-                component={FundDetail}
-                options={{
-                    headerShown: false,
-                    gestureEnabled: true,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='fundSummary'
-                component={FundSummary}
-                options={{
-                    headerShown: false,
-                    gestureEnabled: true,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
+            <Stack.Group>
+                <Stack.Screen name='DrawerScreen'
+                    component={DrawerScreen}
+                    options={{
+                        headerShown: false,
+                        gestureEnabled: true,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='fundDetail'
+                    component={FundDetail}
+                    options={{
+                        headerShown: false,
+                        gestureEnabled: true,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='fundSummary'
+                    component={FundSummary}
+                    options={{
+                        headerShown: false,
+                        gestureEnabled: true,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
 
-            <Stack.Screen name='verifypan'
-                component={VerifyPan}
-                options={{
-                    headerShown: false,
-                    gestureEnabled: true,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
+                <Stack.Screen name='verifypan'
+                    component={VerifyPan}
+                    options={{
+                        headerShown: false,
+                        gestureEnabled: true,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
 
-            <Stack.Screen name='kycSummary'
-                component={KycSummary}
-                options={{
-                    headerShown: false,
-                    gestureEnabled: true,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
+                <Stack.Screen name='kycSummary'
+                    component={KycSummary}
+                    options={{
+                        headerShown: false,
+                        gestureEnabled: true,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
 
-            <Stack.Screen name='personalDetails'
-                component={PersonalDetails}
-                options={{
-                    headerShown: false,
-                    gestureEnabled: true,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
+                <Stack.Screen name='personalDetails'
+                    component={PersonalDetails}
+                    options={{
+                        headerShown: false,
+                        gestureEnabled: true,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
 
-            <Stack.Screen name='addressDetail'
-                component={Address}
-                options={{
-                    headerShown: false,
-                    gestureEnabled: true,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='ipvScreen'
-                component={IpvScreen}
-                options={{
-                    headerShown: false,
-                    gestureEnabled: true,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
+                <Stack.Screen name='addressDetail'
+                    component={Address}
+                    options={{
+                        headerShown: false,
+                        gestureEnabled: true,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='ipvScreen'
+                    component={IpvScreen}
+                    options={{
+                        headerShown: false,
+                        gestureEnabled: true,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
 
-            <Stack.Screen name='bankDetail'
-                component={BankDetails}
-                options={{
-                    headerShown: false,
-                    gestureEnabled: true,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
+                <Stack.Screen name='bankDetail'
+                    component={BankDetails}
+                    options={{
+                        headerShown: false,
+                        gestureEnabled: true,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
 
-            <Stack.Screen name='nomineeDetail'
-                component={NomineeDetail}
-                options={{
-                    headerShown: false,
-                    gestureEnabled: true,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
+                <Stack.Screen name='nomineeDetail'
+                    component={NomineeDetail}
+                    options={{
+                        headerShown: false,
+                        gestureEnabled: true,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
 
-            <Stack.Screen name='manageSip'
-                component={Listing}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='orders'
-                component={OrdersListing}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='orderDetail'
-                component={OrderDetail}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='editSip'
-                component={EditSip}
-                options={{
-                    cardStyle: {
-                        backgroundColor: COLORS.MODAL
-                    },
-                    presentation: 'transparentModal',
-                    headerShown: false,
-                    cardOverlayEnabled: false,
-                    ...TransitionPresets.ModalSlideFromBottomIOS
-                }} />
-            <Stack.Screen name='external-portfolio'
-                component={ExternalFundsModal}
-                options={{
-                    cardStyle: {
-                        backgroundColor: COLORS.MODAL
-                    },
-                    presentation: 'transparentModal',
-                    headerShown: false,
-                    cardOverlayEnabled: false,
-                    ...TransitionPresets.ModalSlideFromBottomIOS
-                }} />
-            <Stack.Screen name='profile'
-                component={Profile}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='reports'
-                component={Reports}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='accountSettings'
-                component={AccountSettings}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='notification'
-                component={Notification}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='refer'
-                component={Refer}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='aboutUs'
-                component={AboutUs}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='faqPage'
-                component={FAQ}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='nominees'
-                component={Nominees}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='personalFinance'
-                component={PersonalFinance}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='riskAssessment'
-                component={RiskAssessment}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='selfEvaluation'
-                component={SelfEvaluation}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='riskScore'
-                component={RiskScore}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='calculator'
-                component={Calculators}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='homeGoal'
-                component={HomeGoal}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='carGoal'
-                component={CarGoal}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='emergencyFund'
-                component={EmergencyFund}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='kidsEducation'
-                component={KidsEducationGoal}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='support'
-                component={Support}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='goalSummary'
-                component={GoalSummary}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='connectivityError'
-                component={ConnectivityError}
-                options={{
-                    headerShown: false,
-                    ...TransitionPresets.SlideFromRightIOS
-                }} />
-            <Stack.Screen name='createTicket'
-                component={CreateTicket}
-                options={{
-                    cardStyle: {
-                        backgroundColor: COLORS.MODAL
-                    },
-                    presentation: 'transparentModal',
-                    headerShown: false,
-                    cardOverlayEnabled: false,
-                    ...TransitionPresets.ModalSlideFromBottomIOS
-                }} />
+                <Stack.Screen name='manageSip'
+                    component={Listing}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='orders'
+                    component={OrdersListing}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='orderDetail'
+                    component={OrderDetail}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='editSip'
+                    component={EditSip}
+                    options={{
+                        cardStyle: {
+                            backgroundColor: COLORS.MODAL
+                        },
+                        presentation: 'transparentModal',
+                        headerShown: false,
+                        cardOverlayEnabled: false,
+                        ...TransitionPresets.ModalSlideFromBottomIOS
+                    }} />
+                <Stack.Screen name='external-portfolio'
+                    component={ExternalFundsModal}
+                    options={{
+                        cardStyle: {
+                            backgroundColor: COLORS.MODAL
+                        },
+                        presentation: 'transparentModal',
+                        headerShown: false,
+                        cardOverlayEnabled: false,
+                        ...TransitionPresets.ModalSlideFromBottomIOS
+                    }} />
+                <Stack.Screen name='profile'
+                    component={Profile}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='reports'
+                    component={Reports}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='accountSettings'
+                    component={AccountSettings}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='notification'
+                    component={Notification}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='refer'
+                    component={Refer}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='aboutUs'
+                    component={AboutUs}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='faqPage'
+                    component={FAQ}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='webview'
+                    component={Webview}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='nominees'
+                    component={Nominees}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='personalFinance'
+                    component={PersonalFinance}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='riskAssessment'
+                    component={RiskAssessment}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='selfEvaluation'
+                    component={SelfEvaluation}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='riskScore'
+                    component={RiskScore}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='calculator'
+                    component={Calculators}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='homeGoal'
+                    component={HomeGoal}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='carGoal'
+                    component={CarGoal}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='emergencyFund'
+                    component={EmergencyFund}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='kidsEducation'
+                    component={KidsEducationGoal}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='support'
+                    component={Support}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='goalSummary'
+                    component={GoalSummary}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='connectivityError'
+                    component={ConnectivityError}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='detail'
+                    component={Detail}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+            </Stack.Group>
+
+            <Stack.Group screenOptions={{ presentation: 'modal' }}>
+
+                <Stack.Screen name='createTicket'
+                    component={CreateTicket}
+                    options={{
+                        cardStyle: {
+                            backgroundColor: COLORS.RED
+                        },
+                        presentation: 'transparentModal',
+                        headerShown: false,
+                        cardOverlayEnabled: false,
+                        ...TransitionPresets.ModalSlideFromBottomIOS
+                    }} />
+
+                <Stack.Screen name='fundRedeem'
+                    component={FundRedeem}
+                    options={{
+                        cardStyle: {
+                            backgroundColor: COLORS.RED
+                        },
+                        presentation: 'transparentModal',
+                        headerShown: false,
+                        cardOverlayEnabled: false,
+                        ...TransitionPresets.ModalSlideFromBottomIOS
+                    }} />
+            </Stack.Group>
+
         </Stack.Navigator>
     )
 }

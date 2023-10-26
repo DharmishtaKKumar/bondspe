@@ -15,6 +15,15 @@ export default StyleSheet.create({
 	flexTwo: {
 		...BASE.flexTwo,
 	},
+	flexThree: {
+		...BASE.flexThree,
+	},
+	flexSix: {
+		...BASE.flexSix,
+	},
+	flexSeven: {
+		...BASE.flexSeven,
+	},
 	flex30: {
 		...BASE.flex30
 	},
@@ -317,17 +326,23 @@ export default StyleSheet.create({
 	backgroundColorFuzzyRed: {
 		...BASE.backgroundColorFuzzyRed
 	},
-	backgroundColorHoneydew:{
+	backgroundColorHoneydew: {
 		...BASE.backgroundColorHoneydew
 	},
-	backgroundColorDarkGreen:{
+	backgroundColorDarkGreen: {
 		...BASE.backgroundColorDarkGreen
 	},
-	backgroundColorToastGreen:{
+	backgroundColorToastGreen: {
 		...BASE.backgroundColorToastGreen
 	},
-	backgroundColorToastRed:{
+	backgroundColorToastRed: {
 		...BASE.backgroundColorToastRed
+	},
+	backgroundColorBluePurple: {
+		...BASE.backgroundColorBluePurple
+	},
+	backgroundCOlorTitanWhite: {
+		...BASE.backgroundCOlorTitanWhite
 	},
 
 
@@ -1033,6 +1048,9 @@ export default StyleSheet.create({
 	marginLeft73: {
 		...BASE.marginLeft73
 	},
+	marginLeft75: {
+		...BASE.marginLeft75
+	},
 	marginLeft210: {
 		...BASE.marginLeft210
 	},
@@ -1449,6 +1467,9 @@ export default StyleSheet.create({
 	width96: {
 		...BASE.width96
 	},
+	width97: {
+		...BASE.width97
+	},
 	width98: {
 		...BASE.Width98
 	},
@@ -1463,6 +1484,9 @@ export default StyleSheet.create({
 	},
 	width106: {
 		...BASE.Width106
+	},
+	width107: {
+		...BASE.width107
 	},
 	width110: {
 		...BASE.Width110
@@ -1569,7 +1593,7 @@ export default StyleSheet.create({
 	width267: {
 		...BASE.width267
 	},
-	width268:{
+	width268: {
 		...BASE.width268
 	},
 	width263: {
@@ -2138,6 +2162,9 @@ export default StyleSheet.create({
 	maxWidth114: {
 		...BASE.maxWidth114
 	},
+	width272: {
+		...BASE.width272
+	},
 	width270: {
 		...BASE.width270
 	},
@@ -2168,10 +2195,10 @@ export default StyleSheet.create({
 	borderColorTopaz: {
 		...BASE.borderColorTopaz
 	},
-	borderColorRed:{
+	borderColorRed: {
 		...BASE.borderColorRed
 	},
-	borderColorGreen:{
+	borderColorGreen: {
 		...BASE.borderColorGreen
 	},
 

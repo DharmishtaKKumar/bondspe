@@ -10,12 +10,16 @@
 
 import React, { useEffect, useState } from "react";
 import { View, Text, Image, TouchableOpacity } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 
 //manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../Button";
 
 export default function PortfolioCard(props) {
+
+    // navigation variable
+    const navigation = useNavigation();
 
     //useState variables
     const [portfolio, setPortfolio] = useState(props.portfolio);
@@ -29,7 +33,7 @@ export default function PortfolioCard(props) {
 
     // handle redeem
     function _handleRedeem() {
-        console.log();
+        navigation.navigate('fundRedeem');
     }
 
     // handle invest more

@@ -12,33 +12,34 @@ import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, TouchableOpacity
 import { useNavigation } from "@react-navigation/native";
 
 // manual import
-import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { Styles, CONSTANTS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { CustomHeader } from "../../Components/Header";
 import { AmountTextInput, CustomerSlider, SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { _formatToRupees } from "../../../Helper/converter";
-import { ProgressBarCard } from "../../Components/Cards";
+import { FundAllocationCard } from "../../Components/Cards";
 import { RiskometerChart } from "../../Components/Chart";
+import { MFTable } from "../../Components/Table";
 
 // demo data
 const DEMO_DATA = [
     {
         id: 1,
         label: 'Large cap',
-        allocation: '45%',
+        allocation: '45',
         colour: '#1C359F'
     },
     {
         id: 2,
         label: 'Mid cap',
-        allocation: '25%',
+        allocation: '25',
         colour: '#8B9EEB'
     },
     {
         id: 3,
         label: 'Small cap',
-        allocation: '30%',
+        allocation: '30',
         colour: '#C5CEF5'
     }
 ];
@@ -71,31 +72,31 @@ const FUND_ALLOCATION_DATA = [
     {
         id: 1,
         fundName: 'Franklin India Flex cap Fund Direct Growth',
-        allocation: '40%',
+        allocation: '40',
         amount: '40000'
     },
     {
         id: 2,
         fundName: 'Union Flex Cap Fund Direct Growth',
-        allocation: '25%',
+        allocation: '25',
         amount: '25000'
     },
     {
         id: 3,
         fundName: 'Franklin India Flex cap Fund Direct Growth',
-        allocation: '15%',
+        allocation: '15',
         amount: '15000'
     },
     {
         id: 4,
         fundName: 'Franklin India Flex cap Fund Direct Growth',
-        allocation: '40%',
+        allocation: '40',
         amount: '40000'
     },
     {
         id: 5,
         fundName: 'Franklin India Flex cap Fund Direct Growth',
-        allocation: '40%',
+        allocation: '40',
         amount: '40000'
     },
 ]
@@ -121,7 +122,6 @@ export default function GoalSummary(props) {
     const [lumpsumAmountError, setLumpsumAmountError] = useState('');
     const [tenure, setTenure] = useState(15);
     const [riskScoreValue, setRiskScoreValue] = useState(73);
-
 
 
     // text input functions for focus
@@ -157,8 +157,8 @@ export default function GoalSummary(props) {
     // handle calculation
     function _handleInvestNow() {
         navigation.navigate('fundSummary', {
-            data: {
-            }
+            lumpsum: parseInt(lumpsumAmount) || 0,
+            sip: parseInt(sipAmount) || 0,
         });
     }
 
@@ -266,7 +266,7 @@ export default function GoalSummary(props) {
 
                                 {/* sip amount input */}
                                 <AmountTextInput id={'sip_amount'}
-                                    type ={1}
+                                    type={1}
                                     label={'Monthly SIP amount'}
                                     placeHolder={'5000'}
                                     value={sipAmount}
@@ -284,7 +284,7 @@ export default function GoalSummary(props) {
 
                                 {/* lumpsum amount input */}
                                 <AmountTextInput id={'lumpsum_amount'}
-                                    type ={1}
+                                    type={1}
                                     label={'Lumpsum amount'}
                                     placeHolder={'5000'}
                                     value={lumpsumAmount}
@@ -352,62 +352,25 @@ export default function GoalSummary(props) {
 
                                 {/* Progress Bar */}
                                 <View style={[Styles.width328, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.center]}>
-                                    <ProgressBarCard data={DEMO_DATA}
+                                    <FundAllocationCard data={DEMO_DATA}
                                         enableHorizontalMargin={true} />
                                 </View>
 
-                                <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.marginTop16, Styles.marginBottom38]}>
-                                    <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter, Styles.paddingVertical16]}>
-                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, { flex: 6 }]}>
-                                            Fund name
-                                        </Text>
-                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.textAlignCenter, { flex: 3 }]}>
-                                            Allocation
-                                        </Text>
-                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.textAlignCenter, { flex: 3 }]}>
-                                            Amount
-                                        </Text>
-                                    </View>
 
-                                    <FlatList data={FUND_ALLOCATION_DATA}
-                                        bounces={false}
-                                        showsVerticalScrollIndicator={false}
-                                        showsHorizontalScrollIndicator={false}
-                                        horizontal={false}
-                                        overScrollMode={'never'}
-                                        keyExtractor={(item, i) => `key-${i}`}
-                                        renderItem={({ item }) => {
+                                {/* fund allocation card */}
 
-                                            return (
-                                                <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter, Styles.marginBottom16]}>
-                                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                        onPress={() => { _handleFundDetail(item) }}
-                                                        style={{ flex: 6 }}>
-                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack,]}>
-                                                            {item.fundName}
-                                                        </Text>
-                                                    </TouchableOpacity>
-                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.textAlignCenter, { flex: 3 }]}>
-                                                        {item.allocation}
-                                                    </Text>
-                                                    <Text style={[Styles.interMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.textAlignCenter, { flex: 3 }]}>
-                                                        ₹
-                                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack]}>
-                                                            {_formatToRupees(item.amount)}
-                                                        </Text>
-
-                                                    </Text>
-                                                </View>
-                                            )
-                                        }} />
-
+                                <View style={[Styles.marginTop16]}> 
+                                    <MFTable data={FUND_ALLOCATION_DATA}
+                                        type={1} />
                                 </View>
+
+
                             </View>
                         }
                     </View>
 
                     {/* handle calculation button */}
-                    <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                    <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.paddingTop36]}>
                         <PrimaryButton label={"Invest now"}
                             loading={null}
                             onPress={() => _handleInvestNow()} />

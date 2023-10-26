@@ -96,8 +96,10 @@ const TYPES = [
 
 export default function Portfolio(props) {
 
+    // navigation variables
     const navigation = useNavigation();
 
+    // useState variables
     const [holdingsModalVisible, setHoldingsModalVisible] = useState(false);
     const [portfolioModalVisible, setPortfolioModalVisible] = useState(false);
     const [selectedId, setSelectedId] = useState(null);
@@ -126,12 +128,17 @@ export default function Portfolio(props) {
     // holding filter ID
     const _handleChangeFilter = async (id) => {
         setTypeId(id);
-        // console.log('type', id)
     }
 
 
     const _handleOrder = () => {
         navigation.navigate('orders')
+    }
+
+    // handle redeem
+    function _handleRedeem() {
+        navigation.navigate('fundRedeem');
+
     }
 
     const _handleSelection = (item) => {
@@ -232,6 +239,24 @@ export default function Portfolio(props) {
 
                             </View>
 
+                        {/* portfolio card 
+                        <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
+                            <FlatList data={HOLDINGS}
+                                bounces={false}
+                                overScrollMode={'never'}
+                                showsVerticalScrollIndicator={false}
+                                keyExtractor={(item, i) => `key-${i}`}
+                                renderItem={({ item, index }) => {
+                                    return (
+                                        <View style={[Styles.flexOne, Styles.paddingBottom16]}>
+                                            <PortfolioCard portfolio={item}
+                                                onPress={_handleRedeem} />
+                                        </View>
+                                    )
+                                }}
+                            />
+                        </View>
+                        */}
                             {/* portfolio card */}
                             <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
                                 <FlatList data={HOLDINGS}

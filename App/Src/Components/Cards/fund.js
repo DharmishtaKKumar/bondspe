@@ -3,7 +3,7 @@
     File: fund.js
     Description: fund card 
     Author URI : https://evoqins.com
-    Integration: NA
+    Integration: @react-navigation/native
     Version: V1.1
 */
 
@@ -25,6 +25,7 @@ function FundCard(props) {
     const [data, setData] = useState(props.data);
     const [type, setType] = useState(props.type);
 
+    // set initial data
     useEffect(() => {
         setData(props.data);
         setType(props.type);
@@ -35,6 +36,7 @@ function FundCard(props) {
         navigation.navigate('fundDetail', { fundId: id });
     }
 
+    // INLINE COMPONENT for the card details
     const Details = (props) => {
         return (
             <View>
@@ -69,7 +71,7 @@ function FundCard(props) {
 
                         {/* image */}
                         <Image source={{ uri: (data.logo) ? data.logo : `${data.image}` }}
-                            style={[Styles.borderRadius8,(type == 3) ? [Styles.heightWidth48, Styles.alignSelfFlexStart] : [Styles.heightWidth38, Styles.alignSelfFlexStart]]}
+                            style={[Styles.borderRadius8, (type == 3) ? [Styles.heightWidth48, Styles.alignSelfFlexStart] : [Styles.heightWidth38, Styles.alignSelfFlexStart]]}
                             resizeMode='contain' />
 
                         {/* title */}
@@ -77,13 +79,13 @@ function FundCard(props) {
 
                             <Text style={[Styles.poppinsSemiBold, Styles.flexOne, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter1]}
                                 numberOfLines={2}>
-                                {props.type === 2 ? data.scheme_name : data.amc_name}
+                                {data.scheme_name}
                             </Text>
 
                             {
                                 (type == 1) &&
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    style= {[Styles.justifyCenter]}
+                                    style={[Styles.justifyCenter]}
                                     onPress={() => _handleNavigation(data.mf_id)}>
                                     <Icon name={'child-arrow'}
                                         size={CONSTANTS.Width24}
@@ -97,11 +99,14 @@ function FundCard(props) {
 
                     {/* equity and small cap button */}
                     <View style={[Styles.row, Styles.marginVertical8, (type == 3) ? [Styles.paddingLeft70] : [Styles.paddingLeft62]]}>
-                        <Chip name= {data.asset_category}
+                        <Chip name={data.asset_category}
                             disabled={true} />
                         <View style={[Styles.marginLeft8]}>
-                            <Chip name={data.asset_sub_category}
-                                disabled={true} />
+                            {(type != 2) &&
+                                (data.option_name != null) &&
+                                <Chip name={data.option_name}
+                                    disabled={true} />
+                            }
                         </View>
                     </View>
 
@@ -123,7 +128,7 @@ function FundCard(props) {
                                         value={data.returns?.returns_percentage_text}
                                         year={`(${data.returns?.tenure_text})`} />
 
-                                    <Image source={require('../../../Assets/images/high-risk.png')}
+                                    <Image source={{ uri: (data.risk_icon) }}
                                         style={[Styles.height36, Styles.width55]}
                                         resizeMode='cover' />
                                 </View>

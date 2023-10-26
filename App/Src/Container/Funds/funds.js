@@ -154,7 +154,8 @@ function Funds() {
 
         try {
             let response = await Service(is_get, api, params, auth_token);
-            
+            console.log('explore fund list :: =>', response, params);
+
             if (response.status_code == 200) {
                 setFundData(fund_data.concat(response.data.funds));
                 setPageLoading(false);
@@ -184,7 +185,7 @@ function Funds() {
 
         try {
             let response = await Service(is_get, api, params, auth_token);
-            // console.log('!!!! _handleSearch Search???', { params }, JSON.stringify(response));
+            console.log('!!!! _handleSearch Search???', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 setSearchResult([...response.data.funds]);
                 setApiLoading(false);
