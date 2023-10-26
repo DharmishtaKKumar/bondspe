@@ -69,10 +69,12 @@ export default function OrderFilterModal(props) {
 
     //useState variables
     const [visible, setVisible] = useState(props.show);
-    const [selectedPayment, setSelectedPayment] = useState([null]);
-    const [selectedType, setSelectedType] = useState([null]);
+    const [selectedGoal, setSelectedGoal] = useState(null);
+    const [selectedPayment, setSelectedPayment] = useState(null);
+    const [selectedType, setSelectedType] = useState(null);
     const [apiLoading, setApiLoading] = useState(false);
     const [selectedId, setSelectedId] = useState(props.selectedId);
+    const [data, setData] = useState(props.data);
 
 
     // initial handle show filter modal
@@ -89,25 +91,51 @@ export default function OrderFilterModal(props) {
     const _onSelectPayment = (id, is_active) => {
         //selection of All 
         if (id == null) {
-            setSelectedPayment([null]);
+            setSelectedPayment(null);
             return false;
         }
         if (is_active == true) {
             //remove of ids
-            let item_id = selectedPayment.indexOf(id);
-            let new_arr = [...selectedPayment];
+            let item_id = selectedPayment != null && selectedPayment.indexOf(id);
+            let new_arr = (selectedPayment != null && selectedPayment.length > 0) ? [...selectedPayment] : [];
             new_arr.splice(item_id, 1);
 
-            new_arr.length == 0 ? setSelectedPayment([null]) : setSelectedPayment(new_arr);
+            new_arr.length == 0 ? setSelectedPayment(null) : setSelectedPayment(new_arr);
         } else {
             //selection of ids
-            let new_arr = [...selectedPayment];
+            let new_arr = (selectedPayment != null && selectedPayment.length > 0) ? [...selectedPayment] : [];
             let select_all = new_arr.includes(null);
             if (select_all) {
                 new_arr.splice(0, 1);
             }
             new_arr.push(id);
-            new_arr.length == STATUS.length - 1 ? setSelectedPayment([null]) : setSelectedPayment(new_arr);
+            new_arr.length == data.payment_status.length - 1 ? setSelectedPayment(null) : setSelectedPayment(new_arr);
+        }
+    }
+
+    // handle selection goals list status filter
+    const _onSelectGoal = (id, is_active) => {
+        //selection of All 
+        if (id == null) {
+            setSelectedGoal(null);
+            return false;
+        }
+        if (is_active == true) {
+            //remove of ids
+            let item_id = selectedGoal != null && selectedGoal.indexOf(id);
+            let new_arr = (selectedGoal != null && selectedGoal.length > 0) ? [...selectedGoal] : [];
+            new_arr.splice(item_id, 1);
+
+            new_arr.length == 0 ? setSelectedGoal(null) : setSelectedGoal(new_arr);
+        } else {
+            //selection of ids
+            let new_arr = (selectedGoal != null && selectedGoal.length > 0) ? [...selectedGoal] : [];
+            let select_all = new_arr.includes(null);
+            if (select_all) {
+                new_arr.splice(0, 1);
+            }
+            new_arr.push(id);
+            new_arr.length == data.goals.length - 1 ? setSelectedGoal(null) : setSelectedGoal(new_arr);
         }
     }
 
@@ -117,25 +145,25 @@ export default function OrderFilterModal(props) {
     const _onSelectType = (id, is_active) => {
        //selection of All 
         if (id == null) {
-            setSelectedType([null]);
+            setSelectedType(null);
             return false;
         }
         if (is_active == true) {
             //remove of ids
-            let item_id = selectedType.indexOf(id);
-            let new_arr = [...selectedType];
+            let item_id = (selectedType != null) && selectedType.indexOf(id);
+            let new_arr = (selectedType != null && selectedType.length > 0) ? [...selectedType] : [];
             new_arr.splice(item_id, 1);
 
-            new_arr.length == 0 ? setSelectedType([null]) : setSelectedType(new_arr);
+            new_arr.length == 0 ? setSelectedType(null) : setSelectedType(new_arr);
         } else {
             //selection of ids
-            let new_arr = [...selectedType];
+            let new_arr = (selectedType != null && selectedType.length > 0) ? [...selectedType] : [];
             let select_all = new_arr.includes(null);
             if (select_all) {
                 new_arr.splice(0, 1);
             }
             new_arr.push(id);
-            new_arr.length == TYPE.length - 1 ? setSelectedType([null]) : setSelectedType(new_arr);
+            new_arr.length == data.order_type.length - 1 ? setSelectedType(null) : setSelectedType(new_arr);
         }
     }
 
@@ -151,7 +179,12 @@ export default function OrderFilterModal(props) {
 
     // handle apply
     function _handleApplyButton() {
-        props.onChangeFilter(selectedId);
+        // props.onChangeFilter(selectedId);
+        props.onChangeFilter({
+            goals: (selectedGoal != null && selectedGoal.length > 0) ? selectedGoal : null,
+            payment_status: (selectedPayment != null && selectedPayment.length > 0) ? selectedPayment : null,
+            order_type: (selectedType != null && selectedType.length > 0) ? selectedType : null,
+        });
         props.onClose();
     }
 
@@ -169,6 +202,8 @@ export default function OrderFilterModal(props) {
 
             <View style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
                 <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24, Styles.paddingHorizontal16]}>
+                    
+                    {/* header */}
                     <View style={[Styles.row, Styles.spaceBetween]}>
                         <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>
                             Filter
@@ -184,6 +219,37 @@ export default function OrderFilterModal(props) {
                     <ScrollView showsVerticalScrollIndicator={false}
                         bounces={false}>
 
+                        {/* goal list */}
+                        {
+                            (data.goals && data.goals.length > 0) &&
+                                <>
+                                    <View style={[Styles.paddingTop16, Styles.paddingBottom8]}>
+                                        <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.poppinsMedium]}>
+                                            Goals
+                                        </Text>
+                                    </View>
+
+                                    {/* Payment */}
+                                    <FlatList data={data.goals}
+                                        horizontal={true}
+                                        keyExtractor={(item, i) => `key-${i}`}
+                                        showsHorizontalScrollIndicator={false}
+                                        contentContainerStyle={[Styles.fullWidth, Styles.flexWrap]}
+                                        renderItem={({ item, index }) => {
+                                            return (
+                                                <View style={[Styles.marginBottom8]}>
+                                                    <FilterChip
+                                                        chip={item}
+                                                        // type={1}
+                                                        selections={selectedGoal}
+                                                        onSelect={_onSelectGoal}
+                                                    />
+                                                </View>
+                                            )
+                                        }} />
+                                </>
+                        }
+
                         {/* filter list */}
                         <View style={[Styles.paddingTop16, Styles.paddingBottom8]}>
                             <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.poppinsMedium]}>
@@ -192,7 +258,7 @@ export default function OrderFilterModal(props) {
                         </View>
 
                         {/* Payment */}
-                        <FlatList data={STATUS}
+                        <FlatList data={data.payment_status}
                             horizontal={true}
                             keyExtractor={(item, i) => `key-${i}`}
                             showsHorizontalScrollIndicator={false}
@@ -202,13 +268,14 @@ export default function OrderFilterModal(props) {
                                     <View style={[Styles.marginBottom8]}>
                                         <FilterChip
                                             chip={item}
-                                            type={1}
+                                            // type={1}
                                             selections={selectedPayment}
                                             onSelect={_onSelectPayment}
                                         />
                                     </View>
                                 )
                             }} />
+
                         {/* type list */}
                         <View style={[Styles.paddingTop16, Styles.paddingBottom8]}>
                             <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.poppinsMedium]}>
@@ -217,7 +284,7 @@ export default function OrderFilterModal(props) {
                         </View>
 
                         {/* type */}
-                        <FlatList data={TYPE}
+                        <FlatList data={data.order_type}
                             horizontal={true}
                             keyExtractor={(item, i) => `key-${i}`}
                             showsHorizontalScrollIndicator={false}

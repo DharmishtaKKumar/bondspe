@@ -6,15 +6,20 @@
  * Version : v1.1
 */
 
-import React, { useState } from "react";
-import { View, SafeAreaView, FlatList, ScrollView } from "react-native";
+import React, { useState, useEffect } from "react";
+import { View, FlatList, ScrollView, ActivityIndicator } from "react-native";
+import SafeAreaView from "react-native-safe-area-view";
 import { useNavigation } from "@react-navigation/native";
+import Toast from "react-native-toast-message";
 
 //manual imports 
-import { Styles } from "../../../Theme";
+import { Service } from "../../../Service";
+import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { CustomHeader, CustomTab } from "../../Components/Header";
 import { CancelledSIPCard, ExecutedSIPCard, InvestedSipCard } from "../../Components/Cards";
+import { EmptyScreen } from "../../Components/EmptyScreen";
 import { Statusbar } from "../../Components/Banner";
+import { ToastView } from "../../Components/Toast";
 
 // tab data
 const TAB_DATA = [
@@ -186,15 +191,164 @@ export default function Listing() {
 
     // useState variable
     const [selectedTabs, setSelectedTabs] = useState(0);
+    const [pageLoading, setPageLoadingStatus] = useState(true);
+    const [apiLoading, setAPILoadingStatus] = useState(false);
+    const [executedSipData, setExecutedSipData] = useState([]);
+    const [cancelledSipData, setCancelledSipData] = useState([]);
+    const [activeSipData, setActiveSipData] = useState([]);
+    
+    
+    useEffect(()=> {
+        setPageLoadingStatus(true);
+
+        if (selectedTabs === 0) {
+            _getActiveSipList();
+        } else if (selectedTabs === 1) {
+            _getExecutedSipList();
+        } else {
+            // _getCancelledSipList();
+            setPageLoadingStatus(false);
+        }
+    },[]);
+
 
     //handling the selection of tab
     const _handleSelectTab = (id) => {
         setSelectedTabs(id);
+
+        if (id === 0) {   // active list
+            activeSipData.length = 0;
+            setActiveSipData([]);
+            _getActiveSipList();
+        } else if (id === 1) {    // executed list
+            executedSipData.length = 0;
+            setExecutedSipData([]);
+            _getExecutedSipList();
+        } else {    // cancelled list
+            cancelledSipData.length = 0;
+            setCancelledSipData([]);
+            // _getCancelledSipList();
+        };
     }
 
 
+    // API - Get Active sip_list
+	async function _getActiveSipList() {
+        let get= true;
+        let api= 'sip/active-list';
+        let params = null
+
+        try {
+            let response = await Service(get, api, params);
+            console.log("respo   ||", JSON.stringify(response.data));
+
+            if (response.status_code == 200) {
+                setActiveSipData([...activeSipData, ...response.data]);
+                setPageLoadingStatus(false);
+            } else {
+                setActiveSipData([]);
+                setPageLoadingStatus(false);
+
+                if (response.status_code != 400) {
+                    Toast.show({ type: 'failure', text1: response.message });
+                }
+				// 401
+			}
+            setPageLoadingStatus(false);
+        } catch (err) {
+            setPageLoadingStatus(false);
+            console.log('err', err);  
+        }
+    };
+
+    // API - Get Executed (processed) sip_list
+	async function _getExecutedSipList() {
+        let get= true;
+        let api= '/sip/processed-list';
+        let params = null
+
+        try {
+            let response = await Service(get, api, params);
+            console.log("sip-listing || processed-list-list => ",JSON.stringify(response) );
+
+            if (response.status_code == 200) {
+                // setExecutedSipData([...executedSipData, ...response.data]);
+                setPageLoadingStatus(false);
+            } else {
+                setExecutedSipData([]);
+                setPageLoadingStatus(false);
+
+                if (response.status_code != 400) {
+                    Toast.show({ type: 'failure', text1: response.message });
+                }
+				// 401
+			}
+            setPageLoadingStatus(false);
+        } catch (err) {
+            setPageLoadingStatus(false);
+            console.log('err', err);  
+        }
+    };
+
+     // API - Get Cancelled sip_list
+	// async function _getCancelledSipList() {
+    //     let get= true;
+    //     let api= 'sip/active-list';
+    //     let params = null
+
+    //     try {
+    //         let response = await Service(get, api, params);
+    //         console.log("sip-listing ||active-list => ",JSON.stringify(response) );
+
+    //         if (response.status_code == 200) {
+    //             // setPausedSipData([...pausedSipData, ...response.data]);
+    //             setPageLoadingStatus(false);
+    //         } else {
+    //             setPageLoadingStatus(false);
+    //              if (response.status_code != 400) {
+                        // Toast.show({ type: 'failure', text1: response.message });
+                    // }
+	// 			// 401
+	// 		}
+    //         setPageLoadingStatus(false);
+    //     } catch (err) {
+    //         setPageLoadingStatus(false);
+    //         console.log('err', err);  
+    //     }
+    // };
+
+    // API - Cancel sip
+	async function _cancelSip(id) {
+        setPageLoadingStatus(true);
+        let get= false;
+        let api= 'sip/cancel';
+        let params = {
+            sip_id: id
+        }
+
+        try {
+            let response = await Service(get, api, params);
+            console.log("respo cancell !!!!   ||", {params}, JSON.stringify(response));
+
+            if (response.status_code == 200) {
+                activeSipData.length = 0;
+                setActiveSipData([]);
+                _getActiveSipList();
+                Toast.show({ type: 'success', text1: 'SIP cancelled successfully' });
+            } else {
+                setPageLoadingStatus(false);
+                Toast.show({ type: 'failure', text1: response.message });
+				// 401
+			}
+        } catch (err) {
+            setPageLoadingStatus(false);
+            console.log('err', err);  
+        }
+    };
+
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}>
+        <SafeAreaView forceInset={CONSTANTS.forceInset}
+            style={[Styles.container]}>
 
             {/* status bar */}
             <Statusbar />
@@ -205,70 +359,103 @@ export default function Listing() {
                 label={"Manage SIP"} />
 
             {/* custom tab */}
-            <View style={[Styles.flexGrowOne]}>
+            <View>
                 <CustomTab data={TAB_DATA}
                     selectedTab={selectedTabs}
                     onPress={_handleSelectTab} />
             </View>
-
-            <ScrollView bounces={false}
-                overScrollMode={'never'}
-                showsVerticalScrollIndicator={false}>
-
-                <View style={[Styles.paddingTop16, Styles.paddingBottom32]}>
+            {
+                (pageLoading) ?
+                    <View style={[Styles.flexGrowOne, Styles.center]}>
+                        <ActivityIndicator color={COLORS.BLUE}
+                            size={CONSTANTS.Width24} />
+                    </View>
+                :
+                    <View style={[Styles.flexGrowOne, Styles.paddingTop16]}>
                     {
                         (selectedTabs == 0 )?
-                            <View>
-                                <FlatList data={ACTIVE_DATA}
+                            <FlatList data={activeSipData}    // ACTIVE_DATA
+                                bounces={false}
+                                showsHorizontalScrollIndicator={false}
+                                showsVerticalScrollIndicator={false}
+                                style={[Styles.flexOne, Styles.paddingTop16]}
+                                contentContainerStyle={[ Styles.flexGrowOne, Styles.paddingBottom32]}
+                                overScrollMode="never"
+                                keyExtractor={(item, i) => `key-${i}`}
+                                renderItem={({ item }) => {
+                                    return (
+                                        <InvestedSipCard data={item} 
+                                            onCancelSip={_cancelSip}/>
+                                    )
+                                }}
+                                ListEmptyComponent={() => {
+                                    return (
+                                        <View style={[Styles.flexOne]}>
+                                            <EmptyScreen
+                                                image={require("../../../Assets/images/empty_screen.png")}
+                                                title={"No result found !"}
+                                                message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                                        </View>
+                                    )
+                                }} />
+                            :
+                            (selectedTabs == 1) ?
+                                <FlatList data={executedSipData}
                                     bounces={false}
                                     showsHorizontalScrollIndicator={false}
                                     showsVerticalScrollIndicator={false}
+                                    style={[Styles.flexOne, Styles.paddingTop16]}
+                                    contentContainerStyle={[ Styles.flexGrowOne, Styles.paddingBottom32]}
                                     overScrollMode="never"
                                     keyExtractor={(item, i) => `key-${i}`}
                                     renderItem={({ item }) => {
                                         return (
-                                            <InvestedSipCard data={item} />
+                                            <ExecutedSIPCard data={item} />
                                         )
-                                    }} />
-                            </View>
-                            :
-                            (selectedTabs == 1) ?
-                                <View>
-                                    <FlatList data={EXECUTED_DATA}
+                                    }} 
+                                    ListEmptyComponent={() => {
+                                        return (
+                                            <View style={[Styles.flexOne]}>
+                                                <EmptyScreen
+                                                    image={require("../../../Assets/images/empty_screen.png")}
+                                                    title={"No result found !"}
+                                                    message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                                            </View>
+                                        )
+                                    }}/>
+                                :
+                                (selectedTabs == 2) ?
+                                    <FlatList data={cancelledSipData}
                                         bounces={false}
                                         showsHorizontalScrollIndicator={false}
                                         showsVerticalScrollIndicator={false}
+                                        style={[Styles.flexOne, Styles.paddingTop16]}
+                                        contentContainerStyle={[ Styles.flexGrowOne, Styles.paddingBottom32]}
                                         overScrollMode="never"
                                         keyExtractor={(item, i) => `key-${i}`}
                                         renderItem={({ item }) => {
                                             return (
-                                                <ExecutedSIPCard data={item} />
+                                                <CancelledSIPCard data={item} />
                                             )
-                                        }} />
-                                </View>
-                                :
-                                (selectedTabs == 2) ?
-                                    <View>
-                                        <FlatList data={CANCELLED_DATA}
-                                            bounces={false}
-                                            showsHorizontalScrollIndicator={false}
-                                            showsVerticalScrollIndicator={false}
-                                            overScrollMode="never"
-                                            keyExtractor={(item, i) => `key-${i}`}
-                                            renderItem={({ item }) => {
-                                                return (
-                                                    <CancelledSIPCard data={item} />
-                                                )
-                                            }} />
-                                    </View>
+                                        }} 
+                                        ListEmptyComponent={() => {
+                                            return (
+                                                <View style={[Styles.flexOne]}>
+                                                    <EmptyScreen
+                                                        image={require("../../../Assets/images/empty_screen.png")}
+                                                        title={"No result found !"}
+                                                        message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                                                </View>
+                                            )
+                                        }}/>
                                     :
                                     null
                     }
-                </View>
-            </ScrollView>
+                    </View>
+            }
 
-
-
+            {/* toast view */}
+            <ToastView />
         </SafeAreaView>
     )
 }

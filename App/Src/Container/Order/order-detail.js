@@ -7,7 +7,8 @@
 */
 
 import React, { useEffect, useState } from "react";
-import { View, Text, Image, SafeAreaView, FlatList, ScrollView, TouchableOpacity, ActivityIndicator } from "react-native";
+import { View, Text, Image, FlatList, ScrollView, TouchableOpacity, ActivityIndicator } from "react-native";
+import SafeAreaView from "react-native-safe-area-view";
 import { useNavigation } from "@react-navigation/native";
 
 
@@ -79,7 +80,7 @@ export default function OrderDetail(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            console.log("order-details ||", JSON.stringify(response) );
+            // console.log("order-details ||", JSON.stringify(response) );
             
             if (response.status_code == 200) {
                 let data= response.data;
@@ -162,7 +163,6 @@ export default function OrderDetail(props) {
 
     // INLINE COMPONENT for showing fund card
     const Funds = ({ data }) => {
-        console.log('data ||', data);
         return (
             <View style={[Styles.marginTop16, Styles.paddingVertical16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}>
                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16]}>
@@ -229,7 +229,8 @@ export default function OrderDetail(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}>
+        <SafeAreaView forceInset={CONSTANTS.forceInset}
+            style={[Styles.container]}>
 
                 {/* order detail title */}
                 <CustomHeader

@@ -299,26 +299,26 @@ export default function FundSummary(props) {
             if (response.status_code == 200) {
                 // setMandate(response.data.status);
                 if (response.data.mandate_url != null) {
-                    // navigation.navigate("webview", {
-                    //         url: response.data.mandate_url,
-                    //         title: 'Create Bank Mandate for SIP',
-                    //         successUrl: "https://mira-money-payment.netlify.app?status=SUCCESS",
-                    //         failUrl: "https://mira-money-payment.netlify.app?status=FAILURE",
-                    //         navigateId: "invest",
-                    //         isGoback: false,
-                    //         paramsData: {
-                    //             goalId: goalId,
-                    //             lumpsum: lumpsumAmount,
-                    //             sip: sipAmount,
-                    //             mandateStatus: false,
-                    //             additionalInvestment: additionalInvestmentStatus,
-                    //             basket: (basket === "Optima") ? "BASKET_ONE" : "BASKET_TWO",
-                    //             paymentType : paymentMethod == 1 ? "NETBANKING" : "UPI",
-                    //             date: sipDate,
-                    //             calculated_sip: calculatedSipAmount,
-                    //             isInvested: isEdit
-                    //         },
-                    // });
+                    navigation.navigate("webview", {
+                            url: response.data.mandate_url,
+                            title: 'Create Bank Mandate for SIP',
+                            // successUrl: "https://mira-money-payment.netlify.app?status=SUCCESS",
+                            // failUrl: "https://mira-money-payment.netlify.app?status=FAILURE",
+                            navigateId: "fundSummary",
+                            isGoback: false,
+                            paramsData: {
+                                // goalId: goalId,
+                                // lumpsum: lumpsumAmount,
+                                // sip: sipAmount,
+                                // mandateStatus: false,
+                                // additionalInvestment: additionalInvestmentStatus,
+                                // basket: (basket === "Optima") ? "BASKET_ONE" : "BASKET_TWO",
+                                // paymentType : paymentMethod == 1 ? "NETBANKING" : "UPI",
+                                // date: sipDate,
+                                // calculated_sip: calculatedSipAmount,
+                                // isInvested: isEdit
+                            },
+                    });
                     setApiLoading(false);
                 } else {
                     // _generatePaymentUrl();

@@ -17,22 +17,18 @@ export default function CancelSIPModal(props) {
 
     //useState variables
     const [apiLoading, setApiLoading] = useState(false);
+    const [data, setData] = useState(props.data);
     const [visible, setVisible] = useState(props.show);
 
 
-    //handling go back
-    const _goBack = () => {
-        props.onClose();
-    }
-
     //not cancelled the sip
     const _notCancelled = () => {
-        _goBack();
+        props.onClose('CANCEL');
     }
 
     //cancelled the sip
-    const _cancelled = () => {
-        _goBack();
+    const _cancelled = (sip_id) => {
+        props.onClose('CONTINUE', sip_id);
     }
 
     return (
@@ -54,7 +50,7 @@ export default function CancelSIPModal(props) {
                             Cancel
                         </Text>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => _goBack()}>
+                            onPress={() => _notCancelled()}>
                             <Icon name={'close'}
                                 size={CONSTANTS.Width20}
                                 style={[Styles.backgroundColorTealishBlue, Styles.colorBlack, Styles.borderRadius38, Styles.padding4]} />
@@ -79,7 +75,7 @@ export default function CancelSIPModal(props) {
                             <PrimaryButton label={"Yes, I want"}
                                 loading={apiLoading}
                                 isDisabled={false}
-                                onPress={() => _cancelled()} />
+                                onPress={() => _cancelled(data.sip_id)} />
                         </View>
                     </View>
                 </View>
