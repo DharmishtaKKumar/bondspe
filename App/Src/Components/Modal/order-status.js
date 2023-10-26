@@ -43,9 +43,12 @@ export default function OrderStatusModal(props) {
                                 {(type == 1) ? 'Payment successful' : (type == 2) ? 'Payment  failed' : 'Payment Pending'}
                             </Text>
                             <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.colorDarkishGrey, Styles.marginTop8, Styles.textAlignCenter, Styles.paddingHorizontal16]}>
-                                {(type == 1) ? 'Your order is in the process; it will reflect in your account in T+3 days.' :
-                                    (type == 2) ? 'Your payment has been failed.Please try again' :
-                                        'Your order is in the process; it will reflect in your account in T+3 days.'}
+                                {
+                                    (props.message) ? props.message :
+                                        (type == 1) ? 'Your order is in the process; it will reflect in your account in T+3 days.' :
+                                            (type == 2) ? 'Your payment has been failed.Please try again' :
+                                                'Your order is in the process; it will reflect in your account in T+3 days.'
+                                }
                             </Text>
                         </View>
                         <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24]}>
