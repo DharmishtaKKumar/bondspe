@@ -80,9 +80,11 @@ export default function FundSummary(props) {
     const [pageLoading, setPageLoadingStatus] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
 
+    const [data, setData] = useState('');
+    const [type, setType] = useState(props.route.params.type);
     const [selectedTab, setSelectedTab] = useState(props.route.params?.selected_tab ? props.route.params.selected_tab : 0);
-    const [sip, setSip] = useState(String(props.route.params.sip));
-    const [lumpsum, setLumpsum] = useState(String(props.route.params.lumpsum));
+    const [sip, setSip] = useState(props.route.params.sip ? String(props.route.params.sip) : '');
+    const [lumpsum, setLumpsum] = useState(props.route.params.lumpsum ? String(props.route.params.lumpsum) : '');
     const [focusId, setFocusId] = useState('');
     const [sipError, setSipError] = useState('');
     const [selectedItem, setSelectedItem] = useState(1);
@@ -102,6 +104,7 @@ export default function FundSummary(props) {
     const [paymentMethod, setPaymentMethod] = useState(0);
     const [isLumpsumInvestment, setLumpsumInvestmentStatus] = useState((props.route.params.lumpsum > 0));
 
+
     const [summaryData, setSummaryData] = useState({});
     const [fundId, setFundId] = useState(props.route.params.mf_id);
 
@@ -118,6 +121,11 @@ export default function FundSummary(props) {
 
 
     useEffect(() => {
+        setData(props.route.params.data);
+        console.log('props.route.params.data', props.route.params.data);
+    }, [props.route.params.data]);
+
+    useEffect(() => {
         _setSuffixesDate();
     }, [sipDate]);
 
@@ -126,7 +134,7 @@ export default function FundSummary(props) {
         if (isLumpsumInvestment || mandate) {
             _requestOtp();
         }
-    },[isLumpsumInvestment, mandate])
+    }, [isLumpsumInvestment, mandate])
 
     // text input functions for focus
     const _onFocusAnimation = (data) => {
@@ -167,7 +175,7 @@ export default function FundSummary(props) {
 
     // handle mandate
     function _handleMandate() {
-        if (!isLumpsumInvestment && !mandate) { 
+        if (!isLumpsumInvestment && !mandate) {
             _checkMandate();
         } else {
             _continueToInvest();
@@ -234,7 +242,7 @@ export default function FundSummary(props) {
 
     // handle order modal
     function _handelOrderModal(type) {
-        if (type== 1) {
+        if (type == 1) {
             navigation.navigate('orders');
         } else {
             navigation.navigate('home');
@@ -276,17 +284,17 @@ export default function FundSummary(props) {
     };
 
     // API - check mandate-url
-	async function _checkMandate() {
+    async function _checkMandate() {
         setApiLoading(true);
-        let get= false;
-        let api= 'mandate/check';
+        let get = false;
+        let api = 'mandate/check';
         let params = {
             create: true,
         };
-        
+
         try {
             let response = await Service(get, api, params);
-            console.log("mandate_status_using::"+ JSON.stringify(params), JSON.stringify(response));
+            console.log("mandate_status_using::" + JSON.stringify(params), JSON.stringify(response));
 
             if (response.status_code == 200) {
                 // setMandate(response.data.status);
@@ -318,9 +326,9 @@ export default function FundSummary(props) {
                 }
             } else {
                 setApiLoading(false);
-                Toast.show({type: 'failure', text1: response.message});
-				// 401 or 400
-			}
+                Toast.show({ type: 'failure', text1: response.message });
+                // 401 or 400
+            }
 
         } catch (err) {
             console.log('err', err);
@@ -338,7 +346,7 @@ export default function FundSummary(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('otp massage :;=>',response);
+            console.log('otp massage :;=>', response);
             if (response.status_code == 200) {
 
             } else {
@@ -355,43 +363,65 @@ export default function FundSummary(props) {
     }
 
     // API - check mandate-url
-	async function _continueToInvest() {
+    async function _continueToInvest() {
         setApiLoading(true);
-        let get= false;
-        let api= 'mf/invest';
+        let get = false;
+        let api = 'mf/invest';
         let params = {
             payment_type: (paymentMethod == 1) ? "NETBANKING" : "UPI",
             otp: otp,
             mf_id: fundId,
             type: null,  // null => For initial investment  || REINVEST => For reinvesting (Only for lumpsum)
         }
-            
+
         if (isLumpsumInvestment) {
-            params.lumpsum= {
+            params.lumpsum = {
                 amount: lumpsum,
                 tenure: tenure
             }
         } else {
-            params.sip={
-                amount: sip, 
-                date: sipDate, 
-                tenure: tenure, 
+            params.sip = {
+                amount: sip,
+                date: sipDate,
+                tenure: tenure,
                 // step_sip: step_up
             }
         }
 
         try {
             let response = await Service(get, api, params);
-            console.log("submit::"+ JSON.stringify(params), JSON.stringify(response));
+            console.log("submit::" + JSON.stringify(params), JSON.stringify(response));
 
             if (response.status_code == 200) {
-                setShoModal(true);
+                // setShoModal(true);
+                if (response.data.payment_url != null) {
+                    navigation.navigate("webview", {
+                        url: response.data.payment_url,
+                        title: 'Payment',
+                        // successUrl: "https://mira-money-payment.netlify.app?status=SUCCESS",
+                        // failUrl: "https://mira-money-payment.netlify.app?status=FAILURE",
+                        // navigateId: "orders",
+                        // isGoback: false,
+                        paramsData: {
+                            // goalId: goalId,
+                            // lumpsum: lumpsumAmount,
+                            // sip: sipAmount,
+                            // mandateStatus: false,
+                            // additionalInvestment: additionalInvestmentStatus,
+                            // basket: (basket === "Optima") ? "BASKET_ONE" : "BASKET_TWO",
+                            // paymentType : paymentMethod == 1 ? "NETBANKING" : "UPI",
+                            // date: sipDate,
+                            // calculated_sip: calculatedSipAmount,
+                            // isInvested: isEdit
+                        },
+                    });
+                }
                 setApiLoading(false);
             } else {
                 setApiLoading(false);
-                Toast.show({type: 'failure', text1: response.message});
-				// 401 or 400
-			}
+                Toast.show({ type: 'failure', text1: response.message });
+                // 401 or 400
+            }
 
         } catch (err) {
             console.log('err', err);
@@ -400,39 +430,39 @@ export default function FundSummary(props) {
     };
 
     function PaymentTypeCard(props) {
-        let item= props.data;
+        let item = props.data;
 
         return (
-            <TouchableOpacity activeOpacity= {CONSTANTS.activeOpacity}
-                style= {[ Styles.row, Styles.height65, Styles.width155, Styles.borderRadius16, Styles.alignItemsCenter, Styles.paddingHorizontal12, 
-                    {borderColor:  (paymentMethod == item.id) ? COLORS.SPRING_GREEN_2 : COLORS.LITE_GREY},
-                    (paymentMethod == item.id) ? Styles.borderWidth2 : Styles.borderWidth1,
+            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                style={[Styles.row, Styles.height65, Styles.width155, Styles.borderRadius16, Styles.alignItemsCenter, Styles.paddingHorizontal12,
+                { borderColor: (paymentMethod == item.id) ? COLORS.SPRING_GREEN_2 : COLORS.LITE_GREY },
+                (paymentMethod == item.id) ? Styles.borderWidth2 : Styles.borderWidth1,
                 ]}
                 key={props.index}
-                onPress={()=> _handlePaymentMethod(item)}>
-                    {/* selection icon */}
-                    <Icon name= {(paymentMethod == item.id) ? 'active-radio' : 'radio'}
-                        color=  {(paymentMethod == item.id) ? COLORS.PRIMARY_COLOR : COLORS.LITE_GREY}
-                        size= {CONSTANTS.Width18}/>
+                onPress={() => _handlePaymentMethod(item)}>
+                {/* selection icon */}
+                <Icon name={(paymentMethod == item.id) ? 'active-radio' : 'radio'}
+                    color={(paymentMethod == item.id) ? COLORS.PRIMARY_COLOR : COLORS.LITE_GREY}
+                    size={CONSTANTS.Width18} />
 
-                    {   // net banking
-                        (item.slug == 'NETBANKING') &&
-                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.height44, Styles.marginLeft8]}>
-                                <Text style= {[ Styles.semiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkishGrey]}>{'Net\nbanking '}</Text>
-                                <Image style= {[ Styles.heightWidth24, Styles.marginLeft2]}
-                                    resizeMode={'cover'}
-                                    source={require('../../../Assets/images/net_banking.png')}
-                                    defaultSource={require('../../../Assets/images/net_banking.png')} />
-                            </View>
-                    }
+                {   // net banking
+                    (item.slug == 'NETBANKING') &&
+                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.height44, Styles.marginLeft8]}>
+                        <Text style={[Styles.semiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkishGrey]}>{'Net\nbanking '}</Text>
+                        <Image style={[Styles.heightWidth24, Styles.marginLeft2]}
+                            resizeMode={'cover'}
+                            source={require('../../../Assets/images/net_banking.png')}
+                            defaultSource={require('../../../Assets/images/net_banking.png')} />
+                    </View>
+                }
 
-                    {   // UPI
-                        (item.slug == 'UPI') &&
-                            <Image style= {[ Styles.width84, Styles.height28, Styles.marginLeft8 ]}
-                                resizeMode={'cover'}
-                                source={require('../../../Assets/images/upi_payment_icon.png')}
-                                defaultSource={require('../../../Assets/images/upi_payment_icon.png')} />
-                    }
+                {   // UPI
+                    (item.slug == 'UPI') &&
+                    <Image style={[Styles.width84, Styles.height28, Styles.marginLeft8]}
+                        resizeMode={'cover'}
+                        source={require('../../../Assets/images/upi_payment_icon.png')}
+                        defaultSource={require('../../../Assets/images/upi_payment_icon.png')} />
+                }
 
             </TouchableOpacity>
         )
@@ -447,7 +477,7 @@ export default function FundSummary(props) {
 
             {/* custom header */}
             <CustomHeader type={1}
-                label={"Start investment"} />
+                label={(type == 1) ? "Start investment" : "Invest in Smart Beta"} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
@@ -471,13 +501,13 @@ export default function FundSummary(props) {
                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
 
                                         {/* image */}
-                                        <Image source={{ uri: summaryData.image }}
+                                        <Image source={{ uri: (type == 1) ? summaryData.image : data.icon }}
                                             style={[Styles.heightWidth48, Styles.alignSelfFlexStart]}
                                             resizeMode='contain' />
 
                                         <View style={[Styles.paddingLeft14, Styles.flexOne]}>
                                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter]}>
-                                                {summaryData.name}
+                                                {(type == 1) ? summaryData.name : data.name}
                                             </Text>
                                         </View>
                                     </View>
@@ -562,9 +592,9 @@ export default function FundSummary(props) {
                             {
                                 <View style={[Styles.marginTop16, Styles.marginBottom16]}>
                                     <SectionTitle title={'Payment methods'} />
-                                    <View style= {[ Styles.flexOne, Styles.row, Styles.width328, Styles.spaceBetween, Styles.marginTop10, Styles.marginHorizontal16]}>
+                                    <View style={[Styles.flexOne, Styles.row, Styles.width328, Styles.spaceBetween, Styles.marginTop10, Styles.marginHorizontal16]}>
                                         {paymentMethodList.map((item, index) => (
-                                                <PaymentTypeCard data={item} 
+                                            <PaymentTypeCard data={item}
                                                 index={index} />
                                         ))}
                                     </View>

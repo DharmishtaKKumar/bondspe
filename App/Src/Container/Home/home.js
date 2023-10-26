@@ -36,6 +36,7 @@ export default function Home() {
 
 
     // useState variables
+    const [apiLoading, setApiLoading] = useState(false);
     const [showWelcomeModal, setShowWelcomeModal] = useState(false);
     const [showIndexFundModal, setShowIndexFundModal] = useState(false);
     const [isInvested, setInvestedStatus] = useState(true);
@@ -47,6 +48,7 @@ export default function Home() {
     const [bannerData, setBannerData] = useState([]);  // Banner-list array
     const [kycStatus, setKycStatus] = useState(false);
     const [kycData, setKycData] = useState([]);   // KYC status related data object
+    const [basketData, setBasketData] = useState([]); // basket data
 
     // initial get signup progress data
     useEffect(() => {
@@ -142,11 +144,17 @@ export default function Home() {
         } else if (type == 1) {
             navigation.navigate('kycSummary', { status: kycStatus });
         } else if (type == 2) {
+            setApiLoading(true);
             _getEsignUrl();
         } else if (type == 5) {
             navigation.navigate('explorefund');
         }
 
+    }
+
+    // handle basket navigation
+    function _handleBasketNavigation(data) {
+        navigation.navigate('detail', { data: data });
     }
 
     // API  - GET: home_screen default_data
@@ -157,6 +165,7 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
+            console.log('home/get response >>', JSON.stringify(response.data));
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -168,10 +177,10 @@ export default function Home() {
                 setBannerData(data.banner_data);
                 setPendingGoalList(data.pending_goal);
                 setMutualFundList(data.mf_categories);
+                setBasketData(data.basket);
 
                 // update kyc-status if it's not empty
                 if (Object.keys(kyc_data).length != 0) {
-                    // console.log('kyc_data ::=>', kyc_data);
                     setKycData(kyc_data);
                 };
 
@@ -187,7 +196,6 @@ export default function Home() {
             setPageLoadingStatus(false);
 
         } catch (error) {
-            console.log('error ::=>', error);
             Toast.show({ type: 'failure', text1: error });
             setPageLoadingStatus(false);
         }
@@ -201,16 +209,48 @@ export default function Home() {
         try {
             let response = await Service(get, api, params);
             if (response.status_code == 200) {
-                console.log('E-sign url ::=>', response.data.redirect_url);
+                navigation.navigate('webview', { url: response.data.redirect_url, title: 'E-sign' });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
+            setApiLoading(false);
         } catch (error) {
             Toast.show({ type: 'failure', text1: error });
 
         }
     }
 
+    // INLINE COMPONENT for the basket card 
+    function BasketCard(props) {
+        return (
+            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                onPress={() => { _handleBasketNavigation(props.data) }}
+                style={[Styles.width104, Styles.borderRadius16, Styles.paddingVertical12, Styles.paddingHorizontal8, Styles.backgroundColorBlue]}>
+                <View style={[Styles.heightWidth38, Styles.borderRadius38, Styles.backgroundColorBlur]}>
+                    {console.log(props.lastItem)}
+                    <Image source={{ uri: props.data.icon }}
+                        resizeMode='contain'
+                        style={[Styles.flexOne, Styles.center]} />
+                </View>
+                <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.marginTop4]}>
+                    {props.data.short_name}
+                </Text>
+                <View style={[Styles.row, Styles.marginTop16]}>
+                    <View>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
+                            Avg returns
+                        </Text>
+                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkGreen]}>
+                            {props.data.returns.returns_percentage_text}
+                        </Text>
+                    </View>
+                    <Icon name={'child-arrow'}
+                        size={CONSTANTS.Width24}
+                        style={[Styles.colorWhite, Styles.transForm270, Styles.marginLeft6]} />
+                </View>
+            </TouchableOpacity>
+        )
+    }
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
@@ -242,7 +282,7 @@ export default function Home() {
 
                             {/* Header  -Banner || Investment-Summary-Card */}
                             {
-                                isInvested == true ?
+                                (isInvested == true) ?
                                     <HomeBanner />
                                     :
                                     <View>
@@ -271,12 +311,33 @@ export default function Home() {
                             {/* kyc status card */}
                             <Fragment>
                                 {
-                                    (kycData.status != 0) &&
+                                    (kycData.status != 0 && kycData.status != null) &&
                                     <KYCStatusCard
                                         type={kycData.status}
+                                        apiLoading={apiLoading}
                                         onPress={_handleKycNavigation} />
                                 }
                             </Fragment>
+
+                            {/* basket card */}
+                            <View style={[Styles.marginTop24]}>
+                                <SectionTitle title={'Invest in baskets'} />
+                                <FlatList data={basketData}
+                                    bounces={false}
+                                    showsVerticalScrollIndicator={false}
+                                    showsHorizontalScrollIndicator={false}
+                                    keyboardShouldPersistTaps={'always'}
+                                    horizontal={true}
+                                    overScrollMode={'never'}
+                                    keyExtractor={(item, i) => `key-${i}`}
+                                    contentContainerStyle={[Styles.flexOne, Styles.paddingHorizontal16, Styles.spaceBetween]}
+                                    renderItem={({ item, index }) => {
+                                        return (
+                                            <BasketCard data={item} />
+                                        )
+                                    }} />
+
+                            </View>
 
                             {/* invest life goals */}
                             <View style={[Styles.marginTop24]}>
@@ -376,32 +437,11 @@ export default function Home() {
                                 />
                             </View>
 
-                            <View>
-                                <ImportFundCard
-                                    type={1}
-                                    onPress={_handleImport} />
-                            </View>
-                            {/* <View style={[Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginHorizontal16, Styles.marginTop24, Styles.marginBottom40, Styles.backgroundColorHawkesBlue]}>
-                                <View style={[Styles.Width194]}>
-                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight18, Styles.colorBlack]}>
-                                        Import external portfolio
-                                    </Text>
-                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorLightBlack]}>
-                                        Import & manage your external portfolio in just 5 minutes.
-                                    </Text>
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        style={[Styles.borderRadius16, Styles.backgroundColorBlue, Styles.Width90, Styles.height30, Styles.marginTop24]}>
-                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.paddingVertical8, Styles.textAlignCenter]}>
-                                            Import
-                                        </Text>
-                                    </TouchableOpacity>
-                                </View>
-                                <View style={[Styles.marginTopMinus24]}>
-                                    <Image source={require('../../../Assets/images/cloud_money.png')}
-                                        resizeMode='contain'
-                                        style={[Styles.width104, Styles.height84]} />
-                                </View>
-                            </View> */}
+                            {/* import fund card */}
+
+                            <ImportFundCard
+                                type={1}
+                                onPress={_handleImport} />
 
 
                             {/* welcome modal */}

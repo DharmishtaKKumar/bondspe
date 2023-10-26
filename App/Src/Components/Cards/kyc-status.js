@@ -8,7 +8,7 @@
 
 
 import React, { useEffect, useState } from 'react';
-import { TouchableOpacity, View, Text } from 'react-native';
+import { TouchableOpacity, View, Text, ActivityIndicator } from 'react-native';
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
@@ -25,7 +25,12 @@ export default function KYCStatusCard(props) {
     const [backgroundColor, setBackgroundColor] = useState('');
     const [buttonLabel, setButtonLabel] = useState('');
     const [btnBackGroundColor, setBtnBackGroundColor] = useState('');
+    const [apiLoading, setApiLoading] = useState(false);
 
+    // handle api loading
+    useEffect(() => {
+        setApiLoading(props.apiLoading);
+    }, [props.apiLoading]);
 
     // handle navigation
     function _handleNavigation() {
@@ -107,13 +112,16 @@ export default function KYCStatusCard(props) {
                         onPress={_handleNavigation}
                         style={[Styles.center, Styles.borderRadius32, Styles.paddingHorizontal16, Styles.paddingVertical8,
                         { backgroundColor: btnBackGroundColor }]}>
-
-                        <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
-                            {buttonLabel}
-                        </Text>
+                        {
+                            (apiLoading) ?
+                                <ActivityIndicator size={'small'} color={COLORS.WHITE} style={[Styles.flexOne,Styles.Width78]}/>
+                                :
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
+                                    {buttonLabel}
+                                </Text>
+                        }
                     </TouchableOpacity>
-                }
-
+                }  
             </View>
         </TouchableOpacity >
 

@@ -33,7 +33,7 @@ import DrawerContent from './Drawer/drawer-content';
 import { TabElement } from './Tab';
 import { Address, BankDetails, KycSummary, NomineeDetail, VerifyPan, PersonalDetails, IpvScreen } from '../Src/Container/KYC';
 import { PersonalFinance, RiskAssessment, SelfEvaluation, RiskScore } from '../Src/Container/Risk-Profiling';
-import { AboutUs, Calculators, FAQ } from '../Src/Container/Other';
+import { AboutUs, Calculators, FAQ, Webview } from '../Src/Container/Other';
 import { HomeGoal, GoalSummary, CarGoal, EmergencyFund, KidsEducationGoal } from '../Src/Container/Goals';
 import { Detail } from '../Src/Container/Basket';
 
@@ -168,13 +168,13 @@ function Tabs() {
                 }
             }}>
 
-            <Tab.Screen name='detail'
+            {/* <Tab.Screen name='detail'
                 component={Detail}
                 options={({ route }) => ({
                     tabBarIcon: ({ tintColor, focused }) => (
                         <TabElement index={0} isFocused={focused} />
                     )
-                })} />
+                })} /> */}
 
             <Tab.Screen name='home'
                 component={Home}
@@ -478,6 +478,12 @@ function SingIn() {
                         headerShown: false,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
+                <Stack.Screen name='webview'
+                    component={Webview}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
                 <Stack.Screen name='nominees'
                     component={Nominees}
                     options={{
@@ -556,7 +562,12 @@ function SingIn() {
                         headerShown: false,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
-
+                <Stack.Screen name='detail'
+                    component={Detail}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
             </Stack.Group>
 
             <Stack.Group screenOptions={{ presentation: 'modal' }}>

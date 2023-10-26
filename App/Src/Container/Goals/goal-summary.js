@@ -12,7 +12,7 @@ import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, TouchableOpacity
 import { useNavigation } from "@react-navigation/native";
 
 // manual import
-import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { Styles, CONSTANTS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { CustomHeader } from "../../Components/Header";
 import { AmountTextInput, CustomerSlider, SectionTitle } from "../../Components/FormElement";
@@ -27,19 +27,19 @@ const DEMO_DATA = [
     {
         id: 1,
         label: 'Large cap',
-        allocation: '45%',
+        allocation: '45',
         colour: '#1C359F'
     },
     {
         id: 2,
         label: 'Mid cap',
-        allocation: '25%',
+        allocation: '25',
         colour: '#8B9EEB'
     },
     {
         id: 3,
         label: 'Small cap',
-        allocation: '30%',
+        allocation: '30',
         colour: '#C5CEF5'
     }
 ];
@@ -72,31 +72,31 @@ const FUND_ALLOCATION_DATA = [
     {
         id: 1,
         fundName: 'Franklin India Flex cap Fund Direct Growth',
-        allocation: '40%',
+        allocation: '40',
         amount: '40000'
     },
     {
         id: 2,
         fundName: 'Union Flex Cap Fund Direct Growth',
-        allocation: '25%',
+        allocation: '25',
         amount: '25000'
     },
     {
         id: 3,
         fundName: 'Franklin India Flex cap Fund Direct Growth',
-        allocation: '15%',
+        allocation: '15',
         amount: '15000'
     },
     {
         id: 4,
         fundName: 'Franklin India Flex cap Fund Direct Growth',
-        allocation: '40%',
+        allocation: '40',
         amount: '40000'
     },
     {
         id: 5,
         fundName: 'Franklin India Flex cap Fund Direct Growth',
-        allocation: '40%',
+        allocation: '40',
         amount: '40000'
     },
 ]
@@ -122,7 +122,6 @@ export default function GoalSummary(props) {
     const [lumpsumAmountError, setLumpsumAmountError] = useState('');
     const [tenure, setTenure] = useState(15);
     const [riskScoreValue, setRiskScoreValue] = useState(73);
-
 
 
     // text input functions for focus
