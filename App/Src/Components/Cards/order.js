@@ -170,9 +170,12 @@ export default function OrderCard(props) {
                                 color={COLORS.TOMATO_RED}
                                 size={CONSTANTS.Width20}
                                 style={[Styles.paddingRight8]} />
-                            <Text style={[Styles.fontSize12, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorTomatoRed]}>
-                                {data.failure_reason}
-                            </Text>
+
+                            <View style={[Styles.width242]}>
+                                <Text style={[Styles.fontSize12, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorTomatoRed]}>
+                                    {data.failure_reason}
+                                </Text>
+                            </View>
                         </View>
                 }
             </View>
