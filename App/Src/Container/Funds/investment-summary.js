@@ -236,7 +236,6 @@ export default function InvestmentSummary(props) {
     // handle sip calender
     function _handleSipCalender() {
         setSipCalendarVisible(true);
-        console.log('sip calender working');
 
     }
 
@@ -292,8 +291,7 @@ export default function InvestmentSummary(props) {
     const validateField = () => {
         let min_lumpsum = minInvest?.lumpsum;
         let min_sip = minInvest?.sip;
-        console.log('min_lumpsum :::=>', min_lumpsum);
-        console.log('min_sip :::=>', min_sip);
+      
 
         if (selectedTab == 0) {
             if (String(sip).trim().length == 0) {
@@ -327,7 +325,6 @@ export default function InvestmentSummary(props) {
 
     // API : Get fund performance
     async function _getMFSummary(id) {
-        console.log('fund id ::=>', id);
         let is_get = false;
         let api = 'mf/summary';
         let params = {
@@ -336,7 +333,6 @@ export default function InvestmentSummary(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log('fund summary data ||||||', JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
                 setSummaryData(data);
@@ -370,7 +366,6 @@ export default function InvestmentSummary(props) {
         };
         try {
             let response = await Service(get, api, params);
-            // console.log("mandate_status_using::" + JSON.stringify(params), JSON.stringify(response));
             if (response.status_code == 200) {
                 // setMandate(response.data.status);
                 if (response.data.mandate_url != null) {
@@ -405,7 +400,6 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('otp massage :;=>', response);
             if (response.status_code == 200) {
 
             } else {

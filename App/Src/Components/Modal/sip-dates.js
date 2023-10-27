@@ -28,7 +28,6 @@ export default function SIPCalender(props) {
     useEffect(() => {
         setSipDate(props.data);
         setVisible(props.show);
-        console.log('siipi date ::=>',props.data);
     }, [props.show]);
 
     // default date
@@ -42,7 +41,6 @@ export default function SIPCalender(props) {
 
     // set allowed date
     useEffect(() => {
-        console.log('allowed date ::=>', props.datesAllowed);
         setDatesAllowed(props.datesAllowed);
     }, [props.datesAllowed]);
 

@@ -154,8 +154,6 @@ export default function FundDetail(props) {
     const validateField = () => {
         let min_lumpsum = fundData.min_investment.min_invest;
         let min_sip = fundData.min_investment?.min_invest_sip;
-        console.log('min_lumpsum :::=>', min_lumpsum);
-        console.log('min_sip :::=>', min_sip);
 
         if (selectedCalculatorTab == 0) {
             if (String(sip).trim().length == 0) {
@@ -211,13 +209,11 @@ export default function FundDetail(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params, auth_token);
-            console.log('response of scheme details', JSON.stringify(response.data));
             if (response.status_code == 200) {
                 setFundData(response.data);
                 setHoldingsData(response.data.portfolio.holdings.slice(0, 6));
                 setSectorData(response.data.portfolio.sector.slice(0, 6));
                 setChartFilterId(response.data.fund_perf_filters[0].filter_type);
-                // console.log('response data ::=>', response.data.trailing_returns[0].id);
             }
             setScreenLoading(false);
         } catch (error) {
@@ -230,7 +226,6 @@ export default function FundDetail(props) {
 
     // get fund performance
     async function _getFundPerformance(id) {
-        // console.log('id', id)
         let is_get = false;
         let api = 'fund/performance';
         let auth_token = null;

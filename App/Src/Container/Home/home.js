@@ -161,14 +161,10 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
-            console.log('home/get response >>', JSON.stringify(response.data));
 
             if (response.status_code == 200) {
                 let data = response.data;
                 let kyc_data = response.data.kyc;
-
-
-                console.log('kyc data ::=>', kyc_data);
 
                 // update variables
                 setGoalList(data.goal);
