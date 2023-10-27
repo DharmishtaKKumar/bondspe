@@ -14,20 +14,21 @@ import { View, Text, TouchableOpacity, Modal } from 'react-native';
 // manual import
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 
-// sip dates
-const SIP_DATES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28];
-
 export default function SIPCalender(props) {
 
     // useState variables
+    const [sipDate, setSipDate] = useState(props.data);
     const [visible, setVisible] = useState(props.show);
     const [dateSelected, setDateSelected] = useState(props.defaultDate)
     const [datesAllowed, setDatesAllowed] = useState(props.datesAllowed);
 
 
+
     // handle show modal
     useEffect(() => {
+        setSipDate(props.data);
         setVisible(props.show);
+        console.log('siipi date ::=>',props.data);
     }, [props.show]);
 
     // default date
@@ -41,6 +42,7 @@ export default function SIPCalender(props) {
 
     // set allowed date
     useEffect(() => {
+        console.log('allowed date ::=>', props.datesAllowed);
         setDatesAllowed(props.datesAllowed);
     }, [props.datesAllowed]);
 
@@ -87,13 +89,13 @@ export default function SIPCalender(props) {
                     {/* content */}
                     <View style={[Styles.row, Styles.spaceBetween, Styles.flexWrap, Styles.overFlow, Styles.paddingHorizontal16, Styles.fullWidth]}>
                         {
-                            SIP_DATES.map((item, index) => {
+                            sipDate.map((item, index) => {
                                 return (
-                                    <TouchableOpacity style={[Styles.heightWidth34, Styles.center,Styles.borderRadius32, (dateSelected == item) ? Styles.backgroundColorLightViolet : null, { margin: CONSTANTS.Width6 }]}
+                                    <TouchableOpacity style={[Styles.heightWidth34, Styles.center, Styles.borderRadius32, (dateSelected == item) ? Styles.backgroundColorLightViolet : null, { margin: CONSTANTS.Width6 }]}
                                         activeOpacity={CONSTANTS.activeOpacity}
                                         disabled={!datesAllowed.includes(item)}
                                         onPress={() => _onSelect(item)}>
-                                        <Text style={[Styles.poppinsRegular, Styles.fontSize14,Styles.lineHeight19,Styles.textAlignCenter, (dateSelected == item) ? [Styles.colorBlue] : [Styles.colorBlack], datesAllowed.includes(item) == false && { opacity: 0.2 }]}>
+                                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.textAlignCenter, (dateSelected == item) ? [Styles.colorBlue] : [Styles.colorBlack], datesAllowed.includes(item) == false && { opacity: 0.2 }]}>
                                             {item}
                                         </Text>
                                     </TouchableOpacity>

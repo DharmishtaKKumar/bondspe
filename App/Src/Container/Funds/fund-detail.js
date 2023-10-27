@@ -7,7 +7,7 @@
 */
 
 
-import React, { useEffect, useState, useRef, Fragment } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { View, Text, SafeAreaView, Image, ScrollView, Dimensions, FlatList, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Accordion from 'react-native-collapsible/Accordion';
@@ -73,11 +73,12 @@ export default function FundDetail(props) {
     const [portfolioVisible, setPortfolioVisible] = useState(false);
     const [tenure, setTenure] = useState(15);
 
+    // initial set fund data
     useEffect(() => {
         _getFundDetail();
         setChartData('');
-        console.log('chartdata????', chartData)
     }, [chartData]);
+
 
     useEffect(() => {
         setChartLoading(true);
@@ -151,29 +152,31 @@ export default function FundDetail(props) {
     }
 
     const validateField = () => {
-        let min_lumpsum= fundData.min_investment.min_invest;
-        let min_sip= fundData.min_investment?.min_invest_sip;
-        
+        let min_lumpsum = fundData.min_investment.min_invest;
+        let min_sip = fundData.min_investment?.min_invest_sip;
+        console.log('min_lumpsum :::=>', min_lumpsum);
+        console.log('min_sip :::=>', min_sip);
+
         if (selectedCalculatorTab == 0) {
             if (String(sip).trim().length == 0) {
                 setSIPError('SIP amount is required');
-                Toast.show({ type: 'failure', text1: 'SIP amount is required' });
+                // Toast.show({ type: 'failure', text1: 'SIP amount is required' });
                 return false;
             }
             if (Number(sip) < Number(min_sip)) {
                 setSIPError(`Minimum SIP amount of ${min_sip} required`);
-                Toast.show({ type: 'failure', text1: `Minimum SIP amount of ${min_sip} required` });
+                // Toast.show({ type: 'failure', text1: `Minimum SIP amount of ${min_sip} required` });
                 return false;
             }
         } else {
             if (String(lumpsum).trim().length == 0) {
                 setLumpsumError('Lumpsum amount is required');
-                Toast.show({ type: 'failure', text1: 'Lumpsum amount is required' });
+                // Toast.show({ type: 'failure', text1: 'Lumpsum amount is required' });
                 return false;
             }
             if (Number(lumpsum) < Number(min_lumpsum)) {
-                setSIPError(`Minimum Lumpsum amount of ${min_lumpsum} required`);
-                Toast.show({ type: 'failure', text1: `Minimum Lumpsum amount of ${min_lumpsum} required` });
+                setLumpsumError(`Minimum Lumpsum amount of ${min_lumpsum} required`);
+                // Toast.show({ type: 'failure', text1: `Minimum Lumpsum amount of ${min_lumpsum} required` });
                 return false;
             }
         }
@@ -183,7 +186,8 @@ export default function FundDetail(props) {
     const _handleInvest = () => {
         const is_valid = validateField();
         if (is_valid == true) {
-            navigation.navigate('fundSummary', {
+            navigation.navigate('investmentSummary', {
+                type: 1,
                 mf_id: fundId,
                 // amount: sip
                 selected_tab: selectedCalculatorTab,
@@ -207,11 +211,11 @@ export default function FundDetail(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params, auth_token);
-            // console.log('response of scheme details', JSON.stringify(response.data));
+            console.log('response of scheme details', JSON.stringify(response.data));
             if (response.status_code == 200) {
                 setFundData(response.data);
                 setHoldingsData(response.data.portfolio.holdings.slice(0, 6));
-                setHoldingsData(response.data.portfolio.sector.slice(0, 6));
+                setSectorData(response.data.portfolio.sector.slice(0, 6));
                 setChartFilterId(response.data.fund_perf_filters[0].filter_type);
                 // console.log('response data ::=>', response.data.trailing_returns[0].id);
             }
@@ -270,9 +274,11 @@ export default function FundDetail(props) {
                                         style={[Styles.fullWidth, Styles.fullHeight]}
                                         resizeMode="contain" />
 
-                                    <Text style={[Styles.fontSize10, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorRed]}>
-                                        {props.value}
-                                    </Text>
+                                    {(props.value) &&
+                                        <Text style={[Styles.fontSize10, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorRed]}>
+                                            {props.value}
+                                        </Text>
+                                    }
                                 </View>
 
                                 :
@@ -357,11 +363,11 @@ export default function FundDetail(props) {
                         overScrollMode={'never'}
                         renderItem={({ item, index }) => {
                             return (
-                                <View style={[Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween]}>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
+                                <View style={[Styles.row, Styles.spaceBetween, Styles.flexOne, Styles.paddingVertical8, Styles.paddingHorizontal16,]}>
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack, Styles.flexSeven]}>
                                         {item.name}
                                     </Text>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
+                                    <Text style={[Styles.flexTwo, Styles.textAlignCenter, Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
                                         {item.allocation}
                                     </Text>
                                 </View>
@@ -446,7 +452,7 @@ export default function FundDetail(props) {
                 label={'Fund detail'} />
 
             {
-                screenLoading == true ?
+                (screenLoading == true) ?
                     <ActivityIndicators />
                     :
                     <ScrollView bounces={false}
@@ -509,7 +515,7 @@ export default function FundDetail(props) {
                                 </Text>
                                 <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
                                     <View style={[Styles.row]}>
-                                        <FundDetail title={'NAV (24 Jun 2023)'}
+                                        <FundDetail title={`NAV (${fundData.nav_date})`}
                                             symbol={`₹`}
                                             type={1}
                                             value={fundData.nav} />
@@ -565,9 +571,9 @@ export default function FundDetail(props) {
                                         tenure={tenure}
                                         placeholder={(selectedCalculatorTab == 0) ? fundData.min_investment?.min_invest_sip : fundData.min_investment?.min_invest}
                                         onChange={(value) => setSIP(value)}
-                                        onchangeLumpsum= { (value) => setLumpsum(value)}
-                                        onchangeTenure= { (value) => setTenure(value)}
-                                        onSwitchTab={ (id) => _handleCalculatorSelectedTab(id)}
+                                        onchangeLumpsum={(value) => setLumpsum(value)}
+                                        onchangeTenure={(value) => setTenure(value)}
+                                        onSwitchTab={(id) => _handleCalculatorSelectedTab(id)}
                                     />
                                 }
 
@@ -625,5 +631,5 @@ export default function FundDetail(props) {
 
 // setting default props
 FundDetail.defaultProps = {
-    status : false
- };
+    status: false
+};

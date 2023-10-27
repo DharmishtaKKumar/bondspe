@@ -1,9 +1,9 @@
 
 /*
-    File: fund-summary.js
-    Description:  fund summary screen
+    File: investment-summary.js
+    Description:  investment summary screen
     Author URL: https://evoqins.com
-    Integration: NA
+    Integration: @react-navigation/native,react-native-toast-message,react-redux
     Version:V1.1
 */
 
@@ -11,6 +11,7 @@ import React, { useState, useEffect, useRef, Fragment } from 'react';
 import { View, FlatList, SafeAreaView, Image, Text, KeyboardAvoidingView, ScrollView, ActivityIndicator } from 'react-native';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
+import { useSelector } from 'react-redux';
 
 // manual import
 import { Service } from '../../../Service';
@@ -21,7 +22,7 @@ import { RadioGroup, AmountTextInput, OTPInput, SectionTitle } from '../../Compo
 import { AmountChip, Chip } from '../../Components/Chip';
 import { PrimaryButton } from '../../Components/Button';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import { SIPDatesModal, OrderStatusModal } from '../../Components/Modal';
+import { SIPDatesModal } from '../../Components/Modal';
 import { ToastView } from '../../Components/Toast';
 
 // tab bar data 
@@ -55,7 +56,7 @@ const INFORMATION_DATA = [
     },
     {
         id: 3,
-        description: " We won't deduct any extra money other than the SIP order amount using the mandate."
+        description: "We won't deduct any extra money other than the SIP order amount using the mandate."
     },
     {
         id: 4,
@@ -63,16 +64,24 @@ const INFORMATION_DATA = [
     },
 ]
 
+
+// sip dates
 const SIP_DATES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28];
 
 
 
-export default function FundSummary(props) {
 
+
+export default function InvestmentSummary(props) {
+
+    // useSelector variable
+    const CUSTOMER_PHONE_NUMBER = useSelector((state) => state.Reducer.USER_DATA?.phone != undefined ? state.Reducer.USER_DATA?.phone : null);
 
     // useRef variable
     const sipRef = useRef();
+    const lumpsumRef = useRef();
 
+    // navigation variable
     const navigation = useNavigation();
     const isFocused = useIsFocused();
 
@@ -87,9 +96,11 @@ export default function FundSummary(props) {
     const [lumpsum, setLumpsum] = useState(props.route.params.lumpsum ? String(props.route.params.lumpsum) : '');
     const [focusId, setFocusId] = useState('');
     const [sipError, setSipError] = useState('');
+    const [lumpsumError, setLumpsumError] = useState('');
     const [selectedItem, setSelectedItem] = useState(1);
-    const [sipDatesAllowed, setSipDatesAllowed] = useState(SIP_DATES);
+    const [sipDatesAllowed, setSipDatesAllowed] = useState(null);
     const [sipDate, setSipDate] = useState(1);
+    const [minInvest, setMinInvest] = useState(null);
     const [suffixes, setSuffixes] = useState('');
     const [mandate, setMandate] = useState(false);
     const [otp, setOtp] = useState('');
@@ -97,7 +108,6 @@ export default function FundSummary(props) {
     const [second, setSecond] = useState(0);
     const [tenure, setTenure] = useState(props.route.params.tenure ? props.route.params.tenure : 1);
     const [resend, setResend] = useState(null);
-    const [showModal, setShoModal] = useState(false);
     const [invalidOtp, setInvalidOtp] = useState(false);
     const [sipCalendarVisible, setSipCalendarVisible] = useState(false);
     const [paymentMethodList, setPaymentMethodList] = useState([]);
@@ -105,37 +115,60 @@ export default function FundSummary(props) {
     const [isLumpsumInvestment, setLumpsumInvestmentStatus] = useState((props.route.params.lumpsum > 0));
 
 
+
     const [summaryData, setSummaryData] = useState({});
     const [fundId, setFundId] = useState(props.route.params.mf_id);
-
+    const [usePhoneNumber, setUserPhoneNumber] = useState(CUSTOMER_PHONE_NUMBER);
 
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
+        let investment_type = 'MF';
         const subscribe = navigation.addListener('focus', () => {
             setPageLoadingStatus(true);
-            _getSummary(fundId);
-        })
+            if (investment_type === 'MF') {
+                _getMFSummary(fundId);
+            }
+        });
+
         return subscribe;
     }, [isFocused]);
 
 
+    // initial set data
     useEffect(() => {
         setData(props.route.params.data);
         console.log('props.route.params.data', props.route.params.data);
     }, [props.route.params.data]);
 
+    // set suffixes date
     useEffect(() => {
         _setSuffixesDate();
     }, [sipDate]);
 
 
+    // handle request otp
     useEffect(() => {
         if (isLumpsumInvestment || mandate) {
             _requestOtp();
         }
-    }, [isLumpsumInvestment, mandate])
+    }, [isLumpsumInvestment, mandate]);
 
+
+    // clear sip error
+    useEffect(() => {
+        setSipError('');
+    }, [sip, selectedTab]);
+
+    // clear lumpsum error
+    useEffect(() => {
+        setLumpsumError('');
+    }, [lumpsum, selectedTab]);
+
+    // clear otp error
+    useEffect(() => {
+        setOtpError('');
+    }, [otp]);
     // text input functions for focus
     const _onFocusAnimation = (data) => {
         setFocusId(data);
@@ -150,10 +183,8 @@ export default function FundSummary(props) {
         setSelectedTab(id);
         setSip(0);
         setLumpsum(0);
-
         if (id == 1) {
             setLumpsumInvestmentStatus(true);
-            // setShoModal(true); // modal for success
         } else {
             setLumpsumInvestmentStatus(false);
         }
@@ -178,7 +209,7 @@ export default function FundSummary(props) {
         if (!isLumpsumInvestment && !mandate) {
             _checkMandate();
         } else {
-            _continueToInvest();
+            _handleInvestSip();
         }
     };
 
@@ -203,7 +234,6 @@ export default function FundSummary(props) {
     }
 
     // handle sip calender
-
     function _handleSipCalender() {
         setSipCalendarVisible(true);
         console.log('sip calender working');
@@ -247,32 +277,80 @@ export default function FundSummary(props) {
         } else {
             navigation.navigate('home');
         }
-        setShoModal(false);
     };
 
-    // get fund performance
-    async function _getSummary(id) {
-        setPageLoadingStatus(true);
+    // function - handle invest sip 
+    function _handleInvestSip() {
+        const is_valid = validateField();
+        if (is_valid == true) {
+            setApiLoading(true);
+            _investinMF();
+        }
+
+    }
+
+    const validateField = () => {
+        let min_lumpsum = minInvest?.lumpsum;
+        let min_sip = minInvest?.sip;
+        console.log('min_lumpsum :::=>', min_lumpsum);
+        console.log('min_sip :::=>', min_sip);
+
+        if (selectedTab == 0) {
+            if (String(sip).trim().length == 0) {
+                setSipError('SIP amount is required');
+                return false;
+            }
+            if (Number(sip) < Number(min_sip)) {
+                setSipError(`Minimum SIP amount of ${min_sip} required`);
+                return false;
+            }
+        } else {
+            if (String(lumpsum).trim().length == 0) {
+                setLumpsumError('Lumpsum amount is required');
+                return false;
+            }
+            if (Number(lumpsum) < Number(min_lumpsum)) {
+                setLumpsumError(`Minimum Lumpsum amount of ${min_lumpsum} required`);
+                return false;
+            }
+        }
+        if (otp.length == 0) {
+            setOtpError('OTP is required');
+            return false;
+        } else if (otp.length < 3) {
+            setOtpError('Please enter the valid otp');
+            return false;
+        }
+
+        return true;
+    }
+
+    // API : Get fund performance
+    async function _getMFSummary(id) {
+        console.log('fund id ::=>', id);
         let is_get = false;
         let api = 'mf/summary';
         let params = {
-            mf_id: fundId,
+            mf_id: id,
             type: null          // 'REINVEST' For reinvest : 'null'  
         }
-
         try {
-            setPageLoadingStatus(true);
             let response = await Service(is_get, api, params);
             console.log('fund summary data ||||||', JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
-
                 setSummaryData(data);
-                setMandate(data.mandate_status);
+                setMandate(data.mandate_status); // getting the mandate status for SIP
                 setPaymentMethodList(data.payment_types);
-                setPaymentMethod(data.payment_types[0].id);
+                setPaymentMethod(data.payment_types[0].id); // default item in the payment method
+                // convert SIP to array of strings
+                let sip_date = data.sip_dates;
+                let sip_date_array = sip_date.split(",").map(Number);
+                setMinInvest(data.min_investment);
+                setSipDatesAllowed(sip_date_array);
 
-
+            } else {
+                // show toast
             }
 
             setPageLoadingStatus(false);
@@ -280,7 +358,6 @@ export default function FundSummary(props) {
             setPageLoadingStatus(false);
             console.log('api error', error);
         }
-
     };
 
     // API - check mandate-url
@@ -291,39 +368,21 @@ export default function FundSummary(props) {
         let params = {
             create: true,
         };
-
         try {
             let response = await Service(get, api, params);
-            console.log("mandate_status_using::" + JSON.stringify(params), JSON.stringify(response));
-
+            // console.log("mandate_status_using::" + JSON.stringify(params), JSON.stringify(response));
             if (response.status_code == 200) {
                 // setMandate(response.data.status);
                 if (response.data.mandate_url != null) {
                     navigation.navigate("webview", {
-                            url: response.data.mandate_url,
-                            title: 'Create Bank Mandate for SIP',
-                            // successUrl: "https://mira-money-payment.netlify.app?status=SUCCESS",
-                            // failUrl: "https://mira-money-payment.netlify.app?status=FAILURE",
-                            navigateId: "fundSummary",
-                            isGoback: false,
-                            paramsData: {
-                                // goalId: goalId,
-                                // lumpsum: lumpsumAmount,
-                                // sip: sipAmount,
-                                // mandateStatus: false,
-                                // additionalInvestment: additionalInvestmentStatus,
-                                // basket: (basket === "Optima") ? "BASKET_ONE" : "BASKET_TWO",
-                                // paymentType : paymentMethod == 1 ? "NETBANKING" : "UPI",
-                                // date: sipDate,
-                                // calculated_sip: calculatedSipAmount,
-                                // isInvested: isEdit
-                            },
+                        type: 2,
+                        url: response.data.mandate_url,
+                        title: 'Create Bank Mandate for SIP',
+                        navigateId: "investmentSummary",
+                        isGoback: false,
                     });
                     setApiLoading(false);
-                } else {
-                    // _generatePaymentUrl();
-                    console.log("fail BLOCK !!");
-                }
+                } 
             } else {
                 setApiLoading(false);
                 Toast.show({ type: 'failure', text1: response.message });
@@ -341,7 +400,7 @@ export default function FundSummary(props) {
         let get = false;
         let api = 'consent/generate-2fa';
         let params = {
-            type: 'MF'     // 'Goal' => For goal level investments || 'MF' => For fund level investments || 'Edit SIP' => To edit SIP
+            type: 'MF'    // 'Goal' => For goal level investments || 'MF' => For fund level investments || 'Edit SIP' => To edit SIP
         };
 
         try {
@@ -363,8 +422,7 @@ export default function FundSummary(props) {
     }
 
     // API - check mandate-url
-    async function _continueToInvest() {
-        setApiLoading(true);
+    async function _investinMF() {
         let get = false;
         let api = 'mf/invest';
         let params = {
@@ -384,36 +442,17 @@ export default function FundSummary(props) {
                 amount: sip,
                 date: sipDate,
                 tenure: tenure,
-                // step_sip: step_up
             }
         }
 
         try {
             let response = await Service(get, api, params);
-            console.log("submit::" + JSON.stringify(params), JSON.stringify(response));
-
             if (response.status_code == 200) {
-                // setShoModal(true);
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
+                        type: 1,
                         url: response.data.payment_url,
                         title: 'Payment',
-                        // successUrl: "https://mira-money-payment.netlify.app?status=SUCCESS",
-                        // failUrl: "https://mira-money-payment.netlify.app?status=FAILURE",
-                        // navigateId: "orders",
-                        // isGoback: false,
-                        paramsData: {
-                            // goalId: goalId,
-                            // lumpsum: lumpsumAmount,
-                            // sip: sipAmount,
-                            // mandateStatus: false,
-                            // additionalInvestment: additionalInvestmentStatus,
-                            // basket: (basket === "Optima") ? "BASKET_ONE" : "BASKET_TWO",
-                            // paymentType : paymentMethod == 1 ? "NETBANKING" : "UPI",
-                            // date: sipDate,
-                            // calculated_sip: calculatedSipAmount,
-                            // isInvested: isEdit
-                        },
                     });
                 }
                 setApiLoading(false);
@@ -502,7 +541,7 @@ export default function FundSummary(props) {
 
                                         {/* image */}
                                         <Image source={{ uri: (type == 1) ? summaryData.image : data.icon }}
-                                            style={[Styles.heightWidth48, Styles.alignSelfFlexStart]}
+                                            style={[Styles.heightWidth48, Styles.borderRadius8, Styles.alignSelfFlexStart]}
                                             resizeMode='contain' />
 
                                         <View style={[Styles.paddingLeft14, Styles.flexOne]}>
@@ -533,15 +572,15 @@ export default function FundSummary(props) {
                                     onPress={_handleSelectTab} />
 
                                 <View style={[Styles.marginTop24, Styles.paddingHorizontal16]}>
-                                    {/* sip input */}
+                                    {/* sip/lumpsum input */}
                                     <AmountTextInput id={(selectedTab == 0) ? 'sip' : 'lumpsum'}
                                         type={1}
                                         label={(selectedTab == 0) ? 'SIP amount' : 'Lumpsum amount'}
                                         placeHolder={'0'}
                                         value={(selectedTab == 0) ? sip : lumpsum}
-                                        error={sipError}
+                                        error={(selectedTab == 0) ? sipError : lumpsumError}
                                         focusId={focusId}
-                                        inputRef={sipRef}
+                                        inputRef={(selectedTab == 0) ? sipRef : lumpsumRef}
                                         keyboardType={'number-pad'}
                                         maxLength={7}
                                         returnKeyType={'done'}
@@ -609,7 +648,7 @@ export default function FundSummary(props) {
                                             <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.padding16]}>
                                                 An OTP has been sent to your registered mobile number.{' '}
                                                 <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
-                                                    +91 7558 667 667
+                                                    {usePhoneNumber.country_code} {usePhoneNumber.number}
                                                 </Text>
                                             </Text>
                                             <OTPInput
@@ -696,9 +735,7 @@ export default function FundSummary(props) {
 
                             < View style={[Styles.paddingHorizontal16, Styles.marginVertical32]}>
                                 <PrimaryButton label={(mandate === false && !isLumpsumInvestment) ? "Create mandate" : selectedTab == 1 ? "Invest lumpsum" : "Invest SIP"}
-                                    // label={(mandate || selectedTab == 1) ? "Invest now" : "Create mandate"}
                                     loading={apiLoading}
-                                    // isDisabled={((selectedTab == 0 && sip <= 0) || (selectedTab == 1 && lumpsum <= 0))}
                                     onPress={() => _handleMandate()} />
                             </View>
 
@@ -707,20 +744,14 @@ export default function FundSummary(props) {
                 }
 
                 {/* sip calender modal */}
-                <SIPDatesModal show={sipCalendarVisible}
-                    data={SIP_DATES}
-                    datesAllowed={sipDatesAllowed}
-                    defaultDate={sipDate}
-                    onClose={() => setSipCalendarVisible(false)}
-                    onSelectDate={_handleDatePicker} />
-
-                {/* order status modal */}
                 {
-                    (showModal) &&
-                    <OrderStatusModal
-                        type={1}
-                        show={showModal}
-                        onClose={_handelOrderModal} />
+                    (sipCalendarVisible) &&
+                    <SIPDatesModal show={sipCalendarVisible}
+                        data={SIP_DATES}
+                        datesAllowed={sipDatesAllowed}
+                        defaultDate={sipDate}
+                        onClose={() => setSipCalendarVisible(false)}
+                        onSelectDate={_handleDatePicker} />
                 }
 
             </KeyboardAvoidingView>

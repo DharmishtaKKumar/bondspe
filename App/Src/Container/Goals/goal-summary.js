@@ -7,8 +7,8 @@
  * Version : v1.1
 */
 
-import React, { useEffect, useState, useRef } from "react";
-import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, FlatList, ScrollView, Fragment } from "react-native";
+import React, { useState, useRef } from "react";
+import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 // manual import
@@ -114,15 +114,15 @@ export default function GoalSummary(props) {
 
     // useState variables
     const [data, setData] = useState(props.route.params.data[0]);
+    const [goalId, setGoalId] = useState(props.route.params.data[0].goalId);
     const [focusId, setFocusId] = useState('');
     const [riskProfile, setRiskProfile] = useState(props.route.params.data[0].riskProfile);
     const [sipAmount, setSipAmount] = useState(props.route.params.data[0].sipAmount);
     const [sipAmountError, setSipAmountError] = useState('');
     const [lumpsumAmount, setLumpsumAmount] = useState(props.route.params.data[0].lumpsumAmount);
     const [lumpsumAmountError, setLumpsumAmountError] = useState('');
-    const [tenure, setTenure] = useState(15);
+    const [tenure, setTenure] = useState(props.route.params.data[0].tenure);
     const [riskScoreValue, setRiskScoreValue] = useState(73);
-
 
     // text input functions for focus
     const _onFocusAnimation = (data) => {
@@ -156,7 +156,9 @@ export default function GoalSummary(props) {
 
     // handle calculation
     function _handleInvestNow() {
-        navigation.navigate('fundSummary', {
+        navigation.navigate('investmentSummary', {
+            type: 1,
+            goalId:goalId,
             lumpsum: parseInt(lumpsumAmount) || 0,
             sip: parseInt(sipAmount) || 0,
         });
@@ -359,7 +361,7 @@ export default function GoalSummary(props) {
 
                                 {/* fund allocation card */}
 
-                                <View style={[Styles.marginTop16]}> 
+                                <View style={[Styles.marginTop16]}>
                                     <MFTable data={FUND_ALLOCATION_DATA}
                                         type={1} />
                                 </View>

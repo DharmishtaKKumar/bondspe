@@ -42,7 +42,7 @@ const LUMPSUM_SELECTION = [
     },
 ]
 
-export default function EmergencyFund() {
+export default function EmergencyFund(props) {
     // navigation variable
     const navigation = useNavigation();
 
@@ -87,7 +87,14 @@ export default function EmergencyFund() {
 
     // handle calculation
     function _handleCalculation() {
-        navigation.navigate('goalSummary', { data: [{ goalName: 'Emergency', sipAmount: '5000', lumpsumAmount: '5000', riskProfile: true }] });
+        navigation.navigate('goalSummary', {
+             data: [{ goalName: 'Emergency', 
+             sipAmount: emergency, 
+             lumpsumAmount: lumpsumAmount, 
+             inflation: selectInflation, 
+             selectLumpsum: selectLumpsum,
+             tenure:tenure,
+             riskProfile: true }] });
     }
 
     // text input functions for focus
@@ -137,7 +144,7 @@ export default function EmergencyFund() {
                             <View style={[Styles.paddingHorizontal16]}>
                                 {/* cost of house */}
                                 <AmountTextInput id={'emergency_goal'}
-                                    type ={1}
+                                    type={1}
                                     label={'Emergency amount*'}
                                     placeHolder={'1,00,000'}
                                     value={emergency}
@@ -198,7 +205,7 @@ export default function EmergencyFund() {
                             {/* cost of house */}
                             <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
                                 <AmountTextInput id={'lumpsum_amount'}
-                                    type ={1}
+                                    type={1}
                                     label={'Lumpsum amount'}
                                     placeHolder={'0'}
                                     value={lumpsumAmount}

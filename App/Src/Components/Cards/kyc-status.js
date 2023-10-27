@@ -24,7 +24,7 @@ export default function KYCStatusCard(props) {
     const [labelColor, setLabelColor] = useState('');
     const [backgroundColor, setBackgroundColor] = useState('');
     const [buttonLabel, setButtonLabel] = useState('');
-    const [btnBackGroundColor, setBtnBackGroundColor] = useState('');
+    const [btnBackgroundColor, setBtnBackgroundColor] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
 
     // handle api loading
@@ -47,7 +47,7 @@ export default function KYCStatusCard(props) {
                     setButtonLabel('Explore now');
                     setLabelColor(COLORS.DARK_GREEN)
                     setBackgroundColor(COLORS.HONEYDEW);
-                    setBtnBackGroundColor(COLORS.DARK_GREEN);
+                    setBtnBackgroundColor(COLORS.DARK_GREEN);
                     break;
                 case 1:
                     setIcon('danger');
@@ -56,7 +56,7 @@ export default function KYCStatusCard(props) {
                     setButtonLabel('Continue');
                     setLabelColor(COLORS.ORANGE_PEEL)
                     setBackgroundColor(COLORS.FLORAL_WHITE);
-                    setBtnBackGroundColor(COLORS.ORANGE_PEEL);
+                    setBtnBackgroundColor(COLORS.ORANGE_PEEL);
                     break;
                 case 3:
                     setIcon('info-circle');
@@ -65,7 +65,7 @@ export default function KYCStatusCard(props) {
                     setButtonLabel('Explore now');
                     setLabelColor(COLORS.OCEAN_BLUE)
                     setBackgroundColor(COLORS.ALICE_BLUE);
-                    setBtnBackGroundColor(COLORS.OCEAN_BLUE);
+                    setBtnBackgroundColor(COLORS.OCEAN_BLUE);
                     break;
                 case 2:
                     setIcon('e-sign');
@@ -74,7 +74,7 @@ export default function KYCStatusCard(props) {
                     setButtonLabel('E-sign now');
                     setLabelColor(COLORS.TYRIAN_PURPLE)
                     setBackgroundColor(COLORS.AMOUR);
-                    setBtnBackGroundColor(COLORS.TYRIAN_PURPLE);
+                    setBtnBackgroundColor(COLORS.TYRIAN_PURPLE);
                     break;
                 default:
                     setIcon('');
@@ -83,7 +83,7 @@ export default function KYCStatusCard(props) {
                     setButtonLabel('');
                     setLabelColor('')
                     setBackgroundColor('');
-                    setBtnBackGroundColor('');
+                    setBtnBackgroundColor('');
                     break;
             }
         }
@@ -92,8 +92,8 @@ export default function KYCStatusCard(props) {
 
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-            onPress={_handleNavigation}
-            style={[Styles.marginHorizontal16, Styles.marginTop16, Styles.borderRadius16, { backgroundColor }]}>
+            style={[Styles.marginHorizontal16, Styles.marginTop16, Styles.borderRadius16, { backgroundColor }]}
+            onPress={_handleNavigation}>
             <View style={[Styles.row, Styles.spaceBetween, Styles.padding16, Styles.alignItemsCenter]}>
 
                 <View style={[Styles.row]}>
@@ -109,9 +109,8 @@ export default function KYCStatusCard(props) {
                 {
                     (type != 3) &&
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        onPress={_handleNavigation}
                         style={[Styles.center, Styles.borderRadius32, Styles.paddingHorizontal16, Styles.paddingVertical8,
-                        { backgroundColor: btnBackGroundColor }]}>
+                        { backgroundColor: btnBackgroundColor }]}>
                         {
                             (apiLoading) ?
                                 <ActivityIndicator size={'small'} color={COLORS.WHITE} style={[Styles.flexOne,Styles.Width78]}/>
