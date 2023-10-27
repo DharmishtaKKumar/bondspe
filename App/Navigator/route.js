@@ -23,8 +23,8 @@ import { Home, Goals } from '../Src/Container/Home';
 import { FundDetail, Funds, FundSummary } from '../Src/Container/Funds';
 import { EditSip, Listing } from '../Src/Container/SIP';
 import { OrderDetail, OrdersListing } from '../Src/Container/Order';
-import { Profile, AccountSettings, Notification } from '../Src/Container/Profile';
-import { ConnectivityError, CreateTicket, Nominees, Refer, Reports, Support } from '../Src/Container/Other';
+import { Profile, AccountSettings, Notification, EditNominee, EditBank } from '../Src/Container/Profile';
+import { ConnectivityError, CreateTicket, ManageBank, Nominees, Refer, Reports, Support } from '../Src/Container/Other';
 import { ExternalFundsModal, Portfolio, FundRedeem } from '../Src/Container/Portfolio';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin } from '../Src/Container/Auth';
 import { Store } from '../Store';
@@ -454,6 +454,28 @@ function SingIn() {
                         headerShown: false,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
+                <Stack.Screen name='edit-nominee'
+                    component={EditNominee}
+                    options={{
+                        cardStyle: {
+                            backgroundColor: COLORS.MODAL
+                        },
+                        presentation: 'transparentModal',
+                        headerShown: false,
+                        cardOverlayEnabled: false,
+                        ...TransitionPresets.ModalSlideFromBottomIOS
+                    }} />
+                <Stack.Screen name='edit-bank'
+                    component={EditBank}
+                    options={{
+                        cardStyle: {
+                            backgroundColor: COLORS.MODAL
+                        },
+                        presentation: 'transparentModal',
+                        headerShown: false,
+                        cardOverlayEnabled: false,
+                        ...TransitionPresets.ModalSlideFromBottomIOS
+                    }} />
                 <Stack.Screen name='notification'
                     component={Notification}
                     options={{
@@ -486,6 +508,12 @@ function SingIn() {
                     }} />
                 <Stack.Screen name='nominees'
                     component={Nominees}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='manage-bank'
+                    component={ManageBank}
                     options={{
                         headerShown: false,
                         ...TransitionPresets.SlideFromRightIOS
