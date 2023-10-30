@@ -19,7 +19,7 @@ import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from "../../Components/Header";
 import { PrimaryButton } from "../../Components/Button";
 import { SectionTitle } from "../../Components/FormElement";
-import { FundAllocationCard } from "../../Components/Cards";
+import { FundAllocationCard,InvestmentDetailCard } from "../../Components/Cards";
 import { MFTable } from "../../Components/Table";
 import { BasketInfoModal } from "../../Components/Modal";
 import { Service } from "../../../Service";
@@ -45,7 +45,7 @@ export default function Detail(props) {
 
     // handle invest now
     function _handleInvestNow() {
-        navigation.navigate('investmentSummary', { data: basketData, type: 2 });
+        navigation.navigate('investmentSummary', { data: basketData, type: 'Basket' });
     }
 
     // handle info card
@@ -57,35 +57,6 @@ export default function Detail(props) {
     // handle basket info modal
     function _handleBasketModal() {
         setShowBasketModal(false);
-    }
-
-
-    // INLINE COMPONENT for the card details
-    const Details = (props) => {
-        return (
-            <View style={[Styles.width107]}>
-                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorLiteLightGrey]}>
-                    {props.label}
-                </Text>
-                <View style={[Styles.row, Styles.alignItemsCenter]}>
-                    {
-                        (props.symbol != null) &&
-                        <Text style={[Styles.interSemiBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorBlack]} >
-                            {props.symbol} {''}
-                        </Text>
-                    }
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight22, Styles.marginTop4, (props.label == 'Avg returns') ? [Styles.colorGreen] : [Styles.colorBlack]]}>
-                        {props.value}{(props.label == 'Avg returns') && '%'}
-                        {
-                            (props.year) &&
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight22, Styles.colorBlack]}>
-                                ({props.year}Y)
-                            </Text>
-                        }
-                    </Text>
-                </View>
-            </View>
-        )
     }
 
 
@@ -139,51 +110,16 @@ export default function Detail(props) {
                                 showsVerticalScrollIndicator={false}>
 
 
-                                {/* beta card */}
-                                <View style={[Styles.borderRadius16, Styles.marginHorizontal16, Styles.padding16, Styles.backgroundCOlorTitanWhite, Styles.marginBottom24]}>
-                                    <View style={[Styles.row]}>
-                                        <Image source={{ uri: `${basketData.icon}` }}
-                                            resizeMode="contain"
-                                            style={[Styles.heightWidth48, Styles.borderRadius8]} />
-                                        <View style={[Styles.paddingLeft12]}>
-                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight18, Styles.colorBlack]}>
-                                                {basketData.short_name}
-                                            </Text>
-                                            <Text style={[Styles.width236, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkishGrey]}>
-                                                {basketData.description}
-                                            </Text>
-                                        </View>
-                                    </View>
+                                {/* investment detail card */}
 
-                                    <View style={[Styles.row, Styles.marginTop12]}>
-                                        <Details label={'Min investment'}
-                                            symbol={'₹'}
-                                            value={basketData.min_investment?.min_invest} />
-                                        <View style={[Styles.marginLeft73]}>
-                                            <Details label={'Avg returns'}
-                                                value={basketData.returns.returns_percentage}
-                                                year={basketData.returns.tenure} />
-                                        </View>
-                                    </View>
-                                    <View style={[Styles.row, Styles.marginTop20]}>
-                                        <Details label={'Min SIP'}
-                                            symbol={'₹'}
-                                            value={basketData.min_investment.min_invest_sip} />
-                                        <View style={[Styles.marginLeft73]}>
-                                            <Image source={{ uri: `${basketData.risk_icon}` }}
-                                                style={[Styles.height36, Styles.width55]}
-                                                resizeMode='cover' />
-                                        </View>
-                                    </View>
-                                </View>
+                                <InvestmentDetailCard data={basketData}
+                                    type={1} />
 
                                 {/* invest in smart beta card */}
-                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    onPress={() => { _handleInfoCard(basketData.why_invest?.view_more) }}
-                                    style={[Styles.marginHorizontal16]}>
+                                <View style={[Styles.marginHorizontal16]}>
                                     <ImageBackground source={require('../../../Assets/images/basket_card_bg.png')}
                                         resizeMode="contain"
-                                        style={[Styles.width328, Styles.height180,Styles.borderRadius16]}>
+                                        style={[Styles.width328, Styles.height180, Styles.borderRadius16]}>
                                         <View style={[Styles.padding16]}>
                                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.lineHeight26, Styles.marginBottom4, Styles.colorWhite]}>
                                                 {basketData.why_invest.title}
@@ -191,14 +127,15 @@ export default function Detail(props) {
                                             <Text style={[Styles.width268, Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight24, Styles.colorWhite]}>
                                                 {basketData.why_invest.description}
                                             </Text>
-                                            <View style={[Styles.width97, Styles.center, Styles.backgroundColorWhite, Styles.paddingVertical8, Styles.borderRadius16, Styles.marginTop59]}>
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                onPress={() => { _handleInfoCard(basketData.why_invest?.view_more) }} style={[Styles.width97, Styles.center, Styles.backgroundColorWhite, Styles.paddingVertical8, Styles.borderRadius16, Styles.marginTop62]}>
                                                 <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack]}>
                                                     View more
                                                 </Text>
-                                            </View>
+                                            </TouchableOpacity>
                                         </View>
                                     </ImageBackground>
-                                </TouchableOpacity>
+                                </View>
 
                                 {/* Progress Bar */}
                                 <View style={[Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginHorizontal16, Styles.marginTop24]}>
@@ -238,8 +175,8 @@ export default function Detail(props) {
 
                             </ScrollView>
                         </KeyboardAvoidingView>
-                    </View>
+                    </View >
             }
-        </SafeAreaView>
+        </SafeAreaView >
     )
 }

@@ -840,7 +840,9 @@ export default StyleSheet.create({
 	marginTop59: {
 		marginTop: CONSTANTS.Width59
 	},
-
+	marginTop62: {
+		marginTop: CONSTANTS.Width62
+	},
 	marginTop64: {
 		marginTop: CONSTANTS.Width64
 	},

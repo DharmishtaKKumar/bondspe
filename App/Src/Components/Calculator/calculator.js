@@ -7,7 +7,7 @@
     Version: V1.1
 */
 
-import React, { useRef, useState, useEffect, Fragment, useContext } from "react";
+import React, { useRef, useState, useEffect, Fragment, useContext, memo } from "react";
 import { View, Text } from "react-native";
 import { useNavigation } from '@react-navigation/native';
 
@@ -26,9 +26,8 @@ const TAB_DATA = [
     { id: 1, label: 'Lumpsum' },
 ];
 
-export default function Calculator(props) {
-
-
+export default memo(Calculator);
+function Calculator(props) {
 
     // navigation variable
     const navigation = useNavigation();
@@ -189,7 +188,7 @@ export default function Calculator(props) {
         let total_return = future_value - principal_amount;
 
         setIndexFund(future_value.toFixed(2));
-        setTotalAmount(principal_amount && principal_amount.toFixed(2)); 
+        setTotalAmount(principal_amount && principal_amount.toFixed(2));
         setTotalReturn(total_return.toFixed(2));
         let invest_amount_percent = (principal_amount / future_value) * 100;
         // console.log('invest_amount_percent ::=>', invest_amount_percent);
@@ -236,7 +235,7 @@ export default function Calculator(props) {
                 setAnnualStep(step);
             }
         } else if (type == 2) {
-            
+
             if (props.onchangeTenure) {
                 props.onchangeTenure(step);
             }
@@ -265,9 +264,9 @@ export default function Calculator(props) {
 
     }
 
-    function _handleLumpsum (value) {
+    function _handleLumpsum(value) {
         setLumpsum(value);
-        if(props.onchangeLumpsum != undefined) {
+        if (props.onchangeLumpsum != undefined) {
             props.onchangeLumpsum(value);
             console.log('lumpsump value', value);
         }

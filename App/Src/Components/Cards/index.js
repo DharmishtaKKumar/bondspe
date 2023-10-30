@@ -26,9 +26,10 @@ import KYCStatusCard from "./kyc-status";
 import ExternalFundCard from "./external-fund";
 import ImportFundCard from "./import-fund";
 import FundAllocationCard from './fund-allocation';
+import InvestmentDetailCard from "./investment-detail";
 
 export {
     FundCard, GoalCard, FundCategoryCard, KYCCard, KYCStatusCard, InvestmentSummaryCard, KYCStepProgressCard, RateCard,
     PortfolioCard, ExecutedSIPCard, InvestedSipCard, CancelledSIPCard, OrderCard, FundOrderCard, NotificationCard, TicketCard,
-    ExternalFundCard, ImportFundCard, FundAllocationCard
+    ExternalFundCard, ImportFundCard, FundAllocationCard,InvestmentDetailCard
 }
