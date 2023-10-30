@@ -79,7 +79,7 @@ export default function NomineeDetail(props) {
 
 
     useEffect(() => {
-        console.log('this is sign up data ::=>',SIGNUP_PROGRESS_DATA);
+        console.log('this is sign up data ::=>', SIGNUP_PROGRESS_DATA);
         if (optInNominee === 1) {
             if (NOMINEE_DATA != null && NOMINEE_DATA.length > 0) {
                 setNomineeData([...NOMINEE_DATA]);
@@ -143,7 +143,7 @@ export default function NomineeDetail(props) {
         let nominee_errors = {};
         let validation_status = false;
 
-        for (let i = 0; i < (local_nominees.length) ; i++) {
+        for (let i = 0; i < (local_nominees.length); i++) {
             // console.log('Item :: ',local_nominees[i])
             const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
             nominee_errors = {};
@@ -211,7 +211,7 @@ export default function NomineeDetail(props) {
             };
         }
         // console.log('nominee_validation:: ',nominee_validation)
-        validation_status= (nominee_validation.length === 0);
+        validation_status = (nominee_validation.length === 0);
         setNomineeErrors(nominee_validation);
         // console.log('nominee_validation ||', nominee_validation);
         return validation_status;
@@ -219,19 +219,19 @@ export default function NomineeDetail(props) {
 
     // handel navigation 
     function _handleNavigation() {
-            let total_allocation= nomineeData.reduce((total, item) => total + Number(item.allocation), 0);  // total allocation using the reduce function
-            let  isValidAllocation = total_allocation == 100;   // Check if the total allocation is 100
+        let total_allocation = nomineeData.reduce((total, item) => total + Number(item.allocation), 0);  // total allocation using the reduce function
+        let isValidAllocation = total_allocation == 100;   // Check if the total allocation is 100
 
-            if (nomineeData.length === 0) {
-                Toast.show({ type: 'failure', text1: 'Nominee details are required if you choose to opt-nominee' });
-                setApiLoading(false);
-            } else if (!isValidAllocation) {
-                Toast.show({ type: 'failure', text1: 'Total allocation must be 100' });
-                setApiLoading(false);
-            } else {
-                _updateNominee();
-            }
-            // navigation.navigate('ipvScreen');
+        if (nomineeData.length === 0) {
+            Toast.show({ type: 'failure', text1: 'Nominee details are required if you choose to opt-nominee' });
+            setApiLoading(false);
+        } else if (!isValidAllocation) {
+            Toast.show({ type: 'failure', text1: 'Total allocation must be 100' });
+            setApiLoading(false);
+        } else {
+            _updateNominee();
+        }
+        // navigation.navigate('ipvScreen');
     }
 
     // handling nominee adding
@@ -272,7 +272,7 @@ export default function NomineeDetail(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log(" submit NOMINEE !!! ", JSON.stringify(params), JSON.stringify(response));
+            console.log('responsee nomineee', JSON.stringify(response))
 
             if (response.status_code == 200) {
 
@@ -343,7 +343,9 @@ export default function NomineeDetail(props) {
 
                     {
                         (optInNominee == 1) &&
+
                         nomineeData.map((item, index) => {
+                            console.log('nomineedata???????????????', item)
                             return (
                                 <View key={index}>
                                     {

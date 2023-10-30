@@ -174,7 +174,7 @@ export default function DrawerContent({ navigation }) {
 
                     {/* Bank Accounts */}
                     <DrawerItem label={'Manage bank'}
-                        navigationId={''}
+                        navigationId={'manage-bank'}
                         icon={'manage-bank'} />
 
                     {/* manage nominees */}
