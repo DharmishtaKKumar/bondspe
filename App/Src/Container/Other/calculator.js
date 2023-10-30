@@ -10,57 +10,19 @@
 
 import React, { useEffect } from "react";
 import { View, SafeAreaView, ScrollView } from "react-native";
-import SplashScreen from "react-native-splash-screen";
 import { useNavigation } from "@react-navigation/native";
 
 // manual import
-import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { Styles, CONSTANTS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { CustomHeader } from "../../Components/Header";
 import { Calculator } from "../../Components/Calculator";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 
-const TEAM_DATA = [
-    {
-        id: 1,
-        name: 'Ishank Jay',
-        post: 'Founder & CEO',
-        image: require('../../../Assets/images/ceo.png')
-    },
-    {
-        id: 2,
-        name: 'Ananya',
-        post: 'CMO',
-        image: require('../../../Assets/images/cmo.png')
-    },
-    {
-        id: 3,
-        name: 'Laksh Raj',
-        post: 'Head of sales',
-        image: require('../../../Assets/images/hos.png')
-    },
-    {
-        id: 4,
-        name: 'Ishank Jay',
-        post: 'Founder & CEO',
-        image: require('../../../Assets/images/ceo.png')
-    },
-
-]
-
 export default function Calculators() {
 
     //navigation 
     const navigation = useNavigation();
-
-    useEffect(() => {
-        SplashScreen.hide();
-    }, []);
-
-    // handle refer friend
-    function _handleReferFriend() {
-        console.log('refer friend');
-    }
 
     // handle explore funds
     function _handleExploreFund() {
@@ -71,8 +33,6 @@ export default function Calculators() {
     function _handleExploreGoals() {
         navigation.navigate('lifegoals');
     }
-
-
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}

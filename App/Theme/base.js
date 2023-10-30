@@ -222,6 +222,9 @@ export default StyleSheet.create({
 	backgroundColorTealishBlue: {
 		backgroundColor: COLOURS.TEALISH_BLUE
 	},
+	backgroundColorLiteLightGrey: {
+		backgroundColor: COLOURS.LITE_LIGHT_GREY
+	},
 	backgroundColorPeriwinkle: {
 		backgroundColor: COLOURS.PERIWINKLE
 	},
@@ -1067,6 +1070,9 @@ export default StyleSheet.create({
 	paddingRight20: {
 		paddingRight: CONSTANTS.Width20
 	},
+	paddingRight24: {
+		paddingRight: CONSTANTS.Width24
+	},
 	paddingRight38: {
 		paddingRight: CONSTANTS.Width38
 	},
@@ -1750,6 +1756,9 @@ export default StyleSheet.create({
 	height62: {
 		height: CONSTANTS.Width62
 	},
+	height64: {
+		height: CONSTANTS.Width64
+	},
 	height65: {
 		height: CONSTANTS.Width65
 	},
@@ -1827,6 +1836,9 @@ export default StyleSheet.create({
 	},
 	height178: {
 		height: CONSTANTS.Width178
+	},
+	height180: {
+		height: CONSTANTS.Width180
 	},
 	height186: {
 		height: CONSTANTS.Width186

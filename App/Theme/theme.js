@@ -232,7 +232,9 @@ export default StyleSheet.create({
 	backgroundColorTealishBlue: {
 		...BASE.backgroundColorTealishBlue
 	},
-
+	backgroundColorLiteLightGrey: {
+		...BASE.backgroundColorLiteLightGrey
+	},
 	backgroundColorLevenderMist: {
 		...BASE.backgroundColorLevenderMist
 	},
@@ -1099,6 +1101,9 @@ export default StyleSheet.create({
 	paddingRight20: {
 		...BASE.paddingRight20
 	},
+	paddingRight24: {
+		...BASE.paddingRight24
+	},
 	paddingRight38: {
 		...BASE.paddingRight38
 	},
@@ -1727,6 +1732,9 @@ export default StyleSheet.create({
 	height62: {
 		...BASE.height62
 	},
+	height64: {
+		...BASE.height64
+	},
 	height65: {
 		...BASE.height65
 	},
@@ -1804,6 +1812,9 @@ export default StyleSheet.create({
 	},
 	height178: {
 		...BASE.height178
+	},
+	height180: {
+		...BASE.height180
 	},
 	height186: {
 		...BASE.height186

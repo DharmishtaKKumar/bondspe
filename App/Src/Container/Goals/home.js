@@ -7,18 +7,16 @@
 */
 
 import React, { useEffect, useState, useRef } from "react";
-import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, ScrollView, Fragment } from "react-native";
+import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, ScrollView } from "react-native";
 import { useNavigation } from '@react-navigation/native';
 
 // manual import
-import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { Styles, CONSTANTS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { CustomHeader } from "../../Components/Header";
 import { AmountTextInput, CustomerSlider, RadioGroup } from "../../Components/FormElement";
 import { AmountChip } from "../../Components/Chip";
 import { PrimaryButton } from "../../Components/Button";
-import SplashScreen from "react-native-splash-screen";
-
 
 // gender data
 const INFLATION_SELECTION = [
@@ -31,6 +29,8 @@ const INFLATION_SELECTION = [
         label: 'NO'
     },
 ];
+
+
 const LUMPSUM_SELECTION = [
     {
         id: 1,
@@ -42,7 +42,7 @@ const LUMPSUM_SELECTION = [
     },
 ]
 
-export default function HomeGoal() {
+export default function HomeGoal(props) {
     // navigation variable
     const navigation = useNavigation();
 
@@ -50,12 +50,8 @@ export default function HomeGoal() {
     const homeCostRef = useRef();
     const lumpsumAmountRef = useRef();
 
-    // hide splashScreen 
-    useEffect(() => {
-        SplashScreen.hide();
-    }, []);
-
     // useState variables
+    const [goalId, setGoalId] = useState(props.route.params.goal_id);
     const [focusId, setFocusId] = useState('');
     const [homeCost, setHomeCost] = useState(100000);
     const [homeCostError, setHomeCostError] = useState('');
@@ -66,11 +62,14 @@ export default function HomeGoal() {
     const [selectLumpsum, setSelectLumpsum] = useState(1);
 
 
+    useEffect(() => {
+        console.log('this is type ::=>', props.route.params.goal_id);
+    }, [props.route.params.goal_id]);
+
     // handle tenure step
     function _handleSlider(step, type) {
         setTenure(step);
     }
-
     // handle selected item 
     function _handleSelectItem(data, type) {
         if (type == 1) {
@@ -87,7 +86,17 @@ export default function HomeGoal() {
 
     // handle calculation
     function _handleCalculation() {
-        navigation.navigate('goalSummary', { data: [{ goalName: 'Home', sipAmount: '5000', lumpsumAmount: '5000',tenure:tenure ,riskProfile: true }] });
+        navigation.navigate('goalSummary', {
+            data: [{
+                goalName: 'Home',
+                sipAmount: homeCost,
+                lumpsumAmount: lumpsumAmount,
+                inflation: selectInflation,
+                tenure: tenure,
+                riskProfile: true,
+                goalId: goalId
+            }]
+        });
     }
 
     // text input functions for focus
@@ -137,7 +146,7 @@ export default function HomeGoal() {
                             <View style={[Styles.paddingHorizontal16]}>
                                 {/* cost of house */}
                                 <AmountTextInput id={'house_cost'}
-                                    type ={1}
+                                    type={1}
                                     label={'Cost of the house*'}
                                     placeHolder={'1,00,000'}
                                     value={homeCost}
@@ -197,7 +206,7 @@ export default function HomeGoal() {
                         <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop24, Styles.marginHorizontal16]}>
                             <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
                                 <AmountTextInput id={'lumpsum_amount'}
-                                    type ={1}
+                                    type={1}
                                     label={'Lumpsum amount'}
                                     placeHolder={'0'}
                                     value={lumpsumAmount}

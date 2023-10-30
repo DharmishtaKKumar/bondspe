@@ -3,16 +3,14 @@
 /* File : detail.js
  * Description : basket-detail screen file
  *  Author URI : https://evoqins.com
- * Integrations :@react-navigation/native
+ * Integrations :@react-navigation/native,react-native-toast-message
  * Version : v1.1
 */
 
 import React, { useState, useEffect } from "react";
-import { View, Text, TouchableOpacity, SafeAreaView, KeyboardAvoidingView, ScrollView, Image } from "react-native";
+import { View, Text, TouchableOpacity, SafeAreaView, KeyboardAvoidingView, ScrollView, Image, ImageBackground } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
-
-
 
 
 // manual import
@@ -47,7 +45,7 @@ export default function Detail(props) {
 
     // handle invest now
     function _handleInvestNow() {
-        navigation.navigate('fundSummary', { data: basketData, type: 2 });
+        navigation.navigate('investmentSummary', { data: basketData, type: 2 });
     }
 
     // handle info card
@@ -127,7 +125,7 @@ export default function Detail(props) {
                     :
                     <View style={[Styles.flexOne]}>
                         <CustomHeader type={1}
-                            label={`Invest in Smart Beta`} />
+                            label={`Invest in ${basketData.short_name}`} />
 
                         <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                             enabled={true}
@@ -182,18 +180,24 @@ export default function Detail(props) {
                                 {/* invest in smart beta card */}
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                     onPress={() => { _handleInfoCard(basketData.why_invest?.view_more) }}
-                                    style={[Styles.borderRadius16, Styles.marginHorizontal16, Styles.padding16, Styles.backgroundColorBluePurple]}>
-                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.lineHeight26, Styles.marginBottom4, Styles.colorWhite]}>
-                                        {basketData.why_invest.title}
-                                    </Text>
-                                    <Text style={[Styles.width268, Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight24, Styles.colorWhite]}>
-                                        {basketData.why_invest.description}
-                                    </Text>
-                                    <TouchableOpacity style={[Styles.width97, Styles.center, Styles.backgroundColorWhite, Styles.paddingVertical8, Styles.borderRadius16, Styles.marginTop39]}>
-                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack]}>
-                                            View more
-                                        </Text>
-                                    </TouchableOpacity>
+                                    style={[Styles.marginHorizontal16]}>
+                                    <ImageBackground source={require('../../../Assets/images/basket_card_bg.png')}
+                                        resizeMode="contain"
+                                        style={[Styles.width328, Styles.height180,Styles.borderRadius16]}>
+                                        <View style={[Styles.padding16]}>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.lineHeight26, Styles.marginBottom4, Styles.colorWhite]}>
+                                                {basketData.why_invest.title}
+                                            </Text>
+                                            <Text style={[Styles.width268, Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight24, Styles.colorWhite]}>
+                                                {basketData.why_invest.description}
+                                            </Text>
+                                            <View style={[Styles.width97, Styles.center, Styles.backgroundColorWhite, Styles.paddingVertical8, Styles.borderRadius16, Styles.marginTop59]}>
+                                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack]}>
+                                                    View more
+                                                </Text>
+                                            </View>
+                                        </View>
+                                    </ImageBackground>
                                 </TouchableOpacity>
 
                                 {/* Progress Bar */}
