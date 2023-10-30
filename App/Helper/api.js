@@ -24,7 +24,7 @@ export async function _getGoalList(params) {
 
 //API - get signup progress
 export async function _getSignupProgress() {
-    return new Promise (async (resolve, reject) => {
+    return new Promise(async (resolve, reject) => {
         let get = true;
         let api = 'profile/signup-progress';
         let params = null;
@@ -36,20 +36,20 @@ export async function _getSignupProgress() {
                 Store.dispatch({ type: 'SIGNUP_PROGRESS', data: response.data });
             };
             resolve(response);
-            
+
         } catch (err) {
-            console.log('catch_err || _getSignupProgress ||', err);  
-            resolve({ 'status' : 'error' });
+            console.log('catch_err || _getSignupProgress ||', err);
+            resolve({ 'status': 'error' });
         }
     });
 };
 
 // API - Get user profile data
 export async function _getProfile(token) {
-    return new Promise (async (resolve, reject) => {
-        let get= true;
-        let api= 'profile/get';
-        let params= null;
+    return new Promise(async (resolve, reject) => {
+        let get = true;
+        let api = 'profile/get';
+        let params = null;
 
         try {
             let response = await Service(get, api, params, token);
@@ -58,14 +58,36 @@ export async function _getProfile(token) {
                 Store.dispatch({ type: 'PROFILE', data: response.data });
             };
             resolve(response);
-            
+
         } catch (err) {
-            console.log('catch_err || _getProfile', err);  
-            resolve({ 'status' : 'error' });
+            console.log('catch_err || _getProfile', err);
+            resolve({ 'status': 'error' });
         }
     });
 };
 
+// API- Get 2FA OTP
+
+export async function _get2FAOtp(type) {
+    return new Promise(async (resolve) => {
+        let get = false;
+        let api = 'consent/generate-2fa';
+        let params = {
+            type: type    // 'Goal' => For goal level investments || 'MF' => For fund level investments || 'Edit SIP' => To edit SIP
+        };
+        try {
+            let response = await Service(get, api, params);
+            if (response.status_code === 200) {
+                resolve(response);
+            };
+            resolve(response);
+
+        } catch (err) {
+            console.log('catch_err || _getProfile', err);
+            resolve({ 'status': 'error' });
+        }
+    });
+}
 export async function _findGoalName(goal_name) {
     // console.log('goal_name', goal_name)
     switch (goal_name) {

@@ -24,6 +24,8 @@ import { PrimaryButton } from '../../Components/Button';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { SIPDatesModal } from '../../Components/Modal';
 import { ToastView } from '../../Components/Toast';
+import { _get2FAOtp } from '../../../Helper/api';
+import { InvestmentDetailCard } from '../../Components/Cards';
 
 // tab bar data 
 const TAB_DATA = [
@@ -70,8 +72,6 @@ const SIP_DATES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18
 
 
 
-
-
 export default function InvestmentSummary(props) {
 
     // useSelector variable
@@ -113,21 +113,25 @@ export default function InvestmentSummary(props) {
     const [paymentMethodList, setPaymentMethodList] = useState([]);
     const [paymentMethod, setPaymentMethod] = useState(0);
     const [isLumpsumInvestment, setLumpsumInvestmentStatus] = useState((props.route.params.lumpsum > 0));
+    const [createMandate, setCreateMandate] = useState(props.route.params.create_mandateP ? true : false);
 
 
 
-    const [summaryData, setSummaryData] = useState({});
+
+    const [summaryData, setSummaryData] = useState('');
     const [fundId, setFundId] = useState(props.route.params.mf_id);
+    const [goalId, setGoalId] = useState(props.route.params.goal_id);
     const [usePhoneNumber, setUserPhoneNumber] = useState(CUSTOMER_PHONE_NUMBER);
 
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
-        let investment_type = 'MF';
         const subscribe = navigation.addListener('focus', () => {
             setPageLoadingStatus(true);
-            if (investment_type === 'MF') {
+            if (type === 'MF') {
                 _getMFSummary(fundId);
+            } else if (type === 'Goal') {
+                _getGoalSummary(goalId);
             }
         });
 
@@ -138,7 +142,6 @@ export default function InvestmentSummary(props) {
     // initial set data
     useEffect(() => {
         setData(props.route.params.data);
-        console.log('props.route.params.data', props.route.params.data);
     }, [props.route.params.data]);
 
     // set suffixes date
@@ -207,6 +210,7 @@ export default function InvestmentSummary(props) {
     // handle mandate
     function _handleMandate() {
         if (!isLumpsumInvestment && !mandate) {
+            setApiLoading(true);
             _checkMandate();
         } else {
             _handleInvestSip();
@@ -260,22 +264,15 @@ export default function InvestmentSummary(props) {
 
     // handle resend otp
     function _handleResendOtp() {
+        _requestOtp();
         setResend('RESEND');
         setSecond(30);
+
     }
 
     // handle radio button for payment type
     const _handlePaymentMethod = (item) => {
         setPaymentMethod(item.id)
-    };
-
-    // handle order modal
-    function _handelOrderModal(type) {
-        if (type == 1) {
-            navigation.navigate('orders');
-        } else {
-            navigation.navigate('home');
-        }
     };
 
     // function - handle invest sip 
@@ -288,10 +285,11 @@ export default function InvestmentSummary(props) {
 
     }
 
+    // validate field
     const validateField = () => {
         let min_lumpsum = minInvest?.lumpsum;
         let min_sip = minInvest?.sip;
-      
+
 
         if (selectedTab == 0) {
             if (String(sip).trim().length == 0) {
@@ -321,6 +319,40 @@ export default function InvestmentSummary(props) {
         }
 
         return true;
+    }
+
+    // API : Get goal summary data
+    async function _getGoalSummary(id) {
+        let is_get = false;
+        let api = 'goal/summary';
+        let params = {
+            goal_id: id,
+            type: null
+
+        }
+        try {
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                let data = response.data;
+                setSummaryData(data);
+                setMandate(data.mandate_status); // getting the mandate status for SIP
+                setPaymentMethodList(data.payment_types);
+                setPaymentMethod(data.payment_types[0].id); // default item in the payment method
+                // convert SIP to array of strings
+                let sip_date = data.sip_dates;
+                let sip_date_array = sip_date.split(",").map(Number);
+                // setMinInvest(data.min_investment);
+                setSipDatesAllowed(sip_date_array);
+            } else {
+
+            }
+
+            setPageLoadingStatus(false);
+        } catch (error) {
+            setPageLoadingStatus(false);
+            console.log('api error', error);
+        }
+
     }
 
     // API : Get fund performance
@@ -358,7 +390,6 @@ export default function InvestmentSummary(props) {
 
     // API - check mandate-url
     async function _checkMandate() {
-        setApiLoading(true);
         let get = false;
         let api = 'mandate/check';
         let params = {
@@ -377,7 +408,7 @@ export default function InvestmentSummary(props) {
                         isGoback: false,
                     });
                     setApiLoading(false);
-                } 
+                }
             } else {
                 setApiLoading(false);
                 Toast.show({ type: 'failure', text1: response.message });
@@ -392,28 +423,24 @@ export default function InvestmentSummary(props) {
 
     // API - get otp
     async function _requestOtp() {
-        let get = false;
-        let api = 'consent/generate-2fa';
-        let params = {
-            type: 'MF'    // 'Goal' => For goal level investments || 'MF' => For fund level investments || 'Edit SIP' => To edit SIP
-        };
-
         try {
-            let response = await Service(get, api, params);
+            let response = await _get2FAOtp(type);
             if (response.status_code == 200) {
-
+                Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
+                setResend('RESEND');
+                setSecond(30);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
             setTimeout(() => {
                 setApiLoading(false);
             }, 500);
-
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }
-    }
+    };
+
 
     // API - check mandate-url
     async function _investinMF() {
@@ -462,6 +489,7 @@ export default function InvestmentSummary(props) {
         }
     };
 
+    // INLINE - COMPONENT payment type card
     function PaymentTypeCard(props) {
         let item = props.data;
 
@@ -510,7 +538,7 @@ export default function InvestmentSummary(props) {
 
             {/* custom header */}
             <CustomHeader type={1}
-                label={(type == 1) ? "Start investment" : "Invest in Smart Beta"} />
+                label={(type == 'MF' || type == 'Goal') ? "Start investment" : "Invest in Smart Beta"} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
@@ -529,34 +557,43 @@ export default function InvestmentSummary(props) {
                             showsVerticalScrollIndicator={false}>
 
                             {/* fund card */}
-                            <View style={[Styles.paddingTop4, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
-                                <View style={[Styles.backgroundColorSkyBlue, Styles.borderRadius16]}>
-                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
+                            {(type == 'Basket') ?
 
-                                        {/* image */}
-                                        <Image source={{ uri: (type == 1) ? summaryData.image : data.icon }}
-                                            style={[Styles.heightWidth48, Styles.borderRadius8, Styles.alignSelfFlexStart]}
-                                            resizeMode='contain' />
+                                // investment detail card
+                                <InvestmentDetailCard data={data}
+                                    type={2} />
+                                :
+                                <View style={[Styles.paddingTop4, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                                    <View style={[Styles.backgroundColorSkyBlue, Styles.borderRadius16]}>
+                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
 
-                                        <View style={[Styles.paddingLeft14, Styles.flexOne]}>
-                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter]}>
-                                                {(type == 1) ? summaryData.name : data.name}
-                                            </Text>
+                                            {/* image */}
+                                            <Image source={{ uri: (type == 'MF') ? summaryData.image : null }}
+                                                style={[Styles.heightWidth48, Styles.borderRadius8, Styles.alignSelfFlexStart]}
+                                                resizeMode='contain' />
+
+                                            <View style={[Styles.paddingLeft14, Styles.flexOne]}>
+                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter]}>
+                                                    {(type == 'MF') ? summaryData.name : summaryData.goal}
+                                                </Text>
+                                            </View>
                                         </View>
-                                    </View>
 
-                                    <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, Styles.paddingLeft70]}>
-                                        <Chip
-                                            name={'Equity'}
-                                            disabled={true} />
-                                        <View style={[Styles.marginLeft8]}>
+                                        <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, Styles.paddingLeft70]}>
                                             <Chip
-                                                name={'Small cap'}
+                                                name={'Equity'}
                                                 disabled={true} />
+                                            <View style={[Styles.marginLeft8]}>
+                                                <Chip
+                                                    name={'Small cap'}
+                                                    disabled={true} />
+                                            </View>
                                         </View>
                                     </View>
                                 </View>
-                            </View>
+
+                            }
+
 
                             {/* sip card */}
                             <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.paddingBottom16, Styles.marginHorizontal16]}>
@@ -593,6 +630,7 @@ export default function InvestmentSummary(props) {
                                 <AmountChip
                                     onSelectAmount={_handleAmount} />
 
+                                {/* sip calender */}
                                 {
                                     (selectedTab == 0) &&
                                     <View style={[Styles.alignItemsCenter]}>
@@ -622,7 +660,9 @@ export default function InvestmentSummary(props) {
 
                             </View>
 
-                            {
+                            {/* payment type card */}
+
+                            {(paymentMethodList) &&
                                 <View style={[Styles.marginTop16, Styles.marginBottom16]}>
                                     <SectionTitle title={'Payment methods'} />
                                     <View style={[Styles.flexOne, Styles.row, Styles.width328, Styles.spaceBetween, Styles.marginTop10, Styles.marginHorizontal16]}>
@@ -634,6 +674,7 @@ export default function InvestmentSummary(props) {
                                 </View>
                             }
 
+                            {/* otp input */}
                             {
                                 (mandate || selectedTab == 1) ?
                                     <View style={[Styles.marginTop16, Styles.marginBottom16]}>
@@ -673,7 +714,7 @@ export default function InvestmentSummary(props) {
                                             </Text>
                                         </View>
                                         {
-                                            (selectedTab == 0) &&
+                                            (createMandate == true && selectedTab == 0) &&
                                             <View style={[Styles.row, Styles.marginHorizontal16, Styles.paddingHorizontal16, Styles.paddingVertical8, Styles.borderRadius16, Styles.backgroundColorYellowWishGreen, Styles.marginTop16]}>
                                                 <Icon name={"verify"}
                                                     size={CONSTANTS.Width21}
@@ -752,6 +793,7 @@ export default function InvestmentSummary(props) {
 
             {/* toast view */}
             <ToastView />
+
         </SafeAreaView >
     )
 }

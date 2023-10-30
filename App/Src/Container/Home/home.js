@@ -39,7 +39,7 @@ export default function Home() {
     const [apiLoading, setApiLoading] = useState(false);
     const [showWelcomeModal, setShowWelcomeModal] = useState(false);
     const [showIndexFundModal, setShowIndexFundModal] = useState(false);
-    const [isInvested, setInvestedStatus] = useState(true);
+    const [isInvested, setInvestedStatus] = useState(false);
     const [pageLoading, setPageLoadingStatus] = useState(true);
     const [goalList, setGoalList] = useState([]);   // goal-list array
     const [pendingGoalList, setPendingGoalList] = useState([]);    // pending_goal  array
@@ -49,6 +49,7 @@ export default function Home() {
     const [kycStatus, setKycStatus] = useState(false);
     const [kycData, setKycData] = useState([]);   // KYC status related data object
     const [basketData, setBasketData] = useState([]); // basket data
+    const [investmentData,setInvestmentData]= useState(); // investment data
 
     // initial get signup progress data
     useEffect(() => {
@@ -173,7 +174,11 @@ export default function Home() {
                 setPendingGoalList(data.pending_goal);
                 setMutualFundList(data.mf_categories);
                 setBasketData(data.basket);
-
+                if (data['signup_progress'] == "INVESTED"){
+                    setInvestedStatus(true);
+                    setInvestmentData(data.investment_data);
+                }
+                
                 // update kyc-status if it's not empty
                 if (Object.keys(kyc_data).length != 0) {
 
@@ -278,7 +283,7 @@ export default function Home() {
 
                             {/* Header  -Banner || Investment-Summary-Card */}
                             {
-                                (isInvested == true) ?
+                                (isInvested == false) ?
                                     <HomeBanner />
                                     :
                                     <View>
@@ -288,7 +293,7 @@ export default function Home() {
                                         <View style={[Styles.paddingHorizontal16]}>
 
                                             {/* investment summary card */}
-                                            <InvestmentSummaryCard />
+                                            <InvestmentSummaryCard data={investmentData}/>
 
                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                 onPress={_handleYourInvestment}

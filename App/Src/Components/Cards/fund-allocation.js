@@ -45,13 +45,13 @@ function FundAllocationCard(props) {
             </View>
 
             {/* progressBar wrapper */}
-            <View style={[Styles.row, Styles.height35, Styles.borderRadius12, Styles.overFlow, Styles.marginTop8]}>
+            <View style={[Styles.row, Styles.height40, Styles.borderRadius12, Styles.overFlow, Styles.marginTop4]}>
                 {data.map((item, index) => {
                     let item_width = (item.allocation) ? item.allocation : item.percentage;
                     let item_color = (item.colour) ? item.colour : item.color;
 
                     return (
-                        <View style={[Styles.height35, { width: `${item_width}%`, backgroundColor: item_color }]}
+                        <View style={[Styles.height40, { width: `${item_width}%`, backgroundColor: item_color }]}
                             key={index} />
                     )
                 }
@@ -63,7 +63,7 @@ function FundAllocationCard(props) {
             {
                 (type != 3) ?
                     <Fragment>
-                        <View style={[Styles.row, Styles.spaceBetween, Styles.overFlow, Styles.marginTop24]}>
+                        <View style={[Styles.row, Styles.spaceBetween, Styles.overFlow, Styles.marginTop16]}>
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.letterSpacingMinus2]}>Name</Text>
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.letterSpacingMinus2]}>{(type == 1) ? 'Allocation' : 'Distribution'}</Text>
                         </View>
