@@ -87,10 +87,6 @@ export default function Home() {
         let update_signup_progress = await _getSignupProgress();
         setKycStatus(update_signup_progress.data.kyc_data.is_kyc_compliant);
     }
-    // add goal
-    async function _addGoal(goalId) {
-        navigation.navigate(goalId);
-    }
 
     // handle goal navigation
     function _handleGoalNavigation() {
@@ -127,7 +123,7 @@ export default function Home() {
     function _handleIndexFundModal(status) {
         setShowIndexFundModal(false);
         if (status) {
-            // navigation.navigate('fundSummary');
+            // navigation.navigate('investmentSummary');
             // need to confirm this navigation screen
         }
     }
@@ -165,7 +161,6 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
-            console.log('home/get response >>', JSON.stringify(response.data));
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -181,6 +176,7 @@ export default function Home() {
 
                 // update kyc-status if it's not empty
                 if (Object.keys(kyc_data).length != 0) {
+
                     setKycData(kyc_data);
                 };
 
@@ -209,7 +205,7 @@ export default function Home() {
         try {
             let response = await Service(get, api, params);
             if (response.status_code == 200) {
-                navigation.navigate('webview', { url: response.data.redirect_url, title: 'E-sign' });
+                navigation.navigate('webview', { url: response.data.redirect_url, title: 'E-sign', type: 3 });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
@@ -311,7 +307,7 @@ export default function Home() {
                             {/* kyc status card */}
                             <Fragment>
                                 {
-                                    (kycData.status != 0 && kycData.status != null) &&
+                                    (kycData.status != 0 && kycData.status != null && kycData.status != 6) &&
                                     <KYCStatusCard
                                         type={kycData.status}
                                         apiLoading={apiLoading}
@@ -348,8 +344,7 @@ export default function Home() {
 
                                     {/* goal card */}
                                     <GoalCard data={goalList}
-                                        type={2}
-                                        onSelectGoal={_addGoal} />
+                                        type={2} />
 
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                         onPress={_handleGoalNavigation}

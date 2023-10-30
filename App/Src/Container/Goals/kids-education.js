@@ -42,7 +42,7 @@ const LUMPSUM_SELECTION = [
     },
 ]
 
-export default function KidsEducationGoal() {
+export default function KidsEducationGoal(props) {
     // navigation variable
     const navigation = useNavigation();
 
@@ -56,6 +56,7 @@ export default function KidsEducationGoal() {
     }, []);
 
     // useState variables
+    const [goalId, setGoalId] = useState(props.route.params.goal_id);
     const [focusId, setFocusId] = useState('');
     const [educationCost, seteducationCost] = useState(100000);
     const [educationCostError, setEducationCostError] = useState('');
@@ -87,7 +88,18 @@ export default function KidsEducationGoal() {
 
     // handle calculation
     function _handleCalculation() {
-        navigation.navigate('goalSummary', { data: [{ goalName: 'Kids education', sipAmount: '5000', lumpsumAmount: '5000', riskProfile: true }] });
+        navigation.navigate('goalSummary', {
+            data: [{
+                goalName: 'Kids education',
+                sipAmount: educationCost,
+                lumpsumAmount: lumpsumAmount,
+                inflation: selectInflation,
+                tenure: tenure,
+                riskProfile: true,
+                goalId: goalId
+            }]
+        });
+
     }
 
     // text input functions for focus
@@ -137,7 +149,7 @@ export default function KidsEducationGoal() {
                             <View style={[Styles.paddingHorizontal16]}>
                                 {/* cost of house */}
                                 <AmountTextInput id={'kids_education'}
-                                    type ={1}
+                                    type={1}
                                     label={'Cost for kids education*'}
                                     placeHolder={'1,00,000'}
                                     value={educationCost}
@@ -198,7 +210,7 @@ export default function KidsEducationGoal() {
                             {/* cost of house */}
                             <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
                                 <AmountTextInput id={'lumpsum_amount'}
-                                    type ={1}
+                                    type={1}
                                     label={'Lumpsum amount'}
                                     placeHolder={'0'}
                                     value={lumpsumAmount}

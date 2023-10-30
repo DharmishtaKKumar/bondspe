@@ -21,8 +21,8 @@ function GoalCard(props) {
     const navigation = useNavigation();
 
     const _goalList = async (data) => {
-        let goal_screen_name = await _findGoalName(data);
-        navigation.navigate(goal_screen_name)
+        let goal_screen_name = await _findGoalName(data.short_name);
+        navigation.navigate(goal_screen_name, { goal_id: data.goal_id })
     };
 
     return (
@@ -38,8 +38,8 @@ function GoalCard(props) {
                     return (
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             style={[Styles.marginBottom16]}
-                            onPress={() => _goalList(item.short_name)}>
-                            <Image source={{uri : item.image}}
+                            onPress={() => _goalList(item)}>
+                            <Image source={{ uri: item.image }}
                                 style={[Styles.width328, Styles.height90]}
                                 resizeMode='contain'>
                             </Image>

@@ -42,7 +42,7 @@ const LUMPSUM_SELECTION = [
     },
 ]
 
-export default function CarGoal() {
+export default function CarGoal(props) {
     // navigation variable
     const navigation = useNavigation();
 
@@ -56,6 +56,7 @@ export default function CarGoal() {
     }, []);
 
     // useState variables
+    const [goalId, setGoalId] = useState(props.route.params.goal_id);
     const [focusId, setFocusId] = useState('');
     const [carCost, setCarCost] = useState(100000);
     const [carCostError, setCarCostError] = useState('');
@@ -87,7 +88,17 @@ export default function CarGoal() {
 
     // handle calculation
     function _handleCalculation() {
-        navigation.navigate('goalSummary', { data: [{ goalName: 'Car', sipAmount: '5000', lumpsumAmount: '5000', riskProfile: true }] });
+        navigation.navigate('goalSummary', {
+            data: [{
+                goalName: 'Car',
+                sipAmount: carCost,
+                lumpsumAmount: lumpsumAmount,
+                inflation: selectInflation,
+                tenure: tenure,
+                riskProfile: true,
+                goalId: goalId
+            }]
+        });
     }
 
     // text input functions for focus
@@ -137,7 +148,7 @@ export default function CarGoal() {
                             <View style={[Styles.paddingHorizontal16]}>
                                 {/* cost of house */}
                                 <AmountTextInput id={'car_cost'}
-                                    type ={1}
+                                    type={1}
                                     label={'Cost of the car*'}
                                     placeHolder={'1,00,000'}
                                     value={carCost}
@@ -198,7 +209,7 @@ export default function CarGoal() {
                             {/* cost of house */}
                             <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
                                 <AmountTextInput id={'lumpsum_amount'}
-                                    type ={1}
+                                    type={1}
                                     label={'Lumpsum amount'}
                                     placeHolder={'0'}
                                     value={lumpsumAmount}
