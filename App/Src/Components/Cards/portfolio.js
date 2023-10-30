@@ -43,6 +43,15 @@ export default function PortfolioCard(props) {
     }
     // INLINE COMPONENT for the card details
     const Details = (props) => {
+        let value_color= Styles.colorBlack;
+
+        if (props.textColor === true) {
+            if (Number(props.value) > 0) {
+                value_color= Styles.colorGreen;
+            } else if (Number(props.value) < 0) {
+                value_color= Styles.colorTomatoRed;
+            } 
+        }
         return (
             <View style={[Styles.column, Styles.Width140]}>
                 <Text style={[Styles.fontSize14, Styles.poppinsRegular, Styles.lineHeight26, Styles.colorLiteLightGrey]}>
@@ -55,8 +64,14 @@ export default function PortfolioCard(props) {
                             {props.symbol} {''}
                         </Text>
                     }
-                    <Text style={[Styles.fontSize16, Styles.poppinsSemiBold, Styles.lineHeight26, props.value == '53.02 +0.9%' ? Styles.colorGreen : Styles.colorBlack]}>
+                    <Text style={[Styles.fontSize16, Styles.poppinsSemiBold, Styles.lineHeight26, value_color]}>
                         {props.value}
+                        {
+                            (props.sub_value) &&
+                                <Text style={[Styles.fontSize12, Styles.poppinsSemiBold, Styles.lineHeight26, value_color]}>
+                                    {'  '}{props.sub_value}
+                                </Text>
+                        }
                     </Text>
                 </View>
             </View>
@@ -69,14 +84,14 @@ export default function PortfolioCard(props) {
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
 
                 {/* image */}
-                <Image source={props.portfolio.image}
+                <Image source={{uri: portfolio.icon}}
                     style={[Styles.Width32, Styles.height34]}
                     resizeMode='contain' />
 
                 {/* title */}
                 <View style={[Styles.width210, Styles.paddingLeft20]}>
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.width203]}>
-                        {portfolio.title}
+                        {portfolio.name}
                     </Text>
                 </View>
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -86,45 +101,37 @@ export default function PortfolioCard(props) {
                 </TouchableOpacity>
             </View>
 
-            {
-                (props.portfolio.type == 'FUND') ?
-                    <View style={[Styles.position, Styles.paddingHorizontal16, Styles.paddingTop66]}>
-                        <View style={[Styles.borderRadius12, Styles.paddingHorizontal12, Styles.backgroundColorMixedBlue]}>
-                            <Text style={[Styles.fontSize12, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorWhite]}>
-                                Fund
-                            </Text>
-                        </View>
-                    </View>
-                    :
-                    <View style={[Styles.position, Styles.paddingHorizontal16, Styles.paddingTop66]}>
-                        <View style={[Styles.borderRadius12, Styles.paddingHorizontal12, Styles.backgroundColorMixedBlue]}>
-                            <Text style={[Styles.fontSize12, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorWhite]}>
-                                Goal
-                            </Text>
-                        </View>
-                    </View>
-            }
+            {/* portfolio type */}
+            <View style={[Styles.paddingHorizontal16, Styles.flexOne, Styles.alignItemsFlexStart, Styles.marginTop8]}>
+                <View style={[Styles.borderRadius12, Styles.paddingHorizontal12, Styles.backgroundColorMixedBlue]}>
+                    <Text style={[Styles.fontSize12, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorWhite]}>
+                        {portfolio.type}
+                    </Text>
+                </View>
+            </View>
 
             {/* current and invested  */}
             <View style={[Styles.row, Styles.paddingTop46, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                 <Details
                     title={'Current'}
                     symbol={`₹`}
-                    value={props.portfolio.current} />
+                    value={props.portfolio.current_amount} />
                 <Details
-                    title={'Current'}
+                    title={'Invested'}
                     symbol={`₹`}
-                    value={props.portfolio.current} />
+                    value={props.portfolio.invested_amount} />
             </View>
 
             {/* return and xirr */}
             <View style={[Styles.row, Styles.paddingTop16, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                 <Details
                     title={'Returns'}
-                    value={props.portfolio.returns} />
+                    value={props.portfolio.returns_amount}
+                    textColor={true}
+                    sub_value={props.portfolio.returns_percentage_text} />
                 <Details
                     title={'XIRR'}
-                    value={props.portfolio.xirr} />
+                    value={props.portfolio.xirr_text} />
             </View>
 
             {/* redeem and invest buttons */}

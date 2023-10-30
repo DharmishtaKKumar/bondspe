@@ -29,7 +29,7 @@ function InvestmentSummaryCard(props) {
                             Invested amount
                         </Text>
                         <Text style={[Styles.interSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorWhite, Styles.textAlignCenter]}>
-                            ₹1,48,000
+                            {props.data.invested_amount_text}
                         </Text>
                     </View>
 
@@ -42,7 +42,7 @@ function InvestmentSummaryCard(props) {
                             Current value
                         </Text>
                         <Text style={[Styles.interSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorWhite, Styles.textAlignCenter]}>
-                            ₹1,48,000
+                            {props.data.current_amount_text}
                         </Text>
                     </View>
                 </View>
@@ -60,9 +60,9 @@ function InvestmentSummaryCard(props) {
                         </View>
 
                         <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
-                            ₹32,000
+                            {props.data.returns_amount_text}
                             <Text style={[Styles.colorGreen]}>
-                                (16.03%)
+                                {`(${props.data.returns_percentage_text})`}
                             </Text>
                         </Text>
                     </View>
@@ -73,7 +73,7 @@ function InvestmentSummaryCard(props) {
                             XIRR
                         </Text>
                         <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.colorBlack]}>
-                            11%
+                            {props.data.xirr_text}
                         </Text>
                     </View>
                 </View>
