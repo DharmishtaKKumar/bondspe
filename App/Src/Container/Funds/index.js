@@ -7,6 +7,6 @@
 
 import Funds from "./funds";
 import FundDetail from "./fund-detail";
-import FundSummary from "./fund-summary";
+import InvestmentSummary from "./investment-summary";
 
-export { Funds, FundDetail, FundSummary }
+export { Funds, FundDetail, InvestmentSummary }

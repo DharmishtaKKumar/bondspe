@@ -20,7 +20,7 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 
 // manual import
 import { Home, Goals } from '../Src/Container/Home';
-import { FundDetail, Funds, FundSummary } from '../Src/Container/Funds';
+import { FundDetail, Funds, InvestmentSummary } from '../Src/Container/Funds';
 import { EditSip, Listing } from '../Src/Container/SIP';
 import { OrderDetail, OrdersListing } from '../Src/Container/Order';
 import { Profile, AccountSettings, Notification, EditNominee, EditBank } from '../Src/Container/Profile';
@@ -333,8 +333,8 @@ function SingIn() {
                         gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
-                <Stack.Screen name='fundSummary'
-                    component={FundSummary}
+                <Stack.Screen name='investmentSummary'
+                    component={InvestmentSummary}
                     options={{
                         headerShown: false,
                         gestureEnabled: true,

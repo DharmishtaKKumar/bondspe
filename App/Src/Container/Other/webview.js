@@ -7,7 +7,7 @@
  * Version : v1.1
 */
 
-import React, { useState, createRef, Fragment } from "react";
+import React, { useState, createRef } from "react";
 import { View, SafeAreaView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { WebView } from "react-native-webview";
@@ -31,39 +31,48 @@ export default function Webview(props) {
 
     // useState variables
     const [webUrl, setWebUrl] = useState(props.route.params?.url);
+    const [type, setType] = useState(props.route.params?.type);
     const [title, setTitle] = useState(props.route.params?.title ? props.route.params.title : 'Account setup');
 
     const [failureMessage, setFailureMessage] = useState('');
-    const [showESignSuccesModal, setESignSuccesModalStatus] = useState(false);
     const [showPaymentSuccesModal, setPaymentSuccesModalStatus] = useState(false);
     const [paymentStatus, setPaymentStatus] = useState(null);
     const [mandateStatus, setMandateStatus] = useState(null);
     const [showKYCStatus, setShowKYCStatus] = useState(false);
     const [esignStatus, setEsignStatus] = useState(null);
 
-    // Function - handle response message
-    const _showCustomMessage = (status) => {
-        if (props.route.params.title == 'Payment') {
+    // Function - handle the modal
+    const _showModal = (status) => {
+        if (status == 'SUCCESS') {
             setTimeout(() => {
-                setPaymentSuccesModalStatus(true);
+                if (type == 1) {
+                    setPaymentSuccesModalStatus(true);
+                    setPaymentStatus(true);
+                } else if (type == 2) {
+                    Toast.show({type: 'success', text1: 'Your mandate got created successfully'});
+                    setMandateStatus(true);
+                    _onFinishMandate()
+                } else {
+                    setShowKYCStatus(true);
+                    setEsignStatus(true);
+                }
             }, 1600);
-        } else if (props.route.params.title == 'E-sign') {
+        } else {
             setTimeout(() => {
-                setShowKYCStatus(true);
+                if (type == 1) {
+                    setPaymentSuccesModalStatus(true);
+                    setPaymentStatus(false);
+                } else if (type == 2) {
+                    setMandateStatus(true);
+                    Toast.show({type: 'failure', text1: "Failed to create mandate"});
+                } else {
+                    setShowKYCStatus(true);
+                    setEsignStatus(false);
+                }
             }, 1600);
         }
     };
 
-    //     } else if (props.route.params.title == 'Create Bank Mandate for SIP') {
-    //         if (status == 'SUCCESS') {
-    //             Toast.show({type: 'success', text1: 'Your mandate got created successfully'});
-    //         } else if (status == 'FAILURE') {
-    //             Toast.show({type: 'failure', text1: "Failed to create mandate"});
-    //         }
-    //     }
-    // };
-
-    //  handle create mandate success             =>  [ on complete create bank mandate ]
     function _onFinishMandate() {
         if (props.route.params?.navigateId) {   // navigate to 'navigatioId'
             let nav_id= props.route.params?.navigateId;
@@ -71,8 +80,11 @@ export default function Webview(props) {
                 // create_mandate: true,
                 // additional_investment: props.route.params?.paramsData?.additionalInvestment
             } );
-        } else 
+        } else {
             navigation.goBack();
+
+        }
+            
     };
 
     // handle order modal
@@ -90,7 +102,6 @@ export default function Webview(props) {
     // handle kyc status modal
     function _handleKycModal() {
         setShowKYCStatus(false);
-
     }
 
     return (
@@ -127,35 +138,16 @@ export default function Webview(props) {
 
                         if (url.length > 1 && url_status == 'SUCCESS') {
                             setTimeout(() => {
-                                _showCustomMessage(url_status)
-                                if (props.route.params.title == 'Payment') {
-                                    setPaymentStatus(true);
-                                } else if (props.route.params.title == 'E-sign') {
-                                    setEsignStatus(true);
-                                }
-                                else {
-                                    setMandateStatus(true);
-                                };
+                                _showModal(url_status);
                             }, 1200);
                         } else if (url.length > 1 && url_status == 'FAILURE') {
                             setTimeout(() => {
                                 let url_message = url.length > 1 && url[1].split("=");
                                 url_message = url_message.length > 1 ? decodeURI(url_message[1]) : '';
                                 setFailureMessage(url_message);
-                                _showCustomMessage(url_status);
-
-                                if (props.route.params.title == 'Payment') {
-                                    setPaymentStatus(false);
-                                } else if (props.route.params.title == 'E-sign') {
-                                    setEsignStatus(false);
-                                }
-                                else {
-                                    setMandateStatus(false);
-                                }
+                                _showModal(url_status);
                             }, 1200);
                         }
-                        
-
                     }}
                 />
             </View>
@@ -171,16 +163,14 @@ export default function Webview(props) {
             }
 
             {/* kyc status modal */}
-            <Fragment>
-                {
-                    (showKYCStatus) &&
-                    <KYCStatusModal show={showKYCStatus}
-                        status={(esignStatus == true) ? 1 : 2} // 1- Success, 2- Failure
-                        kycStatus={true} // kyc complaint or not
-                        onSelect={_handleKycModal}
-                    />
-                }
-            </Fragment>
+            {
+                (showKYCStatus) &&
+                <KYCStatusModal show={showKYCStatus}
+                    status={(esignStatus == true) ? 1 : 2} // 1- Success, 2- Failure
+                    kycStatus={true} // kyc complaint or not
+                    onSelect={_handleKycModal}
+                />
+            }
 
             {/* toast view */}
             <ToastView />
