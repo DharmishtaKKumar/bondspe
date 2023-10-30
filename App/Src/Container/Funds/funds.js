@@ -154,7 +154,7 @@ function Funds() {
 
         try {
             let response = await Service(is_get, api, params, auth_token);
-            console.log('explore fund list :: =>', response, params);
+            // console.log('explore fund list :: =>', response, params);
 
             if (response.status_code == 200) {
                 setFundData(fund_data.concat(response.data.funds));

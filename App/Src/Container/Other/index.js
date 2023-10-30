@@ -18,5 +18,9 @@ import Reports from "./reports";
 import ConnectivityError from "./connectivity-error";
 import FundPortfolio from "./fund-portfolio";
 import Webview from "./webview";
+import ManageBank from "./manage-bank";
 
-export { Refer, Nominees, AboutUs, Calculators, Support, CreateTicket, FAQ, UpdatePhoneModal, Reports, ConnectivityError, FundPortfolio, Webview };
+export {
+    Refer, Nominees, AboutUs, Calculators, Support, CreateTicket, FAQ, UpdatePhoneModal, Reports, ConnectivityError,
+    FundPortfolio, Webview, ManageBank
+};

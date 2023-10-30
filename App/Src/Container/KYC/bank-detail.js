@@ -205,7 +205,7 @@ export default function BankDetails(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            
+            console.log('response of bank?????', response)
             if (response.status_code == 200) {
                 let update_signup_progress= await _getSignupProgress();
                 navigation.navigate('nomineeDetail', { status: isKycComplaint });
