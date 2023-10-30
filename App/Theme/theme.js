@@ -1865,6 +1865,17 @@ export default StyleSheet.create({
 		...BASE.height502
 	},
 
+	// max height
+	maxHeightFull95: {
+		...BASE.maxHeightFull95,
+	},
+	maxHeightFull70: {
+		...BASE.maxHeightFull70,
+	},
+	maxHeightFull75: {
+		...BASE.maxHeightFull75,
+	},
+
 	// opacity
 	opacity0: {
 		...BASE.opacity0
