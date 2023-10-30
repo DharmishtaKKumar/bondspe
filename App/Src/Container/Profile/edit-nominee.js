@@ -17,7 +17,7 @@ import { CustomTextInput, DatePicker, Dropdown } from "../../Components/FormElem
 import { KYCStatusModal, RelationModal } from "../../Components/Modal";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { _getAge } from "../../../Helper";
-
+import { Store } from "../../../Store";
 
 export default function EditNominee(props) {
 
@@ -33,7 +33,7 @@ export default function EditNominee(props) {
     const [focusId, setFocusId] = useState('');
     const [name, setName] = useState('');
     const [nameError, setNameError] = useState('');
-    const [relation, setRelation] = useState();
+    const [relation, setRelation] = useState(null);
     const [relationError, setRelationError] = useState('');
     const [allocation, setAllocation] = useState('');
     const [allocationError, setAllocationError] = useState('');
@@ -42,17 +42,18 @@ export default function EditNominee(props) {
     const [showRelationModal, setRelationModalStatus] = useState(false);
     const [guardianName, setGuardianName] = useState('');
     const [guardianNameError, setGuardianNameError] = useState('');
-    const [guardianRelation, setGuardianRelation] = useState('');
+    const [guardianRelation, setGuardianRelation] = useState(null);
     const [guardianRelationError, setGuardianRelationError] = useState('');
     const [showGuardianRelationModal, setGuardianRelationModalStatus] = useState(false);
     const [data, setData] = useState('');
     const [showGuardianSection, setGuardianSectionStatus] = useState(false);
     const [successModal, setSuccessModal] = useState(false);
     const [failureModal, setFailureModal] = useState(false);
+    const [nominee, setNominee] = useState(props.route.params.nomineeData);
+    const [userGeneralData, setUserGeneralData] = useState(Store.getState().Reducer.USER_KYC_DATA);
 
+    console.log('userGeneralData', userGeneralData)
 
-
-    console.log('data???<<<<', data)
 
     // clear nominee name error
     useEffect(() => {
@@ -72,21 +73,30 @@ export default function EditNominee(props) {
     }, [dateOfBirth]);
 
     useEffect(() => {
-        // if (props.data.dob) {
-        //     let date = props.data?.dob
-        //     let selected_date = date.split("-").reverse().join("-");
-        //     let age = _getAge(selected_date);
-
-        //     if (age < 18) {
-        //         setGuardianSectionStatus(true);
-        //     }
-        // } else {
-        //     setDateOfBirth('');
-        // };
+        let general_info = Store.getState().Reducer.USER_KYC_DATA;
+        setUserGeneralData(general_info);
     })
 
+    // callback for data 
+    useEffect(() => {
+        console.log('edit nominee???', nominee)
+        console.log('datasssss???<<<<', nominee[0].relation_name)
+        // console.log('dropdown', userGeneralData.kyc_relationship)
+        setName(nominee[0].name);
+        setRelation(nominee[0].relation_name);
+        setAllocation(String(nominee[0].allocation));
+    }, [nominee]);
 
+    
     function _handleDropdown(id, status, type) {
+        if (status == true) {
+            if (type == 1) {
+                setRelation(id);
+            }
+            else if (type == 2) {
+                setGuardianRelation(id);
+            }
+        }
     }
 
     const _onClose = () => {
@@ -104,6 +114,7 @@ export default function EditNominee(props) {
 
 
     const _handleNomineeRelation = (selected_id, status, type) => {
+        console.log('status')
         setRelation(selected_id);
         setRelationError('');
         setRelationModalStatus(status);
@@ -203,34 +214,37 @@ export default function EditNominee(props) {
 
 
     return (
-        <SafeAreaView style={[Styles.flexOne]}>
+        <SafeAreaView style={[Styles.flexGrowOne]}>
 
             {/* status bar */}
             <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
-                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
-                <ScrollView style={[Styles.flexOne]}
-                    keyboardShouldPersistTaps={'always'}
-                    bounces={false}
-                    showsVerticalScrollIndicator={false}
-                    contentContainerStyle={[Styles.flexGrowOne]}
-                    overScrollMode={'never'}>
+                style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}>
 
-                    <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
 
-                        <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
-                            <View style={[Styles.row, Styles.spaceBetween, Styles.padding16]}>
-                                <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
-                                    Edit bank details
-                                </Text>
-                                <Icon name={'close'}
-                                    onPress={() => _onClose()}
-                                    size={CONSTANTS.Width20}
-                                    color={COLORS.BLACK}
-                                    style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
-                            </View>
+                <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+
+                    <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
+                        <View style={[Styles.row, Styles.spaceBetween, Styles.padding16]}>
+                            <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
+                                Edit nominee
+                            </Text>
+                            <Icon name={'close'}
+                                onPress={() => _onClose()}
+                                size={CONSTANTS.Width20}
+                                color={COLORS.BLACK}
+                                style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
+                        </View>
+
+
+                        <ScrollView style={[Styles.flexGrowOne]}
+                            keyboardShouldPersistTaps={'always'}
+                            bounces={false}
+                            showsVerticalScrollIndicator={false}
+                            contentContainerStyle={[Styles.flexGrowOne]}
+                            overScrollMode={'never'}>
 
                             <View style={[Styles.row, Styles.marginHorizontal16, Styles.paddingHorizontal12, Styles.paddingVertical8, Styles.backgroundColorLightOrange, Styles.borderRadius16]}>
                                 <Icon name={'info-circle'}
@@ -268,7 +282,7 @@ export default function EditNominee(props) {
 
                             <View style={[Styles.paddingHorizontal16]}>
                                 <Dropdown label={'Relation*'}
-                                    data={props.nomineeRelation}
+                                    data={userGeneralData.kyc_relationship}
                                     type={'relation'}
                                     selectedId={relation}
                                     placeholder={'Select'}
@@ -338,7 +352,7 @@ export default function EditNominee(props) {
                                         }} />
 
                                     <Dropdown label={'Relation*'}
-                                        data={props.minorNomineeRelation}
+                                        data={userGeneralData.nominee_minor_relation}
                                         type={'guardianRelation'}
                                         selectedId={guardianRelation}
                                         placeholder={'Select'}
@@ -348,33 +362,33 @@ export default function EditNominee(props) {
                                 </View>
                             }
 
-                            <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24, Styles.paddingHorizontal16, Styles.paddingBottom14]}>
-                                <View style={[Styles.paddingRight8, Styles.flexOne]}>
-                                    <SecondaryButton
-                                        label={'Cancel'}
-                                        loading={apiLoading}
-                                        isDisabled={false}
-                                        onPress={_handleClose} />
-                                </View>
-
-                                <View style={[, Styles.flexOne]}>
-                                    <PrimaryButton
-                                        label={"Update"}
-                                        loading={apiLoading}
-                                        isDisabled={false}
-                                        onPress={_handleUpdate} />
-                                </View>
+                        </ScrollView>
+                        <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24, Styles.paddingHorizontal16, Styles.paddingBottom14]}>
+                            <View style={[Styles.paddingRight8, Styles.flexOne]}>
+                                <SecondaryButton
+                                    label={'Cancel'}
+                                    loading={apiLoading}
+                                    isDisabled={false}
+                                    onPress={_handleClose} />
                             </View>
 
+                            <View style={[, Styles.flexOne]}>
+                                <PrimaryButton
+                                    label={"Update"}
+                                    loading={apiLoading}
+                                    isDisabled={false}
+                                    onPress={_handleUpdate} />
+                            </View>
                         </View>
+
                     </View>
-                </ScrollView>
+                </View>
             </KeyboardAvoidingView>
             {
                 showRelationModal == true &&
                 <RelationModal show={showRelationModal}
                     title={'Nominee relation'}
-                    data={props.nomineeRelation}
+                    data={userGeneralData.kyc_relationship}
                     selectedId={relation}
                     onClose={() => _closeModal(1)}
                     onSelect={_handleNomineeRelation} />
@@ -385,7 +399,7 @@ export default function EditNominee(props) {
                 showGuardianRelationModal == true &&
                 <RelationModal show={showGuardianRelationModal}
                     title={'Relation to guardian'}
-                    data={props.minorNomineeRelation}
+                    data={userGeneralData.nominee_minor_relation}
                     selectedId={guardianRelation}
                     onClose={() => _closeModal(2)}
                     onSelect={_handleGuardianRelation} />
