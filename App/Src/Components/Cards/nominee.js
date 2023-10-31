@@ -10,7 +10,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { View, } from 'react-native';
 
 //manual imports
-import { Styles, COLORS, CONSTANTS } from '../../../Theme';
+import { Styles, COLORS } from '../../../Theme';
 import { CustomTextInput, DatePicker, Dropdown } from '../FormElement';
 import { _getAge } from '../../../Helper';
 import { RelationModal } from "../Modal";
@@ -313,33 +313,72 @@ export default function NomineeCard(props) {
                     updateModalStatus={_handleNomineeRelationModal}
                     onSelect={(id, status) => _handleDropdown(id, status, 1)} />
 
-                <CustomTextInput id={'allocation'}
-                    label={'Allocation%*'}
-                    placeholder={'24'}
-                    value={allocation}
-                    autoCapitalize=''
-                    focusId={focusId}
-                    editable={true}
-                    maxLength={3}
-                    inputRef={allocationRef}
-                    keyboardType={"number-pad"}
-                    placeholderTextColor={COLORS.LIGHT_GREY}
-                    onFocus={() => _onFocusAnimation('allocation')}
-                    onEndEditing={() => _onBlurAnimation()}
-                    onSubmitEditing={() => allocationRef.current.focus()}
-                    returnKeyType={'next'}
-                    secureTextEntry={false}
-                    autoCompleteType={'off'}
-                    selectionColor={COLORS.GREY}
-                    error={allocationError}
-                    onChangeText={value => {
-                        setAllocation(value);
-                    }} />
+                {
+                    props.style == 'flexone' ?
+                        <View style={[ Styles.row, Styles.spaceBetween]}>
+                            <View style={[Styles.flexOne, Styles.paddingRight16]}>
+                                <CustomTextInput id={'allocation'}
+                                    label={'Allocation%*'}
+                                    placeholder={'24'}
+                                    value={allocation}
+                                    autoCapitalize=''
+                                    focusId={focusId}
+                                    editable={true}
+                                    maxLength={3}
+                                    inputRef={allocationRef}
+                                    keyboardType={"number-pad"}
+                                    placeholderTextColor={COLORS.LIGHT_GREY}
+                                    onFocus={() => _onFocusAnimation('allocation')}
+                                    onEndEditing={() => _onBlurAnimation()}
+                                    onSubmitEditing={() => allocationRef.current.focus()}
+                                    returnKeyType={'next'}
+                                    secureTextEntry={false}
+                                    autoCompleteType={'off'}
+                                    selectionColor={COLORS.GREY}
+                                    error={allocationError}
+                                    onChangeText={value => {
+                                        setAllocation(value);
+                                    }} />
+                            </View>
+                            <View style={[Styles.flexOne]}>
+                                <DatePicker label={'Date of birth*'}
+                                    value={dateOfBirth}
+                                    error={dateOfBirthError}
+                                    onConfirm={_handleDOBDate} />
+                            </View>
+                        </View>
 
-                <DatePicker label={'Date of birth*'}
-                    value={dateOfBirth}
-                    error={dateOfBirthError}
-                    onConfirm={_handleDOBDate} />
+                        :
+                        <View>
+                            <CustomTextInput id={'allocation'}
+                                label={'Allocation%*'}
+                                placeholder={'24'}
+                                value={allocation}
+                                autoCapitalize=''
+                                focusId={focusId}
+                                editable={true}
+                                maxLength={3}
+                                inputRef={allocationRef}
+                                keyboardType={"number-pad"}
+                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                onFocus={() => _onFocusAnimation('allocation')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => allocationRef.current.focus()}
+                                returnKeyType={'next'}
+                                secureTextEntry={false}
+                                autoCompleteType={'off'}
+                                selectionColor={COLORS.GREY}
+                                error={allocationError}
+                                onChangeText={value => {
+                                    setAllocation(value);
+                                }} />
+                            <DatePicker label={'Date of birth*'}
+                                value={dateOfBirth}
+                                error={dateOfBirthError}
+                                onConfirm={_handleDOBDate} />
+                        </View>
+                }
+
 
                 {
                     (showGuardianSection) &&

@@ -6,211 +6,182 @@
 */
 
 
-import React, { useEffect, useState, useRef } from "react";
-import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, StatusBar, Keyboard } from "react-native";
-import Toast from "react-native-toast-message";
+import React, { useState, useRef } from "react";
+import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, TouchableOpacity, StatusBar, Keyboard } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
-
+//manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { CustomTextInput, DatePicker, Dropdown } from "../../Components/FormElement";
 import { KYCStatusModal, RelationModal } from "../../Components/Modal";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
-import { _getAge } from "../../../Helper";
+import { _getAge, _formatDate } from "../../../Helper";
 import { Store } from "../../../Store";
+import NomineeCard from "../../Components/Cards/nominee";
 
 export default function EditNominee(props) {
 
     const navigation = useNavigation();
 
-    const nameRef = useRef();
-    const relationRef = useRef();
-    const allocationRef = useRef();
-    const guardianNameRef = useRef();
-
-
+    //useState variables
     const [apiLoading, setApiLoading] = useState(false);
-    const [focusId, setFocusId] = useState('');
-    const [name, setName] = useState('');
-    const [nameError, setNameError] = useState('');
-    const [relation, setRelation] = useState(null);
-    const [relationError, setRelationError] = useState('');
-    const [allocation, setAllocation] = useState('');
-    const [allocationError, setAllocationError] = useState('');
-    const [dateOfBirth, setDateOfBirth] = useState('');
-    const [dateOfBirthError, setDateOfBirthError] = useState('');
-    const [showRelationModal, setRelationModalStatus] = useState(false);
-    const [guardianName, setGuardianName] = useState('');
-    const [guardianNameError, setGuardianNameError] = useState('');
-    const [guardianRelation, setGuardianRelation] = useState(null);
-    const [guardianRelationError, setGuardianRelationError] = useState('');
-    const [showGuardianRelationModal, setGuardianRelationModalStatus] = useState(false);
-    const [data, setData] = useState('');
-    const [showGuardianSection, setGuardianSectionStatus] = useState(false);
     const [successModal, setSuccessModal] = useState(false);
     const [failureModal, setFailureModal] = useState(false);
     const [nominee, setNominee] = useState(props.route.params.nomineeData);
     const [userGeneralData, setUserGeneralData] = useState(Store.getState().Reducer.USER_KYC_DATA);
+    const [nomineeErrors, setNomineeErrors] = useState([]);
+    const [optInNominee, setOptInNominee] = useState(1);
 
-    console.log('userGeneralData', userGeneralData)
 
-
-    // clear nominee name error
-    useEffect(() => {
-        setNameError('');
-    }, [name])
-
-    useEffect(() => {
-        setRelationError('');
-    }, [relation])
-
-    useEffect(() => {
-        setAllocationError('');
-    }, [allocation]);
-
-    useEffect(() => {
-        setDateOfBirthError('');
-    }, [dateOfBirth]);
-
-    useEffect(() => {
-        let general_info = Store.getState().Reducer.USER_KYC_DATA;
-        setUserGeneralData(general_info);
-    })
-
-    // callback for data 
-    useEffect(() => {
-        console.log('edit nominee???', nominee)
-        console.log('datasssss???<<<<', nominee[0].relation_name)
-        // console.log('dropdown', userGeneralData.kyc_relationship)
-        setName(nominee[0].name);
-        setRelation(nominee[0].relation_name);
-        setAllocation(String(nominee[0].allocation));
-    }, [nominee]);
-
-    
-    function _handleDropdown(id, status, type) {
-        if (status == true) {
-            if (type == 1) {
-                setRelation(id);
-            }
-            else if (type == 2) {
-                setGuardianRelation(id);
-            }
-        }
-    }
-
+    //handling close icon
     const _onClose = () => {
         navigation.goBack();
     }
 
-
-    const _handleNomineeRelationModal = (relation_modal_status) => {
-        setRelationModalStatus(relation_modal_status);
-    }
-
-    const _handleGuardianRelationModal = (relation_modal_status) => {
-        setGuardianRelationModalStatus(relation_modal_status);
-    }
-
-
-    const _handleNomineeRelation = (selected_id, status, type) => {
-        console.log('status')
-        setRelation(selected_id);
-        setRelationError('');
-        setRelationModalStatus(status);
-    }
-
-    // text input functions for focus
-    const _onFocusAnimation = (data) => {
-        setFocusId(data);
-    };
-
-    // text input functions for blur
-    const _onBlurAnimation = () => {
-        setFocusId('');
-    }
-
-    const _closeModal = (type) => {
-        if (type == 1) {
-            setRelationModalStatus(false);
-        } else {
-            setGuardianRelationModalStatus(false);
-        }
-    }
-
-
-    const _handleGuardianRelation = (selected_id, status, type) => {
-        setGuardianRelation(selected_id)
-        setGuardianRelationError('');
-        setGuardianRelationModalStatus(status);
-    }
-
-
-    // handle dob
-    function _handleDOBDate(date) {
-        let age = _getAge(date.date);
-        setDateOfBirth(date.string);
-
-        if (age < 18) {   // handle guardian section for minor condinationally
-            setGuardianSectionStatus(true);
-        } else {
-            setGuardianName(null);
-            setGuardianSectionStatus(false);
-        };
-    };
-
-
+    //handling validation
     const validateFields = () => {
-        if (name == null) {
-            setNameError('Name is required');
-            return false;
+        let local_nominees = [...nominee];
+        setNomineeErrors([]);
+        let nominee_validation = [];
+        let nominee_errors = {};
+        let validation_status = false;
+
+        for (let i = 0; i < (local_nominees.length); i++) {
+            // console.log('Item :: ',local_nominees[i])
+            const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
+            nominee_errors = {};
+
+            if (local_nominees[i]['name'] == null || local_nominees[i]['name'].length == 0) {
+                nominee_errors = {
+                    index: i,
+                    name: 'Name is required'
+                };
+            } else if (local_nominees[i]['relation_id'] == null) {
+                nominee_errors = {
+                    index: i,
+                    relation: 'Relation is required'
+                };
+            } else if (local_nominees[i]['allocation'] == null || local_nominees[i]['allocation'] == 0) {
+                nominee_errors = {
+                    index: i,
+                    allocation: 'Allocation is required'
+                };
+
+            } else if (local_nominees[i]['dob'] != null) {
+                if (local_nominees[i]['dob'].length == 0) {
+                    nominee_errors = {
+                        index: i,
+                        dateOfBirth: 'Date of birth is required'
+                    }
+                } else {
+                    let new_date = _formatDate(local_nominees[i]['dob']);
+                    new_date = new Date(new_date);
+                    let nominee_age = _getAge(new_date);
+                    if (nominee_age <= 17) {
+                        if ((local_nominees[i]['guardian_name'] == undefined) || (local_nominees[i]['guardian_name'] == null) || (local_nominees[i]['guardian_name'].length == 0)) {
+                            nominee_errors = {
+                                index: i,
+                                guardianName: 'Guardian name is required'
+                            }
+                        } else if ((local_nominees[i]['guardian_relationship_id'] == null) || (local_nominees[i]['guardian_relationship_id'].length == 0)) {
+                            nominee_errors = {
+                                index: i,
+                                guardianRelation: 'Choose relation with nominee'
+                            }
+                        } else if ((local_nominees[i]['guardian_pan'] == undefined) || (local_nominees[i]['guardian_pan'] == null) || (local_nominees[i]['guardian_pan'].length == 0)) {
+                            nominee_errors = {
+                                index: i,
+                                guardianPan: 'Guardian PAN number is required'
+                            }
+                        } else if (local_nominees[i]['guardian_pan'].length != 10) {
+                            nominee_errors = {
+                                index: i,
+                                guardianPan: 'Enter a valid PAN number'
+                            }
+                        } else if (!pan_regex.test(local_nominees[i]['guardian_pan'])) {
+                            nominee_errors = {
+                                index: i,
+                                guardianPan: 'PAN number is invalid'
+                            }
+                        }
+                    }
+                }
+            }
+            if (Object.keys(nominee_errors).length != 0) {
+                nominee_validation.push(nominee_errors);
+            };
         }
-        else if (relation == null) {
-            setRelationError('Relation is required');
-            return false;
-        }
-        else if (allocation == null) {
-            setAllocationError('Allocation is required');
-            return false;
-        }
-        else if (dateOfBirth == null) {
-            setDateOfBirthError('Date of birth is required');
-            return false;
-        }
-        else if (guardianName == null) {
-            setGuardianNameError('Guardian name is required');
-            return false;
-        }
-        else if (guardianRelation == null) {
-            setGuardianRelationError('Relation is required');
-            return false;
-        }
+        // console.log('nominee_validation:: ',nominee_validation)
+        validation_status = (nominee_validation.length === 0);
+        setNomineeErrors(nominee_validation);
+        // console.log('nominee_validation ||', nominee_validation);
+        return validation_status;
     }
 
-    //handling primary button
+    //handling update button
     const _handleUpdate = () => {
         const is_valid = validateFields();
-        if (is_valid) {
+        if (is_valid == true) {
             setSuccessModal(true);
             // navigation.goBack();
         }
     }
 
+    //handle close button
     const _handleClose = () => {
         setFailureModal(true);
     }
 
+    //handling failure modal
     function _handleFailureModal() {
         setFailureModal(false);
         navigation.goBack();
     }
 
-    // handel nominee modal
+    // handel nominee success updation modal
     function _handleSuccessModal() {
         setSuccessModal(false);
         navigation.navigate('home');
     }
 
+    // handle nominee list on save data
+    const _onHandleDataCallback = (data, index) => {
+        let temp_data = [...nominee];
+        temp_data[index] = data;
+        setNominee([...temp_data]);
+    };
+
+    // handling delete of the nominee
+    const _deleteNominee = (index_id) => {
+        let prev_data = [...nominee];
+        let delete_index = prev_data.findIndex((item, index) => index == index_id);
+        if (delete_index != -1) {
+            prev_data.splice(delete_index, 1);
+            setNominee([...prev_data]);
+        };
+    };
+
+    // add empty nominee data
+    const EMPTY_NOMINEE = [
+        {
+            nominee_id: null,
+            name: null,
+            relation_id: null,
+            dob: null,
+            allocation: null,
+            guardian_name: null,
+            guardian_relationship_id: null,
+            guardian_pan: null,
+            is_valid: null
+        }
+    ];
+
+    // handling nominee adding
+    const _optInNominee = () => {
+        let prev_data = [...nominee];
+        prev_data.push(EMPTY_NOMINEE);
+        setNominee(prev_data);
+    }
 
 
     return (
@@ -223,10 +194,9 @@ export default function EditNominee(props) {
                 enabled={true}
                 style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}>
 
-
                 <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
 
-                    <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
+                    <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, { maxHeight: '80%' }]}>
                         <View style={[Styles.row, Styles.spaceBetween, Styles.padding16]}>
                             <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
                                 Edit nominee
@@ -239,11 +209,12 @@ export default function EditNominee(props) {
                         </View>
 
 
-                        <ScrollView style={[Styles.flexGrowOne]}
+                        <ScrollView
+                            style={[Styles.flexGrowOne]}
                             keyboardShouldPersistTaps={'always'}
                             bounces={false}
                             showsVerticalScrollIndicator={false}
-                            contentContainerStyle={[Styles.flexGrowOne]}
+                            // contentContainerStyle={[Styles.flexGrowOne]}
                             overScrollMode={'never'}>
 
                             <View style={[Styles.row, Styles.marginHorizontal16, Styles.paddingHorizontal12, Styles.paddingVertical8, Styles.backgroundColorLightOrange, Styles.borderRadius16]}>
@@ -256,110 +227,52 @@ export default function EditNominee(props) {
                                 </Text>
                             </View>
 
-                            <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
-                                <CustomTextInput id={'name'}
-                                    label={'Nominee name*'}
-                                    placeholder={'Jane Doe'}
-                                    value={name}
-                                    autoCapitalize=''
-                                    focusId={focusId}
-                                    editable={true}
-                                    inputRef={nameRef}
-                                    placeholderTextColor={COLORS.LIGHT_GREY}
-                                    onFocus={() => _onFocusAnimation('name')}
-                                    onEndEditing={() => _onBlurAnimation()}
-                                    onSubmitEditing={() => nameRef.current.blur()}
-                                    returnKeyType={'next'}
-                                    secureTextEntry={false}
-                                    autoCompleteType={'off'}
-                                    selectionColor={COLORS.GREY}
-                                    error={nameError}
-                                    maxLength={null}
-                                    onChangeText={value => {
-                                        setName(value);
-                                    }} />
-                            </View>
-
-                            <View style={[Styles.paddingHorizontal16]}>
-                                <Dropdown label={'Relation*'}
-                                    data={userGeneralData.kyc_relationship}
-                                    type={'relation'}
-                                    selectedId={relation}
-                                    placeholder={'Select'}
-                                    error={relationError}
-                                    updateModalStatus={_handleNomineeRelationModal}
-                                    onSelect={(id, status) => _handleDropdown(id, status, 1)} />
-                            </View>
-
-                            <View style={[Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween]}>
-                                <View style={[Styles.flexOne, Styles.paddingRight16]}>
-                                    <CustomTextInput id={'allocation'}
-                                        label={'Allocation%*'}
-                                        placeholder={'24'}
-                                        value={allocation}
-                                        autoCapitalize=''
-                                        focusId={focusId}
-                                        editable={true}
-                                        maxLength={3}
-                                        inputRef={allocationRef}
-                                        keyboardType={"number-pad"}
-                                        placeholderTextColor={COLORS.LIGHT_GREY}
-                                        onFocus={() => _onFocusAnimation('allocation')}
-                                        onEndEditing={() => _onBlurAnimation()}
-                                        onSubmitEditing={() => allocationRef.current.focus()}
-                                        returnKeyType={'next'}
-                                        secureTextEntry={false}
-                                        autoCompleteType={'off'}
-                                        selectionColor={COLORS.GREY}
-                                        error={allocationError}
-                                        onChangeText={value => {
-                                            setAllocation(value);
-                                        }} />
-                                </View>
-                                <View style={[Styles.flexOne]}>
-                                    <DatePicker label={'Date of birth*'}
-                                        value={dateOfBirth}
-                                        error={dateOfBirthError}
-                                        onConfirm={_handleDOBDate} />
-
-                                </View>
-                            </View>
-
 
                             {
-                                (showGuardianSection) &&
-                                <View style={[Styles.paddingHorizontal16]}>
-                                    <CustomTextInput id={'guardian_name'}
-                                        label={'Guardian name*'}
-                                        placeholder={'John Doe '}
-                                        value={guardianName}
-                                        autoCapitalize=''
-                                        focusId={focusId}
-                                        editable={true}
-                                        inputRef={guardianNameRef}
-                                        placeholderTextColor={COLORS.LIGHT_GREY}
-                                        onFocus={() => _onFocusAnimation('guardian_name')}
-                                        onEndEditing={() => _onBlurAnimation()}
-                                        onSubmitEditing={() => guardianNameRef.current.blur()}
-                                        returnKeyType={'done'}
-                                        secureTextEntry={false}
-                                        autoCompleteType={'off'}
-                                        selectionColor={COLORS.GREY}
-                                        error={guardianNameError}
-                                        maxLength={null}
-                                        onChangeText={value => {
-                                            setGuardianName(value);
-                                        }} />
+                                nominee.map((item, index) => {
+                                    // console.log('nomineedata??????', item)
+                                    return (
+                                        <View key={index}>
+                                            {
+                                                <View style={[Styles.row, Styles.marginTop24, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.alignItemsCenter]}>
+                                                    <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                                        Nominee {index + 1}
+                                                    </Text>
+                                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                        onPress={() => _deleteNominee(index)}
+                                                        style={[Styles.backgroundColorPeach, Styles.borderRadius24, Styles.padding10]}>
+                                                        <Icon name={'delete'}
+                                                            size={CONSTANTS.Width18}
+                                                            style={[Styles.colorTomatoRed]} />
+                                                    </TouchableOpacity>
+                                                </View>
+                                            }
 
-                                    <Dropdown label={'Relation*'}
-                                        data={userGeneralData.nominee_minor_relation}
-                                        type={'guardianRelation'}
-                                        selectedId={guardianRelation}
-                                        placeholder={'Select'}
-                                        error={guardianRelationError}
-                                        updateModalStatus={_handleGuardianRelationModal}
-                                        onSelect={(id, status) => _handleDropdown(id, status, 2)} />
-                                </View>
+                                            <NomineeCard data={item}
+                                                style={'flexone'}
+                                                nomineeRelation={userGeneralData.kyc_relationship}
+                                                minorNomineeRelation={userGeneralData.nominee_minor_relation}
+                                                index={index}
+                                                error={nomineeErrors}
+                                                dataCallback={_onHandleDataCallback}
+                                            />
+                                        </View>
+                                    )
+                                })
+                            }
+
+                            {
+                                (nominee.length < 3) ?
+                                    (optInNominee == 1) &&
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        // disabled={nomineeData.length == 3}
+                                        onPress={() => _optInNominee()}>
+                                        <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlue, Styles.textAlignCenter, (nominee.length === 0) ? [Styles.marginTop32] : [Styles.marginTop16]]}>
+                                            +Add nominee
+                                        </Text>
+                                    </TouchableOpacity>
+                                    :
+                                    null
                             }
 
                         </ScrollView>
@@ -384,26 +297,6 @@ export default function EditNominee(props) {
                     </View>
                 </View>
             </KeyboardAvoidingView>
-            {
-                showRelationModal == true &&
-                <RelationModal show={showRelationModal}
-                    title={'Nominee relation'}
-                    data={userGeneralData.kyc_relationship}
-                    selectedId={relation}
-                    onClose={() => _closeModal(1)}
-                    onSelect={_handleNomineeRelation} />
-            }
-
-            {/* guardian relation */}
-            {
-                showGuardianRelationModal == true &&
-                <RelationModal show={showGuardianRelationModal}
-                    title={'Relation to guardian'}
-                    data={userGeneralData.nominee_minor_relation}
-                    selectedId={guardianRelation}
-                    onClose={() => _closeModal(2)}
-                    onSelect={_handleGuardianRelation} />
-            }
 
             {
                 (failureModal) &&
