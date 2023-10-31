@@ -845,6 +845,9 @@ export default StyleSheet.create({
 	marginTop59: {
 		...BASE.marginTop59
 	},
+	marginTop62: {
+		...BASE.marginTop62
+	},
 	marginTop64: {
 		...BASE.marginTop64
 	},
@@ -1860,6 +1863,17 @@ export default StyleSheet.create({
 	},
 	height502: {
 		...BASE.height502
+	},
+
+	// max height
+	maxHeightFull95: {
+		...BASE.maxHeightFull95,
+	},
+	maxHeightFull70: {
+		...BASE.maxHeightFull70,
+	},
+	maxHeightFull75: {
+		...BASE.maxHeightFull75,
 	},
 
 	// opacity

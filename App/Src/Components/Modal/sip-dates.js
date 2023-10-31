@@ -53,7 +53,6 @@ export default function SIPCalender(props) {
 
     // handling close
     const _onClose = () => {
-        setVisible(false);
         props.onClose();
     }
 

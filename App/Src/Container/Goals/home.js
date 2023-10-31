@@ -75,6 +75,9 @@ export default function HomeGoal(props) {
         if (type == 1) {
             setSelectInflation(data);
         } else {
+            if (data == 2) {
+                setLumpsumAmount(0);
+            }
             setSelectLumpsum(data);
         }
     }
@@ -219,7 +222,7 @@ export default function HomeGoal(props) {
                                     onFocus={() => _onFocusAnimation('lumpsum_amount')}
                                     onEndEditing={() => _onBlurAnimation()}
                                     onChangeText={(value) => {
-                                        setLumpsumAmout(value);
+                                        setLumpsumAmount(value);
                                     }} />
                             </View>
                             {/* amount chip */}

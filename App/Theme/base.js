@@ -276,7 +276,7 @@ export default StyleSheet.create({
 	backgroundColorHoneydew: {
 		backgroundColor: COLOURS.HONEYDEW
 	},
-	
+
 	backgroundColorOslaGrey: {
 		backgroundColor: COLOURS.OSLA_GREY
 	},
@@ -287,8 +287,8 @@ export default StyleSheet.create({
 		backgroundColor: COLOURS.PEACH
 	},
 
-	backgroundColorYellowWishGreen:{
-		backgroundColor:COLOURS.YELLOWISH_GREEN
+	backgroundColorYellowWishGreen: {
+		backgroundColor: COLOURS.YELLOWISH_GREEN
 	},
 	backgroundColorPrimary: {
 		backgroundColor: COLOURS.PRIMARY_COLOR
@@ -335,8 +335,8 @@ export default StyleSheet.create({
 	backgroundColorFuzzyRed: {
 		backgroundColor: COLOURS.FUZZY_RED
 	},
-	backgroundCOlorTitanWhite:{
-		backgroundColor:COLOURS.TITAN_WHITE
+	backgroundCOlorTitanWhite: {
+		backgroundColor: COLOURS.TITAN_WHITE
 	},
 
 	// font size
@@ -575,7 +575,7 @@ export default StyleSheet.create({
 		color: COLOURS.RED
 	},
 	colorDarkishBlack: {
-		color:COLOURS.DARKISH_BLACK
+		color: COLOURS.DARKISH_BLACK
 	},
 	colorTomatoRed: {
 		color: COLOURS.TOMATO_RED
@@ -721,8 +721,8 @@ export default StyleSheet.create({
 	backgroundColorRed: {
 		backgroundColor: COLOURS.RED
 	},
-	backgroundColorBluePurple:{
-		backgroundColor:COLOURS.BLUE_PURPLE
+	backgroundColorBluePurple: {
+		backgroundColor: COLOURS.BLUE_PURPLE
 	},
 
 	//margin 
@@ -840,7 +840,9 @@ export default StyleSheet.create({
 	marginTop59: {
 		marginTop: CONSTANTS.Width59
 	},
-
+	marginTop62: {
+		marginTop: CONSTANTS.Width62
+	},
 	marginTop64: {
 		marginTop: CONSTANTS.Width64
 	},
@@ -1323,7 +1325,7 @@ export default StyleSheet.create({
 		width: CONSTANTS.Width43,
 		height: CONSTANTS.Width43,
 	},
-    heightWidth44: {
+	heightWidth44: {
 		width: CONSTANTS.Width44,
 		height: CONSTANTS.Width44,
 	},
@@ -1887,6 +1889,10 @@ export default StyleSheet.create({
 		height: CONSTANTS.Width502
 	},
 
+	maxHeightFull70: {
+		maxHeight: CONSTANTS.FullHeight70,
+	},
+
 	// opacity
 	opacity0: {
 		opacity: CONSTANTS.opacity0
@@ -2125,8 +2131,8 @@ export default StyleSheet.create({
 	borderRadius32: {
 		borderRadius: CONSTANTS.Width32
 	},
-	borderRadius38:{
-		borderRadius:CONSTANTS.Width38
+	borderRadius38: {
+		borderRadius: CONSTANTS.Width38
 	},
 	borderRadius42: {
 		borderRadius: CONSTANTS.Width42

@@ -11,13 +11,12 @@ import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, ScrollView } fro
 import { useNavigation } from '@react-navigation/native';
 
 // manual import
-import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { Styles, CONSTANTS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { CustomHeader } from "../../Components/Header";
 import { AmountTextInput, CustomerSlider, RadioGroup } from "../../Components/FormElement";
 import { AmountChip } from "../../Components/Chip";
 import { PrimaryButton } from "../../Components/Button";
-import SplashScreen from "react-native-splash-screen";
 
 
 // gender data
@@ -50,12 +49,9 @@ export default function EmergencyFund(props) {
     const emergencyRef = useRef();
     const lumpsumAmountRef = useRef();
 
-    // hide splashScreen 
-    useEffect(() => {
-        SplashScreen.hide();
-    }, []);
-
+   
     // useState variables
+    const [goalId, setGoalId] = useState(props.route.params.goal_id);
     const [focusId, setFocusId] = useState('');
     const [emergency, setEmergency] = useState(100000);
     const [emergencyError, setEmergencyError] = useState('');
@@ -88,13 +84,17 @@ export default function EmergencyFund(props) {
     // handle calculation
     function _handleCalculation() {
         navigation.navigate('goalSummary', {
-             data: [{ goalName: 'Emergency', 
+             data: [{ 
+             goalName: 'Emergency', 
              sipAmount: emergency, 
              lumpsumAmount: lumpsumAmount, 
              inflation: selectInflation, 
              selectLumpsum: selectLumpsum,
              tenure:tenure,
-             riskProfile: true }] });
+             riskProfile: true,
+             goalId: goalId
+            }]
+         });
     }
 
     // text input functions for focus
