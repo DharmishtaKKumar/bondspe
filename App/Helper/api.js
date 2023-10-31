@@ -73,7 +73,7 @@ export async function _get2FAOtp(type) {
         let get = false;
         let api = 'consent/generate-2fa';
         let params = {
-            type: type    // 'Goal' => For goal level investments || 'MF' => For fund level investments || 'Edit SIP' => To edit SIP
+            type: type    // ‘Goal’ => For goal level investments || ‘MF’ => For fund level investments || ‘Edit SIP’ => To edit SIP
         };
         try {
             let response = await Service(get, api, params);
@@ -81,13 +81,13 @@ export async function _get2FAOtp(type) {
                 resolve(response);
             };
             resolve(response);
-
         } catch (err) {
             console.log('catch_err || _getProfile', err);
             resolve({ 'status': 'error' });
         }
     });
 }
+
 export async function _findGoalName(goal_name) {
     // console.log('goal_name', goal_name)
     switch (goal_name) {

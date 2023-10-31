@@ -213,7 +213,8 @@ export default {
 
 
     // special properties
-    'FullHeight': '100%',
+    'FullHeight': '100%', 
+    'FullHeight70': '70%',
     'FullWidth': '100%',
     'forceInset': { top: 'always', bottom: 'never' },
     'normalHitSlop': { left: 10, right: 10, top: 10, bottom: 10 },

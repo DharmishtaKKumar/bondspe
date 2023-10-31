@@ -16,6 +16,8 @@ import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { CustomTextInput, RadioGroup } from "../../Components/FormElement";
 import { KYCStatusModal } from "../../Components/Modal";
+import { Service } from "../../../Service";
+import { ToastView } from "../../Components/Toast";
 
 const ACCOUNT_TYPE = [
     {
@@ -57,13 +59,13 @@ export default function EditBank(props) {
     const [nameError, setNameError] = useState('');
     const [ifsc, setIfsc] = useState('');
     const [ifscError, setIfscError] = useState('');
-    const [accountType, setAccountType] = useState(1);
+    const [accountType, setAccountType] = useState(2);
     const [data, setData] = useState(props.route.params.data);
     const [jointType, setJointType] = useState(1);
     const [successModal, setSuccessModal] = useState(false);
     const [failureModal, setFailureModal] = useState(false);
 
-    console.log('data>>>>>>>>>>>>>', data)
+    // console.log('data>>>>>>>>>>>>>', data)
 
 
     // callback for data 
@@ -92,7 +94,7 @@ export default function EditBank(props) {
     const _onClose = () => {
         navigation.goBack();
     }
-    
+
     // text input functions for focus
     const _onFocusAnimation = (data) => {
         setFocusId(data);
@@ -141,12 +143,47 @@ export default function EditBank(props) {
         return true;
     }
 
+    async function _updateBank() {
+        let get = false;
+        let api = 'profile/bank/update';
+        let params = {
+            account_number: accountNo,
+            account_holder_name: name,
+            account_type: accountType,
+            ifsc: ifsc,
+            is_joint_account: jointType
+        }
+        try {
+            let response = await Service(get, api, params);
+            // console.log('responseeeee???', JSON.stringify(response))
+            if (response.status_code == 200) {
+                if (response.data.mandate_url != null) {
+                    navigation.navigate("webview", {
+                        type: 1,
+                        url: response.data.mandate_url,
+                        title: '',
+                    });
+                }
+                setSuccessModal(true);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        }
+        catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+
+        }
+    };
+
+
+
 
     //handling primary button
     const _handleUpdate = () => {
         const is_valid = validateFields();
         if (is_valid) {
-            setSuccessModal(true);
+            _updateBank();
+            // setSuccessModal(true);
             // navigation.goBack();
         }
     }
@@ -167,37 +204,38 @@ export default function EditBank(props) {
     }
 
 
-
     return (
-        <SafeAreaView style={[Styles.flexOne]}>
+        <SafeAreaView style={[Styles.flexGrowOne]}>
 
             {/* status bar */}
             <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
-                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
-                <ScrollView style={[Styles.flexOne]}
-                    keyboardShouldPersistTaps={'always'}
-                    bounces={false}
-                    showsVerticalScrollIndicator={false}
-                    contentContainerStyle={[Styles.flexGrowOne]}
-                    overScrollMode={'never'}>
+                style={[Styles.backgroundColorMilkWhite, Styles.flexGrowOne]}>
 
-                    <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
 
-                        <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
-                            <View style={[Styles.row, Styles.spaceBetween, Styles.padding16]}>
+                <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
 
-                                <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
-                                    Edit bank details
-                                </Text>
-                                <Icon name={'close'}
-                                    onPress={() => _onClose()}
-                                    size={CONSTANTS.Width20}
-                                    color={COLORS.BLACK}
-                                    style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
-                            </View>
+                    <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, { maxHeight: '80%' }]}>
+                        <View style={[Styles.row, Styles.spaceBetween, Styles.padding16]}>
+
+                            <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
+                                Edit bank details
+                            </Text>
+                            <Icon name={'close'}
+                                onPress={() => _onClose()}
+                                size={CONSTANTS.Width20}
+                                color={COLORS.BLACK}
+                                style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
+                        </View>
+
+                        <ScrollView style={[Styles.flexGrowOne]}
+                            keyboardShouldPersistTaps={'always'}
+                            bounces={false}
+                            showsVerticalScrollIndicator={false}
+                            contentContainerStyle={[Styles.flexGrowOne]}
+                            overScrollMode={'never'}>
                             <View style={[Styles.paddingHorizontal16]}>
 
                                 <CustomTextInput id={'accountNo'}
@@ -296,27 +334,32 @@ export default function EditBank(props) {
                                     Penny drop info widget
                                 </Text>
                             </View>
+                        </ScrollView>
 
-                            <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24, Styles.paddingHorizontal16, Styles.paddingBottom14]}>
-                                <View style={[Styles.paddingRight8, Styles.flexOne]}>
-                                    <SecondaryButton
-                                        label={'Cancel'}
-                                        loading={apiLoading}
-                                        isDisabled={false}
-                                        onPress={_handleClose} />
-                                </View>
+                        <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24, Styles.paddingHorizontal16, Styles.paddingBottom14]}>
+                            <View style={[Styles.paddingRight8, Styles.flexOne]}>
+                                <SecondaryButton
+                                    label={'Cancel'}
+                                    loading={apiLoading}
+                                    isDisabled={false}
+                                    onPress={_handleClose} />
+                            </View>
 
-                                <View style={[, Styles.flexOne]}>
-                                    <PrimaryButton
-                                        label={"Update"}
-                                        loading={apiLoading}
-                                        isDisabled={false}
-                                        onPress={_handleUpdate} />
-                                </View>
+                            <View style={[, Styles.flexOne]}>
+                                <PrimaryButton
+                                    label={"Update"}
+                                    loading={apiLoading}
+                                    isDisabled={false}
+                                    onPress={_handleUpdate} />
                             </View>
                         </View>
+
                     </View>
-                </ScrollView>
+
+                </View>
+
+                {/* toast modal */}
+                <ToastView />
             </KeyboardAvoidingView>
 
             {

@@ -199,17 +199,27 @@ export default function Listing() {
     
     
     useEffect(()=> {
-        setPageLoadingStatus(true);
+        const subscribe = navigation.addListener('focus', ()=> {
+            setPageLoadingStatus(true);
 
-        if (selectedTabs === 0) {
-            _getActiveSipList();
-        } else if (selectedTabs === 1) {
-            _getExecutedSipList();
-        } else {
-            // _getCancelledSipList();
-            setPageLoadingStatus(false);
-        }
-    },[]);
+            if (selectedTabs === 0) {
+                activeSipData.length = 0;
+                setActiveSipData([]);
+                _getActiveSipList();
+            } else if (selectedTabs === 1) {
+                executedSipData.length = 0;
+                setExecutedSipData([]);
+                _getExecutedSipList();
+            } else {
+                cancelledSipData.length = 0;
+                setCancelledSipData([]);
+                // _getCancelledSipList();
+                setPageLoadingStatus(false);
+            }
+
+        })
+        return subscribe;
+    },[navigation]);
 
 
     //handling the selection of tab
@@ -240,7 +250,7 @@ export default function Listing() {
 
         try {
             let response = await Service(get, api, params);
-            console.log("respo   ||", JSON.stringify(response.data));
+            console.log("active-list   ||", JSON.stringify(response.data));
 
             if (response.status_code == 200) {
                 setActiveSipData([...activeSipData, ...response.data]);
@@ -264,7 +274,7 @@ export default function Listing() {
     // API - Get Executed (processed) sip_list
 	async function _getExecutedSipList() {
         let get= true;
-        let api= '/sip/processed-list';
+        let api= 'sip/processed-list';
         let params = null
 
         try {
@@ -272,7 +282,7 @@ export default function Listing() {
             console.log("sip-listing || processed-list-list => ",JSON.stringify(response) );
 
             if (response.status_code == 200) {
-                // setExecutedSipData([...executedSipData, ...response.data]);
+                setExecutedSipData([...executedSipData, ...response.data]);
                 setPageLoadingStatus(false);
             } else {
                 setExecutedSipData([]);

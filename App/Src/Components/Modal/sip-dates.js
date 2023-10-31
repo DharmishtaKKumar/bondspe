@@ -17,7 +17,7 @@ import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 export default function SIPCalender(props) {
 
     // useState variables
-    const [sipDate, setSipDate] = useState(props.data);
+    const [sipDate, setSipDate] = useState([]);
     const [visible, setVisible] = useState(props.show);
     const [dateSelected, setDateSelected] = useState(props.defaultDate)
     const [datesAllowed, setDatesAllowed] = useState(props.datesAllowed);

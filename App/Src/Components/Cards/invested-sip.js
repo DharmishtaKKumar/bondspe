@@ -36,12 +36,7 @@ export default function InvestedSipCard(props) {
     }
 
     const _editSip = () => {
-        navigation.navigate('editSip', {
-            data: {
-                image: props.data.image,
-                title: props.data.title
-            }
-        })
+        navigation.navigate('editSip', {data: data});   // navigate to edit-sip-modal with sip-data
     };
 
     const _closeCancelSipModal = (status, sip_id) => {

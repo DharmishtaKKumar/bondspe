@@ -38,7 +38,11 @@ export default function ExecutedSIPCard(props) {
                             {props.symbol} {''}
                         </Text>
                     }
-                    <Text style={[Styles.fontSize16, Styles.poppinsSemiBold, Styles.lineHeight26, props.value == 'Success' ? Styles.colorGreen : props.value == 'Failed' ? Styles.colorTomatoRed : Styles.colorBlack]}>
+                    <Text style={[Styles.fontSize16, Styles.poppinsSemiBold, Styles.lineHeight26, Styles.colorBlack,
+                                (props.value == 'Failed') ? [Styles.colorTomatoRed] : 
+                                ((props.value == 'Processing') || (props.status == 'Partially Success')) ? [Styles.colorOrangeYellow] : 
+                                (props.value == 'Success') ? [Styles.colorGreen] : Styles.colorBlack,
+                            ]}>
                         {props.value}
                     </Text>
                 </View>
@@ -49,12 +53,13 @@ export default function ExecutedSIPCard(props) {
     return (
         <View style={[Styles.marginTop8, Styles.marginHorizontal16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
             <View style={[Styles.paddingTop16, Styles.paddingHorizontal16, Styles.row]}>
-                <Image source={props.data.image}
-                    style={[Styles.heightWidth44]} />
+                <Image source={{uri: `${data.icon}`}}
+                    style={[Styles.heightWidth44]} 
+                    resizeMode={'contain'}/>
 
                 <View style={[Styles.flexOne, Styles.paddingLeft8]}>
                     <Text style={[Styles.fontSize14, Styles.poppinsSemiBold, Styles.lineHeight24, Styles.colorBlack]}>
-                        {props.data.title}
+                        {data.name}
                     </Text>
                 </View>
             </View>
@@ -63,21 +68,21 @@ export default function ExecutedSIPCard(props) {
                 <Details
                     title={'Amount'}
                     symbol={`₹`}
-                    value={props.data.amount} />
+                    value={data.amount} />
                 <Details
                     title={'Date'}
-                    value={props.data.date} />
+                    value={data.executed_date} />
                 <Details
                     title={'Status'}
-                    value={props.data.status} />
+                    value={data.status} />
             </View>
             {
-                (props.data.status == 'Failed') &&
-                <View style={[Styles.paddingHorizontal16, Styles.backgroundColorPeach, Styles.borderRadius24, Styles.marginHorizontal16, Styles.paddingVertical4, Styles.marginBottom16]}>
-                    <Text style={[Styles.fontSize12, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorTomatoRed]}>
-                        Failed due to server problem
-                    </Text>
-                </View>
+                (data.status == 'Failed') &&
+                    <View style={[Styles.paddingHorizontal16, Styles.backgroundColorPeach, Styles.borderRadius24, Styles.marginHorizontal16, Styles.paddingVertical4, Styles.marginBottom16]}>
+                        <Text style={[Styles.fontSize12, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorTomatoRed]}>
+                            {data.failure_reason}
+                        </Text>
+                    </View>
             }
         </View>
     )
