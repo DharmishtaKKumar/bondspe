@@ -91,11 +91,8 @@ export default function KYCStatusCard(props) {
     }, [props.type]);
 
     return (
-        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-            style={[Styles.marginHorizontal16, Styles.marginTop16, Styles.borderRadius16, { backgroundColor }]}
-            onPress={_handleNavigation}>
+        <View style={[Styles.marginHorizontal16,Styles.marginTop16, Styles.borderRadius16, { backgroundColor }]}>
             <View style={[Styles.row, Styles.spaceBetween, Styles.padding16, Styles.alignItemsCenter]}>
-
                 <View style={[Styles.row]}>
                     <Icon name={icon}
                         size={CONSTANTS.Width20}
@@ -110,19 +107,20 @@ export default function KYCStatusCard(props) {
                     (type != 3) &&
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         style={[Styles.center, Styles.borderRadius32, Styles.paddingHorizontal16, Styles.paddingVertical8,
-                        { backgroundColor: btnBackgroundColor }]}>
+                        { backgroundColor: btnBackgroundColor }]}
+                        onPress={_handleNavigation}>
                         {
                             (apiLoading) ?
-                                <ActivityIndicator size={'small'} color={COLORS.WHITE} style={[Styles.flexOne,Styles.Width78]}/>
+                                <ActivityIndicator size={'small'} color={COLORS.WHITE} style={[Styles.flexOne, Styles.Width78]} />
                                 :
                                 <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
                                     {buttonLabel}
                                 </Text>
                         }
                     </TouchableOpacity>
-                }  
+                }
             </View>
-        </TouchableOpacity >
+        </View>
 
     )
 }

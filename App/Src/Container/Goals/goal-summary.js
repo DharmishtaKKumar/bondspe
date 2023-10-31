@@ -7,7 +7,7 @@
  * Version : v1.1
 */
 
-import React, { useState, useRef,Fragment } from "react";
+import React, { useState, useRef, Fragment } from "react";
 import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
@@ -116,11 +116,11 @@ export default function GoalSummary(props) {
 
     // useState variables
     const [goalData, setGoalData] = useState('');
-    const [apiLoading,setApiLoading]=useState(false);
+    const [apiLoading, setApiLoading] = useState(false);
     const [data, setData] = useState(props.route.params.data[0]);
     const [goalId, setGoalId] = useState(props.route.params.data[0].goalId);
     const [targetValue, setTargetValue] = useState(props.route.params.data[0].sipAmount);
-    const [riskProfile, setRiskProfile] = useState(props.route.params.data[0].riskProfile);
+    const [riskProfile, setRiskProfile] = useState(false);
     const [lumpsumAmount, setLumpsumAmount] = useState(props.route.params.data[0].lumpsumAmount);
     const [tenure, setTenure] = useState(props.route.params.data[0].tenure);
     const [inflation, setInflation] = useState(props.route.params.data[0].inflation);
@@ -129,7 +129,7 @@ export default function GoalSummary(props) {
     const [sipAmountError, setSipAmountError] = useState('');
     const [lumpsumAmountError, setLumpsumAmountError] = useState('');
     const [riskScoreValue, setRiskScoreValue] = useState(73);
-    
+
 
     useState(() => {
         setApiLoading(true);
@@ -190,11 +190,14 @@ export default function GoalSummary(props) {
             lumpsum: lumpsumAmount,
         };
 
+
         try {
             let response = await Service(get, api, params);
+
+            console.log('goal calculate sip ::=>', response.data);
             if (response.status_code == 200) {
                 setGoalData(response.data);
-                // setGoalId(response.data.goal_id);
+                setRiskProfile((response.data.risk_score == null) ? true : false);
                 setSipAmount(response.data.sip);
                 setTenure(response.data.tenure);
                 setLumpsumAmount(response.data.lumpsum);
@@ -264,8 +267,8 @@ export default function GoalSummary(props) {
                                                 suggest a monthly SIP amount,
                                             </Text>
                                             <Text style={[Styles.interSemiBold, Styles.fontSize24, Styles.colorBlue, Styles.marginTop8, Styles.lineHeight28]}>
-                                                ₹
-                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize24, Styles.lineHeight28,]}>{_formatToRupees(5000)}</Text>
+                                                ₹ {''}
+                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize24, Styles.lineHeight28,]}>{_formatToRupees(sipAmount)}</Text>
                                                 {(riskProfile) &&
                                                     <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.colorLiteLightGrey]}>
                                                         /per month
@@ -291,16 +294,16 @@ export default function GoalSummary(props) {
                                                         {/* handle profile risk button */}
                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                             onPress={_handleProfileRisk}
-                                                            style={[Styles.height30, Styles.width99, Styles.borderRadius16, Styles.backgroundColorBlue, Styles.alignItemsCenter,
-                                                            Styles.justifyCenter, Styles.marginTop24, Styles.marginBottom16]}>
-                                                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.textAlignCenter]}>
+                                                            style={[Styles.height30, Styles.width99, Styles.borderRadius16, Styles.backgroundColorBlue,
+                                                            Styles.center, Styles.marginTop24, Styles.marginBottom16]}>
+                                                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorWhite]}>
                                                                 Check now
                                                             </Text>
                                                         </TouchableOpacity>
                                                     </View>
                                                     <Image source={require('../../../Assets/images/profile_risk.png')}
                                                         resizeMode="contain"
-                                                        style={[Styles.width118, Styles.height107, Styles.marginRight4, Styles.marginTopMinus60]} />
+                                                        style={[Styles.width118, Styles.height107, Styles.marginRight4, Styles.marginTopMinus14]} />
                                                 </View>
                                             </View>
 
