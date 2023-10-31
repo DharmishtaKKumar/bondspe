@@ -7,16 +7,20 @@
 */
 
 import React, { useEffect, useState, useRef } from "react";
-import { View, Text, SafeAreaView, StatusBar, BackHandler, TouchableOpacity, Image } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import { View, Text, SafeAreaView, StatusBar, BackHandler, TouchableOpacity, Image, ActivityIndicator, ScrollView } from "react-native";
+import { useNavigation, StackActions } from "@react-navigation/native";
+import Toast from "react-native-toast-message";
 
 //manual imports
+import { Service } from "../../../Service";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { AmountTextInput } from "../../Components/FormElement";
+import { AmountTextInput, SectionTitle, OTPInput } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { SIPDatesModal } from "../../Components/Modal";
+import { _get2FAOtp } from "../../../Helper";
+import { ToastView } from "../../Components/Toast";
 
-const SIP_DATES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28];
+const SIP_DATES = [1, 5, 10, 15, 20, 25];
 
 export default function EditSip(props) {
 
@@ -25,22 +29,40 @@ export default function EditSip(props) {
 
     // useRef variable
     const sipRef = useRef();
+    const scrollRef = useRef();
 
     // useState variables
-    const [editData, setEditData] = useState(props.route.params.data);
+    const [pageLoading, setPageLoadingStatus] = useState(true);
+    const [apiLoading, setApiLoading] = useState(false);
+
+    const [editData, setEditData] = useState(null);
     const [sip, setSip] = useState(0);
+    const [sipId, setSipId] = useState(null);
     const [focusId, setFocusId] = useState('');
     const [sipError, setSipError] = useState('');
     const [sipCalendarVisible, setSipCalendarVisible] = useState(false);
     const [sipDatesAllowed, setSipDatesAllowed] = useState(SIP_DATES);
     const [sipDate, setSipDate] = useState(1);
+    const [sipDateList, setSipDateList] = useState([]);
     const [suffixes, setSuffixes] = useState('');
-    const [apiLoading, setApiLoading] = useState(false);
+    const [otp, setOtp] = useState('');
+    const [otpError, setOtpError] = useState('');
+    const [second, setSecond] = useState(0);
 
     useEffect(() => {
-        setEditData(props.route.params.data);
-    }, [props.route.params.data]);
-    // console.log('editData', editData)
+        setPageLoadingStatus(true);
+        let data= props.route.params?.data;
+
+        setEditData(data);
+        setSipId(data.sip_id);
+        setSip(data.amount);
+        setSipDate(data.date);
+
+        const sip_Date_array = data.sip_date.split(',').map(Number); // Split the string and convert to numbers
+        setSipDateList(sip_Date_array);
+        _handleResendOtp();
+        setPageLoadingStatus(false);
+    }, []);
 
     // preventing hardware back button when api is in progress
     useEffect(() => {
@@ -52,6 +74,18 @@ export default function EditSip(props) {
     useEffect(() => {
         _setSuffixesDate();
     }, [sipDate]);
+
+    // clear otp error
+    useEffect(() => {
+        setOtpError('');
+    }, [otp]);
+
+    // Set timer
+    useEffect(() => {
+        if (second > 0) {
+            setTimeout(() => setSecond(second - 1), 1000);
+        } 
+    }, [second]);
 
     const _goBack = () => {
         navigation.goBack();
@@ -71,7 +105,6 @@ export default function EditSip(props) {
     // handle sip calender
     function _handleSipCalender() {
         setSipCalendarVisible(true);
-        console.log('sip calender working');
     }
 
     // handling sip date picker
@@ -82,7 +115,27 @@ export default function EditSip(props) {
 
     // handle edit sip
     function _handlEditSip(){
-        console.log('this is edit sip button');
+        let valid= _validateField();
+
+        if (valid) {
+            _updateSipData();
+        }
+    }
+
+    // handle update OTP
+    const _handleUpdateOtp = (status, data) => {
+        setOtpError('');
+        if (status) {
+            setOtp(data);
+        }
+
+    };
+
+    async function _handleResendOtp(params) {
+        // handle re-send otp
+        let otp_request= await _get2FAOtp('Edit SIP');
+        console.log("stat ||", otp_request);
+        setSecond(30);
     }
 
     // function to set the suffixes after the date
@@ -98,6 +151,58 @@ export default function EditSip(props) {
         }
     }
 
+    const _validateField = () => {
+        if (sip == 0) {
+            setSipError('SIP amount is required');
+            return false;
+        } if (otp.length == 0) {
+            setOtpError('OTP is required');
+            return false;
+        } else if (otp.length < 3) {
+            setOtpError('Please enter the valid otp');
+            return false;
+        }
+
+        return true;
+    }
+
+    // API - edit sip
+	async function _updateSipData() {
+        setApiLoading(true);
+        let get= false;
+        let api= 'sip/edit';
+        let params = {
+            sip_id: sipId,
+            sip_date: Number(sipDate),
+            amount: sip,
+            otp: otp,
+            type: null,  // null => To edit active sip,     ACTIVATE => For activating cancelled sips
+        }
+
+        try {
+            let response = await Service(get, api, params);
+            // console.log("edit !!!!   ||", {params}, JSON.stringify(response));
+
+            if (response.status_code == 200) {
+                Toast.show({ type: 'success', text1: response.message });
+
+                setTimeout(() => {     
+                    const popAction = StackActions.pop(1);
+                    navigation.dispatch(popAction);
+                    setApiLoading(false);
+                }, 1200);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+                setApiLoading(false);
+                
+				// 401
+			}
+        } catch (err) {
+            setApiLoading(false);
+            console.log('err', err);  
+        }
+    };
+
     return (
         <SafeAreaView style={[Styles.flexOne]}>
 
@@ -105,89 +210,142 @@ export default function EditSip(props) {
             <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} />
 
             <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-
-                <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
-                    <View style={[Styles.row, Styles.spaceBetween, Styles.padding16]}>
-
-                        {/* heading of the page */}
-                        <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
-                            Edit SIP
-                        </Text>
-
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => _goBack()}>
-                            <Icon name={'close'}
-                                size={CONSTANTS.Width20}
-                                style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2, Styles.colorBlack]} />
-                        </TouchableOpacity>
-                    </View>
-
-                    <View style={[Styles.marginLeft16, Styles.marginRight16, Styles.marginBottom24, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
-                        <View style={[Styles.paddingHorizontal16, Styles.row, Styles.paddingVertical12]}>
-                            <Image source={editData.image}
-                                style={[Styles.heightWidth44]} />
-
-                            <View style={[Styles.flexOne, Styles.paddingLeft8]}>
-                                <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.poppinsSemiBold, Styles.colorBlack,]}>
-                                    {editData.title}
-                                </Text>
-                            </View>
+                {
+                    (pageLoading) ?
+                        <View style={[Styles.flexGrowOne, Styles.center]}>
+                            <ActivityIndicator color={COLORS.BLUE}
+                                size={CONSTANTS.Width24} />
                         </View>
-                    </View>
-                    <View style={[Styles.paddingHorizontal16]}>
-                        <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
-                            Monthly SIP amount
-                        </Text>
-                        <AmountTextInput id={'sip'}
-                            type ={1}
-                            placeHolder={'0'}
-                            value={sip}
-                            error={sipError}
-                            editable={true}
-                            focusId={focusId}
-                            inputRef={sipRef}
-                            maxLength={7}
-                            keyboardType={'number-pad'}
-                            returnKeyType={'done'}
-                            onFocus={() => _onFocusAnimation('sip')}
-                            onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => sipRef.current.blur()}
-                            onChangeText={(value) => {
-                                setSip(value);
-                            }} />
-                    </View>
+                    :   
+                    <ScrollView bounces= {false}
+                        overScrollMode= {'never'}
+                        keyboardShouldPersistTaps= {'always'}
+                        contentContainerStyle={[Styles.flexGrowOne,Styles.backgroundTransparent, Styles.justifyFlexEnd]}
+                        ref= {scrollRef}
+                        showsVerticalScrollIndicator= {false}>
+                            <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
+                                <View style={[Styles.row, Styles.spaceBetween, Styles.padding16]}>
 
-                    <View style={[Styles.alignItemsCenter]}>
-                                <TouchableOpacity
-                                    activeOpacity={CONSTANTS.activeOpacity}
-                                    onPress={_handleSipCalender}
-                                    style={[Styles.row, Styles.paddingHorizontal16, Styles.paddingVertical4, Styles.backgroundColorPeriwinkle, Styles.borderRadius24, Styles.center]}>
-                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                        SIP date {sipDate}{suffixes} of every month
+                                    {/* heading of the page */}
+                                    <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
+                                        Edit SIP
                                     </Text>
-                                    <Icon name={'child-arrow'}
-                                        size={CONSTANTS.Width24}
-                                        color={COLORS.BLACK}
-                                        style={[Styles.marginLeft8]} />
-                                </TouchableOpacity>
-                            </View>
 
-                    <View style={[Styles.marginTop32, Styles.marginBottom16, Styles.paddingHorizontal16]}>
-                        <PrimaryButton label={"Save"}
-                            loading={apiLoading}
-                            isDisabled={false}
-                            onPress={_handlEditSip}/>
-                    </View>
-                </View>
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        onPress={() => _goBack()}>
+                                        <Icon name={'close'}
+                                            size={CONSTANTS.Width20}
+                                            style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2, Styles.colorBlack]} />
+                                    </TouchableOpacity>
+                                </View>
+
+                                <View style={[Styles.marginLeft16, Styles.marginRight16, Styles.marginBottom24, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
+                                    <View style={[Styles.paddingHorizontal16, Styles.row, Styles.paddingVertical12]}>
+                                        <Image source={{uri: `${editData.icon}`}}
+                                            style={[Styles.heightWidth44]} />
+
+                                        <View style={[Styles.flexOne, Styles.paddingLeft8]}>
+                                            <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.poppinsSemiBold, Styles.colorBlack,]}>
+                                                {editData.name}
+                                            </Text>
+                                        </View>
+                                    </View>
+                                </View>
+                                <View style={[Styles.paddingHorizontal16]}>
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
+                                        Monthly SIP amount
+                                    </Text>
+                                    <AmountTextInput id={'sip'}
+                                        type ={1}
+                                        placeHolder={'0'}
+                                        value={sip}
+                                        error={sipError}
+                                        editable={true}
+                                        focusId={focusId}
+                                        inputRef={sipRef}
+                                        maxLength={7}
+                                        keyboardType={'number-pad'}
+                                        returnKeyType={'done'}
+                                        onFocus={() => _onFocusAnimation('sip')}
+                                        onEndEditing={() => _onBlurAnimation()}
+                                        onSubmitEditing={() => sipRef.current.blur()}
+                                        onChangeText={(value) => {
+                                            setSip(value);
+                                        }} />
+                                </View>
+
+                                <View style={[Styles.marginTop16, Styles.marginBottom16]}>
+                                    <SectionTitle title={'Purchase confirmation OTP'} />
+
+                                    <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.paddingBottom16, Styles.marginHorizontal16]}>
+                                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.padding16]}>
+                                            An OTP has been sent to your registered mobile number.{' '}
+                                        </Text>
+                                        <OTPInput
+                                            label={"Enter your OTP *"}
+                                            error={otpError}
+                                            // pinInvalid={invalidOtp}
+                                            onChangeOTP={_handleUpdateOtp} />
+
+                                        {/* Resend otp timer */}
+                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.marginBottom8]}>
+                                            {
+                                                (second > 0) ?
+                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLightBlack]}>
+                                                        Time remaining {second} {(second > 1) ? 'seconds' : 'second'}
+                                                    </Text>
+                                                    :
+                                                    <View />
+                                            }
+                                            <TouchableOpacity onPress={_handleResendOtp} activeOpacity={CONSTANTS.activeOpacity}>
+                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue, Styles.underLine]}>
+                                                    Re-send OTP
+                                                </Text>
+                                            </TouchableOpacity>
+                                        </View>
+
+                                        <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.paddingHorizontal16, Styles.colorLiteLightGrey]}>
+                                            *In accordance with regulatory, 2FA verification is required in order to create an order.
+                                        </Text>
+                                    </View>
+                                </View>
+
+                                <View style={[Styles.alignItemsCenter]}>
+                                    <TouchableOpacity
+                                        activeOpacity={CONSTANTS.activeOpacity}
+                                        onPress={_handleSipCalender}
+                                        style={[Styles.row, Styles.paddingHorizontal16, Styles.paddingVertical4, Styles.backgroundColorPeriwinkle, Styles.borderRadius24, Styles.center]}>
+                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                            SIP date {sipDate}{suffixes} of every month
+                                        </Text>
+                                        <Icon name={'child-arrow'}
+                                            size={CONSTANTS.Width24}
+                                            color={COLORS.BLACK}
+                                            style={[Styles.marginLeft8]} />
+                                    </TouchableOpacity>
+                                </View>
+
+                                <View style={[Styles.marginTop32, Styles.marginBottom16, Styles.paddingHorizontal16]}>
+                                    <PrimaryButton label={"Save"}
+                                        loading={apiLoading}
+                                        isDisabled={false}
+                                        onPress={_handlEditSip}/>
+                                </View>
+                            </View>
+                    </ScrollView>
+                }
             </View>
 
             {/* sip calender modal */}
             <SIPDatesModal show={sipCalendarVisible}
-                data={SIP_DATES}
-                datesAllowed={sipDatesAllowed}
+                data={sipDateList}
+                datesAllowed={SIP_DATES}
                 defaultDate={sipDate}
                 onClose={() => setSipCalendarVisible(false)}
                 onSelectDate={_handleDatePicker} />
+
+            {/* toast view */}
+            <ToastView />
         </SafeAreaView>
 
     )

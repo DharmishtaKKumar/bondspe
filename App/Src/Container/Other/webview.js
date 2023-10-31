@@ -37,7 +37,6 @@ export default function Webview(props) {
     const [failureMessage, setFailureMessage] = useState('');
     const [showPaymentSuccesModal, setPaymentSuccesModalStatus] = useState(false);
     const [paymentStatus, setPaymentStatus] = useState(null);
-    const [mandateStatus, setMandateStatus] = useState(null);
     const [showKYCStatus, setShowKYCStatus] = useState(false);
     const [esignStatus, setEsignStatus] = useState(null);
 
@@ -46,12 +45,11 @@ export default function Webview(props) {
         if (status == 'SUCCESS') {
             setTimeout(() => {
                 if (type == 1) {
-                    setPaymentSuccesModalStatus(true);
                     setPaymentStatus(true);
+                    setPaymentSuccesModalStatus(true);
                 } else if (type == 2) {
                     Toast.show({type: 'success', text1: 'Your mandate got created successfully'});
-                    setMandateStatus(true);
-                    _onFinishMandate()
+                    _onFinishMandate(true);
                 } else {
                     setShowKYCStatus(true);
                     setEsignStatus(true);
@@ -60,11 +58,11 @@ export default function Webview(props) {
         } else {
             setTimeout(() => {
                 if (type == 1) {
-                    setPaymentSuccesModalStatus(true);
                     setPaymentStatus(false);
+                    setPaymentSuccesModalStatus(true);
                 } else if (type == 2) {
-                    setMandateStatus(true);
                     Toast.show({type: 'failure', text1: "Failed to create mandate"});
+                    _onFinishMandate(false);
                 } else {
                     setShowKYCStatus(true);
                     setEsignStatus(false);
@@ -73,11 +71,11 @@ export default function Webview(props) {
         }
     };
 
-    function _onFinishMandate() {
+    function _onFinishMandate(status) {
         if (props.route.params?.navigateId) {   // navigate to 'navigatioId'
             let nav_id= props.route.params?.navigateId;
             navigation.navigate(`${nav_id}`, {
-                // create_mandate: true,
+                create_mandate: status,
                 // additional_investment: props.route.params?.paramsData?.additionalInvestment
             } );
         } else {

@@ -7,7 +7,7 @@
 */
 
 
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef,memo } from "react";
 import { View, Text, SafeAreaView, Image, ScrollView, Dimensions, FlatList, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Accordion from 'react-native-collapsible/Accordion';
@@ -40,7 +40,8 @@ const FUND_TAB_DATA = [
     },
 ];
 
-export default function FundDetail(props) {
+export default memo(FundDetail);
+function FundDetail(props) {
 
     // navigation declaration
     const navigation = useNavigation();
@@ -76,8 +77,7 @@ export default function FundDetail(props) {
     // initial set fund data
     useEffect(() => {
         _getFundDetail();
-        setChartData('');
-    }, [chartData]);
+    }, []);
 
 
     useEffect(() => {
@@ -185,7 +185,7 @@ export default function FundDetail(props) {
         const is_valid = validateField();
         if (is_valid == true) {
             navigation.navigate('investmentSummary', {
-                type: 1,
+                type: 'MF',
                 mf_id: fundId,
                 // amount: sip
                 selected_tab: selectedCalculatorTab,
@@ -209,6 +209,7 @@ export default function FundDetail(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params, auth_token);
+            console.log('fund data ::=>',response.data);
             if (response.status_code == 200) {
                 setFundData(response.data);
                 setHoldingsData(response.data.portfolio.holdings.slice(0, 6));
@@ -235,7 +236,6 @@ export default function FundDetail(props) {
         };
 
         try {
-
             let response = await Service(is_get, api, params, auth_token);
 
             if (response.status_code == 200) {
@@ -249,10 +249,6 @@ export default function FundDetail(props) {
             setChartLoading(false);
             console.log('api error', error);
         }
-
-    }
-    // handle calculator
-    const _handleCalculator = (data) => {
     }
 
     //INLINE component 
@@ -303,7 +299,7 @@ export default function FundDetail(props) {
     }
 
     //INLINE component for accordion header
-    const _renderHeader = (section, _, is_active) => {
+    const _renderHeader = (section, is_active) => {
         return (
             <View>
                 <TouchableOpacity style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.paddingTop16, Styles.spaceBetween]}

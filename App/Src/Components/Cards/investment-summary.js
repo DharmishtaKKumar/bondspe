@@ -7,7 +7,7 @@
     Version:V1.1
 */
 
-import React, { Fragment, memo } from 'react';
+import React, { Fragment, memo, useEffect, useState } from 'react';
 import { View, Text } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 
@@ -16,6 +16,15 @@ import { COLORS, Styles } from '../../../Theme';
 
 export default memo(InvestmentSummaryCard);
 function InvestmentSummaryCard(props) {
+
+    // useState variable
+    const [data, setData] = useState('');
+
+    // useEffect variable
+    useEffect(() => {
+        setData(props.data);
+    }, [props.data]);
+
     return (
         <Fragment>
             <LinearGradient colors={['#1A2B75', '#1C359F']}
@@ -29,7 +38,8 @@ function InvestmentSummaryCard(props) {
                             Invested amount
                         </Text>
                         <Text style={[Styles.interSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorWhite, Styles.textAlignCenter]}>
-                            ₹1,48,000
+                            ₹ {data.invested_amount}
+                            {/* {props.data.invested_amount_text} */}
                         </Text>
                     </View>
 
@@ -42,7 +52,8 @@ function InvestmentSummaryCard(props) {
                             Current value
                         </Text>
                         <Text style={[Styles.interSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorWhite, Styles.textAlignCenter]}>
-                            ₹1,48,000
+                            ₹ {data.current_amount}
+                            {/* {props.data.current_amount_text} */}
                         </Text>
                     </View>
                 </View>
@@ -60,9 +71,12 @@ function InvestmentSummaryCard(props) {
                         </View>
 
                         <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
-                            ₹32,000
+                            ₹{data.returns_amount}
+                            {/* <Text style={[Styles.colorGreen]}>
+                                ({data.returns_percentage}%)
+                            {props.data.returns_amount_text} */}
                             <Text style={[Styles.colorGreen]}>
-                                (16.03%)
+                                {`(${props.data.returns_percentage_text})`}
                             </Text>
                         </Text>
                     </View>
@@ -73,7 +87,8 @@ function InvestmentSummaryCard(props) {
                             XIRR
                         </Text>
                         <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.colorBlack]}>
-                            11%
+                            {data.xirr}%
+                            {/* {props.data.xirr_text} */}
                         </Text>
                     </View>
                 </View>
