@@ -69,11 +69,12 @@ export async function _getProfile(token) {
 // API- Get 2FA OTP
 
 export async function _get2FAOtp(type) {
+    let investment_type= (type == 'Basket' || type == 'Goal' ) ? 'Goal' : type;
     return new Promise(async (resolve) => {
         let get = false;
         let api = 'consent/generate-2fa';
         let params = {
-            type: type    // ‘Goal’ => For goal level investments || ‘MF’ => For fund level investments || ‘Edit SIP’ => To edit SIP
+            type: investment_type    // ‘Goal’ => For goal level (or) Basket level investments || ‘MF’ => For fund level investments || ‘Edit SIP’ => To edit SIP
         };
         try {
             let response = await Service(get, api, params);

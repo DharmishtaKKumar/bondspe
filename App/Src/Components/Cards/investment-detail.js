@@ -100,10 +100,10 @@ export default function InvestmentDetailCard(props) {
                         <Details label={'Min SIP'}
                             symbol={'₹'}
                             value={data.min_investment.min_invest_sip} />
-                        <View style={[Styles.marginLeft73]}>
+                        <View style={[Styles.marginLeft73, Styles.center]}>
                             <Image source={{ uri: `${data.risk_icon}` }}
-                                style={[Styles.height36, Styles.width55]}
-                                resizeMode='cover' />
+                                style={[Styles.heightWidth48]}
+                                resizeMode='contain' />
                         </View>
                     </View>
                 </View>

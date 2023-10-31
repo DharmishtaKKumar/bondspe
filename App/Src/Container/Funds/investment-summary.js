@@ -119,8 +119,9 @@ export default function InvestmentSummary(props) {
 
 
     const [summaryData, setSummaryData] = useState('');
-    const [fundId, setFundId] = useState(props.route.params.mf_id);
-    const [goalId, setGoalId] = useState(props.route.params.goal_id);
+    const [fundId, setFundId] = useState(props.route.params.mf_id ? props.route.params.mf_id : null);
+    const [basketId, setBasketId] = useState(props.route.params.basket_id ? props.route.params.basket_id : null);
+    const [goalId, setGoalId] = useState(props.route.params.goal_id ? props.route.params.goal_id : null);
     const [usePhoneNumber, setUserPhoneNumber] = useState(CUSTOMER_PHONE_NUMBER);
 
 
@@ -132,6 +133,8 @@ export default function InvestmentSummary(props) {
                 _getMFSummary(fundId);
             } else if (type === 'Goal') {
                 _getGoalSummary(goalId);
+            } else {
+                setPageLoadingStatus(false);
             }
         });
 
@@ -280,7 +283,11 @@ export default function InvestmentSummary(props) {
         const is_valid = validateField();
         if (is_valid == true) {
             setApiLoading(true);
-            _investinMF();
+            if (type === 'MF') {
+                _investinMF();
+            } else if (type === 'Basket') {
+                _investInBasket();
+            }
         }
 
     }
@@ -289,6 +296,12 @@ export default function InvestmentSummary(props) {
     const validateField = () => {
         let min_lumpsum = minInvest?.lumpsum;
         let min_sip = minInvest?.sip;
+
+        // setting min value for basket investment
+        if (type == 'Basket') {
+            min_lumpsum = data.min_investment.min_invest;
+            min_sip = data.min_investment.min_invest_sip;
+        };
 
 
         if (selectedTab == 0) {
@@ -425,6 +438,7 @@ export default function InvestmentSummary(props) {
     async function _requestOtp() {
         try {
             let response = await _get2FAOtp(type);
+            // console.log("log ||", {type}, response);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
                 setResend('RESEND');
@@ -442,7 +456,7 @@ export default function InvestmentSummary(props) {
     };
 
 
-    // API - check mandate-url
+    // API - submit fund investment
     async function _investinMF() {
         let get = false;
         let api = 'mf/invest';
@@ -488,6 +502,56 @@ export default function InvestmentSummary(props) {
             setApiLoading(false);
         }
     };
+
+    // API - submit basket investment
+    async function _investInBasket() {
+        let get = false;
+        let api = 'baskets/invest';
+        let params = {
+            payment_type: (paymentMethod == 1) ? "NETBANKING" : "UPI",
+            otp: otp,
+            basket_id: basketId,
+            type: null,  // null => For initial investment  || REINVEST => For reinvesting (Only for lumpsum)
+        }
+
+        if (isLumpsumInvestment) {
+            params.lumpsum = {
+                amount: lumpsum,
+                tenure: tenure
+            }
+        } else {
+            params.sip = {
+                amount: sip,
+                date: sipDate,
+                tenure: tenure,
+            }
+        }
+
+        try {
+            let response = await Service(get, api, params);
+            // console.log("basket submit ||", JSON.stringify(response));
+
+            if (response.status_code == 200) {
+                if (response.data.payment_url != null) {
+                    navigation.navigate("webview", {
+                        type: 1,
+                        url: response.data.payment_url,
+                        title: 'Payment',
+                    });
+                }
+                setApiLoading(false);
+            } else {
+                setApiLoading(false);
+                Toast.show({ type: 'failure', text1: response.message });
+                // 401 or 400
+            }
+
+        } catch (err) {
+            console.log('err', err);
+            setApiLoading(false);
+        }
+    };
+
 
     // INLINE - COMPONENT payment type card
     function PaymentTypeCard(props) {
