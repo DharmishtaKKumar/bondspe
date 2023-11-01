@@ -169,12 +169,12 @@ export default function PersonalDetails(props) {
             setTaxRefNumber(SIGNUP_PROGRESS_DATA.kyc_data.tax_reference_number);
             setTerm(true);
         }
-
-        if (SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified == true) {
+        
+        if (SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified == true || SIGNUP_PROGRESS_DATA.kyc_data.status === 'OTP_REQUESTED') {
             setEditButtonStatus(true);
+            setEmail(SIGNUP_PROGRESS_DATA.kyc_data.email);
         }
     }, [SIGNUP_PROGRESS_DATA]);
-
 
 
     // clear email error
@@ -684,7 +684,7 @@ export default function PersonalDetails(props) {
                                 maxLength={null}
                                 validInput={false}
                                 inputButton={validEmail != true}
-                                buttonType={(editButtonStatus != true) ? 1 : 2}
+                                buttonType={(editButtonStatus == false) ? 1 : 2}
                                 disableButton={validEmail}
                                 onEndEditing={() => _onBlurAnimation()}
                                 onFocus={() => _onFocusAnimation('email')}
