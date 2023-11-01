@@ -48,11 +48,11 @@ export default function BankDetails(props) {
     const ifscRef = useRef();
     const accountProofRef = useRef();
 
-    const signUpProgessData= useSelector( (state) =>  state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null );
-    const bankProgressData= signUpProgessData.kyc_data?.bank_details != undefined ? signUpProgessData.kyc_data?.bank_details : null;
-    
+    const signUpProgessData = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+    const bankProgressData = signUpProgessData.kyc_data?.bank_details != undefined ? signUpProgessData.kyc_data?.bank_details : null;
+
     // Drop-down list data
-    const accountTypeList= useSelector( (state) =>  state.Reducer.USER_KYC_DATA.bank_account_types ? state.Reducer.USER_KYC_DATA.bank_account_types : [] );
+    const accountTypeList = useSelector((state) => state.Reducer.USER_KYC_DATA.bank_account_types ? state.Reducer.USER_KYC_DATA.bank_account_types : []);
     // const bankProofList= useSelector( (state) =>  state.Reducer.USER_KYC_DATA.bank_account_types ? state.Reducer.USER_KYC_DATA.bank_account_types : [] );
 
     //useState variables
@@ -60,11 +60,11 @@ export default function BankDetails(props) {
     const [apiLoading, setApiLoading] = useState(false);
     const [focusId, setFocusId] = useState('');
 
-    const [bankDoc, setBankDoc] = useState(( !isKycComplaint && signUpProgessData != null && signUpProgessData.kyc_data?.bank_proof_url)? signUpProgessData.kyc_data?.bank_proof_url : '' );
-    const [accountNo, setAccountNo] = useState( (bankProgressData != null && bankProgressData.account_number)? bankProgressData.account_number : '' );
-    const [name, setName] = useState((bankProgressData != null && bankProgressData.account_holder_name)? bankProgressData.account_holder_name : '' );
-    const [accountType, setAccountType] = useState((bankProgressData != null && bankProgressData.account_type_id)? bankProgressData.account_type_id : accountTypeList[0]?.id );
-    const [ifsc, setIfsc] = useState((bankProgressData != null && bankProgressData.ifsc)? bankProgressData.ifsc : '' );
+    const [bankDoc, setBankDoc] = useState((!isKycComplaint && signUpProgessData != null && signUpProgessData.kyc_data?.bank_proof_url) ? signUpProgessData.kyc_data?.bank_proof_url : '');
+    const [accountNo, setAccountNo] = useState((bankProgressData != null && bankProgressData.account_number) ? bankProgressData.account_number : '');
+    const [name, setName] = useState((bankProgressData != null && bankProgressData.account_holder_name) ? bankProgressData.account_holder_name : '');
+    const [accountType, setAccountType] = useState((bankProgressData != null && bankProgressData.account_type_id) ? bankProgressData.account_type_id : accountTypeList[0]?.id);
+    const [ifsc, setIfsc] = useState((bankProgressData != null && bankProgressData.ifsc) ? bankProgressData.ifsc : '');
     const [accountNoError, setAccountNoError] = useState('');
     const [nameError, setNameError] = useState('');
     const [ifscError, setIfscError] = useState('');
@@ -82,7 +82,7 @@ export default function BankDetails(props) {
     // useEffect(()=> {  // for testing purpose
     //     _getProgressData();
     // },[])
-    
+
     // clear name error
     useEffect(() => {
         setNameError('');
@@ -186,6 +186,10 @@ export default function BankDetails(props) {
         setAccountProofError('');
     };
 
+    // handle toast error
+    function _handleToastError(error) {
+        Toast.show({ type: 'failure', text1: error });
+    }
 
     // API - handle personal details
     async function _updateBankDetails() {
@@ -199,7 +203,7 @@ export default function BankDetails(props) {
             is_joint_account: (jointType === 1),
         }
 
-        
+
         if (isKycComplaint === false) {
             params.bank_proof_url = bankDoc;
         };
@@ -208,7 +212,7 @@ export default function BankDetails(props) {
             let response = await Service(is_get, api, params);
             console.log('response of bank?????', response)
             if (response.status_code == 200) {
-                let update_signup_progress= await _getSignupProgress();
+                let update_signup_progress = await _getSignupProgress();
                 navigation.navigate('nomineeDetail', { status: isKycComplaint });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -216,7 +220,7 @@ export default function BankDetails(props) {
             }
             setApiLoading(false);
         } catch (error) {
-            console.log('api error',error);
+            console.log('api error', error);
             // setApiLoading(false);
         }
 
@@ -352,11 +356,12 @@ export default function BankDetails(props) {
                                         docType={'image'}
                                         error={bankDocError}
                                         onRemoveDoc={() => setBankDoc('')}
+                                        onToastError={_handleToastError}
                                         onSelect={_handleFileSelect} />
                                 </Fragment>
                             }
 
-                            <RadioGroup  data={JOINT_ACCOUNT_TYPE}
+                            <RadioGroup data={JOINT_ACCOUNT_TYPE}
                                 type={2}
                                 label={"Is the bank account a joint account?"}
                                 selectedItem={jointType}
@@ -372,10 +377,11 @@ export default function BankDetails(props) {
                             onPress={_handlePrimaryButton} />
                     </View>
                 </ScrollView>
-                
-                {/* toast view */}
-                <ToastView />
+
             </KeyboardAvoidingView>
+
+            {/* toast view */}
+            <ToastView />
         </SafeAreaView>
     )
 }

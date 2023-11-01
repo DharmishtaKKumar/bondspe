@@ -66,8 +66,31 @@ export async function _getProfile(token) {
     });
 };
 
-// API- Get 2FA OTP
 
+// API - Get goal
+export async function _getGoal(id) {
+    console.log('goal id ::=>',id);
+    return new Promise(async (resolve) => {
+        let get = false;
+        let api = 'goal/get';
+        let params = {
+            "goal_id": id,
+            "is_invested": false
+        };
+        try {
+            let response = await Service(get, api, params);
+            if (response.status_code === 200) {
+                resolve(response);
+            };
+            resolve(response);
+        } catch (err) {
+            console.log('catch_err || _getProfile', err);
+            resolve({ 'status': 'error' });
+        }
+    });
+}
+
+// API- Get 2FA OTP
 export async function _get2FAOtp(type) {
     return new Promise(async (resolve) => {
         let get = false;

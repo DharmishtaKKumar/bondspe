@@ -13,6 +13,7 @@ import { useNavigation, useIsFocused } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 import { useSelector } from 'react-redux';
 
+
 // manual import
 import { Service } from '../../../Service';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
@@ -112,8 +113,8 @@ export default function InvestmentSummary(props) {
     const [sipCalendarVisible, setSipCalendarVisible] = useState(false);
     const [paymentMethodList, setPaymentMethodList] = useState([]);
     const [paymentMethod, setPaymentMethod] = useState(0);
-    const [isLumpsumInvestment, setLumpsumInvestmentStatus] = useState((props.route.params.lumpsum > 0));
-    const [createMandate, setCreateMandate] = useState(props.route.params.create_mandateP ? true : false);
+    // const [isLumpsumInvestment, setLumpsumInvestmentStatus] = useState(props.route.params?.selected_tab ? props.route.params.selected_tab : 0);
+    const [createMandate, setCreateMandate] = useState(props.route.params.create_mandate ? true : false);
 
 
 
@@ -132,6 +133,8 @@ export default function InvestmentSummary(props) {
                 _getMFSummary(fundId);
             } else if (type === 'Goal') {
                 _getGoalSummary(goalId);
+            } else {
+                setPageLoadingStatus(false);
             }
         });
 
@@ -152,10 +155,10 @@ export default function InvestmentSummary(props) {
 
     // handle request otp
     useEffect(() => {
-        if (isLumpsumInvestment || mandate) {
+        if (selectedTab == 0 && mandate) {
             _requestOtp();
         }
-    }, [isLumpsumInvestment, mandate]);
+    }, [selectedTab, mandate]);
 
 
     // clear sip error
@@ -181,16 +184,17 @@ export default function InvestmentSummary(props) {
     const _onBlurAnimation = () => {
         setFocusId('');
     };
+    
     // handle select tab 
     function _handleSelectTab(id) {
         setSelectedTab(id);
         setSip(0);
         setLumpsum(0);
-        if (id == 1) {
-            setLumpsumInvestmentStatus(true);
-        } else {
-            setLumpsumInvestmentStatus(false);
-        }
+        // if (id == 1) {
+        //     setLumpsumInvestmentStatus(true);
+        // } else {
+        //     setLumpsumInvestmentStatus(false);
+        // }
     }
 
     // handle amount selection
@@ -209,7 +213,7 @@ export default function InvestmentSummary(props) {
 
     // handle mandate
     function _handleMandate() {
-        if (!isLumpsumInvestment && !mandate) {
+        if (selectedTab == 0 && !mandate) {
             setApiLoading(true);
             _checkMandate();
         } else {
@@ -333,6 +337,7 @@ export default function InvestmentSummary(props) {
         try {
             let response = await Service(is_get, api, params);
             if (response.status_code == 200) {
+                console.log('goal summary data::=>', response);
                 let data = response.data;
                 setSummaryData(data);
                 setMandate(data.mandate_status); // getting the mandate status for SIP
@@ -344,13 +349,13 @@ export default function InvestmentSummary(props) {
                 // setMinInvest(data.min_investment);
                 setSipDatesAllowed(sip_date_array);
             } else {
-
+                Toast.show({ type: 'failure', text1: response.message });
+                setPageLoadingStatus(false);
             }
-
             setPageLoadingStatus(false);
         } catch (error) {
+            Toast.show({ type: 'failure', text1: response.message });
             setPageLoadingStatus(false);
-            console.log('api error', error);
         }
 
     }
@@ -366,9 +371,10 @@ export default function InvestmentSummary(props) {
         try {
             let response = await Service(is_get, api, params);
             if (response.status_code == 200) {
+                console.log('this is mf/summary value ::=>', response.data.mandate_status);
                 let data = response.data;
-                setSummaryData(data);
                 setMandate(data.mandate_status); // getting the mandate status for SIP
+                setSummaryData(data);
                 setPaymentMethodList(data.payment_types);
                 setPaymentMethod(data.payment_types[0].id); // default item in the payment method
                 // convert SIP to array of strings
@@ -376,15 +382,17 @@ export default function InvestmentSummary(props) {
                 let sip_date_array = sip_date.split(",").map(Number);
                 setMinInvest(data.min_investment);
                 setSipDatesAllowed(sip_date_array);
+                setPageLoadingStatus(false);
 
             } else {
-                // show toast
+                Toast.show({ type: 'failure', text1: response.message });
+                setPageLoadingStatus(false);
             }
 
             setPageLoadingStatus(false);
         } catch (error) {
+            Toast.show({ type: 'failure', text1: error });
             setPageLoadingStatus(false);
-            console.log('api error', error);
         }
     };
 
@@ -398,7 +406,7 @@ export default function InvestmentSummary(props) {
         try {
             let response = await Service(get, api, params);
             if (response.status_code == 200) {
-                // setMandate(response.data.status);
+                console.log('mandate ')
                 if (response.data.mandate_url != null) {
                     navigation.navigate("webview", {
                         type: 2,
@@ -453,7 +461,7 @@ export default function InvestmentSummary(props) {
             type: null,  // null => For initial investment  || REINVEST => For reinvesting (Only for lumpsum)
         }
 
-        if (isLumpsumInvestment) {
+        if (selectedTab == 1) {
             params.lumpsum = {
                 amount: lumpsum,
                 tenure: tenure
@@ -565,7 +573,7 @@ export default function InvestmentSummary(props) {
                                 :
                                 <View style={[Styles.paddingTop4, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
                                     <View style={[Styles.backgroundColorSkyBlue, Styles.borderRadius16]}>
-                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
+                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16, (type == 'Goal') && Styles.paddingBottom16]}>
 
                                             {/* image */}
                                             <Image source={{ uri: (type == 'MF') ? summaryData.image : null }}
@@ -578,17 +586,20 @@ export default function InvestmentSummary(props) {
                                                 </Text>
                                             </View>
                                         </View>
-
-                                        <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, Styles.paddingLeft70]}>
-                                            <Chip
-                                                name={'Equity'}
-                                                disabled={true} />
-                                            <View style={[Styles.marginLeft8]}>
+                                        {
+                                            (type != 'Goal') &&
+                                            <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, Styles.paddingLeft70]}>
                                                 <Chip
-                                                    name={'Small cap'}
+                                                    name={'Equity'}
                                                     disabled={true} />
+                                                <View style={[Styles.marginLeft8]}>
+                                                    <Chip
+                                                        name={'Small cap'}
+                                                        disabled={true} />
+                                                </View>
                                             </View>
-                                        </View>
+                                        }
+
                                     </View>
                                 </View>
 
@@ -662,7 +673,7 @@ export default function InvestmentSummary(props) {
 
                             {/* payment type card */}
 
-                            {(paymentMethodList) &&
+                            {(mandate && selectedTab == 0 && paymentMethodList) &&
                                 <View style={[Styles.marginTop16, Styles.marginBottom16]}>
                                     <SectionTitle title={'Payment methods'} />
                                     <View style={[Styles.flexOne, Styles.row, Styles.width328, Styles.spaceBetween, Styles.marginTop10, Styles.marginHorizontal16]}>
@@ -676,7 +687,7 @@ export default function InvestmentSummary(props) {
 
                             {/* otp input */}
                             {
-                                (mandate || selectedTab == 1) ?
+                                (mandate && selectedTab == 0) ?
                                     <View style={[Styles.marginTop16, Styles.marginBottom16]}>
                                         <SectionTitle title={'Purchase confirmation OTP'} />
                                         <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.paddingBottom16, Styles.marginHorizontal16]}>
@@ -730,46 +741,50 @@ export default function InvestmentSummary(props) {
                                     :
                                     <Fragment>
                                         {/* information card */}
-                                        <View style={[Styles.width328, Styles.backgroundColorButteryWhite, Styles.borderRadius16,
-                                        Styles.marginHorizontal16, Styles.paddingTop16, Styles.paddingBottom8, Styles.paddingLeft16, Styles.marginTop24]}>
-                                            <View style={[Styles.row]}>
-                                                <Icon name={'info-circle'}
-                                                    size={CONSTANTS.Width20}
-                                                    color={COLORS.DARK_YELLOW} />
-                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight19, Styles.colorDarkYellow, Styles.marginBottom16, Styles.marginLeft8]}>
-                                                    Information
-                                                </Text>
+                                        {
+                                            (selectedTab == 0) &&
+                                            <View style={[Styles.width328, Styles.backgroundColorButteryWhite, Styles.borderRadius16,
+                                            Styles.marginHorizontal16, Styles.paddingTop16, Styles.paddingBottom8, Styles.paddingLeft16, Styles.marginTop24]}>
+                                                <View style={[Styles.row]}>
+                                                    <Icon name={'info-circle'}
+                                                        size={CONSTANTS.Width20}
+                                                        color={COLORS.DARK_YELLOW} />
+                                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight19, Styles.colorDarkYellow, Styles.marginBottom16, Styles.marginLeft8]}>
+                                                        Information
+                                                    </Text>
+                                                </View>
+                                                <View>
+                                                    <FlatList data={INFORMATION_DATA}
+                                                        bounces={false}
+                                                        keyboardShouldPersistTaps={'always'}
+                                                        showsVerticalScrollIndicator={false}
+                                                        showsHorizontalScrollIndicator={false}
+                                                        horizontal={false}
+                                                        overScrollMode={'never'}
+                                                        keyExtractor={(item, i) => `key-${i}`}
+                                                        renderItem={({ item }) => {
+                                                            return (
+                                                                <View style={[Styles.row, Styles.width291, Styles.marginBottom8]}>
+                                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.colorLightBlack]}>
+                                                                        {item.id}.
+                                                                    </Text>
+                                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.colorLightBlack, Styles.marginLeft2]}>
+                                                                        {item.description}
+                                                                    </Text>
+                                                                </View>
+                                                            )
+                                                        }} />
+                                                </View>
                                             </View>
-                                            <View>
-                                                <FlatList data={INFORMATION_DATA}
-                                                    bounces={false}
-                                                    keyboardShouldPersistTaps={'always'}
-                                                    showsVerticalScrollIndicator={false}
-                                                    showsHorizontalScrollIndicator={false}
-                                                    horizontal={false}
-                                                    overScrollMode={'never'}
-                                                    keyExtractor={(item, i) => `key-${i}`}
-                                                    renderItem={({ item }) => {
-                                                        return (
-                                                            <View style={[Styles.row, Styles.width291, Styles.marginBottom8]}>
-                                                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.colorLightBlack]}>
-                                                                    {item.id}.
-                                                                </Text>
-                                                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.colorLightBlack, Styles.marginLeft2]}>
-                                                                    {item.description}
-                                                                </Text>
-                                                            </View>
-                                                        )
-                                                    }} />
-                                            </View>
-                                        </View>
+                                        }
+
                                     </Fragment>
                             }
 
                             {/* mandate button or invest now button */}
 
                             < View style={[Styles.paddingHorizontal16, Styles.marginVertical32]}>
-                                <PrimaryButton label={(mandate === false && !isLumpsumInvestment) ? "Create mandate" : selectedTab == 1 ? "Invest lumpsum" : "Invest SIP"}
+                                <PrimaryButton label={(mandate === false && selectedTab == 0) ? "Create mandate" : (selectedTab == 1) ? "Invest lumpsum" : "Invest SIP"}
                                     loading={apiLoading}
                                     onPress={() => _handleMandate()} />
                             </View>
