@@ -55,12 +55,16 @@ export default function KYCStatusModal(props) {
                         source={require('../../../Assets/images/success_modal_bg.png')}
                         style={[Styles.padding16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
                         <View style={[Styles.center]}>
-                            <Image source={(type == 1) ? require('../../../Assets/images/success.png') : require('../../../Assets/images/failed.png')}
-                                resizeMode="contain"
-                                style={[Styles.width173, Styles.height156, Styles.marginTop8]} />
+                            <View style={[ Styles.width173, Styles.marginTop8, (props.kycStatus === false && props.title == 'Congratulations!') ? [Styles.height116, Styles.marginTop32] :  Styles.height156]}>
+                                <Image source={ (props.kycStatus === false && props.title == 'Congratulations!') ? require('../../../Assets/images/pending.png') : (type == 1) ? require('../../../Assets/images/success.png') : require('../../../Assets/images/failed.png')}
+                                    resizeMode="contain"
+                                    style={[ Styles.fullHeight, Styles.fullWidth]} />
+                            </View>
                             {/* title */}
-                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize20, Styles.marginTop24,
-                            (type == 1) ?  Styles.colorDarkGreen:Styles.colorLightRed]}>
+                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize20, Styles.marginTop16, 
+                                    (props.kycStatus === false && props.title == 'Congratulations!') ? Styles.colorOrangeYellow : 
+                                    (type == 1) ?  Styles.colorDarkGreen : Styles.colorLightRed
+                                ]}>
                                 {(props.kycStatus) ? [(type == 1) ? 'Congratulations!' : 'Failed'] : props.title}
                             </Text>
 
