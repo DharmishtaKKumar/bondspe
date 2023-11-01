@@ -24,7 +24,7 @@ import { FundDetail, Funds, InvestmentSummary } from '../Src/Container/Funds';
 import { EditSip, Listing } from '../Src/Container/SIP';
 import { OrderDetail, OrdersListing } from '../Src/Container/Order';
 import { Profile, AccountSettings, Notification, EditNominee, EditBank } from '../Src/Container/Profile';
-import { ConnectivityError, CreateTicket, ManageBank, Nominees, Refer, Reports, Support } from '../Src/Container/Other';
+import { ConnectivityError, CreateTicket, ManageBank, ManageNominee, Refer, Reports, Support } from '../Src/Container/Other';
 import { ExternalFundsModal, Portfolio, FundRedeem } from '../Src/Container/Portfolio';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin } from '../Src/Container/Auth';
 import { Store } from '../Store';
@@ -506,8 +506,8 @@ function SingIn() {
                         headerShown: false,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
-                <Stack.Screen name='nominees'
-                    component={Nominees}
+                <Stack.Screen name='manage-nominee'
+                    component={ManageNominee}
                     options={{
                         headerShown: false,
                         ...TransitionPresets.SlideFromRightIOS

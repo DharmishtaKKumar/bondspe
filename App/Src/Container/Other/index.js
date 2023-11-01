@@ -7,7 +7,6 @@
 */
 
 import Refer from "./refer";
-import Nominees from "./nominees";
 import AboutUs from "./about-us";
 import Calculators from "./calculator";
 import Support from "./support";
@@ -19,8 +18,9 @@ import ConnectivityError from "./connectivity-error";
 import FundPortfolio from "./fund-portfolio";
 import Webview from "./webview";
 import ManageBank from "./manage-bank";
+import ManageNominee from "./manage-nominees";
 
 export {
-    Refer, Nominees, AboutUs, Calculators, Support, CreateTicket, FAQ, UpdatePhoneModal, Reports, ConnectivityError,
-    FundPortfolio, Webview, ManageBank
+    Refer, AboutUs, Calculators, Support, CreateTicket, FAQ, UpdatePhoneModal, Reports, ConnectivityError,
+    FundPortfolio, Webview, ManageBank, ManageNominee
 };

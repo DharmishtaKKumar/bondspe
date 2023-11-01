@@ -88,6 +88,26 @@ export async function _get2FAOtp(type) {
     });
 }
 
+export async function _getGeneralData() {
+    return new Promise(async (resolve) => {
+
+        let api = 'general/get';
+        let get = true;
+        let params = null;
+
+        try {
+            let response = await Service(get, api, params);
+            if (response.status_code === 200) {
+                Store.dispatch({ type: 'GENERAL_KYC_INFO', data: response.data });
+            }
+            resolve(response);
+        } catch (error) {
+            console.log('catch_err || _getGeneralData', err);
+            resolve({ 'status': 'error' });
+        }
+    });
+}
+
 export async function _findGoalName(goal_name) {
     // console.log('goal_name', goal_name)
     switch (goal_name) {

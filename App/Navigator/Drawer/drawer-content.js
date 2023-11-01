@@ -11,6 +11,7 @@ import { View, Text, TouchableOpacity, SafeAreaView, ScrollView } from 'react-na
 import { useDrawerStatus } from '@react-navigation/drawer';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Toast from 'react-native-toast-message';
+import { useSelector } from 'react-redux';
 
 
 // manual import 
@@ -34,7 +35,9 @@ export default function DrawerContent({ navigation }) {
     // useState variables
     const [navigationId, setNavigationId] = useState("");
     const [logStatus, setLogStatus] = useState(false);
+    const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
 
+   
     // scroll to top
     useEffect(() => {
         if (isDrawerOpen) {
@@ -89,11 +92,11 @@ export default function DrawerContent({ navigation }) {
         try {
             await EncryptedStorage.clear();
             Store.dispatch({ type: 'SIGN_IN', payload: null });
-            Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: null});
+            Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: null });
             Store.dispatch({ type: 'PROFILE', data: {} });
             await EncryptedStorage.setItem("@NEW_USER", "false");
             signOut();
-            
+
         } catch (e) {
             Toast.show({ type: 'failure', text1: 'error on logout' });
         }
@@ -173,14 +176,22 @@ export default function DrawerContent({ navigation }) {
                         icon={'manage-sip'} />
 
                     {/* Bank Accounts */}
-                    <DrawerItem label={'Manage bank'}
-                        navigationId={'manage-bank'}
-                        icon={'manage-bank'} />
+                    {
+                        (SIGNUP_PROGRESS_DATA.kyc_data != undefined ? SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED' : null) &&
+                        <DrawerItem label={'Manage bank'}
+                            navigationId={'manage-bank'}
+                            icon={'manage-bank'} />
+
+                    }
 
                     {/* manage nominees */}
-                    <DrawerItem label={'Manage nominee'}
-                        navigationId={'nominees'}
-                        icon={'manage-nominee'} />
+                    {
+                        (SIGNUP_PROGRESS_DATA.kyc_data != undefined ? SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED' : null) &&
+                        <DrawerItem label={'Manage nominee'}
+                            navigationId={'manage-nominee'}
+                            icon={'manage-nominee'} />
+                    }
+
 
                     {/* Reports */}
                     <DrawerItem label={'Reports'}
@@ -228,7 +239,7 @@ export default function DrawerContent({ navigation }) {
                                     navigationId={'login'}
                                     icon={'login'} />
                             </Fragment>
-                        :
+                            :
                             <Fragment >
                                 <DrawerItem label={'Logout'}
                                     navigationId={null}
