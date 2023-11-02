@@ -11,24 +11,15 @@ import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, StatusBar, 
 import Toast from "react-native-toast-message";
 import { useNavigation } from "@react-navigation/native";
 
-
+//manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { CustomTextInput, RadioGroup } from "../../Components/FormElement";
 import { KYCStatusModal } from "../../Components/Modal";
 import { Service } from "../../../Service";
 import { ToastView } from "../../Components/Toast";
+import { Store } from "../../../Store";
 
-const ACCOUNT_TYPE = [
-    {
-        id: 1,
-        label: 'Savings'
-    },
-    {
-        id: 2,
-        label: 'Current'
-    },
-];
 
 // joint type data
 const JOINT_ACCOUNT_TYPE = [
@@ -51,6 +42,7 @@ export default function EditBank(props) {
     const ifscRef = useRef();
     const accountProofRef = useRef();
 
+    //useState variables
     const [apiLoading, setApiLoading] = useState(false);
     const [accountNo, setAccountNo] = useState('');
     const [accountNoError, setAccountNoError] = useState('');
@@ -64,8 +56,7 @@ export default function EditBank(props) {
     const [jointType, setJointType] = useState(1);
     const [successModal, setSuccessModal] = useState(false);
     const [failureModal, setFailureModal] = useState(false);
-
-    // console.log('data>>>>>>>>>>>>>', data)
+    const [userGeneralData, setUserGeneralData] = useState(Store.getState().Reducer.USER_KYC_DATA);
 
 
     // callback for data 
@@ -78,15 +69,17 @@ export default function EditBank(props) {
         }
     }, [props.route.params.data]);
 
+    //clear account number error
     useEffect(() => {
         setAccountNoError('');
     }, [accountNo])
 
-
+    //clear name error
     useEffect(() => {
         setNameError('');
     }, [name])
 
+    //clear isfc error
     useEffect(() => {
         setIfscError('');
     }, [ifsc])
@@ -105,6 +98,7 @@ export default function EditBank(props) {
         setFocusId('');
     }
 
+    //handling types
     const _handleSelectAccountType = (data, type) => {
         if (type == 1) {
             setAccountType(data);
@@ -114,6 +108,7 @@ export default function EditBank(props) {
     }
 
 
+    //validating fields
     const validateFields = () => {
         let IFSC_Regex = /^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]+$/;
         if (accountNo.length == 0) {
@@ -143,11 +138,12 @@ export default function EditBank(props) {
         return true;
     }
 
+    // API - update bank 
     async function _updateBank() {
         let get = false;
         let api = 'profile/bank/update';
         let params = {
-            account_number: accountNo,
+            account_number: Number(accountNo),
             account_holder_name: name,
             account_type: accountType,
             ifsc: ifsc,
@@ -155,7 +151,7 @@ export default function EditBank(props) {
         }
         try {
             let response = await Service(get, api, params);
-            // console.log('responseeeee???', JSON.stringify(response))
+            console.log('responseeeee???', JSON.stringify(response), params)
             if (response.status_code == 200) {
                 if (response.data.mandate_url != null) {
                     navigation.navigate("webview", {
@@ -163,34 +159,34 @@ export default function EditBank(props) {
                         url: response.data.mandate_url,
                         title: '',
                     });
+                    setSuccessModal(true);
                 }
                 setSuccessModal(true);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
-        }
-        catch (err) {
+            setApiLoading(false);
+        } catch (err) {
             console.log('Something went wrong while fetching data. ', err);
 
         }
     };
 
 
-
-
     //handling primary button
     const _handleUpdate = () => {
         const is_valid = validateFields();
         if (is_valid) {
+            setApiLoading(true);0
             _updateBank();
-            // setSuccessModal(true);
-            // navigation.goBack();
         }
     }
 
+    // handling failure modal
     const _handleClose = () => {
         setFailureModal(true);
     }
+
 
     function _handleFailureModal() {
         setFailureModal(false);
@@ -218,8 +214,8 @@ export default function EditBank(props) {
                 <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
 
                     <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, { maxHeight: '80%' }]}>
-                        <View style={[Styles.row, Styles.spaceBetween, Styles.padding16]}>
 
+                        <View style={[Styles.row, Styles.spaceBetween, Styles.padding16]}>
                             <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
                                 Edit bank details
                             </Text>
@@ -260,7 +256,6 @@ export default function EditBank(props) {
                                     }}
                                 />
 
-
                                 <CustomTextInput id={'name'}
                                     label={'Account holder name*'}
                                     placeholder={'James'}
@@ -285,15 +280,17 @@ export default function EditBank(props) {
                             </View>
 
                             <View style={[Styles.marginTopMinus16]}>
-                                <RadioGroup
-                                    data={ACCOUNT_TYPE}
-                                    type={1}
+                                <RadioGroup data={userGeneralData.bank_account_types}
                                     label={"Account type*"}
+                                    type={1}
+                                    numColumns={2}
+                                    wrapperStyle={[Styles.marginTop4]}
+                                    itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
                                     selectedItem={accountType}
                                     onSelectItem={_handleSelectAccountType} />
                             </View>
 
-                            <View style={[Styles.paddingTop16]}>
+                            <View style={[]}>
                                 <RadioGroup data={JOINT_ACCOUNT_TYPE}
                                     type={2}
                                     label={"Is the bank account a joint account?"}
@@ -324,7 +321,6 @@ export default function EditBank(props) {
                                 />
                             </View>
 
-
                             <View style={[Styles.row, Styles.marginHorizontal16, Styles.paddingHorizontal12, Styles.paddingVertical8, Styles.backgroundColorLightOrange, Styles.borderRadius16, Styles.height64]}>
                                 <Icon name={'info-circle'}
                                     size={CONSTANTS.Width20}
@@ -334,6 +330,7 @@ export default function EditBank(props) {
                                     Penny drop info widget
                                 </Text>
                             </View>
+
                         </ScrollView>
 
                         <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24, Styles.paddingHorizontal16, Styles.paddingBottom14]}>
@@ -355,13 +352,13 @@ export default function EditBank(props) {
                         </View>
 
                     </View>
-
                 </View>
 
                 {/* toast modal */}
                 <ToastView />
             </KeyboardAvoidingView>
 
+            {/* failure modal */}
             {
                 (failureModal) &&
                 <KYCStatusModal show={failureModal}
@@ -371,6 +368,7 @@ export default function EditBank(props) {
                 />
             }
 
+            {/* success modal */}
             {
                 (successModal) &&
                 <KYCStatusModal show={successModal}

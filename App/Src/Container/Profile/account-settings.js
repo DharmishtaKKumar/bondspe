@@ -195,14 +195,16 @@ export default function AccountSettings() {
                             {/* new pin input */}
                             <OTPInput onChangeOTP={_handleNewPin}
                                 label={"Set new 4 digit PIN*"}
-                                onFocus={focusNewPin}
+                                onFocus={null}
+                                // onFocus={focusNewPin}
                                 error={newPinError}
                                 pinInvalid={clearNewPin} />
 
                             {/* confirm pin input */}
                             <OTPInput onChangeOTP={_handleConfirmPin}
                                 label={"Confirm your 4 digit PIN*"}
-                                onFocus={focusConfirmPin}
+                                onFocus={null}
+                                // onFocus={focusConfirmPin}
                                 error={confirmPinError}
                                 pinInvalid={clearConfirmPin} />
 
