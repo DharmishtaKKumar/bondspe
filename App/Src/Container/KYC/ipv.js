@@ -83,7 +83,7 @@ export default function IpvScreen(props) {
         }
         setCameraLoader(false);
     };
-
+    
     // request permission
     async function _requestPermission() {
         const CameraPermissionRequest = await Camera.requestCameraPermission();
@@ -244,6 +244,7 @@ export default function IpvScreen(props) {
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
+                
             {/* status bar */}
             <Statusbar />
 
@@ -305,15 +306,17 @@ export default function IpvScreen(props) {
                             </View>
 
                             : (videoFile == null) ?
-                                <Camera style={[Styles.width328, Styles.height336, Styles.backgroundColorBlack]}
-                                    resizeMode={'contain'}
-                                    device={device}
-                                    isActive={isFocused}
-                                    video={true}
-                                    audio={false}
-                                    onError={onError}
-                                    ref={cameraRef}
-                                    videoStabilizationMode={'off'} />
+                                <View>
+                                    <Camera style={[Styles.width328, Styles.height336, Styles.backgroundColorBlack]}
+                                        resizeMode={'contain'}
+                                        device={device}
+                                        isActive={isFocused}
+                                        video={true}
+                                        audio={false}
+                                        onError={onError}
+                                        ref={cameraRef}
+                                        videoStabilizationMode={'off'} />
+                                </View>
 
                                 :
                                 // <View style={[Styles.width328, Styles.height336, {backgroundColor: 'red'}]} />
@@ -427,7 +430,9 @@ export default function IpvScreen(props) {
                         (showKYCStatus) &&
                         <KYCStatusModal show={showKYCStatus}
                             status={1} // 1- Success, 2- Failure
-                            kycStatus={true} // kyc complaint or not
+                            kycStatus={false} // kyc complaint or not
+                            title={'Congratulations!'}
+                            description={'The account creation process has been initiated and the process will take 1-3 business days time. We will notify over mail once it is completed.'}
                             onSelect={_handleKycModal}
                         />
                     }

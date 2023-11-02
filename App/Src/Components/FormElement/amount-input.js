@@ -20,7 +20,7 @@ function AmountTextInput(props) {
     const [maxLength, setMaxLength] = useState(null);
 
     useEffect(() => {
-        // console.log('this is value ::=>', props.value);
+        console.log('this is value ::=>', props.value);
         setValue(props.value);
     }, [props.value]);
 
@@ -30,6 +30,7 @@ function AmountTextInput(props) {
     }, [props.maxLength]);
 
     useEffect(() => {
+        console.log('value ::=>', value);
         let formatted_value = value == '' ? '' : typeof (value) != 'string' ? value.toString().replace(/[^0-9]/g, '') : value.replace(/[^0-9]/g, '');
         let extraLength = formatted_value.length - props.maxLength;
         formatted_value = formatted_value.length > props.maxLength ? formatted_value.slice(0, -extraLength) : formatted_value;
@@ -56,7 +57,7 @@ function AmountTextInput(props) {
             {
                 props.label &&
                 <View style={[Styles.marginBottom8]}>
-                    <Text style={[(props.type == 1)?[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14]:[Styles.poppinsMedium, Styles.fontSize14,Styles.lineHeight24],Styles.colorBlack]}>
+                    <Text style={[(props.type == 1) ? [Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14] : [Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight24], Styles.colorBlack]}>
                         {props.label}
                     </Text>
                 </View>
@@ -77,7 +78,7 @@ function AmountTextInput(props) {
                     placeholder={props.placeHolder && props.placeHolder}
                     autoCorrect={false}
                     spellCheck={false}
-                    style={[ Styles.colorBlack, Styles.fullWidth, Styles.height48,(props.type == 1) ? [Styles.poppinsMedium, Styles.fontSize18] : [ Styles.poppinsRegular,Styles.fontSize14]]}
+                    style={[Styles.colorBlack, Styles.fullWidth, Styles.height48, (props.type == 1) ? [Styles.poppinsMedium, Styles.fontSize18] : [Styles.poppinsRegular, Styles.fontSize14]]}
                     onSubmitEditing={props.onSubmitEditing}
                     selectionColor={COLORS.LAVENDER_GREY}
                     placeholderTextColor={COLORS.LAVENDER_GREY}
@@ -88,6 +89,7 @@ function AmountTextInput(props) {
                         let new_val = val.replace(/[^\w\s]/gi, '');
                         new_val = Number(new_val) == 0 ? new_val : new_val.slice(0, props.maxLength).replace(/^0+/, '');
                         props.onChangeText(Number(new_val));
+                        console.log('value input ::=>',val);
                         setValue(val);
                     }}
 

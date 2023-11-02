@@ -322,6 +322,7 @@ export default function Home() {
                                     </View>
                             }
 
+                                {console.log('KYC data :: ',kycData)}
                             {/* kyc status card */}
                             <Fragment>
                                 {

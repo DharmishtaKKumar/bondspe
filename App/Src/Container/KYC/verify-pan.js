@@ -119,7 +119,6 @@ export default function VerifyPan(props) {
                 setPanNumberError('Your PAN is valid.');
                 navigation.navigate('kycSummary', { status: response.data.is_kyc_compliant });
 
-
             } else if (response.status_code == 400) {
                 Toast.show({ type: 'failure', text1: response.message });
             } else {

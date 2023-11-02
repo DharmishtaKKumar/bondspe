@@ -169,20 +169,13 @@ export default function PersonalDetails(props) {
             setTaxRefNumber(SIGNUP_PROGRESS_DATA.kyc_data.tax_reference_number);
             setTerm(true);
         }
-
-        if (SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified == true) {
+        
+        if (SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified == true || SIGNUP_PROGRESS_DATA.kyc_data.status === 'OTP_REQUESTED') {
             setEditButtonStatus(true);
+            setEmail(SIGNUP_PROGRESS_DATA.kyc_data.email);
         }
     }, [SIGNUP_PROGRESS_DATA]);
 
-
-    // formate annual income
-    useEffect(() => {
-        console.log('income ::=>', income);
-        // if(icome)
-        // let income_amount = income.replaceAll(',', '');
-        // setIncomeAmount(income_amount);
-    }, [income]);
 
     // clear email error
     useEffect(() => {
@@ -550,7 +543,11 @@ export default function PersonalDetails(props) {
         }
     }
     const _handleProofModal = () => {
+    }
 
+    // handle toast error
+    function _handleToastError(error) {
+        Toast.show({ type: 'failure', text1: error });
     }
 
     // API - get country data
@@ -687,7 +684,7 @@ export default function PersonalDetails(props) {
                                 maxLength={null}
                                 validInput={false}
                                 inputButton={validEmail != true}
-                                buttonType={(editButtonStatus != true) ? 1 : 2}
+                                buttonType={(editButtonStatus == false) ? 1 : 2}
                                 disableButton={validEmail}
                                 onEndEditing={() => _onBlurAnimation()}
                                 onFocus={() => _onFocusAnimation('email')}
@@ -1022,6 +1019,7 @@ export default function PersonalDetails(props) {
                                             error={panError}
                                             docType={'image'}
                                             onRemoveDoc={() => setPan('')}
+                                            onToastError={_handleToastError}
                                             onSelect={_handleFileSelect} />
 
                                         {/* upload photo */}
@@ -1031,6 +1029,7 @@ export default function PersonalDetails(props) {
                                             error={userImageError}
                                             docType={'image'}
                                             onRemoveDoc={() => setUserImage('')}
+                                            onToastError={_handleToastError}
                                             onSelect={_handleFileSelect} />
 
                                         {/* upload signature */}
@@ -1040,6 +1039,7 @@ export default function PersonalDetails(props) {
                                             error={signatureError}
                                             docType={'image'}
                                             onRemoveDoc={() => setSignature('')}
+                                            onToastError={_handleToastError}
                                             onSelect={_handleFileSelect} />
                                     </Fragment>
 
@@ -1082,8 +1082,7 @@ export default function PersonalDetails(props) {
                         }
                     </View>
 
-                    {/* toast view */}
-                    <ToastView />
+
 
                 </ScrollView>
 
@@ -1098,6 +1097,9 @@ export default function PersonalDetails(props) {
                         onSelect={_handleGuardianRelation} />
                 }
             </KeyboardAvoidingView>
+
+            {/* toast view */}
+            <ToastView />
         </SafeAreaView >
     )
 }
