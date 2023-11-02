@@ -198,7 +198,7 @@ export default function DrawerContent({ navigation }) {
                         navigationId={'reports'}
                         icon={'reports'} />
 
-                    {/* Bank Accounts */}
+                    {/* Risk profiling */}
                     {/* <DrawerItem label={'Risk profiling'}    //? commented for production
                         navigationId={'personalFinance'}
                         icon={'manage-risk'} /> */}

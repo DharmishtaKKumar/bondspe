@@ -76,26 +76,25 @@ function CustomCalender(props) {
     }
 
     // handling nav buttons for calendar
-    const _handleNavButtons = (type) => {
-        console.log('type of navigation button ::=>',type);
-        // if (type == 1) {
-        //     calendarRef.current.handleOnPressPrevious();
-        // } else {
-        //     calendarRef.current.handleOnPressNext();
-        // }
-    }
+    // const _handleNavButtons = (type) => {
+    //     console.log('type of navigation button ::=>',type);
+    //     if (type == 1) {
+    //         calendarRef.current.handleOnPressPrevious();
+    //     } else {
+    //         calendarRef.current.handleOnPressNext();
+    //     }
+    // }
 
     // INLINE COMPONENT - previous and next button components
     const NavButtons = ({ type }) => {
         console.log('type navbutton ::=>',type);
         return (
-            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                onPress={() => _handleNavButtons(type)}>
+            <View style={[Styles.padding8]}>
                 <Icon name={'back-arrow'}
                     size={CONSTANTS.Width12}
                     color={COLORS.BLUE}
                     style={[type == 1 && Styles.transForm180]} />
-            </TouchableOpacity>
+            </View>
         )
     }
 

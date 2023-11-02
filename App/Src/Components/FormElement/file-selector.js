@@ -70,7 +70,8 @@ function FileSelector(props) {
                     _uploadFile(file);
                 }
             } catch (error) {
-                props.onToastError('failed');
+                console.log('error filePicker || catch ||', error);
+                // props.onToastError('failed');
             }
         } else {
             // pdf upload
