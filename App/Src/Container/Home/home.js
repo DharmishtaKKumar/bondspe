@@ -175,8 +175,10 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
+            console.log('home/get api data ::=>',response);
 
             if (response.status_code == 200) {
+               
                 let data = response.data;
                 let kyc_data = response.data.kyc;
 

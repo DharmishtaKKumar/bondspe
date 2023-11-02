@@ -2,7 +2,7 @@
 /* File : car.js
  * Description : car goal file
  *  Author URI : https://evoqins.com
- * Integrations :@react-navigation/native,react-native-toast-message
+ * Integrations :@react-navigation/native,react-native-toast-message,react-redux
  * Version : v1.1
 */
 
@@ -10,6 +10,7 @@ import React, { useEffect, useState, useRef, Fragment } from "react";
 import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, ScrollView } from "react-native";
 import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
+import { useSelector } from 'react-redux';
 
 // manual import
 
@@ -50,6 +51,9 @@ const LUMPSUM_SELECTION = [
 
 export default function CarGoal(props) {
 
+    // useSelector variable
+    const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+
     // navigation variable
     const navigation = useNavigation();
 
@@ -70,11 +74,12 @@ export default function CarGoal(props) {
     const [selectInflation, setSelectInflation] = useState(1);
     const [selectLumpsum, setSelectLumpsum] = useState(1);
     const [apiLoading, setApiLoading] = useState(false);
+    const [pageLoading, setPageLoading] = useState(false);
 
 
     // initial get data
     useEffect(() => {
-        setApiLoading(true);
+        setPageLoading(true);
         _getGoalDetail(goalId);
     }, [goalId]);
 
@@ -84,15 +89,15 @@ export default function CarGoal(props) {
     }
 
 
-     // clear car cost error
-     useEffect(() => {
+    // clear car cost error
+    useEffect(() => {
         setCarCostError('');
     }, [carCost]);
 
     // clear lumpsum amount error
-    useEffect(()=>{
+    useEffect(() => {
         setLumpsumAmountError('');
-    },[lumpsumAmount]);
+    }, [lumpsumAmount]);
 
 
 
@@ -115,25 +120,23 @@ export default function CarGoal(props) {
 
     // handle calculation
     function _handleCalculation() {
-
         const is_valid = validateField();
         if (is_valid) {
-            navigation.navigate('goalSummary', {
-                data: [{
-                    goalName: 'Car',
-                    sipAmount: carCost,
-                    lumpsumAmount: lumpsumAmount,
-                    inflation: selectInflation,
-                    tenure: tenure,
-                    riskProfile: true,
-                    goalId: goalId
-                }]
-            });
-        }  
+            if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED') {
+                setApiLoading(true);
+                _setGoalInvestment();
+            } else {
+                if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'SUBMITTED') {
+                    Toast.show({ type: 'failure', text1: "Your KYC under verification. Resume investment once it is completed." });
+                } else {
+                    Toast.show({ type: 'failure', text1: "You haven't completed KYC. Verify KYC to start with investment" });
+                }
+            }
+        }
     }
 
-       // validate field
-       const validateField = () => {
+    // validate field
+    const validateField = () => {
         if (Number(carCost) === 0) {
             setCarCostError('Target amount is required');
             return false;
@@ -173,15 +176,54 @@ export default function CarGoal(props) {
                     setSelectInflation((data.admin_configured.meta_data.inflation_rate == 6) ? 1 : 2);
                 }
                 setTimeout(() => {
-                    setApiLoading(false);
+                    setPageLoading(false);
                 }, 1000);
 
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+                setPageLoading(false);
+            }
+
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setPageLoading(false);
+        }
+    }
+
+
+    // API - set goal
+    async function _setGoalInvestment() {
+        params = {
+            "general_data": {
+                "image": goalData.admin_configured.icon,
+                "is_inflation_enabled": selectInflation === 1,
+                "name": goalData.admin_configured.short_name,
+                "tenure": tenure
+            },
+            "goal_id": goalId,
+            "target_value": carCost,
+            "lumpsum": {
+                "amount": lumpsumAmount
+
+            },
+            "sip": {
+                "amount": null,
+                "step_sip": 1
+            },
+        }
+        try {
+            let response = await _setGoal(params);
+            console.log('set goal response ::=>', JSON.stringify(response), params);
+            if (response.status_code == 200) {
+                setApiLoading(false);
+                navigation.navigate('goalSummary', { goal_id: goalId });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
             }
 
-        } catch (err) {
+        } catch (error) {
+            Toast.show({ type: 'failure', text1: error })
             console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }
@@ -206,7 +248,7 @@ export default function CarGoal(props) {
                     showsVerticalScrollIndicator={false}>
 
                     {
-                        (apiLoading == true) ?
+                        (pageLoading == true) ?
                             <Fragment>
                                 <ActivityIndicators />
                             </Fragment>

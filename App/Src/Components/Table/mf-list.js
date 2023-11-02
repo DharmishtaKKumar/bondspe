@@ -26,6 +26,7 @@ export default function MFTable(props) {
     // set initial data
     useEffect(() => {
         setData(props.data);
+        console.log('mf table data ::=>', props.data);
     }, [props.data]);
 
     // handle fund detail 
@@ -69,7 +70,7 @@ export default function MFTable(props) {
                                 </Text>
                             </TouchableOpacity>
                             <Text style={[Styles.flexThree, Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.textAlignCenter]}>
-                                {(item.allocation) ? item.allocation :item.percentage}%
+                                {(item.allocation) ? item.allocation : item.percentage}%
                             </Text>
                             {
                                 (props.type == 1) &&

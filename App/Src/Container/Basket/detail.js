@@ -19,15 +19,20 @@ import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from "../../Components/Header";
 import { PrimaryButton } from "../../Components/Button";
 import { SectionTitle } from "../../Components/FormElement";
-import { FundAllocationCard,InvestmentDetailCard } from "../../Components/Cards";
+import { FundAllocationCard, InvestmentDetailCard } from "../../Components/Cards";
 import { MFTable } from "../../Components/Table";
 import { BasketInfoModal } from "../../Components/Modal";
+import { useSelector } from 'react-redux';
 import { Service } from "../../../Service";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 import { ToastView } from "../../Components/Toast";
 
 
 export default function Detail(props) {
+
+
+    // useSelector variable
+    const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
 
     // navigation variable
     const navigation = useNavigation();
@@ -46,7 +51,16 @@ export default function Detail(props) {
 
     // handle invest now
     function _handleInvestNow() {
-        navigation.navigate('investmentSummary', { data: basketData, type: 'Basket', basket_id: basketId });
+        if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED') {
+            navigation.navigate('investmentSummary', { data: basketData, type: 'Basket', basket_id: basketId });
+        } else {
+            if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'SUBMITTED') {
+                Toast.show({ type: 'failure', text1: "Your KYC under verification. Resume investment once it is completed." });
+            } else {
+                Toast.show({ type: 'failure', text1: "You haven't completed KYC. Verify KYC to start with investment" });
+            }
+        }
+
     }
 
     // handle info card
