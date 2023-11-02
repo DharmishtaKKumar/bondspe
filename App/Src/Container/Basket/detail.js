@@ -37,6 +37,7 @@ export default function Detail(props) {
     const [showBasketModal, setShowBasketModal] = useState(false);
     const [basketData, setBasketData] = useState('');
     const [viewMoreBasketData, setViewMoreBasketData] = useState('');
+    const [basketId, setBasketId] = useState(props.route.params.data.basket_id);
 
     // initial get basket data
     useEffect(() => {
@@ -45,7 +46,7 @@ export default function Detail(props) {
 
     // handle invest now
     function _handleInvestNow() {
-        navigation.navigate('investmentSummary', { data: basketData, type: 'Basket' });
+        navigation.navigate('investmentSummary', { data: basketData, type: 'Basket', basket_id: basketId });
     }
 
     // handle info card

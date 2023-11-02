@@ -24,7 +24,7 @@ import { HomeBanner, Statusbar } from '../../Components/Banner';
 import { TabHeader } from '../../Components/Header';
 import { Calculator } from '../../Components/Calculator';
 import { Service } from '../../../Service';
-import { _getSignupProgress } from '../../../Helper';
+import { _getSignupProgress, _getGeneralData } from '../../../Helper';
 import { ToastView } from "../../Components/Toast";
 
 
@@ -49,7 +49,7 @@ export default function Home() {
     const [kycStatus, setKycStatus] = useState(false);
     const [kycData, setKycData] = useState([]);   // KYC status related data object
     const [basketData, setBasketData] = useState([]); // basket data
-    const [investmentData,setInvestmentData]= useState(); // investment data
+    const [investmentData, setInvestmentData] = useState(); // investment data
 
     // initial get signup progress data
     useEffect(() => {
@@ -87,6 +87,7 @@ export default function Home() {
     async function _signupProgress() {
         let update_signup_progress = await _getSignupProgress();
         setKycStatus(update_signup_progress.data.kyc_data.is_kyc_compliant);
+        // console.log('update_signup_progress', JSON.stringify(update_signup_progress))
     }
 
     // handle goal navigation
@@ -134,6 +135,18 @@ export default function Home() {
         navigation.navigate('portfolio');
     }
 
+    useEffect(() => {
+        const unSubscribe = navigation.addListener('focus', () => {
+            _getUserData();
+        });
+        return unSubscribe;
+    }, [navigation]);
+
+
+    const _getUserData = async () => {
+        await _getGeneralData();
+    };
+
     // handel kyc navigation
     function _handleKycNavigation(type) {
         if (type == 0) {
@@ -174,11 +187,11 @@ export default function Home() {
                 setPendingGoalList(data.pending_goal);
                 setMutualFundList(data.mf_categories);
                 setBasketData(data.basket);
-                if (data['signup_progress'] == "INVESTED"){
+                if (data['signup_progress'] == "INVESTED") {
                     setInvestedStatus(true);
                     setInvestmentData(data.investment_data);
                 }
-                
+
                 // update kyc-status if it's not empty
                 if (Object.keys(kyc_data).length != 0) {
 
@@ -293,7 +306,7 @@ export default function Home() {
                                         <View style={[Styles.paddingHorizontal16]}>
 
                                             {/* investment summary card */}
-                                            <InvestmentSummaryCard data={investmentData}/>
+                                            <InvestmentSummaryCard data={investmentData} />
 
                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                 onPress={_handleYourInvestment}
@@ -309,6 +322,7 @@ export default function Home() {
                                     </View>
                             }
 
+                                {console.log('KYC data :: ',kycData)}
                             {/* kyc status card */}
                             <Fragment>
                                 {

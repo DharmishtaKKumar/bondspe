@@ -92,11 +92,12 @@ export async function _getGoal(id) {
 
 // API- Get 2FA OTP
 export async function _get2FAOtp(type) {
+    let investment_type= (type == 'Basket' || type == 'Goal' ) ? 'Goal' : type;
     return new Promise(async (resolve) => {
         let get = false;
         let api = 'consent/generate-2fa';
         let params = {
-            type: type    // ‘Goal’ => For goal level investments || ‘MF’ => For fund level investments || ‘Edit SIP’ => To edit SIP
+            type: investment_type    // ‘Goal’ => For goal level (or) Basket level investments || ‘MF’ => For fund level investments || ‘Edit SIP’ => To edit SIP
         };
         try {
             let response = await Service(get, api, params);
@@ -106,6 +107,26 @@ export async function _get2FAOtp(type) {
             resolve(response);
         } catch (err) {
             console.log('catch_err || _getProfile', err);
+            resolve({ 'status': 'error' });
+        }
+    });
+}
+
+export async function _getGeneralData() {
+    return new Promise(async (resolve) => {
+
+        let api = 'general/get';
+        let get = true;
+        let params = null;
+
+        try {
+            let response = await Service(get, api, params);
+            if (response.status_code === 200) {
+                Store.dispatch({ type: 'GENERAL_KYC_INFO', data: response.data });
+            }
+            resolve(response);
+        } catch (error) {
+            console.log('catch_err || _getGeneralData', err);
             resolve({ 'status': 'error' });
         }
     });

@@ -15,7 +15,6 @@ import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 
 
 export default function KYCStatusCard(props) {
-
     // useState variable
     const [type, setType] = useState(props.type);
     const [icon, setIcon] = useState('');

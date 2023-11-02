@@ -73,6 +73,7 @@ export default function BankDetails(props) {
     const [accountProofError, setAccountProofError] = useState('');
     const [bankDocError, setBankDocError] = useState('');
 
+    
     // clear account number error
     useEffect(() => {
         setAccountNoError('');
