@@ -376,7 +376,7 @@ export default function GoalSummary(props) {
                                             <View>
 
                                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18,
-                                                Styles.colorBlack, Styles.marginBottom16, {backgroundColor : 'red'}]}>
+                                                Styles.colorBlack, Styles.marginBottom16]}>
                                                     Your risk score
                                                 </Text>
 

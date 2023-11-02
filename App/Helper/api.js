@@ -132,6 +132,33 @@ export async function _getGeneralData() {
     });
 }
 
+// get notification count 
+export async function _getNotificationCount() {
+    return new Promise (async (resolve, reject) => {
+        let get = true;
+        let api = 'notification/count';
+        let params = null;
+        
+        try { 
+
+            let response = await Service(get, api, params);
+            if (response.status_code == 200) {
+                let count = response.data.notification_count;
+                resolve({count: count, status: 'true'})
+				Store.dispatch({type: 'NOTIFICATION', payload: response.data.notification_count}); 
+            } else {
+                resolve({
+                    'status' : 'error'
+                });
+            }
+
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);  
+            resolve({ 'status' : 'error' });
+        }
+    });
+}
+
 export async function _findGoalName(goal_name) {
     // console.log('goal_name', goal_name)
     switch (goal_name) {

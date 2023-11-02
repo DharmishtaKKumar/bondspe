@@ -119,6 +119,7 @@ export default function Portfolio(props) {
     const [activeName, setActiveName] = useState(PORTFOLIO_FILTER[0].name);
     const [typeId, setTypeId] = useState(null);
     const [holdingData, setHoldingData] = useState([]);
+    const [mfid, setMfid] = useState('');
 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -183,9 +184,14 @@ export default function Portfolio(props) {
 
     }
 
+    const _handlePorfolio = () => {
+        navigation.navigate('invested-mf', {
+            data: holdingData
+        })
+    }
 
     const ProcessingCard = (props) => {
-        let processing_data= props.data;
+        let processing_data = props.data;
 
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -209,10 +215,10 @@ export default function Portfolio(props) {
                 </View>
                 <View style={[Styles.paddingTop8, Styles.paddingLeft2]}>
                     <Text style={[Styles.fontSize18, Styles.lineHeight22, Styles.interMedium, Styles.colorBlue]}>
-                        {processing_data.total_text} 
-                            <Text style={[Styles.fontSize10, Styles.lineHeight21, Styles.ItalicRegular, Styles.colorLiteLightGrey]}>
-                                {' '}(Will get invested in T+3 days)
-                            </Text>
+                        {processing_data.total_text}
+                        <Text style={[Styles.fontSize10, Styles.lineHeight21, Styles.ItalicRegular, Styles.colorLiteLightGrey]}>
+                            {' '}(Will get invested in T+3 days)
+                        </Text>
                     </Text>
 
                 </View>
@@ -221,9 +227,9 @@ export default function Portfolio(props) {
     }
 
     // API - Get Dashboard details
-	async function _getDashboard() {
-        let get= true;
-        let api= 'dashboard/get';
+    async function _getDashboard() {
+        let get = true;
+        let api = 'dashboard/get';
         let params = null
 
         try {
@@ -231,7 +237,7 @@ export default function Portfolio(props) {
             console.log("Dashboard  ||", JSON.stringify(response));
 
             if (response.status_code == 200) {
-                let data= response.data;
+                let data = response.data;
 
                 setDashboardSummary(data.summary);
                 setAssetAllocation(data.asset_allocation)
@@ -239,41 +245,41 @@ export default function Portfolio(props) {
                 if (response.status_code != 400) {
                     Toast.show({ type: 'failure', text1: response.message });
                 }
-				// 401
-			}
+                // 401
+            }
             setPageLoadingStatus(false);
         } catch (err) {
             setPageLoadingStatus(false);
-            console.log('err', err);  
+            console.log('err', err);
         }
     };
 
     // API - Dashboard Holdings
-	async function _getHoldingData(type) {
+    async function _getHoldingData(type) {
         setHoldingDataLoadingStatus(true);
-        let get= false;
-        let api= 'dashboard/holdings';
+        let get = false;
+        let api = 'dashboard/holdings';
         let params = {
             investment_type: type,     // null => All  ||  1=> Fund level  ||  2=> Goal level  ||  3=> Basket
         }
 
         try {
             let response = await Service(get, api, params);
-            console.log("HOLDING data  ||", {params}, JSON.stringify(response));
+            console.log("HOLDING data  ||", { params }, JSON.stringify(response));
 
             if (response.status_code == 200) {
-                let data= response.data;
+                let data = response.data;
                 setHoldingData(data)
             } else {
                 if (response.status_code != 400) {
                     Toast.show({ type: 'failure', text1: response.message });
                 }
-				// 401
-			}
+                // 401
+            }
             setHoldingDataLoadingStatus(false);
         } catch (err) {
             setHoldingDataLoadingStatus(false);
-            console.log('err', err);  
+            console.log('err', err);
         }
     };
 
@@ -291,7 +297,7 @@ export default function Portfolio(props) {
                         <ActivityIndicator color={COLORS.BLUE}
                             size={CONSTANTS.Width24} />
                     </View>
-                :
+                    :
                     <ScrollView bounces={false}
                         overScrollMode={'never'}
                         keyboardShouldPersistTaps={'always'}
@@ -315,13 +321,13 @@ export default function Portfolio(props) {
 
                         {
                             (dashboardSummary.processing_amount != undefined && dashboardSummary.processing_amount?.total > 0) &&
-                                <View>
-                                    <ProcessingCard data={dashboardSummary.processing_amount} />
-                                </View>
+                            <View>
+                                <ProcessingCard data={dashboardSummary.processing_amount} />
+                            </View>
                         }
 
                         {
-                        activeName === 'Your Investment' ?
+                            activeName === 'Your Investment' ?
                                 <View>
                                     <View style={[Styles.paddingTop24, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                                         <Text style={[Styles.fontSize16, Styles.poppinsMedium, Styles.lineHeight24, Styles.colorBlack]}>
@@ -341,7 +347,7 @@ export default function Portfolio(props) {
 
                                     </View>
 
-                                {/* portfolio card 
+                                    {/* portfolio card 
                                 <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
                                     <FlatList data={HOLDINGS}
                                         bounces={false}
@@ -367,7 +373,7 @@ export default function Portfolio(props) {
                                                     <ActivityIndicator color={COLORS.BLUE}
                                                         size={CONSTANTS.Width24} />
                                                 </View>
-                                            :
+                                                :
                                                 <FlatList data={holdingData}
                                                     bounces={false}
                                                     overScrollMode={'never'}
@@ -384,7 +390,8 @@ export default function Portfolio(props) {
                                                     renderItem={({ item, index }) => {
                                                         return (
                                                             <View style={[Styles.flexOne, Styles.paddingBottom16]}>
-                                                                <PortfolioCard portfolio={item} />
+                                                                <PortfolioCard portfolio={item}
+                                                                    onPress={_handlePorfolio} />
                                                             </View>
                                                         )
                                                     }}
