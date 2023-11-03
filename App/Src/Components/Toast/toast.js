@@ -6,7 +6,7 @@
  *   Version : v1.1
  */
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { View } from 'react-native';
 import Toast, { BaseToast } from "react-native-toast-message";
 
@@ -14,19 +14,20 @@ import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 
 export default function ToastView(props) {
 
+
     const toastConfig = {
         success: (props) => (
             <View>
                 {
                     props.text1 != undefined && // block to avoid unwanted toast while initiating RP SDK. https://github.com/calintamas/react-native-toast-message/issues/428
-                    <View style={[Styles.row, Styles.backgroundColorToastGreen, Styles.borderRadius8, Styles.margin8, Styles.height48,Styles.marginHorizontal16]}>
+                    <View style={[Styles.row, Styles.backgroundColorToastGreen, Styles.borderRadius8, Styles.margin8, Styles.height48, Styles.marginHorizontal16]}>
                         <BaseToast {...props}
-                            style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorGreen,Styles.backgroundColorToastGreen]}
+                            style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorGreen, Styles.backgroundColorToastGreen]}
                             contentContainerStyle={[Styles.paddingHorizontal16]}
-                            text1Style={[Styles.fontSize12,Styles.lineHeight14, Styles.colorWhite, {fontFamily: 'Inter-Medium', fontWeight: '500'}]}
+                            text1Style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, { fontFamily: 'Inter-Medium', fontWeight: '500' }]}
                             text1NumberOfLines={10}
                             renderTrailingIcon={() =>
-                                <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.backgroundColorToastGreen,Styles.borderBottomRightRadius8,Styles.borderTopRightRadius8]}>
+                                <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.backgroundColorToastGreen, Styles.borderBottomRightRadius8, Styles.borderTopRightRadius8]}>
                                     <Icon name={'close'}
                                         size={CONSTANTS.Width24}
                                         color={COLORS.WHITE} />
@@ -38,14 +39,14 @@ export default function ToastView(props) {
         ),
 
         failure: (props) => (
-            <View style={[Styles.row, Styles.borderRadius8, Styles.margin8, Styles.height48,Styles.marginHorizontal16,Styles.backgroundColorToastRed]}>
+            <View style={[Styles.row, Styles.borderRadius8, Styles.margin8, Styles.height48, Styles.marginHorizontal16, Styles.backgroundColorToastRed]}>
                 <BaseToast {...props}
-                    style={[Styles.fullWidth, Styles.fullHeight, Styles.row,Styles.borderLeftColorRed]}
+                    style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorRed]}
                     contentContainerStyle={[Styles.paddingHorizontal16, Styles.backgroundColorToastRed]}
-                    text1Style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, {fontFamily: 'Inter-Medium', fontWeight: '500'}]}
+                    text1Style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, { fontFamily: 'Inter-Medium', fontWeight: '500' }]}
                     text1NumberOfLines={10}
                     renderTrailingIcon={() =>
-                        <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.borderTopRightRadius8, Styles.borderBottomRightRadius8,Styles.backgroundColorToastRed]}>
+                        <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.borderTopRightRadius8, Styles.borderBottomRightRadius8, Styles.backgroundColorToastRed]}>
                             <Icon name={'close'}
                                 size={CONSTANTS.Width24}
                                 color={COLORS.WHITE} />
