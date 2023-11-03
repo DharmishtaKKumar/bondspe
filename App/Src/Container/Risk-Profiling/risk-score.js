@@ -14,7 +14,7 @@ import { useNavigation } from "@react-navigation/native";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { CustomHeader } from "../../Components/Header";
 import { Statusbar } from "../../Components/Banner";
-import { ProgressBarCard } from "../../Components/Cards";
+import { FundAllocationCard } from "../../Components/Cards";
 import { RiskometerChart } from "../../Components/Chart";
 import { SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
@@ -62,12 +62,13 @@ const GUAGE_CHART_DATA = [
     }
 ];
 
-export default function RiskScore() {
+export default function RiskScore(props) {
 
     // navigation declaration
     const navigation = useNavigation();
 
-    const [riskScoreValue, setRiskScoreValue] = useState(73);
+    const [data, setData] = useState(props.route.params?.data);
+    const [riskScoreValue, setRiskScoreValue] = useState(_convertToPercentage(props.route.params?.data.risk_score.score));
 
     // Handle - on click ExploreFund
     const _handleExploreFund = () => {
@@ -77,6 +78,11 @@ export default function RiskScore() {
     // Handle - on click ExploreGoals
     const _handleExploreGoals = () => {
         navigation.navigate('lifegoals');
+    };
+
+    function _convertToPercentage(val) {
+        let percent_value= (val * 10);
+        return percent_value;
     };
 
 
@@ -116,7 +122,8 @@ export default function RiskScore() {
 
                             <View style={[Styles.paddingTop8]}>
                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight21, Styles.colorBlack]}>
-                                    You are high-risk, high-return investor
+                                    {data.risk_score.score_text}
+                                    {/* You are high-risk, high-return investor */}
                                 </Text>
                             </View>
                         </View>
@@ -124,35 +131,37 @@ export default function RiskScore() {
 
 
                     {/* title */}
-                    <SectionTitle style={[Styles.marginTop24, Styles.marginBottom4]}
-                        title={'Allocations based on your risk score'} />
+                    {/* <SectionTitle style={[Styles.marginTop24, Styles.marginBottom4]}
+                        title={'Allocations based on your risk score'} /> */}
 
                     {/* Progress Bar */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginBottom32]}>
-                        <View style={[Styles.width328, Styles.marginTop12, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.center]}>
-                            <ProgressBarCard data={DEMO_DATA}
-                                enableHorizontalMargin={true} />
-                        </View>
+                        {/* <View style={[Styles.width328, Styles.marginTop12, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.center]}> */}
+                            {/* <FundAllocationCard data={DEMO_DATA}
+                                type={3}
+                                enableHorizontalMargin={true} /> */}
+                        {/* </View> */}
                     </View>
 
 
 
-                    {/* explore buttons */}
-                    <View style={[Styles.row, Styles.paddingBottom24, Styles.paddingHorizontal16]}>
-                        <View style={[Styles.flexOne, Styles.paddingRight8]}>
-                            <SecondaryButton label={'Explore funds'}
-                                isDisabled={false}
-                                onPress={() => _handleExploreFund()} />
-                        </View>
-
-                        <View style={[Styles.flexOne]}>
-                            <PrimaryButton label={'Explore goals'}
-                                isDisabled={false}
-                                onPress={() => _handleExploreGoals()} />
-                        </View>
-                    </View>
 
                 </ScrollView>
+
+                {/* explore buttons */}
+                <View style={[Styles.row, Styles.paddingBottom24, Styles.paddingHorizontal16]}>
+                    <View style={[Styles.flexOne, Styles.paddingRight8]}>
+                        <SecondaryButton label={'Explore funds'}
+                            isDisabled={false}
+                            onPress={() => _handleExploreFund()} />
+                    </View>
+
+                    <View style={[Styles.flexOne]}>
+                        <PrimaryButton label={'Explore goals'}
+                            isDisabled={false}
+                            onPress={() => _handleExploreGoals()} />
+                    </View>
+                </View>
             </KeyboardAvoidingView>
 
         </SafeAreaView>
