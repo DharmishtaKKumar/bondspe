@@ -21,6 +21,7 @@ import { PrimaryButton } from "../../Components/Button";
 import { Store } from "../../../Store";
 import { Service } from "../../../Service";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
+import { _getSignupProgress } from "../../../Helper";
 
 export default function KycSummary(props) {
 
@@ -37,6 +38,7 @@ export default function KycSummary(props) {
     useEffect(() => {
         setApiLoading(true);
         _getGeneralData();
+        // _getSignUpProgress();
     }, []);
 
     // navigation declaration
@@ -65,6 +67,17 @@ export default function KycSummary(props) {
         }
     }
 
+    // async function _getSignUpProgress() {
+    //     let update_signup_progress = await _getSignupProgress();
+    //     // console.log(" UPDATED ||", JSON.stringify(update_signup_progress.data));
+
+    //     // Handle - errors      // handling ERRORS
+    //     // let err_arr = update_signup_progress.data.step_detail.filter(item => item.error == true);
+    //     // let err_msg_arr = err_arr.length > 0 ? err_arr.map(item => item.message) : [];
+    //     // let mergedArray = [].concat(...err_msg_arr);    // to merge items inside message[] to single array
+
+
+    // }
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}

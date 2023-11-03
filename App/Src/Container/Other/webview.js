@@ -170,7 +170,7 @@ export default function Webview(props) {
                     status={(esignStatus === true) ? 1 : 2} // 1- Success, 2- Failure
                     kycStatus={false} // kyc complaint or not
                     title={(esignStatus === true) && 'KYC Submitted'}
-                    description={(esignStatus == true) ? 'The account creation process has been initiated and the process will take 1-3 business days time. We will notify over mail once it is completed.' : 'Faieddasd'}
+                    description={(esignStatus == true) ? 'The account creation process has been initiated and the process will take 1-3 business days time. We will notify over mail once it is completed.' : failureMessage }
                     onSelect={_handleKycModal}
                 />
             }

@@ -79,8 +79,9 @@ export default function KYCStatusModal(props) {
                             <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.colorDarkishGrey,
                             Styles.marginTop8, Styles.textAlignCenter, Styles.paddingHorizontal16]}>
                                 {(props.kycStatus) ? [(type == 1) ? 'The account creation process has been completed successfully. Happy investing!' :
-                                    'Lorem Ipsum has been the industrys standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it']
-                                    : props.description
+                                    props.description ? props.description 
+                                    : 'Lorem Ipsum has been the industrys standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it']
+                                        : props.description
                                 }
                             </Text>
                         </View>

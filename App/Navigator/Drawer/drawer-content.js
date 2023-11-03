@@ -203,7 +203,7 @@ export default function DrawerContent({ navigation }) {
                     }
 
                     {/* Risk profiling */}
-                    {/* <DrawerItem label={'Risk profiling'}    //? commented for production
+                    <DrawerItem label={'Risk profiling'}    //? commented for production
                         navigationId={'personalFinance'}
                         icon={'manage-risk'} />
 
