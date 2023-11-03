@@ -162,24 +162,24 @@ export default function RiskAssessment(props) {
             // update default-selected values to state variable
             if (defaultAnswer != null) {
                 if (item.question_id == 7) {    // set default value for 'annual_income_amount'
-                    setOnDropOfStock(defaultAnswer.answer_id);
-                } else if (item.question_id == 8) {     // set default value for 'outstanding_loan_status'
                     setSelectedRiskStatus(defaultAnswer.answer_id);
+                } else if (item.question_id == 8) {     // set default value for 'outstanding_loan_status'
+                    setOnDropOfStock(defaultAnswer.answer_id);
                 } 
             } else {
                 if (item.question_id == 7) {    // set default value for 'annual_income_amount'
-                    setOnDropOfStock(data[1].questions['0'].answers[0].answer_id);
+                    setOnDropOfStock(data[1].questions[0].answers[0].answer_id);
                     defaultAnswer = {
                         question_id: item.question_id,
-                        answer_id: data[1].questions['0'].answers[0].answer_id,
-                        answer: data[1].questions['0'].answers[0].answer
+                        answer_id: data[1].questions[0].answers[0].answer_id,
+                        answer: data[1].questions[0].answers[0].answer
                     };
                 } else if (item.question_id == 8) {     // set default value for 'outstanding_loan_status'
-                    setSelectedRiskStatus(data[1].questions['1'].answers[0].answer_id);
+                    setOnDropOfStock(data[1].questions[1].answers[0].answer_id);
                     defaultAnswer = {
                         question_id: item.question_id,
-                        answer_id: data[1].questions['1'].answers[0].answer_id,
-                        answer: data[1].questions['1'].answers[0].answer
+                        answer_id: data[1].questions[1].answers[0].answer_id,
+                        answer: data[1].questions[1].answers[0].answer
                     };
                 } 
             }
@@ -191,7 +191,7 @@ export default function RiskAssessment(props) {
 
         setTimeout(() => {
             setPageLoadingStatus(false);
-        }, 300);
+        }, 500);
     };
 
     // API  - Update: User Response for Quiz questions

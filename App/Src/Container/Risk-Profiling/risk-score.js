@@ -81,7 +81,7 @@ export default function RiskScore(props) {
     };
 
     function _convertToPercentage(val) {
-        let percent_value= (val * 10);
+        let percent_value= (val);
         return percent_value;
     };
 
