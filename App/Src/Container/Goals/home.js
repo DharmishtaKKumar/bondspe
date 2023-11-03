@@ -80,6 +80,16 @@ export default function HomeGoal(props) {
         _getGoalDetail(goalId);
     }, [goalId]);
 
+    // clear home cost error
+    useEffect(() => {
+        setHomeCostError('');
+    }, [homeCost]);
+
+    // clear lumpsum amount error
+    useEffect(() => {
+        setLumpsumAmountError('');
+    }, [lumpsumAmount]);
+
     // handle tenure step
     function _handleSlider(step, type) {
         setTenure(step);
@@ -109,10 +119,10 @@ export default function HomeGoal(props) {
                 setApiLoading(true);
                 _setGoalInvestment();
             } else {
-                if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'SUBMITTED') {
+                if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_SUBMITTED') {
                     Toast.show({ type: 'failure', text1: "Your KYC under verification. Resume investment once it is completed." });
                 } else {
-                    Toast.show({ type: 'failure', text1: "You haven't completed KYC. Verify KYC to start with investment" });
+                    Toast.show({ type: 'failure', text1: "You haven't completed KYC. Please complete your KYC first" });
                 }
             }
         }
@@ -132,7 +142,7 @@ export default function HomeGoal(props) {
     // validate field
     const validateField = () => {
         if (Number(homeCost) === 0) {
-            setEmergencyError('Target amount is required');
+            setHomeCostError('Target amount is required');
             return false;
         }
         if (selectLumpsum == 1) {
@@ -337,20 +347,21 @@ export default function HomeGoal(props) {
                                     </View>
                                 }
 
+                                {/* toast view */}
+                                <ToastView />
+
                                 {/* handle calculation button */}
                                 <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.marginTop56]}>
                                     <PrimaryButton label={"Calculate"}
                                         loading={apiLoading}
-                                        onPress={() => _handleCalculation()} />
+                                        onPress={_handleCalculation} />
                                 </View>
+
+
                             </Fragment>
                     }
                 </ScrollView>
-
             </KeyboardAvoidingView>
-
-            {/* toast view */}
-            <ToastView />
         </SafeAreaView >
     )
 }
