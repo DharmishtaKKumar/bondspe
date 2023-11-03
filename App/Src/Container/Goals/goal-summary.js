@@ -2,8 +2,8 @@
 
 /* File : goal-summary.js
  * Description : goal-summary file
- *  Author URI : https://evoqins.com
- * Integrations :NA
+ * Author URI : https://evoqins.com
+ * Integrations :@react-navigation/native,react-native-toast-message
  * Version : v1.1
 */
 
@@ -50,8 +50,6 @@ const GUAGE_CHART_DATA = [
 ];
 
 
-
-
 export default function GoalSummary(props) {
 
     // useRef variables 
@@ -59,26 +57,24 @@ export default function GoalSummary(props) {
     const lumpsumAmountRef = useRef();
 
     // navigation variable
-
     const navigation = useNavigation();
 
 
     // useState variables
     const [pageLoading, setPageLoading] = useState(false);
     const [apiLoading, setApiLoading] = useState(false);
-    const [goalData, setGoalData] = useState('');
     const [goalId, setGoalId] = useState(props.route.params.goal_id);
+    const [goalData, setGoalData] = useState('');
     const [riskProfile, setRiskProfile] = useState(null);
-    const [lumpsumAmount, setLumpsumAmount] = useState(5000);
+    const [lumpsumAmount, setLumpsumAmount] = useState('');
     const [tenure, setTenure] = useState(1);
     const [focusId, setFocusId] = useState('');
-    const [sipAmount, setSipAmount] = useState(10000);
-    const [calculateSip, setCalculateSip] = useState(10000);
+    const [sipAmount, setSipAmount] = useState('');
     const [sipAmountError, setSipAmountError] = useState('');
     const [lumpsumAmountError, setLumpsumAmountError] = useState('');
-    const [riskScoreValue, setRiskScoreValue] = useState(73);
+    const [riskScoreValue, setRiskScoreValue] = useState('');
 
-
+    // initial get goal data
     useState(() => {
         setPageLoading(true);
         _getGoalInfo(props.route.params.goal_id)
@@ -100,15 +96,17 @@ export default function GoalSummary(props) {
         setTenure(step);
     }
 
-
-    // handle calculation
-
     // handle calculation
     function _handleInvestNow() {
         const is_valid = validateField();
         if (is_valid) {
-            setApiLoading(true);
-            _setGoalInvestment();
+            if (riskProfile == null) {
+                Toast.show({ type: 'failure', text1: "Please complete risk questionnaire" });
+            } else {
+                setApiLoading(true);
+                _setGoalInvestment();
+            }
+
         }
     }
 
@@ -116,7 +114,6 @@ export default function GoalSummary(props) {
     // handle profile risk 
     function _handleProfileRisk() {
         navigation.navigate('personalFinance');
-        console.log('handle profile risk');
     }
 
     // handle fund detail
@@ -126,7 +123,7 @@ export default function GoalSummary(props) {
 
     // validate field
     const validateField = () => {
-        if (Number(sipAmount) === 0 && Number(lumpsumAmount) == 0) {
+        if (Number(sipAmount) == 0 && Number(lumpsumAmount) == 0) {
             Toast.show({ type: 'failure', text1: "Sip or Lumpsum amount is required" });
             return false;
         }
@@ -137,7 +134,6 @@ export default function GoalSummary(props) {
     async function _getGoalInfo(goalId) {
         try {
             let response = await _getGoalDetail(goalId);
-            console.log('get goal response ::=>', JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
                 setGoalData(data);
@@ -145,6 +141,7 @@ export default function GoalSummary(props) {
                 setSipAmount(data.sip);
                 setLumpsumAmount(data.lumpsum);
                 setTenure(data.tenure);
+                setRiskScoreValue(Number(data.investment_style_text));
                 setPageLoading(false);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -179,10 +176,9 @@ export default function GoalSummary(props) {
         }
         try {
             let response = await _setGoal(params);
-            console.log('set goal response ::=>', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 setApiLoading(false);
-                navigation.navigate('investmentSummary', { goal_id: goalId ,type:'Goal'});
+                navigation.navigate('investmentSummary', { goal_id: goalId, type: 'Goal' });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
@@ -194,8 +190,6 @@ export default function GoalSummary(props) {
             setApiLoading(false);
         }
     }
-
-
 
 
     return (
@@ -356,7 +350,6 @@ export default function GoalSummary(props) {
                                         {/* fund allocation card */}
                                         {(riskProfile != null) &&
                                             <View>
-
                                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18,
                                                 Styles.colorBlack, Styles.marginBottom16, Styles.paddingTop4]}>
                                                     Your risk score
@@ -404,7 +397,7 @@ export default function GoalSummary(props) {
                                     {/* handle calculation button */}
                                     <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.paddingTop36]}>
                                         <PrimaryButton label={"Invest now"}
-                                            loading={null}
+                                            loading={apiLoading}
                                             onPress={_handleInvestNow} />
                                     </View>
                                 </Fragment>

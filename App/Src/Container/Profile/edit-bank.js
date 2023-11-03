@@ -147,11 +147,10 @@ export default function EditBank(props) {
             account_holder_name: name,
             account_type: accountType,
             ifsc: ifsc,
-            is_joint_account: jointType
+            is_joint_account: jointType == 1
         }
         try {
             let response = await Service(get, api, params);
-            console.log('responseeeee???', JSON.stringify(response), params)
             if (response.status_code == 200) {
                 if (response.data.mandate_url != null) {
                     navigation.navigate("webview", {

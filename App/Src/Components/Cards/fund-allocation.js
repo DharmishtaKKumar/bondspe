@@ -97,13 +97,13 @@ function FundAllocationCard(props) {
                         </View>
                     </Fragment>
                     :
-                    <View style={[Styles.flexOne, Styles.row,Styles.marginTop8]}>
+                    <View style={[Styles.flexOne, Styles.row, Styles.marginTop8]}>
                         {data.map((item, index) => {
                             return (
-                                <View style={[Styles.row,Styles.alignItemsCenter]}>
+                                <View style={[Styles.row, Styles.alignItemsCenter]}>
                                     <View style={[Styles.heightWidth12, Styles.borderRadius12, Styles.marginRight8, { backgroundColor: item.color }]}>
                                     </View>
-                                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack,Styles.marginRight16]}>
+                                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack, Styles.marginRight16]}>
                                         {item.name}
                                     </Text>
                                 </View>

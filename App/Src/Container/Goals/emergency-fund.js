@@ -50,8 +50,8 @@ const LUMPSUM_SELECTION = [
 
 export default function EmergencyFund(props) {
 
-     // useSelector variable
-     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+    // useSelector variable
+    const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
 
     // navigation variable
     const navigation = useNavigation();
@@ -123,12 +123,12 @@ export default function EmergencyFund(props) {
                 setApiLoading(true);
                 _setGoalInvestment();
             } else {
-                if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'SUBMITTED') {
-                    Toast.show({ type: 'failure', text1: "Your KYC under verification. Resume investment once it is completed."});
+                if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_SUBMITTED') {
+                    Toast.show({ type: 'failure', text1: "Your KYC under verification. Resume investment once it is completed." });
                 } else {
-                    Toast.show({ type: 'failure', text1: "You haven't completed KYC. Verify KYC to start with investment"}); 
+                    Toast.show({ type: 'failure', text1: "You haven't completed KYC. Please complete your KYC first" });
                 }
-            }    
+            }
         }
     }
 
@@ -162,7 +162,6 @@ export default function EmergencyFund(props) {
     async function _getGoalDetail(goalId) {
         try {
             let response = await _getGoal(goalId);
-            console.log('get goal response ::=>', JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
                 setGoalData(data);
@@ -204,13 +203,12 @@ export default function EmergencyFund(props) {
 
             },
             "sip": {
-                "amount":null,
+                "amount": null,
                 "step_sip": 1
             },
         }
         try {
             let response = await _setGoal(params);
-            console.log('set goal response ::=>', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 setApiLoading(false);
                 navigation.navigate('goalSummary', { goal_id: goalId });
@@ -282,7 +280,6 @@ export default function EmergencyFund(props) {
                                                 onFocus={() => _onFocusAnimation('emergency_goal')}
                                                 onEndEditing={() => _onBlurAnimation()}
                                                 onChangeText={(value) => {
-                                                    console.log('value ::=>', value);
                                                     setEmergency(value);
                                                 }} />
 

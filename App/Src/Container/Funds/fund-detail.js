@@ -2,16 +2,17 @@
 /* File : fund-detail.js
  * Description :  fund detail screen
  *  Author URI : https://evoqins.com
- * Integrations :NA
+ * Integrations :@react-navigation/native,react-native-collapsible/Accordion,react-native-toast-message,react-redux
  * Version : v1.1
 */
 
 
-import React, { useEffect, useState, useRef,memo } from "react";
+import React, { useEffect, useState, useRef, memo } from "react";
 import { View, Text, SafeAreaView, Image, ScrollView, Dimensions, FlatList, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Accordion from 'react-native-collapsible/Accordion';
 import Toast from "react-native-toast-message";
+import { useSelector } from 'react-redux';
 
 // manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -25,7 +26,7 @@ import { Statusbar } from "../../Components/Banner";
 import { Service } from "../../../Service";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 import { FundPortfolio } from "../Other";
-import { ToastView } from "../../Components/Toast";
+import { ToastView } from '../../Components/Toast';
 
 
 // fund tab data
@@ -42,6 +43,9 @@ const FUND_TAB_DATA = [
 
 export default memo(FundDetail);
 function FundDetail(props) {
+
+    // useSelector variable
+    const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
 
     // navigation declaration
     const navigation = useNavigation();
@@ -158,43 +162,50 @@ function FundDetail(props) {
         if (selectedCalculatorTab == 0) {
             if (String(sip).trim().length == 0) {
                 setSIPError('SIP amount is required');
-                // Toast.show({ type: 'failure', text1: 'SIP amount is required' });
                 return false;
             }
             if (Number(sip) < Number(min_sip)) {
                 setSIPError(`Minimum SIP amount of ${min_sip} required`);
-                // Toast.show({ type: 'failure', text1: `Minimum SIP amount of ${min_sip} required` });
                 return false;
             }
         } else {
             if (String(lumpsum).trim().length == 0) {
                 setLumpsumError('Lumpsum amount is required');
-                // Toast.show({ type: 'failure', text1: 'Lumpsum amount is required' });
                 return false;
             }
             if (Number(lumpsum) < Number(min_lumpsum)) {
                 setLumpsumError(`Minimum Lumpsum amount of ${min_lumpsum} required`);
-                // Toast.show({ type: 'failure', text1: `Minimum Lumpsum amount of ${min_lumpsum} required` });
                 return false;
             }
         }
         return true;
     }
 
+    // handle investment
     const _handleInvest = () => {
         const is_valid = validateField();
-        if (is_valid == true) {
-            navigation.navigate('investmentSummary', {
-                type: 'MF',
-                mf_id: fundId,
-                // amount: sip
-                selected_tab: selectedCalculatorTab,
-                lumpsum: (selectedCalculatorTab === 0) ? 0 : (parseInt(lumpsum) || 0),
-                sip: (selectedCalculatorTab === 1) ? 0 : (parseInt(sip) || 0),
-                tenure: tenure,
-            });
+        // console.log(" VALID ||", is_valid);
+        if (is_valid) {
+            if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED') {
+                navigation.navigate('investmentSummary', {
+                    type: 'MF',
+                    mf_id: fundId,
+                    // amount: sip
+                    selected_tab: selectedCalculatorTab,
+                    lumpsum: (selectedCalculatorTab === 0) ? 0 : (parseInt(lumpsum) || 0),
+                    sip: (selectedCalculatorTab === 1) ? 0 : (parseInt(sip) || 0),
+                    tenure: tenure,
+                });
+            } else {
+                if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_SUBMITTED') {
+                    Toast.show({ type: 'failure', text1: "Your KYC under verification. Resume investment once it is completed." });
+                } else {
+                    Toast.show({ type: 'failure', text1: "You haven't completed KYC. Please complete your KYC first" });
+                }
+            }
         }
     }
+
 
     // API - get fund detail
     async function _getFundDetail() {
@@ -205,11 +216,9 @@ function FundDetail(props) {
             "mf_id": fundId,
             "isin": null
         }
-
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params, auth_token);
-            console.log('fund data ::=>',response.data);
             if (response.status_code == 200) {
                 setFundData(response.data);
                 setHoldingsData(response.data.portfolio.holdings.slice(0, 6));
@@ -220,7 +229,6 @@ function FundDetail(props) {
         } catch (error) {
             setScreenLoading(false);
             console.log('api error', error);
-
         }
 
     }
@@ -234,7 +242,6 @@ function FundDetail(props) {
             mf_id: fundId,
             filter_type: chartFilterId
         };
-
         try {
             let response = await Service(is_get, api, params, auth_token);
 
@@ -441,162 +448,162 @@ function FundDetail(props) {
             {/* custom header */}
             <CustomHeader type={1}
                 label={'Fund detail'} />
+       
+                {
+                    (screenLoading == true) ?
+                        <ActivityIndicators />
+                        :
+                        <ScrollView bounces={false}
+                            overScrollMode={'never'}
+                            keyboardShouldPersistTaps={'always'}
+                            showsVerticalScrollIndicator={false}
+                            ref={scrollRef}
+                            onScroll={_handleScroll}
+                            scrollToOverflowEnabled={true}
+                            contentContainerStyle={[activeSection.length == 0]}
+                            style={[Styles.flexOne]}>
 
-            {
-                (screenLoading == true) ?
-                    <ActivityIndicators />
-                    :
-                    <ScrollView bounces={false}
-                        overScrollMode={'never'}
-                        keyboardShouldPersistTaps={'always'}
-                        showsVerticalScrollIndicator={false}
-                        ref={scrollRef}
-                        onScroll={_handleScroll}
-                        scrollToOverflowEnabled={true}
-                        contentContainerStyle={[activeSection.length == 0]}
-                        style={[Styles.flexOne]}>
+                            <View style={[Styles.marginTop4]}>
 
-                        <View style={[Styles.marginTop4]}>
+                                {/* fund card */}
+                                <View style={[Styles.paddingHorizontal16]}>
+                                    <View style={[Styles.backgroundColorSkyBlue, Styles.borderRadius16]}>
+                                        <View style={[Styles.row, Styles.paddingTop16, Styles.paddingLeft16]}>
 
-                            {/* fund card */}
-                            <View style={[Styles.paddingHorizontal16]}>
-                                <View style={[Styles.backgroundColorSkyBlue, Styles.borderRadius16]}>
-                                    <View style={[Styles.row, Styles.paddingTop16, Styles.paddingLeft16]}>
-
-                                        {/* image */}
-                                        <Image source={{ uri: fundData.image }}
-                                            style={[Styles.heightWidth48, Styles.borderRadius8, Styles.alignSelfFlexStart]}
-                                            resizeMode='contain' />
-                                        <View style={[Styles.paddingLeft14, Styles.flexOne]}>
-                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack,]}>
-                                                {fundData.amc_name}
-                                            </Text>
+                                            {/* image */}
+                                            <Image source={{ uri: fundData.image }}
+                                                style={[Styles.heightWidth48, Styles.borderRadius8, Styles.alignSelfFlexStart]}
+                                                resizeMode='contain' />
+                                            <View style={[Styles.paddingLeft14, Styles.flexOne]}>
+                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack,]}>
+                                                    {fundData.amc_name}
+                                                </Text>
+                                            </View>
                                         </View>
-                                    </View>
 
-                                    <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, { paddingLeft: 80 }]}>
-                                        <Chip name={fundData.option_name}
-                                            disabled={true} />
-                                        <View style={[Styles.marginLeft8]}>
-                                            <Chip name={fundData.asset_category}
+                                        <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, { paddingLeft: 80 }]}>
+                                            <Chip name={fundData.option_name}
                                                 disabled={true} />
+                                            <View style={[Styles.marginLeft8]}>
+                                                <Chip name={fundData.asset_category}
+                                                    disabled={true} />
+                                            </View>
                                         </View>
                                     </View>
                                 </View>
-                            </View>
 
-                            {/* area chart */}
-                            {
-                                (screenLoading == false && chartData.length > 0) &&
-                                // (screenLoading == false) &&
-                                <View>
-                                    <AreaChart data={chartData.datasets} // dates
-                                        labels={chartData.labels} // nav data
-                                        periods={fundData}
-                                        apiLoading={chartLoading}
-                                        filterId={chartFilterId}
-                                        handleFilter={_handleChartFilter} />
+                                {/* area chart */}
+                                {
+                                    (screenLoading == false && chartData.length > 0) &&
+                                    // (screenLoading == false) &&
+                                    <View>
+                                        <AreaChart data={chartData.datasets} // dates
+                                            labels={chartData.labels} // nav data
+                                            periods={fundData}
+                                            apiLoading={chartLoading}
+                                            filterId={chartFilterId}
+                                            handleFilter={_handleChartFilter} />
+                                    </View>
+                                }
+
+                                {/* fund detail card */}
+                                <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
+                                    <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack, Styles.paddingBottom8]}>
+                                        Fund details
+                                    </Text>
+                                    <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
+                                        <View style={[Styles.row]}>
+                                            <FundDetail title={`NAV (${fundData.nav_date})`}
+                                                symbol={`₹`}
+                                                type={1}
+                                                value={fundData.nav} />
+                                            <FundDetail title={'Fund size'}
+                                                symbol={`₹`}
+                                                type={1}
+                                                value={fundData.fund_size} />
+                                        </View>
+                                        <View style={[Styles.row]}>
+                                            <FundDetail title={'Min SIP'}
+                                                symbol={`₹`}
+                                                type={1}
+                                                value={fundData.min_investment?.min_invest_sip} />
+                                            <FundDetail title={'Min Lumpsum'}
+                                                symbol={`₹`}
+                                                type={1}
+                                                value={fundData.min_investment.min_invest} />
+                                        </View>
+
+                                        <View style={[Styles.row]}>
+                                            <FundDetail title={'Expense ratio'}
+                                                symbol={null}
+                                                value={`30%`} />
+                                            <FundDetail title={'Stamp duty '}
+                                                symbol={null}
+                                                type={1}
+                                                value={fundData.stamp_duty} />
+                                        </View>
+
+                                        <View style={[Styles.row, Styles.paddingBottom16]}>
+                                            <FundDetail title={'Exit load'}
+                                                symbol={null}
+                                                type={1}
+                                                value={fundData.regular_expense} />
+                                            <FundDetail type={2}
+                                                symbol={null}
+                                            // value={fundData.risk}
+                                            />
+                                        </View>
+                                    </View>
                                 </View>
-                            }
 
-                            {/* fund detail card */}
-                            <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
-                                <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack, Styles.paddingBottom8]}>
-                                    Fund details
-                                </Text>
-                                <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
-                                    <View style={[Styles.row]}>
-                                        <FundDetail title={`NAV (${fundData.nav_date})`}
-                                            symbol={`₹`}
-                                            type={1}
-                                            value={fundData.nav} />
-                                        <FundDetail title={'Fund size'}
-                                            symbol={`₹`}
-                                            type={1}
-                                            value={fundData.fund_size} />
-                                    </View>
-                                    <View style={[Styles.row]}>
-                                        <FundDetail title={'Min SIP'}
-                                            symbol={`₹`}
-                                            type={1}
-                                            value={fundData.min_investment?.min_invest_sip} />
-                                        <FundDetail title={'Min Lumpsum'}
-                                            symbol={`₹`}
-                                            type={1}
-                                            value={fundData.min_investment.min_invest} />
-                                    </View>
+                                <View style={[Styles.paddingTop16]}>
 
-                                    <View style={[Styles.row]}>
-                                        <FundDetail title={'Expense ratio'}
-                                            symbol={null}
-                                            value={`30%`} />
-                                        <FundDetail title={'Stamp duty '}
-                                            symbol={null}
-                                            type={1}
-                                            value={fundData.stamp_duty} />
-                                    </View>
-
-                                    <View style={[Styles.row, Styles.paddingBottom16]}>
-                                        <FundDetail title={'Exit load'}
-                                            symbol={null}
-                                            type={1}
-                                            value={fundData.regular_expense} />
-                                        <FundDetail type={2}
-                                            symbol={null}
-                                        // value={fundData.risk}
+                                    {/* returns calculator */}
+                                    {
+                                        (status != true) &&
+                                        <Calculator type={2}
+                                            error={sipError}
+                                            errorLumpsum={lumpsumError}
+                                            minSIP={fundData.min_investment?.min_invest_sip}
+                                            minLumpsum={fundData.min_investment?.min_invest}
+                                            tenure={tenure}
+                                            placeholder={(selectedCalculatorTab == 0) ? fundData.min_investment?.min_invest_sip : fundData.min_investment?.min_invest}
+                                            onChange={(value) => setSIP(value)}
+                                            onchangeLumpsum={(value) => setLumpsum(value)}
+                                            onchangeTenure={(value) => setTenure(value)}
+                                            onSwitchTab={(id) => _handleCalculatorSelectedTab(id)}
                                         />
+                                    }
+
+
+                                    {/* line */}
+                                    <View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.marginTop24]} />
+
+                                    <View style={[(status == true) && Styles.paddingBottom24]}>
+                                        <Accordion activeSections={activeSection}
+                                            sections={detailsData}
+                                            touchableComponent={View}
+                                            renderHeader={_renderHeader}
+                                            renderContent={_renderContent}
+                                            onChange={_updateAccordion} />
                                     </View>
+
+                                    {/* primary button */}
+                                    {
+                                        (status != true) &&
+                                        <View style={[Styles.paddingTop44, Styles.paddingHorizontal16, Styles.marginBottom38]}>
+                                            <PrimaryButton
+                                                label={'Invest now'}
+                                                loading={apiLoading}
+                                                isDisabled={false}
+                                                onPress={() => _handleInvest()} />
+                                        </View>
+                                    }
+
                                 </View>
                             </View>
-
-                            <View style={[Styles.paddingTop16]}>
-
-                                {/* returns calculator */}
-                                {
-                                    (status != true) &&
-                                    <Calculator type={2}
-                                        error={sipError}
-                                        errorLumpsum={lumpsumError}
-                                        minSIP={fundData.min_investment?.min_invest_sip}
-                                        minLumpsum={fundData.min_investment?.min_invest}
-                                        tenure={tenure}
-                                        placeholder={(selectedCalculatorTab == 0) ? fundData.min_investment?.min_invest_sip : fundData.min_investment?.min_invest}
-                                        onChange={(value) => setSIP(value)}
-                                        onchangeLumpsum={(value) => setLumpsum(value)}
-                                        onchangeTenure={(value) => setTenure(value)}
-                                        onSwitchTab={(id) => _handleCalculatorSelectedTab(id)}
-                                    />
-                                }
-
-
-                                {/* line */}
-                                <View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.marginTop24]} />
-
-                                <View style={[(status == true) && Styles.paddingBottom24]}>
-                                    <Accordion activeSections={activeSection}
-                                        sections={detailsData}
-                                        touchableComponent={View}
-                                        renderHeader={_renderHeader}
-                                        renderContent={_renderContent}
-                                        onChange={_updateAccordion} />
-                                </View>
-
-                                {/* primary button */}
-                                {
-                                    (status != true) &&
-                                    <View style={[Styles.paddingTop44, Styles.paddingHorizontal16, Styles.marginBottom38]}>
-                                        <PrimaryButton
-                                            label={'Invest now'}
-                                            loading={apiLoading}
-                                            isDisabled={false}
-                                            onPress={() => _handleInvest()} />
-                                    </View>
-                                }
-
-                            </View>
-                        </View>
-                    </ScrollView>
-            }
+                        </ScrollView>
+                }
 
             {/* fund manager modal */}
             {
@@ -616,6 +623,7 @@ function FundDetail(props) {
 
             {/* toast view */}
             <ToastView />
+
         </SafeAreaView >
     )
 }
