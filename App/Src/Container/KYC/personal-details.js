@@ -60,6 +60,7 @@ export default function PersonalDetails(props) {
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
     const CUSTOMER_NAME = useSelector((state) => state.Reducer.USER_DATA?.name != undefined ? state.Reducer.USER_DATA?.name : null);
 
+
     // useRef variable
     const emailRef = useRef();
     const otpRef = useRef();
@@ -298,7 +299,6 @@ export default function PersonalDetails(props) {
     // const handle pan
     const _handleSave = () => {
         const is_valid = validateFields();
-        console.log('is_valid status   ::=>', is_valid);
         if (is_valid) {
             _savePersonalDetails();
             setApiLoading(true);
@@ -619,7 +619,6 @@ export default function PersonalDetails(props) {
             "signature_proof_url": signature,
             "identity_proof_url": pan,
         }
-        // console.log('params data ::=>', params);
         try {
             let response = await Service(is_get, api, params);
             if (response.status_code == 200) {

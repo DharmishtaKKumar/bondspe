@@ -25,8 +25,9 @@ import { PrimaryButton } from '../../Components/Button';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { SIPDatesModal } from '../../Components/Modal';
 import { ToastView } from '../../Components/Toast';
-import { _get2FAOtp } from '../../../Helper/api';
+import { _get2FAOtp, _setGoal } from '../../../Helper/api';
 import { InvestmentDetailCard } from '../../Components/Cards';
+import { select } from 'redux-saga/effects';
 
 // tab bar data 
 const TAB_DATA = [
@@ -135,9 +136,8 @@ export default function InvestmentSummary(props) {
             } else if (type === 'Goal') {
                 _getGoalSummary(goalId);
             } else if (type === 'Basket') {
-                 console.log('basket id ::=>',basketId);
                 _getGoalSummary(basketId);
-            }else {
+            } else {
                 setPageLoadingStatus(false);
             }
         });
@@ -161,7 +161,7 @@ export default function InvestmentSummary(props) {
 
     // handle request otp
     useEffect(() => {
-        if (selectedTab == 0 && mandate) {
+        if (selectedTab == 0 && mandate || selectedTab == 1) {
             _requestOtp();
         }
     }, [selectedTab, mandate]);
@@ -194,8 +194,14 @@ export default function InvestmentSummary(props) {
     // handle select tab 
     function _handleSelectTab(id) {
         setSelectedTab(id);
-        setSip(0);
-        setLumpsum(0);
+        if (type === 'MF') {
+            setSip(props.route.params.sip ? String(props.route.params.sip) : '');
+            setLumpsum(props.route.params.lumpsum ? String(props.route.params.lumpsum) : '');
+        } else if (type === 'Goal') {
+            setSip(summaryData.sip.amount);
+            setLumpsum(summaryData.lumpsum.amount);
+        }
+
         // if (id == 1) {
         //     setLumpsumInvestmentStatus(true);
         // } else {
@@ -294,6 +300,8 @@ export default function InvestmentSummary(props) {
                 _investinMF();
             } else if (type === 'Basket') {
                 _investInBasket();
+            } else {
+                _setGoalInvestment();
             }
         }
 
@@ -330,20 +338,22 @@ export default function InvestmentSummary(props) {
                 return false;
             }
         }
-        if (otp.length == 0) {
-            setOtpError('OTP is required');
-            return false;
-        } else if (otp.length < 3) {
-            setOtpError('Please enter the valid otp');
-            return false;
+        if (selectedTab == 0 && mandate == true || selectedTab == 1) {
+            if (otp.length == 0) {
+                setOtpError('OTP is required');
+                return false;
+            } else if (otp.length < 3) {
+                setOtpError('Please enter the valid otp');
+                return false;
+            }
         }
+
 
         return true;
     }
 
     // API : Get goal summary data
     async function _getGoalSummary(id) {
-        console.log('value of id ::=>', id);
         let is_get = false;
         let api = 'goal/summary';
         let params = {
@@ -353,7 +363,6 @@ export default function InvestmentSummary(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log('goal summary data::=>', response);
             if (response.status_code == 200) {
                 let data = response.data;
                 setSummaryData(data);
@@ -389,7 +398,6 @@ export default function InvestmentSummary(props) {
         try {
             let response = await Service(is_get, api, params);
             if (response.status_code == 200) {
-                console.log('this is mf/summary value ::=>', response.data.mandate_status);
                 let data = response.data;
                 setMandate(data.mandate_status); // getting the mandate status for SIP
                 setSummaryData(data);
@@ -424,7 +432,6 @@ export default function InvestmentSummary(props) {
         try {
             let response = await Service(get, api, params);
             if (response.status_code == 200) {
-                console.log('mandate ')
                 if (response.data.mandate_url != null) {
                     navigation.navigate("webview", {
                         type: 2,
@@ -451,7 +458,6 @@ export default function InvestmentSummary(props) {
     async function _requestOtp() {
         try {
             let response = await _get2FAOtp(type);
-            // console.log("log ||", {type}, response);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
                 setResend('RESEND');
@@ -467,6 +473,83 @@ export default function InvestmentSummary(props) {
             setApiLoading(false);
         }
     };
+
+
+    // API - set goal
+    async function _setGoalInvestment() {
+        params = {
+            "general_data": {
+                "image": null,
+                "is_inflation_enabled": true,
+                "name": summaryData.goal,
+                "tenure": tenure
+            },
+            "goal_id": goalId,
+            "target_value": summaryData.target,
+            "lumpsum": {
+                "amount": (selectedTab == 0) ? 0 : lumpsum
+
+            },
+            "sip": {
+                "amount": (selectedTab == 0) ? sip : 0,
+                "step_sip": 1
+            },
+        }
+
+        try {
+            let response = await _setGoal(params);
+            if (response.status_code == 200) {
+                _investInGoal() // calling invest goal api
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+                setApiLoading(false);
+            }
+
+        } catch (error) {
+            Toast.show({ type: 'failure', text1: error })
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
+    }
+
+
+
+
+    // API - set goal
+    async function _investInGoal() {
+        let get = false;
+        let api = 'goal/invest';
+        let params = {
+            goal_id: goalId,
+            payment_type: (paymentMethod == 1) ? "NETBANKING" : "UPI",
+            otp: otp,
+            type: null,// null => For initial investment  || REINVEST => For reinvesting (Only for lumpsum)
+        }
+        if (selectedTab == 1) {
+            params.lumpsum = {
+                amount: lumpsum
+            }
+        } else {
+            params.sip = {
+                amount: sip,
+                date: sipDate,
+            }
+        }
+        try {
+            let response = await Service(get, api, params);
+            if (response.status_code == 200) {
+                setApiLoading(false);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+                setApiLoading(false);
+            }
+
+        } catch (error) {
+            Toast.show({ type: 'failure', text1: error })
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
+    }
 
 
     // API - submit fund investment
@@ -542,7 +625,6 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log("basket submit ||", JSON.stringify(response));
 
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
@@ -564,6 +646,8 @@ export default function InvestmentSummary(props) {
             setApiLoading(false);
         }
     };
+
+
 
 
     // INLINE - COMPONENT payment type card
@@ -660,11 +744,11 @@ export default function InvestmentSummary(props) {
                                                 (type != 'Goal') &&
                                                 <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, Styles.paddingLeft70]}>
                                                     <Chip
-                                                        name={'Equity'}
+                                                        name={summaryData.option_name}
                                                         disabled={true} />
                                                     <View style={[Styles.marginLeft8]}>
                                                         <Chip
-                                                            name={'Small cap'}
+                                                            name={summaryData.scheme_category}
                                                             disabled={true} />
                                                     </View>
                                                 </View>
@@ -743,7 +827,7 @@ export default function InvestmentSummary(props) {
 
                                 {/* payment type card */}
 
-                                {(mandate && selectedTab == 0 && paymentMethodList) &&
+                                {(mandate && selectedTab == 0 && paymentMethodList || selectedTab == 1 && paymentMethodList) &&
                                     <View style={[Styles.marginTop16, Styles.marginBottom16]}>
                                         <SectionTitle title={'Payment methods'} />
                                         <View style={[Styles.flexOne, Styles.row, Styles.width328, Styles.spaceBetween, Styles.marginTop10, Styles.marginHorizontal16]}>
@@ -757,7 +841,7 @@ export default function InvestmentSummary(props) {
 
                                 {/* otp input */}
                                 {
-                                    (mandate && selectedTab == 0) ?
+                                    (mandate && selectedTab == 0 || selectedTab == 1) ?
                                         <View style={[Styles.marginTop16, Styles.marginBottom16]}>
                                             <SectionTitle title={'Purchase confirmation OTP'} />
                                             <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.paddingBottom16, Styles.marginHorizontal16]}>
@@ -783,8 +867,10 @@ export default function InvestmentSummary(props) {
                                                             :
                                                             <View />
                                                     }
-                                                    <TouchableOpacity onPress={_handleResendOtp} activeOpacity={CONSTANTS.activeOpacity}>
-                                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue, Styles.underLine]}>
+                                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                        disabled={second > 0}
+                                                        onPress={_handleResendOtp} >
+                                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.underLine, (second > 0) ? Styles.colorLiteLightGrey : Styles.colorBlue]}>
                                                             Re-send OTP
                                                         </Text>
                                                     </TouchableOpacity>

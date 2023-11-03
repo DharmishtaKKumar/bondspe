@@ -54,10 +54,10 @@ export default function Detail(props) {
         if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED') {
             navigation.navigate('investmentSummary', { data: basketData, type: 'Basket', basket_id: basketId });
         } else {
-            if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'SUBMITTED') {
+            if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_SUBMITTED') {
                 Toast.show({ type: 'failure', text1: "Your KYC under verification. Resume investment once it is completed." });
             } else {
-                Toast.show({ type: 'failure', text1: "You haven't completed KYC. Verify KYC to start with investment" });
+                Toast.show({ type: 'failure', text1: "You haven't completed KYC. Please complete your KYC first" });
             }
         }
 
@@ -185,13 +185,12 @@ export default function Detail(props) {
                                         onClose={_handleBasketModal} />
                                 }
 
-                                {/* toast view */}
-                                <ToastView />
-
                             </ScrollView>
                         </KeyboardAvoidingView>
                     </View >
             }
+             {/* toast view */}
+             <ToastView />
         </SafeAreaView >
     )
 }

@@ -20,12 +20,12 @@ import { CustomHeader } from "../../Components/Header";
 import { AmountTextInput, CustomerSlider, RadioGroup } from "../../Components/FormElement";
 import { AmountChip } from "../../Components/Chip";
 import { PrimaryButton } from "../../Components/Button";
-import { _getGoal } from "../../../Helper";
+import { _getGoal ,_setGoal} from "../../../Helper";
 import { ToastView } from '../../Components/Toast';
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 
 
-// inflation data
+// inflation selection data
 const INFLATION_SELECTION = [
     {
         id: 1,
@@ -37,7 +37,7 @@ const INFLATION_SELECTION = [
     },
 ];
 
-// lumpsum data
+// lumpsum selection data
 const LUMPSUM_SELECTION = [
     {
         id: 1,
@@ -126,10 +126,10 @@ export default function CarGoal(props) {
                 setApiLoading(true);
                 _setGoalInvestment();
             } else {
-                if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'SUBMITTED') {
+                if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_SUBMITTED') {
                     Toast.show({ type: 'failure', text1: "Your KYC under verification. Resume investment once it is completed." });
                 } else {
-                    Toast.show({ type: 'failure', text1: "You haven't completed KYC. Verify KYC to start with investment" });
+                    Toast.show({ type: 'failure', text1: "You haven't completed KYC. Please complete your KYC first" });
                 }
             }
         }
@@ -142,7 +142,7 @@ export default function CarGoal(props) {
             return false;
         }
         if (selectLumpsum == 1) {
-            if (Number(setLumpsumAmount) === 0) {
+            if (Number(lumpsumAmount) === 0) {
                 setLumpsumAmountError('Lumpsum amount is required');
                 return false;
             }
@@ -160,7 +160,6 @@ export default function CarGoal(props) {
     const _onBlurAnimation = () => {
         setFocusId('');
     };
-
 
     // API - get goal detail
     async function _getGoalDetail(goalId) {
@@ -213,7 +212,6 @@ export default function CarGoal(props) {
         }
         try {
             let response = await _setGoal(params);
-            console.log('set goal response ::=>', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 setApiLoading(false);
                 navigation.navigate('goalSummary', { goal_id: goalId });
@@ -358,8 +356,8 @@ export default function CarGoal(props) {
                                 {/* handle calculation button */}
                                 <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.marginTop56]}>
                                     <PrimaryButton label={"Calculate"}
-                                        loading={null}
-                                        onPress={() => _handleCalculation()} />
+                                        loading={apiLoading}
+                                        onPress={_handleCalculation} />
                                 </View>
                             </Fragment>
                     }
