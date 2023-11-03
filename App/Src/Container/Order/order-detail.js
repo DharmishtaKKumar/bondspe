@@ -50,7 +50,8 @@ export default function OrderDetail(props) {
     const navigation = useNavigation();
 
     // useState variables
-    const [orderDetail, setOrderDetail] = useState(props.route.params.data);
+    // const [orderDetail, setOrderDetail] = useState(props.route.params.data);
+    const [orderDetail, setOrderDetail] = useState('');
     const [fundData, setFundData] = useState(null);
     const [pageLoading, setPageLoadingStatus] = useState(true);
 
