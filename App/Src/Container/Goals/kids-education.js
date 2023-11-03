@@ -2,7 +2,7 @@
 /* File : kids-education.js
  * Description : kids education goal file
  *  Author URI : https://evoqins.com
- * Integrations :@react-navigation/native,react-native-toast-message
+ * Integrations :@react-navigation/native,react-native-toast-message,react-redux
  * Version : v1.1
 */
 
@@ -10,6 +10,7 @@ import React, { useEffect, useState, useRef, Fragment } from "react";
 import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, ScrollView } from "react-native";
 import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
+import { useSelector } from 'react-redux';
 
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -18,7 +19,7 @@ import { CustomHeader } from "../../Components/Header";
 import { AmountTextInput, CustomerSlider, RadioGroup } from "../../Components/FormElement";
 import { AmountChip } from "../../Components/Chip";
 import { PrimaryButton } from "../../Components/Button";
-import { _getGoal } from "../../../Helper";
+import { _getGoal,_setGoal } from "../../../Helper";
 import { ToastView } from '../../Components/Toast';
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 
@@ -48,6 +49,10 @@ const LUMPSUM_SELECTION = [
 ]
 
 export default function KidsEducationGoal(props) {
+
+    // useSelector variable
+    const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+
     // navigation variable
     const navigation = useNavigation();
 
@@ -67,12 +72,13 @@ export default function KidsEducationGoal(props) {
     const [selectInflation, setSelectInflation] = useState(1);
     const [selectLumpsum, setSelectLumpsum] = useState(1);
     const [apiLoading, setApiLoading] = useState(false);
+    const [pageLoading, setPageLoading] = useState(false);
 
 
 
     // initial get data
     useEffect(() => {
-        setApiLoading(true);
+        setPageLoading(true);
         _getGoalDetail(goalId);
     }, [goalId]);
 
@@ -82,14 +88,14 @@ export default function KidsEducationGoal(props) {
     }
 
     // clear eduction cost error
-    useEffect(()=>{
+    useEffect(() => {
         setEducationCostError('');
-    },[educationCost]);
+    }, [educationCost]);
 
     // clear lumpsum amount error
-      useEffect(()=>{
+    useEffect(() => {
         setLumpsumAmountError('');
-    },[setLumpsumAmount]);
+    }, [setLumpsumAmount]);
 
     // handle selected item 
     function _handleSelectItem(data, type) {
@@ -112,23 +118,21 @@ export default function KidsEducationGoal(props) {
     function _handleCalculation() {
         const is_valid = validateField();
         if (is_valid) {
-            navigation.navigate('goalSummary', {
-                data: [{
-                    goalName: 'Kids education',
-                    sipAmount: educationCost,
-                    lumpsumAmount: lumpsumAmount,
-                    inflation: selectInflation,
-                    tenure: tenure,
-                    riskProfile: true,
-                    goalId: goalId
-                }]
-            });
+            if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED') {
+                setApiLoading(true);
+                _setGoalInvestment();
+            } else {
+                if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'SUBMITTED') {
+                    Toast.show({ type: 'failure', text1: "Your KYC under verification. Resume investment once it is completed." });
+                } else {
+                    Toast.show({ type: 'failure', text1: "You haven't completed KYC. Verify KYC to start with investment" });
+                }
+            }
         }
     }
 
-
-     // validate field
-     const validateField = () => {
+    // validate field
+    const validateField = () => {
         if (Number(educationCost) === 0) {
             setEducationCostError('Target amount is required');
             return false;
@@ -167,19 +171,58 @@ export default function KidsEducationGoal(props) {
                     setSelectInflation((data.admin_configured.meta_data.inflation_rate == 6) ? 1 : 2);
                 }
                 setTimeout(() => {
-                    setApiLoading(false);
+                    setPageLoading(false);
                 }, 1000);
 
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+                setPageLoading(false);
+            }
+
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setPageLoading(false);
+        }
+    }
+
+    // API - set goal
+    async function _setGoalInvestment() {
+        params = {
+            "general_data": {
+                "image": goalData.admin_configured.icon,
+                "is_inflation_enabled": selectInflation === 1,
+                "name": goalData.admin_configured.short_name,
+                "tenure": tenure
+            },
+            "goal_id": goalId,
+            "target_value": educationCost,
+            "lumpsum": {
+                "amount": lumpsumAmount
+
+            },
+            "sip": {
+                "amount": null,
+                "step_sip": 1
+            },
+        }
+        try {
+            let response = await _setGoal(params);
+            console.log('set goal response ::=>', JSON.stringify(response), params);
+            if (response.status_code == 200) {
+                setApiLoading(false);
+                navigation.navigate('goalSummary', { goal_id: goalId });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
             }
 
-        } catch (err) {
+        } catch (error) {
+            Toast.show({ type: 'failure', text1: error })
             console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }
     }
+
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -199,7 +242,7 @@ export default function KidsEducationGoal(props) {
                     showsVerticalScrollIndicator={false}>
 
                     {
-                        (apiLoading == true) ?
+                        (pageLoading == true) ?
                             <Fragment>
                                 <ActivityIndicators />
                             </Fragment>
@@ -208,7 +251,7 @@ export default function KidsEducationGoal(props) {
                                 <View style={[Styles.paddingHorizontal16, Styles.marginTop4]}>
                                     {/* home goal card */}
                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
-                                    <Image source={{ uri: goalData.admin_configured?.icon }}
+                                        <Image source={{ uri: goalData.admin_configured?.icon }}
                                             resizeMode="contain"
                                             style={[Styles.heightWidth44]} />
 
@@ -308,7 +351,7 @@ export default function KidsEducationGoal(props) {
                                 {/* handle calculation button */}
                                 <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.marginTop56]}>
                                     <PrimaryButton label={"Calculate"}
-                                        loading={null}
+                                        loading={apiLoading}
                                         onPress={() => _handleCalculation()} />
                                 </View>
                             </Fragment>
@@ -316,8 +359,8 @@ export default function KidsEducationGoal(props) {
                 </ScrollView>
 
             </KeyboardAvoidingView>
-             {/* toast view */}
-             <ToastView />
+            {/* toast view */}
+            <ToastView />
         </SafeAreaView>
     )
 }

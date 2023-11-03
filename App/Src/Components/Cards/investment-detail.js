@@ -53,7 +53,7 @@ export default function InvestmentDetailCard(props) {
 
     return (
         <View style={[Styles.borderRadius16, Styles.marginHorizontal16, Styles.padding16, Styles.backgroundCOlorTitanWhite, Styles.marginBottom24]}>
-            <View style={[Styles.row]}>
+            <View style={[Styles.row,Styles.alignItemsCenter]}>
                 <Image source={{ uri: `${data.icon}` }}
                     resizeMode="contain"
                     style={[Styles.heightWidth48, Styles.borderRadius8]} />
@@ -67,8 +67,8 @@ export default function InvestmentDetailCard(props) {
                                 {data.description}
                             </Text>
                             :
-                            <View style={[Styles.row,Styles.alignItemsCenter]}>
-                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorLiteLightGrey]}>Min investment:</Text>
+                            <View style={[Styles.row,Styles.alignItemsCenter,Styles.marginTop4]}>
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorLiteLightGrey]}>Min investment: </Text>
 
                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight20, Styles.colorBlack]}>
                                     <Text style={[Styles.interSemiBold,]}>

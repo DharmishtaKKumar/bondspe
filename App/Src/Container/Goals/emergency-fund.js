@@ -2,7 +2,7 @@
 /* File : emergency.js
  * Description : emergency goal file
  *  Author URI : https://evoqins.com
- * Integrations :@react-navigation/native,react-native-toast-message
+ * Integrations :@react-navigation/native,react-native-toast-message,react-redux
  * Version : v1.1
 */
 
@@ -10,6 +10,7 @@ import React, { useEffect, useState, useRef, Fragment } from "react";
 import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, ScrollView } from "react-native";
 import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
+import { useSelector } from 'react-redux';
 
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -18,9 +19,11 @@ import { CustomHeader } from "../../Components/Header";
 import { AmountTextInput, CustomerSlider, RadioGroup } from "../../Components/FormElement";
 import { AmountChip } from "../../Components/Chip";
 import { PrimaryButton } from "../../Components/Button";
-import { _getGoal } from "../../../Helper";
+import { _getGoal, _setGoal } from "../../../Helper";
 import { ToastView } from '../../Components/Toast';
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
+
+
 
 // inflation selection data
 const INFLATION_SELECTION = [
@@ -47,6 +50,9 @@ const LUMPSUM_SELECTION = [
 
 export default function EmergencyFund(props) {
 
+     // useSelector variable
+     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+
     // navigation variable
     const navigation = useNavigation();
 
@@ -66,11 +72,14 @@ export default function EmergencyFund(props) {
     const [tenure, setTenure] = useState(1);
     const [selectInflation, setSelectInflation] = useState(1);
     const [selectLumpsum, setSelectLumpsum] = useState(1);
+    const [pageLoading, setPageLoading] = useState(false);
     const [apiLoading, setApiLoading] = useState(false);
+    // const [sip, setSip] = useState('');
+
 
     // initial get data
     useEffect(() => {
-        setApiLoading(true);
+        setPageLoading(true);
         _getGoalDetail(goalId);
     }, [goalId]);
 
@@ -80,9 +89,9 @@ export default function EmergencyFund(props) {
     }, [emergency]);
 
     // clear lumpsum amount error
-    useEffect(()=>{
+    useEffect(() => {
         setLumpsumAmountError('');
-    },[lumpsumAmount]);
+    }, [lumpsumAmount]);
 
     // handle tenure step
     function _handleSlider(step, type) {
@@ -110,18 +119,16 @@ export default function EmergencyFund(props) {
     function _handleCalculation() {
         const is_valid = validateField();
         if (is_valid) {
-            navigation.navigate('goalSummary', {
-                data: [{
-                    goalName: 'Emergency',
-                    sipAmount: emergency,
-                    lumpsumAmount: lumpsumAmount,
-                    inflation: selectInflation,
-                    selectLumpsum: selectLumpsum,
-                    tenure: tenure,
-                    riskProfile: true,
-                    goalId: goalId
-                }]
-            });
+            if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED') {
+                setApiLoading(true);
+                _setGoalInvestment();
+            } else {
+                if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'SUBMITTED') {
+                    Toast.show({ type: 'failure', text1: "Your KYC under verification. Resume investment once it is completed."});
+                } else {
+                    Toast.show({ type: 'failure', text1: "You haven't completed KYC. Verify KYC to start with investment"}); 
+                }
+            }    
         }
     }
 
@@ -155,6 +162,7 @@ export default function EmergencyFund(props) {
     async function _getGoalDetail(goalId) {
         try {
             let response = await _getGoal(goalId);
+            console.log('get goal response ::=>', JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
                 setGoalData(data);
@@ -166,15 +174,53 @@ export default function EmergencyFund(props) {
                     setSelectInflation((data.admin_configured.meta_data.inflation_rate == 6) ? 1 : 2);
                 }
                 setTimeout(() => {
-                    setApiLoading(false);
+                    setPageLoading(false);
                 }, 1000);
 
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+                setPageLoading(false);
+            }
+
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setPageLoading(false);
+        }
+    }
+
+    // API - set goal
+    async function _setGoalInvestment() {
+        params = {
+            "general_data": {
+                "image": goalData.admin_configured.icon,
+                "is_inflation_enabled": selectInflation === 1,
+                "name": goalData.admin_configured.short_name,
+                "tenure": tenure
+            },
+            "goal_id": goalId,
+            "target_value": emergency,
+            "lumpsum": {
+                "amount": lumpsumAmount
+
+            },
+            "sip": {
+                "amount":null,
+                "step_sip": 1
+            },
+        }
+        try {
+            let response = await _setGoal(params);
+            console.log('set goal response ::=>', JSON.stringify(response), params);
+            if (response.status_code == 200) {
+                setApiLoading(false);
+                navigation.navigate('goalSummary', { goal_id: goalId });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
             }
 
-        } catch (err) {
+        } catch (error) {
+            Toast.show({ type: 'failure', text1: error })
             console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }
@@ -200,7 +246,7 @@ export default function EmergencyFund(props) {
 
                     {
 
-                        (apiLoading == true) ?
+                        (pageLoading == true) ?
                             <Fragment>
                                 <ActivityIndicators />
                             </Fragment>
@@ -313,7 +359,7 @@ export default function EmergencyFund(props) {
                                 {/* handle calculation button */}
                                 <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.marginTop56]}>
                                     <PrimaryButton label={"Calculate"}
-                                        loading={null}
+                                        loading={apiLoading}
                                         onPress={() => _handleCalculation()} />
                                 </View>
                             </Fragment>

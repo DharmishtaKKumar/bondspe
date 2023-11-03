@@ -21,7 +21,6 @@ function FundAllocationCard(props) {
 
     useEffect(() => {
         setData(props.data);
-        console.log('barchart data  ::=>', props.data);
     }, [props.data])
 
     return (
