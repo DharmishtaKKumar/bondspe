@@ -12,6 +12,7 @@ import { View, Text, SafeAreaView, KeyboardAvoidingView, ScrollView, ActivityInd
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 
+// manual import
 import { Store } from "../../../Store";
 import { Service } from "../../../Service";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -98,9 +99,10 @@ export default function PersonalFinance() {
     const navigation = useNavigation();
     const isFocused= useIsFocused();
 
+    const [apiLoading, setApiLoading] = useState(false);
     const [pageLoading, setPageLoadingStatus] = useState(true);
     const [questionData, setQuestionData] = useState([]);
-    const [quizProgress, setQuizProgress] = useState(Store.getState().Reducer.QUIZ_DATA.length > 0 ? Store.getState().Reducer.QUIZ_DATA : []);
+    const [quizProgress, setQuizProgress] = useState(Store.getState().Reducer.QUIZ_DATA);
 
     const [selectedAnnualIncome, setSelectedAnnualIncome] = useState(questionData[0]?.questions[0]?.answers[0]?.answer_id ? questionData[0]?.questions[0]?.answers[0]?.answer_id : 0);
     const [outStandingLoanStatus, setOutStandingLoanStatus] = useState(questionData[0]?.questions[1]?.answers[0]?.answer_id ? questionData[0]?.questions[1]?.answers[0]?.answer_id : 0);
@@ -137,16 +139,6 @@ export default function PersonalFinance() {
         setQuizProgress(full_list);
         setSelectedAnnualIncome(item.answer_id);
     };
-
-    // function _setDefaultValue() {
-    //     if ((questionData.length > 0) && (questionData[0]?.questions[0]?.answers.length > 0)) {
-    //         console.log("SET !!! ", questionData[0]?.questions[0]?.answers[0]);
-    //         setSelectedAnnualIncome(questionData[0]?.questions[0]?.answers[0]?.answer_id);
-    //         setOutStandingLoanStatus(questionData[0]?.questions[1]?.answers[0]?.answer_id);
-    //         setMonthlySavings(questionData[0]?.questions[3]?.answers[0]?.answer_id);
-    //         setRelativesDependented(questionData[0]?.questions[4]?.answers[0]?.answer_id);
-    //     }
-    // };
 
     // Handle - outstanding loans status
     const _handleSelectOutStandingLoan = (item, q_id) => {
@@ -249,7 +241,7 @@ export default function PersonalFinance() {
         }
 
         setQuizProgress(full_list);
-        setEmergencyTimePeriod(val);
+        setEmergencyTimePeriod(Number(val));
     };
 
     // Handle - on continue
@@ -268,66 +260,75 @@ export default function PersonalFinance() {
 
         try {
             let response= await Service(get, api, params);
+            // console.log("Quizz #### =>", JSON.stringify(response));
             
             if (response.status_code == 200) {
                 let data= response.data;
                 setQuestionData(data);  // update variables
 
-                // _setDefaultValue();
-                if ((data.length > 0) && (data[0]?.questions[0]?.answers.length > 0)) {
-                    setSelectedAnnualIncome(data[0]?.questions[0]?.answers[0]?.answer_id);
-                    setOutStandingLoanStatus(data[0]?.questions[1]?.answers[0]?.answer_id);
-                    setEmergencyFundStatus(2);
-                    setMonthlySavings(data[0]?.questions[3]?.answers[0]?.answer_id);
-                    setRelativesDependented(data[0]?.questions[4]?.answers[0]?.answer_id);
-                };
+                const category_1 = data[0].questions.map((item, index) => {
+                    let defaultAnswer = null;
 
-                // set default value for progress
-                let initial_answer_list=[
-                    {
-                        question_id: data[0]?.questions[0]?.question_id,
-                        answer_id: data[0]?.questions[0]?.answers[0]?.answer_id,
-                        answer: data[0]?.questions[0]?.answers[0]?.answer,
-                    },
-                    {
-                        question_id: data[0]?.questions[1]?.question_id,
-                        answer_id: data[0]?.questions[1]?.answers[0]?.answer_id,
-                        answer: data[0]?.questions[1]?.answers[0]?.answer,
-                    },
-                    {
-                        question_id: data[0]?.questions[2]?.question_id,
-                        answer: null,
-                    },
-                    {
-                        question_id: data[0]?.questions[3]?.question_id,
-                        answer_id: data[0]?.questions[3]?.answers[0]?.answer_id,
-                        answer: data[0]?.questions[3]?.answers[0]?.answer,
-                    },
-                    {
-                        question_id: data[0]?.questions[4]?.question_id,
-                        answer_id: data[0]?.questions[4]?.answers[0]?.answer_id,
-                        answer: data[0]?.questions[4]?.answers[0]?.answer,
+                    if (item.question_type == 1) {  // [type-1] => MCQ
+
+                        for (const answer of item.answers) {
+                            if (answer.is_answer) {
+                                defaultAnswer = {
+                                    question_id: item.question_id,
+                                    answer_id: answer.answer_id,
+                                    answer: answer.answer
+                                };
+                                break; // Stop iterating once the default answer is found
+                            }
+                        }
+
+                        // update default-selected values to state variable
+                        if (item.question_id == 1) {    // set default value for 'annual_income_amount'
+                            setSelectedAnnualIncome(defaultAnswer.answer_id);
+                        } else if (item.question_id == 2) {     // set default value for 'outstanding_loan_status'
+                            setOutStandingLoanStatus(defaultAnswer.answer_id);
+                        } else if (item.question_id == 5) {     // set default value for 'monthly_savings_%'
+                            setMonthlySavings(defaultAnswer.answer_id);
+                        } else if (item.question_id == 6) {     // set default value for 'no.of_relatives_dependent_on'
+                            setRelativesDependented(defaultAnswer.answer_id);
+                        }
+                        return defaultAnswer;
+                    } else if (item.question_type == 2) {   // [type-2] => booleon with slider-value
+                        if (item.answer == null) {
+                            defaultAnswer = {
+                                question_id: item.question_id,
+                                answer: null
+                            };
+                            setEmergencyFundStatus(2);
+                            return defaultAnswer;
+                        } else {
+                            defaultAnswer = {
+                                question_id: item.question_id,
+                                answer: item.answer
+                            };
+                            setEmergencyTimePeriod(Number(item.answer));
+                            setEmergencyFundStatus(1);
+                            return defaultAnswer;
+                        };
                     }
-                ];
+                });
 
-                setQuizProgress(initial_answer_list);
-
+                setQuizProgress(category_1);
                 setPageLoadingStatus(false);
-
             } else {
                 // response fail with 400, 401, etc
                 Toast.show({ type: 'failure', text1: response.message });
-                // console.log('failed !!!', response.message);
             };
 
-            // setPageLoadingStatus(false);
+            setPageLoadingStatus(false);
         } catch (error) {
             console.log('error_in_'+api, {error});
-            // setPageLoadingStatus(false);
+            setPageLoadingStatus(false);
         }
     };
     // API  - Update: User Response for Quiz questions
     async function _updateQuizData() {
+        setApiLoading(true);
         let get= false;
         let api= 'quiz/save-answer';
         let params= {
@@ -337,25 +338,22 @@ export default function PersonalFinance() {
         try {
             let response= await Service(get, api, params);
             // console.log("update || get || response ||", JSON.stringify(response));
-            if (response.status_code == 200) {
 
-                // update redux
-                Store.dispatch({type: 'RISK_PROFILLING', payload: quizProgress})
+            if (response.status_code == 200) {
+                Store.dispatch({type: 'RISK_PROFILLING', payload: quizProgress}); // update redux
                 
-                // navigate to next screen
                 setTimeout(() => {
-                    navigation.navigate('riskAssessment', {data: questionData} );
+                    navigation.navigate('riskAssessment', {data: questionData}); // navigate to next screen after 300 MS
+                    setApiLoading(false);
                 }, 300);
             } else {
                 // response fail with 400, 401, etc
                 Toast.show({ type: 'failure', text1: response.message });
-                // console.log('failed !!!', response.message);
+                setApiLoading(false);
             };
-
-            setPageLoadingStatus(false);
         } catch (error) {
             console.log('error_in_'+api, {error});
-            setPageLoadingStatus(false);
+            setApiLoading(false);
         }
     };
 
@@ -496,7 +494,7 @@ export default function PersonalFinance() {
                             {/* save button */}
                             <View style={[Styles.marginBottom24, Styles.marginHorizontal16, Styles.marginTop32]}>
                                 <PrimaryButton label={"Save & continue"}
-                                    loading={false}
+                                    loading={apiLoading}
                                     isDisabled={false}
                                     onPress={_handleContinue} />
                             </View>

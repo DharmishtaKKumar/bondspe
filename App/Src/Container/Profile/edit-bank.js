@@ -153,7 +153,6 @@ export default function EditBank(props) {
         }
         try {
             let response = await Service(get, api, params);
-            console.log('responseeeee???', JSON.stringify(response), params)
             if (response.status_code == 200) {
                 if (response.data.mandate_url != null) {
                     navigation.navigate("webview", {

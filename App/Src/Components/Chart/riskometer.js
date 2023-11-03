@@ -7,8 +7,8 @@
  * Version : v1.1
 */
 
-import React, { useRef, memo, useState, useEffect, Fragment } from "react";
-import { View, Text, Image, FlatList, TouchableOpacity, Pressable } from 'react-native';
+import React, {  memo, useState, useEffect, Fragment } from "react";
+import { View, Text, Image,Pressable } from 'react-native';
 import { SegmentedArc } from './guage-chart';
 
 //manual imports 
@@ -16,10 +16,11 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 
 export default memo(RiskometerChart);
 function RiskometerChart(props) {
-
+    
+    // useState variable
     const [fillValue, setFillValue] = useState(props.value);
 
-    const segmentsList = props.data;
+    const SEGMENTS_DATA = props.data;
 
     useEffect(() => {
         let value_fill= props.value;
@@ -32,7 +33,7 @@ function RiskometerChart(props) {
     return (
         <View style={[{ flexGrow: 1, alignItems: 'center', justifyContent: 'center' }, (props.containerStyle) && [props.containerStyle]]}>
             <SegmentedArc
-                segments={segmentsList}
+                segments={SEGMENTS_DATA}
                 fillValue={fillValue}
                 isAnimated={true}
                 radius={83}
@@ -43,7 +44,7 @@ function RiskometerChart(props) {
                 spaceBetweenSegments={CONSTANTS.Width10} >
                     {metaData => (
                         <Pressable style={{ flexGrow: 1, justifyContent: 'flex-end', alignItems: 'flex-end' }}>
-                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize35, Styles.lineHeight48, Styles.colorBlack]}>{parseInt(metaData.fillValue/10)}</Text>
+                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize35, Styles.lineHeight48, Styles.colorBlack]}>{parseInt(metaData.fillValue)}</Text>
                         </Pressable>
                     )}
             </SegmentedArc>

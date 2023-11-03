@@ -95,7 +95,7 @@ export default function KidsEducationGoal(props) {
     // clear lumpsum amount error
     useEffect(() => {
         setLumpsumAmountError('');
-    }, [setLumpsumAmount]);
+    }, [lumpsumAmount]);
 
     // handle selected item 
     function _handleSelectItem(data, type) {
@@ -122,10 +122,10 @@ export default function KidsEducationGoal(props) {
                 setApiLoading(true);
                 _setGoalInvestment();
             } else {
-                if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'SUBMITTED') {
+                if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_SUBMITTED') {
                     Toast.show({ type: 'failure', text1: "Your KYC under verification. Resume investment once it is completed." });
                 } else {
-                    Toast.show({ type: 'failure', text1: "You haven't completed KYC. Verify KYC to start with investment" });
+                    Toast.show({ type: 'failure', text1: "You haven't completed KYC. Please complete your KYC first" });
                 }
             }
         }
@@ -207,7 +207,6 @@ export default function KidsEducationGoal(props) {
         }
         try {
             let response = await _setGoal(params);
-            console.log('set goal response ::=>', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 setApiLoading(false);
                 navigation.navigate('goalSummary', { goal_id: goalId });

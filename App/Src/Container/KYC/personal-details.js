@@ -60,6 +60,7 @@ export default function PersonalDetails(props) {
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
     const CUSTOMER_NAME = useSelector((state) => state.Reducer.USER_DATA?.name != undefined ? state.Reducer.USER_DATA?.name : null);
 
+
     // useRef variable
     const emailRef = useRef();
     const otpRef = useRef();
@@ -110,7 +111,9 @@ export default function PersonalDetails(props) {
     const [incomeError, setIncomeError] = useState('');
     const [countryData, setCountryData] = useState([]);
     const [countryId, setCountryId] = useState(251);
+    const [taxPayingCountryId, setTaxPayingCountryId] = useState(null);
     const [countryError, setCountryError] = useState('');
+    const [taxPayingCountryError, setTaxPayingCountryError] = useState('');
     const [taxRefNumber, setTaxRefNumber] = useState('');
     const [taxRefNumberError, setTaxRefNumberError] = useState('');
     const [taxProofId, setTaxProofId] = useState(null);
@@ -168,6 +171,7 @@ export default function PersonalDetails(props) {
             setSignature(SIGNUP_PROGRESS_DATA.kyc_data.signature_proof_url);
             setTaxProofId(SIGNUP_PROGRESS_DATA.kyc_data.reference_proof_id);
             setTaxRefNumber(SIGNUP_PROGRESS_DATA.kyc_data.tax_reference_number);
+            setTaxPayingCountryId(SIGNUP_PROGRESS_DATA.kyc_data.tax_country_id ? SIGNUP_PROGRESS_DATA.kyc_data.tax_country_id : null)
             setTerm(true);
         }
 
@@ -237,6 +241,11 @@ export default function PersonalDetails(props) {
         setCountryError('');
     }, [countryId]);
 
+    // clear country error
+    useEffect(() => {
+        setTaxPayingCountryError('');
+    }, [taxPayingCountryId]);
+
     // clear tax proof error
     useEffect(() => {
         setTaxProofError('');
@@ -298,7 +307,6 @@ export default function PersonalDetails(props) {
     // const handle pan
     const _handleSave = () => {
         const is_valid = validateFields();
-        console.log('is_valid status   ::=>', is_valid);
         if (is_valid) {
             _savePersonalDetails();
             setApiLoading(true);
@@ -379,9 +387,12 @@ export default function PersonalDetails(props) {
             }
         }
         if (taxPayingStatus == 1) {
-            if (taxProofId == null) {
-                setTaxProofError('Tax proof is required');
+            if (taxPayingCountryId == null) {
+                setTaxPayingCountryError('Tax paying country is required');
                 return false;
+            } else if (taxProofId == null) {
+                    setTaxProofError('Tax proof is required');
+                    return false;
             } else if (taxRefNumber.length == 0 || taxRefNumber == null) {
                 setTaxRefNumberError('Tax ref number is required');
                 taxRefNumberRef.current.focus();
@@ -500,6 +511,8 @@ export default function PersonalDetails(props) {
                 setCountryId(id.id);
             } else if (type == 4) {
                 setTaxProofId(id);
+            } else if (type == 5) {
+                setTaxPayingCountryId(id.id);
             }
         }
     }
@@ -609,7 +622,7 @@ export default function PersonalDetails(props) {
             "is_indian_tax_payer": (taxPayingStatus == 2) ? true : false,
             "reference_proof_id": taxProofId,
             "tax_reference_number": taxRefNumber,
-            "tax_country_id": countryId,
+            "tax_country_id": taxPayingCountryId,
             "country_id": countryId,
             "occupation_id": occupationId,
             "income_source_id": incomeSourceId,
@@ -619,9 +632,9 @@ export default function PersonalDetails(props) {
             "signature_proof_url": signature,
             "identity_proof_url": pan,
         }
-        // console.log('params data ::=>', params);
         try {
             let response = await Service(is_get, api, params);
+            console.log(' RES personal-details ||', {params}, JSON.stringify(response));
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
                 navigation.navigate('addressDetail', { status: isKycComplaint });
@@ -925,7 +938,14 @@ export default function PersonalDetails(props) {
                                     {
                                         (taxPayingStatus == 1) &&
                                         <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
-
+                                            <Dropdown label={'Tax paying country*'}
+                                                type={'country'}
+                                                data={countryData}
+                                                selectedId={taxPayingCountryId}
+                                                placeholder={'Select'}
+                                                error={taxPayingCountryError}
+                                                onSelect={(data, status) => _handleDropdown(data, status, 5)} />
+                                                
                                             <Dropdown label={'Tax proof*'}
                                                 type={'taxProof'}
                                                 data={userGeneralData.fatca_verification}

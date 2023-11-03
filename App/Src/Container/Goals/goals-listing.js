@@ -63,7 +63,6 @@ export default function Goals(props) {
     async function _goalList() {
         try {
             let response = await _getGoalList();
-            // console.log('Response :: ', response)
             if (response.status_code == 200) {
                 setGoals(response.data);
             } else {
@@ -76,13 +75,11 @@ export default function Goals(props) {
 
     // add goal
     async function _handleGoal(goalId) {
-        // console.log('handle goal', goalId);
         app_installation_status = await EncryptedStorage.getItem('@ACCESS_TOKEN');
         if (app_installation_status == null) {
             signOut(false);
         } else {
             navigation.navigate(goalId);
-            // console.log('goalId ::=>', goalId);
         }
     }
 
