@@ -538,6 +538,13 @@ export default function InvestmentSummary(props) {
         try {
             let response = await Service(get, api, params);
             if (response.status_code == 200) {
+                if (response.data.payment_url != null) {
+                    navigation.navigate("webview", {
+                        type: 1,
+                        url: response.data.payment_url,
+                        title: 'Payment',
+                    });
+                }
                 setApiLoading(false);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });

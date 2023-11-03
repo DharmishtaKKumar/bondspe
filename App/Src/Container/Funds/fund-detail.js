@@ -184,7 +184,6 @@ function FundDetail(props) {
     // handle investment
     const _handleInvest = () => {
         const is_valid = validateField();
-        // console.log(" VALID ||", is_valid);
         if (is_valid) {
             if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED') {
                 navigation.navigate('investmentSummary', {
