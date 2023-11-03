@@ -8,7 +8,7 @@
  *   Version : v1.1
  */
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, Keyboard } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
@@ -21,8 +21,16 @@ export default function TabHeader(props) {
 
     const navigation = useNavigation();
 
+    const [data, setData] = useState(props.notificationCount);
+
+    useEffect(() => {
+        setData(props.notificationCount);
+        console.log('notification count', data)
+    }, [])
+
+
     // user-name from redux
-    const CUSTOMER_NAME = useSelector( (state) => { 
+    const CUSTOMER_NAME = useSelector((state) => {
         if (props.type === 2) {
             return '';
         }
@@ -39,7 +47,7 @@ export default function TabHeader(props) {
     function _navigateTo() {
         navigation.navigate('notification');
     }
-    
+
     return (
         <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginHorizontal16, Styles.paddingVertical8, (props.type != 2) && Styles.marginTop16]}>
             <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter]}>
@@ -61,7 +69,7 @@ export default function TabHeader(props) {
                         :
                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack, Styles.marginLeft8]}
                             numberOfLines={1}>
-                                Hello {CUSTOMER_NAME !== null ? CUSTOMER_NAME : ''},
+                            Hello {CUSTOMER_NAME !== null ? CUSTOMER_NAME : ''},
                         </Text>
                 }
             </View>
@@ -69,14 +77,26 @@ export default function TabHeader(props) {
             {/* check notification */}
             {
                 (props.type != 2) &&
-                <View>
+                <View style={[Styles.row]}>
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         onPress={_navigateTo}>
                         <Icon name={'notification'}
                             size={CONSTANTS.Width24}
                             color={COLORS.BLACK} />
                     </TouchableOpacity>
+                    {
+                        (props.notificationCount > 0) &&
+                        <View style={[Styles.marginLeftMinus8, Styles.marginTopMinus8]}>
+                            <View style={[Styles.borderRadius100, Styles.backgroundColorBlue, Styles.paddingVertical2, Styles.paddingHorizontal8]}>
+                                <Text style={[Styles.fontSize12, Styles.lineHeight17, Styles.interRegular, Styles.textAlignCenter]}>
+                                    {props.notificationCount}
+                                </Text>
+                            </View>
+                        </View>
+                    }
+
                 </View>
+
             }
 
 

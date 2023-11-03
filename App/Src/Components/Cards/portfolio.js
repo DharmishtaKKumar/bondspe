@@ -41,6 +41,11 @@ export default function PortfolioCard(props) {
     function _handleInvestMore() {
         console.log();
     }
+
+    function _handleFundDetail() {
+        props.onPress(props.data);
+    };
+
     // INLINE COMPONENT for the card details
     const Details = (props) => {
         let value_color= Styles.colorBlack;
@@ -82,7 +87,6 @@ export default function PortfolioCard(props) {
     return (
         <View style={[Styles.width328, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
-
                 {/* image */}
                 <Image source={{uri: portfolio.icon}}
                     style={[Styles.Width32, Styles.height34]}
@@ -95,7 +99,8 @@ export default function PortfolioCard(props) {
                     </Text>
                 </View>
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    style={[Styles.paddingLeft40]}>
+                    style={[Styles.paddingLeft40]}
+                    onPress={() => _handleFundDetail()}>
                     <Icon name={'back-arrow'}
                         style={[Styles.transForm180, Styles.colorBlack]} />
                 </TouchableOpacity>

@@ -11,6 +11,7 @@ import React, { useState, createRef } from "react";
 import { View, SafeAreaView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { WebView } from "react-native-webview";
+import Toast from "react-native-toast-message";
 
 
 
@@ -51,8 +52,8 @@ export default function Webview(props) {
                     Toast.show({type: 'success', text1: 'Your mandate got created successfully'});
                     _onFinishMandate(true);
                 } else {
-                    setShowKYCStatus(true);
                     setEsignStatus(true);
+                    setShowKYCStatus(true);
                 }
             }, 1600);
         } else {
@@ -64,8 +65,8 @@ export default function Webview(props) {
                     Toast.show({type: 'failure', text1: "Failed to create mandate"});
                     _onFinishMandate(false);
                 } else {
-                    setShowKYCStatus(true);
                     setEsignStatus(false);
+                    setShowKYCStatus(true);
                 }
             }, 1600);
         }
@@ -133,7 +134,8 @@ export default function Webview(props) {
                             url = url.length > 1 && url[1].split("=");
                             url_status = url.length > 1 && url[1].split("=");
                         };
-
+                        
+                        console.log("url_status |||", url_status);
                         if (url.length > 1 && url_status == 'SUCCESS') {
                             setTimeout(() => {
                                 _showModal(url_status);
@@ -142,6 +144,7 @@ export default function Webview(props) {
                             setTimeout(() => {
                                 let url_message = url.length > 1 && url[1].split("=");
                                 url_message = url_message.length > 1 ? decodeURI(url_message[1]) : '';
+                                console.log("esign - ERR ||", url_message);
                                 setFailureMessage(url_message);
                                 _showModal(url_status);
                             }, 1200);
@@ -164,8 +167,10 @@ export default function Webview(props) {
             {
                 (showKYCStatus) &&
                 <KYCStatusModal show={showKYCStatus}
-                    status={(esignStatus == true) ? 1 : 2} // 1- Success, 2- Failure
-                    kycStatus={true} // kyc complaint or not
+                    status={(esignStatus === true) ? 1 : 2} // 1- Success, 2- Failure
+                    kycStatus={false} // kyc complaint or not
+                    title={(esignStatus === true) && 'KYC Submitted'}
+                    description={(esignStatus == true) ? 'The account creation process has been initiated and the process will take 1-3 business days time. We will notify over mail once it is completed.' : 'Faieddasd'}
                     onSelect={_handleKycModal}
                 />
             }

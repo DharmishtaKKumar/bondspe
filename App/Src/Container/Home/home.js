@@ -24,7 +24,7 @@ import { HomeBanner, Statusbar } from '../../Components/Banner';
 import { TabHeader } from '../../Components/Header';
 import { Calculator } from '../../Components/Calculator';
 import { Service } from '../../../Service';
-import { _getSignupProgress, _getGeneralData } from '../../../Helper';
+import { _getSignupProgress, _getGeneralData, _getNotificationCount } from '../../../Helper';
 import { ToastView } from "../../Components/Toast";
 
 
@@ -50,6 +50,8 @@ export default function Home() {
     const [kycData, setKycData] = useState([]);   // KYC status related data object
     const [basketData, setBasketData] = useState([]); // basket data
     const [investmentData, setInvestmentData] = useState(); // investment data
+    const [notificationCount, setNotificationCount] = useState(Store.getState().Reducer.NOTIFICATION_COUNT);
+
 
     // initial get signup progress data
     useEffect(() => {
@@ -138,6 +140,7 @@ export default function Home() {
     useEffect(() => {
         const unSubscribe = navigation.addListener('focus', () => {
             _getUserData();
+            _notificationCount();
         });
         return unSubscribe;
     }, [navigation]);
@@ -146,6 +149,10 @@ export default function Home() {
     const _getUserData = async () => {
         await _getGeneralData();
     };
+
+
+
+
 
     // handel kyc navigation
     function _handleKycNavigation(type) {
@@ -162,6 +169,14 @@ export default function Home() {
 
     }
 
+    const _notificationCount = async () => {
+        console.log('notificationCount', notificationCount)
+        let count = await _getNotificationCount();
+        // console.log('count', count)
+        setNotificationCount(count.count);
+        Store.dispatch({ type: 'NOTIFICATION', payload: count.count });
+    };
+
     // handle basket navigation
     function _handleBasketNavigation(data) {
         navigation.navigate('detail', { data: data });
@@ -175,10 +190,8 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
-            console.log('home/get api data ::=>',response);
-
+            
             if (response.status_code == 200) {
-               
                 let data = response.data;
                 let kyc_data = response.data.kyc;
 
@@ -243,7 +256,7 @@ export default function Home() {
                 onPress={() => { _handleBasketNavigation(props.data) }}
                 style={[Styles.width104, Styles.borderRadius16, Styles.paddingVertical12, Styles.paddingHorizontal8, Styles.backgroundColorBlue]}>
                 <View style={[Styles.heightWidth38, Styles.borderRadius38, Styles.backgroundColorBlur]}>
-                    {console.log(props.lastItem)}
+                    {/* {console.log(props.lastItem)} */}
                     <Image source={{ uri: props.data.icon }}
                         resizeMode='contain'
                         style={[Styles.flexOne, Styles.center]} />
@@ -280,7 +293,8 @@ export default function Home() {
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
                 {/* Header  - navigation tab =>  //? 'drawer-screen-button', 'user-name' and 'notification-button' */}
-                <TabHeader />
+                <TabHeader
+                    notificationCount={notificationCount} />
 
                 {
                     (pageLoading) ?     // fullscreen loader
@@ -324,7 +338,7 @@ export default function Home() {
                                     </View>
                             }
 
-                                {console.log('KYC data :: ',kycData)}
+                            {/* {console.log('KYC data :: ', kycData)} */}
                             {/* kyc status card */}
                             <Fragment>
                                 {

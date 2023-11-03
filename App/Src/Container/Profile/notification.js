@@ -8,79 +8,82 @@
  * Version : v1.1
 */
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, SafeAreaView } from 'react-native';
+import Toast from 'react-native-toast-message';
+import { useNavigation } from '@react-navigation/native';
 
 // manual import 
 import { Styles, CONSTANTS } from '../../../Theme';
 import { CustomHeader } from "../../Components/Header";
 import { NotificationCard } from '../../Components/Cards';
-
-
-const NOTIFICATION_DATA = [
-    {
-        title: 'Today',
-        data: [
-            {
-                id: 1,
-                title: 'Change PIN',
-                description: "Your PIN has been changed successfully.",
-                image: require('../../../Assets/images/change_pin.png')
-            },
-            {
-                id: 2,
-                title: 'Change PIN',
-                description: "Your PIN has been changed successfully.",
-                image: require('../../../Assets/images/change_pin.png')
-
-            },
-            {
-                id: 3,
-                title: 'You have new update',
-                description: "Version 2.9 was released as stable release and minor bugs were fixed.",
-                image: require('../../../Assets/images/update.png')
-
-            },
-        ],
-    },
-    {
-        title: 'Yesterday',
-        data: [
-            {
-                id: 1,
-                title: 'Change PIN',
-                description: "Your PIN has been changed successfully.",
-                image: require('../../../Assets/images/change_pin.png')
-            },
-            {
-                id: 2,
-                title: 'Change PIN',
-                description: "Your PIN has been changed successfully.",
-                image: require('../../../Assets/images/change_pin.png')
-
-            },
-            {
-                id: 3,
-                title: 'Change PIN',
-                description: "Your PIN has been changed successfully.",
-                image: require('../../../Assets/images/change_pin.png')
-
-            },
-            {
-                id: 4,
-                title: 'Change PIN',
-                description: "Your PIN has been changed successfully.",
-                image: require('../../../Assets/images/change_pin.png')
-
-            },
-
-        ],
-    },
-];
-
+import { Service } from '../../../Service';
 
 
 export default function Notification() {
+
+    const navigation = useNavigation();
+
+    const [notification, setNotification] = useState([]);
+    const [pageNum, setPageNum] = useState(1);
+
+
+    useEffect(() => {
+        _notificationList();
+        _readNotification();
+    }, [])
+
+    const _handleNotification = (data) => {
+        console.log('_handleNotification', JSON.stringify(data))
+        if (data.notification_type == 1) {
+            navigation.navigate('orderDetail');
+        }
+    }
+
+    // API - get notifications list
+    async function _notificationList() {
+        let get = false;
+        let api = 'notification/list';
+        let params = {
+            page_num: pageNum,
+        };
+
+        try {
+            let response = await Service(get, api, params);
+            console.log('list response', JSON.stringify(response));
+            if (response.status_code == 200) {
+                setNotification([...notification, ...response.data]);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (err) {
+            // console.log('err', err);
+        }
+    };
+
+
+    // API - read notification
+    async function _readNotification() {
+        let get = false;
+        let api = 'notification/read';
+        let params = {
+            notification_id: null,
+        };
+
+        try {
+            let response = await Service(get, api, params);
+            console.log('read notification response', response, params);
+            if (response.status_code == 200) {
+            } else {
+                if (response.status_code == 400) {
+                }
+            }
+        } catch (err) {
+            // console.log('err', err);
+        }
+    };
+
+
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -91,7 +94,8 @@ export default function Notification() {
 
             {/* notification card */}
             <NotificationCard
-                data={NOTIFICATION_DATA} />
+                data={notification}
+                onPress={_handleNotification} />
 
         </SafeAreaView>
     )

@@ -70,8 +70,8 @@ export default function OrderFilterModal(props) {
     //useState variables
     const [visible, setVisible] = useState(props.show);
     const [selectedGoal, setSelectedGoal] = useState(null);
-    const [selectedPayment, setSelectedPayment] = useState(null);
-    const [selectedType, setSelectedType] = useState(null);
+    const [selectedPayment, setSelectedPayment] = useState([null]);
+    const [selectedType, setSelectedType] = useState([null]);
     const [apiLoading, setApiLoading] = useState(false);
     const [selectedId, setSelectedId] = useState(props.selectedId);
     const [data, setData] = useState(props.data);
@@ -85,13 +85,31 @@ export default function OrderFilterModal(props) {
     // handle selection of tab id
     useEffect(() => {
         setSelectedId(props.selectedId);
+        let selected_filter_data= props.selectedId;
+
+        if (selected_filter_data != null) {
+
+            // set order type     
+            if (selected_filter_data?.order_type?.length > 0) {
+                setSelectedType(selected_filter_data?.order_type);
+            } else {
+                setSelectedType([null]);
+            }
+    
+            // set payment type
+            if (selected_filter_data?.payment_status?.length > 0) {
+                setSelectedPayment(selected_filter_data?.payment_status);
+            } else {
+                setSelectedPayment([null]);
+            }
+        }
     }, [props.selectedId]);
 
     // handle selection payment status filter
     const _onSelectPayment = (id, is_active) => {
         //selection of All 
         if (id == null) {
-            setSelectedPayment(null);
+            setSelectedPayment([null]);
             return false;
         }
         if (is_active == true) {
@@ -100,7 +118,7 @@ export default function OrderFilterModal(props) {
             let new_arr = (selectedPayment != null && selectedPayment.length > 0) ? [...selectedPayment] : [];
             new_arr.splice(item_id, 1);
 
-            new_arr.length == 0 ? setSelectedPayment(null) : setSelectedPayment(new_arr);
+            new_arr.length == 0 ? setSelectedPayment([null]) : setSelectedPayment(new_arr);
         } else {
             //selection of ids
             let new_arr = (selectedPayment != null && selectedPayment.length > 0) ? [...selectedPayment] : [];
@@ -109,7 +127,7 @@ export default function OrderFilterModal(props) {
                 new_arr.splice(0, 1);
             }
             new_arr.push(id);
-            new_arr.length == data.payment_status.length - 1 ? setSelectedPayment(null) : setSelectedPayment(new_arr);
+            new_arr.length == data.payment_status.length - 1 ? setSelectedPayment([null]) : setSelectedPayment(new_arr);
         }
     }
 
@@ -145,7 +163,7 @@ export default function OrderFilterModal(props) {
     const _onSelectType = (id, is_active) => {
        //selection of All 
         if (id == null) {
-            setSelectedType(null);
+            setSelectedType([null]);
             return false;
         }
         if (is_active == true) {
@@ -154,7 +172,7 @@ export default function OrderFilterModal(props) {
             let new_arr = (selectedType != null && selectedType.length > 0) ? [...selectedType] : [];
             new_arr.splice(item_id, 1);
 
-            new_arr.length == 0 ? setSelectedType(null) : setSelectedType(new_arr);
+            new_arr.length == 0 ? setSelectedType([null]) : setSelectedType(new_arr);
         } else {
             //selection of ids
             let new_arr = (selectedType != null && selectedType.length > 0) ? [...selectedType] : [];
@@ -163,7 +181,7 @@ export default function OrderFilterModal(props) {
                 new_arr.splice(0, 1);
             }
             new_arr.push(id);
-            new_arr.length == data.order_type.length - 1 ? setSelectedType(null) : setSelectedType(new_arr);
+            new_arr.length == data.order_type.length - 1 ? setSelectedType([null]) : setSelectedType(new_arr);
         }
     }
 
@@ -181,7 +199,7 @@ export default function OrderFilterModal(props) {
     function _handleApplyButton() {
         // props.onChangeFilter(selectedId);
         props.onChangeFilter({
-            goals: (selectedGoal != null && selectedGoal.length > 0) ? selectedGoal : null,
+            // goals: (selectedGoal != null && selectedGoal.length > 0) ? selectedGoal : null,
             payment_status: (selectedPayment != null && selectedPayment.length > 0) ? selectedPayment : null,
             order_type: (selectedType != null && selectedType.length > 0) ? selectedType : null,
         });
@@ -220,8 +238,9 @@ export default function OrderFilterModal(props) {
                         bounces={false}>
 
                         {/* goal list */}
-                        {
-                            (data.goals && data.goals.length > 0) &&
+                        {   // ======> PHASE-2  <======
+                            // (data.goals && data.goals.length > 0) &&
+                            false &&
                                 <>
                                     <View style={[Styles.paddingTop16, Styles.paddingBottom8]}>
                                         <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.poppinsMedium]}>

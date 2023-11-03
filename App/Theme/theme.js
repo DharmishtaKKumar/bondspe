@@ -879,7 +879,6 @@ export default StyleSheet.create({
 	marginTopMinus8: {
 		...BASE.marginTopMinus8
 	},
-
 	marginTopMinus14: {
 		...BASE.marginTopMinus14
 	},
@@ -1002,6 +1001,9 @@ export default StyleSheet.create({
 	},
 
 	// margin left
+	marginLeftMinus8: {
+		...BASE.marginLeftMinus8
+	},
 	marginLeft2: {
 		...BASE.marginLeft2
 	},

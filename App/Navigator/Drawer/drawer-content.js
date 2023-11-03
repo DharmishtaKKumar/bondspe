@@ -37,7 +37,8 @@ export default function DrawerContent({ navigation }) {
     const [logStatus, setLogStatus] = useState(false);
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
 
-   
+
+
     // scroll to top
     useEffect(() => {
         if (isDrawerOpen) {
@@ -194,12 +195,15 @@ export default function DrawerContent({ navigation }) {
 
 
                     {/* Reports */}
-                    <DrawerItem label={'Reports'}
-                        navigationId={'reports'}
-                        icon={'reports'} />
+                    {
+                        (SIGNUP_PROGRESS_DATA.kyc_data != undefined ? SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED' : null) &&
+                        <DrawerItem label={'Reports'}
+                            navigationId={'reports'}
+                            icon={'reports'} />
+                    }
 
-                    {/* Bank Accounts */}
-                    <DrawerItem label={'Risk profiling'}    //? commented for production
+                    {/* Risk profiling */}
+                    {/* <DrawerItem label={'Risk profiling'}    //? commented for production
                         navigationId={'personalFinance'}
                         icon={'manage-risk'} />
 

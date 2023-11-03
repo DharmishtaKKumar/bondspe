@@ -69,7 +69,7 @@ export default function NomineeDetail(props) {
     const NOMINEE_MINOR_RELATIONSHIP_DATA = useSelector((state) => state.Reducer.USER_KYC_DATA.nominee_minor_relation ? state.Reducer.USER_KYC_DATA.nominee_minor_relation : []);
 
     //useState variables
-    const [is_kyc_complaint, set_kyc_complaint] = useState(props.route.params.status);
+    const [is_kyc_complaint, set_kyc_complaint] = useState(SIGNUP_PROGRESS_DATA.kyc_data?.is_kyc_compliant);
     const [apiLoading, setApiLoading] = useState(false);
     const [optInNominee, setOptInNominee] = useState(1);
     const [nomineeData, setNomineeData] = useState([]);
@@ -79,7 +79,7 @@ export default function NomineeDetail(props) {
 
 
     useEffect(() => {
-        console.log('this is sign up data ::=>', SIGNUP_PROGRESS_DATA);
+        // console.log('this is sign up data ::=>', SIGNUP_PROGRESS_DATA);
         if (optInNominee === 1) {
             if (NOMINEE_DATA != null && NOMINEE_DATA.length > 0) {
                 setNomineeData([...NOMINEE_DATA]);
@@ -87,6 +87,10 @@ export default function NomineeDetail(props) {
             } else {
                 setNomineeData([...EMPTY_NOMINEE]);
                 // nomineeRef.current = [...EMPTY_NOMINEE]
+            }
+
+            if (NOMINEE_DATA.length == 0) {
+                setOptInNominee(2);
             }
         };
     }, [])
@@ -272,7 +276,7 @@ export default function NomineeDetail(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('responsee nomineee', JSON.stringify(response))
+            console.log('responsee nomineee',{params}, JSON.stringify(response))
 
             if (response.status_code == 200) {
 

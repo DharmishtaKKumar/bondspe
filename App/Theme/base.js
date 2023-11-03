@@ -971,6 +971,9 @@ export default StyleSheet.create({
 	},
 
 	// marginLeft
+	marginLeftMinus8: {
+		marginLeft: CONSTANTS.WidthMinus8
+	},
 	marginLeft2: {
 		marginLeft: CONSTANTS.Width2
 	},
