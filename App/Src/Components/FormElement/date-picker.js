@@ -112,7 +112,7 @@ export default function DatePicker(props) {
                 <CustomCalender show={calendarVisible}
                     dateSelected={selectedDate}
                     selectedType={props.type}
-                    initialDate={maxDate}   // to show 18 years ago
+                    initialDate={(props.switchInitialDate === true) ? minDate : maxDate}   // to show 18 years ago
                     maxDate={maxDate}   // to avoid selecting under 18 years
                     minDate={minDate}
                     onClose={_closeCalendar}

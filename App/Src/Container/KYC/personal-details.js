@@ -146,6 +146,7 @@ export default function PersonalDetails(props) {
     // set initial data
     useEffect(() => {
         if (SIGNUP_PROGRESS_DATA.current_step > 0) {
+            setKycComplaint(SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant);
             setVerifiedUser(SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified);
             setEmail(SIGNUP_PROGRESS_DATA.kyc_data.email);
             setOldEmail(SIGNUP_PROGRESS_DATA.kyc_data.email);
@@ -169,11 +170,12 @@ export default function PersonalDetails(props) {
             setTaxRefNumber(SIGNUP_PROGRESS_DATA.kyc_data.tax_reference_number);
             setTerm(true);
         }
-        
+
         if (SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified == true || SIGNUP_PROGRESS_DATA.kyc_data.status === 'OTP_REQUESTED') {
             setEditButtonStatus(true);
             setEmail(SIGNUP_PROGRESS_DATA.kyc_data.email);
         }
+        console.log("SIGNUP_PROGRESS_DATA  ====>>", JSON.stringify(SIGNUP_PROGRESS_DATA));
     }, [SIGNUP_PROGRESS_DATA]);
 
 

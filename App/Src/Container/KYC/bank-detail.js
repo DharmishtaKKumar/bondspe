@@ -56,7 +56,7 @@ export default function BankDetails(props) {
     // const bankProofList= useSelector( (state) =>  state.Reducer.USER_KYC_DATA.bank_account_types ? state.Reducer.USER_KYC_DATA.bank_account_types : [] );
 
     //useState variables
-    const [isKycComplaint, setKycComplaint] = useState(props.route.params.status);
+    const [isKycComplaint, setKycComplaint] = useState(signUpProgessData.kyc_data?.is_kyc_compliant);
     const [apiLoading, setApiLoading] = useState(false);
     const [focusId, setFocusId] = useState('');
 
@@ -213,7 +213,7 @@ export default function BankDetails(props) {
             console.log('response of bank?????', response)
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
-                navigation.navigate('nomineeDetail', { status: isKycComplaint });
+                navigation.navigate('nomineeDetail', {params}, { status: isKycComplaint });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
                 // Alert.alert(`Failed ${response.status_code}`, response.message);

@@ -202,10 +202,10 @@ export default function DrawerContent({ navigation }) {
                             icon={'reports'} />
                     }
 
-                    {/* Bank Accounts */}
+                    {/* Risk profiling */}
                     {/* <DrawerItem label={'Risk profiling'}    //? commented for production
                         navigationId={'personalFinance'}
-                        icon={'manage-risk'} /> */}
+                        icon={'manage-risk'} />
 
                     {/* calculator */}
                     <DrawerItem label={'Calculator'}

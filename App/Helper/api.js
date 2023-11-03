@@ -34,6 +34,7 @@ export async function _getSignupProgress() {
 
             if (response.status_code === 200) {
                 Store.dispatch({ type: 'SIGNUP_PROGRESS', data: response.data });
+
             };
             resolve(response);
 
@@ -69,7 +70,6 @@ export async function _getProfile(token) {
 
 // API - Get goal
 export async function _getGoal(id) {
-    console.log('goal id ::=>',id);
     return new Promise(async (resolve) => {
         let get = false;
         let api = 'goal/get';
@@ -84,7 +84,48 @@ export async function _getGoal(id) {
             };
             resolve(response);
         } catch (err) {
-            console.log('catch_err || _getProfile', err);
+            console.log('catch_err || _getGoal', err);
+            resolve({ 'status': 'error' });
+        }
+    });
+}
+
+// API - Get goal detail
+export async function _getGoalDetail(id) {
+    console.log('goal id  ::=>', id);
+    return new Promise(async (resolve) => {
+        let get = false;
+        let api = 'goal/detail';
+        let params = {
+            "goal_id":id
+        };
+        try {
+            let response = await Service(get, api, params);
+            if (response.status_code === 200) {
+                resolve(response);
+            };
+            resolve(response);
+        } catch (err) {
+            console.log('catch_err || _getGoalDetail', err);
+            resolve({ 'status': 'error' });
+        }
+    });
+}
+
+// API -  set goal
+export async function _setGoal(params) {
+    console.log('set goal params ::=>', params);
+    return new Promise(async (resolve) => {
+        let get = false;
+        let api = 'goal/set';
+        try {
+            let response = await Service(get, api, params);
+            if (response.status_code === 200) {
+                resolve(response);
+            };
+            resolve(response);
+        } catch (err) {
+            console.log('catch_err || _setGoal', err);
             resolve({ 'status': 'error' });
         }
     });
@@ -92,7 +133,7 @@ export async function _getGoal(id) {
 
 // API- Get 2FA OTP
 export async function _get2FAOtp(type) {
-    let investment_type= (type == 'Basket' || type == 'Goal' ) ? 'Goal' : type;
+    let investment_type = (type == 'Basket' || type == 'Goal') ? 'Goal' : type;
     return new Promise(async (resolve) => {
         let get = false;
         let api = 'consent/generate-2fa';
@@ -106,7 +147,7 @@ export async function _get2FAOtp(type) {
             };
             resolve(response);
         } catch (err) {
-            console.log('catch_err || _getProfile', err);
+            console.log('catch_err || _get2FAOtp', err);
             resolve({ 'status': 'error' });
         }
     });

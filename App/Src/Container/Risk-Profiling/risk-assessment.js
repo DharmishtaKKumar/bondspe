@@ -10,6 +10,7 @@
 import React, { useState, useRef } from "react";
 import { View, Text, SafeAreaView, KeyboardAvoidingView, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import Toast from "react-native-toast-message";
 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { CustomHeader } from "../../Components/Header";
@@ -17,6 +18,7 @@ import { Statusbar } from "../../Components/Banner";
 import { KYCStepProgressCard } from "../../Components/Cards";
 import { RadioGroup, SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
+import { ToastView } from "../../Components/Toast";
 
 // radio button data
 const RISK_RADIO_DATA = [
@@ -55,7 +57,7 @@ export default function RiskAssessment(props) {
 
     const [selectedRiskStatus, setSelectedRiskStatus] = useState(quizData[1].questions[0].answers[1].answer_id);
     const [onDropOfStock, setOnDropOfStock] = useState(quizData[1].questions[1].answers[1].answer_id);
-    const [dropOfStock, setDropOfStock] = useState(STOCK_DROPPING_RADIO_DATA[1].id);
+    // const [dropOfStock, setDropOfStock] = useState(STOCK_DROPPING_RADIO_DATA[1].id);
 
 
 console.log("NEW !!!!!!!", JSON.stringify(quizData[1]));
@@ -141,8 +143,11 @@ console.log("NEW !!!!!!!", JSON.stringify(quizData[1]));
                         {/* on stock going down consistently */}
                         <RadioGroup hasPrefix={true}
                             prefixValue={'2. '}
-                            label={'Consider your stock investment going down consistently for three weeks time? What will you do?'}
-                            data={STOCK_DROPPING_RADIO_DATA}
+                            label={quizData[1].questions[1].question}
+                            data={quizData[1].questions[1].answers}
+                            type={quizData[1].questions[1].question_id}
+                            itemLabel={'answer'}
+                            itemid={'answer_id'}
                             numColumns={2}
                             selectedItem={onDropOfStock}
                             itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
@@ -150,7 +155,7 @@ console.log("NEW !!!!!!!", JSON.stringify(quizData[1]));
                             onSelectItem={_handleSelectOnDropOfStock} />
 
                         {/* on stock going down consistently */}
-                        <RadioGroup hasPrefix={true}
+                        {/* <RadioGroup hasPrefix={true}
                             prefixValue={'3. '}
                             label={'Consider your stock investment going down consistently for three weeks time? What will you do?'}
                             data={STOCK_DROPPING_RADIO_DATA}
@@ -158,8 +163,9 @@ console.log("NEW !!!!!!!", JSON.stringify(quizData[1]));
                             selectedItem={dropOfStock}
                             itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
                             textStyle={[Styles.interMedium]}
-                            onSelectItem={_handleSelectDropOfStock} />
+                            onSelectItem={_handleSelectDropOfStock} /> */}
 
+                </ScrollView>
                     {/* save button */}
                     <View style={[Styles.marginBottom24, Styles.marginHorizontal16, Styles.marginTop32]}>
                         <PrimaryButton label={"Save & continue"}
@@ -167,10 +173,10 @@ console.log("NEW !!!!!!!", JSON.stringify(quizData[1]));
                             isDisabled={false}
                             onPress={_handleContinue} />
                     </View>
-                </ScrollView>
             </KeyboardAvoidingView>
 
-
+            {/* toast view */}
+            <ToastView />
         </SafeAreaView>
     )
 }

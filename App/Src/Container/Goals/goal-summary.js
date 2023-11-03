@@ -10,6 +10,7 @@
 import React, { useState, useRef, Fragment } from "react";
 import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import Toast from 'react-native-toast-message';
 
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -21,30 +22,10 @@ import { _formatToRupees } from "../../../Helper/converter";
 import { FundAllocationCard } from "../../Components/Cards";
 import { RiskometerChart } from "../../Components/Chart";
 import { MFTable } from "../../Components/Table";
-import { Service } from "../../../Service";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
+import { _getGoalDetail, _setGoal } from "../../../Helper/api";
+import { ToastView } from '../../Components/Toast';
 
-// demo data
-const DEMO_DATA = [
-    {
-        id: 1,
-        label: 'Large cap',
-        allocation: '45',
-        colour: '#1C359F'
-    },
-    {
-        id: 2,
-        label: 'Mid cap',
-        allocation: '25',
-        colour: '#8B9EEB'
-    },
-    {
-        id: 3,
-        label: 'Small cap',
-        allocation: '30',
-        colour: '#C5CEF5'
-    }
-];
 
 // guage chart data
 const GUAGE_CHART_DATA = [
@@ -69,39 +50,7 @@ const GUAGE_CHART_DATA = [
 ];
 
 
-// fund allocation data
-const FUND_ALLOCATION_DATA = [
-    {
-        id: 1,
-        fundName: 'Franklin India Flex cap Fund Direct Growth',
-        allocation: '40',
-        amount: '40000'
-    },
-    {
-        id: 2,
-        fundName: 'Union Flex Cap Fund Direct Growth',
-        allocation: '25',
-        amount: '25000'
-    },
-    {
-        id: 3,
-        fundName: 'Franklin India Flex cap Fund Direct Growth',
-        allocation: '15',
-        amount: '15000'
-    },
-    {
-        id: 4,
-        fundName: 'Franklin India Flex cap Fund Direct Growth',
-        allocation: '40',
-        amount: '40000'
-    },
-    {
-        id: 5,
-        fundName: 'Franklin India Flex cap Fund Direct Growth',
-        allocation: '40',
-        amount: '40000'
-    },
-]
+
 
 export default function GoalSummary(props) {
 
@@ -115,25 +64,24 @@ export default function GoalSummary(props) {
 
 
     // useState variables
-    const [goalData, setGoalData] = useState('');
+    const [pageLoading, setPageLoading] = useState(false);
     const [apiLoading, setApiLoading] = useState(false);
-    const [data, setData] = useState(props.route.params.data[0]);
-    const [goalId, setGoalId] = useState(props.route.params.data[0].goalId);
-    const [targetValue, setTargetValue] = useState(props.route.params.data[0].sipAmount);
-    const [riskProfile, setRiskProfile] = useState(false);
-    const [lumpsumAmount, setLumpsumAmount] = useState(props.route.params.data[0].lumpsumAmount);
-    const [tenure, setTenure] = useState(props.route.params.data[0].tenure);
-    const [inflation, setInflation] = useState(props.route.params.data[0].inflation);
+    const [goalData, setGoalData] = useState('');
+    const [goalId, setGoalId] = useState(props.route.params.goal_id);
+    const [riskProfile, setRiskProfile] = useState(null);
+    const [lumpsumAmount, setLumpsumAmount] = useState(5000);
+    const [tenure, setTenure] = useState(1);
     const [focusId, setFocusId] = useState('');
-    const [sipAmount, setSipAmount] = useState();
+    const [sipAmount, setSipAmount] = useState(10000);
+    const [calculateSip, setCalculateSip] = useState(10000);
     const [sipAmountError, setSipAmountError] = useState('');
     const [lumpsumAmountError, setLumpsumAmountError] = useState('');
     const [riskScoreValue, setRiskScoreValue] = useState(73);
 
 
     useState(() => {
-        setApiLoading(true);
-        _calculateSip();
+        setPageLoading(true);
+        _getGoalInfo(props.route.params.goal_id)
     }, []);
 
     // text input functions for focus
@@ -153,23 +101,21 @@ export default function GoalSummary(props) {
     }
 
 
-    // handle amount selection
-    function _handleAmount(amount) {
-        setLumpsumAmount(amount);
-    }
+    // handle calculation
 
     // handle calculation
     function _handleInvestNow() {
-        navigation.navigate('investmentSummary', {
-            type: 'Goal',
-            goal_id: goalId,
-            lumpsum: parseInt(lumpsumAmount) || 0,
-            sip: parseInt(sipAmount) || 0,
-        });
+        const is_valid = validateField();
+        if (is_valid) {
+            setApiLoading(true);
+            _setGoalInvestment();
+        }
     }
+
 
     // handle profile risk 
     function _handleProfileRisk() {
+        navigation.navigate('personalFinance');
         console.log('handle profile risk');
     }
 
@@ -178,42 +124,80 @@ export default function GoalSummary(props) {
         navigation.navigate('fundDetail', { data: data, status: true });
     }
 
-    // API - Get calculate sip
-    async function _calculateSip() {
-        let get = false;
-        let api = 'goal/calculate-sip';
-        let params = {
-            goal_type_id: goalId,
-            target_value: targetValue,
-            tenure: tenure,
-            is_inflation_enabled: inflation === 1,
-            lumpsum: lumpsumAmount,
-        };
+    // validate field
+    const validateField = () => {
+        if (Number(sipAmount) === 0 && Number(lumpsumAmount) == 0) {
+            Toast.show({ type: 'failure', text1: "Sip or Lumpsum amount is required" });
+            return false;
+        }
+        return true;
+    }
 
-
+    // API - get goal detail
+    async function _getGoalInfo(goalId) {
         try {
-            let response = await Service(get, api, params);
-
-            console.log('goal calculate sip ::=>', response.data);
+            let response = await _getGoalDetail(goalId);
+            console.log('get goal response ::=>', JSON.stringify(response));
             if (response.status_code == 200) {
-                setGoalData(response.data);
-                setRiskProfile((response.data.risk_score == null) ? true : false);
-                setSipAmount(response.data.sip);
-                setTenure(response.data.tenure);
-                setLumpsumAmount(response.data.lumpsum);
-                setApiLoading(false);
+                let data = response.data;
+                setGoalData(data);
+                setRiskProfile(data.risk_score);
+                setSipAmount(data.sip);
+                setLumpsumAmount(data.lumpsum);
+                setTenure(data.tenure);
+                setPageLoading(false);
             } else {
-                setApiLoading(false);
                 Toast.show({ type: 'failure', text1: response.message });
+                setPageLoading(false);
+            }
+
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setPageLoading(false);
+        }
+    }
+
+    // API - set goal
+    async function _setGoalInvestment() {
+        params = {
+            "general_data": {
+                "image": goalData.icon,
+                "is_inflation_enabled": goalData.inflation === 6,
+                "name": goalData.name,
+                "tenure": tenure
+            },
+            "goal_id": goalId,
+            "target_value": goalData.target_value,
+            "lumpsum": {
+                "amount": lumpsumAmount
+
+            },
+            "sip": {
+                "amount": sipAmount,
+                "step_sip": 1
+            },
+        }
+        try {
+            let response = await _setGoal(params);
+            console.log('set goal response ::=>', JSON.stringify(response), params);
+            if (response.status_code == 200) {
+                setApiLoading(false);
+                navigation.navigate('investmentSummary', { goal_id: goalId ,type:'Goal'});
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+                setApiLoading(false);
             }
 
         } catch (error) {
-            console.log('err', error);
-            Toast.show({ type: 'failure', text1: error });
+            Toast.show({ type: 'failure', text1: error })
+            console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }
-
     }
+
+
+
+
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -236,7 +220,7 @@ export default function GoalSummary(props) {
                     <Fragment>
 
                         {
-                            (apiLoading) ?
+                            (pageLoading) ?
                                 <Fragment>
                                     <ActivityIndicators />
                                 </Fragment>
@@ -248,38 +232,37 @@ export default function GoalSummary(props) {
                                         {/* home goal card */}
                                         <View style={[Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop4]}>
                                             <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                                <Image source={require('../../../Assets/images/home_goal.png')}
+                                                <Image source={{ uri: goalData.icon }}
                                                     resizeMode="contain"
                                                     style={[Styles.heightWidth44]} />
 
                                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.marginLeft8]}>
-                                                    Life goal: {data.goalName}
+                                                    Life goal: {goalData.name}
                                                 </Text>
                                             </View>
 
-                                            {(riskProfile) &&
-                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.colorBlack, Styles.marginTop16]}>
-                                                    Recommended SIP amount
-                                                </Text>
-                                            }
-                                            <Text style={[Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, (riskProfile) ? [Styles.marginTop4, Styles.poppinsRegular] : [Styles.poppinsMedium, Styles.marginTop8]]}>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.colorBlack, Styles.marginTop16]}>
+                                                Recommended SIP amount
+                                            </Text>
+
+                                            <Text style={[Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, Styles.marginTop4, Styles.poppinsRegular]}>
                                                 Lorem Ipsum is simply dummy text of the
                                                 suggest a monthly SIP amount,
                                             </Text>
                                             <Text style={[Styles.interSemiBold, Styles.fontSize24, Styles.colorBlue, Styles.marginTop8, Styles.lineHeight28]}>
                                                 ₹ {''}
-                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize24, Styles.lineHeight28,]}>{_formatToRupees(sipAmount)}</Text>
-                                                {(riskProfile) &&
-                                                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.colorLiteLightGrey]}>
-                                                        /per month
-                                                    </Text>}
+                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize24, Styles.lineHeight28,]}>{_formatToRupees(goalData.sip)}</Text>
+
+                                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.colorLiteLightGrey]}>
+                                                    /per month
+                                                </Text>
 
                                             </Text>
                                         </View>
 
                                         {/* check now profile rise */}
 
-                                        {(!riskProfile) &&
+                                        {(riskProfile == null) &&
                                             <View style={[Styles.backgroundColorLavenderBlush, Styles.borderRadius16, Styles.marginTop28]}>
                                                 <View style={[Styles.row, Styles.spaceBetween,]}>
                                                     <View style={[Styles.marginTop16, Styles.marginLeft16]}>
@@ -294,9 +277,8 @@ export default function GoalSummary(props) {
                                                         {/* handle profile risk button */}
                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                             onPress={_handleProfileRisk}
-                                                            style={[Styles.height30, Styles.width99, Styles.borderRadius16, Styles.backgroundColorBlue,
-                                                            Styles.center, Styles.marginTop24, Styles.marginBottom16]}>
-                                                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorWhite]}>
+                                                            style={[Styles.height30, Styles.width99, Styles.borderRadius16, Styles.backgroundColorBlue, Styles.marginTop24, Styles.marginBottom16, Styles.center]}>
+                                                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorWhite, Styles.textAlignCenter]}>
                                                                 Check now
                                                             </Text>
                                                         </TouchableOpacity>
@@ -372,11 +354,11 @@ export default function GoalSummary(props) {
                                         </View>
 
                                         {/* fund allocation card */}
-                                        {(riskProfile) &&
+                                        {(riskProfile != null) &&
                                             <View>
 
                                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18,
-                                                Styles.colorBlack, Styles.marginBottom16]}>
+                                                Styles.colorBlack, Styles.marginBottom16, Styles.paddingTop4]}>
                                                     Your risk score
                                                 </Text>
 
@@ -402,7 +384,7 @@ export default function GoalSummary(props) {
 
                                                 {/* Progress Bar */}
                                                 <View style={[Styles.width328, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.center]}>
-                                                    <FundAllocationCard data={DEMO_DATA}
+                                                    <FundAllocationCard data={goalData.graph_data?.allocation}
                                                         enableHorizontalMargin={true} />
                                                 </View>
 
@@ -410,7 +392,7 @@ export default function GoalSummary(props) {
                                                 {/* fund allocation card */}
 
                                                 <View style={[Styles.marginTop16]}>
-                                                    <MFTable data={FUND_ALLOCATION_DATA}
+                                                    <MFTable data={goalData.suggestion?.data[0].data}
                                                         type={1} />
                                                 </View>
 
@@ -423,14 +405,20 @@ export default function GoalSummary(props) {
                                     <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.paddingTop36]}>
                                         <PrimaryButton label={"Invest now"}
                                             loading={null}
-                                            onPress={() => _handleInvestNow()} />
+                                            onPress={_handleInvestNow} />
                                     </View>
                                 </Fragment>
 
                         }
                     </Fragment>
                 </ScrollView>
+
+                {/* toast view */}
+                <ToastView />
+
             </KeyboardAvoidingView>
+
+
         </SafeAreaView>
     )
 }

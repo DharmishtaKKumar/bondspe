@@ -48,6 +48,15 @@ export default function KYCStatusCard(props) {
                     setBackgroundColor(COLORS.HONEYDEW);
                     setBtnBackgroundColor(COLORS.DARK_GREEN);
                     break;
+                case 4:
+                    setIcon('info-circle');
+                    setIconColor(COLORS.OCEAN_BLUE);
+                    setLabel('You request is under review. As soon as the status changes, you will be notified');
+                    setButtonLabel('Explore now');
+                    setLabelColor(COLORS.OCEAN_BLUE)
+                    setBackgroundColor(COLORS.ALICE_BLUE);
+                    setBtnBackgroundColor(COLORS.OCEAN_BLUE);
+                    break;
                 case 1:
                     setIcon('danger');
                     setIconColor(COLORS.ORANGE_PEEL);
@@ -58,13 +67,13 @@ export default function KYCStatusCard(props) {
                     setBtnBackgroundColor(COLORS.ORANGE_PEEL);
                     break;
                 case 3:
-                    setIcon('info-circle');
-                    setIconColor(COLORS.OCEAN_BLUE);
-                    setLabel('You request is under review. As soon as the status changes, you will be notified');
-                    setButtonLabel('Explore now');
-                    setLabelColor(COLORS.OCEAN_BLUE)
-                    setBackgroundColor(COLORS.ALICE_BLUE);
-                    setBtnBackgroundColor(COLORS.OCEAN_BLUE);
+                    setIcon('close-circle');
+                    setIconColor(COLORS.TOMATO_RED);
+                    setLabel('KYC verification request got rejected');
+                    setButtonLabel('Update');
+                    setLabelColor(COLORS.TOMATO_RED)
+                    setBackgroundColor(COLORS.LIGHT_WARNING_RED);
+                    setBtnBackgroundColor(COLORS.TOMATO_RED);
                     break;
                 case 2:
                     setIcon('e-sign');
@@ -90,20 +99,20 @@ export default function KYCStatusCard(props) {
     }, [props.type]);
 
     return (
-        <View style={[Styles.marginHorizontal16,Styles.marginTop16, Styles.borderRadius16, { backgroundColor }]}>
+        <View style={[Styles.marginHorizontal16,Styles.marginTop16, Styles.borderRadius15, Styles.overFlow, { backgroundColor }, Styles.height64, Styles.borderRadius15]}>
             <View style={[Styles.row, Styles.spaceBetween, Styles.padding16, Styles.alignItemsCenter]}>
                 <View style={[Styles.row]}>
                     <Icon name={icon}
                         size={CONSTANTS.Width20}
                         color={iconColor} />
 
-                    <Text style={[(type != 3) && Styles.Width130, Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.marginLeft8, { color: labelColor }]}>
+                    <Text style={[(type != 4) && Styles.Width130, Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.marginLeft8, { color: labelColor }]}>
                         {label}
                     </Text>
                 </View>
 
                 {
-                    (type != 3) &&
+                    (type != 4) &&
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         style={[Styles.center, Styles.borderRadius32, Styles.paddingHorizontal16, Styles.paddingVertical8,
                         { backgroundColor: btnBackgroundColor }]}
