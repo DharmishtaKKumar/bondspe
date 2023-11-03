@@ -283,14 +283,46 @@ export default function PersonalFinance() {
                         }
 
                         // update default-selected values to state variable
-                        if (item.question_id == 1) {    // set default value for 'annual_income_amount'
-                            setSelectedAnnualIncome(defaultAnswer.answer_id);
-                        } else if (item.question_id == 2) {     // set default value for 'outstanding_loan_status'
-                            setOutStandingLoanStatus(defaultAnswer.answer_id);
-                        } else if (item.question_id == 5) {     // set default value for 'monthly_savings_%'
-                            setMonthlySavings(defaultAnswer.answer_id);
-                        } else if (item.question_id == 6) {     // set default value for 'no.of_relatives_dependent_on'
-                            setRelativesDependented(defaultAnswer.answer_id);
+                        if (defaultAnswer != null) {        
+                            if (item.question_id == 1) {    // set default value for 'annual_income_amount'
+                                setSelectedAnnualIncome(defaultAnswer.answer_id);
+                            } else if (item.question_id == 2) {     // set default value for 'outstanding_loan_status'
+                                setOutStandingLoanStatus(defaultAnswer.answer_id);
+                            } else if (item.question_id == 5) {     // set default value for 'monthly_savings_%'
+                                setMonthlySavings(defaultAnswer.answer_id);
+                            } else if (item.question_id == 6) {     // set default value for 'no.of_relatives_dependent_on'
+                                setRelativesDependented(defaultAnswer.answer_id);
+                            }
+                        } else {
+                            if (item.question_id == 1) {    // set default value for 'annual_income_amount'
+                                setSelectedAnnualIncome(data[0].questions[0].answers[0].answer_id);
+                                defaultAnswer = {
+                                    question_id: item.question_id,
+                                    answer_id: data[0]?.questions[0]?.answers[0]?.answer_id,
+                                    answer: data[0]?.questions[0]?.answers[0]?.answer,
+                                };
+                            } else if (item.question_id == 2) {     // set default value for 'outstanding_loan_status'
+                                setOutStandingLoanStatus(data[0].questions[1].answers[0].answer_id);
+                                defaultAnswer = {
+                                    question_id: item.question_id,
+                                    answer_id: data[0]?.questions[1]?.answers[0]?.answer_id,
+                                    answer: data[0]?.questions[1]?.answers[0]?.answer,
+                                };
+                            } else if (item.question_id == 5) {     // set default value for 'monthly_savings_%'
+                                setMonthlySavings(data[0].questions[3].answers[0].answer_id);
+                                defaultAnswer = {
+                                    question_id: item.question_id,
+                                    answer_id: data[0]?.questions[3]?.answers[0]?.answer_id,
+                                    answer: data[0]?.questions[3]?.answers[0]?.answer,
+                                };
+                            } else if (item.question_id == 6) {     // set default value for 'no.of_relatives_dependent_on'
+                                setRelativesDependented(data[0].questions[4].answers[0].answer_id);
+                                defaultAnswer = {
+                                    question_id: item.question_id,
+                                    answer_id: data[0]?.questions[4]?.answers[0]?.answer_id,
+                                    answer: data[0]?.questions[4]?.answers[0]?.answer,
+                                };
+                            }
                         }
                         return defaultAnswer;
                     } else if (item.question_type == 2) {   // [type-2] => booleon with slider-value
