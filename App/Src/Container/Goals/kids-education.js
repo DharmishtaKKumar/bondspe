@@ -118,6 +118,7 @@ export default function KidsEducationGoal(props) {
     function _handleCalculation() {
         const is_valid = validateField();
         if (is_valid) {
+            
             if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED') {
                 setApiLoading(true);
                 _setGoalInvestment();
