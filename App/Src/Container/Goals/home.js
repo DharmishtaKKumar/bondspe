@@ -2,7 +2,7 @@
 /* File : home.js
  * Description : home goal file
  *  Author URI : https://evoqins.com
- * Integrations :@react-navigation/native,react-native-toast-message
+ * Integrations :@react-navigation/native,react-native-toast-message,react-redux
  * Version : v1.1
 */
 
@@ -10,6 +10,7 @@ import React, { useEffect, useState, useRef, Fragment } from "react";
 import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, ScrollView } from "react-native";
 import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
+import { useSelector } from 'react-redux';
 
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -18,7 +19,7 @@ import { CustomHeader } from "../../Components/Header";
 import { AmountTextInput, CustomerSlider, RadioGroup } from "../../Components/FormElement";
 import { AmountChip } from "../../Components/Chip";
 import { PrimaryButton } from "../../Components/Button";
-import { _getGoal } from "../../../Helper";
+import { _getGoal, _setGoal } from "../../../Helper";
 import { ToastView } from '../../Components/Toast';
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 
@@ -47,6 +48,10 @@ const LUMPSUM_SELECTION = [
 ]
 
 export default function HomeGoal(props) {
+
+    // useSelector variable
+    const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+
     // navigation variable
     const navigation = useNavigation();
 
@@ -66,11 +71,12 @@ export default function HomeGoal(props) {
     const [selectInflation, setSelectInflation] = useState(1);
     const [selectLumpsum, setSelectLumpsum] = useState(1);
     const [apiLoading, setApiLoading] = useState(false);
+    const [pageLoading, setPageLoading] = useState(false);
 
 
     // initial get data
     useEffect(() => {
-        setApiLoading(true);
+        setPageLoading(true);
         _getGoalDetail(goalId);
     }, [goalId]);
 
@@ -98,18 +104,17 @@ export default function HomeGoal(props) {
     // handle calculation
     function _handleCalculation() {
         const is_valid = validateField();
-        if (is_valid == true) {
-            navigation.navigate('goalSummary', {
-                data: [{
-                    goalName: 'Home',
-                    sipAmount: homeCost,
-                    lumpsumAmount: lumpsumAmount,
-                    inflation: selectInflation,
-                    tenure: tenure,
-                    riskProfile: true,
-                    goalId: goalId
-                }]
-            });
+        if (is_valid) {
+            if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED') {
+                setApiLoading(true);
+                _setGoalInvestment();
+            } else {
+                if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'SUBMITTED') {
+                    Toast.show({ type: 'failure', text1: "Your KYC under verification. Resume investment once it is completed." });
+                } else {
+                    Toast.show({ type: 'failure', text1: "You haven't completed KYC. Verify KYC to start with investment" });
+                }
+            }
         }
     }
 
@@ -126,18 +131,17 @@ export default function HomeGoal(props) {
 
     // validate field
     const validateField = () => {
-        console.log('homeCost.length ::=>',homeCost.length);
+        if (Number(homeCost) === 0) {
+            setEmergencyError('Target amount is required');
+            return false;
+        }
         if (selectLumpsum == 1) {
-            if (String(homeCost).trim().length == 1) {
-                setHomeCostError('Target cost of the house is required');
-                return false;
-            }
-        } else {
-            if (String(lumpsum).trim().length == 0) {
-                setLumpsumError('Lumpsum amount is required');
+            if (Number(lumpsumAmount) === 0) {
+                setLumpsumAmountError('Lumpsum amount is required');
                 return false;
             }
         }
+
         return true;
     }
 
@@ -155,19 +159,58 @@ export default function HomeGoal(props) {
                     setSelectInflation((data.admin_configured.meta_data.inflation_rate == 6) ? 1 : 2);
                 }
                 setTimeout(() => {
-                    setApiLoading(false);
+                    setPageLoading(false);
                 }, 1000);
 
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+                setPageLoading(false);
+            }
+
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setPageLoading(false);
+        }
+    }
+
+    // API - set goal
+    async function _setGoalInvestment() {
+        params = {
+            "general_data": {
+                "image": goalData.admin_configured.icon,
+                "is_inflation_enabled": selectInflation === 1,
+                "name": goalData.admin_configured.short_name,
+                "tenure": tenure
+            },
+            "goal_id": goalId,
+            "target_value": homeCost,
+            "lumpsum": {
+                "amount": lumpsumAmount
+
+            },
+            "sip": {
+                "amount": null,
+                "step_sip": 1
+            },
+        }
+        try {
+            let response = await _setGoal(params);
+            console.log('set goal response ::=>', JSON.stringify(response), params);
+            if (response.status_code == 200) {
+                setApiLoading(false);
+                navigation.navigate('goalSummary', { goal_id: goalId });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
             }
 
-        } catch (err) {
+        } catch (error) {
+            Toast.show({ type: 'failure', text1: error })
             console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }
     }
+
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
@@ -189,7 +232,7 @@ export default function HomeGoal(props) {
 
 
                     {
-                        (apiLoading == true) ?
+                        (pageLoading == true) ?
                             <Fragment>
                                 <ActivityIndicators />
                             </Fragment>
@@ -297,7 +340,7 @@ export default function HomeGoal(props) {
                                 {/* handle calculation button */}
                                 <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.marginTop56]}>
                                     <PrimaryButton label={"Calculate"}
-                                        loading={null}
+                                        loading={apiLoading}
                                         onPress={() => _handleCalculation()} />
                                 </View>
                             </Fragment>
