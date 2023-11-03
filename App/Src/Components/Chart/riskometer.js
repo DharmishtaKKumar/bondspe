@@ -34,7 +34,7 @@ function RiskometerChart(props) {
         <View style={[{ flexGrow: 1, alignItems: 'center', justifyContent: 'center' }, (props.containerStyle) && [props.containerStyle]]}>
             <SegmentedArc
                 segments={SEGMENTS_DATA}
-                fillValue={fillValue}
+                fillValue={fillValue*10}
                 isAnimated={true}
                 radius={83}
                 arcDegree={178}
@@ -44,7 +44,7 @@ function RiskometerChart(props) {
                 spaceBetweenSegments={CONSTANTS.Width10} >
                     {metaData => (
                         <Pressable style={{ flexGrow: 1, justifyContent: 'flex-end', alignItems: 'flex-end' }}>
-                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize35, Styles.lineHeight48, Styles.colorBlack]}>{parseInt(metaData.fillValue)}</Text>
+                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize35, Styles.lineHeight48, Styles.colorBlack]}>{parseInt(metaData.fillValue/10)}</Text>
                         </Pressable>
                     )}
             </SegmentedArc>
