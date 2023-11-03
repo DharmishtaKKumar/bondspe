@@ -160,6 +160,10 @@ export default function OrdersListing(props) {
         }
     },[selectedTab])
 
+    useEffect(() => {
+        _getOrderList();
+    },[selectedFilterId])
+
     //handling the selection of tab
     const _handleSelectTab = (id) => {
         setSelectedTab(id);
@@ -177,16 +181,21 @@ export default function OrdersListing(props) {
 
     // API : get order-List
     async function _getOrderList() {
+        let payment_status= (selectedFilterId != null) ? [...selectedFilterId.payment_status] : null;
+        let order_type= (selectedFilterId != null) ? [...selectedFilterId.order_type] : null;
+
         let is_get = false;
         let api = 'order/list';
         let params = {
-            is_goal: (selectedTab == 0) ? true : false      // 'is_goal'={true}  => Goal level  || 'is_goal'={false} => Fund level
+            investment_type: (selectedTab == 0) ? 2 : 1,      // 2=> Goal level  ||  1=> Fund level || 3=> Growth Basket
+            payment_status: payment_status,
+            type: order_type
         };
 
 
         try {
             let response = await Service(is_get, api, params);
-            // console.log("order-list ||", {params}, JSON.stringify(response) );
+            console.log("order-list ||", {params}, {api},  JSON.stringify(response) );
             
             if (response.status_code == 200) {
                 let data= response.data;
@@ -204,6 +213,12 @@ export default function OrdersListing(props) {
                 }
                 setPageLoadingStatus(false);
             } else if (response.status_code == 400) {
+
+                if (selectedTab == 0) {
+                    setGoalOrderList([]);
+                } else {
+                    setFundOrderList([]);
+                }
                 // Toast.show({ type: 'failure', text1: response.message });
                 setPageLoadingStatus(false);
             }

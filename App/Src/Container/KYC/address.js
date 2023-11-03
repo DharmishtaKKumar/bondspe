@@ -131,6 +131,7 @@ export default function Address(props) {
     useEffect(() => {
         console.log('SIGNUP_PROGRESS_DATA.current_step :: ', SIGNUP_PROGRESS_DATA)
         setCountryId(SIGNUP_PROGRESS_DATA.kyc_data.country_code);
+        setKycComplaint(SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant);
         if (SIGNUP_PROGRESS_DATA.current_step > 1) {
             setCountryName(SIGNUP_PROGRESS_DATA.kyc_data.country);
             setAddressOne(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.address_line1);
@@ -1052,9 +1053,9 @@ export default function Address(props) {
 
                                 {
                                     (addressProofId != null) &&
-                                    < CustomTextInput id={'proofNumber'}
+                                    <CustomTextInput id={'proofNumber'}
                                         label={addressProofId == 24 ? 'Voter ID number*' : addressProofId == 25 ? 'Passport number*' : 'Driving license*'}
-                                        placeholder={'98989IHHI'}
+                                        placeholder={addressProofId == 24 ? 'ABC1234567' : addressProofId == 25 ?  'AA00011122' : 'AA-12-1234-1234567'}
                                         value={proofNumber}
                                         autoCapitalize='characters'
                                         focusId={focusId}
@@ -1091,8 +1092,9 @@ export default function Address(props) {
                                         <View style={[Styles.flexTwo, Styles.paddingLeft8]}>
                                             <DatePicker label={'Expire date* '}
                                                 value={expiryDate}
-                                                maxDate={getFutureYear(18)}
-                                                minDate={_formatDate(issueDate)}
+                                                maxDate={getFutureYear(20)}
+                                                minDate={new Date()}
+                                                switchInitialDate={true}
                                                 type={1}
                                                 error={expiryDateError}
                                                 onConfirm={_handleExpiryDate} />

@@ -10,6 +10,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import { View, Text, SafeAreaView, KeyboardAvoidingView, ScrollView, ActivityIndicator } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
+import Toast from "react-native-toast-message";
 
 import { Store } from "../../../Store";
 import { Service } from "../../../Service";
@@ -20,6 +21,7 @@ import { KYCStepProgressCard } from "../../Components/Cards";
 import { RadioGroup, SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { CustomerSlider } from "../../Components/FormElement";
+import { ToastView } from "../../Components/Toast";
 
 // radio button data
 const INCOME_RADIO_DATA = [
@@ -119,7 +121,20 @@ export default function PersonalFinance() {
 
     // Handle - annual income
     const _handleSelectAnnualIncome = (item, q_id) => {
-        console.log("item ||", {q_id}, item);
+        let full_list= [...quizProgress];
+        let data= {
+            question_id: q_id,
+            answer_id: item.answer_id,
+            answer: item.answer
+        }
+        let index = full_list.findIndex(item => item.question_id === data.question_id);
+        if (index !== -1) {
+            full_list[index] = data;
+        } else {
+            full_list.push(data);
+        }
+        
+        setQuizProgress(full_list);
         setSelectedAnnualIncome(item.answer_id);
     };
 
@@ -135,42 +150,114 @@ export default function PersonalFinance() {
 
     // Handle - outstanding loans status
     const _handleSelectOutStandingLoan = (item, q_id) => {
-        console.log("item ||", {q_id}, item);
+        let full_list= [...quizProgress];
+        let data= {
+            question_id: q_id,
+            answer_id: item.answer_id,
+            answer: item.answer
+        }
+        
+        let index = full_list.findIndex(item => item.question_id === data.question_id);
+        if (index !== -1) {
+            full_list[index] = data;
+        } else {
+            full_list.push(data);
+        }
+
+        setQuizProgress(full_list);
         setOutStandingLoanStatus(item.answer_id);
     };
 
     // Handle - Emergency fund
     const _handleSelectEmergencyFund = (item, q_id) => {
-        console.log("item ||", {q_id}, item);
+        let full_list= [...quizProgress];
         setEmergencyFundStatus(item);
+        
+        if (item == 2) {
+            let data= {question_id: 4, answer: null}
+            let index = full_list.findIndex(item => item.question_id === data.question_id);
+            if (index !== -1) {
+                full_list[index] = data;
+            } else {
+                full_list.push(data);
+            }
+        } else {
+            let data= { question_id: 4, answer: emergencyTimePeriod }
+            let index = full_list.findIndex(item => item.question_id === data.question_id);
+            if (index !== -1) {
+                full_list[index] = data;
+            } else {
+                full_list.push(data);
+            }
+        }
+
+        setQuizProgress(full_list);
     };
 
     // Handle - monthly saving
     const _handleSelectMonthlySavings = (item, q_id) => {
-        console.log("item ||", {q_id}, item);
+        let full_list= [...quizProgress];
+        let data= {
+            question_id: q_id,
+            answer_id: item.answer_id,
+            answer: item.answer
+        }
+        
+        let index = full_list.findIndex(item => item.question_id === data.question_id);
+        if (index !== -1) {
+            full_list[index] = data;
+        } else {
+            full_list.push(data);
+        }
+
+        setQuizProgress(full_list);
         setMonthlySavings(item.answer_id);
     };
 
     // Handle - relatives are financially dependent status
     const _handleDependentedRelativesStatus = (item, q_id) => {
-        console.log("item ||", {q_id}, item);
+        let full_list= [...quizProgress];
+        let data= {
+            question_id: q_id,
+            answer_id: item.answer_id,
+            answer: item.answer
+        }
+        
+        let index = full_list.findIndex(item => item.question_id === data.question_id);
+        if (index !== -1) {
+            full_list[index] = data;
+        } else {
+            full_list.push(data);
+        }
+
+        setQuizProgress(full_list);
         setRelativesDependented(item.answer_id);
     };
 
     const _handleSlider = (val, type) => {
+        let full_list= [...quizProgress];
+        let data= {
+            question_id: 4,
+            answer: val
+        }
+        
+        let index = full_list.findIndex(item => item.question_id === data.question_id);
+        if (index !== -1) {
+            full_list[index] = data;
+        } else {
+            full_list.push(data);
+        }
+
+        setQuizProgress(full_list);
         setEmergencyTimePeriod(val);
-    }
+    };
 
     // Handle - on continue
     const _handleContinue = () => {
-        // console.log('save and continue ==>', `{
-        //     selected Annual Income : ${selectedAnnualIncome},
-        //     outStanding Loan Status : ${outStandingLoanStatus},
-        //     emergency Fund Status : ${emergencyFundStatus} ${emergencyFundStatus === 1 && emergencyTimePeriod}
-        //     monthly Savings : ${monthlySavings},
-        //     relatives Dependented : ${relativesDependented},
-        // }`);
-        navigation.navigate('riskAssessment', {data: questionData} );
+        _updateQuizData();
+        // let data_list = [...quizProgress];
+        // let question_ids = questionData[0].questions.map(item => item.question_id);
+        // let missing_items = question_ids.filter(id => !data_list.some(dataObj => dataObj.question_id === id));
     };
 
     // API  - GET: Quiz questions data
@@ -188,18 +275,49 @@ export default function PersonalFinance() {
 
                 // _setDefaultValue();
                 if ((data.length > 0) && (data[0]?.questions[0]?.answers.length > 0)) {
-                    console.log("SET !!! ", data[0]?.questions[0]?.answers[0]);
                     setSelectedAnnualIncome(data[0]?.questions[0]?.answers[0]?.answer_id);
                     setOutStandingLoanStatus(data[0]?.questions[1]?.answers[0]?.answer_id);
-                    setEmergencyTimePeriod(1);
+                    setEmergencyFundStatus(2);
                     setMonthlySavings(data[0]?.questions[3]?.answers[0]?.answer_id);
                     setRelativesDependented(data[0]?.questions[4]?.answers[0]?.answer_id);
-                }
+                };
+
+                // set default value for progress
+                let initial_answer_list=[
+                    {
+                        question_id: data[0]?.questions[0]?.question_id,
+                        answer_id: data[0]?.questions[0]?.answers[0]?.answer_id,
+                        answer: data[0]?.questions[0]?.answers[0]?.answer,
+                    },
+                    {
+                        question_id: data[0]?.questions[1]?.question_id,
+                        answer_id: data[0]?.questions[1]?.answers[0]?.answer_id,
+                        answer: data[0]?.questions[1]?.answers[0]?.answer,
+                    },
+                    {
+                        question_id: data[0]?.questions[2]?.question_id,
+                        answer: null,
+                    },
+                    {
+                        question_id: data[0]?.questions[3]?.question_id,
+                        answer_id: data[0]?.questions[3]?.answers[0]?.answer_id,
+                        answer: data[0]?.questions[3]?.answers[0]?.answer,
+                    },
+                    {
+                        question_id: data[0]?.questions[4]?.question_id,
+                        answer_id: data[0]?.questions[4]?.answers[0]?.answer_id,
+                        answer: data[0]?.questions[4]?.answers[0]?.answer,
+                    }
+                ];
+
+                setQuizProgress(initial_answer_list);
+
                 setPageLoadingStatus(false);
 
             } else {
                 // response fail with 400, 401, etc
-                console.log('failed !!!', response.message);
+                Toast.show({ type: 'failure', text1: response.message });
+                // console.log('failed !!!', response.message);
             };
 
             // setPageLoadingStatus(false);
@@ -208,36 +326,39 @@ export default function PersonalFinance() {
             // setPageLoadingStatus(false);
         }
     };
-    // console.log("question ||", questionData);
-    // // API  - Update: User Response for Quiz questions
-    // async function _updateQuizData() {
-    //     let get= false;
-    //     let api= 'quiz/save-answer';
-    //     let params= {
+    // API  - Update: User Response for Quiz questions
+    async function _updateQuizData() {
+        let get= false;
+        let api= 'quiz/save-answer';
+        let params= {
+            answers: quizProgress
+        };
 
-    //     };
+        try {
+            let response= await Service(get, api, params);
+            // console.log("update || get || response ||", JSON.stringify(response));
+            if (response.status_code == 200) {
 
-    //     try {
-    //         let response= await Service(get, api, params);
-    //         console.log("_getQuizData || get || response ||", JSON.stringify(response));
-    //         if (response.status_code == 200) {
-    //             let data= response.data;
+                // update redux
+                Store.dispatch({type: 'RISK_PROFILLING', payload: quizProgress})
+                
+                // navigate to next screen
+                setTimeout(() => {
+                    navigation.navigate('riskAssessment', {data: questionData} );
+                }, 300);
+            } else {
+                // response fail with 400, 401, etc
+                Toast.show({ type: 'failure', text1: response.message });
+                // console.log('failed !!!', response.message);
+            };
 
-    //             // update variables
-    //             setQuestionData(data);
+            setPageLoadingStatus(false);
+        } catch (error) {
+            console.log('error_in_'+api, {error});
+            setPageLoadingStatus(false);
+        }
+    };
 
-    //         } else {
-    //             // response fail with 400, 401, etc
-    //             console.log('failed !!!', response.message);
-    //         };
-
-    //         setPageLoadingStatus(false);
-    //     } catch (error) {
-    //         console.log('error_in_'+api, {error});
-    //         setPageLoadingStatus(false);
-    //     }
-    // };
-    console.log("q ||", questionData);
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -383,6 +504,9 @@ export default function PersonalFinance() {
                         </ScrollView>
                 }
             </KeyboardAvoidingView>
+
+            {/* toast view */}
+            <ToastView />
         </SafeAreaView>
     )
 }

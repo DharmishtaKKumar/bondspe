@@ -36,7 +36,8 @@ export default function KYCStatusModal(props) {
             navigation.navigate('home');
         } else {
             setVisible(false);
-            console.log('navigation for update');
+            navigation.navigate('home');
+            // console.log('navigation for update');
         }
         props.onSelect();
     }
@@ -55,15 +56,15 @@ export default function KYCStatusModal(props) {
                         source={require('../../../Assets/images/success_modal_bg.png')}
                         style={[Styles.padding16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
                         <View style={[Styles.center]}>
-                            <View style={[ Styles.width173, Styles.marginTop8, (props.kycStatus === false && props.title == 'Congratulations!') ? [Styles.height116, Styles.marginTop32] :  Styles.height156]}>
-                                <Image source={ (props.kycStatus === false && props.title == 'Congratulations!') ? require('../../../Assets/images/pending.png') : (type == 1) ? require('../../../Assets/images/success.png') : require('../../../Assets/images/failed.png')}
+                            <View style={[ Styles.width173, Styles.marginTop8, (props.kycStatus === false && props.title == 'Processing!') ? [Styles.height116, Styles.marginTop32] :  Styles.height156]}>
+                                <Image source={ (props.kycStatus === false && props.title == 'Processing!') ? require('../../../Assets/images/pending.png') : (type == 1) ? require('../../../Assets/images/success.png') : require('../../../Assets/images/failed.png')}
                                     resizeMode="contain"
                                     style={[ Styles.fullHeight, Styles.fullWidth]} />
                             </View>
                             {/* title */}
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize20, Styles.marginTop16, 
-                                    (props.kycStatus === false && props.title == 'Congratulations!') ? Styles.colorOrangeYellow : 
-                                    (type == 1) ?  Styles.colorDarkGreen : Styles.colorLightRed
+                                    (props.kycStatus === false && props.title == 'Processing!') ? Styles.colorOrangeYellow : 
+                                    (type == 1) ?  Styles.colorDarkGreen : Styles.colorTomatoRed
                                 ]}>
                                 {(props.kycStatus) ? [(type == 1) ? 'Congratulations!' : 'Failed'] : props.title}
                             </Text>
@@ -86,7 +87,7 @@ export default function KYCStatusModal(props) {
                         {/* update or view home button */}
                         <View style={[Styles.marginTop24]}>
                             <PrimaryButton
-                                label={(type == 1) ? 'View Home' : 'Update now'}
+                                label={(type == 1) ? 'View Home' : 'Retry after some time'}
                                 loading={apiLoading}
                                 isDisabled={false}
                                 onPress={_handleModal} />

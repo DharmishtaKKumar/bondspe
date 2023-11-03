@@ -431,8 +431,8 @@ export default function IpvScreen(props) {
                         <KYCStatusModal show={showKYCStatus}
                             status={1} // 1- Success, 2- Failure
                             kycStatus={false} // kyc complaint or not
-                            title={'Congratulations!'}
-                            description={'The account creation process has been initiated and the process will take 1-3 business days time. We will notify over mail once it is completed.'}
+                            title={'Processing!'}
+                            description={'Your KYC request under verification. Will take 1-2 mins to get it processed. Need to complete E-Sign to update KRA details.'}
                             onSelect={_handleKycModal}
                         />
                     }
