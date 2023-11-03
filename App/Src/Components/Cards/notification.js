@@ -1,8 +1,7 @@
 
 
-
 /* File : notification.js
- * Description : notification screen for the app
+ * Description : notification card for the app
  *  Author URI : https://evoqins.com
  * Integrations :NA
  * Version : v1.1
@@ -28,8 +27,8 @@ export default function NotificationCard(props) {
     }, [props.data]);
 
 
-    function _handleNotification() {
-        props.onPress(props.data);
+    function _handleNotification(selected_notification) {
+        props.onPress(selected_notification);
     };
 
     return (
@@ -42,7 +41,7 @@ export default function NotificationCard(props) {
                 contentContainerStyle={[Styles.paddingHorizontal16, Styles.paddingBottom56]}
                 renderItem={({ item, index, section }) => (
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        onPress={() => _handleNotification()}>
+                        onPress={() => _handleNotification(item)}>
                         <View style={[Styles.row, Styles.backgroundColorSmokeWhite, Styles.padding16, Styles.borderColorLightGrey, (index != (section.data.length - 1)) && Styles.borderBottomWidth1,
                         (index === 0) ? [Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]
                             : (index === (section.data.length - 1)) ? [Styles.borderBottomLeftRadius16, Styles.borderBottomRightRadius16]
