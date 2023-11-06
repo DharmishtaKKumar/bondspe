@@ -15,6 +15,9 @@ export default StyleSheet.create({
 	flexThree: {
 		flex: 3
 	},
+	flexFive: {
+		flex: 5
+	},
 	flexSix: {
 		flex: 6
 	},
@@ -870,6 +873,12 @@ export default StyleSheet.create({
 
 	marginTop502: {
 		marginTop: CONSTANTS.Width502
+	},
+	marginTopMinus2: {
+		marginTop: CONSTANTS.WidthMinus2
+	},
+	marginTopMinus4: {
+		marginTop: CONSTANTS.WidthMinus4
 	},
 	marginTopMinus8: {
 		marginTop: CONSTANTS.WidthMinus8

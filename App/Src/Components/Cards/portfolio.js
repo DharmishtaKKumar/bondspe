@@ -43,7 +43,8 @@ export default function PortfolioCard(props) {
     }
 
     function _handleFundDetail() {
-        props.onPress(props.data);
+        // console.log('props.portfolio', props.portfolio);
+        props.onPress(props.portfolio);
     };
 
     // INLINE COMPONENT for the card details

@@ -25,7 +25,7 @@ export default function TabHeader(props) {
 
     useEffect(() => {
         setData(props.notificationCount);
-        console.log('notification count', data)
+        // console.log('notification count', data)
     }, [])
 
 
@@ -85,21 +85,20 @@ export default function TabHeader(props) {
                             color={COLORS.BLACK} />
                     </TouchableOpacity>
                     {
-                        (props.notificationCount > 0) &&
+                        (data > 0) &&
                         <View style={[Styles.marginLeftMinus8, Styles.marginTopMinus8]}>
-                            <View style={[Styles.borderRadius100, Styles.backgroundColorBlue, Styles.paddingVertical2, Styles.paddingHorizontal8]}>
-                                <Text style={[Styles.fontSize12, Styles.lineHeight17, Styles.interRegular, Styles.textAlignCenter]}>
-                                    {props.notificationCount}
+                            <View style={[Styles.heightWidth18, Styles.borderRadius10, Styles.backgroundColorBlue,Styles.right0]}>
+                                <Text style={[Styles.fontSize12, Styles.lineHeight17, Styles.interRegular, Styles.textAlignCenter, Styles.colorWhite]}>
+                                    {data}
                                 </Text>
                             </View>
                         </View>
                     }
-
                 </View>
 
             }
 
 
-        </View>
+        </View >
     )
 }

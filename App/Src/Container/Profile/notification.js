@@ -1,6 +1,4 @@
 
-
-
 /* File : notification.js
  * Description : notification screen for the app
  *  Author URI : https://evoqins.com
@@ -31,7 +29,7 @@ export default function Notification() {
     useEffect(() => {
         _notificationList();
         _readNotification();
-    }, [])
+    }, []);
 
     const _handleNotification = (data) => {
         console.log('_handleNotification', JSON.stringify(data))

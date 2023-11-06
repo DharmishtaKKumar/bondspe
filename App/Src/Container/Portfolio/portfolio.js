@@ -12,6 +12,7 @@ import React, { useState, useEffect } from "react";
 import { View, Text, SafeAreaView, ScrollView, FlatList, TouchableOpacity, ActivityIndicator } from "react-native";
 import { useNavigation } from '@react-navigation/native';
 import Toast from "react-native-toast-message";
+import { useSelector } from "react-redux";
 
 //manual imports
 import { Service } from "../../../Service";
@@ -26,49 +27,6 @@ import { EmptyScreen } from "../../Components/EmptyScreen";
 import { Store } from "../../../Store";
 import { ToastView } from "../../Components/Toast";
 
-HOLDINGS = [
-    {
-        id: 1,
-        type: 'FUND',
-        image: require('../../../Assets/images/birla.png'),
-        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
-        current: '25,000',
-        invested: '16,000',
-        returns: '53.02 +0.9%',
-        xirr: '7.98%'
-    },
-    {
-        id: 2,
-        type: 'FUND',
-        image: require('../../../Assets/images/birla.png'),
-        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
-        current: '55,000',
-        invested: '16,000',
-        returns: '53.02 +0.9%',
-        xirr: '7.98%'
-    },
-    {
-        id: 3,
-        type: 'GOAL',
-        image: require('../../../Assets/images/house_goal.png'),
-        title: 'Life goal: Home',
-        current: '25,000',
-        invested: '36,000',
-        returns: '53.02 +0.9%',
-        xirr: '7.98%'
-    },
-    {
-        id: 4,
-        type: 'FUND',
-        image: require('../../../Assets/images/birla.png'),
-        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
-        current: '35,000',
-        invested: '36,000',
-        returns: '53.02 +0.9%',
-        xirr: '7.98%'
-    },
-
-];
 
 const PORTFOLIO_FILTER = [
     {
@@ -104,6 +62,9 @@ const TYPES = [
 
 export default function Portfolio(props) {
 
+    // useSelector variable
+    const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+
     // navigation variables
     const navigation = useNavigation();
 
@@ -119,7 +80,9 @@ export default function Portfolio(props) {
     const [activeName, setActiveName] = useState(PORTFOLIO_FILTER[0].name);
     const [typeId, setTypeId] = useState(null);
     const [holdingData, setHoldingData] = useState([]);
-    const [mfid, setMfid] = useState('');
+  
+
+
 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -146,7 +109,6 @@ export default function Portfolio(props) {
     }
 
     const _handlePortfolio = (status) => {
-        console.log('')
         setPortfolioModalVisible(status);
     }
 
@@ -177,16 +139,17 @@ export default function Portfolio(props) {
     }
 
     const _handleSelection = (item) => {
-        console.log('_handleSelection', item)
+        // console.log('_handleSelection', item)
         setActiveName(item.name);
         setSelectedId(item.id);
         setPortfolioModalVisible(false);
 
     }
 
-    const _handlePorfolio = () => {
+    const _handlePorfolio = (item) => {
+        // console.log('cjdnjdncjd', item)
         navigation.navigate('invested-mf', {
-            data: holdingData
+            investedCard: item,
         })
     }
 
@@ -234,7 +197,7 @@ export default function Portfolio(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log("Dashboard  ||", JSON.stringify(response));
+            // console.log("Dashboard  ||", JSON.stringify(response));
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -265,7 +228,7 @@ export default function Portfolio(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log("HOLDING data  ||", { params }, JSON.stringify(response));
+            // console.log("HOLDING data  ||", { params }, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -291,143 +254,124 @@ export default function Portfolio(props) {
             {/* <Header title={'Portfolio'} /> */}
             <TabHeader type={2}     //? Header tab updated with 'drawer-screen' and 'notification' buttons
                 title={'Portfolio'} />
+
             {
-                (pageLoading) ?
-                    <View style={[Styles.flexGrowOne, Styles.center]}>
-                        <ActivityIndicator color={COLORS.BLUE}
-                            size={CONSTANTS.Width24} />
+                (SIGNUP_PROGRESS_DATA.kyc_data.status != 'INVESTED') ?
+                    <View style={[Styles.alignSelfCenter]}>
+                        <EmptyScreen
+                            image={require("../../../Assets/images/empty_screen.png")}
+                            title={"No result found !"}
+                            message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
                     </View>
                     :
-                    <ScrollView bounces={false}
-                        overScrollMode={'never'}
-                        keyboardShouldPersistTaps={'always'}
-                        contentContainerStyle={Styles.flexGrowOne}
-                        showsVerticalScrollIndicator={false}>
-
-                        {/* <SectionTitle title={'Your investments'} /> */}
-
-                        <View>
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => _handlePortfolio(true)}>
-                                <SectionTitle title={activeName} />
-                            </TouchableOpacity>
-                        </View>
-
-
-                        {/* investment summary card */}
-                        <View style={[Styles.paddingHorizontal16]}>
-                            <InvestmentSummaryCard data={dashboardSummary} />
-                        </View>
-
+                    <View>
                         {
-                            (dashboardSummary.processing_amount != undefined && dashboardSummary.processing_amount?.total > 0) &&
-                            <View>
-                                <ProcessingCard data={dashboardSummary.processing_amount} />
-                            </View>
-                        }
-
-                        {
-                            activeName === 'Your Investment' ?
-                                <View>
-                                    <View style={[Styles.paddingTop24, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
-                                        <Text style={[Styles.fontSize16, Styles.poppinsMedium, Styles.lineHeight24, Styles.colorBlack]}>
-                                            My holdings
-                                        </Text>
-                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            style={[Styles.row, Styles.borderRadius16, Styles.backgroundColorLightViolet, Styles.paddingHorizontal10]}
-                                            onPress={() => _handleHoldingModal(true)}>
-                                            <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlue]}>
-                                                {/* All */}
-                                                {typeId == null ? 'All' : typeId == 1 ? 'Fund' : typeId == 2 ? 'Goal' : typeId == 3 ? 'Growth Basket' : 'All'}
-                                            </Text>
-                                            <Icon name={'child-arrow'}
-                                                size={CONSTANTS.Width24}
-                                                color={COLORS.BLACK} />
-                                        </TouchableOpacity>
-
-                                    </View>
-
-                                    {/* portfolio card 
-                                <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
-                                    <FlatList data={HOLDINGS}
-                                        bounces={false}
-                                        overScrollMode={'never'}
-                                        showsVerticalScrollIndicator={false}
-                                        keyExtractor={(item, i) => `key-${i}`}
-                                        renderItem={({ item, index }) => {
-                                            return (
-                                                <View style={[Styles.flexOne, Styles.paddingBottom16]}>
-                                                    <PortfolioCard portfolio={item}
-                                                        onPress={_handleRedeem} />
-                                                </View>
-                                            )
-                                        }}
-                                    />
+                            (pageLoading) ?
+                                <View style={[Styles.flexGrowOne, Styles.center]}>
+                                    <ActivityIndicator color={COLORS.BLUE}
+                                        size={CONSTANTS.Width24} />
                                 </View>
-                                */}
-                                    {/* portfolio card */}
-                                    <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
-                                        {
-                                            (holdingDataLoading) && true ?
-                                                <View style={[Styles.flexGrowOne, Styles.center]}>
-                                                    <ActivityIndicator color={COLORS.BLUE}
-                                                        size={CONSTANTS.Width24} />
-                                                </View>
-                                                :
-                                                <FlatList data={holdingData}
-                                                    bounces={false}
-                                                    overScrollMode={'never'}
-                                                    showsVerticalScrollIndicator={false}
-                                                    keyExtractor={(item, i) => `key-${i}`}
-                                                    // ListEmptyComponent={() => {
-                                                    //     return (
-                                                    //         <EmptyScreen 
-                                                    //         image={require("../../../Assets/images/pending.png")}
-                                                    //         title={'No portfolio !'}
-                                                    //         message={'Lorem Ipsum has been the industry's standard dummy text ever since the 1500s'} />
-                                                    //     )
-                                                    // }}
-                                                    renderItem={({ item, index }) => {
-                                                        return (
-                                                            <View style={[Styles.flexOne, Styles.paddingBottom16]}>
-                                                                <PortfolioCard portfolio={item}
-                                                                    onPress={_handlePorfolio} />
-                                                            </View>
-                                                        )
-                                                    }}
-                                                />
-                                        }
-                                    </View>
-                                </View>
-
                                 :
-                                <View style={[Styles.paddingHorizontal16]}>
-                                    <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                        External funds
-                                    </Text>
-                                    <ExternalFundCard />
-                                </View>
+                                <ScrollView bounces={false}
+                                    overScrollMode={'never'}
+                                    keyboardShouldPersistTaps={'always'}
+                                    contentContainerStyle={Styles.flexGrowOne}
+                                    showsVerticalScrollIndicator={false}>
+
+
+
+                                    {/* <SectionTitle title={'Your investments'} /> */}
+
+                                    <View>
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            onPress={() => _handlePortfolio(true)}>
+                                            <SectionTitle title={activeName}
+                                                type={1} />
+                                        </TouchableOpacity>
+                                        <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.marginHorizontal16]} />
+                                    </View>
+
+
+                                    {/* investment summary card */}
+                                    <View style={[Styles.paddingHorizontal16]}>
+                                        <InvestmentSummaryCard data={dashboardSummary} />
+                                    </View>
+
+                                    {
+                                        (dashboardSummary.processing_amount != undefined && dashboardSummary.processing_amount?.total > 0) &&
+                                        <View>
+                                            <ProcessingCard data={dashboardSummary.processing_amount} />
+                                        </View>
+                                    }
+
+                                    {
+                                        activeName === 'Your Investment' ?
+                                            <View>
+                                                <View style={[Styles.paddingTop24, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
+                                                    <Text style={[Styles.fontSize16, Styles.poppinsMedium, Styles.lineHeight24, Styles.colorBlack]}>
+                                                        My holdings
+                                                    </Text>
+                                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                        style={[Styles.row, Styles.borderRadius16, Styles.backgroundColorLightViolet, Styles.paddingHorizontal10]}
+                                                        onPress={() => _handleHoldingModal(true)}>
+                                                        <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlue]}>
+                                                            {/* All */}
+                                                            {typeId == null ? 'All' : typeId == 1 ? 'Fund' : typeId == 2 ? 'Goal' : typeId == 3 ? 'Growth Basket' : 'All'}
+                                                        </Text>
+                                                        <Icon name={'child-arrow'}
+                                                            size={CONSTANTS.Width24}
+                                                            color={COLORS.BLACK} />
+                                                    </TouchableOpacity>
+
+                                                </View>
+
+                                                {/* portfolio card */}
+                                                <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
+                                                    {
+                                                        (holdingDataLoading) && true ?
+                                                            <View style={[Styles.flexGrowOne, Styles.center]}>
+                                                                <ActivityIndicator color={COLORS.BLUE}
+                                                                    size={CONSTANTS.Width24} />
+                                                            </View>
+                                                            :
+                                                            <FlatList data={holdingData}
+                                                                bounces={false}
+                                                                overScrollMode={'never'}
+                                                                showsVerticalScrollIndicator={false}
+                                                                keyExtractor={(item, i) => `key-${i}`}
+                                                                // ListEmptyComponent={() => {
+                                                                //     return (
+                                                                //         <EmptyScreen 
+                                                                //         image={require("../../../Assets/images/pending.png")}
+                                                                //         title={'No portfolio !'}
+                                                                //         message={'Lorem Ipsum has been the industry's standard dummy text ever since the 1500s'} />
+                                                                //     )
+                                                                // }}
+                                                                renderItem={({ item, index }) => {
+                                                                    return (
+                                                                        <View style={[Styles.flexOne, Styles.paddingBottom16]}>
+                                                                            <PortfolioCard portfolio={item}
+                                                                                onPress={_handlePorfolio} />
+                                                                        </View>
+                                                                    )
+                                                                }}
+                                                            />
+                                                    }
+                                                </View>
+                                            </View>
+
+                                            :
+                                            <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+                                                <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
+                                                    External funds
+                                                </Text>
+                                                <ExternalFundCard />
+                                            </View>
+                                    }
+
+                                </ScrollView>
                         }
-
-
-
-
-
-
-                        {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            style={[Styles.row, Styles.center, Styles.marginVertical32]}>
-                            <Icon name={'import'}
-                                size={CONSTANTS.Width20}
-                                color={COLOUR.BLUE} />
-                            <View style={[Styles.paddingLeft8]}>
-                                <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.poppinsMedium, Styles.colorDarkerBlue]}>
-                                    Import external fund
-                                </Text>
-                                < View style={[Styles.borderBottomWidth1, Styles.borderColorBlue]} />
-                            </View>
-                        </TouchableOpacity> */}
-
-                    </ScrollView>
+                    </View>
             }
 
             {
@@ -446,7 +390,6 @@ export default function Portfolio(props) {
                     selectedId={selectedId}
                     onClose={() => _portfolioClose()}
                     onSelect={_handleSelection}
-                // onPress={}
                 />
             }
 

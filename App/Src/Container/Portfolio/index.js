@@ -11,6 +11,7 @@ import Portfolio from "./portfolio";
 import FundRedeem from "./fund-redeem";
 import ExternalFundsModal from "./external-portfolio";
 import InvestedMf from "./invested-mf";
+import InvestedGoalDetail from "./invested-goaldetail";
 
-export { Portfolio, FundRedeem, ExternalFundsModal, InvestedMf }
+export { Portfolio, FundRedeem, ExternalFundsModal, InvestedMf, InvestedGoalDetail }
 
