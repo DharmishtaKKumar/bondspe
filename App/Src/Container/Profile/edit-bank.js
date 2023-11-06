@@ -19,6 +19,8 @@ import { KYCStatusModal } from "../../Components/Modal";
 import { Service } from "../../../Service";
 import { ToastView } from "../../Components/Toast";
 import { Store } from "../../../Store";
+import { Reports } from "../Other";
+import { _getProfile } from "../../../Helper";
 
 
 // joint type data
@@ -156,13 +158,15 @@ export default function EditBank(props) {
                     navigation.navigate("webview", {
                         type: 1,
                         url: response.data.mandate_url,
-                        title: '',
+                        title: 'Create bank mandate',
                     });
+                } else {
                     setSuccessModal(true);
+                    const profile = await _getProfile();
+                    Toast.show({ type: 'success', text1: response.message });
                 }
-                setSuccessModal(true);
             } else {
-                Toast.show({ type: 'failure', text1: response.message });
+                Toast.show({ type: 'failure', text1: response.message })
             }
             setApiLoading(false);
         } catch (err) {
@@ -172,11 +176,13 @@ export default function EditBank(props) {
     };
 
 
+
+
     //handling primary button
     const _handleUpdate = () => {
         const is_valid = validateFields();
         if (is_valid) {
-            setApiLoading(true);0
+            setApiLoading(true); 0
             _updateBank();
         }
     }

@@ -7,6 +7,7 @@
 */
 
 import React, { useState, useEffect, Fragment } from 'react';
+import { useSelector } from 'react-redux';
 import { View, Text, FlatList, ScrollView, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image, ActivityIndicator } from 'react-native';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Orientation from 'react-native-orientation-locker';
@@ -30,6 +31,9 @@ import { ToastView } from "../../Components/Toast";
 
 export default function Home() {
 
+    //useSelector variable
+    const NOTIFICATION_COUNT = useSelector((state) => state.Reducer.NOTIFICATION ? state.Reducer.NOTIFICATION : null);
+
     // navigation variable
     const navigation = useNavigation();
     const isFocused = useIsFocused();
@@ -51,7 +55,6 @@ export default function Home() {
     const [basketData, setBasketData] = useState([]); // basket data
     const [investmentData, setInvestmentData] = useState(); // investment data
     const [notificationCount, setNotificationCount] = useState(Store.getState().Reducer.NOTIFICATION_COUNT);
-
 
     // initial get signup progress data
     useEffect(() => {
@@ -170,11 +173,8 @@ export default function Home() {
     }
 
     const _notificationCount = async () => {
-        console.log('notificationCount', notificationCount)
-        let count = await _getNotificationCount();
+        await _getNotificationCount();
         // console.log('count', count)
-        setNotificationCount(count.count);
-        Store.dispatch({ type: 'NOTIFICATION', payload: count.count });
     };
 
     // handle basket navigation
@@ -190,7 +190,7 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
-            
+
             if (response.status_code == 200) {
                 let data = response.data;
                 let kyc_data = response.data.kyc;

@@ -9,17 +9,26 @@
 */
 
 import React, { Fragment } from 'react';
-import { Text } from 'react-native';
+import { Text, View } from 'react-native';
 
 // manual import
-import { Styles } from '../../../Theme';
+import { Styles, CONSTANTS } from '../../../Theme';
 
 export default function SectionTitle(props) {
     return (
-        <Fragment>
-            <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight26, Styles.colorBlack, Styles.marginHorizontal16, (props.bottom == 8) ? [Styles.paddingBottom8] : [Styles.marginBottom16], [props.style && props.style]]}>
-                {props.title}
-            </Text>
-        </Fragment>
+            <View style={[Styles.row, Styles.spaceBetween]}>
+                <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight26, Styles.colorBlack, Styles.marginHorizontal16, (props.bottom == 8) ? [Styles.paddingBottom8] : [Styles.marginBottom16], [props.style && props.style]]}>
+                    {props.title}
+                </Text>
+                {
+                    props.type == 1 &&
+                    <View>
+                        <Icon name={'child-arrow'}
+                            size={CONSTANTS.Width24}
+                            style={[Styles.colorBlack, Styles.marginRight16]} />
+                    </View>
+
+                }
+            </View>
     )
 }
