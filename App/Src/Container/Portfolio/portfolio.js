@@ -107,9 +107,9 @@ export default function Portfolio(props) {
         setHoldingsModalVisible(status);
     }
 
-    const _handlePortfolio = (status) => {
-        setPortfolioModalVisible(status);
-    }
+    // const _handlePortfolio = (status) => {
+    //     setPortfolioModalVisible(status);
+    // }
 
 
     const _closeModal = (status, id) => {
@@ -144,7 +144,7 @@ export default function Portfolio(props) {
 
     }
 
-    const _handlePorfolio = (type, data) => {
+    const _handlePortfolio = (type, data) => {
         if (type === 1) {
             navigation.navigate('invested-mf', {
                 investedCard: data,
@@ -351,7 +351,7 @@ export default function Portfolio(props) {
                                                                     return (
                                                                         <View style={[Styles.flexOne, Styles.paddingBottom16]}>
                                                                             <PortfolioCard portfolio={item}
-                                                                                onPress={_handlePorfolio} />
+                                                                                onPress={_handlePortfolio} />
                                                                         </View>
                                                                     )
                                                                 }}

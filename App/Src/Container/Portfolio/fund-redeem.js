@@ -111,7 +111,8 @@ export default function FundRedeem(props) {
 
     // handle close button
     function _handelClose() {
-        navigation.navigate('portfolio');
+        // navigation.navigate('portfolio');
+        navigation.goBack();
     }
 
     // handle validation

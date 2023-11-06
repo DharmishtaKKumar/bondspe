@@ -105,7 +105,7 @@ export default function PortfolioCard(props) {
             </View>
 
             {/* current and invested  */}
-            <View style={[Styles.row, Styles.paddingTop46, Styles.spaceBetween, Styles.paddingHorizontal16]}>
+            <View style={[Styles.row, Styles.marginTop16, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                 <Details
                     title={'Current'}
                     symbol={`₹`}
@@ -117,7 +117,7 @@ export default function PortfolioCard(props) {
             </View>
 
             {/* return and xirr */}
-            <View style={[Styles.row, Styles.paddingTop16, Styles.spaceBetween, Styles.paddingHorizontal16]}>
+            <View style={[Styles.row, Styles.marginTop16, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                 <Details
                     title={'Returns'}
                     value={portfolio.returns_amount}
@@ -129,7 +129,7 @@ export default function PortfolioCard(props) {
             </View>
 
             {/* redeem and invest buttons */}
-            <View style={[Styles.row, Styles.alignSelfFlexEnd, Styles.justifyFlexEnd, Styles.paddingTop24, Styles.paddingBottom16, Styles.marginRight16]}>
+            <View style={[Styles.row, Styles.alignSelfFlexEnd, Styles.justifyFlexEnd, Styles.marginTop24, Styles.paddingBottom16, Styles.marginRight16]}>
                 <View style={[Styles.paddingRight8, Styles.width118]}>
                     <SecondaryButton type={1}
                         label={'Redeem'}

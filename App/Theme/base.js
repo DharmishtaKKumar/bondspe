@@ -798,6 +798,9 @@ export default StyleSheet.create({
 	marginTop16: {
 		marginTop: CONSTANTS.Width16
 	},
+	marginTop18: {
+		marginTop: CONSTANTS.Width18
+	},
 	marginTop20: {
 		marginTop: CONSTANTS.Width20
 	},
