@@ -86,6 +86,7 @@ export default function PortfolioCard(props) {
 
 
     return (
+        <View style={[Styles.flexOne]}>
         <View style={[Styles.width328, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
                 {/* image */}
@@ -158,6 +159,7 @@ export default function PortfolioCard(props) {
                         onPress={_handleInvestMore} />
                 </View>
             </View>
+        </View>
         </View>
     )
 };
