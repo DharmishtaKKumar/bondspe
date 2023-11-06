@@ -10,85 +10,42 @@
 import React, { useEffect, useState, useRef } from "react";
 import { View, Text, Image, TouchableOpacity, TouchableWithoutFeedback, SafeAreaView, StatusBar, KeyboardAvoidingView, ScrollView, Modal } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import Toast from "react-native-toast-message";
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { CustomTextInput, OTPInput } from "../../Components/FormElement";
 import { ExternalFundOtp } from "../../Components/Modal";
+import { _getProfile, _getSignupProgress } from "../../../Helper";
+import { Service } from "../../../Service";
+import { ToastView } from "../../Components/Toast";
 
 export default function ExternalFundsModal(props) {
 
     //navigation 
     const navigation = useNavigation();
-    const panRef = useRef();
-    const numberRef = useRef();
-
 
     const [apiLoading, setApiLoading] = useState(false);
-    const [panNumber, setPanNumber] = useState('');
-    const [panNumberError, setPanNumberError] = useState('');
-    const [focusId, setFocusId] = useState('');
-    const [validInput, setValidInput] = useState(false);
-    const [number, setNumber] = useState('');
-    const [numberError, setNumberError] = useState('');
-    const [validNumber, setValidNumber] = useState(false);
+    const [number, setNumber] = useState([]);
     const [externalOtpModal, setExternalOtpModal] = useState(false);
+    const [details, setDetails] = useState([]);
 
-    // clear error message
     useEffect(() => {
-        setPanNumberError('');
-        setValidInput(false);
-    }, [panNumber]);
+        _profileDetails()
+        _signupProgressDetails()
+    }, [])
 
-    // clear number error
-    useEffect(() => {
-        if (/^[6-9]\d{10}$/gi.test(number)) {
-            setValidNumber(true);
-        } else {
-            setValidNumber(false);
-        }
-        setNumberError('');
-    }, [number]);
 
-    // text input functions for focus
-    const _onFocusAnimation = (data) => {
-        setFocusId(data);
+    async function _signupProgressDetails() {
+        let signUpProgress = await _getSignupProgress();
+        setDetails(signUpProgress.data);
     };
 
-    // text input functions for blur
-    const _onBlurAnimation = () => {
-        setFocusId('');
+    async function _profileDetails() {
+        let profileDetail = await _getProfile();
+        setNumber(profileDetail.data);
     }
-
-    // validating all the fields
-    const validateFields = () => {
-        const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
-        if (panNumber.length == 0) {
-            setPanNumberError('PAN card number is required');
-            panRef.current.focus();
-            return false;
-        }
-        if (panNumber.length != 10) {
-            setPanNumberError('Enter a valid PAN number');
-            panRef.current.focus();
-            return false;
-        }
-        if (!pan_regex.test(panNumber)) {
-            setPanNumberError('Enter a valid PAN number');
-            panRef.current.focus();
-            return false;
-        }
-        else if (number.length == 0) {
-            setNumberError('Number cannot be empty');
-            return false;
-        }
-        if (/^[6-9]\d{9}$/gi.test(number) == false) {
-            setNumberError('Number is not valid');
-            return false;
-        }
-        return true;
-    };
 
 
     const _goBack = () => {
@@ -96,18 +53,40 @@ export default function ExternalFundsModal(props) {
     }
 
     const _handleApplyButton = () => {
-        const is_valid = validateFields();
-        if (is_valid == true) {
-            setExternalOtpModal(true, {
-                number:number,
-            })
-        }
+        setExternalOtpModal(true)
+        _casInitiate();
     }
 
     const _closeExternalOtpModal = (status) => {
         setExternalOtpModal(status);
+        console.log('status', status)
     }
 
+
+    async function _casInitiate() {
+        setApiLoading(true);
+        let get = false;
+        let api = 'mf-services/cas/initiate';
+        let params = {
+            pan: details.kyc_data?.pan
+        };
+
+        try {
+            let response = await Service(get, api, params);
+            console.log('responseee????', response)
+            if (response.status_code == 200) {
+                navigation.navigate('');
+                setApiLoading(false);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+                setApiLoading(false);
+            }
+        } catch (error) {
+            setApiLoading(false);
+            console.log('api error', error);
+        }
+
+    }
 
     return (
         <SafeAreaView style={[Styles.flexOne]}>
@@ -149,57 +128,32 @@ export default function ExternalFundsModal(props) {
                         </View>
                     </View>
 
+                    {/* pan number */}
                     <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
-                        <CustomTextInput id={'pan'}
-                            label={'Enter your PAN number*'}
-                            placeholder={'EHU890IK7'}
-                            value={panNumber}
-                            autoCapitalize='characters'
-                            focusId={focusId}
-                            editable={true}
-                            inputRef={panRef}
-                            placeholderTextColor={COLORS.LIGHT_GREY}
-                            onFocus={() => _onFocusAnimation('pan')}
-                            onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => numberRef.current.focus()}
-                            returnKeyType={'done'}
-                            keyboardType={'default'}
-                            secureTextEntry={false}
-                            autoCompleteType={'off'}
-                            selectionColor={COLORS.GREY}
-                            error={panNumberError}
-                            maxLength={10}
-                            validInput={validInput}
-                            onChangeText={value => {
-                                setPanNumber(value);
-                            }} />
+                        <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, Styles.paddingBottom8]}
+                            numberOfLines={1}
+                            ellipsizeMode={'tail'}>
+                            Enter your PAN number*
+                        </Text>
+                        <View style={[Styles.height52, Styles.alignItemsCenter, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorLiteLightGrey]}>
+                            <Text style={[Styles.colorBlack]}>
+                                {details.kyc_data?.pan}
+                            </Text>
+                        </View>
                     </View>
 
-                    <View style={[Styles.paddingHorizontal16]}>
-                        <CustomTextInput id={'number'}
-                            label={'Phone number*'}
-                            placeholder={'7878787878'}
-                            value={number}
-                            focusId={focusId}
-                            editable={true}
-                            inputRef={numberRef}
-                            placeholderTextColor={COLORS.LIGHT_GREY}
-                            onFocus={() => _onFocusAnimation('number')}
-                            onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => numberRef.current.focus()}
-                            returnKeyType={'done'}
-                            keyboardType={'number-pad'}
-                            secureTextEntry={false}
-                            autoCompleteType={'off'}
-                            selectionColor={COLORS.GREY}
-                            error={numberError}
-                            maxLength={10}
-                            disableButton={validNumber}
-                            onChangeText={(value) => {
-                                setNumber(value);
-                            
-                                // setNumber(value);
-                            }} />
+                    {/* phone number */}
+                    <View style={[Styles.paddingHorizontal16, Styles.paddingVertical16]}>
+                        <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, Styles.paddingBottom8]}
+                            numberOfLines={1}
+                            ellipsizeMode={'tail'}>
+                            Phone number*
+                        </Text>
+                        <View style={[Styles.height52, Styles.alignItemsCenter, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorLiteLightGrey]}>
+                            <Text style={[Styles.colorBlack]}>
+                                {number.phone?.number}
+                            </Text>
+                        </View>
                     </View>
 
                     <View style={[Styles.row, Styles.paddingHorizontal16, Styles.backgroundColorLightOrange, Styles.paddingVertical16, Styles.marginHorizontal16, Styles.borderRadius16]}>
@@ -234,14 +188,18 @@ export default function ExternalFundsModal(props) {
                     </View>
                 </View>
             </View>
-            
-                
+
+
             {
                 externalOtpModal == true &&
                 <ExternalFundOtp show={externalOtpModal}
+                    countryCode={number.phone.country_code}
+                    number={number.phone.number}
                     onClose={() => _closeExternalOtpModal(false)} />
             }
-            
+
+            {/* toast view */}
+            <ToastView />
         </SafeAreaView >
     )
 }

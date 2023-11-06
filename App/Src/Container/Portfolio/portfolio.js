@@ -149,8 +149,9 @@ export default function Portfolio(props) {
     const _handlePorfolio = (item) => {
         // console.log('cjdnjdncjd', item)
         navigation.navigate('invested-mf', {
-            investedCard: item,
+            mfId: item.mf_id,
         })
+        // console.log('item....', item.mf_id)
     }
 
     const ProcessingCard = (props) => {
@@ -337,6 +338,8 @@ export default function Portfolio(props) {
                                                             <FlatList data={holdingData}
                                                                 bounces={false}
                                                                 overScrollMode={'never'}
+                                                                style={[Styles.flexOne]}
+                                                                contentContainerStyle={[ Styles.flexGrowOne, Styles.paddingBottom64]}
                                                                 showsVerticalScrollIndicator={false}
                                                                 keyExtractor={(item, i) => `key-${i}`}
                                                                 // ListEmptyComponent={() => {

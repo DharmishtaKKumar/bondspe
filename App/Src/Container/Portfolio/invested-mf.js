@@ -29,13 +29,12 @@ export default function InvestedMf(props) {
     const navigation = useNavigation();
 
     const [type, setType] = useState(props.type);
-    const [invested, setInvested] = useState(props.investedCard);
-    const [mfid, setMfid] = useState('');
+    const [mfid, setMfid] = useState(props.route.params.mfId);
+    const [data, setData] = useState({});
+    const [summary, setSummary] = useState({});
 
-    useEffect(() => {
-        setInvested(props.investedCard);
-        console.log('investedCard', props.investedCard)
-    }, [])
+    // console.log('data', data)
+    // console.log('summary', summary);
 
     useEffect(() => {
         _dashboardFund();
@@ -43,7 +42,7 @@ export default function InvestedMf(props) {
 
 
     const _dashboardFund = async () => {
-        let get = true;
+        let get = false;
         let api = 'dashboard/fund';
         let params = {
             mf_id: mfid
@@ -53,7 +52,9 @@ export default function InvestedMf(props) {
             let response = await Service(get, api, params);
             console.log('dahboard response????', response)
             if (response.status_code == 200) {
-
+                let { data } = response;
+                setData(data);
+                setSummary(data.summary);
             } else {
 
             }
@@ -85,14 +86,14 @@ export default function InvestedMf(props) {
                 <View style={[Styles.row]}>
                     {
                         (props.symbol != null) &&
-                        <Text style={[Styles.fontSize12, Styles.paddingTop2, Styles.lineHeight20, Styles.interMedium,(props.label == `Returns`) ? [Styles.colorGreen] : [Styles.colorBlack]]} >
+                        <Text style={[Styles.fontSize12, Styles.paddingTop2, Styles.lineHeight20, Styles.interMedium, (props.label == `Returns`) ? [Styles.colorGreen] : [Styles.colorBlack]]} >
                             {props.symbol} {''}
                         </Text>
                     }
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (props.label == `Returns`) ? [Styles.colorGreen] : [Styles.colorBlack]]}>
-                        {props.value}
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
-                            {props.year}
+                        {props.value} {' '}
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, (props.label == `Returns`) ? [Styles.colorGreen] : [Styles.colorBlack], Styles.marginTop4]}>
+                            {props.percentage}
                         </Text>
                     </Text>
                 </View>
@@ -122,15 +123,15 @@ export default function InvestedMf(props) {
 
                     <View style={[Styles.width328, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
-                     
-                            <Image source={require("../../../Assets/images/birla.png")}
+
+                            <Image source={{ uri: data.icon }}
                                 style={[Styles.Width32, Styles.height34]}
                                 resizeMode='contain' />
 
-                          
+
                             <View style={[Styles.width210, Styles.paddingLeft20]}>
                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.width203]}>
-                                    Aditya Birla Sun Life Digital India Fund Direct Growth
+                                    {/* Aditya Birla Sun Life Digital India Fund Direct Growth */} {data.name}
                                 </Text>
                             </View>
                         </View>
@@ -155,23 +156,24 @@ export default function InvestedMf(props) {
                             <View style={[Styles.flexOne]}>
                                 <Details label={'Invested'}
                                     symbol={'₹'}
-                                    value={'16,000'} />
+                                    value={summary.invested_amount} />
                             </View>
                             <View style={[Styles.flexOne]}>
                                 <Details label={'Current'}
                                     symbol={'₹'}
-                                    value={'25,000'} />
+                                    value={summary.current_amount} />
                             </View>
                         </View>
                         <View style={[Styles.row, Styles.paddingTop16]}>
                             <View style={[Styles.flexOne]}>
                                 <Details label={'Returns'}
                                     symbol={'₹'}
-                                    value={'53.02 +0.9%'} />
+                                    value={summary.returns_amount}
+                                    percentage={summary.returns_percentage_text} />
                             </View>
                             <View style={[Styles.flexOne]}>
                                 <Details label={'XIRR'}
-                                    value={'1.98%'} />
+                                    value={summary.xirr_text} />
                             </View>
                         </View>
                         <View style={[Styles.row, Styles.paddingTop16]}>
