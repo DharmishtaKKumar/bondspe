@@ -97,7 +97,7 @@ export async function _getGoalDetail(id) {
         let get = false;
         let api = 'goal/detail';
         let params = {
-            "goal_id":id
+            "goal_id": id
         };
         try {
             let response = await Service(get, api, params);
@@ -175,27 +175,28 @@ export async function _getGeneralData() {
 
 // get notification count 
 export async function _getNotificationCount() {
-    return new Promise (async (resolve, reject) => {
+    return new Promise(async (resolve, reject) => {
         let get = true;
         let api = 'notification/count';
         let params = null;
-        
-        try { 
+
+        try {
 
             let response = await Service(get, api, params);
             if (response.status_code == 200) {
                 let count = response.data.notification_count;
-                resolve({count: count, status: 'true'})
-				Store.dispatch({type: 'NOTIFICATION', payload: response.data.notification_count}); 
+                // console.log('count>>>>>', count)
+                resolve({ count: count, status: 'true' })
+                Store.dispatch({ type: 'NOTIFICATION', payload: count });
             } else {
                 resolve({
-                    'status' : 'error'
+                    'status': 'error'
                 });
             }
 
         } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);  
-            resolve({ 'status' : 'error' });
+            console.log('Something went wrong while fetching data. ', err);
+            resolve({ 'status': 'error' });
         }
     });
 }

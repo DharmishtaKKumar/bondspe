@@ -6,7 +6,7 @@
 */
 
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, TouchableOpacity, StatusBar, Keyboard } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
@@ -15,7 +15,7 @@ import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { CustomTextInput, DatePicker, Dropdown } from "../../Components/FormElement";
 import { KYCStatusModal, RelationModal } from "../../Components/Modal";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
-import { _getAge, _formatDate } from "../../../Helper";
+import { _getAge, _formatDate, _get2FAOtp } from "../../../Helper";
 import { Store } from "../../../Store";
 import NomineeCard from "../../Components/Cards/nominee";
 
@@ -28,11 +28,15 @@ export default function EditNominee(props) {
     const [successModal, setSuccessModal] = useState(false);
     const [failureModal, setFailureModal] = useState(false);
     const [nominee, setNominee] = useState(props.route.params.nomineeData);
+    const [nomineeLength, setNomineeLength] = useState(props.route.params.nomineeData.length);
     const [userGeneralData, setUserGeneralData] = useState(Store.getState().Reducer.USER_KYC_DATA);
     const [nomineeErrors, setNomineeErrors] = useState([]);
     const [optInNominee, setOptInNominee] = useState(1);
 
 
+    useEffect(() => {
+        console.log('nominedata', nomineeLength)
+    })
     //handling close icon
     const _onClose = () => {
         navigation.goBack();
@@ -122,10 +126,14 @@ export default function EditNominee(props) {
     const _handleUpdate = () => {
         const is_valid = validateFields();
         if (is_valid == true) {
-            setSuccessModal(true);
+            if (nominee.length > 1) {
+                _requestOtp();
+            }
+            // setSuccessModal(true);
             // navigation.goBack();
         }
     }
+
 
     //handle close button
     const _handleClose = () => {
@@ -182,6 +190,21 @@ export default function EditNominee(props) {
         prev_data.push(EMPTY_NOMINEE);
         setNominee(prev_data);
     }
+
+
+
+    async function _requestOtp() {
+        try {
+            let response = await _get2FAOtp('Nominee');
+            console.log("log ||", response);
+            if (response.status_code == 200) {
+            } else {
+            }
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
+    };
 
 
     return (

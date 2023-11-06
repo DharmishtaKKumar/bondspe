@@ -37,6 +37,7 @@ export default {
     'WidthMinus10': width * -(10 / 360),
     'WidthMinus8': width * -(8 / 360),
     'WidthMinus4': width * -(4 / 360),
+    'WidthMinus4': width * -(2 / 360),
     'Width0': width * (0 / 360),
     'Width1': width * (1 / 360),
     'Width2': width * (2 / 360),

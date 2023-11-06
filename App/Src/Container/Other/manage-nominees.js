@@ -44,7 +44,7 @@ export default function ManageNominee(props) {
     const [screenLoading, setScreenLoading] = useState(true);
     const [nomineeData, setNomineeData] = useState([]);
 
-    // console.log('nomineeData???', nomineeData)
+   
 
     useEffect(() => {
         const unSubscribe = navigation.addListener('focus', () => {
@@ -66,7 +66,7 @@ export default function ManageNominee(props) {
 
     //edit button
     const _handleEdit = () => {
-        console.log('nomineedata?????', nomineeData)
+        // console.log('nomineedata?????', nomineeData)
         navigation.navigate('edit-nominee', {
             nomineeData: nomineeData
         });

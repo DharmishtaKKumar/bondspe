@@ -25,7 +25,7 @@ import { EditSip, Listing } from '../Src/Container/SIP';
 import { OrderDetail, OrdersListing } from '../Src/Container/Order';
 import { Profile, AccountSettings, Notification, EditNominee, EditBank } from '../Src/Container/Profile';
 import { ConnectivityError, CreateTicket, ManageBank, ManageNominee, Refer, Reports, Support } from '../Src/Container/Other';
-import { ExternalFundsModal, Portfolio, FundRedeem, InvestedMf } from '../Src/Container/Portfolio';
+import { ExternalFundsModal, Portfolio, FundRedeem, InvestedMf, InvestedGoalDetail } from '../Src/Container/Portfolio';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin } from '../Src/Container/Auth';
 import { Store } from '../Store';
 import { COLORS, CONSTANTS } from '../Theme';
@@ -438,6 +438,12 @@ function SingIn() {
                     }} />
                 <Stack.Screen name='invested-mf'
                     component={InvestedMf}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='invested-goaldetail'
+                    component={InvestedGoalDetail}
                     options={{
                         headerShown: false,
                         ...TransitionPresets.SlideFromRightIOS
