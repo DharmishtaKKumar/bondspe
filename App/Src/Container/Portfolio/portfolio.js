@@ -148,9 +148,11 @@ export default function Portfolio(props) {
 
     const _handlePorfolio = (item) => {
         // console.log('cjdnjdncjd', item)
-        navigation.navigate('invested-mf', {
-            investedCard: item,
-        })
+        if (item.type == 'Goal' || item.type == 'Growth Basket') {     
+            navigation.navigate('invested-goaldetail', {investedCard: item, type: item.type});
+        } else if (item.type == 'Fund') {     
+            navigation.navigate('invested-mf', {investedCard: item, type: item.type});   // navigate to 
+        }
     }
 
     const ProcessingCard = (props) => {
@@ -338,6 +340,7 @@ export default function Portfolio(props) {
                                                                 bounces={false}
                                                                 overScrollMode={'never'}
                                                                 showsVerticalScrollIndicator={false}
+                                                                contentContainerStyle={[Styles.paddingBottom64]}
                                                                 keyExtractor={(item, i) => `key-${i}`}
                                                                 // ListEmptyComponent={() => {
                                                                 //     return (

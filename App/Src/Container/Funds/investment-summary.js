@@ -125,6 +125,7 @@ export default function InvestmentSummary(props) {
     const [basketId, setBasketId] = useState(props.route.params.basket_id ? props.route.params.basket_id : null);
     const [goalId, setGoalId] = useState(props.route.params.goal_id ? props.route.params.goal_id : null);
     const [usePhoneNumber, setUserPhoneNumber] = useState(CUSTOMER_PHONE_NUMBER);
+    const [isReInvest, setIsReInvestStatus] = useState(props.route.params.is_invest_more == true ? 'REINVEST' : null);
 
 
     // Callback  - initial_callback on screen_focused
@@ -199,7 +200,9 @@ export default function InvestmentSummary(props) {
             setLumpsum(props.route.params.lumpsum ? String(props.route.params.lumpsum) : '');
         } else if (type === 'Goal') {
             setSip(summaryData.sip.amount);
-            setLumpsum(summaryData.lumpsum.amount);
+            if (summaryData.lumpsum != null) {
+                setLumpsum(summaryData.lumpsum.amount);
+            }
         }
 
         // if (id == 1) {
@@ -298,10 +301,14 @@ export default function InvestmentSummary(props) {
             setApiLoading(true);
             if (type === 'MF') {
                 _investinMF();
-            } else if (type === 'Basket') {
+            } else if (type === 'Basket' || type === 'Growth Basket') {
                 _investInBasket();
             } else {
-                _setGoalInvestment();
+                if (isReInvest == null) {
+                    _setGoalInvestment();  // save goal
+                } else {
+                    _investInGoal() // invest goal api => INVEST-MORE
+                }
             }
         }
 
@@ -357,12 +364,21 @@ export default function InvestmentSummary(props) {
         let is_get = false;
         let api = 'goal/summary';
         let params = {
-            goal_id: id,
-            type: null
+            type: isReInvest
 
         }
+
+        if (type == 'Basket') {
+            params.basket_id= id
+        };
+
+        if (type == 'Goal') {
+            params.goal_id= id
+        };
+
         try {
             let response = await Service(is_get, api, params);
+            // console.log("reInvest || summary ==>>", {params}, JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
                 setSummaryData(data);
@@ -381,7 +397,7 @@ export default function InvestmentSummary(props) {
             }
             setPageLoadingStatus(false);
         } catch (error) {
-            Toast.show({ type: 'failure', text1: response.message });
+            Toast.show({ type: 'failure', text1: 'Something went wrong' });
             setPageLoadingStatus(false);
         }
 
@@ -393,7 +409,7 @@ export default function InvestmentSummary(props) {
         let api = 'mf/summary';
         let params = {
             mf_id: id,
-            type: null          // 'REINVEST' For reinvest : 'null'  
+            type: isReInvest          // 'REINVEST' For reinvest : 'null'  
         }
         try {
             let response = await Service(is_get, api, params);
@@ -498,6 +514,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await _setGoal(params);
+            // console.log("par ||=>", {params},JSON.stringify(response));
             if (response.status_code == 200) {
                 _investInGoal() // calling invest goal api
             } else {
@@ -512,9 +529,6 @@ export default function InvestmentSummary(props) {
         }
     }
 
-
-
-
     // API - set goal
     async function _investInGoal() {
         let get = false;
@@ -523,7 +537,7 @@ export default function InvestmentSummary(props) {
             goal_id: goalId,
             payment_type: (paymentMethod == 1) ? "NETBANKING" : "UPI",
             otp: otp,
-            type: null,// null => For initial investment  || REINVEST => For reinvesting (Only for lumpsum)
+            type: isReInvest,// null => For initial investment  || REINVEST => For reinvesting (Only for lumpsum)
         }
         if (selectedTab == 1) {
             params.lumpsum = {
@@ -537,6 +551,7 @@ export default function InvestmentSummary(props) {
         }
         try {
             let response = await Service(get, api, params);
+            // console.log("invest in goal ||", {params}, JSON.stringify(response));
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
@@ -567,7 +582,7 @@ export default function InvestmentSummary(props) {
             payment_type: (paymentMethod == 1) ? "NETBANKING" : "UPI",
             otp: otp,
             mf_id: fundId,
-            type: null,  // null => For initial investment  || REINVEST => For reinvesting (Only for lumpsum)
+            type: isReInvest,  // null => For initial investment  || REINVEST => For reinvesting (Only for lumpsum)
         }
 
         if (selectedTab == 1) {
@@ -585,6 +600,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(get, api, params);
+            // console.log('RES | FUND |', {params}, JSON.stringify(response));
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
@@ -614,7 +630,7 @@ export default function InvestmentSummary(props) {
             payment_type: (paymentMethod == 1) ? "NETBANKING" : "UPI",
             otp: otp,
             basket_id: basketId,
-            type: null,  // null => For initial investment  || REINVEST => For reinvesting (Only for lumpsum)
+            type: isReInvest,  // null => For initial investment  || REINVEST => For reinvesting (Only for lumpsum)
         }
 
         if (isLumpsumInvestment) {
@@ -632,7 +648,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(get, api, params);
-
+            // console.log('RES | BASKET |', {params}, JSON.stringify(response));
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
@@ -737,7 +753,7 @@ export default function InvestmentSummary(props) {
                                             <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16, (type == 'Goal') && Styles.paddingBottom16]}>
 
                                                 {/* image */}
-                                                <Image source={{ uri: (type == 'MF') ? summaryData.image : null }}
+                                                <Image source={{ uri: (type == 'MF') ? summaryData.image : summaryData.icon }}
                                                     style={[Styles.heightWidth48, Styles.borderRadius8, Styles.alignSelfFlexStart]}
                                                     resizeMode='contain' />
 

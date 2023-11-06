@@ -803,6 +803,9 @@ export default StyleSheet.create({
 	marginTop16: {
 		...BASE.marginTop16
 	},
+	marginTop18: {
+		...BASE.marginTop18
+	},
 	marginTop20: {
 		...BASE.marginTop20
 	},

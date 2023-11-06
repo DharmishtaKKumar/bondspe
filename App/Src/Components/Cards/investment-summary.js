@@ -23,8 +23,8 @@ function InvestmentSummaryCard(props) {
     // useEffect variable
     useEffect(() => {
         setData(props.data);
+        // console.log('ggg ||', JSON.stringify(props.data));
     }, [props.data]);
-
     return (
         <Fragment>
             <LinearGradient colors={['#1A2B75', '#1C359F']}
@@ -66,7 +66,7 @@ function InvestmentSummaryCard(props) {
                                 Returns
                             </Text>
                             <Icon name={'returns-grow'}
-                                color={COLORS.GREEN}
+                                color={(Number(props.data.returns_percentage) > 0)? COLORS.GREEN : (Number(props.data.returns_percentage) < 0) ? COLORS.TOMATO_RED : COLORS.BLACK}
                                 style={[Styles.fontSize24, Styles.paddingLeft2]} />
                         </View>
 
@@ -75,7 +75,7 @@ function InvestmentSummaryCard(props) {
                             {/* <Text style={[Styles.colorGreen]}>
                                 ({data.returns_percentage}%)
                             {props.data.returns_amount_text} */}
-                            <Text style={[Styles.colorGreen]}>
+                            <Text style={[(Number(props.data.returns_percentage) > 0)? Styles.colorGreen : (Number(props.data.returns_percentage) < 0) ? Styles.colorTomatoRed : Styles.colorBlack ]}>
                                 {`(${props.data.returns_percentage_text})`}
                             </Text>
                         </Text>
