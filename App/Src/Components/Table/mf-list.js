@@ -26,7 +26,7 @@ export default function MFTable(props) {
     // set initial data
     useEffect(() => {
         setData(props.data);
-        console.log('mf table data ::=>', props.data);
+        console.log('mf table data  $$$ $$$$ $$$ ::=>', props.data);
     }, [props.data]);
 
     // handle fund detail 

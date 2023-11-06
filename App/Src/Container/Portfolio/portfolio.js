@@ -3,7 +3,7 @@
     File: portfolio.js
     Description: portfolio file
     Author URI : https://evoqins.com
-    Integration: NA
+    Integration: @react-navigation/native,react-native-toast-message,react-redux
     Version: V1.1
 */
 
@@ -17,11 +17,10 @@ import { useSelector } from "react-redux";
 //manual imports
 import { Service } from "../../../Service";
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
-import { Header, SectionTitle } from "../../Components/FormElement";
+import { SectionTitle } from "../../Components/FormElement";
 import { ExternalFundCard, InvestmentSummaryCard } from "../../Components/Cards";
 import PortfolioCard from "../../Components/Cards/portfolio";
 import { HoldingsFilterModal, PortfolioModal } from "../../Components/Modal";
-import COLOUR from "../../../Theme/colors";
 import { TabHeader } from "../../Components/Header";
 import { EmptyScreen } from "../../Components/EmptyScreen";
 import { Store } from "../../../Store";
@@ -80,7 +79,7 @@ export default function Portfolio(props) {
     const [activeName, setActiveName] = useState(PORTFOLIO_FILTER[0].name);
     const [typeId, setTypeId] = useState(null);
     const [holdingData, setHoldingData] = useState([]);
-  
+
 
 
 
@@ -134,23 +133,30 @@ export default function Portfolio(props) {
 
     // handle redeem
     function _handleRedeem() {
-        navigation.navigate('fundRedeem');
+
 
     }
 
     const _handleSelection = (item) => {
-        // console.log('_handleSelection', item)
         setActiveName(item.name);
         setSelectedId(item.id);
         setPortfolioModalVisible(false);
 
     }
 
-    const _handlePorfolio = (item) => {
-        // console.log('cjdnjdncjd', item)
-        navigation.navigate('invested-mf', {
-            investedCard: item,
-        })
+    const _handlePorfolio = (type, data) => {
+        if (type === 1) {
+            navigation.navigate('invested-mf', {
+                investedCard: data,
+            });
+        } else if (type === 2) {
+            navigation.navigate('fundRedeem', {
+                goal_id: data.goal_id,
+                type: 'Goal'
+            });
+        } else {
+            console.log('invest more data');
+        }
     }
 
     const ProcessingCard = (props) => {
@@ -228,7 +234,7 @@ export default function Portfolio(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log("HOLDING data  ||", { params }, JSON.stringify(response));
+            console.log("HOLDING data  ||", { params }, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -305,7 +311,7 @@ export default function Portfolio(props) {
                                     }
 
                                     {
-                                        activeName === 'Your Investment' ?
+                                        (activeName === 'Your Investment') ?
                                             <View>
                                                 <View style={[Styles.paddingTop24, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                                                     <Text style={[Styles.fontSize16, Styles.poppinsMedium, Styles.lineHeight24, Styles.colorBlack]}>
@@ -339,14 +345,6 @@ export default function Portfolio(props) {
                                                                 overScrollMode={'never'}
                                                                 showsVerticalScrollIndicator={false}
                                                                 keyExtractor={(item, i) => `key-${i}`}
-                                                                // ListEmptyComponent={() => {
-                                                                //     return (
-                                                                //         <EmptyScreen 
-                                                                //         image={require("../../../Assets/images/pending.png")}
-                                                                //         title={'No portfolio !'}
-                                                                //         message={'Lorem Ipsum has been the industry's standard dummy text ever since the 1500s'} />
-                                                                //     )
-                                                                // }}
                                                                 renderItem={({ item, index }) => {
                                                                     return (
                                                                         <View style={[Styles.flexOne, Styles.paddingBottom16]}>

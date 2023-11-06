@@ -92,7 +92,7 @@ export default function Home() {
     async function _signupProgress() {
         let update_signup_progress = await _getSignupProgress();
         setKycStatus(update_signup_progress.data.kyc_data.is_kyc_compliant);
-        // console.log('update_signup_progress', JSON.stringify(update_signup_progress))
+        console.log('update_signup_progress', JSON.stringify(update_signup_progress));
     }
 
     // handle goal navigation
@@ -206,7 +206,7 @@ export default function Home() {
                     setInvestedStatus(true);
                     setInvestmentData(data.investment_data);
                 }
-
+                
                 // update kyc-status if it's not empty
                 if (Object.keys(kyc_data).length != 0) {
 

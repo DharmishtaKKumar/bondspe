@@ -375,6 +375,7 @@ export default function InvestmentSummary(props) {
                 let sip_date = data.sip_dates;
                 let sip_date_array = sip_date.split(",").map(Number);
                 setSipDatesAllowed(sip_date_array);
+                console.log('goal summary ::=>', data);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
                 setPageLoadingStatus(false);
@@ -479,8 +480,8 @@ export default function InvestmentSummary(props) {
     async function _setGoalInvestment() {
         params = {
             "general_data": {
-                "image": null,
-                "is_inflation_enabled": true,
+                "image": summaryData.icon,
+                "is_inflation_enabled": (summaryData.inflation === 6) ? true : false,
                 "name": summaryData.goal,
                 "tenure": tenure
             },
@@ -495,7 +496,6 @@ export default function InvestmentSummary(props) {
                 "step_sip": 1
             },
         }
-
         try {
             let response = await _setGoal(params);
             if (response.status_code == 200) {
@@ -737,7 +737,7 @@ export default function InvestmentSummary(props) {
                                             <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16, (type == 'Goal') && Styles.paddingBottom16]}>
 
                                                 {/* image */}
-                                                <Image source={{ uri: (type == 'MF') ? summaryData.image : null }}
+                                                <Image source={{ uri: (type == 'MF') ? summaryData.image : summaryData.icon }}
                                                     style={[Styles.heightWidth48, Styles.borderRadius8, Styles.alignSelfFlexStart]}
                                                     resizeMode='contain' />
 
