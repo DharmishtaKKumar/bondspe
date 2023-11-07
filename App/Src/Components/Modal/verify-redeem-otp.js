@@ -3,19 +3,25 @@
     File: verify-redeem-otp.js
     Description:  verify-redeem-otp modal 
     Author URL: https://evoqins.com
-    Integration: @react-navigation/native
+    Integration: react-redux
     Version:V1.1
 */
 
 import React, { useState, useEffect } from "react";
 import { View, Text, Modal, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, Keyboard } from 'react-native';
+import { useSelector } from 'react-redux';
 
 // manual import
 import { OTPInput } from "../FormElement";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { SecondaryButton, PrimaryButton } from "../Button";
 
+
 export default function VerifyRedeemOTPModal(props) {
+
+
+    // useSelector variable
+    const CUSTOMER_PHONE_NUMBER = useSelector((state) => state.Reducer.USER_DATA?.phone != undefined ? state.Reducer.USER_DATA?.phone : null);
 
     // useState variables
     const [modalVisible, setModalVisible] = useState(props.show);
@@ -24,6 +30,7 @@ export default function VerifyRedeemOTPModal(props) {
     const [invalidOtp, setInvalidOtp] = useState(false)
     const [apiLoading, setApiLoading] = useState(false);
     const [second, setSecond] = useState(0);
+    const [usePhoneNumber, setUserPhoneNumber] = useState(CUSTOMER_PHONE_NUMBER);
 
     useEffect(() => {
         setApiLoading(false);
@@ -104,7 +111,7 @@ export default function VerifyRedeemOTPModal(props) {
                 <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
                     <View style={[Styles.backgroundColorWhite, Styles.paddingVertical16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
                         {/* title and close button */}
-                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
+                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16, Styles.marginHorizontal16]}>
                             <Text style={[Styles.fontSize18, Styles.poppinsSemiBold, Styles.lineHeight32, Styles.colorBlack]}>
                                 Enter OTP
                             </Text>
@@ -118,7 +125,9 @@ export default function VerifyRedeemOTPModal(props) {
 
                         <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorLightBlack, Styles.marginVertical16, Styles.paddingHorizontal16]}>
                             An OTP has been sent to your registered mobile number.
-                            <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>+91 7558 667 667</Text>
+                            <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
+                                {usePhoneNumber.country_code} {usePhoneNumber.number}
+                            </Text>
                         </Text>
 
                         {/* otp input */}
@@ -129,11 +138,11 @@ export default function VerifyRedeemOTPModal(props) {
                             onChangeOTP={_handleUpdateOtp} />
 
                         {/* Resend otp timer */}
-                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingHorizontal16]}>
+                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginHorizontal16]}>
                             <View>
                                 {
                                     (second > 0) ?
-                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLightBlack, Styles.textAlignCenter, Styles.marginLeft8]}>
+                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLightBlack, Styles.textAlignCenter]}>
                                             Time remaining {second} {(second > 1) ? 'seconds' : 'second'}
                                         </Text>
                                         :
@@ -144,7 +153,7 @@ export default function VerifyRedeemOTPModal(props) {
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _handleRedeem(false)}
                                 disabled={second > 0}>
-                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight26, Styles.underLine, (second > 0) ? Styles.colorLightBlack : Styles.colorBlue]}>
+                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight26, Styles.underLine,Styles.paddingRight16, (second > 0) ? Styles.colorLightBlack : Styles.colorBlue]}>
                                     Re-send OTP
                                 </Text>
                             </TouchableOpacity>
@@ -152,11 +161,11 @@ export default function VerifyRedeemOTPModal(props) {
 
 
                         {/* cancel and redeem button */}
-                        <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24, Styles.paddingHorizontal16]}>
+                        <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24, Styles.marginHorizontal16]}>
                             <View style={[Styles.paddingRight8, Styles.flexOne]}>
                                 <SecondaryButton type={1}
                                     label={'Cancel'}
-                                    loading={apiLoading}
+                                    loading={false}
                                     isDisabled={false}
                                     onPress={() => _onClose(true)} />
                             </View>

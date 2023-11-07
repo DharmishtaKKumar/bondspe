@@ -6,21 +6,60 @@
  *   Version : v1.1
  */
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { View, Text, TouchableOpacity, Modal, ImageBackground, Image } from 'react-native';
 
 import { CONSTANTS, Styles } from "../../../Theme";
 
 export default function OrderStatusModal(props) {
 
+    // useState variable
     const [visible, setVisible] = useState(props.show);
-    const [type, setType] = useState(props.type);
+    const [type, setType] = useState('');
+    const [title, setTitle] = useState('');
+    const [description, setDescription] = useState('');
+    const [image, setImage] = useState('');
 
 
     // handle  modal
     function _handleModal(val) {
         props.onClose(val);
     }
+
+
+    // initial set data
+    useEffect(() => {
+        setType(props.type)
+        switch (props.type) {
+            case 1:
+                setTitle('Payment successful');
+                setDescription('Your order is in the process; it will reflect in your account in T+3 days.');
+                setImage(require('../../../Assets/images/success.png'));
+                break;
+            case 2:
+                setTitle('Payment  failed');
+                setDescription('Your payment has been failed.Please try again');
+                setImage(require('../../../Assets/images/failed.png'));
+                break;
+            case 3:
+                setTitle('Payment Pending');
+                setDescription('Your order is in the process; it will reflect in your account in T+3 days.');
+                setImage(require('../../../Assets/images/pending.png'));
+                break;
+            case 4:
+                setTitle('Redeem request successful');
+                setDescription(`Lorem Ipsum has been the industry's standard dummy text ever since.`);
+                setImage(require('../../../Assets/images/success.png'));
+                break;
+            case 5:
+                setTitle('Redeem request failed');
+                setDescription(`Lorem Ipsum has been the industry's standard dummy text ever since.`);
+                setImage(require('../../../Assets/images/failed.png'));
+                break;
+            default:
+                break;
+        }
+    }, [props.type]);
 
 
 
@@ -37,21 +76,15 @@ export default function OrderStatusModal(props) {
                         source={require('../../../Assets/images/success_modal_bg.png')}
                         style={[Styles.padding16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
                         <View style={[Styles.center]}>
-                            <Image source={(type == 1) ? require('../../../Assets/images/success.png') :
-                                (type == 2) ? require('../../../Assets/images/failed.png') : require('../../../Assets/images/pending.png')}
+                            <Image source={image}
                                 resizeMode="contain"
                                 style={[Styles.width173, Styles.height156, Styles.marginTop8]} />
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize20, Styles.marginTop16,
-                            (type == 1) ? Styles.colorDarkGreen : (type == 2) ? Styles.colorTomatoRed : Styles.colorOrangeYellow]}>
-                                {(type == 1) ? 'Payment successful' : (type == 2) ? 'Payment  failed' : 'Payment Pending'}
+                            (type == 1 || type == 4) ? Styles.colorDarkGreen : (type == 2 || type == 5) ? Styles.colorTomatoRed : Styles.colorOrangeYellow]}>
+                                {title}
                             </Text>
                             <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.colorDarkishGrey, Styles.marginTop8, Styles.textAlignCenter, Styles.paddingHorizontal16]}>
-                                {
-                                    (props.message) ? props.message :
-                                        (type == 1) ? 'Your order is in the process; it will reflect in your account in T+3 days.' :
-                                            (type == 2) ? 'Your payment has been failed.Please try again' :
-                                                'Your order is in the process; it will reflect in your account in T+3 days.'
-                                }
+                                {(props.message) ? props.message : description}
                             </Text>
                         </View>
                         <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24]}>
