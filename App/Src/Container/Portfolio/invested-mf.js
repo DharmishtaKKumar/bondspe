@@ -55,7 +55,7 @@ export default function InvestedMf(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('dahboard response????', {params}, JSON.stringify(response))
+            // console.log('dahboard response????', {params}, JSON.stringify(response))
             
             if (response.status_code == 200) {
                 setFundSummary(response.data);
