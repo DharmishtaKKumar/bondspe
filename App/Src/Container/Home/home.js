@@ -155,8 +155,6 @@ export default function Home() {
 
 
 
-
-
     // handel kyc navigation
     function _handleKycNavigation(type) {
         if (type == 0) {
