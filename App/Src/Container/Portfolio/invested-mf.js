@@ -294,7 +294,8 @@ export default function InvestedMf(props) {
                                             style={[Styles.colorBlack, Styles.transForm270, Styles.marginLeft16]} />
                                     </TouchableOpacity>
                                     <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.paddingTop16]} />
-                                </View> */}
+                                 */}
+                            </View>
                         </ScrollView>
 
                         <View style={[Styles.row, Styles.paddingTop24, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
