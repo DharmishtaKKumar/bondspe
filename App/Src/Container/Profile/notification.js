@@ -12,16 +12,18 @@ import Toast from 'react-native-toast-message';
 import { useNavigation } from '@react-navigation/native';
 
 // manual import 
-import { Styles, CONSTANTS } from '../../../Theme';
+import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { CustomHeader } from "../../Components/Header";
 import { NotificationCard } from '../../Components/Cards';
 import { Service } from '../../../Service';
+import { ActivityIndicators } from '../../Components/Activity-Indicator';
 
 
 export default function Notification() {
 
     const navigation = useNavigation();
 
+    const [pageLoading, setPageLoading] = useState(true);
     const [notification, setNotification] = useState([]);
     const [pageNum, setPageNum] = useState(1);
 
@@ -32,7 +34,7 @@ export default function Notification() {
     }, []);
 
     const _handleNotification = (data) => {
-        console.log('_handleNotification', JSON.stringify(data))
+        // console.log('_handleNotification', JSON.stringify(data))
         if (data.notification_type == 1) {
             navigation.navigate('orderDetail');
         }
@@ -47,15 +49,20 @@ export default function Notification() {
         };
 
         try {
+
+            setPageLoading(true);
             let response = await Service(get, api, params);
-            console.log('list response', JSON.stringify(response));
+            // console.log('list response', JSON.stringify(response));
             if (response.status_code == 200) {
                 setNotification([...notification, ...response.data]);
+                setPageLoading(false);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
+                setPageLoading(false);
             }
         } catch (err) {
             // console.log('err', err);
+            setPageLoading(false);
         }
     };
 
@@ -70,7 +77,7 @@ export default function Notification() {
 
         try {
             let response = await Service(get, api, params);
-            console.log('read notification response', response, params);
+            // console.log('read notification response', response, params);
             if (response.status_code == 200) {
             } else {
                 if (response.status_code == 400) {
@@ -91,10 +98,20 @@ export default function Notification() {
                 label={"Notifications"} />
 
             {/* notification card */}
-            <NotificationCard
-                data={notification}
-                onPress={_handleNotification} />
 
+            {
+                (pageLoading) ?
+                    <View style={[Styles.flexGrowOne, Styles.center]}>
+                        <ActivityIndicators color={COLORS.BLUE}
+                            size={CONSTANTS.Width24} />
+                    </View>
+                    :
+                    <>
+                        <NotificationCard
+                            data={notification}
+                            onPress={_handleNotification} />
+                    </>
+            }
         </SafeAreaView>
     )
 }

@@ -120,11 +120,10 @@ export default function ExternalFundOtp(props) {
             user_subject_reference: otpRef,
             client_ref_no: clientRef
         };
-
-        console.log('req_id', requiredId, otpRef,otpRef, clientRef )
+        console.log('req_id',otp, requiredId, otpRef,otpRef, clientRef )
         try {
             let response = await Service(get, api, params);
-            console.log('responseee  mf-services/cas/initiate', response)
+            console.log('response mf-services/cas/initiate', response)
             if (response.status_code == 200) {
                 setSuccessModal(true);
             } else {
@@ -166,16 +165,16 @@ export default function ExternalFundOtp(props) {
             onRequestClose={() => _goBack()}>
 
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-                enabled={false}
-                style={[Styles.flexOne, Styles.backgroundColorBlur, Styles.fullHeight, { bottom: 0 }]}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+                enabled={true}
+                style={[Styles.flexOne, Styles.backgroundColorBlur,{ bottom: 0 }]}
                 keyboardShouldPersistTaps={'always'}>
 
                 {/* close modal */}
                 <TouchableWithoutFeedback>
                     <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
                 </TouchableWithoutFeedback>
-                <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.marginTopMinus24, Styles.backgroundColorBlur]}>
+                <View style={[Styles.flexGrowOne, Styles.maxHeightFull70,  Styles.justifyFlexEnd, Styles.marginTopMinus24, Styles.backgroundColorBlur]}>
                     <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, { maxHeight: '80%' }]}>
 
                         <View style={[Styles.row, Styles.spaceBetween]}>
@@ -192,7 +191,7 @@ export default function ExternalFundOtp(props) {
 
 
                         <View style={[Styles.paddingTop24]}>
-                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
                                 An OTP has been sent to your registered mobile number.
                                 <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlue]}>
                                     {props.countryCode} {props.number}{' '}

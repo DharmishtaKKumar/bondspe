@@ -413,13 +413,13 @@ export default function PersonalDetails(props) {
             return false;
         } else if (isKycComplaint == false) {
             if (pan.length == 0) {
-                setPanError(`pan photo can't be empty`);
+                setPanError(`Pan photo can't be empty`);
                 return false;
             } else if (userImage.length == 0) {
                 setUserImageError(`Photo can't be empty`);
                 return false;
             } else if (signature.length == 0) {
-                setSignatureError(`signature photo can't be empty`);
+                setSignatureError(`Signature photo can't be empty`);
                 return false;
             }
         } if (term == false) {

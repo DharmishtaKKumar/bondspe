@@ -9,7 +9,7 @@ export async function _getGoalList(params) {
         try {
             let response = await Service(is_get, api, params);
             if (response.status_code == 200) {
-                console.log('response from apifile', response);
+                // console.log('response from apifile', response);
                 resolve(response);
             } else {
                 resolve(response);
@@ -92,7 +92,7 @@ export async function _getGoal(id) {
 
 // API - Get goal detail
 export async function _getGoalDetail(id) {
-    console.log('goal id  ::=>', id);
+    // console.log('goal id  ::=>', id);
     return new Promise(async (resolve) => {
         let get = false;
         let api = 'goal/detail';
@@ -114,7 +114,7 @@ export async function _getGoalDetail(id) {
 
 // API -  set goal
 export async function _setGoal(params) {
-    console.log('set goal params ::=>', params);
+    // console.log('set goal params ::=>', params);
     return new Promise(async (resolve) => {
         let get = false;
         let api = 'goal/set';

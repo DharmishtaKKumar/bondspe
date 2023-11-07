@@ -25,7 +25,7 @@ export default function TabHeader(props) {
 
     useEffect(() => {
         setData(props.notificationCount);
-        // console.log('notification count', data)
+        console.log('notification count', data)
     }, [])
 
 

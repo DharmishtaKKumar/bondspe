@@ -20,7 +20,6 @@ function AmountTextInput(props) {
     const [maxLength, setMaxLength] = useState(null);
 
     useEffect(() => {
-        console.log('this is value ::=>', props.value);
         setValue(props.value);
     }, [props.value]);
 
@@ -30,7 +29,6 @@ function AmountTextInput(props) {
     }, [props.maxLength]);
 
     useEffect(() => {
-        console.log('value ::=>', value);
         let formatted_value = value == '' ? '' : typeof (value) != 'string' ? value.toString().replace(/[^0-9]/g, '') : value.replace(/[^0-9]/g, '');
         let extraLength = formatted_value.length - props.maxLength;
         formatted_value = formatted_value.length > props.maxLength ? formatted_value.slice(0, -extraLength) : formatted_value;
@@ -39,7 +37,6 @@ function AmountTextInput(props) {
             setValue(formatted_value);
 
         }
-        // console.log('value ::=>', value);
     }, [value]);
 
     // text input functions for focus

@@ -265,7 +265,7 @@ function Login() {
 
 // unlock function 
 function Unlock() {
-    console.log('Form Unlock stack!!!')
+    // console.log('Form Unlock stack!!!')
     return (
         <Stack.Navigator headerShown='none'
             initialRouteName='unlock'>
@@ -646,7 +646,7 @@ export default function App() {
 
     const [state, dispatch] = React.useReducer(
         (prevState, action) => {
-            console.log(action)
+            // console.log(action)
             switch (action.type) {
                 case 'RESTORE_TOKEN':
                     return {
@@ -714,7 +714,7 @@ export default function App() {
             dispatch({ type: 'SIGN_IN', token: auth_token });
         },
         signOut: async (is_force_logout) => {
-            console.log('sign out function is working');
+            // console.log('sign out function is working');
             _clearAll();
             if (is_force_logout == true) {
                 dispatch({ type: 'SIGN_OUT', token: null, isSignup: false, unlock: false });
@@ -747,7 +747,7 @@ export default function App() {
                         await Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: user_token });
                         dispatch({ type: 'UNLOCK', unlock: true, token: user_token });
                     } else {
-                        console.log('app_installation_status ||',);
+                        // console.log('app_installation_status ||',);
                         dispatch({ type: 'SIGN_OUT', token: null, isSignup: false, unlock: true });
                     }
                 }

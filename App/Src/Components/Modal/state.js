@@ -13,49 +13,7 @@ import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, FlatList
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 
-
-// state data
-const STATE = [
-    {
-        id: 1,
-        name: 'Andhra Pradesh'
-    },
-    {
-        id: 2,
-        name: 'Arunachal Pradesh'
-    },
-    {
-        id: 3,
-        name: 'Assam'
-    },
-    {
-        id: 4,
-        name: 'Bihar'
-    },
-    {
-        id: 5,
-        name: 'Chhattisgarh'
-    },
-    {
-        id: 6,
-        name: 'Goa'
-    },
-    {
-        id: 7,
-        name: 'Gujarat'
-    },
-    {
-        id: 8,
-        name: 'Haryana'
-    },
-    {
-        id: 9,
-        name: 'Himachal Pradesh'
-    },
-];
-
 export default function State(props) {
-
 
     // useState variables
     const [data, setData] = useState(props.data);
@@ -97,7 +55,7 @@ export default function State(props) {
             </TouchableWithoutFeedback>
 
             {/* name of the  dropdown and list*/}
-            <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur,{maxHeight:'80%'}]}>
+            <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur,Styles.maxHeightFull80]}>
                 <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal24,Styles.paddingTop24, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
 
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16]}>

@@ -216,6 +216,9 @@ export default StyleSheet.create({
 	backgroundColorLightLiteGreen: {
 		backgroundColor: COLOURS.LIGHT_LITE_GREEN
 	},
+	backgroundColorLightWarningRed: {
+		backgroundColor: COLOURS.LIGHT_WARNING_RED
+	},
 	backgroundColorDarkBlue: {
 		backgroundColor: COLOURS.DARK_BLUE
 	},
@@ -1906,6 +1909,9 @@ export default StyleSheet.create({
 
 	maxHeightFull70: {
 		maxHeight: CONSTANTS.FullHeight70,
+	},
+	maxHeightFull80: {
+		maxHeight: CONSTANTS.FullHeight80,
 	},
 
 	// opacity

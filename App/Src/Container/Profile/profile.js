@@ -31,7 +31,7 @@ export default function Profile(props) {
     const [profileData, setProfileData] = useState(Store.getState().Reducer.USER_DATA)
     const [pageLoading, setPageLoadingStatus] = useState(true);
 
-    console.log('profileData', profileData)
+    // console.log('profileData', profileData)
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
@@ -60,7 +60,7 @@ export default function Profile(props) {
 
         try {
             let response= await Service(get, api, params);
-            console.log('response.....', response)
+            // console.log('response.....', response)
             // console.log("Profile || profile/get || response ||", JSON.stringify(response));
             if (response.status_code == 200) {
                 let data= response.data;
