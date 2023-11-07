@@ -8,7 +8,7 @@
 */
 
 import React, { useState, useEffect } from "react";
-import { View, Text, Modal, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, ScrollView, Keyboard } from 'react-native';
+import { View, Text, Modal, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, Keyboard } from 'react-native';
 
 // manual import
 import { OTPInput } from "../FormElement";
@@ -24,15 +24,16 @@ export default function VerifyRedeemOTPModal(props) {
     const [invalidOtp, setInvalidOtp] = useState(false)
     const [apiLoading, setApiLoading] = useState(false);
     const [second, setSecond] = useState(0);
-    const [resend, setResend] = useState(null);
 
+    useEffect(() => {
+        setApiLoading(false);
+        setSecond(30);
+    }, [props.show]);
 
     // Set timer
     useEffect(() => {
         if (second > 0) {
             setTimeout(() => setSecond(second - 1), 1000);
-        } else {
-            setResend('');
         }
     }, [second]);
 
@@ -40,13 +41,6 @@ export default function VerifyRedeemOTPModal(props) {
     useEffect(() => {
         setModalVisible(props.show);
     }, [props.show]);
-
-
-    // handle resend otp
-    function _handleResendOtp() {
-        setResend('RESEND');
-        setSecond(30);
-    }
 
 
     // handle update OTP
@@ -68,12 +62,18 @@ export default function VerifyRedeemOTPModal(props) {
 
 
     // sample handle button function 
-    function _handleRedeem() {
-        Keyboard.dismiss();
-        let valid = _validateFields();
-        if (valid == true) {
-            setApiLoading(true);
-            props.onClose(false);
+    function _handleRedeem(status) {
+        console.log('this redeem status ::=>', status);
+        if (status == true) {
+            Keyboard.dismiss();
+            let valid = _validateFields();
+            if (valid == true) {
+                setApiLoading(true);
+                props.onPress({ status: status, otp: otp });
+            }
+        } else {
+            setSecond(30);
+            props.onPress({ status });
         }
     }
 
@@ -92,7 +92,7 @@ export default function VerifyRedeemOTPModal(props) {
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 enabled={true}
-                style={[Styles.flexOne, Styles.backgroundColorBlur,Styles.fullHeight,{bottom:0}]}
+                style={[Styles.flexOne, Styles.backgroundColorBlur, Styles.fullHeight, { bottom: 0 }]}
                 keyboardShouldPersistTaps={'always'}>
 
                 <TouchableWithoutFeedback onPress={() => _onClose(true)}>
@@ -101,74 +101,76 @@ export default function VerifyRedeemOTPModal(props) {
 
 
 
-                    <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                        <View style={[Styles.backgroundColorWhite, Styles.paddingVertical16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
-                            {/* title and close button */}
-                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
-                                <Text style={[Styles.fontSize18, Styles.poppinsSemiBold, Styles.lineHeight32, Styles.colorBlack]}>
-                                    Enter OTP
-                                </Text>
-                                <View style={[Styles.heightWidth32, Styles.borderRadius32, Styles.backgroundColorTealishBlue, Styles.center]}>
-                                    <Icon name={'close'}
-                                        onPress={() => _onClose(true)}
-                                        size={CONSTANTS.Width20}
-                                        color={COLORS.BLACK} />
-                                </View>
-                            </View>
-
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorLightBlack, Styles.marginVertical16, Styles.paddingHorizontal16]}>
-                                An OTP has been sent to your registered mobile number.
-                                <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>+91 7558 667 667</Text>
+                <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                    <View style={[Styles.backgroundColorWhite, Styles.paddingVertical16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
+                        {/* title and close button */}
+                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
+                            <Text style={[Styles.fontSize18, Styles.poppinsSemiBold, Styles.lineHeight32, Styles.colorBlack]}>
+                                Enter OTP
                             </Text>
+                            <View style={[Styles.heightWidth32, Styles.borderRadius32, Styles.backgroundColorTealishBlue, Styles.center]}>
+                                <Icon name={'close'}
+                                    onPress={() => _onClose(true)}
+                                    size={CONSTANTS.Width20}
+                                    color={COLORS.BLACK} />
+                            </View>
+                        </View>
 
-                            {/* otp input */}
-                            <OTPInput
-                                label={"Enter your OTP*"}
-                                error={otpError}
-                                pinInvalid={invalidOtp}
-                                onChangeOTP={_handleUpdateOtp} />
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorLightBlack, Styles.marginVertical16, Styles.paddingHorizontal16]}>
+                            An OTP has been sent to your registered mobile number.
+                            <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>+91 7558 667 667</Text>
+                        </Text>
 
-                            {/* Resend otp timer */}
-                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingHorizontal16]}>
-                                <View>
-                                    {
-                                        (second > 0) ?
-                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLightBlack, Styles.textAlignCenter, Styles.marginLeft8]}>
-                                                Time remaining {second} {(second > 1) ? 'seconds' : 'second'}
-                                            </Text>
-                                            :
-                                            null
-                                    }
-                                </View>
+                        {/* otp input */}
+                        <OTPInput
+                            label={"Enter your OTP*"}
+                            error={otpError}
+                            pinInvalid={invalidOtp}
+                            onChangeOTP={_handleUpdateOtp} />
 
-                                <TouchableOpacity onPress={_handleResendOtp} activeOpacity={CONSTANTS.activeOpacity}>
-                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight26, Styles.underLine, Styles.colorBlue]}>
-                                        Re-send OTP
-                                    </Text>
-                                </TouchableOpacity>
+                        {/* Resend otp timer */}
+                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingHorizontal16]}>
+                            <View>
+                                {
+                                    (second > 0) ?
+                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLightBlack, Styles.textAlignCenter, Styles.marginLeft8]}>
+                                            Time remaining {second} {(second > 1) ? 'seconds' : 'second'}
+                                        </Text>
+                                        :
+                                        null
+                                }
                             </View>
 
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={() => _handleRedeem(false)}
+                                disabled={second > 0}>
+                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight26, Styles.underLine, (second > 0) ? Styles.colorLightBlack : Styles.colorBlue]}>
+                                    Re-send OTP
+                                </Text>
+                            </TouchableOpacity>
+                        </View>
 
-                            {/* cancel and redeem button */}
-                            <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24, Styles.paddingHorizontal16]}>
-                                <View style={[Styles.paddingRight8, Styles.flexOne]}>
-                                    <SecondaryButton type={1}
-                                        label={'Cancel'}
-                                        loading={apiLoading}
-                                        isDisabled={false}
-                                        onPress={() => _onClose(true)} />
-                                </View>
 
-                                <View style={[, Styles.flexOne]}>
-                                    <PrimaryButton type={1}
-                                        label={"Redeem"}
-                                        loading={apiLoading}
-                                        isDisabled={false}
-                                        onPress={_handleRedeem} />
-                                </View>
+                        {/* cancel and redeem button */}
+                        <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24, Styles.paddingHorizontal16]}>
+                            <View style={[Styles.paddingRight8, Styles.flexOne]}>
+                                <SecondaryButton type={1}
+                                    label={'Cancel'}
+                                    loading={apiLoading}
+                                    isDisabled={false}
+                                    onPress={() => _onClose(true)} />
+                            </View>
+
+                            <View style={[, Styles.flexOne]}>
+                                <PrimaryButton type={1}
+                                    label={"Redeem"}
+                                    loading={apiLoading}
+                                    isDisabled={false}
+                                    onPress={() => _handleRedeem(true)} />
                             </View>
                         </View>
                     </View>
+                </View>
             </KeyboardAvoidingView>
         </Modal >
     )

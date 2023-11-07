@@ -62,7 +62,7 @@ function AmountTextInput(props) {
                     </Text>
                 </View>
             }
-            <View style={[Styles.height48, Styles.row, Styles.alignItemsCenter, Styles.borderWidth1, Styles.borderRadius12, Styles.paddingHorizontal16, (props.focusId == props.id) ? Styles.borderColorBlue : Styles.borderColorGrey]}>
+            <View style={[Styles.flexOne, Styles.height48, Styles.row, Styles.alignItemsCenter, Styles.borderWidth1, Styles.borderRadius12, Styles.paddingHorizontal16, (props.focusId == props.id) ? Styles.borderColorBlue : Styles.borderColorGrey]}>
                 {(props.type == 1) &&
                     <Text style={[Styles.interMedium, Styles.fontSize18, Styles.lineHeight20, Styles.colorBlack, Styles.marginRight8]}>
                         ₹
@@ -78,7 +78,9 @@ function AmountTextInput(props) {
                     placeholder={props.placeHolder && props.placeHolder}
                     autoCorrect={false}
                     spellCheck={false}
-                    style={[Styles.colorBlack, Styles.fullWidth, Styles.height48, (props.type == 1) ? [Styles.poppinsMedium, Styles.fontSize18] : [Styles.poppinsRegular, Styles.fontSize14]]}
+                    style={[, Styles.colorBlack, Styles.height48, (props.approxInput) ? Styles.width200 : Styles.fullWidth,
+                        (props.type == 1) ? [Styles.poppinsMedium, Styles.fontSize18] : [Styles.poppinsRegular, Styles.fontSize14]
+                    ]}
                     onSubmitEditing={props.onSubmitEditing}
                     selectionColor={COLORS.LAVENDER_GREY}
                     placeholderTextColor={COLORS.LAVENDER_GREY}
@@ -89,11 +91,23 @@ function AmountTextInput(props) {
                         let new_val = val.replace(/[^\w\s]/gi, '');
                         new_val = Number(new_val) == 0 ? new_val : new_val.slice(0, props.maxLength).replace(/^0+/, '');
                         props.onChangeText(Number(new_val));
-                        console.log('value input ::=>',val);
+                        console.log('value input ::=>', val);
                         setValue(val);
                     }}
 
                 />
+                {
+
+                    (props.approxInput) &&
+                    <View style={[Styles.row, Styles.alignItemsCenter]}>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight22, Styles.colorLiteLightGrey]}>
+                            Approx. unit :{' '}
+                        </Text>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight22, Styles.colorBlack]}>
+                            {props.approxValue}
+                        </Text>
+                    </View>
+                }
             </View>
             <View style={[Styles.height24]}>
                 {
@@ -107,3 +121,4 @@ function AmountTextInput(props) {
         </View>
     );
 }
+

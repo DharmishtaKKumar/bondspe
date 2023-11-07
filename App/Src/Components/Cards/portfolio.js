@@ -26,37 +26,24 @@ export default function PortfolioCard(props) {
     const [apiLoading, setApiLoading] = useState(false);
 
     useEffect(() => {
-        setPortfolio(props.portfolio)
-        // console.log('portfolio', portfolio)
+        setPortfolio(props.portfolio);
     }, []);
 
-
-    // handle redeem
-    function _handleRedeem() {
-        navigation.navigate('fundRedeem');
+    // handle fund card
+    function _handlePortfolioCard(type, data) {
+        console.log('_handlePortfolioCard ::=>',type,data);
+        props.onPress(type, data);
     }
-
-    // handle invest more
-
-    function _handleInvestMore() {
-        console.log();
-    }
-
-    function _handleFundDetail() {
-        // console.log('props.portfolio', props.portfolio);
-        props.onPress(props.portfolio);
-    };
-
     // INLINE COMPONENT for the card details
     const Details = (props) => {
-        let value_color= Styles.colorBlack;
+        let value_color = Styles.colorBlack;
 
         if (props.textColor === true) {
             if (Number(props.value) > 0) {
-                value_color= Styles.colorGreen;
+                value_color = Styles.colorGreen;
             } else if (Number(props.value) < 0) {
-                value_color= Styles.colorTomatoRed;
-            } 
+                value_color = Styles.colorTomatoRed;
+            }
         }
         return (
             <View style={[Styles.column, Styles.Width140]}>
@@ -74,9 +61,9 @@ export default function PortfolioCard(props) {
                         {props.value}
                         {
                             (props.sub_value) &&
-                                <Text style={[Styles.fontSize12, Styles.poppinsSemiBold, Styles.lineHeight26, value_color]}>
-                                    {'  '}{props.sub_value}
-                                </Text>
+                            <Text style={[Styles.fontSize12, Styles.poppinsSemiBold, Styles.lineHeight26, value_color]}>
+                                {'  '}{props.sub_value}
+                            </Text>
                         }
                     </Text>
                 </View>
@@ -90,7 +77,7 @@ export default function PortfolioCard(props) {
         <View style={[Styles.width328, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
             <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
                 {/* image */}
-                <Image source={{uri: portfolio.icon}}
+                <Image source={{ uri: portfolio.icon }}
                     style={[Styles.Width32, Styles.height34]}
                     resizeMode='contain' />
 
@@ -102,7 +89,7 @@ export default function PortfolioCard(props) {
                 </View>
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     style={[Styles.paddingLeft40]}
-                    onPress={() => _handleFundDetail()}>
+                    onPress={() => _handlePortfolioCard(1, portfolio)}>
                     <Icon name={'back-arrow'}
                         style={[Styles.transForm180, Styles.colorBlack]} />
                 </TouchableOpacity>
@@ -118,37 +105,37 @@ export default function PortfolioCard(props) {
             </View>
 
             {/* current and invested  */}
-            <View style={[Styles.row, Styles.paddingTop46, Styles.spaceBetween, Styles.paddingHorizontal16]}>
+            <View style={[Styles.row, Styles.marginTop16, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                 <Details
                     title={'Current'}
                     symbol={`₹`}
-                    value={props.portfolio.current_amount} />
+                    value={portfolio.current_amount} />
                 <Details
                     title={'Invested'}
                     symbol={`₹`}
-                    value={props.portfolio.invested_amount} />
+                    value={portfolio.invested_amount} />
             </View>
 
             {/* return and xirr */}
-            <View style={[Styles.row, Styles.paddingTop16, Styles.spaceBetween, Styles.paddingHorizontal16]}>
+            <View style={[Styles.row, Styles.marginTop16, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                 <Details
                     title={'Returns'}
-                    value={props.portfolio.returns_amount}
+                    value={portfolio.returns_amount}
                     textColor={true}
-                    sub_value={props.portfolio.returns_percentage_text} />
+                    sub_value={portfolio.returns_percentage_text} />
                 <Details
                     title={'XIRR'}
-                    value={props.portfolio.xirr_text} />
+                    value={portfolio.xirr_text} />
             </View>
 
             {/* redeem and invest buttons */}
-            <View style={[Styles.row, Styles.alignSelfFlexEnd, Styles.justifyFlexEnd, Styles.paddingTop24, Styles.paddingBottom16, Styles.marginRight16]}>
+            <View style={[Styles.row, Styles.alignSelfFlexEnd, Styles.justifyFlexEnd, Styles.marginTop24, Styles.paddingBottom16, Styles.marginRight16]}>
                 <View style={[Styles.paddingRight8, Styles.width118]}>
                     <SecondaryButton type={1}
                         label={'Redeem'}
                         loading={apiLoading}
                         isDisabled={false}
-                        onPress={_handleRedeem} />
+                        onPress={() => _handlePortfolioCard(2, portfolio)} />
                 </View>
 
                 <View style={[Styles.width118]}>
@@ -156,7 +143,7 @@ export default function PortfolioCard(props) {
                         label={"Invest more"}
                         loading={apiLoading}
                         isDisabled={false}
-                        onPress={_handleInvestMore} />
+                        onPress={() => _handlePortfolioCard(3, portfolio)} />
                 </View>
             </View>
         </View>
