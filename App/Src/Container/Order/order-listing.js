@@ -27,112 +27,17 @@ import { EmptyScreen } from "../../Components/EmptyScreen";
 // tab data
 const TAB = [{
     id: 0,
-    label: 'Life goals'
-}, {
+    label: 'Goals'
+},
+{
     id: 1,
-    label: 'Individual funds'
+    label: 'Bakset'
+},
+{
+    id: 2,
+    label: 'Funds'
 }];
 
-
-// life goal data
-const LIFE_GOAL = [
-    {
-        id: 0,
-        image: require("../../../Assets/images/life_goal.png"),
-        title: 'Life goal: Home',
-        date: '12 Oct 2023',
-        ind: 'IND-PN-3254',
-        amount: '17,000',
-        type: 'Lumpsum',
-        payment: 'Failed',
-        order: 'Failed',
-    },
-    {
-        id: 1,
-        image: require("../../../Assets/images/life_goal.png"),
-        title: 'Life goal: Home',
-        date: '8 Oct 2023',
-        ind: 'IND-PN-3254',
-        amount: '17,000',
-        type: 'Lumpsum',
-        payment: 'Successful',
-        order: 'Successful',
-    },
-    {
-        id: 2,
-        image: require("../../../Assets/images/life_goal.png"),
-        title: 'Life goal: Home',
-        date: '10 Oct 2023',
-        ind: 'IND-PN-3254',
-        amount: '17,000',
-        type: 'Lumpsum',
-        payment: 'Pending',
-        order: 'Pending',
-    },
-    {
-        id: 3,
-        image: require("../../../Assets/images/life_goal.png"),
-        title: 'Life goal: Home',
-        date: '12 Oct 2023',
-        ind: 'IND-PN-3254',
-        amount: '17,000',
-        type: 'Lumpsum',
-        payment: 'Successful',
-        order: 'Successful',
-    },
-]
-
-// individual fund data
-const INDIVIDUAL_FUND = [
-    {
-        id: 0,
-        image: require("../../../Assets/images/birla.png"),
-        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
-        date: '6 Oct 2023',
-        ind: 'IND-PN-3254',
-        amount: '27,000',
-        type: 'Lumpsum',
-        nav: '667.89',
-        payment: 'Failed',
-        order: 'Failed',
-    },
-    {
-        id: 1,
-        image: require("../../../Assets/images/birla.png"),
-        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
-        date: '8 Oct 2023',
-        ind: 'IND-PN-3254',
-        amount: '27,000',
-        type: 'Lumpsum',
-        nav: '123.34',
-        payment: 'Successful',
-        order: 'Successful',
-    },
-    {
-        id: 2,
-        image: require("../../../Assets/images/birla.png"),
-        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
-        date: '10 Oct 2023',
-        ind: 'IND-PN-3254',
-        amount: '27,000',
-        type: 'Lumpsum',
-        nav: '23.45',
-        payment: 'Failed',
-        order: 'Failed',
-    },
-    {
-        id: 3,
-        image: require("../../../Assets/images/birla.png"),
-        title: 'Aditya Birla Sun Life Digital India Fund Direct Growth',
-        date: '12 Oct 2023',
-        ind: 'IND-PN-3254',
-        amount: '27,000',
-        type: 'Lumpsum',
-        nav: '679.89',
-        payment: 'Pending',
-        order: 'Pending',
-    },
-]
 
 export default function OrdersListing(props) {
 
@@ -145,24 +50,24 @@ export default function OrdersListing(props) {
     const [selectedFilterId, setSelectedFilterId] = useState(null);
     const [goalOrderList, setGoalOrderList] = useState([]);
     const [fundOrderList, setFundOrderList] = useState([]);
-    
-    useEffect(()=> {
+
+    useEffect(() => {
         setPageLoadingStatus(true);
         _getOrderList();
         _getFilterData();
-    },[]);
+    }, []);
 
-    useEffect(()=> {
+    useEffect(() => {
         if (!pageLoading) {
             setPageLoadingStatus(true);
             _getOrderList();
             _getFilterData();
         }
-    },[selectedTab])
+    }, [selectedTab])
 
     useEffect(() => {
         _getOrderList();
-    },[selectedFilterId])
+    }, [selectedFilterId])
 
     //handling the selection of tab
     const _handleSelectTab = (id) => {
@@ -181,8 +86,8 @@ export default function OrdersListing(props) {
 
     // API : get order-List
     async function _getOrderList() {
-        let payment_status= (selectedFilterId != null) ? [...selectedFilterId.payment_status] : null;
-        let order_type= (selectedFilterId != null) ? [...selectedFilterId.order_type] : null;
+        let payment_status = (selectedFilterId != null) ? [...selectedFilterId.payment_status] : null;
+        let order_type = (selectedFilterId != null) ? [...selectedFilterId.order_type] : null;
 
         let is_get = false;
         let api = 'order/list';
@@ -195,15 +100,15 @@ export default function OrdersListing(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            console.log("order-list ||", {params}, {api},  JSON.stringify(response) );
-            
+            console.log("order-list ||", { params }, { api }, JSON.stringify(response));
+
             if (response.status_code == 200) {
-                let data= response.data;
-                
-                
+                let data = response.data;
+
+
                 if (selectedTab == 0) {
                     let goal_list = data.length > 0 ? data.map(item => [...item.data]) : [];
-                    let merged_goal_array = [].concat(...goal_list);  
+                    let merged_goal_array = [].concat(...goal_list);
                     setGoalOrderList(merged_goal_array);
 
                 } else {
@@ -238,10 +143,10 @@ export default function OrdersListing(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            console.log("order-filter-dat ||",JSON.stringify(response) );
-            
+            console.log("order-filter-dat ||", JSON.stringify(response, params));
+
             if (response.status_code == 200) {
-                let data= response.data;
+                let data = response.data;
 
                 setOrderFilterData(data)
                 setAPILoadingStatus(false);
@@ -267,7 +172,7 @@ export default function OrdersListing(props) {
                 label={"Orders"} />
 
             {/* tab bar */}
-             {/*!pageLoading && Styles.flexGrowOne  */}
+            {/*!pageLoading && Styles.flexGrowOne  */}
             <View>
                 <CustomTab data={TAB}
                     spaceAround={true}
@@ -282,9 +187,9 @@ export default function OrdersListing(props) {
                         <ActivityIndicator color={COLORS.BLUE}
                             size={CONSTANTS.Width24} />
                     </View>
-                :
+                    :
                     <>
-                        
+
 
                         <View style={[Styles.paddingTop32, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween, Styles.paddingBottom4]}>
                             <Text style={[Styles.fontSize16, Styles.paddingTop2, Styles.poppinsMedium, Styles.lineHeight25, Styles.colorBlack]}>
@@ -302,12 +207,12 @@ export default function OrdersListing(props) {
                             </TouchableOpacity>
                         </View>
 
-                        <FlatList data={(selectedTab == 0) ? goalOrderList : fundOrderList}  
+                        <FlatList data={(selectedTab == 0) ? goalOrderList : fundOrderList}
                             bounces={false}
                             showsHorizontalScrollIndicator={false}
                             showsVerticalScrollIndicator={false}
                             style={[Styles.flexOne, Styles.paddingTop16]}
-                            contentContainerStyle={[ Styles.flexGrowOne, Styles.paddingBottom32]}
+                            contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
                             overScrollMode="never"
                             keyExtractor={(item, i) => `key-${i}`}
                             renderItem={({ item, index }) => {
@@ -318,8 +223,11 @@ export default function OrdersListing(props) {
                                                 <OrderCard data={item}
                                                     icon={true} />
                                                 :
-                                                <OrderCard data={item}
-                                                    fund={true} />
+                                                selectedTab == 1 ?
+                                                    <OrderCard data={[]} />
+                                                    :
+                                                    <OrderCard data={item}
+                                                        fund={true} />
                                         }
 
                                     </View>
@@ -334,8 +242,8 @@ export default function OrdersListing(props) {
                                             message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
                                     </View>
                                 )
-                            }} 
-                            />
+                            }}
+                        />
                     </>
             }
 

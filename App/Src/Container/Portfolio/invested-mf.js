@@ -19,6 +19,7 @@ import { CustomHeader } from '../../Components/Header';
 import { MfActiveSip } from '../../Components/Table';
 import { Service } from '../../../Service';
 import { _formatToRupees } from '../../../Helper';
+import fund from '../../Components/Cards/fund';
 
 
 export default function InvestedMf(props) {
@@ -89,11 +90,11 @@ export default function InvestedMf(props) {
                 <View style={[Styles.row]}>
                     {
                         (props.symbol != null) &&
-                        <Text style={[Styles.fontSize12, Styles.paddingTop2, Styles.lineHeight20, Styles.interMedium, (props.label == `Returns`) ? [Styles.colorGreen] : [Styles.colorBlack]]} >
+                        <Text style={[Styles.fontSize12, Styles.paddingTop2, Styles.lineHeight20, Styles.interMedium, Styles.colorBlack]} >
                             {props.symbol} {''}
                         </Text>
                     }
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (props.label == `Returns`) ? [Styles.colorGreen] : [Styles.colorBlack]]}>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, Styles.colorBlack]}>
                         {props.symbol == '₹' ? _formatToRupees(props.value) : props.value}
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
                             {props.year}
@@ -164,11 +165,6 @@ export default function InvestedMf(props) {
                             showsVerticalScrollIndicator={false}>
 
                             <View style={[Styles.paddingHorizontal16]}>
-
-                                {/* <FundCard data={DATA} /> */}
-                                {/* <FundCard data={invested}
-                                type={3}/> */}
-
                                 <View style={[Styles.width328, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
 
@@ -177,12 +173,13 @@ export default function InvestedMf(props) {
                                             resizeMode='contain' />
 
 
-                                        <View style={[Styles.width210, Styles.paddingLeft20]}>
-                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.width203]}>
-                                                {fundSummary.name}
+                                        <View style={[ Styles.paddingLeft20]}>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.width242]}>
+                                                {fundSummary.name} 
                                             </Text>
                                         </View>
                                     </View>
+                                    
                                     <View style={[Styles.row, Styles.marginVertical8, Styles.paddingLeft62]}>
                                         <Chip name={'Equity '}
                                             disabled={true} />
@@ -231,7 +228,7 @@ export default function InvestedMf(props) {
                                                 <View style={[Styles.row]}>
                                                     <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop2, (Number(fundSummary.summary.returns_amount) > 0) ? [Styles.colorGreen] : (Number(fundSummary.summary.returns_amount) < 0) ? [Styles.colorTomatoRed] : [Styles.colorBlack]]}>
                                                         {fundSummary.summary.returns_amount_text}{' '}
-                                                        <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4]}>
+                                                        <Text style={[Styles.interSemiBold, Styles.fontSize10, Styles.lineHeight20, Styles.marginTop4]}>
                                                             {(Number(fundSummary.summary.returns_amount) >= 0) ? '+' : '-'}{fundSummary.summary.returns_percentage_text}
                                                         </Text>
                                                     </Text>
@@ -247,18 +244,24 @@ export default function InvestedMf(props) {
                                         <View style={[Styles.flexOne]}>
                                             <Details label={'Avg. NAV '}
                                                 symbol={'₹'}
-                                                value={'45.25'} />
+                                                value={fundSummary.summary.average_nav} />
                                         </View>
                                         <View style={[Styles.flexOne]}>
                                             <Details label={'Units'}
-                                                value={'65.23'} />
+                                                value={fundSummary.summary.units} />
                                         </View>
                                     </View>
                                     <View style={[Styles.row, Styles.paddingTop16]}>
                                         <View style={[Styles.flexOne]}>
-                                            <Details label={'Cur. NAV (24 Jun 2023)'}
-                                                symbol={'₹'}
-                                                value={'53.02 +0.9%'} />
+                                            <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
+                                                Cur. NAV {''} ({fundSummary.summary.nav_date})
+                                            </Text>
+                                            <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop2, (Number(fundSummary.summary.returns_amount) > 0) ? [Styles.colorGreen] : (Number(fundSummary.summary.returns_amount) < 0) ? [Styles.colorTomatoRed] : [Styles.colorBlack]]}>
+                                                {fundSummary.summary.returns_amount_text}{' '}
+                                                <Text style={[Styles.interSemiBold, Styles.fontSize10, Styles.lineHeight20, Styles.marginTop4]}>
+                                                    {(Number(fundSummary.summary.current_nav) >= 0) ? '+' : '-'}{fundSummary.summary.nav_returns_text}
+                                                </Text>
+                                            </Text>
                                         </View>
                                     </View>
 
@@ -278,6 +281,22 @@ export default function InvestedMf(props) {
                                         </View>
                                     </>
                                 }
+<<<<<<< HEAD
+=======
+
+                                <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.paddingTop16]} />
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    style={[Styles.row, Styles.spaceBetween]}
+                                    onPress={_handleMangeSip}>
+                                    <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                        Manage SIP
+                                    </Text>
+                                    <Icon name={'child-arrow'}
+                                        size={CONSTANTS.Width24}
+                                        style={[Styles.colorBlack, Styles.transForm270, Styles.marginLeft16]} />
+                                </TouchableOpacity>
+                                <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.paddingTop16]} />
+>>>>>>> remotes/origin/dharmishta-dev
                             </View>
                         </ScrollView>
 

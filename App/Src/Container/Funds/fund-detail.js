@@ -78,6 +78,8 @@ function FundDetail(props) {
     const [portfolioVisible, setPortfolioVisible] = useState(false);
     const [tenure, setTenure] = useState(15);
 
+
+    console.log('fundData', fundData)
     // initial set fund data
     useEffect(() => {
         _getFundDetail();
@@ -242,8 +244,9 @@ function FundDetail(props) {
             filter_type: chartFilterId
         };
         try {
+            setChartLoading(true);
             let response = await Service(is_get, api, params, auth_token);
-
+            // console.log('response', response)
             if (response.status_code == 200) {
                 setChartData(response.data);
             } else {
@@ -447,53 +450,58 @@ function FundDetail(props) {
             {/* custom header */}
             <CustomHeader type={1}
                 label={'Fund detail'} />
-       
-                {
-                    (screenLoading == true) ?
-                        <ActivityIndicators />
-                        :
-                        <ScrollView bounces={false}
-                            overScrollMode={'never'}
-                            keyboardShouldPersistTaps={'always'}
-                            showsVerticalScrollIndicator={false}
-                            ref={scrollRef}
-                            onScroll={_handleScroll}
-                            scrollToOverflowEnabled={true}
-                            contentContainerStyle={[activeSection.length == 0]}
-                            style={[Styles.flexOne]}>
 
-                            <View style={[Styles.marginTop4]}>
+            {
+                (screenLoading == true) ?
+                    <ActivityIndicators />
+                    :
+                    <ScrollView bounces={false}
+                        overScrollMode={'never'}
+                        keyboardShouldPersistTaps={'always'}
+                        showsVerticalScrollIndicator={false}
+                        ref={scrollRef}
+                        onScroll={_handleScroll}
+                        scrollToOverflowEnabled={true}
+                        contentContainerStyle={[activeSection.length == 0]}
+                        style={[Styles.flexOne]}>
 
-                                {/* fund card */}
-                                <View style={[Styles.paddingHorizontal16]}>
-                                    <View style={[Styles.backgroundColorSkyBlue, Styles.borderRadius16]}>
-                                        <View style={[Styles.row, Styles.paddingTop16, Styles.paddingLeft16]}>
+                        <View style={[Styles.marginTop4]}>
 
-                                            {/* image */}
-                                            <Image source={{ uri: fundData.image }}
-                                                style={[Styles.heightWidth48, Styles.borderRadius8, Styles.alignSelfFlexStart]}
-                                                resizeMode='contain' />
-                                            <View style={[Styles.paddingLeft14, Styles.flexOne]}>
-                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack,]}>
-                                                    {fundData.amc_name}
-                                                </Text>
-                                            </View>
+                            {/* fund card */}
+                            <View style={[Styles.paddingHorizontal16]}>
+                                <View style={[Styles.backgroundColorSkyBlue, Styles.borderRadius16]}>
+                                    <View style={[Styles.row, Styles.paddingTop16, Styles.paddingLeft16]}>
+
+                                        {/* image */}
+                                        <Image source={{ uri: fundData.image }}
+                                            style={[Styles.heightWidth48, Styles.borderRadius8, Styles.alignSelfFlexStart]}
+                                            resizeMode='contain' />
+                                        <View style={[Styles.paddingLeft14, Styles.flexOne]}>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack,]}>
+                                                {fundData.amc_name}
+                                            </Text>
                                         </View>
+                                    </View>
 
-                                        <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, { paddingLeft: 80 }]}>
-                                            <Chip name={fundData.option_name}
+                                    <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, { paddingLeft: 80 }]}>
+                                        <Chip name={fundData.option_name}
+                                            disabled={true} />
+                                        <View style={[Styles.marginLeft8]}>
+                                            <Chip name={fundData.asset_category}
                                                 disabled={true} />
-                                            <View style={[Styles.marginLeft8]}>
-                                                <Chip name={fundData.asset_category}
-                                                    disabled={true} />
-                                            </View>
                                         </View>
                                     </View>
                                 </View>
+                            </View>
 
-                                {/* area chart */}
-                                {
-                                    (screenLoading == false && chartData.length > 0) &&
+                            {/* area chart */}
+                            {
+                                (chartLoading == true) ?
+                                <View style={[Styles.marginTop12]}>
+                                    <ActivityIndicators />
+                                    </View>
+                                    :
+                                    (chartLoading == false && chartData.datasets?.length > 0) &&
                                     // (screenLoading == false) &&
                                     <View>
                                         <AreaChart data={chartData.datasets} // dates
@@ -503,106 +511,106 @@ function FundDetail(props) {
                                             filterId={chartFilterId}
                                             handleFilter={_handleChartFilter} />
                                     </View>
-                                }
+                            }
 
-                                {/* fund detail card */}
-                                <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
-                                    <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack, Styles.paddingBottom8]}>
-                                        Fund details
-                                    </Text>
-                                    <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
-                                        <View style={[Styles.row]}>
-                                            <FundDetail title={`NAV (${fundData.nav_date})`}
-                                                symbol={`₹`}
-                                                type={1}
-                                                value={fundData.nav} />
-                                            <FundDetail title={'Fund size'}
-                                                symbol={`₹`}
-                                                type={1}
-                                                value={fundData.fund_size} />
-                                        </View>
-                                        <View style={[Styles.row]}>
-                                            <FundDetail title={'Min SIP'}
-                                                symbol={`₹`}
-                                                type={1}
-                                                value={fundData.min_investment?.min_invest_sip} />
-                                            <FundDetail title={'Min Lumpsum'}
-                                                symbol={`₹`}
-                                                type={1}
-                                                value={fundData.min_investment.min_invest} />
-                                        </View>
-
-                                        <View style={[Styles.row]}>
-                                            <FundDetail title={'Expense ratio'}
-                                                symbol={null}
-                                                value={`30%`} />
-                                            <FundDetail title={'Stamp duty '}
-                                                symbol={null}
-                                                type={1}
-                                                value={fundData.stamp_duty} />
-                                        </View>
-
-                                        <View style={[Styles.row, Styles.paddingBottom16]}>
-                                            <FundDetail title={'Exit load'}
-                                                symbol={null}
-                                                type={1}
-                                                value={fundData.regular_expense} />
-                                            <FundDetail type={2}
-                                                symbol={null}
-                                            // value={fundData.risk}
-                                            />
-                                        </View>
+                            {/* fund detail card */}
+                            <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
+                                <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack, Styles.paddingBottom8]}>
+                                    Fund details
+                                </Text>
+                                <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
+                                    <View style={[Styles.row]}>
+                                        <FundDetail title={`NAV (${fundData.nav_date})`}
+                                            symbol={`₹`}
+                                            type={1}
+                                            value={fundData.nav} />
+                                        <FundDetail title={'Fund size'}
+                                            symbol={`₹`}
+                                            type={1}
+                                            value={fundData.fund_size} />
                                     </View>
-                                </View>
+                                    <View style={[Styles.row]}>
+                                        <FundDetail title={'Min SIP'}
+                                            symbol={`₹`}
+                                            type={1}
+                                            value={fundData.min_investment?.min_invest_sip} />
+                                        <FundDetail title={'Min Lumpsum'}
+                                            symbol={`₹`}
+                                            type={1}
+                                            value={fundData.min_investment.min_invest} />
+                                    </View>
 
-                                <View style={[Styles.paddingTop16]}>
+                                    <View style={[Styles.row]}>
+                                        <FundDetail title={'Expense ratio'}
+                                            symbol={null}
+                                            value={`30%`} />
+                                        <FundDetail title={'Stamp duty '}
+                                            symbol={null}
+                                            type={1}
+                                            value={fundData.stamp_duty} />
+                                    </View>
 
-                                    {/* returns calculator */}
-                                    {
-                                        (status != true) &&
-                                        <Calculator type={2}
-                                            error={sipError}
-                                            errorLumpsum={lumpsumError}
-                                            minSIP={fundData.min_investment?.min_invest_sip}
-                                            minLumpsum={fundData.min_investment?.min_invest}
-                                            tenure={tenure}
-                                            placeholder={(selectedCalculatorTab == 0) ? fundData.min_investment?.min_invest_sip : fundData.min_investment?.min_invest}
-                                            onChange={(value) => setSIP(value)}
-                                            onchangeLumpsum={(value) => setLumpsum(value)}
-                                            onchangeTenure={(value) => setTenure(value)}
-                                            onSwitchTab={(id) => _handleCalculatorSelectedTab(id)}
+                                    <View style={[Styles.row, Styles.paddingBottom16]}>
+                                        <FundDetail title={'Exit load'}
+                                            symbol={null}
+                                            type={1}
+                                            value={fundData.regular_expense} />
+                                        <FundDetail type={2}
+                                            symbol={null}
+                                        // value={fundData.risk}
                                         />
-                                    }
-
-
-                                    {/* line */}
-                                    <View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.marginTop24]} />
-
-                                    <View style={[(status == true) && Styles.paddingBottom24]}>
-                                        <Accordion activeSections={activeSection}
-                                            sections={detailsData}
-                                            touchableComponent={View}
-                                            renderHeader={_renderHeader}
-                                            renderContent={_renderContent}
-                                            onChange={_updateAccordion} />
                                     </View>
-
-                                    {/* primary button */}
-                                    {
-                                        (status != true) &&
-                                        <View style={[Styles.paddingTop44, Styles.paddingHorizontal16, Styles.marginBottom38]}>
-                                            <PrimaryButton
-                                                label={'Invest now'}
-                                                loading={apiLoading}
-                                                isDisabled={false}
-                                                onPress={() => _handleInvest()} />
-                                        </View>
-                                    }
-
                                 </View>
                             </View>
-                        </ScrollView>
-                }
+
+                            <View style={[Styles.paddingTop16]}>
+
+                                {/* returns calculator */}
+                                {
+                                    (status != true) &&
+                                    <Calculator type={2}
+                                        error={sipError}
+                                        errorLumpsum={lumpsumError}
+                                        minSIP={fundData.min_investment?.min_invest_sip}
+                                        minLumpsum={fundData.min_investment?.min_invest}
+                                        tenure={tenure}
+                                        placeholder={(selectedCalculatorTab == 0) ? fundData.min_investment?.min_invest_sip : fundData.min_investment?.min_invest}
+                                        onChange={(value) => setSIP(value)}
+                                        onchangeLumpsum={(value) => setLumpsum(value)}
+                                        onchangeTenure={(value) => setTenure(value)}
+                                        onSwitchTab={(id) => _handleCalculatorSelectedTab(id)}
+                                    />
+                                }
+
+
+                                {/* line */}
+                                <View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.marginTop24]} />
+
+                                <View style={[(status == true) && Styles.paddingBottom24]}>
+                                    <Accordion activeSections={activeSection}
+                                        sections={detailsData}
+                                        touchableComponent={View}
+                                        renderHeader={_renderHeader}
+                                        renderContent={_renderContent}
+                                        onChange={_updateAccordion} />
+                                </View>
+
+                                {/* primary button */}
+                                {
+                                    (status != true) &&
+                                    <View style={[Styles.paddingTop44, Styles.paddingHorizontal16, Styles.marginBottom38]}>
+                                        <PrimaryButton
+                                            label={'Invest now'}
+                                            loading={apiLoading}
+                                            isDisabled={false}
+                                            onPress={() => _handleInvest()} />
+                                    </View>
+                                }
+
+                            </View>
+                        </View>
+                    </ScrollView>
+            }
 
             {/* fund manager modal */}
             {
