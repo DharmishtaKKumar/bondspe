@@ -7,68 +7,77 @@
 */
 
 
-import React, { useEffect, useState, useRef } from "react";
-import { View, Text, Image, TouchableOpacity, TouchableWithoutFeedback, SafeAreaView, StatusBar, KeyboardAvoidingView, ScrollView, Modal } from "react-native";
+import React, { useEffect, useState } from "react";
+import { View, Text, Image, TouchableOpacity, SafeAreaView, StatusBar, KeyboardAvoidingView, ScrollView, Modal } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
-import { CustomTextInput, OTPInput } from "../../Components/FormElement";
 import { ExternalFundOtp } from "../../Components/Modal";
 import { _getProfile, _getSignupProgress } from "../../../Helper";
 import { Service } from "../../../Service";
 import { ToastView } from "../../Components/Toast";
+import { ActivityIndicators } from "../../Components/Activity-Indicator";
 
 export default function ExternalFundsModal(props) {
 
-    //navigation 
+    //navigation variable
     const navigation = useNavigation();
 
+    //useState variable
     const [apiLoading, setApiLoading] = useState(false);
-    const [number, setNumber] = useState([]);
+    const [screenLoading, setScreenLoading] = useState(true);
     const [externalOtpModal, setExternalOtpModal] = useState(false);
-    const [details, setDetails] = useState([]);
+    const [number, setNumber] = useState([]);
+    const [panNum, setPanNum] = useState([]);
 
     useEffect(() => {
-        _profileDetails()
-        _signupProgressDetails()
+        setScreenLoading(true);
+        _numberDetail();
+        _panDetail();
     }, [])
 
-
-    async function _signupProgressDetails() {
-        let signUpProgress = await _getSignupProgress();
-        setDetails(signUpProgress.data);
+    // api call for pan number
+    async function _panDetail() {
+        let panDetail = await _getSignupProgress();
+        setPanNum(panDetail.data);
+        setScreenLoading(false);
     };
 
-    async function _profileDetails() {
-        let profileDetail = await _getProfile();
-        setNumber(profileDetail.data);
+    // api call for phone number
+    async function _numberDetail() {
+        let numberDetail = await _getProfile();
+        setNumber(numberDetail.data);
+        setScreenLoading(false);
     }
 
-
+    //handling close button
     const _goBack = () => {
         navigation.goBack();
     }
 
-    const _handleApplyButton = () => {
+    //handling apply button
+    const _handleVerifyButton = () => {
         setExternalOtpModal(true)
         _casInitiate();
     }
 
+    //handling modal
     const _closeExternalOtpModal = (status) => {
         setExternalOtpModal(status);
         console.log('status', status)
     }
 
 
+    // API - mf-services/cas/initiate
     async function _casInitiate() {
         setApiLoading(true);
         let get = false;
         let api = 'mf-services/cas/initiate';
         let params = {
-            pan: details.kyc_data?.pan
+            pan: panNum.kyc_data?.pan
         };
 
         try {
@@ -121,7 +130,7 @@ export default function ExternalFundsModal(props) {
                                 <Text style={[Styles.fontSize14, Styles.poppinsSemiBold, Styles.lineHeight24, Styles.colorBlack]}>
                                     Please enter your PAN number
                                 </Text>
-                                <Text style={[Styles.fontSize12, Styles.poppinsMedium, Styles.lineHeight20, Styles.colorBlack, Styles.alignSelfCenter, Styles.marginRight16]}>
+                                <Text style={[Styles.fontSize12, Styles.poppinsRegular, Styles.lineHeight18, Styles.colorBlack, Styles.alignSelfCenter, Styles.marginRight16]}>
                                     Lorem Ipsum is simply dummy text of the printing and typesetting industry.
                                 </Text>
                             </View>
@@ -129,32 +138,41 @@ export default function ExternalFundsModal(props) {
                     </View>
 
                     {/* pan number */}
-                    <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
-                        <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, Styles.paddingBottom8]}
-                            numberOfLines={1}
-                            ellipsizeMode={'tail'}>
-                            Enter your PAN number*
-                        </Text>
-                        <View style={[Styles.height52, Styles.alignItemsCenter, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorLiteLightGrey]}>
-                            <Text style={[Styles.colorBlack]}>
-                                {details.kyc_data?.pan}
-                            </Text>
-                        </View>
-                    </View>
+                    {
+                        (screenLoading == true) ?
+                            <View style={[Styles.marginTop12, Styles.paddingBottom20]}>
+                                <ActivityIndicators />
+                            </View>
+                            :
+                            <View>
+                                <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+                                    <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, Styles.paddingBottom8]}
+                                        numberOfLines={1}
+                                        ellipsizeMode={'tail'}>
+                                        Enter your PAN number*
+                                    </Text>
+                                    <View style={[Styles.height52, Styles.alignItemsCenter, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorLiteLightGrey]}>
+                                        <Text style={[Styles.colorBlack]}>
+                                            {panNum.kyc_data?.pan}
+                                        </Text>
+                                    </View>
+                                </View>
 
-                    {/* phone number */}
-                    <View style={[Styles.paddingHorizontal16, Styles.paddingVertical16]}>
-                        <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, Styles.paddingBottom8]}
-                            numberOfLines={1}
-                            ellipsizeMode={'tail'}>
-                            Phone number*
-                        </Text>
-                        <View style={[Styles.height52, Styles.alignItemsCenter, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorLiteLightGrey]}>
-                            <Text style={[Styles.colorBlack]}>
-                                {number.phone?.number}
-                            </Text>
-                        </View>
-                    </View>
+                                {/* phone number */}
+                                <View style={[Styles.paddingHorizontal16, Styles.paddingVertical16]}>
+                                    <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, Styles.paddingBottom8]}
+                                        numberOfLines={1}
+                                        ellipsizeMode={'tail'}>
+                                        Phone number*
+                                    </Text>
+                                    <View style={[Styles.height52, Styles.alignItemsCenter, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorLiteLightGrey]}>
+                                        <Text style={[Styles.colorBlack]}>
+                                            {number.phone?.number}
+                                        </Text>
+                                    </View>
+                                </View>
+                            </View>
+                    }
 
                     <View style={[Styles.row, Styles.paddingHorizontal16, Styles.backgroundColorLightOrange, Styles.paddingVertical16, Styles.marginHorizontal16, Styles.borderRadius16]}>
                         <Icon name='info-circle'
@@ -179,10 +197,10 @@ export default function ExternalFundsModal(props) {
                         </View>
                         <View style={[Styles.flexOne]}>
                             <PrimaryButton
-                                label={'Apply'}
+                                label={'Verify'}
                                 loading={apiLoading}
                                 isDisabled={false}
-                                onPress={() => _handleApplyButton()}
+                                onPress={() => _handleVerifyButton()}
                             />
                         </View>
                     </View>

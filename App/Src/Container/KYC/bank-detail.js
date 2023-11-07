@@ -140,7 +140,7 @@ export default function BankDetails(props) {
             return false;
         }
         else if (ifsc.length == 0) {
-            setIfscError('ifsc is required');
+            setIfscError('IFSC is required');
             ifscRef.current.focus();
             return false;
         }

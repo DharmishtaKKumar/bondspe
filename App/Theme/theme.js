@@ -1885,6 +1885,9 @@ export default StyleSheet.create({
 	maxHeightFull70: {
 		...BASE.maxHeightFull70,
 	},
+	maxHeightFull80: {
+		...BASE.maxHeightFull80,
+	},
 	maxHeightFull75: {
 		...BASE.maxHeightFull75,
 	},

@@ -27,6 +27,7 @@ export default function PortfolioCard(props) {
 
     useEffect(() => {
         setPortfolio(props.portfolio);
+        console.log('porocdvhcgdsbc', portfolio.name, portfolio.type)
     }, []);
 
     // handle fund card

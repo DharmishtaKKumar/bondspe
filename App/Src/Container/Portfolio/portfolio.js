@@ -234,8 +234,7 @@ export default function Portfolio(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log("HOLDING data  ||", { params }, JSON.stringify(response));
-
+            // console.log("HOLDING data  ||", { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
                 setHoldingData(data)
@@ -283,10 +282,6 @@ export default function Portfolio(props) {
                                     keyboardShouldPersistTaps={'always'}
                                     contentContainerStyle={Styles.flexGrowOne}
                                     showsVerticalScrollIndicator={false}>
-
-
-
-                                    {/* <SectionTitle title={'Your investments'} /> */}
 
                                     <View>
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}

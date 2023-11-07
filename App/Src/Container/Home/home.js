@@ -92,7 +92,7 @@ export default function Home() {
     async function _signupProgress() {
         let update_signup_progress = await _getSignupProgress();
         setKycStatus(update_signup_progress.data.kyc_data.is_kyc_compliant);
-        console.log('update_signup_progress', JSON.stringify(update_signup_progress));
+        // console.log('update_signup_progress', JSON.stringify(update_signup_progress));
     }
 
     // handle goal navigation
@@ -295,7 +295,7 @@ export default function Home() {
                     notificationCount={notificationCount} />
 
                 {
-                    (pageLoading) ?     // fullscreen loader
+                    (pageLoading) ?   
                         <View style={[Styles.flexGrowOne, Styles.center]}>
                             <ActivityIndicator color={COLORS.BLUE}
                                 size={CONSTANTS.Width24} />
