@@ -92,7 +92,7 @@ export default function Home() {
     async function _signupProgress() {
         let update_signup_progress = await _getSignupProgress();
         setKycStatus(update_signup_progress.data.kyc_data.is_kyc_compliant);
-        console.log('update_signup_progress', JSON.stringify(update_signup_progress));
+        // console.log('update_signup_progress', JSON.stringify(update_signup_progress));
     }
 
     // handle goal navigation
@@ -157,9 +157,10 @@ export default function Home() {
 
     // handel kyc navigation
     function _handleKycNavigation(type) {
+        // console.log("TYPE ====>>", type);
         if (type == 0) {
             navigation.navigate('verifypan');
-        } else if (type == 1) {
+        } else if (type == 1 || type == 3) {    // 
             navigation.navigate('kycSummary', { status: kycStatus });
         } else if (type == 2) {
             setApiLoading(true);
@@ -188,6 +189,7 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
+            // console.log('res ===> ', JSON.stringify(response));
 
             if (response.status_code == 200) {
                 let data = response.data;

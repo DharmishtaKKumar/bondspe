@@ -20,7 +20,7 @@ function AmountTextInput(props) {
     const [maxLength, setMaxLength] = useState(null);
 
     useEffect(() => {
-        console.log('this is value ::=>', props.value);
+        // console.log('this is value ::=>', props.value);
         setValue(props.value);
     }, [props.value]);
 
@@ -30,7 +30,7 @@ function AmountTextInput(props) {
     }, [props.maxLength]);
 
     useEffect(() => {
-        console.log('value ::=>', value);
+        // console.log('value ::=>', value);
         let formatted_value = value == '' ? '' : typeof (value) != 'string' ? value.toString().replace(/[^0-9]/g, '') : value.replace(/[^0-9]/g, '');
         let extraLength = formatted_value.length - props.maxLength;
         formatted_value = formatted_value.length > props.maxLength ? formatted_value.slice(0, -extraLength) : formatted_value;
@@ -91,7 +91,7 @@ function AmountTextInput(props) {
                         let new_val = val.replace(/[^\w\s]/gi, '');
                         new_val = Number(new_val) == 0 ? new_val : new_val.slice(0, props.maxLength).replace(/^0+/, '');
                         props.onChangeText(Number(new_val));
-                        console.log('value input ::=>', val);
+                        // console.log('value input ::=>', val);
                         setValue(val);
                     }}
 

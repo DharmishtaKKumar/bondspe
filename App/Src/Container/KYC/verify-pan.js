@@ -96,13 +96,17 @@ export default function VerifyPan(props) {
     async function _signupProgress() {
         let update_signup_progress = await _getSignupProgress();
         let pan_number = update_signup_progress.data.kyc_data.pan
+        let step_pan= update_signup_progress.data?.step_detail?.find(item => item.step === 0);
         setPanNumber((pan_number != null) ? pan_number : '');
-        console.log('update_signup_progress pan verify::=>',update_signup_progress);
-        if(pan_number){
+        // console.log("step_pan.error |", step_pan?.error);
+
+        if (step_pan != undefined && step_pan?.error === true) {
+            console.log("Pan Error found");
+        } else if(pan_number) {
             setValidInput(true);
             setPanNumberError('Your PAN is valid.');
-        }
-    }
+        };
+    };
 
 
     // API - check  kyc status 

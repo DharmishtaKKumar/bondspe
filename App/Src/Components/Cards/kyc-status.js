@@ -29,6 +29,7 @@ export default function KYCStatusCard(props) {
     // handle api loading
     useEffect(() => {
         setApiLoading(props.apiLoading);
+        // console.log('Type :', props.type, );
     }, [props.apiLoading]);
 
     // handle navigation
@@ -99,7 +100,7 @@ export default function KYCStatusCard(props) {
     }, [props.type]);
 
     return (
-        <View style={[Styles.marginHorizontal16,Styles.marginTop16, Styles.borderRadius15, Styles.overFlow, { backgroundColor }, Styles.height64, Styles.borderRadius15]}>
+        <View style={[Styles.marginHorizontal16,Styles.marginTop16, Styles.borderRadius15, Styles.overFlow, { backgroundColor }, Styles.height65, Styles.borderRadius15]}>
             <View style={[Styles.row, Styles.spaceBetween, Styles.padding16, Styles.alignItemsCenter]}>
                 <View style={[Styles.row]}>
                     <Icon name={icon}
@@ -114,14 +115,14 @@ export default function KYCStatusCard(props) {
                 {
                     (type != 4) &&
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        style={[Styles.center, Styles.borderRadius32, Styles.paddingHorizontal16, Styles.paddingVertical8,
+                        style={[Styles.center, Styles.borderRadius32, Styles.paddingHorizontal16, Styles.height36, Styles.paddingVertical8,
                         { backgroundColor: btnBackgroundColor }]}
                         onPress={_handleNavigation}>
                         {
                             (apiLoading) ?
                                 <ActivityIndicator size={'small'} color={COLORS.WHITE} style={[Styles.flexOne, Styles.Width78]} />
                                 :
-                                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight19, Styles.colorWhite]}>
                                     {buttonLabel}
                                 </Text>
                         }

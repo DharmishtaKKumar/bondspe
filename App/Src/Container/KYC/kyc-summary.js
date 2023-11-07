@@ -10,7 +10,7 @@
 
 import React, { useState, useEffect } from "react";
 import { View, Text, Image, SafeAreaView, ScrollView, FlatList, ActivityIndicator } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { useSelector } from 'react-redux';
 
 //manual import 
@@ -25,59 +25,89 @@ import { _getSignupProgress } from "../../../Helper";
 
 export default function KycSummary(props) {
 
+    // navigation declaration
+    const navigation = useNavigation();
+    const isFocused = useIsFocused();
+
     // useSelector variable
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
 
     // useState variable
     const [apiLoading, setApiLoading] = useState(false);
+    const [errorMode, setErrorModeStatus] = useState(false);
+    const [errorData, setErrorData] = useState([]);
     const [isKycComplaint, setKycComplaint] = useState(props.route.params.status);
     const [kycStepData, setKycStepData] = useState((SIGNUP_PROGRESS_DATA != null && SIGNUP_PROGRESS_DATA?.step_detail) ? SIGNUP_PROGRESS_DATA.step_detail : '');
     const [kycCheckList, setKycCheckList] = useState((SIGNUP_PROGRESS_DATA != null && SIGNUP_PROGRESS_DATA?.check_list) ? SIGNUP_PROGRESS_DATA.check_list : '');
 
     // get initial data
     useEffect(() => {
-        setApiLoading(true);
-        _getGeneralData();
-        // _getSignUpProgress();
+        // setApiLoading(true);
+        _getGeneralData();  // API call for common data for dropdown and radio-buttons
     }, []);
 
-    // navigation declaration
-    const navigation = useNavigation();
+    useEffect(() => {
+        const subscribe = navigation.addListener('focus', () => {
+            setApiLoading(true);
+            _getSignUpProgressErrors();
+        })
+        return subscribe;
+    }, [isFocused]);
+
+console.log(" kkk | lll |", JSON.stringify(kycStepData));
 
     // handle continue button
     async function _handleContinue() {
-        navigation.navigate('personalDetails', { status: isKycComplaint });
+        if (errorMode === false) {
+            navigation.navigate('personalDetails', { status: isKycComplaint });
+        } else {
+            let step_0 = kycStepData.find(item => item.step === 0);
+
+            if (step_0 != undefined && step_0.error === true) { // navigate to verify pan if error in step-1 is true
+                navigation.navigate('verifypan');
+            } else {
+                navigation.navigate('personalDetails', { status: isKycComplaint });
+            }
+        }
     }
 
-    // API - get general data
+    // API - get general data list   [ Dropdown and Radio-button]
     async function _getGeneralData() {
         let is_get = true;
         let api = 'general/get';
         let params = null;
         try {
             let response = await Service(is_get, api, params);
+            console.log("GENERAL_KYC_INFO ", JSON.stringify(response));
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'GENERAL_KYC_INFO', data: response.data });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
-            setApiLoading(false);
+            // setApiLoading(false);
         } catch (error) {
             Toast.show({ type: 'failure', text1: error });
         }
+    };
+
+    async function _getSignUpProgressErrors() {
+        let update_signup_progress = await _getSignupProgress();
+        // console.log("update_signup_progress ||", JSON.stringify(update_signup_progress));
+        // Handle - errors      // handling ERRORS
+        let err_arr = update_signup_progress.data.step_detail.filter(item => item.error == true);
+        let err_msg_arr = err_arr.length > 0 ? err_arr.map(item => item.message) : [];
+        let mergedArray = [].concat(...err_msg_arr);    // to merge items inside message[] to single array
+        setErrorData(mergedArray);
+
+        // enable Error mode 
+        if (mergedArray.length > 0) {
+            setErrorModeStatus(true);
+        } else {
+            setErrorModeStatus(false);
+        };
+
+        setApiLoading(false);
     }
-
-    // async function _getSignUpProgress() {
-    //     let update_signup_progress = await _getSignupProgress();
-    //     // console.log(" UPDATED ||", JSON.stringify(update_signup_progress.data));
-
-    //     // Handle - errors      // handling ERRORS
-    //     // let err_arr = update_signup_progress.data.step_detail.filter(item => item.error == true);
-    //     // let err_msg_arr = err_arr.length > 0 ? err_arr.map(item => item.message) : [];
-    //     // let mergedArray = [].concat(...err_msg_arr);    // to merge items inside message[] to single array
-
-
-    // }
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
@@ -104,95 +134,129 @@ export default function KycSummary(props) {
 
                     {/* step header card */}
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop4, Styles.paddingLeft19, Styles.paddingRight16,
-                    Styles.backgroundColorSmokeWhite]}>
+                                    (errorMode) ? Styles.backgroundColorLightWarningRed : Styles.backgroundColorSmokeWhite]}>
                         <Text style={[Styles.width207, Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}>
-                            Things to keep in mind when opening an account.
+                            {(errorMode) ? 'Reason for rejection' :'Things to keep in mind when opening an account.'}
                         </Text>
-                        <Image source={require("../../../Assets/images/bulb.png")}
+                        <Image source={ (errorMode) ? require("../../../Assets/images/kyc_summary_fail.png")
+                                            : require("../../../Assets/images/bulb.png")
+                                }
                             resizeMode="contain"
                             style={[Styles.Width78, Styles.height74, Styles.marginLeft40]} />
                     </View>
-
-                    {/* step card */}
-                    <View style={[Styles.margin16, Styles.borderRadius16, Styles.backgroundColorDarkViolet]}>
-                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.padding16]}>
-                            <View style={[Styles.heightWidth44, Styles.center, Styles.marginRight8, Styles.borderRadius8,
-                            Styles.backgroundColorDarkishViolet,]}>
-                                <Icon name={'user-edit'}
-                                    size={CONSTANTS.Width24}
-                                    color={COLORS.BLACK} />
+                    
+                    {
+                        (errorMode) ? 
+                            // error list card for kyc
+                            <View style={[Styles.margin16, Styles.borderRadius16, Styles.backgroundColorLightWarningRed, Styles.paddingTop16]}>
+                                <FlatList data={errorData}
+                                    horizontal={false}
+                                    keyExtractor={(item, i) => `key-${i}`}
+                                    contentContainerStyle={[Styles.flexOne]}
+                                    renderItem={({ item, index }) => {
+                                        return (
+                                            <View style={[Styles.row,Styles.paddingBottom16, Styles.paddingHorizontal16]}>
+                                                <View style={[Styles.heightWidth24, Styles.center, Styles.backgroundColorPeach, Styles.borderRadius6, Styles.marginRight8]}>
+                                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
+                                                        {index + 1}
+                                                    </Text>
+                                                </View>
+                                                <View style={[Styles.width263]}>
+                                                    <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack]}
+                                                        numberOfLines={2}>
+                                                        {item}
+                                                    </Text>
+                                                </View>
+                                            </View>
+                                        )
+                                    }}
+                                />
                             </View>
-                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight20, Styles.colorBlack]}>
-                                Invest in {kycStepData.length} simple steps
-                            </Text>
-                        </View>
-
-                        {/* step list for kyc */}
-                        <FlatList data={kycStepData}
-                            horizontal={false}
-                            keyExtractor={(item, i) => `key-${i}`}
-                            contentContainerStyle={[Styles.flexOne]}
-                            renderItem={({ item, index }) => {
-                                return (
-                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
-                                        <View style={[Styles.heightWidth24, Styles.center, Styles.backgroundColorDarkishViolet, Styles.borderRadius6, Styles.marginRight8]}>
-                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
-                                                {index + 1}
-                                            </Text>
-                                        </View>
-                                        <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}
-                                            numberOfLines={2}>
-                                            {item.step_name}
-                                        </Text>
-                                    </View>
-                                )
-                            }}
-                        />
-                    </View>
-
-                    {/* checklist card */}
-                    <View style={[Styles.marginHorizontal16, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSkyBlue]}>
-                        <View style={[Styles.row, Styles.alignItemsCenter]}>
-                            <View style={[Styles.heightWidth44, Styles.center, Styles.marginRight8, Styles.borderRadius8,
-                            Styles.backgroundColorDarkishSkyblue,]}>
-                                <Icon name={'task-square'}
-                                    size={CONSTANTS.Width22}
-                                    color={COLORS.BLACK} />
-                            </View>
-                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight20, Styles.colorBlack]}>
-                                Checklist
-                            </Text>
-                        </View>
-
-                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLightBlack,
-                        Styles.paddingVertical16]}>
-                            Details below are needed for a smooth account opening process.
-                        </Text>
-
-                        <FlatList data={kycCheckList}
-                            horizontal={false}
-                            keyExtractor={(item, i) => `key-${i}`}
-                            contentContainerStyle={[Styles.flexOne]}
-                            renderItem={({ item, index }) => {
-                                return (
-                                    <View style={[Styles.row, (kycCheckList.length - 1 != index) && Styles.paddingBottom8]}>
-                                        <View style={[Styles.heightWidth24, Styles.center, Styles.marginRight4]}>
-                                            <Icon name={'bullet'}
+                        :
+                            <>
+                                {/* step card */}
+                                <View style={[Styles.margin16, Styles.borderRadius16, Styles.backgroundColorDarkViolet]}>
+                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.padding16]}>
+                                        <View style={[Styles.heightWidth44, Styles.center, Styles.marginRight8, Styles.borderRadius8,
+                                        Styles.backgroundColorDarkishViolet,]}>
+                                            <Icon name={'user-edit'}
                                                 size={CONSTANTS.Width24}
                                                 color={COLORS.BLACK} />
                                         </View>
-                                        <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.width270]}>
-                                            {item}
+                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight20, Styles.colorBlack]}>
+                                            Invest in {kycStepData.length} simple steps
                                         </Text>
                                     </View>
-                                )
-                            }}
-                        />
-                    </View>
 
-                    {/* continue button */}
-                    <View style={[Styles.paddingHorizontal16, Styles.marginTop40, Styles.marginBottom14]}>
-                        <PrimaryButton label={'Continue'}
+                                    {/* step list for kyc */}
+                                    <FlatList data={kycStepData}
+                                        horizontal={false}
+                                        keyExtractor={(item, i) => `key-${i}`}
+                                        contentContainerStyle={[Styles.flexOne]}
+                                        renderItem={({ item, index }) => {
+                                            return (
+                                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
+                                                    <View style={[Styles.heightWidth24, Styles.center, Styles.backgroundColorDarkishViolet, Styles.borderRadius6, Styles.marginRight8]}>
+                                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
+                                                            {index + 1}
+                                                        </Text>
+                                                    </View>
+                                                    <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}
+                                                        numberOfLines={2}>
+                                                        {item.step_name}
+                                                    </Text>
+                                                </View>
+                                            )
+                                        }}
+                                    />
+                                </View>
+                        
+                                {/* checklist card */}
+                                <View style={[Styles.marginHorizontal16, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSkyBlue]}>
+                                    <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                        <View style={[Styles.heightWidth44, Styles.center, Styles.marginRight8, Styles.borderRadius8,
+                                        Styles.backgroundColorDarkishSkyblue,]}>
+                                            <Icon name={'task-square'}
+                                                size={CONSTANTS.Width22}
+                                                color={COLORS.BLACK} />
+                                        </View>
+                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight20, Styles.colorBlack]}>
+                                            Checklist
+                                        </Text>
+                                    </View>
+
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLightBlack,
+                                    Styles.paddingVertical16]}>
+                                        Details below are needed for a smooth account opening process.
+                                    </Text>
+
+                                    <FlatList data={kycCheckList}
+                                        horizontal={false}
+                                        keyExtractor={(item, i) => `key-${i}`}
+                                        contentContainerStyle={[Styles.flexOne]}
+                                        renderItem={({ item, index }) => {
+                                            return (
+                                                <View style={[Styles.row, (kycCheckList.length - 1 != index) && Styles.paddingBottom8]}>
+                                                    <View style={[Styles.heightWidth24, Styles.center, Styles.marginRight4]}>
+                                                        <Icon name={'bullet'}
+                                                            size={CONSTANTS.Width24}
+                                                            color={COLORS.BLACK} />
+                                                    </View>
+                                                    <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.width270]}>
+                                                        {item}
+                                                    </Text>
+                                                </View>
+                                            )
+                                        }}
+                                    />
+                                </View>
+                            </>
+                    }
+
+
+                    {/* continue button || Edit & update button */}
+                    <View style={[Styles.flexOne, Styles.paddingHorizontal16, Styles.marginTop40, Styles.marginBottom14, Styles.justifyFlexEnd]}>
+                        <PrimaryButton label={(errorMode) ? 'Edit & update' : 'Continue'}
                             loading={null}
                             isDisabled={false}
                             onPress={_handleContinue} />
