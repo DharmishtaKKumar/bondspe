@@ -223,6 +223,9 @@ export default StyleSheet.create({
 	backgroundColorLightLiteGreen: {
 		...BASE.backgroundColorLightLiteGreen
 	},
+	backgroundColorLightWarningRed: {
+		...BASE.backgroundColorLightWarningRed
+	},
 	backgroundColorDarkBlue: {
 		...BASE.backgroundColorDarkBlue
 	},
