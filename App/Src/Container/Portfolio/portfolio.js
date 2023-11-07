@@ -144,19 +144,53 @@ export default function Portfolio(props) {
 
     }
 
+    // if (item.type == 'Goal' || item.type == 'Growth Basket') {     
+    //     navigation.navigate('invested-goaldetail', {investedCard: item, type: item.type});
+    // } else if (item.type == 'Fund') {     
+    //     navigation.navigate('invested-mf', {investedCard: item, type: item.type});   // navigate to 
+
+
     const _handlePortfolio = (type, data) => {
-        if (type === 1) {
-            navigation.navigate('invested-mf', {
-                investedCard: data,
-            });
-        } else if (type === 2) {
+        let investment_type= data.type;
+
+        if (type === 1) {   // type={1} => DETAIL-PAGE
+            if (investment_type == 'Goal' || investment_type == 'Growth Basket') {  // navigate to dahsboard-detail => ['GOAL' || 'BASKET']
+                navigation.navigate('invested-goaldetail', {
+                    investedCard: data, 
+                    type: investment_type
+                });
+            } else {    // navigate to dahsboard-detail => ['FUND']
+                navigation.navigate('invested-mf', {
+                    investedCard: data, 
+                    type: investment_type
+                });
+            };
+        } else if (type === 2) {    // type={2} => REDEEM
             navigation.navigate('fundRedeem', {
                 goal_id: data.goal_id,
-                type: 'Goal'
+                type: investment_type
             });
-        } else {
-            console.log('invest more data');
-        }
+        } else {    // => INVEST-MORE
+            if (investment_type == 'Fund') {    // Invest-more => Fund
+                navigation.navigate('investmentSummary', { 
+                    mf_id: data.mf_id, 
+                    type: 'MF', 
+                    is_invest_more: true 
+                });
+            } else if (investment_type == 'Goal') { // Invest-more => Goal
+                    navigation.navigate('investmentSummary', { 
+                        goal_id: data.goal_id, 
+                        type: 'Goal', 
+                        is_invest_more: true });
+            } else {    // Invest-more => Growth-Basket
+                    navigation.navigate('investmentSummary', { 
+                        data: data, 
+                        type: 'Basket', 
+                        basket_id: data.basket_id, 
+                        is_invest_more: true 
+                    });
+            }
+        };
     }
 
     const ProcessingCard = (props) => {
