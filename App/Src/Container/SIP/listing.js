@@ -250,7 +250,7 @@ export default function Listing() {
 
         try {
             let response = await Service(get, api, params);
-            console.log("active-list   ||", JSON.stringify(response.data));
+            // console.log("active-list   ||", JSON.stringify(response.data));
 
             if (response.status_code == 200) {
                 setActiveSipData([...activeSipData, ...response.data]);
@@ -279,7 +279,7 @@ export default function Listing() {
 
         try {
             let response = await Service(get, api, params);
-            console.log("sip-listing || processed-list-list => ",JSON.stringify(response) );
+            // console.log("sip-listing || processed-list-list => ",JSON.stringify(response) );
 
             if (response.status_code == 200) {
                 setExecutedSipData([...executedSipData, ...response.data]);
@@ -338,7 +338,7 @@ export default function Listing() {
 
         try {
             let response = await Service(get, api, params);
-            console.log("respo cancell !!!!   ||", {params}, JSON.stringify(response));
+            // console.log("respo cancell !!!!   ||", {params}, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 activeSipData.length = 0;

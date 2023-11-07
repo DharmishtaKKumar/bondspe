@@ -7,18 +7,15 @@
 */
 
 
-import React, { useState, useEffect, useRef } from 'react';
-import { View, Text, Image, TouchableOpacity, SafeAreaView, ScrollView, KeyboardAvoidingView, Fragment, ActivityIndicator } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, Image, TouchableOpacity, SafeAreaView, ScrollView, ActivityIndicator } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 // manual import 
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
-import { CustomTextInput } from '../../Components/FormElement';
 import { PrimaryButton, SecondaryButton } from '../../Components/Button';
-import { VerifyRedeemOTPModal, KYCStatusModal } from '../../Components/Modal';
 import { Chip } from '../../Components/Chip';
-import { CustomHeader, TabHeader } from '../../Components/Header';
-import { FundCard } from '../../Components/Cards';
+import { CustomHeader } from '../../Components/Header';
 import { MfActiveSip } from '../../Components/Table';
 import { Service } from '../../../Service';
 import { _formatToRupees } from '../../../Helper';
@@ -27,14 +24,15 @@ import fund from '../../Components/Cards/fund';
 
 export default function InvestedMf(props) {
 
+    // navigation variable
     const navigation = useNavigation();
 
+    // useState variables
     const [pageLoading, setPageLoadingStatus] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
-    // const [type, setType] = useState(props.type);
     const [fundSummary, setFundSummary] = useState(props.route.params.investedCard);
     const [mfid, setMfid] = useState((props.route.params.investedCard?.mf_id != undefined) ? props.route.params.investedCard.mf_id : null);
-    const [investmentType, setInvestmentType] = useState(props.route.params.type);
+
 
     useEffect(() => {
         setFundSummary(props.investedCard);
@@ -46,7 +44,19 @@ export default function InvestedMf(props) {
         _dashboardFund();
     }, []);
 
+    // handle redeem
+    const _handleRedeem = () => {
+        navigation.navigate('fundRedeem', {
+            goal_id: mfid,
+            type: 'Fund'
+        });
+    }
 
+    const _handleInvest = () => {
+        navigation.navigate('investmentSummary', { mf_id: mfid, type: 'MF', is_invest_more: true });
+    }
+
+    // API- get dashborad fund
     const _dashboardFund = async () => {
         let get = false;
         let api = 'dashboard/fund';
@@ -56,8 +66,6 @@ export default function InvestedMf(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('dahboard response????', { params }, JSON.stringify(response))
-
             if (response.status_code == 200) {
                 setFundSummary(response.data);
             } else {
@@ -71,18 +79,6 @@ export default function InvestedMf(props) {
     }
 
 
-    const _handleMangeSip = () => {
-        navigation.navigate('manageSip');
-    }
-
-    const _handleRedeem = () => {
-
-    }
-
-    const _handleInvest = () => {
-        // navigation.navigate('invested-goaldetail')
-        navigation.navigate('investmentSummary', { mf_id: mfid, type: 'MF', is_invest_more: true });
-    }
 
     // INLINE COMPONENT for the card details
     const Details = (props) => {
@@ -109,6 +105,7 @@ export default function InvestedMf(props) {
         )
     };
 
+    // INLINE COMPONENT for processing amount card
     const ProcessingAmountCard = (props) => {
         let processing_data = props.data;
         return (
@@ -168,11 +165,6 @@ export default function InvestedMf(props) {
                             showsVerticalScrollIndicator={false}>
 
                             <View style={[Styles.paddingHorizontal16]}>
-
-                                {/* <FundCard data={DATA} /> */}
-                                {/* <FundCard data={invested}
-                                type={3}/> */}
-
                                 <View style={[Styles.width328, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
 
@@ -187,6 +179,7 @@ export default function InvestedMf(props) {
                                             </Text>
                                         </View>
                                     </View>
+                                    
                                     <View style={[Styles.row, Styles.marginVertical8, Styles.paddingLeft62]}>
                                         <Chip name={'Equity '}
                                             disabled={true} />
@@ -288,6 +281,8 @@ export default function InvestedMf(props) {
                                         </View>
                                     </>
                                 }
+<<<<<<< HEAD
+=======
 
                                 <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.paddingTop16]} />
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -301,6 +296,7 @@ export default function InvestedMf(props) {
                                         style={[Styles.colorBlack, Styles.transForm270, Styles.marginLeft16]} />
                                 </TouchableOpacity>
                                 <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.paddingTop16]} />
+>>>>>>> remotes/origin/dharmishta-dev
                             </View>
                         </ScrollView>
 

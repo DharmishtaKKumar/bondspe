@@ -153,6 +153,7 @@ export default function GoalSummary(props) {
             let response = await _getGoalDetail(goalId);
             if (response.status_code == 200) {
                 let data = response.data;
+                console.log('goal info ::=>',JSON.stringify(data));
                 setGoalData(data);
                 setRiskProfile(data.risk_score);
                 setSipAmount(data.sip);
@@ -375,25 +376,6 @@ export default function GoalSummary(props) {
 
                                             <View>
 
-                                                {/* Push notification settings */}
-                                                {
-                                                    (Number(lumpsumAmount) != 0) &&
-                                                    <View style={[Styles.paddingTop16, Styles.paddingBottom16]}>
-                                                        <SectionTitle title={'Fund allocations'} />
-
-                                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween,
-                                                        Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite]}>
-                                                            <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack]}>
-                                                                Fund allocations
-                                                            </Text>
-                                                            <Switch active={selectSip} // true or false
-                                                                onChange={_handleChange} />
-                                                        </View>
-                                                    </View>
-                                                }
-
-
-
                                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18,
                                                 Styles.colorBlack, Styles.marginBottom16, Styles.paddingTop4]}>
                                                     Your risk score
@@ -424,6 +406,23 @@ export default function GoalSummary(props) {
                                                     <FundAllocationCard data={goalData.graph_data?.allocation}
                                                         enableHorizontalMargin={true} />
                                                 </View>
+
+                                                {/* Fund allocations */}
+                                                {
+                                                    (Number(lumpsumAmount) != 0) &&
+                                                    <View style={[Styles.paddingTop16]}>
+                                                        <SectionTitle title={'Fund allocations'} />
+
+                                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween,
+                                                        Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite]}>
+                                                            <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack]}>
+                                                                Fund allocations
+                                                            </Text>
+                                                            <Switch active={selectSip} // true or false
+                                                                onChange={_handleChange} />
+                                                        </View>
+                                                    </View>
+                                                }
 
 
                                                 {/* fund allocation card */}
