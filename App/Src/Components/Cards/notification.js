@@ -49,13 +49,12 @@ export default function NotificationCard(props) {
                         ]}>
 
 
-                            <Image source={item.image}
+                            <Image source={{uri: item.image}}
                                 resizeMode='contain'
                                 style={[Styles.heightWidth42]} />
                             <View style={[Styles.marginLeft8]}>
                                 <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, Styles.paddingBottom4]}>
                                     {item.title}
-                                    {/* {console.log('item ::=>',)} */}
                                 </Text>
                                 <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight15, Styles.colorLightBlack, Styles.width242]}>
                                     {item.message}

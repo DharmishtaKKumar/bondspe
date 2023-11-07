@@ -7,7 +7,7 @@
  * Version : v1.1
 */
 
-import React, { useState, useRef, Fragment } from "react";
+import React, { useState, useRef, Fragment, useEffect } from "react";
 import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
@@ -16,7 +16,7 @@ import Toast from 'react-native-toast-message';
 import { Styles, CONSTANTS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { CustomHeader } from "../../Components/Header";
-import { AmountTextInput, CustomerSlider, SectionTitle } from "../../Components/FormElement";
+import { AmountTextInput, CustomerSlider, SectionTitle, Switch } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { _formatToRupees } from "../../../Helper/converter";
 import { FundAllocationCard } from "../../Components/Cards";
@@ -73,12 +73,29 @@ export default function GoalSummary(props) {
     const [sipAmountError, setSipAmountError] = useState('');
     const [lumpsumAmountError, setLumpsumAmountError] = useState('');
     const [riskScoreValue, setRiskScoreValue] = useState('');
+    const [selectSip, setSelectSip] = useState(true);
+    const [mfTableData, setMfTableData] = useState([]);
 
     // initial get goal data
-    useState(() => {
+    useEffect(() => {
         setPageLoading(true);
         _getGoalInfo(props.route.params.goal_id)
     }, []);
+
+
+    // handle mftable amount according to allocation percentage
+    useEffect(() => {
+        let data = goalData.suggestion?.data[0].data;
+        if (data?.length > 0) {
+            for (let i = 0; i < data.length; i++) {
+                let total_amount = (selectSip == true || selectSip == false && lumpsumAmount == 0) ? sipAmount : lumpsumAmount;
+                let amount = (total_amount / 100) * data[i].allocation;
+                amount = amount.toFixed(2);
+                let new_data = { ...data[i], amount: amount };
+                setMfTableData([new_data]);
+            }
+        }
+    }, [goalData, sipAmount, lumpsumAmount, selectSip]);
 
     // text input functions for focus
     const _onFocusAnimation = (data) => {
@@ -100,13 +117,8 @@ export default function GoalSummary(props) {
     function _handleInvestNow() {
         const is_valid = validateField();
         if (is_valid) {
-            if (riskProfile == null) {
-                Toast.show({ type: 'failure', text1: "Please complete risk questionnaire" });
-            } else {
-                setApiLoading(true);
-                _setGoalInvestment();
-            }
-
+            setApiLoading(true);
+            _setGoalInvestment();
         }
     }
 
@@ -119,6 +131,11 @@ export default function GoalSummary(props) {
     // handle fund detail
     function _handleFundDetail(data) {
         navigation.navigate('fundDetail', { data: data, status: true });
+    }
+
+    // handle toggle button
+    function _handleChange() {
+        setSelectSip(!selectSip);
     }
 
     // validate field
@@ -178,7 +195,11 @@ export default function GoalSummary(props) {
             let response = await _setGoal(params);
             if (response.status_code == 200) {
                 setApiLoading(false);
-                navigation.navigate('investmentSummary', { goal_id: goalId, type: 'Goal' });
+                if (riskProfile == null) {
+                    Toast.show({ type: 'failure', text1: "Please complete risk questionnaire" });
+                } else {
+                    navigation.navigate('investmentSummary', { goal_id: goalId, type: 'Goal' });
+                }
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
@@ -347,9 +368,32 @@ export default function GoalSummary(props) {
                                             </View>
                                         </View>
 
+
+
                                         {/* fund allocation card */}
                                         {(riskProfile != null) &&
+
                                             <View>
+
+                                                {/* Push notification settings */}
+                                                {
+                                                    (Number(lumpsumAmount) != 0) &&
+                                                    <View style={[Styles.paddingTop16, Styles.paddingBottom16]}>
+                                                        <SectionTitle title={'Fund allocations'} />
+
+                                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween,
+                                                        Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite]}>
+                                                            <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack]}>
+                                                                Fund allocations
+                                                            </Text>
+                                                            <Switch active={selectSip} // true or false
+                                                                onChange={_handleChange} />
+                                                        </View>
+                                                    </View>
+                                                }
+
+
+
                                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18,
                                                 Styles.colorBlack, Styles.marginBottom16, Styles.paddingTop4]}>
                                                     Your risk score
@@ -385,7 +429,7 @@ export default function GoalSummary(props) {
                                                 {/* fund allocation card */}
 
                                                 <View style={[Styles.marginTop16]}>
-                                                    <MFTable data={goalData.suggestion?.data[0].data}
+                                                    <MFTable data={mfTableData}
                                                         type={1} />
                                                 </View>
 
@@ -396,7 +440,7 @@ export default function GoalSummary(props) {
 
                                     {/* handle calculation button */}
                                     <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.paddingTop36]}>
-                                        <PrimaryButton label={"Invest now"}
+                                        <PrimaryButton label={(riskProfile == null) ? 'Save' : 'Continue'}
                                             loading={apiLoading}
                                             onPress={_handleInvestNow} />
                                     </View>

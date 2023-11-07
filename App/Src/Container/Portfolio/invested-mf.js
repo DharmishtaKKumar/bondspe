@@ -24,7 +24,6 @@ import { Service } from '../../../Service';
 import { _formatToRupees } from '../../../Helper';
 
 
-
 export default function InvestedMf(props) {
 
     const navigation = useNavigation();
