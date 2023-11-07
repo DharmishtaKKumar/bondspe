@@ -281,23 +281,20 @@ export default function InvestedMf(props) {
                                         </View>
                                     </>
                                 }
-<<<<<<< HEAD
-=======
 
-                                <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.paddingTop16]} />
-                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    style={[Styles.row, Styles.spaceBetween]}
-                                    onPress={_handleMangeSip}>
-                                    <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                        Manage SIP
-                                    </Text>
-                                    <Icon name={'child-arrow'}
-                                        size={CONSTANTS.Width24}
-                                        style={[Styles.colorBlack, Styles.transForm270, Styles.marginLeft16]} />
-                                </TouchableOpacity>
-                                <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.paddingTop16]} />
->>>>>>> remotes/origin/dharmishta-dev
-                            </View>
+                                {/* <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.paddingTop16]} />
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        style={[Styles.row, Styles.spaceBetween]}
+                                        onPress={_handleMangeSip}>
+                                        <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                            Manage SIP
+                                        </Text>
+                                        <Icon name={'child-arrow'}
+                                            size={CONSTANTS.Width24}
+                                            style={[Styles.colorBlack, Styles.transForm270, Styles.marginLeft16]} />
+                                    </TouchableOpacity>
+                                    <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.paddingTop16]} />
+                                </View> */}
                         </ScrollView>
 
                         <View style={[Styles.row, Styles.paddingTop24, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
