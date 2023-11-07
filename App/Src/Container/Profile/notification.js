@@ -34,7 +34,7 @@ export default function Notification() {
     }, []);
 
     const _handleNotification = (data) => {
-        console.log('_handleNotification', JSON.stringify(data))
+        // console.log('_handleNotification', JSON.stringify(data))
         if (data.notification_type == 1) {
             navigation.navigate('orderDetail');
         }
@@ -52,7 +52,7 @@ export default function Notification() {
 
             setPageLoading(true);
             let response = await Service(get, api, params);
-            console.log('list response', JSON.stringify(response));
+            // console.log('list response', JSON.stringify(response));
             if (response.status_code == 200) {
                 setNotification([...notification, ...response.data]);
                 setPageLoading(false);
@@ -77,7 +77,7 @@ export default function Notification() {
 
         try {
             let response = await Service(get, api, params);
-            console.log('read notification response', response, params);
+            // console.log('read notification response', response, params);
             if (response.status_code == 200) {
             } else {
                 if (response.status_code == 400) {

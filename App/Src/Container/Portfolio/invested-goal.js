@@ -1,54 +1,24 @@
 /*
-    File: invested-goaldetail.js
-    Description:  invested-goaldetail screen for portfolio
+    File: invested-goal.js
+    Description:  invested-goal screen for portfolio
     Author URL: https://evoqins.com
     Integration: @react-navigation/native
     Version:V1.1
 */
 
 
-import React, { useState, useEffect, useRef } from 'react';
-import { View, Text, Image, TouchableOpacity, SafeAreaView, ScrollView, FlatList, KeyboardAvoidingView, Fragment, ActivityIndicator } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, Image, TouchableOpacity, SafeAreaView, ScrollView, FlatList,ActivityIndicator } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 // manual import 
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
-import { CustomTextInput } from '../../Components/FormElement';
 import { PrimaryButton, SecondaryButton } from '../../Components/Button';
-import { VerifyRedeemOTPModal, KYCStatusModal } from '../../Components/Modal';
 import { Chip } from '../../Components/Chip';
 import { CustomHeader, TabHeader } from '../../Components/Header';
-import { FundCard } from '../../Components/Cards';
 import { MfActiveSip } from '../../Components/Table';
 import { Service } from '../../../Service';
 import { _formatToRupees } from '../../../Helper';
-
-const ACTIVE_SIP = [
-    {
-        id: 1,
-        name: 'Franklin India Flexi cap Fund Direct Growth',
-        weightage: '60%',
-        currentVal: '40000',
-    },
-    {
-        id: 2,
-        name: 'IDFC Flexi Cap Fund Direct Growth',
-        weightage: '20%',
-        currentVal: '20000',
-    },
-    {
-        id: 3,
-        name: 'Franklin India Flexi cap Fund Direct Growth',
-        weightage: '30%',
-        currentVal: '30000',
-    },
-    {
-        id: 4,
-        name: 'Franklin India Flexi cap Fund Direct Growth',
-        weightage: '40%',
-        currentVal: '70000',
-    }
-];
 
 
 export default function InvestedGoalDetail(props) {
@@ -63,10 +33,61 @@ export default function InvestedGoalDetail(props) {
     const [goalSummaryData, setGoalSummaryData] = useState(props.route.params.investedCard);
     const [investmentType, setInvestmentType] = useState(props.route.params.type);
 
+    // initial  get data
     useEffect(() => {
         setPageLoadingStatus(true);
         _getGoalDashboard();
     }, []);
+
+    // handle manage sip
+    const _handleManageSIP = () => {
+        navigation.navigate('manageSip');   // passing filter value will give filtered result
+    }
+
+    // handle redeem
+    const _handleRedeem = () => {
+        navigation.navigate('fundRedeem', {
+            goal_id: goalId,
+            type: investmentType
+        });
+    }
+
+    // handle investment
+    const _handleInvest = () => {
+        if (investmentType == 'Goal') {
+            navigation.navigate('investmentSummary', { goal_id: goalId, type: 'Goal', is_invest_more: true });
+        } else if (investmentType == 'Growth Basket') {
+            navigation.navigate('investmentSummary', { data: goalSummaryData, type: 'Basket', basket_id: goalId, is_invest_more: true });
+        }
+    }
+
+    // API - get portfolio goal detail
+    async function _getGoalDashboard() {
+        let get = false;
+        let api = 'dashboard/goal';
+        let params = {
+            goal_id: goalId,
+        };
+
+        try {
+            let response = await Service(get, api, params);
+            console.log('RESPONSE ||', { params }, JSON.stringify(response));
+
+            if (response.status_code == 200) {
+                let data = response.data;
+                setGoalSummaryData(data);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            };
+            setPageLoadingStatus(false);
+
+        } catch (error) {
+            Toast.show({ type: 'failure', text1: error });
+            setPageLoadingStatus(false);
+        }
+    };
+
+
 
     // INLINE COMPONENT for the card details
     const Details = (props) => {
@@ -93,6 +114,7 @@ export default function InvestedGoalDetail(props) {
         )
     }
 
+    // INLINE COMPONENT for the title
     const Title = (props) => {
         return (
             <View>
@@ -105,8 +127,9 @@ export default function InvestedGoalDetail(props) {
         )
     }
 
+    // INLINE - Component for the Processing amount card
     const ProcessingAmountCard = (props) => {
-        let processing_data= props.data;
+        let processing_data = props.data;
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 style={[Styles.padding16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}
@@ -140,48 +163,6 @@ export default function InvestedGoalDetail(props) {
         )
     }
 
-    const _handleManageSIP = () => {
-        navigation.navigate('manageSip');   // passing filter value will give filtered result
-    }
-
-    const _handleRedeem = () => {
-        navigation.navigate('fundRedeem');
-    }
-
-    const _handleInvest = () => {
-        if (investmentType == 'Goal') {
-            navigation.navigate('investmentSummary', { goal_id: goalId, type: 'Goal', is_invest_more: true });
-        } else if (investmentType == 'Growth Basket') {
-            navigation.navigate('investmentSummary', { data: goalSummaryData, type: 'Basket', basket_id: goalId, is_invest_more: true });
-        }
-    }
-
-    // API - get portfolio goal detail
-    async function _getGoalDashboard() {
-        let get = false;
-        let api = 'dashboard/goal';
-        let params = {
-            goal_id: goalId,
-        };
-
-        try {
-            let response = await Service(get, api, params);
-            console.log('RESPONSE ||', {params}, JSON.stringify(response));
-
-            if (response.status_code == 200) {
-                let data= response.data;
-                setGoalSummaryData(data);
-            } else {
-                Toast.show({ type: 'failure', text1: response.message });
-            };
-            setPageLoadingStatus(false);
-
-        } catch (error) {
-            Toast.show({ type: 'failure', text1: error });
-            setPageLoadingStatus(false);
-        }
-    };
-
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
@@ -196,7 +177,7 @@ export default function InvestedGoalDetail(props) {
                         <ActivityIndicator color={COLORS.BLUE}
                             size={CONSTANTS.Width24} />
                     </View>
-                :
+                    :
                     <>
                         <ScrollView bounces={false}
                             overScrollMode={'never'}
@@ -205,11 +186,11 @@ export default function InvestedGoalDetail(props) {
                             style={[Styles.flexOne]}
                             showsVerticalScrollIndicator={false}>
                             <View style={[Styles.paddingHorizontal16]}>
-                                
+
                                 {/* Goal name */}
                                 <View style={[Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite, Styles.marginTop4]}>
                                     <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                        <Image source={{uri: goalSummaryData.icon}}
+                                        <Image source={{ uri: goalSummaryData.icon }}
                                             resizeMode="contain"
                                             style={[Styles.heightWidth44]} />
 
@@ -221,9 +202,9 @@ export default function InvestedGoalDetail(props) {
 
                                 {   // Processing-amount
                                     (goalSummaryData.summary?.processing_amount != undefined && Number(goalSummaryData.summary?.processing_amount?.total) > 0) &&
-                                        <View style={[ Styles.marginTop16]}>
-                                            <ProcessingAmountCard data={goalSummaryData.summary?.processing_amount} />
-                                        </View>
+                                    <View style={[Styles.marginTop16]}>
+                                        <ProcessingAmountCard data={goalSummaryData.summary?.processing_amount} />
+                                    </View>
                                 }
 
                                 {/* summary card */}
@@ -271,20 +252,20 @@ export default function InvestedGoalDetail(props) {
                                         </View>
                                     </View>
                                 </View>
-                                
+
                                 {   // Active SIP list
                                     (goalSummaryData.active_sip == true) &&
-                                        <>
-                                            <View style={[Styles.paddingVertical16]}>
-                                                <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                                    Active SIP's
-                                                </Text>
-                                            </View>
+                                    <>
+                                        <View style={[Styles.paddingVertical16]}>
+                                            <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                                Active SIP's
+                                            </Text>
+                                        </View>
 
-                                            <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16]}>
-                                                <MfActiveSip />
-                                            </View>
-                                        </>
+                                        <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16]}>
+                                            <MfActiveSip />
+                                        </View>
+                                    </>
                                 }
 
                                 {/* investment allocations list [Title] */}
@@ -313,7 +294,7 @@ export default function InvestedGoalDetail(props) {
                                         overScrollMode={'never'}
                                         renderItem={({ item, index }) => {
                                             return (
-                                                <View style={[Styles.row, Styles.flexOne, Styles.paddingVertical8, Styles.paddingHorizontal16,Styles.alignItemsCenter]}>
+                                                <View style={[Styles.row, Styles.flexOne, Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.alignItemsCenter]}>
                                                     <View style={[Styles.flex45]}>
                                                         <Text style={[Styles.fontSize12, Styles.lineHeight20, Styles.poppinsRegular, Styles.colorBlack]}>
                                                             {item.scheme_name}
@@ -335,16 +316,16 @@ export default function InvestedGoalDetail(props) {
                                         }} />
                                 </View>
                             </View>
-                            
+
                             {/* manage SIP nav button */}
-                            <View style={[ Styles.marginTop18, Styles.paddingHorizontal16]}>
+                            <View style={[Styles.marginTop18, Styles.paddingHorizontal16]}>
                                 <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom14]} />
-                                
+
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                     style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingRight16]}
                                     onPress={_handleManageSIP}>
                                     <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>Manage SIP</Text>
-                                    <Icon name={'back-arrow'}  
+                                    <Icon name={'back-arrow'}
                                         size={CONSTANTS.Width12}
                                         style={[Styles.transForm180, Styles.colorBlack]} />
                                 </TouchableOpacity>

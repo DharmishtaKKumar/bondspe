@@ -134,7 +134,7 @@ export default function EditSip(props) {
     async function _handleResendOtp(params) {
         // handle re-send otp
         let otp_request= await _get2FAOtp('Edit SIP');
-        console.log("stat ||", otp_request);
+        // console.log("stat ||", otp_request);
         setSecond(30);
     }
 

@@ -345,6 +345,7 @@ export default function InvestmentSummary(props) {
                 return false;
             }
         }
+        
         if (selectedTab == 0 && mandate == true || selectedTab == 1) {
             if (otp.length == 0) {
                 setOtpError('OTP is required');
@@ -378,7 +379,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            // console.log("reInvest || summary ==>>", {params}, JSON.stringify(response));
+            // console.log("reInvest | goal || summary ==>>", {params}, JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
                 setSummaryData(data);
@@ -401,8 +402,7 @@ export default function InvestmentSummary(props) {
             Toast.show({ type: 'failure', text1: 'Something went wrong' });
             setPageLoadingStatus(false);
         }
-
-    }
+    };
 
     // API : Get fund performance
     async function _getMFSummary(id) {
@@ -527,28 +527,28 @@ export default function InvestmentSummary(props) {
             console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }
-    }
+    };
 
     // API - set goal
     async function _investInGoal() {
+        let lumpsum_amount= lumpsum ? lumpsum : null;
         let get = false;
         let api = 'goal/invest';
         let params = {
             goal_id: goalId,
             payment_type: (paymentMethod == 1) ? "NETBANKING" : "UPI",
             otp: otp,
+            lumpsum: {amount: lumpsum_amount},
             type: isReInvest,// null => For initial investment  || REINVEST => For reinvesting (Only for lumpsum)
         }
-        if (selectedTab == 1) {
-            params.lumpsum = {
-                amount: lumpsum
-            }
-        } else {
+
+        if (isReInvest == null) {   // including SIP for Normal Investment
             params.sip = {
                 amount: sip,
                 date: sipDate,
             }
         }
+
         try {
             let response = await Service(get, api, params);
             // console.log("invest in goal ||", {params}, JSON.stringify(response));
@@ -571,7 +571,7 @@ export default function InvestmentSummary(props) {
             console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }
-    }
+    };
 
 
     // API - submit fund investment
@@ -588,13 +588,13 @@ export default function InvestmentSummary(props) {
         if (selectedTab == 1) {
             params.lumpsum = {
                 amount: lumpsum,
-                tenure: tenure
+                // tenure: tenure
             }
         } else {
             params.sip = {
                 amount: sip,
                 date: sipDate,
-                tenure: tenure,
+                // tenure: tenure,
             }
         }
 
@@ -624,25 +624,21 @@ export default function InvestmentSummary(props) {
 
     // API - submit basket investment
     async function _investInBasket() {
+        let lumpsum_amount= lumpsum ? lumpsum : null;
         let get = false;
         let api = 'baskets/invest';
         let params = {
             payment_type: (paymentMethod == 1) ? "NETBANKING" : "UPI",
             otp: otp,
             basket_id: basketId,
+            lumpsum: {amount: lumpsum_amount},
             type: isReInvest,  // null => For initial investment  || REINVEST => For reinvesting (Only for lumpsum)
         }
 
-        if (isLumpsumInvestment) {
-            params.lumpsum = {
-                amount: lumpsum,
-                tenure: tenure
-            }
-        } else {
+        if (isReInvest == null) {   // including SIP for Normal Investment
             params.sip = {
                 amount: sip,
                 date: sipDate,
-                tenure: tenure,
             }
         }
 
@@ -669,9 +665,6 @@ export default function InvestmentSummary(props) {
             setApiLoading(false);
         }
     };
-
-
-
 
     // INLINE - COMPONENT payment type card
     function PaymentTypeCard(props) {
@@ -764,7 +757,7 @@ export default function InvestmentSummary(props) {
                                                 </View>
                                             </View>
                                             {
-                                                (type != 'Goal') &&
+                                                (type == 'MF') &&
                                                 <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, Styles.paddingLeft70]}>
                                                     <Chip
                                                         name={summaryData.option_name}
