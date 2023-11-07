@@ -7,18 +7,15 @@
 */
 
 
-import React, { useState, useEffect, useRef } from 'react';
-import { View, Text, Image, TouchableOpacity, SafeAreaView, ScrollView, KeyboardAvoidingView, Fragment, ActivityIndicator } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, Image, TouchableOpacity, SafeAreaView, ScrollView, ActivityIndicator } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 // manual import 
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
-import { CustomTextInput } from '../../Components/FormElement';
 import { PrimaryButton, SecondaryButton } from '../../Components/Button';
-import { VerifyRedeemOTPModal, KYCStatusModal } from '../../Components/Modal';
 import { Chip } from '../../Components/Chip';
-import { CustomHeader, TabHeader } from '../../Components/Header';
-import { FundCard } from '../../Components/Cards';
+import { CustomHeader } from '../../Components/Header';
 import { MfActiveSip } from '../../Components/Table';
 import { Service } from '../../../Service';
 import { _formatToRupees } from '../../../Helper';
@@ -26,14 +23,15 @@ import { _formatToRupees } from '../../../Helper';
 
 export default function InvestedMf(props) {
 
+    // navigation variable
     const navigation = useNavigation();
 
+    // useState variables
     const [pageLoading, setPageLoadingStatus] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
-    // const [type, setType] = useState(props.type);
     const [fundSummary, setFundSummary] = useState(props.route.params.investedCard);
     const [mfid, setMfid] = useState((props.route.params.investedCard?.mf_id != undefined) ? props.route.params.investedCard.mf_id : null);
-    const [investmentType, setInvestmentType] = useState(props.route.params.type);
+
 
     useEffect(() => {
         setFundSummary(props.investedCard);
@@ -45,7 +43,19 @@ export default function InvestedMf(props) {
         _dashboardFund();
     }, []);
 
+    // handle redeem
+    const _handleRedeem = () => {
+        navigation.navigate('fundRedeem', {
+            goal_id: mfid,
+            type: 'Fund'
+        });
+    }
 
+    const _handleInvest = () => {
+        navigation.navigate('investmentSummary', { mf_id: mfid, type: 'MF', is_invest_more: true });
+    }
+
+    // API- get dashborad fund
     const _dashboardFund = async () => {
         let get = false;
         let api = 'dashboard/fund';
@@ -55,8 +65,6 @@ export default function InvestedMf(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log('dahboard response????', {params}, JSON.stringify(response))
-            
             if (response.status_code == 200) {
                 setFundSummary(response.data);
             } else {
@@ -70,18 +78,6 @@ export default function InvestedMf(props) {
     }
 
 
-    const _handleMangeSip = () => {
-        navigation.navigate('manageSip');
-    }
-
-    const _handleRedeem = () => {
-
-    }
-
-    const _handleInvest = () => {
-        // navigation.navigate('invested-goaldetail')
-        navigation.navigate('investmentSummary', { mf_id: mfid, type: 'MF', is_invest_more: true });
-    }
 
     // INLINE COMPONENT for the card details
     const Details = (props) => {
@@ -93,7 +89,7 @@ export default function InvestedMf(props) {
                 <View style={[Styles.row]}>
                     {
                         (props.symbol != null) &&
-                        <Text style={[Styles.fontSize12, Styles.paddingTop2, Styles.lineHeight20, Styles.interMedium,(props.label == `Returns`) ? [Styles.colorGreen] : [Styles.colorBlack]]} >
+                        <Text style={[Styles.fontSize12, Styles.paddingTop2, Styles.lineHeight20, Styles.interMedium, (props.label == `Returns`) ? [Styles.colorGreen] : [Styles.colorBlack]]} >
                             {props.symbol} {''}
                         </Text>
                     }
@@ -108,8 +104,9 @@ export default function InvestedMf(props) {
         )
     };
 
+    // INLINE COMPONENT for processing amount card
     const ProcessingAmountCard = (props) => {
-        let processing_data= props.data;
+        let processing_data = props.data;
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 style={[Styles.padding16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}
@@ -150,14 +147,14 @@ export default function InvestedMf(props) {
 
             <CustomHeader type={1}
                 label={"Invested fund details"} />
-            
+
             {
                 (pageLoading) ?
                     <View style={[Styles.flexGrowOne, Styles.center]}>
                         <ActivityIndicator color={COLORS.BLUE}
                             size={CONSTANTS.Width24} />
                     </View>
-                :
+                    :
                     <>
                         <ScrollView bounces={false}
                             overScrollMode={'never'}
@@ -174,12 +171,12 @@ export default function InvestedMf(props) {
 
                                 <View style={[Styles.width328, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
-                                
-                                        <Image source={{uri: fundSummary.icon}}
+
+                                        <Image source={{ uri: fundSummary.icon }}
                                             style={[Styles.Width32, Styles.height34]}
                                             resizeMode='contain' />
 
-                                    
+
                                         <View style={[Styles.width210, Styles.paddingLeft20]}>
                                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.width203]}>
                                                 {fundSummary.name}
@@ -198,9 +195,9 @@ export default function InvestedMf(props) {
 
                                 {   // Processing-amount
                                     (fundSummary.summary?.processing_amount != undefined && Number(fundSummary.summary?.processing_amount?.total) > 0) &&
-                                        <View style={[ Styles.marginTop16]}>
-                                            <ProcessingAmountCard data={fundSummary.summary?.processing_amount} />
-                                        </View>
+                                    <View style={[Styles.marginTop16]}>
+                                        <ProcessingAmountCard data={fundSummary.summary?.processing_amount} />
+                                    </View>
                                 }
 
                                 <View style={[Styles.paddingTop16]}>
@@ -266,34 +263,21 @@ export default function InvestedMf(props) {
                                     </View>
 
                                 </View>
-                                
+
                                 {
                                     (fundSummary.active_sip == true) &&
-                                        <>
-                                            <View style={[Styles.paddingVertical16]}>
-                                                <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                                    Active SIP's
-                                                </Text>
-                                            </View>
+                                    <>
+                                        <View style={[Styles.paddingVertical16]}>
+                                            <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                                Active SIP's
+                                            </Text>
+                                        </View>
 
-                                            <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16]}>
-                                                <MfActiveSip />
-                                            </View>
-                                        </>
+                                        <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16]}>
+                                            <MfActiveSip />
+                                        </View>
+                                    </>
                                 }
-
-                                {/* <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.paddingTop16]} />
-                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    style={[Styles.row, Styles.spaceBetween]}
-                                    onPress={_handleMangeSip}>
-                                    <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                        Manage SIP
-                                    </Text>
-                                    <Icon name={'child-arrow'}
-                                        size={CONSTANTS.Width24}
-                                        style={[Styles.colorBlack, Styles.transForm270, Styles.marginLeft16]} />
-                                </TouchableOpacity>
-                                <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.paddingTop16]} /> */}
                             </View>
                         </ScrollView>
 
