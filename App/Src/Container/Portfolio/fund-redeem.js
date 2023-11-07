@@ -2,21 +2,20 @@
     File: fund-redeem.js
     Description:  fund-redeem screen for portfolio
     Author URL: https://evoqins.com
-    Integration: @react-navigation/native
+    Integration: @react-navigation/native,react-native-toast-message
     Version:V1.1
 */
 
 
 import React, { useState, useEffect, useRef } from 'react';
-import { View, Text, Image, TouchableOpacity, SafeAreaView, ScrollView, KeyboardAvoidingView, Fragment } from 'react-native';
+import { View, Text, Image, TouchableOpacity, SafeAreaView, ScrollView, KeyboardAvoidingView } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 
 // manual import 
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
-import { CustomTextInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
-import { VerifyRedeemOTPModal, KYCStatusModal } from '../../Components/Modal';
+import { VerifyRedeemOTPModal, KYCStatusModal, OrderStatusModal } from '../../Components/Modal';
 import { Chip } from '../../Components/Chip';
 import { Service } from '../../../Service';
 import { _get2FAOtp } from '../../../Helper';
@@ -40,8 +39,8 @@ export default function FundRedeem(props) {
     const [redeemAll, setRedeemAll] = useState(false);
     const [redeemAllError, SetRedeemAllError] = useState(false);
     const [showModal, setShowModal] = useState(false);
-    const [showKycModal, setShowKycModal] = useState(false);
-    const [showKycStatus, setShowKycStatus] = useState(1);
+    const [showOrderModal, setShowOrderModal] = useState(false);
+    const [orderModalStatus, setOrderModalStatus] = useState(true);
     const [data, setData] = useState('');
     const [goalId, setGoalId] = useState(props.route.params.goal_id);
     const [type, setType] = useState(props.route.params.type);
@@ -50,9 +49,12 @@ export default function FundRedeem(props) {
 
     // get initial data
     useState(() => {
-        console.log('')
-        _getGoalRedeemOverview(props.route.params.goal_id);
-    }, []);
+        if (type == 'Goal' || type == 'Growth Basket') {
+            _getGoalRedeemOverview(goalId);
+        } else if (type == 'Fund') {
+            _getFundRedeemOverview(goalId);
+        }
+    }, [type]);
 
     // handle redeem all
     useEffect(() => {
@@ -65,16 +67,20 @@ export default function FundRedeem(props) {
     }, [redeemAll]);
 
 
+    // handle calculation of unit
     useEffect(() => {
-        let per_unit = data.redeemable_amount / 100;
+        let per_unit = data.redeemable_amount / data.units;
         let calculate_apporox_unit = redeemAmount / per_unit;
         if (redeemAmount > 0) {
             if (redeemAmount > data.redeemable_amount) {
-                setRedeemAmountError('Redeem amount should not be greater than approx. amount');
+                Toast.show({ type: 'failure', text1: 'Redeem amount should not be greater than approx. amount' });
+                setUnit(0);
             } else {
-                setUnit(calculate_apporox_unit.toFixed(2));
+                setUnit(calculate_apporox_unit.toFixed(4));
                 console.log('calculate_apporox_unit ::=>', calculate_apporox_unit);
             }
+        } else {
+            setUnit(0);
         }
     }, [redeemAmount]);
 
@@ -127,30 +133,38 @@ export default function FundRedeem(props) {
     // handle modal
     function _handleModal(status) {
         if (status == false) {
-            setShowKycModal(true);
+            setShowOrderModal(true);
         }
         setShowModal(false);
     }
 
     // handel success modal
-    function _handleKycModal() {
-        setShowKycModal(false);
-        // navigation.navigate('home');
+    function _handelOrderModal(type) {
+        console.log('type of close ::=>', type);
+        setShowOrderModal(false);
+        if (type == 1) {
+            navigation.navigate('orders');
+        } else {
+            navigation.navigate('home');
+        }
     }
 
     //  handel redeem otp modal
     function _handleRedeemOtpModal({ status, otp }) {
-        console.log('_handleRedeemOtpModal ::=>', status, otp);
         if (status == false) {
             console.log('status  ::=>', status);
             _requestOtp();
         } else {
-            _handleGoalRedeem(otp);
-            console.log('status  ::=>', status, otp);
+            if (type == 'Goal' || type == 'Growth Basket') {
+                _handleGoalRedeem(otp);
+            } else {
+                _handleFundRedeem(otp);
+            }
+
         }
     }
 
-    // API - send otp 
+    // API - get goal redeem overview 
     async function _getGoalRedeemOverview(id) {
         let is_get = false;
         let api = 'goal/redeem-overview';
@@ -171,11 +185,30 @@ export default function FundRedeem(props) {
         }
     }
 
+    // API - get fund redeem overview
+    async function _getFundRedeemOverview(id) {
+        let is_get = false;
+        let api = 'mf/redeem-overview';
+        let params = {
+            mf_id: id
+        }
+        try {
+            let response = await Service(is_get, api, params);
+            console.log('redeem response ::=>', response);
+            if (response.status_code == 200) {
+                setData(response.data);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setApiLoading(false);
+        } catch (error) {
+            Toast.show({ type: 'failure', text1: error });
+        }
+    }
 
 
     // API - get otp
     async function _requestOtp() {
-        console.log('send otp');
         try {
             let response = await _get2FAOtp(type);
             if (response.status_code == 200) {
@@ -192,29 +225,8 @@ export default function FundRedeem(props) {
         }
     };
 
-    // API - get goal redeem overview
-    async function _getGoalRedeemOverview(id) {
-        let is_get = false;
-        let api = 'goal/redeem-overview';
-        let params = {
-            goal_id: id
-        }
-        try {
-            let response = await Service(is_get, api, params);
-            console.log('redeem response ::=>', response);
-            if (response.status_code == 200) {
-                setData(response.data);
-            } else {
-                Toast.show({ type: 'failure', text1: response.message });
-            }
-            setApiLoading(false);
-        } catch (error) {
-            Toast.show({ type: 'failure', text1: error });
-        }
-    }
 
     // API - handle goal redeem
-
     async function _handleGoalRedeem(otp) {
         let is_get = false;
         let api = 'goal/redeem';
@@ -228,19 +240,47 @@ export default function FundRedeem(props) {
             console.log('redeem response ::=>', response);
             if (response.status_code == 200) {
                 setApiLoading(false);
-                setShowModal(false);
-                setShowKycModal(true);
-                setShowKycStatus(1);
+                setOrderModalStatus(true);
             } else {
-                Toast.show({ type: 'failure', text1: response.message });
+                setOrderModalStatus(false);
             }
+            setShowModal(false);
+            setShowOrderModal(true);
         } catch (error) {
             setShowModal(false);
-            Toast.show({ type: 'failure', text1: error });
-            setShowKycModal(true);
-            setShowKycStatus(2);
+            setShowOrderModal(true);
+            setOrderModalStatus(false);
         }
     }
+
+
+    // API - handle fund redeem
+    async function _handleFundRedeem(otp) {
+        let is_get = false;
+        let api = 'mf/redeem';
+        let params = {
+            mf_id: goalId,
+            amount: (redeemAll == true) ? null : redeemAmount,
+            redeem_all: redeemAll
+        }
+        try {
+            let response = await Service(is_get, api, params);
+            console.log('redeem response ::=>', response, params);
+            if (response.status_code == 200) {
+                setOrderModalStatus(true);
+            } else {
+                setOrderModalStatus(false);
+            }
+            setApiLoading(false);
+            setShowModal(false);
+            setShowOrderModal(true);
+        } catch (error) {
+            setShowModal(false);
+            setShowOrderModal(true);
+            setOrderModalStatus(false);
+        }
+    }
+
 
 
 
@@ -270,7 +310,7 @@ export default function FundRedeem(props) {
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
@@ -301,7 +341,7 @@ export default function FundRedeem(props) {
 
                                 <View style={[Styles.row, (type == 'Goal') && Styles.alignItemsCenter]}>
                                     {/* image */}
-                                    <Image source={require('../../../Assets/images/birla.png')}
+                                    <Image source={{ uri: data.icon }}
                                         style={[Styles.heightWidth44]}
                                         resizeMode='contain' />
 
@@ -312,7 +352,7 @@ export default function FundRedeem(props) {
                                         </Text>
 
                                         {
-                                            (type != "Goal") &&
+                                            (type == "Fund") &&
                                             <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14]}>
                                                 <Chip
                                                     name={'Equity'}
@@ -329,17 +369,16 @@ export default function FundRedeem(props) {
                                 </View>
 
                                 {/* unit and approx. value  */}
-                                <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop8]}>
+                                <View style={[Styles.row, Styles.spaceBetween, (type == 'Goal' || type == 'Basket') ? Styles.paddingTop16 : Styles.paddingTop8]}>
                                     <Details
                                         title={'Units'}
-                                        value={45.23} />
+                                        value={data.units} />
                                     <View style={[Styles.paddingLeft52]}>
                                         <Details
                                             title={'Approx.value'}
                                             symbol={`₹`}
                                             value={data.redeemable_amount} />
                                     </View>
-
                                 </View>
                                 <View style={[Styles.paddingTop16]}>
                                     <Details
@@ -350,42 +389,17 @@ export default function FundRedeem(props) {
 
                             {/* units to redeem input */}
                             <View style={[Styles.marginTop16]}>
-
-                                {/* 
-                                <CustomTextInput id={'unit'}
-                                    label={'Units to redeem'}
-                                    placeholder={'43'}
-                                    value={unit}
-                                    autoCapitalize='number-pad'
-                                    focusId={focusId}
-                                    editable={true}
-                                    inputRef={unitRef}
-                                    placeholderTextColor={COLORS.LIGHT_GREY}
-                                    returnKeyType={'next'}
-                                    keyboardType={'number-pad'}
-                                    secureTextEntry={false}
-                                    autoCompleteType={'off'}
-                                    selectionColor={COLORS.GREY}
-                                    approxInput={true}
-                                    approxValue={200}
-                                    error={unitError}
-                                    maxLength={null}
-                                    onFocus={() => _onFocusAnimation('unitRef')}
-                                    onEndEditing={() => _onBlurAnimation()}
-                                    onChangeText={value => {
-                                        setUnit(value);
-                                    }} /> */}
                                 <AmountTextInput id={'redeemAmount'}
-                                    label={'Redeem'}
+                                    label={'Amount to redeem'}
                                     placeHolder={'1,000'}
                                     type={1}
                                     value={redeemAmount}
                                     autoCapitalize='none'
                                     focusId={focusId}
-                                    editable={true}
+                                    editable={redeemAll == false}
                                     inputRef={redeemAmountRef}
                                     placeholderTextColor={COLORS.LIGHT_GREY}
-                                    returnKeyType={'next'}
+                                    returnKeyType={'done'}
                                     keyboardType={'number-pad'}
                                     secureTextEntry={false}
                                     autoCompleteType={'off'}
@@ -429,24 +443,6 @@ export default function FundRedeem(props) {
                                 </Text>
                             </View>
 
-                            <View>
-                                <PrimaryButton type={1}
-                                    label={"Request OTP"}
-                                    loading={apiLoading}
-                                    isDisabled={false}
-                                    onPress={_handleRequestOtp} />
-                            </View>
-
-                            {
-                                (showKycModal) &&
-                                <KYCStatusModal show={showKycModal}
-                                    status={showKycStatus} // 1- Success, 2- Failure
-                                    kycStatus={false}
-                                    title={'Redeem request successful'}
-                                    description={`Lorem Ipsum has been the industry's standard dummy text ever since.`}
-                                    onSelect={_handleKycModal} />
-                            }
-
                             {/* verify redeem otp modal */}
                             {
                                 (showModal) &&
@@ -457,11 +453,26 @@ export default function FundRedeem(props) {
 
                             }
 
+                            {/* payment status modal */}
+                            {
+                                (showOrderModal) &&
+                                <OrderStatusModal
+                                    type={(orderModalStatus == true) ? 4 : 5}
+                                    show={showOrderModal}
+                                    onClose={_handelOrderModal} />
+                            }
 
                         </View>
                     </View>
 
                 </ScrollView>
+                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                    <PrimaryButton type={1}
+                        label={"Request OTP"}
+                        loading={apiLoading}
+                        isDisabled={false}
+                        onPress={_handleRequestOtp} />
+                </View>
             </KeyboardAvoidingView>
 
             {/* toast view */}

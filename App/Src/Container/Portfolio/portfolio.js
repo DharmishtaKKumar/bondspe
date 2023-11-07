@@ -80,9 +80,6 @@ export default function Portfolio(props) {
     const [typeId, setTypeId] = useState(null);
     const [holdingData, setHoldingData] = useState([]);
 
-
-
-
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
             setPageLoadingStatus(true);
@@ -107,10 +104,9 @@ export default function Portfolio(props) {
         setHoldingsModalVisible(status);
     }
 
-    // const _handlePortfolio = (status) => {
-    //     setPortfolioModalVisible(status);
-    // }
-
+    const _handleInvestmentFilter = (status) => {
+        setPortfolioModalVisible(status);
+    }
 
     const _closeModal = (status, id) => {
         setHoldingsModalVisible(status);
@@ -126,69 +122,57 @@ export default function Portfolio(props) {
         setHoldingsModalVisible(false);
     }
 
-
     const _handleOrder = () => {
         navigation.navigate('orders')
-    }
-
-    // handle redeem
-    function _handleRedeem() {
-
-
     }
 
     const _handleSelection = (item) => {
         setActiveName(item.name);
         setSelectedId(item.id);
         setPortfolioModalVisible(false);
-
     }
 
-    // if (item.type == 'Goal' || item.type == 'Growth Basket') {     
-    //     navigation.navigate('invested-goaldetail', {investedCard: item, type: item.type});
-    // } else if (item.type == 'Fund') {     
-    //     navigation.navigate('invested-mf', {investedCard: item, type: item.type});   // navigate to 
-
-
     const _handlePortfolio = (type, data) => {
-        let investment_type= data.type;
 
+        console.log('redeem data ::=>', data);
+        let investment_type = data.type;
         if (type === 1) {   // type={1} => DETAIL-PAGE
             if (investment_type == 'Goal' || investment_type == 'Growth Basket') {  // navigate to dahsboard-detail => ['GOAL' || 'BASKET']
                 navigation.navigate('invested-goaldetail', {
-                    investedCard: data, 
+                    investedCard: data,
                     type: investment_type
                 });
             } else {    // navigate to dahsboard-detail => ['FUND']
                 navigation.navigate('invested-mf', {
-                    investedCard: data, 
+                    investedCard: data,
                     type: investment_type
                 });
             };
         } else if (type === 2) {    // type={2} => REDEEM
             navigation.navigate('fundRedeem', {
-                goal_id: data.goal_id,
+                goal_id: (investment_type == 'Goal' || investment_type == 'Growth Basket') ? data.goal_id : data.mf_id,
                 type: investment_type
             });
         } else {    // => INVEST-MORE
             if (investment_type == 'Fund') {    // Invest-more => Fund
-                navigation.navigate('investmentSummary', { 
-                    mf_id: data.mf_id, 
-                    type: 'MF', 
-                    is_invest_more: true 
+                navigation.navigate('investmentSummary', {
+                    mf_id: data.mf_id,
+                    type: 'MF',
+                    is_invest_more: true
                 });
             } else if (investment_type == 'Goal') { // Invest-more => Goal
-                    navigation.navigate('investmentSummary', { 
-                        goal_id: data.goal_id, 
-                        type: 'Goal', 
-                        is_invest_more: true });
+                navigation.navigate('investmentSummary', {
+                    goal_id: data.goal_id,
+                    type: 'Goal',
+                    is_invest_more: true
+                });
             } else {    // Invest-more => Growth-Basket
-                    navigation.navigate('investmentSummary', { 
-                        data: data, 
-                        type: 'Basket', 
-                        basket_id: data.basket_id, 
-                        is_invest_more: true 
-                    });
+                navigation.navigate('investmentSummary', {
+                    data: data,
+                    type: 'Basket',
+                    basket_id: data.basket_id,
+                    is_invest_more: true
+                });
             }
         };
     }
@@ -268,8 +252,7 @@ export default function Portfolio(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log("HOLDING data  ||", { params }, JSON.stringify(response));
-
+            // console.log("HOLDING data  ||", { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
                 setHoldingData(data)
@@ -318,13 +301,9 @@ export default function Portfolio(props) {
                                     contentContainerStyle={Styles.flexGrowOne}
                                     showsVerticalScrollIndicator={false}>
 
-
-
-                                    {/* <SectionTitle title={'Your investments'} /> */}
-
                                     <View>
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            onPress={() => _handlePortfolio(true)}>
+                                            onPress={() => _handleInvestmentFilter(true)}>
                                             <SectionTitle title={activeName}
                                                 type={1} />
                                         </TouchableOpacity>
@@ -378,7 +357,7 @@ export default function Portfolio(props) {
                                                                 bounces={false}
                                                                 overScrollMode={'never'}
                                                                 style={[Styles.flexOne]}
-                                                                contentContainerStyle={[ Styles.flexGrowOne, Styles.paddingBottom64]}
+                                                                contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom64]}
                                                                 showsVerticalScrollIndicator={false}
                                                                 keyExtractor={(item, i) => `key-${i}`}
                                                                 renderItem={({ item, index }) => {
@@ -423,8 +402,7 @@ export default function Portfolio(props) {
                     data={PORTFOLIO_FILTER}
                     selectedId={selectedId}
                     onClose={() => _portfolioClose()}
-                    onSelect={_handleSelection}
-                />
+                    onSelect={_handleSelection}/>
             }
 
             {/* toast view */}

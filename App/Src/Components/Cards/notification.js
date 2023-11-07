@@ -13,6 +13,7 @@ import { View, Text, SafeAreaView, SectionList, Image } from 'react-native';
 // manual import 
 import { Styles, CONSTANTS } from '../../../Theme';
 import { TouchableOpacity } from 'react-native-gesture-handler';
+import { EmptyScreen } from '../EmptyScreen';
 
 
 
@@ -38,6 +39,7 @@ export default function NotificationCard(props) {
             <SectionList
                 sections={data}
                 keyExtractor={(item, index) => index}
+                style={[Styles.flexOne]}
                 contentContainerStyle={[Styles.paddingHorizontal16, Styles.paddingBottom56]}
                 renderItem={({ item, index, section }) => (
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -49,7 +51,7 @@ export default function NotificationCard(props) {
                         ]}>
 
 
-                            <Image source={{uri: item.image}}
+                            <Image source={{ uri: item.image }}
                                 resizeMode='contain'
                                 style={[Styles.heightWidth42]} />
                             <View style={[Styles.marginLeft8]}>
@@ -69,6 +71,16 @@ export default function NotificationCard(props) {
                         {title}
                     </Text>
                 )}
+                ListEmptyComponent={() => {
+                    return (
+                        <View style={[Styles.alignItemsCenter, Styles.paddingTop156]}>
+                            <EmptyScreen
+                                image={require("../../../Assets/images/empty_screen.png")}
+                                title={"No result found !"}
+                                message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                        </View>
+                    )
+                }}
             />
 
         </SafeAreaView>

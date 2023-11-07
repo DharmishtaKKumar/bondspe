@@ -757,7 +757,7 @@ export default function InvestmentSummary(props) {
                                                 </View>
                                             </View>
                                             {
-                                                (type != 'Goal') &&
+                                                (type == 'MF') &&
                                                 <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, Styles.paddingLeft70]}>
                                                     <Chip
                                                         name={summaryData.option_name}

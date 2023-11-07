@@ -297,7 +297,7 @@ export default function Home() {
                     notificationCount={notificationCount} />
 
                 {
-                    (pageLoading) ?     // fullscreen loader
+                    (pageLoading) ?   
                         <View style={[Styles.flexGrowOne, Styles.center]}>
                             <ActivityIndicator color={COLORS.BLUE}
                                 size={CONSTANTS.Width24} />
