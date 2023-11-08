@@ -41,7 +41,7 @@ function Funds() {
     const [amcFilterSelection, setAmcFilterSelection] = useState([]);
     const [pageLoading, setPageLoading] = useState(false);
     const [endReached, setEndReached] = useState(false);
-    const [returnsData, setReturnsData] = useState('');
+    const [sortType, setSortType] = useState(1);
     const [returnsSelection, setReturnsSelection] = useState([]);
 
     useEffect(() => {
@@ -133,7 +133,7 @@ function Funds() {
         let params = null;
         try {
             let response = await Service(is_get, api, params, auth_token);
-
+            // console.log("FilterData   || ===> ", JSON.stringify(response));
             if (response.status_code == 200) {
                 setAmcFilterData(response.data.amc);
             } else {
@@ -341,8 +341,8 @@ function Funds() {
             {
                 (returnsFilterModalVisible == true) &&
                     <FundSortModal show={returnsFilterModalVisible}
-                        data={returnsData}
-                        returnsSelection={returnsSelection}
+                        data={sortType}
+                        returnsSelection={sortType}
                         onChangeFilter={_handleChangeFilter}
                         onClose={() => _handleReturnFilterVisible(false)} />
             }
