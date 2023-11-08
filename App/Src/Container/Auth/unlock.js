@@ -14,6 +14,7 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 import Toast from 'react-native-toast-message';
 import SplashScreen from 'react-native-splash-screen';
 import SafeAreaView from 'react-native-safe-area-view';
+import NetInfo from '@react-native-community/netinfo';
 
 // manual import
 import { Store } from '../../../Store';
@@ -58,6 +59,17 @@ export default function Unlock(props) {
         })
         return subscribe;
     }, [isFocused]);
+
+    // Callback  - check_network_status
+    useEffect(() => {
+        const unsubscribe = NetInfo.addEventListener(state => {
+            if (!state.isConnected) {
+                navigation.push('connectivityError');
+            }
+        });
+
+        return unsubscribe;
+    }, []);
 
     useEffect(() => {
         if (pin.length > 3) {

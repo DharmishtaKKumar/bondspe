@@ -54,7 +54,7 @@ const TYPES = [
     },
     {
         id: 3,
-        name: 'Growth Basket'
+        name: 'Basket'
     },
 ];
 
@@ -83,6 +83,7 @@ export default function Portfolio(props) {
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
             setPageLoadingStatus(true);
+            setTypeId(null);
             if (Store.getState().Reducer.USER_TOKEN != null) {
                 _getDashboard();
                 _getHoldingData(typeId);
@@ -134,10 +135,10 @@ export default function Portfolio(props) {
 
     const _handlePortfolio = (type, data) => {
 
-        console.log('redeem data ::=>', data);
+        console.log('redeem data type ::=>', data.type);
         let investment_type = data.type;
         if (type === 1) {   // type={1} => DETAIL-PAGE
-            if (investment_type == 'Goal' || investment_type == 'Growth Basket') {  // navigate to dahsboard-detail => ['GOAL' || 'BASKET']
+            if (investment_type == 'Goal' || investment_type == 'Basket') {  // navigate to dahsboard-detail => ['GOAL' || 'BASKET']
                 navigation.navigate('invested-goaldetail', {
                     investedCard: data,
                     type: investment_type
@@ -150,7 +151,7 @@ export default function Portfolio(props) {
             };
         } else if (type === 2) {    // type={2} => REDEEM
             navigation.navigate('fundRedeem', {
-                goal_id: (investment_type == 'Goal' || investment_type == 'Growth Basket') ? data.goal_id : data.mf_id,
+                goal_id: (investment_type == 'Goal' || investment_type == 'Basket') ? data.goal_id : data.mf_id,
                 type: investment_type
             });
         } else {    // => INVEST-MORE
@@ -221,8 +222,7 @@ export default function Portfolio(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log("Dashboard  ||", JSON.stringify(response));
-
+       
             if (response.status_code == 200) {
                 let data = response.data;
 
@@ -335,7 +335,7 @@ export default function Portfolio(props) {
                                                         onPress={() => _handleHoldingModal(true)}>
                                                         <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlue]}>
                                                             {/* All */}
-                                                            {typeId == null ? 'All' : typeId == 1 ? 'Fund' : typeId == 2 ? 'Goal' : typeId == 3 ? 'Growth Basket' : 'All'}
+                                                            {typeId == null ? 'All' : typeId == 1 ? 'Fund' : typeId == 2 ? 'Goal' : typeId == 3 ? 'Basket' : 'All'}
                                                         </Text>
                                                         <Icon name={'child-arrow'}
                                                             size={CONSTANTS.Width24}

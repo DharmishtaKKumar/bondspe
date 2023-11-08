@@ -132,6 +132,8 @@ export default function InvestmentSummary(props) {
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
             setPageLoadingStatus(true);
+
+            console.log('type of goal ::=>', type);
             if (type === 'MF') {
                 _getMFSummary(fundId);
             } else if (type === 'Goal') {
@@ -379,7 +381,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            // console.log("reInvest | goal || summary ==>>", {params}, JSON.stringify(response));
+            console.log("reInvest | goal || summary ==>>", {params}, JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
                 setSummaryData(data);
@@ -504,12 +506,11 @@ export default function InvestmentSummary(props) {
             "goal_id": goalId,
             "target_value": summaryData.target,
             "lumpsum": {
-                "amount": (selectedTab == 0) ? 0 : lumpsum
+                "amount": lumpsum
 
             },
             "sip": {
-                "amount": (selectedTab == 0) ? sip : 0,
-                "step_sip": 1
+                "amount": sip ,
             },
         }
         try {
@@ -624,14 +625,14 @@ export default function InvestmentSummary(props) {
 
     // API - submit basket investment
     async function _investInBasket() {
-        let lumpsum_amount= lumpsum ? lumpsum : null;
+        let lumpsum_amount = lumpsum ? lumpsum : null;
         let get = false;
         let api = 'baskets/invest';
         let params = {
             payment_type: (paymentMethod == 1) ? "NETBANKING" : "UPI",
             otp: otp,
             basket_id: basketId,
-            lumpsum: {amount: lumpsum_amount},
+            lumpsum: { amount: lumpsum_amount },
             type: isReInvest,  // null => For initial investment  || REINVEST => For reinvesting (Only for lumpsum)
         }
 
@@ -644,7 +645,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log('RES | BASKET |', {params}, JSON.stringify(response));
+            console.log('RES | BASKET |', {params}, JSON.stringify(response));
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
