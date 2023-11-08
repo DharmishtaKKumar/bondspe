@@ -70,7 +70,7 @@ function Funds() {
     }, [searchQuery]);
 
     useEffect(() => {
-        console.log(pageNum != 1 && searchEnabled.current == false)
+        console.log('HERE !!!',pageNum != 1 && searchEnabled.current == false)
         if (searchEnabled.current == false) {
             _getExploreFundList();
         }
@@ -148,7 +148,7 @@ function Funds() {
 
     // API : List funds
     async function _getExploreFundList() {
-
+        console.log("GET LIST !!!!");
         let fund_data = fundData;
         let is_get = false;
         let api = 'scheme/list';
@@ -157,14 +157,15 @@ function Funds() {
             page_num: pageNum,
             page_size: 10,
             scheme_name: '',
-            amc_code: amcFilterSelection[0] == null ? null : amcFilterSelection,
-            scheme_category: returnsSelection[0] == null ? null : returnsSelection,
+            amc_code: amcFilterSelection[0] == null ? null : amcFilterSelection,    // Array of id [180, 181]
+            scheme_category: returnsSelection[0] == null ? null : returnsSelection,     // Array of category ["Debt", "Hybrid"]
+            // sort:        // 1=> AUM , 2=> sort by returns
         };
         // console.log('Params :: ',params);
 
         try {
             let response = await Service(is_get, api, params, auth_token);
-            console.log('explore fund list :: =>', response, params);
+            console.log('explore fund list :: =>', {params}, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 setFundData(fund_data.concat(response.data.funds));
