@@ -8,8 +8,7 @@
 
 
 import React, { useEffect, useState, useRef } from "react";
-import { View, Text, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, ScrollView, Modal } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import { View, Text, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, ScrollView, Modal, Keyboard } from "react-native";
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -17,9 +16,6 @@ import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { CustomTextInput, OTPInput } from "../../Components/FormElement";
 
 export default function UpdatePhoneModal(props) {
-
-    //navigation 
-    const navigation = useNavigation();
 
     //useref variables
     const numberRef = useRef();
@@ -37,8 +33,23 @@ export default function UpdatePhoneModal(props) {
     const [invalidOtp, setInvalidOtp] = useState(false);
     const [validNumber, setValidNumber] = useState(false);
     const [otpPressed, setOtpPressed] = useState(false);
+    const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
 
-
+    useEffect(() => {
+        const keyboardWillShowListener = Keyboard.addListener( "keyboardDidShow", (e) => {
+            setKeyboardOffsetHeight(e.endCoordinates.height);
+        });
+        
+        const keyboardWillHideListener = Keyboard.addListener( "keyboardDidHide", () => {
+          setKeyboardOffsetHeight(0);
+        });
+  
+        return () => {
+            keyboardWillHideListener.remove();
+            keyboardWillShowListener.remove();
+        };
+    }, []);
+   
     // clear number error
     useEffect(() => {
         if (/^[6-9]\d{10}$/gi.test(number)) {
@@ -73,7 +84,6 @@ export default function UpdatePhoneModal(props) {
         setFocusId('');
     }
 
-
     const _handleUpdateOtp = (status, data) => {
         setOtpError('');
         if (status) {
@@ -94,7 +104,6 @@ export default function UpdatePhoneModal(props) {
             setResend('RESEND');
             setOtp('');
             setSecond(60);
-            // console.log('handle resend otp');
         }
     }
 
@@ -134,9 +143,8 @@ export default function UpdatePhoneModal(props) {
             visible={visible}
             onRequestClose={() => _goBack()}>
 
-
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
-                enabled={true}
+                enabled={keyBoardOffsetHeight != 0}
                 style={[Styles.flexGrowOne, Styles.backgroundColorBlur]}
                 keyboardShouldPersistTaps={'always'}>
 
@@ -145,7 +153,7 @@ export default function UpdatePhoneModal(props) {
                     <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd]} />
                 </TouchableWithoutFeedback>
 
-                <View style={[ Styles.justifyFlexEnd]}>
+                <View style={[Styles.maxHeightFull, Styles.justifyFlexEnd]}>
                     <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.justifyFlexEnd, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24,]}>
                         <View style={[Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                             <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>
@@ -216,16 +224,14 @@ export default function UpdatePhoneModal(props) {
 
                         <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
                             <View style={[Styles.flexOne, Styles.paddingRight8]}>
-                                <SecondaryButton
-                                    label={'Cancel'}
+                                <SecondaryButton label={'Cancel'}
                                     loading={apiLoading}
                                     isDisabled={false}
                                     onPress={_goBack} />
                             </View>
 
                             <View style={[Styles.flexOne]}>
-                                <PrimaryButton
-                                    label={"Update"}
+                                <PrimaryButton label={"Update"}
                                     loading={apiLoading}
                                     isDisabled={false}
                                     onPress={() => _handleUpdate()} />
