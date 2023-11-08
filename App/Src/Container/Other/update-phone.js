@@ -144,7 +144,7 @@ export default function UpdatePhoneModal(props) {
             onRequestClose={() => _goBack()}>
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
-                enabled={keyBoardOffsetHeight != 0}
+                enabled= {keyBoardOffsetHeight != 0}
                 style={[Styles.flexGrowOne, Styles.backgroundColorBlur]}
                 keyboardShouldPersistTaps={'always'}>
 
@@ -157,7 +157,7 @@ export default function UpdatePhoneModal(props) {
                     <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.justifyFlexEnd, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24,]}>
                         <View style={[Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                             <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                Edit phone number
+                                Edit phone number 
                             </Text>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _goBack()}>

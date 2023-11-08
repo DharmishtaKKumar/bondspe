@@ -318,7 +318,7 @@ export default function InvestedGoalDetail(props) {
                             </View>
 
                             {/* manage SIP nav button */}
-                            <View style={[Styles.marginTop18, Styles.paddingHorizontal16]}>
+                            {/* <View style={[Styles.marginTop18, Styles.paddingHorizontal16]}>
                                 <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom14]} />
 
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -331,7 +331,7 @@ export default function InvestedGoalDetail(props) {
                                 </TouchableOpacity>
 
                                 <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginTop14]} />
-                            </View>
+                            </View> */}
                         </ScrollView>
 
 
