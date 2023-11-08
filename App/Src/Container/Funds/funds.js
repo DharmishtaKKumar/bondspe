@@ -70,11 +70,22 @@ function Funds() {
     }, [searchQuery]);
 
     useEffect(() => {
-        console.log(pageNum != 1 && searchEnabled.current == false)
+        console.log('HERE !!!',pageNum != 1 && searchEnabled.current == false)
         if (searchEnabled.current == false) {
             _getExploreFundList();
         }
     }, [pageNum]);
+    
+
+    useEffect(() => {
+        
+        if (amcFilterSelection.length != 0) {
+            console.log('get me listing!!!',amcFilterSelection)
+            _getExploreFundList();
+            setAmcFilterModalVisible(false);
+        }
+    }, [amcFilterSelection]);
+
 
     // handling filter visibility
     const _closeAmcModal = (status) => {
@@ -83,14 +94,13 @@ function Funds() {
 
     // holding filter ID
     const _handleChangeFilter = (filterSelection) => {
+        console.log('filterSelection from listing :: ',filterSelection)
         setPageLoading(true);
         setEndReached(false);
+        setPageNum(1);
         fundData.length = 0;
         setAmcFilterSelection([...filterSelection]);
-        setReturnsSelection([...filterSelection]);
-        setPageNum(1);
-        _getExploreFundList();
-        setAmcFilterModalVisible(false);
+        // setReturnsSelection([...filterSelection]);
     }
 
     const _handleFundChangeFilter = async (id) => {
@@ -138,7 +148,7 @@ function Funds() {
 
     // API : List funds
     async function _getExploreFundList() {
-
+        console.log("GET LIST !!!!");
         let fund_data = fundData;
         let is_get = false;
         let api = 'scheme/list';
@@ -147,14 +157,15 @@ function Funds() {
             page_num: pageNum,
             page_size: 10,
             scheme_name: '',
-            amc_code: amcFilterSelection[0] == null ? null : amcFilterSelection,
-            scheme_category: returnsSelection[0] == null ? null : returnsSelection,
+            amc_code: amcFilterSelection[0] == null ? null : amcFilterSelection,    // Array of id [180, 181]
+            scheme_category: returnsSelection[0] == null ? null : returnsSelection,     // Array of category ["Debt", "Hybrid"]
+            // sort:        // 1=> AUM , 2=> sort by returns
         };
-
+        // console.log('Params :: ',params);
 
         try {
             let response = await Service(is_get, api, params, auth_token);
-            // console.log('explore fund list :: =>', response, params);
+            console.log('explore fund list :: =>', {params}, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 setFundData(fund_data.concat(response.data.funds));
@@ -319,21 +330,21 @@ function Funds() {
             {/* AMC filter */}
             {
                 (amcFilterModalVisible == true) &&
-                <AMCFilterModal show={amcFilterModalVisible}
-                    data={amcFilterData}
-                    amcFilterSelection={amcFilterSelection}
-                    onClose={() => _closeAmcModal(false)}
-                    onChangeFilter={_handleChangeFilter} />
+                    <AMCFilterModal show={amcFilterModalVisible}
+                        data={amcFilterData}
+                        amcFilterSelection={amcFilterSelection}
+                        onClose={() => _closeAmcModal(false)}
+                        onChangeFilter={_handleChangeFilter} />
             }
 
             {/* returns filter */}
             {
                 (returnsFilterModalVisible == true) &&
-                <FundSortModal show={returnsFilterModalVisible}
-                    data={returnsData}
-                    returnsSelection={returnsSelection}
-                    onChangeFilter={_handleChangeFilter}
-                    onClose={() => _handleReturnFilterVisible(false)} />
+                    <FundSortModal show={returnsFilterModalVisible}
+                        data={returnsData}
+                        returnsSelection={returnsSelection}
+                        onChangeFilter={_handleChangeFilter}
+                        onClose={() => _handleReturnFilterVisible(false)} />
             }
         </SafeAreaView >
 

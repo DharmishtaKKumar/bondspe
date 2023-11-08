@@ -137,12 +137,17 @@ export default function Portfolio(props) {
         console.log('redeem data ::=>', data);
         let investment_type = data.type;
         if (type === 1) {   // type={1} => DETAIL-PAGE
-            if (investment_type == 'Goal' || investment_type == 'Growth Basket') {  // navigate to dahsboard-detail => ['GOAL' || 'BASKET']
-                navigation.navigate('invested-goaldetail', {
+            if (investment_type == 'Goal') {  // navigate to dahsboard-detail => ['GOAL' || 'BASKET']
+                navigation.navigate('invested-goal-detail', {
                     investedCard: data,
                     type: investment_type
                 });
-            } else {    // navigate to dahsboard-detail => ['FUND']
+            } else if (investment_type == 'Basket') {
+                navigation.navigate('invested-basket-detail', {
+                    investedCard: data,
+                    type: investment_type
+                });
+            }else {    // navigate to dahsboard-detail => ['FUND']
                 navigation.navigate('invested-mf', {
                     investedCard: data,
                     type: investment_type
@@ -150,7 +155,7 @@ export default function Portfolio(props) {
             };
         } else if (type === 2) {    // type={2} => REDEEM
             navigation.navigate('fundRedeem', {
-                goal_id: (investment_type == 'Goal' || investment_type == 'Growth Basket') ? data.goal_id : data.mf_id,
+                goal_id: (investment_type == 'Goal' || investment_type == 'Basket') ? data.goal_id : data.mf_id,
                 type: investment_type
             });
         } else {    // => INVEST-MORE

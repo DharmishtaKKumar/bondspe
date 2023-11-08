@@ -27,15 +27,14 @@ export default function AMCFilterModal(props) {
     const [data, setData] = useState(props.data);
     const [amcFilterSelection, setAmcFilterSelection] = useState(props.amcFilterSelection);
 
+    useEffect(()=> {
+        console.log('amcFilterSelection :: ',amcFilterSelection)
+    }, [amcFilterSelection]);
 
     // show modal
     useEffect(() => {
-        // props.data.forEach((item, i) => {
-        //     item.id = i + 1;
-        // });
         setData(props.data);
         setVisible(props.show);
-        // console.log('data', data)
     }, [props.show]);
 
     useEffect(() => {
@@ -52,10 +51,9 @@ export default function AMCFilterModal(props) {
         props.onClose();
     }
 
-
     // handle selection fo amc
     const _onSelectAmc = (id, is_active) => {
-        console.log('Selected Id :: ',id)
+        console.log('Selected Id :: ',id, is_active)
         //selection of All 
         if (id == null) {
             setAmcFilterSelection([null]);
@@ -75,7 +73,7 @@ export default function AMCFilterModal(props) {
             if (select_all) {
                 new_arr.splice(0, 1);
             }
-            new_arr.push(id);
+            new_arr.push(Number(id));
             new_arr.length == data.length - 1 ? setAmcFilterSelection([null]) : setAmcFilterSelection(new_arr);
         }
     }
@@ -83,6 +81,7 @@ export default function AMCFilterModal(props) {
 
     // handle apply 
     function _handleApplyButton() {
+        console.log('amcFilterSelection ** :: ** ',amcFilterSelection)
         props.onChangeFilter(amcFilterSelection)
         // props.onClose();
     };
