@@ -31,7 +31,7 @@ const TAB = [{
 },
 {
     id: 1,
-    label: 'Bakset'
+    label: 'Basket'
 },
 {
     id: 2,
