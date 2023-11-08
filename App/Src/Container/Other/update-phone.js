@@ -9,7 +9,6 @@
 
 import React, { useEffect, useState, useRef } from "react";
 import { View, Text, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, ScrollView, Modal, Keyboard } from "react-native";
-import { useNavigation } from "@react-navigation/native";
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -34,29 +33,22 @@ export default function UpdatePhoneModal(props) {
     const [invalidOtp, setInvalidOtp] = useState(false);
     const [validNumber, setValidNumber] = useState(false);
     const [otpPressed, setOtpPressed] = useState(false);
-
     const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
 
     useEffect(() => {
-      const keyboardWillShowListener = Keyboard.addListener(
-        "keyboardDidShow",
-        (e) => {
-          setKeyboardOffsetHeight(e.endCoordinates.height);
-        }
-      );
-      const keyboardWillHideListener = Keyboard.addListener(
-        "keyboardDidHide",
-        () => {
+        const keyboardWillShowListener = Keyboard.addListener( "keyboardDidShow", (e) => {
+            setKeyboardOffsetHeight(e.endCoordinates.height);
+        });
+        
+        const keyboardWillHideListener = Keyboard.addListener( "keyboardDidHide", () => {
           setKeyboardOffsetHeight(0);
-        }
-      );
+        });
   
-      return () => {
-        keyboardWillHideListener.remove();
-        keyboardWillShowListener.remove();
-      };
+        return () => {
+            keyboardWillHideListener.remove();
+            keyboardWillShowListener.remove();
+        };
     }, []);
-  
    
     // clear number error
     useEffect(() => {
@@ -150,7 +142,6 @@ export default function UpdatePhoneModal(props) {
             transparent
             visible={visible}
             onRequestClose={() => _goBack()}>
-
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 enabled={keyBoardOffsetHeight != 0}
