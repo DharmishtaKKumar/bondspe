@@ -27,14 +27,13 @@ export default function PortfolioCard(props) {
 
     useEffect(() => {
         setPortfolio(props.portfolio);
-        console.log('porocdvhcgdsbc', portfolio.name, portfolio.type)
     }, []);
 
     // handle fund card
     function _handlePortfolioCard(type, data) {
-        console.log('_handlePortfolioCard ::=>',type,data);
         props.onPress(type, data);
     }
+    
     // INLINE COMPONENT for the card details
     const Details = (props) => {
         let value_color = Styles.colorBlack;

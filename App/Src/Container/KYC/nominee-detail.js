@@ -25,6 +25,7 @@ import { KYCStepProgressCard } from '../../Components/Cards';
 import { KYCStatusModal } from '../../Components/Modal';
 import { _getAge, _formatDate } from '../../../Helper';
 import { ToastView } from '../../Components/Toast';
+import { _getSignupProgress } from '../../../Helper';
 
 // add nominee data
 const ADD_NOMINEE = [
@@ -264,6 +265,7 @@ export default function NomineeDetail(props) {
 
     // API - update Nominee details
     async function _updateNominee() {
+        console.log('this is nominee api')
 
         let nominee_list = (optInNominee === 1) ? nomineeData : [];
 
@@ -279,13 +281,14 @@ export default function NomineeDetail(props) {
             console.log('responsee nomineee',{params}, JSON.stringify(response))
 
             if (response.status_code == 200) {
-
+                let update_signup_progress = await _getSignupProgress();
                 if (is_kyc_complaint) {
                     setShowKYCStatus(true);
                     setApiLoading(false);
                 } else {
                     navigation.navigate('ipvScreen', { otp: response.data.otp });
                 }
+                
             } else {
                 // 401
                 Toast.show({ type: 'failure', text1: response.message });

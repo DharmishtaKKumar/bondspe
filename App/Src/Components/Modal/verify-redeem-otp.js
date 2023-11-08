@@ -35,6 +35,22 @@ export default function VerifyRedeemOTPModal(props) {
     const [second, setSecond] = useState(0);
     const [usePhoneNumber, setUserPhoneNumber] = useState(CUSTOMER_PHONE_NUMBER);
     const [type, setType] = useState(props.type);
+    const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
+
+    useEffect(() => {
+        const keyboardWillShowListener = Keyboard.addListener("keyboardDidShow", (e) => {
+            setKeyboardOffsetHeight(e.endCoordinates.height);
+        });
+
+        const keyboardWillHideListener = Keyboard.addListener("keyboardDidHide", () => {
+            setKeyboardOffsetHeight(0);
+        });
+
+        return () => {
+            keyboardWillHideListener.remove();
+            keyboardWillShowListener.remove();
+        };
+    }, []);
 
     useEffect(() => {
         _requestOtp(type);
@@ -123,15 +139,15 @@ export default function VerifyRedeemOTPModal(props) {
             visible={modalVisible}
             onRequestClose={() => _onClose(true)} >
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-                enabled={true}
-                style={[Styles.flexOne, Styles.backgroundColorBlur, Styles.fullHeight, { bottom: 0 }]}
+            <TouchableWithoutFeedback onPress={() => _onClose(true)}>
+                <View style={[Styles.backgroundColorBlur, Styles.flexOne]} />
+            </TouchableWithoutFeedback>
+
+
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+                enabled={keyBoardOffsetHeight != 0}
+                style={[Styles.flexOne, Styles.backgroundColorBlur]}
                 keyboardShouldPersistTaps={'always'}>
-
-                <TouchableWithoutFeedback onPress={() => _onClose(true)}>
-                    <View style={[Styles.backgroundColorBlur, Styles.flexOne]} />
-                </TouchableWithoutFeedback>
-
 
 
                 <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
@@ -206,7 +222,7 @@ export default function VerifyRedeemOTPModal(props) {
                         </View>
                     </View>
                 </View>
-                
+
                 {/* toast view */}
                 <ToastView />
             </KeyboardAvoidingView>

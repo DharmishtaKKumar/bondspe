@@ -111,7 +111,7 @@ var Service = async function (isGet, api, params, auth_token) {
         console.log('Error in api outer catch ', err)
         return {
             status: false,
-            message: 'Something went wrong'
+            message: 'Third party error'
         }
     }
 };

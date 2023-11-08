@@ -1,7 +1,7 @@
 /*
  *   File : ipv.js
  *   Author URI : https://evoqins.com
- *   Description : Video verifcation screen for KYC
+ *   Description : Video verification screen for KYC
  *   Integrations : react-navigation/native,react-native-vision-camera,react-native-toast-message
  *   Version : v1.1
  */
@@ -23,6 +23,7 @@ import { KYCStepProgressCard } from "../../Components/Cards";
 import { PrimaryButton } from '../../Components/Button';
 import { ToastView } from "../../Components/Toast";
 import { KYCStatusModal } from "../../Components/Modal";
+import { _getSignupProgress } from '../../../Helper';
 
 export default function IpvScreen(props) {
 
@@ -228,8 +229,10 @@ export default function IpvScreen(props) {
 
         try {
             let response = await Service(get, api, params);
+            
 
             if (response.status_code == 200) {
+                let update_signup_progress = await _getSignupProgress();
                 setShowKYCStatus(true);
             } else {
                 Toast.show({ type: 'failure', text1: "Server is busy. Please try again after a few minutes." });
