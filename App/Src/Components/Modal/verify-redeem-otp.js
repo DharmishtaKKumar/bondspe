@@ -10,11 +10,13 @@
 import React, { useState, useEffect } from "react";
 import { View, Text, Modal, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, Keyboard } from 'react-native';
 import { useSelector } from 'react-redux';
+import Toast from "react-native-toast-message";
 
 // manual import
 import { OTPInput } from "../FormElement";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { SecondaryButton, PrimaryButton } from "../Button";
+import { ToastView } from "../Toast";
 
 
 export default function VerifyRedeemOTPModal(props) {
@@ -33,9 +35,14 @@ export default function VerifyRedeemOTPModal(props) {
     const [usePhoneNumber, setUserPhoneNumber] = useState(CUSTOMER_PHONE_NUMBER);
 
     useEffect(() => {
-        setApiLoading(false);
+        // setApiLoading(false);
         setSecond(30);
     }, [props.show]);
+
+    useEffect(() => {
+        setApiLoading(props.loadingStatus);
+        console.log("load |||", props.loadingStatus);
+    }, [props.loadingStatus]);
 
     // Set timer
     useEffect(() => {
@@ -75,7 +82,7 @@ export default function VerifyRedeemOTPModal(props) {
             Keyboard.dismiss();
             let valid = _validateFields();
             if (valid == true) {
-                setApiLoading(true);
+                // setApiLoading(true);
                 props.onPress({ status: status, otp: otp });
             }
         } else {
@@ -153,7 +160,7 @@ export default function VerifyRedeemOTPModal(props) {
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _handleRedeem(false)}
                                 disabled={second > 0}>
-                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight26, Styles.underLine,Styles.paddingRight16, (second > 0) ? Styles.colorLightBlack : Styles.colorBlue]}>
+                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight26, Styles.underLine, Styles.paddingRight16, (second > 0) ? Styles.colorLightBlack : Styles.colorBlue]}>
                                     Re-send OTP
                                 </Text>
                             </TouchableOpacity>
@@ -172,7 +179,7 @@ export default function VerifyRedeemOTPModal(props) {
 
                             <View style={[, Styles.flexOne]}>
                                 <PrimaryButton type={1}
-                                    label={"Redeem"}
+                                    label={'label' ? "Confirm" : "Redeem"}
                                     loading={apiLoading}
                                     isDisabled={false}
                                     onPress={() => _handleRedeem(true)} />
@@ -181,6 +188,9 @@ export default function VerifyRedeemOTPModal(props) {
                     </View>
                 </View>
             </KeyboardAvoidingView>
+
+            {/* toast view */}
+            <ToastView />
         </Modal >
     )
 }

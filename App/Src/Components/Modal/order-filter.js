@@ -7,7 +7,7 @@
     Version: V1.1
 */
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, memo } from "react";
 import { View, Text, Modal, TouchableWithoutFeedback, FlatList, ScrollView, TouchableOpacity } from "react-native";
 
 //manual imports 
@@ -16,56 +16,8 @@ import { FilterChip } from "../Chip";
 import { PrimaryButton, SecondaryButton } from "../Button";
 
 
-
-// status data
-const STATUS = [
-    {
-        id: null,
-        name: 'All'
-    },
-    {
-        id: 1,
-        name: 'Success'
-    },
-    {
-        id: 2,
-        name: 'Failed'
-    },
-    {
-        id: 3,
-        name: 'Pending'
-    },
-    {
-        id: 4,
-        name: 'Partially success'
-    },
-];
-
-
-// type data
-const TYPE = [
-    {
-        id: null,
-        name: 'All'
-    },
-    {
-        id: 1,
-        name: 'Lumpsum'
-    },
-    {
-        id: 2,
-        name: 'SIP'
-    },
-
-    {
-        id: 3,
-        name: 'Withdraw'
-    },
-
-];
-
-export default function OrderFilterModal(props) {
-
+export default memo(OrderFilterModal);
+function OrderFilterModal(props) {
 
     //useState variables
     const [visible, setVisible] = useState(props.show);
@@ -204,6 +156,8 @@ export default function OrderFilterModal(props) {
             order_type: (selectedType != null && selectedType.length > 0) ? selectedType : null,
         });
         props.onClose();
+
+        console.log('onChangeFilter',selectedType)
     }
 
     return (

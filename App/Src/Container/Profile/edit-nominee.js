@@ -9,15 +9,18 @@
 import React, { useState, useRef, useEffect } from "react";
 import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, TouchableOpacity, StatusBar, Keyboard } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import Toast from "react-native-toast-message";
 
 //manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { CustomTextInput, DatePicker, Dropdown } from "../../Components/FormElement";
-import { KYCStatusModal, RelationModal } from "../../Components/Modal";
+import { ExternalFundOtp, KYCStatusModal, NomineeOtp, RelationModal, VerifyRedeemOTPModal } from "../../Components/Modal";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
-import { _getAge, _formatDate, _get2FAOtp } from "../../../Helper";
+import { _getAge, _formatDate, _get2FAOtp, _getProfile } from "../../../Helper";
 import { Store } from "../../../Store";
 import NomineeCard from "../../Components/Cards/nominee";
+import { ToastView } from "../../Components/Toast";
+import { Service } from "../../../Service";
 
 export default function EditNominee(props) {
 
@@ -32,11 +35,11 @@ export default function EditNominee(props) {
     const [userGeneralData, setUserGeneralData] = useState(Store.getState().Reducer.USER_KYC_DATA);
     const [nomineeErrors, setNomineeErrors] = useState([]);
     const [optInNominee, setOptInNominee] = useState(1);
+    const [nomineeOtpModal, setNomineeOtpModal] = useState(false);
+    const [isNomineeAvaliable, setIsNomineeAvailbale] = useState(false);
+    const [otp, setOtp] = useState('');
 
-
-    useEffect(() => {
-        console.log('nominedata', nomineeLength)
-    })
+    
     //handling close icon
     const _onClose = () => {
         navigation.goBack();
@@ -125,13 +128,21 @@ export default function EditNominee(props) {
     //handling update button
     const _handleUpdate = () => {
         const is_valid = validateFields();
+        console.log('nomineedncdjndjc', nomineeLength, nominee.length)
         if (is_valid == true) {
-            if (nominee.length > 1) {
+            if (nomineeLength != nominee.length) {
                 _requestOtp();
+                setNomineeOtpModal(true)
+            } else {
+                _updateNominee();
             }
-            // setSuccessModal(true);
-            // navigation.goBack();
         }
+    }
+
+    //handling modal
+    const _closeNomineeOtpModal = (status) => {
+        // console.log('status', status)
+        setNomineeOtpModal(status);
     }
 
 
@@ -191,14 +202,24 @@ export default function EditNominee(props) {
         setNominee(prev_data);
     }
 
+    function _handleNomineeModal({ status, otp }) {
+        console.log('otp', otp)
+        if (status == true) {
+            _updateNominee(otp);
+        } else {
+            _onClose();
+        }
+    }
 
-
+    // API - get otp
     async function _requestOtp() {
         try {
             let response = await _get2FAOtp('Nominee');
-            console.log("log ||", response);
+            console.log("otp", response);
             if (response.status_code == 200) {
+                Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
             } else {
+                Toast.show({ type: 'failure', text1: response.message });
             }
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);
@@ -206,6 +227,51 @@ export default function EditNominee(props) {
         }
     };
 
+
+    //API - profile/update-nominee
+    async function _updateNominee(otp) {
+        setApiLoading(true);
+        console.log('updateNominee')
+        let get = false;
+        let api = 'profile/upsert-nominee';
+        let params = {
+            is_nominee_available: (nominee.length > 0),
+            otp: otp,
+            nominee: []
+        }
+
+        let nominees = nominee.map((item) => {
+            console.log('nominees item', item)
+            return {
+                name: item.name,
+                relation_id: item.relation_id,
+                dob: item.dob,
+                allocation: Number(item.allocation),
+                guardian_name: item.guardian_name ? item.guardian_name : null,
+                guardian_relationship_id: item.guardian_relationship_id ? item.guardian_relationship_id : null,
+                guardian_pan: item.guardian_pan
+            }
+        });
+        params.nominee = nominees;
+        console.log('nomineesss ???', nominees)
+
+        try {
+            let response = await Service(get, api, params);
+            console.log('response????', response, params);
+            if (response.status_code == 200) {
+                Toast.show({ type: 'success', text1: response.message });
+                setSuccessModal(true);
+                const profile = await _getProfile();
+                console.log('profile', JSON.stringify(profile))
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setApiLoading(false);
+        } catch (err) {
+            // console.log('err', err);
+            setApiLoading(false);
+        }
+    }
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne]}>
@@ -249,7 +315,6 @@ export default function EditNominee(props) {
                                     Adding a nominee ensures your chosen person will receive your assets, simplifying the transfer process when needed
                                 </Text>
                             </View>
-
 
                             {
                                 nominee.map((item, index) => {
@@ -338,6 +403,19 @@ export default function EditNominee(props) {
                     onSelect={_handleSuccessModal}
                 />
             }
+
+
+            {
+                nomineeOtpModal == true &&
+                <VerifyRedeemOTPModal show={nomineeOtpModal}
+                    lable={'label'}
+                    loadingStatus={apiLoading}
+                    onClose={() => _closeNomineeOtpModal(false)}
+                    onPress={_handleNomineeModal} />
+            }
+
+            {/* toast view */}
+            <ToastView />
 
         </SafeAreaView>
 

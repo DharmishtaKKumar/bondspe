@@ -38,6 +38,7 @@ export default function UpdatePhoneModal(props) {
     const [validNumber, setValidNumber] = useState(false);
     const [otpPressed, setOtpPressed] = useState(false);
 
+    
 
     // clear number error
     useEffect(() => {

@@ -66,6 +66,7 @@ export default function InvestedMf(props) {
 
         try {
             let response = await Service(get, api, params);
+            console.log('dchbdhcbd', JSON.stringify(response))
             if (response.status_code == 200) {
                 setFundSummary(response.data);
             } else {

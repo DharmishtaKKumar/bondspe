@@ -448,6 +448,7 @@ export default function FundRedeem(props) {
                                 (showModal) &&
                                 <VerifyRedeemOTPModal
                                     show={showModal}
+                                    loadingStatus={apiLoading}
                                     onClose={_handleModal}
                                     onPress={_handleRedeemOtpModal} />
 
