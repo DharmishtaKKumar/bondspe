@@ -26,14 +26,15 @@ export default function FilterChip(props) {
     }, [props.chip]);
 
     useEffect(() => {
-        if (props.selections != null) {     
-            let is_active = props.selections.includes(props.type ==1 ? Number(chip.amc_code) : chip.id);
+        if (props.selections != null) {
+            let is_active = props.selections.includes(props.type ==1 ? chip.amc_code : chip.id);
+            // console.log("is_active |", is_active, chip.amc_code, props.selections);
             setIsActive(is_active);
         }
     }, [props.selections])
 
     const _selectChip = (id) => {
-        props.onSelect( props.type == 1 ? Number(chip.amc_code) : id, isActive, type);
+        props.onSelect( props.type == 1 ? chip.amc_code : id, isActive, type);
     }
 
     return (

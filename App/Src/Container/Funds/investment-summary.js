@@ -971,6 +971,7 @@ export default function InvestmentSummary(props) {
                                 }
                                 < View style={[Styles.paddingHorizontal16, Styles.marginVertical16]}>
                                     <PrimaryButton label={(mandate === false && selectedTab == 0 && hideSIP === false) ? "Create mandate" 
+                                                            : (isReInvest == null && (type === 'Goal' || type === 'Basket')) ? "Invest now"
                                                             : (selectedTab == 1 || hideSIP === true) ? "Invest lumpsum" 
                                                             : "Invest SIP"
                                                         }

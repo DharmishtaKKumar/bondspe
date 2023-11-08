@@ -70,7 +70,7 @@ function Funds() {
     }, [searchQuery]);
 
     useEffect(() => {
-        console.log('HERE !!!',pageNum != 1 && searchEnabled.current == false)
+        // console.log('HERE !!!',pageNum != 1 && searchEnabled.current == false)
         if (searchEnabled.current == false) {
             _getExploreFundList();
         }
@@ -80,11 +80,20 @@ function Funds() {
     useEffect(() => {
         
         if (amcFilterSelection.length != 0) {
-            console.log('get me listing!!!',amcFilterSelection)
+            // console.log('get me listing!!!',amcFilterSelection)
             _getExploreFundList();
             setAmcFilterModalVisible(false);
         }
     }, [amcFilterSelection]);
+
+    useEffect(() => {
+        setPageLoading(true);
+        setEndReached(false);
+        setPageNum(1);
+        fundData.length= 0;
+        setFundData([])
+        _getExploreFundList();
+    }, [sortType]);
 
 
     // handling filter visibility
@@ -94,7 +103,7 @@ function Funds() {
 
     // holding filter ID
     const _handleChangeFilter = (filterSelection) => {
-        console.log('filterSelection from listing :: ',filterSelection)
+        // console.log('filterSelection from listing :: ',filterSelection)
         setPageLoading(true);
         setEndReached(false);
         setPageNum(1);
@@ -103,8 +112,11 @@ function Funds() {
         // setReturnsSelection([...filterSelection]);
     }
 
-    const _handleFundChangeFilter = async (id) => {
-
+    const _handleOnChangeSortType = (id) => {
+        if (sortType != id) {
+            setSortType(id);
+        };
+        setReturnsFilterModalVisible(false);
     }
 
     //handling return filter modal
@@ -148,7 +160,6 @@ function Funds() {
 
     // API : List funds
     async function _getExploreFundList() {
-        console.log("GET LIST !!!!");
         let fund_data = fundData;
         let is_get = false;
         let api = 'scheme/list';
@@ -158,21 +169,21 @@ function Funds() {
             page_size: 10,
             scheme_name: '',
             amc_code: amcFilterSelection[0] == null ? null : amcFilterSelection,    // Array of id [180, 181]
-            scheme_category: returnsSelection[0] == null ? null : returnsSelection,     // Array of category ["Debt", "Hybrid"]
-            // sort:        // 1=> AUM , 2=> sort by returns
+            // scheme_category: returnsSelection[0] == null ? null : returnsSelection,     // Array of category ["Debt", "Hybrid"]
+            sort: sortType        // 1=> AUM , 2=> sort by returns
         };
         // console.log('Params :: ',params);
 
         try {
             let response = await Service(is_get, api, params, auth_token);
-            console.log('explore fund list :: =>', {params}, JSON.stringify(response));
+            // console.log('explore fund list :: =>', {params}, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 setFundData(fund_data.concat(response.data.funds));
                 setPageLoading(false);
                 setApiLoading(false);
                 setEndReached(false);
-                console.log(fund_data.concat(response.data.funds).length);
+                // console.log(fund_data.concat(response.data.funds).length);
             } else if (response.status_code == 400) {
                 setEndReached(true);
                 setApiLoading(false);
@@ -265,7 +276,7 @@ function Funds() {
                                                             style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorLightViolet, Styles.paddingHorizontal12, Styles.paddingVertical4]}
                                                             onPress={() => _handleReturnFilterVisible(true)}>
                                                             <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorBlue, Styles.lineHeight24]}>
-                                                                Returns
+                                                                {sortType === 1 ? 'AUM' : 'Returns'}
                                                             </Text>
                                                             <Icon name={'child-arrow'}
                                                                 color={COLORS.LIVER}
@@ -332,7 +343,7 @@ function Funds() {
                 (amcFilterModalVisible == true) &&
                     <AMCFilterModal show={amcFilterModalVisible}
                         data={amcFilterData}
-                        amcFilterSelection={amcFilterSelection}
+                        amcFilterSelection={amcFilterSelection.length > 0 ? amcFilterSelection : null}
                         onClose={() => _closeAmcModal(false)}
                         onChangeFilter={_handleChangeFilter} />
             }
@@ -341,9 +352,8 @@ function Funds() {
             {
                 (returnsFilterModalVisible == true) &&
                     <FundSortModal show={returnsFilterModalVisible}
-                        data={sortType}
-                        returnsSelection={sortType}
-                        onChangeFilter={_handleChangeFilter}
+                        selectedId={sortType}
+                        onChangeFilter={_handleOnChangeSortType}
                         onClose={() => _handleReturnFilterVisible(false)} />
             }
         </SafeAreaView >
