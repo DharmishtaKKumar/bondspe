@@ -35,6 +35,11 @@ const TAB_DATA = [
     { id: 1, label: 'Lumpsum' },
 ];
 
+// tab bar data for reinvestment for goal and basket
+const REINVEST_TAB_DATA = [
+    { id: 1, label: 'Lumpsum' },
+];
+
 // radio button data
 const RADIO_DATA = [
     {
@@ -114,11 +119,8 @@ export default function InvestmentSummary(props) {
     const [sipCalendarVisible, setSipCalendarVisible] = useState(false);
     const [paymentMethodList, setPaymentMethodList] = useState([]);
     const [paymentMethod, setPaymentMethod] = useState(0);
-    // const [isLumpsumInvestment, setLumpsumInvestmentStatus] = useState(props.route.params?.selected_tab ? props.route.params.selected_tab : 0);
+    const [hideSIP, setHideSIP] = useState(false);
     const [createMandate, setCreateMandate] = useState(props.route.params.create_mandate ? true : false);
-
-
-
 
     const [summaryData, setSummaryData] = useState('');
     const [fundId, setFundId] = useState(props.route.params.mf_id ? props.route.params.mf_id : null);
@@ -152,6 +154,13 @@ export default function InvestmentSummary(props) {
     // initial set data
     useEffect(() => {
         setData(props.route.params.data);
+
+        // update 'hideSip' status to handle Goal && Basket re-investment
+        if (type === 'MF' || isReInvest == null) {
+            setHideSIP(false);
+        } else {
+            setHideSIP(true);
+        };
     }, [props.route.params.data]);
 
     // set suffixes date
@@ -162,7 +171,7 @@ export default function InvestmentSummary(props) {
 
     // handle request otp
     useEffect(() => {
-        if (selectedTab == 0 && mandate || selectedTab == 1) {
+        if ((selectedTab == 0 && mandate) || (selectedTab == 1) || (hideSIP === true)) {
             _requestOtp();
         }
     }, [selectedTab, mandate]);
@@ -214,7 +223,7 @@ export default function InvestmentSummary(props) {
 
     // handle amount selection
     function _handleAmount(amount) {
-        if (selectedTab == 0) {
+        if (selectedTab == 0 && hideSIP === false) {
             setSip(amount.toString());
         } else {
             setLumpsum(amount.toString());
@@ -228,7 +237,7 @@ export default function InvestmentSummary(props) {
 
     // handle mandate
     function _handleMandate() {
-        if (selectedTab == 0 && !mandate) {
+        if (selectedTab == 0 && !mandate && hideSIP === false) {
             setApiLoading(true);
             _checkMandate();
         } else {
@@ -297,6 +306,7 @@ export default function InvestmentSummary(props) {
     // function - handle invest sip 
     function _handleInvestSip() {
         const is_valid = validateField();
+
         if (is_valid == true) {
             setApiLoading(true);
             if (type === 'MF') {
@@ -311,7 +321,6 @@ export default function InvestmentSummary(props) {
                 }
             }
         }
-
     }
 
     // validate field
@@ -325,8 +334,7 @@ export default function InvestmentSummary(props) {
             min_sip = data.min_investment.min_invest_sip;
         };
 
-
-        if (selectedTab == 0) {
+        if (selectedTab == 0 && hideSIP === false) {
             if (String(sip).trim().length == 0) {
                 setSipError('SIP amount is required');
                 return false;
@@ -346,7 +354,7 @@ export default function InvestmentSummary(props) {
             }
         }
         
-        if (selectedTab == 0 && mandate == true || selectedTab == 1) {
+        if (selectedTab == 0 && mandate == true || selectedTab == 1 || hideSIP === true) {
             if (otp.length == 0) {
                 setOtpError('OTP is required');
                 return false;
@@ -379,7 +387,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            // console.log("reInvest | goal || summary ==>>", {params}, JSON.stringify(response));
+            console.log("reInvest | goal || summary ==>>", {params}, JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
                 setSummaryData(data);
@@ -494,6 +502,9 @@ export default function InvestmentSummary(props) {
 
     // API - set goal
     async function _setGoalInvestment() {
+        let lumpsum_amount= lumpsum ? lumpsum : 0;
+        let sip_amount= sip ? sip : 0;
+
         params = {
             "general_data": {
                 "image": summaryData.icon,
@@ -504,11 +515,11 @@ export default function InvestmentSummary(props) {
             "goal_id": goalId,
             "target_value": summaryData.target,
             "lumpsum": {
-                "amount": (selectedTab == 0) ? 0 : lumpsum
+                "amount": lumpsum_amount
 
             },
             "sip": {
-                "amount": (selectedTab == 0) ? sip : 0,
+                "amount": sip_amount,
                 "step_sip": 1
             },
         }
@@ -531,7 +542,8 @@ export default function InvestmentSummary(props) {
 
     // API - set goal
     async function _investInGoal() {
-        let lumpsum_amount= lumpsum ? lumpsum : null;
+        let lumpsum_amount= lumpsum ? lumpsum : 0;
+        let sip_amount= sip ? sip : 0;
         let get = false;
         let api = 'goal/invest';
         let params = {
@@ -544,14 +556,14 @@ export default function InvestmentSummary(props) {
 
         if (isReInvest == null) {   // including SIP for Normal Investment
             params.sip = {
-                amount: sip,
+                amount: sip_amount,
                 date: sipDate,
             }
         }
 
         try {
             let response = await Service(get, api, params);
-            // console.log("invest in goal ||", {params}, JSON.stringify(response));
+            console.log("invest in goal ||", {params}, JSON.stringify(response));
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
@@ -576,6 +588,9 @@ export default function InvestmentSummary(props) {
 
     // API - submit fund investment
     async function _investinMF() {
+        let lumpsum_amount= lumpsum ? lumpsum : 0;
+        let sip_amount= sip ? sip : 0;
+
         let get = false;
         let api = 'mf/invest';
         let params = {
@@ -587,12 +602,12 @@ export default function InvestmentSummary(props) {
 
         if (selectedTab == 1) {
             params.lumpsum = {
-                amount: lumpsum,
+                amount: lumpsum_amount,
                 // tenure: tenure
             }
         } else {
             params.sip = {
-                amount: sip,
+                amount: sip_amount,
                 date: sipDate,
                 // tenure: tenure,
             }
@@ -624,7 +639,9 @@ export default function InvestmentSummary(props) {
 
     // API - submit basket investment
     async function _investInBasket() {
-        let lumpsum_amount= lumpsum ? lumpsum : null;
+        let lumpsum_amount= lumpsum ? lumpsum : 0;
+        let sip_amount= sip ? sip : 0;
+
         let get = false;
         let api = 'baskets/invest';
         let params = {
@@ -637,7 +654,7 @@ export default function InvestmentSummary(props) {
 
         if (isReInvest == null) {   // including SIP for Normal Investment
             params.sip = {
-                amount: sip,
+                amount: sip_amount,
                 date: sipDate,
             }
         }
@@ -779,27 +796,27 @@ export default function InvestmentSummary(props) {
                                 {/* sip card */}
                                 <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.paddingBottom16, Styles.marginHorizontal16]}>
                                     {/* custom tab bar */}
-                                    <CustomTab data={TAB_DATA}
+                                    <CustomTab data={(hideSIP === false) ? TAB_DATA : REINVEST_TAB_DATA}
                                         selectedTab={selectedTab}
                                         onPress={_handleSelectTab} />
 
                                     <View style={[Styles.marginTop24, Styles.paddingHorizontal16]}>
                                         {/* sip/lumpsum input */}
-                                        <AmountTextInput id={(selectedTab == 0) ? 'sip' : 'lumpsum'}
+                                        <AmountTextInput id={(selectedTab == 0 && hideSIP === false) ? 'sip' : 'lumpsum'}
                                             type={1}
-                                            label={(selectedTab == 0) ? 'SIP amount' : 'Lumpsum amount'}
+                                            label={(selectedTab == 0 && hideSIP === false) ? 'SIP amount' : 'Lumpsum amount'}
                                             placeHolder={'0'}
-                                            value={(selectedTab == 0) ? sip : lumpsum}
-                                            error={(selectedTab == 0) ? sipError : lumpsumError}
+                                            value={(selectedTab == 0 && hideSIP === false) ? sip : lumpsum}
+                                            error={(selectedTab == 0 && hideSIP === false) ? sipError : lumpsumError}
                                             focusId={focusId}
-                                            inputRef={(selectedTab == 0) ? sipRef : lumpsumRef}
+                                            inputRef={(selectedTab == 0 && hideSIP === false) ? sipRef : lumpsumRef}
                                             keyboardType={'number-pad'}
                                             maxLength={7}
                                             returnKeyType={'done'}
-                                            onFocus={() => _onFocusAnimation((selectedTab == 0) ? 'sip' : 'lumpsum')}
+                                            onFocus={() => _onFocusAnimation((selectedTab == 0 && hideSIP === false) ? 'sip' : 'lumpsum')}
                                             onEndEditing={() => _onBlurAnimation()}
                                             onChangeText={(value) => {
-                                                if (selectedTab == 0) {
+                                                if (selectedTab == 0 && hideSIP === false) {
                                                     setSip(value);
                                                 } else {
                                                     setLumpsum(value);
@@ -813,7 +830,7 @@ export default function InvestmentSummary(props) {
 
                                     {/* sip calender */}
                                     {
-                                        (selectedTab == 0) &&
+                                        (selectedTab == 0 && hideSIP === false) &&
                                         <View style={[Styles.alignItemsCenter]}>
                                             <TouchableOpacity
                                                 activeOpacity={CONSTANTS.activeOpacity}
@@ -832,7 +849,7 @@ export default function InvestmentSummary(props) {
                                     }
 
                                     {/* radio group */}
-                                    {(selectedTab == 0) &&
+                                    {(selectedTab == 0 && hideSIP === false) &&
                                         <RadioGroup data={RADIO_DATA}
                                             label={"Would you like to proceed with the first instalment at this time?"}
                                             selectedItem={selectedItem}
@@ -843,7 +860,7 @@ export default function InvestmentSummary(props) {
 
                                 {/* payment type card */}
 
-                                {(mandate && selectedTab == 0 && paymentMethodList || selectedTab == 1 && paymentMethodList) &&
+                                {(mandate && selectedTab == 0 && paymentMethodList && hideSIP === false || selectedTab == 1 && paymentMethodList || (hideSIP === true)) &&
                                     <View style={[Styles.marginTop16, Styles.marginBottom16]}>
                                         <SectionTitle title={'Payment methods'} />
                                         <View style={[Styles.flexOne, Styles.row, Styles.width328, Styles.spaceBetween, Styles.marginTop10, Styles.marginHorizontal16]}>
@@ -857,7 +874,7 @@ export default function InvestmentSummary(props) {
 
                                 {/* otp input */}
                                 {
-                                    (mandate && selectedTab == 0 || selectedTab == 1) ?
+                                    ((mandate && selectedTab == 0 && hideSIP === false) || (selectedTab == 1) || (hideSIP === true)) ?
                                         <View style={[Styles.marginTop16, Styles.marginBottom16]}>
                                             <SectionTitle title={'Purchase confirmation OTP'} />
                                             <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.paddingBottom16, Styles.marginHorizontal16]}>
@@ -953,7 +970,10 @@ export default function InvestmentSummary(props) {
                                         </Fragment>
                                 }
                                 < View style={[Styles.paddingHorizontal16, Styles.marginVertical16]}>
-                                    <PrimaryButton label={(mandate === false && selectedTab == 0) ? "Create mandate" : (selectedTab == 1) ? "Invest lumpsum" : "Invest SIP"}
+                                    <PrimaryButton label={(mandate === false && selectedTab == 0 && hideSIP === false) ? "Create mandate" 
+                                                            : (selectedTab == 1 || hideSIP === true) ? "Invest lumpsum" 
+                                                            : "Invest SIP"
+                                                        }
                                         loading={apiLoading}
                                         onPress={() => _handleMandate()} />
                                 </View>

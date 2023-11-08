@@ -66,6 +66,7 @@ export default function InvestedMf(props) {
 
         try {
             let response = await Service(get, api, params);
+            console.log("_dashboardFund || ", {params}, JSON.stringify(response));
             if (response.status_code == 200) {
                 setFundSummary(response.data);
             } else {
@@ -161,7 +162,7 @@ export default function InvestedMf(props) {
                             overScrollMode={'never'}
                             keyboardShouldPersistTaps={'always'}
                             contentContainerStyle={Styles.flexGrowOne}
-                            style={[Styles.flexOne]}
+                            // style={[Styles.flexOne]}
                             showsVerticalScrollIndicator={false}>
 
                             <View style={[Styles.paddingHorizontal16]}>
