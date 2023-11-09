@@ -448,14 +448,12 @@ export default function Home() {
                             </TouchableOpacity>
 
                             {/* kyc status */}
-                            {(kycData.status == 0 || kycData.status == 1) &&
-                                // 0 : YET_TO_START   1: PENDING    3:KYC_REJECTED
-
+                            {   // 0 : YET_TO_START   1: PENDING    2: E-sign    3:KYC_REJECTED     4: KYC-Submitted      5: Completed
+                             (kycData.status == 0 || kycData.status == 1) &&
                                 <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
                                     <KYCCard
                                         onPress={_handleKyc} />
                                 </View>
-
                             }
 
                             {/* sip/ lumpsum calculator */}

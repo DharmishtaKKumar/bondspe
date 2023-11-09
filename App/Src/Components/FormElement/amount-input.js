@@ -20,7 +20,9 @@ function AmountTextInput(props) {
     const [maxLength, setMaxLength] = useState(null);
 
     useEffect(() => {
-        setValue(props.value);
+        if (props.value != undefined) {
+            setValue(props.value);
+        }
     }, [props.value]);
 
     useEffect(() => {
@@ -113,7 +115,7 @@ function AmountTextInput(props) {
             <View style={[Styles.height24]}>
                 {
                     props.error.length != 0 &&
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorRed]}
+                    <Text style={[Styles.interRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorRed]}
                         numberOfLines={1}>
                         {'* '}{props.error}
                     </Text>

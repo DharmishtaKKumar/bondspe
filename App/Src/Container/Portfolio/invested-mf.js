@@ -36,7 +36,6 @@ export default function InvestedMf(props) {
 
     useEffect(() => {
         setFundSummary(props.investedCard);
-        console.log('investedCard', props.investedCard)
     }, [])
 
     useEffect(() => {
@@ -66,7 +65,6 @@ export default function InvestedMf(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('dchbdhcbd', JSON.stringify(response))
             if (response.status_code == 200) {
                 setFundSummary(response.data);
             } else {

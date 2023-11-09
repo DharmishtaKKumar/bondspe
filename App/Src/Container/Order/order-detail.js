@@ -50,8 +50,8 @@ export default function OrderDetail(props) {
     const navigation = useNavigation();
 
     // useState variables
-    // const [orderDetail, setOrderDetail] = useState(props.route.params.data);
-    const [orderDetail, setOrderDetail] = useState('');
+    const [orderDetail, setOrderDetail] = useState(props.route?.params?.data ? props.route.params?.data : null);
+    // const [orderDetail, setOrderDetail] = useState('');
     const [fundData, setFundData] = useState(null);
     const [pageLoading, setPageLoadingStatus] = useState(true);
 
@@ -81,7 +81,7 @@ export default function OrderDetail(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            // console.log("order-details ||", JSON.stringify(response) );
+            // console.log("order-details ||", {params}, JSON.stringify(response) );
             
             if (response.status_code == 200) {
                 let data= response.data;

@@ -179,11 +179,10 @@ export default function Detail(props) {
                                 {/* basket info modal */}
                                 {
                                     (showBasketModal) &&
-                                    <BasketInfoModal show={showBasketModal}
-                                        data={viewMoreBasketData}
-                                        onClose={_handleBasketModal} />
+                                        <BasketInfoModal show={showBasketModal}
+                                            data={viewMoreBasketData}
+                                            onClose={_handleBasketModal} />
                                 }
-
                             </ScrollView>
                         </KeyboardAvoidingView>
                     </View >

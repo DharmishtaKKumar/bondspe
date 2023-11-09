@@ -88,6 +88,7 @@ export default function InvestmentSummary(props) {
     // useRef variable
     const sipRef = useRef();
     const lumpsumRef = useRef();
+    const otpRequestRef = useRef(false);
 
     // navigation variable
     const navigation = useNavigation();
@@ -122,6 +123,8 @@ export default function InvestmentSummary(props) {
     const [paymentMethod, setPaymentMethod] = useState(0);
     const [hideSIP, setHideSIP] = useState(false);
     const [createMandate, setCreateMandate] = useState(props.route.params.create_mandate ? true : false);
+    const [minLumpsumValue, setMinLumpsumValue] = useState('0');
+    const [minSipValue, setMinSipValue] = useState('0');
 
     const [summaryData, setSummaryData] = useState('');
     const [fundId, setFundId] = useState(props.route.params.mf_id ? props.route.params.mf_id : null);
@@ -136,13 +139,13 @@ export default function InvestmentSummary(props) {
         const subscribe = navigation.addListener('focus', () => {
             setPageLoadingStatus(true);
 
-            console.log('type of goal ::=>', type);
+            // console.log('type of goal ::=>', type);
             if (type === 'MF') {
                 _getMFSummary(fundId);
             } else if (type === 'Goal') {
                 _getGoalSummary(goalId);
             } else if (type === 'Basket') {
-                _getGoalSummary(basketId);
+                _getBasketSummary(basketId);
             } else {
                 setPageLoadingStatus(false);
             }
@@ -157,7 +160,6 @@ export default function InvestmentSummary(props) {
     // initial set data
     useEffect(() => {
         setData(props.route.params.data);
-
         // update 'hideSip' status to handle Goal && Basket re-investment
         if (type === 'MF' || isReInvest == null) {
             setHideSIP(false);
@@ -175,7 +177,9 @@ export default function InvestmentSummary(props) {
     // handle request otp
     useEffect(() => {
         if ((selectedTab == 0 && mandate) || (selectedTab == 1) || (hideSIP === true)) {
-            _requestOtp();
+            if (otpRequestRef.current === false) {
+                _requestOtp();
+            }
         }
     }, [selectedTab, mandate]);
 
@@ -326,29 +330,34 @@ export default function InvestmentSummary(props) {
         let min_lumpsum = minInvest?.lumpsum;
         let min_sip = minInvest?.sip;
 
-        // setting min value for basket investment
-        if (type == 'Basket') {
-            min_lumpsum = data.min_investment.min_invest;
-            min_sip = data.min_investment.min_invest_sip;
-        };
-
-        if (selectedTab == 0 && hideSIP === false) {
-            if (Number(sip) == 0) {
-                setSipError('SIP amount is required');
+        // setting validtion condition for basket and goal investment
+        if (type == 'Basket' || type == 'Goal') {
+            if (isReInvest == null && (Number(sip) == 0 && Number(lumpsum) == 0)) {
+                Toast.show({ type: 'failure', text1: "Sip or Lumpsum amount is required" });
                 return false;
-            }
-            if (Number(sip) < Number(min_sip)) {
-                setSipError(`Minimum SIP amount of ${min_sip} required`);
+            } else if (isReInvest != null && Number(lumpsum) == 0) {
+                Toast.show({ type: 'failure', text1: "Lumpsum amount is required" });
                 return false;
-            }
-        } else {
-            if (Number(lumpsum) == 0) {
-                setLumpsumError('Lumpsum amount is required');
-                return false;
-            }
-            if (Number(lumpsum) < Number(min_lumpsum)) {
-                setLumpsumError(`Minimum Lumpsum amount of ${min_lumpsum} required`);
-                return false;
+            } 
+        } else {            
+            if (selectedTab == 0 && hideSIP === false) {
+                if (Number(sip) == 0) {
+                    setSipError('SIP amount is required');
+                    return false;
+                }
+                if (Number(sip) < Number(min_sip)) {
+                    setSipError(`Minimum SIP amount of ₹ ${min_sip} required`);
+                    return false;
+                }
+            } else {
+                if (Number(lumpsum) == 0) {
+                    setLumpsumError('Lumpsum amount is required');
+                    return false;
+                }
+                if (Number(lumpsum) < Number(min_lumpsum)) {
+                    setLumpsumError(`Minimum Lumpsum amount of ₹ ${min_lumpsum} required`);
+                    return false;
+                }
             }
         }
 
@@ -366,7 +375,7 @@ export default function InvestmentSummary(props) {
         return true;
     }
 
-    // API : Get goal summary data
+    // API : Get Goal summary data
     async function _getGoalSummary(id) {
         let is_get = false;
         let api = 'goal/summary';
@@ -375,17 +384,13 @@ export default function InvestmentSummary(props) {
 
         }
 
-        if (type == 'Basket') {
-            params.basket_id = id
-        };
-
         if (type == 'Goal') {
             params.goal_id = id
         };
 
         try {
             let response = await Service(is_get, api, params);
-            console.log("reInvest | goal || summary ==>>", { params }, JSON.stringify(response));
+
             if (response.status_code == 200) {
                 let data = response.data;
                 setSummaryData(data);
@@ -394,11 +399,13 @@ export default function InvestmentSummary(props) {
                 setPaymentMethod(data.payment_types[0].id); // default item in the payment method
                 setSip(data.sip.amount);
                 setLumpsum(data.lumpsum.amount);
+                setMinLumpsumValue(data.min_investment?.min_invest);
+                setMinSipValue(data.min_investment?.min_invest_sip);
+
                 // convert SIP to array of strings
                 let sip_date = data.sip_dates;
                 let sip_date_array = sip_date.split(",").map(Number);
                 setSipDatesAllowed(sip_date_array);
-                console.log('goal summary ::=>', data);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
                 setPageLoadingStatus(false);
@@ -410,7 +417,46 @@ export default function InvestmentSummary(props) {
         }
     };
 
-    // API : Get fund performance
+    // API : Get Basket summary data
+    async function _getBasketSummary(id) {
+        let is_get = false;
+        let api = 'baskets/summary';
+        let params = {
+            basket_id: id,
+            type: isReInvest,
+
+        }
+
+        try {
+            let response = await Service(is_get, api, params);
+
+            if (response.status_code == 200) {
+                let data = response.data;
+                setSummaryData(data);
+                setMandate(data.mandate_status); // getting the mandate status for SIP
+                setPaymentMethodList(data.payment_types);
+                setPaymentMethod(data.payment_types[0].id); // default item in the payment method
+                setSip(data.sip.amount);
+                setLumpsum(data.lumpsum.amount);
+                setMinLumpsumValue(data.min_investment?.min_invest);
+                setMinSipValue(data.min_investment?.min_invest_sip);
+
+                // convert SIP to array of strings
+                let sip_date = data.sip_dates;
+                let sip_date_array = sip_date.split(",").map(Number);
+                setSipDatesAllowed(sip_date_array);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+                setPageLoadingStatus(false);
+            }
+            setPageLoadingStatus(false);
+        } catch (error) {
+            Toast.show({ type: 'failure', text1: 'Something went wrong' });
+            setPageLoadingStatus(false);
+        }
+    };
+
+    // API : Get Fund summary data
     async function _getMFSummary(id) {
         let is_get = false;
         let api = 'mf/summary';
@@ -430,6 +476,8 @@ export default function InvestmentSummary(props) {
                 let sip_date = data.sip_dates;
                 let sip_date_array = sip_date.split(",").map(Number);
                 setMinInvest(data.min_investment);
+                setMinLumpsumValue(data.min_investment.lumpsum);
+                setMinSipValue(data.min_investment.sip);
                 setSipDatesAllowed(sip_date_array);
                 setPageLoadingStatus(false);
 
@@ -482,6 +530,7 @@ export default function InvestmentSummary(props) {
         try {
             let response = await _get2FAOtp(type);
             if (response.status_code == 200) {
+                otpRequestRef.current = true;
                 Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
                 setResend('RESEND');
                 setSecond(30);
@@ -500,8 +549,8 @@ export default function InvestmentSummary(props) {
 
     // API - set goal
     async function _setGoalInvestment() {
-        let lumpsum_amount = lumpsum ? lumpsum : 0;
-        let sip_amount = sip ? sip : 0;
+        let lumpsum_amount = lumpsum ? { amount: lumpsum } : null;
+        let sip_amount = sip ? { amount: sip, date: sipDate } : null;
 
         params = {
             "general_data": {
@@ -512,18 +561,12 @@ export default function InvestmentSummary(props) {
             },
             "goal_id": goalId,
             "target_value": summaryData.target,
-            "lumpsum": {
-                "amount": lumpsum_amount
-
-            },
-            "sip": {
-                "amount": sip_amount,
-                "step_sip": 1
-            },
+            "lumpsum": lumpsum_amount,
+            "sip": sip_amount,
         }
         try {
             let response = await _setGoal(params);
-            console.log("par ||=>", { params }, JSON.stringify(response));
+            // console.log("par ||=>", { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 _investInGoal() // calling invest goal api
             } else {
@@ -558,7 +601,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log("invest in goal ||", { params }, JSON.stringify(response));
+            // console.log("invest in goal ||", { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
@@ -583,8 +626,8 @@ export default function InvestmentSummary(props) {
 
     // API - submit fund investment
     async function _investinMF() {
-        let lumpsum_amount = lumpsum ? lumpsum : 0;
-        let sip_amount = sip ? sip : 0;
+        let lumpsum_amount = lumpsum ? { amount: lumpsum } : null;
+        let sip_amount = sip ? { amount: sip, date: sipDate } : null;
 
         let get = false;
         let api = 'mf/invest';
@@ -596,21 +639,14 @@ export default function InvestmentSummary(props) {
         }
 
         if (selectedTab == 1) {
-            params.lumpsum = {
-                amount: lumpsum_amount,
-                // tenure: tenure
-            }
+            params.lumpsum = lumpsum_amount
         } else {
-            params.sip = {
-                amount: sip_amount,
-                date: sipDate,
-                // tenure: tenure,
-            }
+            params.sip = sip_amount
         }
 
         try {
             let response = await Service(get, api, params);
-            console.log('RES | FUND |', {params}, JSON.stringify(response));
+            // console.log('RES | FUND |', {params}, JSON.stringify(response));
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
@@ -634,8 +670,8 @@ export default function InvestmentSummary(props) {
 
     // API - submit basket investment
     async function _investInBasket() {
-        let lumpsum_amount = lumpsum ? lumpsum : null;
-        let sip_amount = sip ? sip : null;
+        let lumpsum_amount = lumpsum ? { amount: lumpsum } : null;
+        let sip_amount = sip ? { amount: sip, date: sipDate } : null;
 
         let get = false;
         let api = 'baskets/invest';
@@ -643,20 +679,17 @@ export default function InvestmentSummary(props) {
             payment_type: (paymentMethod == 1) ? "NETBANKING" : "UPI",
             otp: otp,
             basket_id: basketId,
-            lumpsum: { amount: lumpsum_amount },
+            lumpsum: lumpsum_amount,
             type: isReInvest,  // null => For initial investment  || REINVEST => For reinvesting (Only for lumpsum)
         }
 
         if (isReInvest == null) {   // including SIP for Normal Investment
-            params.sip = {
-                amount: sip_amount,
-                date: sipDate,
-            }
+            params.sip = sip_amount
         }
 
         try {
             let response = await Service(get, api, params);
-            console.log('RES | BASKET |', { params }, JSON.stringify(response));
+            // console.log('RES | BASKET |', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
@@ -800,7 +833,7 @@ export default function InvestmentSummary(props) {
                                         <AmountTextInput id={(selectedTab == 0 && hideSIP === false) ? 'sip' : 'lumpsum'}
                                             type={1}
                                             label={(selectedTab == 0 && hideSIP === false) ? 'SIP amount' : 'Lumpsum amount'}
-                                            placeHolder={'0'}
+                                            placeHolder={(selectedTab == 0 && hideSIP === false) ? String(minSipValue) : String(minLumpsumValue) }
                                             value={(selectedTab == 0 && hideSIP === false) ? sip : lumpsum}
                                             error={(selectedTab == 0 && hideSIP === false) ? sipError : lumpsumError}
                                             focusId={focusId}

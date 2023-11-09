@@ -751,6 +751,9 @@ export default StyleSheet.create({
 	},
 
 	// margin horizontal
+	marginHorizontal0: {
+		marginHorizontal: CONSTANTS.Width0
+	},
 	marginHorizontal16: {
 		marginHorizontal: CONSTANTS.Width16
 	},
