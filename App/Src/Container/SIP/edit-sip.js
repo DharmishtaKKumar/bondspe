@@ -18,7 +18,6 @@ import { AmountTextInput, SectionTitle, OTPInput } from "../../Components/FormEl
 import { PrimaryButton } from "../../Components/Button";
 import { SIPDatesModal } from "../../Components/Modal";
 import { _get2FAOtp } from "../../../Helper";
-import { ToastView } from "../../Components/Toast";
 
 const SIP_DATES = [1, 5, 10, 15, 20, 25];
 
@@ -344,8 +343,6 @@ export default function EditSip(props) {
                 onClose={() => setSipCalendarVisible(false)}
                 onSelectDate={_handleDatePicker} />
 
-            {/* toast view */}
-            <ToastView />
         </SafeAreaView>
 
     )

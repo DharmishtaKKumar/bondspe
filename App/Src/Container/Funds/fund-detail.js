@@ -26,8 +26,6 @@ import { Statusbar } from "../../Components/Banner";
 import { Service } from "../../../Service";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 import { FundPortfolio } from "../Other";
-import { ToastView } from '../../Components/Toast';
-
 
 // fund tab data
 const FUND_TAB_DATA = [
@@ -627,9 +625,6 @@ function FundDetail(props) {
                     show={portfolioVisible}
                     onClose={() => _handlePortfolioModalVisible(false)} />
             }
-
-            {/* toast view */}
-            <ToastView />
 
         </SafeAreaView >
     )

@@ -20,7 +20,6 @@ import { CustomHeader, CustomTab } from "../../Components/Header";
 import { OrderCard } from "../../Components/Cards";
 import { OrderFilterModal } from "../../Components/Modal";
 import { Statusbar } from "../../Components/Banner";
-import { ToastView } from "../../Components/Toast";
 import { EmptyScreen } from "../../Components/EmptyScreen";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 
@@ -399,8 +398,6 @@ export default function OrdersListing(props) {
                 />
             }
 
-            {/* toast view */}
-            <ToastView />
         </SafeAreaView>
     )
 }

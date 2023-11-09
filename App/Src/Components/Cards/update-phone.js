@@ -2,7 +2,7 @@
     File: update-phone.js
     Description: update phone card file
     Author URI : https://evoqins.com
-    Integration: NA
+    Integration: react-native-toast-message
     Version: V1.1
 */
 
@@ -10,11 +10,13 @@
 import React, { useEffect, useState, useRef } from "react";
 import { View, Text, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, ScrollView, Modal } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import Toast from "react-native-toast-message";
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../Button";
 import { CustomTextInput, OTPInput } from "../FormElement";
+import { toastConfig } from "../../../Navigator/route";
 
 export default function UpdatePhoneModal(props) {
 
@@ -232,6 +234,12 @@ export default function UpdatePhoneModal(props) {
                     </View>
                 </View>
             </KeyboardAvoidingView>
+            
+            <Toast position='bottom'
+                bottomOffset={20}
+                config={toastConfig}
+                autoHide={true}
+                onPress={() => Toast.hide()} />
         </Modal >
     )
 }

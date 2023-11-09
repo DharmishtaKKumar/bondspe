@@ -24,7 +24,6 @@ import { HoldingsFilterModal, PortfolioModal } from "../../Components/Modal";
 import { TabHeader } from "../../Components/Header";
 import { EmptyScreen } from "../../Components/EmptyScreen";
 import { Store } from "../../../Store";
-import { ToastView } from "../../Components/Toast";
 
 
 const PORTFOLIO_FILTER = [
@@ -422,8 +421,6 @@ export default function Portfolio(props) {
                     onSelect={_handleSelection} />
             }
 
-            {/* toast view */}
-            <ToastView />
         </SafeAreaView>
     )
 }

@@ -26,7 +26,6 @@ import { TabHeader } from '../../Components/Header';
 import { Calculator } from '../../Components/Calculator';
 import { Service } from '../../../Service';
 import { _getSignupProgress, _getGeneralData, _getNotificationCount } from '../../../Helper';
-import { ToastView } from "../../Components/Toast";
 
 
 export default function Home() {
@@ -489,8 +488,6 @@ export default function Home() {
 
                         </ScrollView>
                 }
-                {/* toast view */}
-                <ToastView />
             </KeyboardAvoidingView>
         </SafeAreaView >
     )

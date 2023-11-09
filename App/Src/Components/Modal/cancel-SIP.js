@@ -3,15 +3,17 @@
     File: cancel-SIP.js
     Description: cancel sip modal
     Author URI : https://evoqins.com
-    Integration: NA
+    Integration: react-native-toast-message
     Version: V1.1
 */
 
 import React, { useState } from "react";
 import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity } from "react-native";
+import Toast from "react-native-toast-message";
 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../Button";
+import { toastConfig } from "../../../Navigator/route";
 
 export default function CancelSIPModal(props) {
 
@@ -80,6 +82,12 @@ export default function CancelSIPModal(props) {
                     </View>
                 </View>
             </View>
+            
+            <Toast position='bottom'
+                bottomOffset={20}
+                config={toastConfig}
+                autoHide={true}
+                onPress={() => Toast.hide()} />
         </Modal>
     )
 }

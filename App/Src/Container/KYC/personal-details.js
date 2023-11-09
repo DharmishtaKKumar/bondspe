@@ -25,7 +25,6 @@ import { _formatToRupees } from '../../../Helper';
 import { Service } from '../../../Service';
 import { Store } from '../../../Store';
 import { _getSignupProgress } from '../../../Helper';
-import { ToastView } from "../../Components/Toast";
 import { AmountTextInput } from '../../Components/FormElement';
 import { ActivityIndicators } from '../../Components/Activity-Indicator';
 
@@ -1119,9 +1118,6 @@ export default function PersonalDetails(props) {
                         onSelect={_handleGuardianRelation} />
                 }
             </KeyboardAvoidingView>
-
-            {/* toast view */}
-            <ToastView />
         </SafeAreaView >
     )
 }

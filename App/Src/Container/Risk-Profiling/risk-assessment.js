@@ -21,7 +21,6 @@ import { Statusbar } from "../../Components/Banner";
 import { KYCStepProgressCard } from "../../Components/Cards";
 import { RadioGroup, SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
-import { ToastView } from "../../Components/Toast";
 
 // radio button data
 const RISK_RADIO_DATA = [
@@ -319,8 +318,6 @@ export default function RiskAssessment(props) {
                     </KeyboardAvoidingView>
             }
 
-            {/* toast view */}
-            <ToastView />
         </SafeAreaView>
     )
 }

@@ -25,7 +25,6 @@ import { AmountChip, Chip } from '../../Components/Chip';
 import { PrimaryButton } from '../../Components/Button';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { SIPDatesModal } from '../../Components/Modal';
-import { ToastView } from '../../Components/Toast';
 import { _get2FAOtp, _setGoal } from '../../../Helper/api';
 import { InvestmentDetailCard } from '../../Components/Cards';
 import { _getSignupProgress } from '../../../Helper';
@@ -995,9 +994,6 @@ export default function InvestmentSummary(props) {
                 }
 
             </KeyboardAvoidingView>
-
-            {/* toast view */}
-            <ToastView />
 
         </SafeAreaView >
     )

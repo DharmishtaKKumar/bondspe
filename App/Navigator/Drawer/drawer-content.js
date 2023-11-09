@@ -13,13 +13,10 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 import Toast from 'react-native-toast-message';
 import { useSelector } from 'react-redux';
 
-
 // manual import 
 import { Store } from '../../Store';
 import { Styles, CONSTANTS, COLORS } from '../../Theme';
 import { AuthContext } from '../route';
-import { ToastView } from '../../Src/Components/Toast';
-
 
 export default function DrawerContent({ navigation }) {
 
@@ -266,14 +263,9 @@ export default function DrawerContent({ navigation }) {
                                 Privacy policy & FAQ
                             </Text>
                         </TouchableOpacity>
-
                     </View>
-
                 </View>
-            </ScrollView>
-
-            {/* toast modal */}
-            <ToastView />
+            </ScrollView>            
         </SafeAreaView >
     )
 }

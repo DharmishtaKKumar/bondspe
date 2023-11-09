@@ -20,7 +20,6 @@ import { CustomHeader} from "../../Components/Header";
 import { SectionTitle, OTPInput, Switch } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { Statusbar } from "../../Components/Banner";
-import { ToastView } from "../../Components/Toast";
 
 
 export default function AccountSettings() {
@@ -248,9 +247,6 @@ export default function AccountSettings() {
                     </View>
                 </ScrollView>
             </KeyboardAvoidingView>
-
-            {/* toast modal */}
-            <ToastView />
         </SafeAreaView>
 
     )

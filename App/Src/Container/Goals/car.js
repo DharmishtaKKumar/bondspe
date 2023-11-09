@@ -21,7 +21,6 @@ import { AmountTextInput, CustomerSlider, RadioGroup } from "../../Components/Fo
 import { AmountChip } from "../../Components/Chip";
 import { PrimaryButton } from "../../Components/Button";
 import { _getGoal ,_setGoal} from "../../../Helper";
-import { ToastView } from '../../Components/Toast';
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 
 
@@ -362,14 +361,8 @@ export default function CarGoal(props) {
                             </Fragment>
                     }
 
-
-
                 </ScrollView>
-
             </KeyboardAvoidingView>
-
-            {/* toast view */}
-            <ToastView />
         </SafeAreaView>
     )
 }

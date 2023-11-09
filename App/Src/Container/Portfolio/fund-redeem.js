@@ -18,7 +18,6 @@ import { PrimaryButton } from '../../Components/Button';
 import { VerifyRedeemOTPModal, KYCStatusModal, OrderStatusModal } from '../../Components/Modal';
 import { Chip } from '../../Components/Chip';
 import { Service } from '../../../Service';
-import { ToastView } from "../../Components/Toast";
 import { AmountTextInput } from '../../Components/FormElement';
 
 export default function FundRedeem(props) {
@@ -464,9 +463,6 @@ export default function FundRedeem(props) {
                         onPress={_handleRequestOtp} />
                 </View>
             </KeyboardAvoidingView>
-
-            {/* toast view */}
-            <ToastView />
 
         </SafeAreaView >
     )
