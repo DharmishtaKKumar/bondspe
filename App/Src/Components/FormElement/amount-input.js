@@ -20,7 +20,9 @@ function AmountTextInput(props) {
     const [maxLength, setMaxLength] = useState(null);
 
     useEffect(() => {
-        setValue(props.value);
+        if (props.value != undefined) {
+            setValue(props.value);
+        }
     }, [props.value]);
 
     useEffect(() => {
