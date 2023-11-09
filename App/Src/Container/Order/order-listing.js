@@ -51,44 +51,31 @@ export default function OrdersListing(props) {
     const [selectedFilterId, setSelectedFilterId] = useState(null);
     const [goalOrderList, setGoalOrderList] = useState([]);
     const [fundOrderList, setFundOrderList] = useState([]);
-    const [type, setType] = useState();
     const [basketOrderList, setBasketOrderList] = useState([]);
     const [loading, setLoading] = useState(false);
 
-    // handle default select tab
     useEffect(() => {
-        let default_type = (props.route.params?.type) ? props.route.params.type : 'Goal';
-        console.log('default_type ::=>', default_type);
-        if (default_type == 'Goal') {
-            setSelectedTab(0);
-        } else if (default_type == 'Basket') {
-            setSelectedTab(1);
-        } else {
-            setSelectedTab(2);
-        }
+        setPageLoadingStatus(true);
+        _getOrderList();
+        _getFilterData();
     }, []);
 
     useEffect(() => {
-        if (selectedTab != null) {
+        if (!pageLoading) {
             setPageLoadingStatus(true);
             _getOrderList();
-            console.log('function 2 is working');
-            _getFilterData();
             // _getFilterData();
             setSelectedFilterId(null)
         }
     }, [selectedTab])
 
     useEffect(() => {
-        if (pageLoading == false) {
-            _getOrderList();
-            console.log('function 3 is working');
-        }
-    }, [selectedFilterId])
+        _getOrderList();
+    }, [selectedFilterId]);
 
     //handling the selection of tab
     const _handleSelectTab = (id) => {
-        console.log('id', id)
+        // console.log('id', id)
         setSelectedTab(id);
     }
 
@@ -106,13 +93,8 @@ export default function OrdersListing(props) {
     async function _getOrderList() {
         let payment_status = (selectedFilterId != null) ? [...selectedFilterId.payment_status] : null;
         let order_type = (selectedFilterId != null) ? [...selectedFilterId.order_type] : null;
-        console.log('selected tab ::=>', selectedTab);
 
-        //1 // Fund level
-
-        //2 // Goal level
-
-        //3 // Growth Basket
+  
         let investment_type = 1;
         if (selectedTab == 0) {
             investment_type = 2;// Goal
@@ -128,7 +110,8 @@ export default function OrdersListing(props) {
         let params = {
             investment_type: investment_type,      // 2=> Goal level  ||  1=> Fund level || 3=> Growth Basket
             payment_status: payment_status,
-            type: order_type
+            type: order_type,
+            page_num:1,
         };
 
 
@@ -141,21 +124,21 @@ export default function OrdersListing(props) {
                 let data = response.data;
 
 
-                if (selectedTab == 0 || selectedTab == 1) {
-                    let goal_list = data.length > 0 ? data.map(item => [...item.data]) : [];
+                if (selectedTab == 0) {
+                    let goal_list = data.length > 0 ? data.map(item =>item) : [];
                     let merged_goal_array = [].concat(...goal_list);
                     setGoalOrderList(merged_goal_array);
                     // setGoalOrderList([...data]);
 
                 } else {
-                    let fund_order_list = data.length > 0 ? data.map(item => [...item.data]) : [];
+                    let fund_order_list = data.length > 0 ? data.map(item =>item) : [];
                     let merged_fund_order = [].concat(...fund_order_list);
                     setFundOrderList(merged_fund_order);
                 }
                 setPageLoadingStatus(false);
             } else if (response.status_code == 400) {
 
-                if (selectedTab == 0 || selectedTab == 1) {
+                if (selectedTab == 0) {
                     setGoalOrderList([]);
 
                 } else if (selectedTab == 1) {
@@ -255,7 +238,7 @@ export default function OrdersListing(props) {
                             ) : (
                                 <View style={[Styles.flexGrowOne, Styles.paddingTop16]}>
                                     {
-                                        (selectedTab == 1) ?
+                                        (selectedTab == 0) ?
                                             <FlatList data={goalOrderList}
                                                 bounces={false}
                                                 showsHorizontalScrollIndicator={false}
@@ -284,7 +267,7 @@ export default function OrdersListing(props) {
                                                 }}
                                             />
                                             :
-                                            (selectedTab == 2) ?
+                                            (selectedTab == 1) ?
                                                 <FlatList data={basketOrderList}
                                                     bounces={false}
                                                     showsHorizontalScrollIndicator={false}
