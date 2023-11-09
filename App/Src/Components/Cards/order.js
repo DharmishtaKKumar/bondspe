@@ -7,23 +7,26 @@
     Version:V1.1
 */
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, memo } from "react";
 import { View, Text, Image, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 
-export default function OrderCard(props) {
+export default memo(OrderCard);
+function OrderCard(props) {
 
     //navigation 
     const navigation = useNavigation();
 
     //useState variables
     const [data, setData] = useState([]);
+    const [pageLoading, setPageLoading] = useState(true);
 
     useEffect(() => {
         setData(props.data);
+        setPageLoading(false);
     }, []);
 
 
@@ -87,13 +90,23 @@ export default function OrderCard(props) {
     }
 
     return (
+        // <View>
+        //     {
+        //         (pageLoading) ?
+        //             <View style={[Styles.flexGrowOne, Styles.center]}>
+        //                 <ActivityIndicators color={COLORS.BLUE}
+        //                     size={CONSTANTS.Width24} />
+        //             </View>
+        //             :
+        //             <>
         <View style={[Styles.paddingHorizontal16]}>
+
             <View style={[Styles.borderRadius16, Styles.marginBottom16, Styles.backgroundColorSmokeWhite]}>
-                <View style={[Styles.row,Styles.alignItemsCenter,Styles.paddingTop16,Styles.paddingHorizontal18]}>
+                <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingHorizontal18]}>
                     {
                         (data?.icon != null) &&
-                            <Image source={{uri: data.icon}}
-                                style={[Styles.heightWidth44]} />
+                        <Image source={{ uri: data.icon }}
+                            style={[Styles.heightWidth44]} />
                     }
 
                     <View style={[Styles.flexOne, Styles.alignSelfCenter, (data?.icon != null) && Styles.paddingLeft8]}>
@@ -115,13 +128,13 @@ export default function OrderCard(props) {
                 </View>
 
                 <View style={[Styles.padding16]}>
-                    <View style={[Styles.row, Styles.spaceBetween,Styles.alignItemsCenter]}>
+                    <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
                         <Details
                             type={1}
                             title={'Date: '}
                             value={data.order_date} />
-                        <View style={[Styles.borderRadius16, Styles.backgroundColorMixedBlue, Styles.paddingHorizontal8,Styles.paddingVertical4, Styles.center]}>
-                            <Text style={[Styles.fontSize12,Styles.lineHeight16, Styles.poppinsMedium, Styles.colorWhite]}>
+                        <View style={[Styles.borderRadius16, Styles.backgroundColorMixedBlue, Styles.paddingHorizontal8, Styles.paddingVertical4, Styles.center]}>
+                            <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorWhite]}>
                                 {data.order_no}
                             </Text>
                         </View>
@@ -165,20 +178,24 @@ export default function OrderCard(props) {
 
                 {
                     (data.payment_status == 'Failed') &&
-                        <View style={[Styles.paddingHorizontal16, Styles.row, Styles.alignItemsCenter, Styles.backgroundColorPeach, Styles.borderRadius24, Styles.marginHorizontal16, Styles.paddingVertical8, Styles.marginBottom16]}>
-                            <Icon name={'info-circle'}
-                                color={COLORS.TOMATO_RED}
-                                size={CONSTANTS.Width20}
-                                style={[Styles.paddingRight8]} />
+                    <View style={[Styles.paddingHorizontal16, Styles.row, Styles.alignItemsCenter, Styles.backgroundColorPeach, Styles.borderRadius24, Styles.marginHorizontal16, Styles.paddingVertical8, Styles.marginBottom16]}>
+                        <Icon name={'info-circle'}
+                            color={COLORS.TOMATO_RED}
+                            size={CONSTANTS.Width20}
+                            style={[Styles.paddingRight8]} />
 
-                            <View style={[Styles.width242]}>
-                                <Text style={[Styles.fontSize12, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorTomatoRed]}>
-                                    {data.failure_reason}
-                                </Text>
-                            </View>
+                        <View style={[Styles.width242]}>
+                            <Text style={[Styles.fontSize12, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorTomatoRed]}>
+                                {data.failure_reason}
+                            </Text>
                         </View>
+                    </View>
                 }
             </View>
+
         </View >
+        //             </>
+        //     }
+        // </View>
     )
 }

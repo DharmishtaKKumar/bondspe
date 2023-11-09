@@ -16,9 +16,8 @@ import Toast from 'react-native-toast-message';
 import { OTPInput } from "../FormElement";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { SecondaryButton, PrimaryButton } from "../Button";
-import { ToastView } from "../../Components/Toast";
 import { _get2FAOtp } from '../../../Helper';
-
+import { ToastView } from "../Toast";
 
 export default function VerifyRedeemOTPModal(props) {
 
@@ -55,8 +54,14 @@ export default function VerifyRedeemOTPModal(props) {
     useEffect(() => {
         _requestOtp(type);
         setApiLoading(false);
+        // setApiLoading(false);
         setSecond(30);
     }, [props.show]);
+
+    useEffect(() => {
+        setApiLoading(props.loadingStatus);
+        console.log("load |||", props.loadingStatus);
+    }, [props.loadingStatus]);
 
     // Set timer
     useEffect(() => {
@@ -95,7 +100,7 @@ export default function VerifyRedeemOTPModal(props) {
             Keyboard.dismiss();
             let valid = _validateFields();
             if (valid == true) {
-                setApiLoading(true);
+                // setApiLoading(true);
                 props.onPress({ status: status, otp: otp });
             }
         } else {
@@ -214,7 +219,7 @@ export default function VerifyRedeemOTPModal(props) {
 
                             <View style={[, Styles.flexOne]}>
                                 <PrimaryButton type={1}
-                                    label={"Redeem"}
+                                    label={'label' ? "Confirm" : "Redeem"}
                                     loading={apiLoading}
                                     isDisabled={false}
                                     onPress={() => _handleRedeem(true)} />
@@ -226,6 +231,9 @@ export default function VerifyRedeemOTPModal(props) {
                 {/* toast view */}
                 <ToastView />
             </KeyboardAvoidingView>
+
+            {/* toast view */}
+            <ToastView />
         </Modal >
     )
 }

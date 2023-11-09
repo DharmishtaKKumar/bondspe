@@ -436,6 +436,7 @@ export default function FundRedeem(props) {
                                 <VerifyRedeemOTPModal
                                     show={showModal}
                                     type={type}   // type of investment
+                                    loadingStatus={apiLoading}
                                     onClose={_handleModal}
                                     onPress={_handleRedeemOtpModal} />
 

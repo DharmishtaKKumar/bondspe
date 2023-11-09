@@ -39,26 +39,6 @@ const PORTFOLIO_FILTER = [
 ];
 
 
-const TYPES = [
-    {
-        id: null,
-        name: 'All'
-    },
-    {
-        id: 1,
-        name: 'Fund'
-    },
-    {
-        id: 2,
-        name: 'Goal'
-    },
-    {
-        id: 3,
-        name: 'Basket'
-    },
-];
-
-
 export default function Portfolio(props) {
 
     // useSelector variable
@@ -140,7 +120,7 @@ export default function Portfolio(props) {
         console.log('redeem data type ::=>', data.type);
         let investment_type = data.type;
         if (type === 1) {   // type={1} => DETAIL-PAGE
-            if (investment_type == 'Goal') {  // navigate to dahsboard-detail => ['GOAL' || 'BASKET']
+            if (investment_type == 'Goal') {  // navigate to dashboard-detail => ['GOAL' || 'BASKET']
                 navigation.navigate('invested-goal-detail', {
                     investedCard: data,
                     type: investment_type
@@ -150,7 +130,7 @@ export default function Portfolio(props) {
                     investedCard: data,
                     type: investment_type
                 });
-            } else {    // navigate to dahsboard-detail => ['FUND']
+            } else {    // navigate to dasboard-detail => ['FUND']
                 navigation.navigate('invested-mf', {
                     investedCard: data,
                     type: investment_type

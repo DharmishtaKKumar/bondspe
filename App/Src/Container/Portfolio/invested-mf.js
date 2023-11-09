@@ -56,7 +56,7 @@ export default function InvestedMf(props) {
         navigation.navigate('investmentSummary', { mf_id: mfid, type: 'MF', is_invest_more: true });
     }
 
-    // API- get dashborad fund
+    // API- get dashboard fund
     const _dashboardFund = async () => {
         let get = false;
         let api = 'dashboard/fund';
@@ -66,7 +66,7 @@ export default function InvestedMf(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log("_dashboardFund || ", {params}, JSON.stringify(response));
+            console.log('dchbdhcbd', JSON.stringify(response))
             if (response.status_code == 200) {
                 setFundSummary(response.data);
             } else {

@@ -22,6 +22,7 @@ import { OrderFilterModal } from "../../Components/Modal";
 import { Statusbar } from "../../Components/Banner";
 import { ToastView } from "../../Components/Toast";
 import { EmptyScreen } from "../../Components/EmptyScreen";
+import { ActivityIndicators } from "../../Components/Activity-Indicator";
 
 
 // tab data
@@ -43,14 +44,17 @@ export default function OrdersListing(props) {
 
     // useState variable
     const [pageLoading, setPageLoadingStatus] = useState(true);
-    const [apiLoading, setAPILoadingStatus] = useState(false);
-    const [selectedTab, setSelectedTab] = useState(null);
+    const [apiLoading, setAPILoadingStatus] = useState(true);
+    const [loader, setLoader] = useState(true);
+    const [selectedTab, setSelectedTab] = useState(0);
     const [filterModalVisible, setFilterModalVisible] = useState(false);
     const [orderFilterData, setOrderFilterData] = useState(null);
     const [selectedFilterId, setSelectedFilterId] = useState(null);
     const [goalOrderList, setGoalOrderList] = useState([]);
     const [fundOrderList, setFundOrderList] = useState([]);
     const [type, setType] = useState();
+    const [basketOrderList, setBasketOrderList] = useState([]);
+    const [loading, setLoading] = useState(false);
 
     // handle default select tab
     useEffect(() => {
@@ -71,11 +75,13 @@ export default function OrdersListing(props) {
             _getOrderList();
             console.log('function 2 is working');
             _getFilterData();
+            // _getFilterData();
+            setSelectedFilterId(null)
         }
     }, [selectedTab])
 
     useEffect(() => {
-        if (!pageLoading ) {
+        if (pageLoading == false) {
             _getOrderList();
             console.log('function 3 is working');
         }
@@ -83,6 +89,7 @@ export default function OrdersListing(props) {
 
     //handling the selection of tab
     const _handleSelectTab = (id) => {
+        console.log('id', id)
         setSelectedTab(id);
     }
 
@@ -102,18 +109,34 @@ export default function OrdersListing(props) {
         let order_type = (selectedFilterId != null) ? [...selectedFilterId.order_type] : null;
         console.log('selected tab ::=>', selectedTab);
 
+        //1 // Fund level
+
+        //2 // Goal level
+
+        //3 // Growth Basket
+        let investment_type = 1;
+        if (selectedTab == 0) {
+            investment_type = 2;// Goal
+        } else if (selectedTab == 1) {
+            investment_type = 3;// Basket
+        } else {
+            investment_type = 1;// MF
+        }
+
+
         let is_get = false;
         let api = 'order/list';
         let params = {
-            investment_type: (selectedTab == 0) ? 2 : (selectedTab == 1) ? 3 : 1,      // 2=> Goal level  ||  1=> Fund level || 3=> Growth Basket
+            investment_type: investment_type,      // 2=> Goal level  ||  1=> Fund level || 3=> Growth Basket
             payment_status: payment_status,
             type: order_type
         };
 
 
         try {
+            setLoader(true);
             let response = await Service(is_get, api, params);
-            console.log("order-list ||", { params });
+            // console.log("order-list ||", { params }, { api }, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -123,6 +146,7 @@ export default function OrdersListing(props) {
                     let goal_list = data.length > 0 ? data.map(item => [...item.data]) : [];
                     let merged_goal_array = [].concat(...goal_list);
                     setGoalOrderList(merged_goal_array);
+                    // setGoalOrderList([...data]);
 
                 } else {
                     let fund_order_list = data.length > 0 ? data.map(item => [...item.data]) : [];
@@ -134,21 +158,26 @@ export default function OrdersListing(props) {
 
                 if (selectedTab == 0 || selectedTab == 1) {
                     setGoalOrderList([]);
+
+                } else if (selectedTab == 1) {
+                    setBasketOrderList([]);
                 } else {
                     setFundOrderList([]);
                 }
                 // Toast.show({ type: 'failure', text1: response.message });
                 setPageLoadingStatus(false);
             }
+            setLoader(false);
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);
             setPageLoadingStatus(false);
+            setLoader(false);
         }
     };
 
     // API : get order filter data
     async function _getFilterData() {
-        setAPILoadingStatus(true);
+        // setAPILoadingStatus(true);
         let is_get = true;
         let api = 'order/filter-data';
         let params = null
@@ -156,7 +185,7 @@ export default function OrdersListing(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            console.log("order-filter-dat ||", JSON.stringify(response, params));
+            // console.log("order-filter-dat ||", JSON.stringify(response, params));
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -203,13 +232,13 @@ export default function OrdersListing(props) {
                     :
                     <>
 
-
                         <View style={[Styles.paddingTop32, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween, Styles.paddingBottom4]}>
                             <Text style={[Styles.fontSize16, Styles.paddingTop2, Styles.poppinsMedium, Styles.lineHeight25, Styles.colorBlack]}>
                                 Recent orders
                             </Text>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _closeFilterModal(true)}
+                                disabled={loader}
                                 style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
                                 <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
                                     Filter
@@ -219,44 +248,143 @@ export default function OrdersListing(props) {
                                     size={CONSTANTS.Width24} />
                             </TouchableOpacity>
                         </View>
-
-                        <FlatList data={(selectedTab == 0 || selectedTab == 1) ? goalOrderList : fundOrderList}
-                            bounces={false}
-                            showsHorizontalScrollIndicator={false}
-                            showsVerticalScrollIndicator={false}
-                            style={[Styles.flexOne, Styles.paddingTop16]}
-                            contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
-                            overScrollMode="never"
-                            keyExtractor={(item, i) => `key-${i}`}
-                            renderItem={({ item, index }) => {
-                                return (
-                                    <View style={[Styles.flexOne]}>
-                                        {
-                                            selectedTab == 0 ?
-                                                <OrderCard data={item}
-                                                    icon={true} />
+                        {
+                            loader == true ? (
+                                <View style={[Styles.flexOne]}>
+                                    <ActivityIndicators />
+                                </View>
+                            ) : (
+                                <View style={[Styles.flexGrowOne, Styles.paddingTop16]}>
+                                    {
+                                        (selectedTab == 1) ?
+                                            <FlatList data={goalOrderList}
+                                                bounces={false}
+                                                showsHorizontalScrollIndicator={false}
+                                                showsVerticalScrollIndicator={false}
+                                                style={[Styles.flexOne, Styles.paddingTop16]}
+                                                contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
+                                                overScrollMode="never"
+                                                keyExtractor={(item, i) => `key-${i}`}
+                                                renderItem={({ item, index }) => {
+                                                    return (
+                                                        <View style={[Styles.flexOne]}>
+                                                            <OrderCard data={item}
+                                                                icon={true} />
+                                                        </View>
+                                                    )
+                                                }}
+                                                ListEmptyComponent={() => {
+                                                    return (
+                                                        <View style={[Styles.flexGrowOne]}>
+                                                            <EmptyScreen
+                                                                image={require("../../../Assets/images/empty_screen.png")}
+                                                                title={"No result found !"}
+                                                                message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                                                        </View>
+                                                    )
+                                                }}
+                                            />
+                                            :
+                                            (selectedTab == 2) ?
+                                                <FlatList data={basketOrderList}
+                                                    bounces={false}
+                                                    showsHorizontalScrollIndicator={false}
+                                                    showsVerticalScrollIndicator={false}
+                                                    style={[Styles.flexOne, Styles.paddingTop16]}
+                                                    contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
+                                                    overScrollMode="never"
+                                                    keyExtractor={(item, i) => `key-${i}`}
+                                                    renderItem={({ item, index }) => {
+                                                        return (
+                                                            <View style={[Styles.flexOne]}>
+                                                                <OrderCard data={[]} />
+                                                            </View>
+                                                        )
+                                                    }}
+                                                    ListEmptyComponent={() => {
+                                                        return (
+                                                            <View style={[Styles.flexGrowOne]}>
+                                                                <EmptyScreen
+                                                                    image={require("../../../Assets/images/empty_screen.png")}
+                                                                    title={"No result found !"}
+                                                                    message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                                                            </View>
+                                                        )
+                                                    }}
+                                                />
                                                 :
-                                                selectedTab == 1 ?
-                                                    <OrderCard data={item} />
-                                                    :
-                                                    <OrderCard data={item}
-                                                        fund={true} />
-                                        }
+                                                <FlatList data={fundOrderList}
+                                                    bounces={false}
+                                                    showsHorizontalScrollIndicator={false}
+                                                    showsVerticalScrollIndicator={false}
+                                                    style={[Styles.flexOne, Styles.paddingTop16]}
+                                                    contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
+                                                    overScrollMode="never"
+                                                    keyExtractor={(item, i) => `key-${i}`}
+                                                    renderItem={({ item, index }) => {
+                                                        return (
+                                                            <View style={[Styles.flexOne]}>
+                                                                <OrderCard data={item}
+                                                                    fund={true} />
+                                                            </View>
+                                                        )
+                                                    }}
+                                                    ListEmptyComponent={() => {
+                                                        return (
+                                                            <View style={[Styles.flexGrowOne]}>
+                                                                <EmptyScreen
+                                                                    image={require("../../../Assets/images/empty_screen.png")}
+                                                                    title={"No result found !"}
+                                                                    message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                                                            </View>
+                                                        )
+                                                    }}
+                                                />
+                                    }
+                                </View>
+                            )
+                        }
 
-                                    </View>
-                                )
-                            }}
-                            ListEmptyComponent={() => {
-                                return (
-                                    <View style={[Styles.flexGrowOne]}>
-                                        <EmptyScreen
-                                            image={require("../../../Assets/images/empty_screen.png")}
-                                            title={"No result found !"}
-                                            message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
-                                    </View>
-                                )
-                            }}
-                        />
+                        {/* // <FlatList data={fundOrderList}
+                                //     // data={(selectedTab == 0) ? goalOrderList : (selectedTab == 1) ? basketOrderList : fundOrderList}
+                                //     bounces={false}
+                                //     showsHorizontalScrollIndicator={false}
+                                //     showsVerticalScrollIndicator={false}
+                                //     style={[Styles.flexOne, Styles.paddingTop16]}
+                                //     contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
+                                //     overScrollMode="never"
+                                //     keyExtractor={(item, i) => `key-${i}`}
+                                //     renderItem={({ item, index }) => {
+                                //         return (
+                                //             <View style={[Styles.flexOne]}>
+                                //                 {
+                                //                     selectedTab == 0 ?
+                                //                         <OrderCard data={item}
+                                //                             icon={true} />
+                                //                         :
+                                //                         selectedTab == 1 ?
+                                //                             <OrderCard data={[]} />
+                                //                             :
+                                //                             <OrderCard data={item}
+                                //                                 fund={true} />
+                                //                 }
+
+                                //             </View>
+                                //         )
+                                //     }}
+                                //     ListEmptyComponent={() => {
+                                //         return (
+                                //             <View style={[Styles.flexGrowOne]}>
+                                //                 <EmptyScreen
+                                //                     image={require("../../../Assets/images/empty_screen.png")}
+                                //                     title={"No result found !"}
+                                //                     message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                                //             </View>
+                                //         )
+                                //     }}
+                                // /> */}
+
+
                     </>
             }
 
