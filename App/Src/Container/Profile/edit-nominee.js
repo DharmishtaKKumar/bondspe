@@ -30,8 +30,8 @@ export default function EditNominee(props) {
     const [apiLoading, setApiLoading] = useState(false);
     const [successModal, setSuccessModal] = useState(false);
     const [failureModal, setFailureModal] = useState(false);
-    const [nominee, setNominee] = useState(props.route.params.nomineeData);
-    const [nomineeLength, setNomineeLength] = useState(props.route.params.nomineeData.length);
+    const [nominee, setNominee] = useState(props.route.params.nomineeData);  //previous nominee data
+    const [nomineeLength, setNomineeLength] = useState(props.route.params.nomineeData.length);  //updated nominee length 
     const [userGeneralData, setUserGeneralData] = useState(Store.getState().Reducer.USER_KYC_DATA);
     const [nomineeErrors, setNomineeErrors] = useState([]);
     const [optInNominee, setOptInNominee] = useState(1);
@@ -39,7 +39,11 @@ export default function EditNominee(props) {
     const [isNomineeAvaliable, setIsNomineeAvailbale] = useState(false);
     const [otp, setOtp] = useState('');
 
-    
+    useEffect(() => {
+        console.log('nomineee', nominee);
+        console.log('nominedata', props.route.params.nomineeData);
+    })
+
     //handling close icon
     const _onClose = () => {
         navigation.goBack();
@@ -127,15 +131,26 @@ export default function EditNominee(props) {
 
     //handling update button
     const _handleUpdate = () => {
+        // Call 2FA OTP always
+        // Show redeem-otp modal
+        // pass data 
+        // call upsert API
+        // reload profile
+        // shpw success ot failiure 
+
         const is_valid = validateFields();
-        console.log('nomineedncdjndjc', nomineeLength, nominee.length)
+        console.log('nominee length', nomineeLength, nominee.length)
         if (is_valid == true) {
-            if (nomineeLength != nominee.length) {
+            console.log('dncdcndjc');
+            if ( nominee != props.route.params.nomineeData) {
+              
                 _requestOtp();
-                setNomineeOtpModal(true)
-            } else {
-                _updateNominee();
+                // setNomineeOtpModal(true);
+                // _updateNominee();
             }
+            // } else {
+            //     _updateNominee();
+            // }
         }
     }
 
@@ -149,12 +164,12 @@ export default function EditNominee(props) {
     //handle close button
     const _handleClose = () => {
         setFailureModal(true);
+        // navigation.goBack();
     }
 
     //handling failure modal
     function _handleFailureModal() {
         setFailureModal(false);
-        navigation.goBack();
     }
 
     // handel nominee success updation modal
@@ -218,6 +233,7 @@ export default function EditNominee(props) {
             console.log("otp", response);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
+                setNomineeOtpModal(true);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
@@ -265,6 +281,7 @@ export default function EditNominee(props) {
                 console.log('profile', JSON.stringify(profile))
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
+                setFailureModal(true);
             }
             setApiLoading(false);
         } catch (err) {
@@ -389,6 +406,7 @@ export default function EditNominee(props) {
             {
                 (failureModal) &&
                 <KYCStatusModal show={failureModal}
+                    type={2}
                     status={2} // 1- Success, 2- Failure
                     kycStatus={true} // kyc complaint or not
                     onSelect={_handleFailureModal}

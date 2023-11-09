@@ -334,7 +334,7 @@ export default function Portfolio(props) {
                                     </View>
 
                                     {
-                                        (dashboardSummary.processing_amount != undefined && dashboardSummary.processing_amount?.total > 0) &&
+                                        (dashboardSummary != null && dashboardSummary.processing_amount != undefined && dashboardSummary.processing_amount?.total > 0) &&
                                         <View>
                                             <ProcessingCard data={dashboardSummary.processing_amount} />
                                         </View>
