@@ -14,6 +14,7 @@ import Toast from 'react-native-toast-message';
 import { useSelector } from 'react-redux';
 
 
+
 // manual import
 import { Service } from '../../../Service';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
@@ -27,7 +28,8 @@ import { SIPDatesModal } from '../../Components/Modal';
 import { ToastView } from '../../Components/Toast';
 import { _get2FAOtp, _setGoal } from '../../../Helper/api';
 import { InvestmentDetailCard } from '../../Components/Cards';
-import { select } from 'redux-saga/effects';
+import { _getSignupProgress } from '../../../Helper';
+
 
 // tab bar data 
 const TAB_DATA = [
@@ -134,6 +136,8 @@ export default function InvestmentSummary(props) {
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
             setPageLoadingStatus(true);
+
+            console.log('type of goal ::=>', type);
             if (type === 'MF') {
                 _getMFSummary(fundId);
             } else if (type === 'Goal') {
@@ -208,17 +212,12 @@ export default function InvestmentSummary(props) {
             setSip(props.route.params.sip ? String(props.route.params.sip) : '');
             setLumpsum(props.route.params.lumpsum ? String(props.route.params.lumpsum) : '');
         } else if (type === 'Goal') {
-            setSip(summaryData.sip.amount);
-            if (summaryData.lumpsum != null) {
-                setLumpsum(summaryData.lumpsum.amount);
-            }
+            // setSip(summaryData.sip.amount);
+            // if (summaryData.lumpsum != null) {
+            //     setLumpsum(summaryData.lumpsum.amount);
+            // }
         }
 
-        // if (id == 1) {
-        //     setLumpsumInvestmentStatus(true);
-        // } else {
-        //     setLumpsumInvestmentStatus(false);
-        // }
     }
 
     // handle amount selection
@@ -335,7 +334,7 @@ export default function InvestmentSummary(props) {
         };
 
         if (selectedTab == 0 && hideSIP === false) {
-            if (String(sip).trim().length == 0) {
+            if (Number(sip) == 0) {
                 setSipError('SIP amount is required');
                 return false;
             }
@@ -344,7 +343,7 @@ export default function InvestmentSummary(props) {
                 return false;
             }
         } else {
-            if (String(lumpsum).trim().length == 0) {
+            if (Number(lumpsum) == 0) {
                 setLumpsumError('Lumpsum amount is required');
                 return false;
             }
@@ -353,7 +352,7 @@ export default function InvestmentSummary(props) {
                 return false;
             }
         }
-        
+
         if (selectedTab == 0 && mandate == true || selectedTab == 1 || hideSIP === true) {
             if (otp.length == 0) {
                 setOtpError('OTP is required');
@@ -378,16 +377,16 @@ export default function InvestmentSummary(props) {
         }
 
         if (type == 'Basket') {
-            params.basket_id= id
+            params.basket_id = id
         };
 
         if (type == 'Goal') {
-            params.goal_id= id
+            params.goal_id = id
         };
 
         try {
             let response = await Service(is_get, api, params);
-            console.log("reInvest | goal || summary ==>>", {params}, JSON.stringify(response));
+            console.log("reInvest | goal || summary ==>>", { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
                 setSummaryData(data);
@@ -502,8 +501,8 @@ export default function InvestmentSummary(props) {
 
     // API - set goal
     async function _setGoalInvestment() {
-        let lumpsum_amount= lumpsum ? lumpsum : 0;
-        let sip_amount= sip ? sip : 0;
+        let lumpsum_amount = lumpsum ? lumpsum : 0;
+        let sip_amount = sip ? sip : 0;
 
         params = {
             "general_data": {
@@ -525,7 +524,7 @@ export default function InvestmentSummary(props) {
         }
         try {
             let response = await _setGoal(params);
-            // console.log("par ||=>", {params},JSON.stringify(response));
+            console.log("par ||=>", { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 _investInGoal() // calling invest goal api
             } else {
@@ -542,28 +541,25 @@ export default function InvestmentSummary(props) {
 
     // API - set goal
     async function _investInGoal() {
-        let lumpsum_amount= lumpsum ? lumpsum : 0;
-        let sip_amount= sip ? sip : 0;
+        let lumpsum_amount = lumpsum ? { amount: lumpsum } : null;
+        let sip_amount = sip ? { amount: sip, date: sipDate } : null;
         let get = false;
         let api = 'goal/invest';
         let params = {
             goal_id: goalId,
             payment_type: (paymentMethod == 1) ? "NETBANKING" : "UPI",
             otp: otp,
-            lumpsum: {amount: lumpsum_amount},
+            lumpsum: lumpsum_amount,
             type: isReInvest,// null => For initial investment  || REINVEST => For reinvesting (Only for lumpsum)
         }
 
         if (isReInvest == null) {   // including SIP for Normal Investment
-            params.sip = {
-                amount: sip_amount,
-                date: sipDate,
-            }
+            params.sip = sip_amount
         }
 
         try {
             let response = await Service(get, api, params);
-            console.log("invest in goal ||", {params}, JSON.stringify(response));
+            console.log("invest in goal ||", { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
@@ -588,8 +584,8 @@ export default function InvestmentSummary(props) {
 
     // API - submit fund investment
     async function _investinMF() {
-        let lumpsum_amount= lumpsum ? lumpsum : 0;
-        let sip_amount= sip ? sip : 0;
+        let lumpsum_amount = lumpsum ? lumpsum : 0;
+        let sip_amount = sip ? sip : 0;
 
         let get = false;
         let api = 'mf/invest';
@@ -615,7 +611,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log('RES | FUND |', {params}, JSON.stringify(response));
+            console.log('RES | FUND |', {params}, JSON.stringify(response));
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
@@ -639,8 +635,8 @@ export default function InvestmentSummary(props) {
 
     // API - submit basket investment
     async function _investInBasket() {
-        let lumpsum_amount= lumpsum ? lumpsum : 0;
-        let sip_amount= sip ? sip : 0;
+        let lumpsum_amount = lumpsum ? lumpsum : null;
+        let sip_amount = sip ? sip : null;
 
         let get = false;
         let api = 'baskets/invest';
@@ -648,7 +644,7 @@ export default function InvestmentSummary(props) {
             payment_type: (paymentMethod == 1) ? "NETBANKING" : "UPI",
             otp: otp,
             basket_id: basketId,
-            lumpsum: {amount: lumpsum_amount},
+            lumpsum: { amount: lumpsum_amount },
             type: isReInvest,  // null => For initial investment  || REINVEST => For reinvesting (Only for lumpsum)
         }
 
@@ -661,7 +657,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log('RES | BASKET |', {params}, JSON.stringify(response));
+            console.log('RES | BASKET |', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
@@ -969,7 +965,7 @@ export default function InvestmentSummary(props) {
 
                                         </Fragment>
                                 }
-                                < View style={[Styles.paddingHorizontal16, Styles.marginVertical16]}>
+                                <View style={[Styles.paddingHorizontal16, Styles.marginVertical16]}>
                                     <PrimaryButton label={(mandate === false && selectedTab == 0 && hideSIP === false) ? "Create mandate" 
                                                             : (isReInvest == null && (type === 'Goal' || type === 'Basket')) ? "Invest now"
                                                             : (selectedTab == 1 || hideSIP === true) ? "Invest lumpsum" 

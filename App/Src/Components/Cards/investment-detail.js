@@ -10,6 +10,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { View, Text, Image } from 'react-native';
+import { _formatToRupees } from '../../../Helper';
+
 
 // manual import
 import { Styles } from '../../../Theme';
@@ -74,7 +76,7 @@ export default function InvestmentDetailCard(props) {
                                     <Text style={[Styles.interSemiBold,]}>
                                          ₹{' '}
                                     </Text>
-                                    {data.min_investment.min_invest}
+                                    {_formatToRupees(data.min_investment.min_invest)}
                                 </Text>
                             </View>
 

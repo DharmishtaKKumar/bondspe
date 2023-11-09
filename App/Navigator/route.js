@@ -216,6 +216,7 @@ function Tabs() {
 // login stack
 function Login() {
     return (
+        
         <Stack.Navigator headerShown='none'>
             <Stack.Screen name='login'
                 component={login}
@@ -259,13 +260,19 @@ function Login() {
                     gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
+            <Stack.Screen name='connectivityError'
+                component={ConnectivityError}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
         </Stack.Navigator>
     )
 }
 
 // unlock function 
 function Unlock() {
-    // console.log('Form Unlock stack!!!')
+    console.log('Form Unlock stack!!!')
     return (
         <Stack.Navigator headerShown='none'
             initialRouteName='unlock'>
@@ -306,6 +313,12 @@ function Unlock() {
                 }} />
             <Stack.Screen name='loginsignup'
                 component={login}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+            <Stack.Screen name='connectivityError'
+                component={ConnectivityError}
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS

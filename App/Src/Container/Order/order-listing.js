@@ -44,29 +44,41 @@ export default function OrdersListing(props) {
     // useState variable
     const [pageLoading, setPageLoadingStatus] = useState(true);
     const [apiLoading, setAPILoadingStatus] = useState(false);
-    const [selectedTab, setSelectedTab] = useState(0);
+    const [selectedTab, setSelectedTab] = useState(null);
     const [filterModalVisible, setFilterModalVisible] = useState(false);
     const [orderFilterData, setOrderFilterData] = useState(null);
     const [selectedFilterId, setSelectedFilterId] = useState(null);
     const [goalOrderList, setGoalOrderList] = useState([]);
     const [fundOrderList, setFundOrderList] = useState([]);
+    const [type, setType] = useState();
 
+    // handle default select tab
     useEffect(() => {
-        setPageLoadingStatus(true);
-        _getOrderList();
-        _getFilterData();
+        let default_type = (props.route.params?.type) ? props.route.params.type : 'Goal';
+        console.log('default_type ::=>', default_type);
+        if (default_type == 'Goal') {
+            setSelectedTab(0);
+        } else if (default_type == 'Basket') {
+            setSelectedTab(1);
+        } else {
+            setSelectedTab(2);
+        }
     }, []);
 
     useEffect(() => {
-        if (!pageLoading) {
+        if (selectedTab != null) {
             setPageLoadingStatus(true);
             _getOrderList();
+            console.log('function 2 is working');
             _getFilterData();
         }
     }, [selectedTab])
 
     useEffect(() => {
-        _getOrderList();
+        if (!pageLoading ) {
+            _getOrderList();
+            console.log('function 3 is working');
+        }
     }, [selectedFilterId])
 
     //handling the selection of tab
@@ -88,11 +100,12 @@ export default function OrdersListing(props) {
     async function _getOrderList() {
         let payment_status = (selectedFilterId != null) ? [...selectedFilterId.payment_status] : null;
         let order_type = (selectedFilterId != null) ? [...selectedFilterId.order_type] : null;
+        console.log('selected tab ::=>', selectedTab);
 
         let is_get = false;
         let api = 'order/list';
         let params = {
-            investment_type: (selectedTab == 0) ? 2 : 1,      // 2=> Goal level  ||  1=> Fund level || 3=> Growth Basket
+            investment_type: (selectedTab == 0) ? 2 : (selectedTab == 1) ? 3 : 1,      // 2=> Goal level  ||  1=> Fund level || 3=> Growth Basket
             payment_status: payment_status,
             type: order_type
         };
@@ -100,13 +113,13 @@ export default function OrdersListing(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            console.log("order-list ||", { params }, { api }, JSON.stringify(response));
+            console.log("order-list ||", { params });
 
             if (response.status_code == 200) {
                 let data = response.data;
 
 
-                if (selectedTab == 0) {
+                if (selectedTab == 0 || selectedTab == 1) {
                     let goal_list = data.length > 0 ? data.map(item => [...item.data]) : [];
                     let merged_goal_array = [].concat(...goal_list);
                     setGoalOrderList(merged_goal_array);
@@ -119,7 +132,7 @@ export default function OrdersListing(props) {
                 setPageLoadingStatus(false);
             } else if (response.status_code == 400) {
 
-                if (selectedTab == 0) {
+                if (selectedTab == 0 || selectedTab == 1) {
                     setGoalOrderList([]);
                 } else {
                     setFundOrderList([]);
@@ -207,7 +220,7 @@ export default function OrdersListing(props) {
                             </TouchableOpacity>
                         </View>
 
-                        <FlatList data={(selectedTab == 0) ? goalOrderList : fundOrderList}
+                        <FlatList data={(selectedTab == 0 || selectedTab == 1) ? goalOrderList : fundOrderList}
                             bounces={false}
                             showsHorizontalScrollIndicator={false}
                             showsVerticalScrollIndicator={false}
@@ -224,7 +237,7 @@ export default function OrdersListing(props) {
                                                     icon={true} />
                                                 :
                                                 selectedTab == 1 ?
-                                                    <OrderCard data={[]} />
+                                                    <OrderCard data={item} />
                                                     :
                                                     <OrderCard data={item}
                                                         fund={true} />

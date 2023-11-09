@@ -10,11 +10,14 @@
 import React, { useState, useEffect } from "react";
 import { View, Text, Modal, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, Keyboard } from 'react-native';
 import { useSelector } from 'react-redux';
+import Toast from 'react-native-toast-message';
 
 // manual import
 import { OTPInput } from "../FormElement";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { SecondaryButton, PrimaryButton } from "../Button";
+import { ToastView } from "../../Components/Toast";
+import { _get2FAOtp } from '../../../Helper';
 
 
 export default function VerifyRedeemOTPModal(props) {
@@ -31,8 +34,26 @@ export default function VerifyRedeemOTPModal(props) {
     const [apiLoading, setApiLoading] = useState(false);
     const [second, setSecond] = useState(0);
     const [usePhoneNumber, setUserPhoneNumber] = useState(CUSTOMER_PHONE_NUMBER);
+    const [type, setType] = useState(props.type);
+    const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
 
     useEffect(() => {
+        const keyboardWillShowListener = Keyboard.addListener("keyboardDidShow", (e) => {
+            setKeyboardOffsetHeight(e.endCoordinates.height);
+        });
+
+        const keyboardWillHideListener = Keyboard.addListener("keyboardDidHide", () => {
+            setKeyboardOffsetHeight(0);
+        });
+
+        return () => {
+            keyboardWillHideListener.remove();
+            keyboardWillShowListener.remove();
+        };
+    }, []);
+
+    useEffect(() => {
+        _requestOtp(type);
         setApiLoading(false);
         setSecond(30);
     }, [props.show]);
@@ -70,7 +91,6 @@ export default function VerifyRedeemOTPModal(props) {
 
     // sample handle button function 
     function _handleRedeem(status) {
-        console.log('this redeem status ::=>', status);
         if (status == true) {
             Keyboard.dismiss();
             let valid = _validateFields();
@@ -80,7 +100,7 @@ export default function VerifyRedeemOTPModal(props) {
             }
         } else {
             setSecond(30);
-            props.onPress({ status });
+            _requestOtp(type);
         }
     }
 
@@ -90,6 +110,28 @@ export default function VerifyRedeemOTPModal(props) {
     }
 
 
+
+
+    // API - get otp
+    async function _requestOtp(type) {
+        try {
+            let response = await _get2FAOtp(type);
+            console.log('request otp response ::=>', response);
+            if (response.status_code == 200) {
+                Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setTimeout(() => {
+                setApiLoading(false);
+            }, 500);
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
+    };
+
+
     return (
         <Modal statusBarTranslucent
             animationType={"fade"}
@@ -97,15 +139,15 @@ export default function VerifyRedeemOTPModal(props) {
             visible={modalVisible}
             onRequestClose={() => _onClose(true)} >
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-                enabled={true}
-                style={[Styles.flexOne, Styles.backgroundColorBlur, Styles.fullHeight, { bottom: 0 }]}
+            <TouchableWithoutFeedback onPress={() => _onClose(true)}>
+                <View style={[Styles.backgroundColorBlur, Styles.flexOne]} />
+            </TouchableWithoutFeedback>
+
+
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+                enabled={keyBoardOffsetHeight != 0}
+                style={[Styles.flexOne, Styles.backgroundColorBlur]}
                 keyboardShouldPersistTaps={'always'}>
-
-                <TouchableWithoutFeedback onPress={() => _onClose(true)}>
-                    <View style={[Styles.backgroundColorBlur, Styles.flexOne]} />
-                </TouchableWithoutFeedback>
-
 
 
                 <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
@@ -153,7 +195,7 @@ export default function VerifyRedeemOTPModal(props) {
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _handleRedeem(false)}
                                 disabled={second > 0}>
-                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight26, Styles.underLine,Styles.paddingRight16, (second > 0) ? Styles.colorLightBlack : Styles.colorBlue]}>
+                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight26, Styles.underLine, Styles.paddingRight16, (second > 0) ? Styles.colorLightBlack : Styles.colorBlue]}>
                                     Re-send OTP
                                 </Text>
                             </TouchableOpacity>
@@ -180,6 +222,9 @@ export default function VerifyRedeemOTPModal(props) {
                         </View>
                     </View>
                 </View>
+
+                {/* toast view */}
+                <ToastView />
             </KeyboardAvoidingView>
         </Modal >
     )

@@ -133,7 +133,7 @@ export default function InvestedGoalDetail(props) {
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 style={[Styles.padding16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}
-                onPress={() => _handleOrder()}>
+                onPress={[]}>
                 <View style={[Styles.row, Styles.spaceBetween]}>
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.center, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.backgroundColorOrangeYellowLight]}>
                         <Icon name={'clock'}

@@ -636,7 +636,7 @@ export default function PersonalDetails(props) {
             let response = await Service(is_get, api, params);
             console.log(' RES personal-details ||', {params}, JSON.stringify(response));
             if (response.status_code == 200) {
-                let update_signup_progress = await _getSignupProgress();
+                let update_signup_progress = await _authStatus();
                 navigation.navigate('addressDetail', { status: isKycComplaint });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
