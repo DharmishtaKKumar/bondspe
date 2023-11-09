@@ -306,7 +306,7 @@ export default function Portfolio(props) {
                     :
                     <View style={[Styles.flexOne]}>
                         {
-                            (pageLoading) ?
+                            (pageLoading || dashboardSummary == null) ?
                                 <View style={[Styles.flexOne, Styles.center]}>
                                     <ActivityIndicator color={COLORS.BLUE}
                                         size={CONSTANTS.Width24} />
@@ -329,12 +329,19 @@ export default function Portfolio(props) {
 
 
                                     {/* investment summary card */}
-                                    <View style={[Styles.paddingHorizontal16]}>
-                                        <InvestmentSummaryCard data={dashboardSummary} />
-                                    </View>
+                                    {
+                                        (dashboardSummary != null) &&
+                                            <View style={[Styles.paddingHorizontal16]}>
+                                                <InvestmentSummaryCard data={dashboardSummary} />
+                                            </View>
+                                    }
 
                                     {
+<<<<<<< HEAD
                                         (dashboardSummary != null && dashboardSummary.processing_amount != undefined && dashboardSummary.processing_amount?.total > 0) &&
+=======
+                                        ((dashboardSummary != null) && (dashboardSummary.processing_amount != undefined) && (dashboardSummary.processing_amount?.total > 0)) &&
+>>>>>>> c012bbcee7dbde8718106f37bb8353bb79d7977a
                                         <View>
                                             <ProcessingCard data={dashboardSummary.processing_amount} />
                                         </View>
