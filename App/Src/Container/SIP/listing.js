@@ -19,7 +19,6 @@ import { CustomHeader, CustomTab } from "../../Components/Header";
 import { CancelledSIPCard, ExecutedSIPCard, InvestedSipCard } from "../../Components/Cards";
 import { EmptyScreen } from "../../Components/EmptyScreen";
 import { Statusbar } from "../../Components/Banner";
-import { ToastView } from "../../Components/Toast";
 
 // tab data
 const TAB_DATA = [
@@ -464,8 +463,6 @@ export default function Listing() {
                     </View>
             }
 
-            {/* toast view */}
-            <ToastView />
         </SafeAreaView>
     )
 }

@@ -25,7 +25,6 @@ import { AmountChip, Chip } from '../../Components/Chip';
 import { PrimaryButton } from '../../Components/Button';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { SIPDatesModal } from '../../Components/Modal';
-import { ToastView } from '../../Components/Toast';
 import { _get2FAOtp, _setGoal } from '../../../Helper/api';
 import { InvestmentDetailCard } from '../../Components/Cards';
 import { _getSignupProgress } from '../../../Helper';
@@ -124,6 +123,8 @@ export default function InvestmentSummary(props) {
     const [paymentMethod, setPaymentMethod] = useState(0);
     const [hideSIP, setHideSIP] = useState(false);
     const [createMandate, setCreateMandate] = useState(props.route.params.create_mandate ? true : false);
+    const [minLumpsumValue, setMinLumpsumValue] = useState('0');
+    const [minSipValue, setMinSipValue] = useState('0');
 
     const [summaryData, setSummaryData] = useState('');
     const [fundId, setFundId] = useState(props.route.params.mf_id ? props.route.params.mf_id : null);
@@ -345,7 +346,7 @@ export default function InvestmentSummary(props) {
                     return false;
                 }
                 if (Number(sip) < Number(min_sip)) {
-                    setSipError(`Minimum SIP amount of ${min_sip} required`);
+                    setSipError(`Minimum SIP amount of ₹ ${min_sip} required`);
                     return false;
                 }
             } else {
@@ -354,7 +355,7 @@ export default function InvestmentSummary(props) {
                     return false;
                 }
                 if (Number(lumpsum) < Number(min_lumpsum)) {
-                    setLumpsumError(`Minimum Lumpsum amount of ${min_lumpsum} required`);
+                    setLumpsumError(`Minimum Lumpsum amount of ₹ ${min_lumpsum} required`);
                     return false;
                 }
             }
@@ -383,10 +384,6 @@ export default function InvestmentSummary(props) {
 
         }
 
-        // if (type == 'Basket') {
-        //     params.basket_id = id
-        // };
-
         if (type == 'Goal') {
             params.goal_id = id
         };
@@ -402,6 +399,9 @@ export default function InvestmentSummary(props) {
                 setPaymentMethod(data.payment_types[0].id); // default item in the payment method
                 setSip(data.sip.amount);
                 setLumpsum(data.lumpsum.amount);
+                setMinLumpsumValue(data.min_investment?.min_invest);
+                setMinSipValue(data.min_investment?.min_invest_sip);
+
                 // convert SIP to array of strings
                 let sip_date = data.sip_dates;
                 let sip_date_array = sip_date.split(",").map(Number);
@@ -438,6 +438,9 @@ export default function InvestmentSummary(props) {
                 setPaymentMethod(data.payment_types[0].id); // default item in the payment method
                 setSip(data.sip.amount);
                 setLumpsum(data.lumpsum.amount);
+                setMinLumpsumValue(data.min_investment?.min_invest);
+                setMinSipValue(data.min_investment?.min_invest_sip);
+
                 // convert SIP to array of strings
                 let sip_date = data.sip_dates;
                 let sip_date_array = sip_date.split(",").map(Number);
@@ -473,6 +476,8 @@ export default function InvestmentSummary(props) {
                 let sip_date = data.sip_dates;
                 let sip_date_array = sip_date.split(",").map(Number);
                 setMinInvest(data.min_investment);
+                setMinLumpsumValue(data.min_investment.lumpsum);
+                setMinSipValue(data.min_investment.sip);
                 setSipDatesAllowed(sip_date_array);
                 setPageLoadingStatus(false);
 
@@ -828,7 +833,7 @@ export default function InvestmentSummary(props) {
                                         <AmountTextInput id={(selectedTab == 0 && hideSIP === false) ? 'sip' : 'lumpsum'}
                                             type={1}
                                             label={(selectedTab == 0 && hideSIP === false) ? 'SIP amount' : 'Lumpsum amount'}
-                                            placeHolder={(selectedTab == 0 && hideSIP === false) ? String(summaryData.min_investment?.min_invest_sip) : String(summaryData.min_investment?.min_invest) }
+                                            placeHolder={(selectedTab == 0 && hideSIP === false) ? String(minSipValue) : String(minLumpsumValue) }
                                             value={(selectedTab == 0 && hideSIP === false) ? sip : lumpsum}
                                             error={(selectedTab == 0 && hideSIP === false) ? sipError : lumpsumError}
                                             focusId={focusId}
@@ -1022,9 +1027,6 @@ export default function InvestmentSummary(props) {
                 }
 
             </KeyboardAvoidingView>
-
-            {/* toast view */}
-            <ToastView />
 
         </SafeAreaView >
     )

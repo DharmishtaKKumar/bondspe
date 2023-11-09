@@ -25,7 +25,6 @@ import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
-import { ToastView } from "../../Components/Toast";
 
 export default function Unlock(props) {
 
@@ -278,8 +277,6 @@ export default function Unlock(props) {
                                 size={'small'} />
                         </View>
                 }
-                {/* toast View */}
-                <ToastView />
             </KeyboardAvoidingView>
         </SafeAreaView >
     )

@@ -26,8 +26,6 @@ import { Statusbar } from "../../Components/Banner";
 import { Service } from "../../../Service";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 import { FundPortfolio } from "../Other";
-import { ToastView } from '../../Components/Toast';
-
 
 // fund tab data
 const FUND_TAB_DATA = [
@@ -160,14 +158,14 @@ function FundDetail(props) {
     const validateField = () => {
         let min_lumpsum = fundData.min_investment.min_invest;
         let min_sip = fundData.min_investment?.min_invest_sip;
-
+        // console.log("min|| ", {min_lumpsum}, {min_sip}, {sip}, {lumpsum});
         if (selectedCalculatorTab == 0) {
             if (String(sip).trim().length == 0) {
                 setSIPError('SIP amount is required');
                 return false;
             }
             if (Number(sip) < Number(min_sip)) {
-                setSIPError(`Minimum SIP amount of ${min_sip} required`);
+                setSIPError(`Minimum SIP amount of ₹ ${min_sip} required`);
                 return false;
             }
         } else {
@@ -176,7 +174,7 @@ function FundDetail(props) {
                 return false;
             }
             if (Number(lumpsum) < Number(min_lumpsum)) {
-                setLumpsumError(`Minimum Lumpsum amount of ${min_lumpsum} required`);
+                setLumpsumError(`Minimum Lumpsum amount of ₹ ${min_lumpsum} required`);
                 return false;
             }
         }
@@ -627,9 +625,6 @@ function FundDetail(props) {
                     show={portfolioVisible}
                     onClose={() => _handlePortfolioModalVisible(false)} />
             }
-
-            {/* toast view */}
-            <ToastView />
 
         </SafeAreaView >
     )

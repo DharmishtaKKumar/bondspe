@@ -16,7 +16,7 @@ import Toast from 'react-native-toast-message';
 import { Styles, CONSTANTS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { CustomHeader } from "../../Components/Header";
-import { AmountTextInput, CustomerSlider, SectionTitle, Switch } from "../../Components/FormElement";
+import { AmountTextInput, CustomerSlider, SectionTitle, Switch, RadioGroup } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { _formatToRupees } from "../../../Helper/converter";
 import { FundAllocationCard } from "../../Components/Cards";
@@ -24,7 +24,6 @@ import { RiskometerChart } from "../../Components/Chart";
 import { MFTable } from "../../Components/Table";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 import { _getGoalDetail, _setGoal } from "../../../Helper/api";
-import { ToastView } from '../../Components/Toast';
 
 
 // guage chart data
@@ -48,6 +47,18 @@ const GUAGE_CHART_DATA = [
         data: { label: `high` }
     }
 ];
+
+// lumpsum selection data
+const ALLOCATION_OPTIONS = [
+    {
+        id: 1,
+        label: 'SIP'
+    },
+    {
+        id: 2,
+        label: 'Lumpsum'
+    },
+]
 
 
 export default function GoalSummary(props) {
@@ -73,7 +84,7 @@ export default function GoalSummary(props) {
     const [sipAmountError, setSipAmountError] = useState('');
     const [lumpsumAmountError, setLumpsumAmountError] = useState('');
     const [riskScoreValue, setRiskScoreValue] = useState('');
-    const [selectSip, setSelectSip] = useState(true);
+    const [selectAllocationId, setSelectAllocationId] = useState(1);
     const [mfTableData, setMfTableData] = useState([]);
 
     // initial get goal data
@@ -88,14 +99,14 @@ export default function GoalSummary(props) {
         let data = goalData.suggestion?.data[0].data;
         if (data?.length > 0) {
             for (let i = 0; i < data.length; i++) {
-                let total_amount = (selectSip == true || selectSip == false && lumpsumAmount == 0) ? sipAmount : lumpsumAmount;
+                let total_amount = (selectAllocationId === 1 || selectAllocationId === 2 && lumpsumAmount == 0) ? sipAmount : lumpsumAmount;
                 let amount = (total_amount / 100) * data[i].allocation;
                 amount = amount.toFixed(2);
                 let new_data = { ...data[i], amount: amount };
                 setMfTableData([new_data]);
             }
         }
-    }, [goalData, sipAmount, lumpsumAmount, selectSip]);
+    }, [goalData, sipAmount, lumpsumAmount, selectAllocationId]);
 
     // text input functions for focus
     const _onFocusAnimation = (data) => {
@@ -134,8 +145,8 @@ export default function GoalSummary(props) {
     }
 
     // handle toggle button
-    function _handleChange() {
-        setSelectSip(!selectSip);
+    function _handleChange(item) {
+        setSelectAllocationId(item);
     }
 
     // validate field
@@ -398,7 +409,7 @@ export default function GoalSummary(props) {
 
 
                                                 {/* title */}
-                                                <SectionTitle style={[Styles.marginTop16]}
+                                                <SectionTitle style={[Styles.marginTop16, Styles.marginHorizontal0]}
                                                     title={'Allocations based on your risk score'} />
 
                                                 {/* Progress Bar */}
@@ -411,16 +422,28 @@ export default function GoalSummary(props) {
                                                 {
                                                     (Number(lumpsumAmount) != 0) &&
                                                     <View style={[Styles.paddingTop16]}>
-                                                        <SectionTitle title={'Fund allocations'} />
+                                                        <SectionTitle title={'Fund allocations'} 
+                                                            style={[Styles.marginHorizontal0]}/>
 
-                                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween,
-                                                        Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite]}>
-                                                            <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack]}>
+                                                        {/* <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween,
+                                                        Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite]}> */}
+                                                            {/* <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack]}>
                                                                 Fund allocations
-                                                            </Text>
-                                                            <Switch active={selectSip} // true or false
+                                                            </Text> */}
+                                                            {/* <Switch active={selectAllocationId} // true or false
                                                                 onChange={_handleChange} />
-                                                        </View>
+                                                             */}
+
+                                                            <RadioGroup
+                                                                data={ALLOCATION_OPTIONS}
+                                                                // type={2}
+                                                                // label={"Are you wish to put a lumpsum amount now?"}
+                                                                // addMargin={true}
+                                                                wrapperStyle={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginTopMinus2, Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite]}
+                                                                selectedItem={selectAllocationId}
+                                                                onSelectItem={_handleChange} 
+                                                                />
+                                                        {/* </View> */}
                                                     </View>
                                                 }
 
@@ -448,13 +471,7 @@ export default function GoalSummary(props) {
                         }
                     </Fragment>
                 </ScrollView>
-
-                {/* toast view */}
-                <ToastView />
-
             </KeyboardAvoidingView>
-
-
         </SafeAreaView>
     )
 }

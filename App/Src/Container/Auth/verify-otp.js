@@ -20,7 +20,6 @@ import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
-import { ToastView } from "../../Components/Toast";
 
 export default function VerifyOtp(props) {
 
@@ -258,9 +257,6 @@ export default function VerifyOtp(props) {
                     </View>
                 </View>
             </KeyboardAvoidingView>
-
-            {/* toast View */}
-            <ToastView />
         </SafeAreaView >
     )
 }

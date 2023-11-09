@@ -2,18 +2,20 @@
  *   File : kyc-status.js
  *   Author URI : https://evoqins.com
  *   Description : kyc-status modal
- *   Integrations : null
+ *   Integrations : react-native-toast-message
  *   Version : v1.1
  */
 
 import React, { useEffect, useState } from "react";
 import { View, Text, Modal, ImageBackground, Image } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
+import Toast from "react-native-toast-message";
 
 
 // manual import
 import { Styles } from "../../../Theme";
 import { PrimaryButton } from "../Button";
+import { toastConfig } from "../../../Navigator/route";
 
 export default function KYCStatusModal(props) {
 
@@ -98,6 +100,12 @@ export default function KYCStatusModal(props) {
                     </ImageBackground>
                 </View>
             </View>
+            
+            <Toast position='bottom'
+                bottomOffset={20}
+                config={toastConfig}
+                autoHide={true}
+                onPress={() => Toast.hide()} />
         </Modal>
     )
 }

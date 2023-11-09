@@ -25,7 +25,6 @@ import { BasketInfoModal } from "../../Components/Modal";
 import { useSelector } from 'react-redux';
 import { Service } from "../../../Service";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
-import { ToastView } from "../../Components/Toast";
 
 
 export default function Detail(props) {
@@ -180,17 +179,14 @@ export default function Detail(props) {
                                 {/* basket info modal */}
                                 {
                                     (showBasketModal) &&
-                                    <BasketInfoModal show={showBasketModal}
-                                        data={viewMoreBasketData}
-                                        onClose={_handleBasketModal} />
+                                        <BasketInfoModal show={showBasketModal}
+                                            data={viewMoreBasketData}
+                                            onClose={_handleBasketModal} />
                                 }
-
                             </ScrollView>
                         </KeyboardAvoidingView>
                     </View >
-            }
-             {/* toast view */}
-             <ToastView />
+            }             
         </SafeAreaView >
     )
 }

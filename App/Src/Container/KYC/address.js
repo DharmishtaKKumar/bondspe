@@ -23,7 +23,6 @@ import { KYCStepProgressCard } from '../../Components/Cards';
 import { Service } from '../../../Service';
 import { Store } from '../../../Store';
 import { _getSignupProgress, _formatDate } from '../../../Helper';
-import { ToastView } from "../../Components/Toast";
 
 
 export default function Address(props) {
@@ -1137,9 +1136,6 @@ export default function Address(props) {
 
                 </ScrollView>
             </KeyboardAvoidingView>
-            
-            {/* toast view */}
-            <ToastView />
         </SafeAreaView >
     )
 }

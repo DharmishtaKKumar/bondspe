@@ -3,7 +3,7 @@
     File: verify-redeem-otp.js
     Description:  verify-redeem-otp modal 
     Author URL: https://evoqins.com
-    Integration: react-redux
+    Integration: react-redux, react-native-toast-message
     Version:V1.1
 */
 
@@ -17,7 +17,7 @@ import { OTPInput } from "../FormElement";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { SecondaryButton, PrimaryButton } from "../Button";
 import { _get2FAOtp } from '../../../Helper';
-import { ToastView } from "../Toast";
+import { toastConfig } from "../../../Navigator/route";
 
 export default function VerifyRedeemOTPModal(props) {
 
@@ -227,13 +227,13 @@ export default function VerifyRedeemOTPModal(props) {
                         </View>
                     </View>
                 </View>
-
-                {/* toast view */}
-                <ToastView />
             </KeyboardAvoidingView>
-
-            {/* toast view */}
-            <ToastView />
+            
+            <Toast position='bottom'
+                bottomOffset={20}
+                config={toastConfig}
+                autoHide={true}
+                onPress={() => Toast.hide()} />
         </Modal >
     )
 }
