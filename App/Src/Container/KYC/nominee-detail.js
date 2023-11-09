@@ -24,7 +24,6 @@ import NomineeCard from '../../Components/Cards/nominee';
 import { KYCStepProgressCard } from '../../Components/Cards';
 import { KYCStatusModal } from '../../Components/Modal';
 import { _getAge, _formatDate } from '../../../Helper';
-import { ToastView } from '../../Components/Toast';
 import { _getSignupProgress } from '../../../Helper';
 
 // add nominee data
@@ -416,10 +415,6 @@ export default function NomineeDetail(props) {
                     />
                 }
             </Fragment>
-
-            {/* toast view */}
-            <ToastView />
-
         </SafeAreaView>
     )
 }

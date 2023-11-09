@@ -2,17 +2,19 @@
  *   File : calendar.js
  *   Author URI : https://evoqins.com
  *   Description : Component for picking the date
- *   Integrations : Nil
+ *   Integrations : react-native-toast-message
  *   Version : v1.1
  */
 
 import React, { useEffect, useState, useRef, memo } from "react";
 import { View, Text, Modal, TouchableOpacity } from 'react-native'
 import moment from "moment";
-import CalendarPicker from './CalendarPicker';
+import Toast from "react-native-toast-message";
 
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../Button";
+import { toastConfig } from "../../../Navigator/route";
+import CalendarPicker from './CalendarPicker';
 
 export default memo(CustomCalender);
 function CustomCalender(props) {
@@ -168,6 +170,12 @@ function CustomCalender(props) {
                     </View>
                 </View>
             </View>
+            
+            <Toast position='bottom'
+                bottomOffset={20}
+                config={toastConfig}
+                autoHide={true}
+                onPress={() => Toast.hide()} />
         </Modal>
     )
 }

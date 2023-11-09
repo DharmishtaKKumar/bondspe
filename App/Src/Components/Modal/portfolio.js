@@ -2,16 +2,18 @@
     File: portfolio-modal.js
     Description: portfolio modal
     Author URI : https://evoqins.com
-    Integration: NA
+    Integration: react-native-toast-message
     Version: V1.1
 */
 
 import React, { useState, useEffect } from "react";
 import { View, Text, Modal, TouchableWithoutFeedback, FlatList, ScrollView, TouchableOpacity } from "react-native";
+import Toast from "react-native-toast-message";
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import constants from "../../../Theme/constants";
+import { toastConfig } from "../../../Navigator/route";
 
 export default function PortfolioModal(props) {
 
@@ -96,6 +98,12 @@ export default function PortfolioModal(props) {
 
                 </View>
             </View>
+            
+            <Toast position='bottom'
+                bottomOffset={20}
+                config={toastConfig}
+                autoHide={true}
+                onPress={() => Toast.hide()} />
         </Modal>
     )
 }

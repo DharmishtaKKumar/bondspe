@@ -3,15 +3,17 @@
     File: state.js
     Description: state modal
     Author URI : https://evoqins.com
-    Integration: NA
+    Integration: react-native-toast-message
     Version: V1.1
 */
 
 import React, { useEffect, useState } from "react";
 import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, FlatList } from "react-native";
+import Toast from "react-native-toast-message";
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { toastConfig } from "../../../Navigator/route";
 
 export default function State(props) {
 
@@ -98,6 +100,12 @@ export default function State(props) {
 
                 </View>
             </View>
+            
+            <Toast position='bottom'
+                bottomOffset={20}
+                config={toastConfig}
+                autoHide={true}
+                onPress={() => Toast.hide()} />
         </Modal>
     )
 }

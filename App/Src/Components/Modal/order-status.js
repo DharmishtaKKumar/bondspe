@@ -2,14 +2,16 @@
  *   File : order-status.js
  *   Author URI : https://evoqins.com
  *   Description : order-status modal
- *   Integrations : null
+ *   Integrations : react-native-toast-message
  *   Version : v1.1
  */
 
 import React, { useState, useEffect } from "react";
 import { View, Text, TouchableOpacity, Modal, ImageBackground, Image } from 'react-native';
+import Toast from "react-native-toast-message";
 
 import { CONSTANTS, Styles } from "../../../Theme";
+import { toastConfig } from "../../../Navigator/route";
 
 export default function OrderStatusModal(props) {
 
@@ -108,6 +110,12 @@ export default function OrderStatusModal(props) {
                     </ImageBackground>
                 </View>
             </View>
+            
+            <Toast position='bottom'
+                bottomOffset={20}
+                config={toastConfig}
+                autoHide={true}
+                onPress={() => Toast.hide()} />
         </Modal>
     )
 }

@@ -24,7 +24,6 @@ import { RiskometerChart } from "../../Components/Chart";
 import { MFTable } from "../../Components/Table";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 import { _getGoalDetail, _setGoal } from "../../../Helper/api";
-import { ToastView } from '../../Components/Toast';
 
 
 // guage chart data
@@ -448,13 +447,7 @@ export default function GoalSummary(props) {
                         }
                     </Fragment>
                 </ScrollView>
-
-                {/* toast view */}
-                <ToastView />
-
             </KeyboardAvoidingView>
-
-
         </SafeAreaView>
     )
 }

@@ -20,8 +20,6 @@ import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { CustomTextInput, PhoneInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
-import { ToastView } from '../../Components/Toast';
-
 
 export default function Signup(props) {
 
@@ -260,13 +258,8 @@ export default function Signup(props) {
                             </Text>
                         </TouchableOpacity>
                     </View>
-
                 </View>
             </KeyboardAvoidingView>
-
-            {/* toast View */}
-            <ToastView />
-
         </SafeAreaView >
     )
 }

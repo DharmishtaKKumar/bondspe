@@ -18,7 +18,6 @@ import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { ExternalFundOtp } from "../../Components/Modal";
 import { _getProfile, _getSignupProgress } from "../../../Helper";
 import { Service } from "../../../Service";
-import { ToastView } from "../../Components/Toast";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 
 export default function ExternalFundsModal(props) {
@@ -215,9 +214,7 @@ export default function ExternalFundsModal(props) {
                     number={number.phone.number}
                     onClose={() => _closeExternalOtpModal(false)} />
             }
-
-            {/* toast view */}
-            <ToastView />
+            
         </SafeAreaView >
     )
 }

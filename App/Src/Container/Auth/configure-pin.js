@@ -22,7 +22,6 @@ import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
 import { _getProfile } from '../../../Helper';
-import {ToastView} from '../../Components/Toast';
 
 export default function ConfigurePin(props) {
 
@@ -205,9 +204,6 @@ export default function ConfigurePin(props) {
                         onPress={() => _handleConfirm()} />
                 </View>
             </KeyboardAvoidingView>
-
-            {/* toast modal */}
-            <ToastView/>
         </SafeAreaView >
     )
 }

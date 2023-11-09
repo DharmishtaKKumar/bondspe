@@ -4,18 +4,20 @@
     File: sort-fund.js
     Description: sort fund filter modal
     Author URI : https://evoqins.com
-    Integration: NA
+    Integration: react-native-toast-message
     Version: V1.1
 */
 
 import React, { useState, useEffect } from "react";
 import { View, Text, Modal, TouchableWithoutFeedback, FlatList, ScrollView, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import Toast from "react-native-toast-message";
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { FilterChip } from "../Chip";
 import { SecondaryButton, PrimaryButton } from "../Button";
+import { toastConfig } from "../../../Navigator/route";
 
 AUM = [
     {
@@ -154,6 +156,11 @@ export default function FundSortModal(props) {
                 </View>
             </View>
 
+            <Toast position='bottom'
+                bottomOffset={20}
+                config={toastConfig}
+                autoHide={true}
+                onPress={() => Toast.hide()} />
         </Modal>
     )
 }

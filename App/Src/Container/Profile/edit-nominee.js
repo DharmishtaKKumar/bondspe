@@ -19,7 +19,6 @@ import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { _getAge, _formatDate, _get2FAOtp, _getProfile } from "../../../Helper";
 import { Store } from "../../../Store";
 import NomineeCard from "../../Components/Cards/nominee";
-import { ToastView } from "../../Components/Toast";
 import { Service } from "../../../Service";
 
 export default function EditNominee(props) {
@@ -413,9 +412,6 @@ export default function EditNominee(props) {
                     onClose={() => _closeNomineeOtpModal(false)}
                     onPress={_handleNomineeModal} />
             }
-
-            {/* toast view */}
-            <ToastView />
 
         </SafeAreaView>
 
