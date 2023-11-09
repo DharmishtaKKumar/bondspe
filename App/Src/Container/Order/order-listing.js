@@ -52,27 +52,40 @@ export default function OrdersListing(props) {
     const [selectedFilterId, setSelectedFilterId] = useState(null);
     const [goalOrderList, setGoalOrderList] = useState([]);
     const [fundOrderList, setFundOrderList] = useState([]);
+    const [type, setType] = useState();
     const [basketOrderList, setBasketOrderList] = useState([]);
     const [loading, setLoading] = useState(false);
 
+    // handle default select tab
     useEffect(() => {
-        setPageLoadingStatus(true);
-        _getOrderList();
-        _getFilterData();
+        let default_type = (props.route.params?.type) ? props.route.params.type : 'Goal';
+        console.log('default_type ::=>', default_type);
+        if (default_type == 'Goal') {
+            setSelectedTab(0);
+        } else if (default_type == 'Basket') {
+            setSelectedTab(1);
+        } else {
+            setSelectedTab(2);
+        }
     }, []);
 
     useEffect(() => {
-        if (!pageLoading) {
+        if (selectedTab != null) {
             setPageLoadingStatus(true);
             _getOrderList();
+            console.log('function 2 is working');
+            _getFilterData();
             // _getFilterData();
             setSelectedFilterId(null)
         }
     }, [selectedTab])
 
     useEffect(() => {
-        _getOrderList();
-    }, [selectedFilterId]);
+        if (pageLoading == false) {
+            _getOrderList();
+            console.log('function 3 is working');
+        }
+    }, [selectedFilterId])
 
     //handling the selection of tab
     const _handleSelectTab = (id) => {
@@ -94,6 +107,7 @@ export default function OrdersListing(props) {
     async function _getOrderList() {
         let payment_status = (selectedFilterId != null) ? [...selectedFilterId.payment_status] : null;
         let order_type = (selectedFilterId != null) ? [...selectedFilterId.order_type] : null;
+        console.log('selected tab ::=>', selectedTab);
 
         //1 // Fund level
 
@@ -128,7 +142,7 @@ export default function OrdersListing(props) {
                 let data = response.data;
 
 
-                if (selectedTab == 0) {
+                if (selectedTab == 0 || selectedTab == 1) {
                     let goal_list = data.length > 0 ? data.map(item => [...item.data]) : [];
                     let merged_goal_array = [].concat(...goal_list);
                     setGoalOrderList(merged_goal_array);
@@ -142,7 +156,7 @@ export default function OrdersListing(props) {
                 setPageLoadingStatus(false);
             } else if (response.status_code == 400) {
 
-                if (selectedTab == 0) {
+                if (selectedTab == 0 || selectedTab == 1) {
                     setGoalOrderList([]);
 
                 } else if (selectedTab == 1) {

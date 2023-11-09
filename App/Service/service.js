@@ -15,7 +15,7 @@ var Service = async function (isGet, api, params, auth_token) {
     if (auth_token == undefined) {
         auth_token = Store.getState().Reducer.USER_TOKEN;
     }
-    // console.log('auth_token >>', auth_token);
+    console.log('auth_token >>', auth_token);
     
     try {
         var API_URL = Config.API_URL_AUTH + api;
@@ -111,7 +111,7 @@ var Service = async function (isGet, api, params, auth_token) {
         console.log('Error in api outer catch ', err)
         return {
             status: false,
-            message: 'Something went wrong'
+            message: 'Third party error'
         }
     }
 };

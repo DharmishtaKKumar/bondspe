@@ -171,7 +171,7 @@ export default function Detail(props) {
 
                                 {/* invest now button */}
                                 <View style={[Styles.paddingHorizontal16, Styles.marginVertical32]}>
-                                    <PrimaryButton label={"Invest Now"}
+                                    <PrimaryButton label={"Continue"}
                                         loading={apiLoading}
                                         onPress={_handleInvestNow} />
                                 </View>

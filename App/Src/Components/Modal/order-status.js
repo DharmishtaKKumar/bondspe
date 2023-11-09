@@ -48,7 +48,7 @@ export default function OrderStatusModal(props) {
                 break;
             case 4:
                 setTitle('Redeem request successful');
-                setDescription(`Lorem Ipsum has been the industry's standard dummy text ever since.`);
+                e(`Lorem Ipsum has been the industry's standard dummy text ever since.`);
                 setImage(require('../../../Assets/images/success.png'));
                 break;
             case 5:

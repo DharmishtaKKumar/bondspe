@@ -27,19 +27,28 @@ export default function AMCFilterModal(props) {
     const [data, setData] = useState(props.data);
     const [amcFilterSelection, setAmcFilterSelection] = useState(props.amcFilterSelection);
 
+    useEffect(()=> {
+        // console.log('amcFilterSelection :: ',amcFilterSelection)
+    }, [amcFilterSelection]);
 
     // show modal
     useEffect(() => {
-        // props.data.forEach((item, i) => {
-        //     item.id = i + 1;
-        // });
         setData(props.data);
         setVisible(props.show);
-        // console.log('data', data)
     }, [props.show]);
 
     useEffect(() => {
-        setAmcFilterSelection(props.amcFilterSelection);
+        let selected_filter_list= props.amcFilterSelection;
+        
+        if (selected_filter_list != null) {     
+            if (selected_filter_list.length > 0) {
+                setAmcFilterSelection(props.amcFilterSelection);
+            } else {
+                setAmcFilterSelection([null]);
+            }
+        } else {
+            setAmcFilterSelection([null]);
+        }
     },[props.amcFilterSelection])
 
 
@@ -52,10 +61,9 @@ export default function AMCFilterModal(props) {
         props.onClose();
     }
 
-
     // handle selection fo amc
     const _onSelectAmc = (id, is_active) => {
-        console.log('Selected Id :: ',id)
+        // console.log('Selected Id :: ',id, is_active)
         //selection of All 
         if (id == null) {
             setAmcFilterSelection([null]);
@@ -63,14 +71,14 @@ export default function AMCFilterModal(props) {
         }
         if (is_active == true) {
             //remove of ids
-            let item_id = amcFilterSelection.indexOf(id);
-            let new_arr = [...amcFilterSelection];
+            let item_id = amcFilterSelection != null && amcFilterSelection.indexOf(id);
+            let new_arr = (amcFilterSelection != null && amcFilterSelection.length > 0) ? [...amcFilterSelection] : [];
             new_arr.splice(item_id, 1);
 
             new_arr.length == 0 ? setAmcFilterSelection([null]) : setAmcFilterSelection(new_arr);
         } else {
             //selection of ids
-            let new_arr = [...amcFilterSelection];
+            let new_arr = (amcFilterSelection != null && amcFilterSelection.length > 0) ? [...amcFilterSelection] : [];
             let select_all = new_arr.includes(null);
             if (select_all) {
                 new_arr.splice(0, 1);
@@ -83,6 +91,7 @@ export default function AMCFilterModal(props) {
 
     // handle apply 
     function _handleApplyButton() {
+        // console.log('amcFilterSelection ** :: ** ',amcFilterSelection)
         props.onChangeFilter(amcFilterSelection)
         // props.onClose();
     };

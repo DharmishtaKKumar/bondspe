@@ -133,7 +133,7 @@ export default function InvestedGoalDetail(props) {
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 style={[Styles.padding16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}
-                onPress={() => _handleOrder()}>
+                onPress={[]}>
                 <View style={[Styles.row, Styles.spaceBetween]}>
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.center, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.backgroundColorOrangeYellowLight]}>
                         <Icon name={'clock'}
@@ -318,7 +318,7 @@ export default function InvestedGoalDetail(props) {
                             </View>
 
                             {/* manage SIP nav button */}
-                            <View style={[Styles.marginTop18, Styles.paddingHorizontal16]}>
+                            {/* <View style={[Styles.marginTop18, Styles.paddingHorizontal16]}>
                                 <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom14]} />
 
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -331,7 +331,7 @@ export default function InvestedGoalDetail(props) {
                                 </TouchableOpacity>
 
                                 <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginTop14]} />
-                            </View>
+                            </View> */}
                         </ScrollView>
 
 

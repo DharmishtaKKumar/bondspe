@@ -56,7 +56,7 @@ export default function InvestedMf(props) {
         navigation.navigate('investmentSummary', { mf_id: mfid, type: 'MF', is_invest_more: true });
     }
 
-    // API- get dashborad fund
+    // API- get dashboard fund
     const _dashboardFund = async () => {
         let get = false;
         let api = 'dashboard/fund';
@@ -162,7 +162,7 @@ export default function InvestedMf(props) {
                             overScrollMode={'never'}
                             keyboardShouldPersistTaps={'always'}
                             contentContainerStyle={Styles.flexGrowOne}
-                            style={[Styles.flexOne]}
+                            // style={[Styles.flexOne]}
                             showsVerticalScrollIndicator={false}>
 
                             <View style={[Styles.paddingHorizontal16]}>
