@@ -53,7 +53,7 @@ function FundCard(props) {
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (props.label == `CHGR`) ? [Styles.colorGreen] : [Styles.colorBlack]]}>
                         {props.value}
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
-                            {props.year}
+                            {' '}{props.year}
                         </Text>
                     </Text>
                 </View>

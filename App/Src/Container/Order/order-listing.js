@@ -7,7 +7,7 @@
  * Version : v1.1
 */
 
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, Fragment } from "react";
 import { View, Text, TouchableOpacity, FlatList, ScrollView, ActivityIndicator } from "react-native";
 import SafeAreaView from "react-native-safe-area-view";
 import { useNavigation } from "@react-navigation/native";
@@ -55,11 +55,14 @@ export default function OrdersListing(props) {
     const [type, setType] = useState();
     const [basketOrderList, setBasketOrderList] = useState([]);
     const [loading, setLoading] = useState(false);
+    const [pageNum, setPageNum] = useState(1);
+    const [footerLoader, setFooterLoaderStatus] = useState(false);
+    const [endReached, setEndReached] = useState(false);
 
     // handle default select tab
     useEffect(() => {
         let default_type = (props.route.params?.type) ? props.route.params.type : 'Goal';
-        console.log('default_type ::=>', default_type);
+        // console.log('default_type ::=>', default_type);
         if (default_type == 'Goal') {
             setSelectedTab(0);
         } else if (default_type == 'Basket') {
@@ -72,8 +75,8 @@ export default function OrdersListing(props) {
     useEffect(() => {
         if (selectedTab != null) {
             setPageLoadingStatus(true);
+            setFooterLoaderStatus(true)
             _getOrderList();
-            console.log('function 2 is working');
             _getFilterData();
             // _getFilterData();
             setSelectedFilterId(null)
@@ -81,16 +84,35 @@ export default function OrdersListing(props) {
     }, [selectedTab])
 
     useEffect(() => {
-        if (pageLoading == false) {
+        if (footerLoader == false && selectedFilterId != null) {
             _getOrderList();
-            console.log('function 3 is working');
         }
-    }, [selectedFilterId])
+    }, [selectedFilterId]);
+
+    useEffect(() => {
+        if (pageLoading == false) {
+            setFooterLoaderStatus(true);
+            _getOrderList();
+        }
+    }, [pageNum]);
 
     //handling the selection of tab
     const _handleSelectTab = (id) => {
-        console.log('id', id)
-        setSelectedTab(id);
+        if (id != selectedTab) {
+            setPageNum(1);
+            setEndReached(false);
+
+            goalOrderList.length= 0;
+            setGoalOrderList([]);
+
+            basketOrderList.length= 0;
+            setBasketOrderList([]);
+
+            fundOrderList.length= 0;
+            setFundOrderList([]);
+
+            setSelectedTab(id);
+        }
     }
 
     // handling filter visibility
@@ -103,11 +125,20 @@ export default function OrdersListing(props) {
         setSelectedFilterId(selected_list);
     };
 
+    // handling the pagination
+    const _handlePagination = () => {
+        if (pageLoading == false && endReached == false) {
+            setPageNum(pageNum + 1);
+            // setPageLoading(true);
+        }
+    }
+
     // API : get order-List
     async function _getOrderList() {
+        // console.log(" get-List !!!!!");
         let payment_status = (selectedFilterId != null) ? [...selectedFilterId.payment_status] : null;
         let order_type = (selectedFilterId != null) ? [...selectedFilterId.order_type] : null;
-        console.log('selected tab ::=>', selectedTab);
+        // console.log('selected tab ::=>', selectedTab);
 
         //1 // Fund level
 
@@ -129,7 +160,8 @@ export default function OrdersListing(props) {
         let params = {
             investment_type: investment_type,      // 2=> Goal level  ||  1=> Fund level || 3=> Growth Basket
             payment_status: payment_status,
-            type: order_type
+            type: order_type,
+            page_num: pageNum,
         };
 
 
@@ -142,39 +174,49 @@ export default function OrdersListing(props) {
                 let data = response.data;
 
 
-                if (selectedTab == 0 || selectedTab == 1) {
-                    let goal_list = data.length > 0 ? data.map(item => [...item.data]) : [];
-                    let merged_goal_array = [].concat(...goal_list);
+                if (selectedTab == 0) {
+                    // let goal_list = data.length > 0 ? data.map(item => [...item.data]) : [];
+                    let goal_list = data.length > 0 ? data.map(item => item) : [];
+                    let merged_goal_array = goalOrderList.concat(...goal_list);
                     setGoalOrderList(merged_goal_array);
-                    // setGoalOrderList([...data]);
+                
+                } else if (selectedTab == 1) {
+                    let basket_list = data.length > 0 ? data.map(item => item) : [];
+                    let merged_basket_array = basketOrderList.concat(...basket_list);
+                    setBasketOrderList(merged_basket_array);
 
                 } else {
-                    let fund_order_list = data.length > 0 ? data.map(item => [...item.data]) : [];
-                    let merged_fund_order = [].concat(...fund_order_list);
+                    // let fund_order_list = data.length > 0 ? data.map(item => [...item.data]) : [];
+                    let fund_order_list = data.length > 0 ? data.map(item => item) : [];
+                    let merged_fund_order = fundOrderList.concat(...fund_order_list);
                     setFundOrderList(merged_fund_order);
                 }
+                setEndReached(false);
+                setFooterLoaderStatus(false);
                 setPageLoadingStatus(false);
             } else if (response.status_code == 400) {
 
-                if (selectedTab == 0 || selectedTab == 1) {
-                    setGoalOrderList([]);
-
-                } else if (selectedTab == 1) {
-                    setBasketOrderList([]);
-                } else {
-                    setFundOrderList([]);
-                }
+                // if (selectedTab == 0) {
+                //     setGoalOrderList([]);
+                // } else if (selectedTab == 1) {
+                //     setBasketOrderList([]);
+                // } else {
+                //     setFundOrderList([]);
+                // }
                 // Toast.show({ type: 'failure', text1: response.message });
+                setEndReached(true);
+                setFooterLoaderStatus(false);
                 setPageLoadingStatus(false);
             }
             setLoader(false);
         } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
+            console.log('Something went wrong while fetching data. ', err, "k");
+            setFooterLoaderStatus(false);
             setPageLoadingStatus(false);
             setLoader(false);
         }
     };
-
+// console.log(" length ++++++ ", basketOrderList.length, goalOrderList.length, fundOrderList.length);
     // API : get order filter data
     async function _getFilterData() {
         // setAPILoadingStatus(true);
@@ -249,14 +291,14 @@ export default function OrdersListing(props) {
                             </TouchableOpacity>
                         </View>
                         {
-                            loader == true ? (
+                            loader == true && false ? (
                                 <View style={[Styles.flexOne]}>
                                     <ActivityIndicators />
                                 </View>
                             ) : (
                                 <View style={[Styles.flexGrowOne, Styles.paddingTop16]}>
                                     {
-                                        (selectedTab == 1) ?
+                                        (selectedTab == 0) ?
                                             <FlatList data={goalOrderList}
                                                 bounces={false}
                                                 showsHorizontalScrollIndicator={false}
@@ -265,6 +307,10 @@ export default function OrdersListing(props) {
                                                 contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
                                                 overScrollMode="never"
                                                 keyExtractor={(item, i) => `key-${i}`}
+                                                onEndReachedThreshold={0.01}
+                                                onEndReached={() => {
+                                                    _handlePagination();
+                                                }}
                                                 renderItem={({ item, index }) => {
                                                     return (
                                                         <View style={[Styles.flexOne]}>
@@ -283,9 +329,21 @@ export default function OrdersListing(props) {
                                                         </View>
                                                     )
                                                 }}
+                                                ListFooterComponent={() => {
+                                                    return (
+                                                        <Fragment>
+                                                            {
+                                                                (footerLoader == true) &&
+                                                                <View style={[Styles.marginTop16, Styles.marginBottom16]}>
+                                                                    <ActivityIndicators />
+                                                                </View>
+                                                            }
+                                                        </Fragment>
+                                                    )
+                                                }}
                                             />
                                             :
-                                            (selectedTab == 2) ?
+                                            (selectedTab == 1) ?
                                                 <FlatList data={basketOrderList}
                                                     bounces={false}
                                                     showsHorizontalScrollIndicator={false}
@@ -294,10 +352,14 @@ export default function OrdersListing(props) {
                                                     contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
                                                     overScrollMode="never"
                                                     keyExtractor={(item, i) => `key-${i}`}
+                                                    onEndReachedThreshold={0.01}
+                                                    onEndReached={() => {
+                                                        _handlePagination();
+                                                    }}
                                                     renderItem={({ item, index }) => {
                                                         return (
                                                             <View style={[Styles.flexOne]}>
-                                                                <OrderCard data={[]} />
+                                                                <OrderCard data={item} />
                                                             </View>
                                                         )
                                                     }}
@@ -311,6 +373,18 @@ export default function OrdersListing(props) {
                                                             </View>
                                                         )
                                                     }}
+                                                    ListFooterComponent={() => {
+                                                        return (
+                                                            <Fragment>
+                                                                {
+                                                                    (footerLoader == true) &&
+                                                                    <View style={[Styles.marginTop16, Styles.marginBottom16]}>
+                                                                        <ActivityIndicators />
+                                                                    </View>
+                                                                }
+                                                            </Fragment>
+                                                        )
+                                                    }}
                                                 />
                                                 :
                                                 <FlatList data={fundOrderList}
@@ -319,6 +393,10 @@ export default function OrdersListing(props) {
                                                     showsVerticalScrollIndicator={false}
                                                     style={[Styles.flexOne, Styles.paddingTop16]}
                                                     contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
+                                                    onEndReachedThreshold={0.01}
+                                                    onEndReached={() => {
+                                                        _handlePagination();
+                                                    }}
                                                     overScrollMode="never"
                                                     keyExtractor={(item, i) => `key-${i}`}
                                                     renderItem={({ item, index }) => {
@@ -337,6 +415,18 @@ export default function OrdersListing(props) {
                                                                     title={"No result found !"}
                                                                     message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
                                                             </View>
+                                                        )
+                                                    }}
+                                                    ListFooterComponent={() => {
+                                                        return (
+                                                            <Fragment>
+                                                                {
+                                                                    (footerLoader == true) &&
+                                                                    <View style={[Styles.marginTop16, Styles.marginBottom16]}>
+                                                                        <ActivityIndicators />
+                                                                    </View>
+                                                                }
+                                                            </Fragment>
                                                         )
                                                     }}
                                                 />

@@ -42,6 +42,10 @@ function AreaChart(props) {
     }, [props.filterId]);
 
     useEffect(() => {
+        setApiLoading(props.chartLoading)
+    },[props.chartLoading])
+
+    useEffect(() => {
         setApiLoading(true);
         let data = props.data ? props.data : [];
         let temp_array = [];
@@ -58,10 +62,12 @@ function AreaChart(props) {
 
 
     const _handleTenure = (item) => {
-        setApiLoading(true);
-        props.handleFilter(item.filter_type);
-        setSelectedPeriod(item.period);
-        lineRef.current?.setTooltipIndex(0);
+        if (item.filter_type != selectedPeriod) {     
+            setApiLoading(true);
+            props.handleFilter(item.filter_type);
+            setSelectedPeriod(item.filter_type);
+            lineRef.current?.setTooltipIndex(0);
+        }
     }
 
     //the touching point on the graph

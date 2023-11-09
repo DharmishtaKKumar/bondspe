@@ -20,13 +20,11 @@ import { SecondaryButton, PrimaryButton } from "../Button";
 AUM = [
     {
         id: 1,
-        title: 'AUM',
-        label: 'High to low'
+        label: 'AUM - High to Low'
     },
     {
         id: 2,
-        title: 'Returns',
-        label: 'High to low'
+        label: 'Returns - Low to High'
     },
 ];
 
@@ -59,8 +57,8 @@ export default function FundSortModal(props) {
     }, [props.selectedId]);
     
     // console.log("pelectedId", selectedId);
-    const _onSelect = (id) => {
-        setSelectedId(id);
+    const _onSelect = (item) => {
+        setSelectedId(item.id);
     }
 
     // handling go back
@@ -126,12 +124,22 @@ export default function FundSortModal(props) {
                             horizontal={false}
                             keyExtractor={(item, i) => `key-${i}`}
                             showsVerticalScrollIndicator={false}
-                            style={[Styles.flexGrowOne]}
+                            style={[Styles.flexGrowOne, Styles.paddingBottom32]}
                             renderItem={({ item, index }) => {
                                 return (
-                                    <Card data={item} 
-                                        index={index}/>
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop16,]}
+                                        onPress={() => { _onSelect(item) }}>
+                                        <Icon name={(selectedId == item.id) ? 'active-radio' : 'radio'}
+                                            color={(selectedId == item.id) ? COLORS.BLUE : COLORS.LITE_LIGHT_GREY}
+                                            size={CONSTANTS.Width18} />
+                                        <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight19, Styles.marginLeft6, (selectedId == item.id) ? Styles.colorBlue : Styles.colorLiteLightGrey]}>
+                                            {item.label}
+                                        </Text>
+                                    </TouchableOpacity>
                                 )
+                                // <Card data={item} 
+                                //     index={index}/>
                             }} />
 
                     {/* cancel and apply button */}

@@ -750,6 +750,9 @@ export default StyleSheet.create({
 
 	// margin horizontal
 
+	marginHorizontal0: {
+		...BASE.marginHorizontal0
+	},
 	marginHorizontal4: {
 		...BASE.marginHorizontal4
 	},
