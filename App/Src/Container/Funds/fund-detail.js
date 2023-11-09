@@ -79,7 +79,7 @@ function FundDetail(props) {
     const [tenure, setTenure] = useState(15);
 
 
-    console.log('fundData', fundData)
+
     // initial set fund data
     useEffect(() => {
         _getFundDetail();
@@ -478,7 +478,7 @@ function FundDetail(props) {
                                             resizeMode='contain' />
                                         <View style={[Styles.paddingLeft14, Styles.flexOne]}>
                                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack,]}>
-                                                {fundData.amc_name}
+                                                {fundData.scheme_name}
                                             </Text>
                                         </View>
                                     </View>
