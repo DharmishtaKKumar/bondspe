@@ -10,7 +10,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, SafeAreaView, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import SplashScreen from 'react-native-splash-screen';
-import Toast  from 'react-native-toast-message';
+import Toast from 'react-native-toast-message';
+import NetInfo from '@react-native-community/netinfo';
 
 // manual import
 import { Service } from '../../../Service';
@@ -46,6 +47,17 @@ export default function Login(props) {
 
         return subscribe;
     }, [isFocused]);
+
+    // Callback  - check_network_status
+    useEffect(() => {
+        const unsubscribe = NetInfo.addEventListener(state => {
+            if (!state.isConnected) {
+                navigation.push('connectivityError');
+            }
+        });
+
+        return unsubscribe;
+    }, []);
 
 
     // clear phone error and handle get otp
@@ -111,12 +123,12 @@ export default function Login(props) {
 
         try {
             let response = await Service(get, api, params, token, true);
-            console.log("request OTP !!! ", {params}, JSON.stringify(response));
+            console.log("request OTP !!! ", { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 navigation.navigate('verifyotp', { type: 1, phone: phone, isLogin: true, isReset: false });
             } else {
                 if (response.status_code != 400) {
-                    Toast.show({ type: 'failure', text1: response.message });  
+                    Toast.show({ type: 'failure', text1: response.message });
                 };
 
                 //  mobile number is not registered on FINVESTO, navigate to sigUp flow

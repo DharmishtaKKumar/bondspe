@@ -20,6 +20,7 @@ import { Styles, CONSTANTS } from "../../../Theme";
 import { CustomHeader } from "../../Components/Header";
 import { OrderStatusModal, KYCStatusModal } from "../../Components/Modal";
 import { ToastView } from "../../Components/Toast";
+import { _getSignupProgress } from '../../../Helper';
 
 
 export default function Webview(props) {

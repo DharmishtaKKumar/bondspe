@@ -196,12 +196,6 @@ export default function ExternalFundOtp(props) {
                                 <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlue]}>
                                     {props.countryCode} {props.number}{' '}
                                 </Text>
-                                <View style={[Styles.marginTop24]}>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.poppinsSemiBold, Styles.colorBlue]}>
-                                        Edit
-                                    </Text>
-                                    <View style={[Styles.borderBottomWidth1, Styles.borderColorBlue]} />
-                                </View>
                             </Text>
                         </View>
 

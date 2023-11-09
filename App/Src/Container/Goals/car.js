@@ -33,7 +33,7 @@ const INFLATION_SELECTION = [
     },
     {
         id: 2,
-        label: 'NO'
+        label: 'No'
     },
 ];
 
@@ -45,7 +45,7 @@ const LUMPSUM_SELECTION = [
     },
     {
         id: 2,
-        label: 'NO'
+        label: 'No'
     },
 ]
 

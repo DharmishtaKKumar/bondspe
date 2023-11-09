@@ -22,19 +22,17 @@ export async function _getGoalList(params) {
     })
 };
 
+
 //API - get signup progress
 export async function _getSignupProgress() {
     return new Promise(async (resolve, reject) => {
         let get = true;
         let api = 'profile/signup-progress';
         let params = null;
-
         try {
             let response = await Service(get, api, params);
-
             if (response.status_code === 200) {
                 Store.dispatch({ type: 'SIGNUP_PROGRESS', data: response.data });
-
             };
             resolve(response);
 

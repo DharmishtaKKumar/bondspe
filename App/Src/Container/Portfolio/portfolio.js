@@ -39,26 +39,6 @@ const PORTFOLIO_FILTER = [
 ];
 
 
-const TYPES = [
-    {
-        id: null,
-        name: 'All'
-    },
-    {
-        id: 1,
-        name: 'Fund'
-    },
-    {
-        id: 2,
-        name: 'Goal'
-    },
-    {
-        id: 3,
-        name: 'Growth Basket'
-    },
-];
-
-
 export default function Portfolio(props) {
 
     // useSelector variable
@@ -79,10 +59,13 @@ export default function Portfolio(props) {
     const [activeName, setActiveName] = useState(PORTFOLIO_FILTER[0].name);
     const [typeId, setTypeId] = useState(null);
     const [holdingData, setHoldingData] = useState([]);
+    const [userStatus, setUserStatus] = useState('');
 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
             setPageLoadingStatus(true);
+            setTypeId(null);
+            _getProfile();
             if (Store.getState().Reducer.USER_TOKEN != null) {
                 _getDashboard();
                 _getHoldingData(typeId);
@@ -134,15 +117,20 @@ export default function Portfolio(props) {
 
     const _handlePortfolio = (type, data) => {
 
-        console.log('redeem data ::=>', data);
+        console.log('redeem data type ::=>', data.type);
         let investment_type = data.type;
         if (type === 1) {   // type={1} => DETAIL-PAGE
-            if (investment_type == 'Goal' || investment_type == 'Basket') {  // navigate to dahsboard-detail => ['GOAL' || 'BASKET']
-                navigation.navigate('invested-goaldetail', {
+            if (investment_type == 'Goal') {  // navigate to dashboard-detail => ['GOAL' || 'BASKET']
+                navigation.navigate('invested-goal-detail', {
                     investedCard: data,
                     type: investment_type
                 });
-            } else {    // navigate to dahsboard-detail => ['FUND']
+            } else if (investment_type == 'Basket') {
+                navigation.navigate('invested-basket-detail', {
+                    investedCard: data,
+                    type: investment_type
+                });
+            } else {    // navigate to dasboard-detail => ['FUND']
                 navigation.navigate('invested-mf', {
                     investedCard: data,
                     type: investment_type
@@ -177,41 +165,32 @@ export default function Portfolio(props) {
         };
     }
 
-    const ProcessingCard = (props) => {
-        let processing_data = props.data;
+    // get user status
+        // API  - GET: Profile data
+        async function _getProfile() {
+            let get= true;
+            let api= 'profile/get';
+            let params= null;
+    
+            try {
+                let response= await Service(get, api, params);
+                
+                
+                if (response.status_code == 200) {
+                    console.log(response.data);
+                   setUserStatus(response.data.signup_progress_status);
+                } else {
+                    // response fail with 400, 401, etc
+                    console.log('failed !!!', response.message);
+                };
+    
+                setPageLoadingStatus(false);
+            } catch (error) {
+                console.log('error_in_'+api, {error});
+                setPageLoadingStatus(false);
+            }
+        };
 
-        return (
-            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                style={[Styles.margin16, Styles.padding16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}
-                onPress={() => _handleOrder()}>
-                <View style={[Styles.row, Styles.spaceBetween]}>
-                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.center, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.backgroundColorOrangeYellowLight]}>
-                        <Icon name={'clock'}
-                            size={CONSTANTS.Width16}
-                            color={COLORS.ORANGE_YELLOW}
-                            style={[Styles.paddingRight8]} />
-                        <Text style={[Styles.fontSize12, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorOrangeYellow]}>
-                            Processing amount
-                        </Text>
-                    </View>
-                    <Icon name={'child-arrow'}
-                        size={CONSTANTS.Width28}
-                        color={COLORS.BLACK}
-                        style={[Styles.transForm270]} />
-
-                </View>
-                <View style={[Styles.paddingTop8, Styles.paddingLeft2]}>
-                    <Text style={[Styles.fontSize18, Styles.lineHeight22, Styles.interMedium, Styles.colorBlue]}>
-                        {processing_data.total_text}
-                        <Text style={[Styles.fontSize10, Styles.lineHeight21, Styles.ItalicRegular, Styles.colorLiteLightGrey]}>
-                            {' '}(Will get invested in T+3 days)
-                        </Text>
-                    </Text>
-
-                </View>
-            </TouchableOpacity >
-        )
-    }
 
     // API - Get Dashboard details
     async function _getDashboard() {
@@ -221,7 +200,6 @@ export default function Portfolio(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log("Dashboard  ||", JSON.stringify(response));
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -270,6 +248,45 @@ export default function Portfolio(props) {
     };
 
 
+
+    // INLINE-COMPONENT Processing card
+    const ProcessingCard = (props) => {
+        let processing_data = props.data;
+
+        return (
+            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                style={[Styles.margin16, Styles.padding16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}
+                onPress={() => _handleOrder()}>
+                <View style={[Styles.row, Styles.spaceBetween]}>
+                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.center, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.backgroundColorOrangeYellowLight]}>
+                        <Icon name={'clock'}
+                            size={CONSTANTS.Width16}
+                            color={COLORS.ORANGE_YELLOW}
+                            style={[Styles.paddingRight8]} />
+                        <Text style={[Styles.fontSize12, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorOrangeYellow]}>
+                            Processing amount
+                        </Text>
+                    </View>
+                    <Icon name={'child-arrow'}
+                        size={CONSTANTS.Width28}
+                        color={COLORS.BLACK}
+                        style={[Styles.transForm270]} />
+
+                </View>
+                <View style={[Styles.paddingTop8, Styles.paddingLeft2]}>
+                    <Text style={[Styles.fontSize18, Styles.lineHeight22, Styles.interMedium, Styles.colorBlue]}>
+                        {processing_data.total_text}
+                        <Text style={[Styles.fontSize10, Styles.lineHeight21, Styles.ItalicRegular, Styles.colorLiteLightGrey]}>
+                            {' '}(Will get invested in T+3 days)
+                        </Text>
+                    </Text>
+
+                </View>
+            </TouchableOpacity >
+        )
+    }
+
+
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -279,7 +296,7 @@ export default function Portfolio(props) {
                 title={'Portfolio'} />
 
             {
-                (SIGNUP_PROGRESS_DATA.kyc_data.status != 'INVESTED') ?
+                (userStatus != 'INVESTED') ?
                     <View style={[Styles.alignSelfCenter]}>
                         <EmptyScreen
                             image={require("../../../Assets/images/empty_screen.png")}
@@ -287,10 +304,10 @@ export default function Portfolio(props) {
                             message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
                     </View>
                     :
-                    <View>
+                    <View style={[Styles.flexOne]}>
                         {
                             (pageLoading) ?
-                                <View style={[Styles.flexGrowOne, Styles.center]}>
+                                <View style={[Styles.flexOne, Styles.center]}>
                                     <ActivityIndicator color={COLORS.BLUE}
                                         size={CONSTANTS.Width24} />
                                 </View>
@@ -335,7 +352,7 @@ export default function Portfolio(props) {
                                                         onPress={() => _handleHoldingModal(true)}>
                                                         <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlue]}>
                                                             {/* All */}
-                                                            {typeId == null ? 'All' : typeId == 1 ? 'Fund' : typeId == 2 ? 'Goal' : typeId == 3 ? 'Growth Basket' : 'All'}
+                                                            {typeId == null ? 'All' : typeId == 1 ? 'Fund' : typeId == 2 ? 'Goal' : typeId == 3 ? 'Basket' : 'All'}
                                                         </Text>
                                                         <Icon name={'child-arrow'}
                                                             size={CONSTANTS.Width24}
@@ -402,7 +419,7 @@ export default function Portfolio(props) {
                     data={PORTFOLIO_FILTER}
                     selectedId={selectedId}
                     onClose={() => _portfolioClose()}
-                    onSelect={_handleSelection}/>
+                    onSelect={_handleSelection} />
             }
 
             {/* toast view */}

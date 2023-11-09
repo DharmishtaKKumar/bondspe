@@ -18,7 +18,6 @@ import { PrimaryButton } from '../../Components/Button';
 import { VerifyRedeemOTPModal, KYCStatusModal, OrderStatusModal } from '../../Components/Modal';
 import { Chip } from '../../Components/Chip';
 import { Service } from '../../../Service';
-import { _get2FAOtp } from '../../../Helper';
 import { ToastView } from "../../Components/Toast";
 import { AmountTextInput } from '../../Components/FormElement';
 
@@ -46,10 +45,13 @@ export default function FundRedeem(props) {
     const [type, setType] = useState(props.route.params.type);
     const [redeemAmount, setRedeemAmount] = useState('');
     const [redeemAmountError, setRedeemAmountError] = useState('');
+    const [failureMessage, setFailureMessage] = useState('');
+    const [tostMessage, setToastMessage] = useState('');
 
     // get initial data
     useState(() => {
-        if (type == 'Goal' || type == 'Growth Basket') {
+        console.log('type of goal ::=>', type, goalId);
+        if (type == 'Goal' || type == 'Basket') {
             _getGoalRedeemOverview(goalId);
         } else if (type == 'Fund') {
             _getFundRedeemOverview(goalId);
@@ -110,7 +112,6 @@ export default function FundRedeem(props) {
     function _handleRequestOtp() {
         const is_valid = validateFields();
         if (is_valid) {
-            _requestOtp();
             setShowModal(true);
         }
     }
@@ -139,11 +140,10 @@ export default function FundRedeem(props) {
     }
 
     // handel success modal
-    function _handelOrderModal(type) {
-        console.log('type of close ::=>', type);
+    function _handelOrderModal(status_type) {
         setShowOrderModal(false);
-        if (type == 1) {
-            navigation.navigate('orders');
+        if (status_type == 1) {
+            navigation.navigate('orders', { type: type });
         } else {
             navigation.navigate('home');
         }
@@ -155,7 +155,7 @@ export default function FundRedeem(props) {
             console.log('status  ::=>', status);
             _requestOtp();
         } else {
-            if (type == 'Goal' || type == 'Growth Basket') {
+            if (type == 'Goal' || type == 'Basket') {
                 _handleGoalRedeem(otp);
             } else {
                 _handleFundRedeem(otp);
@@ -164,7 +164,7 @@ export default function FundRedeem(props) {
         }
     }
 
-    // API - get goal redeem overview 
+    // API - get goal and basket redeem overview 
     async function _getGoalRedeemOverview(id) {
         let is_get = false;
         let api = 'goal/redeem-overview';
@@ -173,7 +173,7 @@ export default function FundRedeem(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log('redeem response ::=>', response);
+            console.log('redeem response ::=>', response, params);
             if (response.status_code == 200) {
                 setData(response.data);
             } else {
@@ -207,26 +207,9 @@ export default function FundRedeem(props) {
     }
 
 
-    // API - get otp
-    async function _requestOtp() {
-        try {
-            let response = await _get2FAOtp(type);
-            if (response.status_code == 200) {
-                Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
-            } else {
-                Toast.show({ type: 'failure', text1: response.message });
-            }
-            setTimeout(() => {
-                setApiLoading(false);
-            }, 500);
-        } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
-            setApiLoading(false);
-        }
-    };
 
 
-    // API - handle goal redeem
+    // API - handle goal and basket redeem
     async function _handleGoalRedeem(otp) {
         let is_get = false;
         let api = 'goal/redeem';
@@ -242,11 +225,13 @@ export default function FundRedeem(props) {
                 setApiLoading(false);
                 setOrderModalStatus(true);
             } else {
+                setFailureMessage(response.message);
                 setOrderModalStatus(false);
             }
             setShowModal(false);
             setShowOrderModal(true);
         } catch (error) {
+            setFailureMessage(error);
             setShowModal(false);
             setShowOrderModal(true);
             setOrderModalStatus(false);
@@ -269,12 +254,14 @@ export default function FundRedeem(props) {
             if (response.status_code == 200) {
                 setOrderModalStatus(true);
             } else {
+                setFailureMessage(response.message);
                 setOrderModalStatus(false);
             }
             setApiLoading(false);
             setShowModal(false);
             setShowOrderModal(true);
         } catch (error) {
+            setFailureMessage(error);
             setShowModal(false);
             setShowOrderModal(true);
             setOrderModalStatus(false);
@@ -339,7 +326,7 @@ export default function FundRedeem(props) {
 
                             <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16]}>
 
-                                <View style={[Styles.row, (type == 'Goal') && Styles.alignItemsCenter]}>
+                                <View style={[Styles.row, (type == 'Goal' || type == 'Basket') && Styles.alignItemsCenter]}>
                                     {/* image */}
                                     <Image source={{ uri: data.icon }}
                                         style={[Styles.heightWidth44]}
@@ -448,6 +435,8 @@ export default function FundRedeem(props) {
                                 (showModal) &&
                                 <VerifyRedeemOTPModal
                                     show={showModal}
+                                    type={type}   // type of investment
+                                    loadingStatus={apiLoading}
                                     onClose={_handleModal}
                                     onPress={_handleRedeemOtpModal} />
 
@@ -459,6 +448,7 @@ export default function FundRedeem(props) {
                                 <OrderStatusModal
                                     type={(orderModalStatus == true) ? 4 : 5}
                                     show={showOrderModal}
+                                    message={(orderModalStatus == false) && failureMessage}
                                     onClose={_handelOrderModal} />
                             }
 

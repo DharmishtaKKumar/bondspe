@@ -59,6 +59,7 @@ export default function EditBank(props) {
     const [successModal, setSuccessModal] = useState(false);
     const [failureModal, setFailureModal] = useState(false);
     const [userGeneralData, setUserGeneralData] = useState(Store.getState().Reducer.USER_KYC_DATA);
+    const [modalMessage, setModalMessage] = useState('');
 
 
     // callback for data 
@@ -163,10 +164,13 @@ export default function EditBank(props) {
                 } else {
                     setSuccessModal(true);
                     const profile = await _getProfile();
+                    setModalMessage(response.message);
                     Toast.show({ type: 'success', text1: response.message });
                 }
             } else {
-                Toast.show({ type: 'failure', text1: response.message })
+                Toast.show({ type: 'failure', text1: response.message });
+                setFailureModal(true);
+                setModalMessage(response.message);
             }
             setApiLoading(false);
         } catch (err) {
@@ -368,7 +372,9 @@ export default function EditBank(props) {
                 (failureModal) &&
                 <KYCStatusModal show={failureModal}
                     status={2} // 1- Success, 2- Failure
-                    kycStatus={true} // kyc complaint or not
+                    kycStatus={false} // kyc complaint or not
+                    title={'Failed'}
+                    description={modalMessage}
                     onSelect={_handleFailureModal}
                 />
             }
@@ -378,7 +384,9 @@ export default function EditBank(props) {
                 (successModal) &&
                 <KYCStatusModal show={successModal}
                     status={1} // 1- Success, 2- Failure
-                    kycStatus={true} // kyc complaint or not
+                    kycStatus={false} // kyc complaint or not
+                    title={'Congratulations!'}
+                    description={modalMessage}
                     onSelect={_handleSuccessModal}
                 />
             }

@@ -48,7 +48,6 @@ export default function ManageNominee(props) {
 
     useEffect(() => {
         const unSubscribe = navigation.addListener('focus', () => {
-            setApiLoading(true);
             _getNominee();
         });
         return unSubscribe;
@@ -78,6 +77,7 @@ export default function ManageNominee(props) {
         navigation.navigate('edit-nominee', {
             nomineeData: nomineeData
         });
+        setApiLoading(false);
     }
 
     // API - Signup progress for Nominee details
@@ -88,7 +88,6 @@ export default function ManageNominee(props) {
         setNomineeData(user_data.nominee);
         // console.log('user_data.nominee', user_data.nominee)
         setScreenLoading(false);
-        setApiLoading(false);
     }
 
 
