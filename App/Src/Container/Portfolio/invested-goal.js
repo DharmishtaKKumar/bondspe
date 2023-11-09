@@ -54,11 +54,11 @@ export default function InvestedGoalDetail(props) {
 
     // handle investment
     const _handleInvest = () => {
-        if (investmentType == 'Goal') {
-            navigation.navigate('investmentSummary', { goal_id: goalId, type: 'Goal', is_invest_more: true });
-        } else if (investmentType == 'Growth Basket') {
-            navigation.navigate('investmentSummary', { data: goalSummaryData, type: 'Basket', basket_id: goalId, is_invest_more: true });
-        }
+        navigation.navigate('investmentSummary', { 
+            goal_id: goalId, 
+            type: 'Goal', 
+            is_invest_more: true 
+        });
     }
 
     // API - get portfolio goal detail
@@ -71,7 +71,6 @@ export default function InvestedGoalDetail(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('RESPONSE ||', { params }, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 let data = response.data;

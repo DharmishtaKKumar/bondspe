@@ -59,16 +59,6 @@ export default function RiskAssessment(props) {
         setSelectedAnswers([...selected_answers]);
     };
 
-    // Handle - on continue
-    const _handleContinue = () => {
-        _updateQuizData();
-        // console.log('save and continue ==>', `{
-        //     Risk Status : ${selectedRiskStatus},
-        //     on Drop Of Stock : ${onDropOfStock},
-        //     drop Of Stock : ${dropOfStock},
-        // }`);
-    };
-
     function _setDefaultData(params) {
         let selected_answers = [];
         let data = props.route.params?.data;
@@ -211,7 +201,7 @@ export default function RiskAssessment(props) {
                             <PrimaryButton label={"Save & continue"}
                                 loading={apiLoading}
                                 isDisabled={false}
-                                onPress={_handleContinue} />
+                                onPress={_updateQuizData} />
                         </View>
                     </>
             }

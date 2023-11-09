@@ -68,17 +68,20 @@ export default function InvestmentDetailCard(props) {
                             <Text style={[Styles.width236, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkishGrey]}>
                                 {data.description}
                             </Text>
-                            :
-                            <View style={[Styles.row,Styles.alignItemsCenter,Styles.marginTop4]}>
-                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorLiteLightGrey]}>Min investment: </Text>
+                        :
+                            null
 
-                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight20, Styles.colorBlack]}>
-                                    <Text style={[Styles.interSemiBold,]}>
-                                         ₹{' '}
-                                    </Text>
-                                    {_formatToRupees(data.min_investment.min_invest)}
-                                </Text>
-                            </View>
+                            //? Min-value removed as it confuse user on switching SIP and Lumpsum
+                            // <View style={[Styles.row,Styles.alignItemsCenter,Styles.marginTop4]}>
+                            //     <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorLiteLightGrey]}>Min investment: </Text>
+
+                            //     <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight20, Styles.colorBlack]}>
+                            //         <Text style={[Styles.interSemiBold,]}>
+                            //              ₹{' '}
+                            //         </Text>
+                            //         {_formatToRupees(data.min_investment?.min_invest)}
+                            //     </Text>
+                            // </View>
 
                     }
 

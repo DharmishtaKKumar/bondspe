@@ -88,6 +88,7 @@ export default function PortfolioCard(props) {
                     </Text>
                 </View>
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                    hitSlop={CONSTANTS.normalHitSlop}
                     style={[Styles.paddingLeft40]}
                     onPress={() => _handlePortfolioCard(1, portfolio)}>
                     <Icon name={'back-arrow'}
