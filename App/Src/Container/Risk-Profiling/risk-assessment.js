@@ -89,7 +89,7 @@ export default function RiskAssessment(props) {
         setQuizProgress(full_list);
         setSelectedRiskStatus(item.answer_id);
     };
-
+console.log(" selectedRiskStatus", {selectedRiskStatus}, {onDropOfStock} );
     // Handle - outstanding loans status
     const _handleSelectOnDropOfStock = (item, q_id) => {
         let full_list= [...quizProgress];
@@ -168,7 +168,7 @@ export default function RiskAssessment(props) {
                 } 
             } else {
                 if (item.question_id == 7) {    // set default value for 'annual_income_amount'
-                    setOnDropOfStock(data[1].questions[0].answers[0].answer_id);
+                    setSelectedRiskStatus(data[1].questions[0].answers[0].answer_id);
                     defaultAnswer = {
                         question_id: item.question_id,
                         answer_id: data[1].questions[0].answers[0].answer_id,
