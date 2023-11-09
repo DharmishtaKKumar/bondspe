@@ -15,8 +15,6 @@ import { Styles, CONSTANTS } from '../../../Theme';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { EmptyScreen } from '../EmptyScreen';
 
-
-
 export default function NotificationCard(props) {
 
     // useState variables`
@@ -58,7 +56,7 @@ export default function NotificationCard(props) {
                                 <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, Styles.paddingBottom4]}>
                                     {item.title}
                                 </Text>
-                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight15, Styles.colorLightBlack, Styles.width242]}>
+                                <Text style={[Styles.fontSize12, Styles.lineHeight18, Styles.colorLightBlack, Styles.interRegular, Styles.width242]}>
                                     {item.message}
                                 </Text>
                             </View>

@@ -24,7 +24,6 @@ import { HoldingsFilterModal, PortfolioModal } from "../../Components/Modal";
 import { TabHeader } from "../../Components/Header";
 import { EmptyScreen } from "../../Components/EmptyScreen";
 import { Store } from "../../../Store";
-import { ToastView } from "../../Components/Toast";
 
 
 const PORTFOLIO_FILTER = [
@@ -77,11 +76,11 @@ export default function Portfolio(props) {
     }, [navigation]);
 
     useEffect(() => {
+        setHoldingDataLoadingStatus(true);
         holdingData.length = 0;
         setHoldingData([]);
         _getHoldingData(typeId);
-    }, [typeId])
-
+    }, [typeId]);
 
     const _handleHoldingModal = (status) => {
         setHoldingsModalVisible(status);
@@ -165,31 +164,30 @@ export default function Portfolio(props) {
         };
     }
 
-    // get user status
-        // API  - GET: Profile data
-        async function _getProfile() {
-            let get= true;
-            let api= 'profile/get';
-            let params= null;
-    
-            try {
-                let response= await Service(get, api, params);
-                
-                
-                if (response.status_code == 200) {
-                    console.log(response.data);
-                   setUserStatus(response.data.signup_progress_status);
-                } else {
-                    // response fail with 400, 401, etc
-                    console.log('failed !!!', response.message);
-                };
-    
-                setPageLoadingStatus(false);
-            } catch (error) {
-                console.log('error_in_'+api, {error});
-                setPageLoadingStatus(false);
-            }
-        };
+    // API  - GET: Profile data
+    async function _getProfile() {
+        let get= true;
+        let api= 'profile/get';
+        let params= null;
+
+        try {
+            let response= await Service(get, api, params);
+            
+            
+            if (response.status_code == 200) {
+                console.log(response.data);
+                setUserStatus(response.data.signup_progress_status);
+            } else {
+                // response fail with 400, 401, etc
+                console.log('failed !!!', response.message);
+            };
+
+            setPageLoadingStatus(false);
+        } catch (error) {
+            console.log('error_in_'+api, {error});
+            setPageLoadingStatus(false);
+        }
+    };
 
 
     // API - Get Dashboard details
@@ -203,14 +201,12 @@ export default function Portfolio(props) {
 
             if (response.status_code == 200) {
                 let data = response.data;
-
                 setDashboardSummary(data.summary);
                 setAssetAllocation(data.asset_allocation)
             } else {
                 if (response.status_code != 400) {
                     Toast.show({ type: 'failure', text1: response.message });
                 }
-                // 401
             }
             setPageLoadingStatus(false);
         } catch (err) {
@@ -221,7 +217,6 @@ export default function Portfolio(props) {
 
     // API - Dashboard Holdings
     async function _getHoldingData(type) {
-        setHoldingDataLoadingStatus(true);
         let get = false;
         let api = 'dashboard/holdings';
         let params = {
@@ -238,7 +233,6 @@ export default function Portfolio(props) {
                 if (response.status_code != 400) {
                     Toast.show({ type: 'failure', text1: response.message });
                 }
-                // 401
             }
             setHoldingDataLoadingStatus(false);
         } catch (err) {
@@ -246,7 +240,6 @@ export default function Portfolio(props) {
             console.log('err', err);
         }
     };
-
 
 
     // INLINE-COMPONENT Processing card
@@ -286,32 +279,29 @@ export default function Portfolio(props) {
         )
     }
 
-
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
 
-            {/* <Header title={'Portfolio'} /> */}
             <TabHeader type={2}     //? Header tab updated with 'drawer-screen' and 'notification' buttons
                 title={'Portfolio'} />
 
             <View style={[Styles.flexOne]}>
                 {
                     (pageLoading) ?
-                            <View style={[Styles.flexOne, Styles.center]}>
-                                <ActivityIndicator color={COLORS.BLUE}
-                                    size={CONSTANTS.Width24} />
-                            </View>
-
-                    :   (userStatus != 'INVESTED') ?
-                        <View style={[Styles.alignSelfCenter]}>
-                            <EmptyScreen
-                                image={require("../../../Assets/images/empty_screen.png")}
-                                title={"No result found !"}
-                                message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                        <View style={[Styles.flexOne, Styles.center]}>
+                            <ActivityIndicator color={COLORS.BLUE}
+                                size={CONSTANTS.Width24} />
                         </View>
+                    :   
+                        (userStatus != 'INVESTED') ?
+                            <View style={[Styles.alignSelfCenter]}>
+                                <EmptyScreen
+                                    image={require("../../../Assets/images/empty_screen.png")}
+                                    title={"No result found !"}
+                                    message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                            </View>
                     :
-
                         <ScrollView bounces={false}
                             overScrollMode={'never'}
                             keyboardShouldPersistTaps={'always'}
@@ -337,7 +327,7 @@ export default function Portfolio(props) {
                             }
 
                             {
-                                ((dashboardSummary != null) && (dashboardSummary.processing_amount != undefined) && (dashboardSummary.processing_amount?.total > 0)) &&
+                            ((dashboardSummary != null) && (dashboardSummary.processing_amount != undefined) && (dashboardSummary.processing_amount?.total > 0)) &&
                                 <View>
                                     <ProcessingCard data={dashboardSummary.processing_amount} />
                                 </View>
@@ -354,7 +344,6 @@ export default function Portfolio(props) {
                                                 style={[Styles.row, Styles.borderRadius16, Styles.backgroundColorLightViolet, Styles.paddingHorizontal10]}
                                                 onPress={() => _handleHoldingModal(true)}>
                                                 <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlue]}>
-                                                    {/* All */}
                                                     {typeId == null ? 'All' : typeId == 1 ? 'Fund' : typeId == 2 ? 'Goal' : typeId == 3 ? 'Basket' : 'All'}
                                                 </Text>
                                                 <Icon name={'child-arrow'}
@@ -392,8 +381,7 @@ export default function Portfolio(props) {
                                             }
                                         </View>
                                     </View>
-
-                                    :
+                                :
                                     <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
                                         <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
                                             External funds
@@ -406,26 +394,23 @@ export default function Portfolio(props) {
                 }
             </View>
 
+
             {
                 holdingsModalVisible == true &&
-                <HoldingsFilterModal show={holdingsModalVisible}
-                    // types={TYPES}
-                    selectedId={typeId}
-                    onClose={() => _closeModal(false)}
-                    onChangeFilter={_handleChangeFilter} />
+                    <HoldingsFilterModal show={holdingsModalVisible}
+                        selectedId={typeId}
+                        onClose={() => _closeModal(false)}
+                        onChangeFilter={_handleChangeFilter} />
             }
 
             {
                 portfolioModalVisible == true &&
-                <PortfolioModal show={portfolioModalVisible}
-                    data={PORTFOLIO_FILTER}
-                    selectedId={selectedId}
-                    onClose={() => _portfolioClose()}
-                    onSelect={_handleSelection} />
+                    <PortfolioModal show={portfolioModalVisible}
+                        data={PORTFOLIO_FILTER}
+                        selectedId={selectedId}
+                        onClose={() => _portfolioClose()}
+                        onSelect={_handleSelection} />
             }
-
-            {/* toast view */}
-            <ToastView />
         </SafeAreaView>
     )
 }

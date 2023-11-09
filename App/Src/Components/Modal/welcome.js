@@ -4,17 +4,19 @@
     File: welcome.js
     Description: welcome modal
     Author URI : https://evoqins.com
-    Integration: NA
+    Integration: react-native-toast-message, react-native-linear-gradient
     Version: V1.1
 */
 
 import React, { useState } from "react";
 import { View, Text, Modal, Image,TouchableWithoutFeedback } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
+import Toast from "react-native-toast-message";
 
 // manual import
 import { CONSTANTS, Styles } from "../../../Theme";
 import { PrimaryButton } from "../Button";
+import { toastConfig } from "../../../Navigator/route";
 
 export default function WelcomeModal(props) {
 
@@ -69,6 +71,12 @@ export default function WelcomeModal(props) {
                     </View>
                 </LinearGradient>
             </View>
+            
+            <Toast position='bottom'
+                bottomOffset={20}
+                config={toastConfig}
+                autoHide={true}
+                onPress={() => Toast.hide()} />
         </Modal>
 
     )

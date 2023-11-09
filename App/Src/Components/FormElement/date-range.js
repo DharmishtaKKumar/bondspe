@@ -58,7 +58,6 @@ export default function DateRangePicker(props) {
     }, [props.endDate]);
 
     useEffect(() => {
-        console.log('dcdncdc')
         setStartDate('');
         setEndDate('')
     },[])
@@ -125,6 +124,7 @@ export default function DateRangePicker(props) {
                         </Text>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             style={[Styles.flexTwo, Styles.marginTop8]}
+                            disabled={startDate == ''}
                             onPress={() => _openCalendar(false)}>
                             <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingLeft16, Styles.paddingRight10, Styles.borderRadius24, Styles.backgroundColorPeriwinkle]}>
 

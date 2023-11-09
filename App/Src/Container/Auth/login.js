@@ -19,8 +19,6 @@ import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { Styles, CONSTANTS } from '../../../Theme';
 import { PhoneInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
-import { ToastView } from '../../Components/Toast';
-
 
 export default function Login(props) {
 
@@ -215,9 +213,6 @@ export default function Login(props) {
                     </View>
                 </View>
             </KeyboardAvoidingView>
-
-            {/* toast modal */}
-            <ToastView />
         </SafeAreaView >
     )
 }

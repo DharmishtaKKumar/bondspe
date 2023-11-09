@@ -21,7 +21,6 @@ import { Statusbar } from '../../Components/Banner';
 import { VideoCard } from "../../Components/Video";
 import { KYCStepProgressCard } from "../../Components/Cards";
 import { PrimaryButton } from '../../Components/Button';
-import { ToastView } from "../../Components/Toast";
 import { KYCStatusModal } from "../../Components/Modal";
 import { _getSignupProgress } from '../../../Helper';
 
@@ -440,7 +439,7 @@ export default function IpvScreen(props) {
                         />
                     }
                 </Fragment>
-                <ToastView />
+                
             </ScrollView>
 
 

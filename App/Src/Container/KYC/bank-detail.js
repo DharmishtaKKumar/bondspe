@@ -22,7 +22,6 @@ import { CustomTextInput, FileSelector, RadioGroup, SectionTitle, Dropdown } fro
 import { PrimaryButton } from '../../Components/Button';
 import { KYCStepProgressCard } from '../../Components/Cards';
 import { _getSignupProgress } from '../../../Helper';
-import { ToastView } from "../../Components/Toast";
 
 
 // joint type data
@@ -379,9 +378,6 @@ export default function BankDetails(props) {
                 </ScrollView>
 
             </KeyboardAvoidingView>
-
-            {/* toast view */}
-            <ToastView />
         </SafeAreaView>
     )
 }

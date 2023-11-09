@@ -3,18 +3,20 @@
     File: fund-filter.js
     Description: fund filter modal
     Author URI : https://evoqins.com
-    Integration: NA
+    Integration: react-native-toast-message
     Version: V1.1
 */
 
 import React, { useState, useEffect } from "react";
 import { View, Text, Modal, TouchableWithoutFeedback, FlatList, ScrollView, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import Toast from "react-native-toast-message";
 
 //manual imports 
 import { Styles, CONSTANTS } from "../../../Theme";
 import { FilterChip } from "../Chip";
 import { PrimaryButton, SecondaryButton } from "../Button";
+import { toastConfig } from "../../../Navigator/route";
 
 export default function AMCFilterModal(props) {
 
@@ -163,8 +165,13 @@ export default function AMCFilterModal(props) {
                         </View>
                     </View>
                 </View>
-
             </View>
+            
+            <Toast position='bottom'
+                bottomOffset={20}
+                config={toastConfig}
+                autoHide={true}
+                onPress={() => Toast.hide()} />
         </Modal>
     )
 }

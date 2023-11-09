@@ -20,7 +20,6 @@ import { Statusbar } from '../../Components/Banner';
 import { CustomTextInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { Service } from '../../../Service';
-import { ToastView } from "../../Components/Toast";
 import { _getSignupProgress } from '../../../Helper';
 
 
@@ -194,9 +193,6 @@ export default function VerifyPan(props) {
                         isDisabled={false}
                         onPress={_handleVerifyPan} />
                 </View>
-
-                {/* toast view */}
-                <ToastView />
             </KeyboardAvoidingView>
         </SafeAreaView >
     )

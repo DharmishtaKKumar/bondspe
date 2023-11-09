@@ -17,8 +17,6 @@ import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { Styles, CONSTANTS } from '../../../Theme';
 import { PhoneInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
-import { ToastView } from '../../Components/Toast';
-
 
 export default function ForgotPin(props) {
 
@@ -197,11 +195,7 @@ export default function ForgotPin(props) {
                         </TouchableOpacity>
                     </View>
                 </View>
-
             </KeyboardAvoidingView>
-
-            {/* toast View */}
-            <ToastView />
         </SafeAreaView >
     )
 }

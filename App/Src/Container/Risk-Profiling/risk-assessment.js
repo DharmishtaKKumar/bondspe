@@ -21,7 +21,6 @@ import { Statusbar } from "../../Components/Banner";
 import { KYCStepProgressCard } from "../../Components/Cards";
 import { RadioGroup, SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
-import { ToastView } from "../../Components/Toast";
 
 export default function RiskAssessment(props) {
 
@@ -206,8 +205,6 @@ export default function RiskAssessment(props) {
                     </>
             }
 
-            {/* toast view */}
-            <ToastView />
         </SafeAreaView>
     )
 }

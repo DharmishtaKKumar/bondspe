@@ -3,14 +3,16 @@
     File: report.js
     Description:  report screen
     Author URL: https://evoqins.com
-    Integration: NA
+    Integration: rn-fetch-blob
     Version:V1.1
 */
 
 
 import React, { useState, useRef, Fragment } from "react";
-import { View, Text, SafeAreaView, ScrollView, TouchableOpacity } from "react-native";
+import { View, Text, SafeAreaView, ScrollView, TouchableOpacity, PermissionsAndroid, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import Toast from "react-native-toast-message";
+import RNFetchBlob from 'rn-fetch-blob';
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -19,6 +21,7 @@ import { CustomHeader } from "../../Components/Header";
 import Accordion from 'react-native-collapsible/Accordion';
 import { DateRangePicker } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
+import { Service } from "../../../Service";
 
 const REPORT_DETAILS = [
     {
@@ -61,40 +64,143 @@ export default function Reports(props) {
     }
 
     const _handleStartDate = (start_date) => {
-        // console.log('startdate')
+        // console.log('startDate')
         setStartDate(start_date);
     }
 
     const _handleEndDate = (end_date) => {
-        // console.log('enddate')
+        // console.log('endDate')
         setEndDate(end_date);
-        // console.log('enddate', end_date)
+        // console.log('endDate', end_date)
     }
 
-    const validateField = () => {
+    // handling download
+    const _handleDownload = async (data) => {
+        let is_valid = validateFields(data);
+        if (is_valid == true) {
+            if (Platform.OS == 'android') {
+                let is_permission_enabled = await _checkPermission();
+                if (is_permission_enabled == false) {
+                    return;
+                }
+            }
+
+            _getReports(data.id);
+        }
+    }
+
+    // dates validation
+    const validateFields = (data) => {
         const start_date = new Date(startDate);
         const end_date = new Date(endDate);
-        if (startDate.length == 0) {
-            console.log('start date is needed');
-            return false;
-        } else if (endDate.length == 0) {
-            console.log('end date is needed');
-            return false;
-        } else if (start_date > end_date) {
-            console.log('start date > end date');
-            return false;
+        if (data.id != 3) {
+            if (startDate.length == 0) {
+                Toast.show({ type: 'failure', text1: 'start date is required' });
+                return false;
+            }
+            if (endDate.length == 0) {
+                Toast.show({ type: 'failure', text1: 'end date is required' });
+                return false;
+            }
+            if (start_date > end_date) {
+                Toast.show({ type: 'failure', text1: 'start date must be less than end date' });
+                return false;
+            }
         }
         return true;
     }
 
-    const _handleDownload = () => {
-        let is_valid = validateField();
-        if (is_valid == true) {
-            // navigation.goBack();
-            console.log('capital download')
+    // handling permission
+    const _checkPermission = async () => {
+        let permission_check = await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE);
+        // console.log('permission_check |', permission_check);
+        if (permission_check == false) {
+            return _requestPermission();
+        } else {
+            return true;
+        }
+    }
 
-            setStartDate('');
-            setEndDate('');
+    // request permission
+    const _requestPermission = async () => {
+        let permission_request = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE);
+        // console.log('permission_request |', permission_request);
+        if (permission_request == 'granted' || permission_request == 'unavailable') {
+            return true;
+        } else {
+            Toast.show({ type: 'failure', text1: 'Please allow storage permission' });
+            return false;
+        }
+    }
+
+    // reversing date format
+    const _reverseDateFormat = (date) => {
+        return date.toString().split('-').reverse().join('-');
+    }
+
+    // downloading the file from url
+    async function _downloadFile(file_url) {
+        const { config, fs } = RNFetchBlob;
+        let fileName = file_url.substring(file_url.lastIndexOf('/') + 1, file_url.length).split('?')[0].trim();     //get file name from link
+        let RootDir = fs.dirs.DownloadDir;  //assigns rootDir to downloads folder
+        let options = {
+            fileCache: true,
+            addAndroidDownloads: {
+                path: RootDir + '/' + fileName,     //sets file name into downloads folder
+                description: 'Downloading file',
+                notification: true,
+                useDownloadManager: true,
+            },
+            path: RNFetchBlob.fs.dirs.DocumentDir + '/' + fileName,
+        };
+        config(options)
+            .fetch('GET', file_url)
+            .then((res) => {
+                if (Platform.OS === 'ios') {
+                    RNFetchBlob.ios.openDocument(res.data);
+                    setTimeout(() => {
+                        setApiLoading(false);
+                    }, 800);
+                } else {
+                    Toast.show({ type: 'success', text1: 'File downloaded' });
+                    setApiLoading(false);
+                }
+                setStartDate('');
+                setEndDate('');
+            })
+            .catch((err) => {
+                Toast.show({ type: 'failure', text1: 'Download failed' });
+                setApiLoading(false);
+            })
+    }
+
+    // API - common api to get the reports
+    const _getReports = async (id) => {
+        setApiLoading(true);
+        let api = id == 1 ? 'profile/capitalgain-report' : id == 2 ? 'profile/transaction-report' : 'profile/holdings-report'
+        let is_get = id == 3 ? true : false;
+        let params = null;
+
+        if (id != 3) {
+            params = {
+                from_date: _reverseDateFormat(startDate),
+                till_date: _reverseDateFormat(endDate)
+            }
+        }
+
+        try {
+            let response = await Service(is_get, api, params);
+            // console.log(api, 'response |', response, params);
+            if (response.status_code == 200) {
+                if (response.data?.url != null && response.data?.url != undefined) {
+                    _downloadFile(response.data.url);
+                }
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+                setApiLoading(false);
+            }
+        } catch (error) {
+            console.log(api, 'error |', error);
         }
     }
 
@@ -128,7 +234,6 @@ export default function Reports(props) {
     const _renderContent = (data) => {
         return (
             <View>
-
                 <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.marginHorizontal16, Styles.overFlow, Styles.marginVertical16]}>
                     <View style={[Styles.row, Styles.spaceBetween]}>
                         <View style={[Styles.flexOne]}>
@@ -141,17 +246,14 @@ export default function Reports(props) {
                             }
 
                         </View>
-
                     </View>
 
                     <View style={[Styles.paddingHorizontal16, data.isDate == 'true' ? [Styles.paddingBottom16] : [Styles.marginVertical24]]}>
                         <PrimaryButton label={'Download'}
                             loading={apiLoading}
                             isDisabled={false}
-                            onPress={() => _handleDownload()} />
+                            onPress={() => _handleDownload(data)} />
                     </View>
-
-
                 </View>
                 <View style={[Styles.height1, Styles.width328, Styles.backgroundColorLightGrey, Styles.marginTop16, Styles.alignSelfCenter]} />
             </View>

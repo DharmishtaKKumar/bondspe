@@ -28,7 +28,7 @@ import { ConnectivityError, CreateTicket, ManageBank, ManageNominee, Refer, Repo
 import { ExternalFundsModal, Portfolio, FundRedeem, InvestedMf, InvestedGoal, InvestedBasket } from '../Src/Container/Portfolio';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin } from '../Src/Container/Auth';
 import { Store } from '../Store';
-import { COLORS, CONSTANTS } from '../Theme';
+import { COLORS, CONSTANTS, Styles } from '../Theme';
 import DrawerContent from './Drawer/drawer-content';
 import { TabElement } from './Tab';
 import { Address, BankDetails, KycSummary, NomineeDetail, VerifyPan, PersonalDetails, IpvScreen } from '../Src/Container/KYC';
@@ -53,7 +53,7 @@ const Drawer = createDrawerNavigator();
 const Tab = createBottomTabNavigator();
 
 
-const toastConfig = {
+export const toastConfig = {
     /*
       Overwrite 'success' type,
       by modifying the existing `BaseToast` component
@@ -797,7 +797,11 @@ export default function App() {
                         )
                     }
                 </NavigationContainer>
-                <Toast config={toastConfig} />
+                <Toast position='bottom'
+                    bottomOffset={20}
+                    config={toastConfig}
+                    autoHide={true}
+                    onPress={() => Toast.hide()} />
             </AuthContext.Provider>
         </ReduxProvider>
     )
