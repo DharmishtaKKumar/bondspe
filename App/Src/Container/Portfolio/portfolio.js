@@ -136,7 +136,7 @@ export default function Portfolio(props) {
                 });
             };
         } else if (type === 2) {    // type={2} => REDEEM
-            navigation.navigate('fundRedeem', {
+            navigation.navigate('redeem', {
                 goal_id: (investment_type == 'Goal' || investment_type == 'Basket') ? data.goal_id : data.mf_id,
                 type: investment_type
             });

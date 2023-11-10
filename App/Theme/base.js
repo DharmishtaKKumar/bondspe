@@ -1614,6 +1614,9 @@ export default StyleSheet.create({
 	width216: {
 		width: CONSTANTS.Width216
 	},
+	width224: {
+		width: CONSTANTS.Width224
+	},
 	width231: {
 		width: CONSTANTS.Width231
 	},

@@ -42,7 +42,7 @@ export default function ManageNominee(props) {
     const navigation = useNavigation();
 
     //useState variables
-    const [nomineeOpition, setNomineeOption] = useState(1);
+    const [nomineeOpition, setNomineeOption] = useState(1); //nominee yes or no option
     const [apiLoading, setApiLoading] = useState(false);
     const [screenLoading, setScreenLoading] = useState(true);
     const [nomineeData, setNomineeData] = useState([]);
@@ -50,7 +50,7 @@ export default function ManageNominee(props) {
     const [successUpdate, setSuccessUpdate] = useState(false);
     const [failureUpdate, setFailureUpdate] = useState(false);
 
-
+    
     useEffect(() => {
         const unSubscribe = navigation.addListener('focus', () => {
             _getNominee();
@@ -137,7 +137,7 @@ export default function ManageNominee(props) {
     async function _verifyOtpUpdate() {
         try {
             let response = await _get2FAOtp('Nominee');
-            // console.log("otp", response);
+            console.log("otp.....", response);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: response.message });
                 const profile = await _getProfile();
@@ -229,102 +229,86 @@ export default function ManageNominee(props) {
                         {
                             (nomineeOpition == 1) &&
                             <View>
-                                {/* {
-                                    (nomineeOpition == 1 && nomineeData.length > 0) ?
-                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            style={[Styles.column, Styles.paddingTop16, Styles.alignSelfFlexEnd, Styles.paddingRight24]}
-                                            onPress={() => _handleEdit()}>
-                                            <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlue]}>
-                                                Edit
-                                            </Text>
-                                            <View style={[Styles.borderBottomWidth1, Styles.borderColorBlue]} />
-                                        </TouchableOpacity>
-                                        :
-                                        null
-                                } */}
-
-                                <View>
-                                    {
-                                        nomineeData.map((item, index) => {
-                                            return (
-                                                <View key={index}>
-                                                    <View style={[Styles.marginHorizontal16, Styles.marginTop16, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
-                                                        <View style={[Styles.row]}>
-                                                            <View style={[Styles.flexOne]}>
-                                                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
-                                                                    Nominee name
-                                                                </Text>
-                                                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                                                    {item.name}
-                                                                </Text>
-                                                            </View>
-                                                            <View style={[Styles.flexOne]}>
-                                                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
-                                                                    Relation
-                                                                </Text>
-                                                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                                                    {item.relation_name}
-                                                                </Text>
-                                                            </View>
+                                {
+                                    nomineeData.map((item, index) => {
+                                        return (
+                                            <View key={index}>
+                                                <View style={[Styles.marginHorizontal16, Styles.marginTop16, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
+                                                    <View style={[Styles.row]}>
+                                                        <View style={[Styles.flexOne]}>
+                                                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
+                                                                Nominee name
+                                                            </Text>
+                                                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
+                                                                {item.name}
+                                                            </Text>
                                                         </View>
-                                                        <View style={[Styles.row, Styles.paddingTop16]}>
-                                                            <View style={[Styles.flexOne]}>
-                                                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
-                                                                    Allocation
-                                                                </Text>
-                                                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                                                    {item.allocation}
-                                                                </Text>
-                                                            </View>
-                                                            <View style={[Styles.column, Styles.flexOne]}>
-                                                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
-                                                                    Date of birth
-                                                                </Text>
-                                                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                                                    {item.dob}
-                                                                </Text>
-                                                            </View>
+                                                        <View style={[Styles.flexOne]}>
+                                                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
+                                                                Relation
+                                                            </Text>
+                                                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
+                                                                {item.relation_name}
+                                                            </Text>
                                                         </View>
-                                                        {
-                                                            item.guardian_name != null &&
-                                                            <View>
-                                                                <View style={[Styles.row, Styles.paddingTop16]}>
-                                                                    <View style={[Styles.flexOne]}>
-                                                                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
-                                                                            Guardian name
-                                                                        </Text>
-                                                                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                                                            {item.guardian_name}
-                                                                        </Text>
-                                                                    </View>
-                                                                    <View style={[Styles.column, Styles.flexOne]}>
-                                                                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
-                                                                            Guardian PAN no.
-                                                                        </Text>
-                                                                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                                                            {item.guardian_pan}
-                                                                        </Text>
-                                                                    </View>
-                                                                </View>
-                                                                <View style={[Styles.row, Styles.paddingTop16]}>
-                                                                    <View style={[Styles.flexOne]}>
-                                                                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
-                                                                            Guardian relation
-                                                                        </Text>
-                                                                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                                                            {item.relation_name}
-                                                                        </Text>
-                                                                    </View>
-                                                                </View>
-                                                            </View>
-                                                        }
-
                                                     </View>
+                                                    <View style={[Styles.row, Styles.paddingTop16]}>
+                                                        <View style={[Styles.flexOne]}>
+                                                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
+                                                                Allocation
+                                                            </Text>
+                                                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
+                                                                {item.allocation}
+                                                            </Text>
+                                                        </View>
+                                                        <View style={[Styles.column, Styles.flexOne]}>
+                                                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
+                                                                Date of birth
+                                                            </Text>
+                                                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
+                                                                {item.dob}
+                                                            </Text>
+                                                        </View>
+                                                    </View>
+                                                    {
+                                                        item.guardian_name != null &&
+                                                        <View>
+                                                            <View style={[Styles.row, Styles.paddingTop16]}>
+                                                                <View style={[Styles.flexOne]}>
+                                                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
+                                                                        Guardian name
+                                                                    </Text>
+                                                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
+                                                                        {item.guardian_name}
+                                                                    </Text>
+                                                                </View>
+                                                                <View style={[Styles.column, Styles.flexOne]}>
+                                                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
+                                                                        Guardian PAN no.
+                                                                    </Text>
+                                                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
+                                                                        {item.guardian_pan}
+                                                                    </Text>
+                                                                </View>
+                                                            </View>
+                                                            <View style={[Styles.row, Styles.paddingTop16]}>
+                                                                <View style={[Styles.flexOne]}>
+                                                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
+                                                                        Guardian relation
+                                                                    </Text>
+                                                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
+                                                                        {item.relation_name}
+                                                                    </Text>
+                                                                </View>
+                                                            </View>
+                                                        </View>
+                                                    }
+
                                                 </View>
-                                            )
-                                        })
-                                    }
-                                </View>
+                                            </View>
+                                        )
+                                    })
+                                }
                             </View>
                         }
 
@@ -334,9 +318,9 @@ export default function ManageNominee(props) {
                         size={'small'} />
             }
 
-
             {
-                nomineeOpition == 1 ?
+                setScreenLoading == false &&
+                    (nomineeOpition == 1) ?
                     <View style={[Styles.paddingHorizontal16, Styles.paddingVertical14]}>
                         <PrimaryButton label={"Manage nominee"}
                             loading={apiLoading}
@@ -344,14 +328,17 @@ export default function ManageNominee(props) {
                             onPress={() => _handleAddNominee()} />
                     </View>
                     :
-                    <View style={[Styles.paddingHorizontal16, Styles.paddingVertical14, nomineeData.length == 0 && [Styles.opacity48]]}>
+                    <View style={[Styles.paddingHorizontal16, Styles.paddingVertical14, (nomineeData.length == 0) && [Styles.opacity48]]}>
 
                         <PrimaryButton label={"Update nominee"}
                             loading={apiLoading}
                             isDisabled={nomineeData.length == 0 ? true : false}
                             onPress={() => _handleUpdateNominee()} />
                     </View>
+
             }
+
+
 
             {
                 (failureUpdate) &&

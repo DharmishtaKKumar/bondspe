@@ -1596,6 +1596,9 @@ export default StyleSheet.create({
 	width216: {
 		...BASE.width216
 	},
+	width224: {
+		...BASE.width224
+	},
 	width231: {
 		...BASE.width231
 	},

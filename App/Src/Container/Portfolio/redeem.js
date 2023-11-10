@@ -1,0 +1,463 @@
+/*
+    File: redeem.js
+    Description:  redeem screen for all investments
+    Author URL: https://evoqins.com
+    Integration: @react-navigation/native, react-native-toast-message
+    Version:V1.1
+*/
+
+
+import React, { useState, useEffect, useRef } from 'react';
+import { View, Text, Image, TouchableOpacity, SafeAreaView, ScrollView, KeyboardAvoidingView } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import Toast from 'react-native-toast-message';
+
+// manual import 
+import { Styles, CONSTANTS, COLORS } from '../../../Theme';
+import { PrimaryButton } from '../../Components/Button';
+import { VerifyRedeemOTPModal, KYCStatusModal, OrderStatusModal } from '../../Components/Modal';
+import { Chip } from '../../Components/Chip';
+import { Service } from '../../../Service';
+import { AmountTextInput } from '../../Components/FormElement';
+import { ActivityIndicators } from '../../Components/Activity-Indicator';
+
+export default function Redeem(props) {
+
+    // navigation variable
+    const navigation = useNavigation();
+
+    // useRef variables
+    const redeemAmountRef = useRef();
+
+    // useState variable
+    const [unit, setUnit] = useState(0);
+    const [focusId, setFocusId] = useState('');
+    const [unitError, setUnitError] = useState('');
+    const [overviewLoading, setOverviewLoading] = useState(true);
+    const [apiLoading, setApiLoading] = useState(false);
+    const [redeemAll, setRedeemAll] = useState(false);
+    const [redeemAllError, SetRedeemAllError] = useState(false);
+    const [showModal, setShowModal] = useState(false);
+    const [showOrderModal, setShowOrderModal] = useState(false);
+    const [orderStatus, setOrderStatus] = useState(false);
+    const [data, setData] = useState('');
+    const [goalId, setGoalId] = useState(props.route.params.goal_id); // investment_id 
+    const [type, setType] = useState(props.route.params.type);
+    const [redeemAmount, setRedeemAmount] = useState('');
+    const [redeemAmountError, setRedeemAmountError] = useState('');
+    const [failureMessage, setFailureMessage] = useState('');
+    const [tostMessage, setToastMessage] = useState('');
+
+    // get initial data
+    useState(() => {
+        console.log('type of goal ::=>', type, goalId);
+        if (type == 'Goal' || type == 'Basket') {
+            _getGoalRedeemOverview(goalId);
+        } else if (type == 'Fund') {
+            _getFundRedeemOverview(goalId);
+        }
+    }, [type]);
+
+    // handle redeem all
+    useEffect(() => {
+        if (redeemAll == true) {
+            setRedeemAmount(data.redeemable_amount);
+        } else {
+            setRedeemAmount('');
+            setUnit(0);
+        }
+    }, [redeemAll]);
+
+
+    // handle calculation of unit
+    useEffect(() => {
+        let per_unit = data.redeemable_amount / data.units;
+        let calculate_apporox_unit = redeemAmount / per_unit;
+        if (redeemAmount > 0) {
+            if (redeemAmount > data.redeemable_amount) {
+                Toast.show({ type: 'failure', text1: 'Redeem amount should not be greater than approx. amount' });
+                setUnit(0);
+            } else {
+                setUnit(calculate_apporox_unit.toFixed(4));
+                console.log('calculate_apporox_unit ::=>', calculate_apporox_unit);
+            }
+        } else {
+            setUnit(0);
+        }
+    }, [redeemAmount]);
+
+    // clear unit error
+    useEffect(() => {
+        if (redeemAmount < data.redeemable_amount) {
+            setRedeemAmountError('');
+        }
+    }, [redeemAmount]);
+
+    // text input functions for blur
+    const _onBlurAnimation = () => {
+        setFocusId('');
+    }
+
+    // text input functions for focus
+    const _onFocusAnimation = (data) => {
+        setFocusId(data);
+    };
+
+    // handle redeem 
+    function _handleRedeemAll() {
+        setRedeemAll(!redeemAll);
+    }
+
+    // handle request otp
+    function _handleRequestOtp() {
+        const is_valid = validateFields();
+        if (is_valid) {
+            setShowModal(true);
+        }
+    }
+
+    // handle close button
+    function _handelClose() {
+        // navigation.navigate('portfolio');
+        navigation.goBack();
+    }
+
+    // handle validation
+    const validateFields = () => {
+        if (Number(redeemAmount) === 0) {
+            setRedeemAmountError('redeem amount is required');
+            return false;
+        }
+        return true;
+    }
+
+    // handle modal
+    function _handleModal(status) {
+        if (status == false) {
+            setShowOrderModal(true);
+        }
+        setShowModal(false);
+    }
+
+    // handel success modal
+    function _handelOrderModal(status_type) {
+        setShowOrderModal(false);
+        if (status_type == 1) {
+            navigation.replace('orders', { type: type });
+        } else {
+            navigation.navigate('home');
+        }
+    }
+
+    //  handel redeem otp modal
+    function _handleRedeemOtpModal(status) {
+        setApiLoading(true); // call redeem API for respective investments
+        setShowModal(false); // close OTP modal
+        if (type == 'Goal' || type == 'Basket') {
+            _handleGoalRedeem();
+        } else {
+            _handleFundRedeem();
+        }
+    }
+
+    // API - get goal and basket redeem overview 
+    async function _getGoalRedeemOverview(id) {
+        let is_get = false;
+        let api = 'goal/redeem-overview';
+        let params = {
+            goal_id: id
+        }
+        try {
+            let response = await Service(is_get, api, params);
+            console.log('redeem response ::=>', response, params);
+            if (response.status_code == 200) {
+                setData(response.data);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setApiLoading(false);
+        } catch (error) {
+            // Toast.show({ type: 'failure', text1: error });
+        }
+    }
+
+    // API - get fund redeem overview
+    async function _getFundRedeemOverview(id) {
+        let is_get = false;
+        let api = 'mf/redeem-overview';
+        let params = {
+            mf_id: id
+        }
+        try {
+            let response = await Service(is_get, api, params);
+            console.log('redeem response ::=>', response);
+            if (response.status_code == 200) {
+                setData(response.data);
+                setOverviewLoading(false);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (error) {
+            // Toast.show({ type: 'failure', text1: error });
+        }
+    }
+
+
+    // API - handle goal and basket redeem
+    async function _handleGoalRedeem(otp) {
+        let is_get = false;
+        let api = 'goal/redeem';
+        let params = {
+            goal_id: goalId,
+            amount: (redeemAll == true) ? null : redeemAmount,
+            redeem_all: redeemAll
+        }
+        try {
+            let response = await Service(is_get, api, params);
+            console.log('redeem response ::=>', response);
+            if (response.status_code == 200) {
+                setOrderStatus(true); // Order success
+            } else {
+                setFailureMessage(response.message); // Failure message 
+                setOrderStatus(false); // Order failed
+            }
+            setApiLoading(false);
+            setShowOrderModal(true); // open order status modal
+        } catch (error) {
+            setFailureMessage(error);
+            setShowModal(false);
+            setShowOrderModal(true);
+            setOrderStatus(false);
+        }
+    }
+
+
+    // API - handle fund redeem
+    async function _handleFundRedeem(otp) {
+        let is_get = false;
+        let api = 'mf/redeem';
+        let params = {
+            mf_id: goalId,
+            amount: (redeemAll == true) ? null : redeemAmount,
+            redeem_all: redeemAll
+        }
+        try {
+            let response = await Service(is_get, api, params);
+            console.log('redeem response ::=>', response, params);
+
+
+            if (response.status_code == 200) {
+                setOrderStatus(true); // Order success
+            } else {
+                setFailureMessage(response.message); // Failure message 
+                setOrderStatus(false); // Order failed
+            }
+
+            setShowOrderModal(true); // open order status modal
+            setApiLoading(false);
+        } catch (error) {
+            setFailureMessage(error);
+            setShowModal(false);
+            setShowOrderModal(true);
+            setOrderStatus(false);
+        }
+    }
+
+
+
+
+    // INLINE COMPONENT for the card details
+    const Details = (props) => {
+        return (
+            <View style={[Styles.column, Styles.Width140]}>
+                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorLiteLightGrey]}>
+                    {props.title}
+                </Text>
+                <View style={[Styles.row]}>
+                    {
+                        (props.symbol != null) &&
+                        <Text style={[Styles.interSemiBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorBlack]}>
+                            {props.symbol} {''}
+                        </Text>
+                    }
+                    <Text style={[Styles.interSemiBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorBlack]}>
+                        {props.value}
+                    </Text>
+                </View>
+            </View>
+        )
+    }
+
+    return (
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
+            forceInset={CONSTANTS.forceInset}>
+
+            {
+                overviewLoading ?
+                    <View style={[Styles.flexGrowOne, Styles.center]}>
+                        <ActivityIndicators color={COLORS.BLUE}
+                            size={CONSTANTS.Width24} />
+                    </View>
+                    :
+                    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+                        enabled={true}
+                        style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
+
+                        <ScrollView bounces={false}
+                            overScrollMode={'never'}
+                            keyboardShouldPersistTaps={'always'}
+                            contentContainerStyle={Styles.flexGrowOne}
+                            showsVerticalScrollIndicator={false}>
+
+                            <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                                <View style={[Styles.backgroundColorWhite, Styles.padding16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
+
+                                    {/* title and close button */}
+                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
+                                        <Text style={[Styles.fontSize18, Styles.poppinsSemiBold, Styles.lineHeight32, Styles.colorBlack]}>
+                                            Redeem
+                                        </Text>
+                                        <View style={[Styles.heightWidth32, Styles.borderRadius32, Styles.backgroundColorTealishBlue, Styles.center]}>
+                                            <Icon name={'close'}
+                                                onPress={() => _handelClose()}
+                                                size={CONSTANTS.Width20}
+                                                color={COLORS.BLACK} />
+                                        </View>
+                                    </View>
+
+                                    <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16]}>
+
+                                        <View style={[Styles.row, (type == 'Goal' || type == 'Basket') && Styles.alignItemsCenter]}>
+                                            {/* image */}
+                                            <Image source={{ uri: data.icon }}
+                                                style={[Styles.heightWidth44, Styles.borderRadius8]}
+                                                resizeMode='contain' />
+
+                                            {/* title */}
+                                            <View style={[Styles.marginHorizontal8, { flex: 1 }]}>
+                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}>
+                                                    {data.name}
+                                                </Text>
+
+                                                {
+                                                    (type == "Fund") &&
+                                                    <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14]}>
+                                                        <Chip
+                                                            name={'Equity'}
+                                                            disabled={true} />
+                                                        <View style={[Styles.marginLeft8]}>
+                                                            <Chip
+                                                                name={'Small cap'}
+                                                                disabled={true} />
+                                                        </View>
+                                                    </View>
+                                                }
+
+                                            </View>
+                                        </View>
+
+                                        {/* unit and approx. value  */}
+                                        <View style={[Styles.row, Styles.spaceBetween, (type == 'Goal' || type == 'Basket') ? Styles.paddingTop16 : Styles.paddingTop8]}>
+                                            <Details title={'Units'}
+                                                value={data.units} />
+                                            <View style={[Styles.paddingLeft52]}>
+                                                <Details title={'Approx.value'}
+                                                    symbol={`₹`}
+                                                    value={data.redeemable_amount} />
+                                            </View>
+                                        </View>
+                                        <View style={[Styles.paddingTop16]}>
+                                            <Details title={'Redemption time'}
+                                                value={'T+3 working days'} />
+                                        </View>
+                                    </View>
+
+                                    {/* units to redeem input */}
+                                    <View style={[Styles.marginTop16]}>
+                                        <AmountTextInput id={'redeemAmount'}
+                                            label={'Amount to redeem'}
+                                            placeHolder={'1,000'}
+                                            type={1}
+                                            value={redeemAmount}
+                                            autoCapitalize='none'
+                                            focusId={focusId}
+                                            editable={redeemAll == false}
+                                            inputRef={redeemAmountRef}
+                                            placeholderTextColor={COLORS.LIGHT_GREY}
+                                            returnKeyType={'done'}
+                                            keyboardType={'number-pad'}
+                                            secureTextEntry={false}
+                                            autoCompleteType={'off'}
+                                            selectionColor={COLORS.GREY}
+                                            error={redeemAmountError}
+                                            maxLength={8}
+                                            approxInput={true}
+                                            approxValue={unit}
+                                            onFocus={() => _onFocusAnimation('redeemAmount')}
+                                            onEndEditing={() => _onBlurAnimation()}
+                                            onChangeText={(value) => {
+                                                setRedeemAmount(value);
+                                            }} />
+                                    </View>
+
+                                    {/* redeem all units radio button */}
+                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom24]}>
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            onPress={_handleRedeemAll}>
+                                            <Icon name={(redeemAll) ? 'box-check' : 'box-uncheck'}
+                                                size={CONSTANTS.Width24}
+                                                color={(redeemAll) ? COLORS.BLUE : (redeemAllError) ? COLORS.RED : COLORS.LIVER}
+                                                style={[Styles.width24]} />
+                                        </TouchableOpacity>
+
+                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack, Styles.marginLeft8]}>
+                                            Redeem all
+                                        </Text>
+                                    </View>
+
+                                    <View style={[Styles.row, Styles.backgroundColorLightOrange, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingVertical8, Styles.marginBottom38]}>
+                                        <Icon name={'info-circle'}
+                                            size={CONSTANTS.Width20}
+                                            color={COLORS.GOLDEN_ORANGE}
+                                            style={[Styles.marginRight8]} />
+                                        <Text style={[Styles.width272, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorGoldenOrange]}>
+                                            As we don't support immediate withdrawal, your request will be sent to your concerned financial advisor. Once the admin confirms, the order will be triggered.
+                                            OTP is required for withdrawal.
+                                        </Text>
+                                    </View>
+
+                                    {/* verify redeem otp modal */}
+                                    {
+                                        (showModal) &&
+                                        <VerifyRedeemOTPModal show={showModal}
+                                            type={type == 'Fund' ? 'MF' : type}   // type of investment
+                                            loadingStatus={apiLoading}
+                                            onClose={_handleModal}
+                                            onPress={_handleRedeemOtpModal} />
+                                    }
+
+                                    {/* payment status modal */}
+                                    {
+                                        (showOrderModal) &&
+                                        <OrderStatusModal type={(orderStatus == true) ? 4 : 5}
+                                            show={showOrderModal}
+                                            message={(orderStatus == false) && failureMessage}
+                                            onClose={_handelOrderModal} />
+                                    }
+                                </View>
+                            </View>
+
+                        </ScrollView>
+                        <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                            <PrimaryButton type={1}
+                                label={"Request OTP"}
+                                loading={apiLoading}
+                                isDisabled={false}
+                                onPress={_handleRequestOtp} />
+                        </View>
+                    </KeyboardAvoidingView>
+            }
+
+        </SafeAreaView >
+    )
+}

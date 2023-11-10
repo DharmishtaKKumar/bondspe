@@ -284,13 +284,7 @@ export default function OrdersListing(props) {
                                         size={CONSTANTS.Width24} />
                                 </TouchableOpacity>
                             </View>
-                            
-                            {
-                                loader == true  ? 
-                                    <View style={[Styles.flexOne]}>
-                                        <ActivityIndicators />
-                                    </View>
-                                : 
+                  
                                     <View style={[Styles.flexGrowOne, Styles.paddingTop16]}>
                                         {
                                             (selectedTab == 0) ?
@@ -427,7 +421,7 @@ export default function OrdersListing(props) {
                                                     />
                                         }
                                     </View>
-                            }
+                       
 
                             {/* // <FlatList data={fundOrderList}
                                     //     // data={(selectedTab == 0) ? goalOrderList : (selectedTab == 1) ? basketOrderList : fundOrderList}
