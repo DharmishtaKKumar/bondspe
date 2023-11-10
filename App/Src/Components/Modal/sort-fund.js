@@ -26,6 +26,14 @@ AUM = [
     },
     {
         id: 2,
+        label: 'AUM - Low to High'
+    },
+    {
+        id: 3,
+        label: 'Returns - High to Low'
+    },
+    {
+        id: 4,
         label: 'Returns - Low to High'
     },
 ];
@@ -54,11 +62,9 @@ export default function FundSortModal(props) {
     }, [props.show]);
 
     useEffect(() => {
-        // console.log("props.selectedId", props.selectedId);
         setSelectedId(props.selectedId);
     }, [props.selectedId]);
     
-    // console.log("pelectedId", selectedId);
     const _onSelect = (item) => {
         setSelectedId(item.id);
     }

@@ -87,8 +87,6 @@ export const SegmentedArc = ({
     const filled = start + scaledPercentage * (end - start);
     remainingValue -= effectiveScaledValue;
 
-    console.log('scalled ||', scaledPercentage);
-
     const newArc = {
       centerX: center,
       centerY: center,

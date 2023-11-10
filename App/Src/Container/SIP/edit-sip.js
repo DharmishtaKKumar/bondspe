@@ -19,7 +19,7 @@ import { PrimaryButton } from "../../Components/Button";
 import { SIPDatesModal } from "../../Components/Modal";
 import { _get2FAOtp } from "../../../Helper";
 
-const SIP_DATES = [1, 5, 10, 15, 20, 25];
+const SIP_DATES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28];
 
 export default function EditSip(props) {
 
@@ -337,9 +337,10 @@ export default function EditSip(props) {
 
             {/* sip calender modal */}
             <SIPDatesModal show={sipCalendarVisible}
-                data={sipDateList}
-                datesAllowed={SIP_DATES}
+                data={SIP_DATES}
+                datesAllowed={sipDateList}
                 defaultDate={sipDate}
+                sipStartsText={`your next SIP is ${sipDate}${suffixes} of ${sipDate > new Date().getDate() ? 'this' : 'next'} month`}
                 onClose={() => setSipCalendarVisible(false)}
                 onSelectDate={_handleDatePicker} />
 
