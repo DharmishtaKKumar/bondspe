@@ -9,6 +9,7 @@
 
 import FundCard from "./fund";
 import GoalCard from "./goal";
+import MfCard from "./mf-home";
 import FundCategoryCard from "./fund-category";
 import KYCCard from "./kyc";
 import InvestmentSummaryCard from "./investment-summary";
@@ -29,7 +30,7 @@ import FundAllocationCard from './fund-allocation';
 import InvestmentDetailCard from "./investment-detail";
 
 export {
-    FundCard, GoalCard, FundCategoryCard, KYCCard, KYCStatusCard, InvestmentSummaryCard, KYCStepProgressCard, RateCard,
+    FundCard, GoalCard, MfCard, FundCategoryCard, KYCCard, KYCStatusCard, InvestmentSummaryCard, KYCStepProgressCard, RateCard,
     PortfolioCard, ExecutedSIPCard, InvestedSipCard, CancelledSIPCard, OrderCard, FundOrderCard, NotificationCard, TicketCard,
     ExternalFundCard, ImportFundCard, FundAllocationCard,InvestmentDetailCard
 }
