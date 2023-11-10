@@ -251,7 +251,7 @@ function Funds() {
                                         <EmptyScreen
                                             image={require("../../../Assets/images/empty_screen.png")}
                                             title={"No result found !"}
-                                            message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                                            message={"There is nothing to show right now "} />
                                     </View>
                                     :
                                     <View>
@@ -304,8 +304,8 @@ function Funds() {
                                                         <View style={[Styles.alignItemsCenter]}>
                                                             <EmptyScreen
                                                                 // image={require("../../../Assets/images/empty_screen.png")}
-                                                                text='Nothing in here'
-                                                                description='There is nothing to show right now ' />
+                                                                title='Nothing in here'
+                                                                message='There is nothing to show right now ' />
                                                         </View>
                                                     )
                                                 }}

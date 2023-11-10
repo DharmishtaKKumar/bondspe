@@ -26,6 +26,7 @@ import { Statusbar } from "../../Components/Banner";
 import { Service } from "../../../Service";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 import { FundPortfolio } from "../Other";
+import { _formatToRupees } from "../../../Helper";
 
 // fund tab data
 const FUND_TAB_DATA = [
@@ -47,9 +48,12 @@ function FundDetail(props) {
 
     // navigation declaration
     const navigation = useNavigation();
+
     // useRef variables
     const scrollRef = useRef();
     const yPosition = useRef(0);
+    const sipRef = useRef();
+    const lumpsumRef = useRef();
 
     //useState variables
     const [screenLoading, setScreenLoading] = useState(true);
@@ -162,19 +166,23 @@ function FundDetail(props) {
         if (selectedCalculatorTab == 0) {
             if (String(sip).trim().length == 0) {
                 setSIPError('SIP amount is required');
+                sipRef.current.focus();
                 return false;
             }
             if (Number(sip) < Number(min_sip)) {
                 setSIPError(`Minimum SIP amount of ₹ ${min_sip} required`);
+                sipRef.current.focus();
                 return false;
             }
         } else {
             if (String(lumpsum).trim().length == 0) {
                 setLumpsumError('Lumpsum amount is required');
+                lumpsumRef.current.focus();
                 return false;
             }
             if (Number(lumpsum) < Number(min_lumpsum)) {
                 setLumpsumError(`Minimum Lumpsum amount of ₹ ${min_lumpsum} required`);
+                lumpsumRef.current.focus();
                 return false;
             }
         }
@@ -218,11 +226,20 @@ function FundDetail(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params, auth_token);
+            // console.log(api, 'response |', JSON.stringify(response));
             if (response.status_code == 200) {
                 setFundData(response.data);
                 setHoldingsData(response.data.portfolio.holdings.slice(0, 6));
                 setSectorData(response.data.portfolio.sector.slice(0, 6));
                 setChartFilterId(response.data.fund_perf_filters[0].filter_type);
+                
+                if (response.data.min_investment?.min_invest_sip != undefined) {
+                    setSIP(response.data.min_investment?.min_invest_sip);
+                }
+                
+                if (response.data.min_investment?.min_invest != undefined) {
+                    setLumpsum(fundData.min_investment?.min_invest);
+                }
             }
             setScreenLoading(false);
         } catch (error) {
@@ -531,17 +548,17 @@ function FundDetail(props) {
                                         <FundDetail title={'Min SIP'}
                                             symbol={`₹`}
                                             type={1}
-                                            value={fundData.min_investment?.min_invest_sip} />
+                                            value={_formatToRupees(fundData.min_investment?.min_invest_sip)} />
                                         <FundDetail title={'Min Lumpsum'}
                                             symbol={`₹`}
                                             type={1}
-                                            value={fundData.min_investment.min_invest} />
+                                            value={_formatToRupees(fundData.min_investment.min_invest)} />
                                     </View>
 
                                     <View style={[Styles.row]}>
                                         <FundDetail title={'Expense ratio'}
                                             symbol={null}
-                                            value={`30%`} />
+                                            value={fundData.direct_expense} />
                                         <FundDetail title={'Stamp duty '}
                                             symbol={null}
                                             type={1}
@@ -567,7 +584,9 @@ function FundDetail(props) {
                                 {
                                     (status != true) &&
                                     <Calculator type={2}
+                                        sipRef={sipRef}
                                         error={sipError}
+                                        lumpsumRef={lumpsumRef}
                                         errorLumpsum={lumpsumError}
                                         minSIP={fundData.min_investment?.min_invest_sip}
                                         minLumpsum={fundData.min_investment?.min_invest}

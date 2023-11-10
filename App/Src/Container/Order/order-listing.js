@@ -320,7 +320,7 @@ export default function OrdersListing(props) {
                                                                 <EmptyScreen
                                                                     image={require("../../../Assets/images/empty_screen.png")}
                                                                     title={"No result found !"}
-                                                                    message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                                                                    message={"You haven't placed any orders."} />
                                                             </View>
                                                         )
                                                     }}
@@ -364,7 +364,7 @@ export default function OrdersListing(props) {
                                                                     <EmptyScreen
                                                                         image={require("../../../Assets/images/empty_screen.png")}
                                                                         title={"No result found !"}
-                                                                        message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                                                                        message={"You haven't placed any orders."} />
                                                                 </View>
                                                             )
                                                         }}
@@ -408,7 +408,7 @@ export default function OrdersListing(props) {
                                                                     <EmptyScreen
                                                                         image={require("../../../Assets/images/empty_screen.png")}
                                                                         title={"No result found !"}
-                                                                        message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                                                                        message={"You haven't placed any orders."} />
                                                                 </View>
                                                             )
                                                         }}
@@ -462,7 +462,7 @@ export default function OrdersListing(props) {
                                     //                 <EmptyScreen
                                     //                     image={require("../../../Assets/images/empty_screen.png")}
                                     //                     title={"No result found !"}
-                                    //                     message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                                    //                     message={"You haven't placed any orders."} />
                                     //             </View>
                                     //         )
                                     //     }}
