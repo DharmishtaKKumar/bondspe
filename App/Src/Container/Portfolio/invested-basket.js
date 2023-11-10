@@ -47,7 +47,7 @@ export default function InvestedGoalDetail(props) {
 
     // handle redeem
     const _handleRedeem = () => {
-        navigation.navigate('fundRedeem', {
+        navigation.navigate('redeem', {
             goal_id: goalId,
             type: investmentType
         });

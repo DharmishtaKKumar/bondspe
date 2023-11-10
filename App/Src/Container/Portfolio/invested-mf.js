@@ -45,7 +45,7 @@ export default function InvestedMf(props) {
 
     // handle redeem
     const _handleRedeem = () => {
-        navigation.navigate('fundRedeem', {
+        navigation.navigate('redeem', {
             goal_id: mfid,
             type: 'Fund'
         });
@@ -83,8 +83,8 @@ export default function InvestedMf(props) {
     const Details = (props) => {
         return (
             <View>
-                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
-                    {props.label}
+                <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.colorLiteLightGrey, Styles.poppinsRegular]}>
+                    {props.label} {' '}<Text style={[Styles.interRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorLiteLightGrey]}>{props.subLabel}</Text>
                 </Text>
                 <View style={[Styles.row]}>
                     {
@@ -167,18 +167,18 @@ export default function InvestedMf(props) {
                                 <View style={[Styles.width328, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
 
-                                        <Image source={{ uri: fundSummary.icon }}
+                                        <Image source={{ uri: fundSummary?.icon }}
                                             style={[Styles.Width32, Styles.height34]}
                                             resizeMode='contain' />
 
 
-                                        <View style={[ Styles.paddingLeft20]}>
+                                        <View style={[Styles.paddingLeft20]}>
                                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.width242]}>
-                                                {fundSummary.name} 
+                                                {fundSummary?.name}
                                             </Text>
                                         </View>
                                     </View>
-                                    
+
                                     <View style={[Styles.row, Styles.marginVertical8, Styles.paddingLeft62]}>
                                         <Chip name={'Equity '}
                                             disabled={true} />
@@ -241,7 +241,8 @@ export default function InvestedMf(props) {
                                     </View>
                                     <View style={[Styles.row, Styles.paddingTop16]}>
                                         <View style={[Styles.flexOne]}>
-                                            <Details label={'Avg. NAV '}
+                                            <Details label={'Avg.'}
+                                                subLabel={'NAV'}
                                                 symbol={'₹'}
                                                 value={fundSummary.summary.average_nav} />
                                         </View>
@@ -253,7 +254,7 @@ export default function InvestedMf(props) {
                                     <View style={[Styles.row, Styles.paddingTop16]}>
                                         <View style={[Styles.flexOne]}>
                                             <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
-                                                Cur. NAV {''} ({fundSummary.summary.nav_date})
+                                                Cur. <Text style={[Styles.interRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorLiteLightGrey]}>NAV</Text>  {''} ({fundSummary.summary.nav_date})
                                             </Text>
                                             <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop2, (Number(fundSummary.summary.returns_amount) > 0) ? [Styles.colorGreen] : (Number(fundSummary.summary.returns_amount) < 0) ? [Styles.colorTomatoRed] : [Styles.colorBlack]]}>
                                                 {fundSummary.summary.returns_amount_text}{' '}

@@ -138,6 +138,7 @@ export async function _get2FAOtp(type) {
         let params = {
             type: investment_type    // ‘Goal’ => For goal level (or) Basket level investments || ‘MF’ => For fund level investments || ‘Edit SIP’ => To edit SIP
         };
+        console.log('Request Param ::',params);
         try {
             let response = await Service(get, api, params);
             if (response.status_code === 200) {

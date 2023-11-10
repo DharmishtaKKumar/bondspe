@@ -281,7 +281,7 @@ function FundDetail(props) {
 
                                 :
                                 <View>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight22,Styles.colorLiteLightGrey, (props.title == 'NAV') ? [Styles.interRegular]: [Styles.poppinsRegular]]}>
                                         {props.title}
                                     </Text>
 
