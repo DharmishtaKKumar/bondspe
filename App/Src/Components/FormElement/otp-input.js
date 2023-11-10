@@ -64,6 +64,7 @@ export default function OTPInput(props) {
         if (value.length > 3) {
             props.onChangeOTP(true, value);
             setSelected(null);
+            Keyboard.dismiss();
         } else {
             props.onChangeOTP(false, value);
         }
