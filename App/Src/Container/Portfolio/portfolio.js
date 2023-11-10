@@ -206,9 +206,9 @@ export default function Portfolio(props) {
                 setDashboardSummary(data.summary);
                 setAssetAllocation(data.asset_allocation)
             } else {
-                if (response.status_code != 400) {
-                    Toast.show({ type: 'failure', text1: response.message });
-                }
+                // if (response.status_code != 400) {
+                //     Toast.show({ type: 'failure', text1: response.message });
+                // }
             }
             setPageLoadingStatus(false);
         } catch (err) {
@@ -232,9 +232,9 @@ export default function Portfolio(props) {
                 let data = response.data;
                 setHoldingData(data)
             } else {
-                if (response.status_code != 400) {
-                    Toast.show({ type: 'failure', text1: response.message });
-                }
+                // if (response.status_code != 400) {
+                //     Toast.show({ type: 'failure', text1: response.message });
+                // }
             }
             setHoldingDataLoadingStatus(false);
         } catch (err) {
@@ -301,7 +301,7 @@ export default function Portfolio(props) {
                                 <EmptyScreen
                                     image={require("../../../Assets/images/empty_screen.png")}
                                     title={"No result found !"}
-                                    message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                                    message={"You have no investments to show"} />
                             </View>
                     :
                         <ScrollView bounces={false}

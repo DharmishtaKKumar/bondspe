@@ -33,7 +33,6 @@ function Calculator(props) {
     const navigation = useNavigation();
 
     // useRef variables
-    const sipRef = useRef('');
     const selectTabRef = useRef(0);
 
     // useState variables
@@ -61,9 +60,9 @@ function Calculator(props) {
 
     // initial sip and lumpsum calculation
     useEffect(() => {
-        setSip('');
+        setSip(props.minSIP != undefined && props.minSIP);
         setSipTenure(15);
-        setLumpsum('');
+        setLumpsum(props.minLumpsum != undefined && props.minLumpsum);
         setLumpsumTenure(15);
     }, []);
 
@@ -308,7 +307,7 @@ function Calculator(props) {
                         value={(selectedTab == 0) ? sip : lumpsum}
                         focusId={focusId}
                         error={(selectedTab == 0) ? sipError : lumpsumError}
-                        inputRef={sipRef}
+                        inputRef={selectedTab == 0 ? props.sipRef : props.lumpsumRef}
                         keyboardType={'number-pad'}
                         maxLength={7}
                         returnKeyType={'done'}
@@ -317,9 +316,7 @@ function Calculator(props) {
                         onChangeText={(value) => {
                             if (selectedTab == 0) {
                                 _handleSIP(value)
-                                // setSip(value);
                             } else {
-                                // setLumpsum(value);
                                 _handleLumpsum(value);
                             }
                         }} />

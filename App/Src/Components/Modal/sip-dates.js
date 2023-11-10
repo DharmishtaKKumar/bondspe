@@ -19,16 +19,14 @@ import { toastConfig } from "../../../Navigator/route";
 export default function SIPCalender(props) {
 
     // useState variables
-    const [sipDate, setSipDate] = useState([]);
+    const [sipDates, setSipDates] = useState([]);
     const [visible, setVisible] = useState(props.show);
     const [dateSelected, setDateSelected] = useState(props.defaultDate)
     const [datesAllowed, setDatesAllowed] = useState(props.datesAllowed);
 
-
-
     // handle show modal
     useEffect(() => {
-        setSipDate(props.data);
+        setSipDates(props.data);
         setVisible(props.show);
     }, [props.show]);
 
@@ -88,7 +86,7 @@ export default function SIPCalender(props) {
                     {/* content */}
                     <View style={[Styles.row, Styles.spaceBetween, Styles.flexWrap, Styles.overFlow, Styles.paddingHorizontal16, Styles.fullWidth]}>
                         {
-                            sipDate.map((item, index) => {
+                            sipDates.map((item, index) => {
                                 return (
                                     <TouchableOpacity style={[Styles.heightWidth34, Styles.center, Styles.borderRadius32, (dateSelected == item) ? Styles.backgroundColorLightViolet : null, { margin: CONSTANTS.Width6 }]}
                                         activeOpacity={CONSTANTS.activeOpacity}
@@ -109,7 +107,7 @@ export default function SIPCalender(props) {
                             color={COLORS.BLUE} />
 
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight22, Styles.colorBlack, Styles.marginLeft8]}>
-                            Lorem Ipsum has been the industry'sLorem
+                            {props.sipStartsText}
                         </Text>
                     </View>
                 </View>
