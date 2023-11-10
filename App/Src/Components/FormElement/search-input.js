@@ -20,20 +20,19 @@ export default function SearchInput(props) {
     //useState variables
     const [fundsData, setFundsData] = useState(props.list);
 
-    // console.log('list', fundsData)
 
     useEffect(() => {
         setFundsData(props.list);
     }, [props.list]);
 
-    const _handleQuery = (val) => {
-        console.log('val', val)
-        props.onChange(val);
-    }
+    // Function - handle query entered
+    const _handleQuery = (val, disable_search) => {
+        props.onChange(val, disable_search);
+    };
 
-    const _handleFund = (id) => {
-        props.onPressFund(id);
-    }
+    // const _handleFund = (id) => {
+    //     props.onPressFund(id);
+    // }
 
     return (
         <View style={[Styles.marginTop16]}>
@@ -43,7 +42,7 @@ export default function SearchInput(props) {
                 placeholder='Search with fund name'
                 placeholderTextColor={COLORS.LITE_GREY}
                 inputContainerStyle={[Styles.borderRadius16]} 
-                onChangeText={(val) => _handleQuery(val)}
+                onChangeText={(val) => _handleQuery(val, false)}
                 renderTextInput={(inputProps) => {
                     return (
                         <View style={[Styles.row, Styles.flexOne, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.borderColorTealishBlue, { width: CONSTANTS.Width - CONSTANTS.Width32 }]}>
@@ -64,7 +63,7 @@ export default function SearchInput(props) {
                                     {
                                         (props.value != null && props.value.length != 0) &&
                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                onPress={() => _handleQuery('')}>
+                                                onPress={() => _handleQuery('', true)}>
                                                 <Icon name={'close'}
                                                     size={CONSTANTS.Width24}
                                                     color={COLORS.BLACK}
