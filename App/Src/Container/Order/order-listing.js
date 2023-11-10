@@ -287,7 +287,7 @@ export default function OrdersListing(props) {
                                                         <EmptyScreen
                                                             image={require("../../../Assets/images/empty_screen.png")}
                                                             title={"No result found !"}
-                                                            message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                                                            message={"You haven't invested in any goals"} />
                                                     </View>
                                                 )
                                             }}
@@ -330,7 +330,7 @@ export default function OrdersListing(props) {
                                                             <EmptyScreen
                                                                 image={require("../../../Assets/images/empty_screen.png")}
                                                                 title={"No result found !"}
-                                                                message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                                                                message={"You haven't invested in any baskets"} />
                                                         </View>
                                                     )
                                                 }}
@@ -373,7 +373,7 @@ export default function OrdersListing(props) {
                                                         <EmptyScreen
                                                             image={require("../../../Assets/images/empty_screen.png")}
                                                             title={"No result found !"}
-                                                            message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                                                            message={"You haven't invested in any mutual funds"} />
                                                     </View>
                                                 )
                                             }}
@@ -403,7 +403,6 @@ export default function OrdersListing(props) {
                         selectedId={selectedFilterId}
                         onChangeFilter={_handleChangeFilter} />
             }
-
         </SafeAreaView>
     )
 }

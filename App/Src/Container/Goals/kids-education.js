@@ -117,17 +117,8 @@ export default function KidsEducationGoal(props) {
     function _handleCalculation() {
         const is_valid = validateField();
         if (is_valid) {
-            
-            if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED') {
-                setApiLoading(true);
-                _setGoalInvestment();
-            } else {
-                if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_SUBMITTED') {
-                    Toast.show({ type: 'failure', text1: "Your KYC under verification. Resume investment once it is completed." });
-                } else {
-                    Toast.show({ type: 'failure', text1: "You haven't completed KYC. Please complete your KYC first" });
-                }
-            }
+            setApiLoading(true);
+            _setGoalInvestment();
         }
     }
 

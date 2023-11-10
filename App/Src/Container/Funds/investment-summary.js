@@ -107,7 +107,7 @@ export default function InvestmentSummary(props) {
     const [sipError, setSipError] = useState('');
     const [lumpsumError, setLumpsumError] = useState('');
     const [selectedItem, setSelectedItem] = useState(1);
-    const [sipDatesAllowed, setSipDatesAllowed] = useState(null);
+    const [sipDatesAllowed, setSipDatesAllowed] = useState([]);
     const [sipDate, setSipDate] = useState(1);
     const [minInvest, setMinInvest] = useState(null);
     const [suffixes, setSuffixes] = useState('');
@@ -390,7 +390,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(is_get, api, params);
-
+            // console.log(api, 'response |', response);
             if (response.status_code == 200) {
                 let data = response.data;
                 setSummaryData(data);
@@ -429,7 +429,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(is_get, api, params);
-
+            // console.log(api, 'response |', response);
             if (response.status_code == 200) {
                 let data = response.data;
                 setSummaryData(data);
@@ -466,6 +466,7 @@ export default function InvestmentSummary(props) {
         }
         try {
             let response = await Service(is_get, api, params);
+            // console.log(api, 'response |', response);
             if (response.status_code == 200) {
                 let data = response.data;
                 setMandate(data.mandate_status); // getting the mandate status for SIP
@@ -475,6 +476,22 @@ export default function InvestmentSummary(props) {
                 // convert SIP to array of strings
                 let sip_date = data.sip_dates;
                 let sip_date_array = sip_date.split(",").map(Number);
+                // sip_date_array = [4, 5, 6, 7, 8, 9, 10];
+                
+                let today = new Date();
+                let tomorrow = today.getDate() + 1;
+                if (sip_date_array.includes(tomorrow)) {
+                    setSipDate(tomorrow);
+                } else {
+                    let next_sip_date_index = sip_date_array.findIndex(date => date > tomorrow);
+                    if (next_sip_date_index != -1) {
+                        setSipDate(sip_date_array[next_sip_date_index]);
+                    } else {
+                        setSipDate(sip_date_array[0]);
+                        console.log('next month');
+                    }
+                }
+                
                 setMinInvest(data.min_investment);
                 setMinLumpsumValue(data.min_investment.lumpsum);
                 setMinSipValue(data.min_investment.sip);
@@ -1022,6 +1039,7 @@ export default function InvestmentSummary(props) {
                         data={SIP_DATES}
                         datesAllowed={sipDatesAllowed}
                         defaultDate={sipDate}
+                        sipStartsText={`SIP starts from ${sipDate}${suffixes} of ${sipDate > new Date().getDate() ? 'this' : 'next'} month`}
                         onClose={() => setSipCalendarVisible(false)}
                         onSelectDate={_handleDatePicker} />
                 }

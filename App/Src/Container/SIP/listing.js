@@ -258,9 +258,9 @@ export default function Listing() {
                 setActiveSipData([]);
                 setPageLoadingStatus(false);
 
-                if (response.status_code != 400) {
-                    Toast.show({ type: 'failure', text1: response.message });
-                }
+                // if (response.status_code != 400) {
+                //     Toast.show({ type: 'failure', text1: response.message });
+                // }
 				// 401
 			}
             setPageLoadingStatus(false);
@@ -287,9 +287,9 @@ export default function Listing() {
                 setExecutedSipData([]);
                 setPageLoadingStatus(false);
 
-                if (response.status_code != 400) {
-                    Toast.show({ type: 'failure', text1: response.message });
-                }
+                // if (response.status_code != 400) {
+                //     Toast.show({ type: 'failure', text1: response.message });
+                // }
 				// 401
 			}
             setPageLoadingStatus(false);
@@ -403,7 +403,7 @@ export default function Listing() {
                                             <EmptyScreen
                                                 image={require("../../../Assets/images/empty_screen.png")}
                                                 title={"No result found !"}
-                                                message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                                                message={"You haven't placed any active SIP"} />
                                         </View>
                                     )
                                 }} />
@@ -428,7 +428,7 @@ export default function Listing() {
                                                 <EmptyScreen
                                                     image={require("../../../Assets/images/empty_screen.png")}
                                                     title={"No result found !"}
-                                                    message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                                                    message={"You don't have any executed SIP"} />
                                             </View>
                                         )
                                     }}/>
@@ -453,7 +453,7 @@ export default function Listing() {
                                                     <EmptyScreen
                                                         image={require("../../../Assets/images/empty_screen.png")}
                                                         title={"No result found !"}
-                                                        message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                                                        message={"You haven't cancelled any SIP"} />
                                                 </View>
                                             )
                                         }}/>
