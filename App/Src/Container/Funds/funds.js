@@ -177,7 +177,7 @@ function Funds(props) {
             setApiLoading(false);
         } catch (error) {
             // setApiLoading(false);
-            console.log('api error')
+            console.log('api error', error)
         }
     }
 
@@ -213,7 +213,7 @@ function Funds(props) {
                 setPageLoading(false);
             }
         } catch (error) {
-            console.log('api error')
+            console.log('api error', error)
         }
     }
 
@@ -317,7 +317,7 @@ function Funds(props) {
                                                                 style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorLightViolet, Styles.paddingHorizontal12, Styles.paddingVertical4]}
                                                                 onPress={() => _handleReturnFilterVisible(true)}>
                                                                 <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorBlue, Styles.lineHeight24]}>
-                                                                    {sortType === 1 ? 'AUM' : 'Returns'}
+                                                                    {(sortType === 1 || sortType === 2) ? 'AUM' : 'Returns'}
                                                                 </Text>
                                                                 <Icon name={'child-arrow'}
                                                                     color={COLORS.LIVER}

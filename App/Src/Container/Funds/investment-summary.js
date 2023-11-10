@@ -24,7 +24,7 @@ import { RadioGroup, AmountTextInput, OTPInput, SectionTitle } from '../../Compo
 import { AmountChip, Chip } from '../../Components/Chip';
 import { PrimaryButton } from '../../Components/Button';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import { SIPDatesModal } from '../../Components/Modal';
+import { SIPDatesModal, OrderStatusModal } from '../../Components/Modal';
 import { _get2FAOtp, _setGoal } from '../../../Helper/api';
 import { InvestmentDetailCard } from '../../Components/Cards';
 import { _getSignupProgress } from '../../../Helper';
@@ -132,6 +132,7 @@ export default function InvestmentSummary(props) {
     const [goalId, setGoalId] = useState(props.route.params.goal_id ? props.route.params.goal_id : null);
     const [usePhoneNumber, setUserPhoneNumber] = useState(CUSTOMER_PHONE_NUMBER);
     const [isReInvest, setIsReInvestStatus] = useState(props.route.params.is_invest_more == true ? 'REINVEST' : null);
+    const [showOrderSuccesModal, setOrderSuccesModalStatus] = useState(false);
 
 
     // Callback  - initial_callback on screen_focused
@@ -139,7 +140,6 @@ export default function InvestmentSummary(props) {
         const subscribe = navigation.addListener('focus', () => {
             setPageLoadingStatus(true);
 
-            // console.log('type of goal ::=>', type);
             if (type === 'MF') {
                 _getMFSummary(fundId);
             } else if (type === 'Goal') {
@@ -206,6 +206,18 @@ export default function InvestmentSummary(props) {
     // text input functions for blur
     const _onBlurAnimation = () => {
         setFocusId('');
+    };
+
+    // handle order succes modal
+    function _handelSuccessModal(type) {
+        if (type == 1) {
+            navigation.popToTop();
+            navigation.navigate('orders');
+        } else {
+            navigation.popToTop();
+            navigation.navigate('home');
+        }
+        setOrderSuccesModalStatus(false);
     };
 
     // handle select tab 
@@ -390,6 +402,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(is_get, api, params);
+            // console.log(" res ||", JSON.stringify(response));
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -397,8 +410,8 @@ export default function InvestmentSummary(props) {
                 setMandate(data.mandate_status); // getting the mandate status for SIP
                 setPaymentMethodList(data.payment_types);
                 setPaymentMethod(data.payment_types[0].id); // default item in the payment method
-                setSip(data.sip.amount);
-                setLumpsum(data.lumpsum.amount);
+                setSip(data.sip != null && data.sip.amount);
+                setLumpsum(data.lumpsum != null && data.lumpsum.amount);
                 setMinLumpsumValue(data.min_investment?.min_invest);
                 setMinSipValue(data.min_investment?.min_invest_sip);
 
@@ -559,6 +572,9 @@ export default function InvestmentSummary(props) {
                 "name": summaryData.goal,
                 "tenure": tenure
             },
+            "additional_data": {
+                "get_first_installment": (selectedItem === 1)
+            },
             "goal_id": goalId,
             "target_value": summaryData.target,
             "lumpsum": lumpsum_amount,
@@ -567,6 +583,7 @@ export default function InvestmentSummary(props) {
         try {
             let response = await _setGoal(params);
             // console.log("par ||=>", { params }, JSON.stringify(response));
+
             if (response.status_code == 200) {
                 _investInGoal() // calling invest goal api
             } else {
@@ -602,6 +619,7 @@ export default function InvestmentSummary(props) {
         try {
             let response = await Service(get, api, params);
             // console.log("invest in goal ||", { params }, JSON.stringify(response));
+
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
@@ -609,7 +627,10 @@ export default function InvestmentSummary(props) {
                         url: response.data.payment_url,
                         title: 'Payment',
                     });
-                }
+                } else {    // if user choose to skip SIP for this month
+                    setOrderSuccesModalStatus(true);
+                };
+
                 setApiLoading(false);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -647,6 +668,7 @@ export default function InvestmentSummary(props) {
         try {
             let response = await Service(get, api, params);
             // console.log('RES | FUND |', {params}, JSON.stringify(response));
+
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
@@ -690,6 +712,7 @@ export default function InvestmentSummary(props) {
         try {
             let response = await Service(get, api, params);
             // console.log('RES | BASKET |', { params }, JSON.stringify(response));
+            
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
@@ -1024,6 +1047,15 @@ export default function InvestmentSummary(props) {
                         defaultDate={sipDate}
                         onClose={() => setSipCalendarVisible(false)}
                         onSelectDate={_handleDatePicker} />
+                }
+
+                 {/* payment status modal */}
+                {
+                    (showOrderSuccesModal) &&
+                    <OrderStatusModal
+                        type={1}
+                        show={showOrderSuccesModal}
+                        onClose={_handelSuccessModal} />
                 }
 
             </KeyboardAvoidingView>
