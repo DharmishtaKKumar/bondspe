@@ -19,6 +19,7 @@ import { VerifyRedeemOTPModal, KYCStatusModal, OrderStatusModal } from '../../Co
 import { Chip } from '../../Components/Chip';
 import { Service } from '../../../Service';
 import { AmountTextInput } from '../../Components/FormElement';
+import { ActivityIndicators } from '../../Components/Activity-Indicator';
 
 export default function Redeem(props) {
 
@@ -294,7 +295,7 @@ export default function Redeem(props) {
             {
                 overviewLoading ?
                     <View style={[Styles.flexGrowOne, Styles.center]}>
-                        <ActivityIndicator color={COLORS.BLUE}
+                        <ActivityIndicators color={COLORS.BLUE}
                             size={CONSTANTS.Width24} />
                     </View>
                     :
