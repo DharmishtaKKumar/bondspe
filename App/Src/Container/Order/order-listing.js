@@ -254,26 +254,26 @@ export default function OrdersListing(props) {
                         </View>
                     :
                         <>
-                                {
-                                    false &&
-                                        <View style={[Styles.paddingTop32, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween, Styles.paddingBottom4]}>
-                                            <Text style={[Styles.fontSize16, Styles.paddingTop2, Styles.poppinsMedium, Styles.lineHeight25, Styles.colorBlack]}>
-                                                Recent orders
+                            {
+                                false &&
+                                    <View style={[Styles.paddingTop32, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween, Styles.paddingBottom4]}>
+                                        <Text style={[Styles.fontSize16, Styles.paddingTop2, Styles.poppinsMedium, Styles.lineHeight25, Styles.colorBlack]}>
+                                            Recent orders
+                                        </Text>
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            onPress={() => _closeFilterModal(true)}
+                                            disabled={loader}
+                                            style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
+                                            <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
+                                                Filter
                                             </Text>
-                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                onPress={() => _closeFilterModal(true)}
-                                                disabled={loader}
-                                                style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
-                                                <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
-                                                    Filter
-                                                </Text>
-                                                <Icon name={'child-arrow'}
-                                                    color={COLORS.LIVER}
-                                                    size={CONSTANTS.Width24} />
-                                            </TouchableOpacity>
-                                        </View>
-                                }
-                  
+                                            <Icon name={'child-arrow'}
+                                                color={COLORS.LIVER}
+                                                size={CONSTANTS.Width24} />
+                                        </TouchableOpacity>
+                                    </View>
+                            }
+                
                             {
                                 (pageLoading) ?
                                    <View style={[Styles.flexGrowOne, Styles.center]}>

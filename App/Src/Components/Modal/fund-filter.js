@@ -25,17 +25,14 @@ export default function AMCFilterModal(props) {
 
     //useState variables
     const [visible, setVisible] = useState(props.show);
-    const [selectedAmc, setSelectedAmc] = useState([null]);
-    const [data, setData] = useState(props.data);
-    const [amcFilterSelection, setAmcFilterSelection] = useState(props.amcFilterSelection);
-
-    useEffect(()=> {
-        // console.log('amcFilterSelection :: ',amcFilterSelection)
-    }, [amcFilterSelection]);
+    const [amcFilterData, setAmcFilterData] = useState(props.fundFilterData.amc);   // filter list for AMC 
+    const [categoryFilterData, setCategoryFilterData] = useState(props.fundFilterData.category);    // filter list for Scheme_category 
+    
+    const [amcSelectedId, setAmcSelectedId] = useState(props.amcFilterSelection);   // selected AMC id
+    const [categorySelectedId, setCategorySelectedId] = useState(props.categoryFilterSelection);    // selected AMC id
 
     // show modal
     useEffect(() => {
-        setData(props.data);
         setVisible(props.show);
     }, [props.show]);
 
@@ -44,15 +41,27 @@ export default function AMCFilterModal(props) {
         
         if (selected_filter_list != null) {     
             if (selected_filter_list.length > 0) {
-                setAmcFilterSelection(props.amcFilterSelection);
+                setAmcSelectedId(props.amcFilterSelection);
             } else {
-                setAmcFilterSelection([null]);
+                setAmcSelectedId([null]);
             }
         } else {
-            setAmcFilterSelection([null]);
+            setAmcSelectedId([null]);
         }
-    },[props.amcFilterSelection])
+    },[props.amcFilterSelection]);
 
+    useEffect(() => {
+        let selected_filter_list= props.categoryFilterSelection;
+        if (selected_filter_list != null) {     
+            if (selected_filter_list.length > 0) {
+                setCategorySelectedId(props.categoryFilterSelection);
+            } else {
+                setCategorySelectedId([null]);
+            }
+        } else {
+            setCategorySelectedId([null]);
+        }
+    },[props.categoryFilterSelection]);
 
     // handling go back
     const _goBack = () => {
@@ -63,38 +72,62 @@ export default function AMCFilterModal(props) {
         props.onClose();
     }
 
-    // handle selection fo amc
+    // handle selection of amc
     const _onSelectAmc = (id, is_active) => {
-        // console.log('Selected Id :: ',id, is_active)
         //selection of All 
         if (id == null) {
-            setAmcFilterSelection([null]);
+            setAmcSelectedId([null]);
             return false;
         }
         if (is_active == true) {
             //remove of ids
-            let item_id = amcFilterSelection != null && amcFilterSelection.indexOf(id);
-            let new_arr = (amcFilterSelection != null && amcFilterSelection.length > 0) ? [...amcFilterSelection] : [];
+            let item_id = amcSelectedId != null && amcSelectedId.indexOf(id);
+            let new_arr = (amcSelectedId != null && amcSelectedId.length > 0) ? [...amcSelectedId] : [];
             new_arr.splice(item_id, 1);
 
-            new_arr.length == 0 ? setAmcFilterSelection([null]) : setAmcFilterSelection(new_arr);
+            new_arr.length == 0 ? setAmcSelectedId([null]) : setAmcSelectedId(new_arr);
         } else {
             //selection of ids
-            let new_arr = (amcFilterSelection != null && amcFilterSelection.length > 0) ? [...amcFilterSelection] : [];
+            let new_arr = (amcSelectedId != null && amcSelectedId.length > 0) ? [...amcSelectedId] : [];
             let select_all = new_arr.includes(null);
             if (select_all) {
                 new_arr.splice(0, 1);
             }
             new_arr.push(id);
-            new_arr.length == data.length - 1 ? setAmcFilterSelection([null]) : setAmcFilterSelection(new_arr);
+            new_arr.length == amcFilterData.length - 1 ? setAmcSelectedId([null]) : setAmcSelectedId(new_arr);
+        }
+    };
+
+    // handle selection of
+    const _onSelectCategory = (id, is_active) => {
+        //selection of All 
+        if (id == null) {
+            setCategorySelectedId([null]);
+            return false;
+        }
+        if (is_active == true) {
+            //remove of ids
+            let item_id = categorySelectedId != null && categorySelectedId.indexOf(id);
+            let new_arr = (categorySelectedId != null && categorySelectedId.length > 0) ? [...categorySelectedId] : [];
+            new_arr.splice(item_id, 1);
+
+            new_arr.length == 0 ? setCategorySelectedId([null]) : setCategorySelectedId(new_arr);
+        } else {
+            //selection of ids
+            let new_arr = (categorySelectedId != null && categorySelectedId.length > 0) ? [...categorySelectedId] : [];
+            let select_all = new_arr.includes(null);
+            if (select_all) {
+                new_arr.splice(0, 1);
+            }
+            new_arr.push(id);
+            new_arr.length == categoryFilterData.length - 1 ? setCategorySelectedId([null]) : setCategorySelectedId(new_arr);
         }
     }
 
 
     // handle apply 
     function _handleApplyButton() {
-        // console.log('amcFilterSelection ** :: ** ',amcFilterSelection)
-        props.onChangeFilter(amcFilterSelection)
+        props.onChangeFilter(amcSelectedId, categorySelectedId)
         // props.onClose();
     };
 
@@ -136,7 +169,7 @@ export default function AMCFilterModal(props) {
                         </View>
 
                         {/* AMC fund names */}
-                        <FlatList data={data}
+                        <FlatList data={amcFilterData}
                             horizontal={true}
                             keyExtractor={(item, i) => `key-${i}`}
                             showsHorizontalScrollIndicator={false}
@@ -146,15 +179,38 @@ export default function AMCFilterModal(props) {
                                     <View style={[Styles.marginBottom8]}>
                                         <FilterChip chip={item}
                                             type={1}
-                                            selections={amcFilterSelection}
+                                            selections={amcSelectedId}
                                             onSelect={_onSelectAmc} />
+                                    </View>
+                                )
+                            }} />
+
+                        <View style={[Styles.paddingVertical16, Styles.paddingBottom16, Styles.marginTop4]}>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.poppinsMedium]}>
+                                Category Name
+                            </Text>
+                        </View>
+
+                        {/* AMC fund names */}
+                        <FlatList data={categoryFilterData}
+                            horizontal={true}
+                            keyExtractor={(item, i) => `key-${i}`}
+                            showsHorizontalScrollIndicator={false}
+                            contentContainerStyle={[Styles.fullWidth, Styles.flexWrap]}
+                            renderItem={({ item, index }) => {
+                                return (
+                                    <View style={[Styles.marginBottom8]}>
+                                        <FilterChip chip={item}
+                                            type={2}
+                                            selections={categorySelectedId}
+                                            onSelect={_onSelectCategory} />
                                     </View>
                                 )
                             }} />
                     </ScrollView>
 
                     {/* buttons */}
-                    <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop46, Styles.paddingBottom16, Styles.justifyFlexEnd]}>
+                    <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop22, Styles.paddingBottom16, Styles.justifyFlexEnd]}>
                         <View style={[Styles.flexTwo, Styles.marginRight8]}>
                             <SecondaryButton label={'Cancel'}
                                 onPress={() => _handleCancel()} />

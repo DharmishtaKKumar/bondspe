@@ -37,8 +37,10 @@ function Funds(props) {
     const [returnsFilterModalVisible, setReturnsFilterModalVisible] = useState(false);
     const [apiLoading, setApiLoading] = useState(true);
     const [pageNum, setPageNum] = useState(1);
+    const [filterData, setFilterData] = useState({amc: [], category: []});
     const [amcFilterData, setAmcFilterData] = useState([]);
     const [amcFilterSelection, setAmcFilterSelection] = useState([]);
+    const [categoryFilterSelection, setCategoryFilterSelection] = useState([]);
     const [pageLoading, setPageLoading] = useState(false);
     const [endReached, setEndReached] = useState(false);
     const [sortType, setSortType] = useState(1);
@@ -47,6 +49,7 @@ function Funds(props) {
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => {
             if (props.route?.params?.category != undefined && props.route?.params?.category != null) {
+                setCategoryFilterSelection([props.route?.params?.category]);
                 setApiLoading(true);
                 setPageLoading(true);
                 setEndReached(false);
@@ -93,11 +96,11 @@ function Funds(props) {
 
     useEffect(() => {
         
-        if (amcFilterSelection.length != 0) {
+        if (amcFilterSelection.length != 0 || categoryFilterSelection.length != 0) {
             _getExploreFundList();
             setAmcFilterModalVisible(false);
         }
-    }, [amcFilterSelection]);
+    }, [amcFilterSelection, categoryFilterSelection]);
 
     useEffect(() => {
         setPageLoading(true);
@@ -114,13 +117,14 @@ function Funds(props) {
     }
 
     // holding filter ID
-    const _handleChangeFilter = (filterSelection) => {
+    const _handleChangeFilter = (amc_list , category_list) => {
         setPageLoading(true);
         setEndReached(false);
         setPageNum(1);
         fundData.length = 0;
         setFundData([]);
-        setAmcFilterSelection([...filterSelection]);
+        setAmcFilterSelection([...amc_list]);
+        setCategoryFilterSelection([...category_list])
     }
 
     const _handleOnChangeSortType = (id) => {
@@ -159,20 +163,27 @@ function Funds(props) {
             // console.log("FilterData   || ===> ", JSON.stringify(response));
             
             if (response.status_code == 200) {
+                let amc_list= response.data?.amc?.length > 0 ? response.data.amc : [];
+                let category_list= response.data?.category?.length > 0 ? response.data.category : [];
+
                 setAmcFilterData(response.data.amc);
+                setFilterData({
+                    amc: amc_list,
+                    category: category_list
+                });
             } else {
                 setAmcFilterData('');
             }
             setApiLoading(false);
         } catch (error) {
             // setApiLoading(false);
-            console.log('api error')
+            console.log('api error', error)
         }
     }
 
     // API : List funds
     async function _getExploreFundList(category) {
-        let scheme_category= category ? [category] : null
+        let scheme_category= category ? [category] : (categoryFilterSelection[0] == null) ? null : categoryFilterSelection;
         let fund_data = fundData;
         let is_get = false;
         let api = 'scheme/list';
@@ -202,7 +213,7 @@ function Funds(props) {
                 setPageLoading(false);
             }
         } catch (error) {
-            console.log('api error')
+            console.log('api error', error)
         }
     }
 
@@ -306,7 +317,7 @@ function Funds(props) {
                                                                 style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorLightViolet, Styles.paddingHorizontal12, Styles.paddingVertical4]}
                                                                 onPress={() => _handleReturnFilterVisible(true)}>
                                                                 <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorBlue, Styles.lineHeight24]}>
-                                                                    {sortType === 1 ? 'AUM' : 'Returns'}
+                                                                    {(sortType === 1 || sortType === 2) ? 'AUM' : 'Returns'}
                                                                 </Text>
                                                                 <Icon name={'child-arrow'}
                                                                     color={COLORS.LIVER}
@@ -372,8 +383,10 @@ function Funds(props) {
             {
                 (amcFilterModalVisible == true) &&
                     <AMCFilterModal show={amcFilterModalVisible}
-                        data={amcFilterData}
+                        // data={amcFilterData}
                         amcFilterSelection={amcFilterSelection.length > 0 ? amcFilterSelection : null}
+                        categoryFilterSelection={categoryFilterSelection.length > 0 ? categoryFilterSelection : null}
+                        fundFilterData={filterData}
                         onClose={() => _closeAmcModal(false)}
                         onChangeFilter={_handleChangeFilter} />
             }
