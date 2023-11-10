@@ -40,7 +40,7 @@ function OrderCard(props) {
     const Details = (props) => {
         return (
             <View style={props.type == 1 ? [Styles.row] : [Styles.column]}>
-                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.colorLiteLightGrey, Styles.poppinsRegular]}>
+                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.colorLiteLightGrey, Styles.poppinsRegular, (props.title == 'NAV') ? [Styles.interRegular]: [Styles.poppinsRegular]]}>
                     {props.title}
                 </Text>
                 {
@@ -106,7 +106,7 @@ function OrderCard(props) {
                     {
                         (data?.icon != null) &&
                         <Image source={{ uri: data.icon }}
-                            style={[Styles.heightWidth44]} />
+                            style={[Styles.heightWidth44, Styles.borderRadius8]} />
                     }
 
                     <View style={[Styles.flexOne, Styles.alignSelfCenter, (data?.icon != null) && Styles.paddingLeft8]}>

@@ -229,7 +229,7 @@ export default function EditNominee(props) {
     async function _requestOtp() {
         try {
             let response = await _get2FAOtp('Nominee');
-            console.log("otp", response);
+            console.log("otp....", response);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
                 setNomineeOtpModal(true);

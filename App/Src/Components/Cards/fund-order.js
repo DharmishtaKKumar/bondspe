@@ -30,7 +30,7 @@ export default function FundOrderCard(props) {
     const Details = (props) => {
         return (
             <View style={props.type == 1 ? [Styles.row] : [Styles.column]}>
-                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.colorLiteLightGrey, Styles.poppinsRegular]}>
+                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.colorLiteLightGrey,(props.title == 'NAV') ? [Styles.interRegular]: [Styles.poppinsRegular]]}>
                     {props.title}
                 </Text>
                 {
