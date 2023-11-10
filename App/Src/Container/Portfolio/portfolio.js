@@ -69,7 +69,7 @@ export default function Portfolio(props) {
                 _getDashboard();
                 _getHoldingData(typeId);
             } else {
-                setPageLoadingStatus(false);
+                // setPageLoadingStatus(false);
             }
         })
         return subscribe;
