@@ -37,6 +37,7 @@ export default function EditNominee(props) {
     const [nomineeOtpModal, setNomineeOtpModal] = useState(false);
     const [isNomineeAvaliable, setIsNomineeAvailbale] = useState(false);
     const [otp, setOtp] = useState('');
+    const [type, setType] = useState('Nominee');
 
     useEffect(() => {
         console.log('nomineee', nominee);
@@ -140,9 +141,8 @@ export default function EditNominee(props) {
         const is_valid = validateFields();
         console.log('nominee length', nomineeLength, nominee.length)
         if (is_valid == true) {
-            console.log('dncdcndjc');
-            if ( nominee != props.route.params.nomineeData) {
-              
+            if (nominee != props.route.params.nomineeData) {
+
                 _requestOtp();
                 // setNomineeOtpModal(true);
                 // _updateNominee();
@@ -174,7 +174,8 @@ export default function EditNominee(props) {
     // handel nominee success updation modal
     function _handleSuccessModal() {
         setSuccessModal(false);
-        navigation.navigate('home');
+        // navigation.navigate('home');
+        navigation.goBack()
     }
 
     // handle nominee list on save data
@@ -217,6 +218,7 @@ export default function EditNominee(props) {
     }
 
     function _handleNomineeModal({ status, otp }) {
+        console.log('nominee modal')
         console.log('otp', otp)
         if (status == true) {
             _updateNominee(otp);
@@ -425,6 +427,7 @@ export default function EditNominee(props) {
             {
                 nomineeOtpModal == true &&
                 <VerifyRedeemOTPModal show={nomineeOtpModal}
+                    type={type}
                     lable={'label'}
                     loadingStatus={apiLoading}
                     onClose={() => _closeNomineeOtpModal(false)}
