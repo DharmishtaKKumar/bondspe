@@ -21,7 +21,7 @@ import { Service } from "../../../Service";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 
 export default memo(Funds);
-function Funds() {
+function Funds(props) {
 
     // navigation declaration
     const navigation = useNavigation();
@@ -42,10 +42,19 @@ function Funds() {
     const [pageLoading, setPageLoading] = useState(false);
     const [endReached, setEndReached] = useState(false);
     const [sortType, setSortType] = useState(1);
+    const [schemeCategory, setSchemeCategory] = useState(props.route?.params?.category ? [props.route?.params?.category]: null);
 
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => {
-            // _getExploreFundList();
+            if (props.route?.params?.category != undefined && props.route?.params?.category != null) {
+                setApiLoading(true);
+                setPageLoading(true);
+                setEndReached(false);
+                setPageNum(1);
+                fundData.length= 0;
+                setFundData([])
+                _getExploreFundList(props.route?.params?.category);
+            }
             _getAMCfilterData();
             _handleSearch();
         });
@@ -162,7 +171,8 @@ function Funds() {
     }
 
     // API : List funds
-    async function _getExploreFundList() {
+    async function _getExploreFundList(category) {
+        let scheme_category= category ? [category] : null
         let fund_data = fundData;
         let is_get = false;
         let api = 'scheme/list';
@@ -172,13 +182,13 @@ function Funds() {
             page_size: 10,
             scheme_name: '',
             amc_code: amcFilterSelection[0] == null ? null : amcFilterSelection,    // Array of id [180, 181]
-            sort: sortType        // 1=> AUM , 2=> sort by returns
-            // scheme_category: returnsSelection[0] == null ? null : returnsSelection,     // Array of category ["Debt", "Hybrid"]
+            sort: sortType,        // 1=> AUM , 2=> sort by returns
+            scheme_category: scheme_category,     // Array of category ["Debt", "Hybrid"]
         };
 
         try {
             let response = await Service(is_get, api, params, auth_token);
-            // console.log('explore fund list :: =>', {params}, JSON.stringify(response));
+            // console.log('explore fund list :: =>', {params}, response.data?.funds.length,  JSON.stringify(response));
 
             if (response.status_code == 200) {
                 setFundData(fund_data.concat(response.data.funds));
@@ -314,7 +324,7 @@ function Funds() {
                                                 showsVerticalScrollIndicator={false}
                                                 keyExtractor={(item, i) => `key-${i}`}
                                                 style={[Styles.flexGrowOne]}
-                                                contentContainerStyle={[searchResult.length == 0 && Styles.paddingBottom184]}
+                                                contentContainerStyle={[searchQuery.length == 0  && Styles.paddingBottom184]}
                                                 onEndReachedThreshold={0.01}
                                                 onEndReached={() => {
                                                     _handlePagination();
