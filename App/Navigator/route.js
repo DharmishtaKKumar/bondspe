@@ -25,10 +25,10 @@ import { EditSip, Listing } from '../Src/Container/SIP';
 import { OrderDetail, OrdersListing } from '../Src/Container/Order';
 import { Profile, AccountSettings, Notification, EditNominee, EditBank } from '../Src/Container/Profile';
 import { ConnectivityError, CreateTicket, ManageBank, ManageNominee, Refer, Reports, Support } from '../Src/Container/Other';
-import { ExternalFundsModal, Portfolio, FundRedeem, InvestedMf, InvestedGoal, InvestedBasket } from '../Src/Container/Portfolio';
+import { ExternalFundsModal, Portfolio, Redeem, InvestedMf, InvestedGoal, InvestedBasket } from '../Src/Container/Portfolio';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin } from '../Src/Container/Auth';
 import { Store } from '../Store';
-import { COLORS, CONSTANTS } from '../Theme';
+import { COLORS, CONSTANTS, Styles } from '../Theme';
 import DrawerContent from './Drawer/drawer-content';
 import { TabElement } from './Tab';
 import { Address, BankDetails, KycSummary, NomineeDetail, VerifyPan, PersonalDetails, IpvScreen } from '../Src/Container/KYC';
@@ -53,7 +53,7 @@ const Drawer = createDrawerNavigator();
 const Tab = createBottomTabNavigator();
 
 
-const toastConfig = {
+export const toastConfig = {
     /*
       Overwrite 'success' type,
       by modifying the existing `BaseToast` component
@@ -272,7 +272,6 @@ function Login() {
 
 // unlock function 
 function Unlock() {
-    console.log('Form Unlock stack!!!')
     return (
         <Stack.Navigator headerShown='none'
             initialRouteName='unlock'>
@@ -643,8 +642,8 @@ function SingIn() {
                         ...TransitionPresets.ModalSlideFromBottomIOS
                     }} />
 
-                <Stack.Screen name='fundRedeem'
-                    component={FundRedeem}
+                <Stack.Screen name='redeem'
+                    component={Redeem}
                     options={{
                         cardStyle: {
                             backgroundColor: COLORS.RED
@@ -797,7 +796,11 @@ export default function App() {
                         )
                     }
                 </NavigationContainer>
-                <Toast config={toastConfig} />
+                <Toast position='bottom'
+                    bottomOffset={20}
+                    config={toastConfig}
+                    autoHide={true}
+                    onPress={() => Toast.hide()} />
             </AuthContext.Provider>
         </ReduxProvider>
     )

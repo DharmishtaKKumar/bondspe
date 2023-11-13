@@ -9,15 +9,17 @@
 import React, { useState, useRef, useEffect } from "react";
 import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, TouchableOpacity, StatusBar, Keyboard } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import Toast from "react-native-toast-message";
 
 //manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { CustomTextInput, DatePicker, Dropdown } from "../../Components/FormElement";
-import { KYCStatusModal, RelationModal } from "../../Components/Modal";
+import { ExternalFundOtp, KYCStatusModal, NomineeOtp, RelationModal, VerifyRedeemOTPModal } from "../../Components/Modal";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
-import { _getAge, _formatDate, _get2FAOtp } from "../../../Helper";
+import { _getAge, _formatDate, _get2FAOtp, _getProfile } from "../../../Helper";
 import { Store } from "../../../Store";
 import NomineeCard from "../../Components/Cards/nominee";
+import { Service } from "../../../Service";
 
 export default function EditNominee(props) {
 
@@ -27,16 +29,16 @@ export default function EditNominee(props) {
     const [apiLoading, setApiLoading] = useState(false);
     const [successModal, setSuccessModal] = useState(false);
     const [failureModal, setFailureModal] = useState(false);
-    const [nominee, setNominee] = useState(props.route.params.nomineeData);
-    const [nomineeLength, setNomineeLength] = useState(props.route.params.nomineeData.length);
+    const [nominee, setNominee] = useState(props.route.params.nomineeData);  //previous nominee data
+    const [nomineeLength, setNomineeLength] = useState(props.route.params.nomineeData.length);  //updated nominee length 
     const [userGeneralData, setUserGeneralData] = useState(Store.getState().Reducer.USER_KYC_DATA);
     const [nomineeErrors, setNomineeErrors] = useState([]);
     const [optInNominee, setOptInNominee] = useState(1);
+    const [nomineeOtpModal, setNomineeOtpModal] = useState(false);
+    const [isNomineeAvaliable, setIsNomineeAvailbale] = useState(false);
+    const [otp, setOtp] = useState('');
+    const [type, setType] = useState('Nominee');
 
-
-    useEffect(() => {
-        console.log('nominedata', nomineeLength)
-    })
     //handling close icon
     const _onClose = () => {
         navigation.goBack();
@@ -124,32 +126,51 @@ export default function EditNominee(props) {
 
     //handling update button
     const _handleUpdate = () => {
+        // Call 2FA OTP always
+        // Show redeem-otp modal
+        // pass data 
+        // call upsert API
+        // reload profile
+        // shpw success ot failiure 
+
         const is_valid = validateFields();
+        console.log('nominee length', nomineeLength, nominee.length)
         if (is_valid == true) {
-            if (nominee.length > 1) {
-                _requestOtp();
+            if (nominee != props.route.params.nomineeData) {
+
+                // _requestOtp();
+                setNomineeOtpModal(true);
+                // _updateNominee();
             }
-            // setSuccessModal(true);
-            // navigation.goBack();
+            // } else {
+            //     _updateNominee();
+            // }
         }
+    }
+
+    //handling modal
+    const _closeNomineeOtpModal = (status) => {
+        // console.log('status', status)
+        setNomineeOtpModal(status);
     }
 
 
     //handle close button
     const _handleClose = () => {
         setFailureModal(true);
+        // navigation.goBack();
     }
 
     //handling failure modal
     function _handleFailureModal() {
         setFailureModal(false);
-        navigation.goBack();
     }
 
     // handel nominee success updation modal
     function _handleSuccessModal() {
         setSuccessModal(false);
-        navigation.navigate('home');
+        // navigation.navigate('home');
+        navigation.goBack()
     }
 
     // handle nominee list on save data
@@ -191,14 +212,26 @@ export default function EditNominee(props) {
         setNominee(prev_data);
     }
 
+    function _handleNomineeModal(status, otp) {
+        console.log('nominee modal ::', status, otp)
+        console.log('otp', otp)
+        if (status == true) {
+            _updateNominee(otp);
+        } else {
+            _onClose();
+        }
+    }
 
-
+    // API - get otp
     async function _requestOtp() {
         try {
             let response = await _get2FAOtp('Nominee');
-            console.log("log ||", response);
+            console.log("otp....", response);
             if (response.status_code == 200) {
+                Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
+                setNomineeOtpModal(true);
             } else {
+                Toast.show({ type: 'failure', text1: response.message });
             }
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);
@@ -206,6 +239,51 @@ export default function EditNominee(props) {
         }
     };
 
+
+    //API - profile/update-nominee
+    async function _updateNominee(otp) {
+        setApiLoading(true);
+        console.log('updateNominee')
+        let get = false;
+        let api = 'profile/upsert-nominee';
+        let params = {
+            is_nominee_available: (nominee.length > 0),
+            otp: otp,
+            nominee: []
+        }
+
+        let nominees = nominee.map((item) => {
+            console.log('nominees item', item)
+            return {
+                name: item.name,
+                relation_id: item.relation_id,
+                dob: item.dob,
+                allocation: Number(item.allocation),
+                guardian_name: item.guardian_name ? item.guardian_name : null,
+                guardian_relationship_id: item.guardian_relationship_id ? item.guardian_relationship_id : null,
+                guardian_pan: item.guardian_pan
+            }
+        });
+        params.nominee = nominees;
+
+        try {
+            let response = await Service(get, api, params);
+            console.log('response????', response, params);
+            if (response.status_code == 200) {
+                Toast.show({ type: 'success', text1: response.message });
+                setSuccessModal(true);
+                const profile = await _getProfile();
+                console.log('profile', JSON.stringify(profile))
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+                // setFailureModal(true);
+            }
+            setApiLoading(false);
+        } catch (err) {
+            // console.log('err', err);
+            setApiLoading(false);
+        }
+    }
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne]}>
@@ -249,7 +327,6 @@ export default function EditNominee(props) {
                                     Adding a nominee ensures your chosen person will receive your assets, simplifying the transfer process when needed
                                 </Text>
                             </View>
-
 
                             {
                                 nominee.map((item, index) => {
@@ -324,6 +401,7 @@ export default function EditNominee(props) {
             {
                 (failureModal) &&
                 <KYCStatusModal show={failureModal}
+                    type={2}
                     status={2} // 1- Success, 2- Failure
                     kycStatus={true} // kyc complaint or not
                     onSelect={_handleFailureModal}
@@ -335,8 +413,17 @@ export default function EditNominee(props) {
                 <KYCStatusModal show={successModal}
                     status={1} // 1- Success, 2- Failure
                     kycStatus={true} // kyc complaint or not
-                    onSelect={_handleSuccessModal}
-                />
+                    onSelect={_handleSuccessModal}   />
+            }
+
+
+            {
+                nomineeOtpModal == true &&
+                <VerifyRedeemOTPModal show={nomineeOtpModal}
+                    type={'Nominee'}
+                    loadingStatus={apiLoading}
+                    onClose={() => _closeNomineeOtpModal(false)}
+                    onPress={_handleNomineeModal} />
             }
 
         </SafeAreaView>

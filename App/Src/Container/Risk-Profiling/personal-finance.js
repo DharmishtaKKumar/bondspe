@@ -22,7 +22,6 @@ import { KYCStepProgressCard } from "../../Components/Cards";
 import { RadioGroup, SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { CustomerSlider } from "../../Components/FormElement";
-import { ToastView } from "../../Components/Toast";
 
 // radio button data
 const INCOME_RADIO_DATA = [
@@ -535,8 +534,6 @@ export default function PersonalFinance() {
                 }
             </KeyboardAvoidingView>
 
-            {/* toast view */}
-            <ToastView />
         </SafeAreaView>
     )
 }

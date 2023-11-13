@@ -2,18 +2,20 @@
     File: update-phone.js
     Description: update phone card file
     Author URI : https://evoqins.com
-    Integration: NA
+    Integration: react-native-toast-message
     Version: V1.1
 */
 
 
 import React, { useEffect, useState, useRef } from "react";
 import { View, Text, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, ScrollView, Modal, Keyboard } from "react-native";
+import Toast from "react-native-toast-message";
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { CustomTextInput, OTPInput } from "../../Components/FormElement";
+import { toastConfig } from "../../../Navigator/route";
 
 export default function UpdatePhoneModal(props) {
 
@@ -36,20 +38,20 @@ export default function UpdatePhoneModal(props) {
     const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
 
     useEffect(() => {
-        const keyboardWillShowListener = Keyboard.addListener( "keyboardDidShow", (e) => {
+        const keyboardWillShowListener = Keyboard.addListener("keyboardDidShow", (e) => {
             setKeyboardOffsetHeight(e.endCoordinates.height);
         });
-        
-        const keyboardWillHideListener = Keyboard.addListener( "keyboardDidHide", () => {
-          setKeyboardOffsetHeight(0);
+
+        const keyboardWillHideListener = Keyboard.addListener("keyboardDidHide", () => {
+            setKeyboardOffsetHeight(0);
         });
-  
+
         return () => {
             keyboardWillHideListener.remove();
             keyboardWillShowListener.remove();
         };
     }, []);
-   
+
     // clear number error
     useEffect(() => {
         if (/^[6-9]\d{10}$/gi.test(number)) {
@@ -144,7 +146,7 @@ export default function UpdatePhoneModal(props) {
             onRequestClose={() => _goBack()}>
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
-                enabled= {keyBoardOffsetHeight != 0}
+                enabled={keyBoardOffsetHeight != 0}
                 style={[Styles.flexGrowOne, Styles.backgroundColorBlur]}
                 keyboardShouldPersistTaps={'always'}>
 
@@ -170,7 +172,7 @@ export default function UpdatePhoneModal(props) {
                         <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
                             <CustomTextInput id={'number'}
                                 label={'Phone number*'}
-                                placeholder={'7878787878'}
+                                placeholder={'9876543210'}
                                 value={number}
                                 focusId={focusId}
                                 editable={true}
@@ -186,6 +188,7 @@ export default function UpdatePhoneModal(props) {
                                 selectionColor={COLORS.GREY}
                                 error={numberError}
                                 maxLength={10}
+                                autoFocus= {true}
                                 inputButton={(number.length == 10) && true}
                                 disableButton={validNumber}
                                 onSendOtp={_handleSendOtp}
@@ -240,6 +243,12 @@ export default function UpdatePhoneModal(props) {
                     </View>
                 </View>
             </KeyboardAvoidingView>
+
+            <Toast position='bottom'
+                bottomOffset={20}
+                config={toastConfig}
+                autoHide={true}
+                onPress={() => Toast.hide()} />
         </Modal >
     )
 }

@@ -11,12 +11,13 @@ import React, { useState, useRef, Fragment, useEffect } from "react";
 import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
+import { useSelector } from 'react-redux';
 
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { CustomHeader } from "../../Components/Header";
-import { AmountTextInput, CustomerSlider, SectionTitle, Switch } from "../../Components/FormElement";
+import { AmountTextInput, CustomerSlider, SectionTitle, Switch, RadioGroup } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { _formatToRupees } from "../../../Helper/converter";
 import { FundAllocationCard } from "../../Components/Cards";
@@ -24,30 +25,17 @@ import { RiskometerChart } from "../../Components/Chart";
 import { MFTable } from "../../Components/Table";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 import { _getGoalDetail, _setGoal } from "../../../Helper/api";
-import { ToastView } from '../../Components/Toast';
 
 
-// guage chart data
-const GUAGE_CHART_DATA = [
-    {
-        scale: 0.40,
-        filledColor: '#6EC885',
-        emptyColor: '#6EC885',
-        data: { label: `low` }
-    },
-    {
-        scale: 0.30,
-        filledColor: '#F4D064',
-        emptyColor: '#F4D064',
-        data: { label: `medium` }
-    },
-    {
-        scale: 0.3,
-        filledColor: '#D76A66',
-        emptyColor: '#D76A66',
-        data: { label: `high` }
-    }
-];
+// lumpsum selection data
+const ALLOCATION_OPTIONS = [{
+    id: 1,
+    label: 'SIP'
+},
+{
+    id: 2,
+    label: 'Lumpsum'
+},]
 
 
 export default function GoalSummary(props) {
@@ -58,7 +46,9 @@ export default function GoalSummary(props) {
 
     // navigation variable
     const navigation = useNavigation();
-
+    
+    // useSelector variable
+    const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
 
     // useState variables
     const [pageLoading, setPageLoading] = useState(false);
@@ -73,7 +63,7 @@ export default function GoalSummary(props) {
     const [sipAmountError, setSipAmountError] = useState('');
     const [lumpsumAmountError, setLumpsumAmountError] = useState('');
     const [riskScoreValue, setRiskScoreValue] = useState('');
-    const [selectSip, setSelectSip] = useState(true);
+    const [selectAllocationId, setSelectAllocationId] = useState(1);
     const [mfTableData, setMfTableData] = useState([]);
 
     // initial get goal data
@@ -82,20 +72,19 @@ export default function GoalSummary(props) {
         _getGoalInfo(props.route.params.goal_id)
     }, []);
 
-
     // handle mftable amount according to allocation percentage
     useEffect(() => {
         let data = goalData.suggestion?.data[0].data;
         if (data?.length > 0) {
             for (let i = 0; i < data.length; i++) {
-                let total_amount = (selectSip == true || selectSip == false && lumpsumAmount == 0) ? sipAmount : lumpsumAmount;
+                let total_amount = (selectAllocationId === 1 || selectAllocationId === 2 && lumpsumAmount == 0) ? sipAmount : lumpsumAmount;
                 let amount = (total_amount / 100) * data[i].allocation;
                 amount = amount.toFixed(2);
                 let new_data = { ...data[i], amount: amount };
                 setMfTableData([new_data]);
             }
         }
-    }, [goalData, sipAmount, lumpsumAmount, selectSip]);
+    }, [goalData, sipAmount, lumpsumAmount, selectAllocationId]);
 
     // text input functions for focus
     const _onFocusAnimation = (data) => {
@@ -134,8 +123,8 @@ export default function GoalSummary(props) {
     }
 
     // handle toggle button
-    function _handleChange() {
-        setSelectSip(!selectSip);
+    function _handleChange(item) {
+        setSelectAllocationId(item);
     }
 
     // validate field
@@ -194,25 +183,29 @@ export default function GoalSummary(props) {
         }
         try {
             let response = await _setGoal(params);
+
             if (response.status_code == 200) {
-                setApiLoading(false);
-                if (riskProfile == null) {
-                    Toast.show({ type: 'failure', text1: "Please complete risk questionnaire" });
-                } else {
+                if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED') {
                     navigation.navigate('investmentSummary', { goal_id: goalId, type: 'Goal' });
+                } else if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_SUBMITTED') {
+                    Toast.show({ type: 'failure', text1: "Goal details saved. Your KYC under verification. Resume investment once it is completed." });
+                } else {
+                    Toast.show({ type: 'failure', text1: "Goal details saved. You haven't completed KYC. Please complete your KYC." });
                 }
+
+
+                if (riskProfile == null) {
+                    Toast.show({ type: 'failure', text1: "Goal details saved. Please configure risk profile to invest." });
+                } 
+                setApiLoading(false);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
             }
-
         } catch (error) {
-            Toast.show({ type: 'failure', text1: error })
-            console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }
     }
-
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
@@ -357,8 +350,8 @@ export default function GoalSummary(props) {
                                                         {(tenure == 1) ? tenure + 'Y' : tenure + 'Yrs'}
                                                     </Text>
                                                 </View>
-                                                <CustomerSlider
-                                                    min={1}
+
+                                                <CustomerSlider min={1}
                                                     max={25}
                                                     values={[tenure]}
                                                     type={1}
@@ -384,9 +377,8 @@ export default function GoalSummary(props) {
                                                 {/* guage chart */}
                                                 <View style={[Styles.width328, Styles.height175, Styles.borderRadius16,
                                                 Styles.backgroundColorSmokeWhite, Styles.padding24, Styles.center]}>
-                                                    <RiskometerChart data={GUAGE_CHART_DATA}
-                                                        containerStyle={[Styles.width180, Styles.height90, Styles.marginBottom16, { overflow: 'visible' }]}
-                                                        value={riskScoreValue} />
+                                                    <RiskometerChart value={riskScoreValue}
+                                                        containerStyle={[Styles.width180, Styles.height90, Styles.marginBottom16, { overflow: 'visible' }]}/>
 
                                                     <View style={[Styles.marginTop16]}>
                                                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>
@@ -395,10 +387,8 @@ export default function GoalSummary(props) {
                                                     </View>
                                                 </View>
 
-
-
                                                 {/* title */}
-                                                <SectionTitle style={[Styles.marginTop16]}
+                                                <SectionTitle style={[Styles.marginTop16, Styles.marginHorizontal0]}
                                                     title={'Allocations based on your risk score'} />
 
                                                 {/* Progress Bar */}
@@ -411,28 +401,21 @@ export default function GoalSummary(props) {
                                                 {
                                                     (Number(lumpsumAmount) != 0) &&
                                                     <View style={[Styles.paddingTop16]}>
-                                                        <SectionTitle title={'Fund allocations'} />
+                                                        <SectionTitle title={'Fund allocations'} 
+                                                            style={[Styles.marginHorizontal0]}/>
 
-                                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween,
-                                                        Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite]}>
-                                                            <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack]}>
-                                                                Fund allocations
-                                                            </Text>
-                                                            <Switch active={selectSip} // true or false
-                                                                onChange={_handleChange} />
-                                                        </View>
+                                                        <RadioGroup  data={ALLOCATION_OPTIONS}
+                                                            wrapperStyle={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginTopMinus2, Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite]}
+                                                            selectedItem={selectAllocationId}
+                                                            onSelectItem={_handleChange}   />
                                                     </View>
                                                 }
 
-
                                                 {/* fund allocation card */}
-
                                                 <View style={[Styles.marginTop16]}>
                                                     <MFTable data={mfTableData}
-                                                        type={1} />
+                                                        type= {1} />
                                                 </View>
-
-
                                             </View>
                                         }
                                     </View>
@@ -448,13 +431,7 @@ export default function GoalSummary(props) {
                         }
                     </Fragment>
                 </ScrollView>
-
-                {/* toast view */}
-                <ToastView />
-
             </KeyboardAvoidingView>
-
-
         </SafeAreaView>
     )
 }

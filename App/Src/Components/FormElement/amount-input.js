@@ -20,7 +20,9 @@ function AmountTextInput(props) {
     const [maxLength, setMaxLength] = useState(null);
 
     useEffect(() => {
-        setValue(props.value);
+        if (props.value != undefined) {
+            setValue(props.value);
+        }
     }, [props.value]);
 
     useEffect(() => {
@@ -89,11 +91,8 @@ function AmountTextInput(props) {
                             let new_val = val.replace(/[^\w\s]/gi, '');
                             new_val = Number(new_val) == 0 ? new_val : new_val.slice(0, props.maxLength).replace(/^0+/, '');
                             props.onChangeText(Number(new_val));
-                            console.log('value input ::=>', val);
                             setValue(val);
-                        }}
-
-                    />
+                        }} />
                     {
 
                         (props.approxInput) &&
@@ -113,7 +112,7 @@ function AmountTextInput(props) {
             <View style={[Styles.height24]}>
                 {
                     props.error.length != 0 &&
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorRed]}
+                    <Text style={[Styles.interRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorRed]}
                         numberOfLines={1}>
                         {'* '}{props.error}
                     </Text>

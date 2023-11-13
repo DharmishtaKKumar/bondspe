@@ -1,0 +1,142 @@
+/* 
+    File: external-otp.js
+    Description: external otp card file
+    Author URI : https://evoqins.com
+    Integration: react-native-toast-message
+    Version: V1.1
+*/
+
+
+import React, { useEffect, useState, useRef } from "react";
+import { View, Text, Image, TouchableOpacity, TouchableWithoutFeedback, SafeAreaView, StatusBar, KeyboardAvoidingView, ScrollView, Modal } from "react-native";
+import { useNavigation } from "@react-navigation/native";
+import Toast from "react-native-toast-message";
+
+//manual imports
+import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { PrimaryButton, SecondaryButton } from "../../Components/Button";
+import { OTPInput } from "../../Components/FormElement";
+import KYCStatusModal from "./kyc-status";
+import { Service } from "../../../Service";
+import { toastConfig } from "../../../Navigator/route";
+
+
+export default function NomineeOtp(props) {
+
+    // usestate variables
+    const [visible, setVisible] = useState(props.show);
+    const [second, setSecond] = useState(0);
+    const [otp, setOtp] = useState('');
+    const [otpError, setOtpError] = useState('');
+
+    
+    // Set seconds
+    useEffect(() => {
+        if (second > 0) {
+            setTimeout(() => setSecond(second - 1), 1000);
+        } else {
+            setResend('');
+        }
+    }, [second]);
+
+    // handling go back
+    const _goBack = () => {
+        props.onClose();
+    }
+
+    const _handleUpdateOtp = (status, data) => {
+        setOtpError('');
+        if (status) {
+            setOtp(data);
+        }
+    }
+
+
+    // handle resend otp
+    function _handleResendOtp() {
+        if (second == 0) {
+            setResend('RESEND');
+            setOtp('');
+            setSecond(60);
+            console.log('handle resend otp');
+        }
+    }
+
+    return (
+        <Modal animationType={'fade'}
+            statusBarTranslucent
+            transparent
+            visible={visible}
+            onRequestClose={() => _goBack()}>
+
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+                enabled={false}
+                style={[Styles.flexOne, Styles.backgroundColorBlur]}
+                keyboardShouldPersistTaps={'always'}>
+
+                {/* close modal */}
+                <TouchableWithoutFeedback>
+                    <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
+                </TouchableWithoutFeedback>
+                <View style={[Styles.flexGrowOne, Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.marginTopMinus24, Styles.backgroundColorBlur]}>
+                    <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
+
+                        <View style={[Styles.row, Styles.spaceBetween]}>
+                            <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                Enter OTP
+                            </Text>
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={() => _goBack()}>
+                                <Icon name={'close'}
+                                    size={CONSTANTS.Width20}
+                                    style={[Styles.backgroundColorTealishBlue, Styles.colorBlack, Styles.borderRadius38, Styles.padding4]} />
+                            </TouchableOpacity>
+                        </View>
+
+                        <View style={[Styles.paddingTop24]}>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
+                                An OTP has been sent to your registered mobile number.
+                                {/* <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlue]}>
+                                    {props.countryCode} {props.number}{' '}
+                                </Text> */}
+                            </Text>
+                        </View>
+
+                        <View style={[Styles.paddingTop24]}>
+                            <OTPInput
+                                onChangeOTP={_handleUpdateOtp}
+                                type={1}
+                                label={"Enter your OTP*"}
+                                error={otpError}
+                                pinInvalid={invalidOtp} />
+
+                            <View style={[Styles.row]}>
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
+                                    Time remaining {second}{(second > 1) ? 'seconds' : 'second'}
+                                </Text>
+
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={_handleResendOtp}
+                                    style={[Styles.paddingLeft32, Styles.column, Styles.paddingTop4]}>
+                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
+                                        Resend OTP
+                                    </Text>
+                                    <View style={[Styles.borderBottomWidth1, Styles.borderColorBlue]} />
+                                </TouchableOpacity>
+                            </View>
+
+                        </View>
+
+                    </View>
+                </View>
+
+            </KeyboardAvoidingView>
+            
+            <Toast position='bottom'
+                bottomOffset={20}
+                config={toastConfig}
+                autoHide={true}
+                onPress={() => Toast.hide()} />
+        </Modal>
+    )
+}

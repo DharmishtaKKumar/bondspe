@@ -1,0 +1,119 @@
+/*
+ *   File : order-status.js
+ *   Author URI : https://evoqins.com
+ *   Description : order-status modal
+ *   Integrations : react-native-toast-message
+ *   Version : v1.1
+ */
+
+import React, { useState, useEffect } from "react";
+import { View, Text, TouchableOpacity, Modal, ImageBackground, Image } from 'react-native';
+import Toast from "react-native-toast-message";
+
+import { CONSTANTS, Styles } from "../../../Theme";
+import { toastConfig } from "../../../Navigator/route";
+
+export default function OrderStatusModal(props) {
+
+    // useState variable
+    const [visible, setVisible] = useState(props.show);
+    const [type, setType] = useState('');
+    const [title, setTitle] = useState('');
+    const [description, setDescription] = useState('');
+    const [image, setImage] = useState('');
+
+    // handle  modal
+    function _handleModal(val) {
+        props.onClose(val);
+    }
+
+
+    // initial set data
+    useEffect(() => {
+        setType(props.type)
+        switch (props.type) {
+            case 1:
+                setTitle('Payment successful');
+                setDescription('Your order is in the process; it will reflect in your account in T+3 days.');
+                setImage(require('../../../Assets/images/success.png'));
+                break;
+            case 2:
+                setTitle('Payment  failed');
+                setDescription('Your payment has been failed.Please try again');
+                setImage(require('../../../Assets/images/failed.png'));
+                break;
+            case 3:
+                setTitle('Payment Pending');
+                setDescription('Your order is in the process; It will reflect in your account in T+3 days.');
+                setImage(require('../../../Assets/images/pending.png'));
+                break;
+            case 4:
+                setTitle('redeem request successful'); 
+                setDescription(`redeem order placed successfully. It will take upto 3 business days to complete.`);
+                setImage(require('../../../Assets/images/success.png'));
+                break;
+            case 5:
+                setTitle('redeem request failed');
+                setDescription(`Lorem Ipsum has been the industry's standard dummy text ever since.`);
+                setImage(require('../../../Assets/images/failed.png'));
+                break;
+            default:
+                break;
+        }
+    }, [props.type]);
+
+    return (
+        <Modal  animationType={'fade'}
+            statusBarTranslucent
+            transparent
+            visible={visible}>
+
+            <View style={[Styles.flexOne, Styles.center, Styles.backgroundColorBlur]}>
+                <View style={[Styles.width360, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.position, Styles.bottom0, Styles.backgroundColorWhite]}>
+                    <ImageBackground
+                        source={require('../../../Assets/images/success_modal_bg.png')}
+                        style={[Styles.padding16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
+                        <View style={[Styles.center]}>
+                            <Image source={image}
+                                resizeMode="contain"
+                                style={[Styles.width173, Styles.height156, Styles.marginTop8]} />
+                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize20, Styles.marginTop16,
+                            (type == 1 || type == 4) ? Styles.colorDarkGreen : (type == 2 || type == 5) ? Styles.colorTomatoRed : Styles.colorOrangeYellow]}>
+                                {title}
+                            </Text>
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.colorDarkishGrey, Styles.marginTop8, Styles.textAlignCenter, Styles.paddingHorizontal16]}>
+                                {(props.message) ? props.message : description}
+                            </Text>
+                        </View>
+
+
+                        <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24]}>
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={() => _handleModal(1)}
+                                style={[Styles.width160, Styles.height48, Styles.borderWidth1,
+                                Styles.borderRadius24, Styles.borderColorTealishBlue, Styles.center]}>
+                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18, Styles.colorBlack, Styles.paddingVertical6]}>
+                                    View orders
+                                </Text>
+                            </TouchableOpacity>
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={() => _handleModal(2)}
+                                style={[Styles.width160, Styles.height48, Styles.borderWidth1, Styles.borderRadius24,
+                                Styles.center, Styles.backgroundColorBlue]}>
+                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18, Styles.colorWhite, Styles.paddingVertical6]}>
+                                    Home
+                                </Text>
+                            </TouchableOpacity>
+                        </View>
+                    </ImageBackground>
+                </View>
+            </View>
+            
+            <Toast position='bottom'
+                bottomOffset={20}
+                config={toastConfig}
+                autoHide={true}
+                onPress={() => Toast.hide()} />
+        </Modal>
+    )
+}

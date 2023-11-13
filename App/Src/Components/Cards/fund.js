@@ -53,7 +53,7 @@ function FundCard(props) {
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (props.label == `CHGR`) ? [Styles.colorGreen] : [Styles.colorBlack]]}>
                         {props.value}
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
-                            {props.year}
+                            {' '}{props.year}
                         </Text>
                     </Text>
                 </View>
@@ -119,7 +119,7 @@ function FundCard(props) {
                                 {/* border */}
                                 < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey]} />
 
-                                <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop8, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                                <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop8, Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.alignItemsCenter]}>
                                     <Details label={'AUM'}
                                         symbol={'₹'}
                                         value={data.fund_size} />
@@ -127,10 +127,12 @@ function FundCard(props) {
                                     <Details label={'CHGR'}
                                         value={data.returns?.returns_percentage_text}
                                         year={`(${data.returns?.tenure_text})`} />
-
-                                    <Image source={{ uri: (data.risk_icon) }}
-                                        style={[Styles.height36, Styles.width55]}
-                                        resizeMode='cover' />
+                                    
+                                    <View style={[Styles.heightWidth48]}>
+                                        <Image source={{ uri: (data.risk_icon) }}
+                                            style={[Styles.fullHeight, Styles.fullWidth]}
+                                            resizeMode={'contain'} />
+                                    </View>
                                 </View>
                             </Fragment>
                     }

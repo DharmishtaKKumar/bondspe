@@ -20,9 +20,7 @@ import { AmountTextInput, CustomerSlider, RadioGroup } from "../../Components/Fo
 import { AmountChip } from "../../Components/Chip";
 import { PrimaryButton } from "../../Components/Button";
 import { _getGoal, _setGoal } from "../../../Helper";
-import { ToastView } from '../../Components/Toast';
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
-
 
 
 // inflation selection data
@@ -119,16 +117,8 @@ export default function EmergencyFund(props) {
     function _handleCalculation() {
         const is_valid = validateField();
         if (is_valid) {
-            if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED') {
-                setApiLoading(true);
-                _setGoalInvestment();
-            } else {
-                if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_SUBMITTED') {
-                    Toast.show({ type: 'failure', text1: "Your KYC under verification. Resume investment once it is completed." });
-                } else {
-                    Toast.show({ type: 'failure', text1: "You haven't completed KYC. Please complete your KYC first" });
-                }
-            }
+            setApiLoading(true);
+            _setGoalInvestment();
         }
     }
 
@@ -200,15 +190,16 @@ export default function EmergencyFund(props) {
             "target_value": emergency,
             "lumpsum": {
                 "amount": lumpsumAmount
-
             },
             "sip": {
-                "amount": null,
+                "amount": 0,
                 "step_sip": 1
             },
-        }
+        };
+
         try {
             let response = await _setGoal(params);
+            
             if (response.status_code == 200) {
                 setApiLoading(false);
                 navigation.navigate('goalSummary', { goal_id: goalId });
@@ -218,8 +209,6 @@ export default function EmergencyFund(props) {
             }
 
         } catch (error) {
-            Toast.show({ type: 'failure', text1: error })
-            console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }
     }
@@ -291,8 +280,7 @@ export default function EmergencyFund(props) {
                                                     {(tenure == 1) ? tenure + 'Y' : tenure + 'Yrs'}
                                                 </Text>
                                             </View>
-                                            <CustomerSlider
-                                                min={1}
+                                            <CustomerSlider  min={1}
                                                 max={25}
                                                 values={[tenure]}
                                                 type={1}
@@ -303,8 +291,7 @@ export default function EmergencyFund(props) {
                                         </View>
 
                                         {/* inflation selection radio button */}
-                                        <RadioGroup
-                                            data={INFLATION_SELECTION}
+                                        <RadioGroup data={INFLATION_SELECTION}
                                             type={1}
                                             label={"Inflation adjusted amount(in 6%)"}
                                             selectedItem={selectInflation}
@@ -314,8 +301,7 @@ export default function EmergencyFund(props) {
                                 </View>
 
                                 {/* lumpsum selection radio button */}
-                                <RadioGroup
-                                    data={LUMPSUM_SELECTION}
+                                <RadioGroup  data={LUMPSUM_SELECTION}
                                     type={2}
                                     label={"Are you wish to put a lumpsum amount now?"}
                                     addMargin={true}
@@ -366,8 +352,6 @@ export default function EmergencyFund(props) {
                 </ScrollView>
 
             </KeyboardAvoidingView>
-            {/* toast view */}
-            <ToastView />
         </SafeAreaView>
     )
 }

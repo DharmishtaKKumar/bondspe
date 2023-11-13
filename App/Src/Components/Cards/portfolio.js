@@ -33,7 +33,7 @@ export default function PortfolioCard(props) {
     function _handlePortfolioCard(type, data) {
         props.onPress(type, data);
     }
-    
+
     // INLINE COMPONENT for the card details
     const Details = (props) => {
         let value_color = Styles.colorBlack;
@@ -74,79 +74,83 @@ export default function PortfolioCard(props) {
 
     return (
         <View style={[Styles.flexOne]}>
-        <View style={[Styles.width328, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
-            <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
-                {/* image */}
-                <Image source={{ uri: portfolio.icon }}
-                    style={[Styles.Width32, Styles.height34]}
-                    resizeMode='contain' />
+            <View style={[Styles.width328, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
+                <View style={[]}>
+                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
 
-                {/* title */}
-                <View style={[Styles.width210, Styles.paddingLeft20]}>
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.width203]}>
-                        {portfolio.name}
-                    </Text>
-                </View>
-                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    style={[Styles.paddingLeft40]}
-                    onPress={() => _handlePortfolioCard(1, portfolio)}>
-                    <Icon name={'back-arrow'}
-                        style={[Styles.transForm180, Styles.colorBlack]} />
-                </TouchableOpacity>
-            </View>
+                        {/* image */}
+                        <Image source={{ uri: portfolio.icon }}
+                            style={[Styles.Width32, Styles.height34, Styles.borderRadius8]}
+                            resizeMode='contain' />
 
-            {/* portfolio type */}
-            <View style={[Styles.paddingHorizontal16, Styles.flexOne, Styles.alignItemsFlexStart, Styles.marginTop8]}>
-                <View style={[Styles.borderRadius12, Styles.paddingHorizontal12, Styles.backgroundColorMixedBlue]}>
-                    <Text style={[Styles.fontSize12, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorWhite]}>
-                        {portfolio.type}
-                    </Text>
-                </View>
-            </View>
-
-            {/* current and invested  */}
-            <View style={[Styles.row, Styles.marginTop16, Styles.spaceBetween, Styles.paddingHorizontal16]}>
-                <Details
-                    title={'Current'}
-                    symbol={`₹`}
-                    value={portfolio.current_amount} />
-                <Details
-                    title={'Invested'}
-                    symbol={`₹`}
-                    value={portfolio.invested_amount} />
-            </View>
-
-            {/* return and xirr */}
-            <View style={[Styles.row, Styles.marginTop16, Styles.spaceBetween, Styles.paddingHorizontal16]}>
-                <Details
-                    title={'Returns'}
-                    value={portfolio.returns_amount}
-                    textColor={true}
-                    sub_value={portfolio.returns_percentage_text} />
-                <Details
-                    title={'XIRR'}
-                    value={portfolio.xirr_text} />
-            </View>
-
-            {/* redeem and invest buttons */}
-            <View style={[Styles.row, Styles.alignSelfFlexEnd, Styles.justifyFlexEnd, Styles.marginTop24, Styles.paddingBottom16, Styles.marginRight16]}>
-                <View style={[Styles.paddingRight8, Styles.width118]}>
-                    <SecondaryButton type={1}
-                        label={'Redeem'}
-                        loading={apiLoading}
-                        isDisabled={false}
-                        onPress={() => _handlePortfolioCard(2, portfolio)} />
+                        {/* title */}
+                        <View style={[Styles.width210, Styles.paddingLeft8]}>
+                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.width224]}>
+                                {portfolio.name}
+                            </Text>
+                        </View>
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            hitSlop={CONSTANTS.normalHitSlop}
+                            style={[Styles.paddingLeft40]}
+                            onPress={() => _handlePortfolioCard(1, portfolio)}>
+                            <Icon name={'back-arrow'}
+                                style={[Styles.transForm180, Styles.colorBlack]} />
+                        </TouchableOpacity>
+                    </View>
                 </View>
 
-                <View style={[Styles.width118]}>
-                    <PrimaryButton type={1}
-                        label={"Invest more"}
-                        loading={apiLoading}
-                        isDisabled={false}
-                        onPress={() => _handlePortfolioCard(3, portfolio)} />
+                {/* portfolio type */}
+                <View style={[Styles.paddingHorizontal16, Styles.flexOne, Styles.alignItemsFlexStart, Styles.marginTop8]}>
+                    <View style={[Styles.borderRadius12, Styles.paddingHorizontal12, Styles.backgroundColorMixedBlue]}>
+                        <Text style={[Styles.fontSize12, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorWhite]}>
+                            {portfolio.type}
+                        </Text>
+                    </View>
+                </View>
+
+                {/* current and invested  */}
+                <View style={[Styles.row, Styles.marginTop16, Styles.spaceBetween, Styles.paddingHorizontal16]}>
+                    <Details
+                        title={'Current'}
+                        symbol={`₹`}
+                        value={portfolio.current_amount} />
+                    <Details
+                        title={'Invested'}
+                        symbol={`₹`}
+                        value={portfolio.invested_amount} />
+                </View>
+
+                {/* return and xirr */}
+                <View style={[Styles.row, Styles.marginTop16, Styles.spaceBetween, Styles.paddingHorizontal16]}>
+                    <Details
+                        title={'Returns'}
+                        value={portfolio.returns_amount}
+                        textColor={true}
+                        sub_value={portfolio.returns_percentage_text} />
+                    <Details
+                        title={'XIRR'}
+                        value={portfolio.xirr_text} />
+                </View>
+
+                {/* redeem and invest buttons */}
+                <View style={[Styles.row, Styles.alignSelfFlexEnd, Styles.justifyFlexEnd, Styles.marginTop24, Styles.paddingBottom16, Styles.marginRight16]}>
+                    <View style={[Styles.paddingRight8, Styles.width118]}>
+                        <SecondaryButton type={1}
+                            label={'Redeem'}
+                            loading={apiLoading}
+                            isDisabled={false}
+                            onPress={() => _handlePortfolioCard(2, portfolio)} />
+                    </View>
+
+                    <View style={[Styles.width118]}>
+                        <PrimaryButton type={1}
+                            label={"Invest more"}
+                            loading={apiLoading}
+                            isDisabled={false}
+                            onPress={() => _handlePortfolioCard(3, portfolio)} />
+                    </View>
                 </View>
             </View>
-        </View>
         </View>
     )
 };

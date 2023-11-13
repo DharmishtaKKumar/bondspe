@@ -17,7 +17,6 @@ import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { CustomTextInput, RadioGroup } from "../../Components/FormElement";
 import { KYCStatusModal } from "../../Components/Modal";
 import { Service } from "../../../Service";
-import { ToastView } from "../../Components/Toast";
 import { Store } from "../../../Store";
 import { Reports } from "../Other";
 import { _getProfile } from "../../../Helper";
@@ -363,8 +362,6 @@ export default function EditBank(props) {
                     </View>
                 </View>
 
-                {/* toast modal */}
-                <ToastView />
             </KeyboardAvoidingView>
 
             {/* failure modal */}

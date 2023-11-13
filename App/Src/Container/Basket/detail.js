@@ -25,7 +25,6 @@ import { BasketInfoModal } from "../../Components/Modal";
 import { useSelector } from 'react-redux';
 import { Service } from "../../../Service";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
-import { ToastView } from "../../Components/Toast";
 
 
 export default function Detail(props) {
@@ -57,7 +56,7 @@ export default function Detail(props) {
             if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_SUBMITTED') {
                 Toast.show({ type: 'failure', text1: "Your KYC under verification. Resume investment once it is completed." });
             } else {
-                Toast.show({ type: 'failure', text1: "You haven't completed KYC. Please complete your KYC first" });
+                Toast.show({ type: 'failure', text1: "You haven't completed KYC. Please complete your KYC." });
             }
         }
 
@@ -180,17 +179,14 @@ export default function Detail(props) {
                                 {/* basket info modal */}
                                 {
                                     (showBasketModal) &&
-                                    <BasketInfoModal show={showBasketModal}
-                                        data={viewMoreBasketData}
-                                        onClose={_handleBasketModal} />
+                                        <BasketInfoModal show={showBasketModal}
+                                            data={viewMoreBasketData}
+                                            onClose={_handleBasketModal} />
                                 }
-
                             </ScrollView>
                         </KeyboardAvoidingView>
                     </View >
-            }
-             {/* toast view */}
-             <ToastView />
+            }             
         </SafeAreaView >
     )
 }

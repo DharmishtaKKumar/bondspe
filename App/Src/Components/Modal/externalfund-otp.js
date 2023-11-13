@@ -2,7 +2,7 @@
     File: external-otp.js
     Description: external otp card file
     Author URI : https://evoqins.com
-    Integration: NA
+    Integration: react-native-toast-message
     Version: V1.1
 */
 
@@ -18,6 +18,7 @@ import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { OTPInput } from "../../Components/FormElement";
 import KYCStatusModal from "./kyc-status";
 import { Service } from "../../../Service";
+import { toastConfig } from "../../../Navigator/route";
 
 
 export default function ExternalFundOtp(props) {
@@ -196,12 +197,6 @@ export default function ExternalFundOtp(props) {
                                 <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlue]}>
                                     {props.countryCode} {props.number}{' '}
                                 </Text>
-                                <View style={[Styles.marginTop24]}>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.poppinsSemiBold, Styles.colorBlue]}>
-                                        Edit
-                                    </Text>
-                                    <View style={[Styles.borderBottomWidth1, Styles.borderColorBlue]} />
-                                </View>
                             </Text>
                         </View>
 
@@ -261,6 +256,12 @@ export default function ExternalFundOtp(props) {
                     />
                 }
             </KeyboardAvoidingView>
+            
+            <Toast position='bottom'
+                bottomOffset={20}
+                config={toastConfig}
+                autoHide={true}
+                onPress={() => Toast.hide()} />
         </Modal>
 
     )

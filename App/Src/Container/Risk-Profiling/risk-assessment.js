@@ -7,8 +7,8 @@
  * Version : v1.1
 */
 
-import React, { useState, useEffect, useRef } from "react";
-import { View, Text, SafeAreaView, KeyboardAvoidingView, ScrollView, ActivityIndicator } from "react-native";
+import React, { useState, useEffect } from "react";
+import { View, Text, SafeAreaView, ScrollView, ActivityIndicator } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 
@@ -21,35 +21,6 @@ import { Statusbar } from "../../Components/Banner";
 import { KYCStepProgressCard } from "../../Components/Cards";
 import { RadioGroup, SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
-import { ToastView } from "../../Components/Toast";
-
-// radio button data
-const RISK_RADIO_DATA = [
-    {
-        id: 1,
-        label: 'Loss'
-    },
-    {
-        id: 2,
-        label: 'Opportunity'
-    }
-]
-
-const STOCK_DROPPING_RADIO_DATA = [
-    {
-        id: 1,
-        label: 'Buy more'
-    },
-    {
-        id: 2,
-        label: 'Sell everything'
-    },
-    {
-        id: 3,
-        label: 'Wait and watch'
-    },
-]
-
 
 export default function RiskAssessment(props) {
 
@@ -59,92 +30,45 @@ export default function RiskAssessment(props) {
     const [apiLoading, setApiLoading] = useState(false);
     const [pageLoading, setPageLoadingStatus] = useState(false);
     const [questionData, setQuestionData] = useState(props.route.params?.data);
-    const [quizProgress, setQuizProgress] = useState(Store.getState().Reducer.QUIZ_DATA);
-
-    const [selectedRiskStatus, setSelectedRiskStatus] = useState(questionData[1]?.questions[0]?.answers[0]?.answer_id ? questionData[1]?.questions[0]?.answers[0]?.answer_id : 0);
-    const [onDropOfStock, setOnDropOfStock] = useState(questionData[1]?.questions[1]?.answers[0]?.answer_id ? questionData[1]?.questions[1]?.answers[0]?.answer_id : 0);
-    // const [dropOfStock, setDropOfStock] = useState(STOCK_DROPPING_RADIO_DATA[1].id);
-
+    const [selectedAnswers, setSelectedAnswers] = useState([]);
+    const [questionnaire, setQuestionnaire] = useState([]);
+    const [questionnaireCount, setQuestionnaireCount] = useState(0);
+    
     useEffect(()=> {
         setPageLoadingStatus(true);
         _setDefaultData();
     },[]);
 
     // Handle - Risk status
-    const _handleSelectRiskStatus = (item, q_id) => {
-        let full_list= [...quizProgress];
-        let data= {
-            question_id: q_id,
+    const _handleSelectRiskStatus = (item, question_id) => {
+        
+        let selected_answers = [...selectedAnswers];
+        let updated_answer = {
+            question_id: question_id,
             answer_id: item.answer_id,
             answer: item.answer
-        }
+        };
+        let selected_index = selectedAnswers.findIndex((selected_item) => selected_item.question_id == question_id);
         
-        let index = full_list.findIndex(item => item.question_id === data.question_id);
-        if (index !== -1) {
-            full_list[index] = data;
+        if (selected_index == -1) {
+            selected_answers.push(updated_answer);
         } else {
-            full_list.push(data);
+            selected_answers[selected_index] = updated_answer;
         }
-
-        setQuizProgress(full_list);
-        setSelectedRiskStatus(item.answer_id);
-    };
-
-    // Handle - outstanding loans status
-    const _handleSelectOnDropOfStock = (item, q_id) => {
-        let full_list= [...quizProgress];
-        let data= {
-            question_id: q_id,
-            answer_id: item.answer_id,
-            answer: item.answer
-        }
-        
-        let index = full_list.findIndex(item => item.question_id === data.question_id);
-        if (index !== -1) {
-            full_list[index] = data;
-        } else {
-            full_list.push(data);
-        }
-
-        setQuizProgress(full_list);
-        setOnDropOfStock(item.answer_id);
-    };
-
-    // Handle - outstanding loans status
-    // const _handleSelectDropOfStock = (item) => {
-    //     let full_list= [...quizProgress];
-    //     let data= {
-    //         question_id: q_id,
-    //         answer_id: item.answer_id,
-    //         answer: item.answer
-    //     }
-        
-    //     let index = full_list.findIndex(item => item.question_id === data.question_id);
-    //     if (index !== -1) {
-    //         full_list[index] = data;
-    //     } else {
-    //         full_list.push(data);
-    //     }
-
-    //     setQuizProgress(full_list);
-    //     setDropOfStock(item.answer_id);
-    // };
-
-    // Handle - on continue
-    const _handleContinue = () => {
-        _updateQuizData();
-        // console.log('save and continue ==>', `{
-        //     Risk Status : ${selectedRiskStatus},
-        //     on Drop Of Stock : ${onDropOfStock},
-        //     drop Of Stock : ${dropOfStock},
-        // }`);
+        setSelectedAnswers([...selected_answers]);
     };
 
     function _setDefaultData(params) {
-        let data= props.route.params?.data;
+        let selected_answers = [];
+        let data = props.route.params?.data;
         setQuestionData(data); 
+        let step_data = data[1]['questions'];
+        setQuestionnaire([...step_data]);
 
-        const category_2 = data[1].questions.map((item, index) => {
+        let sequence = data[0]['questions'].length;
+        setQuestionnaireCount(sequence);
+
+        step_data.map((item, index) => {
             let defaultAnswer = null;
 
             // loop to get selected answer for the item
@@ -158,40 +82,22 @@ export default function RiskAssessment(props) {
                     break; // Stop iterating once the default answer is found
                 }
             }
-
-            // update default-selected values to state variable
-            if (defaultAnswer != null) {
-                if (item.question_id == 7) {    // set default value for 'annual_income_amount'
-                    setSelectedRiskStatus(defaultAnswer.answer_id);
-                } else if (item.question_id == 8) {     // set default value for 'outstanding_loan_status'
-                    setOnDropOfStock(defaultAnswer.answer_id);
-                } 
-            } else {
-                if (item.question_id == 7) {    // set default value for 'annual_income_amount'
-                    setOnDropOfStock(data[1].questions[0].answers[0].answer_id);
-                    defaultAnswer = {
-                        question_id: item.question_id,
-                        answer_id: data[1].questions[0].answers[0].answer_id,
-                        answer: data[1].questions[0].answers[0].answer
-                    };
-                } else if (item.question_id == 8) {     // set default value for 'outstanding_loan_status'
-                    setOnDropOfStock(data[1].questions[1].answers[0].answer_id);
-                    defaultAnswer = {
-                        question_id: item.question_id,
-                        answer_id: data[1].questions[1].answers[0].answer_id,
-                        answer: data[1].questions[1].answers[0].answer
-                    };
-                } 
-            }
-
-            return defaultAnswer;
+            
+            if (defaultAnswer == null) {
+                // setting default answer by selecting the first item
+                defaultAnswer = {
+                    question_id: item.question_id,
+                    answer_id: item.answers[0].answer_id,
+                    answer: item.answers[0].answer
+                };
+            } 
+               
+            selected_answers.push(defaultAnswer);  // updating customer selected details
+            setSelectedAnswers([...selected_answers]);
+            console.log('selected_answers :: ',selected_answers)
         });
 
-        setQuizProgress(category_2);
-
-        setTimeout(() => {
-            setPageLoadingStatus(false);
-        }, 500);
+        setPageLoadingStatus(false);
     };
 
     // API  - Update: User Response for Quiz questions
@@ -200,16 +106,13 @@ export default function RiskAssessment(props) {
         let get= false;
         let api= 'quiz/save-answer';
         let params= {
-            answers: quizProgress
+            answers: selectedAnswers
         };
 
         try {
             let response= await Service(get, api, params);
-            // console.log(" res || ", JSON.stringify(response));
             
             if (response.status_code == 200) {
-                Store.dispatch({type: 'RISK_PROFILLING', payload: quizProgress}); // update redux
-                
                 setTimeout(() => {
                     navigation.navigate('selfEvaluation', {data: questionData}); // navigate to next screen after 300 MS
                     setApiLoading(false);
@@ -218,7 +121,6 @@ export default function RiskAssessment(props) {
                 // response fail with 400, 401, etc
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
-                // console.log('failed !!!', response.message);
             };
         } catch (error) {
             console.log('error_in_'+api, {error});
@@ -243,10 +145,7 @@ export default function RiskAssessment(props) {
                             size={CONSTANTS.Width24} />
                     </View>
                 :
-                    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
-                        enabled={true}
-                        style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
-
+                    <>
                         <ScrollView bounces={false}
                             overScrollMode={'never'}
                             keyboardShouldPersistTaps={'always'}
@@ -269,58 +168,43 @@ export default function RiskAssessment(props) {
                                 </Text>
                             </View>
 
-                                {/* Risk status */}
-                                <RadioGroup label={questionData[1].questions[0].question}
-                                    numColumns={2}
-                                    data={questionData[1].questions['0'].answers}
-                                    type={questionData[1].questions['0'].question_id}
-                                    itemLabel={'answer'}
-                                    itemid={'answer_id'}
-                                    hasPrefix={true}
-                                    prefixValue={'1. '}
-                                    selectedItem={selectedRiskStatus}
-                                    itemStyle={[Styles.marginTop8, Styles.marginBottom8]}
-                                    textStyle={[Styles.interMedium]}
-                                    onSelectItem={_handleSelectRiskStatus} />
-
-                                {/* on stock going down consistently */}
-                                <RadioGroup hasPrefix={true}
-                                    prefixValue={'2. '}
-                                    label={questionData[1].questions['1'].question}
-                                    data={questionData[1].questions['1'].answers}
-                                    type={questionData[1].questions['1'].question_id}
-                                    itemLabel={'answer'}
-                                    itemid={'answer_id'}
-                                    numColumns={2}
-                                    selectedItem={onDropOfStock}
-                                    itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
-                                    textStyle={[Styles.interMedium]}
-                                    onSelectItem={_handleSelectOnDropOfStock} />
-
-                                {/* on stock going down consistently */}
-                                {/* <RadioGroup hasPrefix={true}
-                                    prefixValue={'3. '}
-                                    label={'Consider your stock investment going down consistently for three weeks time? What will you do?'}
-                                    data={STOCK_DROPPING_RADIO_DATA}
-                                    numColumns={2}
-                                    selectedItem={dropOfStock}
-                                    itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
-                                    textStyle={[Styles.interMedium]}
-                                    onSelectItem={_handleSelectDropOfStock} /> */}
-
+                            {
+                                questionnaire.map((item, index) => {
+                                    let serial_no = questionnaireCount + index+1;
+                                    let selected_item = -1;
+                                    let selected_index = selectedAnswers.findIndex((selected_item) => selected_item.question_id == item.question_id);
+                                    if (selected_index != -1) {
+                                        selected_item = selectedAnswers[selected_index].answer_id;
+                                    }
+                                    
+                                    return (
+                                        <RadioGroup label={item.question}
+                                            numColumns={2}
+                                            data={item.answers}
+                                            type={item.question_id}
+                                            itemLabel={'answer'}
+                                            itemid={'answer_id'}
+                                            hasPrefix={true}
+                                            prefixValue={serial_no+'. '}
+                                            selectedItem={selected_item}
+                                            itemStyle={[Styles.marginTop8, Styles.marginBottom8]}
+                                            textStyle={[Styles.interMedium]}
+                                            onSelectItem={_handleSelectRiskStatus} />
+                                    )
+                                })
+                            }
                         </ScrollView>
-                            {/* save button */}
-                            <View style={[Styles.marginBottom24, Styles.marginHorizontal16, Styles.marginTop32]}>
-                                <PrimaryButton label={"Save & continue"}
-                                    loading={apiLoading}
-                                    isDisabled={false}
-                                    onPress={_handleContinue} />
-                            </View>
-                    </KeyboardAvoidingView>
+
+                        {/* save button */}
+                        <View style={[Styles.marginBottom24, Styles.marginHorizontal16, Styles.marginTop32]}>
+                            <PrimaryButton label={"Save & continue"}
+                                loading={apiLoading}
+                                isDisabled={false}
+                                onPress={_updateQuizData} />
+                        </View>
+                    </>
             }
 
-            {/* toast view */}
-            <ToastView />
         </SafeAreaView>
     )
 }

@@ -4,30 +4,44 @@
     File: sort-fund.js
     Description: sort fund filter modal
     Author URI : https://evoqins.com
-    Integration: NA
+    Integration: react-native-toast-message
     Version: V1.1
 */
 
 import React, { useState, useEffect } from "react";
 import { View, Text, Modal, TouchableWithoutFeedback, FlatList, ScrollView, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import Toast from "react-native-toast-message";
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { FilterChip } from "../Chip";
 import { SecondaryButton, PrimaryButton } from "../Button";
+import { toastConfig } from "../../../Navigator/route";
 
 AUM = [
     {
         id: 1,
-        name: 'High to low'
+        label: 'AUM - High to Low'
     },
-
+    {
+        id: 2,
+        label: 'AUM - Low to High'
+    },
+    {
+        id: 3,
+        label: 'Returns - High to Low'
+    },
+    {
+        id: 4,
+        label: 'Returns - Low to High'
+    },
 ];
 
 RETURNS = [
     {
-        id: 1,
+        id: 2,
+        label: 'Returns',
         name: 'High to low'
     },
 
@@ -40,27 +54,19 @@ export default function FundSortModal(props) {
 
     //useState variables
     const [visible, setVisible] = useState(props.show);
-    const [selectedAum, setSelectedAum] = useState(props.selectedAum);
-    const [data, setData] = useState(props.data);
-    const [selectedReturns, setSelectedReturns] = useState(props.returnsSelection);
+    const [selectedId, setSelectedId] = useState(props.selectedId);
     const [apiLoading, setApiLoading] = useState(false);
 
     useEffect(() => {
-        // setData(props.data);
         setVisible(props.show);
-
     }, [props.show]);
 
     useEffect(() => {
-        console.log('data', data);
-    }, [props.data]);
-
-    const _onSelect = (id) => {
-        setSelectedAum(id);
-    }
-
-    const _onSelectReturns = (id) => {
-        setSelectedReturns(id);
+        setSelectedId(props.selectedId);
+    }, [props.selectedId]);
+    
+    const _onSelect = (item) => {
+        setSelectedId(item.id);
     }
 
     // handling go back
@@ -68,9 +74,30 @@ export default function FundSortModal(props) {
         props.onClose();
     }
 
-
     function _handleApplyButton() {
-        props.onClose();
+        props.onChangeFilter(selectedId);
+    };
+
+    // inline component
+    function Card(props) {
+        let data= props.data;
+        let key_value= props.index;
+
+        return (
+            <View style={[Styles.marginBottom8]}>
+                <View style={[Styles.flexOne, Styles.paddingTop16, Styles.paddingBottom8]}>
+                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.poppinsMedium]}>
+                        {data.title}
+                    </Text>
+                </View>
+
+                <View style={[Styles.width115]}>
+                    <FilterChip chip={data}
+                        selections={[selectedId]}
+                        onSelect={_onSelect} />
+                </View>
+            </View>
+        )
     };
 
     return (
@@ -99,60 +126,29 @@ export default function FundSortModal(props) {
                         </TouchableOpacity>
                     </View>
 
-                    <ScrollView showsVerticalScrollIndicator={false}>
-
-                        {/* AUM filter list */}
-                        <View style={[Styles.paddingTop16, Styles.paddingBottom8]}>
-                            <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.poppinsMedium]}>
-                                AUM
-                            </Text>
-                        </View>
 
                         {/* AUM */}
                         <FlatList data={AUM}
-                            horizontal={true}
+                            horizontal={false}
                             keyExtractor={(item, i) => `key-${i}`}
-                            showsHorizontalScrollIndicator={false}
-                            contentContainerStyle={[Styles.fullWidth]}
+                            showsVerticalScrollIndicator={false}
+                            style={[Styles.flexGrowOne, Styles.paddingBottom32]}
                             renderItem={({ item, index }) => {
                                 return (
-                                    <View style={[Styles.marginBottom8]}>
-                                        <FilterChip
-                                            chip={item}
-                                            type={1}
-                                            selections={[selectedAum]}
-                                            onSelect={_onSelect} />
-                                    </View>
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop16,]}
+                                        onPress={() => { _onSelect(item) }}>
+                                        <Icon name={(selectedId == item.id) ? 'active-radio' : 'radio'}
+                                            color={(selectedId == item.id) ? COLORS.BLUE : COLORS.LITE_LIGHT_GREY}
+                                            size={CONSTANTS.Width18} />
+                                        <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight19, Styles.marginLeft6, (selectedId == item.id) ? Styles.colorBlue : Styles.colorLiteLightGrey]}>
+                                            {item.label}
+                                        </Text>
+                                    </TouchableOpacity>
                                 )
+                                // <Card data={item} 
+                                //     index={index}/>
                             }} />
-
-                        {/* returns filter list */}
-                        <View style={[Styles.paddingTop16, Styles.paddingBottom8]}>
-                            <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.poppinsMedium]}>
-                                Returns
-                            </Text>
-                        </View>
-
-                        {/*  Returns */}
-                        <View style={[Styles.paddingBottom32]}>
-                            <FlatList data={RETURNS}
-                                horizontal={true}
-                                keyExtractor={(item, i) => `key-${i}`}
-                                showsHorizontalScrollIndicator={false}
-                                contentContainerStyle={[Styles.fullWidth, Styles.flexWrap]}
-                                renderItem={({ item, index }) => {
-                                    return (
-                                        <View style={[Styles.marginBottom8]}>
-                                            <FilterChip
-                                                chip={item}
-                                                type={1}
-                                                selections={[selectedReturns]}
-                                                onSelect={_onSelectReturns} />
-                                        </View>
-                                    )
-                                }} />
-                        </View>
-                    </ScrollView>
 
                     {/* cancel and apply button */}
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16, Styles.justifyFlexEnd, Styles.backgroundColorWhite]}>
@@ -174,6 +170,11 @@ export default function FundSortModal(props) {
                 </View>
             </View>
 
+            <Toast position='bottom'
+                bottomOffset={20}
+                config={toastConfig}
+                autoHide={true}
+                onPress={() => Toast.hide()} />
         </Modal>
     )
 }

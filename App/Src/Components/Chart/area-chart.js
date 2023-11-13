@@ -25,7 +25,7 @@ function AreaChart(props) {
     const [periods, setPeriods] = useState(props.periods.fund_perf_filters);
     const [selectedPeriod, setSelectedPeriod] = useState(props.filterId);
     const [chartData, setChartData] = useState([]);
-    const [isApiLoading, setApiLoading] = useState(props.chartLoading);
+    const [isApiLoading, setApiLoading] = useState(props.apiLoading);
     const [permissableX, setPermissableX] = useState(0);
     const [labels, setLabel] = useState(props.labels ? props.labels : []);
     const [yaxis, setYaxisMax] = useState(0);
@@ -42,6 +42,10 @@ function AreaChart(props) {
     }, [props.filterId]);
 
     useEffect(() => {
+        setApiLoading(props.chartLoading)
+    },[props.chartLoading])
+
+    useEffect(() => {
         setApiLoading(true);
         let data = props.data ? props.data : [];
         let temp_array = [];
@@ -50,7 +54,7 @@ function AreaChart(props) {
             for (let i = 0; i < data.length; i++) {
                 temp_array.push({ 'x': i, 'y': data[i] });
             }
-            setChartData(temp_array);
+            setChartData([...temp_array]);
             setApiLoading(false)
             setYaxisMax(props.data.reduce((a, b) => Math.max(a, b), 0));
         }
@@ -58,10 +62,12 @@ function AreaChart(props) {
 
 
     const _handleTenure = (item) => {
-        setApiLoading(true);
-        props.handleFilter(item.filter_type);
-        setSelectedPeriod(item.period);
-        lineRef.current?.setTooltipIndex(0);
+        if (item.filter_type != selectedPeriod) {     
+            setApiLoading(true);
+            props.handleFilter(item.filter_type);
+            setSelectedPeriod(item.filter_type);
+            lineRef.current?.setTooltipIndex(0);
+        }
     }
 
     //the touching point on the graph
@@ -95,8 +101,7 @@ function AreaChart(props) {
     }
 
     return (
-        <View style={[Styles.height288, Styles.margin16, Styles.marginLeft16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
-
+        <View style={[Styles.marginLeft161, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, {height: 248}]}>
             {
                 (isApiLoading == true) ?
                     <ActivityIndicators />
@@ -163,28 +168,6 @@ function AreaChart(props) {
 
                     </View>
             }
-
-            <View style={[Styles.paddingVertical8, Styles.height52, Styles.marginHorizontal16, Styles.alignSelfCenter, Styles.backgroundColorWhite, Styles.borderRadius16, (isApiLoading) && Styles.marginBottom12]}>
-                <FlatList data={periods}
-                    horizontal={true}
-                    keyExtractor={(item, i) => `key-${i}`}
-                    contentContainerStyle={[Styles.paddingHorizontal10]}
-                    renderItem={({ item, index }) => {
-                        return (
-                            <TouchableOpacity style={[Styles.row]}
-                                activeOpacity={CONSTANTS.activeOpacity}
-                                hitSlop={Styles.hitSlop5}
-                                onPress={() => _handleTenure(item)}>
-                                <View style={[Styles.marginRight16, Styles.borderRadius8]}>
-                                    <Text style={[Styles.fontSize12, Styles.lineHeight17, Styles.colorBlack, Styles.textAlignCenter, Styles.paddingHorizontal12, selectedPeriod == item.filter_type ? [Styles.backgroundColorLightViolet] : [Styles.backgroundColorWhite], Styles.paddingVertical8, Styles.borderRadius8, Styles.poppinsRegular]}>
-                                        {item.period} 
-                                    </Text>
-                                </View>
-                            </TouchableOpacity>
-                        )
-                    }} />
-            </View>
         </View>
-
     )
 }

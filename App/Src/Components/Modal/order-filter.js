@@ -3,74 +3,31 @@
     File: order-filter.js
     Description: order filter modal
     Author URI : https://evoqins.com
-    Integration: NA
+    Integration: react-native-toast-message
     Version: V1.1
 */
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, memo } from "react";
 import { View, Text, Modal, TouchableWithoutFeedback, FlatList, ScrollView, TouchableOpacity } from "react-native";
+import Toast from "react-native-toast-message";
 
 //manual imports 
 import { Styles, CONSTANTS } from "../../../Theme";
 import { FilterChip } from "../Chip";
 import { PrimaryButton, SecondaryButton } from "../Button";
+import { toastConfig } from "../../../Navigator/route";
 
 
-
-// status data
-const STATUS = [
-    {
-        id: null,
-        name: 'All'
-    },
-    {
-        id: 1,
-        name: 'Success'
-    },
-    {
-        id: 2,
-        name: 'Failed'
-    },
-    {
-        id: 3,
-        name: 'Pending'
-    },
-    {
-        id: 4,
-        name: 'Partially success'
-    },
-];
-
-
-// type data
-const TYPE = [
-    {
-        id: null,
-        name: 'All'
-    },
-    {
-        id: 1,
-        name: 'Lumpsum'
-    },
-    {
-        id: 2,
-        name: 'SIP'
-    },
-
-    {
-        id: 3,
-        name: 'Withdraw'
-    },
-
-];
-
-export default function OrderFilterModal(props) {
-
+export default memo(OrderFilterModal);
+function OrderFilterModal(props) {
 
     //useState variables
     const [visible, setVisible] = useState(props.show);
     const [selectedGoal, setSelectedGoal] = useState(null);
     const [selectedPayment, setSelectedPayment] = useState([null]);
+    const [paymentStatus, setPaymentStatus] = useState([]);
+    const [orderType, setOrderTypes] = useState([]);
+
     const [selectedType, setSelectedType] = useState([null]);
     const [apiLoading, setApiLoading] = useState(false);
     const [selectedId, setSelectedId] = useState(props.selectedId);
@@ -82,53 +39,81 @@ export default function OrderFilterModal(props) {
         setVisible(props.show);
     }, [props.show]);
 
-    // handle selection of tab id
+
     useEffect(() => {
-        setSelectedId(props.selectedId);
-        let selected_filter_data= props.selectedId;
-
-        if (selected_filter_data != null) {
-
-            // set order type     
-            if (selected_filter_data?.order_type?.length > 0) {
-                setSelectedType(selected_filter_data?.order_type);
-            } else {
-                setSelectedType([null]);
+        let final_data = [];
+        let order_status = props.orderType;
+        order_status.forEach((element) =>{
+            if (element != null) {
+                final_data.push(element);
             }
-    
-            // set payment type
-            if (selected_filter_data?.payment_status?.length > 0) {
-                setSelectedPayment(selected_filter_data?.payment_status);
-            } else {
-                setSelectedPayment([null]);
-            }
+        });
+
+        if (final_data.length ==0) {
+            setOrderTypes([null]);
+        } else {
+            setOrderTypes([...final_data])
         }
-    }, [props.selectedId]);
+    }, [props.orderType]);
+
+
+    useEffect(() => {
+        let final_data = [];
+        let payment_status = props.paymentStatus;
+        payment_status.forEach((element) =>{
+            if (element != null) {
+                final_data.push(element);
+            }
+        });
+
+        if (final_data.length == 0) {
+            setPaymentStatus([null]);
+        } else {
+            setPaymentStatus([final_data])
+        }
+
+    }, [props.paymentStatus]);
 
     // handle selection payment status filter
     const _onSelectPayment = (id, is_active) => {
-        //selection of All 
+        let payment_status = paymentStatus;
+        
         if (id == null) {
             setSelectedPayment([null]);
             return false;
-        }
-        if (is_active == true) {
-            //remove of ids
-            let item_id = selectedPayment != null && selectedPayment.indexOf(id);
-            let new_arr = (selectedPayment != null && selectedPayment.length > 0) ? [...selectedPayment] : [];
-            new_arr.splice(item_id, 1);
-
-            new_arr.length == 0 ? setSelectedPayment([null]) : setSelectedPayment(new_arr);
         } else {
-            //selection of ids
-            let new_arr = (selectedPayment != null && selectedPayment.length > 0) ? [...selectedPayment] : [];
-            let select_all = new_arr.includes(null);
-            if (select_all) {
-                new_arr.splice(0, 1);
+                console.log('payment_status.includes(id) :: ',payment_status.includes(id), id)
+                let final_data = []
+                if (payment_status.includes(id) == true) {
+                    payment_status.forEach((element) =>{
+                        if (element != id) {
+                            final_data.push(element);
+                        }
+                    });
+                    // remove item
+                    payment_status.filter((item) => item != id);
+                    console.log('Remove item :: ',payment_status)
+                } else {
+                    payment_status.push(id);
+                }
+                payment_status.filter((item) => item != null);
+                
+                        
+                payment_status.forEach((element) =>{
+                    if (element != null) {
+                        final_data.push(element);
+                    }
+                });
+
+                if (payment_status.length == data.payment_status.length-1) {
+                    setSelectedPayment([null]);
+                    return false;
+                } 
+
+                setSelectedPayment([...final_data]); 
             }
-            new_arr.push(id);
-            new_arr.length == data.payment_status.length - 1 ? setSelectedPayment([null]) : setSelectedPayment(new_arr);
-        }
+            console.log('payment_status : ',payment_status)
+        
     }
 
     // handle selection goals list status filter
@@ -158,30 +143,39 @@ export default function OrderFilterModal(props) {
     }
 
 
-
     // handle selection of order type filter
     const _onSelectType = (id, is_active) => {
-       //selection of All 
+        let order_status = orderType;
+        
         if (id == null) {
-            setSelectedType([null]);
+            setOrderTypes([null]);
             return false;
-        }
-        if (is_active == true) {
-            //remove of ids
-            let item_id = (selectedType != null) && selectedType.indexOf(id);
-            let new_arr = (selectedType != null && selectedType.length > 0) ? [...selectedType] : [];
-            new_arr.splice(item_id, 1);
-
-            new_arr.length == 0 ? setSelectedType([null]) : setSelectedType(new_arr);
         } else {
-            //selection of ids
-            let new_arr = (selectedType != null && selectedType.length > 0) ? [...selectedType] : [];
-            let select_all = new_arr.includes(null);
-            if (select_all) {
-                new_arr.splice(0, 1);
+            
+            if (order_status.length == data.order_type.length-2) {
+                setOrderTypes([null]);
+                return false;
+            }  else {
+                let final_data = []
+                if (order_status.includes(id) == true) {
+                    // remove item
+                    order_status.forEach((element) =>{
+                        if (element != id) {
+                            final_data.push(element);
+                        }
+                    });
+                } else {
+                    order_status.filter((item) => item == null);
+                    order_status.push(id);
+                }
+                
+                order_status.forEach((element) =>{
+                    if (element != null) {
+                        final_data.push(element);
+                    }
+                });
+                setOrderTypes([...final_data]); 
             }
-            new_arr.push(id);
-            new_arr.length == data.order_type.length - 1 ? setSelectedType([null]) : setSelectedType(new_arr);
         }
     }
 
@@ -200,10 +194,12 @@ export default function OrderFilterModal(props) {
         // props.onChangeFilter(selectedId);
         props.onChangeFilter({
             // goals: (selectedGoal != null && selectedGoal.length > 0) ? selectedGoal : null,
-            payment_status: (selectedPayment != null && selectedPayment.length > 0) ? selectedPayment : null,
-            order_type: (selectedType != null && selectedType.length > 0) ? selectedType : null,
+            payment_status: paymentStatus,
+            order_type: orderType,
         });
         props.onClose();
+
+        console.log('onChangeFilter',paymentStatus, orderType);
     }
 
     return (
@@ -249,7 +245,7 @@ export default function OrderFilterModal(props) {
                                     </View>
 
                                     {/* Payment */}
-                                    <FlatList data={data.goals}
+                                    {/* <FlatList data={data.goals}
                                         horizontal={true}
                                         keyExtractor={(item, i) => `key-${i}`}
                                         showsHorizontalScrollIndicator={false}
@@ -265,7 +261,7 @@ export default function OrderFilterModal(props) {
                                                     />
                                                 </View>
                                             )
-                                        }} />
+                                        }} /> */}
                                 </>
                         }
 
@@ -285,12 +281,9 @@ export default function OrderFilterModal(props) {
                             renderItem={({ item, index }) => {
                                 return (
                                     <View style={[Styles.marginBottom8]}>
-                                        <FilterChip
-                                            chip={item}
-                                            // type={1}
+                                        <FilterChip  chip={item}
                                             selections={selectedPayment}
-                                            onSelect={_onSelectPayment}
-                                        />
+                                            onSelect={_onSelectPayment} />
                                     </View>
                                 )
                             }} />
@@ -311,12 +304,9 @@ export default function OrderFilterModal(props) {
                             renderItem={({ item, index }) => {
                                 return (
                                     <View style={[Styles.marginBottom8]}>
-                                        <FilterChip
-                                            chip={item}
-                                            type={2}
-                                            selections={selectedType}
-                                            onSelect={_onSelectType}
-                                        />
+                                        <FilterChip chip={item}
+                                            selections={orderType}
+                                            onSelect={_onSelectType} />
                                     </View>
                                 )
                             }} />
@@ -342,7 +332,12 @@ export default function OrderFilterModal(props) {
                     </View>
                 </View>
             </View>
-
+            
+            <Toast position='bottom'
+                bottomOffset={20}
+                config={toastConfig}
+                autoHide={true}
+                onPress={() => Toast.hide()} />
         </Modal>
     )
 }

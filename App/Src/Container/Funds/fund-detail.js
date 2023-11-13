@@ -26,8 +26,7 @@ import { Statusbar } from "../../Components/Banner";
 import { Service } from "../../../Service";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 import { FundPortfolio } from "../Other";
-import { ToastView } from '../../Components/Toast';
-
+import { _formatToRupees } from "../../../Helper";
 
 // fund tab data
 const FUND_TAB_DATA = [
@@ -49,9 +48,12 @@ function FundDetail(props) {
 
     // navigation declaration
     const navigation = useNavigation();
+
     // useRef variables
     const scrollRef = useRef();
     const yPosition = useRef(0);
+    const sipRef = useRef();
+    const lumpsumRef = useRef();
 
     //useState variables
     const [screenLoading, setScreenLoading] = useState(true);
@@ -77,9 +79,9 @@ function FundDetail(props) {
     const [lumpsumError, setLumpsumError] = useState(null);
     const [portfolioVisible, setPortfolioVisible] = useState(false);
     const [tenure, setTenure] = useState(15);
+    const [selectedTenure, setSelectedTenure] = useState(0);
 
 
-    console.log('fundData', fundData)
     // initial set fund data
     useEffect(() => {
         _getFundDetail();
@@ -160,23 +162,27 @@ function FundDetail(props) {
     const validateField = () => {
         let min_lumpsum = fundData.min_investment.min_invest;
         let min_sip = fundData.min_investment?.min_invest_sip;
-
+        // console.log("min|| ", {min_lumpsum}, {min_sip}, {sip}, {lumpsum});
         if (selectedCalculatorTab == 0) {
             if (String(sip).trim().length == 0) {
                 setSIPError('SIP amount is required');
+                sipRef.current.focus();
                 return false;
             }
             if (Number(sip) < Number(min_sip)) {
-                setSIPError(`Minimum SIP amount of ${min_sip} required`);
+                setSIPError(`Minimum SIP amount of ₹ ${min_sip} required`);
+                sipRef.current.focus();
                 return false;
             }
         } else {
             if (String(lumpsum).trim().length == 0) {
                 setLumpsumError('Lumpsum amount is required');
+                lumpsumRef.current.focus();
                 return false;
             }
             if (Number(lumpsum) < Number(min_lumpsum)) {
-                setLumpsumError(`Minimum Lumpsum amount of ${min_lumpsum} required`);
+                setLumpsumError(`Minimum Lumpsum amount of ₹ ${min_lumpsum} required`);
+                lumpsumRef.current.focus();
                 return false;
             }
         }
@@ -201,7 +207,7 @@ function FundDetail(props) {
                 if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_SUBMITTED') {
                     Toast.show({ type: 'failure', text1: "Your KYC under verification. Resume investment once it is completed." });
                 } else {
-                    Toast.show({ type: 'failure', text1: "You haven't completed KYC. Please complete your KYC first" });
+                    Toast.show({ type: 'failure', text1: "You haven't completed KYC. Please complete your KYC." });
                 }
             }
         }
@@ -220,11 +226,19 @@ function FundDetail(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params, auth_token);
+            // console.log(api, 'response |', JSON.stringify(response));
             if (response.status_code == 200) {
                 setFundData(response.data);
                 setHoldingsData(response.data.portfolio.holdings.slice(0, 6));
                 setSectorData(response.data.portfolio.sector.slice(0, 6));
                 setChartFilterId(response.data.fund_perf_filters[0].filter_type);
+                if (response.data.min_investment?.min_invest_sip != undefined) {
+                    setSIP(response.data.min_investment?.min_invest_sip);
+                }
+                
+                if (response.data.min_investment?.min_invest != undefined) {
+                    setLumpsum(fundData.min_investment?.min_invest);
+                }
             }
             setScreenLoading(false);
         } catch (error) {
@@ -260,6 +274,18 @@ function FundDetail(props) {
         }
     }
 
+    const _handleTenure = (item)=> {
+        if (item.filter_type != chartFilterId) {     
+            setChartLoading(true);
+            // props.handleFilter(item.filter_type);
+            // setSelectedPeriod(item.filter_type);
+            // lineRef.current?.setTooltipIndex(0);
+            // chartFilterId
+            setChartFilterId(item.filter_type)
+        }
+    }
+
+
     //INLINE component 
     const FundDetail = (props) => {
         return (
@@ -283,7 +309,7 @@ function FundDetail(props) {
 
                                 :
                                 <View>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight22,Styles.colorLiteLightGrey, (props.title == 'NAV') ? [Styles.interRegular]: [Styles.poppinsRegular]]}>
                                         {props.title}
                                     </Text>
 
@@ -454,7 +480,7 @@ function FundDetail(props) {
             {
                 (screenLoading == true) ?
                     <ActivityIndicators />
-                    :
+                :
                     <ScrollView bounces={false}
                         overScrollMode={'never'}
                         keyboardShouldPersistTaps={'always'}
@@ -478,7 +504,7 @@ function FundDetail(props) {
                                             resizeMode='contain' />
                                         <View style={[Styles.paddingLeft14, Styles.flexOne]}>
                                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack,]}>
-                                                {fundData.amc_name}
+                                                {fundData.scheme_name}
                                             </Text>
                                         </View>
                                     </View>
@@ -495,23 +521,47 @@ function FundDetail(props) {
                             </View>
 
                             {/* area chart */}
-                            {
-                                (chartLoading == true) ?
-                                <View style={[Styles.marginTop12]}>
-                                    <ActivityIndicators />
-                                    </View>
+
+                            <View style={[Styles.height288, Styles.margin16, Styles.marginLeft16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
+                                {
+                                    (chartLoading == true) ?
+                                        <View style={[Styles.marginTop121, {height: 248}]}>
+                                            <ActivityIndicators />
+                                        </View>
                                     :
-                                    (chartLoading == false && chartData.datasets?.length > 0) &&
-                                    // (screenLoading == false) &&
-                                    <View>
-                                        <AreaChart data={chartData.datasets} // dates
-                                            labels={chartData.labels} // nav data
-                                            periods={fundData}
-                                            apiLoading={chartLoading}
-                                            filterId={chartFilterId}
-                                            handleFilter={_handleChartFilter} />
-                                    </View>
-                            }
+                                            <View>
+                                                <AreaChart data={chartData.datasets} // dates
+                                                    labels={chartData.labels} // nav data
+                                                    periods={fundData}
+                                                    apiLoading={chartLoading}
+                                                    filterId={chartFilterId}
+                                                    handleFilter={_handleChartFilter} />
+                                            </View>
+                                }
+
+                                <View style={[Styles.paddingVertical8, Styles.height52, Styles.marginHorizontal16, Styles.alignSelfCenter, Styles.backgroundColorWhite, Styles.borderRadius16]}>
+                                    <FlatList data={fundData.fund_perf_filters}
+                                        horizontal={true}
+                                        keyExtractor={(item, i) => `key-${i}`}
+                                        contentContainerStyle={[Styles.paddingHorizontal10]}
+                                        renderItem={({ item, index }) => {
+                                            return (
+                                                <TouchableOpacity style={[Styles.row]}
+                                                    activeOpacity={CONSTANTS.activeOpacity}
+                                                    hitSlop={Styles.hitSlop5}
+                                                    onPress={() => _handleTenure(item)}
+                                                    >
+                                                    <View style={[Styles.marginRight16, Styles.borderRadius8]}>
+                                                        <Text style={[Styles.fontSize12, Styles.lineHeight17, Styles.colorBlack, Styles.textAlignCenter, Styles.paddingHorizontal12, 
+                                                            chartFilterId == item.filter_type ? [Styles.backgroundColorLightViolet] : [Styles.backgroundColorWhite], Styles.paddingVertical8, Styles.borderRadius8, Styles.poppinsRegular]}>
+                                                            {item.period} 
+                                                        </Text>
+                                                    </View>
+                                                </TouchableOpacity>
+                                            )
+                                        }} />
+                                </View>
+                            </View>
 
                             {/* fund detail card */}
                             <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
@@ -533,17 +583,17 @@ function FundDetail(props) {
                                         <FundDetail title={'Min SIP'}
                                             symbol={`₹`}
                                             type={1}
-                                            value={fundData.min_investment?.min_invest_sip} />
+                                            value={_formatToRupees(fundData.min_investment?.min_invest_sip)} />
                                         <FundDetail title={'Min Lumpsum'}
                                             symbol={`₹`}
                                             type={1}
-                                            value={fundData.min_investment.min_invest} />
+                                            value={_formatToRupees(fundData.min_investment.min_invest)} />
                                     </View>
 
                                     <View style={[Styles.row]}>
                                         <FundDetail title={'Expense ratio'}
                                             symbol={null}
-                                            value={`30%`} />
+                                            value={fundData.direct_expense} />
                                         <FundDetail title={'Stamp duty '}
                                             symbol={null}
                                             type={1}
@@ -569,7 +619,9 @@ function FundDetail(props) {
                                 {
                                     (status != true) &&
                                     <Calculator type={2}
+                                        sipRef={sipRef}
                                         error={sipError}
+                                        lumpsumRef={lumpsumRef}
                                         errorLumpsum={lumpsumError}
                                         minSIP={fundData.min_investment?.min_invest_sip}
                                         minLumpsum={fundData.min_investment?.min_invest}
@@ -615,22 +667,18 @@ function FundDetail(props) {
             {/* fund manager modal */}
             {
                 (fundMangerModalVisible) &&
-                <FundMangerModal data={fundManagerData}
-                    show={fundMangerModalVisible}
-                    onClose={_handleFundMagerModal} />
+                    <FundMangerModal data={fundManagerData}
+                        show={fundMangerModalVisible}
+                        onClose={_handleFundMagerModal} />
             }
 
             {
                 portfolioVisible == true &&
-                <FundPortfolio title={(selectedTab == 0) ? 'Holdings' : 'Sector'}
-                    data={(selectedTab == 0) ? holdingsData : sectorData}
-                    show={portfolioVisible}
-                    onClose={() => _handlePortfolioModalVisible(false)} />
+                    <FundPortfolio title={(selectedTab == 0) ? 'Holdings' : 'Sector'}
+                        data={(selectedTab == 0) ? holdingsData : sectorData}
+                        show={portfolioVisible}
+                        onClose={() => _handlePortfolioModalVisible(false)} />
             }
-
-            {/* toast view */}
-            <ToastView />
-
         </SafeAreaView >
     )
 }

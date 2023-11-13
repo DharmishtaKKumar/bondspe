@@ -22,7 +22,6 @@ import { CustomTextInput, FileSelector, RadioGroup, SectionTitle, Dropdown } fro
 import { PrimaryButton } from '../../Components/Button';
 import { KYCStepProgressCard } from '../../Components/Cards';
 import { _getSignupProgress } from '../../../Helper';
-import { ToastView } from "../../Components/Toast";
 
 
 // joint type data
@@ -210,13 +209,12 @@ export default function BankDetails(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            console.log('response of bank?????', response)
+            
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
                 navigation.navigate('nomineeDetail', {params}, { status: isKycComplaint });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
-                // Alert.alert(`Failed ${response.status_code}`, response.message);
             }
             setApiLoading(false);
         } catch (error) {
@@ -379,9 +377,6 @@ export default function BankDetails(props) {
                 </ScrollView>
 
             </KeyboardAvoidingView>
-
-            {/* toast view */}
-            <ToastView />
         </SafeAreaView>
     )
 }

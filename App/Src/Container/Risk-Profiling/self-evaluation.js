@@ -21,7 +21,6 @@ import { Statusbar } from "../../Components/Banner";
 import { KYCStepProgressCard, RateCard } from "../../Components/Cards";
 import { RadioGroup, SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
-import { ToastView } from "../../Components/Toast";
 
 export default function SelfEvaluation(props) {
 
@@ -195,8 +194,6 @@ export default function SelfEvaluation(props) {
                     onPress={_handleContinue} />
             </View>
 
-            {/* toast view */}
-            <ToastView />
         </SafeAreaView>
     )
 }

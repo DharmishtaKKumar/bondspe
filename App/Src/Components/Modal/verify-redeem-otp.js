@@ -3,7 +3,7 @@
     File: verify-redeem-otp.js
     Description:  verify-redeem-otp modal 
     Author URL: https://evoqins.com
-    Integration: react-redux
+    Integration: react-redux, react-native-toast-message
     Version:V1.1
 */
 
@@ -16,9 +16,8 @@ import Toast from 'react-native-toast-message';
 import { OTPInput } from "../FormElement";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { SecondaryButton, PrimaryButton } from "../Button";
-import { ToastView } from "../../Components/Toast";
 import { _get2FAOtp } from '../../../Helper';
-
+import { toastConfig } from "../../../Navigator/route";
 
 export default function VerifyRedeemOTPModal(props) {
 
@@ -55,8 +54,14 @@ export default function VerifyRedeemOTPModal(props) {
     useEffect(() => {
         _requestOtp(type);
         setApiLoading(false);
+        // setApiLoading(false);
         setSecond(30);
     }, [props.show]);
+
+    useEffect(() => {
+        setApiLoading(props.loadingStatus);
+        console.log("load |||", props.loadingStatus);
+    }, [props.loadingStatus]);
 
     // Set timer
     useEffect(() => {
@@ -95,8 +100,8 @@ export default function VerifyRedeemOTPModal(props) {
             Keyboard.dismiss();
             let valid = _validateFields();
             if (valid == true) {
-                setApiLoading(true);
-                props.onPress({ status: status, otp: otp });
+                // setApiLoading(true);
+                props.onPress(status, otp); // Anson will review this logic
             }
         } else {
             setSecond(30);
@@ -108,9 +113,6 @@ export default function VerifyRedeemOTPModal(props) {
     const _onClose = (status) => {
         props.onClose(status);
     }
-
-
-
 
     // API - get otp
     async function _requestOtp(type) {
@@ -165,7 +167,7 @@ export default function VerifyRedeemOTPModal(props) {
                             </View>
                         </View>
 
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorLightBlack, Styles.marginVertical16, Styles.paddingHorizontal16]}>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.marginVertical16, Styles.paddingHorizontal16]}>
                             An OTP has been sent to your registered mobile number.
                             <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
                                 {usePhoneNumber.country_code} {usePhoneNumber.number}
@@ -173,8 +175,7 @@ export default function VerifyRedeemOTPModal(props) {
                         </Text>
 
                         {/* otp input */}
-                        <OTPInput
-                            label={"Enter your OTP*"}
+                        <OTPInput label={"Enter your OTP*"}
                             error={otpError}
                             pinInvalid={invalidOtp}
                             onChangeOTP={_handleUpdateOtp} />
@@ -193,8 +194,8 @@ export default function VerifyRedeemOTPModal(props) {
                             </View>
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => _handleRedeem(false)}
-                                disabled={second > 0}>
+                                disabled={second > 0}
+                                onPress={() => _handleRedeem(false)}>
                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight26, Styles.underLine, Styles.paddingRight16, (second > 0) ? Styles.colorLightBlack : Styles.colorBlue]}>
                                     Re-send OTP
                                 </Text>
@@ -214,7 +215,7 @@ export default function VerifyRedeemOTPModal(props) {
 
                             <View style={[, Styles.flexOne]}>
                                 <PrimaryButton type={1}
-                                    label={"Redeem"}
+                                    label={'Confirm'}
                                     loading={apiLoading}
                                     isDisabled={false}
                                     onPress={() => _handleRedeem(true)} />
@@ -222,10 +223,13 @@ export default function VerifyRedeemOTPModal(props) {
                         </View>
                     </View>
                 </View>
-
-                {/* toast view */}
-                <ToastView />
             </KeyboardAvoidingView>
+            
+            <Toast position='bottom'
+                bottomOffset={20}
+                config={toastConfig}
+                autoHide={true}
+                onPress={() => Toast.hide()} />
         </Modal >
     )
 }

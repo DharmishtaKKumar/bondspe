@@ -3,16 +3,18 @@
  * File : basket-info.js
  * Description: basket-info modal
  * Auth url:https://evoqins.com
- * Integration:NA
+ * Integration: react-native-toast-message
  * Version:V1.1
  */
 
 import React, { Fragment, useState } from 'react';
 import { View, Text, Modal, TouchableWithoutFeedback, FlatList } from 'react-native';
+import Toast from 'react-native-toast-message';
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { FundAllocationCard } from '../Cards';
+import { toastConfig } from '../../../Navigator/route';
 
 
 export default function BasketInfoModal(props) {
@@ -104,6 +106,11 @@ export default function BasketInfoModal(props) {
 
             </View>
 
+            <Toast position='bottom'
+                bottomOffset={20}
+                config={toastConfig}
+                autoHide={true}
+                onPress={() => Toast.hide()} />
         </Modal>
     )
 }
