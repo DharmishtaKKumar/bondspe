@@ -1031,7 +1031,7 @@ export default function InvestmentSummary(props) {
                         <SIPDatesModal show={sipCalendarVisible}
                             datesAllowed={sipDatesAllowed}
                             defaultDate={sipDate}
-                            sipStartsText= {`SIP starts from ${sipDate}${suffixes} of ${sipDate > new Date().getDate() ? 'this' : 'next'} month`}
+                            isEdit={false}
                             onClose={() => setSipCalendarVisible(false)}
                             onSelectDate={_handleDatePicker} />
                 }

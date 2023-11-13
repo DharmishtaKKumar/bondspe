@@ -46,6 +46,19 @@ export default function SIPCalender(props) {
         setDatesAllowed(props.datesAllowed);
     }, [props.datesAllowed]);
 
+    // function to set the suffixes after the date
+    const _setSuffixesDate = () => {
+        if (dateSelected == 1 || dateSelected == 21) {
+            return 'st';
+        } else if (dateSelected == 2 || dateSelected == 22) {
+            return 'nd';
+        } else if (dateSelected == 3 || dateSelected == 23) {
+            return 'rd';
+        } else {
+            return 'th';
+        }
+    }
+
     // handle select item
     function _onSelect(item) {
         props.onSelectDate(item);
@@ -108,12 +121,18 @@ export default function SIPCalender(props) {
                             color={COLORS.BLUE} />
 
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight22, Styles.colorBlack, Styles.marginLeft8]}>
-                            {props.sipStartsText}
+                            {
+                                props.isEdit == true ? (
+                                    `your next SIP is ${dateSelected}${_setSuffixesDate()} of ${dateSelected > new Date().getDate() ? 'this' : 'next'} month`
+                                ) : (
+                                    `SIP starts from ${dateSelected}${_setSuffixesDate()} of ${dateSelected > new Date().getDate() ? 'this' : 'next'} month`
+                                )
+                            }
                         </Text>
                     </View>
                 </View>
             </View>
-            
+
             <Toast position='bottom'
                 bottomOffset={20}
                 config={toastConfig}

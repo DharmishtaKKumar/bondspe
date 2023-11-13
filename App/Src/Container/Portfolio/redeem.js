@@ -75,7 +75,7 @@ export default function Redeem(props) {
         let calculate_apporox_unit = redeemAmount / per_unit;
         if (redeemAmount > 0) {
             if (redeemAmount > data.redeemable_amount) {
-                Toast.show({ type: 'failure', text1: 'Redeem amount should not be greater than approx. amount' });
+                Toast.show({ type: 'failure', text1: `Maximum amount you can redeem is ₹${data.redeemable_amount}` });
                 setUnit(0);
             } else {
                 setUnit(calculate_apporox_unit.toFixed(4));
@@ -126,6 +126,10 @@ export default function Redeem(props) {
     const validateFields = () => {
         if (Number(redeemAmount) === 0) {
             setRedeemAmountError('redeem amount is required');
+            return false;
+        }
+        if (Number(redeemAmount) > data.redeemable_amount) {
+            setRedeemAmountError(`Maximum amount you can redeem is ₹${data.redeemable_amount}`);
             return false;
         }
         return true;
