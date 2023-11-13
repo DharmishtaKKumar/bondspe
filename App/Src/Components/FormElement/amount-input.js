@@ -91,11 +91,8 @@ function AmountTextInput(props) {
                             let new_val = val.replace(/[^\w\s]/gi, '');
                             new_val = Number(new_val) == 0 ? new_val : new_val.slice(0, props.maxLength).replace(/^0+/, '');
                             props.onChangeText(Number(new_val));
-                            console.log('value input ::=>', val);
                             setValue(val);
-                        }}
-
-                    />
+                        }} />
                     {
 
                         (props.approxInput) &&

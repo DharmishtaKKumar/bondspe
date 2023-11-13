@@ -272,7 +272,6 @@ function Login() {
 
 // unlock function 
 function Unlock() {
-    console.log('Form Unlock stack!!!')
     return (
         <Stack.Navigator headerShown='none'
             initialRouteName='unlock'>

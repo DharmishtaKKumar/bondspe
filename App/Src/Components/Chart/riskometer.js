@@ -7,20 +7,40 @@
  * Version : v1.1
 */
 
-import React, {  memo, useState, useEffect, Fragment } from "react";
+import React, {  memo, useState, useEffect } from "react";
 import { View, Text, Image,Pressable } from 'react-native';
 import { SegmentedArc } from './guage-chart';
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 
+// guage chart data
+const GUAGE_CHART_DATA = [
+    {
+        scale: 0.40,
+        filledColor: '#6EC885',
+        emptyColor: '#6EC885',
+        data: { label: `low` }
+    },
+    {
+        scale: 0.30,
+        filledColor: '#F4D064',
+        emptyColor: '#F4D064',
+        data: { label: `medium` }
+    },
+    {
+        scale: 0.3,
+        filledColor: '#D76A66',
+        emptyColor: '#D76A66',
+        data: { label: `high` }
+    }
+];
+
 export default memo(RiskometerChart);
 function RiskometerChart(props) {
     
     // useState variable
     const [fillValue, setFillValue] = useState(props.value);
-
-    const SEGMENTS_DATA = props.data;
 
     useEffect(() => {
         let value_fill= props.value;
@@ -32,8 +52,7 @@ function RiskometerChart(props) {
 
     return (
         <View style={[{ flexGrow: 1, alignItems: 'center', justifyContent: 'center' }, (props.containerStyle) && [props.containerStyle]]}>
-            <SegmentedArc
-                segments={SEGMENTS_DATA}
+            <SegmentedArc segments={GUAGE_CHART_DATA}
                 fillValue={fillValue*10}
                 isAnimated={true}
                 radius={83}

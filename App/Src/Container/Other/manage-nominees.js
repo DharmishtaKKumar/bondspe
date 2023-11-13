@@ -49,8 +49,9 @@ export default function ManageNominee(props) {
     const [nomineeAvlOtp, setNomineeAvlOtp] = useState(false);
     const [successUpdate, setSuccessUpdate] = useState(false);
     const [failureUpdate, setFailureUpdate] = useState(false);
+    const [type, setType] = useState('Nominee');
 
-    
+
     useEffect(() => {
         const unSubscribe = navigation.addListener('focus', () => {
             _getNominee();
@@ -60,6 +61,7 @@ export default function ManageNominee(props) {
 
     //selection of radio button
     function _handleSelect(data) {
+        console.log('Selected data :: ',data)
         setNomineeOption(data);
     }
 
@@ -71,9 +73,12 @@ export default function ManageNominee(props) {
     //handling update button
     const _handleUpdateNominee = () => {
         console.log('_handleUpdateNominee');
+        setNomineeAvlOtp(true);
         _nomineeAvaliable();
-        _verifyOtpUpdate();
-        setNomineeAvlOtp(true)
+        // _verifyOtpUpdate();
+        // setNomineeAvlOtp(true)
+
+
         // navigation.navigate('home')
         // Show verify-redeem-otp modal
         // pass type and data  {is_nominee_available : false}
@@ -319,7 +324,7 @@ export default function ManageNominee(props) {
             }
 
             {
-                setScreenLoading == false &&
+                
                     (nomineeOpition == 1) ?
                     <View style={[Styles.paddingHorizontal16, Styles.paddingVertical14]}>
                         <PrimaryButton label={"Manage nominee"}
@@ -362,6 +367,7 @@ export default function ManageNominee(props) {
             {
                 nomineeAvlOtp == true &&
                 <VerifyRedeemOTPModal show={nomineeAvlOtp}
+                    type={type}
                     lable={'label'}
                     loadingStatus={apiLoading}
                     onClose={() => _closeNomineeOtpModal(false)}

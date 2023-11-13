@@ -55,10 +55,12 @@ export default function Portfolio(props) {
     const [holdingsModalVisible, setHoldingsModalVisible] = useState(false);
     const [portfolioModalVisible, setPortfolioModalVisible] = useState(false);
     const [selectedId, setSelectedId] = useState(null);
-    const [activeName, setActiveName] = useState(PORTFOLIO_FILTER[0].name);
+    const [activeName, setActiveName] = useState(PORTFOLIO_FILTER[0].id);
     const [typeId, setTypeId] = useState(null);
     const [holdingData, setHoldingData] = useState([]);
     const [userStatus, setUserStatus] = useState('');
+
+    console.log('activename...', selectedId);
 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -204,9 +206,9 @@ export default function Portfolio(props) {
                 setDashboardSummary(data.summary);
                 setAssetAllocation(data.asset_allocation)
             } else {
-                if (response.status_code != 400) {
-                    Toast.show({ type: 'failure', text1: response.message });
-                }
+                // if (response.status_code != 400) {
+                //     Toast.show({ type: 'failure', text1: response.message });
+                // }
             }
             setPageLoadingStatus(false);
         } catch (err) {
@@ -230,9 +232,9 @@ export default function Portfolio(props) {
                 let data = response.data;
                 setHoldingData(data)
             } else {
-                if (response.status_code != 400) {
-                    Toast.show({ type: 'failure', text1: response.message });
-                }
+                // if (response.status_code != 400) {
+                //     Toast.show({ type: 'failure', text1: response.message });
+                // }
             }
             setHoldingDataLoadingStatus(false);
         } catch (err) {
@@ -299,7 +301,7 @@ export default function Portfolio(props) {
                                 <EmptyScreen
                                     image={require("../../../Assets/images/empty_screen.png")}
                                     title={"No result found !"}
-                                    message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                                    message={"You have no investments to show"} />
                             </View>
                     :
                         <ScrollView bounces={false}
@@ -334,7 +336,9 @@ export default function Portfolio(props) {
                             }
 
                             {
-                                (activeName === 'Your Investment') ?
+                                // (activeName ==  'Your Investment') ?
+                                (selectedId == null) ? 
+                                // {item.id == 1 ? 'Your Investment' : 'dcdknk'}
                                     <View>
                                         <View style={[Styles.paddingTop24, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                                             <Text style={[Styles.fontSize16, Styles.poppinsMedium, Styles.lineHeight24, Styles.colorBlack]}>

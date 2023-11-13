@@ -56,7 +56,7 @@ export default function Detail(props) {
             if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_SUBMITTED') {
                 Toast.show({ type: 'failure', text1: "Your KYC under verification. Resume investment once it is completed." });
             } else {
-                Toast.show({ type: 'failure', text1: "You haven't completed KYC. Please complete your KYC first" });
+                Toast.show({ type: 'failure', text1: "You haven't completed KYC. Please complete your KYC." });
             }
         }
 

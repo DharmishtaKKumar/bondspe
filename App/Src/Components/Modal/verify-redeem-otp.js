@@ -114,12 +114,8 @@ export default function VerifyRedeemOTPModal(props) {
         props.onClose(status);
     }
 
-
-
-
     // API - get otp
     async function _requestOtp(type) {
-        console.log('type.....', type);
         try {
             let response = await _get2FAOtp(type);
             console.log('request otp response ::=>', response);
@@ -171,9 +167,9 @@ export default function VerifyRedeemOTPModal(props) {
                             </View>
                         </View>
 
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorLightBlack, Styles.marginVertical16, Styles.paddingHorizontal16]}>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.marginVertical16, Styles.paddingHorizontal16]}>
                             An OTP has been sent to your registered mobile number.
-                            <Text style={[Styles.poppinsRegular, Styles.colorBlue]}>
+                            <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
                                 {usePhoneNumber.country_code} {usePhoneNumber.number}
                             </Text>
                         </Text>
