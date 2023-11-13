@@ -101,7 +101,7 @@ export default function VerifyRedeemOTPModal(props) {
             let valid = _validateFields();
             if (valid == true) {
                 // setApiLoading(true);
-                props.onPress(status, otp); // Anson will review this logic
+                props.onPress(otp); // Anson will review this logic
             }
         } else {
             setSecond(30);

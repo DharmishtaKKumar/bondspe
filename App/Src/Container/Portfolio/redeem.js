@@ -154,13 +154,13 @@ export default function Redeem(props) {
     }
 
     //  handel redeem otp modal
-    function _handleRedeemOtpModal(status) {
+    function _handleRedeemOtpModal(otp) {
         setApiLoading(true); // call redeem API for respective investments
         setShowModal(false); // close OTP modal
         if (type == 'Goal' || type == 'Basket') {
-            _handleGoalRedeem();
+            _handleGoalRedeem(otp);
         } else {
-            _handleFundRedeem();
+            _handleFundRedeem(otp);
         }
     }
 
