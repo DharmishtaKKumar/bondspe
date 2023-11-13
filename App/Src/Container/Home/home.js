@@ -457,7 +457,7 @@ export default function Home() {
 
                                     {/* goal card */}
                                     <MfCard data={mutualFundList}
-                                        type={2} />
+                                        type= {2} />
                                 </View>
                             </View>
 
@@ -472,8 +472,7 @@ export default function Home() {
 
                             {/* sip/ lumpsum calculator */}
                             <View style={[Styles.marginTop24]}>
-                                <Calculator type={1}
-                                />
+                                <Calculator type={1}  />
                             </View>
 
                             {/* import fund card */}

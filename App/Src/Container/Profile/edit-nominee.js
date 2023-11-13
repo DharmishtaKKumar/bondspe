@@ -39,11 +39,6 @@ export default function EditNominee(props) {
     const [otp, setOtp] = useState('');
     const [type, setType] = useState('Nominee');
 
-    useEffect(() => {
-        console.log('nomineee', nominee);
-        console.log('nominedata', props.route.params.nomineeData);
-    })
-
     //handling close icon
     const _onClose = () => {
         navigation.goBack();
@@ -143,8 +138,8 @@ export default function EditNominee(props) {
         if (is_valid == true) {
             if (nominee != props.route.params.nomineeData) {
 
-                _requestOtp();
-                // setNomineeOtpModal(true);
+                // _requestOtp();
+                setNomineeOtpModal(true);
                 // _updateNominee();
             }
             // } else {
@@ -217,8 +212,8 @@ export default function EditNominee(props) {
         setNominee(prev_data);
     }
 
-    function _handleNomineeModal({ status, otp }) {
-        console.log('nominee modal')
+    function _handleNomineeModal(status, otp) {
+        console.log('nominee modal ::', status, otp)
         console.log('otp', otp)
         if (status == true) {
             _updateNominee(otp);
@@ -270,7 +265,6 @@ export default function EditNominee(props) {
             }
         });
         params.nominee = nominees;
-        console.log('nomineesss ???', nominees)
 
         try {
             let response = await Service(get, api, params);
@@ -282,7 +276,7 @@ export default function EditNominee(props) {
                 console.log('profile', JSON.stringify(profile))
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
-                setFailureModal(true);
+                // setFailureModal(true);
             }
             setApiLoading(false);
         } catch (err) {
@@ -419,16 +413,14 @@ export default function EditNominee(props) {
                 <KYCStatusModal show={successModal}
                     status={1} // 1- Success, 2- Failure
                     kycStatus={true} // kyc complaint or not
-                    onSelect={_handleSuccessModal}
-                />
+                    onSelect={_handleSuccessModal}   />
             }
 
 
             {
                 nomineeOtpModal == true &&
                 <VerifyRedeemOTPModal show={nomineeOtpModal}
-                    type={type}
-                    lable={'label'}
+                    type={'Nominee'}
                     loadingStatus={apiLoading}
                     onClose={() => _closeNomineeOtpModal(false)}
                     onPress={_handleNomineeModal} />

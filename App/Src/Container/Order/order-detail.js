@@ -25,13 +25,12 @@ export default function OrderDetail(props) {
 
     // useState variables
     const [orderDetail, setOrderDetail] = useState(props.route?.params?.data ? props.route.params?.data : null);
-    // const [orderDetail, setOrderDetail] = useState('');
     const [fundData, setFundData] = useState(null);
     const [pageLoading, setPageLoadingStatus] = useState(true);
 
-    // useEffect(() => {
-    //     setOrderDetail(props.route.params.data);
-    // }, [props.route.params.data]);
+    useEffect(() => {
+        setOrderDetail(props.route.params.data);
+    }, [props]);
 
     useEffect(() => {
         setPageLoadingStatus(true);
@@ -41,11 +40,15 @@ export default function OrderDetail(props) {
 
     // handle fund card navigation
     function _handleNavigation(mf_id) {
-        navigation.navigate('fundDetail', { fundId: mf_id, status: false });
+        navigation.navigate('fundDetail', { 
+            fundId: mf_id, 
+            status: false
+        });
     }
 
     // API : get order-List
     async function _getOrderDetail() {
+        console.log('? props.route.params?.data :: ',props.route.params)
         let is_get = false;
         let api = 'order/detail';
         let params = {
@@ -55,7 +58,7 @@ export default function OrderDetail(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            // console.log("order-details ||", {params}, JSON.stringify(response) );
+            console.log("order-details ||", {params}, JSON.stringify(response) );
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -228,24 +231,26 @@ export default function OrderDetail(props) {
                         </View>
 
                         {/* invest card */}
-                        <View style={[Styles.paddingHorizontal16, Styles.paddingBottom162]}>
-                            <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlack]}>
-                                {`Funds(${fundData.length})`}
-                            </Text>
+                        {
+                            orderDetail.is_goal == true &&
+                                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom162]}>
+                                    <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlack]}>
+                                        {`Funds (${fundData.length})`}
+                                    </Text>
 
-                            <FlatList data={fundData}
-                                bounces={false}
-                                showsHorizontalScrollIndicator={false}
-                                showsVerticalScrollIndicator={false}
-                                overScrollMode="never"
-                                keyExtractor={(item, i) => `key-${i}`}
-                                renderItem={({ item, index }) => {
-                                    return (
-                                        <Funds data={item} />
-                                    )
-                                }} />
-
-                        </View>
+                                    <FlatList data={fundData}
+                                        bounces={false}
+                                        showsHorizontalScrollIndicator={false}
+                                        showsVerticalScrollIndicator={false}
+                                        overScrollMode="never"
+                                        keyExtractor={(item, i) => `key-${i}`}
+                                        renderItem={({ item, index }) => {
+                                            return (
+                                                <Funds data={item} />
+                                            )
+                                        }} />
+                                </View>
+                        }
                     </ScrollView>
             }
         </SafeAreaView>

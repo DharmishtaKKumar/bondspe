@@ -43,7 +43,6 @@ function InvestmentSummaryCard(props) {
                             </Text>
                             <Text style={[Styles.interSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorWhite, Styles.textAlignCenter]}>
                                 ₹ {_formatToRupees(data.invested_amount)}
-                                {/* {props.data.invested_amount_text} */}
                             </Text>
                         </View>
                     }
@@ -72,19 +71,14 @@ function InvestmentSummaryCard(props) {
                                 Returns
                             </Text>
                             <Icon name={'returns-grow'}
-                                // color={props.data != null && (Number( props.data?.returns_percentage) > 0) ? COLORS.GREEN : (Number(props.data?.returns_percentage) < 0) ? COLORS.TOMATO_RED : COLORS.BLACK}
-                                // style={[Styles.fontSize24, Styles.paddingLeft2]} />
-                                color={(Number(data?.returns_percentage) > 0) ? COLORS.GREEN : (Number(data?.returns_percentage) < 0) ? COLORS.TOMATO_RED : COLORS.BLACK}
+                                color={(Number(data?.returns_percentage) > 0) ? COLORS.GREEN : COLORS.TOMATO_RED}
                                 style={[Styles.fontSize24, Styles.paddingLeft2]} />
                         </View>
 
-                        <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
-                            ₹{data?.returns_amount}
-                            {/* <Text style={[Styles.colorGreen]}>
-                                ({data.returns_percentage}%)
-                            {props.data.returns_amount_text} */}
+                        <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.lineHeight24,{color: (Number(data?.returns_percentage) > 0) ? COLORS.GREEN : COLORS.TOMATO_RED}]}>
+                            {data?.returns_amount_text}
                             <Text style={[(Number(data?.returns_percentage) > 0) ? Styles.colorGreen : (Number(data?.returns_percentage) < 0) ? Styles.colorTomatoRed : Styles.colorBlack]}>
-                                {`(${data?.returns_percentage_text})`}
+                                {` (${data?.returns_percentage_text})`}
                             </Text>
                         </Text>
                     </View>
@@ -96,7 +90,6 @@ function InvestmentSummaryCard(props) {
                         </Text>
                         <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.colorBlack]}>
                             {data?.xirr}%
-                            {/* {props.data.xirr_text} */}
                         </Text>
                     </View>
                 </View>

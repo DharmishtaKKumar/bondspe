@@ -61,6 +61,7 @@ export default function ManageNominee(props) {
 
     //selection of radio button
     function _handleSelect(data) {
+        console.log('Selected data :: ',data)
         setNomineeOption(data);
     }
 
@@ -323,7 +324,7 @@ export default function ManageNominee(props) {
             }
 
             {
-                setScreenLoading == false &&
+                
                     (nomineeOpition == 1) ?
                     <View style={[Styles.paddingHorizontal16, Styles.paddingVertical14]}>
                         <PrimaryButton label={"Manage nominee"}

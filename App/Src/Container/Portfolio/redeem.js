@@ -169,9 +169,10 @@ export default function Redeem(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log('redeem response ::=>', response, params);
+            
             if (response.status_code == 200) {
                 setData(response.data);
+                setOverviewLoading(false);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
@@ -190,7 +191,7 @@ export default function Redeem(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log('redeem response ::=>', response);
+            
             if (response.status_code == 200) {
                 setData(response.data);
                 setOverviewLoading(false);
@@ -214,7 +215,7 @@ export default function Redeem(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log('redeem response ::=>', response);
+            
             if (response.status_code == 200) {
                 setOrderStatus(true); // Order success
             } else {
@@ -243,8 +244,6 @@ export default function Redeem(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log('redeem response ::=>', response, params);
-
 
             if (response.status_code == 200) {
                 setOrderStatus(true); // Order success
@@ -298,7 +297,7 @@ export default function Redeem(props) {
                         <ActivityIndicators color={COLORS.BLUE}
                             size={CONSTANTS.Width24} />
                     </View>
-                    :
+                :
                     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                         enabled={true}
                         style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>

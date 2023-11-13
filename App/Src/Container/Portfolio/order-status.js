@@ -22,7 +22,6 @@ export default function OrderStatusModal(props) {
     const [description, setDescription] = useState('');
     const [image, setImage] = useState('');
 
-
     // handle  modal
     function _handleModal(val) {
         props.onClose(val);
@@ -45,12 +44,12 @@ export default function OrderStatusModal(props) {
                 break;
             case 3:
                 setTitle('Payment Pending');
-                setDescription('Your order is in the process; it will reflect in your account in T+3 days.');
+                setDescription('Your order is in the process; It will reflect in your account in T+3 days.');
                 setImage(require('../../../Assets/images/pending.png'));
                 break;
             case 4:
-                setTitle('redeem request successful'); // Anson will review this
-                setDescription(`redeem order created successfully. I will take upto 3 business days to process the order.`);
+                setTitle('redeem request successful'); 
+                setDescription(`redeem order placed successfully. It will take upto 3 business days to complete.`);
                 setImage(require('../../../Assets/images/success.png'));
                 break;
             case 5:
@@ -63,15 +62,12 @@ export default function OrderStatusModal(props) {
         }
     }, [props.type]);
 
-
-
-
     return (
-        <Modal
-            animationType={'fade'}
+        <Modal  animationType={'fade'}
             statusBarTranslucent
             transparent
             visible={visible}>
+
             <View style={[Styles.flexOne, Styles.center, Styles.backgroundColorBlur]}>
                 <View style={[Styles.width360, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.position, Styles.bottom0, Styles.backgroundColorWhite]}>
                     <ImageBackground
@@ -89,6 +85,8 @@ export default function OrderStatusModal(props) {
                                 {(props.message) ? props.message : description}
                             </Text>
                         </View>
+
+
                         <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24]}>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _handleModal(1)}
