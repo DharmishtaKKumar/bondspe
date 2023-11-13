@@ -150,7 +150,7 @@ export default function Redeem(props) {
     }
 
     //  handel redeem otp modal
-    function _handleRedeemOtpModal(status) {
+    function _handleRedeemOtpModal(status, otp_value) {
         setApiLoading(true); // call redeem API for respective investments
         setShowModal(false); // close OTP modal
         if (type == 'Goal' || type == 'Basket') {
@@ -215,6 +215,7 @@ export default function Redeem(props) {
         }
         try {
             let response = await Service(is_get, api, params);
+            // console.log("response | redeem =>",{params}, JSON.stringify(response));
             
             if (response.status_code == 200) {
                 setOrderStatus(true); // Order success

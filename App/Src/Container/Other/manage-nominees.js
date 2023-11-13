@@ -74,7 +74,7 @@ export default function ManageNominee(props) {
     const _handleUpdateNominee = () => {
         console.log('_handleUpdateNominee');
         setNomineeAvlOtp(true);
-        _nomineeAvaliable();
+        // _nomineeAvaliable();
         // _verifyOtpUpdate();
         // setNomineeAvlOtp(true)
 
@@ -129,7 +129,7 @@ export default function ManageNominee(props) {
 
 
     //handling the otp modal
-    function _handleNomineeOtpModal({ status, otp }) {
+    function _handleNomineeOtpModal(status, otp) {
         if (status == true) {
             _nomineeAvaliable(otp);
         } else {
