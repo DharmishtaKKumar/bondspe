@@ -7,7 +7,7 @@
 */
 
 import React, { useState, useEffect } from 'react';
-import { Text, View, KeyboardAvoidingView, SafeAreaView, TouchableOpacity, ScrollView, FlatList } from 'react-native';
+import { Text, View, SafeAreaView, ScrollView } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 
@@ -23,6 +23,7 @@ import { _get2FAOtp, _getProfile, _getSignupProgress } from '../../../Helper';
 import { Service } from '../../../Service';
 import { ToastView } from '../../Components/Toast';
 import { KYCStatusModal, VerifyRedeemOTPModal } from '../../Components/Modal';
+import { EmptyScreen } from '../../Components/EmptyScreen';
 
 const NOMINEE_OPTION = [
     {
@@ -51,7 +52,6 @@ export default function ManageNominee(props) {
     const [failureUpdate, setFailureUpdate] = useState(false);
     const [type, setType] = useState('Nominee');
 
-
     useEffect(() => {
         const unSubscribe = navigation.addListener('focus', () => {
             _getNominee();
@@ -61,30 +61,12 @@ export default function ManageNominee(props) {
 
     //selection of radio button
     function _handleSelect(data) {
-        console.log('Selected data :: ',data)
         setNomineeOption(data);
-    }
-
-    //handling close icon
-    const _onClose = () => {
-        navigation.goBack();
     }
 
     //handling update button
     const _handleUpdateNominee = () => {
-        console.log('_handleUpdateNominee');
         setNomineeAvlOtp(true);
-        _nomineeAvaliable();
-        // _verifyOtpUpdate();
-        // setNomineeAvlOtp(true)
-
-
-        // navigation.navigate('home')
-        // Show verify-redeem-otp modal
-        // pass type and data  {is_nominee_available : false}
-        // call upsert-nominee API 
-        // show error or success in toast
-        // close the modal/screen and call profile API
     }
 
     //handling add nominee button
@@ -105,6 +87,7 @@ export default function ManageNominee(props) {
     //handling failure modal
     function _handleFailureUpdateModal() {
         setFailureUpdate(false);
+        navigation.goBack();
     }
 
     //handling verify redeem otp modal
@@ -121,65 +104,45 @@ export default function ManageNominee(props) {
             setNomineeOption(2);
         } else {
             setNomineeOption(1)
-            // console.log('user_data.nominee', user_data.nominee);
             setNomineeData(user_data.nominee);
         }
         setScreenLoading(false);
     }
 
-
     //handling the otp modal
-    function _handleNomineeOtpModal({ status, otp }) {
-        if (status == true) {
-            _nomineeAvaliable(otp);
-        } else {
-            // _onClose();
-            setFailureUpdate(true);
-        }
+    function _handleNomineeOtpModal(status, otp) {
+        setNomineeAvlOtp(false);
+        _nomineeUpdate(otp);
     }
 
-    // API - get otp
-    async function _verifyOtpUpdate() {
-        try {
-            let response = await _get2FAOtp('Nominee');
-            console.log("otp.....", response);
-            if (response.status_code == 200) {
-                Toast.show({ type: 'success', text1: response.message });
-                const profile = await _getProfile();
-                // setSuccessUpdate(true);
-            } else {
-                Toast.show({ type: 'failure', text1: response.message });
-            }
-        } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
-            setApiLoading(false);
-        }
-    };
-
     // API - profile/upsert-nominee
-    async function _nomineeAvaliable(otp) {
+    async function _nomineeUpdate(otp) {
         setApiLoading(true);
         let get = false;
         let api = 'profile/upsert-nominee';
         let params = {
             is_nominee_available: (nomineeOpition === 1),
             otp: otp,
-            // nominee: []
+            nominee: [],
         }
+
         try {
             let response = await Service(get, api, params);
-            // console.log('response????', response, params);
+            // console.log('response????', response, { params });
             if (response.status_code == 200) {
+                setNomineeAvlOtp(true);
                 Toast.show({ type: 'success', text1: response.message });
                 const profile = await _getProfile();
                 setSuccessUpdate(true);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
+                setFailureUpdate(true);
             }
         } catch (err) {
             // console.log('err', err);
             setApiLoading(false);
+            setFailureUpdate(true);
         }
     }
 
@@ -229,6 +192,16 @@ export default function ManageNominee(props) {
                                 selectedItem={nomineeOpition}
                                 onSelectItem={_handleSelect} />
                         </View>
+
+                        {
+                            nomineeData.length == 0 &&
+                            <View style={[Styles.alignItemsCenter, Styles.paddingTop32]}>
+                                <EmptyScreen
+                                    image={require("../../../Assets/images/empty_screen.png")}
+                                    title={"No result found !"}
+                                    message={"You have no nominee"} />
+                            </View>
+                        }
 
 
                         {
@@ -324,25 +297,28 @@ export default function ManageNominee(props) {
             }
 
             {
-                
-                    (nomineeOpition == 1) ?
-                    <View style={[Styles.paddingHorizontal16, Styles.paddingVertical14]}>
-                        <PrimaryButton label={"Manage nominee"}
-                            loading={apiLoading}
-                            isDisabled={false}
-                            onPress={() => _handleAddNominee()} />
-                    </View>
-                    :
-                    <View style={[Styles.paddingHorizontal16, Styles.paddingVertical14, (nomineeData.length == 0) && [Styles.opacity48]]}>
+                screenLoading == false &&
+                <View>
+                    {
+                        (nomineeOpition == 1) ?
+                            <View style={[Styles.paddingHorizontal16, Styles.paddingVertical14]}>
+                                <PrimaryButton label={"Manage nominee"}
+                                    loading={apiLoading}
+                                    isDisabled={false}
+                                    onPress={() => _handleAddNominee()} />
+                            </View>
+                            :
+                            <View style={[Styles.paddingHorizontal16, Styles.paddingVertical14, (nomineeData.length == 0) && [Styles.opacity48]]}>
 
-                        <PrimaryButton label={"Update nominee"}
-                            loading={apiLoading}
-                            isDisabled={nomineeData.length == 0 ? true : false}
-                            onPress={() => _handleUpdateNominee()} />
-                    </View>
+                                <PrimaryButton label={"Update nominee"}
+                                    loading={apiLoading}
+                                    isDisabled={nomineeData.length == 0 ? true : false}
+                                    onPress={() => _handleUpdateNominee()} />
+                            </View>
 
+                    }
+                </View>
             }
-
 
 
             {
@@ -364,6 +340,7 @@ export default function ManageNominee(props) {
                 />
             }
 
+            {/* otp modal */}
             {
                 nomineeAvlOtp == true &&
                 <VerifyRedeemOTPModal show={nomineeAvlOtp}

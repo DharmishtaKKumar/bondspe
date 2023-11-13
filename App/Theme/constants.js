@@ -187,6 +187,7 @@ export default {
     'Width242': width * (242 / 360),
     'Width244': width * (244 / 360),
     'Width246': width * (246 / 360),
+    'Width248': width * (248 / 360),
     'Width250': width * (250 / 360),
     'Width258': width * (258 / 360),
     'Width263': width * (263 / 360),
@@ -216,7 +217,7 @@ export default {
 
 
     // special properties
-    'FullHeight': '100%', 
+    'FullHeight': '100%',
     'FullHeight70': '70%',
     'FullHeight80': '80%',
     'FullWidth': '100%',
