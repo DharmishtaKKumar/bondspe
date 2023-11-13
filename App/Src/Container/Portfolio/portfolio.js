@@ -55,10 +55,12 @@ export default function Portfolio(props) {
     const [holdingsModalVisible, setHoldingsModalVisible] = useState(false);
     const [portfolioModalVisible, setPortfolioModalVisible] = useState(false);
     const [selectedId, setSelectedId] = useState(null);
-    const [activeName, setActiveName] = useState(PORTFOLIO_FILTER[0].name);
+    const [activeName, setActiveName] = useState(PORTFOLIO_FILTER[0].id);
     const [typeId, setTypeId] = useState(null);
     const [holdingData, setHoldingData] = useState([]);
     const [userStatus, setUserStatus] = useState('');
+
+    console.log('activename...', selectedId);
 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -69,7 +71,7 @@ export default function Portfolio(props) {
                 _getDashboard();
                 _getHoldingData(typeId);
             } else {
-                setPageLoadingStatus(false);
+                // setPageLoadingStatus(false);
             }
         })
         return subscribe;
@@ -136,7 +138,7 @@ export default function Portfolio(props) {
                 });
             };
         } else if (type === 2) {    // type={2} => REDEEM
-            navigation.navigate('fundRedeem', {
+            navigation.navigate('redeem', {
                 goal_id: (investment_type == 'Goal' || investment_type == 'Basket') ? data.goal_id : data.mf_id,
                 type: investment_type
             });
@@ -334,7 +336,9 @@ export default function Portfolio(props) {
                             }
 
                             {
-                                (activeName === 'Your Investment') ?
+                                // (activeName ==  'Your Investment') ?
+                                (selectedId == null) ? 
+                                // {item.id == 1 ? 'Your Investment' : 'dcdknk'}
                                     <View>
                                         <View style={[Styles.paddingTop24, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                                             <Text style={[Styles.fontSize16, Styles.poppinsMedium, Styles.lineHeight24, Styles.colorBlack]}>

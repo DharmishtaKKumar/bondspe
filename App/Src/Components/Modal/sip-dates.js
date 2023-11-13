@@ -16,17 +16,19 @@ import Toast from "react-native-toast-message";
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { toastConfig } from "../../../Navigator/route";
 
+// sip dates
+const SIP_DATES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28];
+
 export default function SIPCalender(props) {
 
     // useState variables
-    const [sipDates, setSipDates] = useState([]);
+    const [sipDates, setSipDates] = useState(SIP_DATES);
     const [visible, setVisible] = useState(props.show);
     const [dateSelected, setDateSelected] = useState(props.defaultDate)
     const [datesAllowed, setDatesAllowed] = useState(props.datesAllowed);
 
     // handle show modal
     useEffect(() => {
-        setSipDates(props.data);
         setVisible(props.show);
     }, [props.show]);
 
@@ -58,8 +60,7 @@ export default function SIPCalender(props) {
 
 
     return (
-        <Modal
-            animationType={'fade'}
+        <Modal animationType={'fade'}
             statusBarTranslucent
             transparent
             visible={visible}>
@@ -70,7 +71,7 @@ export default function SIPCalender(props) {
                     {/* header */}
                     <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.padding16]}>
                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight19, Styles.colorBlack]}>
-                            Choose date
+                            Choose SIP date
                         </Text>
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}

@@ -149,7 +149,7 @@ export default function UpdatePhoneModal(props) {
                 <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24]}>
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                         <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                            Edit phone number
+                            Edit phone number 
                         </Text>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => _goBack()}>

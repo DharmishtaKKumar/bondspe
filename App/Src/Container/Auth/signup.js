@@ -248,7 +248,7 @@ export default function Signup(props) {
 
                     <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter]}>
-                            Already have an account ?
+                            Already have an account?
                         </Text>
                         <TouchableOpacity
                             activeOpacity={CONSTANTS.activeOpacity}

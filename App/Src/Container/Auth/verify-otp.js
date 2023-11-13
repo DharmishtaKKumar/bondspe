@@ -163,7 +163,6 @@ export default function VerifyOtp(props) {
                     if (response.data.is_auth_configured == true && props.route.params.isLogin && props.route.params.isReset === false) {
                         //  Block to handle log-in flow to unlock
                         _navigateToUnlock(refresh_token);
-                        // alert('Unlock!!!')
                     } else {
                         // Block to handle sign-up flow to set the PIN
                         navigation.replace('configurePin', {
@@ -242,7 +241,9 @@ export default function VerifyOtp(props) {
 
                     {/* Resend otp timer */}
                     <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
-                        <TouchableOpacity onPress={_handleResendOtp} activeOpacity={CONSTANTS.activeOpacity}>
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            disabled = {second !=0}
+                            onPress={_handleResendOtp} >
                             <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue]}>
                                 Re-send OTP
                             </Text>

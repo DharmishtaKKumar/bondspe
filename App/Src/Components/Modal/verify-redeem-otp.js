@@ -101,7 +101,7 @@ export default function VerifyRedeemOTPModal(props) {
             let valid = _validateFields();
             if (valid == true) {
                 // setApiLoading(true);
-                props.onPress({ status: status, otp: otp });
+                props.onPress(status, otp); // Anson will review this logic
             }
         } else {
             setSecond(30);
@@ -113,9 +113,6 @@ export default function VerifyRedeemOTPModal(props) {
     const _onClose = (status) => {
         props.onClose(status);
     }
-
-
-
 
     // API - get otp
     async function _requestOtp(type) {
@@ -170,7 +167,7 @@ export default function VerifyRedeemOTPModal(props) {
                             </View>
                         </View>
 
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorLightBlack, Styles.marginVertical16, Styles.paddingHorizontal16]}>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.marginVertical16, Styles.paddingHorizontal16]}>
                             An OTP has been sent to your registered mobile number.
                             <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
                                 {usePhoneNumber.country_code} {usePhoneNumber.number}
@@ -178,8 +175,7 @@ export default function VerifyRedeemOTPModal(props) {
                         </Text>
 
                         {/* otp input */}
-                        <OTPInput
-                            label={"Enter your OTP*"}
+                        <OTPInput label={"Enter your OTP*"}
                             error={otpError}
                             pinInvalid={invalidOtp}
                             onChangeOTP={_handleUpdateOtp} />
@@ -198,8 +194,8 @@ export default function VerifyRedeemOTPModal(props) {
                             </View>
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => _handleRedeem(false)}
-                                disabled={second > 0}>
+                                disabled={second > 0}
+                                onPress={() => _handleRedeem(false)}>
                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight26, Styles.underLine, Styles.paddingRight16, (second > 0) ? Styles.colorLightBlack : Styles.colorBlue]}>
                                     Re-send OTP
                                 </Text>
@@ -219,7 +215,7 @@ export default function VerifyRedeemOTPModal(props) {
 
                             <View style={[, Styles.flexOne]}>
                                 <PrimaryButton type={1}
-                                    label={'label' ? "Confirm" : "Redeem"}
+                                    label={'Confirm'}
                                     loading={apiLoading}
                                     isDisabled={false}
                                     onPress={() => _handleRedeem(true)} />

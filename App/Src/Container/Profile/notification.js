@@ -29,16 +29,17 @@ export default function Notification() {
 
 
     useEffect(() => {
+        setPageLoading(true);
         _notificationList();
         _readNotification();
-        // console.log('notification', JSON.stringify(notification));
     }, []);
 
     const _handleNotification = (data) => {
-        // console.log('_handleNotification', JSON.stringify(data.notification_id))
         if (data.notification_type == 1) {
             navigation.navigate('orderDetail', {
-                // notificationData:data.notification_id
+                data: {
+                    'order_id': Number(data.extra_data)
+                }
             });
         }
     }
@@ -48,14 +49,11 @@ export default function Notification() {
         let get = false;
         let api = 'notification/list';
         let params = {
-            page_num: pageNum,
+            page_num: pageNum
         };
 
         try {
-
-            setPageLoading(true);
             let response = await Service(get, api, params);
-            // console.log('list response', JSON.stringify(response));
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: response.message });
                 setNotification([...notification, ...response.data]);
@@ -65,7 +63,6 @@ export default function Notification() {
                 setPageLoading(false);
             }
         } catch (err) {
-            // console.log('err', err);
             setPageLoading(false);
         }
     };
@@ -76,12 +73,12 @@ export default function Notification() {
         let get = false;
         let api = 'notification/read';
         let params = {
-            notification_id: data.notification_type,
+            notification_id: data.id
         };
 
         try {
             let response = await Service(get, api, params);
-            // console.log('read notification response', response, params);
+            console.log('read notification response', response, params);
             if (response.status_code == 200) {
             } else if (response.status_code == 400) {
             }
@@ -100,7 +97,6 @@ export default function Notification() {
                 label={"Notifications"} />
 
             {/* notification card */}
-
             {
                 (pageLoading) ?
                     <View style={[Styles.flexGrowOne, Styles.center]}>

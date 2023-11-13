@@ -20,7 +20,7 @@ import { Store } from '../../../Store';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { SectionTitle, } from '../../Components/FormElement';
 import { WelcomeModal, IndexFundModal } from '../../Components/Modal';
-import { FundCard, GoalCard, KYCCard, InvestmentSummaryCard, KYCStatusCard, ImportFundCard } from '../../Components/Cards';
+import { FundCard, GoalCard,  MfCard, KYCCard, InvestmentSummaryCard, KYCStatusCard, ImportFundCard } from '../../Components/Cards';
 import { HomeBanner, Statusbar } from '../../Components/Banner';
 import { TabHeader } from '../../Components/Header';
 import { Calculator } from '../../Components/Calculator';
@@ -447,6 +447,20 @@ export default function Home() {
                                 </ImageBackground>
                             </TouchableOpacity>
 
+                            {/* Index fund categories */}
+                            <View style={[Styles.marginTop24]}>
+
+                                <SectionTitle title={'Index fund categories'} 
+                                    style={[Styles.marginBottomMinus4]}/>
+
+                                <View style={[Styles.paddingHorizontal16]}>
+
+                                    {/* goal card */}
+                                    <MfCard data={mutualFundList}
+                                        type= {2} />
+                                </View>
+                            </View>
+
                             {/* kyc status */}
                             {   // 0 : YET_TO_START   1: PENDING    2: E-sign    3:KYC_REJECTED     4: KYC-Submitted      5: Completed
                              (kycData.status == 0 || kycData.status == 1) &&
@@ -458,8 +472,7 @@ export default function Home() {
 
                             {/* sip/ lumpsum calculator */}
                             <View style={[Styles.marginTop24]}>
-                                <Calculator type={1}
-                                />
+                                <Calculator type={1}  />
                             </View>
 
                             {/* import fund card */}

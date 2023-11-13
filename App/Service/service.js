@@ -93,7 +93,7 @@ var Service = async function (isGet, api, params, auth_token) {
                         // internal server error
                         return {
                             'status': 'error',
-                            'message': 'Something went wrong',
+                            'message': 'We are facing issues with our third-party service providers. Please try again later.',
                             'data': null
                         }
                     } else {
@@ -101,7 +101,7 @@ var Service = async function (isGet, api, params, auth_token) {
                         console.log( "error", error, API_URL)
                         return {
                             'status': 'error',
-                            'message': 'Something went wrong',
+                            'message': 'Unable to connect with server now',
                             'data': null
                         }
                     }
@@ -111,7 +111,7 @@ var Service = async function (isGet, api, params, auth_token) {
         console.log('Error in api outer catch ', err)
         return {
             status: false,
-            message: 'Third party error'
+            message: 'Unable to connect with server now. Please check your internet connection.'
         }
     }
 };

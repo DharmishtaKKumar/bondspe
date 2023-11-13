@@ -159,7 +159,7 @@ export default function UpdatePhoneModal(props) {
                     <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.justifyFlexEnd, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24,]}>
                         <View style={[Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                             <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                Edit phone number
+                                Edit phone number 
                             </Text>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _goBack()}>
@@ -172,7 +172,7 @@ export default function UpdatePhoneModal(props) {
                         <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
                             <CustomTextInput id={'number'}
                                 label={'Phone number*'}
-                                placeholder={'7878787878'}
+                                placeholder={'9876543210'}
                                 value={number}
                                 focusId={focusId}
                                 editable={true}
@@ -188,6 +188,7 @@ export default function UpdatePhoneModal(props) {
                                 selectionColor={COLORS.GREY}
                                 error={numberError}
                                 maxLength={10}
+                                autoFocus= {true}
                                 inputButton={(number.length == 10) && true}
                                 disableButton={validNumber}
                                 onSendOtp={_handleSendOtp}
