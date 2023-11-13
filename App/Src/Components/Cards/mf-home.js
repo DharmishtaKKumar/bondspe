@@ -23,7 +23,9 @@ function MfCard(props) {
     const [data, setData] = useState(props.data);
 
     const _handleSchemeCategory = async (data) => {
-        navigation.navigate('explorefund', { category: data.category_code })
+        navigation.navigate('explorefund', { 
+            category: [data.category_code] 
+        });
     };
 
     return (

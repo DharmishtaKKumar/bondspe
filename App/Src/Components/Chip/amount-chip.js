@@ -59,6 +59,7 @@ export default function AmountChip(props) {
                 overScrollMode={'never'}
                 keyExtractor={(item, i) => `key-${i}`}
                 scrollEnabled={false}
+                keyboardShouldPersistTaps={'always'}
                 style={[Styles.paddingLeft16]}
                 renderItem={({ item }) => {
                     return (

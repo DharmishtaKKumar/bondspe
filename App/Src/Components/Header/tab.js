@@ -49,6 +49,7 @@ function CustomTab(props) {
                 numColumns={0}
                 keyExtractor={(item, i) => `key-${i}`}
                 overScrollMode={'never'}
+                keyboardShouldPersistTaps={'always'}
                 contentContainerStyle={props.spaceAround == true && [Styles.flexOne, Styles.spaceAround]} //tab which is aligned in center
                 style={[Styles.paddingHorizontal16, Styles.paddingTop16, Styles.zIndexTwo]}
                 renderItem={({ item, index }) => {

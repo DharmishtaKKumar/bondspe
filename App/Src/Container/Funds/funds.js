@@ -44,26 +44,31 @@ function Funds(props) {
     const [pageLoading, setPageLoading] = useState(false);
     const [endReached, setEndReached] = useState(false);
     const [sortType, setSortType] = useState(1);
-    const [schemeCategory, setSchemeCategory] = useState(props.route?.params?.category ? [props.route?.params?.category]: null);
 
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => {
-            if (props.route?.params?.category != undefined && props.route?.params?.category != null) {
-                setCategoryFilterSelection([props.route?.params?.category]);
-                setApiLoading(true);
-                setPageLoading(true);
-                setEndReached(false);
-                setPageNum(1);
-                fundData.length= 0;
-                setFundData([])
-                _getExploreFundList(props.route?.params?.category);
+            
+            let selected_category = props.route.params;
+            if (selected_category != undefined) {
+                if (selected_category.category != undefined) {
+                    setCategoryFilterSelection(selected_category.category);
+                } 
+                console.log('Funds :: ',props.route?.params?.category, categoryFilterSelection)
             }
+            setApiLoading(true);
+            setPageLoading(true);
+            setEndReached(false);
+            setPageNum(1);
+            fundData.length= 0;
+            setFundData([]);
             _getAMCfilterData();
-            _handleSearch();
         });
 
         // Return the function to unsubscribe from the event so it gets removed on unmount
-        return unsubscribe;
+        return ()=> {
+            unsubscribe;
+            
+        };
     }, [isFocused]);
 
     useEffect(() => {
@@ -102,12 +107,19 @@ function Funds(props) {
         }
     }, [amcFilterSelection, categoryFilterSelection]);
 
+    useEffect(()=> {
+        // updating data to reflect in filter for next time
+        if (props.route.params != undefined) {
+            props.route.params.category = [...categoryFilterSelection];
+        }
+    }, [categoryFilterSelection]);
+
     useEffect(() => {
-        setPageLoading(true);
+        setApiLoading(true);
         setEndReached(false);
         setPageNum(1);
         fundData.length= 0;
-        setFundData([])
+        setFundData([]);
         _getExploreFundList();
     }, [sortType]);
 
@@ -118,13 +130,14 @@ function Funds(props) {
 
     // holding filter ID
     const _handleChangeFilter = (amc_list , category_list) => {
-        setPageLoading(true);
+        console.log('category_list :: ',category_list)
+        setApiLoading(true);
         setEndReached(false);
-        setPageNum(1);
+        setAmcFilterSelection([...amc_list]);
+        setCategoryFilterSelection([...category_list]);
         fundData.length = 0;
         setFundData([]);
-        setAmcFilterSelection([...amc_list]);
-        setCategoryFilterSelection([...category_list])
+        setPageNum(1);
     }
 
     const _handleOnChangeSortType = (id) => {
@@ -160,7 +173,6 @@ function Funds(props) {
         let params = null;
         try {
             let response = await Service(is_get, api, params, auth_token);
-            // console.log("FilterData   || ===> ", JSON.stringify(response));
             
             if (response.status_code == 200) {
                 let amc_list= response.data?.amc?.length > 0 ? response.data.amc : [];
@@ -182,8 +194,8 @@ function Funds(props) {
     }
 
     // API : List funds
-    async function _getExploreFundList(category) {
-        let scheme_category= category ? [category] : (categoryFilterSelection[0] == null) ? null : categoryFilterSelection;
+    async function _getExploreFundList() {
+        let scheme_category= categoryFilterSelection;
         let fund_data = fundData;
         let is_get = false;
         let api = 'scheme/list';
@@ -197,10 +209,11 @@ function Funds(props) {
             scheme_category: scheme_category,     // Array of category ["Debt", "Hybrid"]
         };
 
+        
         try {
             let response = await Service(is_get, api, params, auth_token);
-            // console.log('explore fund list :: =>', {params}, response.data?.funds.length,  JSON.stringify(response));
-
+            console.log('explore fund list :: =>', {params}, response.data?.funds.length);
+            
             if (response.status_code == 200) {
                 setFundData(fund_data.concat(response.data.funds));
                 setPageLoading(false);
@@ -399,7 +412,7 @@ function Funds(props) {
                         onChangeFilter={_handleOnChangeSortType}
                         onClose={() => _handleReturnFilterVisible(false)} />
             }
-        </SafeAreaView >
+        </SafeAreaView>
 
     )
 }

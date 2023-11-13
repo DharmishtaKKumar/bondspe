@@ -209,13 +209,12 @@ export default function BankDetails(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            console.log('response of bank?????', response)
+            
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
                 navigation.navigate('nomineeDetail', {params}, { status: isKycComplaint });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
-                // Alert.alert(`Failed ${response.status_code}`, response.message);
             }
             setApiLoading(false);
         } catch (error) {
