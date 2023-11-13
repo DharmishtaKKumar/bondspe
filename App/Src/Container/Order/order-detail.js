@@ -2,13 +2,12 @@
 /* File : order-detail.js
  * Description : order detail file
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations :@react-navigation/native
  * Version : v1.1
 */
 
 import React, { useEffect, useState } from "react";
-import { View, Text, Image, FlatList, ScrollView, TouchableOpacity, ActivityIndicator } from "react-native";
-import SafeAreaView from "react-native-safe-area-view";
+import { View, Text, Image, FlatList, ScrollView, TouchableOpacity, ActivityIndicator, SafeAreaView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 
@@ -28,10 +27,13 @@ export default function OrderDetail(props) {
     const [fundData, setFundData] = useState(null);
     const [pageLoading, setPageLoadingStatus] = useState(true);
 
+    // initial set order detail
     useEffect(() => {
         setOrderDetail(props.route.params.data);
+        console.log('props data ::=>',props.route.params.data);
     }, [props]);
 
+    // initial get order detail
     useEffect(() => {
         setPageLoadingStatus(true);
         _getOrderDetail();
@@ -40,15 +42,15 @@ export default function OrderDetail(props) {
 
     // handle fund card navigation
     function _handleNavigation(mf_id) {
-        navigation.navigate('fundDetail', { 
-            fundId: mf_id, 
+        navigation.navigate('fundDetail', {
+            fundId: mf_id,
             status: false
         });
     }
 
     // API : get order-List
     async function _getOrderDetail() {
-        console.log('? props.route.params?.data :: ',props.route.params)
+
         let is_get = false;
         let api = 'order/detail';
         let params = {
@@ -58,7 +60,7 @@ export default function OrderDetail(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            console.log("order-details ||", {params}, JSON.stringify(response) );
+            console.log("order-details ||", { params }, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -165,8 +167,8 @@ export default function OrderDetail(props) {
                 <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
                     <Details
                         title={'Amount'}
-                        symbol={`₹`}
-                        value={data.amount}
+                        // symbol={`₹`}
+                        value={data.amount_text}
                         type={1} />
                 </View>
 
@@ -182,8 +184,8 @@ export default function OrderDetail(props) {
                     <View style={[Styles.width70]}>
                         <Details type={2}
                             title={'NAV'}
-                            symbol={`₹`}
-                            value={data.nav_value} />
+                            // symbol={`₹`}
+                            value={data.nav_value_text} />
                     </View>
                     <View style={[Styles.width100]}>
                         <Details type={2}
@@ -233,23 +235,23 @@ export default function OrderDetail(props) {
                         {/* invest card */}
                         {
                             orderDetail.is_goal == true &&
-                                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom162]}>
-                                    <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlack]}>
-                                        {`Funds (${fundData.length})`}
-                                    </Text>
+                            <View style={[Styles.paddingHorizontal16, Styles.paddingBottom162]}>
+                                <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlack]}>
+                                    {`Funds (${fundData.length})`}
+                                </Text>
 
-                                    <FlatList data={fundData}
-                                        bounces={false}
-                                        showsHorizontalScrollIndicator={false}
-                                        showsVerticalScrollIndicator={false}
-                                        overScrollMode="never"
-                                        keyExtractor={(item, i) => `key-${i}`}
-                                        renderItem={({ item, index }) => {
-                                            return (
-                                                <Funds data={item} />
-                                            )
-                                        }} />
-                                </View>
+                                <FlatList data={fundData}
+                                    bounces={false}
+                                    showsHorizontalScrollIndicator={false}
+                                    showsVerticalScrollIndicator={false}
+                                    overScrollMode="never"
+                                    keyExtractor={(item, i) => `key-${i}`}
+                                    renderItem={({ item, index }) => {
+                                        return (
+                                            <Funds data={item} />
+                                        )
+                                    }} />
+                            </View>
                         }
                     </ScrollView>
             }
