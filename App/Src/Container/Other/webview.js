@@ -34,6 +34,7 @@ export default function Webview(props) {
     const [webUrl, setWebUrl] = useState(props.route.params?.url);
     const [type, setType] = useState(props.route.params?.type);
     const [title, setTitle] = useState(props.route.params?.title ? props.route.params.title : 'Account setup');
+    const [goalId, setGoalId] = useState(props.route.params?.goalId);
 
     const [failureMessage, setFailureMessage] = useState('');
     const [showPaymentSuccesModal, setPaymentSuccesModalStatus] = useState(false);
@@ -49,7 +50,7 @@ export default function Webview(props) {
                     setPaymentStatus(true);
                     setPaymentSuccesModalStatus(true);
                 } else if (type == 2) {
-                    Toast.show({type: 'success', text1: 'Your mandate got created successfully'});
+                    Toast.show({ type: 'success', text1: 'Your mandate got created successfully' });
                     _onFinishMandate(true);
                 } else {
                     setEsignStatus(true);
@@ -62,7 +63,7 @@ export default function Webview(props) {
                     setPaymentStatus(false);
                     setPaymentSuccesModalStatus(true);
                 } else if (type == 2) {
-                    Toast.show({type: 'failure', text1: "Failed to create mandate"});
+                    Toast.show({ type: 'failure', text1: "Failed to create mandate" });
                     _onFinishMandate(false);
                 } else {
                     setEsignStatus(false);
@@ -74,26 +75,26 @@ export default function Webview(props) {
 
     function _onFinishMandate(status) {
         if (props.route.params?.navigateId) {   // navigate to 'navigatioId'
-            let nav_id= props.route.params?.navigateId;
+            let nav_id = props.route.params?.navigateId;
             navigation.navigate(`${nav_id}`, {
                 create_mandate: status,
                 // additional_investment: props.route.params?.paramsData?.additionalInvestment
-            } );
+            });
         } else {
             navigation.goBack();
 
         }
-            
+
     };
 
     // handle order modal
     function _handelOrderModal(type) {
         if (type == 1) {
-            navigation.popToTop();
-            navigation.navigate('orders');
+            navigation.replace('orderDetail', {
+                data: { 'order_id': goalId }
+            })
         } else {
-            navigation.popToTop();
-            navigation.navigate('home');
+            navigation.replace('home');
         }
         setPaymentSuccesModalStatus(false);
     };
@@ -134,7 +135,7 @@ export default function Webview(props) {
                             url = url.length > 1 && url[1].split("=");
                             url_status = url.length > 1 && url[1].split("=");
                         };
-                        
+
                         console.log("url_status |||", url_status);
                         if (url.length > 1 && url_status == 'SUCCESS') {
                             setTimeout(() => {
@@ -170,7 +171,7 @@ export default function Webview(props) {
                     status={(esignStatus === true) ? 1 : 2} // 1- Success, 2- Failure
                     kycStatus={false} // kyc complaint or not
                     title={(esignStatus === true) && 'KYC Submitted'}
-                    description={(esignStatus == true) ? 'The account creation process has been initiated and the process will take 1-3 business days time. We will notify over mail once it is completed.' : failureMessage }
+                    description={(esignStatus == true) ? 'The account creation process has been initiated and the process will take 1-3 business days time. We will notify over mail once it is completed.' : failureMessage}
                     onSelect={_handleKycModal}
                 />
             }

@@ -80,7 +80,7 @@ function OrderCard(props) {
                                     {props.symbol} {''}
                                 </Text>
                             }
-                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.colorBlack, Styles.poppinsSemiBold]}>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.colorBlack, Styles.interSemiBold]}>
                                 {props.value}
                             </Text>
                         </View>
@@ -90,15 +90,7 @@ function OrderCard(props) {
     }
 
     return (
-        // <View>
-        //     {
-        //         (pageLoading) ?
-        //             <View style={[Styles.flexGrowOne, Styles.center]}>
-        //                 <ActivityIndicators color={COLORS.BLUE}
-        //                     size={CONSTANTS.Width24} />
-        //             </View>
-        //             :
-        //             <>
+        
         <View style={[Styles.paddingHorizontal16]}>
 
             <View style={[Styles.borderRadius16, Styles.marginBottom16, Styles.backgroundColorSmokeWhite]}>
@@ -145,8 +137,8 @@ function OrderCard(props) {
                     (props.fund == true) ?
                         <View style={[Styles.row, Styles.paddingHorizontal16, Styles.spaceBetween]}>
                             <Details title={'Amount'}
-                                symbol={`₹`}
-                                value={data.amount != null ? data.amount : '-'} />
+                                // symbol={`₹`}
+                                value={data.amount_text != null ? data.amount_text : '-'} />
                             <Details title={'Type'}
                                 value={data.type != null ? data.type : '-'} />
                             <Details title={'NAV'}
@@ -155,8 +147,8 @@ function OrderCard(props) {
                         :
                         <View style={[Styles.row, Styles.paddingHorizontal16, Styles.spaceBetween]}>
                             <Details title={'Amount'}
-                                symbol={`₹`}
-                                value={data.amount != null ? data.amount : '-'} />
+                                // symbol={`₹`}
+                                value={data.amount_text != null ? data.amount_text : '-'} />
                             <Details title={'Type'}
                                 value={data.type != null ? data.type : '-'} />
                         </View>
@@ -194,8 +186,5 @@ function OrderCard(props) {
             </View>
 
         </View >
-        //             </>
-        //     }
-        // </View>
     )
 }
