@@ -165,12 +165,13 @@ export default function Redeem(props) {
     }
 
     // API - get goal and basket redeem overview 
-    async function _getGoalRedeemOverview(id) {
+    async function _getGoalRedeemOverview(goal_id) {
         let is_get = false;
         let api = 'goal/redeem-overview';
         let params = {
-            goal_id: id
-        }
+            goal_id: goal_id
+        };
+        
         try {
             let response = await Service(is_get, api, params);
             
@@ -219,6 +220,7 @@ export default function Redeem(props) {
         }
         try {
             let response = await Service(is_get, api, params);
+            // console.log("response | redeem =>",{params}, JSON.stringify(response));
             
             if (response.status_code == 200) {
                 setOrderStatus(true); // Order success

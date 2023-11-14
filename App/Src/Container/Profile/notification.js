@@ -2,7 +2,7 @@
 /* File : notification.js
  * Description : notification screen for the app
  *  Author URI : https://evoqins.com
- * Integrations :NA
+ * Integrations :@react-navigation/native,react-native-toast-message
  * Version : v1.1
 */
 
@@ -21,19 +21,36 @@ import { ActivityIndicators } from '../../Components/Activity-Indicator';
 
 export default function Notification() {
 
+    // navigation variable
     const navigation = useNavigation();
 
+    // useState variable
     const [pageLoading, setPageLoading] = useState(true);
     const [notification, setNotification] = useState([]);
     const [pageNum, setPageNum] = useState(1);
+    const [endReached, setEndReached] = useState(false);
+    const [footerLoader, setFooterLoaderStatus] = useState(false);
 
 
+    // inital get data
     useEffect(() => {
         setPageLoading(true);
         _notificationList();
         _readNotification();
     }, []);
 
+
+    // handle get data according to page number
+    useEffect(() => {
+        if (pageNum == 0) {
+            setPageNum(1);
+        } else {
+            setFooterLoaderStatus(true);
+            _notificationList();
+        }
+    }, [pageNum]);
+
+    // handle order detail
     const _handleNotification = (data) => {
         if (data.notification_type == 1) {
             navigation.navigate('orderDetail', {
@@ -41,6 +58,19 @@ export default function Notification() {
                     'order_id': Number(data.extra_data)
                 }
             });
+        }
+    }
+
+
+
+    // handling the pagination
+    const _handlePagination = () => {
+        if (pageNum == 0) {
+            setPageNum(1);
+        } else {
+            if (pageLoading == false && endReached == false) {
+                setPageNum(pageNum + 1);
+            }
         }
     }
 
@@ -53,17 +83,18 @@ export default function Notification() {
         };
 
         try {
+            console.log('page number ::=>', pageNum);
             let response = await Service(get, api, params);
             if (response.status_code == 200) {
-                Toast.show({ type: 'success', text1: response.message });
                 setNotification([...notification, ...response.data]);
-                setPageLoading(false);
             } else {
-                Toast.show({ type: 'failure', text1: response.message });
-                setPageLoading(false);
+                Toast.show({ type: 'failure', text1: response.message })
             }
+            setPageLoading(false);
+            setFooterLoaderStatus(false);
         } catch (err) {
             setPageLoading(false);
+            setFooterLoaderStatus(false);
         }
     };
 
@@ -107,7 +138,9 @@ export default function Notification() {
                     <>
                         <NotificationCard
                             data={notification}
-                            onPress={_handleNotification} />
+                            footerLoading={footerLoader}
+                            onPress={_handleNotification}
+                            onReachedEnd={_handlePagination} />
                     </>
             }
         </SafeAreaView>

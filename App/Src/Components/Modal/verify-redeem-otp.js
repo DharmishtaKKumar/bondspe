@@ -60,7 +60,6 @@ export default function VerifyRedeemOTPModal(props) {
 
     useEffect(() => {
         setApiLoading(props.loadingStatus);
-        console.log("load |||", props.loadingStatus);
     }, [props.loadingStatus]);
 
     // Set timer
@@ -101,7 +100,7 @@ export default function VerifyRedeemOTPModal(props) {
             let valid = _validateFields();
             if (valid == true) {
                 // setApiLoading(true);
-                props.onPress(otp); // Anson will review this logic
+                props.onPress(otp);
             }
         } else {
             setSecond(30);
@@ -128,7 +127,7 @@ export default function VerifyRedeemOTPModal(props) {
                 setApiLoading(false);
             }, 500);
         } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
+            // console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }
     };
@@ -152,7 +151,7 @@ export default function VerifyRedeemOTPModal(props) {
                 keyboardShouldPersistTaps={'always'}>
 
 
-                <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd]}>
                     <View style={[Styles.backgroundColorWhite, Styles.paddingVertical16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
                         {/* title and close button */}
                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16, Styles.marginHorizontal16]}>
@@ -178,6 +177,7 @@ export default function VerifyRedeemOTPModal(props) {
                         <OTPInput label={"Enter your OTP*"}
                             error={otpError}
                             pinInvalid={invalidOtp}
+                            onFocus={false}
                             onChangeOTP={_handleUpdateOtp} />
 
                         {/* Resend otp timer */}

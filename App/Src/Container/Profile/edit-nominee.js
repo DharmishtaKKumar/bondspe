@@ -134,7 +134,6 @@ export default function EditNominee(props) {
         // shpw success ot failiure 
 
         const is_valid = validateFields();
-        console.log('nominee length', nomineeLength, nominee.length)
         if (is_valid == true) {
             if (nominee != props.route.params.nomineeData) {
 
@@ -206,15 +205,14 @@ export default function EditNominee(props) {
     ];
 
     // handling nominee adding
-    const _optInNominee = () => {
+    const OptNominee = () => {
         let prev_data = [...nominee];
         prev_data.push(EMPTY_NOMINEE);
         setNominee(prev_data);
     }
 
+
     function _handleNomineeModal(status, otp) {
-        console.log('nominee modal ::', status, otp)
-        console.log('otp', otp)
         if (status == true) {
             _updateNominee(otp);
         } else {
@@ -226,7 +224,6 @@ export default function EditNominee(props) {
     async function _requestOtp() {
         try {
             let response = await _get2FAOtp('Nominee');
-            console.log("otp....", response);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
                 setNomineeOtpModal(true);
@@ -243,7 +240,6 @@ export default function EditNominee(props) {
     //API - profile/update-nominee
     async function _updateNominee(otp) {
         setApiLoading(true);
-        console.log('updateNominee')
         let get = false;
         let api = 'profile/upsert-nominee';
         let params = {
@@ -253,7 +249,6 @@ export default function EditNominee(props) {
         }
 
         let nominees = nominee.map((item) => {
-            console.log('nominees item', item)
             return {
                 name: item.name,
                 relation_id: item.relation_id,
@@ -268,12 +263,12 @@ export default function EditNominee(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('response????', response, params);
+            // console.log('response????', response, params);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: response.message });
                 setSuccessModal(true);
                 const profile = await _getProfile();
-                console.log('profile', JSON.stringify(profile))
+                // console.log('profile', JSON.stringify(profile))
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
                 // setFailureModal(true);
@@ -327,10 +322,13 @@ export default function EditNominee(props) {
                                     Adding a nominee ensures your chosen person will receive your assets, simplifying the transfer process when needed
                                 </Text>
                             </View>
+                            {
+                                (nominee.length == 0) &&
+                                <OptNominee />
+                            }
 
                             {
                                 nominee.map((item, index) => {
-                                    // console.log('nomineedata??????', item)
                                     return (
                                         <View key={index}>
                                             {
@@ -366,7 +364,7 @@ export default function EditNominee(props) {
                                     (optInNominee == 1) &&
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                         // disabled={nomineeData.length == 3}
-                                        onPress={() => _optInNominee()}>
+                                        onPress={() => OptNominee()}>
                                         <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlue, Styles.textAlignCenter, (nominee.length === 0) ? [Styles.marginTop32] : [Styles.marginTop16]]}>
                                             +Add nominee
                                         </Text>
@@ -413,7 +411,7 @@ export default function EditNominee(props) {
                 <KYCStatusModal show={successModal}
                     status={1} // 1- Success, 2- Failure
                     kycStatus={true} // kyc complaint or not
-                    onSelect={_handleSuccessModal}   />
+                    onSelect={_handleSuccessModal} />
             }
 
 

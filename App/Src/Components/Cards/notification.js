@@ -7,18 +7,22 @@
  * Version : v1.1
 */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Fragment } from 'react';
 import { View, Text, SafeAreaView, SectionList, Image } from 'react-native';
 
 // manual import 
 import { Styles, CONSTANTS } from '../../../Theme';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { EmptyScreen } from '../EmptyScreen';
+import { ActivityIndicators } from "../../Components/Activity-Indicator";
+
+
 
 export default function NotificationCard(props) {
 
     // useState variables`
     const [data, setData] = useState(props.data);
+    const [footerLoader, setFooterLoaderStatus] = useState(props.footerLoading);
 
     useEffect(() => {
         setData(props.data);
@@ -30,6 +34,11 @@ export default function NotificationCard(props) {
         props.onPress(selected_notification);
     };
 
+    // handle pagination 
+    function _handlePagination() {
+        props.onReachedEnd();
+    }
+
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -39,6 +48,10 @@ export default function NotificationCard(props) {
                 keyExtractor={(item, index) => index}
                 style={[Styles.flexOne]}
                 contentContainerStyle={[Styles.paddingHorizontal16, Styles.paddingBottom56]}
+                onEndReachedThreshold={0.01}
+                onEndReached={() => {
+                    _handlePagination();
+                }}
                 renderItem={({ item, index, section }) => (
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         onPress={() => _handleNotification(item)}>
@@ -77,6 +90,18 @@ export default function NotificationCard(props) {
                                 title={"No result found !"}
                                 message={"You have no notifications"} />
                         </View>
+                    )
+                }}
+                ListFooterComponent={() => {
+                    return (
+                        <Fragment>
+                            {
+                                (footerLoader == true) &&
+                                <View style={[Styles.marginTop16, Styles.marginBottom16]}>
+                                    <ActivityIndicators />
+                                </View>
+                            }
+                        </Fragment>
                     )
                 }}
             />

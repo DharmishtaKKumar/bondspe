@@ -50,7 +50,7 @@ function FundCard(props) {
                             {props.symbol} {''}
                         </Text>
                     }
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (props.label == `CHGR`) ? [Styles.colorGreen] : [Styles.colorBlack]]}>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (props.label == `CAGR`) ? [Styles.colorGreen] : [Styles.colorBlack]]}>
                         {props.value}
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
                             {' '}{props.year}
@@ -124,7 +124,7 @@ function FundCard(props) {
                                         symbol={'₹'}
                                         value={data.fund_size} />
 
-                                    <Details label={'CHGR'}
+                                    <Details label={'CAGR'}
                                         value={data.returns?.returns_percentage_text}
                                         year={`(${data.returns?.tenure_text})`} />
                                     

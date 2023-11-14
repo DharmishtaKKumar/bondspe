@@ -63,7 +63,7 @@ export default function Unlock(props) {
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
             if (!state.isConnected) {
-                navigation.push('connectivityError');
+                navigation.push('connectivityError', { type: 1 });
             }
         });
 
@@ -144,7 +144,7 @@ export default function Unlock(props) {
 
     // API - Create access token
     async function _validateRefreshToken(refresh_token) {
-        console.log()
+
         let get = true;
         let api = 'auth/validate-refresh-token';
         let authToken = refresh_token;
@@ -152,13 +152,11 @@ export default function Unlock(props) {
 
         try {
             let response = await Service(get, api, params, authToken);
-
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: refreshToken });
                 setUserRefreshToken(refresh_token);
                 setLoading(false);
-
-            } else {
+            } else if (response.status_code == 400 || response.status_code == 401) {
                 try {
                     await EncryptedStorage.removeItem('@REFRESH_TOKEN');
                 } catch (e) {
