@@ -30,7 +30,7 @@ export default function OrderDetail(props) {
     // initial set order detail
     useEffect(() => {
         setOrderDetail(props.route.params.data);
-        console.log('props data ::=>',props.route.params.data);
+        console.log('props data ::=>', props.route.params.data);
     }, [props]);
 
     // initial get order detail
@@ -132,7 +132,7 @@ export default function OrderDetail(props) {
                                 </Text>
                             </View>
                             :
-                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorBlack]}>
+                            <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.colorBlack, (props.title == 'Amount' || props.title == 'NAV') ? Styles.interSemiBold : Styles.poppinsSemiBold]}>
                                 {props.value}
                             </Text>
                     }
@@ -167,7 +167,6 @@ export default function OrderDetail(props) {
                 <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
                     <Details
                         title={'Amount'}
-                        // symbol={`₹`}
                         value={data.amount_text}
                         type={1} />
                 </View>
@@ -184,7 +183,6 @@ export default function OrderDetail(props) {
                     <View style={[Styles.width70]}>
                         <Details type={2}
                             title={'NAV'}
-                            // symbol={`₹`}
                             value={data.nav_value_text} />
                     </View>
                     <View style={[Styles.width100]}>
