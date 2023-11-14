@@ -195,7 +195,7 @@ export default function InvestmentSummary(props) {
     // handle order success modal
     function _handelSuccessModal(type) {
         if (type == 1) {
-            console.log('this is type :: =>', type);
+            // console.log('this is type :: =>', type);
             navigation.popToTop();
 
         } else {
@@ -484,7 +484,7 @@ export default function InvestmentSummary(props) {
                         setSipDate(sip_date_array[next_sip_date_index]);
                     } else {
                         setSipDate(sip_date_array[0]);
-                        console.log('next month');
+                        // console.log('next month');
                     }
                 }
 
@@ -557,7 +557,7 @@ export default function InvestmentSummary(props) {
     // API - set goal
     async function _setGoalInvestment() {
         let lumpsum_amount = { amount: lumpsum ? lumpsum : null };
-        let sip_amount =  { amount: sip ?sip : null, date: sipDate };
+        let sip_amount =  { amount: sip ?sip : null, date: sipDate};
 
         params = {
             "general_data": {
@@ -566,9 +566,9 @@ export default function InvestmentSummary(props) {
                 "name": summaryData.goal,
                 "tenure": tenure
             },
-            "additional_data": {
-                "get_first_installment": (selectedItem === 1)
-            },
+            // "additional_data": {
+            //     "get_first_installment": (selectedItem === 1)
+            // },
             "goal_id": goalId,
             "target_value": summaryData.target,
             "lumpsum": lumpsum_amount,
@@ -576,7 +576,7 @@ export default function InvestmentSummary(props) {
         }
         try {
             let response = await _setGoal(params);
-            console.log("par ||=>", { params }, JSON.stringify(response));
+            // console.log("par ||=>", { params }, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 _investInGoal() // calling invest goal api
@@ -595,7 +595,11 @@ export default function InvestmentSummary(props) {
     // API - set goal
     async function _investInGoal() {
         let lumpsum_amount = lumpsum ? { amount: lumpsum } : null;
-        let sip_amount = sip ? { amount: sip, date: sipDate } : null;
+        let sip_amount = sip ? { 
+                amount: sip, 
+                date: sipDate,
+                get_first_installment: (selectedItem === 1)
+            } : null;
         let get = false;
         let api = 'goal/invest';
         let params = {
@@ -613,7 +617,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log("invest in goal ||", { params }, JSON.stringify(response));
+            // console.log("invest in goal ||", { params }, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
@@ -639,7 +643,6 @@ export default function InvestmentSummary(props) {
             setApiLoading(false);
         }
     };
-
 
     // API - submit fund investment
     async function _investinMF() {
@@ -709,7 +712,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('RES | BASKET |', { params }, JSON.stringify(response));
+            // console.log('RES | BASKET |', { params }, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
