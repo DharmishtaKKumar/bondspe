@@ -52,15 +52,21 @@ function Funds(props) {
             if (selected_category != undefined) {
                 if (selected_category.category != undefined) {
                     setCategoryFilterSelection(selected_category.category);
+                    setPageLoading(true);
+                    setEndReached(false);
+                    setPageNum(1);
+                    fundData.length= 0;
+                    _getExploreFundList();
+                    setFundData([]);
+                    // console.log('Funds :: ',props.route?.params?.category, categoryFilterSelection)
                 } 
-                console.log('Funds :: ',props.route?.params?.category, categoryFilterSelection)
             }
             setApiLoading(true);
-            setPageLoading(true);
-            setEndReached(false);
-            setPageNum(1);
-            fundData.length= 0;
-            setFundData([]);
+            // setPageLoading(true);
+            // setEndReached(false);
+            // setPageNum(1);
+            // fundData.length= 0;
+            // setFundData([]);
             _getAMCfilterData();
         });
 
@@ -130,7 +136,7 @@ function Funds(props) {
 
     // holding filter ID
     const _handleChangeFilter = (amc_list , category_list) => {
-        console.log('category_list :: ',category_list)
+        // console.log('category_list :: ',category_list)
         setApiLoading(true);
         setEndReached(false);
         setAmcFilterSelection([...amc_list]);
@@ -195,7 +201,7 @@ function Funds(props) {
 
     // API : List funds
     async function _getExploreFundList() {
-        let scheme_category= categoryFilterSelection;
+        let scheme_category= categoryFilterSelection.length === 0 ? null : categoryFilterSelection[0] == null ? null : categoryFilterSelection;
         let fund_data = fundData;
         let is_get = false;
         let api = 'scheme/list';
@@ -212,7 +218,7 @@ function Funds(props) {
         
         try {
             let response = await Service(is_get, api, params, auth_token);
-            console.log('explore fund list :: =>', {params}, response.data?.funds.length);
+            // console.log('explore fund list :: =>', {params}, response.data.funds.length);
             
             if (response.status_code == 200) {
                 setFundData(fund_data.concat(response.data.funds));
@@ -297,17 +303,17 @@ function Funds(props) {
                         :
                         <Fragment>
                             {
-                                (searchQuery.length > 0 && searchResult.length == 0) ?
-                                    <View style={[Styles.fullHeight]}>
-                                        <EmptyScreen
-                                            image={require("../../../Assets/images/empty_screen.png")}
-                                            title={"No result found !"}
-                                            message={"There is nothing to show right now "} />
-                                    </View>
-                                    :
+                                // (searchQuery.length > 0 && searchResult.length == 0) ?
+                                //     <View style={[Styles.fullHeight]}>
+                                //         <EmptyScreen
+                                //             image={require("../../../Assets/images/empty_screen.png")}
+                                //             title={"No result found !"}
+                                //             message={"There is nothing to show right now "} />
+                                //     </View>
+                                //     :
                                     <View>
                                         {
-                                            (searchQuery.length > 0 && searchResult.length > 0) ? 
+                                            (searchEnabled.current === true && searchQuery.length > 0 && searchResult.length > 0) ? 
                                                 null
                                             :
                                                 <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop8, Styles.paddingBottom81, { marginBottom: 12 }]}>
@@ -342,7 +348,7 @@ function Funds(props) {
                                         }
 
                                         <View style={[Styles.paddingBottom180]}>
-                                            <FlatList data={(searchQuery.length > 0 && searchResult.length > 0) ? searchResult : fundData}
+                                            <FlatList data={((searchEnabled.current === true) && (searchQuery.length > 0) && (searchResult.length > 0)) ? searchResult : fundData}
                                                 bounces={false}
                                                 overScrollMode="never"
                                                 showsVerticalScrollIndicator={false}
@@ -353,16 +359,6 @@ function Funds(props) {
                                                 onEndReached={() => {
                                                     _handlePagination();
                                                 }}
-                                                ListEmptyComponent={() => {
-                                                    return (
-                                                        <View style={[Styles.alignItemsCenter]}>
-                                                            <EmptyScreen
-                                                                // image={require("../../../Assets/images/empty_screen.png")}
-                                                                title='Nothing in here'
-                                                                message='There is nothing to show right now ' />
-                                                        </View>
-                                                    )
-                                                }}
                                                 renderItem={({ item, index }) => {
                                                     if (item.image == null) {
                                                         return;
@@ -371,6 +367,18 @@ function Funds(props) {
                                                         <FundCard data={item}
                                                             type={1} />
                                                     )
+                                                }}
+                                                ListEmptyComponent={() => {
+                                                    setTimeout(() => {
+                                                        return (
+                                                            <View style={[Styles.alignItemsCenter]}>
+                                                                <EmptyScreen
+                                                                    image={require("../../../Assets/images/empty_screen.png")}
+                                                                    title='Nothing in here'
+                                                                    message='There is nothing to show right now ' />
+                                                            </View>
+                                                        )
+                                                    }, 5000);
                                                 }}
                                                 ListFooterComponent={() => {
                                                     return (
