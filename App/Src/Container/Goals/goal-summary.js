@@ -185,7 +185,9 @@ export default function GoalSummary(props) {
             let response = await _setGoal(params);
 
             if (response.status_code == 200) {
-                if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED') {
+                if (riskProfile == null) {
+                    Toast.show({ type: 'failure', text1: "Goal details saved. Please configure risk profile to invest." });
+                } else if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED') {
                     navigation.navigate('investmentSummary', { goal_id: goalId, type: 'Goal' });
                 } else if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_SUBMITTED') {
                     Toast.show({ type: 'failure', text1: "Goal details saved. Your KYC under verification. Resume investment once it is completed." });
@@ -193,10 +195,6 @@ export default function GoalSummary(props) {
                     Toast.show({ type: 'failure', text1: "Goal details saved. You haven't completed KYC. Please complete your KYC." });
                 }
 
-
-                if (riskProfile == null) {
-                    Toast.show({ type: 'failure', text1: "Goal details saved. Please configure risk profile to invest." });
-                } 
                 setApiLoading(false);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });

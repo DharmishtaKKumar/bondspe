@@ -75,7 +75,7 @@ export default function Redeem(props) {
         let calculate_apporox_unit = redeemAmount / per_unit;
         if (redeemAmount > 0) {
             if (redeemAmount > data.redeemable_amount) {
-                Toast.show({ type: 'failure', text1: 'Redeem amount should not be greater than approx. amount' });
+                Toast.show({ type: 'failure', text1: `Maximum amount you can redeem is ₹${data.redeemable_amount}` });
                 setUnit(0);
             } else {
                 setUnit(calculate_apporox_unit.toFixed(4));
@@ -128,6 +128,10 @@ export default function Redeem(props) {
             setRedeemAmountError('redeem amount is required');
             return false;
         }
+        if (Number(redeemAmount) > data.redeemable_amount) {
+            setRedeemAmountError(`Maximum amount you can redeem is ₹${data.redeemable_amount}`);
+            return false;
+        }
         return true;
     }
 
@@ -150,13 +154,13 @@ export default function Redeem(props) {
     }
 
     //  handel redeem otp modal
-    function _handleRedeemOtpModal(status) {
+    function _handleRedeemOtpModal(otp) {
         setApiLoading(true); // call redeem API for respective investments
         setShowModal(false); // close OTP modal
         if (type == 'Goal' || type == 'Basket') {
-            _handleGoalRedeem();
+            _handleGoalRedeem(otp);
         } else {
-            _handleFundRedeem();
+            _handleFundRedeem(otp);
         }
     }
 

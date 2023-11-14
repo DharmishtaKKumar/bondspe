@@ -403,13 +403,10 @@ export default function InvestmentSummary(props) {
                 let sip_date = data.sip_dates;
                 let sip_date_array = sip_date.split(",").map(Number);
                 setSipDatesAllowed(sip_date_array);
-            } else {
-                Toast.show({ type: 'failure', text1: response.message });
-                setPageLoadingStatus(false);
             }
             setPageLoadingStatus(false);
         } catch (error) {
-            Toast.show({ type: 'failure', text1: 'Something went wrong' });
+            console.log(api, 'error |', error);
             setPageLoadingStatus(false);
         }
     };
@@ -444,13 +441,10 @@ export default function InvestmentSummary(props) {
                 let sip_date_array = sip_date.split(",").map(Number);
                 setSipDatesAllowed(sip_date_array);
                 
-            } else {
-                Toast.show({ type: 'failure', text1: response.message });
-                setPageLoadingStatus(false);
             }
             setPageLoadingStatus(false);
         } catch (error) {
-            Toast.show({ type: 'failure', text1: 'Something went wrong' });
+            console.log(api, 'error |', error);
             setPageLoadingStatus(false);
         }
     };
@@ -497,14 +491,10 @@ export default function InvestmentSummary(props) {
                 setSipDatesAllowed(sip_date_array);
                 setPageLoadingStatus(false);
 
-            } else {
-                Toast.show({ type: 'failure', text1: response.message });
-                setPageLoadingStatus(false);
             }
-
             setPageLoadingStatus(false);
         } catch (error) {
-            Toast.show({ type: 'failure', text1: error });
+            console.log(api, 'error |', error);
             setPageLoadingStatus(false);
         }
     };
@@ -1031,7 +1021,7 @@ export default function InvestmentSummary(props) {
                         <SIPDatesModal show={sipCalendarVisible}
                             datesAllowed={sipDatesAllowed}
                             defaultDate={sipDate}
-                            sipStartsText= {`SIP starts from ${sipDate}${suffixes} of ${sipDate > new Date().getDate() ? 'this' : 'next'} month`}
+                            isEdit={false}
                             onClose={() => setSipCalendarVisible(false)}
                             onSelectDate={_handleDatePicker} />
                 }
