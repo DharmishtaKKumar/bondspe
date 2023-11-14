@@ -122,14 +122,8 @@ export default function ManageNominee(props) {
 
     //handling the otp modal
     function _handleNomineeOtpModal(status, otp) {
-        // setNomineeAvlOtp(false);
-        // _nomineeUpdate(otp);
-        if (status == true) {
-            _nomineeAvaliable(otp);
-        } else {
-            // _onClose();
-            setFailureUpdate(true);
-        }
+        setNomineeAvlOtp(false);
+        _nomineeUpdate(otp);
     }
 
     // API - profile/upsert-nominee

@@ -60,7 +60,7 @@ export default function Portfolio(props) {
     const [holdingData, setHoldingData] = useState([]);
     const [userStatus, setUserStatus] = useState('');
 
-    console.log('activename...', selectedId);
+    // console.log('activename...', selectedId);
 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {

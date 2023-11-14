@@ -81,8 +81,9 @@ export default function InvestedGoalDetail(props) {
             setPageLoadingStatus(false);
 
         } catch (error) {
-            Toast.show({ type: 'failure', text1: error });
-            setPageLoadingStatus(false);
+            // Toast.show({ type: 'failure', text1: error });
+            console.log("error | API: 'dashboard/goal' |", error);
+            // setPageLoadingStatus(false);
         }
     };
 
