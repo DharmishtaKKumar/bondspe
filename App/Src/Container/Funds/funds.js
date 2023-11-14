@@ -12,7 +12,7 @@ import { useNavigation, useIsFocused } from "@react-navigation/native";
 
 //manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
-import { SearchInput } from "../../Components/FormElement";
+import { SearchInput, SectionTitle } from "../../Components/FormElement";
 import { AMCFilterModal, FundSortModal } from "../../Components/Modal";
 import { FundCard } from "../../Components/Cards";
 import { EmptyScreen } from "../../Components/EmptyScreen";
@@ -310,7 +310,9 @@ function Funds(props) {
                                 <View>
                                     {
                                         (searchEnabled.current === true && searchQuery.length > 0 && searchResult.length > 0) ? 
-                                            null
+                                            <View>
+                                                <SectionTitle title={'Search results'} />
+                                            </View>
                                         :
                                             <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop8, Styles.paddingBottom81, { marginBottom: 12 }]}>
                                                 {

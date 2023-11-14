@@ -197,6 +197,7 @@ export default function InvestmentSummary(props) {
         if (type == 1) {
             // console.log('this is type :: =>', type);
             navigation.popToTop();
+            navigation.navigate('manageSip');   // navigate to sip-listing
 
         } else {
             navigation.popToTop();
