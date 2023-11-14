@@ -901,7 +901,7 @@ export default function InvestmentSummary(props) {
                                                         setLumpsum(value);
                                                     }} />
                                         }
-
+                                        
                                     </View>
 
                                     {/* amount chip */}
