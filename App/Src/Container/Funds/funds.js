@@ -311,7 +311,8 @@ function Funds(props) {
                                     {
                                         (searchEnabled.current === true && searchQuery.length > 0 && searchResult.length > 0) ? 
                                             <View>
-                                                <SectionTitle title={'Search results'} />
+                                                <SectionTitle style={[Styles.marginHorizontal0]}
+                                                    title={'Search results'} />
                                             </View>
                                         :
                                             <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop8, Styles.paddingBottom81, { marginBottom: 12 }]}>

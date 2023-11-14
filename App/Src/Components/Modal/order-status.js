@@ -59,7 +59,7 @@ export default function OrderStatusModal(props) {
                 setImage(require('../../../Assets/images/failed.png'));
                 break;
             case 6:     // order place success without payment (sip from next month)
-                setTitle('Redeem request failed');
+                setTitle('Order successful');
                 setDescription(`Lorem Ipsum has been the industry's standard dummy text ever since.`);
                 setImage(require('../../../Assets/images/failed.png'));
                 break;
@@ -100,7 +100,7 @@ export default function OrderStatusModal(props) {
                                 style={[Styles.width160, Styles.height48, Styles.borderWidth1,
                                 Styles.borderRadius24, Styles.borderColorTealishBlue, Styles.center]}>
                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18, Styles.colorBlack, Styles.paddingVertical6]}>
-                                    {(type == 6) ? 'View orders' : 'View SIP'}
+                                    {(type == 6) ? 'View SIP' : 'View orders'}
                                 </Text>
                             </TouchableOpacity>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}

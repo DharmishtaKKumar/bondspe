@@ -104,7 +104,6 @@ export default function InvestmentSummary(props) {
     const [sipCalendarVisible, setSipCalendarVisible] = useState(false);
     const [paymentMethodList, setPaymentMethodList] = useState([]);
     const [paymentMethod, setPaymentMethod] = useState(0);
-    const [hideSIP, setHideSIP] = useState(false);
     const [createMandate, setCreateMandate] = useState(props.route.params.create_mandate ? true : false);
     const [minLumpsumValue, setMinLumpsumValue] = useState('0');
     const [minSipValue, setMinSipValue] = useState('0');
@@ -131,6 +130,11 @@ export default function InvestmentSummary(props) {
             } else {
                 setPageLoadingStatus(false);
             }
+
+            // set lumpsum as selected tab
+            if ((props.route?.params?.is_invest_more === true) && (type === 'Basket' || type === 'Goal')) {
+                setSelectedTab(1);
+            };
         });
 
         return subscribe;
@@ -140,17 +144,11 @@ export default function InvestmentSummary(props) {
     // initial set data
     useEffect(() => {
         if (type === 'MF') {
-            setHideSIP(false);
             setSip(props.route.params.sip ? String(props.route.params.sip) : '');
             setLumpsum(props.route.params.lumpsum ? String(props.route.params.lumpsum) : '');
         }
         // setData(props.route.params.data);
-        // update 'hideSip' status to handle Goal && Basket re-investment
-        if (isReInvest == null) {
-            setHideSIP(false);
-        } else {
-            setHideSIP(true);
-        };
+
     }, [props.route.params.data]);
 
     // set suffixes date
@@ -160,7 +158,7 @@ export default function InvestmentSummary(props) {
 
     // handle request otp
     useEffect(() => {
-        if ((selectedTab == 0 && mandate) || (selectedTab == 1) || (hideSIP === true)) {
+        if ((selectedTab == 0 && mandate) || (selectedTab == 1)) {
             if (otpRequestRef.current === false) {
                 _requestOtp();
             }
@@ -224,7 +222,7 @@ export default function InvestmentSummary(props) {
     // handle amount selection
     function _handleAmount(amount) {
         Keyboard.dismiss();
-        if (selectedTab == 0 && hideSIP === false) {
+        if (selectedTab == 0) {
             setSip(amount.toString());
         } else {
             setLumpsum(amount.toString());
@@ -238,7 +236,7 @@ export default function InvestmentSummary(props) {
 
     // handle mandate
     function _handleMandate() {
-        if (selectedTab == 0 && !mandate && hideSIP === false) {
+        if (selectedTab == 0 && !mandate) {
             setApiLoading(true);
             _checkMandate();
         } else {
@@ -309,7 +307,7 @@ export default function InvestmentSummary(props) {
             setApiLoading(true);
             if (type === 'MF') {
                 _investinMF();
-            } else if (type === 'Basket' || type === 'Growth Basket') {
+            } else if (type === 'Basket') {
                 _investInBasket();
             } else {
                 if (isReInvest == null) {
@@ -336,7 +334,7 @@ export default function InvestmentSummary(props) {
                 return false;
             }
         } else {
-            if (selectedTab == 0 && hideSIP === false) {
+            if (selectedTab == 0) {
                 if (Number(sip) == 0) {
                     setSipError('SIP amount is required');
                     return false;
@@ -357,7 +355,7 @@ export default function InvestmentSummary(props) {
             }
         }
 
-        if (selectedTab == 0 && mandate == true || selectedTab == 1 || hideSIP === true) {
+        if (selectedTab == 0 && mandate == true || selectedTab == 1) {
             if (otp.length == 0) {
                 setOtpError('OTP is required');
                 return false;
@@ -841,14 +839,14 @@ export default function InvestmentSummary(props) {
                                 {/* sip card */}
                                 <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.paddingBottom16, Styles.marginHorizontal16]}>
                                     {/* custom tab bar */}
-                                    <CustomTab data={(hideSIP === false) ? TAB_DATA : REINVEST_TAB_DATA}
+                                    <CustomTab data={(isReInvest == null || type == 'MF') ? TAB_DATA : REINVEST_TAB_DATA}
                                         selectedTab={selectedTab}
                                         onPress={_handleSelectTab} />
 
                                     <View style={[Styles.marginTop24, Styles.paddingHorizontal16]}>
                                         {/* sip/lumpsum input */}
                                         {
-                                            (selectedTab == 0 && hideSIP === false) ? // SIP
+                                            (selectedTab == 0) ? // SIP
                                                 <AmountTextInput id={'sip'}
                                                     type={1}
                                                     label={'SIP amount'}
@@ -892,7 +890,7 @@ export default function InvestmentSummary(props) {
 
                                     {/* sip calender */}
                                     {
-                                        (selectedTab == 0 && hideSIP === false) &&
+                                        (selectedTab == 0) &&
                                         <View style={[Styles.alignItemsCenter]}>
                                             <TouchableOpacity
                                                 activeOpacity={CONSTANTS.activeOpacity}
@@ -911,7 +909,7 @@ export default function InvestmentSummary(props) {
                                     }
 
                                     {/* radio group */}
-                                    {(selectedTab == 0 && hideSIP === false) &&
+                                    {(selectedTab == 0) &&
                                         <RadioGroup data={RADIO_DATA}
                                             label={"Would you like to proceed with the first instalment at this time?"}
                                             selectedItem={selectedItem}
@@ -920,7 +918,7 @@ export default function InvestmentSummary(props) {
                                 </View>
 
                                 {/* payment type card */}
-                                {(mandate && selectedTab == 0 && paymentMethodList && hideSIP === false || selectedTab == 1 && paymentMethodList || (hideSIP === true)) &&
+                                {(mandate && selectedTab == 0 && paymentMethodList || selectedTab == 1 && paymentMethodList) &&
                                     <View style={[Styles.marginTop16, Styles.marginBottom16]}>
                                         <SectionTitle title={'Payment methods'} />
                                         <View style={[Styles.flexOne, Styles.row, Styles.width328, Styles.spaceBetween, Styles.marginTop10, Styles.marginHorizontal16]}>
@@ -934,7 +932,7 @@ export default function InvestmentSummary(props) {
 
                                 {/* otp input */}
                                 {
-                                    ((mandate && selectedTab == 0 && hideSIP === false) || (selectedTab == 1) || (hideSIP === true)) ?
+                                    ((mandate && selectedTab == 0) || (selectedTab == 1)) ?
                                         <View style={[Styles.marginTop16, Styles.marginBottom16]}>
                                             <SectionTitle title={'Purchase confirmation OTP'} />
                                             <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.paddingBottom16, Styles.marginHorizontal16]}>
@@ -1031,9 +1029,9 @@ export default function InvestmentSummary(props) {
                                 }
 
                                 <View style={[Styles.paddingHorizontal16, Styles.marginVertical16]}>
-                                    <PrimaryButton label={(mandate === false && selectedTab == 0 && hideSIP === false) ? "Create mandate"
+                                    <PrimaryButton label={(mandate === false && selectedTab == 0) ? "Create mandate"
                                         : (isReInvest == null && (type === 'Goal' || type === 'Basket')) ? "Invest now"
-                                            : (selectedTab == 1 || hideSIP === true) ? "Invest lumpsum"
+                                            : (selectedTab == 1) ? "Invest lumpsum"
                                                 : "Invest SIP"
                                     }
                                         loading={apiLoading}
