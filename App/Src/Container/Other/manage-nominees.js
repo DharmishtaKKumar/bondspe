@@ -67,8 +67,6 @@ export default function ManageNominee(props) {
     //handling update button
     const _handleUpdateNominee = () => {
         setNomineeAvlOtp(true);
-<<<<<<< HEAD
-=======
         // _nomineeAvaliable();
         // _verifyOtpUpdate();
         // setNomineeAvlOtp(true)
@@ -80,7 +78,6 @@ export default function ManageNominee(props) {
         // call upsert-nominee API 
         // show error or success in toast
         // close the modal/screen and call profile API
->>>>>>> remotes/origin/hisham-dev
     }
 
     //handling add nominee button
@@ -125,17 +122,14 @@ export default function ManageNominee(props) {
 
     //handling the otp modal
     function _handleNomineeOtpModal(status, otp) {
-<<<<<<< HEAD
-        setNomineeAvlOtp(false);
-        _nomineeUpdate(otp);
-=======
+        // setNomineeAvlOtp(false);
+        // _nomineeUpdate(otp);
         if (status == true) {
             _nomineeAvaliable(otp);
         } else {
             // _onClose();
             setFailureUpdate(true);
         }
->>>>>>> remotes/origin/hisham-dev
     }
 
     // API - profile/upsert-nominee
