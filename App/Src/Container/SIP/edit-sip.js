@@ -2,7 +2,7 @@
 /* File : edit-sip.js
  * Description : edit sip file
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations :@react-navigation/native,react-native-toast-message
  * Version : v1.1
 */
 
@@ -45,10 +45,11 @@ export default function EditSip(props) {
     const [otpError, setOtpError] = useState('');
     const [second, setSecond] = useState(0);
 
+    // initial get data and request for otp
     useEffect(() => {
         setPageLoadingStatus(true);
-        let data= props.route.params?.data;
-
+        let data = props.route.params?.data;
+        _requestOtp();
         setEditData(data);
         setSipId(data.sip_id);
         setSip(data.amount);
@@ -56,7 +57,6 @@ export default function EditSip(props) {
 
         const sip_Date_array = data.sip_date.split(',').map(Number); // Split the string and convert to numbers
         setSipDatesAllowed(sip_Date_array);
-        _handleResendOtp();
         setPageLoadingStatus(false);
     }, []);
 
@@ -71,6 +71,11 @@ export default function EditSip(props) {
         _setSuffixesDate();
     }, [sipDate]);
 
+    // clear sip error
+    useEffect(() => {
+        setSipError('');
+    }, [sip]);
+
     // clear otp error
     useEffect(() => {
         setOtpError('');
@@ -80,8 +85,10 @@ export default function EditSip(props) {
     useEffect(() => {
         if (second > 0) {
             setTimeout(() => setSecond(second - 1), 1000);
-        } 
+        }
     }, [second]);
+
+
 
     const _goBack = () => {
         navigation.goBack();
@@ -110,9 +117,8 @@ export default function EditSip(props) {
     }
 
     // handle edit sip
-    function _handlEditSip(){
-        let valid= _validateField();
-
+    function _handlEditSip() {
+        let valid = _validateField();
         if (valid) {
             _updateSipData();
         }
@@ -127,11 +133,10 @@ export default function EditSip(props) {
 
     };
 
+    // handle request otp
     async function _handleResendOtp(params) {
         // handle re-send otp
-        let otp_request= await _get2FAOtp('Edit SIP');
-        // console.log("stat ||", otp_request);
-        setSecond(30);
+        _requestOtp();
     }
 
     // function to set the suffixes after the date
@@ -162,11 +167,28 @@ export default function EditSip(props) {
         return true;
     }
 
+    // API - get otp
+    async function _requestOtp() {
+        setSecond(30);
+        try {
+            console.log('this is otp function');
+            let response = await _get2FAOtp('Edit SIP');
+            console.log('otp response ::=>', response);
+            if (response.status_code == 200) {
+                Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (err) {
+            Toast.show({ type: 'failure', text1: err });
+        }
+    };
+
     // API - edit sip
-	async function _updateSipData() {
+    async function _updateSipData() {
         setApiLoading(true);
-        let get= false;
-        let api= 'sip/edit';
+        let get = false;
+        let api = 'sip/edit';
         let params = {
             sip_id: sipId,
             sip_date: Number(sipDate),
@@ -177,12 +199,11 @@ export default function EditSip(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log("edit !!!!   ||", {params}, JSON.stringify(response));
+            console.log("edit !!!!   ||", { params }, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: response.message });
-
-                setTimeout(() => {     
+                setTimeout(() => {
                     const popAction = StackActions.pop(1);
                     navigation.dispatch(popAction);
                     setApiLoading(false);
@@ -190,12 +211,12 @@ export default function EditSip(props) {
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
-                
-				// 401
-			}
+
+                // 401
+            }
         } catch (err) {
             setApiLoading(false);
-            console.log('err', err);  
+            console.log('err', err);
         }
     };
 
@@ -212,13 +233,14 @@ export default function EditSip(props) {
                             <ActivityIndicator color={COLORS.BLUE}
                                 size={CONSTANTS.Width24} />
                         </View>
-                    :   
-                    <ScrollView bounces= {false}
-                        overScrollMode= {'never'}
-                        keyboardShouldPersistTaps= {'always'}
-                        contentContainerStyle={[Styles.flexGrowOne,Styles.backgroundTransparent, Styles.justifyFlexEnd]}
-                        ref= {scrollRef}
-                        showsVerticalScrollIndicator= {false}>
+                        :
+
+                        <ScrollView bounces={false}
+                            overScrollMode={'never'}
+                            keyboardShouldPersistTaps={'always'}
+                            contentContainerStyle={[Styles.flexGrowOne, Styles.backgroundTransparent, Styles.justifyFlexEnd]}
+                            ref={scrollRef}
+                            showsVerticalScrollIndicator={false}>
                             <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
                                 <View style={[Styles.row, Styles.spaceBetween, Styles.padding16]}>
 
@@ -236,9 +258,10 @@ export default function EditSip(props) {
                                 </View>
 
                                 <View style={[Styles.marginLeft16, Styles.marginRight16, Styles.marginBottom24, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
-                                    <View style={[Styles.paddingHorizontal16, Styles.row, Styles.paddingVertical12]}>
-                                        <Image source={{uri: `${editData.icon}`}}
-                                            style={[Styles.heightWidth44]} />
+                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.paddingVertical12]}>
+                                        <Image source={{ uri: editData.icon }}
+                                            style={[Styles.heightWidth44, Styles.borderRadius8]}
+                                            resizeMode="contain" />
 
                                         <View style={[Styles.flexOne, Styles.paddingLeft8]}>
                                             <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.poppinsSemiBold, Styles.colorBlack,]}>
@@ -252,7 +275,7 @@ export default function EditSip(props) {
                                         Monthly SIP amount
                                     </Text>
                                     <AmountTextInput id={'sip'}
-                                        type ={1}
+                                        type={1}
                                         placeHolder={'0'}
                                         value={sip}
                                         error={sipError}
@@ -293,8 +316,10 @@ export default function EditSip(props) {
                                                     :
                                                     <View />
                                             }
-                                            <TouchableOpacity onPress={_handleResendOtp} activeOpacity={CONSTANTS.activeOpacity}>
-                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue, Styles.underLine]}>
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                disabled={second > 0}
+                                                onPress={_handleResendOtp}>
+                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.underLine, (second != 0) ? Styles.colorLiteLightGrey : Styles.colorBlue]}>
                                                     Re-send OTP
                                                 </Text>
                                             </TouchableOpacity>
@@ -325,10 +350,10 @@ export default function EditSip(props) {
                                     <PrimaryButton label={"Save"}
                                         loading={apiLoading}
                                         isDisabled={false}
-                                        onPress={_handlEditSip}/>
+                                        onPress={_handlEditSip} />
                                 </View>
                             </View>
-                    </ScrollView>
+                        </ScrollView>
                 }
             </View>
 

@@ -3,45 +3,42 @@
     File: cancel-SIP.js
     Description: cancel sip modal
     Author URI : https://evoqins.com
-    Integration: react-native-toast-message
+    Integration: NA
     Version: V1.1
 */
 
 import React, { useState } from "react";
 import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity } from "react-native";
-import Toast from "react-native-toast-message";
 
-import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+// manual import
+import { Styles, CONSTANTS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../Button";
-import { toastConfig } from "../../../Navigator/route";
+
 
 export default function CancelSIPModal(props) {
 
     //useState variables
-    const [apiLoading, setApiLoading] = useState(false);
     const [data, setData] = useState(props.data);
     const [visible, setVisible] = useState(props.show);
 
-
     //not cancelled the sip
-    const _notCancelled = () => {
-        props.onClose('CANCEL');
+    const _onClose = () => {
+        props.onClose(1);
     }
 
     //cancelled the sip
-    const _cancelled = (sip_id) => {
-        props.onClose('CONTINUE', sip_id);
+    const _cancelled = () => {
+        props.onClose(2, data.sip_id);
     }
 
     return (
         <Modal animationType={'fade'}
             statusBarTranslucent
             transparent
-            visible={visible}
-            onRequestClose={() => _goBack()}>
+            visible={visible}>
 
             {/* close modal */}
-            <TouchableWithoutFeedback>
+            <TouchableWithoutFeedback onPress={_onClose} >
                 <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
             </TouchableWithoutFeedback>
 
@@ -52,7 +49,7 @@ export default function CancelSIPModal(props) {
                             Cancel
                         </Text>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => _notCancelled()}>
+                            onPress={_onClose}>
                             <Icon name={'close'}
                                 size={CONSTANTS.Width20}
                                 style={[Styles.backgroundColorTealishBlue, Styles.colorBlack, Styles.borderRadius38, Styles.padding4]} />
@@ -68,26 +65,18 @@ export default function CancelSIPModal(props) {
                     <View style={[Styles.row, Styles.paddingTop24, Styles.paddingBottom24,]}>
                         <View style={[Styles.flexOne, Styles.paddingRight8]}>
                             <SecondaryButton label={'No,Cancel'}
-                                loading={apiLoading}
-                                isDisabled={false}
-                                onPress={() => _notCancelled()} />
+                                loading={null}
+                                onPress={_onClose} />
                         </View>
 
                         <View style={[Styles.flexOne]}>
                             <PrimaryButton label={"Yes, I want"}
-                                loading={apiLoading}
-                                isDisabled={false}
-                                onPress={() => _cancelled(data.sip_id)} />
+                                loading={null}
+                                onPress={_cancelled} />
                         </View>
                     </View>
                 </View>
             </View>
-            
-            <Toast position='bottom'
-                bottomOffset={20}
-                config={toastConfig}
-                autoHide={true}
-                onPress={() => Toast.hide()} />
         </Modal>
     )
 }
