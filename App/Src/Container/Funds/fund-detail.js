@@ -244,7 +244,7 @@ function FundDetail(props) {
             setScreenLoading(false);
         } catch (error) {
             setScreenLoading(false);
-            console.log('api error', error);
+            // console.log('api error', error);
         }
 
     }
@@ -271,7 +271,7 @@ function FundDetail(props) {
             setChartLoading(false);
         } catch (error) {
             setChartLoading(false);
-            console.log('api error', error);
+            // console.log('api error', error);
         }
     }
 
@@ -526,7 +526,7 @@ function FundDetail(props) {
                             <View style={[Styles.height288, Styles.margin16, Styles.marginLeft16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
                                 {
                                     (chartLoading == true) ?
-                                        <View style={[Styles.marginTop121, {height: 248}]}>
+                                        <View style={[Styles.marginTop121, Styles.height248]}>
                                             <ActivityIndicators />
                                         </View>
                                     :

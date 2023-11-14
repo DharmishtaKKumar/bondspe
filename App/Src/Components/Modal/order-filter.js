@@ -24,10 +24,8 @@ function OrderFilterModal(props) {
     //useState variables
     const [visible, setVisible] = useState(props.show);
     const [selectedGoal, setSelectedGoal] = useState(null);
-    const [selectedPayment, setSelectedPayment] = useState([null]);
-    const [paymentStatus, setPaymentStatus] = useState([]);
+    const [selectedPayment, setSelectedPayment] = useState([]);
     const [orderType, setOrderTypes] = useState([]);
-
     const [selectedType, setSelectedType] = useState([null]);
     const [apiLoading, setApiLoading] = useState(false);
     const [selectedId, setSelectedId] = useState(props.selectedId);
@@ -40,16 +38,16 @@ function OrderFilterModal(props) {
     }, [props.show]);
 
 
+    // handle order type selection
     useEffect(() => {
         let final_data = [];
         let order_status = props.orderType;
-        order_status.forEach((element) =>{
+        order_status.forEach((element) => {
             if (element != null) {
                 final_data.push(element);
             }
         });
-
-        if (final_data.length ==0) {
+        if (final_data.length == 0) {
             setOrderTypes([null]);
         } else {
             setOrderTypes([...final_data])
@@ -57,63 +55,86 @@ function OrderFilterModal(props) {
     }, [props.orderType]);
 
 
+    // handle payment selection
     useEffect(() => {
         let final_data = [];
         let payment_status = props.paymentStatus;
-        payment_status.forEach((element) =>{
+        payment_status.forEach((element) => {
             if (element != null) {
                 final_data.push(element);
             }
         });
 
         if (final_data.length == 0) {
-            setPaymentStatus([null]);
+            setSelectedPayment([null]);
         } else {
-            setPaymentStatus([final_data])
+            setSelectedPayment([...final_data])
         }
 
     }, [props.paymentStatus]);
 
     // handle selection payment status filter
     const _onSelectPayment = (id, is_active) => {
-        let payment_status = paymentStatus;
-        
+        let payment_status = selectedPayment;
         if (id == null) {
             setSelectedPayment([null]);
             return false;
         } else {
-                console.log('payment_status.includes(id) :: ',payment_status.includes(id), id)
-                let final_data = []
-                if (payment_status.includes(id) == true) {
-                    payment_status.forEach((element) =>{
-                        if (element != id) {
-                            final_data.push(element);
-                        }
-                    });
-                    // remove item
-                    payment_status.filter((item) => item != id);
-                    console.log('Remove item :: ',payment_status)
-                } else {
-                    payment_status.push(id);
-                }
-                payment_status.filter((item) => item != null);
-                
-                        
-                payment_status.forEach((element) =>{
+            let final_data = []
+            if (payment_status.includes(id) == true) {
+                // remove item
+                payment_status.forEach((element) => {
+                    if (element != id) {
+                        final_data.push(element);
+                    }
+                });
+            } else if (payment_status.length == data.payment_status.length - 2) {
+                setSelectedPayment([null]);
+                return false;
+            } else {
+                payment_status.filter((item) => item == null);
+                payment_status.push(id);
+                payment_status.forEach((element) => {
                     if (element != null) {
                         final_data.push(element);
                     }
                 });
-
-                if (payment_status.length == data.payment_status.length-1) {
-                    setSelectedPayment([null]);
-                    return false;
-                } 
-
-                setSelectedPayment([...final_data]); 
             }
-            console.log('payment_status : ',payment_status)
-        
+            setSelectedPayment([...final_data]);
+
+        }
+    }
+
+    // handle selection of order type filter
+    const _onSelectType = (id, is_active) => {
+        let order_status = orderType;
+        if (id == null) {
+            setOrderTypes([null]);
+            return false;
+        } else {
+            let final_data = []
+            if (order_status.includes(id) == true) {
+                // remove item
+                order_status.forEach((element) => {
+                    if (element != id) {
+                        final_data.push(element);
+                    }
+                });
+            } else if (order_status.length == data.order_type.length - 2) {
+                setOrderTypes([null]);
+                return false;
+            } else {
+                order_status.filter((item) => item == null);
+                order_status.push(id);
+                order_status.forEach((element) => {
+                    if (element != null) {
+                        final_data.push(element);
+                    }
+                });
+            }
+            setOrderTypes([...final_data]);
+
+        }
     }
 
     // handle selection goals list status filter
@@ -142,43 +163,6 @@ function OrderFilterModal(props) {
         }
     }
 
-
-    // handle selection of order type filter
-    const _onSelectType = (id, is_active) => {
-        let order_status = orderType;
-        
-        if (id == null) {
-            setOrderTypes([null]);
-            return false;
-        } else {
-            
-            if (order_status.length == data.order_type.length-2) {
-                setOrderTypes([null]);
-                return false;
-            }  else {
-                let final_data = []
-                if (order_status.includes(id) == true) {
-                    // remove item
-                    order_status.forEach((element) =>{
-                        if (element != id) {
-                            final_data.push(element);
-                        }
-                    });
-                } else {
-                    order_status.filter((item) => item == null);
-                    order_status.push(id);
-                }
-                
-                order_status.forEach((element) =>{
-                    if (element != null) {
-                        final_data.push(element);
-                    }
-                });
-                setOrderTypes([...final_data]); 
-            }
-        }
-    }
-
     // handling go back
     const _goBack = () => {
         props.onClose();
@@ -191,15 +175,13 @@ function OrderFilterModal(props) {
 
     // handle apply
     function _handleApplyButton() {
-        // props.onChangeFilter(selectedId);
         props.onChangeFilter({
-            // goals: (selectedGoal != null && selectedGoal.length > 0) ? selectedGoal : null,
-            payment_status: paymentStatus,
+            payment_status: selectedPayment,
             order_type: orderType,
         });
         props.onClose();
 
-        console.log('onChangeFilter',paymentStatus, orderType);
+        console.log('onChangeFilter', selectedPayment, orderType);
     }
 
     return (
@@ -216,7 +198,7 @@ function OrderFilterModal(props) {
 
             <View style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
                 <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24, Styles.paddingHorizontal16]}>
-                    
+
                     {/* header */}
                     <View style={[Styles.row, Styles.spaceBetween]}>
                         <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>
@@ -237,32 +219,13 @@ function OrderFilterModal(props) {
                         {   // ======> PHASE-2  <======
                             // (data.goals && data.goals.length > 0) &&
                             false &&
-                                <>
-                                    <View style={[Styles.paddingTop16, Styles.paddingBottom8]}>
-                                        <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.poppinsMedium]}>
-                                            Goals
-                                        </Text>
-                                    </View>
-
-                                    {/* Payment */}
-                                    {/* <FlatList data={data.goals}
-                                        horizontal={true}
-                                        keyExtractor={(item, i) => `key-${i}`}
-                                        showsHorizontalScrollIndicator={false}
-                                        contentContainerStyle={[Styles.fullWidth, Styles.flexWrap]}
-                                        renderItem={({ item, index }) => {
-                                            return (
-                                                <View style={[Styles.marginBottom8]}>
-                                                    <FilterChip
-                                                        chip={item}
-                                                        // type={1}
-                                                        selections={selectedGoal}
-                                                        onSelect={_onSelectGoal}
-                                                    />
-                                                </View>
-                                            )
-                                        }} /> */}
-                                </>
+                            <>
+                                <View style={[Styles.paddingTop16, Styles.paddingBottom8]}>
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.poppinsMedium]}>
+                                        Goals
+                                    </Text>
+                                </View>
+                            </>
                         }
 
                         {/* filter list */}
@@ -281,7 +244,7 @@ function OrderFilterModal(props) {
                             renderItem={({ item, index }) => {
                                 return (
                                     <View style={[Styles.marginBottom8]}>
-                                        <FilterChip  chip={item}
+                                        <FilterChip chip={item}
                                             selections={selectedPayment}
                                             onSelect={_onSelectPayment} />
                                     </View>
@@ -332,7 +295,7 @@ function OrderFilterModal(props) {
                     </View>
                 </View>
             </View>
-            
+
             <Toast position='bottom'
                 bottomOffset={20}
                 config={toastConfig}
