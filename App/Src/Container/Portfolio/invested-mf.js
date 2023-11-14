@@ -72,7 +72,7 @@ export default function InvestedMf(props) {
             }
             setPageLoadingStatus(false);
         } catch (err) {
-            console.log('err', err);
+            // console.log('err', err);
             setPageLoadingStatus(false);
         }
     }

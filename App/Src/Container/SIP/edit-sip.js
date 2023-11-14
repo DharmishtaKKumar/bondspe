@@ -195,7 +195,7 @@ export default function EditSip(props) {
 			}
         } catch (err) {
             setApiLoading(false);
-            console.log('err', err);  
+            // console.log('err', err);  
         }
     };
 

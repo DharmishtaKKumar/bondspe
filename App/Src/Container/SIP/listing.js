@@ -266,7 +266,7 @@ export default function Listing() {
             setPageLoadingStatus(false);
         } catch (err) {
             setPageLoadingStatus(false);
-            console.log('err', err);  
+            // console.log('err', err);  
         }
     };
 
@@ -295,7 +295,7 @@ export default function Listing() {
             setPageLoadingStatus(false);
         } catch (err) {
             setPageLoadingStatus(false);
-            console.log('err', err);  
+            // console.log('err', err);  
         }
     };
 
@@ -351,7 +351,7 @@ export default function Listing() {
 			}
         } catch (err) {
             setPageLoadingStatus(false);
-            console.log('err', err);  
+            // console.log('err', err);  
         }
     };
 

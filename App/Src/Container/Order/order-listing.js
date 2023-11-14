@@ -191,7 +191,7 @@ export default function OrdersListing(props) {
             }
             setLoader(false);
         } catch (err) {
-            console.log('Something went wrong while fetching data. ', err, "k");
+            // console.log('Something went wrong while fetching data. ', err, "k");
             setFooterLoaderStatus(false);
             setPageLoadingStatus(false);
             setLoader(false);
@@ -220,7 +220,7 @@ export default function OrdersListing(props) {
                 setAPILoadingStatus(false);
             }
         } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
+            // console.log('Something went wrong while fetching data. ', err);
             setAPILoadingStatus(false);
         }
     };
