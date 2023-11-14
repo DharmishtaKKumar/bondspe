@@ -68,7 +68,7 @@ export default function OrdersListing(props) {
     }, []);
 
     useEffect(() => {
-        console.log('pageLoading :: ',pageLoading)
+        console.log('pageLoading :: ', pageLoading)
         if (!pageLoading) {
             setPageLoadingStatus(true);
             _getOrderList();
@@ -76,7 +76,7 @@ export default function OrdersListing(props) {
         }
     }, [selectedTab]);
 
- 
+
     useEffect(() => {
         if (footerLoader == false && selectedFilterId != null) {
             _getOrderList();
@@ -95,19 +95,21 @@ export default function OrdersListing(props) {
     //handling the selection of tab
     const _handleSelectTab = (id) => {
         if (id != selectedTab) {
+            setLoader(true);
+            if (selectedTab == 0) {
+                goalOrderList.length = 0;
+                setGoalOrderList([]);
+            } else if (selectedTab == 1) {
+                basketOrderList.length = 0;
+                setBasketOrderList([]);
+            } else {
+                fundOrderList.length = 0;
+                setFundOrderList([]);
+            }
             setPageNum(0);
-            setPageLoadingStatus(true);
             setOrderTypes([]);
             setPaymentStatus([]);
             setEndReached(false);
-            goalOrderList.length = 0;
-            setGoalOrderList([]);
-
-            basketOrderList.length = 0;
-            setBasketOrderList([]);
-
-            fundOrderList.length = 0;
-            setFundOrderList([]);
             setSelectedTab(id);
         }
     }
@@ -117,18 +119,22 @@ export default function OrdersListing(props) {
         setFilterModalVisible(status);
     }
 
-    const _handleChangeFilter = (selected_list) => {
+    // handle change filter
+    const _handleChangeFilter = (payment_status, order_type) => {
+        if (selectedTab == 0) {
+            goalOrderList.length = 0;
+            setGoalOrderList([]);
+        } else if (selectedTab == 1) {
+            basketOrderList.length = 0;
+            setBasketOrderList([]);
+        } else {
+            fundOrderList.length = 0;
+            setFundOrderList([]);
+        }
         setPageLoadingStatus(true);
         setEndReached(false);
-        goalOrderList.length = 0;
-        setGoalOrderList([]);
-        basketOrderList.length = 0;
-        setBasketOrderList([]);
-        fundOrderList.length = 0;
-        setFundOrderList([]);
-        // setSelectedFilterId([...selected_list]);
-        setOrderTypes([...selected_list.order_type]);
-        setPaymentStatus([...selected_list.payment_status]);
+        setOrderTypes([...order_type]);
+        setPaymentStatus([...payment_status]);
         setPageNum(0);
     };
 
@@ -153,8 +159,6 @@ export default function OrdersListing(props) {
         } else {
             investment_type = 1;// MF
         }
-
-
         let is_get = false;
         let api = 'order/list';
         let params = {
@@ -163,7 +167,6 @@ export default function OrdersListing(props) {
             type: orderTypes,
             page_num: pageNum
         };
-
 
         try {
 
@@ -204,8 +207,6 @@ export default function OrdersListing(props) {
         let is_get = true;
         let api = 'order/filter-data';
         let params = null
-
-
         try {
             let response = await Service(is_get, api, params);
             console.log("order-filter-dat ||", JSON.stringify(response, params));
@@ -236,6 +237,7 @@ export default function OrdersListing(props) {
             <CustomHeader type={1}
                 label={"Orders"} />
 
+            {/* investment type tab */}
             <View>
                 <CustomTab data={TAB}
                     spaceAround={true}
@@ -252,25 +254,24 @@ export default function OrdersListing(props) {
                     </View>
                     :
                     <>
-                        {
-                            true &&
-                            <View style={[Styles.paddingTop32, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween, Styles.paddingBottom4]}>
-                                <Text style={[Styles.fontSize16, Styles.paddingTop2, Styles.poppinsMedium, Styles.lineHeight25, Styles.colorBlack]}>
-                                    Recent orders
+
+                        <View style={[Styles.paddingTop32, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween, Styles.paddingBottom4]}>
+                            <Text style={[Styles.fontSize16, Styles.paddingTop2, Styles.poppinsMedium, Styles.lineHeight25, Styles.colorBlack]}>
+                                Recent orders
+                            </Text>
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={() => _closeFilterModal(true)}
+                                disabled={loader}
+                                style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
+                                <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
+                                    Filter
                                 </Text>
-                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    onPress={() => _closeFilterModal(true)}
-                                    disabled={loader}
-                                    style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
-                                    <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
-                                        Filter
-                                    </Text>
-                                    <Icon name={'child-arrow'}
-                                        color={COLORS.LIVER}
-                                        size={CONSTANTS.Width24} />
-                                </TouchableOpacity>
-                            </View>
-                        }
+                                <Icon name={'child-arrow'}
+                                    color={COLORS.LIVER}
+                                    size={CONSTANTS.Width24} />
+                            </TouchableOpacity>
+                        </View>
+
 
                         {
                             (pageLoading) ?
