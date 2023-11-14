@@ -25,8 +25,12 @@
 #endif
 }
 
-(UIInterfaceOrientationMask)application:(UIApplication *)application supportedInterfaceOrientationsForWindow:(UIWindow *)window {
-  return [Orientation getOrientation];
+// (UIInterfaceOrientationMask)application:(UIApplication *)application supportedInterfaceOrientationsForWindow:(UIWindow *)window {
+//   return [Orientation getOrientation];
+// }
+- (BOOL)concurrentRootEnabled
+{
+  return true;
 }
 
 @end
