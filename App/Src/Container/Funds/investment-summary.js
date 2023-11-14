@@ -843,28 +843,6 @@ export default function InvestmentSummary(props) {
 
                                     <View style={[Styles.marginTop24, Styles.paddingHorizontal16]}>
                                         {/* sip/lumpsum input */}
-<<<<<<< HEAD
-                                        <AmountTextInput id={(selectedTab == 0 && hideSIP === false) ? 'sip' : 'lumpsum'}
-                                            type={1}
-                                            label={(selectedTab == 0 && hideSIP === false) ? 'SIP amount' : 'Lumpsum amount'}
-                                            placeHolder={(selectedTab == 0 && hideSIP === false) ? String(minSipValue) : String(minLumpsumValue)}
-                                            value={(selectedTab == 0 && hideSIP === false) ? sip : lumpsum}
-                                            error={(selectedTab == 0 && hideSIP === false) ? sipError : lumpsumError}
-                                            focusId={focusId}
-                                            inputRef={(selectedTab == 0 && hideSIP === false) ? sipRef : lumpsumRef}
-                                            keyboardType={'number-pad'}
-                                            maxLength={7}
-                                            returnKeyType={'done'}
-                                            onFocus={() => _onFocusAnimation((selectedTab == 0 && hideSIP === false) ? 'sip' : 'lumpsum')}
-                                            onEndEditing={() => _onBlurAnimation()}
-                                            onChangeText={(value) => {
-                                                if (selectedTab == 0 && hideSIP === false) {
-                                                    setSip(value);
-                                                } else {
-                                                    setLumpsum(value);
-                                                }
-                                            }} />
-=======
                                         {
                                             (selectedTab == 0 && hideSIP === false) ? // SIP
                                                 <AmountTextInput id={'sip'}
@@ -902,7 +880,6 @@ export default function InvestmentSummary(props) {
                                                     }} />
                                         }
                                         
->>>>>>> remotes/origin/hisham-dev
                                     </View>
 
                                     {/* amount chip */}
