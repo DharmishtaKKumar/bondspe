@@ -68,7 +68,7 @@ export default function OrdersListing(props) {
     }, []);
 
     useEffect(() => {
-        console.log('pageLoading :: ', pageLoading)
+        // console.log('pageLoading :: ', pageLoading)
         if (!pageLoading) {
             setPageLoadingStatus(true);
             _getOrderList();
@@ -209,7 +209,7 @@ export default function OrdersListing(props) {
         let params = null
         try {
             let response = await Service(is_get, api, params);
-            console.log("order-filter-dat ||", JSON.stringify(response, params));
+            // console.log("order-filter-dat ||", JSON.stringify(response, params));
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -289,6 +289,7 @@ export default function OrdersListing(props) {
                                                 showsVerticalScrollIndicator={false}
                                                 style={[Styles.flexOne, Styles.paddingTop16]}
                                                 contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
+                                                initialNumToRender={3}
                                                 overScrollMode="never"
                                                 keyExtractor={(item, i) => `key-${i}`}
                                                 onEndReachedThreshold={0.01}
@@ -333,6 +334,7 @@ export default function OrdersListing(props) {
                                                     showsVerticalScrollIndicator={false}
                                                     style={[Styles.flexOne, Styles.paddingTop16]}
                                                     contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
+                                                    initialNumToRender={3}
                                                     overScrollMode="never"
                                                     keyExtractor={(item, i) => `key-${i}`}
                                                     onEndReachedThreshold={0.01}
@@ -376,6 +378,7 @@ export default function OrdersListing(props) {
                                                     style={[Styles.flexOne, Styles.paddingTop16]}
                                                     contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
                                                     onEndReachedThreshold={0.01}
+                                                    initialNumToRender={3}
                                                     onEndReached={() => {
                                                         _handlePagination();
                                                     }}
@@ -383,10 +386,10 @@ export default function OrdersListing(props) {
                                                     keyExtractor={(item, i) => `key-${i}`}
                                                     renderItem={({ item, index }) => {
                                                         return (
-                                                            <View style={[Styles.flexOne]}>
+                                                            // <View style={[Styles.flexOne]}>
                                                                 <OrderCard data={item}
                                                                     fund={true} />
-                                                            </View>
+                                                            // </View>
                                                         )
                                                     }}
                                                     ListEmptyComponent={() => {

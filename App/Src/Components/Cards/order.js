@@ -53,7 +53,7 @@ function OrderCard(props) {
                                         size={CONSTANTS.Width16}
                                         style={[Styles.paddingRight8]} />
                                     :
-                                    (props.status == 'Processing') || (props.status == 'Partially Success') ?
+                                    (props.status == 'Processing') || (props.status == 'Partially Success') || (props.status == 'Pending') ?
 
                                         <Icon name={'clock'}
                                             color={COLORS.ORANGE_YELLOW}
@@ -68,8 +68,8 @@ function OrderCard(props) {
 
                             }
 
-                            <Text style={[Styles.fontSize14, Styles.paddingTop2, Styles.lineHeight22, props.status == 'Failed' ? [Styles.colorTomatoRed] : ((props.status == 'Processing') || (props.status == 'Partially Success')) ? [Styles.colorOrangeYellow] : [Styles.colorGreen], Styles.poppinsMedium]}>
-                                {props.status}
+                            <Text style={[Styles.fontSize14, Styles.paddingTop2, Styles.lineHeight22, props.status == 'Failed' ? [Styles.colorTomatoRed] : ((props.status == 'Processing') || (props.status == 'Partially Success') || (props.status == 'Pending')) ? [Styles.colorOrangeYellow] : [Styles.colorGreen], Styles.poppinsMedium]}>
+                                {props.status == 'Pending' ? 'Processing' : props.status}
                             </Text>
                         </View>
                         :
