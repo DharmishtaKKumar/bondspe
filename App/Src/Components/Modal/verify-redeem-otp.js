@@ -60,7 +60,6 @@ export default function VerifyRedeemOTPModal(props) {
 
     useEffect(() => {
         setApiLoading(props.loadingStatus);
-        console.log("load |||", props.loadingStatus);
     }, [props.loadingStatus]);
 
     // Set timer
@@ -101,7 +100,7 @@ export default function VerifyRedeemOTPModal(props) {
             let valid = _validateFields();
             if (valid == true) {
                 // setApiLoading(true);
-                props.onPress(otp); // Anson will review this logic
+                props.onPress(otp);
             }
         } else {
             setSecond(30);
@@ -128,7 +127,7 @@ export default function VerifyRedeemOTPModal(props) {
                 setApiLoading(false);
             }, 500);
         } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
+            // console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }
     };

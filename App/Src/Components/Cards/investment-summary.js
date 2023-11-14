@@ -24,8 +24,6 @@ function InvestmentSummaryCard(props) {
     // useEffect variable
     useEffect(() => {
         setData(props.data);
-        // console.log('gggdjcndjnc ||', JSON.stringify(data));
-        // console.log('props.data', props.data);
     }, [props.data]);
     return (
         <Fragment>
