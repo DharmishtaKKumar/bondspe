@@ -226,9 +226,10 @@ function FundDetail(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params, auth_token);
-            // console.log(api, 'response |', JSON.stringify(response));
+            // console.log(api, 'response |', JSON.stringify(response.data.fund_manager));
             if (response.status_code == 200) {
                 setFundData(response.data);
+                setFundManager(response.data.fund_manager);
                 setHoldingsData(response.data.portfolio.holdings.slice(0, 6));
                 setSectorData(response.data.portfolio.sector.slice(0, 6));
                 setChartFilterId(response.data.fund_perf_filters[0].filter_type);
@@ -243,7 +244,7 @@ function FundDetail(props) {
             setScreenLoading(false);
         } catch (error) {
             setScreenLoading(false);
-            console.log('api error', error);
+            // console.log('api error', error);
         }
 
     }
@@ -270,7 +271,7 @@ function FundDetail(props) {
             setChartLoading(false);
         } catch (error) {
             setChartLoading(false);
-            console.log('api error', error);
+            // console.log('api error', error);
         }
     }
 
@@ -445,11 +446,11 @@ function FundDetail(props) {
                                         <View style={[Styles.column]}>
                                             <Text style={[Styles.fontSize14, Styles.paddingBottom4, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlack]}>
                                                 {/* {item.name} */}
-                                                {[fundData.fund_manager]}
+                                                {item}
                                             </Text>
-                                            <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorLightBlack]}>
+                                            {/* <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorLightBlack]}>
                                                 {item.date}
-                                            </Text>
+                                            </Text> */}
                                         </View>
                                         {/* <Icon name={'child-arrow'}
                                             size={CONSTANTS.Width24}
@@ -525,7 +526,7 @@ function FundDetail(props) {
                             <View style={[Styles.height288, Styles.margin16, Styles.marginLeft16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
                                 {
                                     (chartLoading == true) ?
-                                        <View style={[Styles.marginTop121, {height: 248}]}>
+                                        <View style={[Styles.marginTop121, Styles.height248]}>
                                             <ActivityIndicators />
                                         </View>
                                     :

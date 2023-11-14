@@ -1871,6 +1871,9 @@ export default StyleSheet.create({
 	height240: {
 		...BASE.height240
 	},
+	height248: {
+		...BASE.height248
+	},
 	height290: {
 		...BASE.height290
 	},

@@ -403,13 +403,10 @@ export default function InvestmentSummary(props) {
                 let sip_date = data.sip_dates;
                 let sip_date_array = sip_date.split(",").map(Number);
                 setSipDatesAllowed(sip_date_array);
-            } else {
-                Toast.show({ type: 'failure', text1: response.message });
-                setPageLoadingStatus(false);
             }
             setPageLoadingStatus(false);
         } catch (error) {
-            Toast.show({ type: 'failure', text1: 'Something went wrong' });
+            console.log(api, 'error |', error);
             setPageLoadingStatus(false);
         }
     };
@@ -450,7 +447,7 @@ export default function InvestmentSummary(props) {
             }
             setPageLoadingStatus(false);
         } catch (error) {
-            Toast.show({ type: 'failure', text1: 'Something went wrong' });
+            console.log(api, 'error |', error);
             setPageLoadingStatus(false);
         }
     };
@@ -497,14 +494,10 @@ export default function InvestmentSummary(props) {
                 setSipDatesAllowed(sip_date_array);
                 setPageLoadingStatus(false);
 
-            } else {
-                Toast.show({ type: 'failure', text1: response.message });
-                setPageLoadingStatus(false);
             }
-
             setPageLoadingStatus(false);
         } catch (error) {
-            Toast.show({ type: 'failure', text1: error });
+            console.log(api, 'error |', error);
             setPageLoadingStatus(false);
         }
     };
@@ -601,8 +594,8 @@ export default function InvestmentSummary(props) {
 
     // API - set goal
     async function _investInGoal() {
-        let lumpsum_amount = { amount:  lumpsum ?lumpsum : null };
-        let sip_amount = { amount: sip ? sip : null, date: sipDate };
+        let lumpsum_amount = lumpsum ? { amount: lumpsum } : null;
+        let sip_amount = sip ? { amount: sip, date: sipDate } : null;
         let get = false;
         let api = 'goal/invest';
         let params = {
@@ -850,6 +843,7 @@ export default function InvestmentSummary(props) {
 
                                     <View style={[Styles.marginTop24, Styles.paddingHorizontal16]}>
                                         {/* sip/lumpsum input */}
+<<<<<<< HEAD
                                         <AmountTextInput id={(selectedTab == 0 && hideSIP === false) ? 'sip' : 'lumpsum'}
                                             type={1}
                                             label={(selectedTab == 0 && hideSIP === false) ? 'SIP amount' : 'Lumpsum amount'}
@@ -870,6 +864,45 @@ export default function InvestmentSummary(props) {
                                                     setLumpsum(value);
                                                 }
                                             }} />
+=======
+                                        {
+                                            (selectedTab == 0 && hideSIP === false) ? // SIP
+                                                <AmountTextInput id={'sip'}
+                                                    type={1}
+                                                    label={'SIP amount'}
+                                                    placeHolder={String(minSipValue)}
+                                                    value={sip}
+                                                    error={sipError}
+                                                    focusId={focusId}
+                                                    inputRef={sipRef}
+                                                    keyboardType={'number-pad'}
+                                                    maxLength={7}
+                                                    returnKeyType={'done'}
+                                                    onFocus={() => _onFocusAnimation('sip')}
+                                                    onEndEditing={() => _onBlurAnimation()}
+                                                    onChangeText={(value) => {
+                                                        setSip(value);
+                                                    }} />
+                                            :   // lumpsum
+                                                <AmountTextInput id={'lumpsum'}
+                                                    type={1}
+                                                    label={'Lumpsum amount'}
+                                                    placeHolder={String(minLumpsumValue)}
+                                                    value={lumpsum}
+                                                    error={lumpsumError}
+                                                    focusId={focusId}
+                                                    inputRef={lumpsumRef}
+                                                    keyboardType={'number-pad'}
+                                                    maxLength={7}
+                                                    returnKeyType={'done'}
+                                                    onFocus={() => _onFocusAnimation('lumpsum')}
+                                                    onEndEditing={() => _onBlurAnimation()}
+                                                    onChangeText={(value) => {
+                                                        setLumpsum(value);
+                                                    }} />
+                                        }
+                                        
+>>>>>>> remotes/origin/hisham-dev
                                     </View>
 
                                     {/* amount chip */}
@@ -933,6 +966,7 @@ export default function InvestmentSummary(props) {
 
                                                 <OTPInput label={"Enter your OTP *"}
                                                     error={otpError}
+                                                    onFocus={false}
                                                     onChangeOTP={_handleUpdateOtp} />
 
                                                 {/* Resend otp timer */}
@@ -1032,12 +1066,12 @@ export default function InvestmentSummary(props) {
                 {/* sip calender modal */}
                 {
                     (sipCalendarVisible) &&
-                    <SIPDatesModal show={sipCalendarVisible}
-                        datesAllowed={sipDatesAllowed}
-                        defaultDate={sipDate}
-                        sipStartsText={`SIP starts from ${sipDate}${suffixes} of ${sipDate > new Date().getDate() ? 'this' : 'next'} month`}
-                        onClose={() => setSipCalendarVisible(false)}
-                        onSelectDate={_handleDatePicker} />
+                        <SIPDatesModal show={sipCalendarVisible}
+                            datesAllowed={sipDatesAllowed}
+                            defaultDate={sipDate}
+                            isEdit={false}
+                            onClose={() => setSipCalendarVisible(false)}
+                            onSelectDate={_handleDatePicker} />
                 }
 
                 {/* payment status modal */}
