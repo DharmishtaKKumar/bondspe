@@ -24,7 +24,6 @@ import { PrimaryButton } from '../../Components/Button';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { SIPDatesModal, OrderStatusModal } from '../../Components/Modal';
 import { _get2FAOtp, _setGoal } from '../../../Helper/api';
-import { InvestmentDetailCard } from '../../Components/Cards';
 import { _getSignupProgress } from '../../../Helper';
 
 
@@ -41,11 +40,11 @@ const REINVEST_TAB_DATA = [
 
 // radio button data
 const RADIO_DATA = [{
-        id: 1,
-        label: 'Yes'
-    },  {
-        id: 2,
-        label: 'No'
+    id: 1,
+    label: 'Yes'
+}, {
+    id: 2,
+    label: 'No'
 }];
 
 // information data
@@ -56,7 +55,7 @@ const INFORMATION_DATA = [
     }, {
         id: 2,
         description: "The mandate is for Rs. 5 lakhs, which will be used for future rebalancing and other SIP."
-    },  {
+    }, {
         id: 3,
         description: "We won't deduct any extra money other than the SIP order amount using the mandate."
     }, {
@@ -82,7 +81,7 @@ export default function InvestmentSummary(props) {
     // useState variable
     const [pageLoading, setPageLoadingStatus] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
-    
+
     const [type, setType] = useState(props.route.params.type);
     const [selectedTab, setSelectedTab] = useState(props.route.params?.selected_tab ? props.route.params.selected_tab : 0);
     const [sip, setSip] = useState(props.route.params.sip ? String(props.route.params.sip) : '');
@@ -196,8 +195,9 @@ export default function InvestmentSummary(props) {
     // handle order success modal
     function _handelSuccessModal(type) {
         if (type == 1) {
+            console.log('this is type :: =>', type);
             navigation.popToTop();
-            navigation.navigate('orders');
+
         } else {
             navigation.popToTop();
             navigation.navigate('home');
@@ -333,8 +333,8 @@ export default function InvestmentSummary(props) {
             } else if (isReInvest != null && Number(lumpsum) == 0) {
                 Toast.show({ type: 'failure', text1: "Lumpsum amount is required" });
                 return false;
-            } 
-        } else {            
+            }
+        } else {
             if (selectedTab == 0 && hideSIP === false) {
                 if (Number(sip) == 0) {
                     setSipError('SIP amount is required');
@@ -403,13 +403,10 @@ export default function InvestmentSummary(props) {
                 let sip_date = data.sip_dates;
                 let sip_date_array = sip_date.split(",").map(Number);
                 setSipDatesAllowed(sip_date_array);
-            } else {
-                Toast.show({ type: 'failure', text1: response.message });
-                setPageLoadingStatus(false);
             }
             setPageLoadingStatus(false);
         } catch (error) {
-            Toast.show({ type: 'failure', text1: 'Something went wrong' });
+            console.log(api, 'error |', error);
             setPageLoadingStatus(false);
         }
     };
@@ -426,31 +423,31 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            
+
             if (response.status_code == 200) {
                 let data = response.data;
                 setSummaryData(data);
                 setMandate(data.mandate_status); // getting the mandate status for SIP
                 setPaymentMethodList(data.payment_types);
                 setPaymentMethod(data.payment_types[0].id); // default item in the payment method
-               
+
                 setSip(data.min_investment.min_invest); // setting min value as SIP and Lumpsum
                 setLumpsum(data.min_investment.min_invest_sip);
                 setMinLumpsumValue(data.min_investment?.min_invest);
                 setMinSipValue(data.min_investment?.min_invest_sip);
-                
+
                 // convert SIP to array of strings
                 let sip_date = data.sip_dates;
                 let sip_date_array = sip_date.split(",").map(Number);
                 setSipDatesAllowed(sip_date_array);
-                
+
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
                 setPageLoadingStatus(false);
             }
             setPageLoadingStatus(false);
         } catch (error) {
-            Toast.show({ type: 'failure', text1: 'Something went wrong' });
+            console.log(api, 'error |', error);
             setPageLoadingStatus(false);
         }
     };
@@ -476,7 +473,7 @@ export default function InvestmentSummary(props) {
                 let sip_date = data.sip_dates;
                 let sip_date_array = sip_date.split(",").map(Number);
                 // sip_date_array = [4, 5, 6, 7, 8, 9, 10];
-                
+
                 let today = new Date();
                 let tomorrow = today.getDate() + 1;
                 if (sip_date_array.includes(tomorrow)) {
@@ -490,21 +487,17 @@ export default function InvestmentSummary(props) {
                         console.log('next month');
                     }
                 }
-                
+
                 setMinInvest(data.min_investment);
                 setMinLumpsumValue(data.min_investment.lumpsum);
                 setMinSipValue(data.min_investment.sip);
                 setSipDatesAllowed(sip_date_array);
                 setPageLoadingStatus(false);
 
-            } else {
-                Toast.show({ type: 'failure', text1: response.message });
-                setPageLoadingStatus(false);
             }
-
             setPageLoadingStatus(false);
         } catch (error) {
-            Toast.show({ type: 'failure', text1: error });
+            console.log(api, 'error |', error);
             setPageLoadingStatus(false);
         }
     };
@@ -601,8 +594,8 @@ export default function InvestmentSummary(props) {
 
     // API - set goal
     async function _investInGoal() {
-        let lumpsum_amount = { amount:  lumpsum ?lumpsum : null };
-        let sip_amount = { amount: sip ? sip : null, date: sipDate };
+        let lumpsum_amount = lumpsum ? { amount: lumpsum } : null;
+        let sip_amount = sip ? { amount: sip, date: sipDate } : null;
         let get = false;
         let api = 'goal/invest';
         let params = {
@@ -616,8 +609,8 @@ export default function InvestmentSummary(props) {
         if (isReInvest == null) {   // including SIP for Normal Investment
             params.sip = sip_amount
         }
-        
-        
+
+
         try {
             let response = await Service(get, api, params);
             console.log("invest in goal ||", { params }, JSON.stringify(response));
@@ -628,6 +621,7 @@ export default function InvestmentSummary(props) {
                         type: 1,
                         url: response.data.payment_url,
                         title: 'Payment',
+                        goalId: response.data.order_id,
                     });
                 } else {    // if user choose to skip SIP for this month
                     setOrderSuccesModalStatus(true);
@@ -677,6 +671,7 @@ export default function InvestmentSummary(props) {
                         type: 1,
                         url: response.data.payment_url,
                         title: 'Payment',
+                        goalId: response.data.order_id,
                     });
                 }
                 setApiLoading(false);
@@ -705,6 +700,7 @@ export default function InvestmentSummary(props) {
             basket_id: basketId,
             lumpsum: lumpsum_amount,
             type: isReInvest,  // null => For initial investment  || REINVEST => For reinvesting (Only for lumpsum)
+
         }
 
         if (isReInvest == null) {   // including SIP for Normal Investment
@@ -713,14 +709,15 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log('RES | BASKET |', { params }, JSON.stringify(response));
-            
+            console.log('RES | BASKET |', { params }, JSON.stringify(response));
+
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
                         type: 1,
                         url: response.data.payment_url,
                         title: 'Payment',
+                        goalId: response.data.order_id,
                     });
                 }
                 setApiLoading(false);
@@ -796,7 +793,7 @@ export default function InvestmentSummary(props) {
                             <ActivityIndicator color={COLORS.BLUE}
                                 size={CONSTANTS.Width24} />
                         </View>
-                    :
+                        :
                         <Fragment>
                             <ScrollView bounces={false}
                                 overScrollMode={'never'}
@@ -810,13 +807,13 @@ export default function InvestmentSummary(props) {
                                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16, (type == 'Goal') && Styles.paddingBottom16]}>
 
                                             {/* image */}
-                                            <Image source={{ uri: (type == 'MF') ? summaryData.image : (type == 'Goal')? summaryData.icon : summaryData.icon}}
+                                            <Image source={{ uri: (type == 'MF') ? summaryData.image : (type == 'Goal') ? summaryData.icon : summaryData.icon }}
                                                 style={[Styles.heightWidth48, Styles.borderRadius8, Styles.alignSelfFlexStart]}
                                                 resizeMode='contain' />
 
                                             <View style={[Styles.paddingLeft14, Styles.flexOne]}>
                                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter]}>
-                                                    {(type == 'MF') ? summaryData.name : (type == 'Goal')?  "Life Goal : "+summaryData.goal : summaryData.basket}
+                                                    {(type == 'MF') ? summaryData.name : (type == 'Goal') ? "Life Goal : " + summaryData.goal : summaryData.basket}
                                                 </Text>
                                             </View>
                                         </View>
@@ -824,14 +821,14 @@ export default function InvestmentSummary(props) {
                                         {/* fund category chip which only available for MFs */}
                                         {
                                             (type == 'MF') &&
-                                                <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, Styles.paddingLeft70]}>
-                                                    <Chip name={summaryData.option_name}
+                                            <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, Styles.paddingLeft70]}>
+                                                <Chip name={summaryData.option_name}
+                                                    disabled={true} />
+                                                <View style={[Styles.marginLeft8]}>
+                                                    <Chip name={summaryData.scheme_category}
                                                         disabled={true} />
-                                                    <View style={[Styles.marginLeft8]}>
-                                                        <Chip name={summaryData.scheme_category}
-                                                            disabled={true} />
-                                                    </View>
                                                 </View>
+                                            </View>
                                         }
 
                                     </View>
@@ -846,10 +843,11 @@ export default function InvestmentSummary(props) {
 
                                     <View style={[Styles.marginTop24, Styles.paddingHorizontal16]}>
                                         {/* sip/lumpsum input */}
+<<<<<<< HEAD
                                         <AmountTextInput id={(selectedTab == 0 && hideSIP === false) ? 'sip' : 'lumpsum'}
                                             type={1}
                                             label={(selectedTab == 0 && hideSIP === false) ? 'SIP amount' : 'Lumpsum amount'}
-                                            placeHolder={(selectedTab == 0 && hideSIP === false) ? String(minSipValue) : String(minLumpsumValue) }
+                                            placeHolder={(selectedTab == 0 && hideSIP === false) ? String(minSipValue) : String(minLumpsumValue)}
                                             value={(selectedTab == 0 && hideSIP === false) ? sip : lumpsum}
                                             error={(selectedTab == 0 && hideSIP === false) ? sipError : lumpsumError}
                                             focusId={focusId}
@@ -866,6 +864,45 @@ export default function InvestmentSummary(props) {
                                                     setLumpsum(value);
                                                 }
                                             }} />
+=======
+                                        {
+                                            (selectedTab == 0 && hideSIP === false) ? // SIP
+                                                <AmountTextInput id={'sip'}
+                                                    type={1}
+                                                    label={'SIP amount'}
+                                                    placeHolder={String(minSipValue)}
+                                                    value={sip}
+                                                    error={sipError}
+                                                    focusId={focusId}
+                                                    inputRef={sipRef}
+                                                    keyboardType={'number-pad'}
+                                                    maxLength={7}
+                                                    returnKeyType={'done'}
+                                                    onFocus={() => _onFocusAnimation('sip')}
+                                                    onEndEditing={() => _onBlurAnimation()}
+                                                    onChangeText={(value) => {
+                                                        setSip(value);
+                                                    }} />
+                                            :   // lumpsum
+                                                <AmountTextInput id={'lumpsum'}
+                                                    type={1}
+                                                    label={'Lumpsum amount'}
+                                                    placeHolder={String(minLumpsumValue)}
+                                                    value={lumpsum}
+                                                    error={lumpsumError}
+                                                    focusId={focusId}
+                                                    inputRef={lumpsumRef}
+                                                    keyboardType={'number-pad'}
+                                                    maxLength={7}
+                                                    returnKeyType={'done'}
+                                                    onFocus={() => _onFocusAnimation('lumpsum')}
+                                                    onEndEditing={() => _onBlurAnimation()}
+                                                    onChangeText={(value) => {
+                                                        setLumpsum(value);
+                                                    }} />
+                                        }
+                                        
+>>>>>>> remotes/origin/hisham-dev
                                     </View>
 
                                     {/* amount chip */}
@@ -926,9 +963,10 @@ export default function InvestmentSummary(props) {
                                                         {usePhoneNumber.country_code} {usePhoneNumber.number}
                                                     </Text>
                                                 </Text>
-                                                
+
                                                 <OTPInput label={"Enter your OTP *"}
                                                     error={otpError}
+                                                    onFocus={false}
                                                     onChangeOTP={_handleUpdateOtp} />
 
                                                 {/* Resend otp timer */}
@@ -938,7 +976,7 @@ export default function InvestmentSummary(props) {
                                                             <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLightBlack]}>
                                                                 Time remaining {second} {(second > 1) ? 'seconds' : 'second'}
                                                             </Text>
-                                                        :
+                                                            :
                                                             <View />
                                                     }
 
@@ -974,49 +1012,49 @@ export default function InvestmentSummary(props) {
                                             {/* information card */}
                                             {
                                                 (selectedTab == 0) &&
-                                                    <View style={[Styles.width328, Styles.backgroundColorButteryWhite, Styles.borderRadius16,
-                                                        Styles.marginHorizontal16, Styles.paddingTop16, Styles.paddingBottom8, Styles.paddingLeft16, Styles.marginTop24]}>
-                                                        <View style={[Styles.row]}>
-                                                            <Icon name={'info-circle'}
-                                                                size={CONSTANTS.Width20}
-                                                                color={COLORS.DARK_YELLOW} />
-                                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight19, Styles.colorDarkYellow, Styles.marginBottom16, Styles.marginLeft8]}>
-                                                                Information
-                                                            </Text>
-                                                        </View>
-                                                        <View>
-                                                            <FlatList data={INFORMATION_DATA}
-                                                                bounces={false}
-                                                                keyboardShouldPersistTaps={'always'}
-                                                                showsVerticalScrollIndicator={false}
-                                                                showsHorizontalScrollIndicator={false}
-                                                                horizontal={false}
-                                                                overScrollMode={'never'}
-                                                                keyExtractor={(item, i) => `key-${i}`}
-                                                                renderItem={({ item }) => {
-                                                                    return (
-                                                                        <View style={[Styles.row, Styles.width291, Styles.marginBottom8]}>
-                                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.colorLightBlack]}>
-                                                                                {item.id}.
-                                                                            </Text>
-                                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.colorLightBlack, Styles.marginLeft2]}>
-                                                                                {item.description}
-                                                                            </Text>
-                                                                        </View>
-                                                                    )
-                                                                }} />
-                                                        </View>
+                                                <View style={[Styles.width328, Styles.backgroundColorButteryWhite, Styles.borderRadius16,
+                                                Styles.marginHorizontal16, Styles.paddingTop16, Styles.paddingBottom8, Styles.paddingLeft16, Styles.marginTop24]}>
+                                                    <View style={[Styles.row]}>
+                                                        <Icon name={'info-circle'}
+                                                            size={CONSTANTS.Width20}
+                                                            color={COLORS.DARK_YELLOW} />
+                                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight19, Styles.colorDarkYellow, Styles.marginBottom16, Styles.marginLeft8]}>
+                                                            Information
+                                                        </Text>
                                                     </View>
+                                                    <View>
+                                                        <FlatList data={INFORMATION_DATA}
+                                                            bounces={false}
+                                                            keyboardShouldPersistTaps={'always'}
+                                                            showsVerticalScrollIndicator={false}
+                                                            showsHorizontalScrollIndicator={false}
+                                                            horizontal={false}
+                                                            overScrollMode={'never'}
+                                                            keyExtractor={(item, i) => `key-${i}`}
+                                                            renderItem={({ item }) => {
+                                                                return (
+                                                                    <View style={[Styles.row, Styles.width291, Styles.marginBottom8]}>
+                                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.colorLightBlack]}>
+                                                                            {item.id}.
+                                                                        </Text>
+                                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.colorLightBlack, Styles.marginLeft2]}>
+                                                                            {item.description}
+                                                                        </Text>
+                                                                    </View>
+                                                                )
+                                                            }} />
+                                                    </View>
+                                                </View>
                                             }
                                         </Fragment>
                                 }
 
                                 <View style={[Styles.paddingHorizontal16, Styles.marginVertical16]}>
-                                    <PrimaryButton label={(mandate === false && selectedTab == 0 && hideSIP === false) ? "Create mandate" 
-                                                            : (isReInvest == null && (type === 'Goal' || type === 'Basket')) ? "Invest now"
-                                                            : (selectedTab == 1 || hideSIP === true) ? "Invest lumpsum" 
-                                                            : "Invest SIP"
-                                                        }
+                                    <PrimaryButton label={(mandate === false && selectedTab == 0 && hideSIP === false) ? "Create mandate"
+                                        : (isReInvest == null && (type === 'Goal' || type === 'Basket')) ? "Invest now"
+                                            : (selectedTab == 1 || hideSIP === true) ? "Invest lumpsum"
+                                                : "Invest SIP"
+                                    }
                                         loading={apiLoading}
                                         onPress={() => _handleMandate()} />
                                 </View>
@@ -1031,17 +1069,17 @@ export default function InvestmentSummary(props) {
                         <SIPDatesModal show={sipCalendarVisible}
                             datesAllowed={sipDatesAllowed}
                             defaultDate={sipDate}
-                            sipStartsText= {`SIP starts from ${sipDate}${suffixes} of ${sipDate > new Date().getDate() ? 'this' : 'next'} month`}
+                            isEdit={false}
                             onClose={() => setSipCalendarVisible(false)}
                             onSelectDate={_handleDatePicker} />
                 }
 
-                 {/* payment status modal */}
+                {/* payment status modal */}
                 {
                     (showOrderSuccesModal) &&
-                        <OrderStatusModal type={1}
-                            show={showOrderSuccesModal}
-                            onClose={_handelSuccessModal} />
+                    <OrderStatusModal type={1}
+                        show={showOrderSuccesModal}
+                        onClose={_handelSuccessModal} />
                 }
 
             </KeyboardAvoidingView>

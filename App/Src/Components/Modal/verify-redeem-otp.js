@@ -99,7 +99,8 @@ export default function VerifyRedeemOTPModal(props) {
             Keyboard.dismiss();
             let valid = _validateFields();
             if (valid == true) {
-                props.onPress(status, otp); // Anson will review this logic
+                // setApiLoading(true);
+                props.onPress(otp);
             }
         } else {
             setSecond(30);
@@ -150,7 +151,7 @@ export default function VerifyRedeemOTPModal(props) {
                 keyboardShouldPersistTaps={'always'}>
 
 
-                <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd]}>
                     <View style={[Styles.backgroundColorWhite, Styles.paddingVertical16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
                         {/* title and close button */}
                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16, Styles.marginHorizontal16]}>
@@ -176,6 +177,7 @@ export default function VerifyRedeemOTPModal(props) {
                         <OTPInput label={"Enter your OTP*"}
                             error={otpError}
                             pinInvalid={invalidOtp}
+                            onFocus={false}
                             onChangeOTP={_handleUpdateOtp} />
 
                         {/* Resend otp timer */}

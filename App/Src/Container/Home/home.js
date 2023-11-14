@@ -20,7 +20,7 @@ import { Store } from '../../../Store';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { SectionTitle, } from '../../Components/FormElement';
 import { WelcomeModal, IndexFundModal } from '../../Components/Modal';
-import { FundCard, GoalCard,  MfCard, KYCCard, InvestmentSummaryCard, KYCStatusCard, ImportFundCard } from '../../Components/Cards';
+import { FundCard, GoalCard, MfCard, KYCCard, InvestmentSummaryCard, KYCStatusCard, ImportFundCard } from '../../Components/Cards';
 import { HomeBanner, Statusbar } from '../../Components/Banner';
 import { TabHeader } from '../../Components/Header';
 import { Calculator } from '../../Components/Calculator';
@@ -75,7 +75,7 @@ export default function Home() {
         _handleWelcomeModal();
         const unsubscribe = NetInfo.addEventListener(state => {
             if (!state.isConnected) {
-                navigation.push('connectivityError');
+                navigation.push('connectivityError', { type: 3 });
             }
         });
         return unsubscribe;
@@ -203,7 +203,7 @@ export default function Home() {
                     setInvestedStatus(true);
                     setInvestmentData(data.investment_data);
                 }
-                
+
                 // update kyc-status if it's not empty
                 if (Object.keys(kyc_data).length != 0) {
 
@@ -294,7 +294,7 @@ export default function Home() {
                     notificationCount={notificationCount} />
 
                 {
-                    (pageLoading) ?   
+                    (pageLoading) ?
                         <View style={[Styles.flexGrowOne, Styles.center]}>
                             <ActivityIndicator color={COLORS.BLUE}
                                 size={CONSTANTS.Width24} />
@@ -450,20 +450,20 @@ export default function Home() {
                             {/* Index fund categories */}
                             <View style={[Styles.marginTop24]}>
 
-                                <SectionTitle title={'Index fund categories'} 
-                                    style={[Styles.marginBottomMinus4]}/>
+                                <SectionTitle title={'Index fund categories'}
+                                    style={[Styles.marginBottomMinus4]} />
 
                                 <View style={[Styles.paddingHorizontal16]}>
 
                                     {/* goal card */}
                                     <MfCard data={mutualFundList}
-                                        type= {2} />
+                                        type={2} />
                                 </View>
                             </View>
 
                             {/* kyc status */}
                             {   // 0 : YET_TO_START   1: PENDING    2: E-sign    3:KYC_REJECTED     4: KYC-Submitted      5: Completed
-                             (kycData.status == 0 || kycData.status == 1) &&
+                                (kycData.status == 0 || kycData.status == 1) &&
                                 <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
                                     <KYCCard
                                         onPress={_handleKyc} />
@@ -472,7 +472,7 @@ export default function Home() {
 
                             {/* sip/ lumpsum calculator */}
                             <View style={[Styles.marginTop24]}>
-                                <Calculator type={1}  />
+                                <Calculator type={1} />
                             </View>
 
                             {/* import fund card */}

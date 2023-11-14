@@ -226,9 +226,10 @@ function FundDetail(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params, auth_token);
-            // console.log(api, 'response |', JSON.stringify(response));
+            // console.log(api, 'response |', JSON.stringify(response.data.fund_manager));
             if (response.status_code == 200) {
                 setFundData(response.data);
+                setFundManager(response.data.fund_manager);
                 setHoldingsData(response.data.portfolio.holdings.slice(0, 6));
                 setSectorData(response.data.portfolio.sector.slice(0, 6));
                 setChartFilterId(response.data.fund_perf_filters[0].filter_type);
@@ -445,11 +446,11 @@ function FundDetail(props) {
                                         <View style={[Styles.column]}>
                                             <Text style={[Styles.fontSize14, Styles.paddingBottom4, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlack]}>
                                                 {/* {item.name} */}
-                                                {[fundData.fund_manager]}
+                                                {item}
                                             </Text>
-                                            <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorLightBlack]}>
+                                            {/* <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorLightBlack]}>
                                                 {item.date}
-                                            </Text>
+                                            </Text> */}
                                         </View>
                                         {/* <Icon name={'child-arrow'}
                                             size={CONSTANTS.Width24}
