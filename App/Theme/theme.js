@@ -555,6 +555,9 @@ export default StyleSheet.create({
 	borderLeftColorRed: {
 		...BASE.borderLeftColorRed,
 	},
+	borderRightColorRed: {
+		...BASE.borderRightColorRed,
+	},
 	borderColorGrey: {
 		...BASE.borderColorGrey
 	},

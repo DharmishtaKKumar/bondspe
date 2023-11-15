@@ -133,7 +133,7 @@ export default function SelfEvaluation(props) {
                 // console.log('failed !!!', response.message);
             };
         } catch (error) {
-            console.log('error_in_'+api, {error});
+            // console.log('error_in_'+api, {error});
             setApiLoading(false);
         }
     };

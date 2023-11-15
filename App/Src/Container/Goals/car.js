@@ -20,7 +20,7 @@ import { CustomHeader } from "../../Components/Header";
 import { AmountTextInput, CustomerSlider, RadioGroup } from "../../Components/FormElement";
 import { AmountChip } from "../../Components/Chip";
 import { PrimaryButton } from "../../Components/Button";
-import { _getGoal ,_setGoal} from "../../../Helper";
+import { _getGoal, _setGoal } from "../../../Helper";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 
 
@@ -175,7 +175,7 @@ export default function CarGoal(props) {
             }
 
         } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
+            // console.log('Something went wrong while fetching data. ', err);
             setPageLoading(false);
         }
     }
@@ -203,17 +203,15 @@ export default function CarGoal(props) {
         }
         try {
             let response = await _setGoal(params);
+            console.log('response...', response);
             if (response.status_code == 200) {
                 setApiLoading(false);
                 navigation.navigate('goalSummary', { goal_id: goalId });
-            } else {
+            } else if (response.status_code == 400) {
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
             }
-
         } catch (error) {
-            Toast.show({ type: 'failure', text1: error })
-            console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }
     }

@@ -52,7 +52,7 @@ export default function InvestedSipCard(props) {
     //  INLINE COMPONENT for the card details
     const Details = (props) => {
         return (
-            <View style={{}}>
+            <View>
                 <Text style={[Styles.fontSize14, Styles.poppinsRegular, Styles.lineHeight26, Styles.colorLiteLightGrey, props.titleStyle && props.titleStyle]}>
                     {props.title}
                 </Text>

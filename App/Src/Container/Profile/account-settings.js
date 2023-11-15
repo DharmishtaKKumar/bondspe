@@ -151,7 +151,7 @@ export default function AccountSettings() {
                 setApiLoading(false);
             }
         } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
+            // console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }
     };

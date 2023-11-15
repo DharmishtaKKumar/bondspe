@@ -130,7 +130,6 @@ export default function EditSip(props) {
         if (status) {
             setOtp(data);
         }
-
     };
 
     // handle request otp
@@ -169,12 +168,12 @@ export default function EditSip(props) {
 
     // API - get otp
     async function _requestOtp() {
-        setSecond(30);
         try {
             console.log('this is otp function');
             let response = await _get2FAOtp('Edit SIP');
             console.log('otp response ::=>', response);
             if (response.status_code == 200) {
+                setSecond(30);
                 Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -212,11 +211,10 @@ export default function EditSip(props) {
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
 
-                // 401
             }
         } catch (err) {
             setApiLoading(false);
-            console.log('err', err);
+            // console.log('err', err);  
         }
     };
 

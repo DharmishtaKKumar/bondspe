@@ -24,7 +24,7 @@ export default function ToastView(props) {
                         <BaseToast {...props}
                             style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorGreen, Styles.backgroundColorToastGreen]}
                             contentContainerStyle={[Styles.paddingHorizontal16]}
-                            text1Style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, { fontFamily: 'Inter-Medium', fontWeight: '500' }]}
+                            text1Style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.interMedium]}
                             text1NumberOfLines={10}
                             renderTrailingIcon={() =>
                                 <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.backgroundColorToastGreen, Styles.borderBottomRightRadius8, Styles.borderTopRightRadius8]}>
@@ -43,7 +43,7 @@ export default function ToastView(props) {
                 <BaseToast {...props}
                     style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorRed]}
                     contentContainerStyle={[Styles.paddingHorizontal16, Styles.backgroundColorToastRed]}
-                    text1Style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, { fontFamily: 'Inter-Medium', fontWeight: '500' }]}
+                    text1Style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.interMedium]}
                     text1NumberOfLines={10}
                     renderTrailingIcon={() =>
                         <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.borderTopRightRadius8, Styles.borderBottomRightRadius8, Styles.backgroundColorToastRed]}>
@@ -53,6 +53,10 @@ export default function ToastView(props) {
                         </View>
                     } />
             </View>
+        ),
+
+        null: (props) => (
+            <View style={[Styles.row, Styles.borderRadius8, Styles.margin8, Styles.height48, Styles.marginHorizontal16, Styles.backgroundColorToastRed]} />
         )
     };
 

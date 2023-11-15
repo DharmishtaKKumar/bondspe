@@ -3,7 +3,7 @@
     File: unlock.js
     Description: unlock use pin page
     Author URI : https://evoqins.com
-    Integration: @react-navigation/native, react-native-encrypted-storage, react-native-toast-message, react-native-safe-area-view, react-native-splash-screen
+    Integration: @react-navigation/native, react-native-encrypted-storage, react-native-toast-message, react-native-safe-area-view, react-native-splash-screen, expo-local-authentication
     Version: V1.1
 */
 
@@ -15,6 +15,7 @@ import Toast from 'react-native-toast-message';
 import SplashScreen from 'react-native-splash-screen';
 import SafeAreaView from 'react-native-safe-area-view';
 import NetInfo from '@react-native-community/netinfo';
+import * as LocalAuthentication from 'expo-local-authentication';
 
 // manual import
 import { Store } from '../../../Store';
@@ -49,6 +50,8 @@ export default function Unlock(props) {
     useEffect(() => {
         SplashScreen.hide();
         setPin('');
+        
+        // _getBiometricInfo();
     }, [])
 
     useEffect(() => {
@@ -76,7 +79,24 @@ export default function Unlock(props) {
             // _handleConfirm();
         }
         setPinError('');
-    }, [pin])
+    }, [pin]);
+    
+    // getting biometric info
+    const _getBiometricInfo = async () => {
+        let is_auth_enrolled = await LocalAuthentication.isEnrolledAsync();
+        console.log('is_auth_enrolled |', is_auth_enrolled);
+        
+        if (is_auth_enrolled == true) {
+            const LocalAuthenticationOptions = {
+                promptMessage: 'Authentication Required',
+                cancelLabel: 'Cancel',
+                disableDeviceFallback: true
+            }
+            
+            let authenticate = await LocalAuthentication.authenticateAsync(LocalAuthenticationOptions);
+            console.log('authenticate |', authenticate);
+        }
+    }
 
     // function - get refresh-token
     async function _getRefreshToken() {

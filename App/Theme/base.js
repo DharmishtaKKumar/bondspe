@@ -539,6 +539,10 @@ export default StyleSheet.create({
 	borderLeftColorRed: {
 		borderLeftColor: COLOURS.TOAST_RED,
 	},
+	borderRightColorRed: {
+		borderRightColor: COLOURS.TOAST_RED,
+	},
+
 
 
 

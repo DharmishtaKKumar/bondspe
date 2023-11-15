@@ -21,7 +21,7 @@ export default function ExecutedSIPCard(props) {
     // INLINE COMPONENT for the card details
     const Details = (props) => {
         return (
-            <View style={[Styles.column]}>
+            <View>
                 <Text style={[Styles.fontSize14, Styles.poppinsRegular, Styles.lineHeight26, Styles.colorLiteLightGrey]}>
                     {props.title}
                 </Text>

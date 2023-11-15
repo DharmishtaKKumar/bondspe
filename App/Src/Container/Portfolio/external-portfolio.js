@@ -91,7 +91,7 @@ export default function ExternalFundsModal(props) {
             }
         } catch (error) {
             setApiLoading(false);
-            console.log('api error', error);
+            // console.log('api error', error);
         }
 
     }

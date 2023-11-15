@@ -36,7 +36,7 @@ const TAB = [{
 export default function OrdersListing(props) {
 
     // useState variable
-    const [pageLoading, setPageLoadingStatus] = useState(true);
+    const [pageLoading, setPageLoadingStatus] = useState(false);
     const [apiLoading, setAPILoadingStatus] = useState(true);
     const [loader, setLoader] = useState(true);
     const [selectedTab, setSelectedTab] = useState(0);
@@ -54,7 +54,7 @@ export default function OrdersListing(props) {
     const [orderTypes, setOrderTypes] = useState([]);
 
     useEffect(() => {
-        setPageLoadingStatus(true);
+        // setPageLoadingStatus(true);
         _getOrderList();
         _getFilterData();
         let default_type = (props.route.params?.type) ? props.route.params.type : 'Goal';
@@ -68,11 +68,9 @@ export default function OrdersListing(props) {
     }, []);
 
     useEffect(() => {
-        // console.log('pageLoading :: ', pageLoading)
         if (!pageLoading) {
             setPageLoadingStatus(true);
             _getOrderList();
-            // setSelectedFilterId(null);
         }
     }, [selectedTab]);
 
@@ -131,7 +129,7 @@ export default function OrdersListing(props) {
             fundOrderList.length = 0;
             setFundOrderList([]);
         }
-        setPageLoadingStatus(true);
+        setLoader(true);
         setEndReached(false);
         setOrderTypes([...order_type]);
         setPaymentStatus([...payment_status]);
@@ -167,11 +165,9 @@ export default function OrdersListing(props) {
             type: orderTypes,
             page_num: pageNum
         };
-
         try {
-
             let response = await Service(is_get, api, params);
-            // console.log('order listing new type ::=>', { params }, JSON.stringify(response));
+            
             if (response.status_code == 200) {
                 let order_data = response.data;
                 if (selectedTab == 0) {
@@ -186,17 +182,14 @@ export default function OrdersListing(props) {
                 }
                 setEndReached(false);
                 setFooterLoaderStatus(false);
-                setPageLoadingStatus(false);
             } else if (response.status_code == 400) {
                 setEndReached(true);
                 setFooterLoaderStatus(false);
-                setPageLoadingStatus(false);
             }
             setLoader(false);
         } catch (err) {
-            console.log('Something went wrong while fetching data. ', err, "k");
+            // console.log('Something went wrong while fetching data. ', err, "k");
             setFooterLoaderStatus(false);
-            setPageLoadingStatus(false);
             setLoader(false);
         }
     };
@@ -209,7 +202,6 @@ export default function OrdersListing(props) {
         let params = null
         try {
             let response = await Service(is_get, api, params);
-            // console.log("order-filter-dat ||", JSON.stringify(response, params));
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -217,11 +209,10 @@ export default function OrdersListing(props) {
                 setOrderFilterData(data)
                 setAPILoadingStatus(false);
             } else if (response.status_code == 400) {
-                // Toast.show({ type: 'failure', text1: response.message });
                 setAPILoadingStatus(false);
             }
         } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
+            // console.log('Something went wrong while fetching data. ', err);
             setAPILoadingStatus(false);
         }
     };
@@ -252,26 +243,28 @@ export default function OrdersListing(props) {
                         <ActivityIndicator color={COLORS.BLUE}
                             size={CONSTANTS.Width24} />
                     </View>
-                    :
-                    <>
-
-                        <View style={[Styles.paddingTop32, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween, Styles.paddingBottom4]}>
-                            <Text style={[Styles.fontSize16, Styles.paddingTop2, Styles.poppinsMedium, Styles.lineHeight25, Styles.colorBlack]}>
-                                Recent orders
-                            </Text>
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => _closeFilterModal(true)}
-                                disabled={loader}
-                                style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
-                                <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
-                                    Filter
+                :
+                    <Fragment>
+                        {
+                            ((selectedTab == 0 && goalOrderList.length != 0) || (selectedTab == 1 && basketOrderList.length != 0) || (selectedTab == 2 && fundOrderList.length != 0)) &&
+                            <View style={[Styles.paddingTop32, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween, Styles.paddingBottom4]}>
+                                <Text style={[Styles.fontSize16, Styles.paddingTop2, Styles.poppinsMedium, Styles.lineHeight25, Styles.colorBlack]}>
+                                    Recent orders{ }
                                 </Text>
-                                <Icon name={'child-arrow'}
-                                    color={COLORS.LIVER}
-                                    size={CONSTANTS.Width24} />
-                            </TouchableOpacity>
-                        </View>
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={() => _closeFilterModal(true)}
+                                    disabled={loader}
+                                    style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
+                                    <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
+                                        Filter
+                                    </Text>
+                                    <Icon name={'child-arrow'}
+                                        color={COLORS.LIVER}
+                                        size={CONSTANTS.Width24} />
+                                </TouchableOpacity>
+                            </View>
 
+                        }
 
                         {
                             (pageLoading) ?
@@ -417,7 +410,7 @@ export default function OrdersListing(props) {
                                     }
                                 </View>
                         }
-                    </>
+                    </Fragment>
             }
 
             {/* order filter modal*/}
