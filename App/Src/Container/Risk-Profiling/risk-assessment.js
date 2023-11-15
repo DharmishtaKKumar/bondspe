@@ -123,7 +123,7 @@ export default function RiskAssessment(props) {
                 setApiLoading(false);
             };
         } catch (error) {
-            console.log('error_in_'+api, {error});
+            // console.log('error_in_'+api, {error});
             setApiLoading(false);
         }
     };

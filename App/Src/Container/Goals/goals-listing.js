@@ -69,7 +69,7 @@ export default function Goals(props) {
 
             }
         } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
+            // console.log('Something went wrong while fetching data. ', err);
         }
     };
 

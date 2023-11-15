@@ -207,8 +207,8 @@ export default function KidsEducationGoal(props) {
             }
 
         } catch (error) {
-            Toast.show({ type: 'failure', text1: error })
-            console.log('Something went wrong while fetching data. ', err);
+            // Toast.show({ type: 'failure', text1: error })
+            // console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }
     }

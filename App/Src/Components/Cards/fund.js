@@ -124,7 +124,7 @@ function FundCard(props) {
                                         symbol={'₹'}
                                         value={data.fund_size} />
 
-                                    <Details label={'CAGR'}
+                                    <Details label={'CAGR'}     // Compound Annual Growth Rate (CAGR)
                                         value={data.returns?.returns_percentage_text}
                                         year={`(${data.returns?.tenure_text})`} />
                                     

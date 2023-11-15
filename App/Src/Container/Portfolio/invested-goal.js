@@ -81,7 +81,6 @@ export default function InvestedGoalDetail(props) {
             setPageLoadingStatus(false);
 
         } catch (error) {
-            Toast.show({ type: 'failure', text1: error });
             setPageLoadingStatus(false);
         }
     };

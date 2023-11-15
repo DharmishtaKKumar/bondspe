@@ -66,7 +66,7 @@ export const toastConfig = {
                     <BaseToast {...props}
                         style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorGreen, Styles.backgroundColorToastGreen]}
                         contentContainerStyle={[Styles.paddingHorizontal16]}
-                        text1Style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, { fontFamily: 'Inter-Medium', fontWeight: '500' }]}
+                        text1Style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.interMedium]}
                         text1NumberOfLines={10}
                         renderTrailingIcon={() =>
                             <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.backgroundColorToastGreen, Styles.borderBottomRightRadius8, Styles.borderTopRightRadius8]}>
@@ -80,11 +80,11 @@ export const toastConfig = {
         </View>
     ),
     failure: (props) => (
-        <View style={[Styles.row, Styles.borderRadius8, Styles.margin8, Styles.height48, Styles.marginHorizontal16, Styles.backgroundColorToastRed]}>
+        <View style={[Styles.row, Styles.marginHorizontal16, Styles.borderRadius8, { minHeight: 24 }]}>
             <BaseToast {...props}
-                style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorRed]}
-                contentContainerStyle={[Styles.paddingHorizontal16, Styles.backgroundColorToastRed]}
-                text1Style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, { fontFamily: 'Inter-Medium', fontWeight: '500' }]}
+                style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorRed, Styles.borderRightColorRed]}
+                contentContainerStyle={[Styles.backgroundColorToastRed, Styles.paddingVertical8]}
+                text1Style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.interMedium]}
                 text1NumberOfLines={10}
                 renderTrailingIcon={() =>
                     <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.borderTopRightRadius8, Styles.borderBottomRightRadius8, Styles.backgroundColorToastRed]}>
@@ -94,7 +94,13 @@ export const toastConfig = {
                     </View>
                 } />
         </View>
+    ),
+
+    null: (props) => (
+        <View style={[Styles.row, Styles.borderRadius8, Styles.margin8, Styles.height48, Styles.marginHorizontal16, Styles.backgroundColorToastRed]} />
     )
+
+
     /*
       Overwrite 'error' type,
       by modifying the existing `ErrorToast` component
@@ -216,7 +222,7 @@ function Tabs() {
 // login stack
 function Login() {
     return (
-        
+
         <Stack.Navigator headerShown='none'>
             <Stack.Screen name='login'
                 component={login}
@@ -484,7 +490,7 @@ function SingIn() {
                         headerShown: false,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
-                <Stack.Screen name='edit-nominee'
+                {/* <Stack.Screen name='edit-nominee'
                     component={EditNominee}
                     options={{
                         cardStyle: {
@@ -494,6 +500,13 @@ function SingIn() {
                         headerShown: false,
                         cardOverlayEnabled: false,
                         ...TransitionPresets.ModalSlideFromBottomIOS
+                    }} /> */}
+
+                <Stack.Screen name='edit-nominee'
+                    component={EditNominee}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.RevealFromBottomAndroid
                     }} />
                 <Stack.Screen name='edit-bank'
                     component={EditBank}

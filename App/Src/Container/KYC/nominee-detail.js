@@ -297,7 +297,7 @@ export default function NomineeDetail(props) {
             }
             setApiLoading(false);
         } catch (err) {
-            console.log('err', err);
+            // console.log('err', err);
             setApiLoading(false);
         }
     };

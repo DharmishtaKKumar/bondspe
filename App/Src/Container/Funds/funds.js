@@ -12,7 +12,7 @@ import { useNavigation, useIsFocused } from "@react-navigation/native";
 
 //manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
-import { SearchInput } from "../../Components/FormElement";
+import { SearchInput, SectionTitle } from "../../Components/FormElement";
 import { AMCFilterModal, FundSortModal } from "../../Components/Modal";
 import { FundCard } from "../../Components/Cards";
 import { EmptyScreen } from "../../Components/EmptyScreen";
@@ -28,6 +28,7 @@ function Funds(props) {
     const isFocused = useIsFocused();
     const initialRender = useRef(true);
     const searchEnabled = useRef(false);
+    const fetchDataRef = useRef(false);
 
     //useState variables
     const [fundData, setFundData] = useState([]);
@@ -54,27 +55,18 @@ function Funds(props) {
                     setCategoryFilterSelection(selected_category.category);
                     setPageLoading(true);
                     setEndReached(false);
-                    setPageNum(1);
                     fundData.length= 0;
-                    _getExploreFundList();
                     setFundData([]);
-                    // console.log('Funds :: ',props.route?.params?.category, categoryFilterSelection)
+                    setPageNum(1);
                 } 
             }
             setApiLoading(true);
-            // setPageLoading(true);
-            // setEndReached(false);
-            // setPageNum(1);
-            // fundData.length= 0;
-            // setFundData([]);
+            setPageNum(1);
             _getAMCfilterData();
         });
 
         // Return the function to unsubscribe from the event so it gets removed on unmount
-        return ()=> {
-            unsubscribe;
-            
-        };
+        return ()=> unsubscribe;
     }, [isFocused]);
 
     useEffect(() => {
@@ -97,36 +89,41 @@ function Funds(props) {
     }, [searchQuery]);
 
     useEffect(() => {
-        if (searchEnabled.current == false && searchResult.length == 0) {
-            _getExploreFundList();
-        } else if ((searchEnabled.current == true) && (searchQuery.length > 0) && (searchResult.length > 0)) {
-            _handleSearch();
+        if (pageNum > 1) {            
+            if (fetchDataRef.current == false && searchEnabled.current == false && searchResult.length == 0) {
+                // console.log('pageNum || API called !!!');
+                _getExploreFundList();
+            } else if ((searchEnabled.current == true) && (searchQuery.length > 0) && (searchResult.length > 0)) {
+                _handleSearch();
+            }
         }
     }, [pageNum]);
     
 
     useEffect(() => {
-        
-        if (amcFilterSelection.length != 0 || categoryFilterSelection.length != 0) {
+        if (fetchDataRef.current == false && (amcFilterSelection.length != 0 || categoryFilterSelection.length != 0)) {
+            // console.log('filterList || API called !!!');
             _getExploreFundList();
             setAmcFilterModalVisible(false);
-        }
+        };
+
+        if (props.route.params != undefined) {  // updating props.route.params to reflect in filter for next time
+            props.route.params.category = [...categoryFilterSelection];
+            // console.log("categoryFilterSelection ===>", props.route.params.category, '---', {categoryFilterSelection});
+        };
     }, [amcFilterSelection, categoryFilterSelection]);
 
-    useEffect(()=> {
-        // updating data to reflect in filter for next time
-        if (props.route.params != undefined) {
-            props.route.params.category = [...categoryFilterSelection];
-        }
-    }, [categoryFilterSelection]);
 
     useEffect(() => {
-        setApiLoading(true);
-        setEndReached(false);
-        setPageNum(1);
-        fundData.length= 0;
-        setFundData([]);
-        _getExploreFundList();
+        if (fetchDataRef.current == false) {      
+            setApiLoading(true);
+            setEndReached(false);
+            setPageNum(1);
+            fundData.length= 0;
+            setFundData([]);
+            // console.log('sort-type || API called !!!');
+            _getExploreFundList();
+        }
     }, [sortType]);
 
     // handling filter visibility
@@ -136,7 +133,7 @@ function Funds(props) {
 
     // holding filter ID
     const _handleChangeFilter = (amc_list , category_list) => {
-        // console.log('category_list :: ',category_list)
+        // console.log('category_list :: ',amc_list, category_list)
         setApiLoading(true);
         setEndReached(false);
         setAmcFilterSelection([...amc_list]);
@@ -144,6 +141,7 @@ function Funds(props) {
         fundData.length = 0;
         setFundData([]);
         setPageNum(1);
+        setAmcFilterModalVisible(false);
     }
 
     const _handleOnChangeSortType = (id) => {
@@ -192,7 +190,10 @@ function Funds(props) {
             } else {
                 setAmcFilterData('');
             }
-            setApiLoading(false);
+
+            if (fetchDataRef.current == false) {
+                setApiLoading(false);
+            }
         } catch (error) {
             // setApiLoading(false);
             console.log('api error', error)
@@ -201,6 +202,7 @@ function Funds(props) {
 
     // API : List funds
     async function _getExploreFundList() {
+        fetchDataRef.current = true;    // ref variable for get-fundList API call started
         let scheme_category= categoryFilterSelection.length === 0 ? null : categoryFilterSelection[0] == null ? null : categoryFilterSelection;
         let fund_data = fundData;
         let is_get = false;
@@ -218,8 +220,8 @@ function Funds(props) {
         
         try {
             let response = await Service(is_get, api, params, auth_token);
-            // console.log('explore fund list :: =>', {params}, response.data.funds.length);
-            
+            // console.log('explore fund list :: =>', {params}, response);
+
             if (response.status_code == 200) {
                 setFundData(fund_data.concat(response.data.funds));
                 setPageLoading(false);
@@ -231,7 +233,9 @@ function Funds(props) {
                 setApiLoading(false);
                 setPageLoading(false);
             }
+            fetchDataRef.current = false;
         } catch (error) {
+            fetchDataRef.current = false;
             console.log('api error', error)
         }
     }
@@ -303,98 +307,91 @@ function Funds(props) {
                         :
                         <Fragment>
                             {
-                                // (searchQuery.length > 0 && searchResult.length == 0) ?
-                                //     <View style={[Styles.fullHeight]}>
-                                //         <EmptyScreen
-                                //             image={require("../../../Assets/images/empty_screen.png")}
-                                //             title={"No result found !"}
-                                //             message={"There is nothing to show right now "} />
-                                //     </View>
-                                //     :
-                                    <View>
-                                        {
-                                            (searchEnabled.current === true && searchQuery.length > 0 && searchResult.length > 0) ? 
-                                                null
-                                            :
-                                                <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop8, Styles.paddingBottom81, { marginBottom: 12 }]}>
-                                                    {
-                                                        <Fragment>
-                                                            {/* filter modal */}
-                                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                                onPress={() => _closeAmcModal(true)}
-                                                                style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorLightViolet, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
-                                                                <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorBlue, Styles.lineHeight24]}>
-                                                                    Filter
-                                                                </Text>
-                                                                <Icon name={'child-arrow'}
-                                                                    color={COLORS.LIVER}
-                                                                    size={CONSTANTS.Width24} />
-                                                            </TouchableOpacity>
+                                <View>
+                                    {
+                                        (searchEnabled.current === true && searchQuery.length > 0 && searchResult.length > 0) ? 
+                                            <View>
+                                                <SectionTitle style={[Styles.marginHorizontal0]}
+                                                    title={'Search results'} />
+                                            </View>
+                                        :
+                                            <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop8, Styles.paddingBottom81, { marginBottom: 12 }]}>
+                                                {
+                                                    <Fragment>
+                                                        {/* filter modal */}
+                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                            onPress={() => _closeAmcModal(true)}
+                                                            style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorLightViolet, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
+                                                            <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorBlue, Styles.lineHeight24]}>
+                                                                Filter
+                                                            </Text>
+                                                            <Icon name={'child-arrow'}
+                                                                color={COLORS.LIVER}
+                                                                size={CONSTANTS.Width24} />
+                                                        </TouchableOpacity>
 
-                                                            {/* returns modal */}
-                                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                                style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorLightViolet, Styles.paddingHorizontal12, Styles.paddingVertical4]}
-                                                                onPress={() => _handleReturnFilterVisible(true)}>
-                                                                <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorBlue, Styles.lineHeight24]}>
-                                                                    {(sortType === 1 || sortType === 2) ? 'AUM' : 'Returns'}
-                                                                </Text>
-                                                                <Icon name={'child-arrow'}
-                                                                    color={COLORS.LIVER}
-                                                                    size={CONSTANTS.Width24} />
-                                                            </TouchableOpacity>
-                                                        </Fragment>
-                                                    }
-                                                </View>
-                                        }
+                                                        {/* returns modal */}
+                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                            style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorLightViolet, Styles.paddingHorizontal12, Styles.paddingVertical4]}
+                                                            onPress={() => _handleReturnFilterVisible(true)}>
+                                                            <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorBlue, Styles.lineHeight24]}>
+                                                                {(sortType === 1 || sortType === 2) ? 'AUM' : 'Returns'}
+                                                            </Text>
+                                                            <Icon name={'child-arrow'}
+                                                                color={COLORS.LIVER}
+                                                                size={CONSTANTS.Width24} />
+                                                        </TouchableOpacity>
+                                                    </Fragment>
+                                                }
+                                            </View>
+                                    }
 
-                                        <View style={[Styles.paddingBottom180]}>
-                                            <FlatList data={((searchEnabled.current === true) && (searchQuery.length > 0) && (searchResult.length > 0)) ? searchResult : fundData}
-                                                bounces={false}
-                                                overScrollMode="never"
-                                                showsVerticalScrollIndicator={false}
-                                                keyExtractor={(item, i) => `key-${i}`}
-                                                style={[Styles.flexGrowOne]}
-                                                contentContainerStyle={[searchQuery.length == 0  && Styles.paddingBottom184]}
-                                                onEndReachedThreshold={0.01}
-                                                onEndReached={() => {
-                                                    _handlePagination();
-                                                }}
-                                                renderItem={({ item, index }) => {
-                                                    if (item.image == null) {
-                                                        return;
-                                                    }
-                                                    return (
-                                                        <FundCard data={item}
-                                                            type={1} />
-                                                    )
-                                                }}
-                                                ListEmptyComponent={() => {
-                                                    setTimeout(() => {
-                                                        return (
-                                                            <View style={[Styles.alignItemsCenter]}>
-                                                                <EmptyScreen
-                                                                    image={require("../../../Assets/images/empty_screen.png")}
-                                                                    title='Nothing in here'
-                                                                    message='There is nothing to show right now ' />
+                                    <View style={[Styles.paddingBottom180]}>
+                                        <FlatList data={(searchQuery.length > 0) ? searchResult : fundData}
+                                            bounces={false}
+                                            overScrollMode="never"
+                                            showsVerticalScrollIndicator={false}
+                                            keyExtractor={(item, i) => `key-${i}`}
+                                            style={[Styles.flexGrowOne]}
+                                            contentContainerStyle={[searchQuery.length == 0  && Styles.paddingBottom184]}
+                                            onEndReachedThreshold={0.01}
+                                            onEndReached={() => {
+                                                _handlePagination();
+                                            }}
+                                            renderItem={({ item, index }) => {
+                                                if (item.image == null) {
+                                                    return;
+                                                }
+                                                return (
+                                                    <FundCard data={item}
+                                                        type={1} />
+                                                )
+                                            }}
+                                            ListEmptyComponent={() => {
+                                                return (
+                                                    <View style={[ Styles.alignItemsCenter, Styles.paddingTop86]}>
+                                                        <EmptyScreen
+                                                            image={require("../../../Assets/images/empty_screen.png")}
+                                                            title={(searchQuery.length > 0) && (searchResult.length === 0) ? 'No result found !' : 'Nothing in here'}
+                                                            message='There is nothing to show right now ' />
+                                                    </View>
+                                                )
+                                            }}
+                                            ListFooterComponent={() => {
+                                                return (
+                                                    <Fragment>
+                                                        {
+                                                            (pageLoading == true) &&
+                                                            <View style={[Styles.marginTop16, Styles.marginBottom16]}>
+                                                                <ActivityIndicators />
                                                             </View>
-                                                        )
-                                                    }, 5000);
-                                                }}
-                                                ListFooterComponent={() => {
-                                                    return (
-                                                        <Fragment>
-                                                            {
-                                                                (pageLoading == true) &&
-                                                                <View style={[Styles.marginTop16, Styles.marginBottom16]}>
-                                                                    <ActivityIndicators />
-                                                                </View>
-                                                            }
-                                                        </Fragment>
-                                                    )
-                                                }}
-                                            />
-                                        </View>
+                                                        }
+                                                    </Fragment>
+                                                )
+                                            }}
+                                        />
                                     </View>
+                                </View>
                             }
                         </Fragment>
                 }

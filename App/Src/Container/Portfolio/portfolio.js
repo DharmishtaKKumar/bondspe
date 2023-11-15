@@ -24,6 +24,7 @@ import { HoldingsFilterModal, PortfolioModal } from "../../Components/Modal";
 import { TabHeader } from "../../Components/Header";
 import { EmptyScreen } from "../../Components/EmptyScreen";
 import { Store } from "../../../Store";
+import { loadAndroidRawResource } from "react-native-svg/lib/typescript/LocalSvg";
 
 
 const PORTFOLIO_FILTER = [
@@ -55,12 +56,11 @@ export default function Portfolio(props) {
     const [holdingsModalVisible, setHoldingsModalVisible] = useState(false);
     const [portfolioModalVisible, setPortfolioModalVisible] = useState(false);
     const [selectedId, setSelectedId] = useState(null);
-    const [activeName, setActiveName] = useState(PORTFOLIO_FILTER[0].id);
+    const [activeName, setActiveName] = useState(PORTFOLIO_FILTER[0].name);
     const [typeId, setTypeId] = useState(null);
     const [holdingData, setHoldingData] = useState([]);
     const [userStatus, setUserStatus] = useState('');
 
-    console.log('activename...', selectedId);
 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -69,7 +69,7 @@ export default function Portfolio(props) {
             _getProfile();
             if (Store.getState().Reducer.USER_TOKEN != null) {
                 _getDashboard();
-                _getHoldingData(typeId);
+                // _getHoldingData(typeId);
             } else {
                 // setPageLoadingStatus(false);
             }
@@ -118,7 +118,6 @@ export default function Portfolio(props) {
 
     const _handlePortfolio = (type, data) => {
 
-        console.log('redeem data type ::=>', data.type);
         let investment_type = data.type;
         if (type === 1) {   // type={1} => DETAIL-PAGE
             if (investment_type == 'Goal') {  // navigate to dashboard-detail => ['GOAL' || 'BASKET']
@@ -175,9 +174,7 @@ export default function Portfolio(props) {
         try {
             let response= await Service(get, api, params);
             
-            
             if (response.status_code == 200) {
-                console.log(response.data);
                 setUserStatus(response.data.signup_progress_status);
             } else {
                 // response fail with 400, 401, etc
@@ -186,7 +183,7 @@ export default function Portfolio(props) {
 
             setPageLoadingStatus(false);
         } catch (error) {
-            console.log('error_in_'+api, {error});
+            // console.log('error_in_'+api, {error});
             setPageLoadingStatus(false);
         }
     };
@@ -200,7 +197,7 @@ export default function Portfolio(props) {
 
         try {
             let response = await Service(get, api, params);
-
+            
             if (response.status_code == 200) {
                 let data = response.data;
                 setDashboardSummary(data.summary);
@@ -213,12 +210,13 @@ export default function Portfolio(props) {
             setPageLoadingStatus(false);
         } catch (err) {
             setPageLoadingStatus(false);
-            console.log('err', err);
+            // console.log('err', err);
         }
     };
 
     // API - Dashboard Holdings
     async function _getHoldingData(type) {
+        setHoldingDataLoadingStatus(true);
         let get = false;
         let api = 'dashboard/holdings';
         let params = {
@@ -239,7 +237,7 @@ export default function Portfolio(props) {
             setHoldingDataLoadingStatus(false);
         } catch (err) {
             setHoldingDataLoadingStatus(false);
-            console.log('err', err);
+            // console.log('err', err);
         }
     };
 
@@ -360,8 +358,8 @@ export default function Portfolio(props) {
                                         {/* portfolio card */}
                                         <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
                                             {
-                                                (holdingDataLoading) && true ?
-                                                    <View style={[Styles.flexGrowOne, Styles.center]}>
+                                                (holdingDataLoading) ?
+                                                    <View style={[Styles.flexGrowOne, Styles.center, Styles.paddingTop76]}>
                                                         <ActivityIndicator color={COLORS.BLUE}
                                                             size={CONSTANTS.Width24} />
                                                     </View>
@@ -371,6 +369,7 @@ export default function Portfolio(props) {
                                                         overScrollMode={'never'}
                                                         style={[Styles.flexOne]}
                                                         contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom64]}
+                                                        initialNumToRender={3}
                                                         showsVerticalScrollIndicator={false}
                                                         keyExtractor={(item, i) => `key-${i}`}
                                                         renderItem={({ item, index }) => {

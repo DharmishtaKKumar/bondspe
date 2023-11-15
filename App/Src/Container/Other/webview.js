@@ -90,7 +90,8 @@ export default function Webview(props) {
     // handle order modal
     function _handelOrderModal(type) {
         if (type == 1) {
-            navigation.replace('orderDetail', {
+            navigation.popToTop();
+            navigation.navigate('orderDetail', {
                 data: { 'order_id': goalId }
             })
         } else {

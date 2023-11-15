@@ -200,7 +200,7 @@ export default function Reports(props) {
                 setApiLoading(false);
             }
         } catch (error) {
-            console.log(api, 'error |', error);
+            // console.log(api, 'error |', error);
         }
     }
 
