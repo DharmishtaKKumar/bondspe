@@ -95,7 +95,8 @@ export default function Webview(props) {
                 data: { 'order_id': goalId }
             })
         } else {
-            navigation.replace('home');
+            navigation.popToTop();
+            navigation.navigate('home');
         }
         setPaymentSuccesModalStatus(false);
     };

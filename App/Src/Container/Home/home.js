@@ -18,7 +18,7 @@ import Toast from 'react-native-toast-message';
 // manual import
 import { Store } from '../../../Store';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
-import { SectionTitle, } from '../../Components/FormElement';
+import { SectionTitle } from '../../Components/FormElement';
 import { WelcomeModal, IndexFundModal } from '../../Components/Modal';
 import { FundCard, GoalCard, MfCard, KYCCard, InvestmentSummaryCard, KYCStatusCard, ImportFundCard } from '../../Components/Cards';
 import { HomeBanner, Statusbar } from '../../Components/Banner';
@@ -55,16 +55,12 @@ export default function Home() {
     const [investmentData, setInvestmentData] = useState(); // investment data
     const [notificationCount, setNotificationCount] = useState(Store.getState().Reducer.NOTIFICATION_COUNT);
 
-    // initial get signup progress data
-    useEffect(() => {
-        _signupProgress();
-    }, []);
-
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
             setPageLoadingStatus(true);
             _getInitialHomeData();
+            _signupProgress();      // initial get signup progress data
         })
         return subscribe;
     }, [isFocused]);
@@ -91,6 +87,7 @@ export default function Home() {
     // get signup progress
     async function _signupProgress() {
         let update_signup_progress = await _getSignupProgress();
+        console.log('update_signup_progress |', update_signup_progress);
         setKycStatus(update_signup_progress.data.kyc_data.is_kyc_compliant);
     }
 
