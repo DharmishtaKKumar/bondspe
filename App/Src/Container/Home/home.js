@@ -8,7 +8,7 @@
 
 import React, { useState, useEffect, Fragment } from 'react';
 import { useSelector } from 'react-redux';
-import { View, Text, FlatList, ScrollView, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image, ActivityIndicator } from 'react-native';
+import { View, Text, FlatList, ScrollView, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image, ActivityIndicator, LogBox } from 'react-native';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Orientation from 'react-native-orientation-locker';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
@@ -68,6 +68,8 @@ export default function Home() {
         })
         return subscribe;
     }, [isFocused]);
+
+   
 
     // Callback  - check_network_status
     useEffect(() => {
@@ -186,15 +188,14 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
-            // console.log('res ===> ', JSON.stringify(response));
 
             if (response.status_code == 200) {
                 let data = response.data;
                 let kyc_data = response.data.kyc;
 
                 // update variables
-                setGoalList(data.goal);
                 setFundList(data.fund_list);
+                setGoalList(data.goal);
                 setBannerData(data.banner_data);
                 setPendingGoalList(data.pending_goal);
                 setMutualFundList(data.mf_categories);
@@ -206,7 +207,6 @@ export default function Home() {
 
                 // update kyc-status if it's not empty
                 if (Object.keys(kyc_data).length != 0) {
-
                     setKycData(kyc_data);
                 };
 
@@ -219,6 +219,7 @@ export default function Home() {
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
+            console.log('this is last render');
             setPageLoadingStatus(false);
 
         } catch (error) {
@@ -392,37 +393,42 @@ export default function Home() {
                             </View>
 
                             {/* explore top funds */}
-                            <View style={[Styles.marginTop24]}>
-                                <SectionTitle title={'Explore top fund’s'} />
-                                <View style={[Styles.fullWidth]}>
-                                    <FlatList data={fundList}
-                                        bounces={false}
-                                        showsVerticalScrollIndicator={false}
-                                        showsHorizontalScrollIndicator={false}
-                                        keyboardShouldPersistTaps={'always'}
-                                        horizontal={true}
-                                        overScrollMode={'never'}
-                                        keyExtractor={(item, i) => `key-${i}`}
-                                        contentContainerStyle={[Styles.paddingHorizontal16]}
-                                        renderItem={({ item }) => {
-                                            return (
-                                                <FundCard data={item}
-                                                    type={2}
-                                                    lastItem={fundList.length == item.id} />
-                                            )
-                                        }} />
+                            {
+                                (fundList) &&
+                                <View style={[Styles.marginTop24]}>
+                                    <SectionTitle title={'Explore top fund’s'} />
+                                    <View style={[Styles.fullWidth]}>
+                                        <FlatList data={fundList}
+                                            bounces={false}
+                                            showsVerticalScrollIndicator={false}
+                                            showsHorizontalScrollIndicator={false}
+                                            keyboardShouldPersistTaps={'always'}
+                                            initialNumToRender={2}
+                                            horizontal={true}
+                                            overScrollMode={'never'}
+                                            keyExtractor={(item, i) => `key-${i}`}
+                                            contentContainerStyle={[Styles.paddingHorizontal16]}
+                                            renderItem={({ item }) => {
+                                                return (
+                                                    <FundCard data={item}
+                                                        type={2}
+                                                        lastItem={fundList.length == item.id} />
+                                                )
+                                            }} />
 
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginTop16]}>
-                                        <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
-                                            See all
-                                        </Text>
-                                        <Icon name={'back-arrow'}
-                                            color={COLORS.BLACK}
-                                            style={[Styles.fontSize10, Styles.marginLeft8, Styles.transForm180]} />
-                                    </TouchableOpacity>
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginTop16]}>
+                                            <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
+                                                See all
+                                            </Text>
+                                            <Icon name={'back-arrow'}
+                                                color={COLORS.BLACK}
+                                                style={[Styles.fontSize10, Styles.marginLeft8, Styles.transForm180]} />
+                                        </TouchableOpacity>
+                                    </View>
                                 </View>
-                            </View>
+
+                            }
 
                             {/* learn card */}
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}

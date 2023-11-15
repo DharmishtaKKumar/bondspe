@@ -110,6 +110,7 @@ export default function ManageNominee(props) {
     }
 
     //handling the otp modal
+    // function _handleNomineeOtpModal(status, otp) {
     function _handleNomineeOtpModal(otp) {
         setNomineeAvlOtp(false);
         _nomineeUpdate(otp);

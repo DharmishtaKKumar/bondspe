@@ -29,10 +29,12 @@ import VerifyRedeemOTPModal from "./verify-redeem-otp";
 import PortfolioModal from "./portfolio";
 import ExternalFundOtp from "./externalfund-otp";
 import BasketInfoModal from "./basket-info";
+import CancelSIPModal from "./cancel-SIP";
 
 export {
     WelcomeModal, AMCFilterModal, FundSortModal, FundMangerModal, SIPDatesModal, OrderStatusModal,
     CustomCalender, OrderFilterModal, IndexFundModal, HoldingsFilterModal, Occupation, IncomeSource, Country, State, AddressProof
-    , AccountProof, RelationModal, KYCStatusModal,TaxProofModal,VerifyRedeemOTPModal,  PortfolioModal, ExternalFundOtp,BasketInfoModal
+    , AccountProof, RelationModal, KYCStatusModal,TaxProofModal,VerifyRedeemOTPModal,  PortfolioModal, ExternalFundOtp,BasketInfoModal,
+    CancelSIPModal
 }
 

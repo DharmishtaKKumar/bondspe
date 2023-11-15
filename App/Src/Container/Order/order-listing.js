@@ -36,7 +36,7 @@ const TAB = [{
 export default function OrdersListing(props) {
 
     // useState variable
-    const [pageLoading, setPageLoadingStatus] = useState(true);
+    const [pageLoading, setPageLoadingStatus] = useState(false);
     const [apiLoading, setAPILoadingStatus] = useState(true);
     const [loader, setLoader] = useState(true);
     const [selectedTab, setSelectedTab] = useState(0);
@@ -54,7 +54,7 @@ export default function OrdersListing(props) {
     const [orderTypes, setOrderTypes] = useState([]);
 
     useEffect(() => {
-        setPageLoadingStatus(true);
+        // setPageLoadingStatus(true);
         _getOrderList();
         _getFilterData();
         let default_type = (props.route.params?.type) ? props.route.params.type : 'Goal';
@@ -68,15 +68,13 @@ export default function OrdersListing(props) {
     }, []);
 
     useEffect(() => {
-        console.log('pageLoading :: ',pageLoading)
         if (!pageLoading) {
             setPageLoadingStatus(true);
             _getOrderList();
-            // setSelectedFilterId(null);
         }
     }, [selectedTab]);
 
- 
+
     useEffect(() => {
         if (footerLoader == false && selectedFilterId != null) {
             _getOrderList();
@@ -95,19 +93,21 @@ export default function OrdersListing(props) {
     //handling the selection of tab
     const _handleSelectTab = (id) => {
         if (id != selectedTab) {
+            setLoader(true);
+            if (selectedTab == 0) {
+                goalOrderList.length = 0;
+                setGoalOrderList([]);
+            } else if (selectedTab == 1) {
+                basketOrderList.length = 0;
+                setBasketOrderList([]);
+            } else {
+                fundOrderList.length = 0;
+                setFundOrderList([]);
+            }
             setPageNum(0);
-            setPageLoadingStatus(true);
             setOrderTypes([]);
             setPaymentStatus([]);
             setEndReached(false);
-            goalOrderList.length = 0;
-            setGoalOrderList([]);
-
-            basketOrderList.length = 0;
-            setBasketOrderList([]);
-
-            fundOrderList.length = 0;
-            setFundOrderList([]);
             setSelectedTab(id);
         }
     }
@@ -117,18 +117,22 @@ export default function OrdersListing(props) {
         setFilterModalVisible(status);
     }
 
-    const _handleChangeFilter = (selected_list) => {
-        setPageLoadingStatus(true);
+    // handle change filter
+    const _handleChangeFilter = (payment_status, order_type) => {
+        if (selectedTab == 0) {
+            goalOrderList.length = 0;
+            setGoalOrderList([]);
+        } else if (selectedTab == 1) {
+            basketOrderList.length = 0;
+            setBasketOrderList([]);
+        } else {
+            fundOrderList.length = 0;
+            setFundOrderList([]);
+        }
+        setLoader(true);
         setEndReached(false);
-        goalOrderList.length = 0;
-        setGoalOrderList([]);
-        basketOrderList.length = 0;
-        setBasketOrderList([]);
-        fundOrderList.length = 0;
-        setFundOrderList([]);
-        // setSelectedFilterId([...selected_list]);
-        setOrderTypes([...selected_list.order_type]);
-        setPaymentStatus([...selected_list.payment_status]);
+        setOrderTypes([...order_type]);
+        setPaymentStatus([...payment_status]);
         setPageNum(0);
     };
 
@@ -153,8 +157,6 @@ export default function OrdersListing(props) {
         } else {
             investment_type = 1;// MF
         }
-
-
         let is_get = false;
         let api = 'order/list';
         let params = {
@@ -163,12 +165,9 @@ export default function OrdersListing(props) {
             type: orderTypes,
             page_num: pageNum
         };
-
-
         try {
-
             let response = await Service(is_get, api, params);
-            // console.log('order listing new type ::=>', { params }, JSON.stringify(response));
+            
             if (response.status_code == 200) {
                 let order_data = response.data;
                 if (selectedTab == 0) {
@@ -183,17 +182,14 @@ export default function OrdersListing(props) {
                 }
                 setEndReached(false);
                 setFooterLoaderStatus(false);
-                setPageLoadingStatus(false);
             } else if (response.status_code == 400) {
                 setEndReached(true);
                 setFooterLoaderStatus(false);
-                setPageLoadingStatus(false);
             }
             setLoader(false);
         } catch (err) {
             // console.log('Something went wrong while fetching data. ', err, "k");
             setFooterLoaderStatus(false);
-            setPageLoadingStatus(false);
             setLoader(false);
         }
     };
@@ -204,11 +200,8 @@ export default function OrdersListing(props) {
         let is_get = true;
         let api = 'order/filter-data';
         let params = null
-
-
         try {
             let response = await Service(is_get, api, params);
-            console.log("order-filter-dat ||", JSON.stringify(response, params));
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -216,7 +209,6 @@ export default function OrdersListing(props) {
                 setOrderFilterData(data)
                 setAPILoadingStatus(false);
             } else if (response.status_code == 400) {
-                // Toast.show({ type: 'failure', text1: response.message });
                 setAPILoadingStatus(false);
             }
         } catch (err) {
@@ -236,6 +228,7 @@ export default function OrdersListing(props) {
             <CustomHeader type={1}
                 label={"Orders"} />
 
+            {/* investment type tab */}
             <View>
                 <CustomTab data={TAB}
                     spaceAround={true}
@@ -250,13 +243,13 @@ export default function OrdersListing(props) {
                         <ActivityIndicator color={COLORS.BLUE}
                             size={CONSTANTS.Width24} />
                     </View>
-                    :
-                    <>
+                :
+                    <Fragment>
                         {
-                            true &&
+                            ((selectedTab == 0 && goalOrderList.length != 0) || (selectedTab == 1 && basketOrderList.length != 0) || (selectedTab == 2 && fundOrderList.length != 0)) &&
                             <View style={[Styles.paddingTop32, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween, Styles.paddingBottom4]}>
                                 <Text style={[Styles.fontSize16, Styles.paddingTop2, Styles.poppinsMedium, Styles.lineHeight25, Styles.colorBlack]}>
-                                    Recent orders
+                                    Recent orders{ }
                                 </Text>
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                     onPress={() => _closeFilterModal(true)}
@@ -270,6 +263,7 @@ export default function OrdersListing(props) {
                                         size={CONSTANTS.Width24} />
                                 </TouchableOpacity>
                             </View>
+
                         }
 
                         {
@@ -288,6 +282,7 @@ export default function OrdersListing(props) {
                                                 showsVerticalScrollIndicator={false}
                                                 style={[Styles.flexOne, Styles.paddingTop16]}
                                                 contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
+                                                initialNumToRender={3}
                                                 overScrollMode="never"
                                                 keyExtractor={(item, i) => `key-${i}`}
                                                 onEndReachedThreshold={0.01}
@@ -332,6 +327,7 @@ export default function OrdersListing(props) {
                                                     showsVerticalScrollIndicator={false}
                                                     style={[Styles.flexOne, Styles.paddingTop16]}
                                                     contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
+                                                    initialNumToRender={3}
                                                     overScrollMode="never"
                                                     keyExtractor={(item, i) => `key-${i}`}
                                                     onEndReachedThreshold={0.01}
@@ -375,6 +371,7 @@ export default function OrdersListing(props) {
                                                     style={[Styles.flexOne, Styles.paddingTop16]}
                                                     contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
                                                     onEndReachedThreshold={0.01}
+                                                    initialNumToRender={3}
                                                     onEndReached={() => {
                                                         _handlePagination();
                                                     }}
@@ -382,10 +379,10 @@ export default function OrdersListing(props) {
                                                     keyExtractor={(item, i) => `key-${i}`}
                                                     renderItem={({ item, index }) => {
                                                         return (
-                                                            <View style={[Styles.flexOne]}>
+                                                            // <View style={[Styles.flexOne]}>
                                                                 <OrderCard data={item}
                                                                     fund={true} />
-                                                            </View>
+                                                            // </View>
                                                         )
                                                     }}
                                                     ListEmptyComponent={() => {
@@ -413,7 +410,7 @@ export default function OrdersListing(props) {
                                     }
                                 </View>
                         }
-                    </>
+                    </Fragment>
             }
 
             {/* order filter modal*/}

@@ -65,14 +65,14 @@ export default function InvestedMf(props) {
 
         try {
             let response = await Service(get, api, params);
+            // console.log("dash-details ||",{params}, JSON.stringify(response));
             if (response.status_code == 200) {
                 setFundSummary(response.data);
+                setPageLoadingStatus(false);
             } else {
-
+                console.log("failed |", response.message);
             }
-            setPageLoadingStatus(false);
         } catch (err) {
-            // console.log('err', err);
             setPageLoadingStatus(false);
         }
     }
