@@ -55,7 +55,7 @@ export default function Portfolio(props) {
     const [holdingsModalVisible, setHoldingsModalVisible] = useState(false);
     const [portfolioModalVisible, setPortfolioModalVisible] = useState(false);
     const [selectedId, setSelectedId] = useState(null);
-    const [activeName, setActiveName] = useState(PORTFOLIO_FILTER[0].id);
+    const [activeName, setActiveName] = useState(PORTFOLIO_FILTER[0].name);
     const [typeId, setTypeId] = useState(null);
     const [holdingData, setHoldingData] = useState([]);
     const [userStatus, setUserStatus] = useState('');
@@ -69,7 +69,7 @@ export default function Portfolio(props) {
             _getProfile();
             if (Store.getState().Reducer.USER_TOKEN != null) {
                 _getDashboard();
-                _getHoldingData(typeId);
+                // _getHoldingData(typeId);
             } else {
                 // setPageLoadingStatus(false);
             }
@@ -177,7 +177,6 @@ export default function Portfolio(props) {
             
             
             if (response.status_code == 200) {
-                console.log(response.data);
                 setUserStatus(response.data.signup_progress_status);
             } else {
                 // response fail with 400, 401, etc
@@ -200,7 +199,7 @@ export default function Portfolio(props) {
 
         try {
             let response = await Service(get, api, params);
-
+            
             if (response.status_code == 200) {
                 let data = response.data;
                 setDashboardSummary(data.summary);
@@ -219,6 +218,7 @@ export default function Portfolio(props) {
 
     // API - Dashboard Holdings
     async function _getHoldingData(type) {
+        setHoldingDataLoadingStatus(true);
         let get = false;
         let api = 'dashboard/holdings';
         let params = {
@@ -360,8 +360,8 @@ export default function Portfolio(props) {
                                         {/* portfolio card */}
                                         <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
                                             {
-                                                (holdingDataLoading) && true ?
-                                                    <View style={[Styles.flexGrowOne, Styles.center]}>
+                                                (holdingDataLoading) ?
+                                                    <View style={[Styles.flexGrowOne, Styles.center, Styles.paddingTop76]}>
                                                         <ActivityIndicator color={COLORS.BLUE}
                                                             size={CONSTANTS.Width24} />
                                                     </View>
@@ -371,6 +371,7 @@ export default function Portfolio(props) {
                                                         overScrollMode={'never'}
                                                         style={[Styles.flexOne]}
                                                         contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom64]}
+                                                        initialNumToRender={3}
                                                         showsVerticalScrollIndicator={false}
                                                         keyExtractor={(item, i) => `key-${i}`}
                                                         renderItem={({ item, index }) => {

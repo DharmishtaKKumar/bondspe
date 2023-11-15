@@ -67,6 +67,13 @@ export default function OrdersListing(props) {
         }
     }, []);
 
+    useEffect(() => {
+        if (!pageLoading) {
+            setPageLoadingStatus(true);
+            _getOrderList();
+        }
+    }, [selectedTab]);
+
 
     useEffect(() => {
         if (footerLoader == false && selectedFilterId != null) {
@@ -160,7 +167,7 @@ export default function OrdersListing(props) {
         };
         try {
             let response = await Service(is_get, api, params);
-            console.log('this is response data ::=>', params, response);
+            
             if (response.status_code == 200) {
                 let order_data = response.data;
                 if (selectedTab == 0) {
@@ -195,7 +202,6 @@ export default function OrdersListing(props) {
         let params = null
         try {
             let response = await Service(is_get, api, params);
-            console.log("order-filter-dat ||", JSON.stringify(response, params));
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -203,7 +209,6 @@ export default function OrdersListing(props) {
                 setOrderFilterData(data)
                 setAPILoadingStatus(false);
             } else if (response.status_code == 400) {
-                // Toast.show({ type: 'failure', text1: response.message });
                 setAPILoadingStatus(false);
             }
         } catch (err) {
@@ -238,7 +243,7 @@ export default function OrdersListing(props) {
                         <ActivityIndicator color={COLORS.BLUE}
                             size={CONSTANTS.Width24} />
                     </View>
-                    :
+                :
                     <Fragment>
                         {
                             ((selectedTab == 0 && goalOrderList.length != 0) || (selectedTab == 1 && basketOrderList.length != 0) || (selectedTab == 2 && fundOrderList.length != 0)) &&
@@ -261,141 +266,150 @@ export default function OrdersListing(props) {
 
                         }
 
-
-                        <View style={[Styles.flexGrowOne, Styles.paddingTop16]}>
-                            {
-                                (selectedTab == 0) ?
-                                    <FlatList data={goalOrderList}
-                                        bounces={false}
-                                        showsHorizontalScrollIndicator={false}
-                                        showsVerticalScrollIndicator={false}
-                                        style={[Styles.flexOne, Styles.paddingTop16]}
-                                        contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
-                                        overScrollMode="never"
-                                        keyExtractor={(item, i) => `key-${i}`}
-                                        onEndReachedThreshold={0.01}
-                                        onEndReached={() => {
-                                            _handlePagination();
-                                        }}
-                                        renderItem={({ item, index }) => {
-                                            return (
-                                                <View style={[Styles.flexOne]}>
-                                                    <OrderCard data={item}
-                                                        icon={true} />
-                                                </View>
-                                            )
-                                        }}
-                                        ListEmptyComponent={() => {
-                                            return (
-                                                <View style={[Styles.flexGrowOne]}>
-                                                    <EmptyScreen
-                                                        image={require("../../../Assets/images/empty_screen.png")}
-                                                        title={"No result found !"}
-                                                        message={"You haven't invested in any goals"} />
-                                                </View>
-                                            )
-                                        }}
-                                        ListFooterComponent={() => {
-                                            return (
-                                                <Fragment>
-                                                    {
-                                                        (footerLoader == true) &&
-                                                        <View style={[Styles.marginTop16, Styles.marginBottom16]}>
-                                                            <ActivityIndicators />
+                        {
+                            (pageLoading) ?
+                                <View style={[Styles.flexGrowOne, Styles.center]}>
+                                    <ActivityIndicator color={COLORS.BLUE}
+                                        size={CONSTANTS.Width24} />
+                                </View>
+                                :
+                                <View style={[Styles.flexGrowOne, Styles.paddingTop16]}>
+                                    {
+                                        (selectedTab == 0) ?
+                                            <FlatList data={goalOrderList}
+                                                bounces={false}
+                                                showsHorizontalScrollIndicator={false}
+                                                showsVerticalScrollIndicator={false}
+                                                style={[Styles.flexOne, Styles.paddingTop16]}
+                                                contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
+                                                initialNumToRender={3}
+                                                overScrollMode="never"
+                                                keyExtractor={(item, i) => `key-${i}`}
+                                                onEndReachedThreshold={0.01}
+                                                onEndReached={() => {
+                                                    _handlePagination();
+                                                }}
+                                                renderItem={({ item, index }) => {
+                                                    return (
+                                                        <View style={[Styles.flexOne]}>
+                                                            <OrderCard data={item}
+                                                                icon={true} />
                                                         </View>
-                                                    }
-                                                </Fragment>
-                                            )
-                                        }} />
-                                    :
-                                    (selectedTab == 1) ?
-                                        <FlatList data={basketOrderList}
-                                            bounces={false}
-                                            showsHorizontalScrollIndicator={false}
-                                            showsVerticalScrollIndicator={false}
-                                            style={[Styles.flexOne, Styles.paddingTop16]}
-                                            contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
-                                            overScrollMode="never"
-                                            keyExtractor={(item, i) => `key-${i}`}
-                                            onEndReachedThreshold={0.01}
-                                            onEndReached={() => {
-                                                _handlePagination();
-                                            }}
-                                            renderItem={({ item, index }) => {
-                                                return (
-                                                    <View style={[Styles.flexOne]}>
-                                                        <OrderCard data={item} />
-                                                    </View>
-                                                )
-                                            }}
-                                            ListEmptyComponent={() => {
-                                                return (
-                                                    <View style={[Styles.flexGrowOne]}>
-                                                        <EmptyScreen
-                                                            image={require("../../../Assets/images/empty_screen.png")}
-                                                            title={"No result found !"}
-                                                            message={"You haven't invested in any baskets"} />
-                                                    </View>
-                                                )
-                                            }}
-                                            ListFooterComponent={() => {
-                                                return (
-                                                    <Fragment>
-                                                        {
-                                                            (footerLoader == true) &&
-                                                            <View style={[Styles.marginTop16, Styles.marginBottom16]}>
-                                                                <ActivityIndicators />
+                                                    )
+                                                }}
+                                                ListEmptyComponent={() => {
+                                                    return (
+                                                        <View style={[Styles.flexGrowOne]}>
+                                                            <EmptyScreen
+                                                                image={require("../../../Assets/images/empty_screen.png")}
+                                                                title={"No result found !"}
+                                                                message={"You haven't invested in any goals"} />
+                                                        </View>
+                                                    )
+                                                }}
+                                                ListFooterComponent={() => {
+                                                    return (
+                                                        <Fragment>
+                                                            {
+                                                                (footerLoader == true) &&
+                                                                <View style={[Styles.marginTop16, Styles.marginBottom16]}>
+                                                                    <ActivityIndicators />
+                                                                </View>
+                                                            }
+                                                        </Fragment>
+                                                    )
+                                                }} />
+                                            :
+                                            (selectedTab == 1) ?
+                                                <FlatList data={basketOrderList}
+                                                    bounces={false}
+                                                    showsHorizontalScrollIndicator={false}
+                                                    showsVerticalScrollIndicator={false}
+                                                    style={[Styles.flexOne, Styles.paddingTop16]}
+                                                    contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
+                                                    initialNumToRender={3}
+                                                    overScrollMode="never"
+                                                    keyExtractor={(item, i) => `key-${i}`}
+                                                    onEndReachedThreshold={0.01}
+                                                    onEndReached={() => {
+                                                        _handlePagination();
+                                                    }}
+                                                    renderItem={({ item, index }) => {
+                                                        return (
+                                                            <View style={[Styles.flexOne]}>
+                                                                <OrderCard data={item} />
                                                             </View>
-                                                        }
-                                                    </Fragment>
-                                                )
-                                            }} />
-                                        :
-                                        <FlatList data={fundOrderList}
-                                            bounces={false}
-                                            showsHorizontalScrollIndicator={false}
-                                            showsVerticalScrollIndicator={false}
-                                            style={[Styles.flexOne, Styles.paddingTop16]}
-                                            contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
-                                            onEndReachedThreshold={0.01}
-                                            onEndReached={() => {
-                                                _handlePagination();
-                                            }}
-                                            overScrollMode="never"
-                                            keyExtractor={(item, i) => `key-${i}`}
-                                            renderItem={({ item, index }) => {
-                                                return (
-                                                    <View style={[Styles.flexOne]}>
-                                                        <OrderCard data={item}
-                                                            fund={true} />
-                                                    </View>
-                                                )
-                                            }}
-                                            ListEmptyComponent={() => {
-                                                return (
-                                                    <View style={[Styles.flexGrowOne]}>
-                                                        <EmptyScreen
-                                                            image={require("../../../Assets/images/empty_screen.png")}
-                                                            title={"No result found !"}
-                                                            message={"You haven't invested in any mutual funds"} />
-                                                    </View>
-                                                )
-                                            }}
-                                            ListFooterComponent={() => {
-                                                return (
-                                                    <Fragment>
-                                                        {
-                                                            (footerLoader == true) &&
-                                                            <View style={[Styles.marginTop16, Styles.marginBottom16]}>
-                                                                <ActivityIndicators />
+                                                        )
+                                                    }}
+                                                    ListEmptyComponent={() => {
+                                                        return (
+                                                            <View style={[Styles.flexGrowOne]}>
+                                                                <EmptyScreen
+                                                                    image={require("../../../Assets/images/empty_screen.png")}
+                                                                    title={"No result found !"}
+                                                                    message={"You haven't invested in any baskets"} />
                                                             </View>
-                                                        }
-                                                    </Fragment>
-                                                )
-                                            }} />
-                            }
-                        </View>
-
+                                                        )
+                                                    }}
+                                                    ListFooterComponent={() => {
+                                                        return (
+                                                            <Fragment>
+                                                                {
+                                                                    (footerLoader == true) &&
+                                                                    <View style={[Styles.marginTop16, Styles.marginBottom16]}>
+                                                                        <ActivityIndicators />
+                                                                    </View>
+                                                                }
+                                                            </Fragment>
+                                                        )
+                                                    }} />
+                                                :
+                                                <FlatList data={fundOrderList}
+                                                    bounces={false}
+                                                    showsHorizontalScrollIndicator={false}
+                                                    showsVerticalScrollIndicator={false}
+                                                    style={[Styles.flexOne, Styles.paddingTop16]}
+                                                    contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
+                                                    onEndReachedThreshold={0.01}
+                                                    initialNumToRender={3}
+                                                    onEndReached={() => {
+                                                        _handlePagination();
+                                                    }}
+                                                    overScrollMode="never"
+                                                    keyExtractor={(item, i) => `key-${i}`}
+                                                    renderItem={({ item, index }) => {
+                                                        return (
+                                                            // <View style={[Styles.flexOne]}>
+                                                                <OrderCard data={item}
+                                                                    fund={true} />
+                                                            // </View>
+                                                        )
+                                                    }}
+                                                    ListEmptyComponent={() => {
+                                                        return (
+                                                            <View style={[Styles.flexGrowOne]}>
+                                                                <EmptyScreen
+                                                                    image={require("../../../Assets/images/empty_screen.png")}
+                                                                    title={"No result found !"}
+                                                                    message={"You haven't invested in any mutual funds"} />
+                                                            </View>
+                                                        )
+                                                    }}
+                                                    ListFooterComponent={() => {
+                                                        return (
+                                                            <Fragment>
+                                                                {
+                                                                    (footerLoader == true) &&
+                                                                    <View style={[Styles.marginTop16, Styles.marginBottom16]}>
+                                                                        <ActivityIndicators />
+                                                                    </View>
+                                                                }
+                                                            </Fragment>
+                                                        )
+                                                    }} />
+                                    }
+                                </View>
+                        }
                     </Fragment>
             }
 
