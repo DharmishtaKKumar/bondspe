@@ -69,7 +69,13 @@ export default function Home() {
         return subscribe;
     }, [isFocused]);
 
-   
+    useEffect(() => {
+        const unSubscribe = navigation.addListener('focus', () => {
+            _getUserData();
+            _notificationCount();
+        });
+        return unSubscribe;
+    }, [navigation]);
 
     // Callback  - check_network_status
     useEffect(() => {
@@ -139,20 +145,9 @@ export default function Home() {
         navigation.navigate('portfolio');
     }
 
-    useEffect(() => {
-        const unSubscribe = navigation.addListener('focus', () => {
-            _getUserData();
-            _notificationCount();
-        });
-        return unSubscribe;
-    }, [navigation]);
-
-
     const _getUserData = async () => {
         await _getGeneralData();
     };
-
-
 
     // handel kyc navigation
     function _handleKycNavigation(type) {
@@ -219,7 +214,6 @@ export default function Home() {
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
-            console.log('this is last render');
             setPageLoadingStatus(false);
 
         } catch (error) {

@@ -10,6 +10,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, Image, TouchableOpacity, SafeAreaView, ScrollView, ActivityIndicator } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import Toast from 'react-native-toast-message';
 
 // manual import 
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
@@ -70,7 +71,7 @@ export default function InvestedMf(props) {
                 setFundSummary(response.data);
                 setPageLoadingStatus(false);
             } else {
-                console.log("failed |", response.message);
+                Toast.show({ type: 'failure', text1: response.message });
             }
         } catch (err) {
             setPageLoadingStatus(false);
