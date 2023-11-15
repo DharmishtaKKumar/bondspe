@@ -226,7 +226,7 @@ function FundDetail(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params, auth_token);
-            // console.log(api, 'response |', JSON.stringify(response.data.fund_manager));
+            // console.log(api, 'response |', JSON.stringify(response.data));
             if (response.status_code == 200) {
                 setFundData(response.data);
                 setFundManager(response.data.fund_manager);
@@ -428,39 +428,35 @@ function FundDetail(props) {
                 </View>
 
                 {/* fund manager */}
-                <View style={[Styles.paddingTop16]}>
-                    <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack]}>
-                        Fund Managers
-                    </Text>
+                {
+                    (fundManger.length > 0) &&
+                        <View style={[Styles.paddingTop16]}>
+                            <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack]}>
+                                Fund Managers
+                            </Text>
 
-                    <View style={[Styles.paddingTop16, Styles.marginTop16, Styles.paddingHorizontal16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}>
-                        <FlatList data={fundManger}
-                            showsHorizontalScrollIndicator={false}
-                            keyExtractor={(item, i) => `key-${i}`}
-                            overScrollMode={'never'}
-                            renderItem={({ item, index }) => {
-                                return (
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        // onPress={() => _handleFundMangerModalVisible(item)}
-                                        style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
-                                        <View style={[Styles.column]}>
-                                            <Text style={[Styles.fontSize14, Styles.paddingBottom4, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlack]}>
-                                                {/* {item.name} */}
-                                                {item}
-                                            </Text>
-                                            {/* <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorLightBlack]}>
-                                                {item.date}
-                                            </Text> */}
-                                        </View>
-                                        {/* <Icon name={'child-arrow'}
-                                            size={CONSTANTS.Width24}
-                                            style={[Styles.colorBlack, Styles.transForm270]} /> */}
-                                    </TouchableOpacity>
-                                )
-                            }}
-                        />
-                    </View>
-                </View>
+                            <View style={[Styles.paddingTop16, Styles.marginTop16, Styles.paddingHorizontal16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}>
+                                <FlatList data={fundManger}
+                                    showsHorizontalScrollIndicator={false}
+                                    keyExtractor={(item, i) => `key-${i}`}
+                                    overScrollMode={'never'}
+                                    renderItem={({ item, index }) => {
+                                        return (
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                // onPress={() => _handleFundMangerModalVisible(item)}
+                                                style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
+                                                <View style={[Styles.column]}>
+                                                    <Text style={[Styles.fontSize14, Styles.paddingBottom4, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlack]}>
+                                                        {item}
+                                                    </Text>
+                                                </View>
+                                            </TouchableOpacity>
+                                        )
+                                    }}
+                                />
+                            </View>
+                        </View>
+                }
             </View>
         )
     }
