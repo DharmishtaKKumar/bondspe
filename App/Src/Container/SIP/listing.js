@@ -20,8 +20,7 @@ import { EmptyScreen } from "../../Components/EmptyScreen";
 import { Statusbar } from "../../Components/Banner";
 
 // tab data
-const TAB_DATA = [
-    {
+const TAB_DATA = [{
         id: 0,
         label: 'Active'
     },
@@ -112,7 +111,7 @@ export default function Listing() {
             setPageLoadingStatus(false);
         } catch (err) {
             setPageLoadingStatus(false);
-            console.log('err', err);
+            // console.log('err', err);  
         }
     };
 
@@ -136,7 +135,7 @@ export default function Listing() {
             setPageLoadingStatus(false);
         } catch (err) {
             setPageLoadingStatus(false);
-            console.log('err', err);
+            // console.log('err', err);  
         }
     };
 
@@ -191,7 +190,7 @@ export default function Listing() {
             }
         } catch (err) {
             setPageLoadingStatus(false);
-            console.log('err', err);
+            // console.log('err', err);  
         }
     };
 

@@ -67,17 +67,6 @@ export default function ManageNominee(props) {
     //handling update button
     const _handleUpdateNominee = () => {
         setNomineeAvlOtp(true);
-        // _nomineeAvaliable();
-        // _verifyOtpUpdate();
-        // setNomineeAvlOtp(true)
-
-
-        // navigation.navigate('home')
-        // Show verify-redeem-otp modal
-        // pass type and data  {is_nominee_available : false}
-        // call upsert-nominee API 
-        // show error or success in toast
-        // close the modal/screen and call profile API
     }
 
     //handling add nominee button
@@ -121,7 +110,8 @@ export default function ManageNominee(props) {
     }
 
     //handling the otp modal
-    function _handleNomineeOtpModal(status, otp) {
+    // function _handleNomineeOtpModal(status, otp) {
+    function _handleNomineeOtpModal(otp) {
         setNomineeAvlOtp(false);
         _nomineeUpdate(otp);
     }
@@ -139,9 +129,8 @@ export default function ManageNominee(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log('response????', response, { params });
+            console.log('response', response, { params });
             if (response.status_code == 200) {
-                setNomineeAvlOtp(true);
                 Toast.show({ type: 'success', text1: response.message });
                 const profile = await _getProfile();
                 setSuccessUpdate(true);
@@ -151,7 +140,6 @@ export default function ManageNominee(props) {
                 setFailureUpdate(true);
             }
         } catch (err) {
-            // console.log('err', err);
             setApiLoading(false);
             setFailureUpdate(true);
         }
@@ -170,7 +158,7 @@ export default function ManageNominee(props) {
                 label={"Manage nominee"} />
 
             {
-                screenLoading == false ?
+                (screenLoading == false) ?
 
                     <ScrollView bounces={false}
                         overScrollMode={'never'}
@@ -308,7 +296,7 @@ export default function ManageNominee(props) {
             }
 
             {
-                screenLoading == false &&
+                (screenLoading == false) &&
                 <View>
                     {
                         (nomineeOpition == 1) ?

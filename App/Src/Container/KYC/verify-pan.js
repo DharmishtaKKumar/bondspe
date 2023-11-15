@@ -129,8 +129,7 @@ export default function VerifyPan(props) {
             }
             setApiLoading(false);
         } catch (error) {
-            console.log('api error')
-
+            // console.log('api error')
         }
 
     }

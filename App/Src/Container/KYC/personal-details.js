@@ -578,7 +578,7 @@ export default function PersonalDetails(props) {
                 Toast.show({ type: 'failure', text1: response.message });
             }
         } catch (error) {
-            console.log('api error')
+            // console.log('api error')
         }
     }
 
@@ -642,7 +642,7 @@ export default function PersonalDetails(props) {
             }
             setApiLoading(false);
         } catch (error) {
-            console.log('api error', error)
+            // console.log('api error', error)
         }
 
     }

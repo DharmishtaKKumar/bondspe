@@ -24,6 +24,7 @@ import { HoldingsFilterModal, PortfolioModal } from "../../Components/Modal";
 import { TabHeader } from "../../Components/Header";
 import { EmptyScreen } from "../../Components/EmptyScreen";
 import { Store } from "../../../Store";
+import { loadAndroidRawResource } from "react-native-svg/lib/typescript/LocalSvg";
 
 
 const PORTFOLIO_FILTER = [
@@ -60,7 +61,6 @@ export default function Portfolio(props) {
     const [holdingData, setHoldingData] = useState([]);
     const [userStatus, setUserStatus] = useState('');
 
-    // console.log('activename...', selectedId);
 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -118,7 +118,6 @@ export default function Portfolio(props) {
 
     const _handlePortfolio = (type, data) => {
 
-        console.log('redeem data type ::=>', data.type);
         let investment_type = data.type;
         if (type === 1) {   // type={1} => DETAIL-PAGE
             if (investment_type == 'Goal') {  // navigate to dashboard-detail => ['GOAL' || 'BASKET']
@@ -175,7 +174,6 @@ export default function Portfolio(props) {
         try {
             let response= await Service(get, api, params);
             
-            
             if (response.status_code == 200) {
                 setUserStatus(response.data.signup_progress_status);
             } else {
@@ -185,7 +183,7 @@ export default function Portfolio(props) {
 
             setPageLoadingStatus(false);
         } catch (error) {
-            console.log('error_in_'+api, {error});
+            // console.log('error_in_'+api, {error});
             setPageLoadingStatus(false);
         }
     };
@@ -212,7 +210,7 @@ export default function Portfolio(props) {
             setPageLoadingStatus(false);
         } catch (err) {
             setPageLoadingStatus(false);
-            console.log('err', err);
+            // console.log('err', err);
         }
     };
 
@@ -239,7 +237,7 @@ export default function Portfolio(props) {
             setHoldingDataLoadingStatus(false);
         } catch (err) {
             setHoldingDataLoadingStatus(false);
-            console.log('err', err);
+            // console.log('err', err);
         }
     };
 

@@ -353,7 +353,7 @@ export default function PersonalFinance() {
 
             setPageLoadingStatus(false);
         } catch (error) {
-            console.log('error_in_'+api, {error});
+            // console.log('error_in_'+api, {error});
             setPageLoadingStatus(false);
         }
     };
@@ -383,7 +383,7 @@ export default function PersonalFinance() {
                 setApiLoading(false);
             };
         } catch (error) {
-            console.log('error_in_'+api, {error});
+            // console.log('error_in_'+api, {error});
             setApiLoading(false);
         }
     };

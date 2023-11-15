@@ -82,12 +82,12 @@ export default function OrderDetail(props) {
                 setPageLoadingStatus(false);
             }
         } catch (error) {
-            console.log('api error || order/detail');
+            // console.log('api error || order/detail');
             setPageLoadingStatus(false);
         }
     };
 
-    // INLINE COMPONENET for the fund card details
+    // INLINE COMPONENT for the fund card details
     const Details = (props) => {
         return (
             <View style={(props.type) == 1 ? [Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingBottom16] : [Styles.column]}>

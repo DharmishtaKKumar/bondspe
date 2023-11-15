@@ -173,7 +173,7 @@ export default function EditBank(props) {
             }
             setApiLoading(false);
         } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
+            // console.log('Something went wrong while fetching data. ', err);
 
         }
     };
