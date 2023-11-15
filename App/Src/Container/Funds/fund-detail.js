@@ -105,6 +105,7 @@ function FundDetail(props) {
         }
     }, [lumpsum]);
 
+
     // handle fund manager modal show
     const _handleFundMangerModalVisible = (data) => {
         setFundMangerModalVisible(true);
@@ -114,7 +115,15 @@ function FundDetail(props) {
 
     //handling portfolio modal visible
     const _handlePortfolioModalVisible = (status) => {
+        console.log('_handlePortfolioModalVisible', portfolioVisible);
         setPortfolioVisible(status);
+        // if (selectedTab == 0) {
+        //     (portfolioVisible == true) ? setHoldingsData(holdingsData.slice(0, 3)) : setHoldingsData(holdingsData);
+        // } else {
+        //     portfolioVisible == true ? setSectorData(sectorData) : setSectorData(sectorData.slice(0, 3))
+        //     console.log('sectordata', sectorData);
+        //     console.log('slice sector data', sectorData.slice(0,3));
+        // }
     };
 
 
@@ -230,13 +239,13 @@ function FundDetail(props) {
             if (response.status_code == 200) {
                 setFundData(response.data);
                 setFundManager(response.data.fund_manager);
-                setHoldingsData(response.data.portfolio.holdings.slice(0, 6));
-                setSectorData(response.data.portfolio.sector.slice(0, 6));
+                setHoldingsData(response.data.portfolio.holdings);
+                setSectorData(response.data.portfolio.sector);
                 setChartFilterId(response.data.fund_perf_filters[0].filter_type);
                 if (response.data.min_investment?.min_invest_sip != undefined) {
                     setSIP(response.data.min_investment?.min_invest_sip);
                 }
-                
+
                 if (response.data.min_investment?.min_invest != undefined) {
                     setLumpsum(fundData.min_investment?.min_invest);
                 }
@@ -275,8 +284,8 @@ function FundDetail(props) {
         }
     }
 
-    const _handleTenure = (item)=> {
-        if (item.filter_type != chartFilterId) {     
+    const _handleTenure = (item) => {
+        if (item.filter_type != chartFilterId) {
             setChartLoading(true);
             // props.handleFilter(item.filter_type);
             // setSelectedPeriod(item.filter_type);
@@ -310,7 +319,7 @@ function FundDetail(props) {
 
                                 :
                                 <View>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight22,Styles.colorLiteLightGrey, (props.title == 'NAV') ? [Styles.interRegular]: [Styles.poppinsRegular]]}>
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.colorLiteLightGrey, (props.title == 'NAV') ? [Styles.interRegular] : [Styles.poppinsRegular]]}>
                                         {props.title}
                                     </Text>
 
@@ -384,7 +393,7 @@ function FundDetail(props) {
                         </Text>
                     </View>
 
-                    <FlatList data={(selectedTab == 0) ? holdingsData : sectorData}
+                    <FlatList data={(selectedTab == 0) ? holdingsData.slice(0, 10) : sectorData.slice(0, 10)}
                         showsHorizontalScrollIndicator={false}
                         keyExtractor={(item, i) => `key-${i}`}
                         overScrollMode={'never'}
@@ -404,7 +413,7 @@ function FundDetail(props) {
                             return (
                                 <View>
                                     {
-                                        (holdingsData.length > 6 || sectorData.length > 6) &&
+                                        (holdingsData.length > 10 || sectorData.length > 10) &&
                                         <>
 
                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -481,7 +490,7 @@ function FundDetail(props) {
             {
                 (screenLoading == true) ?
                     <ActivityIndicators />
-                :
+                    :
                     <ScrollView bounces={false}
                         overScrollMode={'never'}
                         keyboardShouldPersistTaps={'always'}
@@ -529,15 +538,15 @@ function FundDetail(props) {
                                         <View style={[Styles.marginTop121, Styles.height248]}>
                                             <ActivityIndicators />
                                         </View>
-                                    :
-                                            <View>
-                                                <AreaChart data={chartData.datasets} // dates
-                                                    labels={chartData.labels} // nav data
-                                                    periods={fundData}
-                                                    apiLoading={chartLoading}
-                                                    filterId={chartFilterId}
-                                                    handleFilter={_handleChartFilter} />
-                                            </View>
+                                        :
+                                        <View>
+                                            <AreaChart data={chartData.datasets} // dates
+                                                labels={chartData.labels} // nav data
+                                                periods={fundData}
+                                                apiLoading={chartLoading}
+                                                filterId={chartFilterId}
+                                                handleFilter={_handleChartFilter} />
+                                        </View>
                                 }
 
                                 <View style={[Styles.paddingVertical8, Styles.height52, Styles.marginHorizontal16, Styles.alignSelfCenter, Styles.backgroundColorWhite, Styles.borderRadius16]}>
@@ -551,11 +560,11 @@ function FundDetail(props) {
                                                     activeOpacity={CONSTANTS.activeOpacity}
                                                     hitSlop={Styles.hitSlop5}
                                                     onPress={() => _handleTenure(item)}
-                                                    >
+                                                >
                                                     <View style={[Styles.marginRight16, Styles.borderRadius8]}>
-                                                        <Text style={[Styles.fontSize12, Styles.lineHeight17, Styles.colorBlack, Styles.textAlignCenter, Styles.paddingHorizontal12, 
-                                                            chartFilterId == item.filter_type ? [Styles.backgroundColorLightViolet] : [Styles.backgroundColorWhite], Styles.paddingVertical8, Styles.borderRadius8, Styles.poppinsRegular]}>
-                                                            {item.period} 
+                                                        <Text style={[Styles.fontSize12, Styles.lineHeight17, Styles.colorBlack, Styles.textAlignCenter, Styles.paddingHorizontal12,
+                                                        chartFilterId == item.filter_type ? [Styles.backgroundColorLightViolet] : [Styles.backgroundColorWhite], Styles.paddingVertical8, Styles.borderRadius8, Styles.poppinsRegular]}>
+                                                            {item.period}
                                                         </Text>
                                                     </View>
                                                 </TouchableOpacity>
@@ -668,17 +677,17 @@ function FundDetail(props) {
             {/* fund manager modal */}
             {
                 (fundMangerModalVisible) &&
-                    <FundMangerModal data={fundManagerData}
-                        show={fundMangerModalVisible}
-                        onClose={_handleFundMagerModal} />
+                <FundMangerModal data={fundManagerData}
+                    show={fundMangerModalVisible}
+                    onClose={_handleFundMagerModal} />
             }
 
             {
                 portfolioVisible == true &&
-                    <FundPortfolio title={(selectedTab == 0) ? 'Holdings' : 'Sector'}
-                        data={(selectedTab == 0) ? holdingsData : sectorData}
-                        show={portfolioVisible}
-                        onClose={() => _handlePortfolioModalVisible(false)} />
+                <FundPortfolio title={(selectedTab == 0) ? 'Holdings' : 'Sector'}
+                    data={(selectedTab == 0) ? holdingsData : sectorData}
+                    show={portfolioVisible}
+                    onClose={() => _handlePortfolioModalVisible(false)} />
             }
         </SafeAreaView >
     )
