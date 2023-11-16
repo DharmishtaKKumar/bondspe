@@ -21,7 +21,7 @@ export default function HomeBanner() {
     }
 
     return (
-        <View style={[Styles.paddingHorizontal16, Styles.paddingTop8]}>
+        <View style={[Styles.paddingHorizontal16]}>
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 onPress={_handleInvest}>
                 <Image source={require("../../../Assets/images/home_banner.png")}

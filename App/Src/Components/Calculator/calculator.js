@@ -60,9 +60,9 @@ function Calculator(props) {
 
     // initial sip and lumpsum calculation
     useEffect(() => {
-        setSip(props.minSIP != undefined && props.minSIP);
+        setSip(props.minSIP != undefined ? props.minSIP : 5000);
         setSipTenure(15);
-        setLumpsum(props.minLumpsum != undefined && props.minLumpsum);
+        setLumpsum(props.minLumpsum != undefined ? props.minLumpsum : 25000);
         setLumpsumTenure(15);
     }, []);
 
@@ -91,8 +91,8 @@ function Calculator(props) {
     // sip calculation
     useEffect(() => {
         let monthly_investment = sip; // Monthly investment amount
-        let interest_rate = (props.type == 3) ? sipReturnRate : 10; // Annual interest rate
-        let other_fund_interest_rate = 6; // other fund interest rate
+        let interest_rate = (props.type == 3) ? sipReturnRate : 14.5; // Annual interest rate       // returns % for Index-fund: 14.5%
+        let other_fund_interest_rate = 11.5; // other fund interest rate            // returns % for other funds: 11.5%
         let years = sipTenure; // Number of years
         let step_up_percent = annualStep; // Annual step-up rate
         let inflation_rate = 0; // Annual inflation rate
@@ -258,7 +258,7 @@ function Calculator(props) {
         setSip(value);
         if (props.onChange != undefined) {
             props.onChange(value);
-            console.log('value', value);
+            // console.log('value', value);
         }
 
     }
@@ -267,7 +267,7 @@ function Calculator(props) {
         setLumpsum(value);
         if (props.onchangeLumpsum != undefined) {
             props.onchangeLumpsum(value);
-            console.log('lumpsump value', value);
+            // console.log('lumpsump value', value);
         }
     }
 
@@ -455,8 +455,8 @@ function Calculator(props) {
                                         ₹ <Text style={[Styles.poppinsMedium]}>{indexFund < 100000 ? _formatToRupees(indexFund) : _amountInWords(indexFund)}</Text>
                                     </Text>
                                     <Fragment>
-                                        {
-                                            (indexFund > 0) &&
+                                        {   // (indexFund > 0) &&
+                                            (true) &&  //? statically showing avg returns as per client request
                                             <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorSeeGreen, Styles.marginTop4]}>
                                                 Avg. 14.5% returns
                                             </Text>
@@ -470,10 +470,10 @@ function Calculator(props) {
                                     </Text>
 
                                     <Fragment>
-                                        {
-                                            (otherFund > 0) &&
+                                        {   // (otherFund > 0) &&
+                                            (true) &&  //? statically showing avg returns as per client request
                                             <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorSeeGreen, Styles.marginTop4]}>
-                                                Avg. 14.5% returns
+                                                Avg. 11.5% returns
                                             </Text>
                                         }
                                     </Fragment>
