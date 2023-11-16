@@ -11,6 +11,7 @@
 import React from "react";
 import { View, Text, Modal, TouchableOpacity, TouchableWithoutFeedback } from 'react-native';
 import LinearGradient from "react-native-linear-gradient";
+import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 
 // manual import
@@ -20,6 +21,8 @@ import { toastConfig } from "../../../Navigator/route";
 
 export default function IndexFundModal(props) {
 
+    const navigation = useNavigation();
+
     // handle get started
     function _handleClose() {
         console.log('onClose button ::=>');
@@ -28,7 +31,9 @@ export default function IndexFundModal(props) {
 
     // handle invest now
     function _handleInvestNow() {
+        navigation.navigate('explorefund')
         props.onClose(true);
+
     }
     return (
         <Modal animationType={'fade'}
@@ -39,10 +44,10 @@ export default function IndexFundModal(props) {
 
             {/* close modal */}
             <TouchableWithoutFeedback onPress={_handleClose}>
-                <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur,Styles.center]} />
+                <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur, Styles.center]} />
             </TouchableWithoutFeedback>
 
-            <View style={[Styles.flexGrowOne,Styles.alignItemsCenter,Styles.backgroundColorBlur]}>
+            <View style={[Styles.flexGrowOne, Styles.alignItemsCenter, Styles.backgroundColorBlur]}>
                 <LinearGradient
                     start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}
                     colors={['#FCFCFD', '#FCFCFD']}
@@ -51,7 +56,7 @@ export default function IndexFundModal(props) {
                     <View
                         style={[Styles.borderRadius24, Styles.paddingTop16]}>
                         {/* title and  close button  */}
-                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween,Styles.marginHorizontal16]}>
+                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginHorizontal16]}>
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.colorBlack, Styles.width263]}>
                                 Learn how index fund works?
                             </Text>
@@ -67,7 +72,7 @@ export default function IndexFundModal(props) {
                         </View>
 
                         {/* description */}
-                        <Text style={[Styles.width281,Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorLightBlack,Styles.marginHorizontal16]}>
+                        <Text style={[Styles.width281, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorLightBlack, Styles.marginHorizontal16]}>
                             Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.
                         </Text>
 
@@ -127,7 +132,7 @@ export default function IndexFundModal(props) {
                     </View>
                 </LinearGradient>
             </View>
-            
+
             <Toast position='bottom'
                 bottomOffset={20}
                 config={toastConfig}

@@ -18,13 +18,9 @@ import { toastConfig } from "../../../Navigator/route";
 export default function FundPortfolio(props) {
 
     //useState variables
-    const [apiLoading, setApiLoading] = useState(false);
     const [visible, setVisible] = useState(props.show);
     const [data, setData] = useState(props.data);
     const [title, setTitle] = useState(props.title);
-
-
-    // console.log('title>>>>', title)
 
     useEffect(() => {
         setData(props.data);
@@ -58,41 +54,26 @@ export default function FundPortfolio(props) {
                 <View style={[Styles.maxHeightFull70, Styles.justifyFlexEnd]}>
                     <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.justifyFlexEnd, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24,]}>
 
+                        <View style={[Styles.marginTop40, Styles.marginBottom16]}>
+                            <View style={[Styles.row, Styles.paddingBottom8, Styles.spaceBetween, Styles.paddingHorizontal16]}>
+                                <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                    {title}
+                                </Text>
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={() => _goBack()}>
+                                    <Icon name={'close'}
+                                        size={CONSTANTS.Width20}
+                                        style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2, Styles.colorBlack]} />
+                                </TouchableOpacity>
+                            </View>
 
-
-                        <View style={[Styles.marginTop16, Styles.marginBottom32]}>
                             <FlatList data={data}
                                 keyExtractor={(item, i) => `key-${i}`}
+                                overScrollMode="never"
                                 showsHorizontalScrollIndicator={false}
-                                ListHeaderComponent={() => {
-                                    return (
-                                        <View style={[Styles.row, Styles.paddingBottom8, Styles.spaceBetween, Styles.paddingHorizontal16]}>
-                                            <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                                {title}
-                                            </Text>
-                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                onPress={() => _goBack()}>
-                                                <Icon name={'close'}
-                                                    size={CONSTANTS.Width20}
-                                                    style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2, Styles.colorBlack]} />
-                                            </TouchableOpacity>
-                                        </View>
-                                    )
-                                }}
-
                                 renderItem={({ item, index }) => {
                                     // console.log('item :: ', item)
                                     return (
-                                        // <View style={[Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween]}>
-                                        //     <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
-                                        //         {item.name}
-                                        //     </Text>
-                                        //     <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
-                                        //         {item.assest}
-                                        //     </Text>
-                                        // </View>
-
-
                                         <View style={[Styles.row, Styles.spaceBetween, Styles.flexOne, Styles.paddingVertical8, Styles.paddingHorizontal16,]}>
                                             <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack, Styles.flexSeven]}>
                                                 {item.name}
@@ -104,8 +85,8 @@ export default function FundPortfolio(props) {
                                     )
                                 }}
                             />
-                        </View>
 
+                        </View>
                     </View>
                 </View>
             </KeyboardAvoidingView>
