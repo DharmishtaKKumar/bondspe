@@ -12,6 +12,17 @@
 		13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
+		35EAD58E2B048A57000193D8 /* icomoon.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 35EAD5832B048A56000193D8 /* icomoon.ttf */; };
+		35EAD58F2B048A57000193D8 /* Inter-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 35EAD5842B048A56000193D8 /* Inter-Medium.ttf */; };
+		35EAD5902B048A57000193D8 /* Inter-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 35EAD5852B048A56000193D8 /* Inter-Light.ttf */; };
+		35EAD5912B048A57000193D8 /* Poppins-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 35EAD5862B048A56000193D8 /* Poppins-Medium.ttf */; };
+		35EAD5922B048A57000193D8 /* Inter-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 35EAD5872B048A56000193D8 /* Inter-Bold.ttf */; };
+		35EAD5932B048A57000193D8 /* Inter-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 35EAD5882B048A56000193D8 /* Inter-Regular.ttf */; };
+		35EAD5942B048A57000193D8 /* Poppins-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 35EAD5892B048A56000193D8 /* Poppins-Regular.ttf */; };
+		35EAD5952B048A57000193D8 /* Italic-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 35EAD58A2B048A56000193D8 /* Italic-Regular.ttf */; };
+		35EAD5962B048A57000193D8 /* Poppins-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 35EAD58B2B048A56000193D8 /* Poppins-Bold.ttf */; };
+		35EAD5972B048A57000193D8 /* Poppins-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 35EAD58C2B048A56000193D8 /* Poppins-SemiBold.ttf */; };
+		35EAD5982B048A57000193D8 /* Inter-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 35EAD58D2B048A56000193D8 /* Inter-SemiBold.ttf */; };
 		4A150772BE2A0BD24C3DB911 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2960C21136CA00DC8735D070 /* ExpoModulesProvider.swift */; };
 		7699B88040F8A987B510C191 /* libPods-IndexFundSahiHai-IndexFundSahiHaiTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 19F6CBCC0A4E27FBF8BF4A61 /* libPods-IndexFundSahiHai-IndexFundSahiHaiTests.a */; };
 		7DB02667DB3A65CA44416621 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F0FD897512A727CB23BA382 /* ExpoModulesProvider.swift */; };
@@ -40,6 +51,17 @@
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = IndexFundSahiHai/main.m; sourceTree = "<group>"; };
 		19F6CBCC0A4E27FBF8BF4A61 /* libPods-IndexFundSahiHai-IndexFundSahiHaiTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-IndexFundSahiHai-IndexFundSahiHaiTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		2960C21136CA00DC8735D070 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-IndexFundSahiHai/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
+		35EAD5832B048A56000193D8 /* icomoon.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = icomoon.ttf; sourceTree = "<group>"; };
+		35EAD5842B048A56000193D8 /* Inter-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Medium.ttf"; sourceTree = "<group>"; };
+		35EAD5852B048A56000193D8 /* Inter-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Light.ttf"; sourceTree = "<group>"; };
+		35EAD5862B048A56000193D8 /* Poppins-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Medium.ttf"; sourceTree = "<group>"; };
+		35EAD5872B048A56000193D8 /* Inter-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Bold.ttf"; sourceTree = "<group>"; };
+		35EAD5882B048A56000193D8 /* Inter-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Regular.ttf"; sourceTree = "<group>"; };
+		35EAD5892B048A56000193D8 /* Poppins-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Regular.ttf"; sourceTree = "<group>"; };
+		35EAD58A2B048A56000193D8 /* Italic-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Italic-Regular.ttf"; sourceTree = "<group>"; };
+		35EAD58B2B048A56000193D8 /* Poppins-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Bold.ttf"; sourceTree = "<group>"; };
+		35EAD58C2B048A56000193D8 /* Poppins-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-SemiBold.ttf"; sourceTree = "<group>"; };
+		35EAD58D2B048A56000193D8 /* Inter-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-SemiBold.ttf"; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-IndexFundSahiHai.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-IndexFundSahiHai.debug.xcconfig"; path = "Target Support Files/Pods-IndexFundSahiHai/Pods-IndexFundSahiHai.debug.xcconfig"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-IndexFundSahiHai.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-IndexFundSahiHai.release.xcconfig"; path = "Target Support Files/Pods-IndexFundSahiHai/Pods-IndexFundSahiHai.release.xcconfig"; sourceTree = "<group>"; };
 		5B7EB9410499542E8C5724F5 /* Pods-IndexFundSahiHai-IndexFundSahiHaiTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-IndexFundSahiHai-IndexFundSahiHaiTests.debug.xcconfig"; path = "Target Support Files/Pods-IndexFundSahiHai-IndexFundSahiHaiTests/Pods-IndexFundSahiHai-IndexFundSahiHaiTests.debug.xcconfig"; sourceTree = "<group>"; };
@@ -118,6 +140,25 @@
 			name = IndexFundSahiHaiTests;
 			sourceTree = "<group>";
 		};
+		35EAD5822B048A56000193D8 /* fonts */ = {
+			isa = PBXGroup;
+			children = (
+				35EAD5832B048A56000193D8 /* icomoon.ttf */,
+				35EAD5842B048A56000193D8 /* Inter-Medium.ttf */,
+				35EAD5852B048A56000193D8 /* Inter-Light.ttf */,
+				35EAD5862B048A56000193D8 /* Poppins-Medium.ttf */,
+				35EAD5872B048A56000193D8 /* Inter-Bold.ttf */,
+				35EAD5882B048A56000193D8 /* Inter-Regular.ttf */,
+				35EAD5892B048A56000193D8 /* Poppins-Regular.ttf */,
+				35EAD58A2B048A56000193D8 /* Italic-Regular.ttf */,
+				35EAD58B2B048A56000193D8 /* Poppins-Bold.ttf */,
+				35EAD58C2B048A56000193D8 /* Poppins-SemiBold.ttf */,
+				35EAD58D2B048A56000193D8 /* Inter-SemiBold.ttf */,
+			);
+			name = fonts;
+			path = ../android/app/src/main/assets/fonts;
+			sourceTree = "<group>";
+		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
 			isa = PBXGroup;
 			children = (
@@ -128,6 +169,7 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				35EAD5822B048A56000193D8 /* fonts */,
 				13B07FAE1A68108700A75B9A /* IndexFundSahiHai */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				00E356EF1AD99517003FC87E /* IndexFundSahiHaiTests */,
@@ -274,8 +316,19 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				35EAD5902B048A57000193D8 /* Inter-Light.ttf in Resources */,
+				35EAD58F2B048A57000193D8 /* Inter-Medium.ttf in Resources */,
+				35EAD58E2B048A57000193D8 /* icomoon.ttf in Resources */,
+				35EAD5942B048A57000193D8 /* Poppins-Regular.ttf in Resources */,
+				35EAD5982B048A57000193D8 /* Inter-SemiBold.ttf in Resources */,
+				35EAD5922B048A57000193D8 /* Inter-Bold.ttf in Resources */,
+				35EAD5912B048A57000193D8 /* Poppins-Medium.ttf in Resources */,
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
+				35EAD5962B048A57000193D8 /* Poppins-Bold.ttf in Resources */,
+				35EAD5932B048A57000193D8 /* Inter-Regular.ttf in Resources */,
+				35EAD5972B048A57000193D8 /* Poppins-SemiBold.ttf in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				35EAD5952B048A57000193D8 /* Italic-Regular.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

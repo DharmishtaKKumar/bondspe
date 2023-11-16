@@ -186,7 +186,7 @@ export default function AboutUs() {
                 </TouchableOpacity>
 
                 {/* send feedback */}
-                <View style={[Styles.center, Styles.paddingVertical24]}>
+                <View style={[Styles.center, Styles.paddingVertical24, Styles.marginBottom32]}>
                     <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorLightBlack]}>
                         Send your feedbacks at
                     </Text>
@@ -196,9 +196,6 @@ export default function AboutUs() {
                 </View>
 
             </ScrollView>
-
-
-
         </SafeAreaView >
 
     )

@@ -10,10 +10,11 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { Text, TouchableOpacity, View, KeyboardAvoidingView, ScrollView, Keyboard, Platform, ActivityIndicator } from 'react-native';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Toast from 'react-native-toast-message';
 import SplashScreen from 'react-native-splash-screen';
-import SafeAreaView from 'react-native-safe-area-view';
+// import SafeAreaView from 'react-native-safe-area-view';
 import NetInfo from '@react-native-community/netinfo';
 import * as LocalAuthentication from 'expo-local-authentication';
 
@@ -38,7 +39,6 @@ export default function Unlock(props) {
     const { signIn } = useContext(AuthContext);
 
     // useState variables
-
     const [pin, setPin] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
     const [loading, setLoading] = useState(true);
@@ -50,7 +50,7 @@ export default function Unlock(props) {
     useEffect(() => {
         SplashScreen.hide();
         setPin('');
-        
+
         // _getBiometricInfo();
     }, [])
 
@@ -80,19 +80,19 @@ export default function Unlock(props) {
         }
         setPinError('');
     }, [pin]);
-    
+
     // getting biometric info
     const _getBiometricInfo = async () => {
         let is_auth_enrolled = await LocalAuthentication.isEnrolledAsync();
         console.log('is_auth_enrolled |', is_auth_enrolled);
-        
+
         if (is_auth_enrolled == true) {
             const LocalAuthenticationOptions = {
                 promptMessage: 'Authentication Required',
                 cancelLabel: 'Cancel',
                 disableDeviceFallback: true
             }
-            
+
             let authenticate = await LocalAuthentication.authenticateAsync(LocalAuthenticationOptions);
             console.log('authenticate |', authenticate);
         }
@@ -230,7 +230,7 @@ export default function Unlock(props) {
     };
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
+        <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: COLORS.LAVENDER_MIST }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}

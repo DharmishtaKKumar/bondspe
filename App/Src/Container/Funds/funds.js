@@ -7,7 +7,7 @@
 
 
 import React, { Fragment, memo, useEffect, useState, useRef } from "react";
-import { View, Text, SafeAreaView, TouchableOpacity, FlatList, ScrollView } from "react-native";
+import { View, Text, SafeAreaView, TouchableOpacity, FlatList, ScrollView, Platform } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 
 //manual imports
@@ -283,7 +283,7 @@ function Funds(props) {
                 title={'Explore funds'} />
 
             {/* search input */}
-            <View style={[Styles.position, Styles.marginTop40, Styles.paddingHorizontal16, Styles.paddingTop16]}>
+            <View style={[Styles.position, Styles.paddingHorizontal16, Styles.paddingTop16, Platform.OS == 'ios' ? Styles.marginTop86 : Styles.marginTop40]}>
                 <View style={[Styles.paddingBottom16]}>
                     <SearchInput value={searchQuery}
                         list={searchResult}
