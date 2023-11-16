@@ -17,6 +17,8 @@ import { Provider as ReduxProvider } from 'react-redux';
 import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
 import Toast, { BaseToast, ErrorToast } from 'react-native-toast-message';
 import EncryptedStorage from 'react-native-encrypted-storage';
+import CodePush from 'react-native-code-push';
+var codePush = require('react-native-code-push');
 
 // manual import
 import { Home, Goals } from '../Src/Container/Home';
@@ -763,6 +765,14 @@ export default function App() {
         }
     }
 
+    // function codePush() {
+    //     codePush.sync({
+    //         updateDialog: false,
+    //         installMode: codePush.InstallMode.IMMEDIATE
+    //     })
+    // }
+
+
     useEffect(() => {
         const bootstrapAsync = async () => {
             let user_token = null;
@@ -788,6 +798,8 @@ export default function App() {
             }
         };
         bootstrapAsync();
+
+        codePush();
     }, []);
 
     return (
