@@ -193,7 +193,7 @@ export default function ManageNominee(props) {
                         </View>
 
                         {
-                            nomineeData.length == 0 &&
+                            (nomineeData.length == 0 && nomineeOpition == 1) &&
                             <View style={[Styles.alignItemsCenter, Styles.paddingTop32]}>
                                 <EmptyScreen
                                     image={require("../../../Assets/images/empty_screen.png")}

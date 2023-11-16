@@ -103,16 +103,16 @@ export default function OrderDetail(props) {
                     }
 
                     {
-                        (props.status === true) ?
+                        (props.status) ?
                             <View style={[Styles.row, Styles.alignItemsCenter]}>
                                 {
-                                    props.status == 'Failed' ?
+                                    orderDetail.order_status == 'Failed' ?
                                         <Icon name={'close-circle'}
                                             color={COLORS.TOMATO_RED}
                                             size={CONSTANTS.Width16}
                                             style={[Styles.paddingRight4]} />
                                         :
-                                        (props.status == 'Processing') || (props.status == 'Partially Success') ?
+                                        (orderDetail.order_status == 'Processing') || (orderDetail.order_status == 'Partially Success') ?
 
                                             <Icon name={'clock'}
                                                 color={COLORS.ORANGE_YELLOW}
@@ -199,7 +199,7 @@ export default function OrderDetail(props) {
 
                     <Details type={2}
                         title={'Order status'}
-                        status={true}
+                        status={data.order_status}
                         value={data.order_status} />
                 </View>
             </View>

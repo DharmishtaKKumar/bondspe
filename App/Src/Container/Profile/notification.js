@@ -83,14 +83,17 @@ export default function Notification() {
         };
 
         try {
-            console.log('page number ::=>', pageNum);
             let response = await Service(get, api, params);
             if (response.status_code == 200) {
                 setNotification([...notification, ...response.data]);
             } else {
+                if (pageNum === 1) {
+                    setNotification([]);
+                }
                 Toast.show({ type: 'failure', text1: response.message })
             }
             setPageLoading(false);
+            setEndReached(true);
             setFooterLoaderStatus(false);
         } catch (err) {
             setPageLoading(false);
@@ -104,7 +107,7 @@ export default function Notification() {
         let get = false;
         let api = 'notification/read';
         let params = {
-            notification_id: data.id
+            notification_id: null
         };
 
         try {
