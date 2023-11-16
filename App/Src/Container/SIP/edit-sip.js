@@ -224,7 +224,7 @@ export default function EditSip(props) {
             {/* status bar */}
             <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} />
 
-            <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+            <View style={[Styles.flexOne, Styles.justifyFlexEnd]}>
                 {
                     (pageLoading) ?
                         <View style={[Styles.flexGrowOne, Styles.center]}>

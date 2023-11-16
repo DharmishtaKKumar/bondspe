@@ -10,6 +10,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, Image, TouchableOpacity, SafeAreaView, ScrollView, FlatList,ActivityIndicator } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import Toast from 'react-native-toast-message';
 
 // manual import 
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
@@ -75,13 +76,13 @@ export default function InvestedGoalDetail(props) {
             if (response.status_code == 200) {
                 let data = response.data;
                 setGoalSummaryData(data);
+                setPageLoadingStatus(false);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
-            setPageLoadingStatus(false);
 
         } catch (error) {
-            setPageLoadingStatus(false);
+            // setPageLoadingStatus(false);
         }
     };
 
@@ -334,10 +335,10 @@ export default function InvestedGoalDetail(props) {
 
 
                         <View style={[Styles.row, Styles.paddingTop20, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
-                            <View style={[Styles.flexOne, Styles.paddingRight8]}>
+                            <View style={[Styles.flexOne, Styles.paddingRight8, (goalSummaryData.summary?.current_amount < 1) && Styles.opacity48]}>
                                 <SecondaryButton
                                     label={'Redeem'}
-                                    isDisabled={false}
+                                    isDisabled={(goalSummaryData.summary?.current_amount < 1)}  // Redeem button disabled if "current_amount" is less than 1
                                     onPress={() => _handleRedeem()} />
                             </View>
 

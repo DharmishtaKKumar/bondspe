@@ -809,7 +809,7 @@ export default function App() {
                     {
                         state.isLoading == false && (
                             (state.appInstallationStatus == null) ?
-                                < Introduction />
+                                <Introduction />
                                 :
                                 (state.unlock == true) ?
                                     (state.userToken == null) ?

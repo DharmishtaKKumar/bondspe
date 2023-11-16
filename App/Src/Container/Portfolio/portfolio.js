@@ -345,7 +345,6 @@ export default function Portfolio(props) {
                                 {
                                     // (activeName ==  'Your Investment') ?
                                     (selectedId == 1) ?
-                                        // {item.id == 1 ? 'Your Investment' : 'dcdknk'}
                                         <View>
                                             <View style={[Styles.paddingTop24, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                                                 <Text style={[Styles.fontSize16, Styles.poppinsMedium, Styles.lineHeight24, Styles.colorBlack]}>

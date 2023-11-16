@@ -6,7 +6,7 @@
     * Version : v1.1
 */
 
-import React, { useEffect, useState, Fragment } from "react";
+import React, { useEffect, useState, Fragment, useRef } from "react";
 import { View, Text, TouchableOpacity, FlatList, ActivityIndicator } from "react-native";
 import SafeAreaView from "react-native-safe-area-view";
 
@@ -35,6 +35,8 @@ const TAB = [{
 
 export default function OrdersListing(props) {
 
+    const initialRenderRef = useRef(true);
+
     // useState variable
     const [pageLoading, setPageLoadingStatus] = useState(false);
     const [apiLoading, setAPILoadingStatus] = useState(true);
@@ -54,8 +56,8 @@ export default function OrdersListing(props) {
     const [orderTypes, setOrderTypes] = useState([]);
 
     useEffect(() => {
-        // setPageLoadingStatus(true);
-        _getOrderList();
+        setPageLoadingStatus(true);
+        // _getOrderList();
         _getFilterData();
         let default_type = (props.route.params?.type) ? props.route.params.type : 'Goal';
         if (default_type == 'Goal') {
@@ -68,7 +70,7 @@ export default function OrdersListing(props) {
     }, []);
 
     useEffect(() => {
-        if (!pageLoading) {
+        if (!pageLoading && (pageNum > 0)) {
             setPageLoadingStatus(true);
             _getOrderList();
         }
@@ -84,7 +86,7 @@ export default function OrdersListing(props) {
     useEffect(() => {
         if (pageNum == 0) {
             setPageNum(1);
-        } else {
+        } else if (initialRenderRef.current == false) {
             setFooterLoaderStatus(true);
             _getOrderList();
         }
@@ -167,6 +169,7 @@ export default function OrdersListing(props) {
         };
         try {
             let response = await Service(is_get, api, params);
+            // console.log("stus ||", {params}, JSON.stringify(response));
             
             if (response.status_code == 200) {
                 let order_data = response.data;
@@ -182,14 +185,27 @@ export default function OrdersListing(props) {
                 }
                 setEndReached(false);
                 setFooterLoaderStatus(false);
+                setPageLoadingStatus(false);
             } else if (response.status_code == 400) {
+                if (pageNum == 1) {
+                    if (selectedTab == 0) {
+                        setGoalOrderList([]);
+                    } else if (selectedTab == 1) {
+                        setBasketOrderList([]);
+                    } else {
+                        setFundOrderList([]);
+                    }
+                }
                 setEndReached(true);
                 setFooterLoaderStatus(false);
+                setPageLoadingStatus(false);
             }
+            initialRenderRef.current = false;
             setLoader(false);
         } catch (err) {
             // console.log('Something went wrong while fetching data. ', err, "k");
             setFooterLoaderStatus(false);
+            setPageLoadingStatus(false);
             setLoader(false);
         }
     };

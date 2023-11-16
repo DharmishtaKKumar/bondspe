@@ -35,12 +35,14 @@ export default function KYCStatusModal(props) {
     // handel modal
     function _handleModal() {
         if (type == 1) {
-            navigation.navigate('home');
+            // navigation.navigate('home');
+            navigation.popToTop();
         } else if (type == 2) {
-          navigation.navigate('manage-nominee')
+          navigation.navigate('manage-nominee');
         } else {
             setVisible(false);
-            navigation.navigate('home');
+            navigation.popToTop();
+            // navigation.navigate('home');
             // console.log('navigation for update');
         }
         props.onSelect();

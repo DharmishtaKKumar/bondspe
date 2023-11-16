@@ -50,14 +50,16 @@ export default function KycSummary(props) {
         const subscribe = navigation.addListener('focus', () => {
             setApiLoading(true);
             _getSignUpProgressErrors();
+            console.log('props.route.params.status |', props.route.params.status);
         })
         return subscribe;
     }, [isFocused]);
 
-console.log(" kkk | lll |", JSON.stringify(kycStepData));
+// console.log(" kkk | lll |", JSON.stringify(kycStepData));
 
     // handle continue button
     async function _handleContinue() {
+        console.log('isKycComplaint |', isKycComplaint);
         if (errorMode === false) {
             navigation.navigate('personalDetails', { status: isKycComplaint });
         } else {
