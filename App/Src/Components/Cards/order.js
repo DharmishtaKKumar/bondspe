@@ -21,13 +21,7 @@ function OrderCard(props) {
     const navigation = useNavigation();
 
     //useState variables
-    const [data, setData] = useState([]);
-    const [pageLoading, setPageLoading] = useState(true);
-
-    useEffect(() => {
-        setData(props.data);
-        setPageLoading(false);
-    }, []);
+    const [data, setData] = useState(props.data);
 
 
     const _handleNavigation = () => {

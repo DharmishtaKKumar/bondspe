@@ -134,11 +134,11 @@ export default function PortfolioCard(props) {
 
                 {/* redeem and invest buttons */}
                 <View style={[Styles.row, Styles.alignSelfFlexEnd, Styles.justifyFlexEnd, Styles.marginTop24, Styles.paddingBottom16, Styles.marginRight16]}>
-                    <View style={[Styles.paddingRight8, Styles.width118]}>
+                    <View style={[Styles.paddingRight8, Styles.width118, (portfolio.current_amount < 1) && Styles.opacity48]}>
                         <SecondaryButton type={1}
                             label={'Redeem'}
                             loading={apiLoading}
-                            isDisabled={false}
+                            isDisabled={(portfolio.current_amount < 1)}     // Redeem button disabled if "current_amount" is less than 1
                             onPress={() => _handlePortfolioCard(2, portfolio)} />
                     </View>
 

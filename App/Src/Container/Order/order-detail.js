@@ -103,7 +103,7 @@ export default function OrderDetail(props) {
                     }
 
                     {
-                        (props.status === true) ?
+                        (props.status) ?
                             <View style={[Styles.row, Styles.alignItemsCenter]}>
                                 {
                                     props.status == 'Failed' ?
@@ -199,7 +199,7 @@ export default function OrderDetail(props) {
 
                     <Details type={2}
                         title={'Order status'}
-                        status={true}
+                        status={data.order_status}
                         value={data.order_status} />
                 </View>
             </View>
