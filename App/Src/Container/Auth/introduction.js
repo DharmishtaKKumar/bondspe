@@ -10,14 +10,15 @@
 
 
 import React, { useEffect, useContext } from 'react';
-import { View, Text, TouchableOpacity, SafeAreaView, ImageBackground, Image } from 'react-native';
+import { View, Text, TouchableOpacity, ImageBackground, Image } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import SplashScreen from 'react-native-splash-screen';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import { useNavigation } from '@react-navigation/native';
 
 
 // manual import
-import { CONSTANTS, Styles } from '../../../Theme';
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
 import { Statusbar } from '../../Components/Banner';
@@ -61,7 +62,7 @@ export default function Introduction() {
         
     }
     return (
-        <SafeAreaView style={[Styles.flexOne]}>
+        <SafeAreaView style={[Styles.flexOne, { backgroundColor: COLORS.LAVENDER_MIST }]}>
 
             {/* status bar */}
             <Statusbar />
