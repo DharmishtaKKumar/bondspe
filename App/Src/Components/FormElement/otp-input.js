@@ -109,9 +109,9 @@ export default function OTPInput(props) {
 
                     {/* Input one */}
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        style={[Styles.height52, Styles.Width48, Styles.borderRadius12, Styles.borderWidth1, (!value.charAt(0)) ? Styles.borderColorGrey : Styles.borderColorBlue]}
+                        style={[Styles.height52, Styles.Width48, Styles.borderRadius12, Styles.borderWidth1, Styles.center, (!value.charAt(0)) ? Styles.borderColorGrey : Styles.borderColorBlue]}
                         onPress={() => _focusFields()}>
-                        {(!value.charAt(0)) ? null : <Text style={[Styles.poppinsMedium, Styles.colorBlack, Styles.paddingVertical16, Styles.textAlignCenter]}>*</Text>}
+                        {(!value.charAt(0)) ? null : <Text style={[Styles.poppinsMedium, Styles.colorBlack, Styles.paddingVertical16, Styles.fontSize14, Styles.textAlignCenter]}>*</Text>}
                     </TouchableOpacity>
 
                     {/* Input Two */}

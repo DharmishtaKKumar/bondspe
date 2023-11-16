@@ -63,6 +63,7 @@ export default function GoalSummary(props) {
     const [sipAmountError, setSipAmountError] = useState('');
     const [lumpsumAmountError, setLumpsumAmountError] = useState('');
     const [riskScoreValue, setRiskScoreValue] = useState('');
+    const [riskScoreText, setRiskScoreText] = useState('');
     const [selectAllocationId, setSelectAllocationId] = useState(1);
     const [mfTableData, setMfTableData] = useState([]);
 
@@ -140,6 +141,7 @@ export default function GoalSummary(props) {
     async function _getGoalInfo(goalId) {
         try {
             let response = await _getGoalDetail(goalId);
+
             if (response.status_code == 200) {
                 let data = response.data;
                 console.log('goal info ::=>',JSON.stringify(data));
@@ -148,7 +150,8 @@ export default function GoalSummary(props) {
                 setSipAmount(data.sip);
                 setLumpsumAmount(data.lumpsum);
                 setTenure(data.tenure);
-                setRiskScoreValue(Number(data.investment_style_text));
+                setRiskScoreValue(Number(data.risk_score.score));
+                setRiskScoreText(data.risk_score.score_text);
                 setPageLoading(false);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -380,7 +383,7 @@ export default function GoalSummary(props) {
 
                                                     <View style={[Styles.marginTop16]}>
                                                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>
-                                                            You are high-risk, high-return investor
+                                                            {riskScoreText}
                                                         </Text>
                                                     </View>
                                                 </View>
