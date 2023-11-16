@@ -8,7 +8,7 @@
 */
 
 import React, { useState, useRef } from "react";
-import { View, Text, SafeAreaView, KeyboardAvoidingView, ScrollView } from "react-native";
+import { View, Text, SafeAreaView, KeyboardAvoidingView, ScrollView, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
