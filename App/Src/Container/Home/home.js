@@ -240,13 +240,12 @@ export default function Home() {
 
     // INLINE COMPONENT for the basket card 
     function BasketCard(props) {
-        let background_colour= Styles.backgroundColorBlue
+        let background_colour= props.data.color;
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 onPress={() => { _handleBasketNavigation(props.data) }}
-                style={[Styles.width104, Styles.borderRadius16, Styles.paddingVertical12, Styles.paddingHorizontal8, background_colour]}>
+                style={[Styles.width104, Styles.borderRadius16, Styles.paddingVertical12, Styles.paddingHorizontal8, {backgroundColor: background_colour}]}>
                 <View style={[Styles.heightWidth38, Styles.borderRadius38, Styles.backgroundColorBlur]}>
-                    {/* {console.log(props)} */}
                     <Image source={{ uri: props.data.icon }}
                         resizeMode='contain'
                         style={[Styles.flexOne, Styles.center]} />
