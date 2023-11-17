@@ -403,12 +403,11 @@ export default function GoalSummary(props) {
                                         }
 
                                         {/* fund allocation card */}
-                                        <View style={[Styles.marginTop16]}>
+                                        <View style={[Styles.marginVertical16]}>
                                             <MFTable data={mfTableData}
                                                 type= {1} />
                                         </View>
                                     </View>
-                                      
                                 }
                             </View>
                         </ScrollView>

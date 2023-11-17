@@ -7,8 +7,8 @@
     Version: V1.1
 */
 
-import React, { useState, useEffect, useContext, useRef } from 'react';
-import { KeyboardAvoidingView, ScrollView, View, Keyboard, Platform} from 'react-native';
+import React, { useState, useEffect, useContext, useRef, createRef } from 'react';
+import { KeyboardAvoidingView, ScrollView, View, Keyboard, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import EncryptedStorage from 'react-native-encrypted-storage';
@@ -32,6 +32,9 @@ export default function ConfigurePin(props) {
     const { signIn } = useContext(AuthContext);
     const focusConfirmPinRef = useRef(false);
 
+    const pinRef = createRef();
+    const repeatPinRef = createRef();
+
     // useState variables
     const [pin, setPin] = useState('');
     const [confirmPin, setConfirmPin] = useState('');
@@ -40,6 +43,7 @@ export default function ConfigurePin(props) {
     const [confirmPinError, setConfirmPinError] = useState('');
     const [status, setStatus] = useState(props.route.params.signup);
     const [refreshToken, setUserRefreshToken] = useState(props.route.params.token);
+    const [focusId, setFocusId] = useState('');
 
     // clear pin error
     useEffect(() => {
@@ -57,9 +61,21 @@ export default function ConfigurePin(props) {
 
     // Function - update user profile details with API call
     async function _updateProfileData() {
-        let profile_details= await _getProfile();
+        let profile_details = await _getProfile();
         signIn();   // navigating to to signIn stack (Home screen)
     };
+
+    // focus input
+    const _getFocusInput = (focused) => {
+        setFocusId(focused);
+        if (focused == 'enter') {
+            pinRef.current.focus();
+            repeatPinRef.current.blur();
+        } else if (focused == 'repeat') {
+            pinRef.current.blur();
+            repeatPinRef.current.focus();
+        }
+    }
 
     // sample handle button function 
     function _handleConfirm() {
@@ -127,36 +143,36 @@ export default function ConfigurePin(props) {
 
     // API - Configure pin for the very first time 
     async function _onHandleSetPin() {
-            setApiLoading(true);
-            Keyboard.dismiss();
-            let get = false;
-            let api = 'auth/set-pin';
-            let authToken = refreshToken;
-            let params = { pin: pin };
+        setApiLoading(true);
+        Keyboard.dismiss();
+        let get = false;
+        let api = 'auth/set-pin';
+        let authToken = refreshToken;
+        let params = { pin: pin };
 
-            try {
-                let response = await Service(get, api, params, authToken);
+        try {
+            let response = await Service(get, api, params, authToken);
 
-                if (response.status_code == 200) {
-                    try {
-                        let refresh_token= refreshToken;
-                        let access_token= response.data.access_token;
-                        Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: refresh_token});
-                        Store.dispatch({type: 'SIGN_IN', payload: access_token})
-                        await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
-                        _updateProfileData(); // trigger function to update profile details
-                    } catch (err) {
-                        Toast.show({ type: 'failure', text1: err });
-                        setApiLoading(false);
-                    }
-                } else {
-                    Toast.show({ type: 'failure', text1: response.message });  
+            if (response.status_code == 200) {
+                try {
+                    let refresh_token = refreshToken;
+                    let access_token = response.data.access_token;
+                    Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: refresh_token });
+                    Store.dispatch({ type: 'SIGN_IN', payload: access_token })
+                    await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
+                    _updateProfileData(); // trigger function to update profile details
+                } catch (err) {
+                    Toast.show({ type: 'failure', text1: err });
                     setApiLoading(false);
                 }
-            } catch (err) {
-                console.log('Something went wrong while fetching data. ', err);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
             }
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+            setApiLoading(false);
+        }
     }
     return (
         <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: COLORS.LAVENDER_MIST }]}
@@ -175,7 +191,7 @@ export default function ConfigurePin(props) {
                     showsVerticalScrollIndicator={false}
                     contentContainerStyle={[Styles.flexGrowOne]}
                     overScrollMode={'never'}>
-                        
+
                     {/* auth banner */}
                     <AuthBanner backButton={true}
                         imageurl={require("../../../Assets/images/authbanner1.png")}
@@ -187,13 +203,22 @@ export default function ConfigurePin(props) {
                     <View style={[Styles.marginTop16]}>
                         <OTPInput label={"Set your pin*"}
                             error={pinError}
+                            isMultiple={true}
+                            id={'enter'}
+                            focusId={focusId}
+                            reference={pinRef}
+                            onFocus={_getFocusInput}
                             onChangeOTP={_handleNewPin} />
                     </View>
 
                     {/* configure pin input */}
                     <OTPInput label={"Re-enter your pin*"}
-                        onFocus={focusConfirmPinRef.current}
+                        isMultiple={true}
+                        id={'repeat'}
+                        focusId={focusId}
+                        reference={repeatPinRef}
                         error={confirmPinError}
+                        onFocus={_getFocusInput}
                         onChangeOTP={_handleConfirmPin} />
                 </ScrollView>
 

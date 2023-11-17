@@ -7,7 +7,7 @@
     Version: V1.1
 */
 
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect, useContext, createRef } from 'react';
 import { Text, TouchableOpacity, View, KeyboardAvoidingView, ScrollView, Keyboard, Platform, ActivityIndicator } from 'react-native';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -34,6 +34,8 @@ export default function Unlock(props) {
     const navigation = useNavigation();
     const isFocused = useIsFocused();
 
+    // reference variable
+    const unlockPinRef = createRef();
 
     // context variable
     const { signIn } = useContext(AuthContext);
@@ -259,6 +261,7 @@ export default function Unlock(props) {
                                     {/* new pin input */}
                                     <View style={[Styles.marginTop16]}>
                                         <OTPInput onChangeOTP={_handleNewPin}
+                                            reference={unlockPinRef}
                                             maxLength={4}
                                             label={"Enter your pin*"}
                                             error={pinError} />
