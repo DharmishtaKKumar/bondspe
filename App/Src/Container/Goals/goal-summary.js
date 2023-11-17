@@ -145,9 +145,10 @@ export default function GoalSummary(props) {
     function _handleSelectItem(data) {
         setSelectLumpsum(data);
 
-        // if (data == 2) {
-        //     setSelectAllocationId(1)
-        // }
+        if (data == 2) {
+            setSelectAllocationId(1);
+            setLumpsumAmount('0');
+        }
     }
 
     // validate field
@@ -439,7 +440,7 @@ export default function GoalSummary(props) {
 
                                         {/* Fund allocations */}
                                         {
-                                            (Number(lumpsumAmount) != 0) &&
+                                            (selectLumpsum == 1) &&
                                             <View style={[Styles.paddingTop16]}>
                                                 <SectionTitle title={'Fund allocations'} 
                                                     style={[Styles.marginHorizontal0]}/>
