@@ -99,7 +99,7 @@ export default function AccountSettings() {
             setNewPinError('Invalid new pin');
             return false;
         } else if (newPin != confirmPin) {
-            setNewPinError('new pin and confirm pin not matching');
+            setNewPinError('The new pin does not match the confirmed pin. Check and retry again.');
             return false;
         } else if (confirmPin.length != 4) {
             setConfirmPinError('Invalid confirm pin');

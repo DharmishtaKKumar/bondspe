@@ -36,7 +36,7 @@ import { TabElement } from './Tab';
 import { Address, BankDetails, KycSummary, NomineeDetail, VerifyPan, PersonalDetails, IpvScreen } from '../Src/Container/KYC';
 import { PersonalFinance, RiskAssessment, SelfEvaluation, RiskScore } from '../Src/Container/Risk-Profiling';
 import { AboutUs, Calculators, FAQ, Webview } from '../Src/Container/Other';
-import { HomeGoal, GoalSummary, CarGoal, EmergencyFund, KidsEducationGoal } from '../Src/Container/Goals';
+import { HomeGoal, GoalSummary, CarGoal, EmergencyFund, KidsEducationGoal, Retirement } from '../Src/Container/Goals';
 import { Detail } from '../Src/Container/Basket';
 
 // hide warnings
@@ -613,6 +613,12 @@ function SingIn() {
                     }} />
                 <Stack.Screen name='kidsEducation'
                     component={KidsEducationGoal}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='retirement'
+                    component={Retirement}
                     options={{
                         headerShown: false,
                         ...TransitionPresets.SlideFromRightIOS

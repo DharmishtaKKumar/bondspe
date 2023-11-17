@@ -71,6 +71,7 @@ export default function UpdatePhoneModal(props) {
         }
     }, [second]);
 
+
     // handling go back
     const _goBack = () => {
         props.onClose();
@@ -110,6 +111,7 @@ export default function UpdatePhoneModal(props) {
     }
 
 
+
     const validateFields = () => {
         if (number.length == 0) {
             setNumberError('Number cannot be empty');
@@ -134,7 +136,7 @@ export default function UpdatePhoneModal(props) {
     function _handleUpdate() {
         const is_valid = validateFields();
         if (is_valid == true) {
-            _goBack()
+            props.onChange(number, otp);
         }
     }
 
@@ -159,7 +161,7 @@ export default function UpdatePhoneModal(props) {
                     <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.justifyFlexEnd, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24,]}>
                         <View style={[Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                             <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                Edit phone number 
+                                Edit phone number
                             </Text>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _goBack()}>
@@ -188,9 +190,9 @@ export default function UpdatePhoneModal(props) {
                                 selectionColor={COLORS.GREY}
                                 error={numberError}
                                 maxLength={10}
-                                autoFocus= {true}
+                                autoFocus={true}
                                 inputButton={(number.length == 10) && true}
-                                disableButton={validNumber}
+                                disableButton={validNumber || second > 0}
                                 onSendOtp={_handleSendOtp}
                                 onChangeText={value => {
                                     setNumber(value);
@@ -222,24 +224,24 @@ export default function UpdatePhoneModal(props) {
                                     </TouchableOpacity>
                                 </View>
 
+                                <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
+                                    <View style={[Styles.flexOne, Styles.paddingRight8]}>
+                                        <SecondaryButton label={'Cancel'}
+                                            loading={apiLoading}
+                                            isDisabled={false}
+                                            onPress={_goBack} />
+                                    </View>
+
+                                    <View style={[Styles.flexOne]}>
+                                        <PrimaryButton label={"Update"}
+                                            loading={apiLoading}
+                                            isDisabled={false}
+                                            onPress={() => _handleUpdate()} />
+                                    </View>
+                                </View>
                             </View>
                         }
 
-                        <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
-                            <View style={[Styles.flexOne, Styles.paddingRight8]}>
-                                <SecondaryButton label={'Cancel'}
-                                    loading={apiLoading}
-                                    isDisabled={false}
-                                    onPress={_goBack} />
-                            </View>
-
-                            <View style={[Styles.flexOne]}>
-                                <PrimaryButton label={"Update"}
-                                    loading={apiLoading}
-                                    isDisabled={false}
-                                    onPress={() => _handleUpdate()} />
-                            </View>
-                        </View>
                     </View>
                 </View>
             </KeyboardAvoidingView>

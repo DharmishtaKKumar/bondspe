@@ -207,6 +207,12 @@ export default StyleSheet.create({
 	backgroundColorBlue: {
 		backgroundColor: COLOURS.BLUE
 	},
+	backgroundColorLiteDarkGreen: {
+		backgroundColor: COLOURS.LITE_DARK_GREEN
+	},
+	backgroundColorDarkerGreen: {
+		backgroundColor: COLOURS.DARKER_GREEN
+	},
 	backgroundColorExternalGreen: {
 		backgroundColor: COLOURS.EXTERNAL_GREEN
 	},
@@ -584,6 +590,12 @@ export default StyleSheet.create({
 	colorRed: {
 		color: COLOURS.RED
 	},
+	colorDarkishGreen: {
+		color: COLOURS.DARKISH_GREEN
+	},
+	colorDarkerGreen: {
+		color: COLOURS.DARKER_GREEN
+	},
 	colorDarkishBlack: {
 		color: COLOURS.DARKISH_BLACK
 	},
@@ -840,6 +852,9 @@ export default StyleSheet.create({
 	},
 	marginTop40: {
 		marginTop: CONSTANTS.Width40
+	},
+	marginTop46: {
+		marginTop: CONSTANTS.Width46
 	},
 	marginTop48: {
 		marginTop: CONSTANTS.Width48
