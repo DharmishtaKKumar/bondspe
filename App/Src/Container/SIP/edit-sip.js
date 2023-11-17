@@ -301,6 +301,7 @@ export default function EditSip(props) {
                                         <OTPInput
                                             label={"Enter your OTP *"}
                                             error={otpError}
+                                            onFocus={false}
                                             // pinInvalid={invalidOtp}
                                             onChangeOTP={_handleUpdateOtp} />
 

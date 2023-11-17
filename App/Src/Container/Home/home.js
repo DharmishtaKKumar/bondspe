@@ -240,12 +240,13 @@ export default function Home() {
 
     // INLINE COMPONENT for the basket card 
     function BasketCard(props) {
+        let background_colour= Styles.backgroundColorBlue
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 onPress={() => { _handleBasketNavigation(props.data) }}
-                style={[Styles.width104, Styles.borderRadius16, Styles.paddingVertical12, Styles.paddingHorizontal8, Styles.backgroundColorBlue]}>
+                style={[Styles.width104, Styles.borderRadius16, Styles.paddingVertical12, Styles.paddingHorizontal8, background_colour]}>
                 <View style={[Styles.heightWidth38, Styles.borderRadius38, Styles.backgroundColorBlur]}>
-                    {/* {console.log(props.lastItem)} */}
+                    {/* {console.log(props)} */}
                     <Image source={{ uri: props.data.icon }}
                         resizeMode='contain'
                         style={[Styles.flexOne, Styles.center]} />
@@ -253,7 +254,7 @@ export default function Home() {
                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.marginTop4]}>
                     {props.data.short_name}
                 </Text>
-                <View style={[Styles.row, Styles.marginTop16]}>
+                <View style={[Styles.row, Styles.marginTop16, Styles.spaceBetween, Styles.alignItemsCenter]}>
                     <View>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
                             Avg returns
@@ -262,9 +263,12 @@ export default function Home() {
                             {props.data.returns.returns_percentage_text}
                         </Text>
                     </View>
-                    <Icon name={'child-arrow'}
-                        size={CONSTANTS.Width24}
-                        style={[Styles.colorWhite, Styles.transForm270, Styles.marginLeft6]} />
+                    <View style={[Styles.heightWidth24, Styles.center]}>
+                        <Icon name={'child-arrow'}
+                            size={CONSTANTS.Width24}
+                            color={COLORS.WHITE}
+                            style={[Styles.transForm270]} />
+                    </View>
                 </View>
             </TouchableOpacity>
         )

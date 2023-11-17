@@ -225,7 +225,6 @@ export default function EditNominee(props) {
             nominee: []
         }
 
-        console.log('otp from api', otp);
         let nominees = nominee.map((item) => {
             return {
                 name: item.name,

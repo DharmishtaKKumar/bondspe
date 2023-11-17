@@ -37,6 +37,18 @@ const ALLOCATION_OPTIONS = [{
     label: 'Lumpsum'
 },]
 
+// lumpsum selection data
+const LUMPSUM_SELECTION = [
+    {
+        id: 1,
+        label: 'Yes'
+    },
+    {
+        id: 2,
+        label: 'No'
+    },
+]
+
 
 export default function GoalSummary(props) {
 
@@ -66,6 +78,7 @@ export default function GoalSummary(props) {
     const [riskScoreText, setRiskScoreText] = useState('');
     const [selectAllocationId, setSelectAllocationId] = useState(1);
     const [mfTableData, setMfTableData] = useState([]);
+    const [selectLumpsum, setSelectLumpsum] = useState(1);
 
     // initial get goal data
     useEffect(() => {
@@ -128,11 +141,26 @@ export default function GoalSummary(props) {
         setSelectAllocationId(item);
     }
 
+    // handle toggle add lumpsum radio button
+    function _handleSelectItem(data) {
+        setSelectLumpsum(data);
+
+        // if (data == 2) {
+        //     setSelectAllocationId(1)
+        // }
+    }
+
     // validate field
     const validateField = () => {
         if (Number(sipAmount) == 0 && Number(lumpsumAmount) == 0) {
             Toast.show({ type: 'failure', text1: "SIP or Lumpsum amount is required" });
             return false;
+        }
+        if (selectLumpsum == 1) {
+            if (Number(lumpsumAmount) === 0) {
+                setLumpsumAmountError('Lumpsum amount is required');
+                return false;
+            }
         }
         return true;
     }
@@ -141,14 +169,18 @@ export default function GoalSummary(props) {
     async function _getGoalInfo(goalId) {
         try {
             let response = await _getGoalDetail(goalId);
+            // console.log('goal summary response ::=>', JSON.stringify(response.data));
 
             if (response.status_code == 200) {
                 let data = response.data;
-                // console.log('goal info ::=>', JSON.stringify(data));
                 setGoalData(data);
                 setRiskProfile(data.risk_score);
                 setSipAmount(data.calculated_sip);
                 setLumpsumAmount(data.lumpsum);
+                if (data.additional_data != undefined) {
+                    let show_lumpsum= data.additional_data.add_lumpsum_now;
+                    setSelectLumpsum(show_lumpsum === true ? 1 : 2)
+                }
                 setTenure(data.tenure);
                 setRiskScoreValue(Number(data.risk_score.score));
                 setRiskScoreText(data.risk_score.score_text);
@@ -175,12 +207,16 @@ export default function GoalSummary(props) {
             "goal_id": goalId,
             "target_value": goalData.target_value,
             "lumpsum": {
-                "amount": lumpsumAmount
+                "amount": (selectLumpsum == 1) ? lumpsumAmount : 0,
             },
             "sip": {
                 "amount": sipAmount,
                 "step_sip": 1
             },
+            // "additional_data": {
+            //     "add_lumpsum_now": (selectLumpsum == 1),
+            //     // "lumpsum": lumpsumAmount
+            // },
         }
         try {
             let response = await _setGoal(params);
@@ -296,7 +332,6 @@ export default function GoalSummary(props) {
                                 {/* sip and lumpsum amount input*/}
                                 <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop16, Styles.paddingVertical16, (riskProfile) ? Styles.marginBottom16 : Styles.marginBottom40]}>
                                     <View style={[Styles.paddingHorizontal16]}>
-
                                         {/* sip amount input */}
                                         <AmountTextInput id={'sip_amount'}
                                             type={1}
@@ -315,25 +350,39 @@ export default function GoalSummary(props) {
                                             onChangeText={(value) => {
                                                 setSipAmount(value);
                                             }} />
+                                    </View>
 
+                                    {/* put lumpsum amount now */}
+                                    <RadioGroup wrapperStyle={[Styles.marginTop2]}
+                                        data={LUMPSUM_SELECTION}
+                                        // type={2}
+                                        label={"Are you wish to put a lumpsum amount now?"}
+                                        addMargin={true}
+                                        selectedItem={selectLumpsum}
+                                        onSelectItem={_handleSelectItem} />
+
+                                    <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
                                         {/* lumpsum amount input */}
-                                        <AmountTextInput id={'lumpsum_amount'}
-                                            type={1}
-                                            label={'Lumpsum amount'}
-                                            rightLabel={`Min: ₹ ${_formatToRupees(goalData.suggestion.min_lumpsum_investment)}`}
-                                            placeHolder={'5,000'}
-                                            value={lumpsumAmount}
-                                            focusId={focusId}
-                                            error={lumpsumAmountError}
-                                            inputRef={lumpsumAmountRef}
-                                            keyboardType={'number-pad'}
-                                            maxLength={8}
-                                            returnKeyType={'done'}
-                                            onFocus={() => _onFocusAnimation('lumpsum_amount')}
-                                            onEndEditing={() => _onBlurAnimation()}
-                                            onChangeText={(value) => {
-                                                setLumpsumAmount(value);
-                                            }} />
+                                        {
+                                            (selectLumpsum == 1) &&
+                                                <AmountTextInput id={'lumpsum_amount'}
+                                                    type={1}
+                                                    label={'Lumpsum amount'}
+                                                    rightLabel={`Min: ₹ ${_formatToRupees(goalData.suggestion.min_lumpsum_investment)}`}
+                                                    placeHolder={'5,000'}
+                                                    value={lumpsumAmount}
+                                                    focusId={focusId}
+                                                    error={lumpsumAmountError}
+                                                    inputRef={lumpsumAmountRef}
+                                                    keyboardType={'number-pad'}
+                                                    maxLength={8}
+                                                    returnKeyType={'done'}
+                                                    onFocus={() => _onFocusAnimation('lumpsum_amount')}
+                                                    onEndEditing={() => _onBlurAnimation()}
+                                                    onChangeText={(value) => {
+                                                        setLumpsumAmount(value);
+                                                    }} />
+                                        }
 
                                         {/* tenure slider */}
                                         <View style={[Styles.row, Styles.spaceBetween]}>
@@ -403,7 +452,7 @@ export default function GoalSummary(props) {
                                         }
 
                                         {/* fund allocation card */}
-                                        <View style={[Styles.marginTop16]}>
+                                        <View style={[Styles.marginTop16, Styles.marginBottom32]}>
                                             <MFTable data={mfTableData}
                                                 type= {1} />
                                         </View>

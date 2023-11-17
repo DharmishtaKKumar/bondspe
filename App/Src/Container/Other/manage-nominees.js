@@ -192,7 +192,7 @@ export default function ManageNominee(props) {
                                 onSelectItem={_handleSelect} />
                         </View>
 
-                        {
+                        {/* {
                             (nomineeData.length == 0 && nomineeOpition == 1) &&
                             <View style={[Styles.alignItemsCenter, Styles.paddingTop32]}>
                                 <EmptyScreen
@@ -200,7 +200,7 @@ export default function ManageNominee(props) {
                                     title={"No result found !"}
                                     message={"You have no nominee"} />
                             </View>
-                        }
+                        } */}
 
 
                         {
