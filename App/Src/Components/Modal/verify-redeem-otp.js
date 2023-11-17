@@ -8,7 +8,7 @@
 */
 
 import React, { useState, useEffect } from "react";
-import { View, Text, Modal, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, Keyboard } from 'react-native';
+import { View, Text, Modal, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
 import { useSelector } from 'react-redux';
 import Toast from 'react-native-toast-message';
 

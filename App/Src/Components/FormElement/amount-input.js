@@ -1,6 +1,6 @@
 /*
  *   File : amount-input.js
- *   Author URI : https://evoqueinnovativelab.com
+ *   Author URI : https://evoqins.com
  *   Description : amount input component
  *   Integrations : null
  *   Version : v1.1
@@ -55,10 +55,17 @@ function AmountTextInput(props) {
         <View>
             {
                 props.label &&
-                <View style={[Styles.marginBottom8]}>
+                <View style={[Styles.marginBottom8, Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
                     <Text style={[(props.type == 1) ? [Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14] : [Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight24], Styles.colorBlack]}>
                         {props.label}
                     </Text>
+
+                    {
+                        props.rightLabel &&
+                        <Text style={[Styles.colorBlack, Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight14]}>
+                            {props.rightLabel}
+                        </Text>
+                    }
                 </View>
             }
             <View style={[Styles.flexOne, Styles.height48, Styles.row, Styles.alignItemsCenter, Styles.borderWidth1, Styles.borderRadius12, Styles.paddingHorizontal16, (props.focusId == props.id) ? Styles.borderColorBlue : Styles.borderColorGrey]}>
@@ -68,7 +75,7 @@ function AmountTextInput(props) {
                     </Text>
                 }
 
-                <View style={[Styles.row,Styles.flexOne,Styles.alignItemsCenter,Styles.spaceBetween]}>
+                <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter, Styles.spaceBetween]}>
                     <TextInput value={value}
                         ref={props.inputRef}
                         keyboardType={props.keyboardType && props.keyboardType}
@@ -78,7 +85,7 @@ function AmountTextInput(props) {
                         placeholder={props.placeHolder && props.placeHolder}
                         autoCorrect={false}
                         spellCheck={false}
-                        style={[, Styles.colorBlack, Styles.height48,Styles.flexOne,
+                        style={[, Styles.colorBlack, Styles.height48, Styles.flexOne,
                             (props.type == 1) ? [Styles.poppinsMedium, Styles.fontSize18] : [Styles.poppinsRegular, Styles.fontSize14]
                         ]}
                         onSubmitEditing={props.onSubmitEditing}

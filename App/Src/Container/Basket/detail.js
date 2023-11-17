@@ -8,7 +8,7 @@
 */
 
 import React, { useState, useEffect } from "react";
-import { View, Text, TouchableOpacity, SafeAreaView, KeyboardAvoidingView, ScrollView, Image, ImageBackground } from "react-native";
+import { View, Text, TouchableOpacity, SafeAreaView, KeyboardAvoidingView, ScrollView, Image, ImageBackground, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
 
@@ -163,30 +163,30 @@ export default function Detail(props) {
                                     title={'Mutual funds & allocations'} />
 
                                 {/* fund allocation card */}
-                                <View style={[Styles.marginHorizontal16]}>
+                                <View style={[Styles.marginHorizontal16, Styles.marginBottom16]}>
                                     <MFTable data={basketData.scheme_allocation}
                                         type={2} />
                                 </View>
-
-                                {/* invest now button */}
-                                <View style={[Styles.paddingHorizontal16, Styles.marginVertical32]}>
-                                    <PrimaryButton label={"Continue"}
-                                        loading={apiLoading}
-                                        onPress={_handleInvestNow} />
-                                </View>
-
-
-                                {/* basket info modal */}
-                                {
-                                    (showBasketModal) &&
-                                        <BasketInfoModal show={showBasketModal}
-                                            data={viewMoreBasketData}
-                                            onClose={_handleBasketModal} />
-                                }
                             </ScrollView>
+
+                            {/* invest now button */}
+                            <View style={[Styles.paddingHorizontal16, Styles.marginBottom16]}>
+                                <PrimaryButton label={"Continue"}
+                                    loading={apiLoading}
+                                    onPress={_handleInvestNow} />
+                            </View>
                         </KeyboardAvoidingView>
-                    </View >
-            }             
-        </SafeAreaView >
+                    </View>
+            }
+
+
+            {/* basket info modal */}
+            {
+                (showBasketModal) &&
+                <BasketInfoModal show={showBasketModal}
+                    data={viewMoreBasketData}
+                    onClose={_handleBasketModal} />
+            }
+        </SafeAreaView>
     )
 }

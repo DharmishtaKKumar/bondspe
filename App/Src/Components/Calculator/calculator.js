@@ -309,7 +309,7 @@ function Calculator(props) {
                         error={(selectedTab == 0) ? sipError : lumpsumError}
                         inputRef={selectedTab == 0 ? props.sipRef : props.lumpsumRef}
                         keyboardType={'number-pad'}
-                        maxLength={7}
+                        maxLength={8}
                         returnKeyType={'done'}
                         onFocus={() => _onFocusAnimation((selectedTab == 0) ? 'sip' : 'lumpsum')}
                         onEndEditing={() => _onBlurAnimation()}

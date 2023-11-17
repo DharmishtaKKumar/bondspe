@@ -8,7 +8,7 @@
 */
 
 import React, { useState, useEffect, useContext, useRef } from 'react';
-import { KeyboardAvoidingView, ScrollView, View, Keyboard} from 'react-native';
+import { KeyboardAvoidingView, ScrollView, View, Keyboard, Platform} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import EncryptedStorage from 'react-native-encrypted-storage';

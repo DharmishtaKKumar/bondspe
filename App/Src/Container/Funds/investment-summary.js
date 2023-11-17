@@ -8,7 +8,7 @@
 */
 
 import React, { useState, useEffect, useRef, Fragment } from 'react';
-import { View, FlatList, SafeAreaView, Image, Text, KeyboardAvoidingView, ScrollView, ActivityIndicator, Keyboard } from 'react-native';
+import { View, FlatList, SafeAreaView, Image, Text, KeyboardAvoidingView, ScrollView, ActivityIndicator, Keyboard, Platform } from 'react-native';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 import { useSelector } from 'react-redux';
@@ -612,11 +612,11 @@ export default function InvestmentSummary(props) {
     // API - set goal
     async function _investInGoal() {
         let lumpsum_amount = lumpsum ? { amount: lumpsum } : null;
-        let sip_amount = sip ? { 
-                amount: sip, 
-                date: sipDate,
-                get_first_installment: (selectedItem === 1)
-            } : null;
+        let sip_amount = sip ? {
+            amount: sip,
+            date: sipDate,
+            get_first_installment: (selectedItem === 1)
+        } : null;
         let get = false;
         let api = 'goal/invest';
         let params = {
@@ -861,8 +861,8 @@ export default function InvestmentSummary(props) {
                                         selectedTab={selectedTab}
                                         onPress={_handleSelectTab} />
 
+                                    {/* sip/lumpsum input */}
                                     <View style={[Styles.marginTop24, Styles.paddingHorizontal16]}>
-                                        {/* sip/lumpsum input */}
                                         {
                                             (selectedTab == 0) ? // SIP
                                                 <AmountTextInput id={'sip'}
@@ -874,7 +874,7 @@ export default function InvestmentSummary(props) {
                                                     focusId={focusId}
                                                     inputRef={sipRef}
                                                     keyboardType={'number-pad'}
-                                                    maxLength={7}
+                                                    maxLength={8}
                                                     returnKeyType={'done'}
                                                     onFocus={() => _onFocusAnimation('sip')}
                                                     onEndEditing={() => _onBlurAnimation()}
@@ -891,7 +891,7 @@ export default function InvestmentSummary(props) {
                                                     focusId={focusId}
                                                     inputRef={lumpsumRef}
                                                     keyboardType={'number-pad'}
-                                                    maxLength={7}
+                                                    maxLength={8}
                                                     returnKeyType={'done'}
                                                     onFocus={() => _onFocusAnimation('lumpsum')}
                                                     onEndEditing={() => _onBlurAnimation()}
@@ -899,7 +899,6 @@ export default function InvestmentSummary(props) {
                                                         setLumpsum(value);
                                                     }} />
                                         }
-                                        
                                     </View>
 
                                     {/* amount chip */}
@@ -1045,18 +1044,17 @@ export default function InvestmentSummary(props) {
                                             }
                                         </Fragment>
                                 }
-
-                                <View style={[Styles.paddingHorizontal16, Styles.marginVertical16]}>
-                                    <PrimaryButton label={(mandate === false && selectedTab == 0) ? "Create mandate"
-                                        : (isReInvest == null && (type === 'Goal' || type === 'Basket')) ? "Invest now"
-                                            : (selectedTab == 1) ? "Invest lumpsum"
-                                                : "Invest SIP"
-                                    }
-                                        loading={apiLoading}
-                                        onPress={() => _handleMandate()} />
-                                </View>
-
                             </ScrollView>
+
+                            <View style={[Styles.paddingHorizontal16, Styles.marginBottom16]}>
+                                <PrimaryButton label={(mandate === false && selectedTab == 0) ? "Create mandate"
+                                    : (isReInvest == null && (type === 'Goal' || type === 'Basket')) ? "Invest now"
+                                        : (selectedTab == 1) ? "Invest lumpsum"
+                                            : "Invest SIP"
+                                }
+                                    loading={apiLoading}
+                                    onPress={() => _handleMandate()} />
+                            </View>
                         </Fragment>
                 }
 

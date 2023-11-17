@@ -8,7 +8,7 @@
 */
 
 import React, { useState, useRef, Fragment, useEffect } from "react";
-import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ScrollView } from "react-native";
+import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ScrollView, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
 import { useSelector } from 'react-redux';
@@ -46,12 +46,12 @@ export default function GoalSummary(props) {
 
     // navigation variable
     const navigation = useNavigation();
-    
+
     // useSelector variable
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
 
     // useState variables
-    const [pageLoading, setPageLoading] = useState(false);
+    const [pageLoading, setPageLoading] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
     const [goalId, setGoalId] = useState(props.route.params.goal_id);
     const [goalData, setGoalData] = useState('');
@@ -130,7 +130,7 @@ export default function GoalSummary(props) {
     // validate field
     const validateField = () => {
         if (Number(sipAmount) == 0 && Number(lumpsumAmount) == 0) {
-            Toast.show({ type: 'failure', text1: "Sip or Lumpsum amount is required" });
+            Toast.show({ type: 'failure', text1: "SIP or Lumpsum amount is required" });
             return false;
         }
         return true;
@@ -142,21 +142,19 @@ export default function GoalSummary(props) {
             let response = await _getGoalDetail(goalId);
             if (response.status_code == 200) {
                 let data = response.data;
-                console.log('goal info ::=>',JSON.stringify(data));
+                // console.log('goal info ::=>', JSON.stringify(data));
                 setGoalData(data);
                 setRiskProfile(data.risk_score);
-                setSipAmount(data.sip);
+                setSipAmount(data.calculated_sip);
                 setLumpsumAmount(data.lumpsum);
                 setTenure(data.tenure);
                 setRiskScoreValue(Number(data.investment_style_text));
-                setPageLoading(false);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
-                setPageLoading(false);
             }
-
+            setPageLoading(false);
         } catch (err) {
-            // console.log('Something went wrong while fetching data. ', err);
+            console.log('Something went wrong while fetching data. ', err);
             setPageLoading(false);
         }
     }
@@ -174,7 +172,6 @@ export default function GoalSummary(props) {
             "target_value": goalData.target_value,
             "lumpsum": {
                 "amount": lumpsumAmount
-
             },
             "sip": {
                 "amount": sipAmount,
@@ -194,12 +191,10 @@ export default function GoalSummary(props) {
                 } else {
                     Toast.show({ type: 'failure', text1: "Goal details saved. You haven't completed KYC. Please complete your KYC." });
                 }
-
-                setApiLoading(false);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
-                setApiLoading(false);
             }
+            setApiLoading(false);
         } catch (error) {
             setApiLoading(false);
         }
@@ -214,222 +209,211 @@ export default function GoalSummary(props) {
             {/* custom header */}
             <CustomHeader type={1} />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
-                enabled={true}
-                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
-                keyboardShouldPersistTaps={'always'}>
-
-                <ScrollView bounces={false}
-                    overScrollMode={'never'}
-                    keyboardShouldPersistTaps={'always'}
-                    contentContainerStyle={Styles.flexGrowOne}
-                    showsVerticalScrollIndicator={false}>
+            {
+                (pageLoading) ?
                     <Fragment>
+                        <ActivityIndicators />
+                    </Fragment>
+                    :
+                    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+                        enabled={true}
+                        style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
+                        keyboardShouldPersistTaps={'always'}>
 
-                        {
-                            (pageLoading) ?
-                                <Fragment>
-                                    <ActivityIndicators />
-                                </Fragment>
-                                :
-                                <Fragment>
+                        <ScrollView bounces={false}
+                            overScrollMode={'never'}
+                            keyboardShouldPersistTaps={'always'}
+                            contentContainerStyle={Styles.flexGrowOne}
+                            showsVerticalScrollIndicator={false}>
 
+                            <View style={[Styles.paddingHorizontal16]}>
+                                {/* home goal card */}
+                                <View style={[Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop4]}>
+                                    <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                        <Image source={{ uri: goalData.icon }}
+                                            resizeMode="contain"
+                                            style={[Styles.heightWidth44]} />
 
+                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.marginLeft8]}>
+                                            Life goal: {goalData.name}
+                                        </Text>
+                                    </View>
+
+                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.colorBlack, Styles.marginTop16]}>
+                                        Recommended SIP amount
+                                    </Text>
+
+                                    <Text style={[Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, Styles.marginTop4, Styles.poppinsRegular]}>
+                                        Based on the corpus, tenure, inflation, and lump sum amount, you must invest subsequent monthly SIP amounts to achieve your life goal.
+                                    </Text>
+                                    <Text style={[Styles.interSemiBold, Styles.fontSize24, Styles.colorBlue, Styles.marginTop8, Styles.lineHeight28]}>
+                                        ₹ {''}
+                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize24, Styles.lineHeight28]}>
+                                            {_formatToRupees(goalData.calculated_sip)}
+                                        </Text>
+
+                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.colorLiteLightGrey]}>
+                                            /per month
+                                        </Text>
+                                    </Text>
+                                </View>
+
+                                {/* check now profile rise */}
+
+                                {(riskProfile == null) &&
+                                    <View style={[Styles.backgroundColorLavenderBlush, Styles.borderRadius16, Styles.marginTop28]}>
+                                        <View style={[Styles.row, Styles.spaceBetween,]}>
+                                            <View style={[Styles.marginTop16, Styles.marginLeft16]}>
+                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight19, Styles.colorBlack]}>
+                                                    What's your risk profile
+                                                </Text>
+                                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorLightBlack,
+                                                Styles.marginTop4, Styles.width193]}>
+                                                    Import & manage your external portfolio in just 5 minutes.
+                                                </Text>
+
+                                                {/* handle profile risk button */}
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    onPress={_handleProfileRisk}
+                                                    style={[Styles.height30, Styles.width99, Styles.borderRadius16, Styles.backgroundColorBlue, Styles.marginTop24, Styles.marginBottom16, Styles.center]}>
+                                                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorWhite, Styles.textAlignCenter]}>
+                                                        Check now
+                                                    </Text>
+                                                </TouchableOpacity>
+                                            </View>
+                                            <Image source={require('../../../Assets/images/profile_risk.png')}
+                                                resizeMode="contain"
+                                                style={[Styles.width118, Styles.height107, Styles.marginRight4, Styles.marginTopMinus14]} />
+                                        </View>
+                                    </View>
+
+                                }
+
+                                {/* sip and lumpsum amount input*/}
+                                <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop16, Styles.paddingVertical16, (riskProfile) ? Styles.marginBottom16 : Styles.marginBottom40]}>
                                     <View style={[Styles.paddingHorizontal16]}>
-                                        {/* home goal card */}
-                                        <View style={[Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop4]}>
-                                            <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                                <Image source={{ uri: goalData.icon }}
-                                                    resizeMode="contain"
-                                                    style={[Styles.heightWidth44]} />
 
-                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.marginLeft8]}>
-                                                    Life goal: {goalData.name}
-                                                </Text>
-                                            </View>
+                                        {/* sip amount input */}
+                                        <AmountTextInput id={'sip_amount'}
+                                            type={1}
+                                            label={'Monthly SIP amount'}
+                                            rightLabel={`Min: ₹ ${_formatToRupees(goalData.suggestion.min_sip_investment)}`}
+                                            placeHolder={'5,000'}
+                                            value={sipAmount}
+                                            focusId={focusId}
+                                            error={sipAmountError}
+                                            inputRef={sipAmountRef}
+                                            keyboardType={'number-pad'}
+                                            maxLength={8}
+                                            returnKeyType={'done'}
+                                            onFocus={() => _onFocusAnimation('sip_amount')}
+                                            onEndEditing={() => _onBlurAnimation()}
+                                            onChangeText={(value) => {
+                                                setSipAmount(value);
+                                            }} />
 
-                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.colorBlack, Styles.marginTop16]}>
-                                                Recommended SIP amount
+                                        {/* lumpsum amount input */}
+                                        <AmountTextInput id={'lumpsum_amount'}
+                                            type={1}
+                                            label={'Lumpsum amount'}
+                                            rightLabel={`Min: ₹ ${_formatToRupees(goalData.suggestion.min_lumpsum_investment)}`}
+                                            placeHolder={'5,000'}
+                                            value={lumpsumAmount}
+                                            focusId={focusId}
+                                            error={lumpsumAmountError}
+                                            inputRef={lumpsumAmountRef}
+                                            keyboardType={'number-pad'}
+                                            maxLength={8}
+                                            returnKeyType={'done'}
+                                            onFocus={() => _onFocusAnimation('lumpsum_amount')}
+                                            onEndEditing={() => _onBlurAnimation()}
+                                            onChangeText={(value) => {
+                                                setLumpsumAmount(value);
+                                            }} />
+
+                                        {/* tenure slider */}
+                                        <View style={[Styles.row, Styles.spaceBetween]}>
+                                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                                {'Tenure'}
                                             </Text>
-
-                                            <Text style={[Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, Styles.marginTop4, Styles.poppinsRegular]}>
-                                                Lorem Ipsum is simply dummy text of the
-                                                suggest a monthly SIP amount,
-                                            </Text>
-                                            <Text style={[Styles.interSemiBold, Styles.fontSize24, Styles.colorBlue, Styles.marginTop8, Styles.lineHeight28]}>
-                                                ₹ {''}
-                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize24, Styles.lineHeight28,]}>{_formatToRupees(goalData.sip)}</Text>
-
-                                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.colorLiteLightGrey]}>
-                                                    /per month
-                                                </Text>
-
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
+                                                {(tenure == 1) ? tenure + 'Yr' : tenure + 'Yrs'}
                                             </Text>
                                         </View>
 
-                                        {/* check now profile rise */}
+                                        <CustomerSlider min={1}
+                                            max={25}
+                                            values={[tenure]}
+                                            type={1}
+                                            sliderLength={CONSTANTS.Width295}
+                                            step={1}
+                                            showMinMaxLabel={true}
+                                            onValuesChange={(value) => _handleSlider(value, 1)} />
+                                    </View>
+                                </View>
 
-                                        {(riskProfile == null) &&
-                                            <View style={[Styles.backgroundColorLavenderBlush, Styles.borderRadius16, Styles.marginTop28]}>
-                                                <View style={[Styles.row, Styles.spaceBetween,]}>
-                                                    <View style={[Styles.marginTop16, Styles.marginLeft16]}>
-                                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight19, Styles.colorBlack]}>
-                                                            What's your risk profile
-                                                        </Text>
-                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorLightBlack,
-                                                        Styles.marginTop4, Styles.width193]}>
-                                                            Import & manage your external portfolio in just 5 minutes.
-                                                        </Text>
+                                {/* fund allocation card */}
+                                {(riskProfile != null) &&
+                                    <View>
+                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18,
+                                        Styles.colorBlack, Styles.marginBottom16, Styles.paddingTop4]}>
+                                            Your risk score
+                                        </Text>
 
-                                                        {/* handle profile risk button */}
-                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                            onPress={_handleProfileRisk}
-                                                            style={[Styles.height30, Styles.width99, Styles.borderRadius16, Styles.backgroundColorBlue, Styles.marginTop24, Styles.marginBottom16, Styles.center]}>
-                                                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorWhite, Styles.textAlignCenter]}>
-                                                                Check now
-                                                            </Text>
-                                                        </TouchableOpacity>
-                                                    </View>
-                                                    <Image source={require('../../../Assets/images/profile_risk.png')}
-                                                        resizeMode="contain"
-                                                        style={[Styles.width118, Styles.height107, Styles.marginRight4, Styles.marginTopMinus14]} />
-                                                </View>
+                                        {/* guage chart */}
+                                        <View style={[Styles.width328, Styles.height175, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.padding24, Styles.center]}>
+                                            <RiskometerChart value={riskScoreValue}
+                                                containerStyle={[Styles.width180, Styles.height90, Styles.marginBottom16, { overflow: 'visible' }]} />
+
+                                            <View style={[Styles.marginTop16]}>
+                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>
+                                                    You are high-risk, high-return investor
+                                                </Text>
                                             </View>
+                                        </View>
 
+                                        {/* title */}
+                                        <SectionTitle style={[Styles.marginTop16, Styles.marginHorizontal0]}
+                                            title={'Allocations based on your risk score'} />
+
+                                        {/* Progress Bar */}
+                                        <View style={[Styles.width328, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.center]}>
+                                            <FundAllocationCard data={goalData.graph_data?.allocation}
+                                                enableHorizontalMargin={true} />
+                                        </View>
+
+                                        {/* Fund allocations */}
+                                        {
+                                            (Number(lumpsumAmount) != 0) &&
+                                            <View style={[Styles.paddingTop16]}>
+                                                <SectionTitle title={'Fund allocations'}
+                                                    style={[Styles.marginHorizontal0]} />
+
+                                                <RadioGroup data={ALLOCATION_OPTIONS}
+                                                    wrapperStyle={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginTopMinus2, Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite]}
+                                                    selectedItem={selectAllocationId}
+                                                    onSelectItem={_handleChange} />
+                                            </View>
                                         }
-
-
-                                        {/* sip and lumpsum amount input*/}
-                                        <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop16, Styles.paddingVertical16, (riskProfile) ? Styles.marginBottom16 : Styles.marginBottom40]}>
-                                            <View style={[Styles.paddingHorizontal16]}>
-
-                                                {/* sip amount input */}
-                                                <AmountTextInput id={'sip_amount'}
-                                                    type={1}
-                                                    label={'Monthly SIP amount'}
-                                                    placeHolder={'5000'}
-                                                    value={sipAmount}
-                                                    focusId={focusId}
-                                                    error={sipAmountError}
-                                                    inputRef={sipAmountRef}
-                                                    keyboardType={'number-pad'}
-                                                    maxLength={7}
-                                                    returnKeyType={'done'}
-                                                    onFocus={() => _onFocusAnimation('sip_amount')}
-                                                    onEndEditing={() => _onBlurAnimation()}
-                                                    onChangeText={(value) => {
-                                                        setSipAmount(value);
-                                                    }} />
-
-                                                {/* lumpsum amount input */}
-                                                <AmountTextInput id={'lumpsum_amount'}
-                                                    type={1}
-                                                    label={'Lumpsum amount'}
-                                                    placeHolder={'5000'}
-                                                    value={lumpsumAmount}
-                                                    focusId={focusId}
-                                                    error={lumpsumAmountError}
-                                                    inputRef={lumpsumAmountRef}
-                                                    keyboardType={'number-pad'}
-                                                    maxLength={7}
-                                                    returnKeyType={'done'}
-                                                    onFocus={() => _onFocusAnimation('lumpsum_amount')}
-                                                    onEndEditing={() => _onBlurAnimation()}
-                                                    onChangeText={(value) => {
-                                                        setLumpsumAmount(value);
-                                                    }} />
-
-                                                {/* tenure slider */}
-                                                <View style={[Styles.row, Styles.spaceBetween]}>
-                                                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                                        {'Tenure'}
-                                                    </Text>
-                                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                                        {(tenure == 1) ? tenure + 'Y' : tenure + 'Yrs'}
-                                                    </Text>
-                                                </View>
-
-                                                <CustomerSlider min={1}
-                                                    max={25}
-                                                    values={[tenure]}
-                                                    type={1}
-                                                    sliderLength={CONSTANTS.Width295}
-                                                    step={1}
-                                                    showMinMaxLabel={true}
-                                                    onValuesChange={(value) => _handleSlider(value, 1)} />
-                                            </View>
-                                        </View>
-
-
 
                                         {/* fund allocation card */}
-                                        {(riskProfile != null) &&
-
-                                            <View>
-
-                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18,
-                                                Styles.colorBlack, Styles.marginBottom16, Styles.paddingTop4]}>
-                                                    Your risk score
-                                                </Text>
-
-                                                {/* guage chart */}
-                                                <View style={[Styles.width328, Styles.height175, Styles.borderRadius16,
-                                                Styles.backgroundColorSmokeWhite, Styles.padding24, Styles.center]}>
-                                                    <RiskometerChart value={riskScoreValue}
-                                                        containerStyle={[Styles.width180, Styles.height90, Styles.marginBottom16, { overflow: 'visible' }]}/>
-
-                                                    <View style={[Styles.marginTop16]}>
-                                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>
-                                                            You are high-risk, high-return investor
-                                                        </Text>
-                                                    </View>
-                                                </View>
-
-                                                {/* title */}
-                                                <SectionTitle style={[Styles.marginTop16, Styles.marginHorizontal0]}
-                                                    title={'Allocations based on your risk score'} />
-
-                                                {/* Progress Bar */}
-                                                <View style={[Styles.width328, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.center]}>
-                                                    <FundAllocationCard data={goalData.graph_data?.allocation}
-                                                        enableHorizontalMargin={true} />
-                                                </View>
-
-                                                {/* Fund allocations */}
-                                                {
-                                                    (Number(lumpsumAmount) != 0) &&
-                                                    <View style={[Styles.paddingTop16]}>
-                                                        <SectionTitle title={'Fund allocations'} 
-                                                            style={[Styles.marginHorizontal0]}/>
-
-                                                        <RadioGroup  data={ALLOCATION_OPTIONS}
-                                                            wrapperStyle={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginTopMinus2, Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite]}
-                                                            selectedItem={selectAllocationId}
-                                                            onSelectItem={_handleChange}   />
-                                                    </View>
-                                                }
-
-                                                {/* fund allocation card */}
-                                                <View style={[Styles.marginTop16]}>
-                                                    <MFTable data={mfTableData}
-                                                        type= {1} />
-                                                </View>
-                                            </View>
-                                        }
+                                        <View style={[Styles.marginVertical16]}>
+                                            <MFTable data={mfTableData}
+                                                type={1} />
+                                        </View>
                                     </View>
+                                }
+                            </View>
+                        </ScrollView>
 
-                                    {/* handle calculation button */}
-                                    <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.paddingTop36]}>
-                                        <PrimaryButton label={(riskProfile == null) ? 'Save' : 'Continue'}
-                                            loading={apiLoading}
-                                            onPress={_handleInvestNow} />
-                                    </View>
-                                </Fragment>
-
-                        }
-                    </Fragment>
-                </ScrollView>
-            </KeyboardAvoidingView>
+                        {/* handle calculation button */}
+                        <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                            <PrimaryButton label={(riskProfile == null) ? 'Save' : 'Continue'}
+                                loading={apiLoading}
+                                onPress={_handleInvestNow} />
+                        </View>
+                    </KeyboardAvoidingView>
+            }
         </SafeAreaView>
     )
 }

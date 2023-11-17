@@ -7,7 +7,7 @@
 */
 
 import React, { useEffect, useState, useRef, Fragment } from "react";
-import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, ScrollView } from "react-native";
+import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, ScrollView, Platform } from "react-native";
 import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 import { useSelector } from 'react-redux';
@@ -70,8 +70,7 @@ export default function HomeGoal(props) {
     const [selectInflation, setSelectInflation] = useState(1);
     const [selectLumpsum, setSelectLumpsum] = useState(1);
     const [apiLoading, setApiLoading] = useState(false);
-    const [pageLoading, setPageLoading] = useState(false);
-
+    const [pageLoading, setPageLoading] = useState(true);
 
     // initial get data
     useEffect(() => {
@@ -222,134 +221,132 @@ export default function HomeGoal(props) {
             {/* custom header */}
             <CustomHeader type={1} />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
-                enabled={true}
-                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
-                <ScrollView bounces={false}
-                    overScrollMode={'never'}
-                    keyboardShouldPersistTaps={'always'}
-                    contentContainerStyle={Styles.flexGrowOne}
-                    showsVerticalScrollIndicator={false}>
+            {
+                (pageLoading == true) ?
+                    <Fragment>
+                        <ActivityIndicators />
+                    </Fragment>
+                    :
+                    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+                        enabled={true}
+                        style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
+                        <ScrollView bounces={false}
+                            overScrollMode={'never'}
+                            keyboardShouldPersistTaps={'always'}
+                            contentContainerStyle={Styles.flexGrowOne}
+                            showsVerticalScrollIndicator={false}>
 
-                    {
-                        (pageLoading == true) ?
-                            <Fragment>
-                                <ActivityIndicators />
-                            </Fragment>
-                            :
-                            <Fragment>
-                                <View style={[Styles.paddingHorizontal16, Styles.marginTop4]}>
-                                    {/* home goal card */}
-                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
-                                        <Image source={{ uri: goalData.admin_configured?.icon }}
-                                            resizeMode="contain"
-                                            style={[Styles.heightWidth44]} />
+                            <View style={[Styles.paddingHorizontal16, Styles.marginTop4]}>
+                                {/* home goal card */}
+                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
+                                    <Image source={{ uri: goalData.admin_configured?.icon }}
+                                        resizeMode="contain"
+                                        style={[Styles.heightWidth44]} />
 
-                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.marginLeft8]}>
-                                            Life goal: {goalData.admin_configured?.short_name}
-                                        </Text>
-                                    </View>
+                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.marginLeft8]}>
+                                        Life goal: {goalData.admin_configured?.short_name}
+                                    </Text>
+                                </View>
 
-                                    {/* home goal calculation card */}
-                                    <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop16, Styles.paddingVertical16]}>
-                                        <View style={[Styles.paddingHorizontal16]}>
-                                            {/* cost of house */}
-                                            <AmountTextInput id={'house_cost'}
-                                                type={1}
-                                                label={'Cost of the house*'}
-                                                placeHolder={'1,00,000'}
-                                                value={homeCost}
-                                                focusId={focusId}
-                                                error={homeCostError}
-                                                inputRef={homeCostRef}
-                                                keyboardType={'number-pad'}
-                                                maxLength={7}
-                                                returnKeyType={'done'}
-                                                onFocus={() => _onFocusAnimation('house_cost')}
-                                                onEndEditing={() => _onBlurAnimation()}
-                                                onChangeText={(value) => {
-                                                    setHomeCost(value);
-                                                }} />
-
-                                            <View style={[Styles.row, Styles.spaceBetween]}>
-                                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                                    {'Tenure'}
-                                                </Text>
-                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                                    {(tenure == 1) ? tenure + 'Y' : tenure + 'Yrs'}
-                                                </Text>
-                                            </View>
-                                            <CustomerSlider
-                                                min={1}
-                                                max={25}
-                                                values={[tenure]}
-                                                type={1}
-                                                sliderLength={CONSTANTS.Width295}
-                                                step={1}
-                                                showMinMaxLabel={true}
-                                                onValuesChange={(value) => _handleSlider(value, 1)} />
-                                        </View>
-                                        {/* inflation selection radio button */}
-                                        <RadioGroup
-                                            data={INFLATION_SELECTION}
+                                {/* home goal calculation card */}
+                                <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop16, Styles.paddingVertical16]}>
+                                    <View style={[Styles.paddingHorizontal16]}>
+                                        {/* cost of house */}
+                                        <AmountTextInput id={'house_cost'}
                                             type={1}
-                                            label={"Inflation adjusted amount(in 6%)"}
-                                            selectedItem={selectInflation}
-                                            onSelectItem={_handleSelectItem} />
+                                            label={'Cost of the house*'}
+                                            placeHolder={'1,00,000'}
+                                            value={homeCost}
+                                            focusId={focusId}
+                                            error={homeCostError}
+                                            inputRef={homeCostRef}
+                                            keyboardType={'number-pad'}
+                                            maxLength={8}
+                                            returnKeyType={'done'}
+                                            onFocus={() => _onFocusAnimation('house_cost')}
+                                            onEndEditing={() => _onBlurAnimation()}
+                                            onChangeText={(value) => {
+                                                setHomeCost(value);
+                                            }} />
 
-                                    </View>
-                                </View>
-
-                                {/* lumpsum selection radio button */}
-                                <RadioGroup
-                                    data={LUMPSUM_SELECTION}
-                                    type={2}
-                                    label={"Are you wish to put a lumpsum amount now?"}
-                                    addMargin={true}
-                                    selectedItem={selectLumpsum}
-                                    onSelectItem={_handleSelectItem} />
-
-                                {/* lumpsum amout card */}
-                                {
-                                    (selectLumpsum == 1) &&
-                                    <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop24, Styles.marginHorizontal16]}>
-                                        <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
-                                            <AmountTextInput id={'lumpsum_amount'}
-                                                type={1}
-                                                label={'Lumpsum amount'}
-                                                placeHolder={'0'}
-                                                value={lumpsumAmount}
-                                                focusId={focusId}
-                                                error={lumpsumAmountError}
-                                                inputRef={lumpsumAmountRef}
-                                                keyboardType={'number-pad'}
-                                                maxLength={7}
-                                                returnKeyType={'done'}
-                                                onFocus={() => _onFocusAnimation('lumpsum_amount')}
-                                                onEndEditing={() => _onBlurAnimation()}
-                                                onChangeText={(value) => {
-                                                    setLumpsumAmount(value);
-                                                }} />
+                                        <View style={[Styles.row, Styles.spaceBetween]}>
+                                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                                {'Tenure'}
+                                            </Text>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
+                                                {(tenure == 1) ? tenure + 'Yr' : tenure + 'Yrs'}
+                                            </Text>
                                         </View>
-                                        {/* amount chip */}
-                                        <AmountChip
-                                            onSelectAmount={_handleAmount} />
+                                        <CustomerSlider
+                                            min={1}
+                                            max={25}
+                                            values={[tenure]}
+                                            type={1}
+                                            sliderLength={CONSTANTS.Width295}
+                                            step={1}
+                                            showMinMaxLabel={true}
+                                            onValuesChange={(value) => _handleSlider(value, 1)} />
                                     </View>
-                                }
+                                    {/* inflation selection radio button */}
+                                    <RadioGroup
+                                        data={INFLATION_SELECTION}
+                                        type={1}
+                                        label={"Inflation adjusted amount(in 6%)"}
+                                        selectedItem={selectInflation}
+                                        onSelectItem={_handleSelectItem} />
 
-                                {/* handle calculation button */}
-                                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.marginTop56]}>
-                                    <PrimaryButton label={"Calculate"}
-                                        loading={apiLoading}
-                                        onPress={_handleCalculation} />
                                 </View>
+                            </View>
 
+                            {/* lumpsum selection radio button */}
+                            <RadioGroup
+                                data={LUMPSUM_SELECTION}
+                                type={2}
+                                label={"Are you wish to put a lumpsum amount now?"}
+                                addMargin={true}
+                                selectedItem={selectLumpsum}
+                                onSelectItem={_handleSelectItem} />
 
-                            </Fragment>
-                    }
-                </ScrollView>
-            </KeyboardAvoidingView>
+                            {/* lumpsum amout card */}
+                            {
+                                (selectLumpsum == 1) &&
+                                <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop24, Styles.marginHorizontal16]}>
+                                    <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+                                        <AmountTextInput id={'lumpsum_amount'}
+                                            type={1}
+                                            label={'Lumpsum amount'}
+                                            placeHolder={'0'}
+                                            value={lumpsumAmount}
+                                            focusId={focusId}
+                                            error={lumpsumAmountError}
+                                            inputRef={lumpsumAmountRef}
+                                            keyboardType={'number-pad'}
+                                            maxLength={8}
+                                            returnKeyType={'done'}
+                                            onFocus={() => _onFocusAnimation('lumpsum_amount')}
+                                            onEndEditing={() => _onBlurAnimation()}
+                                            onChangeText={(value) => {
+                                                setLumpsumAmount(value);
+                                            }} />
+                                    </View>
+                                    {/* amount chip */}
+                                    <AmountChip
+                                        onSelectAmount={_handleAmount} />
+                                </View>
+                            }
+
+                            <View style={[Styles.marginBottom50]} />
+                        </ScrollView>
+
+                        {/* handle calculation button */}
+                        <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                            <PrimaryButton label={"Calculate"}
+                                loading={apiLoading}
+                                onPress={_handleCalculation} />
+                        </View>
+                    </KeyboardAvoidingView>
+            }
         </SafeAreaView >
     )
 }
