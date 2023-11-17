@@ -63,6 +63,7 @@ export default function GoalSummary(props) {
     const [sipAmountError, setSipAmountError] = useState('');
     const [lumpsumAmountError, setLumpsumAmountError] = useState('');
     const [riskScoreValue, setRiskScoreValue] = useState('');
+    const [riskScoreText, setRiskScoreText] = useState('');
     const [selectAllocationId, setSelectAllocationId] = useState(1);
     const [mfTableData, setMfTableData] = useState([]);
 
@@ -140,6 +141,7 @@ export default function GoalSummary(props) {
     async function _getGoalInfo(goalId) {
         try {
             let response = await _getGoalDetail(goalId);
+
             if (response.status_code == 200) {
                 let data = response.data;
                 // console.log('goal info ::=>', JSON.stringify(data));
@@ -148,7 +150,9 @@ export default function GoalSummary(props) {
                 setSipAmount(data.calculated_sip);
                 setLumpsumAmount(data.lumpsum);
                 setTenure(data.tenure);
-                setRiskScoreValue(Number(data.investment_style_text));
+                setRiskScoreValue(Number(data.risk_score.score));
+                setRiskScoreText(data.risk_score.score_text);
+                setPageLoading(false);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
@@ -397,10 +401,63 @@ export default function GoalSummary(props) {
                                         }
 
                                         {/* fund allocation card */}
-                                        <View style={[Styles.marginVertical16]}>
+                                        {/* <View style={[Styles.marginVertical16]}>
                                             <MFTable data={mfTableData}
                                                 type={1} />
-                                        </View>
+                                        </View> */}
+                                        {(riskProfile != null) &&
+
+                                            <View>
+
+                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18,
+                                                Styles.colorBlack, Styles.marginBottom16, Styles.paddingTop4]}>
+                                                    Your risk score
+                                                </Text>
+
+                                                {/* guage chart */}
+                                                <View style={[Styles.width328, Styles.height175, Styles.borderRadius16,
+                                                Styles.backgroundColorSmokeWhite, Styles.padding24, Styles.center]}>
+                                                    <RiskometerChart value={riskScoreValue}
+                                                        containerStyle={[Styles.width180, Styles.height90, Styles.marginBottom16, { overflow: 'visible' }]}/>
+
+                                                    <View style={[Styles.marginTop16]}>
+                                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>
+                                                            {riskScoreText}
+                                                        </Text>
+                                                    </View>
+                                                </View>
+
+                                                {/* title */}
+                                                <SectionTitle style={[Styles.marginTop16, Styles.marginHorizontal0]}
+                                                    title={'Allocations based on your risk score'} />
+
+                                                {/* Progress Bar */}
+                                                <View style={[Styles.width328, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.center]}>
+                                                    <FundAllocationCard data={goalData.graph_data?.allocation}
+                                                        enableHorizontalMargin={true} />
+                                                </View>
+
+                                                {/* Fund allocations */}
+                                                {
+                                                    (Number(lumpsumAmount) != 0) &&
+                                                    <View style={[Styles.paddingTop16]}>
+                                                        <SectionTitle title={'Fund allocations'} 
+                                                            style={[Styles.marginHorizontal0]}/>
+
+                                                        <RadioGroup  data={ALLOCATION_OPTIONS}
+                                                            wrapperStyle={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginTopMinus2, Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite]}
+                                                            selectedItem={selectAllocationId}
+                                                            onSelectItem={_handleChange}   />
+                                                    </View>
+                                                }
+
+                                                {/* fund allocation card */}
+                                                <View style={[Styles.marginTop16]}>
+                                                    <MFTable data={mfTableData}
+                                                        type= {1} />
+                                                </View>
+                                            </View>
+                                        }
                                     </View>
                                 }
                             </View>

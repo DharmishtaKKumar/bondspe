@@ -93,7 +93,7 @@ export default function Home() {
     // get signup progress
     async function _signupProgress() {
         let update_signup_progress = await _getSignupProgress();
-        console.log('update_signup_progress |', update_signup_progress);
+        // console.log('update_signup_progress |', update_signup_progress);
         setKycStatus(update_signup_progress.data.kyc_data.is_kyc_compliant);
     }
 
@@ -113,11 +113,10 @@ export default function Home() {
 
     // handle welcome modal
     async function _handleWelcomeModal() {
-        let today_date = new Date().toLocaleDateString();
-        let welcome_modal_date = await EncryptedStorage.getItem('@WELCOME_MODAL');
-        if (welcome_modal_date != today_date) {
+        let welcome_modal_shown = await EncryptedStorage.getItem('@WELCOME_MODAL');
+        if (welcome_modal_shown != 'true') {
             setShowWelcomeModal(true);
-            await EncryptedStorage.setItem('@WELCOME_MODAL', today_date);
+            await EncryptedStorage.setItem('@WELCOME_MODAL', "true");
         } else {
             setShowWelcomeModal(false);
         }
@@ -180,6 +179,7 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
+            // console.log("hh || home |", JSON.stringify(response));
 
             if (response.status_code == 200) {
                 let data = response.data;

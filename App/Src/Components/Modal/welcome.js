@@ -37,16 +37,20 @@ export default function WelcomeModal(props) {
             </TouchableWithoutFeedback>
 
             <View style={[Styles.flexGrowOne,Styles.alignItemsCenter,Styles.backgroundColorBlur]}>
-                <LinearGradient colors={['#E2E3FF', '#FFF']}
-                    style={[Styles.width328, Styles.borderRadius24]}>
+                <LinearGradient locations={[0.4, 1]}
+                    useAngle={true}
+                    angle={180}
+                    angleCenter={{ x: 0.6, y: 0.6 }}
+                    colors={['#E2E3FF', '#EADEFF']}
+                    style={[Styles.width328, Styles.backgroundColorWhite, Styles.borderRadius16]}>
                     <View style={[Styles.center]}>
                         <Image source={require('../../../Assets/images/index_fund.png')}
                             resizeMode={'contain'}
-                            style={[Styles.width210, Styles.height164]} />
+                            style={[Styles.width216, Styles.height171]} />
                         {/* need to confirm size of the image */}
                     </View>
 
-                    <Text style={[Styles.poppinsBold, Styles.fontSize24, Styles.colorBlack, Styles.marginTop8, Styles.textAlignCenter]}>
+                    <Text style={[Styles.interSemiBold, Styles.fontSize24, Styles.lineHeight26, Styles.colorBlack, Styles.marginTop8, Styles.textAlignCenter]}>
                         Hey! Welcome
                     </Text>
 
