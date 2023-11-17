@@ -7,7 +7,7 @@
 
 
 import React, { useState } from "react";
-import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, TouchableOpacity, StatusBar } from "react-native";
+import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, TouchableOpacity, StatusBar, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 
@@ -265,11 +265,10 @@ export default function EditNominee(props) {
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
-                // style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}>
-                style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}>
+                style={[Styles.flexOne]}>
 
                 {/* <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}> */}
-                <View style={[Styles.justifyFlexEnd, Styles.backgroundColorWhite]}>
+                {/* <View style={[ Styles.flexGrowOne, Styles.backgroundColorWhite]}> */}
 
                     <View style={[Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginTop16]}>
                         <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
@@ -284,7 +283,7 @@ export default function EditNominee(props) {
 
 
                     <ScrollView
-                        style={[Styles.flexGrowOne]}
+                        // style={[Styles.flexOne]}
                         keyboardShouldPersistTaps={'always'}
                         bounces={false}
                         showsVerticalScrollIndicator={false}
@@ -342,6 +341,7 @@ export default function EditNominee(props) {
                                 (optInNominee == 1) &&
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                     // disabled={nomineeData.length == 3}
+                                    
                                     onPress={() => OptNominee()}>
                                     <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlue, Styles.textAlignCenter, (nominee.length === 0) ? [Styles.marginTop32] : [Styles.marginTop16]]}>
                                         +Add nominee
@@ -352,7 +352,7 @@ export default function EditNominee(props) {
                         }
 
                     </ScrollView>
-                    <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24, Styles.paddingHorizontal16, Styles.paddingBottom14]}>
+                    <View style={[Styles.row, Styles.marginTop24, Styles.paddingHorizontal16, Styles.paddingBottom14]}>
                         <View style={[Styles.paddingRight8, Styles.flexOne]}>
                             <SecondaryButton
                                 label={'Cancel'}
@@ -371,7 +371,7 @@ export default function EditNominee(props) {
                     </View>
 
 
-                </View>
+                {/* </View> */}
             </KeyboardAvoidingView>
 
             {

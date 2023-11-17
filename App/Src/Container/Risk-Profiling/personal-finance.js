@@ -8,7 +8,7 @@
 */
 
 import React, { useEffect, useState, useRef } from "react";
-import { View, Text, SafeAreaView, KeyboardAvoidingView, ScrollView, ActivityIndicator } from "react-native";
+import { View, Text, SafeAreaView, KeyboardAvoidingView, ScrollView, ActivityIndicator, Platform } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 
@@ -23,44 +23,7 @@ import { RadioGroup, SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { CustomerSlider } from "../../Components/FormElement";
 
-// radio button data
-const INCOME_RADIO_DATA = [
-    {
-        id: 1,
-        label: 'Less then ₹5L'
-    },
-    {
-        id: 2,
-        label: '₹10L -  ₹20L'
-    },
-    {
-        id: 3,
-        label: '₹20L -  ₹50L'
-    },
-    {
-        id: 4,
-        label: '₹50L -  ₹1Cr'
-    }
-]
 
-const INCOME_SAVINGS_RADIO_DATA = [
-    {
-        id: 1,
-        label: 'Less than 10%'
-    },
-    {
-        id: 2,
-        label: '10-20%'
-    },
-    {
-        id: 3,
-        label: '20-40%'
-    },
-    {
-        id: 4,
-        label: '40%+'
-    }
-]
 
 const OUTSTANDING_RADIO_DATA = [
     {
@@ -71,26 +34,7 @@ const OUTSTANDING_RADIO_DATA = [
         id: 2,
         label: 'No'
     },
-]
-
-const DEPENDENT_RELATIVES_RADIO_DATA = [
-    {
-        id: 1,
-        label: '1-2'
-    },
-    {
-        id: 2,
-        label: '2-4'
-    },
-    {
-        id: 3,
-        label: '4-6'
-    },
-    {
-        id: 4,
-        label: '6+'
-    },
-]
+];
 
 export default function PersonalFinance() {
 
@@ -441,7 +385,7 @@ export default function PersonalFinance() {
                                 itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
                                 textStyle={[Styles.interMedium]}
                                 onSelectItem={_handleSelectAnnualIncome}/>
-                            
+
                             {/* outstanding loans */}
                             <RadioGroup hasPrefix={true}
                                 prefixValue={'2. '}

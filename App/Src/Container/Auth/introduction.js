@@ -10,7 +10,7 @@
 
 
 import React, { useEffect, useContext } from 'react';
-import { View, Text, TouchableOpacity, ImageBackground, Image } from 'react-native';
+import { View, Text, TouchableOpacity, ImageBackground, Image, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import SplashScreen from 'react-native-splash-screen';
 import EncryptedStorage from 'react-native-encrypted-storage';
@@ -62,7 +62,8 @@ export default function Introduction() {
         
     }
     return (
-        <SafeAreaView style={[Styles.flexOne, { backgroundColor: COLORS.LAVENDER_MIST }]}>
+        <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: COLORS.LAVENDER_MIST }]}
+            forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
             <Statusbar />
@@ -73,7 +74,7 @@ export default function Introduction() {
                 <View style={[Styles.center]}>
                     <Image source={require('../../../Assets/images/logo.png')}
                         resizeMode='contain'
-                        style={[Styles.width84, Styles.height74]} />
+                        style={[Styles.width84, Styles.height74, Platform.OS == 'ios' && Styles.marginTop30]} />
 
                     {/* introduction image */}
 
