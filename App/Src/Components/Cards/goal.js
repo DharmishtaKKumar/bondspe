@@ -22,7 +22,7 @@ function GoalCard(props) {
 
     const _goalList = async (data) => {
         let goal_screen_name = await _findGoalName(data.short_name);
-        navigation.navigate(goal_screen_name, { goal_id: data.goal_id })
+        navigation.navigate(goal_screen_name, { goal_id: data.goal_id });
     };
 
     return (

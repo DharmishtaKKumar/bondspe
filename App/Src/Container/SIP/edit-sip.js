@@ -280,7 +280,7 @@ export default function EditSip(props) {
                                         editable={true}
                                         focusId={focusId}
                                         inputRef={sipRef}
-                                        maxLength={7}
+                                        maxLength={8}
                                         keyboardType={'number-pad'}
                                         returnKeyType={'done'}
                                         onFocus={() => _onFocusAnimation('sip')}

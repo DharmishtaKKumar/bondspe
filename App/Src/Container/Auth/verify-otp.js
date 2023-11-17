@@ -225,7 +225,7 @@ export default function VerifyOtp(props) {
 
                 <View style={[Styles.marginBottom24]}>
                     {/* terms */}
-                    <View style={[Styles.alignItemsCenter]}>
+                    <View style={[Styles.alignItemsCenter, Styles.paddingTop20]}>
                         <Text style={[Styles.width273, Styles.textAlignLeft, Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight16]}>
                             I agree to the terms and conditions and privacy policy by verifying the OTP.
                         </Text>

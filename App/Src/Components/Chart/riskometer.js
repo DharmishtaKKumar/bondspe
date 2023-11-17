@@ -68,8 +68,8 @@ function RiskometerChart(props) {
                     )}
             </SegmentedArc>
 
-            <View style={[Styles.position, Styles.bottomMinus10]}>
-                <Image style={[Styles.height74, Styles.Width134, Styles.alignItemsCenter, Styles.paddingBottom24, Styles.justifyCenter]}
+            <View style={[Styles.position, Styles.height80, Styles.Width130, Styles.center, {bottom: -CONSTANTS.Width17}]}>
+                <Image style={[Styles.fullHeight, Styles.fullWidth, Styles.paddingBottom24]}
                     source={require('../../../Assets/images/guage-chart-bg.png')}
                     resizeMode={'contain'} />
             </View>
