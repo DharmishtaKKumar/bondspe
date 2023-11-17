@@ -116,7 +116,6 @@ export const SegmentedArc = ({
       useNativeDriver: false,
       easing: Easing.out(Easing.ease)
     }).start();
-    console.log("ll ||", lastFilledSegment);
     const listenerId = arcAnimatedValue.addListener(e => {
       if (e.value === lastFilledSegment.filled) animationRunning.current = false;
     });
