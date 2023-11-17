@@ -1862,6 +1862,12 @@ export default StyleSheet.create({
 	height208: {
 		...BASE.height208
 	},
+	height220: {
+		...BASE.height220
+	},
+	height226: {
+		...BASE.height226
+	},
 	height231: {
 		...BASE.height231
 	},
@@ -2301,6 +2307,15 @@ export default StyleSheet.create({
 	top14: {
 		...BASE.top14
 	},
+	topMinus4: {
+		...BASE.topMinus4
+	},
+	topMinus5: {
+		...BASE.topMinus5
+	},
+	topMinus6: {
+		...BASE.topMinus6
+	},
 	topMinus10: {
 		...BASE.topMinus10
 	},
@@ -2322,11 +2337,29 @@ export default StyleSheet.create({
 	bottomMinus16: {
 		...BASE.bottomMinus16
 	},
+	bottomMinus20: {
+		...BASE.bottomMinus20
+	},
+	bottomMinus24: {
+		...BASE.bottomMinus24
+	},
 	bottom0: {
 		bottom: 0
 	},
+	rightMinus6: {
+		...BASE.rightMinus6
+	},
+	rightMinus4: {
+		...BASE.rightMinus4
+	},
 	right0: {
 		right: 0
+	},
+	right2: {
+		...BASE.right2
+	},
+	right4: {
+		...BASE.right4
 	},
 	right5: {
 		...BASE.right5

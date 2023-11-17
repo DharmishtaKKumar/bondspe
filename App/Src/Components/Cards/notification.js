@@ -86,7 +86,7 @@ export default function NotificationCard(props) {
                 )}
                 ListEmptyComponent={() => {
                     return (
-                        <View style={[Styles.alignItemsCenter, Styles.paddingTop156]}>
+                        <View style={[Styles.alignItemsCenter, Styles.paddingTop156, Styles.marginTop32]}>
                             <EmptyScreen
                                 image={require("../../../Assets/images/empty_screen.png")}
                                 title={"No result found !"}

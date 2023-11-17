@@ -94,6 +94,7 @@ export default function DrawerContent({ navigation }) {
             Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: null });
             Store.dispatch({ type: 'PROFILE', data: {} });
             await EncryptedStorage.setItem("@NEW_USER", "false");
+            await EncryptedStorage.setItem('@WELCOME_MODAL', "true");
             signOut();
 
         } catch (e) {

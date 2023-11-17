@@ -117,13 +117,6 @@ function FundDetail(props) {
     const _handlePortfolioModalVisible = (status) => {
         console.log('_handlePortfolioModalVisible', portfolioVisible);
         setPortfolioVisible(status);
-        // if (selectedTab == 0) {
-        //     (portfolioVisible == true) ? setHoldingsData(holdingsData.slice(0, 3)) : setHoldingsData(holdingsData);
-        // } else {
-        //     portfolioVisible == true ? setSectorData(sectorData) : setSectorData(sectorData.slice(0, 3))
-        //     console.log('sectordata', sectorData);
-        //     console.log('slice sector data', sectorData.slice(0,3));
-        // }
     };
 
 
@@ -532,22 +525,22 @@ function FundDetail(props) {
 
                                 {/* area chart */}
 
-                                <View style={[Styles.height288, Styles.margin16, Styles.marginLeft16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
-                                    {
-                                        (chartLoading == true) ?
-                                            <View style={[Styles.marginTop121, Styles.height248]}>
-                                                <ActivityIndicators />
-                                            </View>
-                                            :
-                                            <View>
-                                                <AreaChart data={chartData.datasets} // dates
-                                                    labels={chartData.labels} // nav data
-                                                    periods={fundData}
-                                                    apiLoading={chartLoading}
-                                                    filterId={chartFilterId}
-                                                    handleFilter={_handleChartFilter} />
-                                            </View>
-                                    }
+                            <View style={[Styles.height288, Styles.margin16, Styles.marginLeft16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
+                                {
+                                    (chartLoading == true) ?
+                                        <View style={[Styles.marginTop121, Styles.height226]}>
+                                            <ActivityIndicators />
+                                        </View>
+                                        :
+                                        <View>
+                                            <AreaChart data={chartData.datasets} // dates
+                                                labels={chartData.labels} // nav data
+                                                periods={fundData}
+                                                apiLoading={chartLoading}
+                                                filterId={chartFilterId}
+                                                handleFilter={_handleChartFilter} />
+                                        </View>
+                                }
 
                                     <View style={[Styles.paddingVertical8, Styles.height52, Styles.marginHorizontal16, Styles.alignSelfCenter, Styles.backgroundColorWhite, Styles.borderRadius16]}>
                                         <FlatList data={fundData.fund_perf_filters}
