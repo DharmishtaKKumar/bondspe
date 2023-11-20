@@ -153,7 +153,7 @@ export default function CalculateCorpusModal(props) {
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 enabled={keyBoardOffsetHeight != 0}
-                style={[Styles.flexOne, Styles.backgroundColorBlur]}
+                style={[Styles.flexOne]}
                 keyboardShouldPersistTaps={'always'}>
 
                 {/* close modal */}
