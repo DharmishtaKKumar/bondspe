@@ -8,7 +8,7 @@
 
 import React, { useState, useEffect, Fragment } from 'react';
 import { useSelector } from 'react-redux';
-import { View, Text, FlatList, ScrollView, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image, ActivityIndicator, LogBox } from 'react-native';
+import { View, Text, FlatList, ScrollView, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image, ActivityIndicator, LogBox, Platform } from 'react-native';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Orientation from 'react-native-orientation-locker';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
@@ -18,7 +18,7 @@ import Toast from 'react-native-toast-message';
 // manual import
 import { Store } from '../../../Store';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
-import { SectionTitle, } from '../../Components/FormElement';
+import { SectionTitle } from '../../Components/FormElement';
 import { WelcomeModal, IndexFundModal } from '../../Components/Modal';
 import { FundCard, GoalCard, MfCard, KYCCard, InvestmentSummaryCard, KYCStatusCard, ImportFundCard } from '../../Components/Cards';
 import { HomeBanner, Statusbar } from '../../Components/Banner';
@@ -55,21 +55,23 @@ export default function Home() {
     const [investmentData, setInvestmentData] = useState(); // investment data
     const [notificationCount, setNotificationCount] = useState(Store.getState().Reducer.NOTIFICATION_COUNT);
 
-    // initial get signup progress data
-    useEffect(() => {
-        _signupProgress();
-    }, []);
-
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
             setPageLoadingStatus(true);
             _getInitialHomeData();
+            _signupProgress();      // initial get signup progress data
         })
         return subscribe;
     }, [isFocused]);
 
-   
+    useEffect(() => {
+        const unSubscribe = navigation.addListener('focus', () => {
+            _getUserData();
+            _notificationCount();
+        });
+        return unSubscribe;
+    }, [navigation]);
 
     // Callback  - check_network_status
     useEffect(() => {
@@ -91,6 +93,7 @@ export default function Home() {
     // get signup progress
     async function _signupProgress() {
         let update_signup_progress = await _getSignupProgress();
+        // console.log('update_signup_progress |', update_signup_progress);
         setKycStatus(update_signup_progress.data.kyc_data.is_kyc_compliant);
     }
 
@@ -110,11 +113,10 @@ export default function Home() {
 
     // handle welcome modal
     async function _handleWelcomeModal() {
-        let today_date = new Date().toLocaleDateString();
-        let welcome_modal_date = await EncryptedStorage.getItem('@WELCOME_MODAL');
-        if (welcome_modal_date != today_date) {
+        let welcome_modal_shown = await EncryptedStorage.getItem('@WELCOME_MODAL');
+        if (welcome_modal_shown != 'true') {
             setShowWelcomeModal(true);
-            await EncryptedStorage.setItem('@WELCOME_MODAL', today_date);
+            await EncryptedStorage.setItem('@WELCOME_MODAL', "true");
         } else {
             setShowWelcomeModal(false);
         }
@@ -139,20 +141,9 @@ export default function Home() {
         navigation.navigate('portfolio');
     }
 
-    useEffect(() => {
-        const unSubscribe = navigation.addListener('focus', () => {
-            _getUserData();
-            _notificationCount();
-        });
-        return unSubscribe;
-    }, [navigation]);
-
-
     const _getUserData = async () => {
         await _getGeneralData();
     };
-
-
 
     // handel kyc navigation
     function _handleKycNavigation(type) {
@@ -188,6 +179,7 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
+            // console.log("hh || home |", JSON.stringify(response));
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -219,7 +211,6 @@ export default function Home() {
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
-            console.log('this is last render');
             setPageLoadingStatus(false);
 
         } catch (error) {
@@ -249,12 +240,12 @@ export default function Home() {
 
     // INLINE COMPONENT for the basket card 
     function BasketCard(props) {
+        let background_colour= props.data.color;
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 onPress={() => { _handleBasketNavigation(props.data) }}
-                style={[Styles.width104, Styles.borderRadius16, Styles.paddingVertical12, Styles.paddingHorizontal8, Styles.backgroundColorBlue]}>
+                style={[Styles.width104, Styles.borderRadius16, Styles.paddingVertical12, Styles.paddingHorizontal8, {backgroundColor: background_colour}]}>
                 <View style={[Styles.heightWidth38, Styles.borderRadius38, Styles.backgroundColorBlur]}>
-                    {/* {console.log(props.lastItem)} */}
                     <Image source={{ uri: props.data.icon }}
                         resizeMode='contain'
                         style={[Styles.flexOne, Styles.center]} />
@@ -262,7 +253,7 @@ export default function Home() {
                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.marginTop4]}>
                     {props.data.short_name}
                 </Text>
-                <View style={[Styles.row, Styles.marginTop16]}>
+                <View style={[Styles.row, Styles.marginTop16, Styles.spaceBetween, Styles.alignItemsCenter]}>
                     <View>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
                             Avg returns
@@ -271,9 +262,12 @@ export default function Home() {
                             {props.data.returns.returns_percentage_text}
                         </Text>
                     </View>
-                    <Icon name={'child-arrow'}
-                        size={CONSTANTS.Width24}
-                        style={[Styles.colorWhite, Styles.transForm270, Styles.marginLeft6]} />
+                    <View style={[Styles.heightWidth24, Styles.center]}>
+                        <Icon name={'child-arrow'}
+                            size={CONSTANTS.Width24}
+                            color={COLORS.WHITE}
+                            style={[Styles.transForm270]} />
+                    </View>
                 </View>
             </TouchableOpacity>
         )

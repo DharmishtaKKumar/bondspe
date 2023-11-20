@@ -7,8 +7,8 @@
     Version:V1.1
 */
 
-import React, { useState, useEffect } from "react";
-import { View, Text, Modal, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, Keyboard } from 'react-native';
+import React, { useState, useEffect, createRef } from "react";
+import { View, Text, Modal, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
 import { useSelector } from 'react-redux';
 import Toast from 'react-native-toast-message';
 
@@ -21,6 +21,8 @@ import { toastConfig } from "../../../Navigator/route";
 
 export default function VerifyRedeemOTPModal(props) {
 
+    // reference variable
+    const otpRef = createRef();
 
     // useSelector variable
     const CUSTOMER_PHONE_NUMBER = useSelector((state) => state.Reducer.USER_DATA?.phone != undefined ? state.Reducer.USER_DATA?.phone : null);
@@ -175,6 +177,7 @@ export default function VerifyRedeemOTPModal(props) {
 
                         {/* otp input */}
                         <OTPInput label={"Enter your OTP*"}
+                            reference={otpRef}
                             error={otpError}
                             pinInvalid={invalidOtp}
                             onFocus={false}

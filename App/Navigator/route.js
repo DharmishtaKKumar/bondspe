@@ -3,12 +3,12 @@
 /* File : route.js
  * Description : initial screen for the app
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations : react-native-vector-icons, react-native-encrypted-storage, react-native-code-push, react-native-onesignal, react-native-config
  * Version : v1.1
 */
 
 import React, { useEffect } from 'react';
-import { LogBox, View } from 'react-native';
+import { LogBox, Platform, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
@@ -17,6 +17,10 @@ import { Provider as ReduxProvider } from 'react-redux';
 import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
 import Toast, { BaseToast, ErrorToast } from 'react-native-toast-message';
 import EncryptedStorage from 'react-native-encrypted-storage';
+import CodePush from 'react-native-code-push';
+var codePush = require('react-native-code-push');
+import { OneSignal } from 'react-native-onesignal';
+import Config from 'react-native-config';
 
 // manual import
 import { Home, Goals } from '../Src/Container/Home';
@@ -34,7 +38,7 @@ import { TabElement } from './Tab';
 import { Address, BankDetails, KycSummary, NomineeDetail, VerifyPan, PersonalDetails, IpvScreen } from '../Src/Container/KYC';
 import { PersonalFinance, RiskAssessment, SelfEvaluation, RiskScore } from '../Src/Container/Risk-Profiling';
 import { AboutUs, Calculators, FAQ, Webview } from '../Src/Container/Other';
-import { HomeGoal, GoalSummary, CarGoal, EmergencyFund, KidsEducationGoal } from '../Src/Container/Goals';
+import { HomeGoal, GoalSummary, CarGoal, EmergencyFund, KidsEducationGoal, Retirement } from '../Src/Container/Goals';
 import { Detail } from '../Src/Container/Basket';
 
 // hide warnings
@@ -66,7 +70,7 @@ export const toastConfig = {
                     <BaseToast {...props}
                         style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorGreen, Styles.backgroundColorToastGreen]}
                         contentContainerStyle={[Styles.paddingHorizontal16]}
-                        text1Style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, { fontFamily: 'Inter-Medium', fontWeight: '500' }]}
+                        text1Style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.interMedium]}
                         text1NumberOfLines={10}
                         renderTrailingIcon={() =>
                             <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.backgroundColorToastGreen, Styles.borderBottomRightRadius8, Styles.borderTopRightRadius8]}>
@@ -80,11 +84,11 @@ export const toastConfig = {
         </View>
     ),
     failure: (props) => (
-        <View style={[Styles.row, Styles.borderRadius8, Styles.margin8, Styles.height48, Styles.marginHorizontal16, Styles.backgroundColorToastRed]}>
+        <View style={[Styles.row, Styles.margin8, Styles.marginHorizontal16, Styles.borderRadius8, { minHeight: CONSTANTS.Width48 }]}>
             <BaseToast {...props}
-                style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorRed]}
-                contentContainerStyle={[Styles.paddingHorizontal16, Styles.backgroundColorToastRed]}
-                text1Style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, { fontFamily: 'Inter-Medium', fontWeight: '500' }]}
+                style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorRed, Styles.borderRightColorRed]}
+                contentContainerStyle={[Styles.backgroundColorToastRed, Styles.paddingVertical8]}
+                text1Style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.interMedium]}
                 text1NumberOfLines={10}
                 renderTrailingIcon={() =>
                     <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.borderTopRightRadius8, Styles.borderBottomRightRadius8, Styles.backgroundColorToastRed]}>
@@ -94,7 +98,13 @@ export const toastConfig = {
                     </View>
                 } />
         </View>
+    ),
+
+    null: (props) => (
+        <View style={[Styles.row, Styles.borderRadius8, Styles.margin8, Styles.height48, Styles.marginHorizontal16, Styles.backgroundColorToastRed]} />
     )
+
+
     /*
       Overwrite 'error' type,
       by modifying the existing `ErrorToast` component
@@ -216,7 +226,7 @@ function Tabs() {
 // login stack
 function Login() {
     return (
-        
+
         <Stack.Navigator headerShown='none'>
             <Stack.Screen name='login'
                 component={login}
@@ -484,7 +494,7 @@ function SingIn() {
                         headerShown: false,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
-                <Stack.Screen name='edit-nominee'
+                {/* <Stack.Screen name='edit-nominee'
                     component={EditNominee}
                     options={{
                         cardStyle: {
@@ -494,6 +504,13 @@ function SingIn() {
                         headerShown: false,
                         cardOverlayEnabled: false,
                         ...TransitionPresets.ModalSlideFromBottomIOS
+                    }} /> */}
+
+                <Stack.Screen name='edit-nominee'
+                    component={EditNominee}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.RevealFromBottomAndroid
                     }} />
                 <Stack.Screen name='edit-bank'
                     component={EditBank}
@@ -598,6 +615,12 @@ function SingIn() {
                     }} />
                 <Stack.Screen name='kidsEducation'
                     component={KidsEducationGoal}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='retirement'
+                    component={Retirement}
                     options={{
                         headerShown: false,
                         ...TransitionPresets.SlideFromRightIOS
@@ -750,6 +773,21 @@ export default function App() {
         }
     }
 
+    // function codePush() {
+    //     codePush.sync({
+    //         updateDialog: false,
+    //         installMode: codePush.InstallMode.IMMEDIATE
+    //     })
+    // }
+
+    // initializing onesignal
+    const _initializeOneSignal = async () => {
+        await OneSignal.initialize(Config.ONESIGNAL_APPID);
+        if (OneSignal.Notifications.canRequestPermission == true) {
+            await OneSignal.Notifications.requestPermission(true);
+        }
+    }
+
     useEffect(() => {
         const bootstrapAsync = async () => {
             let user_token = null;
@@ -775,6 +813,12 @@ export default function App() {
             }
         };
         bootstrapAsync();
+
+        if (Platform.OS == 'android') {     // needs to remove this condition after ios setup
+            _initializeOneSignal();
+        }
+
+        codePush();
     }, []);
 
     return (
@@ -784,7 +828,7 @@ export default function App() {
                     {
                         state.isLoading == false && (
                             (state.appInstallationStatus == null) ?
-                                < Introduction />
+                                <Introduction />
                                 :
                                 (state.unlock == true) ?
                                     (state.userToken == null) ?

@@ -207,6 +207,12 @@ export default StyleSheet.create({
 	backgroundColorBlue: {
 		backgroundColor: COLOURS.BLUE
 	},
+	backgroundColorLiteDarkGreen: {
+		backgroundColor: COLOURS.LITE_DARK_GREEN
+	},
+	backgroundColorDarkerGreen: {
+		backgroundColor: COLOURS.DARKER_GREEN
+	},
 	backgroundColorExternalGreen: {
 		backgroundColor: COLOURS.EXTERNAL_GREEN
 	},
@@ -539,6 +545,10 @@ export default StyleSheet.create({
 	borderLeftColorRed: {
 		borderLeftColor: COLOURS.TOAST_RED,
 	},
+	borderRightColorRed: {
+		borderRightColor: COLOURS.TOAST_RED,
+	},
+
 
 
 
@@ -579,6 +589,12 @@ export default StyleSheet.create({
 	// color
 	colorRed: {
 		color: COLOURS.RED
+	},
+	colorDarkishGreen: {
+		color: COLOURS.DARKISH_GREEN
+	},
+	colorDarkerGreen: {
+		color: COLOURS.DARKER_GREEN
 	},
 	colorDarkishBlack: {
 		color: COLOURS.DARKISH_BLACK
@@ -836,6 +852,9 @@ export default StyleSheet.create({
 	},
 	marginTop40: {
 		marginTop: CONSTANTS.Width40
+	},
+	marginTop46: {
+		marginTop: CONSTANTS.Width46
 	},
 	marginTop48: {
 		marginTop: CONSTANTS.Width48
@@ -1884,6 +1903,12 @@ export default StyleSheet.create({
 	height208: {
 		height: CONSTANTS.Width208
 	},
+	height220: {
+		height: CONSTANTS.Width220
+	},
+	height226: {
+		height: CONSTANTS.Width226
+	},
 	height231: {
 		height: CONSTANTS.Width231
 	},
@@ -2305,6 +2330,15 @@ export default StyleSheet.create({
 	top16: {
 		top: CONSTANTS.Width16
 	},
+	topMinus4: {
+		top: CONSTANTS.WidthMinus4
+	},
+	topMinus5: {
+		top: CONSTANTS.WidthMinus5
+	},
+	topMinus6: {
+		top: CONSTANTS.WidthMinus6
+	},
 	topMinus10: {
 		top: CONSTANTS.WidthMinus10
 	},
@@ -2325,6 +2359,24 @@ export default StyleSheet.create({
 	},
 	bottomMinus16: {
 		bottom: CONSTANTS.WidthMinus16
+	},
+	bottomMinus20: {
+		bottom: CONSTANTS.WidthMinus20
+	},
+	bottomMinus24: {
+		bottom: CONSTANTS.WidthMinus24
+	},
+	rightMinus6: {
+		right: CONSTANTS.WidthMinus6
+	},
+	rightMinus4: {
+		right: CONSTANTS.WidthMinus4
+	},
+	right2: {
+		right: CONSTANTS.Width2
+	},
+	right4: {
+		right: CONSTANTS.Width4
 	},
 	right5: {
 		right: CONSTANTS.Width5

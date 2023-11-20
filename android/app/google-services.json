@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "624755345286",
+    "project_id": "index-fund-sahi-hai",
+    "storage_bucket": "index-fund-sahi-hai.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:624755345286:android:767a1e6ad094f4bd5a8e07",
+        "android_client_info": {
+          "package_name": "com.index_funds"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB0bPbT1zlwdXne74V9_Q8N7XcL-mm8oJg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

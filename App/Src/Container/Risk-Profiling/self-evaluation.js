@@ -8,7 +8,7 @@
 */
 
 import React, { useState, useEffect, useRef } from "react";
-import { View, Text, SafeAreaView, KeyboardAvoidingView, ScrollView, ActivityIndicator } from "react-native";
+import { View, Text, SafeAreaView, KeyboardAvoidingView, ScrollView, ActivityIndicator, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 
@@ -133,7 +133,7 @@ export default function SelfEvaluation(props) {
                 // console.log('failed !!!', response.message);
             };
         } catch (error) {
-            console.log('error_in_'+api, {error});
+            // console.log('error_in_'+api, {error});
             setApiLoading(false);
         }
     };

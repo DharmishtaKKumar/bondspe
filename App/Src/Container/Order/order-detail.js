@@ -82,12 +82,12 @@ export default function OrderDetail(props) {
                 setPageLoadingStatus(false);
             }
         } catch (error) {
-            console.log('api error || order/detail');
+            // console.log('api error || order/detail');
             setPageLoadingStatus(false);
         }
     };
 
-    // INLINE COMPONENET for the fund card details
+    // INLINE COMPONENT for the fund card details
     const Details = (props) => {
         return (
             <View style={(props.type) == 1 ? [Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingBottom16] : [Styles.column]}>
@@ -103,16 +103,16 @@ export default function OrderDetail(props) {
                     }
 
                     {
-                        (props.status === true) ?
+                        (props.status) ?
                             <View style={[Styles.row, Styles.alignItemsCenter]}>
                                 {
-                                    props.status == 'Failed' ?
+                                    orderDetail.order_status == 'Failed' ?
                                         <Icon name={'close-circle'}
                                             color={COLORS.TOMATO_RED}
                                             size={CONSTANTS.Width16}
                                             style={[Styles.paddingRight4]} />
                                         :
-                                        (props.status == 'Processing') || (props.status == 'Partially Success') ?
+                                        (orderDetail.order_status == 'Processing') || (orderDetail.order_status == 'Partially Success') || (orderDetail.order_status == 'Pending') ?
 
                                             <Icon name={'clock'}
                                                 color={COLORS.ORANGE_YELLOW}
@@ -127,7 +127,7 @@ export default function OrderDetail(props) {
 
                                 }
 
-                                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.paddingTop2, Styles.lineHeight22, props.value == 'Failed' ? [Styles.colorTomatoRed] : ((props.value == 'Processing') || (props.value == 'Partially Success')) ? [Styles.colorOrangeYellow] : [Styles.colorGreen]]}>
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.paddingTop2, Styles.lineHeight22, props.value == 'Failed' ? [Styles.colorTomatoRed] : ((props.value == 'Processing') || (props.value == 'Partially Success') || (orderDetail.order_status == 'Pending')) ? [Styles.colorOrangeYellow] : [Styles.colorGreen]]}>
                                     {props.value}
                                 </Text>
                             </View>
@@ -156,6 +156,7 @@ export default function OrderDetail(props) {
                         </Text>
                     </View>
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        hitSlop={CONSTANTS.normalHitSlop}
                         onPress={() => _handleNavigation(data.mf_id)}>
                         <Icon name={'child-arrow'}
                             size={CONSTANTS.Width24}
@@ -199,7 +200,7 @@ export default function OrderDetail(props) {
 
                     <Details type={2}
                         title={'Order status'}
-                        status={true}
+                        status={data.order_status}
                         value={data.order_status} />
                 </View>
             </View>

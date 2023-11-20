@@ -6,20 +6,20 @@
 */
 
 
-import React, { useState, useRef, useEffect } from "react";
-import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, TouchableOpacity, StatusBar, Keyboard } from "react-native";
+import React, { useState } from "react";
+import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, TouchableOpacity, StatusBar, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 
 //manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
-import { CustomTextInput, DatePicker, Dropdown } from "../../Components/FormElement";
-import { ExternalFundOtp, KYCStatusModal, NomineeOtp, RelationModal, VerifyRedeemOTPModal } from "../../Components/Modal";
+import { KYCStatusModal, VerifyRedeemOTPModal } from "../../Components/Modal";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { _getAge, _formatDate, _get2FAOtp, _getProfile } from "../../../Helper";
 import { Store } from "../../../Store";
 import NomineeCard from "../../Components/Cards/nominee";
 import { Service } from "../../../Service";
+import { ToastView } from "../../Components/Toast";
 
 export default function EditNominee(props) {
 
@@ -38,6 +38,9 @@ export default function EditNominee(props) {
     const [isNomineeAvaliable, setIsNomineeAvailbale] = useState(false);
     const [otp, setOtp] = useState('');
     const [type, setType] = useState('Nominee');
+
+    // console.log('props.route.params.nomineeData', props.route.params.nomineeData);
+    // console.log('nominee', nominee);
 
     //handling close icon
     const _onClose = () => {
@@ -126,18 +129,10 @@ export default function EditNominee(props) {
 
     //handling update button
     const _handleUpdate = () => {
-        // Call 2FA OTP always
-        // Show redeem-otp modal
-        // pass data 
-        // call upsert API
-        // reload profile
-        // shpw success ot failiure 
-
         const is_valid = validateFields();
         if (is_valid == true) {
             if (nominee != props.route.params.nomineeData) {
-
-                // _requestOtp();
+                console.log('nominee!=nomineedata');
                 setNomineeOtpModal(true);
                 // _updateNominee();
             }
@@ -212,33 +207,15 @@ export default function EditNominee(props) {
     }
 
 
-    function _handleNomineeModal(status, otp) {
-        if (status == true) {
-            _updateNominee(otp);
-        } else {
-            _onClose();
-        }
+    function _handleNomineeModal(otp) {
+        setNomineeOtpModal(false);
+        _updateNominee(otp);
     }
-
-    // API - get otp
-    async function _requestOtp() {
-        try {
-            let response = await _get2FAOtp('Nominee');
-            if (response.status_code == 200) {
-                Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
-                setNomineeOtpModal(true);
-            } else {
-                Toast.show({ type: 'failure', text1: response.message });
-            }
-        } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
-            setApiLoading(false);
-        }
-    };
 
 
     //API - profile/update-nominee
     async function _updateNominee(otp) {
+        console.log('nominee', otp);
         setApiLoading(true);
         let get = false;
         let api = 'profile/upsert-nominee';
@@ -263,7 +240,7 @@ export default function EditNominee(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log('response????', response, params);
+            console.log('response????', response, params);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: response.message });
                 setSuccessModal(true);
@@ -275,125 +252,125 @@ export default function EditNominee(props) {
             }
             setApiLoading(false);
         } catch (err) {
-            // console.log('err', err);
             setApiLoading(false);
         }
     }
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne]}>
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}>
 
             {/* status bar */}
-            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} />
+            <StatusBar />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
-                style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}>
+                style={[Styles.flexOne]}>
 
-                <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                {/* <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}> */}
+                {/* <View style={[ Styles.flexGrowOne, Styles.backgroundColorWhite]}> */}
 
-                    <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, { maxHeight: '80%' }]}>
-                        <View style={[Styles.row, Styles.spaceBetween, Styles.padding16]}>
-                            <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
-                                Edit nominee
-                            </Text>
-                            <Icon name={'close'}
-                                onPress={() => _onClose()}
-                                size={CONSTANTS.Width20}
-                                color={COLORS.BLACK}
-                                style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
-                        </View>
-
-
-                        <ScrollView
-                            style={[Styles.flexGrowOne]}
-                            keyboardShouldPersistTaps={'always'}
-                            bounces={false}
-                            showsVerticalScrollIndicator={false}
-                            // contentContainerStyle={[Styles.flexGrowOne]}
-                            overScrollMode={'never'}>
-
-                            <View style={[Styles.row, Styles.marginHorizontal16, Styles.paddingHorizontal12, Styles.paddingVertical8, Styles.backgroundColorLightOrange, Styles.borderRadius16]}>
-                                <Icon name={'info-circle'}
-                                    size={CONSTANTS.Width20}
-                                    color={COLORS.GOLDEN_ORANGE}
-                                    style={[Styles.marginRight8]} />
-                                <Text style={[Styles.width258, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorGoldenOrange]}>
-                                    Adding a nominee ensures your chosen person will receive your assets, simplifying the transfer process when needed
-                                </Text>
-                            </View>
-                            {
-                                (nominee.length == 0) &&
-                                <OptNominee />
-                            }
-
-                            {
-                                nominee.map((item, index) => {
-                                    return (
-                                        <View key={index}>
-                                            {
-                                                <View style={[Styles.row, Styles.marginTop24, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.alignItemsCenter]}>
-                                                    <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                                        Nominee {index + 1}
-                                                    </Text>
-                                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                        onPress={() => _deleteNominee(index)}
-                                                        style={[Styles.backgroundColorPeach, Styles.borderRadius24, Styles.padding10]}>
-                                                        <Icon name={'delete'}
-                                                            size={CONSTANTS.Width18}
-                                                            style={[Styles.colorTomatoRed]} />
-                                                    </TouchableOpacity>
-                                                </View>
-                                            }
-
-                                            <NomineeCard data={item}
-                                                style={'flexone'}
-                                                nomineeRelation={userGeneralData.kyc_relationship}
-                                                minorNomineeRelation={userGeneralData.nominee_minor_relation}
-                                                index={index}
-                                                error={nomineeErrors}
-                                                dataCallback={_onHandleDataCallback}
-                                            />
-                                        </View>
-                                    )
-                                })
-                            }
-
-                            {
-                                (nominee.length < 3) ?
-                                    (optInNominee == 1) &&
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        // disabled={nomineeData.length == 3}
-                                        onPress={() => OptNominee()}>
-                                        <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlue, Styles.textAlignCenter, (nominee.length === 0) ? [Styles.marginTop32] : [Styles.marginTop16]]}>
-                                            +Add nominee
-                                        </Text>
-                                    </TouchableOpacity>
-                                    :
-                                    null
-                            }
-
-                        </ScrollView>
-                        <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24, Styles.paddingHorizontal16, Styles.paddingBottom14]}>
-                            <View style={[Styles.paddingRight8, Styles.flexOne]}>
-                                <SecondaryButton
-                                    label={'Cancel'}
-                                    loading={apiLoading}
-                                    isDisabled={false}
-                                    onPress={_handleClose} />
-                            </View>
-
-                            <View style={[, Styles.flexOne]}>
-                                <PrimaryButton
-                                    label={"Update"}
-                                    loading={apiLoading}
-                                    isDisabled={false}
-                                    onPress={_handleUpdate} />
-                            </View>
-                        </View>
-
+                    <View style={[Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginTop16]}>
+                        <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
+                            Edit nominee
+                        </Text>
+                        <Icon name={'close'}
+                            onPress={() => _onClose()}
+                            size={CONSTANTS.Width20}
+                            color={COLORS.BLACK}
+                            style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
                     </View>
-                </View>
+
+
+                    <ScrollView
+                        // style={[Styles.flexOne]}
+                        keyboardShouldPersistTaps={'always'}
+                        bounces={false}
+                        showsVerticalScrollIndicator={false}
+                        // contentContainerStyle={[Styles.flexGrowOne]}
+                        overScrollMode={'never'}>
+
+                        <View style={[Styles.row, Styles.marginHorizontal16, Styles.paddingHorizontal12, Styles.paddingVertical8, Styles.backgroundColorLightOrange, Styles.borderRadius16]}>
+                            <Icon name={'info-circle'}
+                                size={CONSTANTS.Width20}
+                                color={COLORS.GOLDEN_ORANGE}
+                                style={[Styles.marginRight8]} />
+                            <Text style={[Styles.width258, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorGoldenOrange]}>
+                                Adding a nominee ensures your chosen person will receive your assets, simplifying the transfer process when needed
+                            </Text>
+                        </View>
+                        {
+                            (nominee.length == 0) &&
+                            <OptNominee />
+                        }
+
+                        {
+                            nominee.map((item, index) => {
+                                return (
+                                    <View key={index}>
+                                        {
+                                            <View style={[Styles.row, Styles.marginTop24, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.alignItemsCenter]}>
+                                                <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                                    Nominee {index + 1}
+                                                </Text>
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    onPress={() => _deleteNominee(index)}
+                                                    style={[Styles.backgroundColorPeach, Styles.borderRadius24, Styles.padding10]}>
+                                                    <Icon name={'delete'}
+                                                        size={CONSTANTS.Width18}
+                                                        style={[Styles.colorTomatoRed]} />
+                                                </TouchableOpacity>
+                                            </View>
+                                        }
+
+                                        <NomineeCard data={item}
+                                            style={'flexone'}
+                                            nomineeRelation={userGeneralData.kyc_relationship}
+                                            minorNomineeRelation={userGeneralData.nominee_minor_relation}
+                                            index={index}
+                                            error={nomineeErrors}
+                                            dataCallback={_onHandleDataCallback}
+                                        />
+                                    </View>
+                                )
+                            })
+                        }
+
+                        {
+                            (nominee.length < 3) ?
+                                (optInNominee == 1) &&
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    // disabled={nomineeData.length == 3}
+                                    
+                                    onPress={() => OptNominee()}>
+                                    <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlue, Styles.textAlignCenter, (nominee.length === 0) ? [Styles.marginTop32] : [Styles.marginTop16]]}>
+                                        +Add nominee
+                                    </Text>
+                                </TouchableOpacity>
+                                :
+                                null
+                        }
+
+                    </ScrollView>
+                    <View style={[Styles.row, Styles.marginTop24, Styles.paddingHorizontal16, Styles.paddingBottom14]}>
+                        <View style={[Styles.paddingRight8, Styles.flexOne]}>
+                            <SecondaryButton
+                                label={'Cancel'}
+                                loading={apiLoading}
+                                isDisabled={false}
+                                onPress={_handleClose} />
+                        </View>
+
+                        <View style={[, Styles.flexOne]}>
+                            <PrimaryButton
+                                label={"Update"}
+                                loading={apiLoading}
+                                isDisabled={false}
+                                onPress={_handleUpdate} />
+                        </View>
+                    </View>
+
+
+                {/* </View> */}
             </KeyboardAvoidingView>
 
             {
@@ -424,6 +401,8 @@ export default function EditNominee(props) {
                     onPress={_handleNomineeModal} />
             }
 
+            {/* ToastView */}
+            <ToastView />
         </SafeAreaView>
 
     )

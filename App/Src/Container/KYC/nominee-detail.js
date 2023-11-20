@@ -8,7 +8,7 @@
 */
 
 import React, { useState, useRef, Fragment, useEffect } from 'react';
-import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text } from 'react-native';
+import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text, Platform } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 import { useSelector } from 'react-redux';
 import Toast from 'react-native-toast-message';
@@ -297,7 +297,7 @@ export default function NomineeDetail(props) {
             }
             setApiLoading(false);
         } catch (err) {
-            console.log('err', err);
+            // console.log('err', err);
             setApiLoading(false);
         }
     };

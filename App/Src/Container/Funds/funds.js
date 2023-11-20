@@ -7,7 +7,7 @@
 
 
 import React, { Fragment, memo, useEffect, useState, useRef } from "react";
-import { View, Text, SafeAreaView, TouchableOpacity, FlatList, ScrollView } from "react-native";
+import { View, Text, SafeAreaView, TouchableOpacity, FlatList, ScrollView, Platform } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 
 //manual imports
@@ -45,14 +45,17 @@ function Funds(props) {
     const [pageLoading, setPageLoading] = useState(false);
     const [endReached, setEndReached] = useState(false);
     const [sortType, setSortType] = useState(1);
+    const [showFilterBadge, setFilterBadgeStatus] = useState(false);
+    const [FilterBadgeCount, setFilterBadgeCount] = useState(0);
 
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => {
             
             let selected_category = props.route.params;
             if (selected_category != undefined) {
+                
                 if (selected_category.category != undefined) {
-                    setCategoryFilterSelection(selected_category.category);
+                    setCategoryFilterSelection([...selected_category.category]);
                     setPageLoading(true);
                     setEndReached(false);
                     fundData.length= 0;
@@ -91,7 +94,6 @@ function Funds(props) {
     useEffect(() => {
         if (pageNum > 1) {            
             if (fetchDataRef.current == false && searchEnabled.current == false && searchResult.length == 0) {
-                // console.log('pageNum || API called !!!');
                 _getExploreFundList();
             } else if ((searchEnabled.current == true) && (searchQuery.length > 0) && (searchResult.length > 0)) {
                 _handleSearch();
@@ -101,27 +103,36 @@ function Funds(props) {
     
 
     useEffect(() => {
-        if (fetchDataRef.current == false && (amcFilterSelection.length != 0 || categoryFilterSelection.length != 0)) {
-            // console.log('filterList || API called !!!');
+        if (amcFilterSelection.length > 0 || categoryFilterSelection.length > 0) {
             _getExploreFundList();
-            setAmcFilterModalVisible(false);
         };
 
-        if (props.route.params != undefined) {  // updating props.route.params to reflect in filter for next time
+        if (props.route.params != undefined && initialRender.current == false) {  // updating props.route.params to reflect in filter for next time
             props.route.params.category = [...categoryFilterSelection];
-            // console.log("categoryFilterSelection ===>", props.route.params.category, '---', {categoryFilterSelection});
         };
+
+        let amc_filter_selected_count= (amcFilterSelection.length > 0 && amcFilterSelection[0] != null) ? amcFilterSelection.length : 0;
+        let category_filter_selected_count= (categoryFilterSelection.length > 0 && categoryFilterSelection[0] != null) ? categoryFilterSelection.length : 0;
+        let total_filter_count= amc_filter_selected_count + category_filter_selected_count;
+        
+        if (amc_filter_selected_count != 0 || category_filter_selected_count != 0) {
+            setFilterBadgeCount(total_filter_count);
+            setFilterBadgeStatus(true);
+        } else {
+            setFilterBadgeCount(0);
+            setFilterBadgeStatus(false);
+        };
+
     }, [amcFilterSelection, categoryFilterSelection]);
 
 
     useEffect(() => {
-        if (fetchDataRef.current == false) {      
+        if ((props.route?.params?.category == undefined) || (fetchDataRef.current == false && initialRender.current == false && (JSON.stringify(props.route?.params?.category) === JSON.stringify(categoryFilterSelection)))) {      
             setApiLoading(true);
             setEndReached(false);
             setPageNum(1);
             fundData.length= 0;
             setFundData([]);
-            // console.log('sort-type || API called !!!');
             _getExploreFundList();
         }
     }, [sortType]);
@@ -133,7 +144,6 @@ function Funds(props) {
 
     // holding filter ID
     const _handleChangeFilter = (amc_list , category_list) => {
-        // console.log('category_list :: ',amc_list, category_list)
         setApiLoading(true);
         setEndReached(false);
         setAmcFilterSelection([...amc_list]);
@@ -220,7 +230,9 @@ function Funds(props) {
         
         try {
             let response = await Service(is_get, api, params, auth_token);
-            // console.log('explore fund list :: =>', {params}, response);
+
+            fetchDataRef.current = false;
+            initialRender.current = false;
 
             if (response.status_code == 200) {
                 setFundData(fund_data.concat(response.data.funds));
@@ -233,7 +245,7 @@ function Funds(props) {
                 setApiLoading(false);
                 setPageLoading(false);
             }
-            fetchDataRef.current = false;
+
         } catch (error) {
             fetchDataRef.current = false;
             console.log('api error', error)
@@ -286,7 +298,7 @@ function Funds(props) {
                 title={'Explore funds'} />
 
             {/* search input */}
-            <View style={[Styles.position, Styles.marginTop40, Styles.paddingHorizontal16, Styles.paddingTop16]}>
+            <View style={[Styles.position, Styles.paddingHorizontal16, Styles.paddingTop16, Platform.OS == 'ios' ? Styles.marginTop86 : Styles.marginTop40]}>
                 <View style={[Styles.paddingBottom16]}>
                     <SearchInput value={searchQuery}
                         list={searchResult}
@@ -319,16 +331,27 @@ function Funds(props) {
                                                 {
                                                     <Fragment>
                                                         {/* filter modal */}
-                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                            onPress={() => _closeAmcModal(true)}
-                                                            style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorLightViolet, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
-                                                            <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorBlue, Styles.lineHeight24]}>
-                                                                Filter
-                                                            </Text>
-                                                            <Icon name={'child-arrow'}
-                                                                color={COLORS.LIVER}
-                                                                size={CONSTANTS.Width24} />
-                                                        </TouchableOpacity>
+                                                        <View>
+                                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                                onPress={() => _closeAmcModal(true)}
+                                                                style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorLightViolet, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
+                                                                <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorBlue, Styles.lineHeight24]}>
+                                                                    Filter
+                                                                </Text>
+                                                                <Icon name={'child-arrow'}
+                                                                    color={COLORS.LIVER}
+                                                                    size={CONSTANTS.Width24} />
+                                                            </TouchableOpacity>
+
+                                                            {
+                                                                (showFilterBadge) &&    // active Badge for filter-button highlight on selecting filter items
+                                                                    <View style={[Styles.heightWidth18, Styles.backgroundColorBlue, Styles.borderRadius16, Styles.center, Styles.position, Styles.topMinus5, Styles.right0 ]}>
+                                                                        <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.interRegular, Styles.textAlignCenter, Styles.colorWhite]}>
+                                                                            {FilterBadgeCount}
+                                                                        </Text>
+                                                                    </View>
+                                                            }
+                                                        </View>
 
                                                         {/* returns modal */}
                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}

@@ -21,13 +21,7 @@ function OrderCard(props) {
     const navigation = useNavigation();
 
     //useState variables
-    const [data, setData] = useState([]);
-    const [pageLoading, setPageLoading] = useState(true);
-
-    useEffect(() => {
-        setData(props.data);
-        setPageLoading(false);
-    }, []);
+    const [data, setData] = useState(props.data);
 
 
     const _handleNavigation = () => {
@@ -53,7 +47,7 @@ function OrderCard(props) {
                                         size={CONSTANTS.Width16}
                                         style={[Styles.paddingRight8]} />
                                     :
-                                    (props.status == 'Processing') || (props.status == 'Partially Success') ?
+                                    (props.status == 'Processing') || (props.status == 'Partially Success') || (props.status == 'Pending') ?
 
                                         <Icon name={'clock'}
                                             color={COLORS.ORANGE_YELLOW}
@@ -68,8 +62,8 @@ function OrderCard(props) {
 
                             }
 
-                            <Text style={[Styles.fontSize14, Styles.paddingTop2, Styles.lineHeight22, props.status == 'Failed' ? [Styles.colorTomatoRed] : ((props.status == 'Processing') || (props.status == 'Partially Success')) ? [Styles.colorOrangeYellow] : [Styles.colorGreen], Styles.poppinsMedium]}>
-                                {props.status}
+                            <Text style={[Styles.fontSize14, Styles.paddingTop2, Styles.lineHeight22, props.status == 'Failed' ? [Styles.colorTomatoRed] : ((props.status == 'Processing') || (props.status == 'Partially Success') || (props.status == 'Pending')) ? [Styles.colorOrangeYellow] : [Styles.colorGreen], Styles.poppinsMedium]}>
+                                {props.status == 'Pending' ? 'Processing' : props.status}
                             </Text>
                         </View>
                         :
@@ -110,6 +104,7 @@ function OrderCard(props) {
                     {   // for Goal related orders
                         (props.icon == true) &&  // data.icon will be 'null' for Fund related order
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            hitSlop={CONSTANTS.normalHitSlop}
                             onPress={() => _handleNavigation()}>
                             <Icon name={'child-arrow'}
                                 size={CONSTANTS.Width24}

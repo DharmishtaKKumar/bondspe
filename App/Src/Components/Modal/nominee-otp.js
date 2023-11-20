@@ -7,8 +7,8 @@
 */
 
 
-import React, { useEffect, useState, useRef } from "react";
-import { View, Text, Image, TouchableOpacity, TouchableWithoutFeedback, SafeAreaView, StatusBar, KeyboardAvoidingView, ScrollView, Modal } from "react-native";
+import React, { useEffect, useState, useRef, createRef } from "react";
+import { View, Text, Image, TouchableOpacity, TouchableWithoutFeedback, SafeAreaView, StatusBar, KeyboardAvoidingView, ScrollView, Modal, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 
@@ -22,6 +22,9 @@ import { toastConfig } from "../../../Navigator/route";
 
 
 export default function NomineeOtp(props) {
+    
+    // reference variable
+    const otpRef = createRef();
 
     // usestate variables
     const [visible, setVisible] = useState(props.show);
@@ -29,7 +32,6 @@ export default function NomineeOtp(props) {
     const [otp, setOtp] = useState('');
     const [otpError, setOtpError] = useState('');
 
-    
     // Set seconds
     useEffect(() => {
         if (second > 0) {
@@ -103,7 +105,7 @@ export default function NomineeOtp(props) {
                         </View>
 
                         <View style={[Styles.paddingTop24]}>
-                            <OTPInput
+                            <OTPInput reference={otpRef}
                                 onChangeOTP={_handleUpdateOtp}
                                 type={1}
                                 label={"Enter your OTP*"}
@@ -131,7 +133,7 @@ export default function NomineeOtp(props) {
                 </View>
 
             </KeyboardAvoidingView>
-            
+
             <Toast position='bottom'
                 bottomOffset={20}
                 config={toastConfig}

@@ -7,8 +7,9 @@
 */
 
 import React, { useState, useEffect, useRef } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, SafeAreaView, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
+import { SafeAreaView } from 'react-native-safe-area-context';
 import SplashScreen from 'react-native-splash-screen';
 import Toast from 'react-native-toast-message';
 import NetInfo from '@react-native-community/netinfo';
@@ -16,7 +17,7 @@ import NetInfo from '@react-native-community/netinfo';
 // manual import
 import { Service } from '../../../Service';
 import { AuthBanner, Statusbar } from '../../Components/Banner';
-import { Styles, CONSTANTS } from '../../../Theme';
+import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { PhoneInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 
@@ -121,7 +122,7 @@ export default function Login(props) {
 
         try {
             let response = await Service(get, api, params, token, true);
-            console.log("request OTP !!! ", { params }, JSON.stringify(response));
+            // console.log("request OTP !!! ", { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 navigation.navigate('verifyotp', { type: 1, phone: phone, isLogin: true, isReset: false });
             } else {
@@ -147,7 +148,7 @@ export default function Login(props) {
 
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
+        <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: COLORS.LAVENDER_MIST }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}

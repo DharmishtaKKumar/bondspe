@@ -8,7 +8,7 @@
 
 
 import React, { useState, useRef, useEffect, Fragment } from 'react';
-import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text, Keyboard } from 'react-native';
+import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text, Keyboard, Platform } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 import { useSelector } from 'react-redux';
 import Toast from 'react-native-toast-message';
@@ -570,7 +570,7 @@ export default function Address(props) {
                 Toast.show({ type: 'failure', text1: response.message });
             }
         } catch (error) {
-            console.log('api error')
+            // console.log('api error')
         }
     }
 
@@ -587,7 +587,7 @@ export default function Address(props) {
                 Toast.show({ type: 'failure', text1: response.message });
             }
         } catch (error) {
-            console.log('api error')
+            // console.log('api error')
         }
 
     };
@@ -612,7 +612,7 @@ export default function Address(props) {
                 Toast.show({ type: 'failure', text1: response.message });
             }
         } catch (error) {
-            console.log('api error')
+            // console.log('api error')
         }
 
     }
@@ -674,7 +674,7 @@ export default function Address(props) {
             }
             setApiLoading(false);
         } catch (error) {
-            console.log('api error')
+            // console.log('api error')
         }
 
     }

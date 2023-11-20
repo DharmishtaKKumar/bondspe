@@ -7,7 +7,8 @@
  */
 
 import React, { Fragment, useEffect, useRef, useState, useContext } from 'react';
-import { View, Text, TouchableOpacity, SafeAreaView, ScrollView } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useDrawerStatus } from '@react-navigation/drawer';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Toast from 'react-native-toast-message';
@@ -93,6 +94,7 @@ export default function DrawerContent({ navigation }) {
             Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: null });
             Store.dispatch({ type: 'PROFILE', data: {} });
             await EncryptedStorage.setItem("@NEW_USER", "false");
+            await EncryptedStorage.setItem('@WELCOME_MODAL', "true");
             signOut();
 
         } catch (e) {
@@ -132,7 +134,7 @@ export default function DrawerContent({ navigation }) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.center]}
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.center, Styles.backgroundColorWhite, Styles.borderBottomRightRadius24]}
             forceInset={CONSTANTS.forceInset}>
 
 
@@ -141,7 +143,7 @@ export default function DrawerContent({ navigation }) {
                 showsVerticalScrollIndicator={false}
                 // contentContainerStyle= {{flexGrow: 1}}
                 // style={[Styles.flexOne1, Styles.backgroundColorRed1]}
-                style={[Styles.width258, Styles.backgroundColorWhite, Styles.borderBottomRightRadius24]}
+                style={[Styles.width258, Styles.backgroundColorWhite]}
                 ref={scrollRef}>
 
                 <View >
@@ -265,7 +267,7 @@ export default function DrawerContent({ navigation }) {
                         </TouchableOpacity>
                     </View>
                 </View>
-            </ScrollView>            
+            </ScrollView>
         </SafeAreaView >
     )
 }

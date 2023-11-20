@@ -43,6 +43,29 @@ export async function _getSignupProgress() {
     });
 };
 
+// API  - GET: Profile data
+export async function _profileDetails() {
+    return new Promise(async (resolve, reject) => {
+        let get = true;
+        let api = 'profile/get';
+        let params = null;
+
+        try {
+            let response = await Service(get, api, params);
+            console.log('profile response', response);
+            if (response.status_code == 200) {
+                resolve(response)
+            } else {
+                resolve(response);
+            };
+
+        } catch (error) {
+            console.log('error_in_' + api, { error });
+            resolve({ 'status': 'error' });
+        }
+    });
+};
+
 // API - Get user profile data
 export async function _getProfile(token) {
     return new Promise(async (resolve, reject) => {
@@ -99,6 +122,7 @@ export async function _getGoalDetail(id) {
         };
         try {
             let response = await Service(get, api, params);
+            // console.log(api, 'response |', response, params);
             if (response.status_code === 200) {
                 resolve(response);
             };
@@ -138,7 +162,7 @@ export async function _get2FAOtp(type) {
         let params = {
             type: investment_type    // ‘Goal’ => For goal level (or) Basket level investments || ‘MF’ => For fund level investments || ‘Edit SIP’ => To edit SIP
         };
-       
+
         try {
             let response = await Service(get, api, params);
             if (response.status_code === 200) {

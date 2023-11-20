@@ -6,7 +6,7 @@
  * Version : v1.1
 */
 
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, createRef } from "react";
 import { View, Text, SafeAreaView, StatusBar, BackHandler, TouchableOpacity, Image, ActivityIndicator, ScrollView } from "react-native";
 import { useNavigation, StackActions } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
@@ -27,6 +27,7 @@ export default function EditSip(props) {
     // useRef variable
     const sipRef = useRef();
     const scrollRef = useRef();
+    const otpRef = createRef();
 
     // useState variables
     const [pageLoading, setPageLoadingStatus] = useState(true);
@@ -130,7 +131,6 @@ export default function EditSip(props) {
         if (status) {
             setOtp(data);
         }
-
     };
 
     // handle request otp
@@ -169,12 +169,12 @@ export default function EditSip(props) {
 
     // API - get otp
     async function _requestOtp() {
-        setSecond(30);
         try {
             console.log('this is otp function');
             let response = await _get2FAOtp('Edit SIP');
             console.log('otp response ::=>', response);
             if (response.status_code == 200) {
+                setSecond(30);
                 Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -212,11 +212,10 @@ export default function EditSip(props) {
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
 
-                // 401
             }
         } catch (err) {
             setApiLoading(false);
-            console.log('err', err);
+            // console.log('err', err);  
         }
     };
 
@@ -226,7 +225,7 @@ export default function EditSip(props) {
             {/* status bar */}
             <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} />
 
-            <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+            <View style={[Styles.flexOne, Styles.justifyFlexEnd]}>
                 {
                     (pageLoading) ?
                         <View style={[Styles.flexGrowOne, Styles.center]}>
@@ -282,7 +281,7 @@ export default function EditSip(props) {
                                         editable={true}
                                         focusId={focusId}
                                         inputRef={sipRef}
-                                        maxLength={7}
+                                        maxLength={8}
                                         keyboardType={'number-pad'}
                                         returnKeyType={'done'}
                                         onFocus={() => _onFocusAnimation('sip')}
@@ -300,9 +299,10 @@ export default function EditSip(props) {
                                         <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.padding16]}>
                                             An OTP has been sent to your registered mobile number.{' '}
                                         </Text>
-                                        <OTPInput
+                                        <OTPInput reference={otpRef}
                                             label={"Enter your OTP *"}
                                             error={otpError}
+                                            onFocus={false}
                                             // pinInvalid={invalidOtp}
                                             onChangeOTP={_handleUpdateOtp} />
 

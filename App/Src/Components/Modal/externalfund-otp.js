@@ -7,8 +7,8 @@
 */
 
 
-import React, { useEffect, useState, useRef } from "react";
-import { View, Text, Image, TouchableOpacity, TouchableWithoutFeedback, SafeAreaView, StatusBar, KeyboardAvoidingView, ScrollView, Modal } from "react-native";
+import React, { useEffect, useState, useRef, createRef } from "react";
+import { View, Text, Image, TouchableOpacity, TouchableWithoutFeedback, SafeAreaView, StatusBar, KeyboardAvoidingView, ScrollView, Modal, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 
@@ -22,6 +22,8 @@ import { toastConfig } from "../../../Navigator/route";
 
 
 export default function ExternalFundOtp(props) {
+    
+    const pinRef = createRef();
 
     const navigation = useNavigation();
 
@@ -201,7 +203,7 @@ export default function ExternalFundOtp(props) {
                         </View>
 
                         <View style={[Styles.paddingTop24]}>
-                            <OTPInput
+                            <OTPInput reference={pinRef}
                                 onChangeOTP={_handleUpdateOtp}
                                 type={1}
                                 label={"Enter your OTP*"}

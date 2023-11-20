@@ -21,14 +21,16 @@ import { ActivityIndicators } from "../../Components/Activity-Indicator";
 export default function NotificationCard(props) {
 
     // useState variables`
-    const [data, setData] = useState(props.data);
+    const [data, setData] = useState([]);
     const [footerLoader, setFooterLoaderStatus] = useState(props.footerLoading);
 
     useEffect(() => {
         setData(props.data);
-        // console.log('data from card', JSON.stringify(props.data));
     }, [props.data]);
 
+    useEffect(() => {
+        setFooterLoaderStatus(props.footerLoading);
+    }, [props.footerLoading]);
 
     function _handleNotification(selected_notification) {
         props.onPress(selected_notification);
@@ -84,7 +86,7 @@ export default function NotificationCard(props) {
                 )}
                 ListEmptyComponent={() => {
                     return (
-                        <View style={[Styles.alignItemsCenter, Styles.paddingTop156]}>
+                        <View style={[Styles.alignItemsCenter, Styles.paddingTop156, Styles.marginTop32]}>
                             <EmptyScreen
                                 image={require("../../../Assets/images/empty_screen.png")}
                                 title={"No result found !"}

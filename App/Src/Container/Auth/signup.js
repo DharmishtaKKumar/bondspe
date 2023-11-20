@@ -8,7 +8,8 @@
 */
 
 import React, { useState, useEffect, useRef } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, SafeAreaView, KeyboardAvoidingView, Keyboard } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import SplashScreen from "react-native-splash-screen";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
@@ -164,7 +165,7 @@ export default function Signup(props) {
 
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
+        <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: COLORS.LAVENDER_MIST }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -193,7 +194,7 @@ export default function Signup(props) {
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
                         <CustomTextInput id={'name'}
                             label={'Enter your name*'}
-                            placeholder={'John Honai'}
+                            placeholder={'John Doe'}
                             value={name}
                             autoCapitalize='words'
                             focusId={focusId}

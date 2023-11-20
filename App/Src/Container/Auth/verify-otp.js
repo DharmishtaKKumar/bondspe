@@ -7,21 +7,24 @@
     Version: V1.1
 */
 
-import React, { useState, useEffect, useContext } from 'react';
-import { SafeAreaView, KeyboardAvoidingView, ScrollView, View, Text, TouchableOpacity, Keyboard, Platform } from 'react-native';
+import React, { useState, useEffect, useContext, createRef } from 'react';
+import { KeyboardAvoidingView, ScrollView, View, Text, TouchableOpacity, Keyboard, Platform } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Toast from 'react-native-toast-message';
 
 // manual import
 import { Service } from '../../../Service';
-import { Styles, CONSTANTS } from '../../../Theme';
+import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
 
 export default function VerifyOtp(props) {
+    
+    const otpRef = createRef();
 
     // navigation variable
     const navigation = useNavigation();
@@ -186,7 +189,7 @@ export default function VerifyOtp(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
+        <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: COLORS.LAVENDER_MIST }]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -213,7 +216,7 @@ export default function VerifyOtp(props) {
 
                         {/* otp input */}
                         <View style={[Styles.marginTop16,]}>
-                            <OTPInput
+                            <OTPInput reference={otpRef}
                                 label={"Enter your OTP *"}
                                 error={otpError}
                                 pinInvalid={invalidOtp}
@@ -224,7 +227,7 @@ export default function VerifyOtp(props) {
 
                 <View style={[Styles.marginBottom24]}>
                     {/* terms */}
-                    <View style={[Styles.alignItemsCenter]}>
+                    <View style={[Styles.alignItemsCenter, Styles.paddingTop20]}>
                         <Text style={[Styles.width273, Styles.textAlignLeft, Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight16]}>
                             I agree to the terms and conditions and privacy policy by verifying the OTP.
                         </Text>

@@ -214,6 +214,12 @@ export default StyleSheet.create({
 	backgroundColorBlue: {
 		...BASE.backgroundColorBlue
 	},
+	backgroundColorLiteDarkGreen: {
+		...BASE.backgroundColorLiteDarkGreen
+	},
+	backgroundColorDarkerGreen: {
+		...BASE.backgroundColorDarkerGreen
+	},
 	backgroundColorExternalGreen: {
 		...BASE.backgroundColorExternalGreen
 	},
@@ -555,6 +561,9 @@ export default StyleSheet.create({
 	borderLeftColorRed: {
 		...BASE.borderLeftColorRed,
 	},
+	borderRightColorRed: {
+		...BASE.borderRightColorRed,
+	},
 	borderColorGrey: {
 		...BASE.borderColorGrey
 	},
@@ -618,6 +627,12 @@ export default StyleSheet.create({
 	// color
 	colorRed: {
 		...BASE.colorRed
+	},
+	colorDarkishGreen: {
+		...BASE.colorDarkishGreen
+	},
+	colorDarkerGreen: {
+		...BASE.colorDarkerGreen
 	},
 	colorDarkishBlack: {
 		...BASE.colorDarkishBlack
@@ -841,6 +856,9 @@ export default StyleSheet.create({
 	},
 	marginTop40: {
 		...BASE.marginTop40
+	},
+	marginTop46: {
+		...BASE.marginTop46
 	},
 	marginTop48: {
 		...BASE.marginTop48
@@ -1859,6 +1877,12 @@ export default StyleSheet.create({
 	height208: {
 		...BASE.height208
 	},
+	height220: {
+		...BASE.height220
+	},
+	height226: {
+		...BASE.height226
+	},
 	height231: {
 		...BASE.height231
 	},
@@ -2298,6 +2322,15 @@ export default StyleSheet.create({
 	top14: {
 		...BASE.top14
 	},
+	topMinus4: {
+		...BASE.topMinus4
+	},
+	topMinus5: {
+		...BASE.topMinus5
+	},
+	topMinus6: {
+		...BASE.topMinus6
+	},
 	topMinus10: {
 		...BASE.topMinus10
 	},
@@ -2319,11 +2352,29 @@ export default StyleSheet.create({
 	bottomMinus16: {
 		...BASE.bottomMinus16
 	},
+	bottomMinus20: {
+		...BASE.bottomMinus20
+	},
+	bottomMinus24: {
+		...BASE.bottomMinus24
+	},
 	bottom0: {
 		bottom: 0
 	},
+	rightMinus6: {
+		...BASE.rightMinus6
+	},
+	rightMinus4: {
+		...BASE.rightMinus4
+	},
 	right0: {
 		right: 0
+	},
+	right2: {
+		...BASE.right2
+	},
+	right4: {
+		...BASE.right4
 	},
 	right5: {
 		...BASE.right5

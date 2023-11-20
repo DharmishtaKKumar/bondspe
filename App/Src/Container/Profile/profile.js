@@ -7,9 +7,10 @@
 */
 
 import React, { useEffect, useState } from "react";
-import { View, Text, Image, SafeAreaView, TouchableOpacity, ScrollView, ActivityIndicator } from "react-native";
+import { View, Text, Image, TouchableOpacity, ScrollView, ActivityIndicator } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import LinearGradient from "react-native-linear-gradient";
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 //manual imports
 import { Store } from "../../../Store";
@@ -24,23 +25,26 @@ export default function Profile(props) {
 
     //navigation 
     const navigation = useNavigation();
-    const isFocused= useIsFocused();
+    const isFocused = useIsFocused();
 
     //useState variables
     const [updatePhoneModalVisible, setUpdatephoneModalVisible] = useState(false);
     const [profileData, setProfileData] = useState(Store.getState().Reducer.USER_DATA)
     const [pageLoading, setPageLoadingStatus] = useState(true);
+    const [data, setData] = useState(props.data);
+
+    console.log('data', data);
 
     // console.log('profileData', profileData)
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
-		const subscribe = navigation.addListener('focus', () => {
+        const subscribe = navigation.addListener('focus', () => {
             setPageLoadingStatus(true);
             _getProfile();
-		})
-		return subscribe;
-	}, [isFocused]);
+        })
+        return subscribe;
+    }, [isFocused]);
 
     //handling modal visible
     const _handleUpdatePhoneModalVisible = (status) => {
@@ -52,18 +56,23 @@ export default function Profile(props) {
         navigation.navigate('accountSettings');
     }
 
+    const _updatePhone = (phone_num, otp) => {
+        setUpdatephoneModalVisible(false);
+        console.log('phone', phone_num);
+    }
+
     // API  - GET: Profile data
     async function _getProfile() {
-        let get= true;
-        let api= 'profile/get';
-        let params= null;
+        let get = true;
+        let api = 'profile/get';
+        let params = null;
 
         try {
-            let response= await Service(get, api, params);
+            let response = await Service(get, api, params);
             // console.log('response.....', response)
             // console.log("Profile || profile/get || response ||", JSON.stringify(response));
             if (response.status_code == 200) {
-                let data= response.data;
+                let data = response.data;
 
                 // update variables
                 setProfileData(data);
@@ -75,7 +84,7 @@ export default function Profile(props) {
 
             setPageLoadingStatus(false);
         } catch (error) {
-            console.log('error_in_'+api, {error});
+            // console.log('error_in_'+api, {error});
             setPageLoadingStatus(false);
         }
     };
@@ -115,14 +124,14 @@ export default function Profile(props) {
             {/* custom header */}
             <CustomHeader type={1}
                 label={"Profile"} />
-            
+
             {
                 (pageLoading) ?
                     <View style={[Styles.flexGrowOne, Styles.center]}>
                         <ActivityIndicator color={COLORS.BLUE}
                             size={CONSTANTS.Width24} />
                     </View>
-                :
+                    :
                     <ScrollView bounces={false}
                         overScrollMode={'never'}
                         keyboardShouldPersistTaps={'always'}
@@ -144,7 +153,7 @@ export default function Profile(props) {
                                             <Text style={[Styles.fontSize18, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack]}>
                                                 {profileData.name ? profileData.name : ''}
                                             </Text>
-                                            
+
                                             <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
                                                 User Id: {profileData.customer_id}
                                             </Text>
@@ -180,7 +189,7 @@ export default function Profile(props) {
                                                 Phone number
                                             </Text>
                                             <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlack]}>
-                                                {profileData.phone ? profileData.phone.country_code +' '+profileData.phone.number : '-'}
+                                                {profileData.phone ? profileData.phone.country_code + ' ' + profileData.phone.number : '-'}
                                             </Text>
                                         </View>
                                     </View>
@@ -251,7 +260,7 @@ export default function Profile(props) {
                                         </Text>
                                         {/* //TODO: Bank plotting pending */}
                                         <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlack]}>
-                                        {(profileData.bank != null && profileData.bank?.bank_name) ? profileData.bank?.bank_name : '-'}
+                                            {(profileData.bank != null && profileData.bank?.bank_name) ? profileData.bank?.bank_name : '-'}
                                         </Text>
                                     </View>
                                 </View>
@@ -283,7 +292,8 @@ export default function Profile(props) {
                 updatePhoneModalVisible == true &&
                 <UpdatePhoneModal
                     show={updatePhoneModalVisible}
-                    onClose={() => _handleUpdatePhoneModalVisible(false)} />
+                    onClose={() => _handleUpdatePhoneModalVisible(false)}
+                    onChange={_updatePhone} />
             }
         </SafeAreaView>
     )
