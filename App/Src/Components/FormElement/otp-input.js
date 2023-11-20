@@ -46,15 +46,15 @@ export default function OTPInput(props) {
         };
     }, []);
 
-    useEffect(() => {
-        if (props.onFocus == null) {
-            setKeyboardVisible(false);
-        } else if (props.onFocus === false) {
-            inputRef.current.blur();
-        } else {
-            inputRef.current.focus();
-        }
-    }, [props.onFocus]);
+    // useEffect(() => {
+    //     if (props.onFocus == null) {
+    //         setKeyboardVisible(false);
+    //     } else if (props.onFocus === false) {
+    //         inputRef.current.blur();
+    //     } else {
+    //         inputRef.current.focus();
+    //     }
+    // }, [props.onFocus]);
 
     //Call back for values
     useEffect(() => {
@@ -85,7 +85,7 @@ export default function OTPInput(props) {
             setSelected(value.length != 4 ? value.length + 1 : 4);
         }
     }, [props.focusId]);
-
+    
     // Focus on click
     function _focusFields(ref) {
         if (value.length == 0) {
@@ -124,28 +124,28 @@ export default function OTPInput(props) {
                     {/* Input one */}
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         style={[Styles.height52, Styles.Width48, Styles.borderRadius12, Styles.borderWidth2, Styles.center, selected == 1 && (props.isMultiple == true ? isFocused : true) ? Styles.borderColorBlue : Styles.borderColorGrey]}
-                        onPress={() => _focusFields(props.reference)}>
+                        onPress={() => _focusFields()}>
                         {(!value.charAt(0)) ? null : <Text style={[Styles.poppinsMedium, Styles.colorBlack, Styles.paddingVertical16, Styles.fontSize14, Styles.textAlignCenter]}>*</Text>}
                     </TouchableOpacity>
 
                     {/* Input Two */}
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         style={[Styles.height52, Styles.Width48, Styles.borderRadius12, Styles.center, Styles.marginLeft16, Styles.borderWidth2, selected == 2 && (props.isMultiple == true ? isFocused : true) ? Styles.borderColorBlue : Styles.borderColorGrey]}
-                        onPress={() => _focusFields(props.reference)}>
+                        onPress={() => _focusFields()}>
                         {(!value.charAt(1)) ? null : <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, , Styles.paddingVertical16, Styles.textAlignCenter]} >*</Text>}
                     </TouchableOpacity>
 
                     {/* Input Three */}
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         style={[Styles.height52, Styles.Width48, Styles.borderRadius12, Styles.center, Styles.marginLeft16, Styles.borderWidth2, selected == 3 && (props.isMultiple == true ? isFocused : true) ? Styles.borderColorBlue : Styles.borderColorGrey]}
-                        onPress={() => _focusFields(props.reference)}>
+                        onPress={() => _focusFields()}>
                         {(!value.charAt(2)) ? null : <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, , Styles.paddingVertical16, Styles.textAlignCenter]}>*</Text>}
                     </TouchableOpacity>
 
                     {/* Input Four */}
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         style={[Styles.height52, Styles.Width48, Styles.borderRadius12, Styles.center, Styles.marginLeft16, Styles.borderWidth2, selected == 4 && (props.isMultiple == true ? isFocused : true) ? Styles.borderColorBlue : Styles.borderColorGrey]}
-                        onPress={() => _focusFields(props.reference)}>
+                        onPress={() => _focusFields()}>
                         {(!value.charAt(3)) ? null : <Text style={[Styles.textAlignCenter, Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, , Styles.paddingVertical16, Styles.textAlignCenter]}>*</Text>}
                     </TouchableOpacity>
                 </View>
@@ -161,7 +161,7 @@ export default function OTPInput(props) {
                     allowFontScaling={false}
                     maxLength={props.maxLength}
                     style={[Styles.Width32, { color: 'transparent', height: 56 }]}
-                    onFocus={() => _focusFields(props.reference)}
+                    // onFocus={() => _focusFields(props.reference)}
                     onSubmitEditing={() => setSelected(null)}
                     selectionColor={COLORS.LAVENDER_GREY}
                     placeholderTextColor={COLORS.LAVENDER_GREY}
