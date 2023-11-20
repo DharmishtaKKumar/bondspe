@@ -19,6 +19,7 @@ export default function OTPInput(props) {
     // reference variable
     const initialRender = useRef(true);
 
+
     // UseState variables
     const [value, setValue] = useState('');
     const [selected, setSelected] = useState(null);
@@ -49,10 +50,6 @@ export default function OTPInput(props) {
     useEffect(() => {
         if (props.onFocus == null) {
             setKeyboardVisible(false);
-        } else if (props.onFocus === false) {
-            inputRef.current.blur();
-        } else {
-            inputRef.current.focus();
         }
     }, [props.onFocus]);
 

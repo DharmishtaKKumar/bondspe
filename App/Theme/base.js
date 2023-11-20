@@ -350,6 +350,10 @@ export default StyleSheet.create({
 	backgroundCOlorTitanWhite: {
 		backgroundColor: COLOURS.TITAN_WHITE
 	},
+	backgroundColorSoftPeach:{
+		backgroundColor:COLOURS.SOFT_PEACH
+
+	},
 
 	// font size
 	fontSize9: {
