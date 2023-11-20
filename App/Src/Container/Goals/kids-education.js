@@ -99,9 +99,9 @@ export default function KidsEducationGoal(props) {
         if (type == 1) {
             setSelectInflation(data);
         } else {
-            if (data == 2) {
-                setLumpsumAmount(0);
-            }
+            // if (data == 2) {
+            //     setLumpsumAmount(0);
+            // }
             setSelectLumpsum(data);
         }
     }
@@ -186,12 +186,15 @@ export default function KidsEducationGoal(props) {
             "goal_id": goalId,
             "target_value": educationCost,
             "lumpsum": {
-                "amount": lumpsumAmount
-
+                "amount": (selectLumpsum == 1) ? lumpsumAmount : 0,
             },
             "sip": {
                 "amount": null,
                 "step_sip": 1
+            },
+            "additional_data": {
+                "add_lumpsum_now": (selectLumpsum == 1),
+                // "lumpsum": lumpsumAmount
             },
         }
         try {

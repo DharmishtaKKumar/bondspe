@@ -8,21 +8,26 @@
 */
 
 
-import React, { useEffect, useState } from "react";
-import { View, Text, SafeAreaView,  ScrollView, KeyboardAvoidingView, Keyboard } from "react-native";
+import React, { useEffect, useState, createRef } from "react";
+import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, Keyboard } from "react-native";
 import Toast from "react-native-toast-message";
 
 //manual imports
 import { Store } from "../../../Store";
 import { Service } from "../../../Service";
-import { Styles,CONSTANTS } from "../../../Theme";
-import { CustomHeader} from "../../Components/Header";
+import { Styles, CONSTANTS } from "../../../Theme";
+import { CustomHeader } from "../../Components/Header";
 import { SectionTitle, OTPInput, Switch } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { Statusbar } from "../../Components/Banner";
 
 
 export default function AccountSettings() {
+    
+    // reference variables
+    const oldPinRef = createRef();
+    const newPinRef = createRef();
+    const confirmPinRef = createRef();
 
     // useState variables
     const [apiLoading, setApiLoading] = useState(false);
@@ -40,14 +45,32 @@ export default function AccountSettings() {
     const [clearOldPin, setClearOldPinStatus] = useState(false);
     const [clearNewPin, setClearNewPinStatus] = useState(false);
     const [clearConfirmPin, setClearConfirmPinStatus] = useState(false);
-    
+    const [focusId, setFocusId] = useState('');
 
-    useEffect(() =>{
+    useEffect(() => {
         setTimeout(() => {
             Keyboard.dismiss();
             // console.log('gg');
         }, 600);
-    },[])
+    }, []);
+
+    // focus input
+    const _getFocusInput = (focused) => {
+        setFocusId(focused);
+        if (focused == 'old') {
+            oldPinRef.current.focus();
+            newPinRef.current.blur();
+            confirmPinRef.current.blur();
+        } else if (focused == 'new') {
+            oldPinRef.current.blur();
+            confirmPinRef.current.blur();
+            newPinRef.current.focus();
+        } else if (focused == 'confirm') {
+            newPinRef.current.blur();
+            oldPinRef.current.blur();
+            confirmPinRef.current.focus();
+        }
+    }
 
     // handle update OTP
     const _handleOldPin = (status, data) => {
@@ -124,14 +147,14 @@ export default function AccountSettings() {
         Keyboard.dismiss();
         let get = false;
         let api = 'profile/update-pin';
-        let params = { 
+        let params = {
             current_pin: oldPin,
             new_pin: newPin
         };
 
         try {
             let response = await Service(get, api, params);
-            console.log('set-pin res ||', {params}, JSON.stringify(response));
+            console.log('set-pin res ||', { params }, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 try {
@@ -147,7 +170,7 @@ export default function AccountSettings() {
                 setApiLoading(false);
             } else {
                 // show error toast
-                Toast.show({ type: 'failure', text1: response.message});
+                Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
             }
         } catch (err) {
@@ -187,23 +210,35 @@ export default function AccountSettings() {
                             {/* old pin input */}
                             <OTPInput onChangeOTP={_handleOldPin}
                                 label={"Enter your old PIN*"}
-                                onFocus={false}
+                                isMultiple={true}
+                                id={'old'}
+                                focusId={focusId}
+                                reference={oldPinRef}
                                 error={oldPinError}
-                                pinInvalid={clearOldPin} />
+                                pinInvalid={clearOldPin}
+                                onFocus={_getFocusInput} />
 
                             {/* new pin input */}
                             <OTPInput onChangeOTP={_handleNewPin}
                                 label={"Set new 4 digit PIN*"}
-                                onFocus={false}
+                                isMultiple={true}
+                                id={'new'}
+                                focusId={focusId}
+                                reference={newPinRef}
                                 error={newPinError}
-                                pinInvalid={clearNewPin} />
+                                pinInvalid={clearNewPin}
+                                onFocus={_getFocusInput} />
 
                             {/* confirm pin input */}
                             <OTPInput onChangeOTP={_handleConfirmPin}
                                 label={"Confirm your 4 digit PIN*"}
-                                onFocus={false}
+                                isMultiple={true}
+                                id={'confirm'}
+                                focusId={focusId}
+                                reference={confirmPinRef}
                                 error={confirmPinError}
-                                pinInvalid={clearConfirmPin} />
+                                pinInvalid={clearConfirmPin}
+                                onFocus={_getFocusInput} />
 
                             {/* update pin Button */}
                             <View style={[Styles.paddingHorizontal16]}>

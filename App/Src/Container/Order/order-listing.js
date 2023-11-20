@@ -353,7 +353,8 @@ export default function OrdersListing(props) {
                                                     renderItem={({ item, index }) => {
                                                         return (
                                                             <View style={[Styles.flexOne]}>
-                                                                <OrderCard data={item} />
+                                                                <OrderCard data={item} 
+                                                                    icon={true} />
                                                             </View>
                                                         )
                                                     }}

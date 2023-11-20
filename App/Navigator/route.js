@@ -3,12 +3,12 @@
 /* File : route.js
  * Description : initial screen for the app
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations : react-native-vector-icons, react-native-encrypted-storage, react-native-code-push, react-native-onesignal, react-native-config
  * Version : v1.1
 */
 
 import React, { useEffect } from 'react';
-import { LogBox, View } from 'react-native';
+import { LogBox, Platform, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
@@ -19,6 +19,8 @@ import Toast, { BaseToast, ErrorToast } from 'react-native-toast-message';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import CodePush from 'react-native-code-push';
 var codePush = require('react-native-code-push');
+import { OneSignal } from 'react-native-onesignal';
+import Config from 'react-native-config';
 
 // manual import
 import { Home, Goals } from '../Src/Container/Home';
@@ -778,6 +780,13 @@ export default function App() {
     //     })
     // }
 
+    // initializing onesignal
+    const _initializeOneSignal = async () => {
+        await OneSignal.initialize(Config.ONESIGNAL_APPID);
+        if (OneSignal.Notifications.canRequestPermission == true) {
+            await OneSignal.Notifications.requestPermission(true);
+        }
+    }
 
     useEffect(() => {
         const bootstrapAsync = async () => {
@@ -804,6 +813,10 @@ export default function App() {
             }
         };
         bootstrapAsync();
+
+        if (Platform.OS == 'android') {     // needs to remove this condition after ios setup
+            _initializeOneSignal();
+        }
 
         codePush();
     }, []);

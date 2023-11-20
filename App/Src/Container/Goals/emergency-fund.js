@@ -98,9 +98,9 @@ export default function EmergencyFund(props) {
         if (type == 1) {
             setSelectInflation(data);
         } else {
-            if (data == 2) {
-                setLumpsumAmount(0);
-            }
+            // if (data == 2) {
+            //     setLumpsumAmount(0);
+            // }
             setSelectLumpsum(data);
         }
     }
@@ -186,11 +186,15 @@ export default function EmergencyFund(props) {
             "goal_id": goalId,
             "target_value": emergency,
             "lumpsum": {
-                "amount": lumpsumAmount
+                "amount":  (selectLumpsum == 1) ? lumpsumAmount : 0,
             },
             "sip": {
                 "amount": 0,
                 "step_sip": 1
+            },
+            "additional_data": {
+                "add_lumpsum_now": (selectLumpsum == 1),
+                // "lumpsum": lumpsumAmount
             },
         };
 

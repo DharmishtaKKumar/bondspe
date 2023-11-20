@@ -112,7 +112,7 @@ export default function OrderDetail(props) {
                                             size={CONSTANTS.Width16}
                                             style={[Styles.paddingRight4]} />
                                         :
-                                        (orderDetail.order_status == 'Processing') || (orderDetail.order_status == 'Partially Success') ?
+                                        (orderDetail.order_status == 'Processing') || (orderDetail.order_status == 'Partially Success') || (orderDetail.order_status == 'Pending') ?
 
                                             <Icon name={'clock'}
                                                 color={COLORS.ORANGE_YELLOW}
@@ -127,7 +127,7 @@ export default function OrderDetail(props) {
 
                                 }
 
-                                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.paddingTop2, Styles.lineHeight22, props.value == 'Failed' ? [Styles.colorTomatoRed] : ((props.value == 'Processing') || (props.value == 'Partially Success')) ? [Styles.colorOrangeYellow] : [Styles.colorGreen]]}>
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.paddingTop2, Styles.lineHeight22, props.value == 'Failed' ? [Styles.colorTomatoRed] : ((props.value == 'Processing') || (props.value == 'Partially Success') || (orderDetail.order_status == 'Pending')) ? [Styles.colorOrangeYellow] : [Styles.colorGreen]]}>
                                     {props.value}
                                 </Text>
                             </View>
@@ -156,6 +156,7 @@ export default function OrderDetail(props) {
                         </Text>
                     </View>
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        hitSlop={CONSTANTS.normalHitSlop}
                         onPress={() => _handleNavigation(data.mf_id)}>
                         <Icon name={'child-arrow'}
                             size={CONSTANTS.Width24}
