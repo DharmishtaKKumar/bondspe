@@ -7,7 +7,7 @@
     Version:V1.1
 */
 
-import React, { useState, useEffect, useRef, Fragment } from 'react';
+import React, { useState, useEffect, useRef, Fragment, createRef } from 'react';
 import { View, FlatList, SafeAreaView, Image, Text, KeyboardAvoidingView, ScrollView, ActivityIndicator, Keyboard, Platform } from 'react-native';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
@@ -73,6 +73,7 @@ export default function InvestmentSummary(props) {
     const sipRef = useRef();
     const lumpsumRef = useRef();
     const otpRequestRef = useRef(false);
+    const otpRef = createRef();
 
     // navigation variable
     const navigation = useNavigation();
@@ -961,6 +962,7 @@ export default function InvestmentSummary(props) {
                                                 </Text>
 
                                                 <OTPInput label={"Enter your OTP *"}
+                                                    reference={otpRef}
                                                     error={otpError}
                                                     onFocus={false}
                                                     onChangeOTP={_handleUpdateOtp} />
