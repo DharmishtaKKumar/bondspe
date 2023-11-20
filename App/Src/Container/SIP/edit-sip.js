@@ -6,7 +6,7 @@
  * Version : v1.1
 */
 
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, createRef } from "react";
 import { View, Text, SafeAreaView, StatusBar, BackHandler, TouchableOpacity, Image, ActivityIndicator, ScrollView } from "react-native";
 import { useNavigation, StackActions } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
@@ -27,6 +27,7 @@ export default function EditSip(props) {
     // useRef variable
     const sipRef = useRef();
     const scrollRef = useRef();
+    const otpRef = createRef();
 
     // useState variables
     const [pageLoading, setPageLoadingStatus] = useState(true);
@@ -298,7 +299,7 @@ export default function EditSip(props) {
                                         <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.padding16]}>
                                             An OTP has been sent to your registered mobile number.{' '}
                                         </Text>
-                                        <OTPInput
+                                        <OTPInput reference={otpRef}
                                             label={"Enter your OTP *"}
                                             error={otpError}
                                             onFocus={false}

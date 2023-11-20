@@ -26,7 +26,6 @@ import { MFTable } from "../../Components/Table";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 import { _getGoalDetail, _setGoal } from "../../../Helper/api";
 
-
 // lumpsum selection data
 const ALLOCATION_OPTIONS = [{
     id: 1,
@@ -458,7 +457,6 @@ export default function GoalSummary(props) {
                                                 type= {1} />
                                         </View>
                                     </View>
-                                      
                                 }
                             </View>
                         </ScrollView>

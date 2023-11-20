@@ -7,7 +7,7 @@
     Version: V1.1
 */
 
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect, useContext, createRef } from 'react';
 import { KeyboardAvoidingView, ScrollView, View, Text, TouchableOpacity, Keyboard, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
@@ -23,6 +23,8 @@ import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
 
 export default function VerifyOtp(props) {
+    
+    const otpRef = createRef();
 
     // navigation variable
     const navigation = useNavigation();
@@ -214,7 +216,7 @@ export default function VerifyOtp(props) {
 
                         {/* otp input */}
                         <View style={[Styles.marginTop16,]}>
-                            <OTPInput
+                            <OTPInput reference={otpRef}
                                 label={"Enter your OTP *"}
                                 error={otpError}
                                 pinInvalid={invalidOtp}

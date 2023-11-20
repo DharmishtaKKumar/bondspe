@@ -7,7 +7,7 @@
 */
 
 
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, createRef } from "react";
 import { View, Text, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, ScrollView, Modal, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
@@ -25,6 +25,7 @@ export default function UpdatePhoneModal(props) {
 
     //useref variables
     const numberRef = useRef();
+    const otpRef = createRef();
 
     //useState variables
     const [apiLoading, setApiLoading] = useState(false);
@@ -190,7 +191,7 @@ export default function UpdatePhoneModal(props) {
                     {
                         (otpPressed == true) &&
                         <View>
-                            <OTPInput
+                            <OTPInput reference={otpRef}
                                 onChangeOTP={_handleUpdateOtp}
                                 label={"OTP received on phone number*"}
                                 error={otpError}

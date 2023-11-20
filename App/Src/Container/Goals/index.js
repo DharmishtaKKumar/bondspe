@@ -14,6 +14,7 @@ import CarGoal from "./car";
 import EmergencyFund from "./emergency-fund";
 import KidsEducationGoal from "./kids-education";
 import Goals from "./goals-listing";
+import Retirement from "./retirement";
 
 
-export { HomeGoal, GoalSummary, CarGoal, EmergencyFund, KidsEducationGoal, Goals}
+export { HomeGoal, GoalSummary, CarGoal, EmergencyFund, KidsEducationGoal, Goals, Retirement }

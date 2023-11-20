@@ -7,7 +7,7 @@
 */
 
 
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, createRef } from "react";
 import { View, Text, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, ScrollView, Modal, Keyboard, Platform } from "react-native";
 import Toast from "react-native-toast-message";
 
@@ -21,6 +21,7 @@ export default function UpdatePhoneModal(props) {
 
     //useref variables
     const numberRef = useRef();
+    const otpRef = createRef();
 
     //useState variables
     const [apiLoading, setApiLoading] = useState(false);
@@ -71,6 +72,7 @@ export default function UpdatePhoneModal(props) {
         }
     }, [second]);
 
+
     // handling go back
     const _goBack = () => {
         props.onClose();
@@ -110,6 +112,7 @@ export default function UpdatePhoneModal(props) {
     }
 
 
+
     const validateFields = () => {
         if (number.length == 0) {
             setNumberError('Number cannot be empty');
@@ -134,7 +137,7 @@ export default function UpdatePhoneModal(props) {
     function _handleUpdate() {
         const is_valid = validateFields();
         if (is_valid == true) {
-            _goBack()
+            props.onChange(number, otp);
         }
     }
 
@@ -159,7 +162,7 @@ export default function UpdatePhoneModal(props) {
                     <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.justifyFlexEnd, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24,]}>
                         <View style={[Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                             <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                Edit phone number 
+                                Edit phone number
                             </Text>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _goBack()}>
@@ -188,9 +191,9 @@ export default function UpdatePhoneModal(props) {
                                 selectionColor={COLORS.GREY}
                                 error={numberError}
                                 maxLength={10}
-                                autoFocus= {true}
+                                autoFocus={true}
                                 inputButton={(number.length == 10) && true}
-                                disableButton={validNumber}
+                                disableButton={validNumber || second > 0}
                                 onSendOtp={_handleSendOtp}
                                 onChangeText={value => {
                                     setNumber(value);
@@ -201,7 +204,7 @@ export default function UpdatePhoneModal(props) {
                         {
                             (otpPressed == true) &&
                             <View>
-                                <OTPInput
+                                <OTPInput reference={otpRef}
                                     onChangeOTP={_handleUpdateOtp}
                                     label={"OTP received on phone number*"}
                                     error={otpError}
@@ -222,24 +225,24 @@ export default function UpdatePhoneModal(props) {
                                     </TouchableOpacity>
                                 </View>
 
+                                <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
+                                    <View style={[Styles.flexOne, Styles.paddingRight8]}>
+                                        <SecondaryButton label={'Cancel'}
+                                            loading={apiLoading}
+                                            isDisabled={false}
+                                            onPress={_goBack} />
+                                    </View>
+
+                                    <View style={[Styles.flexOne]}>
+                                        <PrimaryButton label={"Update"}
+                                            loading={apiLoading}
+                                            isDisabled={false}
+                                            onPress={() => _handleUpdate()} />
+                                    </View>
+                                </View>
                             </View>
                         }
 
-                        <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
-                            <View style={[Styles.flexOne, Styles.paddingRight8]}>
-                                <SecondaryButton label={'Cancel'}
-                                    loading={apiLoading}
-                                    isDisabled={false}
-                                    onPress={_goBack} />
-                            </View>
-
-                            <View style={[Styles.flexOne]}>
-                                <PrimaryButton label={"Update"}
-                                    loading={apiLoading}
-                                    isDisabled={false}
-                                    onPress={() => _handleUpdate()} />
-                            </View>
-                        </View>
                     </View>
                 </View>
             </KeyboardAvoidingView>
