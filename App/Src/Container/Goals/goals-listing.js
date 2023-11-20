@@ -19,35 +19,6 @@ import { Header } from '../../Components/FormElement';
 import { TabHeader } from '../../Components/Header';
 import { _getGoalList } from '../../../Helper/api';
 
-// goals data
-// const GOALS_DATA = [
-//     {
-//         id: 0,
-//         imageUrl: require('../../../Assets/images/retirement.png'),
-//         goal: 'retirement'
-//     },
-//     {
-//         id: 1,
-//         imageUrl: require('../../../Assets/images/studies.png'),
-//         goal: 'kidsEducation'
-//     },
-//     {
-//         id: 2,
-//         imageUrl: require('../../../Assets/images/house.png'),
-//         goal: 'homeGoal'
-//     },
-//     {
-//         id: 3,
-//         imageUrl: require('../../../Assets/images/car_goal.png'),
-//         goal: 'carGoal'
-//     },
-//     {
-//         id: 4,
-//         imageUrl: require('../../../Assets/images/emergency.png'),
-//         goal: 'emergencyFund'
-//     }
-// ];
-
 
 export default function Goals(props) {
 
