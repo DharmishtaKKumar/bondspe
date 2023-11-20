@@ -97,9 +97,9 @@ export default function HomeGoal(props) {
         if (type == 1) {
             setSelectInflation(data);
         } else {
-            if (data == 2) {
-                setLumpsumAmount(0);
-            }
+            // if (data == 2) {
+            //     setLumpsumAmount(0);
+            // }
             setSelectLumpsum(data);
         }
     }
@@ -185,17 +185,21 @@ export default function HomeGoal(props) {
             "goal_id": goalId,
             "target_value": homeCost,
             "lumpsum": {
-                "amount": lumpsumAmount
+                "amount": (selectLumpsum == 1) ? lumpsumAmount : 0,
 
             },
             "sip": {
                 "amount": null,
                 "step_sip": 1
             },
+            "additional_data": {
+                "add_lumpsum_now": (selectLumpsum == 1),
+                // "lumpsum": lumpsumAmount
+            },
         }
         try {
             let response = await _setGoal(params);
-            console.log('set goal response ::=>', JSON.stringify(response), params);
+            // console.log('set goal response ::=>', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 setApiLoading(false);
                 navigation.navigate('goalSummary', { goal_id: goalId });

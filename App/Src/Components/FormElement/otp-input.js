@@ -48,6 +48,8 @@ export default function OTPInput(props) {
     useEffect(() => {
         if (props.onFocus == null) {
             setKeyboardVisible(false);
+        } else if (props.onFocus === false) {
+            inputRef.current.blur();
         } else {
             inputRef.current.focus();
         }
