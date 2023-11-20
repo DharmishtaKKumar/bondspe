@@ -191,7 +191,8 @@ export default function UpdatePhoneModal(props) {
                     {
                         (otpPressed == true) &&
                         <View>
-                            <OTPInput reference={otpRef}
+                            <OTPInput 
+                            // reference={otpRef}
                                 onChangeOTP={_handleUpdateOtp}
                                 label={"OTP received on phone number*"}
                                 error={otpError}

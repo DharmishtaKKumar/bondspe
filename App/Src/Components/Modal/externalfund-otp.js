@@ -203,7 +203,8 @@ export default function ExternalFundOtp(props) {
                         </View>
 
                         <View style={[Styles.paddingTop24]}>
-                            <OTPInput reference={pinRef}
+                            <OTPInput 
+                            // reference={pinRef}
                                 onChangeOTP={_handleUpdateOtp}
                                 type={1}
                                 label={"Enter your OTP*"}
