@@ -99,9 +99,9 @@ export default function CarGoal(props) {
         if (type == 1) {
             setSelectInflation(data);
         } else {
-            if (data == 2) {
-                setLumpsumAmount(0);
-            }
+            // if (data == 2) {
+            //     setLumpsumAmount(0);
+            // }
             setSelectLumpsum(data);
         }
     }
@@ -180,19 +180,23 @@ export default function CarGoal(props) {
                 "name": goalData.admin_configured.short_name,
                 "tenure": tenure
             },
-            "goal_id": goalId,
-            "target_value": carCost,
             "lumpsum": {
-                "amount": lumpsumAmount
+                "amount": (selectLumpsum == 1) ? lumpsumAmount : 0      // is user choose put a lumpsum amount pass 'lumpsum' : '0'
             },
             "sip": {
                 "amount": null,
                 "step_sip": 1
             },
+            "additional_data": {
+                "add_lumpsum_now": (selectLumpsum == 1),
+                // "lumpsum": lumpsumAmount
+            },
+            "goal_id": goalId,
+            "target_value": carCost,
         }
         try {
             let response = await _setGoal(params);
-            console.log('response...', response);
+            // console.log('response...', {params}, JSON.stringify(response));
             if (response.status_code == 200) {
                 setApiLoading(false);
                 navigation.navigate('goalSummary', { goal_id: goalId });

@@ -525,7 +525,7 @@ function FundDetail(props) {
 
                                 {/* area chart */}
 
-                            <View style={[Styles.height288, Styles.margin16, Styles.marginLeft16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
+                            <View style={[Styles.height288, Styles.marginHorizontal16, Styles.marginTop16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
                                 {
                                     (chartLoading == true) ?
                                         <View style={[Styles.marginTop121, Styles.height226]}>

@@ -104,6 +104,7 @@ function OrderCard(props) {
                     {   // for Goal related orders
                         (props.icon == true) &&  // data.icon will be 'null' for Fund related order
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            hitSlop={CONSTANTS.normalHitSlop}
                             onPress={() => _handleNavigation()}>
                             <Icon name={'child-arrow'}
                                 size={CONSTANTS.Width24}
