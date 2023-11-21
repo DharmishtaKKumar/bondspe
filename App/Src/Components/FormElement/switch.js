@@ -34,11 +34,11 @@ export default function Switch(props) {
                     (isEnabled == true) ?
                         <Image source={require('../../../Assets/images/toggle_select.png')}
                             resizeMode={'contain'}
-                            style={[Styles.height24,Styles.Width48]} />
+                            style={[Styles.height24,Styles.Width48,Styles.backgroundColorGreen]} />
                         :
                         <Image source={require('../../../Assets/images/toggle_select.png')}
                             resizeMode={'contain'}
-                            style={[Styles.height24,Styles.Width48]} />
+                            style={[Styles.height24,Styles.Width48,Styles.backgroundColorRed]} />
                 }
             </TouchableOpacity>
         </View>

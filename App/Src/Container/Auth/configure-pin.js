@@ -13,6 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Toast from 'react-native-toast-message';
+import * as LocalAuthentication from 'expo-local-authentication';
 
 // manual import
 import { Store } from '../../../Store';
@@ -164,7 +165,8 @@ export default function ConfigurePin(props) {
                     Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: refresh_token });
                     Store.dispatch({ type: 'SIGN_IN', payload: access_token })
                     await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
-                    _updateProfileData(); // trigger function to update profile details
+                    _getBiometricInfo();
+
                 } catch (err) {
                     Toast.show({ type: 'failure', text1: err });
                     setApiLoading(false);
@@ -178,6 +180,75 @@ export default function ConfigurePin(props) {
             setApiLoading(false);
         }
     }
+
+    // getting biometric info
+    async function _getBiometricInfo() {
+        let is_auth_enrolled = await LocalAuthentication.isEnrolledAsync();
+        if (is_auth_enrolled == true) {
+            const LocalAuthenticationOptions = {
+                promptMessage: 'Authentication Required',
+                cancelLabel: 'Cancel',
+                disableDeviceFallback: true
+            }
+
+            // handle biometric modal action
+            let authenticate = await LocalAuthentication.authenticateAsync(LocalAuthenticationOptions);
+            if (authenticate.success) {
+                _biometricAuth();
+            } else {
+                _updateProfileData();
+            }
+        }
+        else {
+            _updateProfileData();
+        }
+    }
+
+
+
+    // API - Biometric auth
+    async function _biometricAuth() {
+        let get = true;
+        let api = 'profile/enable-biometric-auth';
+        let token = null;
+        let params = null;
+
+        try {
+            let response = await Service(get, api, params, token);
+            if (response.status_code == 200) {
+                _biometricLogin(response.data.secure_string);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
+
+    // API - Biometric login
+    async function _biometricLogin(secure_string) {
+        let get = false;
+        let api = 'auth/biometric-login';
+        let token = null;
+        let params = {
+            "refresh_token": refreshToken,
+            "secure_string": secure_string
+        };
+
+        try {
+            let response = await Service(get, api, params, token);
+            if (response.status_code == 200) {
+                await EncryptedStorage.setItem('@SECURE_STRING', secure_string);
+                await EncryptedStorage.setItem('@REFRESH_TOKEN', response.data.refresh_token);
+                _updateProfileData();
+            } else {
+                console.log('api error ::=>', response.message);
+            }
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
+
     return (
         <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: COLORS.LAVENDER_MIST }]}
             forceInset={CONSTANTS.forceInset}>

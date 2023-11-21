@@ -759,38 +759,52 @@ export default function InvestmentSummary(props) {
         let item = props.data;
 
         return (
-            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                style={[Styles.row, Styles.height65, Styles.width155, Styles.borderRadius16, Styles.alignItemsCenter, Styles.paddingHorizontal12,
-                { borderColor: (paymentMethod == item.id) ? COLORS.SPRING_GREEN_2 : COLORS.LITE_GREY },
-                (paymentMethod == item.id) ? Styles.borderWidth2 : Styles.borderWidth1,
-                ]}
-                key={props.index}
-                onPress={() => _handlePaymentMethod(item)}>
-                {/* selection icon */}
-                <Icon name={(paymentMethod == item.id) ? 'active-radio' : 'radio'}
-                    color={(paymentMethod == item.id) ? COLORS.PRIMARY_COLOR : COLORS.LITE_GREY}
-                    size={CONSTANTS.Width18} />
 
-                {   // net banking
-                    (item.slug == 'NETBANKING') &&
-                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.height44, Styles.marginLeft8]}>
-                        <Text style={[Styles.semiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorDarkishGrey]}>{'Net\nbanking '}</Text>
-                        <Image style={[Styles.heightWidth24, Styles.marginLeft2]}
-                            resizeMode={'cover'}
-                            source={require('../../../Assets/images/net_banking.png')}
-                            defaultSource={require('../../../Assets/images/net_banking.png')} />
-                    </View>
-                }
+            <View>
 
-                {   // UPI
-                    (item.slug == 'UPI') &&
-                    <Image style={[Styles.width84, Styles.height28, Styles.marginLeft8]}
-                        resizeMode={'cover'}
-                        source={require('../../../Assets/images/upi_payment_icon.png')}
-                        defaultSource={require('../../../Assets/images/upi_payment_icon.png')} />
-                }
 
-            </TouchableOpacity>
+                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                    style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.marginHorizontal16, Styles.paddingVertical16, (props.lastItem) ? null : [Styles.borderBottomWidth1, Styles.borderColorLightGrey]]}
+                    key={props.index}
+                    onPress={() => _handlePaymentMethod(item)}>
+
+
+                    {   // net banking
+                        (item.slug == 'NETBANKING') &&
+                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.height44]}>
+                            <View style={[Styles.backgroundColorSoftPeach, Styles.heightWidth44, Styles.center, Styles.borderRadius8]}>
+                                <Image style={[Styles.heightWidth24]}
+                                    resizeMode={'contain'}
+                                    source={require('../../../Assets/images/net_banking.png')}
+                                    defaultSource={require('../../../Assets/images/net_banking.png')} />
+                            </View>
+                            <Text style={[Styles.semiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorBlack, Styles.marginLeft8]}>Net banking</Text>
+                        </View>
+                    }
+
+                    {   // UPI
+                        (item.slug == 'UPI') &&
+                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.height44]}>
+                            <View style={[Styles.backgroundColorSoftPeach, Styles.heightWidth44, Styles.center, Styles.borderRadius8]}>
+                                <Image style={[Styles.heightWidth34]}
+                                    resizeMode={'contain'}
+                                    source={require('../../../Assets/images/upi_payment_icon.png')}
+                                    defaultSource={require('../../../Assets/images/upi_payment_icon.png')} />
+                            </View>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.semiBold, Styles.colorBlack, Styles.marginLeft8]}>UPI</Text>
+                        </View >
+
+                    }
+                    {/* selection icon */}
+                    <Icon name={(paymentMethod == item.id) ? 'active-radio' : 'radio'}
+                        color={(paymentMethod == item.id) ? COLORS.BLUE : COLORS.LITE_GREY}
+                        size={CONSTANTS.Width24} />
+
+
+                </TouchableOpacity >
+            </View>
+
+
         )
     };
 
@@ -939,10 +953,11 @@ export default function InvestmentSummary(props) {
                                 {(mandate && selectedTab == 0 && paymentMethodList || selectedTab == 1 && paymentMethodList) &&
                                     <View style={[Styles.marginTop16, Styles.marginBottom16]}>
                                         <SectionTitle title={'Payment methods'} />
-                                        <View style={[Styles.flexOne, Styles.row, Styles.width328, Styles.spaceBetween, Styles.marginTop10, Styles.marginHorizontal16]}>
+                                        <View style={[Styles.marginHorizontal16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}>
                                             {paymentMethodList.map((item, index) => (
                                                 <PaymentTypeCard data={item}
-                                                    index={index} />
+                                                    index={index}
+                                                    lastItem={paymentMethodList.length - 1 == index} />
                                             ))}
                                         </View>
                                     </View>
