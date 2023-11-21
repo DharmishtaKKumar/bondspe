@@ -15,7 +15,7 @@ import Toast from 'react-native-toast-message';
 // manual import 
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { PrimaryButton } from '../../Components/Button';
-import { VerifyRedeemOTPModal, KYCStatusModal, OrderStatusModal } from '../../Components/Modal';
+import { VerifyOTPModal, KYCStatusModal, OrderStatusModal } from '../../Components/Modal';
 import { Chip } from '../../Components/Chip';
 import { Service } from '../../../Service';
 import { AmountTextInput } from '../../Components/FormElement';
@@ -434,7 +434,7 @@ export default function Redeem(props) {
                                     {/* verify redeem otp modal */}
                                     {
                                         (showModal) &&
-                                        <VerifyRedeemOTPModal show={showModal}
+                                        <VerifyOTPModal show={showModal}
                                             type={type == 'Fund' ? 'MF' : type}   // type of investment
                                             loadingStatus={apiLoading}
                                             onClose={_handleModal}

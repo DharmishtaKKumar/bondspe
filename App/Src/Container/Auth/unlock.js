@@ -14,7 +14,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Toast from 'react-native-toast-message';
 import SplashScreen from 'react-native-splash-screen';
-// import SafeAreaView from 'react-native-safe-area-view';
 import NetInfo from '@react-native-community/netinfo';
 import * as LocalAuthentication from 'expo-local-authentication';
 
@@ -52,14 +51,13 @@ export default function Unlock(props) {
     useEffect(() => {
         SplashScreen.hide();
         setPin('');
-
-        // _getBiometricInfo();
     }, [])
 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
             setLoading(true)
             _getRefreshToken();
+            _getBiometricInfo();
         })
         return subscribe;
     }, [isFocused]);
@@ -84,25 +82,30 @@ export default function Unlock(props) {
     }, [pin]);
 
     // getting biometric info
-    const _getBiometricInfo = async () => {
-        let is_auth_enrolled = await LocalAuthentication.isEnrolledAsync();
-        console.log('is_auth_enrolled |', is_auth_enrolled);
-
-        if (is_auth_enrolled == true) {
-            const LocalAuthenticationOptions = {
-                promptMessage: 'Authentication Required',
-                cancelLabel: 'Cancel',
-                disableDeviceFallback: true
+    async function _getBiometricInfo() {
+        let secure_string = await EncryptedStorage.getItem('@SECURE_STRING');
+        if (secure_string != null || secure_string != undefined) {
+            let is_auth_enrolled = await LocalAuthentication.isEnrolledAsync();
+            if (is_auth_enrolled == true) {
+                const LocalAuthenticationOptions = {
+                    promptMessage: 'Authentication Required',
+                    cancelLabel: 'Cancel',
+                    disableDeviceFallback: true
+                }
+                let authenticate = await LocalAuthentication.authenticateAsync(LocalAuthenticationOptions);
+                if (authenticate.success) {
+                    setLoading(true);
+                    _biometricLogin(secure_string);
+                }
             }
-
-            let authenticate = await LocalAuthentication.authenticateAsync(LocalAuthenticationOptions);
-            console.log('authenticate |', authenticate);
         }
+
     }
 
     // function - get refresh-token
     async function _getRefreshToken() {
         let refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
+        console.log('refresh_token ::=>', refresh_token);
         if (refreshToken != null) {
             refresh_token = refreshToken;
         }
@@ -130,6 +133,7 @@ export default function Unlock(props) {
     // Function - update user profile details with API call
     async function _updateProfileData(params) {
         let profile_details = await _getProfile();
+        signIn();
     };
 
     // validation function
@@ -174,6 +178,7 @@ export default function Unlock(props) {
 
         try {
             let response = await Service(get, api, params, authToken);
+            console.log('check validate ref token ::=>', response);
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: refreshToken });
                 setUserRefreshToken(refresh_token);
@@ -214,7 +219,6 @@ export default function Unlock(props) {
                 await EncryptedStorage.setItem('@REFRESH_TOKEN', refreshToken);
 
                 _updateProfileData();   // trigger function for update user Profile
-                signIn();
                 setApiLoading(false);   // prevent loader get false navigation get delay from timeOut
             } else if (response.status_code == 400) {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -230,6 +234,31 @@ export default function Unlock(props) {
             setApiLoading(false);
         }
     };
+
+
+    // API - Biometric login
+    async function _biometricLogin(secure_string) {
+        let refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
+        let get = false;
+        let api = 'auth/biometric-login';
+        let params = {
+            "refresh_token": refresh_token,
+            "secure_string": secure_string
+        };
+
+        try {
+            let response = await Service(get, api, params);
+            if (response.status_code == 200) {
+                Store.dispatch({ type: 'SIGN_IN', payload: response.data.access_token });
+                await EncryptedStorage.setItem('@REFRESH_TOKEN', response.data.refresh_token);
+                _updateProfileData();
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: COLORS.LAVENDER_MIST }]}

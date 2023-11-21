@@ -3,7 +3,7 @@
 /* File : account-settings.js
  * Description :  account-settings screen
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations :react-native-toast-message,react-native-encrypted-storage
  * Version : v1.1
 */
 
@@ -11,9 +11,9 @@
 import React, { useEffect, useState, createRef } from "react";
 import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, Keyboard } from "react-native";
 import Toast from "react-native-toast-message";
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 //manual imports
-import { Store } from "../../../Store";
 import { Service } from "../../../Service";
 import { Styles, CONSTANTS } from "../../../Theme";
 import { CustomHeader } from "../../Components/Header";
@@ -23,7 +23,7 @@ import { Statusbar } from "../../Components/Banner";
 
 
 export default function AccountSettings() {
-    
+
     // reference variables
     const oldPinRef = createRef();
     const newPinRef = createRef();
@@ -47,12 +47,14 @@ export default function AccountSettings() {
     const [clearConfirmPin, setClearConfirmPinStatus] = useState(false);
     const [focusId, setFocusId] = useState('');
 
+    // initial check biometric status
     useEffect(() => {
+        _checkBiometricStatus();
         setTimeout(() => {
             Keyboard.dismiss();
-            // console.log('gg');
         }, 600);
     }, []);
+
 
     // focus input
     const _getFocusInput = (focused) => {
@@ -82,6 +84,7 @@ export default function AccountSettings() {
         setClearOldPinStatus(false);
     }
 
+    // handle new pin
     const _handleNewPin = (status, data) => {
         if (status) {
             // console.log('new pin data ::=>', data);
@@ -93,6 +96,7 @@ export default function AccountSettings() {
         setClearNewPinStatus(false);
     }
 
+    // handle confirmpin
     const _handleConfirmPin = (status, data) => {
         if (status) {
             // console.log('new pin data ::=>', data);
@@ -132,14 +136,29 @@ export default function AccountSettings() {
     }
 
     // handle switch change
-    function _handleChange(type) {
+    async function _handleChange(type) {
         if (type == 1) {
             setBiometric(!biometric);
+            if (!biometric) {
+                _biometricAuth();
+            } else {
+                await EncryptedStorage.removeItem('@SECURE_STRING');
+            };
         } else {
             setNotification(!notification);
         }
 
     };
+
+    // check biometric status
+    async function _checkBiometricStatus() {
+        let secure_string = await EncryptedStorage.getItem('@SECURE_STRING');
+        if (secure_string != null) {
+            setBiometric(true);
+        } else {
+            setBiometric(false);
+        }
+    }
 
     // API - Set pin 
     async function _updatePin() {
@@ -178,6 +197,26 @@ export default function AccountSettings() {
             setApiLoading(false);
         }
     };
+
+
+    // API - Biometric auth
+    async function _biometricAuth() {
+        let get = true;
+        let api = 'profile/enable-biometric-auth';
+        let token = null;
+        let params = null;
+        try {
+            let response = await Service(get, api, params, token);
+            if (response.status_code == 200) {
+                await EncryptedStorage.setItem('@SECURE_STRING', response.data.secure_string);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+                setBiometric(false);
+            }
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
