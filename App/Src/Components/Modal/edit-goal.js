@@ -7,16 +7,12 @@
 */
 
 import React, { useEffect, useState, useRef } from "react";
-import { View, Text, Modal, TouchableWithoutFeedback, Image, Keyboard, TouchableOpacity, KeyboardAvoidingView, Platform, ScrollView } from "react-native";
-import Toast from "react-native-toast-message";
-import { useNavigation } from "@react-navigation/native";
+import { View, Text, Modal, TouchableWithoutFeedback, Keyboard, KeyboardAvoidingView, Platform, ScrollView } from "react-native";
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { AmountTextInput, CustomerSlider, RadioGroup } from "../FormElement";
 import { PrimaryButton, SecondaryButton } from "../Button";
-import { Service } from "../../../Service";
-import { toastConfig } from "../../../Navigator/route";
 import { AmountChip } from "../Chip";
 
 const LUMPSUM_AMT = [
@@ -32,18 +28,21 @@ const LUMPSUM_AMT = [
 
 export default function EditGoalModal(props) {
 
-    const navigation = useNavigation();
+    // useRef variables 
     const lumpsumAmtRef = useRef();
 
+    // useState variables
     const [visible, setVisible] = useState(props.show);
     const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
     const [focusId, setFocusId] = useState('');
-    const [sipAmt, setSipAmt] = useState('');
+    const [sipAmt, setSipAmt] = useState(props.sipAmt);
     const [sipAmtError, setSipAmountError] = useState('');
-    const [tenure, setTenure] = useState(2);
-    const [selectLumpsum, setSelectLumpsum] = useState(1);
-    const [lumpsumAmt, setLumpsumAmt] = useState('');
+    const [tenure, setTenure] = useState(props.tenture);
+    const [selectLumpsum, setSelectLumpsum] = useState(props.lumpsumAmt != 0 ? 1 : 2);
+    const [lumpsumAmt, setLumpsumAmt] = useState(props.lumpsumAmt);
     const [lumpsumAmtError, setLumpsumAmtError] = useState('');
+
+    console.log('sipmdcdmc', sipAmt, lumpsumAmt, tenure);
 
     useEffect(() => {
         const keyboardWillShowListener = Keyboard.addListener("keyboardDidShow", (e) => {
@@ -65,10 +64,12 @@ export default function EditGoalModal(props) {
         setVisible(props.show);
     }, [props.show]);
 
+    // clear error msg
     useEffect(() => {
         setSipAmountError('');
     }, [sipAmt]);
 
+    // clear lumpsum error msg
     useEffect(() => {
         setLumpsumAmtError('');
     }, [lumpsumAmt]);
@@ -88,12 +89,13 @@ export default function EditGoalModal(props) {
         setFocusId('');
     };
 
+    // handling slider
     function _handleSlider(step) {
         setTenure(step);
     }
 
+    // handling radio button
     function _handleSelectItem(data) {
-        console.log('data', data);
         setSelectLumpsum(data);
 
     }
@@ -104,11 +106,29 @@ export default function EditGoalModal(props) {
 
     // handling go back
     const _goBack = () => {
-        props.onClose();
+        props.onClose(false);
     }
 
+    //validating the field
+    const validateField = () => {
+        if (sipAmt.length == 0) {
+            setSipAmountError('Enter SIP amount');
+            return false;
+        } if (selectLumpsum == 1) {
+            if (lumpsumAmt.length == 0) {
+                setLumpsumAmtError('Enter Lumpsum amount');
+                return false;
+            }
+        }
+        return true;
+    };
+
+    // handling update button
     const _handleUpdate = () => {
-        // let valid = _validateFields(); 
+        const is_valid = validateField();
+        if (is_valid) {
+            props.onUpdate(sipAmt, lumpsumAmt, tenure);
+        }
     }
 
     return (
@@ -132,7 +152,6 @@ export default function EditGoalModal(props) {
                 <View style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
                     <View style={[Styles.backgroundColorWhite, Styles.paddingVertical16, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
 
-
                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.paddingBottom16]}>
                             <Text style={[Styles.fontSize18, Styles.poppinsSemiBold, Styles.lineHeight32, Styles.colorBlack]}>
                                 Edit details
@@ -143,15 +162,15 @@ export default function EditGoalModal(props) {
                                 color={COLORS.BLACK}
                                 style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.padding4, Styles.borderRadius38]} />
                         </View>
+
                         <ScrollView showsVerticalScrollIndicator={false}
                             scrollEnabled={true}
                             bounces={false}
                             overScrollMode={'never'}>
 
                             {/* sip amount input */}
-                            <View style={[Styles.paddingTop24, Styles.paddingHorizontal16]}>
+                            <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
                                 <AmountTextInput id={'sipAmt'}
-                                    type={1}
                                     label={'Monthly SIP amount*'}
                                     placeHolder={'3,00,000'}
                                     value={sipAmt}
@@ -170,17 +189,17 @@ export default function EditGoalModal(props) {
 
                             {/* tenure value */}
                             <View style={[Styles.paddingHorizontal16]}>
-                                <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop16]}>
+                                <View style={[Styles.row, Styles.spaceBetween]}>
                                     <Text style={[Styles.fontSize12, Styles.poppinsMedium, Styles.lineHeight14, Styles.colorBlack]}>
                                         {'Tenure*'}
                                     </Text>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                        {(tenure == 2) ? tenure + 'Yr' : tenure + 'Yrs'}
+                                        {(tenure == 2) ? tenure + 'Yr' : tenure + 'Y'}
                                     </Text>
                                 </View>
 
                                 <CustomerSlider min={1}
-                                    max={20}
+                                    max={30}
                                     values={[tenure]}
                                     sliderLength={CONSTANTS.Width295}
                                     step={1}
@@ -192,6 +211,7 @@ export default function EditGoalModal(props) {
                             <View>
                                 <RadioGroup
                                     label={'Are you wish to put a lumpsum amount now?'}
+                                    addMargin={true}
                                     data={LUMPSUM_AMT}
                                     selectedItem={selectLumpsum}
                                     onSelectItem={_handleSelectItem} />
@@ -226,21 +246,21 @@ export default function EditGoalModal(props) {
                             }
                         </ScrollView>
 
+                        {/* button */}
                         <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.marginBottom14, Styles.paddingHorizontal16]}>
                             <View style={[Styles.flexOne, Styles.paddingRight8]}>
                                 <SecondaryButton
                                     label={'Cancel'}
-                                    isDisabled={false}
                                     onPress={_goBack} />
                             </View>
 
                             <View style={[Styles.flexOne]}>
                                 <PrimaryButton
                                     label={"Update"}
-                                    isDisabled={false}
                                     onPress={_handleUpdate} />
                             </View>
                         </View>
+
                     </View>
                 </View>
             </KeyboardAvoidingView>

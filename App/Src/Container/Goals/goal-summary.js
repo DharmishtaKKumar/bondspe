@@ -10,22 +10,23 @@
 import React, { useState, useRef, Fragment, useEffect } from "react";
 import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ScrollView, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import Toast from 'react-native-toast-message';
+import { Toast } from 'react-native-toast-message';
 import { useSelector } from 'react-redux';
 
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { CustomHeader } from "../../Components/Header";
+import { ActivityIndicators } from "../../Components/Activity-Indicator";
 import { AmountTextInput, CustomerSlider, SectionTitle, Switch, RadioGroup } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
-import { _formatToRupees } from "../../../Helper/converter";
+import { _formatToRupees } from "../../../Helper";
 import { FundAllocationCard } from "../../Components/Cards";
 import { RiskometerChart } from "../../Components/Chart";
 import { MFTable } from "../../Components/Table";
-import { ActivityIndicators } from "../../Components/Activity-Indicator";
 import { _getGoalDetail, _setGoal } from "../../../Helper/api";
 import { EditGoalModal } from "../../Components/Modal";
+import goal from "../../Components/Cards/goal";
 
 // lumpsum selection data
 const ALLOCATION_OPTIONS = [{
@@ -80,6 +81,7 @@ export default function GoalSummary(props) {
     const [mfTableData, setMfTableData] = useState([]);
     const [selectLumpsum, setSelectLumpsum] = useState(1);
     const [editModal, setEditModal] = useState(false);
+
 
     // initial get goal data
     useEffect(() => {
@@ -152,10 +154,14 @@ export default function GoalSummary(props) {
         }
     }
 
+    //handling edit button
     const _handleEdit = () => {
         setEditModal(true);
     }
 
+    function _onCloseModal() {
+        setEditModal(false);
+    }
 
     // validate field
     const validateField = () => {
@@ -172,16 +178,20 @@ export default function GoalSummary(props) {
         return true;
     }
 
-    const _closeEditGoalModal = () => {
+    const UpdateGoalModal = (sipAmt, lumpsumAmt, tenure) => {
+        console.log('sipAmt, lumpsumAmt, tenure', typeof (sipAmt), lumpsumAmt, tenure);
+        setSipAmount(sipAmt);
+        setTenure(tenure);
+        setLumpsumAmount(lumpsumAmt);
         setEditModal(false);
     }
+
 
     // API - get goal detail
     async function _getGoalInfo(goalId) {
         try {
             let response = await _getGoalDetail(goalId);
-            console.log('goal summary response ::=>', JSON.stringify(response.data));
-            console.log('goalData...............', goalData);
+            // console.log('goal summary response ::=>', JSON.stringify(response.data));
             if (response.status_code == 200) {
                 let data = response.data;
                 setGoalData(data);
@@ -201,7 +211,7 @@ export default function GoalSummary(props) {
             }
             setPageLoading(false);
         } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
+            // console.log('Something went wrong while fetching data. ', err);
             setPageLoading(false);
         }
     }
@@ -298,11 +308,11 @@ export default function GoalSummary(props) {
                                         Based on the corpus, tenure, inflation, and lump sum amount, you must invest subsequent monthly SIP amounts to achieve your life goal.
                                     </Text>
                                     <View style={[Styles.row, Styles.spaceBetween]}>
-                                        <View>
+                                        <View> 
                                             <Text style={[Styles.interSemiBold, Styles.fontSize24, Styles.colorBlue, Styles.marginTop8, Styles.lineHeight28]}>
                                                 ₹ {''}
                                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize24, Styles.lineHeight28]}>
-                                                    {_formatToRupees(goalData.calculated_sip)}
+                                                    {_formatToRupees(sipAmount)}
                                                 </Text>
 
                                                 <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.colorLiteLightGrey]}>
@@ -325,9 +335,12 @@ export default function GoalSummary(props) {
                                     <View style={[Styles.paddingTop16, Styles.row, Styles.spaceBetween]}>
                                         <View style={[Styles.flexOne]}>
                                             <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
-                                                Tenure: {' '}
+                                                Tenure:
                                                 <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlue]}>
-                                                    10 year
+                                                    {/* 10 year */} {tenure} {''}
+                                                    <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlue]}>
+                                                        year
+                                                    </Text>
                                                 </Text>
                                             </Text>
                                         </View>
@@ -335,7 +348,7 @@ export default function GoalSummary(props) {
                                             <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
                                                 Lumpsum: {' '}
                                                 <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlue]}>
-                                                    25,000
+                                                    {/* 25,000 */}    {_formatToRupees(lumpsumAmount)}
                                                 </Text>
                                             </Text>
                                         </View>
@@ -513,7 +526,7 @@ export default function GoalSummary(props) {
                         </ScrollView>
 
                         {/* handle calculation button */}
-                        <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                        <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.paddingTop18]}>
                             <PrimaryButton label={(riskProfile == null) ? 'Save' : 'Continue'}
                                 loading={apiLoading}
                                 onPress={_handleInvestNow} />
@@ -523,7 +536,11 @@ export default function GoalSummary(props) {
             {
                 editModal == true &&
                 <EditGoalModal show={editModal}
-                    onClose={_closeEditGoalModal} />
+                    sipAmt={sipAmount}
+                    tenture={tenure}
+                    lumpsumAmt={lumpsumAmount}
+                    onUpdate={UpdateGoalModal}
+                    onClose={_onCloseModal} />
             }
         </SafeAreaView>
     )

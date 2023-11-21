@@ -297,7 +297,7 @@ export default function CalculateCorpusModal(props) {
                         </ScrollView>
 
 
-                        <View style={[Styles.paddingHorizontal16, Styles.marginTop46]}>
+                        <View style={[Styles.paddingHorizontal16, Styles.marginTop32]}>
                             {
                                 (corpusValidation == 1) ?
                                     <PrimaryButton label={"Calculate"}
