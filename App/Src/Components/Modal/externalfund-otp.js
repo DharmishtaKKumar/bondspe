@@ -170,13 +170,14 @@ export default function ExternalFundOtp(props) {
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 enabled={true}
-                style={[Styles.flexOne, Styles.backgroundColorBlur]}
+                style={[Styles.flexOne]}
                 keyboardShouldPersistTaps={'always'}>
 
                 {/* close modal */}
                 <TouchableWithoutFeedback>
                     <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
                 </TouchableWithoutFeedback>
+                
                 <View style={[Styles.flexGrowOne, Styles.maxHeightFull70,  Styles.justifyFlexEnd, Styles.marginTopMinus24, Styles.backgroundColorBlur]}>
                     <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
 
@@ -203,7 +204,8 @@ export default function ExternalFundOtp(props) {
                         </View>
 
                         <View style={[Styles.paddingTop24]}>
-                            <OTPInput reference={pinRef}
+                            <OTPInput 
+                            // reference={pinRef}
                                 onChangeOTP={_handleUpdateOtp}
                                 type={1}
                                 label={"Enter your OTP*"}

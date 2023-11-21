@@ -13,7 +13,7 @@ import Toast from "react-native-toast-message";
 
 //manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
-import { KYCStatusModal, VerifyRedeemOTPModal } from "../../Components/Modal";
+import { KYCStatusModal, VerifyOTPModal } from "../../Components/Modal";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { _getAge, _formatDate, _get2FAOtp, _getProfile } from "../../../Helper";
 import { Store } from "../../../Store";
@@ -394,7 +394,7 @@ export default function EditNominee(props) {
 
             {
                 nomineeOtpModal == true &&
-                <VerifyRedeemOTPModal show={nomineeOtpModal}
+                <VerifyOTPModal show={nomineeOtpModal}
                     type={'Nominee'}
                     loadingStatus={apiLoading}
                     onClose={() => _closeNomineeOtpModal(false)}

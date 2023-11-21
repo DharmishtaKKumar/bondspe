@@ -33,8 +33,8 @@ export default function CalculateCorpusModal(props) {
     const [corpusValidation, setCorpusValidation] = useState(1);
     const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
     const [calculatedData, setCalculatedData] = useState('');
+    const [apiLoading, setApiLoading] = useState(false);
 
-    console.log('calculateddata', calculatedData);
 
     useEffect(() => {
         const keyboardWillShowListener = Keyboard.addListener("keyboardDidShow", (e) => {
@@ -70,7 +70,6 @@ export default function CalculateCorpusModal(props) {
     }
     // handle tenure step
     function _handleSlider(step, type) {
-        console.log('type...', step, type);
         if (type == 1) {
             setAgeTenure(step);
         } else if (type == 2) {
@@ -109,14 +108,12 @@ export default function CalculateCorpusModal(props) {
 
     // handling go back
     const _goBack = () => {
-        props.onClose();
+        props.onClose(false);
     }
 
     const _handleCorpus = () => {
-        console.log('_handleCorpus');
-        navigation.navigate(_goBack(), {
-            corpusAmt: calculatedData.corpus_amount
-        })
+        let corpusVal = calculatedData.corpus_amount;
+        props.onClose(true, corpusVal, ageTenure, retireTenure, expenses);
     }
 
 
@@ -128,9 +125,10 @@ export default function CalculateCorpusModal(props) {
             retirement_age: retireTenure,
             monthly_expenses: expenses
         };
+
         try {
             let response = await Service(get, api, params);
-            console.log('get corpus value response', response);
+            // console.log('get corpus value response', response);
             if (response.status_code == 200) {
                 let data = response.data;
                 setCalculatedData(data);
@@ -139,7 +137,7 @@ export default function CalculateCorpusModal(props) {
                 Toast.show({ type: 'failure', text1: response.message });
             }
         } catch (error) {
-            console.log('api error', error)
+            // console.log('api error', error)
         }
     }
 
@@ -153,7 +151,7 @@ export default function CalculateCorpusModal(props) {
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 enabled={keyBoardOffsetHeight != 0}
-                style={[Styles.flexOne, Styles.backgroundColorBlur]}
+                style={[Styles.flexOne]}
                 keyboardShouldPersistTaps={'always'}>
 
                 {/* close modal */}
@@ -180,7 +178,7 @@ export default function CalculateCorpusModal(props) {
                                 <Icon name={'close'}
                                     size={CONSTANTS.Width20}
                                     color={COLORS.BLACK}
-                                    onPress={() => _onClose(true)} />
+                                    onPress={() => _onClose(false)} />
                             </View>
                         </View>
                         <ScrollView showsVerticalScrollIndicator={false}
@@ -286,7 +284,7 @@ export default function CalculateCorpusModal(props) {
                                             <View style={[Styles.paddingTop12]}>
                                                 {/* <Text style={[Styles.fontSize24, Styles.interSemiBold, Styles.lineHeight28, Styles.colorBlue]}>
                                                     ₹ */}
-                                                <Text style={[Styles.fontSize24, Styles.poppinsSemiBold, Styles.lineHeight28, Styles.colorBlue]}>
+                                                <Text style={[Styles.fontSize24, Styles.interSemiBold, Styles.lineHeight28, Styles.colorBlue]}>
                                                     {/* 3.64cr */}
                                                     {calculatedData.corpus_amount_text}
                                                 </Text>
@@ -303,9 +301,11 @@ export default function CalculateCorpusModal(props) {
                             {
                                 (corpusValidation == 1) ?
                                     <PrimaryButton label={"Calculate"}
+                                        loading={apiLoading}
                                         onPress={() => _handleCalculate()} />
                                     :
                                     <PrimaryButton label={"Reflect retirement corpus"}
+                                        loading={apiLoading}
                                         onPress={() => _handleCorpus()} />
                             }
 

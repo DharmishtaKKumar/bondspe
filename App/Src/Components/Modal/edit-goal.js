@@ -1,0 +1,249 @@
+/* 
+    File: edit-goal.js
+    Description: Edit goal modal
+    Author URI : https://evoqins.com
+    Integration: react-native-toast-message
+    Version: V1.1
+*/
+
+import React, { useEffect, useState, useRef } from "react";
+import { View, Text, Modal, TouchableWithoutFeedback, Image, Keyboard, TouchableOpacity, KeyboardAvoidingView, Platform, ScrollView } from "react-native";
+import Toast from "react-native-toast-message";
+import { useNavigation } from "@react-navigation/native";
+
+//manual imports 
+import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { AmountTextInput, CustomerSlider, RadioGroup } from "../FormElement";
+import { PrimaryButton, SecondaryButton } from "../Button";
+import { Service } from "../../../Service";
+import { toastConfig } from "../../../Navigator/route";
+import { AmountChip } from "../Chip";
+
+const LUMPSUM_AMT = [
+    {
+        id: 1,
+        label: 'Yes'
+    },
+    {
+        id: 2,
+        label: 'No'
+    },
+];
+
+export default function EditGoalModal(props) {
+
+    const navigation = useNavigation();
+    const lumpsumAmtRef = useRef();
+
+    const [visible, setVisible] = useState(props.show);
+    const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
+    const [focusId, setFocusId] = useState('');
+    const [sipAmt, setSipAmt] = useState('');
+    const [sipAmtError, setSipAmountError] = useState('');
+    const [tenure, setTenure] = useState(2);
+    const [selectLumpsum, setSelectLumpsum] = useState(1);
+    const [lumpsumAmt, setLumpsumAmt] = useState('');
+    const [lumpsumAmtError, setLumpsumAmtError] = useState('');
+
+    useEffect(() => {
+        const keyboardWillShowListener = Keyboard.addListener("keyboardDidShow", (e) => {
+            setKeyboardOffsetHeight(e.endCoordinates.height);
+        });
+
+        const keyboardWillHideListener = Keyboard.addListener("keyboardDidHide", () => {
+            setKeyboardOffsetHeight(0);
+        });
+
+        return () => {
+            keyboardWillHideListener.remove();
+            keyboardWillShowListener.remove();
+        };
+    }, []);
+
+    // show modal
+    useEffect(() => {
+        setVisible(props.show);
+    }, [props.show]);
+
+    useEffect(() => {
+        setSipAmountError('');
+    }, [sipAmt]);
+
+    useEffect(() => {
+        setLumpsumAmtError('');
+    }, [lumpsumAmt]);
+
+    //close modal
+    const _onClose = () => {
+        props.onClose();
+    };
+
+    // text input functions for focus
+    const _onFocusAnimation = (data) => {
+        setFocusId(data);
+    };
+
+    // text input functions for blur
+    const _onBlurAnimation = () => {
+        setFocusId('');
+    };
+
+    function _handleSlider(step) {
+        setTenure(step);
+    }
+
+    function _handleSelectItem(data) {
+        console.log('data', data);
+        setSelectLumpsum(data);
+
+    }
+    // handle amount selection
+    function _handleAmount(amount) {
+        setLumpsumAmt(amount);
+    }
+
+    // handling go back
+    const _goBack = () => {
+        props.onClose();
+    }
+
+    const _handleUpdate = () => {
+        // let valid = _validateFields(); 
+    }
+
+    return (
+        <Modal animationType={'fade'}
+            statusBarTranslucent
+            transparent
+            visible={visible}
+            onRequestClose={() => _goBack()}>
+
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+                enabled={keyBoardOffsetHeight != 0}
+                style={[Styles.flexOne, Styles.backgroundColorBlur]}
+                keyboardShouldPersistTaps={'always'}>
+
+                {/* close modal */}
+                <TouchableWithoutFeedback>
+                    <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
+                </TouchableWithoutFeedback>
+
+
+                <View style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                    <View style={[Styles.backgroundColorWhite, Styles.paddingVertical16, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
+
+
+                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.paddingBottom16]}>
+                            <Text style={[Styles.fontSize18, Styles.poppinsSemiBold, Styles.lineHeight32, Styles.colorBlack]}>
+                                Edit details
+                            </Text>
+                            <Icon name={'close'}
+                                onPress={() => _onClose()}
+                                size={CONSTANTS.Width20}
+                                color={COLORS.BLACK}
+                                style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.padding4, Styles.borderRadius38]} />
+                        </View>
+                        <ScrollView showsVerticalScrollIndicator={false}
+                            scrollEnabled={true}
+                            bounces={false}
+                            overScrollMode={'never'}>
+
+                            {/* sip amount input */}
+                            <View style={[Styles.paddingTop24, Styles.paddingHorizontal16]}>
+                                <AmountTextInput id={'sipAmt'}
+                                    type={1}
+                                    label={'Monthly SIP amount*'}
+                                    placeHolder={'3,00,000'}
+                                    value={sipAmt}
+                                    focusId={focusId}
+                                    error={sipAmtError}
+                                    keyboardType={'number-pad'}
+                                    maxLength={8}
+                                    returnKeyType={'done'}
+                                    onFocus={() => _onFocusAnimation('sipAmt')}
+                                    onEndEditing={() => _onBlurAnimation()}
+                                    onChangeText={(value) => {
+                                        setSipAmt(value);
+                                    }}
+                                />
+                            </View>
+
+                            {/* tenure value */}
+                            <View style={[Styles.paddingHorizontal16]}>
+                                <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop16]}>
+                                    <Text style={[Styles.fontSize12, Styles.poppinsMedium, Styles.lineHeight14, Styles.colorBlack]}>
+                                        {'Tenure*'}
+                                    </Text>
+                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
+                                        {(tenure == 2) ? tenure + 'Yr' : tenure + 'Yrs'}
+                                    </Text>
+                                </View>
+
+                                <CustomerSlider min={1}
+                                    max={20}
+                                    values={[tenure]}
+                                    sliderLength={CONSTANTS.Width295}
+                                    step={1}
+                                    onValuesChange={(value) => _handleSlider(value, 2)}
+                                />
+                            </View>
+
+                            {/* lumpsum radio button */}
+                            <View>
+                                <RadioGroup
+                                    label={'Are you wish to put a lumpsum amount now?'}
+                                    data={LUMPSUM_AMT}
+                                    selectedItem={selectLumpsum}
+                                    onSelectItem={_handleSelectItem} />
+                            </View>
+
+                            {/* lumpsumAmt input */}
+                            {
+                                (selectLumpsum == 1) &&
+                                <View style={[Styles.borderRadius16, Styles.marginHorizontal16, Styles.marginBottom48, Styles.backgroundColorSmokeWhite, Styles.marginTop24]}>
+                                    <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+                                        <AmountTextInput id={'lumpsum_amount'}
+                                            type={1}
+                                            label={'Lumpsum amount'}
+                                            placeHolder={'0'}
+                                            value={lumpsumAmt}
+                                            focusId={focusId}
+                                            error={lumpsumAmtError}
+                                            inputRef={lumpsumAmtRef}
+                                            keyboardType={'number-pad'}
+                                            maxLength={8}
+                                            returnKeyType={'done'}
+                                            onFocus={() => _onFocusAnimation('lumpsum_amount')}
+                                            onEndEditing={() => _onBlurAnimation()}
+                                            onChangeText={(value) => {
+                                                setLumpsumAmt(value);
+                                            }} />
+                                    </View>
+                                    {/* amount chip */}
+                                    <AmountChip
+                                        onSelectAmount={_handleAmount} />
+                                </View>
+                            }
+                        </ScrollView>
+
+                        <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.marginBottom14, Styles.paddingHorizontal16]}>
+                            <View style={[Styles.flexOne, Styles.paddingRight8]}>
+                                <SecondaryButton
+                                    label={'Cancel'}
+                                    isDisabled={false}
+                                    onPress={_goBack} />
+                            </View>
+
+                            <View style={[Styles.flexOne]}>
+                                <PrimaryButton
+                                    label={"Update"}
+                                    isDisabled={false}
+                                    onPress={_handleUpdate} />
+                            </View>
+                        </View>
+                    </View>
+                </View>
+            </KeyboardAvoidingView>
+        </Modal >
+    )
+}

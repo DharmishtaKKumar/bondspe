@@ -22,7 +22,7 @@ import { Store } from '../../../Store';
 import { _get2FAOtp, _getProfile, _getSignupProgress } from '../../../Helper';
 import { Service } from '../../../Service';
 import { ToastView } from '../../Components/Toast';
-import { KYCStatusModal, VerifyRedeemOTPModal } from '../../Components/Modal';
+import { KYCStatusModal, VerifyOTPModal } from '../../Components/Modal';
 import { EmptyScreen } from '../../Components/EmptyScreen';
 
 const NOMINEE_OPTION = [
@@ -342,7 +342,7 @@ export default function ManageNominee(props) {
             {/* otp modal */}
             {
                 nomineeAvlOtp == true &&
-                <VerifyRedeemOTPModal show={nomineeAvlOtp}
+                <VerifyOTPModal show={nomineeAvlOtp}
                     type={type}
                     lable={'label'}
                     loadingStatus={apiLoading}
