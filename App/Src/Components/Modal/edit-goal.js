@@ -42,7 +42,6 @@ export default function EditGoalModal(props) {
     const [lumpsumAmt, setLumpsumAmt] = useState(props.lumpsumAmt);
     const [lumpsumAmtError, setLumpsumAmtError] = useState('');
 
-    console.log('sipmdcdmc', sipAmt, lumpsumAmt, tenure);
 
     useEffect(() => {
         const keyboardWillShowListener = Keyboard.addListener("keyboardDidShow", (e) => {
@@ -96,7 +95,13 @@ export default function EditGoalModal(props) {
 
     // handling radio button
     function _handleSelectItem(data) {
-        setSelectLumpsum(data);
+        console.log('data', data);
+        if (data == 1) {
+            setSelectLumpsum(data);
+        } else {
+            setSelectLumpsum(data);
+            setLumpsumAmt(0);
+        }
 
     }
     // handle amount selection
@@ -115,7 +120,7 @@ export default function EditGoalModal(props) {
             setSipAmountError('Enter SIP amount');
             return false;
         } if (selectLumpsum == 1) {
-            if (lumpsumAmt.length == 0) {
+            if (Number.lumpsumAmt === 0) {
                 setLumpsumAmtError('Enter Lumpsum amount');
                 return false;
             }
@@ -199,11 +204,11 @@ export default function EditGoalModal(props) {
                                 </View>
 
                                 <CustomerSlider min={1}
-                                    max={30}
+                                    max={20}
                                     values={[tenure]}
-                                    sliderLength={CONSTANTS.Width295}
+                                    sliderLength={CONSTANTS.Width327}
                                     step={1}
-                                    onValuesChange={(value) => _handleSlider(value, 2)}
+                                    onValuesChange={(value) => _handleSlider(value)}
                                 />
                             </View>
 

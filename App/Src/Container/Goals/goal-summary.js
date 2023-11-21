@@ -308,9 +308,9 @@ export default function GoalSummary(props) {
                                         Based on the corpus, tenure, inflation, and lump sum amount, you must invest subsequent monthly SIP amounts to achieve your life goal.
                                     </Text>
                                     <View style={[Styles.row, Styles.spaceBetween]}>
-                                        <View> 
+                                        <View>
                                             <Text style={[Styles.interSemiBold, Styles.fontSize24, Styles.colorBlue, Styles.marginTop8, Styles.lineHeight28]}>
-                                                ₹ {''}
+                                                ₹{''}
                                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize24, Styles.lineHeight28]}>
                                                     {_formatToRupees(sipAmount)}
                                                 </Text>
@@ -338,7 +338,7 @@ export default function GoalSummary(props) {
                                                 Tenure:
                                                 <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlue]}>
                                                     {/* 10 year */} {tenure} {''}
-                                                    <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlue]}>
+                                                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlue]}>
                                                         year
                                                     </Text>
                                                 </Text>
@@ -346,9 +346,12 @@ export default function GoalSummary(props) {
                                         </View>
                                         <View style={[Styles.flexOne]}>
                                             <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
-                                                Lumpsum: {' '}
-                                                <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlue]}>
-                                                    {/* 25,000 */}    {_formatToRupees(lumpsumAmount)}
+                                                Lumpsum: {''}
+                                                <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.colorBlue,  Styles.lineHeight28]}>
+                                                    ₹{''}
+                                                    <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlue]}>
+                                                        {/* 25,000 */}{_formatToRupees(lumpsumAmount)}
+                                                    </Text>
                                                 </Text>
                                             </Text>
                                         </View>
