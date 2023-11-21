@@ -105,7 +105,8 @@ export default function NomineeOtp(props) {
                         </View>
 
                         <View style={[Styles.paddingTop24]}>
-                            <OTPInput reference={otpRef}
+                            <OTPInput 
+                            // reference={otpRef}
                                 onChangeOTP={_handleUpdateOtp}
                                 type={1}
                                 label={"Enter your OTP*"}

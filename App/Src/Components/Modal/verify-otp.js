@@ -19,7 +19,7 @@ import { SecondaryButton, PrimaryButton } from "../Button";
 import { _get2FAOtp } from '../../../Helper';
 import { toastConfig } from "../../../Navigator/route";
 
-export default function VerifyRedeemOTPModal(props) {
+export default function VerifyOTPModal(props) {
 
     // reference variable
     const otpRef = createRef();
@@ -177,7 +177,6 @@ export default function VerifyRedeemOTPModal(props) {
 
                         {/* otp input */}
                         <OTPInput label={"Enter your OTP*"}
-                            reference={otpRef}
                             error={otpError}
                             pinInvalid={invalidOtp}
                             onFocus={false}

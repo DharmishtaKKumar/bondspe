@@ -44,6 +44,7 @@ export default function ConfigurePin(props) {
     const [status, setStatus] = useState(props.route.params.signup);
     const [refreshToken, setUserRefreshToken] = useState(props.route.params.token);
     const [focusId, setFocusId] = useState('');
+    const [focusconfirmPin, setFocusconfirmPin] = useState(false);
 
     // clear pin error
     useEffect(() => {
@@ -66,16 +67,16 @@ export default function ConfigurePin(props) {
     };
 
     // focus input
-    const _getFocusInput = (focused) => {
-        setFocusId(focused);
-        if (focused == 'enter') {
-            pinRef.current.focus();
-            repeatPinRef.current.blur();
-        } else if (focused == 'repeat') {
-            pinRef.current.blur();
-            repeatPinRef.current.focus();
-        }
-    }
+    // const _getFocusInput = (focused) => {
+    //     setFocusId(focused);
+    //     if (focused == 'enter') {
+    //         repeatPinRef.current.blur();
+    //         pinRef.current.focus();
+    //     } else if (focused == 'repeat') {
+    //         pinRef.current.blur();
+    //         repeatPinRef.current.focus();
+    //     }
+    // }
 
     // sample handle button function 
     function _handleConfirm() {
@@ -105,9 +106,11 @@ export default function ConfigurePin(props) {
 
     // handle update OTP
     const _handleNewPin = (status, data) => {
+        // console.log("vvv ||", {status}, {data});
         if (status) {
-            focusConfirmPinRef.current = true;
+            // focusConfirmPinRef.current = true;
             setPin(data);
+            setFocusconfirmPin(true);
         }
         setPinError('');
     }
@@ -116,7 +119,8 @@ export default function ConfigurePin(props) {
     const _handleConfirmPin = (status, data) => {
         if (status) {
             setConfirmPin(data);
-            focusConfirmPinRef.current = false;
+            setFocusconfirmPin(false);
+            // focusConfirmPinRef.current = false;
         }
         setConfirmPinError('');
     }
@@ -203,22 +207,23 @@ export default function ConfigurePin(props) {
                     <View style={[Styles.marginTop16]}>
                         <OTPInput label={"Set your pin*"}
                             error={pinError}
-                            isMultiple={true}
-                            id={'enter'}
-                            focusId={focusId}
-                            reference={pinRef}
-                            onFocus={_getFocusInput}
+                            // isMultiple={true}
+                            // id={'enter'}
+                            // focusId={focusId}
+                            // reference={pinRef}
+                            // onFocus={_getFocusInput}
                             onChangeOTP={_handleNewPin} />
                     </View>
 
                     {/* configure pin input */}
                     <OTPInput label={"Re-enter your pin*"}
-                        isMultiple={true}
-                        id={'repeat'}
-                        focusId={focusId}
-                        reference={repeatPinRef}
+                        // isMultiple={true}
+                        // id={'repeat'}
+                        // focusId={focusId}
+                        // reference={repeatPinRef}
                         error={confirmPinError}
-                        onFocus={_getFocusInput}
+                        // onFocus={_getFocusInput}
+                        onFocus={focusconfirmPin}
                         onChangeOTP={_handleConfirmPin} />
                 </ScrollView>
 
