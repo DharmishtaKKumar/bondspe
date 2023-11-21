@@ -79,8 +79,8 @@ export default function PersonalDetails(props) {
 
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
+    const [otpLoading, setOtpLoading] = useState(false);
     const [second, setSecond] = useState(0);
-    const [resend, setResend] = useState(null);
 
     const [email, setEmail] = useState('');
     const [emailError, setEmailError] = useState('');
@@ -127,6 +127,7 @@ export default function PersonalDetails(props) {
     const [termError, setTermError] = useState(false);
     const [validEmail, setValidEmail] = useState(false);
     const [otpPressed, setOtpPressed] = useState(false);
+    const [otpSend, setOtpSend] = useState(false);
 
 
     const [aadharNumber, setAadharNumber] = useState('');
@@ -178,7 +179,7 @@ export default function PersonalDetails(props) {
             setEditButtonStatus(true);
             setEmail(SIGNUP_PROGRESS_DATA.kyc_data.email);
         }
-        console.log("SIGNUP_PROGRESS_DATA  ====>>", JSON.stringify(SIGNUP_PROGRESS_DATA));
+        // console.log("SIGNUP_PROGRESS_DATA  ====>>", JSON.stringify(SIGNUP_PROGRESS_DATA));
     }, [SIGNUP_PROGRESS_DATA]);
 
 
@@ -187,6 +188,7 @@ export default function PersonalDetails(props) {
         if (!/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/.test(email)) {
             setValidEmail(true);
         } else {
+            setOtpSend(false);
             setValidEmail(false);
         }
         setEmailError('');
@@ -287,10 +289,8 @@ export default function PersonalDetails(props) {
     // Set timer
     useEffect(() => {
         if (second > 0) {
-            setTimeout(() => setSecond(second - 1), 1000);
-        } else {
-            setResend('');
-        }
+            timer = setTimeout(() => setSecond(second - 1), 1000);
+        } 
     }, [second]);
 
     // text input functions for blur
@@ -390,8 +390,8 @@ export default function PersonalDetails(props) {
                 setTaxPayingCountryError('Tax paying country is required');
                 return false;
             } else if (taxProofId == null) {
-                    setTaxProofError('Tax proof is required');
-                    return false;
+                setTaxProofError('Tax proof is required');
+                return false;
             } else if (taxRefNumber.length == 0 || taxRefNumber == null) {
                 setTaxRefNumberError('Tax ref number is required');
                 taxRefNumberRef.current.focus();
@@ -409,6 +409,7 @@ export default function PersonalDetails(props) {
             return false;
         } else if (income.length == 0 || income == 0) {
             setIncomeError('Income is required');
+            incomeRef.current.focus();
             return false;
         } else if (isKycComplaint == false) {
             if (pan.length == 0) {
@@ -434,7 +435,9 @@ export default function PersonalDetails(props) {
             if (email == oldEmail && verifiedUser) {
                 setEditButtonStatus(true);
             } else {
-                setApiLoading(true);
+                setSecond(0);
+                setOtpLoading(true);
+                setOtpSend(true);
                 _sendOtp('null');
             }
 
@@ -447,12 +450,13 @@ export default function PersonalDetails(props) {
     function _showOtpInput() {
         emailRef.current.blur();
         setOtpPressed(true);
+        setSecond(30);
         setTimeout(() => {
             if (otpRef.current) {
                 otpRef.current.focus();
             }
         }, 700);
-        setSecond(30);
+
     }
 
 
@@ -463,10 +467,10 @@ export default function PersonalDetails(props) {
             _sendOtp('RESEND');
             setOtp('');
             setSecond(30);
-
         }
     }
 
+    // get age
     function _getAge(dateString) {
         let today = new Date();
         let birthDate = new Date(dateString);
@@ -593,13 +597,17 @@ export default function PersonalDetails(props) {
         }
         try {
             let response = await Service(is_get, api, params);
+            console.log('send otp response ::=>', JSON.stringify(response));
             if (response.status_code == 200) {
-                setApiLoading(false);
-                _showOtpInput();
+                if (type == 'null') {
+                    _showOtpInput();
+                    setOtpLoading(false);
+                }
+
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
-            setApiLoading(false);
+            setOtpLoading(false);
         } catch (error) {
             Toast.show({ type: 'failure', text1: error });
         }
@@ -633,7 +641,7 @@ export default function PersonalDetails(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log(' RES personal-details ||', {params}, JSON.stringify(response));
+            console.log(' RES personal-details ||', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
                 navigation.navigate('addressDetail', { status: isKycComplaint });
@@ -699,7 +707,7 @@ export default function PersonalDetails(props) {
                                 validInput={false}
                                 inputButton={validEmail != true}
                                 buttonType={(editButtonStatus == false) ? 1 : 2}
-                                disableButton={validEmail}
+                                disableButton={otpSend}
                                 onEndEditing={() => _onBlurAnimation()}
                                 onFocus={() => _onFocusAnimation('email')}
                                 // onSubmitEditing={() => {otpRef.current.focus()}}
@@ -711,7 +719,7 @@ export default function PersonalDetails(props) {
                             {/* verify otp */}
 
                             {
-                                (apiLoading) ?
+                                (otpLoading) ?
                                     <View style={[Styles.padding16]}>
                                         <ActivityIndicators />
                                     </View>
@@ -944,7 +952,7 @@ export default function PersonalDetails(props) {
                                                 placeholder={'Select'}
                                                 error={taxPayingCountryError}
                                                 onSelect={(data, status) => _handleDropdown(data, status, 5)} />
-                                                
+
                                             <Dropdown label={'Tax proof*'}
                                                 type={'taxProof'}
                                                 data={userGeneralData.fatca_verification}
@@ -1090,22 +1098,19 @@ export default function PersonalDetails(props) {
                                 </View>
                             </Fragment>
                         }
-
-                        {/* get otp button */}
-                        {
-                            (otpPressed || verifiedUser) &&
-                            <View style={[Styles.marginBottom24, Styles.marginHorizontal16]}>
-                                <PrimaryButton label={"Save & continue"}
-                                    loading={apiLoading}
-                                    isDisabled={false}
-                                    onPress={_handleSave} />
-                            </View>
-                        }
                     </View>
 
-
-
                 </ScrollView>
+                {/* save and continue button*/}
+                {
+                    (otpPressed || verifiedUser) &&
+                    <View style={[Styles.marginBottom24, Styles.marginHorizontal16, Styles.marginTop8]}>
+                        <PrimaryButton label={"Save & continue"}
+                            loading={apiLoading}
+                            isDisabled={false}
+                            onPress={_handleSave} />
+                    </View>
+                }
 
                 {/* tax proof modal */}
                 {

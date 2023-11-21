@@ -25,7 +25,6 @@ export default function State(props) {
     // initial data 
     useEffect(()=>{
         setData(props.data);
-        console.log('this is state data  ::=>',props.data);
     },[props.data]);
 
     // initial selected id

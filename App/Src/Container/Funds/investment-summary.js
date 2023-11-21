@@ -526,6 +526,7 @@ export default function InvestmentSummary(props) {
 
     // API - check mandate-url
     async function _checkMandate() {
+        console.log('check mandate api call');
         let get = false;
         let api = 'mandate/check';
         let params = {
@@ -562,6 +563,7 @@ export default function InvestmentSummary(props) {
             let response = await _get2FAOtp(type);
             if (response.status_code == 200) {
                 otpRequestRef.current = true;
+                setSecond(30);
                 Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -730,7 +732,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log('RES | BASKET |', { params }, JSON.stringify(response));
+            console.log('RES | BASKET |', { params }, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
@@ -839,7 +841,7 @@ export default function InvestmentSummary(props) {
                                 {/* investment card */}
                                 <View style={[Styles.paddingTop4, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
                                     <View style={[Styles.backgroundColorSkyBlue, Styles.borderRadius16]}>
-                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16, (type == 'Goal') && Styles.paddingBottom16]}>
+                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16, (type == 'Goal' || type === 'Basket') && Styles.paddingBottom16]}>
 
                                             {/* image */}
                                             <Image source={{ uri: (type == 'MF') ? summaryData.image : (type == 'Goal') ? summaryData.icon : summaryData.icon }}
@@ -1026,7 +1028,7 @@ export default function InvestmentSummary(props) {
                                             {
                                                 (selectedTab == 0) &&
                                                 <View style={[Styles.width328, Styles.backgroundColorButteryWhite, Styles.borderRadius16,
-                                                Styles.marginHorizontal16, Styles.paddingTop16, Styles.paddingBottom8, Styles.paddingLeft16, Styles.marginTop24]}>
+                                                Styles.marginHorizontal16, Styles.paddingTop16, Styles.paddingBottom8, Styles.paddingLeft16, Styles.marginTop24,Styles.marginBottom24]}>
                                                     <View style={[Styles.row]}>
                                                         <Icon name={'info-circle'}
                                                             size={CONSTANTS.Width20}

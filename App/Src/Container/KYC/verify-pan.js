@@ -3,7 +3,7 @@
     File: verify-pan.js
     Description:  verify pan screen
     Author URL: https://evoqins.com
-    Integration: NA
+    Integration: @react-navigation/native,react-native-toast-message
     Version:V1.1
 */
 
@@ -35,14 +35,6 @@ export default function VerifyPan(props) {
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
     const [validInput, setValidInput] = useState(false);
-    const [currentSet, setCurrentStep] = useState(0);
-
-
-    // get initial data
-    useEffect(() => {
-        _signupProgress();
-    }, []);
-
 
     // clear error message
     useEffect(() => {
@@ -91,23 +83,6 @@ export default function VerifyPan(props) {
         return true;
     };
 
-    // get signup progress
-    async function _signupProgress() {
-        let update_signup_progress = await _getSignupProgress();
-        let pan_number = update_signup_progress.data.kyc_data.pan
-        let step_pan= update_signup_progress.data?.step_detail?.find(item => item.step === 0);
-        setPanNumber((pan_number != null) ? pan_number : '');
-        // console.log("step_pan.error |", step_pan?.error);
-
-        if (step_pan != undefined && step_pan?.error === true) {
-            console.log("Pan Error found");
-        } else if(pan_number) {
-            setValidInput(true);
-            setPanNumberError('Your PAN is valid.');
-        };
-    };
-
-
     // API - check  kyc status 
     async function _checkKycStatus() {
         let is_get = false;
@@ -120,7 +95,8 @@ export default function VerifyPan(props) {
             if (response.status_code == 200) {
                 setValidInput(true);
                 setPanNumberError('Your PAN is valid.');
-                navigation.navigate('kycSummary', { status: response.data.is_kyc_compliant });
+                let update_signup_progress = await _getSignupProgress();
+                navigation.replace('kycSummary', { status: response.data.is_kyc_compliant });
 
             } else if (response.status_code == 400) {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -129,7 +105,7 @@ export default function VerifyPan(props) {
             }
             setApiLoading(false);
         } catch (error) {
-            // console.log('api error')
+            console.log('api error')
         }
 
     }

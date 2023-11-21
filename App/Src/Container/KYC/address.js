@@ -855,7 +855,7 @@ export default function Address(props) {
                             focusId={focusId}
                             // editable={true}
                             inputRef={pincodeRef}
-                            keyboardType={'numeric'}
+                            keyboardType={(countryId == 251) ?'numeric':'default'}
                             placeholderTextColor={COLORS.LIGHT_GREY}
                             onFocus={() => _onFocusAnimation('pincode')}
                             onEndEditing={() => _onBlurAnimation()}
@@ -1024,7 +1024,7 @@ export default function Address(props) {
                                     onEndEditing={() => _onBlurAnimation('corresPincode')}
                                     returnKeyType={'next'}
                                     autoCompleteType={'off'}
-                                    keyboardType={'numeric'}
+                                    keyboardType={(corresCountry == 251) ?'numeric':'default'}
                                     error={corresPincodeError}
                                     maxLength={(corresCountry == 251) ? 6 : null}
                                     onChangeText={value => {
@@ -1054,7 +1054,7 @@ export default function Address(props) {
                                     (addressProofId != null) &&
                                     <CustomTextInput id={'proofNumber'}
                                         label={addressProofId == 24 ? 'Voter ID number*' : addressProofId == 25 ? 'Passport number*' : 'Driving license*'}
-                                        placeholder={addressProofId == 24 ? 'ABC1234567' : addressProofId == 25 ?  'AA00011122' : 'AA-12-1234-1234567'}
+                                        placeholder={addressProofId == 24 ? 'ABC1234567' : addressProofId == 25 ? 'AA00011122' : 'AA-12-1234-1234567'}
                                         value={proofNumber}
                                         autoCapitalize='characters'
                                         focusId={focusId}
@@ -1125,16 +1125,14 @@ export default function Address(props) {
                         </View>
                     }
 
-                    {/* primary button */}
-                    <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14, Styles.marginTop54]}>
-                        <PrimaryButton label={'Save & continue'}
-                            loading={apiLoading}
-                            isDisabled={false}
-                            onPress={_handleSave} />
-                    </View>
-
-
                 </ScrollView>
+                {/* save and continue button */}
+                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14, Styles.marginTop8]}>
+                    <PrimaryButton label={'Save & continue'}
+                        loading={apiLoading}
+                        isDisabled={false}
+                        onPress={_handleSave} />
+                </View>
             </KeyboardAvoidingView>
         </SafeAreaView >
     )
