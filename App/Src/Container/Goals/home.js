@@ -149,6 +149,7 @@ export default function HomeGoal(props) {
     async function _getGoalDetail(goalId) {
         try {
             let response = await _getGoal(goalId);
+            console.log('house', response);
             if (response.status_code == 200) {
                 let data = response.data;
                 setGoalData(data);
