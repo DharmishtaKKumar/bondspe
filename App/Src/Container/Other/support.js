@@ -7,15 +7,18 @@
 */
 
 
-import React, { Fragment, useState } from "react";
+import React, { Fragment, useState, useEffect } from "react";
 import { View, Text, SafeAreaView, ScrollView, FlatList, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import Toast from 'react-native-toast-message';
 
 //manual imports 
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { CustomHeader, CustomTab } from "../../Components/Header";
 import { TicketCard } from "../../Components/Cards";
 import { Statusbar } from "../../Components/Banner";
+import { Service } from "../../../Service";
+import { ActivityIndicators } from "../../Components/Activity-Indicator";
 
 
 SUPPORTTAB = [
@@ -29,65 +32,88 @@ SUPPORTTAB = [
     },
 ];
 
-const Tickets = [
-    {
-        id: 0,
-        title: 'KYC',
-        document: 'Documents , E- sign, PAN'
-    },
-    {
-        id: 1,
-        title: 'Indexfund account',
-        document: 'Documents , E- sign, PAN'
-    },
-    {
-        id: 2,
-        title: 'Payments',
-        document: 'Documents , E- sign, PAN'
-    },
-    {
-        id: 3,
-        title: 'Others',
-        document: 'Documents , E- sign, PAN'
-    }
-];
-
-const CARDTICKET = [
-    {
-        id: 1,
-        title: 'Lorem ipsum dolor sit amet consectetur. Scelerisque odio vu',
-        id: '2023456567',
-        status: 'Open'
-    },
-    {
-        id: 2,
-        title: 'Issue with image uploading when i upload image by kyc setup.',
-        id: '2023456567',
-        status: 'Closed'
-    }
-];
-
 
 export default function Support(props) {
 
+
     //navigation 
     const navigation = useNavigation();
-
+    const [pageLoading, setPageLoading] = useState(true);
     const [selectedTab, setSelectedTab] = useState(0);
+    const [queryList, setQueryList] = useState([]);
+    const [listTicket, setListTicket] = useState([]);
+    const [pageNum, setPageNum] = useState(1);
+    const [ticketLoader, setTicketLoader] = useState(true);
+
+
+    useEffect(() => {
+        setPageLoading(true);
+        _getQueryTypes();
+    }, []);
 
     //handling the selection of tab
     const _handleSelectTab = (id) => {
+        if (id == 1) {
+            _listTicket();
+        }
         setSelectedTab(id);
     }
 
-    const _handleTicket = (id) => {
+    const _handleTicket = (name, id) => {
+        // console.log('name', name, id);
         navigation.navigate('createTicket', {
             data: {
-                title: Tickets[id].title,
+                title: name,
+                id: id
             }
-        })
-        // console.log('pressed')
+        });
     }
+
+    //API- get the types of query
+    async function _getQueryTypes() {
+        let get = true;
+        let api = 'support/query-types';
+        let params = null;
+
+        try {
+            let response = await Service(get, api, params);
+            console.log('respose,,,,', response)
+            if (response.status_code == 200) {
+                setQueryList(response.data);
+            } else {
+                setQueryList([]);
+            }
+            setPageLoading(false);
+        } catch (error) {
+            console.log('catch');
+            setPageLoading(false);
+        }
+    };
+
+
+    // API- list of tickets
+    async function _listTicket() {
+        let get = false;
+        let api = 'support/list-tickets';
+        let params = {
+            page_num: pageNum
+        };
+
+        try {
+            let response = await Service(get, api, params);
+            console.log('list ticket response', response);
+            if (response.status_code == 200) {
+                setListTicket(response.data);
+            } else {
+                setListTicket([]);
+            }
+            setTicketLoader(false);
+        } catch (error) {
+            console.log('catch');
+            setTicketLoader(false);
+        }
+    }
+
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}>
@@ -110,60 +136,76 @@ export default function Support(props) {
             <ScrollView bounces={false}
                 overScrollMode={'never'}
                 showsVerticalScrollIndicator={false}>
+                {
+                    (pageLoading) ?
+                        <View style={[Styles.flexOne, Styles.center]}>
+                            <ActivityIndicators color={COLORS.BLUE}
+                                size={CONSTANTS.Width24} />
+                        </View>
+                        :
+                        <View style={[Styles.paddingTop16]}>
+                            {
+                                selectedTab == 0 ?
+                                    <View>
+                                        {
+                                            queryList.map((item, index) => {
+                                                return (
+                                                    <View key={index}>
 
-                <View style={[Styles.paddingTop16]}>
-                    {
-                        selectedTab == 0 ?
-                            <View>
-                                {
-                                    Tickets.map((item, index) => {
-                                        return (
-                                            <View key={index}>
+                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                            onPress={() => _handleTicket(item.name, item.id)}
+                                                            style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+                                                            <View style={[Styles.row, Styles.spaceBetween]}>
+                                                                <View style={[Styles.column]}>
+                                                                    <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack]}>
+                                                                        {item.name}
+                                                                    </Text>
+                                                                    <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorLightBlack]}>
+                                                                        {item.description}
+                                                                    </Text>
+                                                                </View>
 
-                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                    onPress={() => _handleTicket(item.id)}
-                                                    style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
-                                                    <View style={[Styles.row, Styles.spaceBetween]}>
-                                                        <View style={[Styles.column]}>
-                                                            <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack]}>
-                                                                {item.title}
-                                                            </Text>
-                                                            <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorLightBlack]}>
-                                                                {item.document}
-                                                            </Text>
-                                                        </View>
+                                                                <Icon name={'child-arrow'}
+                                                                    color={COLORS.BLACK}
+                                                                    size={CONSTANTS.Width24}
+                                                                    style={[Styles.transForm270]} />
 
-                                                        <Icon name={'child-arrow'}
-                                                            color={COLORS.BLACK}
-                                                            size={CONSTANTS.Width24}
-                                                            style={[Styles.transForm270]} />
-
+                                                            </View>
+                                                            < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16]} />
+                                                        </TouchableOpacity>
                                                     </View>
-                                                    < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16]} />
-                                                </TouchableOpacity>
-                                            </View>
-                                        )
-                                    })
-                                }
-                            </View>
-                            :
-                            <View>
-                                <FlatList data={CARDTICKET}
-                                    bounces={false}
-                                    showsHorizontalScrollIndicator={false}
-                                    showsVerticalScrollIndicator={false}
-                                    overScrollMode="never"
-                                    keyExtractor={(item, i) => `key-${i}`}
-                                    renderItem={({ item }) => {
-                                        return (
-                                            <View style={[Styles.flexOne]}>
-                                                <TicketCard data={item} />
-                                            </View>
-                                        )
-                                    }} />
-                            </View>
-                    }
-                </View>
+                                                )
+                                            })
+                                        }
+                                    </View>
+                                    :
+                                    <View>
+                                        {
+                                            (ticketLoader) ?
+                                                <View style={[Styles.flexOne, Styles.center]}>
+                                                    <ActivityIndicators color={COLORS.BLUE}
+                                                        size={CONSTANTS.Width24} />
+                                                </View>
+                                                :
+                                                <FlatList data={listTicket}
+                                                    bounces={false}
+                                                    showsHorizontalScrollIndicator={false}
+                                                    showsVerticalScrollIndicator={false}
+                                                    overScrollMode="never"
+                                                    keyExtractor={(item, i) => `key-${i}`}
+                                                    renderItem={({ item }) => {
+                                                        return (
+                                                            <View style={[Styles.flexOne]}>
+                                                                <TicketCard data={item} />
+                                                            </View>
+                                                        )
+                                                    }}
+                                                />
+                                        }
+                                    </View>
+                            }
+                        </View>
+                }
 
             </ScrollView>
         </SafeAreaView>
