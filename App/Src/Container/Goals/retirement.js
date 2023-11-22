@@ -47,7 +47,7 @@ const LUMPSUM_AMT = [
         id: 2,
         label: 'No'
     },
-]
+];
 
 export default function Retirement(props) {
 
@@ -129,8 +129,8 @@ export default function Retirement(props) {
     }
 
     const _closeCorpusModal = (status, corpusVal, ageTenure, retireTenure, expenses) => {
-        console.log('corpus', corpusVal, ageTenure, retireTenure, expenses);
-        if (status) {      
+        // console.log('corpus', corpusVal, ageTenure, retireTenure, expenses);
+        if (status) {
             let amount = Number(corpusVal).toFixed();
             setCurrentAge(ageTenure);
             setRetirementAge(retireTenure);
@@ -283,8 +283,8 @@ export default function Retirement(props) {
                                             </Text>
                                         </View>
 
-                                        <View style={[Styles.backgroundColorDarkerGreen, Styles.marginLeft40, Styles.borderRadius32, Styles.paddingVertical6, Styles.paddingHorizontal12]}>
-                                            <Text style={[Styles.fontSize10, Styles.poppinsMedium, Styles.lineHeight21, Styles.colorWhite, Styles.textAlignCenter, Styles.alignSelfCenter]}>
+                                        <View style={[Styles.backgroundColorDarkerGreen, Styles.marginLeft40, Styles.height28, Styles.borderRadius32, Styles.paddingVertical6, Styles.paddingHorizontal12, Styles.alignSelfCenter]}>
+                                            <Text style={[Styles.fontSize10, Styles.poppinsMedium, Styles.colorWhite, Styles.textAlignCenter, Styles.alignSelfCenter]}>
                                                 {
                                                     retirementAmt == 0 ?
                                                         'Calculate'

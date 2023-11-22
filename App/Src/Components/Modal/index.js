@@ -37,6 +37,6 @@ export {
     WelcomeModal, AMCFilterModal, FundSortModal, FundMangerModal, SIPDatesModal, OrderStatusModal,
     CustomCalender, OrderFilterModal, IndexFundModal, HoldingsFilterModal, Occupation, IncomeSource, Country, State, AddressProof
     , AccountProof, RelationModal, KYCStatusModal, TaxProofModal, VerifyOTPModal, PortfolioModal, ExternalFundOtp, BasketInfoModal,
-    CancelSIPModal, CalculateCorpusModal,EditGoalModal
+    CancelSIPModal, CalculateCorpusModal, EditGoalModal
 }
 

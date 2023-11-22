@@ -194,7 +194,7 @@ export default function Profile(props) {
                                         </View>
                                     </View>
 
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                         style={[Styles.marginTop4]}
                                         onPress={() => _handleUpdatePhoneModalVisible(true)}>
 
@@ -204,7 +204,7 @@ export default function Profile(props) {
                                             </Text>
                                             <View style={[Styles.borderBottomWidth1, Styles.borderColorBlue]} />
                                         </View>
-                                    </TouchableOpacity>
+                                    </TouchableOpacity> */}
                                 </View>
 
 
