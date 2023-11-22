@@ -26,7 +26,6 @@ export default function Country(props) {
     // initial data 
     useEffect(() => {
         setData(props.data);
-        console.log('country data  dropwon ::=>', props.data);
     }, [props.data]);
 
 

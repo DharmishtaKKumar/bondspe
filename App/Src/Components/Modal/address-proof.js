@@ -20,17 +20,15 @@ import { toastConfig } from "../../../Navigator/route";
 
 export default function AddressProof(props) {
 
+    // useState variable
     const [data, setData] = useState('');
     const [selectedId, setSelectedId] = useState(props.selectedId);
-    const [placeholder, setPlaceholder] = useState(props.placeholder);
-    const [value, setValue] = useState('');
     const [modalVisible, setModalVisible] = useState(props.show);
 
 
     // initial data 
     useEffect(() => {
         setData(props.data);
-        console.log('this is state data  ::=>', props.data);
     }, [props.data]);
 
     useEffect(() => {
@@ -54,8 +52,7 @@ export default function AddressProof(props) {
             animationType={"fade"}
             transparent={true}
             visible={modalVisible}
-            onRequestClose={() => _onClose()}
-        >
+            onRequestClose={() => _onClose()}ƒ>
 
             <TouchableWithoutFeedback onPress={() => _onClose()}>
                 <View style={[Styles.backgroundColorBlur, Styles.flexOne]} />
