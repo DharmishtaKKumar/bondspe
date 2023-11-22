@@ -148,7 +148,7 @@ export default function PersonalDetails(props) {
 
     // set initial data
     useEffect(() => {
-        if (SIGNUP_PROGRESS_DATA.current_step > 0) {
+        if (SIGNUP_PROGRESS_DATA.current_step > 1) {
             setKycComplaint(SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant);
             setVerifiedUser(SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified);
             setEmail(SIGNUP_PROGRESS_DATA.kyc_data.email);
@@ -289,8 +289,9 @@ export default function PersonalDetails(props) {
     // Set timer
     useEffect(() => {
         if (second > 0) {
-            timer = setTimeout(() => setSecond(second - 1), 1000);
-        } 
+            const otp_timer = setTimeout(() => setSecond(second - 1), 1000);
+            return () => clearTimeout(otp_timer);
+        }
     }, [second]);
 
     // text input functions for blur
@@ -435,7 +436,6 @@ export default function PersonalDetails(props) {
             if (email == oldEmail && verifiedUser) {
                 setEditButtonStatus(true);
             } else {
-                setSecond(0);
                 setOtpLoading(true);
                 setOtpSend(true);
                 _sendOtp('null');

@@ -1,4 +1,3 @@
-
 /* 
     File: otp-input.js
     Description: OTP input component
@@ -49,13 +48,20 @@ export default function OTPInput(props) {
     useEffect(() => {
         if (props.onFocus == null) {
             setKeyboardVisible(false);
+        } else if (props.onFocus === false) {
+            inputRef.current.blur();
+        } else {
+            inputRef.current.focus();
         }
-    }, [props.onFocus]);
+    }, [props.onFocus])
+
 
     //Call back for values
     useEffect(() => {
+
         // initially focused
         setSelected(value.length + 1);
+
         // update props
         if (value.length > 3) {
             props.onChangeOTP(true, value);
@@ -64,13 +70,13 @@ export default function OTPInput(props) {
         } else {
             props.onChangeOTP(false, value);
         }
-    }, [value]);
+    }, [value])
 
     useEffect(() => {
         if (props.pinInvalid) {
-            setValue("");
+            setValue("")
         }
-    }, [props.pinInvalid]);
+    }, [props.pinInvalid])
 
     // Focus on click
     function _focusFields() {

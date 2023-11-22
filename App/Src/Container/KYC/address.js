@@ -58,6 +58,7 @@ export default function Address(props) {
     const [isKycComplaint, setKycComplaint] = useState(props.route.params.status);
     const [userGeneralData, setUserGeneralData] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
+    const [indianTaxPayer, setIndianTaxPayer] = useState(true);
 
     // useState variables for address 
     const [countryId, setCountryId] = useState('');
@@ -131,7 +132,8 @@ export default function Address(props) {
         console.log('SIGNUP_PROGRESS_DATA.current_step :: ', SIGNUP_PROGRESS_DATA)
         setCountryId(SIGNUP_PROGRESS_DATA.kyc_data.country_code);
         setKycComplaint(SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant);
-        if (SIGNUP_PROGRESS_DATA.current_step > 1) {
+        setIndianTaxPayer(SIGNUP_PROGRESS_DATA.kyc_data.is_indian_tax_payer);
+        if (SIGNUP_PROGRESS_DATA.current_step > 2) {
             setCountryName(SIGNUP_PROGRESS_DATA.kyc_data.country);
             setAddressOne(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.address_line1);
             setAddressTwo(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.address_line2);
@@ -563,6 +565,7 @@ export default function Address(props) {
         let params = null;
         try {
             let response = await Service(is_get, api, params);
+            console.log('response of country ::=>', response);
 
             if (response.status_code == 200) {
                 setCountryData(response.data.countries);
@@ -855,7 +858,7 @@ export default function Address(props) {
                             focusId={focusId}
                             // editable={true}
                             inputRef={pincodeRef}
-                            keyboardType={(countryId == 251) ?'numeric':'default'}
+                            keyboardType={(countryId == 251) ? 'numeric' : 'default'}
                             placeholderTextColor={COLORS.LIGHT_GREY}
                             onFocus={() => _onFocusAnimation('pincode')}
                             onEndEditing={() => _onBlurAnimation()}
@@ -869,17 +872,19 @@ export default function Address(props) {
                             }}
                         />
 
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={_handleCorAddress}
-                            style={[Styles.rowCenter, Styles.paddingLeft4, (isKycComplaint == true) && Styles.marginBottom22]}>
-                            <Icon name={correspondenceAddress == true ? 'box-check' : 'box-uncheck'}
-                                size={CONSTANTS.Width24}
-                                color={COLORS.BLUE}
-                                style={[Styles.paddingRight8]} />
-                            <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlack]}>
-                                Have different correspondence address
-                            </Text>
-                        </TouchableOpacity>
+                        {(countryId != 251 || indianTaxPayer != true) &&
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={_handleCorAddress}
+                                style={[Styles.rowCenter, Styles.paddingLeft4, (isKycComplaint == true) && Styles.marginBottom22]}>
+                                <Icon name={correspondenceAddress == true ? 'box-check' : 'box-uncheck'}
+                                    size={CONSTANTS.Width24}
+                                    color={COLORS.BLUE}
+                                    style={[Styles.paddingRight8]} />
+                                <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlack]}>
+                                    Have different {(indianTaxPayer) ? 'correspondence address' : 'Overseas address'}
+                                </Text>
+                            </TouchableOpacity>
+                        }
                     </View>
 
                     {
@@ -887,13 +892,13 @@ export default function Address(props) {
                         // correspondance address inputs
                         <View>
                             <View style={[Styles.marginTop24]}>
-                                <SectionTitle title={'Correspondance Address details'} />
+                                <SectionTitle title={(indianTaxPayer) ? 'correspondence address details' : 'Overseas address details'} />
                             </View>
 
                             <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
 
                                 <Dropdown label={'Country*'}
-                                    data={COUNTRY_LIST[0]}
+                                    data={(indianTaxPayer) ? COUNTRY_LIST : countryData}
                                     type={'country'}
                                     placeholder={'Select'}
                                     selectedId={corresCountry}
@@ -1024,7 +1029,7 @@ export default function Address(props) {
                                     onEndEditing={() => _onBlurAnimation('corresPincode')}
                                     returnKeyType={'next'}
                                     autoCompleteType={'off'}
-                                    keyboardType={(corresCountry == 251) ?'numeric':'default'}
+                                    keyboardType={(corresCountry == 251) ? 'numeric' : 'default'}
                                     error={corresPincodeError}
                                     maxLength={(corresCountry == 251) ? 6 : null}
                                     onChangeText={value => {

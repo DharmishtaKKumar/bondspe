@@ -437,6 +437,8 @@ export default function InvestmentSummary(props) {
         try {
             let response = await Service(is_get, api, params);
 
+            console.log('basket investment data  ::=>', response);
+
             if (response.status_code == 200) {
                 let data = response.data;
                 setSummaryData(data);
@@ -444,8 +446,8 @@ export default function InvestmentSummary(props) {
                 setPaymentMethodList(data.payment_types);
                 setPaymentMethod(data.payment_types[0].id); // default item in the payment method
 
-                setSip(data.min_investment.min_invest); // setting min value as SIP and Lumpsum
-                setLumpsum(data.min_investment.min_invest_sip);
+                setSip(data.min_investment.min_invest_sip); // setting min value as SIP and Lumpsum
+                setLumpsum(data.min_investment.min_invest);
                 setMinLumpsumValue(data.min_investment?.min_invest);
                 setMinSipValue(data.min_investment?.min_invest_sip);
 
@@ -1028,7 +1030,7 @@ export default function InvestmentSummary(props) {
                                             {
                                                 (selectedTab == 0) &&
                                                 <View style={[Styles.width328, Styles.backgroundColorButteryWhite, Styles.borderRadius16,
-                                                Styles.marginHorizontal16, Styles.paddingTop16, Styles.paddingBottom8, Styles.paddingLeft16, Styles.marginTop24,Styles.marginBottom24]}>
+                                                Styles.marginHorizontal16, Styles.paddingTop16, Styles.paddingBottom8, Styles.paddingLeft16, Styles.marginTop24, Styles.marginBottom24]}>
                                                     <View style={[Styles.row]}>
                                                         <Icon name={'info-circle'}
                                                             size={CONSTANTS.Width20}

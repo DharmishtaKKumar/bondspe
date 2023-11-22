@@ -2,7 +2,7 @@
 /* File : profile.js
  * Description : profile file
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations :@react-navigation/native,react-native-linear-gradient,react-native-safe-area-context
  * Version : v1.1
 */
 
@@ -19,7 +19,6 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { CustomHeader } from "../../Components/Header";
 import { Statusbar } from "../../Components/Banner";
 import { UpdatePhoneModal } from "../Other";
-// import { UpdatePhoneModal } from "../../Components/Cards";
 
 export default function Profile(props) {
 
@@ -31,11 +30,6 @@ export default function Profile(props) {
     const [updatePhoneModalVisible, setUpdatephoneModalVisible] = useState(false);
     const [profileData, setProfileData] = useState(Store.getState().Reducer.USER_DATA)
     const [pageLoading, setPageLoadingStatus] = useState(true);
-    const [data, setData] = useState(props.data);
-
-    console.log('data', data);
-
-    // console.log('profileData', profileData)
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
@@ -47,18 +41,14 @@ export default function Profile(props) {
     }, [isFocused]);
 
     //handling modal visible
-    const _handleUpdatePhoneModalVisible = (status) => {
+    const _handleUpdatePhone = (status) => {
         setUpdatephoneModalVisible(status);
+        _getProfile();
     };
 
     //handling account settings
     const _handleAccount = () => {
         navigation.navigate('accountSettings');
-    }
-
-    const _updatePhone = (phone_num, otp) => {
-        setUpdatephoneModalVisible(false);
-        console.log('phone', phone_num);
     }
 
     // API  - GET: Profile data
@@ -69,8 +59,6 @@ export default function Profile(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log('response.....', response)
-            console.log("Profile || profile/get || response ||", JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
 
@@ -194,9 +182,9 @@ export default function Profile(props) {
                                         </View>
                                     </View>
 
-                                    {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                         style={[Styles.marginTop4]}
-                                        onPress={() => _handleUpdatePhoneModalVisible(true)}>
+                                        onPress={() => _handleUpdatePhone(true)}>
 
                                         <View style={[Styles.paddingTop6]}>
                                             <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlue]}>
@@ -204,7 +192,7 @@ export default function Profile(props) {
                                             </Text>
                                             <View style={[Styles.borderBottomWidth1, Styles.borderColorBlue]} />
                                         </View>
-                                    </TouchableOpacity> */}
+                                    </TouchableOpacity>
                                 </View>
 
 
@@ -281,19 +269,16 @@ export default function Profile(props) {
                             </TouchableOpacity>
                             {/* line */}
                             <View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.marginBottom16]} />
-
-
                         </View>
                     </ScrollView>
             }
 
             {/* update phone modal */}
             {
-                updatePhoneModalVisible == true &&
+                (updatePhoneModalVisible == true) &&
                 <UpdatePhoneModal
                     show={updatePhoneModalVisible}
-                    onClose={() => _handleUpdatePhoneModalVisible(false)}
-                    onChange={_updatePhone} />
+                    onClose={() => _handleUpdatePhone(false)} />
             }
         </SafeAreaView>
     )
