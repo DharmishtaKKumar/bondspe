@@ -52,7 +52,7 @@ export default function AddressProof(props) {
             animationType={"fade"}
             transparent={true}
             visible={modalVisible}
-            onRequestClose={() => _onClose()}ƒ>
+            onRequestClose={() => _onClose()}>
 
             <TouchableWithoutFeedback onPress={() => _onClose()}>
                 <View style={[Styles.backgroundColorBlur, Styles.flexOne]} />
