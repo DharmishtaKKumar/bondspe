@@ -72,7 +72,7 @@ export default function BankDetails(props) {
     const [accountProofError, setAccountProofError] = useState('');
     const [bankDocError, setBankDocError] = useState('');
 
-    
+
     // clear account number error
     useEffect(() => {
         setAccountNoError('');
@@ -209,10 +209,10 @@ export default function BankDetails(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            
+
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
-                navigation.navigate('nomineeDetail', {params}, { status: isKycComplaint });
+                navigation.navigate('nomineeDetail', { params }, { status: isKycComplaint });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
@@ -366,15 +366,15 @@ export default function BankDetails(props) {
                                 onSelectItem={_handleSelectAccountType} />
                         </Fragment>
                     </View>
-
-
-                    <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14]}>
-                        <PrimaryButton label={'Save & continue'}
-                            loading={apiLoading}
-                            isDisabled={false}
-                            onPress={_handlePrimaryButton} />
-                    </View>
                 </ScrollView>
+
+                {/* save and continue button */}
+                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14,Styles.marginTop8]}>
+                    <PrimaryButton label={'Save & continue'}
+                        loading={apiLoading}
+                        isDisabled={false}
+                        onPress={_handlePrimaryButton} />
+                </View>
 
             </KeyboardAvoidingView>
         </SafeAreaView>

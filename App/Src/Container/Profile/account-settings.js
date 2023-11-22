@@ -12,6 +12,7 @@ import React, { useEffect, useState, createRef } from "react";
 import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, Keyboard } from "react-native";
 import Toast from "react-native-toast-message";
 import EncryptedStorage from 'react-native-encrypted-storage';
+import * as LocalAuthentication from 'expo-local-authentication';
 
 //manual imports
 import { Service } from "../../../Service";
@@ -46,10 +47,11 @@ export default function AccountSettings() {
     const [clearNewPin, setClearNewPinStatus] = useState(false);
     const [clearConfirmPin, setClearConfirmPinStatus] = useState(false);
     const [focusId, setFocusId] = useState('');
+    const [showBiometric, setShowBiometric] = useState(false);
 
     // initial check biometric status
     useEffect(() => {
-        _checkBiometricStatus();
+        _getBiometricInfo()
         setTimeout(() => {
             Keyboard.dismiss();
         }, 600);
@@ -149,6 +151,17 @@ export default function AccountSettings() {
         }
 
     };
+
+    // getting biometric info
+    async function _getBiometricInfo() {
+        let is_auth_enrolled = await LocalAuthentication.isEnrolledAsync();
+        if (is_auth_enrolled == true) {
+            setShowBiometric(true);
+            _checkBiometricStatus();
+        } else {
+            setShowBiometric(false);
+        }
+    }
 
     // check biometric status
     async function _checkBiometricStatus() {
@@ -290,18 +303,22 @@ export default function AccountSettings() {
                         </View>
 
                         {/* screen lock */}
-                        <View style={[Styles.paddingTop16]}>
-                            <SectionTitle title={'Screen lock'} />
+                        {
+                            (showBiometric) &&
+                            <View style={[Styles.paddingTop16]}>
+                                <SectionTitle title={'Screen lock'} />
 
-                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginHorizontal16,
-                            Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite]}>
-                                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>
-                                    Unlock with Biometric
-                                </Text>
-                                <Switch active={biometric} // true or false
-                                    onChange={() => { _handleChange(1) }} />
+                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginHorizontal16,
+                                Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite]}>
+                                    <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>
+                                        Unlock with Biometric
+                                    </Text>
+                                    <Switch active={biometric} // true or false
+                                        onChange={() => { _handleChange(1) }} />
+                                </View>
                             </View>
-                        </View>
+                        }
+
 
                         {/* Push notification settings */}
                         <View style={[Styles.paddingTop16, Styles.paddingBottom16]}>

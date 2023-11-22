@@ -70,7 +70,7 @@ export default function Profile(props) {
         try {
             let response = await Service(get, api, params);
             // console.log('response.....', response)
-            // console.log("Profile || profile/get || response ||", JSON.stringify(response));
+            console.log("Profile || profile/get || response ||", JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
 

@@ -98,13 +98,15 @@ export default function ManageNominee(props) {
     // API - Signup progress for Nominee details
     const _getNominee = async () => {
         setScreenLoading(true);
+        const profile = await _getProfile();
+        console.log('profile data ::=>', profile.data.nominee);
         await _getSignupProgress();
-        let user_data = Store.getState().Reducer.USER_DATA;
-        if (user_data.nominee.length == 0) {
+        let nominee_data = profile.data.nominee;
+        if (nominee_data.length == 0) {
             setNomineeOption(2);
         } else {
-            setNomineeOption(1)
-            setNomineeData(user_data.nominee);
+            setNomineeOption(1);
+            setNomineeData(nominee_data);
         }
         setScreenLoading(false);
     }
