@@ -31,7 +31,7 @@ import { _getSignupProgress, _getGeneralData, _getNotificationCount } from '../.
 export default function Home() {
 
     //useSelector variable
-    const NOTIFICATION_COUNT = useSelector((state) => state.Reducer.NOTIFICATION ? state.Reducer.NOTIFICATION : null);
+    const NOTIFICATION_COUNT = useSelector((state) => state.Reducer.NOTIFICATION_COUNT ? state.Reducer.NOTIFICATION_COUNT : null);
 
     // navigation variable
     const navigation = useNavigation();
@@ -53,7 +53,7 @@ export default function Home() {
     const [kycData, setKycData] = useState([]);   // KYC status related data object
     const [basketData, setBasketData] = useState([]); // basket data
     const [investmentData, setInvestmentData] = useState(); // investment data
-    const [notificationCount, setNotificationCount] = useState(Store.getState().Reducer.NOTIFICATION_COUNT);
+
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
@@ -240,11 +240,11 @@ export default function Home() {
 
     // INLINE COMPONENT for the basket card 
     function BasketCard(props) {
-        let background_colour= props.data.color;
+        let background_colour = props.data.color;
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 onPress={() => { _handleBasketNavigation(props.data) }}
-                style={[Styles.width104, Styles.borderRadius16, Styles.paddingVertical12, Styles.paddingHorizontal8, {backgroundColor: background_colour}]}>
+                style={[Styles.width104, Styles.borderRadius16, Styles.paddingVertical12, Styles.paddingHorizontal8, { backgroundColor: background_colour }]}>
                 <View style={[Styles.heightWidth38, Styles.borderRadius38, Styles.backgroundColorBlur]}>
                     <Image source={{ uri: props.data.icon }}
                         resizeMode='contain'
@@ -286,7 +286,7 @@ export default function Home() {
 
                 {/* Header  - navigation tab =>  //? 'drawer-screen-button', 'user-name' and 'notification-button' */}
                 <TabHeader
-                    notificationCount={notificationCount} />
+                    notificationCount={NOTIFICATION_COUNT} />
 
                 {
                     (pageLoading) ?
