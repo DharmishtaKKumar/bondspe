@@ -171,10 +171,10 @@ export default function Redeem(props) {
         let params = {
             goal_id: goal_id
         };
-        
+
         try {
             let response = await Service(is_get, api, params);
-            
+
             if (response.status_code == 200) {
                 setData(response.data);
                 setOverviewLoading(false);
@@ -196,7 +196,7 @@ export default function Redeem(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            
+
             if (response.status_code == 200) {
                 setData(response.data);
                 setOverviewLoading(false);
@@ -216,12 +216,13 @@ export default function Redeem(props) {
         let params = {
             goal_id: goalId,
             amount: (redeemAll == true) ? null : redeemAmount,
-            redeem_all: redeemAll
+            redeem_all: redeemAll,
+            otp: otp
         }
         try {
             let response = await Service(is_get, api, params);
-            // console.log("response | redeem =>",{params}, JSON.stringify(response));
-            
+            console.log("response | redeem =>", { params }, JSON.stringify(response));
+
             if (response.status_code == 200) {
                 setOrderStatus(true); // Order success
             } else {
@@ -246,7 +247,8 @@ export default function Redeem(props) {
         let params = {
             mf_id: goalId,
             amount: (redeemAll == true) ? null : redeemAmount,
-            redeem_all: redeemAll
+            redeem_all: redeemAll,
+            otp:otp
         }
         try {
             let response = await Service(is_get, api, params);
@@ -303,7 +305,7 @@ export default function Redeem(props) {
                         <ActivityIndicators color={COLORS.BLUE}
                             size={CONSTANTS.Width24} />
                     </View>
-                :
+                    :
                     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                         enabled={true}
                         style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
