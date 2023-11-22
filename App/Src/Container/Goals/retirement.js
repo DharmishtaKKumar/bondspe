@@ -351,17 +351,16 @@ export default function Retirement(props) {
                                         <AmountChip
                                             onSelectAmount={_handleAmount} />
                                     </View>
-
                                 }
 
-                                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.marginTop59]}>
-                                    <PrimaryButton label={"Calculate"}
-                                        loading={apiLoading}
-                                        onPress={() => _handleCalculation()} />
-                                </View>
                             </View>
 
                         </ScrollView>
+                        <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.paddingTop16]}>
+                            <PrimaryButton label={"Calculate"}
+                                loading={apiLoading}
+                                onPress={() => _handleCalculation()} />
+                        </View>
 
                     </KeyboardAvoidingView >
             }
