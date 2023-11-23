@@ -130,7 +130,8 @@ function FundDetail(props) {
         setActiveSection(section);
     }
 
-    const _handleAccordionHeader = (section, is_active) => {
+    // handle accordion 
+    const _handleAccordionHeader = (content, index, is_active, section) => {
         if (is_active == true) {
             setActiveSection([]);
         } else {
@@ -337,12 +338,12 @@ function FundDetail(props) {
     }
 
     //INLINE component for accordion header
-    const _renderHeader = (section, is_active) => {
+    const _renderHeader = (content, index, is_active, section) => {
         return (
             <View>
                 <TouchableOpacity style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.paddingTop16, Styles.spaceBetween]}
                     activeOpacity={CONSTANTS.activeOpacity}
-                    onPress={() => _handleAccordionHeader(section, is_active)}>
+                    onPress={() => _handleAccordionHeader(content, index, is_active, section)}>
                     <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
                         Other details
                     </Text>
@@ -389,10 +390,11 @@ function FundDetail(props) {
                     <FlatList data={(selectedTab == 0) ? holdingsData.slice(0, 10) : sectorData.slice(0, 10)}
                         showsHorizontalScrollIndicator={false}
                         keyExtractor={(item, i) => `key-${i}`}
+                        contentContainerStyle={[Styles.paddingHorizontal16, Styles.paddingBottom16]}
                         overScrollMode={'never'}
                         renderItem={({ item, index }) => {
                             return (
-                                <View style={[Styles.row, Styles.spaceBetween, Styles.flexOne, Styles.paddingVertical8, Styles.paddingHorizontal16,]}>
+                                <View style={[Styles.row, Styles.spaceBetween, Styles.flexOne, Styles.paddingVertical8]}>
                                     <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack, Styles.flexSeven]}>
                                         {item.name}
                                     </Text>
@@ -525,22 +527,22 @@ function FundDetail(props) {
 
                                 {/* area chart */}
 
-                            <View style={[Styles.height288, Styles.marginHorizontal16, Styles.marginTop16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
-                                {
-                                    (chartLoading == true) ?
-                                        <View style={[Styles.marginTop121, Styles.height226]}>
-                                            <ActivityIndicators />
-                                        </View>
-                                        :
-                                        <View>
-                                            <AreaChart data={chartData.datasets} // dates
-                                                labels={chartData.labels} // nav data
-                                                periods={fundData}
-                                                apiLoading={chartLoading}
-                                                filterId={chartFilterId}
-                                                handleFilter={_handleChartFilter} />
-                                        </View>
-                                }
+                                <View style={[Styles.height288, Styles.marginHorizontal16, Styles.marginTop16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
+                                    {
+                                        (chartLoading == true) ?
+                                            <View style={[Styles.marginTop121, Styles.height226]}>
+                                                <ActivityIndicators />
+                                            </View>
+                                            :
+                                            <View>
+                                                <AreaChart data={chartData.datasets} // dates
+                                                    labels={chartData.labels} // nav data
+                                                    periods={fundData}
+                                                    apiLoading={chartLoading}
+                                                    filterId={chartFilterId}
+                                                    handleFilter={_handleChartFilter} />
+                                            </View>
+                                    }
 
                                     <View style={[Styles.paddingVertical8, Styles.height52, Styles.marginHorizontal16, Styles.alignSelfCenter, Styles.backgroundColorWhite, Styles.borderRadius16]}>
                                         <FlatList data={fundData.fund_perf_filters}

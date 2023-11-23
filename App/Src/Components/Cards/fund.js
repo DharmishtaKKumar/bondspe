@@ -65,7 +65,7 @@ function FundCard(props) {
         <Fragment>
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 onPress={() => _handleNavigation(data.mf_id)}>
-                <View style={[Styles.marginBottom8, Styles.backgroundColorSkyBlue, Styles.borderRadius16, (props.lastItem == false && type == 2) && Styles.marginRight8]}>
+                <View style={[Styles.marginBottom8, Styles.backgroundColorSkyBlue, Styles.borderRadius16, (props.lastItem == true && type == 1) && Styles.marginBottom150, (props.lastItem == false && type == 2) && Styles.marginRight8]}>
                     {/* company information */}
                     <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter1, Styles.paddingTop16, Styles.paddingLeft16]}>
 
@@ -127,7 +127,7 @@ function FundCard(props) {
                                     <Details label={'CAGR'}     // Compound Annual Growth Rate (CAGR)
                                         value={data.returns?.returns_percentage_text}
                                         year={`(${data.returns?.tenure_text})`} />
-                                    
+
                                     <View style={[Styles.heightWidth48]}>
                                         <Image source={{ uri: (data.risk_icon) }}
                                             style={[Styles.fullHeight, Styles.fullWidth]}

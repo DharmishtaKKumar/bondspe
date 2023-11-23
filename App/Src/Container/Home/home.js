@@ -14,6 +14,7 @@ import Orientation from 'react-native-orientation-locker';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
 import NetInfo from '@react-native-community/netinfo';
 import Toast from 'react-native-toast-message';
+import { OneSignal } from 'react-native-onesignal';
 
 // manual import
 import { Store } from '../../../Store';

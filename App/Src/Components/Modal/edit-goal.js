@@ -95,7 +95,8 @@ export default function EditGoalModal(props) {
 
     // handling radio button
     function _handleSelectItem(data) {
-        console.log('data', data);
+        setSipAmountError('');
+        setLumpsumAmtError('');
         if (data == 1) {
             setSelectLumpsum(data);
         } else {
@@ -116,12 +117,12 @@ export default function EditGoalModal(props) {
 
     //validating the field
     const validateField = () => {
-        if (sipAmt.length == 0) {
-            setSipAmountError('Enter SIP amount');
+        if (Number(sipAmt) == 0 && selectLumpsum == 2) {
+            setSipAmountError('SIP amount required');
             return false;
         } if (selectLumpsum == 1) {
-            if (Number.lumpsumAmt === 0) {
-                setLumpsumAmtError('Enter Lumpsum amount');
+            if (Number(lumpsumAmt) === 0) {
+                setLumpsumAmtError('Lumpsum amount required');
                 return false;
             }
         }

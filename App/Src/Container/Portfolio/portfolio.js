@@ -65,8 +65,8 @@ export default function Portfolio(props) {
 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
+
             setPageLoadingStatus(true);
-            setTypeId(null);
             // _getProfile();
             let profile = _profileDetails();
             console.log('profile', JSON.stringify(profile));
@@ -204,6 +204,7 @@ export default function Portfolio(props) {
             let response = await Service(get, api, params);
 
             if (response.status_code == 200) {
+                _getHoldingData(typeId);
                 let data = response.data;
                 setDashboardSummary(data.summary);
                 setAssetAllocation(data.asset_allocation)
