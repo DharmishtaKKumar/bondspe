@@ -26,7 +26,7 @@ export default function CalculateCorpusModal(props) {
     // useState variable
     const [visible, setVisible] = useState(props.show);
     const [ageTenure, setAgeTenure] = useState(18);
-    const [retireTenure, setRetireTenure] = useState(52);
+    const [retireTenure, setRetireTenure] = useState(45);
     const [expenses, setExpenses] = useState('');
     const [expensesError, setExpensesError] = useState('');
     const [focusId, setFocusId] = useState('');

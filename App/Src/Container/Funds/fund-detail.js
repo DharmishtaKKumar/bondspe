@@ -79,7 +79,6 @@ function FundDetail(props) {
     const [lumpsumError, setLumpsumError] = useState(null);
     const [portfolioVisible, setPortfolioVisible] = useState(false);
     const [tenure, setTenure] = useState(15);
-    const [selectedTenure, setSelectedTenure] = useState(0);
 
 
     // initial set fund data
@@ -88,17 +87,20 @@ function FundDetail(props) {
     }, []);
 
 
+    // get initial fund performance data
     useEffect(() => {
         setChartLoading(true);
         _getFundPerformance();
     }, [chartFilterId]);
 
+    // clear sip error
     useEffect(() => {
         if (selectedCalculatorTab == 0) {
             setSIPError('');
         }
     }, [sip]);
 
+    // clear  lumpsum error
     useEffect(() => {
         if (selectedCalculatorTab == 1) {
             setLumpsumError('');
@@ -142,6 +144,7 @@ function FundDetail(props) {
         }
     }
 
+    // handle scroll
     const _handleScroll = (event) => {
         let { y } = event.nativeEvent.contentOffset;
         yPosition.current = y;
@@ -162,10 +165,10 @@ function FundDetail(props) {
         setChartFilterId(id);
     }
 
+    // field validation 
     const validateField = () => {
         let min_lumpsum = fundData.min_investment.min_invest;
         let min_sip = fundData.min_investment?.min_invest_sip;
-        // console.log("min|| ", {min_lumpsum}, {min_sip}, {sip}, {lumpsum});
         if (selectedCalculatorTab == 0) {
             if (String(sip).trim().length == 0) {
                 setSIPError('SIP amount is required');
@@ -229,7 +232,7 @@ function FundDetail(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params, auth_token);
-            // console.log(api, 'response |', JSON.stringify(response.data));
+            console.log('response | _getFundDetail', JSON.stringify(response.data));
             if (response.status_code == 200) {
                 setFundData(response.data);
                 setFundManager(response.data.fund_manager);
@@ -292,6 +295,7 @@ function FundDetail(props) {
 
     //INLINE component 
     const FundDetail = (props) => {
+        console.log('fundDetail props ::=>', props);
         return (
             <View style={[Styles.paddingTop16, Styles.paddingHorizontal16, Styles.borderRadius16]}>
                 <View style={[Styles.width140]}>

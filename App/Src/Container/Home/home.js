@@ -62,6 +62,7 @@ export default function Home() {
             setPageLoadingStatus(true);
             _getInitialHomeData();
             _signupProgress();      // initial get signup progress data
+            _getNotificationId();
         })
         return subscribe;
     }, [isFocused]);
@@ -234,6 +235,37 @@ export default function Home() {
             }
             setApiLoading(false);
         } catch (error) {
+            Toast.show({ type: 'failure', text1: error });
+
+        }
+    }
+
+    // Player Id from One signal
+    const _getNotificationId = async () => {
+        let permission = OneSignal.Notifications.hasPermission();
+        console.log('permission ::=>', permission);
+        let device_id = await OneSignal.User.pushSubscription.getPushSubscriptionId();
+        if (permission === true) {
+            _saveNotificationId(device_id);
+            console.log('device_id ::=>', device_id);
+        };
+    };
+
+
+    // API - save notification id
+    async function _saveNotificationId(device_id) {
+        let get = false;
+        let api = 'notification/save-id';
+        let params = {
+            player_id: device_id
+        };
+        try {
+            let response = await Service(get, api, params);
+            if (response.status_code == 200) {
+                console.log('saveNotification Id ::=>', response);
+            }
+        }
+        catch (error) {
             Toast.show({ type: 'failure', text1: error });
 
         }
