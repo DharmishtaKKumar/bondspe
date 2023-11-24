@@ -125,10 +125,11 @@ export default function CreateTicket(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne]}>
+        <SafeAreaView style={[Styles.flexGrowOne]}
+            forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
-            <Statusbar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} />
+            <Statusbar type={1} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>

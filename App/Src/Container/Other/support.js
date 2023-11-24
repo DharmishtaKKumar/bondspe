@@ -7,8 +7,8 @@
 */
 
 
-import React, { Fragment, useState, useEffect } from "react";
-import { View, Text, SafeAreaView, ScrollView, FlatList, TouchableOpacity } from "react-native";
+import React, { Fragment, useState, useEffect, useRef } from "react";
+import { View, Text, SafeAreaView, ScrollView, FlatList, TouchableOpacity, ActivityIndicator } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
 
@@ -35,6 +35,8 @@ SUPPORTTAB = [
 
 export default function Support(props) {
 
+    const initialRenderRef = useRef(true);
+
 
     //navigation 
     const navigation = useNavigation();
@@ -43,30 +45,69 @@ export default function Support(props) {
     const [queryList, setQueryList] = useState([]);
     const [listTicket, setListTicket] = useState([]);
     const [pageNum, setPageNum] = useState(1);
-    const [ticketLoader, setTicketLoader] = useState(true);
-
+    const [endReached, setEndReached] = useState(false);
+    const [footerLoader, setFooterLoader] = useState(false);
 
     useEffect(() => {
         setPageLoading(true);
         _getQueryTypes();
     }, []);
 
+    useEffect(() => {
+        if (!pageLoading && (pageNum > 0)) {
+            setPageLoading(true);
+            _listTicket();
+        }
+        console.log('pagenum>>>', pageNum);
+    }, [selectedTab]);
+
+    useEffect(() => {
+        if (footerLoader == false) {
+            _listTicket();
+        }
+    }, []);
+
+    useEffect(() => {
+        if (pageNum == 0) {
+            setPageNum(1);
+        } else if (initialRenderRef.current == false) {
+            setFooterLoader(true);
+            _listTicket();
+        }
+
+        console.log('footer', footerLoader);
+    }, [pageNum]);
+
     //handling the selection of tab
     const _handleSelectTab = (id) => {
         if (id == 1) {
-            _listTicket();
+            listTicket.length = 0;
+            setListTicket([]);
         }
+        setPageNum(0);
+        setEndReached(false);
         setSelectedTab(id);
+
     }
 
+
     const _handleTicket = (name, id) => {
-        // console.log('name', name, id);
         navigation.navigate('createTicket', {
             data: {
                 title: name,
                 id: id
             }
         });
+    }
+
+    const _handlePagination = () => {
+        if (pageNum == 0) {
+            setPageNum(1);
+        } else {
+            if (pageLoading == false && endReached == false) {
+                setPageNum(pageNum + 1);
+            }
+        }
     }
 
     //API- get the types of query
@@ -83,10 +124,8 @@ export default function Support(props) {
             } else {
                 setQueryList([]);
             }
-            setPageLoading(false);
         } catch (error) {
             console.log('catch');
-            setPageLoading(false);
         }
     };
 
@@ -104,13 +143,21 @@ export default function Support(props) {
             console.log('list ticket response', response);
             if (response.status_code == 200) {
                 setListTicket(response.data);
-            } else {
-                setListTicket([]);
+                setEndReached(false);
+                setFooterLoader(false);
+                setPageLoading(false);
+            } else if (response.status_code == 400) {
+                if (pageNum == 1) {
+                    setListTicket([]);
+                }
+                setEndReached(true);
+                setFooterLoader(false);
             }
-            setTicketLoader(false);
+            initialRenderRef.current = false;
         } catch (error) {
             console.log('catch');
-            setTicketLoader(false);
+            setFooterLoader(false);
+            setPageLoading(false);
         }
     }
 
@@ -139,8 +186,7 @@ export default function Support(props) {
                 {
                     (pageLoading) ?
                         <View style={[Styles.flexOne, Styles.center]}>
-                            <ActivityIndicators color={COLORS.BLUE}
-                                size={CONSTANTS.Width24} />
+                            <ActivityIndicators />
                         </View>
                         :
                         <View style={[Styles.paddingTop16]}>
@@ -180,28 +226,35 @@ export default function Support(props) {
                                     </View>
                                     :
                                     <View>
-                                        {
-                                            (ticketLoader) ?
-                                                <View style={[Styles.flexOne, Styles.center]}>
-                                                    <ActivityIndicators color={COLORS.BLUE}
-                                                        size={CONSTANTS.Width24} />
-                                                </View>
-                                                :
-                                                <FlatList data={listTicket}
-                                                    bounces={false}
-                                                    showsHorizontalScrollIndicator={false}
-                                                    showsVerticalScrollIndicator={false}
-                                                    overScrollMode="never"
-                                                    keyExtractor={(item, i) => `key-${i}`}
-                                                    renderItem={({ item }) => {
-                                                        return (
-                                                            <View style={[Styles.flexOne]}>
-                                                                <TicketCard data={item} />
+                                        <FlatList data={listTicket}
+                                            bounces={false}
+                                            showsHorizontalScrollIndicator={false}
+                                            showsVerticalScrollIndicator={false}
+                                            overScrollMode="never"
+                                            keyExtractor={(item, i) => `key-${i}`}
+                                            onEndReachedThreshold={0.01}
+                                            onEndReached={() => {
+                                                _handlePagination();
+                                            }}
+                                            renderItem={({ item }) => {
+                                                return (
+                                                    <View style={[Styles.flexOne]}>
+                                                        <TicketCard data={item} />
+                                                    </View>
+                                                )
+                                            }}
+                                            ListFooterComponent={() => {
+                                                return (
+                                                    <Fragment>
+                                                        {
+                                                            (footerLoader == true) &&
+                                                            <View style={[Styles.flexOne, Styles.center]}>
+                                                                <ActivityIndicators />
                                                             </View>
-                                                        )
-                                                    }}
-                                                />
-                                        }
+                                                        }
+                                                    </Fragment>
+                                                )
+                                            }} />
                                     </View>
                             }
                         </View>
