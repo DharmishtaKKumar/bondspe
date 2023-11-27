@@ -10,7 +10,7 @@
 import React, { useState, useRef, Fragment, useEffect } from "react";
 import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ScrollView, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import { Toast } from 'react-native-toast-message';
+import  Toast  from 'react-native-toast-message';
 import { useSelector } from 'react-redux';
 
 // manual import

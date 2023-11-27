@@ -153,8 +153,10 @@ export default function EditBank(props) {
         }
         try {
             let response = await Service(get, api, params);
+            // console.log('responsee.....', JSON.stringify(response), params, response.data.mandate_url);
             if (response.status_code == 200) {
                 if (response.data.mandate_url != null) {
+                    // console.log('response.data.mandate_url', response.data.mandate_url);
                     navigation.navigate("webview", {
                         type: 1,
                         url: response.data.mandate_url,
@@ -179,8 +181,6 @@ export default function EditBank(props) {
     };
 
 
-
-
     //handling primary button
     const _handleUpdate = () => {
         const is_valid = validateFields();
@@ -188,11 +188,6 @@ export default function EditBank(props) {
             setApiLoading(true); 0
             _updateBank();
         }
-    }
-
-    // handling failure modal
-    const _handleClose = () => {
-        setFailureModal(true);
     }
 
 
@@ -347,7 +342,7 @@ export default function EditBank(props) {
                                     label={'Cancel'}
                                     loading={apiLoading}
                                     isDisabled={false}
-                                    onPress={_handleClose} />
+                                    onPress={_onClose} />
                             </View>
 
                             <View style={[, Styles.flexOne]}>

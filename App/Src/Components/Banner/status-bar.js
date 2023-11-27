@@ -15,6 +15,6 @@ import { COLORS } from "../../../Theme";
 export default function Statusbar(props) {
     return (
         <StatusBar barStyle={'dark-content'}
-            backgroundColor={props.type == 1 ? COLORS.MODAL : COLORS.LAVENDER_MIST} />
+            backgroundColor={props.type == 1 ? COLORS.BLUR : COLORS.LAVENDER_MIST} />
     )
 }
