@@ -7,11 +7,9 @@
     Version: V1.1
 */
 
-
 import React, { useState, useEffect } from "react";
 import { View, Text, SafeAreaView, ScrollView, FlatList, TouchableOpacity, ActivityIndicator } from "react-native";
 import { useNavigation } from '@react-navigation/native';
-import Toast from "react-native-toast-message";
 import { useSelector } from "react-redux";
 
 //manual imports
@@ -42,9 +40,7 @@ const PORTFOLIO_FILTER = [
 export default function Portfolio(props) {
 
     // useSelector variable
-    const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
     const PROFILE = useSelector((state) => state.Reducer.USER_DATA ? state.Reducer.USER_DATA : null);
-
 
     // navigation variables
     const navigation = useNavigation();
@@ -54,35 +50,26 @@ export default function Portfolio(props) {
     const [holdingDataLoading, setHoldingDataLoadingStatus] = useState(false);
     const [dashboardSummary, setDashboardSummary] = useState(null);
     const [assetAllocation, setAssetAllocation] = useState([]);
-
     const [holdingsModalVisible, setHoldingsModalVisible] = useState(false);
     const [portfolioModalVisible, setPortfolioModalVisible] = useState(false);
     const [selectedId, setSelectedId] = useState(1);
     const [activeName, setActiveName] = useState(PORTFOLIO_FILTER[0].name);
     const [typeId, setTypeId] = useState(null);
     const [holdingData, setHoldingData] = useState([]);
-    const [userStatus, setUserStatus] = useState('');
-
 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
             setPageLoadingStatus(true);
             setTypeId(null);
-            // _getProfileDetails();
+            let profile = _profileDetails();
             if (Store.getState().Reducer.USER_TOKEN != null) {
                 _getDashboard();
-                // _getHoldingData(typeId);
             } else {
                 // setPageLoadingStatus(false);
             }
         })
         return subscribe;
     }, [navigation]);
-
-    useEffect(() => {
-
-    }, []);
-
 
     useEffect(() => {
         setHoldingDataLoadingStatus(true);
@@ -137,7 +124,7 @@ export default function Portfolio(props) {
                     investedCard: data,
                     type: investment_type
                 });
-            } else {    // navigate to dasboard-detail => ['FUND']
+            } else {    // navigate to dashboard-detail => ['FUND']
                 navigation.navigate('invested-mf', {
                     investedCard: data,
                     type: investment_type
@@ -213,6 +200,7 @@ export default function Portfolio(props) {
             let response = await Service(get, api, params);
 
             if (response.status_code == 200) {
+                _getHoldingData(typeId);
                 let data = response.data;
                 setDashboardSummary(data.summary);
                 setAssetAllocation(data.asset_allocation)

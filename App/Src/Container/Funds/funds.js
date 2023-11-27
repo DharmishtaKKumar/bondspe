@@ -38,7 +38,7 @@ function Funds(props) {
     const [returnsFilterModalVisible, setReturnsFilterModalVisible] = useState(false);
     const [apiLoading, setApiLoading] = useState(true);
     const [pageNum, setPageNum] = useState(1);
-    const [filterData, setFilterData] = useState({amc: [], category: []});
+    const [filterData, setFilterData] = useState({ amc: [], category: [] });
     const [amcFilterData, setAmcFilterData] = useState([]);
     const [amcFilterSelection, setAmcFilterSelection] = useState([]);
     const [categoryFilterSelection, setCategoryFilterSelection] = useState([]);
@@ -50,18 +50,18 @@ function Funds(props) {
 
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => {
-            
+
             let selected_category = props.route.params;
             if (selected_category != undefined) {
-                
+
                 if (selected_category.category != undefined) {
                     setCategoryFilterSelection([...selected_category.category]);
                     setPageLoading(true);
                     setEndReached(false);
-                    fundData.length= 0;
+                    fundData.length = 0;
                     setFundData([]);
                     setPageNum(1);
-                } 
+                }
             }
             setApiLoading(true);
             setPageNum(1);
@@ -69,7 +69,7 @@ function Funds(props) {
         });
 
         // Return the function to unsubscribe from the event so it gets removed on unmount
-        return ()=> unsubscribe;
+        return () => unsubscribe;
     }, [isFocused]);
 
     useEffect(() => {
@@ -92,7 +92,7 @@ function Funds(props) {
     }, [searchQuery]);
 
     useEffect(() => {
-        if (pageNum > 1) {            
+        if (pageNum > 1) {
             if (fetchDataRef.current == false && searchEnabled.current == false && searchResult.length == 0) {
                 _getExploreFundList();
             } else if ((searchEnabled.current == true) && (searchQuery.length > 0) && (searchResult.length > 0)) {
@@ -100,7 +100,7 @@ function Funds(props) {
             }
         }
     }, [pageNum]);
-    
+
 
     useEffect(() => {
         if (amcFilterSelection.length > 0 || categoryFilterSelection.length > 0) {
@@ -111,10 +111,10 @@ function Funds(props) {
             props.route.params.category = [...categoryFilterSelection];
         };
 
-        let amc_filter_selected_count= (amcFilterSelection.length > 0 && amcFilterSelection[0] != null) ? amcFilterSelection.length : 0;
-        let category_filter_selected_count= (categoryFilterSelection.length > 0 && categoryFilterSelection[0] != null) ? categoryFilterSelection.length : 0;
-        let total_filter_count= amc_filter_selected_count + category_filter_selected_count;
-        
+        let amc_filter_selected_count = (amcFilterSelection.length > 0 && amcFilterSelection[0] != null) ? amcFilterSelection.length : 0;
+        let category_filter_selected_count = (categoryFilterSelection.length > 0 && categoryFilterSelection[0] != null) ? categoryFilterSelection.length : 0;
+        let total_filter_count = amc_filter_selected_count + category_filter_selected_count;
+
         if (amc_filter_selected_count != 0 || category_filter_selected_count != 0) {
             setFilterBadgeCount(total_filter_count);
             setFilterBadgeStatus(true);
@@ -127,11 +127,11 @@ function Funds(props) {
 
 
     useEffect(() => {
-        if ((props.route?.params?.category == undefined) || (fetchDataRef.current == false && initialRender.current == false && (JSON.stringify(props.route?.params?.category) === JSON.stringify(categoryFilterSelection)))) {      
+        if ((props.route?.params?.category == undefined) || (fetchDataRef.current == false && initialRender.current == false && (JSON.stringify(props.route?.params?.category) === JSON.stringify(categoryFilterSelection)))) {
             setApiLoading(true);
             setEndReached(false);
             setPageNum(1);
-            fundData.length= 0;
+            fundData.length = 0;
             setFundData([]);
             _getExploreFundList();
         }
@@ -143,7 +143,7 @@ function Funds(props) {
     }
 
     // holding filter ID
-    const _handleChangeFilter = (amc_list , category_list) => {
+    const _handleChangeFilter = (amc_list, category_list) => {
         setApiLoading(true);
         setEndReached(false);
         setAmcFilterSelection([...amc_list]);
@@ -187,10 +187,10 @@ function Funds(props) {
         let params = null;
         try {
             let response = await Service(is_get, api, params, auth_token);
-            
+
             if (response.status_code == 200) {
-                let amc_list= response.data?.amc?.length > 0 ? response.data.amc : [];
-                let category_list= response.data?.category?.length > 0 ? response.data.category : [];
+                let amc_list = response.data?.amc?.length > 0 ? response.data.amc : [];
+                let category_list = response.data?.category?.length > 0 ? response.data.category : [];
 
                 setAmcFilterData(response.data.amc);
                 setFilterData({
@@ -213,7 +213,7 @@ function Funds(props) {
     // API : List funds
     async function _getExploreFundList() {
         fetchDataRef.current = true;    // ref variable for get-fundList API call started
-        let scheme_category= categoryFilterSelection.length === 0 ? null : categoryFilterSelection[0] == null ? null : categoryFilterSelection;
+        let scheme_category = categoryFilterSelection.length === 0 ? null : categoryFilterSelection[0] == null ? null : categoryFilterSelection;
         let fund_data = fundData;
         let is_get = false;
         let api = 'scheme/list';
@@ -269,7 +269,7 @@ function Funds(props) {
 
             if (response.status_code == 200) {
                 if ((pageNum > 1) && (searchResult.length > 0)) {
-                    setSearchResult(searchResult.concat(response.data.funds));    
+                    setSearchResult(searchResult.concat(response.data.funds));
                 } else {
                     setSearchResult([...response.data.funds]);
                 };
@@ -321,12 +321,12 @@ function Funds(props) {
                             {
                                 <View>
                                     {
-                                        (searchEnabled.current === true && searchQuery.length > 0 && searchResult.length > 0) ? 
+                                        (searchEnabled.current === true && searchQuery.length > 0 && searchResult.length > 0) ?
                                             <View>
                                                 <SectionTitle style={[Styles.marginHorizontal0]}
                                                     title={'Search results'} />
                                             </View>
-                                        :
+                                            :
                                             <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop8, Styles.paddingBottom81, { marginBottom: 12 }]}>
                                                 {
                                                     <Fragment>
@@ -345,11 +345,11 @@ function Funds(props) {
 
                                                             {
                                                                 (showFilterBadge) &&    // active Badge for filter-button highlight on selecting filter items
-                                                                    <View style={[Styles.heightWidth18, Styles.backgroundColorBlue, Styles.borderRadius16, Styles.center, Styles.position, Styles.topMinus5, Styles.right0 ]}>
-                                                                        <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.interRegular, Styles.textAlignCenter, Styles.colorWhite]}>
-                                                                            {FilterBadgeCount}
-                                                                        </Text>
-                                                                    </View>
+                                                                <View style={[Styles.heightWidth18, Styles.backgroundColorBlue, Styles.borderRadius16, Styles.center, Styles.position, Styles.topMinus5, Styles.right0]}>
+                                                                    <Text style={[Styles.fontSize12, Styles.lineHeight14, Styles.interRegular, Styles.textAlignCenter, Styles.colorWhite]}>
+                                                                        {FilterBadgeCount}
+                                                                    </Text>
+                                                                </View>
                                                             }
                                                         </View>
 
@@ -376,7 +376,7 @@ function Funds(props) {
                                             showsVerticalScrollIndicator={false}
                                             keyExtractor={(item, i) => `key-${i}`}
                                             style={[Styles.flexGrowOne]}
-                                            contentContainerStyle={[searchQuery.length == 0  && Styles.paddingBottom184]}
+                                            contentContainerStyle={[searchQuery.length == 0 && Styles.paddingBottom184]}
                                             onEndReachedThreshold={0.01}
                                             onEndReached={() => {
                                                 _handlePagination();
@@ -387,12 +387,13 @@ function Funds(props) {
                                                 }
                                                 return (
                                                     <FundCard data={item}
-                                                        type={1} />
+                                                        type={1}
+                                                        lastItem={(searchQuery.length > 0) ? searchResult.length - 1 == index : fundData.length - 1 == index} />
                                                 )
                                             }}
                                             ListEmptyComponent={() => {
                                                 return (
-                                                    <View style={[ Styles.alignItemsCenter, Styles.paddingTop86]}>
+                                                    <View style={[Styles.alignItemsCenter, Styles.paddingTop86]}>
                                                         <EmptyScreen
                                                             image={require("../../../Assets/images/empty_screen.png")}
                                                             title={(searchQuery.length > 0) && (searchResult.length === 0) ? 'No result found !' : 'Nothing in here'}
@@ -405,7 +406,7 @@ function Funds(props) {
                                                     <Fragment>
                                                         {
                                                             (pageLoading == true) &&
-                                                            <View style={[Styles.marginTop16, Styles.marginBottom16]}>
+                                                            <View style={[Styles.marginBottom16]}>
                                                                 <ActivityIndicators />
                                                             </View>
                                                         }
@@ -423,22 +424,22 @@ function Funds(props) {
             {/* AMC filter */}
             {
                 (amcFilterModalVisible == true) &&
-                    <AMCFilterModal show={amcFilterModalVisible}
-                        // data={amcFilterData}
-                        amcFilterSelection={amcFilterSelection.length > 0 ? amcFilterSelection : null}
-                        categoryFilterSelection={categoryFilterSelection.length > 0 ? categoryFilterSelection : null}
-                        fundFilterData={filterData}
-                        onClose={() => _closeAmcModal(false)}
-                        onChangeFilter={_handleChangeFilter} />
+                <AMCFilterModal show={amcFilterModalVisible}
+                    // data={amcFilterData}
+                    amcFilterSelection={amcFilterSelection.length > 0 ? amcFilterSelection : null}
+                    categoryFilterSelection={categoryFilterSelection.length > 0 ? categoryFilterSelection : null}
+                    fundFilterData={filterData}
+                    onClose={() => _closeAmcModal(false)}
+                    onChangeFilter={_handleChangeFilter} />
             }
 
             {/* returns filter */}
             {
                 (returnsFilterModalVisible == true) &&
-                    <FundSortModal show={returnsFilterModalVisible}
-                        selectedId={sortType}
-                        onChangeFilter={_handleOnChangeSortType}
-                        onClose={() => _handleReturnFilterVisible(false)} />
+                <FundSortModal show={returnsFilterModalVisible}
+                    selectedId={sortType}
+                    onChangeFilter={_handleOnChangeSortType}
+                    onClose={() => _handleReturnFilterVisible(false)} />
             }
         </SafeAreaView>
 

@@ -350,8 +350,8 @@ export default StyleSheet.create({
 	backgroundCOlorTitanWhite: {
 		backgroundColor: COLOURS.TITAN_WHITE
 	},
-	backgroundColorSoftPeach:{
-		backgroundColor:COLOURS.SOFT_PEACH
+	backgroundColorSoftPeach: {
+		backgroundColor: COLOURS.SOFT_PEACH
 
 	},
 
@@ -1012,6 +1012,9 @@ export default StyleSheet.create({
 	},
 	marginBottom86: {
 		marginBottom: CONSTANTS.Width86
+	},
+	marginBottom150: {
+		marginBottom: CONSTANTS.Width150
 	},
 
 	// marginLeft
