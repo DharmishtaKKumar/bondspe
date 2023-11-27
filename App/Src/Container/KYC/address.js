@@ -898,7 +898,7 @@ export default function Address(props) {
                             <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
 
                                 <Dropdown label={'Country*'}
-                                    data={(indianTaxPayer) ? COUNTRY_LIST : countryData}
+                                    data={countryData}
                                     type={'country'}
                                     placeholder={'Select'}
                                     selectedId={corresCountry}

@@ -30,7 +30,6 @@ export default function OrderDetail(props) {
     // initial set order detail
     useEffect(() => {
         setOrderDetail(props.route.params.data);
-        console.log('props data ::=>', props.route.params.data);
     }, [props]);
 
     // initial get order detail
@@ -60,8 +59,6 @@ export default function OrderDetail(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            console.log("order-details ||", { params }, JSON.stringify(response));
-
             if (response.status_code == 200) {
                 let data = response.data;
                 let order_summary = data.summary;

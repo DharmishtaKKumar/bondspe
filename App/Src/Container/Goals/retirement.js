@@ -10,19 +10,16 @@ import React, { useEffect, useState, useRef, Fragment } from "react";
 import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, ScrollView, Platform } from "react-native";
 import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
-import { useSelector } from 'react-redux';
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { CustomHeader } from "../../Components/Header";
-import { AmountTextInput, CustomerSlider, RadioGroup } from "../../Components/FormElement";
+import { AmountTextInput,  RadioGroup } from "../../Components/FormElement";
 import { AmountChip } from "../../Components/Chip";
 import { PrimaryButton } from "../../Components/Button";
 import { _getGoal, _setGoal } from "../../../Helper";
 import { TouchableOpacity } from "react-native-gesture-handler";
-import constants from "../../../Theme/constants";
-import { login } from "../Auth";
 import { CalculateCorpusModal } from "../../Components/Modal";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 
@@ -38,6 +35,7 @@ const INFLATION = [
     },
 ];
 
+// lumpusum amt data
 const LUMPSUM_AMT = [
     {
         id: 1,
@@ -78,7 +76,7 @@ export default function Retirement(props) {
         _getGoalDetail(goalId);
     }, [goalId]);
 
-
+    // clear retirement amount error
     useEffect(() => {
         setRetirementAmtError('');
     }, [retirementAmt]);
@@ -100,6 +98,7 @@ export default function Retirement(props) {
     };
 
 
+    // handle calculation
     const _handleCalculate = () => {
         setCorpusModal(true);
     }
@@ -356,6 +355,8 @@ export default function Retirement(props) {
                             </View>
 
                         </ScrollView>
+
+                        {/* calculate button */}
                         <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.paddingTop16]}>
                             <PrimaryButton label={"Calculate"}
                                 loading={apiLoading}
@@ -364,8 +365,10 @@ export default function Retirement(props) {
 
                     </KeyboardAvoidingView >
             }
+
+            {/* calculate corpus modal */}
             {
-                corpusModal == true &&
+                (corpusModal == true) &&
                 <CalculateCorpusModal show={corpusModal}
                     cntAge={currentAge}
                     retireAge={retirementAge}

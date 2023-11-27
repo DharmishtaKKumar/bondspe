@@ -3,7 +3,7 @@
     File: calculate-corpus.js
     Description: calculate corpus modal
     Author URI : https://evoqins.com
-    Integration: react-native-toast-message
+    Integration: react-native-toast-message,@react-navigation/native
     Version: V1.1
 */
 
@@ -25,8 +25,8 @@ export default function CalculateCorpusModal(props) {
 
     // useState variable
     const [visible, setVisible] = useState(props.show);
-    const [ageTenure, setAgeTenure] = useState('');
-    const [retireTenure, setRetireTenure] = useState('');
+    const [ageTenure, setAgeTenure] = useState(18);
+    const [retireTenure, setRetireTenure] = useState(45);
     const [expenses, setExpenses] = useState('');
     const [expensesError, setExpensesError] = useState('');
     const [focusId, setFocusId] = useState('');
@@ -51,10 +51,8 @@ export default function CalculateCorpusModal(props) {
         };
     }, []);
 
-    // useEffect(() => {
-    //     _getCorpusValue();
-    // }, [])
 
+    // clear expenses error
     useEffect(() => {
         setExpensesError('');
     }, [expenses]);
@@ -99,6 +97,7 @@ export default function CalculateCorpusModal(props) {
         return true;
     }
 
+    // handle calculation
     const _handleCalculate = () => {
         const is_valid = validateField();
         if (is_valid) {
@@ -117,6 +116,7 @@ export default function CalculateCorpusModal(props) {
     }
 
 
+    // API - get corpus value
     async function _getCorpusValue() {
         let get = false;
         let api = 'goal/calculate-corpus';
@@ -164,7 +164,7 @@ export default function CalculateCorpusModal(props) {
                         {/* title and close button */}
                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16, Styles.marginHorizontal16]}>
                             {
-                                corpusValidation == 1 ?
+                                (corpusValidation == 1) ?
                                     <Text style={[Styles.fontSize18, Styles.poppinsSemiBold, Styles.lineHeight32, Styles.colorBlack]}>
                                         Calculate corpus
                                     </Text>
@@ -187,7 +187,7 @@ export default function CalculateCorpusModal(props) {
                             overScrollMode={'never'}>
 
                             {
-                                corpusValidation == 1 ?
+                                (corpusValidation == 1) ?
                                     <View>
                                         <View style={[Styles.row, Styles.marginHorizontal16, Styles.alignItemsCenter, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginBottom16]}>
                                             <Image source={require("../../../Assets/images/retirements.png")}

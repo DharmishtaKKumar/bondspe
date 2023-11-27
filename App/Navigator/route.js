@@ -790,9 +790,11 @@ export default function App() {
     // initializing onesignal
     const _initializeOneSignal = async () => {
         await OneSignal.initialize(Config.ONESIGNAL_APPID);
-        if (OneSignal.Notifications.canRequestPermission == true) {
-            await OneSignal.Notifications.requestPermission(true);
-        }
+        console.log('this is new testing ::=>')
+        // if (OneSignal.Notifications.canRequestPermission == true) {
+        //     console.log('required permission');
+        //     await OneSignal.Notifications.requestPermission(true);
+        // }
     }
 
     useEffect(() => {
