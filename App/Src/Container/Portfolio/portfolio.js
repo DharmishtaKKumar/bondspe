@@ -43,6 +43,7 @@ export default function Portfolio(props) {
 
     // useSelector variable
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+    const PROFILE = useSelector((state) => state.Reducer.USER_DATA ? state.Reducer.USER_DATA : null);
 
 
     // navigation variables
@@ -67,10 +68,7 @@ export default function Portfolio(props) {
         const subscribe = navigation.addListener('focus', () => {
             setPageLoadingStatus(true);
             setTypeId(null);
-            // _getProfile();
-            let profile = _profileDetails();
-            console.log('profile', JSON.stringify(profile));
-            // _profileDetails();
+            // _getProfileDetails();
             if (Store.getState().Reducer.USER_TOKEN != null) {
                 _getDashboard();
                 // _getHoldingData(typeId);
@@ -80,6 +78,11 @@ export default function Portfolio(props) {
         })
         return subscribe;
     }, [navigation]);
+
+    useEffect(() => {
+
+    }, []);
+
 
     useEffect(() => {
         setHoldingDataLoadingStatus(true);
@@ -169,33 +172,39 @@ export default function Portfolio(props) {
         };
     }
 
-    // API  - GET: Profile data
-    async function _getProfile() {
-        let get = true;
-        let api = 'profile/get';
-        let params = null;
 
-        try {
-            let response = await Service(get, api, params);
+    // // get profile
+    // async function _getProfileDetails() {
+    //     let profileDetails = await _getProfileDetails();
+    //     console.log('profileDetails |', profileDetails);
+    // }
 
-            if (response.status_code == 200) {
-                setUserStatus(response.data.signup_progress_status);
-            } else {
-                // response fail with 400, 401, etc
-                console.log('failed !!!', response.message);
-            };
+    // // API  - GET: Profile data
+    // async function _getProfile() {
+    //     let get = true;
+    //     let api = 'profile/get';
+    //     let params = null;
 
-            setPageLoadingStatus(false);
-        } catch (error) {
-            // console.log('error_in_'+api, {error});
-            setPageLoadingStatus(false);
-        }
-    };
+    //     try {
+    //         let response = await Service(get, api, params);
+
+    //         if (response.status_code == 200) {
+    //             setUserStatus(response.data.signup_progress_status);
+    //         } else {
+    //             // response fail with 400, 401, etc
+    //             console.log('failed !!!', response.message);
+    //         };
+
+    //         setPageLoadingStatus(false);
+    //     } catch (error) {
+    //         // console.log('error_in_'+api, {error});
+    //         setPageLoadingStatus(false);
+    //     }
+    // };
 
 
     // API - Get Dashboard details
     async function _getDashboard() {
-        console.log('_getDashboard');
         let get = true;
         let api = 'dashboard/get';
         let params = null
@@ -222,7 +231,6 @@ export default function Portfolio(props) {
 
     // API - Dashboard Holdings
     async function _getHoldingData(type) {
-        console.log('dashboard holdings');
         setHoldingDataLoadingStatus(true);
         let get = false;
         let api = 'dashboard/holdings';
@@ -303,7 +311,8 @@ export default function Portfolio(props) {
                                 size={CONSTANTS.Width24} />
                         </View>
                         :
-                        (SIGNUP_PROGRESS_DATA.kyc_data.status != 'INVESTED') ?
+                        // (SIGNUP_PROGRESS_DATA.kyc_data.status != 'INVESTED') ?
+                        (PROFILE.signup_progress_status != 'INVESTED') ?
                             <View style={[Styles.alignSelfCenter]}>
                                 <EmptyScreen
                                     image={require("../../../Assets/images/empty_screen.png")}
