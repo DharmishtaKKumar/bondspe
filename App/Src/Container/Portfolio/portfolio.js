@@ -7,11 +7,9 @@
     Version: V1.1
 */
 
-
 import React, { useState, useEffect } from "react";
 import { View, Text, SafeAreaView, ScrollView, FlatList, TouchableOpacity, ActivityIndicator } from "react-native";
 import { useNavigation } from '@react-navigation/native';
-import Toast from "react-native-toast-message";
 import { useSelector } from "react-redux";
 
 //manual imports
@@ -42,8 +40,7 @@ const PORTFOLIO_FILTER = [
 export default function Portfolio(props) {
 
     // useSelector variable
-    const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
-
+    const PROFILE = useSelector((state) => state.Reducer.USER_DATA ? state.Reducer.USER_DATA : null);
 
     // navigation variables
     const navigation = useNavigation();
@@ -53,27 +50,20 @@ export default function Portfolio(props) {
     const [holdingDataLoading, setHoldingDataLoadingStatus] = useState(false);
     const [dashboardSummary, setDashboardSummary] = useState(null);
     const [assetAllocation, setAssetAllocation] = useState([]);
-
     const [holdingsModalVisible, setHoldingsModalVisible] = useState(false);
     const [portfolioModalVisible, setPortfolioModalVisible] = useState(false);
     const [selectedId, setSelectedId] = useState(1);
     const [activeName, setActiveName] = useState(PORTFOLIO_FILTER[0].name);
     const [typeId, setTypeId] = useState(null);
     const [holdingData, setHoldingData] = useState([]);
-    const [userStatus, setUserStatus] = useState('');
-
 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
-
             setPageLoadingStatus(true);
-            // _getProfile();
+            setTypeId(null);
             let profile = _profileDetails();
-            console.log('profile', JSON.stringify(profile));
-            // _profileDetails();
             if (Store.getState().Reducer.USER_TOKEN != null) {
                 _getDashboard();
-                // _getHoldingData(typeId);
             } else {
                 // setPageLoadingStatus(false);
             }
@@ -134,7 +124,7 @@ export default function Portfolio(props) {
                     investedCard: data,
                     type: investment_type
                 });
-            } else {    // navigate to dasboard-detail => ['FUND']
+            } else {    // navigate to dashboard-detail => ['FUND']
                 navigation.navigate('invested-mf', {
                     investedCard: data,
                     type: investment_type
@@ -169,33 +159,39 @@ export default function Portfolio(props) {
         };
     }
 
-    // API  - GET: Profile data
-    async function _getProfile() {
-        let get = true;
-        let api = 'profile/get';
-        let params = null;
 
-        try {
-            let response = await Service(get, api, params);
+    // // get profile
+    // async function _getProfileDetails() {
+    //     let profileDetails = await _getProfileDetails();
+    //     console.log('profileDetails |', profileDetails);
+    // }
 
-            if (response.status_code == 200) {
-                setUserStatus(response.data.signup_progress_status);
-            } else {
-                // response fail with 400, 401, etc
-                console.log('failed !!!', response.message);
-            };
+    // // API  - GET: Profile data
+    // async function _getProfile() {
+    //     let get = true;
+    //     let api = 'profile/get';
+    //     let params = null;
 
-            setPageLoadingStatus(false);
-        } catch (error) {
-            // console.log('error_in_'+api, {error});
-            setPageLoadingStatus(false);
-        }
-    };
+    //     try {
+    //         let response = await Service(get, api, params);
+
+    //         if (response.status_code == 200) {
+    //             setUserStatus(response.data.signup_progress_status);
+    //         } else {
+    //             // response fail with 400, 401, etc
+    //             console.log('failed !!!', response.message);
+    //         };
+
+    //         setPageLoadingStatus(false);
+    //     } catch (error) {
+    //         // console.log('error_in_'+api, {error});
+    //         setPageLoadingStatus(false);
+    //     }
+    // };
 
 
     // API - Get Dashboard details
     async function _getDashboard() {
-        console.log('_getDashboard');
         let get = true;
         let api = 'dashboard/get';
         let params = null
@@ -223,7 +219,6 @@ export default function Portfolio(props) {
 
     // API - Dashboard Holdings
     async function _getHoldingData(type) {
-        console.log('dashboard holdings');
         setHoldingDataLoadingStatus(true);
         let get = false;
         let api = 'dashboard/holdings';
@@ -304,7 +299,8 @@ export default function Portfolio(props) {
                                 size={CONSTANTS.Width24} />
                         </View>
                         :
-                        (SIGNUP_PROGRESS_DATA.kyc_data.status != 'INVESTED') ?
+                        // (SIGNUP_PROGRESS_DATA.kyc_data.status != 'INVESTED') ?
+                        (PROFILE.signup_progress_status != 'INVESTED') ?
                             <View style={[Styles.alignSelfCenter]}>
                                 <EmptyScreen
                                     image={require("../../../Assets/images/empty_screen.png")}

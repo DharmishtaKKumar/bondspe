@@ -509,8 +509,13 @@ function SingIn() {
                 <Stack.Screen name='edit-nominee'
                     component={EditNominee}
                     options={{
+                        cardStyle: {
+                            backgroundColor: COLORS.MODAL
+                        },
+                        presentation: 'transparentModal',
                         headerShown: false,
-                        ...TransitionPresets.RevealFromBottomAndroid
+                        cardOverlayEnabled: false,
+                        ...TransitionPresets.ModalSlideFromBottomIOS
                     }} />
                 <Stack.Screen name='edit-bank'
                     component={EditBank}
@@ -657,7 +662,8 @@ function SingIn() {
                     component={CreateTicket}
                     options={{
                         cardStyle: {
-                            backgroundColor: COLORS.RED
+                            // backgroundColor: COLORS.RED
+                            backgroundColor: COLORS.MODAL
                         },
                         presentation: 'transparentModal',
                         headerShown: false,
@@ -669,7 +675,8 @@ function SingIn() {
                     component={Redeem}
                     options={{
                         cardStyle: {
-                            backgroundColor: COLORS.RED
+                            // backgroundColor: COLORS.RED
+                            backgroundColor: COLORS.MODAL
                         },
                         presentation: 'transparentModal',
                         headerShown: false,
