@@ -42,7 +42,7 @@ var awsService = async function (params, file, url) {
         // api call
         return  await axios(config)
             .then(function (response) {
-                console.log("response in AWS ::", JSON.stringify(response));
+                // console.log("response in AWS ::", JSON.stringify(response));
                 return ({ status: 'ok' }); // when successful
             })
             .catch(function (error) {

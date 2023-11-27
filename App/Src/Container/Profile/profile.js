@@ -59,6 +59,7 @@ export default function Profile(props) {
 
         try {
             let response = await Service(get, api, params);
+            console.log('profile data >>>', response);
             if (response.status_code == 200) {
                 let data = response.data;
 

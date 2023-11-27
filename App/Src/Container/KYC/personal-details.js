@@ -148,6 +148,7 @@ export default function PersonalDetails(props) {
 
     // set initial data
     useEffect(() => {
+        console.log('SIGNUP_PROGRESS_DATA ::=>', SIGNUP_PROGRESS_DATA);
         if (SIGNUP_PROGRESS_DATA.current_step > 1) {
             setKycComplaint(SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant);
             setVerifiedUser(SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified);

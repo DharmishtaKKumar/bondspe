@@ -232,7 +232,7 @@ function FundDetail(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params, auth_token);
-            console.log('response | _getFundDetail', JSON.stringify(response.data));
+            // console.log('response | _getFundDetail', JSON.stringify(response.data));
             if (response.status_code == 200) {
                 setFundData(response.data);
                 setFundManager(response.data.fund_manager);

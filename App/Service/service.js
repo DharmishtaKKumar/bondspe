@@ -15,7 +15,7 @@ var Service = async function (isGet, api, params, auth_token) {
     if (auth_token == undefined) {
         auth_token = Store.getState().Reducer.USER_TOKEN;
     }
-    console.log('auth_token >>', auth_token);
+    // console.log('auth_token >>', auth_token);
     
     try {
         var API_URL = Config.API_URL_AUTH + api;
@@ -81,7 +81,7 @@ var Service = async function (isGet, api, params, auth_token) {
                         return (error.response.data);
                     } else if (error.response.status === 422) {
                         // sign out code goes here
-                        return (error.response.data);
+                        return (error.response.data); 
                     } else if (error.response.status === 504) {
                         // sign out code goes here
                         return {

@@ -7,10 +7,10 @@
 */
 
 
-import React, { Fragment, useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { View, Text, SafeAreaView, ScrollView, FlatList, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import Toast from 'react-native-toast-message';
+
 
 //manual imports 
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
