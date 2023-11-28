@@ -4,7 +4,7 @@
     File: index-fund.js
     Description: index fund modal file
     Author URI : https://evoqins.com
-    Integration: react-native-toast-message, react-native-linear-gradient
+    Integration: react-native-toast-message,@react-navigation/native,react-native-linear-gradient
     Version: V1.1
 */
 
@@ -21,17 +21,17 @@ import { toastConfig } from "../../../Navigator/route";
 
 export default function IndexFundModal(props) {
 
+    // useNavigation variable
     const navigation = useNavigation();
 
     // handle get started
     function _handleClose() {
-        console.log('onClose button ::=>');
         props.onClose(false);
     }
 
     // handle invest now
     function _handleInvestNow() {
-        navigation.navigate('explorefund')
+        navigation.navigate('explorefund');
         props.onClose(true);
 
     }

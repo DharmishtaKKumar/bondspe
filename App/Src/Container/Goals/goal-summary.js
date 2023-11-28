@@ -18,7 +18,7 @@ import { Styles, CONSTANTS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { CustomHeader } from "../../Components/Header";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
-import { AmountTextInput, CustomerSlider, SectionTitle, Switch, RadioGroup } from "../../Components/FormElement";
+import { SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { _formatToRupees } from "../../../Helper";
 import { FundAllocationCard } from "../../Components/Cards";
@@ -242,6 +242,8 @@ export default function GoalSummary(props) {
         try {
             let response = await _setGoal(params);
 
+            console.log
+
             if (response.status_code == 200) {
                 if (riskProfile == null) {
                     Toast.show({ type: 'failure', text1: "Goal details saved. Please configure risk profile to invest." });
@@ -347,7 +349,7 @@ export default function GoalSummary(props) {
                                         <View style={[Styles.flexOne]}>
                                             <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
                                                 Lumpsum: {''}
-                                                <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.colorBlue,  Styles.lineHeight28]}>
+                                                <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.colorBlue, Styles.lineHeight28]}>
                                                     ₹{''}
                                                     <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlue]}>
                                                         {/* 25,000 */}{_formatToRupees(lumpsumAmount)}

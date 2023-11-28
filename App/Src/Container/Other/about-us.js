@@ -9,7 +9,6 @@
 
 import React, { useEffect } from "react";
 import { View, Text, SafeAreaView, ScrollView, Image, FlatList, TouchableOpacity } from "react-native";
-import SplashScreen from "react-native-splash-screen";
 import { useNavigation } from "@react-navigation/native";
 
 // manual import
@@ -18,6 +17,7 @@ import { Statusbar } from "../../Components/Banner";
 import { CustomHeader} from "../../Components/Header";
 import { SectionTitle } from "../../Components/FormElement";
 
+// team data
 const TEAM_DATA = [
     {
         id: 1,
@@ -52,10 +52,6 @@ export default function AboutUs() {
 
     //navigation 
     const navigation = useNavigation();
-
-    useEffect(() => {
-        SplashScreen.hide();
-    }, []);
 
     // handle refer friend
     function _handleReferFriend() {
@@ -130,7 +126,7 @@ export default function AboutUs() {
 
                     <SectionTitle title={"Meet our team"} />
 
-                    <View style={[]}>
+                    <View>
 
                         <FlatList data={TEAM_DATA}
                             bounces={false}
@@ -186,7 +182,7 @@ export default function AboutUs() {
                 </TouchableOpacity>
 
                 {/* send feedback */}
-                <View style={[Styles.center, Styles.paddingVertical24, Styles.marginBottom32]}>
+                <View style={[Styles.center, Styles.paddingVertical24, Styles.marginBottom60]}>
                     <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorLightBlack]}>
                         Send your feedbacks at
                     </Text>
