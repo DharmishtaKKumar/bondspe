@@ -203,7 +203,7 @@ export default function PersonalFinance() {
 
         try {
             let response= await Service(get, api, params);
-            // console.log("Quizz #### =>", JSON.stringify(response));
+            console.log("Quizz #### =>", JSON.stringify(response.data[0]));
             
             if (response.status_code == 200) {
                 let data= response.data;
@@ -312,7 +312,7 @@ export default function PersonalFinance() {
 
         try {
             let response= await Service(get, api, params);
-            // console.log("update || get || response ||", JSON.stringify(response));
+            console.log("update || get || response ||", JSON.stringify(response));
 
             if (response.status_code == 200) {
                 Store.dispatch({type: 'RISK_PROFILLING', payload: quizProgress}); // update redux

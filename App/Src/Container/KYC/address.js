@@ -465,7 +465,7 @@ export default function Address(props) {
 
         let js_date = [d, m, y].join('-');
         js_date = _formatDate(js_date);
-        return new Date(js_date + 'T00:00:00.000Z');;
+        return new Date(js_date + 'T00:00:00.000Z');
     }
 
 

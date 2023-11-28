@@ -8,10 +8,10 @@
 */
 
 import React, { memo, useState, useEffect, Fragment } from 'react';
-import { TouchableOpacity, View, ImageBackground, Text, } from 'react-native';
+import { View, Text } from 'react-native';
 
 // manual import
-import { COLORS, CONSTANTS, Styles } from '../../../Theme';
+import { Styles } from '../../../Theme';
 
 export default memo(FundAllocationCard);
 function FundAllocationCard(props) {
@@ -21,6 +21,7 @@ function FundAllocationCard(props) {
 
     useEffect(() => {
         setData(props.data);
+        console.log('props data >>>', props.data);
     }, [props.data])
 
     return (
