@@ -174,10 +174,11 @@ export default function SelfEvaluation(props) {
 
                             {/* title */}
                             <SectionTitle style={[Styles.marginTop16, Styles.marginBottom8]}
-                                title={questionData[2].name} />
+                                title={questionData[2]?.name} />
 
-                            <RateCard label={questionData[2].questions[0].question}
-                                data={questionData[2].questions[0].answers}
+
+                            <RateCard label={questionData[2]?.questions[0].question}
+                                data={questionData[2]?.questions[0].answers}
                                 enableHorizontalMargin={true}
                                 selected={selectedRate}
                                 onSelectScore={_handleSelectScrore} />

@@ -74,6 +74,7 @@ export default function AboutUs() {
 
             <ScrollView bounces={false}
                 overScrollMode={'never'}
+                style={[Styles.flexOne]}
                 keyboardShouldPersistTaps={'always'}
                 contentContainerStyle={Styles.flexGrowOne}
                 showsVerticalScrollIndicator={false}>
@@ -182,7 +183,7 @@ export default function AboutUs() {
                 </TouchableOpacity>
 
                 {/* send feedback */}
-                <View style={[Styles.center, Styles.paddingVertical24, Styles.marginBottom60]}>
+                <View style={[Styles.center, Styles.paddingVertical24, Styles.marginBottom32]}>
                     <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorLightBlack]}>
                         Send your feedbacks at
                     </Text>

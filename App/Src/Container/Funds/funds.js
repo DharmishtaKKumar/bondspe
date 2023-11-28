@@ -334,12 +334,12 @@ function Funds(props) {
                                                         <View>
                                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                                 onPress={() => _closeAmcModal(true)}
-                                                                style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorLightViolet, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
-                                                                <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorBlue, Styles.lineHeight24]}>
+                                                                style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
+                                                                <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
                                                                     Filter
                                                                 </Text>
                                                                 <Icon name={'child-arrow'}
-                                                                    color={COLORS.LIVER}
+                                                                    color={COLORS.DARKISH_GREY}
                                                                     size={CONSTANTS.Width24} />
                                                             </TouchableOpacity>
 
@@ -355,13 +355,13 @@ function Funds(props) {
 
                                                         {/* returns modal */}
                                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                            style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorLightViolet, Styles.paddingHorizontal12, Styles.paddingVertical4]}
+                                                            style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}
                                                             onPress={() => _handleReturnFilterVisible(true)}>
-                                                            <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorBlue, Styles.lineHeight24]}>
+                                                            <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
                                                                 {(sortType === 1 || sortType === 2) ? 'AUM' : 'Returns'}
                                                             </Text>
                                                             <Icon name={'child-arrow'}
-                                                                color={COLORS.LIVER}
+                                                                color={COLORS.DARKISH_GREY}
                                                                 size={CONSTANTS.Width24} />
                                                         </TouchableOpacity>
                                                     </Fragment>

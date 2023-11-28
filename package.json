@@ -19,8 +19,6 @@
     "@react-navigation/native": "^6.1.7",
     "@react-navigation/stack": "^6.3.17",
     "appcenter": "5.0.0",
-    "appcenter-analytics": "5.0.0",
-    "appcenter-crashes": "5.0.0",
     "axios": "^1.5.1",
     "expo": "^49.0.18",
     "expo-local-authentication": "^13.6.0",

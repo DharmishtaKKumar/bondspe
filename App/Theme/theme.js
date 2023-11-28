@@ -699,9 +699,11 @@ export default StyleSheet.create({
 	colorDarkMintGreen: {
 		...BASE.colorDarkMintGreen
 	},
-
 	colorDarkishGrey: {
 		...BASE.colorDarkishGrey
+	},
+	colorDarkGrey: {
+		...BASE.colorDarkGrey
 	},
 	colorLightGray: {
 		...BASE.colorLightGray
