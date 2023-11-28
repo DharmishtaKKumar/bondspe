@@ -85,7 +85,6 @@ export default function BasketInfoModal(props) {
                         overScrollMode={'never'}
                         keyExtractor={(item, i) => `key-${i}`}
                         renderItem={({ item, index }) => {
-                            console.log('this is data ::=>', item,index);
                             return (
                                 <View>
                                     <Detail index={index}

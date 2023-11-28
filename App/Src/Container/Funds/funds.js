@@ -406,7 +406,7 @@ function Funds(props) {
                                                     <Fragment>
                                                         {
                                                             (pageLoading == true) &&
-                                                            <View style={[Styles.marginBottom16]}>
+                                                            <View style={[Styles.marginBottom16,Styles.marginTopMinus24]}>
                                                                 <ActivityIndicators />
                                                             </View>
                                                         }

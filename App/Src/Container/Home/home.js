@@ -67,6 +67,7 @@ export default function Home() {
         return subscribe;
     }, [isFocused]);
 
+    // Callback - initial_callback get user data
     useEffect(() => {
         const unSubscribe = navigation.addListener('focus', () => {
             _getUserData();
@@ -88,6 +89,7 @@ export default function Home() {
     }, []);
 
 
+    // handle import
     const _handleImport = () => {
         navigation.navigate('external-portfolio');
     }
@@ -95,7 +97,6 @@ export default function Home() {
     // get signup progress
     async function _signupProgress() {
         let update_signup_progress = await _getSignupProgress();
-        // console.log('update_signup_progress |', update_signup_progress);
         setKycStatus(update_signup_progress.data.kyc_data.is_kyc_compliant);
     }
 
@@ -143,9 +144,7 @@ export default function Home() {
         navigation.navigate('portfolio');
     }
 
-    const _getUserData = async () => {
-        await _getGeneralData();
-    };
+
 
     // handel kyc navigation
     function _handleKycNavigation(type) {
@@ -163,15 +162,20 @@ export default function Home() {
 
     }
 
-    const _notificationCount = async () => {
-        await _getNotificationCount();
-        // console.log('count', count)
-    };
 
     // handle basket navigation
     function _handleBasketNavigation(data) {
         navigation.navigate('detail', { data: data });
     }
+
+    // handle  notification count
+    const _notificationCount = async () => {
+        await _getNotificationCount();
+    };
+    // get user data
+    const _getUserData = async () => {
+        await _getGeneralData();
+    };
 
     // API  - GET: home_screen default_data
     async function _getInitialHomeData() {
@@ -243,11 +247,11 @@ export default function Home() {
     // Player Id from One signal
     const _getNotificationId = async () => {
         let permission = OneSignal.Notifications.hasPermission();
-        console.log('permission ::=>', permission);
+        // console.log('permission ::=>', permission);
         let device_id = await OneSignal.User.pushSubscription.getPushSubscriptionId();
         if (permission === true) {
             _saveNotificationId(device_id);
-            console.log('device_id ::=>', device_id);
+            // console.log('device_id ::=>', device_id);
         };
     };
 

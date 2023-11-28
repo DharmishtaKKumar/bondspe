@@ -7,7 +7,7 @@
 */
 
 import React, { useRef, memo, useState, useEffect, Fragment } from "react";
-import { View, Text, Image, FlatList, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { View, Text, Image, } from 'react-native';
 import { Chart, VerticalAxis, HorizontalAxis, Line } from 'react-native-responsive-linechart';
 
 //manual imports 
@@ -22,7 +22,6 @@ function AreaChart(props) {
 
     //useState variables
     const [returns, setReturns] = useState(0);
-    const [periods, setPeriods] = useState(props.periods.fund_perf_filters);
     const [selectedPeriod, setSelectedPeriod] = useState(props.filterId);
     const [chartData, setChartData] = useState([]);
     const [isApiLoading, setApiLoading] = useState(props.apiLoading);
