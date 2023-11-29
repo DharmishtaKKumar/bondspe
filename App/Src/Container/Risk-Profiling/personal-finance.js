@@ -203,7 +203,7 @@ export default function PersonalFinance() {
 
         try {
             let response= await Service(get, api, params);
-            console.log("Quizz #### =>", JSON.stringify(response.data[0]));
+            // console.log("Quizz #### =>", JSON.stringify(response.data));
             
             if (response.status_code == 200) {
                 let data= response.data;

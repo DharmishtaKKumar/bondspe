@@ -444,7 +444,7 @@ export default function NomineeCard(props) {
 
             {/* nominee relation */}
             {
-                showRelationModal == true &&
+                (showRelationModal == true) &&
                 <RelationModal show={showRelationModal}
                     title={'Nominee relation'}
                     data={props.nomineeRelation}
@@ -455,7 +455,7 @@ export default function NomineeCard(props) {
 
             {/* guardian relation */}
             {
-                showGuardianRelationModal == true &&
+                (showGuardianRelationModal == true) &&
                 <RelationModal show={showGuardianRelationModal}
                     title={'Relation to guardian'}
                     data={props.minorNomineeRelation}

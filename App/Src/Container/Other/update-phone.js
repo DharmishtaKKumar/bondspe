@@ -128,7 +128,7 @@ export default function UpdatePhoneModal(props) {
             numberRef.current.blur();
             setFocusOldNumber(true);
             setOtpPressed(true);
-            setSecond(60);
+            setSecond(30);
             _changePhoneNumber(null);
         }
 
@@ -140,7 +140,7 @@ export default function UpdatePhoneModal(props) {
         if (second == 0) {
             setResend('RESEND');
             setOldOtp('');
-            setSecond(60);
+            setSecond(30);
             _changePhoneNumber('RESEND');
         }
     }
@@ -230,8 +230,8 @@ export default function UpdatePhoneModal(props) {
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: 'Success' });
                 setTimeout(() => {
-                    props.onClose();      
-                }, 1000);  
+                    props.onClose();
+                }, 1000);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
@@ -249,7 +249,7 @@ export default function UpdatePhoneModal(props) {
             onRequestClose={() => _goBack()}>
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
-                enabled={keyBoardOffsetHeight != 0}
+                enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
                 style={[Styles.flexGrowOne, Styles.backgroundColorBlur]}
                 keyboardShouldPersistTaps={'always'}>
 
@@ -265,10 +265,11 @@ export default function UpdatePhoneModal(props) {
                                 Edit phone number
                             </Text>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => _goBack()}>
+                                style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}
+                                onPress={_goBack}>
                                 <Icon name={'close'}
                                     size={CONSTANTS.Width20}
-                                    style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2, Styles.colorBlack]} />
+                                    color={COLORS.BLACK} />
                             </TouchableOpacity>
                         </View>
 
@@ -367,7 +368,7 @@ export default function UpdatePhoneModal(props) {
                         onPress={() => Toast.hide()} />
 
                 </View>
-            </KeyboardAvoidingView>
-        </Modal>
+            </KeyboardAvoidingView >
+        </Modal >
     )
 }

@@ -256,11 +256,13 @@ export default function EditNominee(props) {
                         <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
                             Edit nominee
                         </Text>
-                        <Icon name={'close'}
-                            onPress={() => _onClose()}
-                            size={CONSTANTS.Width20}
-                            color={COLORS.BLACK}
-                            style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}
+                            onPress={_onClose}>
+                            <Icon name={'close'}
+                                size={CONSTANTS.Width20}
+                                color={COLORS.BLACK} />
+                        </TouchableOpacity>
                     </View>
 
 
@@ -376,7 +378,7 @@ export default function EditNominee(props) {
 
 
             {
-                nomineeOtpModal == true &&
+                (nomineeOtpModal == true) &&
                 <VerifyOTPModal show={nomineeOtpModal}
                     type={'Nominee'}
                     loadingStatus={apiLoading}

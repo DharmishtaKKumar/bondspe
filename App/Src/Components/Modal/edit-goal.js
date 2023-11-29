@@ -145,7 +145,7 @@ export default function EditGoalModal(props) {
             onRequestClose={() => _goBack()}>
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
-                enabled={keyBoardOffsetHeight != 0}
+                enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
                 style={[Styles.flexOne, Styles.backgroundColorBlur]}
                 keyboardShouldPersistTaps={'always'}>
 
@@ -162,11 +162,14 @@ export default function EditGoalModal(props) {
                             <Text style={[Styles.fontSize18, Styles.poppinsSemiBold, Styles.lineHeight32, Styles.colorBlack]}>
                                 Edit details
                             </Text>
-                            <Icon name={'close'}
-                                onPress={() => _onClose()}
-                                size={CONSTANTS.Width20}
-                                color={COLORS.BLACK}
-                                style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.padding4, Styles.borderRadius38]} />
+                            <View style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}>
+                                <Icon name={'close'}
+                                    onPress={() => _onClose()}
+                                    size={CONSTANTS.Width20}
+                                    color={COLORS.BLACK}/>
+
+                            </View>
+
                         </View>
 
                         <ScrollView showsVerticalScrollIndicator={false}

@@ -150,7 +150,7 @@ export default function CalculateCorpusModal(props) {
             onRequestClose={() => _goBack()}>
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
-                enabled={keyBoardOffsetHeight != 0}
+                enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
                 style={[Styles.flexOne]}
                 keyboardShouldPersistTaps={'always'}>
 
@@ -174,7 +174,7 @@ export default function CalculateCorpusModal(props) {
                                     </Text>
                             }
 
-                            <View style={[Styles.heightWidth32, Styles.borderRadius32, Styles.backgroundColorTealishBlue, Styles.center]}>
+                            <View style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}>
                                 <Icon name={'close'}
                                     size={CONSTANTS.Width20}
                                     color={COLORS.BLACK}
@@ -297,7 +297,7 @@ export default function CalculateCorpusModal(props) {
                         </ScrollView>
 
 
-                        <View style={[Styles.paddingHorizontal16, Styles.marginTop32]}>
+                        <View style={[Styles.paddingHorizontal16, Styles.marginTop8]}>
                             {
                                 (corpusValidation == 1) ?
                                     <PrimaryButton label={"Calculate"}

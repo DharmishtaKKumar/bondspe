@@ -56,8 +56,15 @@ export default function Reports(props) {
     const [endDate, setEndDate] = useState('');
 
     // function - handle open & close Accordion
-    function _handleAccordionHeader(content, index, id, is_active, data) {
-        setActiveSection([id]);
+    function _handleAccordionHeader(content, index, is_active, section) {
+        setStartDate('');
+        setEndDate('');
+        if (is_active == true) {
+            setActiveSection([]);
+        } else {
+            setActiveSection([index]);
+        }
+
     };
 
 
@@ -207,25 +214,25 @@ export default function Reports(props) {
     }
 
     // INLINE - COMPONENT render content
-    const _renderHeader = (data, is_active, id) => {
+    const _renderHeader = (content, index, is_active, section) => {
         return (
             <Fragment>
                 <View>
                     < View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.marginTop16]} />
                     <TouchableOpacity style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.paddingTop16, Styles.spaceBetween]}
                         activeOpacity={CONSTANTS.activeOpacity}
-                        onPress={() => _handleAccordionHeader(data, id, is_active)}>
+                        onPress={() => _handleAccordionHeader(content, index, is_active, section)}>
                         <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                            {data.heading}
+                            {content.heading}
                         </Text>
 
                         <Icon name={'child-arrow'}
                             size={CONSTANTS.Width24}
-                            style={[Styles.colorBlack]} />
+                            style={[Styles.colorBlack, (is_active == true) ? Styles.transForm180 : null]} />
                     </TouchableOpacity>
 
                     {
-                        data.isDate != true &&
+                        content.isDate != true &&
                         < View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.paddingTop16]} />
                     }
                 </View>
