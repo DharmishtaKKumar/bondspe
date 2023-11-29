@@ -66,7 +66,7 @@ export default function ExternalFundOtp(props) {
         if (second == 0) {
             setResend('RESEND');
             setOtp('');
-            setSecond(60);
+            setSecond(30);
             console.log('handle resend otp');
         }
     }

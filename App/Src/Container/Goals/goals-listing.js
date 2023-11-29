@@ -60,7 +60,7 @@ export default function Goals(props) {
             {/* heading */}
             {/* <Header title={'Life goals'} /> */}
             <TabHeader type={2}     //? Header tab updated with 'drawer-screen' and 'notification' buttons
-                title={'Life goals'} />
+                title={'Life goals dudhv'} />
 
             <ScrollView bounces={false}
                 overScrollMode={'never'}

@@ -84,7 +84,7 @@ function AreaChart(props) {
                 }
                 ]}>
                     <Text style={[Styles.fontSize10, Styles.interRegular, Styles.colorWhite]}>
-                        NAV ₹ {nav.toFixed(3)}{' '}{nav_date}
+                        NAV ₹ {nav.toFixed(3)}{' '}({nav_date})
                     </Text>
                 </View>
 

@@ -207,7 +207,7 @@ export default function EditGoalModal(props) {
                                 <CustomerSlider min={1}
                                     max={20}
                                     values={[tenure]}
-                                    sliderLength={CONSTANTS.Width327}
+                                    sliderLength={CONSTANTS.Width312}
                                     step={1}
                                     onValuesChange={(value) => _handleSlider(value)}
                                 />

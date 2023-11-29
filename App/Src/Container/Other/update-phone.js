@@ -140,7 +140,7 @@ export default function UpdatePhoneModal(props) {
         if (second == 0) {
             setResend('RESEND');
             setOldOtp('');
-            setSecond(60);
+            setSecond(30);
             _changePhoneNumber('RESEND');
         }
     }
