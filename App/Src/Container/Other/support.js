@@ -37,9 +37,10 @@ export default function Support(props) {
 
     const initialRenderRef = useRef(true);
 
-
     //navigation 
     const navigation = useNavigation();
+
+
     const [pageLoading, setPageLoading] = useState(true);
     const [selectedTab, setSelectedTab] = useState(0);
     const [queryList, setQueryList] = useState([]);
@@ -49,23 +50,15 @@ export default function Support(props) {
     const [footerLoader, setFooterLoader] = useState(false);
 
     useEffect(() => {
-        setPageLoading(true);
         _getQueryTypes();
     }, []);
 
     useEffect(() => {
-        if (!pageLoading && (pageNum > 0)) {
-            setPageLoading(true);
-            _listTicket();
-        }
-        console.log('pagenum>>>', pageNum);
-    }, [selectedTab]);
-
-    useEffect(() => {
-        if (footerLoader == false) {
+        if (footerLoader == false && selectedTab == 1) {
             _listTicket();
         }
     }, []);
+
 
     useEffect(() => {
         if (pageNum == 0) {
@@ -74,20 +67,22 @@ export default function Support(props) {
             setFooterLoader(true);
             _listTicket();
         }
-
-        console.log('footer', footerLoader);
     }, [pageNum]);
 
     //handling the selection of tab
     const _handleSelectTab = (id) => {
+        setPageLoading(true);
+        if (id == 0) {
+            _getQueryTypes();
+        }
         if (id == 1) {
+            _listTicket();
             listTicket.length = 0;
             setListTicket([]);
         }
-        setPageNum(0);
+        setPageNum(1);
         setEndReached(false);
         setSelectedTab(id);
-
     }
 
 
@@ -100,6 +95,7 @@ export default function Support(props) {
         });
     }
 
+    // handling the pagination
     const _handlePagination = () => {
         if (pageNum == 0) {
             setPageNum(1);
@@ -110,6 +106,7 @@ export default function Support(props) {
         }
     }
 
+
     //API- get the types of query
     async function _getQueryTypes() {
         let get = true;
@@ -118,12 +115,13 @@ export default function Support(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('respose,,,,', response)
+            // console.log('respose,,,,', response)
             if (response.status_code == 200) {
                 setQueryList(response.data);
             } else {
                 setQueryList([]);
             }
+            setPageLoading(false);
         } catch (error) {
             console.log('catch');
         }
@@ -140,24 +138,23 @@ export default function Support(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('list ticket response', response);
+            // console.log('list ticket response', params, response);
             if (response.status_code == 200) {
-                setListTicket(response.data);
+                let ticket_list = response.data;
+                let full_list = listTicket.concat(...ticket_list);
+                setListTicket(full_list);
                 setEndReached(false);
                 setFooterLoader(false);
                 setPageLoading(false);
             } else if (response.status_code == 400) {
-                if (pageNum == 1) {
-                    setListTicket([]);
-                }
                 setEndReached(true);
                 setFooterLoader(false);
             }
+            setPageLoading(false);
             initialRenderRef.current = false;
         } catch (error) {
             console.log('catch');
             setFooterLoader(false);
-            setPageLoading(false);
         }
     }
 
@@ -180,18 +177,20 @@ export default function Support(props) {
                     spaceAround={true}
                     onPress={_handleSelectTab} />
             </View>
+
             <ScrollView bounces={false}
                 overScrollMode={'never'}
-                showsVerticalScrollIndicator={false}>
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={[Styles.flexGrowOne]}>
                 {
                     (pageLoading) ?
-                        <View style={[Styles.flexOne, Styles.center]}>
+                        <View style={[Styles.flexGrowOne]}>
                             <ActivityIndicators />
                         </View>
                         :
                         <View style={[Styles.paddingTop16]}>
                             {
-                                selectedTab == 0 ?
+                                (selectedTab == 0) ?
                                     <View>
                                         {
                                             queryList.map((item, index) => {
