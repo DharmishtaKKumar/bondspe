@@ -301,6 +301,8 @@ export default function PersonalFinance() {
             setPageLoadingStatus(false);
         }
     };
+
+    
     // API  - Update: User Response for Quiz questions
     async function _updateQuizData() {
         setApiLoading(true);

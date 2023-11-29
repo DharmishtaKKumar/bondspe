@@ -53,7 +53,10 @@ export default function OTPInput(props) {
         } else {
             inputRef.current.focus();
         }
-    }, [props.onFocus])
+    }, [props.onFocus]);
+
+
+
 
 
     //Call back for values
@@ -118,21 +121,21 @@ export default function OTPInput(props) {
 
                     {/* Input Two */}
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        style={[Styles.height52, Styles.Width48, Styles.borderRadius12, Styles.center, Styles.marginLeft16, Styles.borderWidth2, (selected == 2 &&(inputRef.current != null && inputRef.current.isFocused())) ? Styles.borderColorBlue : Styles.borderColorGrey]}
+                        style={[Styles.height52, Styles.Width48, Styles.borderRadius12, Styles.center, Styles.marginLeft16, Styles.borderWidth2, (selected == 2 && (inputRef.current != null && inputRef.current.isFocused())) ? Styles.borderColorBlue : Styles.borderColorGrey]}
                         onPress={() => _focusFields()}>
                         {(!value.charAt(1)) ? null : <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, , Styles.paddingVertical16, Styles.textAlignCenter]} >*</Text>}
                     </TouchableOpacity>
 
                     {/* Input Three */}
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        style={[Styles.height52, Styles.Width48, Styles.borderRadius12, Styles.center, Styles.marginLeft16, Styles.borderWidth2, (selected == 3 &&(inputRef.current != null && inputRef.current.isFocused())) ? Styles.borderColorBlue : Styles.borderColorGrey]}
+                        style={[Styles.height52, Styles.Width48, Styles.borderRadius12, Styles.center, Styles.marginLeft16, Styles.borderWidth2, (selected == 3 && (inputRef.current != null && inputRef.current.isFocused())) ? Styles.borderColorBlue : Styles.borderColorGrey]}
                         onPress={() => _focusFields()}>
                         {(!value.charAt(2)) ? null : <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, , Styles.paddingVertical16, Styles.textAlignCenter]}>*</Text>}
                     </TouchableOpacity>
 
                     {/* Input Four */}
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        style={[Styles.height52, Styles.Width48, Styles.borderRadius12, Styles.center, Styles.marginLeft16, Styles.borderWidth2, (selected == 4 &&(inputRef.current != null && inputRef.current.isFocused())) ? Styles.borderColorBlue : Styles.borderColorGrey]}
+                        style={[Styles.height52, Styles.Width48, Styles.borderRadius12, Styles.center, Styles.marginLeft16, Styles.borderWidth2, (selected == 4 && (inputRef.current != null && inputRef.current.isFocused())) ? Styles.borderColorBlue : Styles.borderColorGrey]}
                         onPress={() => _focusFields()}>
                         {(!value.charAt(3)) ? null : <Text style={[Styles.textAlignCenter, Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, , Styles.paddingVertical16, Styles.textAlignCenter]}>*</Text>}
                     </TouchableOpacity>

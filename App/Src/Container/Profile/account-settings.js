@@ -60,7 +60,8 @@ export default function AccountSettings() {
 
     // focus input
     const _getFocusInput = (focused) => {
-        setFocusId(focused);
+        console.log('focused ::=>', focused);
+
         if (focused == 'old') {
             oldPinRef.current.focus();
             newPinRef.current.blur();
@@ -79,6 +80,7 @@ export default function AccountSettings() {
     // handle update OTP
     const _handleOldPin = (status, data) => {
         if (status) {
+            // setFocusId(focused);
             setOldPin(data);
             setFocusNewPin(true);
         }
@@ -122,16 +124,16 @@ export default function AccountSettings() {
     // validation function
     function _handleValidation() {
         if (oldPin.length != 4) {
-            setOldPinError('Invalid old  pin');
+            setOldPinError('Old  pin is required');
             return false;
         } else if (newPin.length != 4) {
-            setNewPinError('Invalid new pin');
-            return false;
-        } else if (newPin != confirmPin) {
-            setNewPinError('The new pin does not match the confirmed pin. Check and retry again.');
+            setNewPinError('new pin is required');
             return false;
         } else if (confirmPin.length != 4) {
-            setConfirmPinError('Invalid confirm pin');
+            setConfirmPinError('Confirm pin is required');
+            return false;
+        } else if (newPin != confirmPin) {
+            ('The confirmed pin does not match with new pin.Check and retry again.');
             return false;
         }
         return true;
@@ -260,37 +262,39 @@ export default function AccountSettings() {
 
                         <View style={[Styles.marginHorizontal16, Styles.borderRadius16, Styles.paddingVertical16, Styles.backgroundColorSmokeWhite]}>
                             {/* old pin input */}
-                            <OTPInput onChangeOTP={_handleOldPin}
+                            <OTPInput
                                 label={"Enter your old PIN*"}
                                 isMultiple={true}
-                                id={'old'}
-                                focusId={focusId}
-                                reference={oldPinRef}
+                                // id={'old'}
+                                // focusId={focusOldPin}
+                                // reference={oldPinRef}
                                 error={oldPinError}
                                 pinInvalid={clearOldPin}
-                                onFocus={_getFocusInput} />
+                                onChangeOTP={_handleOldPin} />
 
                             {/* new pin input */}
-                            <OTPInput onChangeOTP={_handleNewPin}
+                            <OTPInput
                                 label={"Set new 4 digit PIN*"}
                                 isMultiple={true}
-                                id={'new'}
-                                focusId={focusId}
-                                reference={newPinRef}
+                                // id={'new'}
+                                // focusId={focusNewPin}
+                                // reference={newPinRef}
                                 error={newPinError}
                                 pinInvalid={clearNewPin}
-                                onFocus={_getFocusInput} />
+                                onFocus={focusNewPin}
+                                onChangeOTP={_handleNewPin} />
 
                             {/* confirm pin input */}
-                            <OTPInput onChangeOTP={_handleConfirmPin}
+                            <OTPInput
                                 label={"Confirm your 4 digit PIN*"}
                                 isMultiple={true}
-                                id={'confirm'}
-                                focusId={focusId}
-                                reference={confirmPinRef}
+                                // id={'confirm'}
+                                // focusId={focusConfirmPin}
+                                // reference={confirmPinRef}
                                 error={confirmPinError}
                                 pinInvalid={clearConfirmPin}
-                                onFocus={_getFocusInput} />
+                                onFocus={focusConfirmPin}
+                                onChangeOTP={_handleConfirmPin} />
 
                             {/* update pin Button */}
                             <View style={[Styles.paddingHorizontal16]}>

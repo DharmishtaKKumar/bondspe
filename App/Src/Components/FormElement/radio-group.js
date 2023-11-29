@@ -21,9 +21,8 @@ export default function RadioGroup(props) {
     const [type, setType] = useState(props.type);
 
 
-    // 
+    // initial set data
     useEffect(() => {
-        // console.log('props data ::=>', props.data);
         setType(props.type);
         setData(props.data);
     }, [props.data, props.type]);
