@@ -40,7 +40,7 @@ export default function PersonalFinance() {
 
     // navigation declaration
     const navigation = useNavigation();
-    const isFocused= useIsFocused();
+    const isFocused = useIsFocused();
 
     const [apiLoading, setApiLoading] = useState(false);
     const [pageLoading, setPageLoadingStatus] = useState(true);
@@ -57,17 +57,17 @@ export default function PersonalFinance() {
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
-		const subscribe = navigation.addListener('focus', () => {
+        const subscribe = navigation.addListener('focus', () => {
             setPageLoadingStatus(true);
             _getQuizData();
-		})
-		return subscribe;
-	}, [isFocused]);
+        })
+        return subscribe;
+    }, [isFocused]);
 
     // Handle - annual income
     const _handleSelectAnnualIncome = (item, q_id) => {
-        let full_list= [...quizProgress];
-        let data= {
+        let full_list = [...quizProgress];
+        let data = {
             question_id: q_id,
             answer_id: item.answer_id,
             answer: item.answer
@@ -78,20 +78,20 @@ export default function PersonalFinance() {
         } else {
             full_list.push(data);
         }
-        
+
         setQuizProgress(full_list);
         setSelectedAnnualIncome(item.answer_id);
     };
 
     // Handle - outstanding loans status
     const _handleSelectOutStandingLoan = (item, q_id) => {
-        let full_list= [...quizProgress];
-        let data= {
+        let full_list = [...quizProgress];
+        let data = {
             question_id: q_id,
             answer_id: item.answer_id,
             answer: item.answer
         }
-        
+
         let index = full_list.findIndex(item => item.question_id === data.question_id);
         if (index !== -1) {
             full_list[index] = data;
@@ -105,11 +105,11 @@ export default function PersonalFinance() {
 
     // Handle - Emergency fund
     const _handleSelectEmergencyFund = (item, q_id) => {
-        let full_list= [...quizProgress];
+        let full_list = [...quizProgress];
         setEmergencyFundStatus(item);
-        
+
         if (item == 2) {
-            let data= {question_id: 4, answer: null}
+            let data = { question_id: 4, answer: null }
             let index = full_list.findIndex(item => item.question_id === data.question_id);
             if (index !== -1) {
                 full_list[index] = data;
@@ -117,7 +117,7 @@ export default function PersonalFinance() {
                 full_list.push(data);
             }
         } else {
-            let data= { question_id: 4, answer: emergencyTimePeriod }
+            let data = { question_id: 4, answer: emergencyTimePeriod }
             let index = full_list.findIndex(item => item.question_id === data.question_id);
             if (index !== -1) {
                 full_list[index] = data;
@@ -131,13 +131,13 @@ export default function PersonalFinance() {
 
     // Handle - monthly saving
     const _handleSelectMonthlySavings = (item, q_id) => {
-        let full_list= [...quizProgress];
-        let data= {
+        let full_list = [...quizProgress];
+        let data = {
             question_id: q_id,
             answer_id: item.answer_id,
             answer: item.answer
         }
-        
+
         let index = full_list.findIndex(item => item.question_id === data.question_id);
         if (index !== -1) {
             full_list[index] = data;
@@ -151,13 +151,13 @@ export default function PersonalFinance() {
 
     // Handle - relatives are financially dependent status
     const _handleDependentedRelativesStatus = (item, q_id) => {
-        let full_list= [...quizProgress];
-        let data= {
+        let full_list = [...quizProgress];
+        let data = {
             question_id: q_id,
             answer_id: item.answer_id,
             answer: item.answer
         }
-        
+
         let index = full_list.findIndex(item => item.question_id === data.question_id);
         if (index !== -1) {
             full_list[index] = data;
@@ -170,12 +170,12 @@ export default function PersonalFinance() {
     };
 
     const _handleSlider = (val, type) => {
-        let full_list= [...quizProgress];
-        let data= {
+        let full_list = [...quizProgress];
+        let data = {
             question_id: 4,
             answer: val
         }
-        
+
         let index = full_list.findIndex(item => item.question_id === data.question_id);
         if (index !== -1) {
             full_list[index] = data;
@@ -197,16 +197,16 @@ export default function PersonalFinance() {
 
     // API  - GET: Quiz questions data
     async function _getQuizData() {
-        let get= true;
-        let api= 'quiz/list-questions';
-        let params= null;
+        let get = true;
+        let api = 'quiz/list-questions';
+        let params = null;
 
         try {
-            let response= await Service(get, api, params);
-            // console.log("Quizz #### =>", JSON.stringify(response.data));
-            
+            let response = await Service(get, api, params);
+            // console.log("Quizz #### =>", JSON.stringify(response));
+
             if (response.status_code == 200) {
-                let data= response.data;
+                let data = response.data;
                 setQuestionData(data);  // update variables
 
                 const category_1 = data[0].questions.map((item, index) => {
@@ -226,7 +226,7 @@ export default function PersonalFinance() {
                         }
 
                         // update default-selected values to state variable
-                        if (defaultAnswer != null) {        
+                        if (defaultAnswer != null) {
                             if (item.question_id == 1) {    // set default value for 'annual_income_amount'
                                 setSelectedAnnualIncome(defaultAnswer.answer_id);
                             } else if (item.question_id == 2) {     // set default value for 'outstanding_loan_status'
@@ -301,24 +301,26 @@ export default function PersonalFinance() {
             setPageLoadingStatus(false);
         }
     };
+
+    
     // API  - Update: User Response for Quiz questions
     async function _updateQuizData() {
         setApiLoading(true);
-        let get= false;
-        let api= 'quiz/save-answer';
-        let params= {
+        let get = false;
+        let api = 'quiz/save-answer';
+        let params = {
             answers: quizProgress
         };
 
         try {
-            let response= await Service(get, api, params);
-            console.log("update || get || response ||", JSON.stringify(response));
+            let response = await Service(get, api, params);
+            // console.log("update || get || response ||", JSON.stringify(response));
 
             if (response.status_code == 200) {
-                Store.dispatch({type: 'RISK_PROFILLING', payload: quizProgress}); // update redux
-                
+                Store.dispatch({ type: 'RISK_PROFILLING', payload: quizProgress }); // update redux
+
                 setTimeout(() => {
-                    navigation.navigate('riskAssessment', {data: questionData}); // navigate to next screen after 300 MS
+                    navigation.navigate('riskAssessment', { data: questionData }); // navigate to next screen after 300 MS
                     setApiLoading(false);
                 }, 300);
             } else {
@@ -340,26 +342,27 @@ export default function PersonalFinance() {
 
             {/* Nav header */}
             <CustomHeader type={1}
-                label={"Risk profiling"} 
-                containerStyle={[Styles.backgroundColorMilkWhite]}/>
+                label={"Risk profiling"}
+                containerStyle={[Styles.backgroundColorMilkWhite]} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
-                
+
                 {
                     (pageLoading) ?     // fullscreen loader
                         <View style={[Styles.flexGrowOne, Styles.center]}>
                             <ActivityIndicator color={COLORS.BLUE}
                                 size={CONSTANTS.Width24} />
                         </View>
-                    :
+                        :
                         <ScrollView bounces={false}
                             overScrollMode={'never'}
                             keyboardShouldPersistTaps={'always'}
                             contentContainerStyle={Styles.flexGrowOne}
+                            style={[Styles.flexOne]}
                             showsVerticalScrollIndicator={false}>
-                            
+
                             {/* step progress card */}
                             <View style={[Styles.paddingHorizontal16, Styles.marginTop12]}>
                                 <KYCStepProgressCard totalStep={3}
@@ -367,7 +370,7 @@ export default function PersonalFinance() {
                             </View>
 
                             {/* title - quiz category_name */}
-                            <SectionTitle style={[Styles.marginTop16,Styles.marginBottom8]}
+                            <SectionTitle style={[Styles.marginTop16, Styles.marginBottom8]}
                                 title={questionData[0].name} />
 
                             {/* annual income */}
@@ -384,12 +387,12 @@ export default function PersonalFinance() {
                                 wrapperStyle={[Styles.marginTop4]}
                                 itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
                                 textStyle={[Styles.interMedium]}
-                                onSelectItem={_handleSelectAnnualIncome}/>
+                                onSelectItem={_handleSelectAnnualIncome} />
 
                             {/* outstanding loans */}
                             <RadioGroup hasPrefix={true}
                                 prefixValue={'2. '}
-                                label={questionData[0].questions[1].question} 
+                                label={questionData[0].questions[1].question}
                                 data={questionData[0].questions[1].answers}
                                 type={questionData[0].questions[1].question_id}
                                 numColumns={2}
@@ -398,84 +401,96 @@ export default function PersonalFinance() {
                                 selectedItem={outStandingLoanStatus}
                                 itemStyle={[Styles.minWidth64, Styles.marginTop8, Styles.marginBottom8, Styles.alignItemsCenter]}
                                 textStyle={[Styles.interMedium]}
-                                onSelectItem={_handleSelectOutStandingLoan}/>
-                            
-                            <RadioGroup hasPrefix={true}
-                                prefixValue={'3. '}
-                                label={questionData[0].questions[2].question}
-                                // data={questionData[0].questions[2].answers}
-                                data={OUTSTANDING_RADIO_DATA}
-                                type={questionData[0].questions[2].question_id}
-                                numColumns={2}
-                                selectedItem={emergencyFundStatus}
-                                itemStyle={[Styles.minWidth64, Styles.marginTop8, Styles.marginBottom8]}
-                                textStyle={[Styles.interMedium]}
-                                onSelectItem={_handleSelectEmergencyFund}/>
-                            
+                                onSelectItem={_handleSelectOutStandingLoan} />
+
+                            {
+                                (questionData[0].questions[2]?.question != undefined) &&
+                                <RadioGroup hasPrefix={true}
+                                    prefixValue={'3. '}
+                                    label={questionData[0].questions[2].question}
+                                    // data={questionData[0].questions[2].answers}
+                                    data={OUTSTANDING_RADIO_DATA}
+                                    type={questionData[0].questions[2]?.question_id}
+                                    numColumns={2}
+                                    selectedItem={emergencyFundStatus}
+                                    itemStyle={[Styles.minWidth64, Styles.marginTop8, Styles.marginBottom8]}
+                                    textStyle={[Styles.interMedium]}
+                                    onSelectItem={_handleSelectEmergencyFund} />
+                            }
+
+
                             {
                                 (emergencyFundStatus === 1) &&
-                                    <View style={[Styles.flexOne, Styles.marginHorizontal16, Styles.borderRadius16, Styles.padding16, Styles.marginTop16, Styles.center, Styles.backgroundColorSmokeWhite]}>
-                                        
-                                        <View style={[Styles.fullWidth, Styles.row, Styles.spaceBetween]}>
-                                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack]}>
-                                                Time period
-                                            </Text>
-                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                                {emergencyTimePeriod} {emergencyTimePeriod === 1 ? 'Month' : 'Months'}
-                                            </Text>
-                                        </View>
+                                <View style={[Styles.flexOne, Styles.marginHorizontal16, Styles.borderRadius16, Styles.padding16, Styles.marginTop16, Styles.center, Styles.backgroundColorSmokeWhite]}>
 
-                                        <CustomerSlider
-                                            min={questionData[0].questions[2].config.min_max.min}
-                                            max={questionData[0].questions[2].config.min_max.max}
-                                            values={[emergencyTimePeriod]}
-                                            // type={1}
-                                            sliderLength={CONSTANTS.Width295}
-                                            showMinMaxLabel={true}
-                                            step={1}
-                                            onValuesChange={(value) => _handleSlider(value, 1)} />
+                                    <View style={[Styles.fullWidth, Styles.row, Styles.spaceBetween]}>
+                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack]}>
+                                            Time period
+                                        </Text>
+                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
+                                            {emergencyTimePeriod} {emergencyTimePeriod === 1 ? 'Month' : 'Months'}
+                                        </Text>
                                     </View>
+
+                                    <CustomerSlider
+                                        min={questionData[0].questions[2].config.min_max.min}
+                                        max={questionData[0].questions[2].config.min_max.max}
+                                        values={[emergencyTimePeriod]}
+                                        // type={1}
+                                        sliderLength={CONSTANTS.Width295}
+                                        showMinMaxLabel={true}
+                                        step={1}
+                                        onValuesChange={(value) => _handleSlider(value, 1)} />
+                                </View>
                             }
 
                             {/* monthly Savings */}
-                            <RadioGroup hasPrefix={true}
-                                prefixValue={'4. '}
-                                label={questionData[0].questions[3].question}
-                                data={questionData[0].questions[3].answers}
-                                type={questionData[0].questions[3].question_id}
-                                itemLabel={'answer'}
-                                itemid={'answer_id'}
-                                numColumns={2}
-                                selectedItem={monthlySavings}
-                                wrapperStyle={[Styles.marginTop24]}
-                                itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
-                                textStyle={[Styles.interMedium]}
-                                onSelectItem={_handleSelectMonthlySavings}/>
-                            
+                            {
+                                (questionData[0].questions[3]?.question != undefined) &&
+                                <RadioGroup hasPrefix={true}
+                                    prefixValue={'4. '}
+                                    label={questionData[0].questions[3].question}
+                                    data={questionData[0].questions[3].answers}
+                                    type={questionData[0].questions[3].question_id}
+                                    itemLabel={'answer'}
+                                    itemid={'answer_id'}
+                                    numColumns={2}
+                                    selectedItem={monthlySavings}
+                                    wrapperStyle={[Styles.marginTop24]}
+                                    itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
+                                    textStyle={[Styles.interMedium]}
+                                    onSelectItem={_handleSelectMonthlySavings} />
+                            }
+
+
                             {/* relatives are financially dependent */}
-                            <RadioGroup hasPrefix={true}
-                                prefixValue={'5. '}
-                                label={questionData[0].questions[4].question}
-                                data={questionData[0].questions[4].answers}
-                                type={questionData[0].questions[4].question_id}
-                                itemLabel={'answer'}
-                                itemid={'answer_id'}
-                                numColumns={2}
-                                selectedItem={relativesDependented}
-                                itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
-                                textStyle={[Styles.interMedium]}
-                                onSelectItem={_handleDependentedRelativesStatus}/>
-                            
-                            {/* save button */}
-                            <View style={[Styles.marginBottom24, Styles.marginHorizontal16, Styles.marginTop32]}>
-                                <PrimaryButton label={"Save & continue"}
-                                    loading={apiLoading}
-                                    isDisabled={false}
-                                    onPress={_handleContinue} />
-                            </View>
-                    
+                            {
+                                (questionData[0].questions[4]?.question != undefined) &&
+                                <RadioGroup hasPrefix={true}
+                                    prefixValue={'5. '}
+                                    label={questionData[0].questions[4].question}
+                                    data={questionData[0].questions[4].answers}
+                                    type={questionData[0].questions[4].question_id}
+                                    itemLabel={'answer'}
+                                    itemid={'answer_id'}
+                                    numColumns={2}
+                                    selectedItem={relativesDependented}
+                                    itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
+                                    textStyle={[Styles.interMedium]}
+                                    onSelectItem={_handleDependentedRelativesStatus} />
+                            }
+
                         </ScrollView>
                 }
+
+                {/* save button */}
+                <View style={[Styles.marginBottom24, Styles.marginHorizontal16, Styles.marginTop24]}>
+                    <PrimaryButton label={"Save & continue"}
+                        loading={apiLoading}
+                        isDisabled={false}
+                        onPress={_handleContinue} />
+                </View>
+
             </KeyboardAvoidingView>
 
         </SafeAreaView>

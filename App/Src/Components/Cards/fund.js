@@ -14,6 +14,7 @@ import { useNavigation } from "@react-navigation/native";
 // manual import
 import { CONSTANTS, Styles } from '../../../Theme';
 import { Chip } from '../Chip';
+import { _formatToRupees } from '../../../Helper';
 
 export default memo(FundCard);
 function FundCard(props) {
@@ -29,6 +30,7 @@ function FundCard(props) {
     useEffect(() => {
         setData(props.data);
         setType(props.type);
+        // console.log('data...', data);
     }, [props.data]);
 
     //navigating to fund detail
@@ -37,7 +39,7 @@ function FundCard(props) {
     }
 
     // INLINE COMPONENT for the card details
-    const Details = (props) => {
+    const Details = (props, data) => {
         return (
             <View>
                 <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack]}>
@@ -47,14 +49,17 @@ function FundCard(props) {
                     {
                         (props.symbol != null) &&
                         <Text style={[Styles.fontSize12, Styles.paddingTop2, Styles.lineHeight20, Styles.interMedium, Styles.colorBlack]} >
-                            {props.symbol} {''}
+                            {props.symbol}
                         </Text>
                     }
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (props.label == `CAGR`) ? [Styles.colorGreen] : [Styles.colorBlack]]}>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4]}>
                         {props.value}
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
                             {' '}{props.year}
                         </Text>
+                    </Text>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (props.label == `CAGR`) ? [Styles.colorGreen] : [Styles.colorBlack]]}>
+                        {props.amount}
                     </Text>
                 </View>
             </View>
@@ -122,7 +127,8 @@ function FundCard(props) {
                                 <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop8, Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.alignItemsCenter]}>
                                     <Details label={'AUM'}
                                         symbol={'₹'}
-                                        value={data.fund_size} />
+                                        amount={data.fund_size} />
+                                    {/* value={_formatToRupees(String(data.fund_size))} /> */}
 
                                     <Details label={'CAGR'}     // Compound Annual Growth Rate (CAGR)
                                         value={data.returns?.returns_percentage_text}

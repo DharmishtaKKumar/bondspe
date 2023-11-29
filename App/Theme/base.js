@@ -660,9 +660,9 @@ export default StyleSheet.create({
 	colorDarkMintGreen: {
 		color: COLOURS.DARK_MINT_GREEN
 	},
-
-
-
+	colorDarkGrey: {
+		color: COLOURS.DARKGREY
+	},
 	colorDarkishGrey: {
 		color: COLOURS.DARKISH_GREY
 	},

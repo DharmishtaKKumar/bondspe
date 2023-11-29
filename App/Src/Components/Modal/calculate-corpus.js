@@ -91,7 +91,7 @@ export default function CalculateCorpusModal(props) {
     // validate field
     const validateField = () => {
         if (expenses.length == 0) {
-            setExpensesError('Retirement corpus amount is required');
+            setExpensesError('Retirement corpus is required');
             return false;
         }
         return true;
@@ -170,7 +170,7 @@ export default function CalculateCorpusModal(props) {
                                     </Text>
                                     :
                                     <Text style={[Styles.fontSize18, Styles.poppinsSemiBold, Styles.lineHeight32, Styles.colorBlack]}>
-                                        My carpus amount
+                                        My corpus amount
                                     </Text>
                             }
 

@@ -87,8 +87,8 @@ export default function RiskAssessment(props) {
                 // setting default answer by selecting the first item
                 defaultAnswer = {
                     question_id: item.question_id,
-                    answer_id: item.answers[0].answer_id,
-                    answer: item.answers[0].answer
+                    answer_id: item.answers[0]?.answer_id,
+                    answer: item.answers[0]?.answer
                 };
             } 
                
@@ -150,6 +150,7 @@ export default function RiskAssessment(props) {
                             overScrollMode={'never'}
                             keyboardShouldPersistTaps={'always'}
                             contentContainerStyle={Styles.flexGrowOne}
+                            style={[Styles.flexOne]}
                             showsVerticalScrollIndicator={false}>
 
                             {/* step progress card */}
@@ -196,7 +197,7 @@ export default function RiskAssessment(props) {
                         </ScrollView>
 
                         {/* save button */}
-                        <View style={[Styles.marginBottom24, Styles.marginHorizontal16, Styles.marginTop32]}>
+                        <View style={[Styles.marginBottom24, Styles.marginHorizontal16, Styles.marginTop24]}>
                             <PrimaryButton label={"Save & continue"}
                                 loading={apiLoading}
                                 isDisabled={false}
