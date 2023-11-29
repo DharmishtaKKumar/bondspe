@@ -186,7 +186,6 @@ export default function Home() {
         try {
             let response = await Service(get, api, params);
             // console.log("hh || home |", JSON.stringify(response));
-
             if (response.status_code == 200) {
                 let data = response.data;
                 let kyc_data = response.data.kyc;
@@ -465,7 +464,8 @@ export default function Home() {
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={_handleLearn}
                                 style={[Styles.borderRadius16, Styles.width328, Styles.marginHorizontal16, Styles.marginTop24, Styles.backgroundColorOrangeYellowLight]}>
-                                <ImageBackground source={require('../../../Assets/images/learnbg.png')}>
+                                {/* <ImageBackground source={require('../../../Assets/images/learnbg.png')}> */}
+                                <ImageBackground source={{ uri: bannerData.banner_data?.image_url }}>
                                     <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.padding16]}>
                                         <Image source={require('../../../Assets/images/learnlogo.png')}
                                             style={[Styles.heightWidth48]} />

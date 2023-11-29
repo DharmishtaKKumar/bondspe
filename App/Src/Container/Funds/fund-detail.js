@@ -81,6 +81,7 @@ function FundDetail(props) {
     const [tenure, setTenure] = useState(15);
 
 
+
     // initial set fund data
     useEffect(() => {
         _getFundDetail();
@@ -117,7 +118,6 @@ function FundDetail(props) {
 
     //handling portfolio modal visible
     const _handlePortfolioModalVisible = (status) => {
-        console.log('_handlePortfolioModalVisible', portfolioVisible);
         setPortfolioVisible(status);
     };
 
@@ -295,7 +295,6 @@ function FundDetail(props) {
 
     //INLINE component 
     const FundDetail = (props) => {
-        console.log('fundDetail props ::=>', props);
         return (
             <View style={[Styles.paddingTop16, Styles.paddingHorizontal16, Styles.borderRadius16]}>
                 <View style={[Styles.width140]}>
@@ -450,15 +449,15 @@ function FundDetail(props) {
                                 overScrollMode={'never'}
                                 renderItem={({ item, index }) => {
                                     return (
-                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            // onPress={() => _handleFundMangerModalVisible(item)}
-                                            style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
+                                        // <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        // onPress={() => _handleFundMangerModalVisible(item)}
+                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
                                             <View style={[Styles.column]}>
                                                 <Text style={[Styles.fontSize14, Styles.paddingBottom4, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlack]}>
                                                     {item}
                                                 </Text>
                                             </View>
-                                        </TouchableOpacity>
+                                        </View>
                                     )
                                 }}
                             />
@@ -561,8 +560,8 @@ function FundDetail(props) {
                                                         onPress={() => _handleTenure(item)}
                                                     >
                                                         <View style={[Styles.marginRight16, Styles.borderRadius8]}>
-                                                            <Text style={[Styles.fontSize12, Styles.lineHeight17, Styles.colorBlack, Styles.textAlignCenter, Styles.paddingHorizontal12,
-                                                            chartFilterId == item.filter_type ? [Styles.backgroundColorLightViolet] : [Styles.backgroundColorWhite], Styles.paddingVertical8, Styles.borderRadius8, Styles.poppinsRegular]}>
+                                                            <Text style={[Styles.fontSize12, Styles.lineHeight17, Styles.textAlignCenter, Styles.paddingHorizontal12,
+                                                            chartFilterId == item.filter_type ? [Styles.backgroundColorLightViolet, Styles.colorBlue, Styles.poppinsSemiBold] : [Styles.backgroundColorWhite, Styles.colorBlack, Styles.poppinsRegular], Styles.paddingVertical8, Styles.borderRadius8]}>
                                                                 {item.period}
                                                             </Text>
                                                         </View>
