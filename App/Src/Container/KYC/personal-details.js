@@ -24,7 +24,7 @@ import { KYCStepProgressCard } from '../../Components/Cards';
 import { _formatToRupees } from '../../../Helper';
 import { Service } from '../../../Service';
 import { Store } from '../../../Store';
-import { _getSignupProgress } from '../../../Helper';
+import { _getSignupProgress, _formatDate } from '../../../Helper';
 import { AmountTextInput } from '../../Components/FormElement';
 import { ActivityIndicators } from '../../Components/Activity-Indicator';
 
@@ -140,7 +140,7 @@ export default function PersonalDetails(props) {
 
     // initial get user general data
     useEffect(() => {
-        _maxDate();
+        _maxDate(18);
         _getCountry();
         let general_info = Store.getState().Reducer.USER_KYC_DATA;
         setUserGeneralData(general_info);
@@ -496,10 +496,15 @@ export default function PersonalDetails(props) {
     }
 
     // get 18 year ago date
-    function _maxDate() {
-        var eighteen_year_ago = new Date();
-        eighteen_year_ago.setTime(eighteen_year_ago.valueOf() - 18 * 365 * 24 * 60 * 60 * 1000);
-        setMaxDate(eighteen_year_ago);
+    function _maxDate(years) {
+        var today_date = new Date();
+        let d = (today_date.getUTCDate() < 10 ? '0' : '') + today_date.getUTCDate();
+        let y = today_date.getUTCFullYear() - years;
+        let m = ((today_date.getUTCMonth()) < 10 ? '0' : '') + (today_date.getUTCMonth() + 1);
+        let js_date = [d, m, y].join('-');
+        js_date = _formatDate(js_date);
+        let date = new Date(js_date + 'T00:00:00.000Z');
+        setMaxDate(date);
     }
 
 
