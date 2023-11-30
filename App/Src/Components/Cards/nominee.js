@@ -285,7 +285,7 @@ export default function NomineeCard(props) {
                     label={'Nominee name*'}
                     placeholder={'Jane Doe'}
                     value={name}
-                    autoCapitalize=''
+                    autoCapitalize='words'
                     focusId={focusId}
                     editable={true}
                     inputRef={nameRef}
@@ -387,7 +387,7 @@ export default function NomineeCard(props) {
                             label={'Guardian name*'}
                             placeholder={'John Doe '}
                             value={guardianName}
-                            autoCapitalize=''
+                            autoCapitalize='words'
                             focusId={focusId}
                             editable={true}
                             inputRef={guardianNameRef}

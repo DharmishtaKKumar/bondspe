@@ -170,7 +170,7 @@ export default function Detail(props) {
                             </ScrollView>
 
                             {/* invest now button */}
-                            <View style={[Styles.paddingHorizontal16, Styles.marginBottom16]}>
+                            <View style={[Styles.paddingHorizontal16, Styles.marginBottom16, Styles.paddingTop12]}>
                                 <PrimaryButton label={"Continue"}
                                     loading={apiLoading}
                                     onPress={_handleInvestNow} />

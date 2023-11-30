@@ -64,7 +64,6 @@ export default function Reports(props) {
         } else {
             setActiveSection([index]);
         }
-
     };
 
 

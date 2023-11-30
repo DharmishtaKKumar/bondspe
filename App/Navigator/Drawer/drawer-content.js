@@ -229,9 +229,9 @@ export default function DrawerContent({ navigation }) {
                         icon={'support'} />
 
                     {/* FAQ */}
-                    <DrawerItem label={'FAQ'}
+                    {/* <DrawerItem label={'FAQ'}
                         navigationId={'faqPage'}
-                        icon={'faq-icon'} />
+                        icon={'faq-icon'} /> */}
 
 
                     {/* Login / Signup */}

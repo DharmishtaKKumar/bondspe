@@ -373,7 +373,7 @@ export default function Portfolio(props) {
                                                             bounces={false}
                                                             overScrollMode={'never'}
                                                             style={[Styles.flexOne]}
-                                                            contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom64]}
+                                                            contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
                                                             initialNumToRender={5}
                                                             showsVerticalScrollIndicator={false}
                                                             keyExtractor={(item, i) => `key-${i}`}
