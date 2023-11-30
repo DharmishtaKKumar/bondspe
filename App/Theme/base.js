@@ -1963,7 +1963,9 @@ export default StyleSheet.create({
 	maxHeightFull80: {
 		maxHeight: CONSTANTS.FullHeight80,
 	},
-
+	maxHeightFull95: {
+		maxHeight: CONSTANTS.FullHeight95,
+	},
 	// opacity
 	opacity0: {
 		opacity: CONSTANTS.opacity0

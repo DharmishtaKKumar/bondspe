@@ -72,7 +72,7 @@ export default function BasketInfoModal(props) {
             </TouchableWithoutFeedback>
 
             <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                <View style={[Styles.flexOne,Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.paddingTop16]}>
 
                     {/* modal title and close button  */}
 

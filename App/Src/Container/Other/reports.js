@@ -57,6 +57,8 @@ export default function Reports(props) {
 
     // function - handle open & close Accordion
     function _handleAccordionHeader(content, index, id, is_active, data) {
+        setStartDate('');
+        setEndDate('');
         setActiveSection([id]);
     };
 

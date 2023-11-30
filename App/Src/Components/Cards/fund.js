@@ -30,7 +30,6 @@ function FundCard(props) {
     useEffect(() => {
         setData(props.data);
         setType(props.type);
-        // console.log('data...', data);
     }, [props.data]);
 
     //navigating to fund detail
@@ -39,7 +38,7 @@ function FundCard(props) {
     }
 
     // INLINE COMPONENT for the card details
-    const Details = (props, data) => {
+    const Details = (props) => {
         return (
             <View>
                 <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack]}>
@@ -52,13 +51,16 @@ function FundCard(props) {
                             {props.symbol}
                         </Text>
                     }
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, [(props.data === 'Risk High') ? [Styles.colorRed] : (props.data === 'Risk Moderate') ? [Styles.colorOrangeYellow] : [Styles.colorGreen]]]}>
+                        {props.cagr}
+                    </Text>
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4]}>
                         {props.value}
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
                             {' '}{props.year}
                         </Text>
                     </Text>
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (props.label == `CAGR`) ? [Styles.colorGreen] : [Styles.colorBlack]]}>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, Styles.colorBlack]}>
                         {props.amount}
                     </Text>
                 </View>
@@ -131,7 +133,8 @@ function FundCard(props) {
                                     {/* value={_formatToRupees(String(data.fund_size))} /> */}
 
                                     <Details label={'CAGR'}     // Compound Annual Growth Rate (CAGR)
-                                        value={data.returns?.returns_percentage_text}
+                                        data={data.risk}
+                                        cagr={data.returns?.returns_percentage_text}
                                         year={`(${data.returns?.tenure_text})`} />
 
                                     <View style={[Styles.heightWidth48]}>

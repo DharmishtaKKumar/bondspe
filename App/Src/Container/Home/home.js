@@ -105,6 +105,10 @@ export default function Home() {
         navigation.navigate('lifegoals');
     }
 
+    function _handleExploreNavigation() {
+        navigation.navigate('explorefund');
+    }
+
     // handle kyc card navigation
     async function _handleKyc() {
         if (kycData.status == 0) {
@@ -447,7 +451,8 @@ export default function Home() {
                                             }} />
 
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginTop16]}>
+                                            style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginTop16]}
+                                            onPress={_handleExploreNavigation}>
                                             <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
                                                 See all
                                             </Text>
