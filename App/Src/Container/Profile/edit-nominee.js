@@ -5,7 +5,6 @@
  * Version : v1.1
 */
 
-
 import React, { useState, useRef } from "react";
 import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, TouchableOpacity, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
@@ -253,6 +252,18 @@ export default function EditNominee(props) {
                 style={[Styles.backgroundColorMilkWhite, Styles.flexGrowOne]}>
 
                 <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                    <View style={[Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginTop16]}>
+                        <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
+                            Edit nominee
+                        </Text>
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}
+                            onPress={_onClose}>
+                            <Icon name={'close'}
+                                size={CONSTANTS.Width20}
+                                color={COLORS.BLACK} />
+                        </TouchableOpacity>
+                    </View>
 
                     <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.maxHeightFull95]}>
                         <View style={[Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginTop16]}>
@@ -371,8 +382,7 @@ export default function EditNominee(props) {
                     type={2}
                     status={2} // 1- Success, 2- Failure
                     kycStatus={true} // kyc complaint or not
-                    onSelect={_handleFailureModal}
-                />
+                    onSelect={_handleFailureModal} />
             }
 
             {
@@ -385,7 +395,7 @@ export default function EditNominee(props) {
 
 
             {
-                nomineeOtpModal == true &&
+                (nomineeOtpModal == true) &&
                 <VerifyOTPModal show={nomineeOtpModal}
                     type={'Nominee'}
                     loadingStatus={apiLoading}

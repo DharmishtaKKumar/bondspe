@@ -1,7 +1,7 @@
 
 /*
-    File: verify-redeem-otp.js
-    Description:  verify-redeem-otp modal 
+    File: verify-otp.js
+    Description:  verify-otp modal 
     Author URL: https://evoqins.com
     Integration: react-redux, react-native-toast-message
     Version:V1.1
@@ -148,7 +148,7 @@ export default function VerifyOTPModal(props) {
 
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
-                enabled={keyBoardOffsetHeight != 0}
+                enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
                 style={[Styles.flexOne, Styles.backgroundColorBlur]}
                 keyboardShouldPersistTaps={'always'}>
 
@@ -160,12 +160,15 @@ export default function VerifyOTPModal(props) {
                             <Text style={[Styles.fontSize18, Styles.poppinsSemiBold, Styles.lineHeight32, Styles.colorBlack]}>
                                 Enter OTP
                             </Text>
-                            <View style={[Styles.heightWidth32, Styles.borderRadius32, Styles.backgroundColorTealishBlue, Styles.center]}>
+
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}
+                                onPress={() => _onClose(true)}>
                                 <Icon name={'close'}
-                                    onPress={() => _onClose(true)}
                                     size={CONSTANTS.Width20}
                                     color={COLORS.BLACK} />
-                            </View>
+                            </TouchableOpacity>
+
                         </View>
 
                         <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.marginVertical16, Styles.paddingHorizontal16]}>
@@ -226,7 +229,7 @@ export default function VerifyOTPModal(props) {
                     </View>
                 </View>
             </KeyboardAvoidingView>
-            
+
             <Toast position='bottom'
                 bottomOffset={20}
                 config={toastConfig}
