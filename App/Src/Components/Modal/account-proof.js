@@ -32,7 +32,6 @@ export default function AccountProof(props) {
 
     // useState variables
     const [selectedId, setSelectedId] = useState(props.selectedId);
-    const [value, setValue] = useState('');
     const [modalVisible, setModalVisible] = useState(props.show);
 
     // initial select id
@@ -71,11 +70,13 @@ export default function AccountProof(props) {
                         <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack, Styles.paddingTop4]}>
                             Bank account proof
                         </Text>
-                        <Icon name={'close'}
-                            onPress={() => _onClose()}
-                            size={CONSTANTS.Width20}
-                            color={COLORS.BLACK}
-                            style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}
+                            onPress={_onClose}>
+                            <Icon name={'close'}
+                                size={CONSTANTS.Width20}
+                                color={COLORS.BLACK} />
+                        </TouchableOpacity>
                     </View>
 
                     <FlatList data={ACCOUNT_PROOF}

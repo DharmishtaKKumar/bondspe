@@ -127,7 +127,7 @@ export default function AccountSettings() {
             setOldPinError('Old  pin is required');
             return false;
         } else if (newPin.length != 4) {
-            setNewPinError('new pin is required');
+            setNewPinError('New pin is required');
             return false;
         } else if (confirmPin.length != 4) {
             setConfirmPinError('Confirm pin is required');

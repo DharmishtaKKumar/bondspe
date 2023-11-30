@@ -39,11 +39,9 @@ export default function Dropdown(props) {
 
     // initial find select id
     useEffect(() => {
-        // console.log('data ::=>', props.data);
-        // console.log('****************************', selectedId, props.data);
+        
         if (props.data != undefined) {
             let index = props.data.findIndex((item) => item.id == selectedId);
-        // console.log('index =======||::=>', index);
             if (index != -1) {
                 let temp_item = data[index]
                 if (props.type == 'country' || props.type == 'state') {
@@ -131,7 +129,7 @@ export default function Dropdown(props) {
                         selectionColor={COLORS.LAVENDER_GREY}
                         placeholderTextColor={COLORS.LAVENDER_GREY}
                         cursorColor={COLORS.PRIMARY_COLOR}
-                        style={[Styles.height52,Styles.flexOne, Styles.backgroundColorWhite, Styles.poppinsRegular, Styles.fontSize14,Styles.borderColorLiteLightGrey, Styles.colorBlack,(props.disabled) && Styles.opacity48]}
+                        style={[Styles.height52,Styles.flexOne, Styles.poppinsRegular, Styles.fontSize14,Styles.borderColorLiteLightGrey, Styles.colorBlack,(props.disabled) && Styles.opacity48]}
                         pointerEvents='none' />
 
                     <View style={[Styles.alignSelfFlexEnd, Styles.paddingVertical14]}>

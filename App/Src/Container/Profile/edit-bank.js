@@ -7,7 +7,7 @@
 
 
 import React, { useEffect, useState, useRef } from "react";
-import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, StatusBar, Platform } from "react-native";
+import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, StatusBar, Platform, TouchableOpacity } from "react-native";
 import Toast from "react-native-toast-message";
 import { useNavigation } from "@react-navigation/native";
 
@@ -84,6 +84,7 @@ export default function EditBank(props) {
         setIfscError('');
     }, [ifsc]);
 
+    // handle modal close
     const _onClose = () => {
         navigation.goBack();
     }
@@ -154,7 +155,7 @@ export default function EditBank(props) {
             // console.log('profile/bank/update responsee.....', JSON.stringify(response), params, response.data.mandate_url);
             if (response.status_code == 200) {
                 if (response.data.mandate_url != null) {
-                    console.log('response.data.mandate_url', response.data.mandate_url);
+                    // console.log('response.data.mandate_url', response.data.mandate_url);
                     navigation.navigate("webview", {
                         type: 1,
                         url: response.data.mandate_url,
@@ -182,7 +183,7 @@ export default function EditBank(props) {
     const _handleUpdate = () => {
         const is_valid = validateFields();
         if (is_valid) {
-            setApiLoading(true); 0
+            setApiLoading(true); 
             _updateBank();
         }
     }
@@ -219,11 +220,13 @@ export default function EditBank(props) {
                             <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
                                 Edit bank details
                             </Text>
-                            <Icon name={'close'}
-                                onPress={() => _onClose()}
-                                size={CONSTANTS.Width20}
-                                color={COLORS.BLACK}
-                                style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}
+                                onPress={_onClose}>
+                                <Icon name={'close'}
+                                    size={CONSTANTS.Width20}
+                                    color={COLORS.BLACK} />
+                            </TouchableOpacity>
                         </View>
 
                         <ScrollView style={[Styles.flexGrowOne]}
