@@ -24,7 +24,7 @@ import { PrimaryButton } from "../../Components/Button";
 import { CustomerSlider } from "../../Components/FormElement";
 
 
-
+// outstanding radio data
 const OUTSTANDING_RADIO_DATA = [
     {
         id: 1,
@@ -169,6 +169,7 @@ export default function PersonalFinance() {
         setRelativesDependented(item.answer_id);
     };
 
+    // handle slider
     const _handleSlider = (val, type) => {
         let full_list = [...quizProgress];
         let data = {

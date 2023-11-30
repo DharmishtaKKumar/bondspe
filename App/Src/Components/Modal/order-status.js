@@ -105,7 +105,7 @@ export default function OrderStatusModal(props) {
                             </TouchableOpacity>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _handleModal(2)}
-                                style={[Styles.width160, Styles.height48, Styles.borderWidth1, Styles.borderRadius24,
+                                style={[Styles.width160, Styles.height48,Styles.borderRadius24,
                                 Styles.center, Styles.backgroundColorBlue]}>
                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18, Styles.colorWhite, Styles.paddingVertical6]}>
                                     Home

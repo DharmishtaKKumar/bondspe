@@ -7,7 +7,7 @@
 */
 
 import React, { useEffect, useState, useRef } from "react";
-import { View, Text, Modal, TouchableWithoutFeedback, Keyboard, KeyboardAvoidingView, Platform, ScrollView } from "react-native";
+import { View, Text, Modal, TouchableWithoutFeedback, Keyboard, KeyboardAvoidingView, Platform, ScrollView, TouchableOpacity } from "react-native";
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -162,14 +162,14 @@ export default function EditGoalModal(props) {
                             <Text style={[Styles.fontSize18, Styles.poppinsSemiBold, Styles.lineHeight32, Styles.colorBlack]}>
                                 Edit details
                             </Text>
-                            <View style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}>
+
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}
+                                onPress={() => _onClose(false)}>
                                 <Icon name={'close'}
-                                    onPress={() => _onClose()}
                                     size={CONSTANTS.Width20}
-                                    color={COLORS.BLACK}/>
-
-                            </View>
-
+                                    color={COLORS.BLACK} />
+                            </TouchableOpacity>
                         </View>
 
                         <ScrollView showsVerticalScrollIndicator={false}

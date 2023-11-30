@@ -539,7 +539,7 @@ export default function GoalSummary(props) {
                     </KeyboardAvoidingView>
             }
             {
-                editModal == true &&
+                (editModal == true) &&
                 <EditGoalModal show={editModal}
                     sipAmt={sipAmount}
                     tenture={tenure}

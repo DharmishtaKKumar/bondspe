@@ -557,14 +557,14 @@ function FundDetail(props) {
                                                     <TouchableOpacity style={[Styles.row]}
                                                         activeOpacity={CONSTANTS.activeOpacity}
                                                         hitSlop={Styles.hitSlop5}
-                                                        onPress={() => _handleTenure(item)}
-                                                    >
-                                                        <View style={[Styles.marginRight16, Styles.borderRadius8]}>
-                                                            <Text style={[Styles.fontSize12, Styles.lineHeight17, Styles.textAlignCenter, Styles.paddingHorizontal12,
-                                                            chartFilterId == item.filter_type ? [Styles.backgroundColorLightViolet, Styles.colorBlue, Styles.poppinsSemiBold] : [Styles.backgroundColorWhite, Styles.colorBlack, Styles.poppinsRegular], Styles.paddingVertical8, Styles.borderRadius8]}>
-                                                                {item.period}
-                                                            </Text>
-                                                        </View>
+                                                        style={[Styles.borderRadius8, Styles.marginRight16,(chartFilterId == item.filter_type) ? Styles.backgroundColorLightViolet : Styles.backgroundColorWhite]}
+                                                        onPress={() => _handleTenure(item)}>
+
+                                                        <Text style={[Styles.fontSize12, Styles.lineHeight17, Styles.textAlignCenter, Styles.paddingHorizontal12,
+                                                        (chartFilterId == item.filter_type) ? [Styles.colorBlue, Styles.poppinsSemiBold] : [Styles.colorBlack, Styles.poppinsRegular], Styles.paddingVertical8]}>
+                                                            {item.period}
+                                                        </Text>
+
                                                     </TouchableOpacity>
                                                 )
                                             }} />
@@ -681,7 +681,7 @@ function FundDetail(props) {
             }
 
             {
-                portfolioVisible == true &&
+                (portfolioVisible == true) &&
                 <FundPortfolio title={(selectedTab == 0) ? 'Holdings' : 'Sector'}
                     data={(selectedTab == 0) ? holdingsData : sectorData}
                     show={portfolioVisible}
