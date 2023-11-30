@@ -51,7 +51,7 @@ function FundCard(props) {
                             {props.symbol}
                         </Text>
                     }
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, [(props.data === 'Risk High') ? [Styles.colorRed] : (props.data === 'Risk Moderate') ? [Styles.colorOrangeYellow] : [Styles.colorGreen]]]}>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, [(props.cagr <= 0) ? [Styles.colorRed] : [Styles.colorGreen ]]]}>
                         {props.cagr}
                     </Text>
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4]}>

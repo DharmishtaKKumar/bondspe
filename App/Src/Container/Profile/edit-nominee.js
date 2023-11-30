@@ -252,7 +252,7 @@ export default function EditNominee(props) {
                 style={[Styles.backgroundColorMilkWhite, Styles.flexGrowOne]}>
 
                 <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                    <View style={[Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginTop16]}>
+                    {/* <View style={[Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginTop16]}>
                         <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
                             Edit nominee
                         </Text>
@@ -263,10 +263,10 @@ export default function EditNominee(props) {
                                 size={CONSTANTS.Width20}
                                 color={COLORS.BLACK} />
                         </TouchableOpacity>
-                    </View>
+                    </View> */}
 
                     <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.maxHeightFull95]}>
-                        <View style={[Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginTop16]}>
+                        {/* <View style={[Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginTop16]}>
                             <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
                                 Edit nominee
                             </Text>
@@ -275,8 +275,19 @@ export default function EditNominee(props) {
                                 size={CONSTANTS.Width20}
                                 color={COLORS.BLACK}
                                 style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
+                        </View> */}
+                        <View style={[Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginTop16]}>
+                            <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
+                                Edit nominee
+                            </Text>
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}
+                                onPress={_onClose}>
+                                <Icon name={'close'}
+                                    size={CONSTANTS.Width20}
+                                    color={COLORS.BLACK} />
+                            </TouchableOpacity>
                         </View>
-
 
                         <ScrollView
                             style={[Styles.flexGrowOne]}
@@ -381,7 +392,9 @@ export default function EditNominee(props) {
                 <KYCStatusModal show={failureModal}
                     type={2}
                     status={2} // 1- Success, 2- Failure
-                    kycStatus={true} // kyc complaint or not
+                    kycStatus={false} // kyc complaint or not
+                    title={'Failed!'}
+                    description={'Your nominee details is not updated. Please try again'}
                     onSelect={_handleFailureModal} />
             }
 
@@ -389,7 +402,9 @@ export default function EditNominee(props) {
                 (successModal) &&
                 <KYCStatusModal show={successModal}
                     status={1} // 1- Success, 2- Failure
-                    kycStatus={true} // kyc complaint or not
+                    kycStatus={false} // kyc complaint or not
+                    title={'Congratulations!'}
+                    description={'Your nominee details has successfully updated.'}
                     onSelect={_handleSuccessModal} />
             }
 

@@ -147,8 +147,11 @@ export default function Unlock(props) {
 
     // handle update OTP
     const _handleNewPin = (status, data) => {
-        if (status) {
+        // console.log('data', data, status);
+        if (status == true) {
             setPin(data);
+        } else {
+            setPin('');
         }
         setPinError('');
     }

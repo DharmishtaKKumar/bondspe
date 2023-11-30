@@ -366,7 +366,7 @@ export default function EditBank(props) {
                     status={2} // 1- Success, 2- Failure
                     kycStatus={false} // kyc complaint or not
                     title={'Failed'}
-                    description={modalMessage}
+                    description={'Your bank detail is not updated. Please try again later'}
                     onSelect={_handleFailureModal}
                 />
             }
@@ -378,7 +378,7 @@ export default function EditBank(props) {
                     status={1} // 1- Success, 2- Failure
                     kycStatus={false} // kyc complaint or not
                     title={'Congratulations!'}
-                    description={modalMessage}
+                    description={'Your bank detail has successfully updated'}
                     onSelect={_handleSuccessModal}
                 />
             }
