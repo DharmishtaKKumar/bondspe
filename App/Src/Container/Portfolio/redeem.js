@@ -15,7 +15,7 @@ import Toast from 'react-native-toast-message';
 // manual import 
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { PrimaryButton } from '../../Components/Button';
-import { VerifyOTPModal, KYCStatusModal, OrderStatusModal } from '../../Components/Modal';
+import { VerifyOTPModal, OrderStatusModal } from '../../Components/Modal';
 import { Chip } from '../../Components/Chip';
 import { Service } from '../../../Service';
 import { AmountTextInput } from '../../Components/FormElement';
@@ -33,7 +33,6 @@ export default function Redeem(props) {
     // useState variable
     const [unit, setUnit] = useState(0);
     const [focusId, setFocusId] = useState('');
-    const [unitError, setUnitError] = useState('');
     const [overviewLoading, setOverviewLoading] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
     const [redeemAll, setRedeemAll] = useState(false);
@@ -47,7 +46,7 @@ export default function Redeem(props) {
     const [redeemAmount, setRedeemAmount] = useState('');
     const [redeemAmountError, setRedeemAmountError] = useState('');
     const [failureMessage, setFailureMessage] = useState('');
-    const [tostMessage, setToastMessage] = useState('');
+    const [orderId, setOrderId] = useState('');
 
     // get initial data
     useState(() => {
@@ -149,7 +148,10 @@ export default function Redeem(props) {
     function _handelOrderModal(status_type) {
         setShowOrderModal(false);
         if (status_type == 1) {
-            navigation.replace('orders', { type: type });
+            navigation.popToTop();
+            navigation.navigate('orderDetail', {
+                data: { 'order_id': orderId }
+            });
         } else {
             navigation.navigate('home');
         }
@@ -176,7 +178,7 @@ export default function Redeem(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            // console.log('goal/redeem-overview', response, data.redeemable_amoun);
+            console.log('goal/redeem-overview', response);
             if (response.status_code == 200) {
                 setData(response.data);
                 setOverviewLoading(false);
@@ -198,7 +200,7 @@ export default function Redeem(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            // console.log('mf/redeem-overview', response, data.redeemable_amoun);
+            console.log('mf/redeem-overview', response);
             if (response.status_code == 200) {
                 setData(response.data);
                 setOverviewLoading(false);
@@ -226,6 +228,7 @@ export default function Redeem(props) {
             console.log("response | redeem =>", { params }, JSON.stringify(response));
 
             if (response.status_code == 200) {
+                setOrderId(response.data.order_id);
                 setOrderStatus(true); // Order success
             } else {
                 setFailureMessage(response.message); // Failure message 
@@ -254,8 +257,10 @@ export default function Redeem(props) {
         }
         try {
             let response = await Service(is_get, api, params);
+            console.log('fund redeem ::=>', response);
 
             if (response.status_code == 200) {
+                setOrderId(response.data.order_id);
                 setOrderStatus(true); // Order success
             } else {
                 setFailureMessage(response.message); // Failure message 
@@ -316,146 +321,145 @@ export default function Redeem(props) {
                                 size={CONSTANTS.Width24} />
                         </View>
                         :
-                        <View>
-                            <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                                <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.maxHeightFull95]}>
+                        <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                            <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.maxHeightFull95]}>
 
-                                    {/* title and close button */}
-                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
-                                        <Text style={[Styles.fontSize18, Styles.poppinsSemiBold, Styles.lineHeight32, Styles.colorBlack]}>
-                                            Redeem
-                                        </Text>
-                                        <View style={[Styles.heightWidth32, Styles.borderRadius32, Styles.backgroundColorTealishBlue, Styles.center]}>
-                                            <Icon name={'close'}
-                                                onPress={() => _handelClose()}
-                                                size={CONSTANTS.Width20}
-                                                color={COLORS.BLACK} />
-                                        </View>
+                                {/* title and close button */}
+                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
+                                    <Text style={[Styles.fontSize18, Styles.poppinsSemiBold, Styles.lineHeight32, Styles.colorBlack]}>
+                                        Redeem
+                                    </Text>
+                                    <View style={[Styles.heightWidth32, Styles.borderRadius32, Styles.backgroundColorTealishBlue, Styles.center]}>
+                                        <Icon name={'close'}
+                                            onPress={() => _handelClose()}
+                                            size={CONSTANTS.Width20}
+                                            color={COLORS.BLACK} />
                                     </View>
-                                    <ScrollView bounces={false}
-                                        overScrollMode={'never'}
-                                        keyboardShouldPersistTaps={'always'}
-                                        contentContainerStyle={Styles.flexGrowOne}
-                                        showsVerticalScrollIndicator={false}>
-
-
-                                        <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16]}>
-
-                                            <View style={[Styles.row, (type == 'Goal' || type == 'Basket') && Styles.alignItemsCenter]}>
-                                                {/* image */}
-                                                <Image source={{ uri: data.icon }}
-                                                    style={[Styles.heightWidth44, Styles.borderRadius8]}
-                                                    resizeMode='contain' />
-
-                                                {/* title */}
-                                                <View style={[Styles.marginHorizontal8, { flex: 1 }]}>
-                                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}>
-                                                        {data.name}
-                                                    </Text>
-
-                                                    {
-                                                        (type == "Fund") &&
-                                                        <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14]}>
-                                                            <Chip
-                                                                name={'Equity'}
-                                                                disabled={true} />
-                                                            <View style={[Styles.marginLeft8]}>
-                                                                <Chip
-                                                                    name={'Small cap'}
-                                                                    disabled={true} />
-                                                            </View>
-                                                        </View>
-                                                    }
-
-                                                </View>
-                                            </View>
-
-                                            {/* unit and approx. value  */}
-                                            <View style={[Styles.row, Styles.spaceBetween, (type == 'Goal' || type == 'Basket') ? Styles.paddingTop16 : Styles.paddingTop8]}>
-                                                <Details title={'Units'}
-                                                    value={data.units} />
-                                                <View style={[Styles.paddingLeft52]}>
-                                                    <Details title={'Approx.value'}
-                                                        symbol={`₹`}
-                                                        value={data.redeemable_amount} />
-                                                </View>
-                                            </View>
-                                            <View style={[Styles.paddingTop16]}>
-                                                <Details title={'Redemption time'}
-                                                    value={'T+3 working days'} />
-                                            </View>
-                                        </View>
-
-                                        {/* units to redeem input */}
-                                        <View style={[Styles.marginTop16]}>
-                                            <AmountTextInput id={'redeemAmount'}
-                                                label={'Amount to redeem'}
-                                                placeHolder={'1,000'}
-                                                type={1}
-                                                value={redeemAmount}
-                                                autoCapitalize='none'
-                                                focusId={focusId}
-                                                editable={redeemAll == false}
-                                                inputRef={redeemAmountRef}
-                                                placeholderTextColor={COLORS.LIGHT_GREY}
-                                                returnKeyType={'done'}
-                                                keyboardType={'number-pad'}
-                                                secureTextEntry={false}
-                                                autoCompleteType={'off'}
-                                                selectionColor={COLORS.GREY}
-                                                error={redeemAmountError}
-                                                maxLength={8}
-                                                approxInput={true}
-                                                approxValue={unit}
-                                                onFocus={() => _onFocusAnimation('redeemAmount')}
-                                                onEndEditing={() => _onBlurAnimation()}
-                                                onChangeText={(value) => {
-                                                    setRedeemAmount(value);
-                                                }} />
-                                        </View>
-
-                                        {/* redeem all units radio button */}
-                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom24]}>
-                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                onPress={_handleRedeemAll}
-                                                disabled={(data.redeemable_amount <= 0) && true}>
-                                                <Icon name={(redeemAll) ? 'box-check' : 'box-uncheck'}
-                                                    size={CONSTANTS.Width24}
-                                                    color={(redeemAll) ? COLORS.BLUE : (redeemAllError) ? COLORS.RED : COLORS.LIVER}
-                                                    style={[Styles.width24]} />
-                                            </TouchableOpacity>
-
-                                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack, Styles.marginLeft8]}>
-                                                Redeem all
-                                            </Text>
-                                        </View>
-
-                                        <View style={[Styles.row, Styles.backgroundColorLightOrange, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingVertical8, Styles.marginBottom38]}>
-                                            <Icon name={'info-circle'}
-                                                size={CONSTANTS.Width20}
-                                                color={COLORS.GOLDEN_ORANGE}
-                                                style={[Styles.marginRight8]} />
-                                            <Text style={[Styles.width272, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorGoldenOrange]}>
-                                                As we don't support immediate withdrawal, your request will be sent to your concerned financial advisor. Once the admin confirms, the order will be triggered.
-                                                OTP is required for withdrawal.
-                                            </Text>
-                                        </View>
-
-
-                                    </ScrollView>
-
-                                    <View style={[Styles.paddingTop8]}>
-                                        <PrimaryButton type={1}
-                                            label={"Request OTP"}
-                                            loading={apiLoading}
-                                            isDisabled={(data.redeemable_amount <= 0) && true}
-                                            onPress={_handleRequestOtp} />
-                                    </View>
-
                                 </View>
-                            </View>
+                                <ScrollView bounces={false}
+                                    overScrollMode={'never'}
+                                    keyboardShouldPersistTaps={'always'}
+                                    contentContainerStyle={Styles.flexGrowOne}
+                                    showsVerticalScrollIndicator={false}>
 
+
+                                    <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16]}>
+
+                                        <View style={[Styles.row, (type == 'Goal' || type == 'Basket') && Styles.alignItemsCenter]}>
+                                            {/* image */}
+                                            <Image source={{ uri: data.icon }}
+                                                style={[Styles.heightWidth44, Styles.borderRadius8]}
+                                                resizeMode='contain' />
+
+                                            {/* title */}
+                                            <View style={[Styles.marginHorizontal8, { flex: 1 }]}>
+                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}>
+                                                    {data.name}
+                                                </Text>
+
+                                                {
+                                                    (type == "Fund") &&
+                                                    <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14]}>
+                                                        <Chip
+                                                            name={'Equity'}
+                                                            disabled={true} />
+                                                        <View style={[Styles.marginLeft8]}>
+                                                            <Chip
+                                                                name={'Small cap'}
+                                                                disabled={true} />
+                                                        </View>
+                                                    </View>
+                                                }
+
+                                            </View>
+                                        </View>
+
+                                        {/* unit and approx. value  */}
+                                        <View style={[Styles.row, Styles.spaceBetween, (type == 'Goal' || type == 'Basket') ? Styles.paddingTop16 : Styles.paddingTop8]}>
+                                            <Details title={'Units'}
+                                                value={data.units} />
+                                            <View style={[Styles.paddingLeft52]}>
+                                                <Details title={'Approx.value'}
+                                                    symbol={`₹`}
+                                                    value={data.redeemable_amount} />
+                                            </View>
+                                        </View>
+                                        <View style={[Styles.paddingTop16]}>
+                                            <Details title={'Redemption time'}
+                                                value={'T+3 working days'} />
+                                        </View>
+                                    </View>
+
+                                    {/* units to redeem input */}
+                                    <View style={[Styles.marginTop16]}>
+                                        <AmountTextInput id={'redeemAmount'}
+                                            label={'Amount to redeem'}
+                                            placeHolder={'1,000'}
+                                            type={1}
+                                            value={redeemAmount}
+                                            autoCapitalize='none'
+                                            focusId={focusId}
+                                            editable={redeemAll == false}
+                                            inputRef={redeemAmountRef}
+                                            placeholderTextColor={COLORS.LIGHT_GREY}
+                                            returnKeyType={'done'}
+                                            keyboardType={'number-pad'}
+                                            secureTextEntry={false}
+                                            autoCompleteType={'off'}
+                                            selectionColor={COLORS.GREY}
+                                            error={redeemAmountError}
+                                            maxLength={8}
+                                            approxInput={true}
+                                            approxValue={unit}
+                                            onFocus={() => _onFocusAnimation('redeemAmount')}
+                                            onEndEditing={() => _onBlurAnimation()}
+                                            onChangeText={(value) => {
+                                                setRedeemAmount(value);
+                                            }} />
+                                    </View>
+
+                                    {/* redeem all units radio button */}
+                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom24]}>
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            onPress={_handleRedeemAll}
+                                            disabled={(data.redeemable_amount <= 0) && true}>
+                                            <Icon name={(redeemAll) ? 'box-check' : 'box-uncheck'}
+                                                size={CONSTANTS.Width24}
+                                                color={(redeemAll) ? COLORS.BLUE : (redeemAllError) ? COLORS.RED : COLORS.LIVER}
+                                                style={[Styles.width24]} />
+                                        </TouchableOpacity>
+
+                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack, Styles.marginLeft8]}>
+                                            Redeem all
+                                        </Text>
+                                    </View>
+
+                                    <View style={[Styles.row, Styles.backgroundColorLightOrange, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingVertical8, Styles.marginBottom38]}>
+                                        <Icon name={'info-circle'}
+                                            size={CONSTANTS.Width20}
+                                            color={COLORS.GOLDEN_ORANGE}
+                                            style={[Styles.marginRight8]} />
+                                        <Text style={[Styles.width272, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorGoldenOrange]}>
+                                            As we don't support immediate withdrawal, your request will be sent to your concerned financial advisor. Once the admin confirms, the order will be triggered.
+                                            OTP is required for withdrawal.
+                                        </Text>
+                                    </View>
+
+
+                                </ScrollView>
+
+                                <View style={[Styles.paddingTop8, Styles.paddingBottom16]}>
+                                    <PrimaryButton type={1}
+                                        label={"Request OTP"}
+                                        loading={apiLoading}
+                                        isDisabled={(data.redeemable_amount <= 0) && true}
+                                        onPress={_handleRequestOtp} />
+                                </View>
+
+                            </View>
                         </View>
+
+
                 }
             </KeyboardAvoidingView>
 

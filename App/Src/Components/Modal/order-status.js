@@ -100,7 +100,7 @@ export default function OrderStatusModal(props) {
                                 style={[Styles.width160, Styles.height48, Styles.borderWidth1,
                                 Styles.borderRadius24, Styles.borderColorTealishBlue, Styles.center]}>
                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18, Styles.colorBlack, Styles.paddingVertical6]}>
-                                    {(type == 6) ? 'View SIP' : 'View orders'}
+                                    {(type == 6) ? 'View SIP' : 'View order'}
                                 </Text>
                             </TouchableOpacity>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}

@@ -18,6 +18,7 @@ import { CustomTextInput, RadioGroup } from "../../Components/FormElement";
 import { KYCStatusModal } from "../../Components/Modal";
 import { Service } from "../../../Service";
 import { Store } from "../../../Store";
+import { Statusbar } from "../../Components/Banner";
 
 // joint type data
 const JOINT_ACCOUNT_TYPE = [
@@ -157,7 +158,7 @@ export default function EditBank(props) {
                 if (response.data.mandate_url != null) {
                     // console.log('response.data.mandate_url', response.data.mandate_url);
                     navigation.navigate("webview", {
-                        type: 1,
+                        type: 2,
                         url: response.data.mandate_url,
                         title: 'Create bank mandate',
                     });
@@ -183,7 +184,7 @@ export default function EditBank(props) {
     const _handleUpdate = () => {
         const is_valid = validateFields();
         if (is_valid) {
-            setApiLoading(true); 
+            setApiLoading(true);
             _updateBank();
         }
     }
