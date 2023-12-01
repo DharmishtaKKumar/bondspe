@@ -72,7 +72,7 @@ export default function PersonalFinance() {
             answer_id: item.answer_id,
             answer: item.answer
         }
-        let index = full_list.findIndex(item => item.question_id === data.question_id);
+        let index = full_list.findIndex(item => item?.question_id === data.question_id);
         if (index !== -1) {
             full_list[index] = data;
         } else {
@@ -92,7 +92,7 @@ export default function PersonalFinance() {
             answer: item.answer
         }
 
-        let index = full_list.findIndex(item => item.question_id === data.question_id);
+        let index = full_list.findIndex(item => item?.question_id === data.question_id);
         if (index !== -1) {
             full_list[index] = data;
         } else {
@@ -110,7 +110,7 @@ export default function PersonalFinance() {
 
         if (item == 2) {
             let data = { question_id: 4, answer: null }
-            let index = full_list.findIndex(item => item.question_id === data.question_id);
+            let index = full_list.findIndex(item => item?.question_id === data.question_id);
             if (index !== -1) {
                 full_list[index] = data;
             } else {
@@ -118,7 +118,7 @@ export default function PersonalFinance() {
             }
         } else {
             let data = { question_id: 4, answer: emergencyTimePeriod }
-            let index = full_list.findIndex(item => item.question_id === data.question_id);
+            let index = full_list.findIndex(item => item?.question_id === data.question_id);
             if (index !== -1) {
                 full_list[index] = data;
             } else {
@@ -177,7 +177,7 @@ export default function PersonalFinance() {
             answer: val
         }
 
-        let index = full_list.findIndex(item => item.question_id === data.question_id);
+        let index = full_list.findIndex(item => item?.question_id === data.question_id);
         if (index !== -1) {
             full_list[index] = data;
         } else {
@@ -204,7 +204,7 @@ export default function PersonalFinance() {
 
         try {
             let response = await Service(get, api, params);
-            // console.log("Quizz #### =>", JSON.stringify(response));
+            console.log("Quizz #### =>", JSON.stringify(response));
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -303,7 +303,7 @@ export default function PersonalFinance() {
         }
     };
 
-    
+
     // API  - Update: User Response for Quiz questions
     async function _updateQuizData() {
         setApiLoading(true);
@@ -313,9 +313,10 @@ export default function PersonalFinance() {
             answers: quizProgress
         };
 
+        console.log('params', params);
         try {
             let response = await Service(get, api, params);
-            // console.log("update || get || response ||", JSON.stringify(response));
+            console.log("update || get || response ||", JSON.stringify(response), params);
 
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'RISK_PROFILLING', payload: quizProgress }); // update redux
@@ -404,20 +405,20 @@ export default function PersonalFinance() {
                                 textStyle={[Styles.interMedium]}
                                 onSelectItem={_handleSelectOutStandingLoan} />
 
-                            {
-                                (questionData[0].questions[2]?.question != undefined) &&
-                                <RadioGroup hasPrefix={true}
-                                    prefixValue={'3. '}
-                                    label={questionData[0].questions[2].question}
-                                    // data={questionData[0].questions[2].answers}
-                                    data={OUTSTANDING_RADIO_DATA}
-                                    type={questionData[0].questions[2]?.question_id}
-                                    numColumns={2}
-                                    selectedItem={emergencyFundStatus}
-                                    itemStyle={[Styles.minWidth64, Styles.marginTop8, Styles.marginBottom8]}
-                                    textStyle={[Styles.interMedium]}
-                                    onSelectItem={_handleSelectEmergencyFund} />
-                            }
+                            {/* {
+                                (questionData[0].questions[2]?.question != undefined) && */}
+                            <RadioGroup hasPrefix={true}
+                                prefixValue={'3. '}
+                                label={questionData[0].questions[2].question}
+                                // data={questionData[0].questions[2].answers}
+                                data={OUTSTANDING_RADIO_DATA}
+                                type={questionData[0].questions[2]?.question_id}
+                                numColumns={2}
+                                selectedItem={emergencyFundStatus}
+                                itemStyle={[Styles.minWidth64, Styles.marginTop8, Styles.marginBottom8]}
+                                textStyle={[Styles.interMedium]}
+                                onSelectItem={_handleSelectEmergencyFund} />
+                            {/* } */}
 
 
                             {
@@ -446,40 +447,40 @@ export default function PersonalFinance() {
                             }
 
                             {/* monthly Savings */}
-                            {
-                                (questionData[0].questions[3]?.question != undefined) &&
-                                <RadioGroup hasPrefix={true}
-                                    prefixValue={'4. '}
-                                    label={questionData[0].questions[3].question}
-                                    data={questionData[0].questions[3].answers}
-                                    type={questionData[0].questions[3].question_id}
-                                    itemLabel={'answer'}
-                                    itemid={'answer_id'}
-                                    numColumns={2}
-                                    selectedItem={monthlySavings}
-                                    wrapperStyle={[Styles.marginTop24]}
-                                    itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
-                                    textStyle={[Styles.interMedium]}
-                                    onSelectItem={_handleSelectMonthlySavings} />
-                            }
+                            {/* {
+                                (questionData[0].questions[3]?.question != undefined) && */}
+                            <RadioGroup hasPrefix={true}
+                                prefixValue={(questionData[0].questions[3]?.question) && '4. '}
+                                label={questionData[0].questions[3]?.question}
+                                data={questionData[0].questions[3]?.answers}
+                                type={questionData[0].questions[3]?.question_id}
+                                itemLabel={'answer'}
+                                itemid={'answer_id'}
+                                numColumns={2}
+                                selectedItem={monthlySavings}
+                                wrapperStyle={[Styles.marginTop24]}
+                                itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
+                                textStyle={[Styles.interMedium]}
+                                onSelectItem={_handleSelectMonthlySavings} />
+                            {/* } */}
 
 
                             {/* relatives are financially dependent */}
-                            {
-                                (questionData[0].questions[4]?.question != undefined) &&
-                                <RadioGroup hasPrefix={true}
-                                    prefixValue={'5. '}
-                                    label={questionData[0].questions[4].question}
-                                    data={questionData[0].questions[4].answers}
-                                    type={questionData[0].questions[4].question_id}
-                                    itemLabel={'answer'}
-                                    itemid={'answer_id'}
-                                    numColumns={2}
-                                    selectedItem={relativesDependented}
-                                    itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
-                                    textStyle={[Styles.interMedium]}
-                                    onSelectItem={_handleDependentedRelativesStatus} />
-                            }
+                            {/* {
+                                (questionData[0].questions[4]?.question != undefined) && */}
+                            <RadioGroup hasPrefix={true}
+                                prefixValue={(questionData[0].questions[4]?.question) && '5. '}
+                                label={questionData[0].questions[4]?.question}
+                                data={questionData[0].questions[4]?.answers}
+                                type={questionData[0].questions[4]?.question_id}
+                                itemLabel={'answer'}
+                                itemid={'answer_id'}
+                                numColumns={2}
+                                selectedItem={relativesDependented}
+                                itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
+                                textStyle={[Styles.interMedium]}
+                                onSelectItem={_handleDependentedRelativesStatus} />
+                            {/* } */}
 
                         </ScrollView>
                 }
