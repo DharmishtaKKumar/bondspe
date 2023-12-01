@@ -340,7 +340,7 @@ export default function EditBank(props) {
                             <View style={[Styles.paddingRight8, Styles.flexOne]}>
                                 <SecondaryButton
                                     label={'Cancel'}
-                                    loading={apiLoading}
+                                    loading={false}
                                     isDisabled={false}
                                     onPress={_onClose} />
                             </View>

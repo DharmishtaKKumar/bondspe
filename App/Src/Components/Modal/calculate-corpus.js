@@ -8,7 +8,7 @@
 */
 
 import React, { useEffect, useState } from "react";
-import { View, Text, Modal, TouchableWithoutFeedback, Image, Keyboard, KeyboardAvoidingView, Platform, ScrollView } from "react-native";
+import { View, Text, Modal, TouchableWithoutFeedback, Image, Keyboard, KeyboardAvoidingView, Platform, ScrollView,TouchableOpacity} from "react-native";
 import Toast from "react-native-toast-message";
 import { useNavigation } from "@react-navigation/native";
 
@@ -174,12 +174,14 @@ export default function CalculateCorpusModal(props) {
                                     </Text>
                             }
 
-                            <View style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}>
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}
+                                onPress={() => _onClose(false)}>
                                 <Icon name={'close'}
                                     size={CONSTANTS.Width20}
-                                    color={COLORS.BLACK}
-                                    onPress={() => _onClose(false)} />
-                            </View>
+                                    color={COLORS.BLACK} />
+                            </TouchableOpacity>
+
                         </View>
                         <ScrollView showsVerticalScrollIndicator={false}
                             scrollEnabled={true}
