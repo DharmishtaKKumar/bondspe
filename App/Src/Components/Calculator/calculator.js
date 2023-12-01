@@ -354,7 +354,7 @@ function Calculator(props) {
                                 {(props.type == 3) ? 'Time period' : 'Tenure'}
                             </Text>
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                {(selectedTab == 0) ? ((sipTenure == 1) ? sipTenure + 'Y' : sipTenure + 'Yrs') : ((lumpsumTenure == 1) ? lumpsumTenure + 'Y' : lumpsumTenure + 'Yrs')}
+                                {(selectedTab == 0) ? ((sipTenure == 1) ? sipTenure + ' Y' : sipTenure + ' Yrs') : ((lumpsumTenure == 1) ? lumpsumTenure + ' Y' : lumpsumTenure + ' Yrs')}
                             </Text>
                         </View>
                         <CustomerSlider
