@@ -302,6 +302,7 @@ export default function InvestmentSummary(props) {
 
     // function - handle invest sip 
     function _handleInvestSip() {
+        console.log('_handleInvestSip');
         const is_valid = validateField();
 
         if (is_valid == true) {
@@ -372,6 +373,7 @@ export default function InvestmentSummary(props) {
 
     // API : Get Goal summary data
     async function _getGoalSummary(id) {
+        console.log('goal');
         let is_get = false;
         let api = 'goal/summary';
         let params = {
@@ -385,8 +387,8 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            // console.log(api, 'response |', response);
-            // console.log(" res ||", JSON.stringify(response));
+            console.log(api, 'response |', response);
+            console.log(" res ||", JSON.stringify(response), params);
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -426,6 +428,7 @@ export default function InvestmentSummary(props) {
 
     // API : Get Basket summary data
     async function _getBasketSummary(id) {
+        console.log('basket');
         let is_get = false;
         let api = 'baskets/summary';
         let params = {
@@ -478,6 +481,7 @@ export default function InvestmentSummary(props) {
 
     // API : Get Fund summary data
     async function _getMFSummary(id) {
+        console.log('funddd');
         let is_get = false;
         let api = 'mf/summary';
         let params = {
@@ -528,6 +532,7 @@ export default function InvestmentSummary(props) {
 
     // API - check mandate-url
     async function _checkMandate() {
+        console.log('mandate checking');
         console.log('check mandate api call');
         let get = false;
         let api = 'mandate/check';
@@ -536,6 +541,7 @@ export default function InvestmentSummary(props) {
         };
         try {
             let response = await Service(get, api, params);
+            console.log('manadate response', response, params);
             if (response.status_code == 200) {
                 if (response.data.mandate_url != null) {
                     navigation.navigate("webview", {
@@ -582,6 +588,7 @@ export default function InvestmentSummary(props) {
 
     // API - set goal
     async function _setGoalInvestment() {
+        console.log('goal investment');
         let lumpsum_amount = { amount: lumpsum ? lumpsum : null };
         let sip_amount = { amount: sip ? sip : null, date: sipDate };
         params = {
@@ -598,7 +605,7 @@ export default function InvestmentSummary(props) {
         }
         try {
             let response = await _setGoal(params);
-            // console.log("par ||=>", { params }, JSON.stringify(response));
+            console.log("par ||=>", { params }, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 _investInGoal() // calling invest goal api
@@ -616,6 +623,7 @@ export default function InvestmentSummary(props) {
 
     // API - set goal
     async function _investInGoal() {
+        console.log('');
         let lumpsum_amount = lumpsum ? { amount: lumpsum } : null;
         let sip_amount = sip ? {
             amount: sip,
@@ -639,7 +647,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log("invest in goal ||", { params }, JSON.stringify(response));
+            console.log("invest in goal ||", { params }, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
@@ -688,7 +696,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log('RES | FUND |', {params}, JSON.stringify(response));
+            console.log('RES | FUND |', {params}, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {

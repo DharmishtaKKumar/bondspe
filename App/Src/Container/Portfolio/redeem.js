@@ -85,6 +85,7 @@ export default function Redeem(props) {
         } else {
             setUnit(0);
         }
+        console.log('redeem amount', redeemAmount);
     }, [redeemAmount]);
 
     // clear unit error
@@ -175,7 +176,7 @@ export default function Redeem(props) {
 
         try {
             let response = await Service(is_get, api, params);
-
+            // console.log('goal/redeem-overview', response, data.redeemable_amoun);
             if (response.status_code == 200) {
                 setData(response.data);
                 setOverviewLoading(false);
@@ -197,7 +198,7 @@ export default function Redeem(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-
+            // console.log('mf/redeem-overview', response, data.redeemable_amoun);
             if (response.status_code == 200) {
                 setData(response.data);
                 setOverviewLoading(false);
@@ -316,27 +317,27 @@ export default function Redeem(props) {
                         </View>
                         :
                         <View>
-                            <ScrollView bounces={false}
-                                overScrollMode={'never'}
-                                keyboardShouldPersistTaps={'always'}
-                                contentContainerStyle={Styles.flexGrowOne}
-                                showsVerticalScrollIndicator={false}>
+                            <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                                <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.maxHeightFull95]}>
 
-                                <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                                    <View style={[Styles.backgroundColorWhite, Styles.padding16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
-
-                                        {/* title and close button */}
-                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
-                                            <Text style={[Styles.fontSize18, Styles.poppinsSemiBold, Styles.lineHeight32, Styles.colorBlack]}>
-                                                Redeem
-                                            </Text>
-                                            <View style={[Styles.heightWidth32, Styles.borderRadius32, Styles.backgroundColorTealishBlue, Styles.center]}>
-                                                <Icon name={'close'}
-                                                    onPress={() => _handelClose()}
-                                                    size={CONSTANTS.Width20}
-                                                    color={COLORS.BLACK} />
-                                            </View>
+                                    {/* title and close button */}
+                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
+                                        <Text style={[Styles.fontSize18, Styles.poppinsSemiBold, Styles.lineHeight32, Styles.colorBlack]}>
+                                            Redeem
+                                        </Text>
+                                        <View style={[Styles.heightWidth32, Styles.borderRadius32, Styles.backgroundColorTealishBlue, Styles.center]}>
+                                            <Icon name={'close'}
+                                                onPress={() => _handelClose()}
+                                                size={CONSTANTS.Width20}
+                                                color={COLORS.BLACK} />
                                         </View>
+                                    </View>
+                                    <ScrollView bounces={false}
+                                        overScrollMode={'never'}
+                                        keyboardShouldPersistTaps={'always'}
+                                        contentContainerStyle={Styles.flexGrowOne}
+                                        showsVerticalScrollIndicator={false}>
+
 
                                         <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16]}>
 
@@ -416,7 +417,8 @@ export default function Redeem(props) {
                                         {/* redeem all units radio button */}
                                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom24]}>
                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                onPress={_handleRedeemAll}>
+                                                onPress={_handleRedeemAll}
+                                                disabled={(data.redeemable_amount <= 0) && true}>
                                                 <Icon name={(redeemAll) ? 'box-check' : 'box-uncheck'}
                                                     size={CONSTANTS.Width24}
                                                     color={(redeemAll) ? COLORS.BLUE : (redeemAllError) ? COLORS.RED : COLORS.LIVER}
@@ -439,40 +441,42 @@ export default function Redeem(props) {
                                             </Text>
                                         </View>
 
-                                        {/* verify redeem otp modal */}
-                                        {
-                                            (showModal) &&
-                                            <VerifyOTPModal show={showModal}
-                                                type={type == 'Fund' ? 'MF' : type}   // type of investment
-                                                loadingStatus={apiLoading}
-                                                onClose={_handleModal}
-                                                onPress={_handleRedeemOtpModal} />
-                                        }
 
-                                        {/* payment status modal */}
-                                        {
-                                            (showOrderModal) &&
-                                            <OrderStatusModal type={(orderStatus == true) ? 4 : 5}
-                                                show={showOrderModal}
-                                                message={(orderStatus == false) && failureMessage}
-                                                onClose={_handelOrderModal} />
-                                        }
+                                    </ScrollView>
+
+                                    <View style={[Styles.paddingTop8]}>
+                                        <PrimaryButton type={1}
+                                            label={"Request OTP"}
+                                            loading={apiLoading}
+                                            isDisabled={(data.redeemable_amount <= 0) && true}
+                                            onPress={_handleRequestOtp} />
                                     </View>
-                                </View>
 
-                            </ScrollView>
-                            <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16]}>
-                                <PrimaryButton type={1}
-                                    label={"Request OTP"}
-                                    loading={apiLoading}
-                                    isDisabled={false}
-                                    onPress={_handleRequestOtp} />
+                                </View>
                             </View>
+
                         </View>
                 }
             </KeyboardAvoidingView>
 
+            {/* verify redeem otp modal */}
+            {
+                (showModal) &&
+                <VerifyOTPModal show={showModal}
+                    type={type == 'Fund' ? 'MF' : type}   // type of investment
+                    loadingStatus={apiLoading}
+                    onClose={_handleModal}
+                    onPress={_handleRedeemOtpModal} />
+            }
 
+            {/* payment status modal */}
+            {
+                (showOrderModal) &&
+                <OrderStatusModal type={(orderStatus == true) ? 4 : 5}
+                    show={showOrderModal}
+                    message={(orderStatus == false) && failureMessage}
+                    onClose={_handelOrderModal} />
+            }
         </SafeAreaView >
     )
 }
