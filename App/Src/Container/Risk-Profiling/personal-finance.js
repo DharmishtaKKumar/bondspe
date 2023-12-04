@@ -211,7 +211,7 @@ export default function PersonalFinance() {
 
         try {
             let response = await Service(get, api, params);
-            // console.log("update || get || response ||", JSON.stringify(response));
+            console.log("update || get || response ||", JSON.stringify(response), params);
 
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'RISK_PROFILLING', payload: selectedAnswers }); // update redux
