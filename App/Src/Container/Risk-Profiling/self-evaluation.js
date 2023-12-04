@@ -63,7 +63,7 @@ export default function SelfEvaluation(props) {
         let data= props.route.params?.data;
         setQuestionData(data); 
 
-        const category_3 = data[2].questions.map((item, index) => {
+        const category_3 = data[1].questions.map((item, index) => {
             let defaultAnswer = null;
 
             // loop to get selected answer for the item
@@ -85,11 +85,11 @@ export default function SelfEvaluation(props) {
                 }
             } else {
                 if (item.question_id == 9) {    // set default value for 'annual_income_amount'
-                    setSelectedRate(data[2].questions['0'].answers[3].answer_id);
+                    setSelectedRate(data[1].questions['0'].answers[3].answer_id);
                     defaultAnswer = {
                         question_id: item.question_id,
-                        answer_id: data[2].questions['0'].answers[3].answer_id,
-                        answer: data[2].questions['0'].answers[3].answer
+                        answer_id: data[1].questions['0'].answers[3].answer_id,
+                        answer: data[1].questions['0'].answers[3].answer
                     };
                 }
             }
