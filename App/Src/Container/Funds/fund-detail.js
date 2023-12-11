@@ -205,8 +205,8 @@ function FundDetail(props) {
                     mf_id: fundId,
                     // amount: sip
                     selected_tab: selectedCalculatorTab,
-                    lumpsum: (selectedCalculatorTab === 0) ? 0 : (parseInt(lumpsum) || 0),
-                    sip: (selectedCalculatorTab === 1) ? 0 : (parseInt(sip) || 0),
+                    lumpsum: lumpsum,
+                    sip: sip,
                     tenure: tenure,
                 });
             } else {
@@ -510,7 +510,7 @@ function FundDetail(props) {
                                             <Image source={{ uri: fundData.image }}
                                                 style={[Styles.heightWidth48, Styles.borderRadius8, Styles.alignSelfFlexStart]}
                                                 resizeMode='contain' />
-                                            <View style={[Styles.paddingLeft14, Styles.flexOne]}>
+                                            <View style={[Styles.flexOne,Styles.paddingLeft14, Styles.paddingRight16]}>
                                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack,]}>
                                                     {fundData.scheme_name}
                                                 </Text>
@@ -554,10 +554,10 @@ function FundDetail(props) {
                                             contentContainerStyle={[Styles.paddingHorizontal10]}
                                             renderItem={({ item, index }) => {
                                                 return (
-                                                    <TouchableOpacity style={[Styles.row]}
+                                                    <TouchableOpacity
                                                         activeOpacity={CONSTANTS.activeOpacity}
                                                         hitSlop={Styles.hitSlop5}
-                                                        style={[Styles.borderRadius8, Styles.marginRight16,(chartFilterId == item.filter_type) ? Styles.backgroundColorLightViolet : Styles.backgroundColorWhite]}
+                                                        style={[Styles.row, Styles.borderRadius8, Styles.marginRight16, (chartFilterId == item.filter_type) ? Styles.backgroundColorLightViolet : Styles.backgroundColorWhite]}
                                                         onPress={() => _handleTenure(item)}>
 
                                                         <Text style={[Styles.fontSize12, Styles.lineHeight17, Styles.textAlignCenter, Styles.paddingHorizontal12,
@@ -661,7 +661,7 @@ function FundDetail(props) {
                         {/* primary button */}
                         {
                             (status != true) &&
-                            <View style={[Styles.paddingHorizontal16, Styles.marginBottom16]}>
+                            <View style={[Styles.paddingHorizontal16, Styles.marginBottom16,Styles.paddingTop8]}>
                                 <PrimaryButton
                                     label={'Invest now'}
                                     loading={apiLoading}

@@ -58,11 +58,11 @@ export default function RadioGroup(props) {
                     keyboardShouldPersistTaps={'always'}
                     contentContainerStyle={[props.containerStyle && props.containerStyle]}
                     renderItem={({ item }) => {
-                        let item_name= (props.itemLabel) ? item[props.itemLabel]    // (if) Label-name mentioned in'props.itemLabel' item-name will be item[props.itemLabel
-                                        :   (item.display_name) ? item.display_name  // (else-if) "item" have 'display_name' then item-name will be "item.display_name"
-                                            :   item.label;     // (else) "item.label"
-                        let item_detail= (props.itemLabel) ? item : item.id;
-                        let item_id= (props.itemid) ? item[props.itemid] : item.id;
+                        let item_name = (props.itemLabel) ? item[props.itemLabel]    // (if) Label-name mentioned in'props.itemLabel' item-name will be item[props.itemLabel
+                            : (item.display_name) ? item.display_name  // (else-if) "item" have 'display_name' then item-name will be "item.display_name"
+                                : item.label;     // (else) "item.label"
+                        let item_detail = (props.itemLabel) ? item : item.id;
+                        let item_id = (props.itemid) ? item[props.itemid] : item.id;
 
                         return (
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}

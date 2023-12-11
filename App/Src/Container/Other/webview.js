@@ -20,6 +20,7 @@ import { Styles, CONSTANTS } from "../../../Theme";
 import { CustomHeader } from "../../Components/Header";
 import { OrderStatusModal, KYCStatusModal } from "../../Components/Modal";
 import { _getSignupProgress } from '../../../Helper';
+import { Statusbar } from "../../Components/Banner";
 
 
 export default function Webview(props) {
@@ -73,6 +74,7 @@ export default function Webview(props) {
         }
     };
 
+    // finish mandate
     function _onFinishMandate(status) {
         if (props.route.params?.navigateId) {   // navigate to 'navigatioId'
             let nav_id = props.route.params?.navigateId;
@@ -82,7 +84,6 @@ export default function Webview(props) {
             });
         } else {
             navigation.goBack();
-
         }
 
     };
@@ -93,7 +94,7 @@ export default function Webview(props) {
             navigation.popToTop();
             navigation.navigate('orderDetail', {
                 data: { 'order_id': goalId }
-            })
+            });
         } else {
             navigation.popToTop();
             navigation.navigate('home');
@@ -109,6 +110,9 @@ export default function Webview(props) {
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
+
+            {/* status bar */}
+            <Statusbar />
 
             {/* Navigation header */}
             <CustomHeader

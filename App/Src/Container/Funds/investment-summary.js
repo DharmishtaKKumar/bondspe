@@ -101,7 +101,6 @@ export default function InvestmentSummary(props) {
     const [second, setSecond] = useState(0);
     const [tenure, setTenure] = useState(props.route.params.tenure ? props.route.params.tenure : 1);
     const [resend, setResend] = useState(null);
-    const [invalidOtp, setInvalidOtp] = useState(false);
     const [sipCalendarVisible, setSipCalendarVisible] = useState(false);
     const [paymentMethodList, setPaymentMethodList] = useState([]);
     const [paymentMethod, setPaymentMethod] = useState(0);
@@ -373,7 +372,6 @@ export default function InvestmentSummary(props) {
 
     // API : Get Goal summary data
     async function _getGoalSummary(id) {
-        console.log('goal');
         let is_get = false;
         let api = 'goal/summary';
         let params = {
@@ -387,8 +385,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            console.log(api, 'response |', response);
-            console.log(" res ||", JSON.stringify(response), params);
+            // console.log(" res ||", JSON.stringify(response), params);
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -440,7 +437,7 @@ export default function InvestmentSummary(props) {
         try {
             let response = await Service(is_get, api, params);
 
-            console.log('basket investment data  ::=>', response);
+            // console.log('basket investment data  ::=>', response);
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -481,7 +478,6 @@ export default function InvestmentSummary(props) {
 
     // API : Get Fund summary data
     async function _getMFSummary(id) {
-        console.log('funddd');
         let is_get = false;
         let api = 'mf/summary';
         let params = {
@@ -532,8 +528,6 @@ export default function InvestmentSummary(props) {
 
     // API - check mandate-url
     async function _checkMandate() {
-        console.log('mandate checking');
-        console.log('check mandate api call');
         let get = false;
         let api = 'mandate/check';
         let params = {
@@ -541,7 +535,6 @@ export default function InvestmentSummary(props) {
         };
         try {
             let response = await Service(get, api, params);
-            console.log('manadate response', response, params);
             if (response.status_code == 200) {
                 if (response.data.mandate_url != null) {
                     navigation.navigate("webview", {
@@ -696,7 +689,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('RES | FUND |', {params}, JSON.stringify(response));
+            console.log('RES | FUND |', { params }, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
@@ -858,7 +851,7 @@ export default function InvestmentSummary(props) {
                                                 style={[Styles.heightWidth48, Styles.borderRadius8, Styles.alignSelfFlexStart]}
                                                 resizeMode='contain' />
 
-                                            <View style={[Styles.paddingLeft14, Styles.flexOne]}>
+                                            <View style={[Styles.flexOne, Styles.paddingLeft14, Styles.paddingRight16]}>
                                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter]}>
                                                     {(type == 'MF') ? summaryData.name : (type == 'Goal') ? "Life Goal : " + summaryData.goal : summaryData.basket}
                                                 </Text>
@@ -1075,7 +1068,7 @@ export default function InvestmentSummary(props) {
                                 }
                             </ScrollView>
 
-                            <View style={[Styles.paddingHorizontal16, Styles.marginBottom16]}>
+                            <View style={[Styles.paddingHorizontal16, Styles.marginBottom16,Styles.paddingTop8]}>
                                 <PrimaryButton label={(mandate === false && selectedTab == 0) ? "Create mandate"
                                     : (isReInvest == null && (type === 'Goal' || type === 'Basket')) ? "Invest now"
                                         : (selectedTab == 1) ? "Invest lumpsum"
