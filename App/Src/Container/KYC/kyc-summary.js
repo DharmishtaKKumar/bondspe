@@ -22,6 +22,7 @@ import { Store } from "../../../Store";
 import { Service } from "../../../Service";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 import { _getSignupProgress } from "../../../Helper";
+import { ManageEmailModal } from "../../Components/Modal";
 
 export default function KycSummary(props) {
 
@@ -39,6 +40,10 @@ export default function KycSummary(props) {
     const [isKycComplaint, setKycComplaint] = useState(props.route.params.status);
     const [kycStepData, setKycStepData] = useState((SIGNUP_PROGRESS_DATA != null && SIGNUP_PROGRESS_DATA?.step_detail) ? SIGNUP_PROGRESS_DATA.step_detail : '');
     const [kycCheckList, setKycCheckList] = useState((SIGNUP_PROGRESS_DATA != null && SIGNUP_PROGRESS_DATA?.check_list) ? SIGNUP_PROGRESS_DATA.check_list : '');
+    const [manageEmail, setManageEmail] = useState(false);
+    const [email, setEmailValid] = useState(false);
+
+    const [emailOtpModal, setEmailOtpModal] = useState(false);
 
     // get initial data
     useEffect(() => {
@@ -56,20 +61,25 @@ export default function KycSummary(props) {
         return subscribe;
     }, [isFocused]);
 
+    //handling modal
+    const _onCloseModal = (status) => {
+        setEmailOtpModal(status);
+    }
+
     // console.log(" kkk | lll |", JSON.stringify(kycStepData));
 
-    // handle continue button
-    async function _handleContinue() {
+    const _validate = () => {
         let pan_step_error_status = false;
         console.log('isKycComplaint |', kycStepData);
         if (errorMode === false) {
             navigation.navigate('personalDetails', { status: isKycComplaint });
+
         } else {
             let pan_step_index = kycStepData.findIndex(item => item.step === 1);
-            
+
             if (pan_step_index != -1) {
                 pan_step_error_status = kycStepData[pan_step_index].error;
-            } 
+            }
 
             if (pan_step_error_status === true) { // navigate to verify pan if error in step-1 is true
                 navigation.navigate('verifypan');
@@ -78,6 +88,33 @@ export default function KycSummary(props) {
             }
         }
     }
+
+    // handle continue button
+    async function _handleContinue() {
+        setEmailOtpModal(true);
+
+        // let pan_step_error_status = false;
+        // console.log('isKycComplaint |', kycStepData);
+        // if (errorMode === false) {
+        //     navigation.navigate('personalDetails', { status: isKycComplaint });
+
+        // } else {
+        //     let pan_step_index = kycStepData.findIndex(item => item.step === 1);
+
+        //     if (pan_step_index != -1) {
+        //         pan_step_error_status = kycStepData[pan_step_index].error;
+        //     }
+
+        //     if (pan_step_error_status === true) { // navigate to verify pan if error in step-1 is true
+        //         navigation.navigate('verifypan');
+        //     } else {
+        //         navigation.navigate('personalDetails', { status: isKycComplaint });
+        //     }
+        // }
+
+    }
+
+
 
     // API - get general data list   [ Dropdown and Radio-button]
     async function _getGeneralData() {
@@ -272,8 +309,12 @@ export default function KycSummary(props) {
                 </ScrollView>
 
             }
-
-
+            {
+                (emailOtpModal == true) &&
+                <ManageEmailModal show={emailOtpModal}
+                    validate={_validate}
+                    onClose={_onCloseModal} />
+            }
 
         </SafeAreaView>
     )

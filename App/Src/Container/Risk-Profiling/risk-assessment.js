@@ -50,6 +50,7 @@ export default function RiskAssessment(props) {
     const [emergencyFundStatus, setEmergencyFundStatus] = useState(false);
     const [emergencyTimePeriod, setEmergencyTimePeriod] = useState(1);
 
+
     useEffect(() => {
         setPageLoadingStatus(true);
         _setDefaultData();
@@ -66,7 +67,7 @@ export default function RiskAssessment(props) {
             answer: val,
             answer_id: 1
         };
-        let selected_index = selectedAnswers.findIndex((selected_item) => selected_item.question_id == question_id);
+        let selected_index = selectedAnswers.findIndex((selected_item) => selected_item?.question_id == question_id);
         if (selected_index != -1) {
             selected_answers[selected_index] = updated_answer;
         } else {
@@ -78,7 +79,6 @@ export default function RiskAssessment(props) {
 
     // Handle - Risk status
     const _handleSelectRiskStatus = (item, question_id) => {
-
         let selected_answers = [...selectedAnswers];
         let updated_answer = [];
 
@@ -105,7 +105,7 @@ export default function RiskAssessment(props) {
             };
 
         }
-        let selected_index = selectedAnswers.findIndex((selected_item) => selected_item.question_id == question_id);
+        let selected_index = selectedAnswers.findIndex((selected_item) => selected_item?.question_id == question_id);
 
         if (selected_index == -1) {
             selected_answers.push(updated_answer);
@@ -119,13 +119,14 @@ export default function RiskAssessment(props) {
         let selected_answers = [];
         let data = props.route.params?.data;
         setQuestionData(data);
-        let step_data = data[2]['questions'];
+        let step_data = data[1]['questions'];
         setQuestionnaire([...step_data]);
 
-        let sequence = data[2]['questions'].length;
+        let sequence = data[1]['questions'].length;
         setQuestionnaireCount(sequence);
 
         step_data.map((item, index) => {
+
             let defaultAnswer = null;
 
             // loop to get selected answer for the item
@@ -142,6 +143,7 @@ export default function RiskAssessment(props) {
                     }
                 }
                 if (defaultAnswer == null) {
+                    // console.log('answer .....1', answer);
                     // setting default answer by selecting the first item
                     defaultAnswer = {
                         question_id: item.question_id,
@@ -168,7 +170,6 @@ export default function RiskAssessment(props) {
                 };
             }
 
-
             selected_answers.push(defaultAnswer);  // updating customer selected details
             setSelectedAnswers([...selected_answers]);
         });
@@ -185,11 +186,11 @@ export default function RiskAssessment(props) {
             answers: selectedAnswers
         };
 
+        // console.log('api response ::=>', params);
 
-        console.log('api response ::=>', params);
         try {
             let response = await Service(get, api, params);
-
+            // console.log('response quiz', response, params);
             if (response.status_code == 200) {
                 setTimeout(() => {
                     navigation.navigate('selfEvaluation', { data: questionData }); // navigate to next screen after 300 MS
@@ -248,10 +249,11 @@ export default function RiskAssessment(props) {
                             </View>
 
                             {
-                                questionnaire.map((item, index) => {
-                                    let serial_no = questionnaireCount + index + 1;
+                                questionData[1].questions.map((item, index) => {
+                                    // console.log(' item....', item, index);
+                                    let serial_no = index + 1;
                                     let selected_item = -1;
-                                    let selected_index = selectedAnswers.findIndex((selected_item) => selected_item.question_id == item.question_id);
+                                    let selected_index = selectedAnswers.findIndex((selected_item) => selected_item?.question_id == item.question_id);
                                     if (selected_index != -1) {
                                         selected_item = selectedAnswers[selected_index].answer_id;
                                     }
