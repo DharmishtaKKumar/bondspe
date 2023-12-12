@@ -7,24 +7,32 @@
 */
 
 
-import React, { useEffect, useState, useRef, createRef } from "react";
-import { View, Text, Image, TouchableOpacity, Fragment, TouchableWithoutFeedback, SafeAreaView, StatusBar, KeyboardAvoidingView, ScrollView, Modal, Platform } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import React, { useEffect, useState, useRef, createRef, Fragment } from "react";
+import { View, Text, Image, TouchableOpacity, TouchableWithoutFeedback, Keyboard, SafeAreaView, StatusBar, KeyboardAvoidingView, ScrollView, Modal, Platform } from "react-native";
+import { useSelector } from 'react-redux';
 import Toast from "react-native-toast-message";
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { CustomTextInput, OTPInput } from "../../Components/FormElement";
+import { Service } from "../../../Service";
+import { _getSignupProgress } from "../../../Helper";
+import { toastConfig } from "../../../Navigator/route";
 
 
 export default function ManageEmailModal(props) {
 
+    // useSelector variable
+    const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+
     const emailRef = useRef();
     const otpRef = useRef();
+    const otpRequested = useRef(false);
 
     const [focusId, setFocusId] = useState('');
     const [visible, setVisible] = useState(props.show);
+    const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
     const [email, setEmail] = useState('');
     const [emailError, setEmailError] = useState('');
     const [otp, setOtp] = useState('');
@@ -32,10 +40,39 @@ export default function ManageEmailModal(props) {
     const [resend, setResend] = useState(null);
     const [second, setSecond] = useState(0);
     const [validEmail, setValidEmail] = useState(false);
-    const [editButtonStatus, setEditButtonStatus] = useState(false);
     const [otpSend, setOtpSend] = useState(false);
     const [otpPressed, setOtpPressed] = useState(false);
+    const [editButtonStatus, setEditButtonStatus] = useState(false);
+    const [verifiedUser, setVerifiedUser] = useState(false);
 
+    useEffect(() => {
+        const keyboardWillShowListener = Keyboard.addListener("keyboardDidShow", (e) => {
+            setKeyboardOffsetHeight(e.endCoordinates.height);
+        });
+
+        const keyboardWillHideListener = Keyboard.addListener("keyboardDidHide", () => {
+            setKeyboardOffsetHeight(0);
+        });
+
+        return () => {
+            keyboardWillHideListener.remove();
+            keyboardWillShowListener.remove();
+        };
+    }, []);
+
+    useEffect(() => {
+        if (email.length != 0) {
+            if (email == verifiedUser) {
+                setEditButtonStatus(true);
+            } else {
+                setEditButtonStatus(false);
+            }
+        }
+    }, [email]);
+
+    useEffect(() => {
+        setVerifiedUser(SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified);
+    }, []);
 
     // Set timer
     useEffect(() => {
@@ -44,7 +81,6 @@ export default function ManageEmailModal(props) {
             return () => clearTimeout(otp_timer);
         }
     }, [second]);
-
 
     // clear email error
     useEffect(() => {
@@ -63,11 +99,26 @@ export default function ManageEmailModal(props) {
         setOtpError('');
     }, [otp]);
 
+
     // handle send otp
-    function _handleSendOtp(type) {
-        console.log('handling the send otp');
-        setOtpPressed(true);
-        // setSecond(60);
+    function _handleSendOtp() {
+        console.log('sencjdncjd');
+        // if (second == 0) {
+        //     setOtpPressed(true);
+        //     setSecond(30);
+        //     _emailOtp('null');
+        // }
+        if (second == 0) {
+            if (email == verifiedUser) {
+                setEditButtonStatus(true);
+            } else {
+                setOtpPressed(true);
+                setOtpSend(true);
+                _emailOtp('null');
+            }
+        } else {
+            setEditButtonStatus(false);
+        }
     }
 
 
@@ -81,18 +132,14 @@ export default function ManageEmailModal(props) {
         setFocusId(data);
     };
 
-    // Set seconds
-    useEffect(() => {
-        if (second > 0) {
-            setTimeout(() => setSecond(second - 1), 1000);
-        } else {
-            setResend('');
-        }
-    }, [second]);
 
     // handle resend otp
-    function _handleResendOtp() {
-
+    function _handleResendOtp(type) {
+        if (second == 0) {
+            _emailOtp('RESEND');
+            setOtp('');
+            setSecond(30);
+        }
     }
 
 
@@ -101,7 +148,8 @@ export default function ManageEmailModal(props) {
         props.onClose();
     }
 
-    function _handleApplyButton() {
+    //validating the input
+    const validateFields = () => {
         if (email.length == 0) {
             setEmailError('Email is required');
             if (emailRef.current) {
@@ -113,6 +161,9 @@ export default function ManageEmailModal(props) {
             if (emailRef.current) {
                 emailRef.current.focus();
             }
+            return false;
+        } else if (otpRequested.current == false) {
+            setEmailError('Send OTP to verify Email');
             return false;
         } else if (otp.length == 0 && editButtonStatus == false) {
             setOtpError('OTP is required');
@@ -126,7 +177,79 @@ export default function ManageEmailModal(props) {
             setOtpError('Enter a valid OTP');
             return false;
         }
-        props.validate();
+        // {
+        //     (props.type == 1) ?
+        //         props.validate();
+        //         :
+        //         props.confirm()
+        // }
+        return true;
+    }
+
+
+    function _handleConfirmButton() {
+        const is_valid = validateFields();
+        if (is_valid == true) {
+            _verifyEmailOtp();
+        }
+    }
+
+    // handle show otp input
+    function _showOtpInput() {
+        emailRef.current.blur();
+        setOtpPressed(true);
+        setSecond(30);
+        setTimeout(() => {
+            if (otpRef.current) {
+                otpRef.current.focus();
+            }
+        }, 700);
+    }
+
+    //API call for email otp
+    async function _emailOtp(type) {
+        let is_get = false;
+        let api = 'kyc/send-otp';
+        let params = {
+            "email": email,
+            "type": type  // null : send otp, RESEND: resend otp
+        }
+        try {
+            let response = await Service(is_get, api, params);
+            console.log('response......', response);
+            if (response.status_code == 200) {
+                if (type == 'null') {
+                    _showOtpInput();
+                }
+                otpRequested.current = true;
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (error) {
+            Toast.show({ type: 'failure', text1: error });
+        }
+    }
+
+    //API - call for verifying the email otp
+    async function _verifyEmailOtp() {
+        let is_get = false;
+        let api = 'kyc/verify-email-otp';
+        let params = {
+            "email_otp": otp
+        }
+        try {
+            let response = await Service(is_get, api, params);
+            console.log('otp response', response);
+            if (response.status_code == 200) {
+                let update_signup_progress = await _getSignupProgress();
+                console.log('update_signup_progress', update_signup_progress);
+                props.validate();
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (error) {
+            // Toast.show({ type: 'failure', text1: error });
+        }
     }
 
     return (
@@ -134,14 +257,13 @@ export default function ManageEmailModal(props) {
         <Modal animationType={'fade'}
             statusBarTranslucent
             transparent
-            visible={visible}
-            onRequestClose={() => _goBack()}>
-
+            visible={visible}>
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
-                enabled={true}
-                style={[Styles.flexOne]}
+                enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
+                style={[Styles.flexGrowOne, Styles.backgroundColorBlur]}
                 keyboardShouldPersistTaps={'always'}>
+
 
                 {/* close modal */}
                 <TouchableWithoutFeedback>
@@ -150,8 +272,8 @@ export default function ManageEmailModal(props) {
 
                 <View style={[Styles.flexGrowOne, Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.marginTopMinus24, Styles.backgroundColorBlur]}>
                     <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
-                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween]}>
-                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.marginTop8]}>
+                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom8]}>
+                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack, Styles.marginTop8]}>
                                 Email OTP verification
                             </Text>
                             <View style={[Styles.heightWidth24, Styles.center]}>
@@ -166,8 +288,11 @@ export default function ManageEmailModal(props) {
                         </View>
 
                         <View>
+                            <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, Styles.paddingBottom8]}
+                                numberOfLines={2}>
+                                Email verification is required to receive updates on the order status.
+                            </Text>
                             <CustomTextInput id={'email'}
-                                label={'Email verification is required to receive updates on the order status.'}
                                 placeholder={'johndoe@gmail.com'}
                                 value={email}
                                 focusId={focusId}
@@ -184,7 +309,7 @@ export default function ManageEmailModal(props) {
                                 validInput={false}
                                 inputButton={validEmail != true}
                                 buttonType={(editButtonStatus == false) ? 1 : 2}
-                                disableButton={otpSend}
+                                // disableButton={otpSend}
                                 onEndEditing={() => _onBlurAnimation()}
                                 onFocus={() => _onFocusAnimation('email')}
                                 // onSubmitEditing={() => {otpRef.current.focus()}}
@@ -219,33 +344,32 @@ export default function ManageEmailModal(props) {
                                             setOtp(value);
                                         }} />
 
-                                    {
-                                        (second > 0) ?
-                                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
-
+                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
+                                        {
+                                            (second > 0) ?
                                                 <Fragment>
                                                     <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
                                                         Time remaining {second} {(second > 1) ? 'seconds' : 'second'}
                                                     </Text>
                                                 </Fragment>
+                                                :
+                                                <View />
+                                        }
 
-
-                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                    disabled={second > 0 || validEmail == true}
-                                                    onPress={_handleResendOtp}>
-                                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, (second == 0) ? [Styles.colorBlue] : [Styles.colorGrey]]}>
-                                                        Resend OTP
-                                                    </Text>
-                                                </TouchableOpacity>
-                                            </View>
-                                            :
-                                            null
-                                    }
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            disabled={second > 0 || validEmail == true}
+                                            onPress={_handleResendOtp}>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, (second == 0) ? [Styles.colorBlue] : [Styles.colorGrey]]}>
+                                                Resend OTP
+                                            </Text>
+                                        </TouchableOpacity>
+                                    </View>
                                 </View>
                             }
                         </View>
+
                         {/* cancel and apply button */}
-                        <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16, Styles.justifyFlexEnd, Styles.backgroundColorWhite]}>
+                        <View style={[Styles.row, Styles.spaceBetween, Styles.justifyFlexEnd, Styles.backgroundColorWhite]}>
                             <View style={[Styles.flexOne, Styles.marginRight8]}>
                                 <SecondaryButton
                                     label={'Cancel'}
@@ -256,12 +380,20 @@ export default function ManageEmailModal(props) {
                                 <PrimaryButton
                                     label={'Confirm'}
                                     isDisabled={false}
-                                    onPress={() => _handleApplyButton()} />
+                                    onPress={() => _handleConfirmButton()} />
                             </View>
                         </View>
+
                     </View>
                 </View>
             </KeyboardAvoidingView>
+
+            <Toast position='bottom'
+                bottomOffset={20}
+                config={toastConfig}
+                autoHide={true}
+                onPress={() => Toast.hide()} />
+
         </Modal>
     )
 }

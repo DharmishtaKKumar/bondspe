@@ -40,15 +40,12 @@ export default function KycSummary(props) {
     const [isKycComplaint, setKycComplaint] = useState(props.route.params.status);
     const [kycStepData, setKycStepData] = useState((SIGNUP_PROGRESS_DATA != null && SIGNUP_PROGRESS_DATA?.step_detail) ? SIGNUP_PROGRESS_DATA.step_detail : '');
     const [kycCheckList, setKycCheckList] = useState((SIGNUP_PROGRESS_DATA != null && SIGNUP_PROGRESS_DATA?.check_list) ? SIGNUP_PROGRESS_DATA.check_list : '');
-    const [manageEmail, setManageEmail] = useState(false);
-    const [email, setEmailValid] = useState(false);
-
     const [emailOtpModal, setEmailOtpModal] = useState(false);
 
     // get initial data
     useEffect(() => {
         // setApiLoading(true);
-        console.log('kycStepData ::=>', SIGNUP_PROGRESS_DATA);
+        console.log('SIGNUP_PROGRESS_DATA ::=>', SIGNUP_PROGRESS_DATA);
         _getGeneralData();  // API call for common data for dropdown and radio-buttons
     }, []);
 
@@ -56,7 +53,7 @@ export default function KycSummary(props) {
         const subscribe = navigation.addListener('focus', () => {
             setApiLoading(true);
             _getSignUpProgressErrors();
-            console.log('props.route.params.status |', props.route.params.status);
+            // console.log('props.route.params.status |', props.route.params.status);
         })
         return subscribe;
     }, [isFocused]);
@@ -66,11 +63,9 @@ export default function KycSummary(props) {
         setEmailOtpModal(status);
     }
 
-    // console.log(" kkk | lll |", JSON.stringify(kycStepData));
 
     const _validate = () => {
         let pan_step_error_status = false;
-        console.log('isKycComplaint |', kycStepData);
         if (errorMode === false) {
             navigation.navigate('personalDetails', { status: isKycComplaint });
 
@@ -93,25 +88,29 @@ export default function KycSummary(props) {
     async function _handleContinue() {
         setEmailOtpModal(true);
 
-        // let pan_step_error_status = false;
+        let pan_step_error_status = false;
         // console.log('isKycComplaint |', kycStepData);
-        // if (errorMode === false) {
-        //     navigation.navigate('personalDetails', { status: isKycComplaint });
-
+        // if (SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified == false) {
+        //     setEmailOtpModal(true);
         // } else {
-        //     let pan_step_index = kycStepData.findIndex(item => item.step === 1);
-
-        //     if (pan_step_index != -1) {
-        //         pan_step_error_status = kycStepData[pan_step_index].error;
-        //     }
-
-        //     if (pan_step_error_status === true) { // navigate to verify pan if error in step-1 is true
-        //         navigation.navigate('verifypan');
-        //     } else {
+        //     if (errorMode === false) {
         //         navigation.navigate('personalDetails', { status: isKycComplaint });
-        //     }
-        // }
 
+        //     } else {
+        //         let pan_step_index = kycStepData.findIndex(item => item.step === 1);
+
+        //         if (pan_step_index != -1) {
+        //             pan_step_error_status = kycStepData[pan_step_index].error;
+        //         }
+
+        //         if (pan_step_error_status === true) { // navigate to verify pan if error in step-1 is true
+        //             navigation.navigate('verifypan');
+        //         } else {
+        //             navigation.navigate('personalDetails', { status: isKycComplaint });
+        //         }
+        //     }
+
+        // }
     }
 
 
@@ -123,7 +122,7 @@ export default function KycSummary(props) {
         let params = null;
         try {
             let response = await Service(is_get, api, params);
-            console.log("GENERAL_KYC_INFO ", JSON.stringify(response));
+            // console.log("GENERAL_KYC_INFO ", JSON.stringify(response));
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'GENERAL_KYC_INFO', data: response.data });
             } else {
@@ -312,6 +311,8 @@ export default function KycSummary(props) {
             {
                 (emailOtpModal == true) &&
                 <ManageEmailModal show={emailOtpModal}
+                    type={1}
+                    label={1}
                     validate={_validate}
                     onClose={_onCloseModal} />
             }

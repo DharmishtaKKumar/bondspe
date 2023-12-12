@@ -19,6 +19,7 @@ import { TicketCard } from "../../Components/Cards";
 import { Statusbar } from "../../Components/Banner";
 import { Service } from "../../../Service";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
+import { EmptyScreen } from "../../Components/EmptyScreen";
 
 
 SUPPORTTAB = [
@@ -252,6 +253,16 @@ export default function Support(props) {
                                                             </View>
                                                         }
                                                     </Fragment>
+                                                )
+                                            }}
+                                            ListEmptyComponent={() => {
+                                                return (
+                                                    <View style={[Styles.alignItemsCenter, Styles.paddingTop86]}>
+                                                        <EmptyScreen
+                                                            image={require("../../../Assets/images/empty_screen.png")}
+                                                            title={"No result found !"}
+                                                            message={"You don't have any tickets"} />
+                                                    </View>
                                                 )
                                             }} />
                                     </View>

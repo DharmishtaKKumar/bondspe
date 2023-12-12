@@ -27,7 +27,7 @@ export default function Occupation(props) {
     // initial data 
     useEffect(() => {
         setData(props.data);
-        console.log('occupation data  ::=>', props.data);
+        // console.log('occupation data  ::=>', props.data);
     }, [props.data]);
 
     // initial selected id
