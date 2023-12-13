@@ -40,7 +40,6 @@ export default function ManageEmailModal(props) {
     const [resend, setResend] = useState(null);
     const [second, setSecond] = useState(0);
     const [validEmail, setValidEmail] = useState(false);
-    const [otpSend, setOtpSend] = useState(false);
     const [otpPressed, setOtpPressed] = useState(false);
     const [editButtonStatus, setEditButtonStatus] = useState(false);
     const [verifiedUser, setVerifiedUser] = useState(false);
@@ -87,7 +86,6 @@ export default function ManageEmailModal(props) {
         if (!/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/.test(email)) {
             setValidEmail(true);
         } else {
-            setOtpSend(false);
             setValidEmail(false);
         }
         setEmailError('');
@@ -101,23 +99,14 @@ export default function ManageEmailModal(props) {
 
 
     // handle send otp
-    function _handleSendOtp() {
-        console.log('sencjdncjd');
-        // if (second == 0) {
-        //     setOtpPressed(true);
-        //     setSecond(30);
-        //     _emailOtp('null');
-        // }
-        if (second == 0) {
-            if (email == verifiedUser) {
-                setEditButtonStatus(true);
-            } else {
-                setOtpPressed(true);
-                setOtpSend(true);
-                _emailOtp('null');
-            }
+    function _handleSendOtp(type) {
+        console.log('type', type);
+        if (type == 1) {
+            setEditButtonStatus(true);
+            _emailOtp('null');
         } else {
             setEditButtonStatus(false);
+            setOtpPressed(false);
         }
     }
 
@@ -135,6 +124,7 @@ export default function ManageEmailModal(props) {
 
     // handle resend otp
     function _handleResendOtp(type) {
+        console.log('type....resend', type);
         if (second == 0) {
             _emailOtp('RESEND');
             setOtp('');
@@ -190,6 +180,7 @@ export default function ManageEmailModal(props) {
     function _handleConfirmButton() {
         const is_valid = validateFields();
         if (is_valid == true) {
+            Keyboard.dismiss();
             _verifyEmailOtp();
         }
     }
@@ -243,7 +234,13 @@ export default function ManageEmailModal(props) {
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
                 console.log('update_signup_progress', update_signup_progress);
-                props.validate();
+                if (props.type == 1) {
+                    console.log('validate');
+                    props.validate();
+                } else {
+                    console.log('confirm');
+                    props.confirm()
+                }
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
@@ -270,8 +267,9 @@ export default function ManageEmailModal(props) {
                     <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
                 </TouchableWithoutFeedback>
 
-                <View style={[Styles.flexGrowOne, Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.marginTopMinus24, Styles.backgroundColorBlur]}>
+                <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
                     <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
+
                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom8]}>
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack, Styles.marginTop8]}>
                                 Email OTP verification
@@ -312,14 +310,14 @@ export default function ManageEmailModal(props) {
                                 // disableButton={otpSend}
                                 onEndEditing={() => _onBlurAnimation()}
                                 onFocus={() => _onFocusAnimation('email')}
-                                // onSubmitEditing={() => {otpRef.current.focus()}}
+                                onSubmitEditing={() => { otpRef.current.focus() }}
                                 onSendOtp={_handleSendOtp}
                                 onChangeText={value => {
                                     setEmail(value);
                                 }} />
 
                             {
-                                (otpPressed == true) &&
+                                (otpPressed || editButtonStatus == true) &&
                                 <View>
                                     <CustomTextInput id={'otp'}
                                         label={'OTP received on Email ID*'}
@@ -331,18 +329,18 @@ export default function ManageEmailModal(props) {
                                         placeholderTextColor={COLORS.LAVENDER_GREY}
                                         onFocus={() => _onFocusAnimation('otp')}
                                         onEndEditing={() => _onBlurAnimation()}
-                                        onSubmitEditing={() => { nameRef.current.focus() }}
-                                        returnKeyType={'next'}
+                                        returnKeyType={'done'}
                                         keyboardType={'number-pad'}
                                         secureTextEntry={false}
-                                        autoCompleteType={'off'}
                                         selectionColor={COLORS.GREY}
                                         error={otpError}
                                         maxLength={4}
                                         validInput={false}
+                                        onSubmitEditing={() => { otpRef.current.focus() }}
                                         onChangeText={value => {
                                             setOtp(value);
                                         }} />
+
 
                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
                                         {

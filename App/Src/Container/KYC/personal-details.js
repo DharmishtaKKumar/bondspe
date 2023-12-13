@@ -584,7 +584,7 @@ export default function PersonalDetails(props) {
     }
 
     const _confirm = () => {
-        navigation.goBack();
+        setEmailOtpModal(false);
     }
 
     // API - get country data
@@ -744,7 +744,7 @@ export default function PersonalDetails(props) {
                                 }} /> */}
 
                             {/* verify otp */}
-{/* 
+                            {/* 
                             {
                                 (otpLoading) ?
                                     <View style={[Styles.padding16]}>

@@ -152,7 +152,7 @@ export default function RiskAssessment(props) {
                     };
                 }
 
-            } else if (item.question_type == 2) {   // [type-2] => booleon with slider-value
+            } else if (item.question_type == 2) {   // [type-2] => boolean with slider-value
                 if (item.answer == null) {
                     defaultAnswer = {
                         question_id: item.question_id,
@@ -192,6 +192,7 @@ export default function RiskAssessment(props) {
             let response = await Service(get, api, params);
             // console.log('response quiz', response, params);
             if (response.status_code == 200) {
+                console.log('dbchbhdbchdbcdhcbdhcdbhcdhcdbhcdbhc', questionData);
                 setTimeout(() => {
                     navigation.navigate('selfEvaluation', { data: questionData }); // navigate to next screen after 300 MS
                     setApiLoading(false);

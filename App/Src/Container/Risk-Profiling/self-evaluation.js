@@ -29,14 +29,21 @@ export default function SelfEvaluation(props) {
 
     const [apiLoading, setApiLoading] = useState(false);
     const [pageLoading, setPageLoadingStatus] = useState(false);
-    const [questionData, setQuestionData] = useState([]);
+    const [questionData, setQuestionData] = useState();
     const [quizProgress, setQuizProgress] = useState(Store.getState().Reducer.QUIZ_DATA);
-
     const [selectedRate, setSelectedRate] = useState(4);
+    const [datass, setDatass] = useState(props.route.params.data);
+
+    useEffect(() => {
+        setDatass();
+        console.log('data',datass);
+    },[props.route.params.data])
+
 
     useEffect(() => {
         setPageLoadingStatus(true);
         _setDefaultData();
+        console.log('props.route.params?.data', quizProgress, questionData.description);
     }, [props.route.params.data]);
 
     // Handle - outstanding loans status
@@ -61,53 +68,53 @@ export default function SelfEvaluation(props) {
 
     function _setDefaultData(params) {
         let data = props.route.params.data;
-        console.log('data :: ',JSON.stringify(data))
-        let selected_category= {};
-        let risk_score_questionnaire_index =  data.findIndex((item, index) => item.order == 3);
+        console.log('data :: ', JSON.stringify(data))
+        let selected_category = {};
+        let risk_score_questionnaire_index = data.findIndex((item, index) => item.order == 3);
 
-        if (risk_score_questionnaire_index != -1 ) {
-            let selected_category= data[risk_score_questionnaire_index];
+        if (risk_score_questionnaire_index != -1) {
+            let selected_category = data[risk_score_questionnaire_index];
             setQuestionData(selected_category.questions);
             setQuizProgress({});
         }
         // const category_3 = selected_category.questions.map((item, index) => {
-            let default_answer = null;
+        let default_answer = null;
 
-            // loop to get selected answer for the item
-            // for (const answer of item.answers) {
-            //     if (answer.is_answer) {
-            //         console.log('answers>>>>', answer);
-            //         defaultAnswer = {
-            //             question_id: item.question_id,
-            //             answer_id: answer.answer_id,
-            //             answer: answer.answer
-            //         };
-            //         break; // Stop iterating once the default answer is found
-            //     }
-            // }
+        // loop to get selected answer for the item
+        // for (const answer of item.answers) {
+        //     if (answer.is_answer) {
+        //         console.log('answers>>>>', answer);
+        //         defaultAnswer = {
+        //             question_id: item.question_id,
+        //             answer_id: answer.answer_id,
+        //             answer: answer.answer
+        //         };
+        //         break; // Stop iterating once the default answer is found
+        //     }
+        // }
 
-            // update default-selected values to state variable
-            // if (defaultAnswer != null) {
-            //     if (item.question_id == 9) {    // set default value for 'annual_income_amount'
-            //         console.log('selected rate', selectedRate);
-            //         setSelectedRate(defaultAnswer.answer_id);
-            //     }
-            // } else {
-            //     if (item.question_id == 9) {    // set default value for 'annual_income_amount'
-            //         console.log('selected rate', selectedRate);
-            //         setSelectedRate(data[1].questions['0'].answers[3].answer_id);
-            //         defaultAnswer = {
-            //             question_id: item.question_id,
-            //             answer_id: data[1].questions['0'].answers[3].answer_id,
-            //             answer: data[1].questions['0'].answers[3].answer
-            //         };
-            //     }
-            // }
+        // update default-selected values to state variable
+        // if (defaultAnswer != null) {
+        //     if (item.question_id == 9) {    // set default value for 'annual_income_amount'
+        //         console.log('selected rate', selectedRate);
+        //         setSelectedRate(defaultAnswer.answer_id);
+        //     }
+        // } else {
+        //     if (item.question_id == 9) {    // set default value for 'annual_income_amount'
+        //         console.log('selected rate', selectedRate);
+        //         setSelectedRate(data[1].questions['0'].answers[3].answer_id);
+        //         defaultAnswer = {
+        //             question_id: item.question_id,
+        //             answer_id: data[1].questions['0'].answers[3].answer_id,
+        //             answer: data[1].questions['0'].answers[3].answer
+        //         };
+        //     }
+        // }
 
-            // return defaultAnswer;
+        // return defaultAnswer;
         // });
 
-        
+
 
         setTimeout(() => {
             setPageLoadingStatus(false);
@@ -120,12 +127,12 @@ export default function SelfEvaluation(props) {
         let get = false;
         let api = 'quiz/save-answer';
         let params = {
-            answers:[ quizProgress]
+            answers: [quizProgress]
         };
 
         try {
             let response = await Service(get, api, params);
-            // console.log(" res || ==>> ", JSON.stringify(response), params);
+            console.log(" res || ==>> ", JSON.stringify(response), params);
 
             if (response.status_code == 200) {
                 let risk_data = response.data;
@@ -183,11 +190,12 @@ export default function SelfEvaluation(props) {
                             {/* title */}
                             <SectionTitle style={[Styles.marginTop16, Styles.marginBottom8]}
                                 title={questionData[2]?.name} />
+                            {/* title={'dncjdcdcbdhc'} /> */}
 
 
                             <RateCard label={questionData[2]?.questions[0].question}
                                 // data={questionData[2]?.questions[0].answers}
-                                data={[1,2,3,4,5,6,7,8,9,10]}
+                                data={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
                                 enableHorizontalMargin={true}
                                 selected={selectedRate}
                                 onSelectScore={_handleSelectScore} />

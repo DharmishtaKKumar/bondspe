@@ -86,31 +86,31 @@ export default function KycSummary(props) {
 
     // handle continue button
     async function _handleContinue() {
-        setEmailOtpModal(true);
+        // setEmailOtpModal(true);
 
         let pan_step_error_status = false;
-        // console.log('isKycComplaint |', kycStepData);
-        // if (SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified == false) {
-        //     setEmailOtpModal(true);
-        // } else {
-        //     if (errorMode === false) {
-        //         navigation.navigate('personalDetails', { status: isKycComplaint });
+        console.log('isKycComplaint |', kycStepData);
+        if (SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified == false) {
+            setEmailOtpModal(true);
+        } else {
+            if (errorMode === false) {
+                navigation.navigate('personalDetails', { status: isKycComplaint });
 
-        //     } else {
-        //         let pan_step_index = kycStepData.findIndex(item => item.step === 1);
+            } else {
+                let pan_step_index = kycStepData.findIndex(item => item.step === 1);
 
-        //         if (pan_step_index != -1) {
-        //             pan_step_error_status = kycStepData[pan_step_index].error;
-        //         }
+                if (pan_step_index != -1) {
+                    pan_step_error_status = kycStepData[pan_step_index].error;
+                }
 
-        //         if (pan_step_error_status === true) { // navigate to verify pan if error in step-1 is true
-        //             navigation.navigate('verifypan');
-        //         } else {
-        //             navigation.navigate('personalDetails', { status: isKycComplaint });
-        //         }
-        //     }
+                if (pan_step_error_status === true) { // navigate to verify pan if error in step-1 is true
+                    navigation.navigate('verifypan');
+                } else {
+                    navigation.navigate('personalDetails', { status: isKycComplaint });
+                }
+            }
 
-        // }
+        }
     }
 
 

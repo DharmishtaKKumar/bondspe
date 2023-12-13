@@ -57,7 +57,6 @@ function Calculator(props) {
     const [graphHeights, setGraphHeights] = useState({});
 
 
-
     // initial sip and lumpsum calculation
     useEffect(() => {
         setSip(props.minSIP != undefined ? props.minSIP : 5000);
@@ -95,14 +94,15 @@ function Calculator(props) {
         let other_fund_interest_rate = 11.5; // other fund interest rate            // returns % for other funds: 11.5%
         let years = sipTenure; // Number of years
         let step_up_percent = annualStep; // Annual step-up rate
+        console.log('step_up_percent', step_up_percent);
         let inflation_rate = 0; // Annual inflation rate
         if (selectedTab == 0) {
             _calculateSip(monthly_investment, interest_rate, years, step_up_percent, inflation_rate);
             _calculateSipOtherFund(monthly_investment, other_fund_interest_rate, years, step_up_percent, inflation_rate);
         }
-
     }, [sipTenure, sip, annualStep, selectedTab, sipReturnRate]);
 
+    console.log('annualStep', sipTenure, sip, annualStep, selectedTab, sipReturnRate);
     // lumpsum calculation
     useEffect(() => {
         // calculate lumsum
@@ -142,7 +142,7 @@ function Calculator(props) {
     // calculate sip 
     // https://www.advisorkhoj.com/tools-and-calculators/sip-with-annual-increase
     function _calculateSip(monthly_investment, annual_interest_rate, years, stepup_rate, inflation_rate) {
-        // console.log('sip calculation variables  :;=>', monthly_investment, annual_interest_rate, years, stepup_rate);
+        console.log('sip calculation variables  :;=>', monthly_investment, annual_interest_rate, years, stepup_rate);
         let future_value = 0;
         let monthly_rate = (annual_interest_rate / 12) / 100;
         let totalMonths = years * 12;
@@ -162,6 +162,7 @@ function Calculator(props) {
             if (year != 1) {
                 sip = sip + (sip * (step_sip / 100)); // updated sip value for selected year
             }
+
             yearly_invested_sip = sip * 12;
             corpus += yearly_invested_sip;
         }
@@ -172,7 +173,6 @@ function Calculator(props) {
         setIndexFund(future_value);
         setTotalAmount(total_investment.toFixed(2));
         setTotalReturn(total_return.toFixed(2));
-
         let invest_amount_percent = (total_investment / future_value) * 100;
         setInvestAmountPercent((invest_amount_percent == 'NaN') ? 100 : invest_amount_percent.toFixed(2));
         // console.log('invest_amount_percent ::=>', invest_amount_percent);
@@ -223,6 +223,7 @@ function Calculator(props) {
 
     // handle annual step
     function _handleSlider(step, type) {
+        console.log('type????', type, step);
         if (type == 1) {
             if (props.type == 3) {
                 if (selectedTab == 0) {
