@@ -52,7 +52,7 @@ function Slider(props) {
                 containerStyle={[Styles.height34]}
                 markerContainerStyle={[Styles.heightWidth24]}
                 customMarker={CustomMarker}
-                onValuesChange={_handleSlider} />
+                onValuesChangeFinish={_handleSlider} />
 
             {/* min-max label */}
             {

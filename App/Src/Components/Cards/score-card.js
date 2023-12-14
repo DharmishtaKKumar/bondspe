@@ -21,7 +21,7 @@ function RateCard(props) {
     // const TotalSteps = props.totalStep;
     // const CurrentSteps = props.currentStep;
     const [selectedItem, setSelectedItem] = useState(props.selected);
-    const [data, setData] = useState([...props.data]);
+    const [data, setData] = useState(props.data);
 
     useEffect(() => {
         if (props.selected != selectedItem) {
@@ -47,15 +47,15 @@ function RateCard(props) {
 
             <View style={[Styles.fullWidth, Styles.row, Styles.borderRadius16, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.paddingVertical8, Styles.backgroundColorDarkGrey, Styles.overFlow]}>
                 {
-                    data.map((item, index) => {
+                    data != undefined && data.map((item, index) => {
                         return (
                             <TouchableOpacity key={index}
                                 // style={[Styles.height24, Styles.Width28, Styles.center, (selectedItem.answer === item) ? [Styles.backgroundColorLightViolet, Styles.borderRadius6,  Styles.center] : [Styles.backgroundTransparent]]}
-                                style={[Styles.height24, Styles.Width28, Styles.center, (selectedItem.answer_id === item) ? [Styles.backgroundColorLightViolet, Styles.borderRadius6, Styles.center] : [Styles.backgroundTransparent]]}
+                                style={[Styles.height24, Styles.Width28, Styles.center, (selectedItem.answer_id === item.answer_id) ? [Styles.backgroundColorLightViolet, Styles.borderRadius6, Styles.center] : [Styles.backgroundTransparent]]}
                                 activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _onSelect(item)}>
-                                <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.textAlignCenter, (selectedItem.answer_id == item) ? [Styles.colorBlue, Styles.poppinsSemiBold] : [Styles.colorOrngoonGreen, Styles.poppinsMedium]]}>
-                                    {item}
+                                <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.textAlignCenter, (selectedItem.answer_id == item.answer_id) ? [Styles.colorBlue, Styles.poppinsSemiBold] : [Styles.colorOrngoonGreen, Styles.poppinsMedium]]}>
+                                    {item.answer}
                                 </Text>
                             </TouchableOpacity>
 

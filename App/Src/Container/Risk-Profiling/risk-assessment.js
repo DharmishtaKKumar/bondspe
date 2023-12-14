@@ -192,7 +192,6 @@ export default function RiskAssessment(props) {
             let response = await Service(get, api, params);
             // console.log('response quiz', response, params);
             if (response.status_code == 200) {
-                console.log('dbchbhdbchdbcdhcbdhcdbhcdhcdbhcdbhc', questionData);
                 setTimeout(() => {
                     navigation.navigate('selfEvaluation', { data: questionData }); // navigate to next screen after 300 MS
                     setApiLoading(false);

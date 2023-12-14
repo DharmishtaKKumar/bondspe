@@ -68,11 +68,12 @@ export default function RiskScore(props) {
     const navigation = useNavigation();
 
     const [data, setData] = useState(props.route.params?.data);
-    const [riskScoreValue, setRiskScoreValue] = useState(props.route.params?.data.risk_score != null ? _convertToPercentage(props.route.params?.data.risk_score?.score) : '0');
+    const [riskScoreValue, setRiskScoreValue] = useState(props.route.params?.data.risk_score != undefined ? _convertToPercentage(props.route.params?.data.risk_score?.score) : '0');
 
 
     useEffect(() => {
         setData();
+        console.log('data>>>>', props.route.params?.data);
     }, [props.route.params?.data]);
 
     useEffect(() => {
@@ -127,12 +128,13 @@ export default function RiskScore(props) {
                         <View style={[Styles.width328, Styles.height164, Styles.marginTop16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.padding24, Styles.center]}>
                             <RiskometerChart data={GUAGE_CHART_DATA}
                                 containerStyle={[Styles.width180, Styles.height90, Styles.marginBottom16, { overflow: 'visible' }]}
-                                value={riskScoreValue} />
+                                value={props.route.params?.data.risk_score?.score} />
                             {
-                                (data?.risk_score?.score_text != null) &&
+                                // (data?.risk_score?.score_text != undefined) &&
                                 <View style={[Styles.paddingTop8]}>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight21, Styles.colorBlack]}>
-                                        {data.risk_score.score_text}
+                                        {props.route.params?.data.risk_score.score_text}
+                                        {/* {data?.risk_score.score} */}
                                         {/* You are high-risk, high-return investor */}
                                     </Text>
                                 </View>

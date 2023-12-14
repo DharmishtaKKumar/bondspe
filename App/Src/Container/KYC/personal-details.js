@@ -138,7 +138,6 @@ export default function PersonalDetails(props) {
     const [showTaxProofModal, setTaxProofStatus] = useState(false);
 
 
-
     // initial get user general data
     useEffect(() => {
         _maxDate(18);
@@ -380,7 +379,7 @@ export default function PersonalDetails(props) {
                 return false;
             }
         }
-        if (dateOfBirth.length == 0) {
+        if (dateOfBirth == null) {
             setDateOfBirthError('Date of birth is required');
             return false;
         } else if (nationalityStatus == 2) {

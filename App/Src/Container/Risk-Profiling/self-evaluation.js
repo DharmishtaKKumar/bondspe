@@ -29,21 +29,15 @@ export default function SelfEvaluation(props) {
 
     const [apiLoading, setApiLoading] = useState(false);
     const [pageLoading, setPageLoadingStatus] = useState(false);
-    const [questionData, setQuestionData] = useState();
+    const [questionData, setQuestionData] = useState(props.route.params?.data);
     const [quizProgress, setQuizProgress] = useState(Store.getState().Reducer.QUIZ_DATA);
-    const [selectedRate, setSelectedRate] = useState(4);
-    const [datass, setDatass] = useState(props.route.params.data);
-
-    useEffect(() => {
-        setDatass();
-        console.log('data',datass);
-    },[props.route.params.data])
+    const [selectedRate, setSelectedRate] = useState(null);
 
 
     useEffect(() => {
         setPageLoadingStatus(true);
         _setDefaultData();
-        console.log('props.route.params?.data', quizProgress, questionData.description);
+        console.log('heading', JSON.stringify(questionData), questionData[0].name);
     }, [props.route.params.data]);
 
     // Handle - outstanding loans status
@@ -51,13 +45,15 @@ export default function SelfEvaluation(props) {
         let full_list = [...questionData];
         let data = {
             question_id: questionData[0].question_id,
-            answer_id: item,
+            answer_id: item.answer_id,
             answer: null
         }
 
+        // console.log('question_id', typeof(questionData), JSON.stringify(questionData[0].));
+
         // let index = full_list.findIndex(item => item?.question_id === data.question_id);
         // if (index !== -1) {
-        //     full_list[index] = data;
+        //     full_list[index] = data; 
         // } else {
         //     full_list.push(data);
         // }
@@ -75,6 +71,7 @@ export default function SelfEvaluation(props) {
         if (risk_score_questionnaire_index != -1) {
             let selected_category = data[risk_score_questionnaire_index];
             setQuestionData(selected_category.questions);
+            setSelectedRate(selected_category.questions[0]?.answers[0]);
             setQuizProgress({});
         }
         // const category_3 = selected_category.questions.map((item, index) => {
@@ -189,13 +186,12 @@ export default function SelfEvaluation(props) {
 
                             {/* title */}
                             <SectionTitle style={[Styles.marginTop16, Styles.marginBottom8]}
-                                title={questionData[2]?.name} />
-                            {/* title={'dncjdcdcbdhc'} /> */}
+                                title={'Personal risk view'} />
 
 
-                            <RateCard label={questionData[2]?.questions[0].question}
-                                // data={questionData[2]?.questions[0].answers}
-                                data={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
+                            <RateCard label={questionData[0]?.question}
+                                data={questionData[0]?.answers}
+                                // data={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
                                 enableHorizontalMargin={true}
                                 selected={selectedRate}
                                 onSelectScore={_handleSelectScore} />

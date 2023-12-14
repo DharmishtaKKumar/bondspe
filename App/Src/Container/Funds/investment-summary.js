@@ -640,7 +640,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log("invest in goal ||", { params }, JSON.stringify(response));
+            console.log("invest in goal ||", JSON.stringify(response), params);
 
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
