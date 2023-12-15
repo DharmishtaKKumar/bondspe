@@ -8,7 +8,7 @@
 
 
 import React, { useState, useEffect, useRef } from "react";
-import { View, Text, SafeAreaView, TouchableOpacity, KeyboardAvoidingView, ScrollView, Platform } from "react-native";
+import { View, Text, SafeAreaView, TouchableOpacity, KeyboardAvoidingView, ScrollView, Platform, Keyboard } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
 
@@ -90,6 +90,7 @@ export default function CreateTicket(props) {
     const _handlePrimaryButton = () => {
         const is_valid = _validate();
         if (is_valid) {
+            Keyboard.dismiss();
             setApiLoading(true);
             _newTicket();
             navigation.navigate('support');

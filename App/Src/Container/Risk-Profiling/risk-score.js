@@ -7,7 +7,7 @@
  * Version : v1.1
 */
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { View, Text, SafeAreaView, KeyboardAvoidingView, ScrollView, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
@@ -68,7 +68,17 @@ export default function RiskScore(props) {
     const navigation = useNavigation();
 
     const [data, setData] = useState(props.route.params?.data);
-    const [riskScoreValue, setRiskScoreValue] = useState(_convertToPercentage(props.route.params?.data.risk_score.score));
+    const [riskScoreValue, setRiskScoreValue] = useState(props.route.params?.data.risk_score != undefined ? _convertToPercentage(props.route.params?.data.risk_score?.score) : '0');
+
+
+    useEffect(() => {
+        setData();
+        console.log('data>>>>', props.route.params?.data);
+    }, [props.route.params?.data]);
+
+    useEffect(() => {
+        setRiskScoreValue();
+    }, [props.route.params?.data.risk_score?.score]);
 
     // Handle - on click ExploreFund
     const _handleExploreFund = () => {
@@ -81,7 +91,7 @@ export default function RiskScore(props) {
     };
 
     function _convertToPercentage(val) {
-        let percent_value= (val);
+        let percent_value = (val);
         return percent_value;
     };
 
@@ -118,14 +128,18 @@ export default function RiskScore(props) {
                         <View style={[Styles.width328, Styles.height164, Styles.marginTop16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.padding24, Styles.center]}>
                             <RiskometerChart data={GUAGE_CHART_DATA}
                                 containerStyle={[Styles.width180, Styles.height90, Styles.marginBottom16, { overflow: 'visible' }]}
-                                value={riskScoreValue} />
+                                value={props.route.params?.data.risk_score?.score} />
+                            {
+                                // (data?.risk_score?.score_text != undefined) &&
+                                <View style={[Styles.paddingTop8]}>
+                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight21, Styles.colorBlack]}>
+                                        {props.route.params?.data.risk_score.score_text}
+                                        {/* {data?.risk_score.score} */}
+                                        {/* You are high-risk, high-return investor */}
+                                    </Text>
+                                </View>
+                            }
 
-                            <View style={[Styles.paddingTop8]}>
-                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight21, Styles.colorBlack]}>
-                                    {data.risk_score.score_text}
-                                    {/* You are high-risk, high-return investor */}
-                                </Text>
-                            </View>
                         </View>
                     </View>
 
@@ -137,7 +151,7 @@ export default function RiskScore(props) {
                     {/* Progress Bar */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginBottom32]}>
                         {/* <View style={[Styles.width328, Styles.marginTop12, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.center]}> */}
-                            {/* <FundAllocationCard data={DEMO_DATA}
+                        {/* <FundAllocationCard data={DEMO_DATA}
                                 type={3}
                                 enableHorizontalMargin={true} /> */}
                         {/* </View> */}
