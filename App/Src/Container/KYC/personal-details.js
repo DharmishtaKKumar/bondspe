@@ -148,7 +148,7 @@ export default function PersonalDetails(props) {
 
     // set initial data
     useEffect(() => {
-        // console.log('SIGNUP_PROGRESS_DATA ::=>', SIGNUP_PROGRESS_DATA);
+        console.log('SIGNUP_PROGRESS_DATA ::=>', SIGNUP_PROGRESS_DATA.current_step);
         if (SIGNUP_PROGRESS_DATA.current_step > 1) {
             setKycComplaint(SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant);
             setVerifiedUser(SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified);
@@ -309,6 +309,7 @@ export default function PersonalDetails(props) {
     // const handle pan
     const _handleSave = () => {
         const is_valid = validateFields();
+        console.log('is_valid ::=>',is_valid);
         if (is_valid) {
             _savePersonalDetails();
             setApiLoading(true);
@@ -328,17 +329,6 @@ export default function PersonalDetails(props) {
             if (emailRef.current) {
                 emailRef.current.focus();
             }
-            return false;
-        } else if (otp.length == 0 && editButtonStatus == false) {
-            setOtpError('OTP is required');
-            setTimeout(() => {
-                if (otpRef.current) {
-                    otpRef.current.focus();
-                }
-            }, 700);
-            return false;
-        } else if (otp.length < 4 && editButtonStatus == false) {
-            setOtpError('Enter a valid OTP');
             return false;
         } else if (name.length == 0) {
             setNameError('Name is required');

@@ -9,7 +9,7 @@
 
 
 import React, { useState, useEffect } from "react";
-import { View, Text, Image, SafeAreaView, ScrollView, FlatList, ActivityIndicator } from "react-native";
+import { View, Text, Image, SafeAreaView, ScrollView, FlatList } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { useSelector } from 'react-redux';
 
@@ -67,6 +67,7 @@ export default function KycSummary(props) {
     const _validate = () => {
         let pan_step_error_status = false;
         if (errorMode === false) {
+            setEmailOtpModal(false);
             navigation.navigate('personalDetails', { status: isKycComplaint });
 
         } else {

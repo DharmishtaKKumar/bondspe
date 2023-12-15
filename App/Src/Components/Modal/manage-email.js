@@ -43,6 +43,7 @@ export default function ManageEmailModal(props) {
     const [otpPressed, setOtpPressed] = useState(false);
     const [editButtonStatus, setEditButtonStatus] = useState(false);
     const [verifiedUser, setVerifiedUser] = useState(false);
+    const [apiLoading, setApiLoading] = useState(false);
 
     useEffect(() => {
         const keyboardWillShowListener = Keyboard.addListener("keyboardDidShow", (e) => {
@@ -100,10 +101,14 @@ export default function ManageEmailModal(props) {
 
     // handle send otp
     function _handleSendOtp(type) {
+        setEmailError('');
         console.log('type', type);
-        if (type == 1) {
+        if (type == 1 && validEmail != true) {
+            console.log('valid email id :=>', validEmail);
             setEditButtonStatus(true);
             _emailOtp('null');
+        } else if (validEmail == true) {
+            setEmailError('Invalid email');
         } else {
             setEditButtonStatus(false);
             setOtpPressed(false);
@@ -181,6 +186,7 @@ export default function ManageEmailModal(props) {
         const is_valid = validateFields();
         if (is_valid == true) {
             Keyboard.dismiss();
+            setApiLoading(true);
             _verifyEmailOtp();
         }
     }
@@ -233,16 +239,15 @@ export default function ManageEmailModal(props) {
             console.log('otp response', response);
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
-                console.log('update_signup_progress', update_signup_progress);
                 if (props.type == 1) {
-                    console.log('validate');
                     props.validate();
                 } else {
-                    console.log('confirm');
                     props.confirm()
                 }
+                setApiLoading(false);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
+                setApiLoading(false);
             }
         } catch (error) {
             // Toast.show({ type: 'failure', text1: error });
@@ -251,38 +256,37 @@ export default function ManageEmailModal(props) {
 
     return (
 
-        <Modal animationType={'fade'}
-            statusBarTranslucent
-            transparent
-            visible={visible}>
+        <Modal statusBarTranslucent
+            animationType={"fade"}
+            transparent={true}
+            visible={visible}
+            onRequestClose={() => _onClose(true)} >
+
+            <TouchableWithoutFeedback onPress={() => _onClose(true)}>
+                <View style={[Styles.backgroundColorBlur, Styles.flexOne]} />
+            </TouchableWithoutFeedback>
+
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
-                style={[Styles.flexGrowOne, Styles.backgroundColorBlur]}
+                style={[Styles.flexOne, Styles.backgroundColorBlur]}
+                // keyboardVerticalOffset={CONSTANTS.WidthMinus40}
                 keyboardShouldPersistTaps={'always'}>
 
-
-                {/* close modal */}
-                <TouchableWithoutFeedback>
-                    <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
-                </TouchableWithoutFeedback>
-
-                <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd]}>
                     <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
 
                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom8]}>
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack, Styles.marginTop8]}>
                                 Email OTP verification
                             </Text>
-                            <View style={[Styles.heightWidth24, Styles.center]}>
-                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    onPress={() => _goBack()}
-                                    style={[Styles.heightWidth32, Styles.borderRadius100, Styles.backgroundColorWhite, Styles.marginLeft16, Styles.center]}>
-                                    <Icon name={'close'}
-                                        size={CONSTANTS.Width20}
-                                        style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2, Styles.colorBlack]} />
-                                </TouchableOpacity>
-                            </View>
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}
+                                onPress={() => _goBack()}>
+                                <Icon name={'close'}
+                                    size={CONSTANTS.Width20}
+                                    color={COLORS.BLACK} />
+                            </TouchableOpacity>
                         </View>
 
                         <View>
@@ -290,34 +294,35 @@ export default function ManageEmailModal(props) {
                                 numberOfLines={2}>
                                 Email verification is required to receive updates on the order status.
                             </Text>
-                            <CustomTextInput id={'email'}
-                                placeholder={'johndoe@gmail.com'}
-                                value={email}
-                                focusId={focusId}
-                                editable={editButtonStatus == false}
-                                inputRef={emailRef}
-                                autoCapitalize={'none'}
-                                placeholderTextColor={COLORS.LIGHT_GREY}
-                                keyboardType={'email-address'}
-                                secureTextEntry={false}
-                                autoCompleteType={'off'}
-                                selectionColor={COLORS.GREY}
-                                error={emailError}
-                                maxLength={null}
-                                validInput={false}
-                                inputButton={validEmail != true}
-                                buttonType={(editButtonStatus == false) ? 1 : 2}
-                                // disableButton={otpSend}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onFocus={() => _onFocusAnimation('email')}
-                                onSubmitEditing={() => { otpRef.current.focus() }}
-                                onSendOtp={_handleSendOtp}
-                                onChangeText={value => {
-                                    setEmail(value);
-                                }} />
+                        
+                                <CustomTextInput id={'email'}
+                                    placeholder={'johndoe@gmail.com'}
+                                    value={email}
+                                    focusId={focusId}
+                                    editable={editButtonStatus == false}
+                                    inputRef={emailRef}
+                                    autoCapitalize={'none'}
+                                    placeholderTextColor={COLORS.LIGHT_GREY}
+                                    keyboardType={'email-address'}
+                                    secureTextEntry={false}
+                                    autoCompleteType={'off'}
+                                    selectionColor={COLORS.GREY}
+                                    error={emailError}
+                                    maxLength={null}
+                                    validInput={false}
+                                    inputButton={validEmail != true}
+                                    buttonType={(editButtonStatus == false) ? 1 : 2}
+                                    // disableButton={otpSend}
+                                    onEndEditing={() => _onBlurAnimation()}
+                                    onFocus={() => _onFocusAnimation('email')}
+                                    onSubmitEditing={() => { _handleSendOtp((editButtonStatus == false) ? 1 : 2) }}
+                                    onSendOtp={_handleSendOtp}
+                                    onChangeText={value => {
+                                        setEmail(value);
+                                    }} />
 
                             {
-                                (otpPressed || editButtonStatus == true) &&
+                                (otpPressed && editButtonStatus == true) &&
                                 <View>
                                     <CustomTextInput id={'otp'}
                                         label={'OTP received on Email ID*'}
@@ -336,7 +341,7 @@ export default function ManageEmailModal(props) {
                                         error={otpError}
                                         maxLength={4}
                                         validInput={false}
-                                        onSubmitEditing={() => { otpRef.current.focus() }}
+                                        onSubmitEditing={() => _handleConfirmButton()}
                                         onChangeText={value => {
                                             setOtp(value);
                                         }} />
@@ -377,21 +382,21 @@ export default function ManageEmailModal(props) {
                             <View style={[Styles.flexOne]}>
                                 <PrimaryButton
                                     label={'Confirm'}
+                                    loading={apiLoading}
                                     isDisabled={false}
                                     onPress={() => _handleConfirmButton()} />
                             </View>
                         </View>
-
                     </View>
+                    <Toast position='bottom'
+                        bottomOffset={20}
+                        config={toastConfig}
+                        autoHide={true}
+                        onPress={() => Toast.hide()} />
                 </View>
-            </KeyboardAvoidingView>
+            </KeyboardAvoidingView >
 
-            <Toast position='bottom'
-                bottomOffset={20}
-                config={toastConfig}
-                autoHide={true}
-                onPress={() => Toast.hide()} />
+        </Modal >
 
-        </Modal>
     )
 }

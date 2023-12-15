@@ -41,7 +41,6 @@ function Calculator(props) {
     const [sipTenure, setSipTenure] = useState(15);
     const [lumpsum, setLumpsum] = useState('');
     const [lumpsumTenure, setLumpsumTenure] = useState(15);
-    const [annualStep, setAnnualStep] = useState(0);
     const [sipReturnRate, setSipReturnRate] = useState(0);
     const [lumpsumReturnRate, setLumpsumReturnRate] = useState(0);
     const [stepSip, setStepSip] = useState(0);
@@ -49,7 +48,6 @@ function Calculator(props) {
     const [totalReturn, setTotalReturn] = useState(0);
     const [investAmountPercent, setInvestAmountPercent] = useState(0);
     const [selectedTab, setSelectedTab] = useState(0);
-    const [selectedItem, setSelectedItem] = useState(1);
     const [indexFund, setIndexFund] = useState(0);
     const [otherFund, setOtherFund] = useState(0);
     const [sipError, sipSetError] = useState('');
@@ -236,10 +234,10 @@ function Calculator(props) {
                     setLumpsumReturnRate(step);
                 }
             } else {
-                setAnnualStep(step);
+                console.log('step sip ::=>', step);
+                setStepSip(step);
             }
         } else if (type == 2) {
-
             if (props.onchangeTenure) {
                 props.onchangeTenure(step);
             }
@@ -260,6 +258,7 @@ function Calculator(props) {
     }
 
     function _handleSIP(value) {
+        console.log('sip value ::=>', value);
         setSip(value);
         if (props.onChange != undefined) {
             props.onChange(value);
@@ -328,22 +327,22 @@ function Calculator(props) {
 
                     {/* annual step up slider */}
                     <Fragment>
-                        {(selectedTab == 0 || props.type == 3) &&
+                        {(props.type == 3) ?
                             <Fragment>
                                 <View style={[Styles.row, Styles.spaceBetween]}>
                                     <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                        {(props.type == 3) ? 'Expected return rate(p.a)' : 'Annual step up(%)'}
+                                        Expected return rate(p.a)
                                     </Text>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                        {(props.type == 3) ? ((selectedTab == 0) ? sipReturnRate : lumpsumReturnRate) : stepSip}%
+                                        {(selectedTab == 0) ? sipReturnRate : lumpsumReturnRate}%
                                     </Text>
                                 </View>
                                 <CustomerSlider
                                     min={0}
-                                    max={(props.type == 3) ? 30 : 50}
-                                    values={[(props.type == 3) ? ((selectedTab == 0) ? sipReturnRate : lumpsumReturnRate) : stepSip]}
+                                    max={30}
+                                    values={[(selectedTab == 0) ? sipReturnRate : lumpsumReturnRate]}
                                     type={1}
-                                    sliderLength={(props.type == 3) ? CONSTANTS.Width327 : CONSTANTS.Width295}
+                                    sliderLength={CONSTANTS.Width327}
                                     step={0.5}
                                     onValuesChange={(value) => {
                                         (props.type == 1) ?
@@ -351,9 +350,38 @@ function Calculator(props) {
                                             :
                                             _handleSlider(value, 1)
                                     }
-
-
                                     } />
+                            </Fragment>
+                            :
+                            <Fragment>
+                                {
+                                    (selectedTab == 0) &&
+                                    <Fragment>
+                                        <View style={[Styles.row, Styles.spaceBetween]}>
+                                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                                Annual step up(%)
+                                            </Text>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
+                                                {stepSip}%
+                                            </Text>
+                                        </View>
+                                        <CustomerSlider
+                                            min={0}
+                                            max={50}
+                                            values={[stepSip]}
+                                            type={1}
+                                            sliderLength={CONSTANTS.Width295}
+                                            step={0.5}
+                                            onValuesChange={(value) => {
+                                                (props.type == 1) ?
+                                                    _handleSlider(value, 3)
+                                                    :
+                                                    _handleSlider(value, 1)
+                                            }
+                                            } />
+                                    </Fragment>
+
+                                }
                             </Fragment>
                         }
                     </Fragment>
