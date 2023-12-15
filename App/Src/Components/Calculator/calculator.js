@@ -57,7 +57,6 @@ function Calculator(props) {
     const [graphHeights, setGraphHeights] = useState({});
 
 
-
     // initial sip and lumpsum calculation
     useEffect(() => {
         setSip(props.minSIP != undefined ? props.minSIP : 5000);
@@ -94,14 +93,15 @@ function Calculator(props) {
         let interest_rate = (props.type == 3) ? sipReturnRate : 14.5; // Annual interest rate       // returns % for Index-fund: 14.5%
         let other_fund_interest_rate = 11.5; // other fund interest rate            // returns % for other funds: 11.5%
         let years = sipTenure; // Number of years
-        let step_up_percent = annualStep; // Annual step-up rate
+        let step_up_percent = stepSip; // Annual step-up rate
+        console.log('step_up_percent', step_up_percent);
         let inflation_rate = 0; // Annual inflation rate
         if (selectedTab == 0) {
             _calculateSip(monthly_investment, interest_rate, years, step_up_percent, inflation_rate);
             _calculateSipOtherFund(monthly_investment, other_fund_interest_rate, years, step_up_percent, inflation_rate);
         }
+    }, [sipTenure, sip, stepSip, selectedTab, sipReturnRate]);
 
-    }, [sipTenure, sip, annualStep, selectedTab, sipReturnRate]);
 
     // lumpsum calculation
     useEffect(() => {
@@ -142,16 +142,20 @@ function Calculator(props) {
     // calculate sip 
     // https://www.advisorkhoj.com/tools-and-calculators/sip-with-annual-increase
     function _calculateSip(monthly_investment, annual_interest_rate, years, stepup_rate, inflation_rate) {
-        // console.log('sip calculation variables  :;=>', monthly_investment, annual_interest_rate, years, stepup_rate);
+        console.log('sip calculation variables  :;=>', monthly_investment, annual_interest_rate, years, stepup_rate);
         let future_value = 0;
         let monthly_rate = (annual_interest_rate / 12) / 100;
         let totalMonths = years * 12;
 
         for (let month = 1; month <= totalMonths; month++) {
+            if ((month != 1) && (month - 1 % 12 == 0)) {
+                monthly_investment = monthly_investment + (monthly_investment * stepup_rate / 100);
+            }
             let adjusted_investment = monthly_investment * Math.pow(1 + stepup_rate / 100, Math.floor((month - 1) / 12));
             future_value += adjusted_investment;
             future_value *= (1 + monthly_rate);
             future_value /= (1 + inflation_rate / 100);
+
         }
         // calculate invested amount using annual step up
         let corpus = 0; // total invested amount
@@ -162,6 +166,7 @@ function Calculator(props) {
             if (year != 1) {
                 sip = sip + (sip * (step_sip / 100)); // updated sip value for selected year
             }
+
             yearly_invested_sip = sip * 12;
             corpus += yearly_invested_sip;
         }
@@ -172,7 +177,6 @@ function Calculator(props) {
         setIndexFund(future_value);
         setTotalAmount(total_investment.toFixed(2));
         setTotalReturn(total_return.toFixed(2));
-
         let invest_amount_percent = (total_investment / future_value) * 100;
         setInvestAmountPercent((invest_amount_percent == 'NaN') ? 100 : invest_amount_percent.toFixed(2));
         // console.log('invest_amount_percent ::=>', invest_amount_percent);
@@ -223,6 +227,7 @@ function Calculator(props) {
 
     // handle annual step
     function _handleSlider(step, type) {
+        console.log('type????', type, step);
         if (type == 1) {
             if (props.type == 3) {
                 if (selectedTab == 0) {
@@ -330,17 +335,25 @@ function Calculator(props) {
                                         {(props.type == 3) ? 'Expected return rate(p.a)' : 'Annual step up(%)'}
                                     </Text>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                        {(props.type == 3) ? ((selectedTab == 0) ? sipReturnRate : lumpsumReturnRate) : annualStep}%
+                                        {(props.type == 3) ? ((selectedTab == 0) ? sipReturnRate : lumpsumReturnRate) : stepSip}%
                                     </Text>
                                 </View>
                                 <CustomerSlider
                                     min={0}
                                     max={(props.type == 3) ? 30 : 50}
-                                    values={[(props.type == 3) ? ((selectedTab == 0) ? sipReturnRate : lumpsumReturnRate) : annualStep]}
+                                    values={[(props.type == 3) ? ((selectedTab == 0) ? sipReturnRate : lumpsumReturnRate) : stepSip]}
                                     type={1}
                                     sliderLength={(props.type == 3) ? CONSTANTS.Width327 : CONSTANTS.Width295}
                                     step={0.5}
-                                    onValuesChange={(value) => _handleSlider(value, 1)} />
+                                    onValuesChange={(value) => {
+                                        (props.type == 1) ?
+                                            _handleSlider(value, 3)
+                                            :
+                                            _handleSlider(value, 1)
+                                    }
+
+
+                                    } />
                             </Fragment>
                         }
                     </Fragment>

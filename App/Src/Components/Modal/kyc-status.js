@@ -48,7 +48,6 @@ export default function KYCStatusModal(props) {
         props.onSelect();
     }
 
-    console.log("visible", visible);
     return (
         <Modal
             animationType={'fade'}

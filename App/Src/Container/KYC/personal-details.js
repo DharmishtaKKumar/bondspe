@@ -27,6 +27,7 @@ import { Store } from '../../../Store';
 import { _getSignupProgress, _formatDate } from '../../../Helper';
 import { AmountTextInput } from '../../Components/FormElement';
 import { ActivityIndicators } from '../../Components/Activity-Indicator';
+import { ManageEmailModal } from '../../Components/Modal';
 
 // nationality data
 const NATIONALITY_DATA = [
@@ -133,9 +134,8 @@ export default function PersonalDetails(props) {
     const [aadharNumber, setAadharNumber] = useState('');
     const [aadharNumberError, setAadharNumberError] = useState('');
     const [editButtonStatus, setEditButtonStatus] = useState(false);
-
+    const [emailOtpModal, setEmailOtpModal] = useState(false);
     const [showTaxProofModal, setTaxProofStatus] = useState(false);
-
 
 
     // initial get user general data
@@ -148,7 +148,7 @@ export default function PersonalDetails(props) {
 
     // set initial data
     useEffect(() => {
-        console.log('SIGNUP_PROGRESS_DATA ::=>', SIGNUP_PROGRESS_DATA);
+        // console.log('SIGNUP_PROGRESS_DATA ::=>', SIGNUP_PROGRESS_DATA);
         if (SIGNUP_PROGRESS_DATA.current_step > 1) {
             setKycComplaint(SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant);
             setVerifiedUser(SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified);
@@ -205,6 +205,7 @@ export default function PersonalDetails(props) {
             }
         }
     }, [email]);
+
 
     // clear otp error
     useEffect(() => {
@@ -378,7 +379,7 @@ export default function PersonalDetails(props) {
                 return false;
             }
         }
-        if (dateOfBirth.length == 0) {
+        if (dateOfBirth == null) {
             setDateOfBirthError('Date of birth is required');
             return false;
         } else if (nationalityStatus == 2) {
@@ -433,18 +434,19 @@ export default function PersonalDetails(props) {
 
     // handle send otp
     function _handleSendOtp(type) {
-        if (type == 1) {
-            if (email == oldEmail && verifiedUser) {
-                setEditButtonStatus(true);
-            } else {
-                setOtpLoading(true);
-                setOtpSend(true);
-                _sendOtp('null');
-            }
+        setEmailOtpModal(true);
+        // if (type == 1) {
+        //     if (email == oldEmail && verifiedUser) {
+        //         setEditButtonStatus(true);
+        //     } else {
+        //         setOtpLoading(true);
+        //         setOtpSend(true);
+        //         _sendOtp('null');
+        //     }
 
-        } else {
-            setEditButtonStatus(false);
-        }
+        // } else {
+        //     setEditButtonStatus(false);
+        // }
     }
 
     // handle show otp input
@@ -465,7 +467,7 @@ export default function PersonalDetails(props) {
     // handle resend otp
     function _handleResendOtp() {
         if (second == 0) {
-            _sendOtp('RESEND');
+            // _sendOtp('RESEND');
             setOtp('');
             setSecond(30);
         }
@@ -528,6 +530,7 @@ export default function PersonalDetails(props) {
 
     // handle selected item 
     function _handleSelectItem(data, type) {
+        console.log('data', data);
         if (type == 1) {
             setGender(data);
         } else if (type == 2) {
@@ -572,6 +575,15 @@ export default function PersonalDetails(props) {
     // handle toast error
     function _handleToastError(error) {
         Toast.show({ type: 'failure', text1: error });
+    }
+
+    //handling modal
+    const _onCloseModal = (status) => {
+        setEmailOtpModal(status);
+    }
+
+    const _confirm = () => {
+        setEmailOtpModal(false);
     }
 
     // API - get country data
@@ -647,7 +659,7 @@ export default function PersonalDetails(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log(' RES personal-details ||', { params }, JSON.stringify(response));
+            // console.log(' RES personal-details ||', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
                 navigation.navigate('addressDetail', { status: isKycComplaint });
@@ -658,10 +670,7 @@ export default function PersonalDetails(props) {
         } catch (error) {
             // console.log('api error', error)
         }
-
     }
-
-
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
@@ -700,6 +709,17 @@ export default function PersonalDetails(props) {
                                 placeholder={'johndoe@gmail.com'}
                                 value={email}
                                 focusId={focusId}
+                                editable={false}
+                                inputButton={true}
+                                buttonType={2}
+                                onSendOtp={_handleSendOtp}
+                            // buttonType={(editButtonStatus == false) ? 1 : 2}
+                            />
+                            {/* <CustomTextInput id={'email'}
+                                label={'Email verification via OTP is required.'}
+                                placeholder={'johndoe@gmail.com'}
+                                value={email}
+                                focusId={focusId}
                                 editable={editButtonStatus == false}
                                 inputRef={emailRef}
                                 autoCapitalize={'none'}
@@ -713,17 +733,17 @@ export default function PersonalDetails(props) {
                                 validInput={false}
                                 inputButton={validEmail != true}
                                 buttonType={(editButtonStatus == false) ? 1 : 2}
-                                disableButton={otpSend}
+                                // disableButton={otpSend}
                                 onEndEditing={() => _onBlurAnimation()}
                                 onFocus={() => _onFocusAnimation('email')}
                                 // onSubmitEditing={() => {otpRef.current.focus()}}
                                 onSendOtp={_handleSendOtp}
                                 onChangeText={value => {
                                     setEmail(value);
-                                }} />
+                                }} /> */}
 
                             {/* verify otp */}
-
+                            {/* 
                             {
                                 (otpLoading) ?
                                     <View style={[Styles.padding16]}>
@@ -781,335 +801,335 @@ export default function PersonalDetails(props) {
                                             </View>
                                         }
                                     </Fragment>
-                            }
+                            } */}
                         </View>
 
-                        {
-                            (otpPressed || verifiedUser) &&
-                            <Fragment>
-                                <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
-                                    <CustomTextInput id={'name'}
-                                        label={'Full name* (as per PAN)'}
-                                        placeholder={'John Doe'}
-                                        value={name}
-                                        autoCapitalize='words'
-                                        focusId={focusId}
-                                        editable={true}
-                                        inputRef={nameRef}
-                                        placeholderTextColor={COLORS.LAVENDER_GREY}
-                                        returnKeyType={'next'}
-                                        keyboardType={'default'}
-                                        secureTextEntry={false}
-                                        autoCompleteType={'off'}
-                                        selectionColor={COLORS.GREY}
-                                        error={nameError}
-                                        maxLength={null}
-                                        onFocus={() => _onFocusAnimation('name')}
-                                        onEndEditing={() => _onBlurAnimation()}
-                                        onSubmitEditing={() => { !isKycComplaint && fatherNameRef.current.focus() }}
-                                        onChangeText={value => {
-                                            setName(value);
-                                        }} />
-                                    <Fragment>
-                                        {
-                                            (isKycComplaint == false) &&
-                                            <Fragment>
-
-                                                {/* father name input */}
-                                                <CustomTextInput id={'fatherName'}
-                                                    label={`Father's name`}
-                                                    placeholder={'Jack Honai'}
-                                                    value={fatherName}
-                                                    autoCapitalize='words'
-                                                    focusId={focusId}
-                                                    editable={true}
-                                                    inputRef={fatherNameRef}
-                                                    placeholderTextColor={COLORS.LAVENDER_GREY}
-                                                    returnKeyType={'next'}
-                                                    keyboardType={'default'}
-                                                    secureTextEntry={false}
-                                                    autoCompleteType={'off'}
-                                                    selectionColor={COLORS.GREY}
-                                                    error={fatherNameError}
-                                                    maxLength={null}
-                                                    onFocus={() => _onFocusAnimation('fatherName')}
-                                                    onEndEditing={() => _onBlurAnimation()}
-                                                    onSubmitEditing={() => { motherNameRef.current.focus() }}
-                                                    onChangeText={value => {
-                                                        setFatherName(value);
-                                                    }} />
-                                                {/* mother name input */}
-                                                <CustomTextInput id={'motherName'}
-                                                    label={`Mother's name`}
-                                                    placeholder={'Dayna Honai'}
-                                                    value={motherName}
-                                                    autoCapitalize='words'
-                                                    focusId={focusId}
-                                                    editable={true}
-                                                    inputRef={motherNameRef}
-                                                    placeholderTextColor={COLORS.LAVENDER_GREY}
-                                                    returnKeyType={'next'}
-                                                    keyboardType={'default'}
-                                                    secureTextEntry={false}
-                                                    autoCompleteType={'off'}
-                                                    selectionColor={COLORS.GREY}
-                                                    error={motherNameError}
-                                                    maxLength={null}
-                                                    onFocus={() => _onFocusAnimation('motherName')}
-                                                    onEndEditing={() => _onBlurAnimation()}
-                                                    onSubmitEditing={() => { aadharNumberRef.current.focus() }}
-                                                    onChangeText={value => {
-                                                        setMotherName(value);
-                                                    }} />
-                                                {/* mother name input */}
-                                                <CustomTextInput id={'aadharNumber'}
-                                                    label={'Last 4 digit of your aadhaar'}
-                                                    placeholder={'4843'}
-                                                    value={aadharNumber}
-                                                    autoCapitalize='words'
-                                                    focusId={focusId}
-                                                    editable={true}
-                                                    inputRef={aadharNumberRef}
-                                                    placeholderTextColor={COLORS.LAVENDER_GREY}
-                                                    returnKeyType={'next'}
-                                                    keyboardType={'number-pad'}
-                                                    secureTextEntry={false}
-                                                    autoCompleteType={'off'}
-                                                    selectionColor={COLORS.GREY}
-                                                    error={aadharNumberError}
-                                                    maxLength={4}
-                                                    onFocus={() => _onFocusAnimation('aadharNumberRef')}
-                                                    onEndEditing={() => _onBlurAnimation()}
-                                                    onChangeText={value => {
-                                                        setAadharNumber(value);
-                                                    }} />
-                                            </Fragment>
-                                        }
-                                    </Fragment>
-
-                                    {/* date picker */}
-                                    <DatePicker label={'Date of birth* '}
-                                        maxDate={maxDate}
-                                        value={dateOfBirth}
-                                        error={dateOfBirthError}
-                                        onConfirm={_handleDate} />
-                                </View>
-
-                                {/* gender */}
-
-                                <View style={[Styles.marginTopMinus16]}>
-                                    <RadioGroup
-                                        data={userGeneralData.genders}
-                                        type={1}
-                                        label={"Your gender*"}
-                                        selectedItem={gender}
-                                        onSelectItem={_handleSelectItem} />
-                                </View>
-
-
-                                {/* marital status */}
-                                <RadioGroup
-                                    data={userGeneralData.marital_statuses}
-                                    type={2}
-                                    label={"Your marital status*"}
-                                    selectedItem={maritalStatus}
-                                    onSelectItem={_handleSelectItem} />
-
-                                <View style={[Styles.paddingTop24]}>
-                                    <SectionTitle style={[Styles.marginBottom8]}
-                                        title={'Nationality, Tax and Income source'} />
-                                </View>
-
-                                {/* nationality status */}
-                                <RadioGroup
-                                    data={NATIONALITY_DATA}
-                                    type={3}
-                                    label={"Are you an Indian citizen?"}
-                                    selectedItem={nationalityStatus}
-                                    onSelectItem={_handleSelectItem} />
-                                {
-                                    (nationalityStatus == 2) &&
-                                    <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
-                                        <Dropdown label={'Country*'}
-                                            type={'country'}
-                                            data={countryData}
-                                            selectedId={countryId}
-                                            placeholder={'Select'}
-                                            error={countryError}
-                                            onSelect={(data, status) => _handleDropdown(data, status, 3)} />
-                                    </View>
-                                }
-
-                                {/* tax paying  status */}
-                                <View style={[(nationalityStatus == 2) && Styles.marginTopMinus16]}>
-                                    <RadioGroup
-                                        data={TAX_PAYING_DATA}
-                                        type={4}
-                                        label={"Are you a tax-paying resident in any other country?"}
-                                        selectedItem={taxPayingStatus}
-                                        onSelectItem={_handleSelectItem} />
+                        {/* {
+                            (otpPressed || verifiedUser) && */}
+                        <Fragment>
+                            <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
+                                <CustomTextInput id={'name'}
+                                    label={'Full name* (as per PAN)'}
+                                    placeholder={'John Doe'}
+                                    value={name}
+                                    autoCapitalize='words'
+                                    focusId={focusId}
+                                    editable={true}
+                                    inputRef={nameRef}
+                                    placeholderTextColor={COLORS.LAVENDER_GREY}
+                                    returnKeyType={'next'}
+                                    keyboardType={'default'}
+                                    secureTextEntry={false}
+                                    autoCompleteType={'off'}
+                                    selectionColor={COLORS.GREY}
+                                    error={nameError}
+                                    maxLength={null}
+                                    onFocus={() => _onFocusAnimation('name')}
+                                    onEndEditing={() => _onBlurAnimation()}
+                                    onSubmitEditing={() => { !isKycComplaint && fatherNameRef.current.focus() }}
+                                    onChangeText={value => {
+                                        setName(value);
+                                    }} />
+                                <Fragment>
                                     {
-                                        (taxPayingStatus == 1) &&
-                                        <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
-                                            <Dropdown label={'Tax paying country*'}
-                                                type={'country'}
-                                                data={countryData}
-                                                selectedId={taxPayingCountryId}
-                                                placeholder={'Select'}
-                                                error={taxPayingCountryError}
-                                                onSelect={(data, status) => _handleDropdown(data, status, 5)} />
+                                        (isKycComplaint == false) &&
+                                        <Fragment>
 
-                                            <Dropdown label={'Tax proof*'}
-                                                type={'taxProof'}
-                                                data={userGeneralData.fatca_verification}
-                                                selectedId={taxProofId}
-                                                placeholder={'Select'}
-                                                error={taxProofError}
-                                                updateModalStatus={_handleProofModal}
-                                                onSelect={(data, status) => _handleDropdown(data, status, 4)} />
-
-                                            <CustomTextInput id={'taxRefNumber'}
-                                                label={'Tax Reference number*'}
-                                                placeholder={'AYHE12345'}
-                                                value={taxRefNumber}
-                                                autoCapitalize='characters'
+                                            {/* father name input */}
+                                            <CustomTextInput id={'fatherName'}
+                                                label={`Father's name`}
+                                                placeholder={'Jack Honai'}
+                                                value={fatherName}
+                                                autoCapitalize='words'
                                                 focusId={focusId}
                                                 editable={true}
-                                                inputRef={taxRefNumberRef}
-                                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                                inputRef={fatherNameRef}
+                                                placeholderTextColor={COLORS.LAVENDER_GREY}
                                                 returnKeyType={'next'}
                                                 keyboardType={'default'}
                                                 secureTextEntry={false}
                                                 autoCompleteType={'off'}
                                                 selectionColor={COLORS.GREY}
-                                                error={taxRefNumberError}
+                                                error={fatherNameError}
                                                 maxLength={null}
-                                                onFocus={() => _onFocusAnimation('taxRefNumber')}
+                                                onFocus={() => _onFocusAnimation('fatherName')}
+                                                onEndEditing={() => _onBlurAnimation()}
+                                                onSubmitEditing={() => { motherNameRef.current.focus() }}
+                                                onChangeText={value => {
+                                                    setFatherName(value);
+                                                }} />
+                                            {/* mother name input */}
+                                            <CustomTextInput id={'motherName'}
+                                                label={`Mother's name`}
+                                                placeholder={'Dayna Honai'}
+                                                value={motherName}
+                                                autoCapitalize='words'
+                                                focusId={focusId}
+                                                editable={true}
+                                                inputRef={motherNameRef}
+                                                placeholderTextColor={COLORS.LAVENDER_GREY}
+                                                returnKeyType={'next'}
+                                                keyboardType={'default'}
+                                                secureTextEntry={false}
+                                                autoCompleteType={'off'}
+                                                selectionColor={COLORS.GREY}
+                                                error={motherNameError}
+                                                maxLength={null}
+                                                onFocus={() => _onFocusAnimation('motherName')}
+                                                onEndEditing={() => _onBlurAnimation()}
+                                                onSubmitEditing={() => { aadharNumberRef.current.focus() }}
+                                                onChangeText={value => {
+                                                    setMotherName(value);
+                                                }} />
+                                            {/* mother name input */}
+                                            <CustomTextInput id={'aadharNumber'}
+                                                label={'Last 4 digit of your aadhaar'}
+                                                placeholder={'4843'}
+                                                value={aadharNumber}
+                                                autoCapitalize='words'
+                                                focusId={focusId}
+                                                editable={true}
+                                                inputRef={aadharNumberRef}
+                                                placeholderTextColor={COLORS.LAVENDER_GREY}
+                                                returnKeyType={'next'}
+                                                keyboardType={'number-pad'}
+                                                secureTextEntry={false}
+                                                autoCompleteType={'off'}
+                                                selectionColor={COLORS.GREY}
+                                                error={aadharNumberError}
+                                                maxLength={4}
+                                                onFocus={() => _onFocusAnimation('aadharNumberRef')}
                                                 onEndEditing={() => _onBlurAnimation()}
                                                 onChangeText={value => {
-                                                    setTaxRefNumber(value);
+                                                    setAadharNumber(value);
                                                 }} />
-                                        </View>
-
+                                        </Fragment>
                                     }
-                                </View>
+                                </Fragment>
 
-                                {/* income */}
-                                <View style={[Styles.paddingHorizontal16, (taxPayingStatus == 2) && Styles.paddingTop16]}>
-                                    <Dropdown label={'Occupation*'}
-                                        type={'occupation'}
-                                        data={userGeneralData.occupation}
-                                        selectedId={occupationId}
+                                {/* date picker */}
+                                <DatePicker label={'Date of birth* '}
+                                    maxDate={maxDate}
+                                    value={dateOfBirth}
+                                    error={dateOfBirthError}
+                                    onConfirm={_handleDate} />
+                            </View>
+
+                            {/* gender */}
+
+                            <View style={[Styles.marginTopMinus16]}>
+                                <RadioGroup
+                                    data={userGeneralData.genders}
+                                    type={1}
+                                    label={"Your gender*"}
+                                    selectedItem={gender}
+                                    onSelectItem={_handleSelectItem} />
+                            </View>
+
+
+                            {/* marital status */}
+                            <RadioGroup
+                                data={userGeneralData.marital_statuses}
+                                type={2}
+                                label={"Your marital status*"}
+                                selectedItem={maritalStatus}
+                                onSelectItem={_handleSelectItem} />
+
+                            <View style={[Styles.paddingTop24]}>
+                                <SectionTitle style={[Styles.marginBottom8]}
+                                    title={'Nationality, Tax and Income source'} />
+                            </View>
+
+                            {/* nationality status */}
+                            <RadioGroup
+                                data={NATIONALITY_DATA}
+                                type={3}
+                                label={"Are you an Indian citizen?"}
+                                selectedItem={nationalityStatus}
+                                onSelectItem={_handleSelectItem} />
+                            {
+                                (nationalityStatus == 2) &&
+                                <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+                                    <Dropdown label={'Country*'}
+                                        type={'country'}
+                                        data={countryData}
+                                        selectedId={countryId}
                                         placeholder={'Select'}
-                                        error={occupationIdError}
-                                        onSelect={(id, status) => _handleDropdown(id, status, 1)} />
-
-                                    <Dropdown label={'Source of income*'}
-                                        type={'incomeSource'}
-                                        data={userGeneralData.source_of_wealths}
-                                        selectedId={incomeSourceId}
-                                        placeholder={'Select'}
-                                        error={incomeSourceIdError}
-                                        onSelect={(id, status) => _handleDropdown(id, status, 2)} />
-
+                                        error={countryError}
+                                        onSelect={(data, status) => _handleDropdown(data, status, 3)} />
                                 </View>
+                            }
 
-                                {/* income */}
-
-                                {/* income */}
-                                <View style={[Styles.paddingHorizontal16]}>
-
-                                    <AmountTextInput id={'income'}
-                                        label={'Annual income*'}
-                                        placeHolder={'1,80,000'}
-                                        type={2}
-                                        value={income}
-                                        autoCapitalize='none'
-                                        focusId={focusId}
-                                        editable={true}
-                                        inputRef={incomeRef}
-                                        placeholderTextColor={COLORS.LIGHT_GREY}
-                                        returnKeyType={'next'}
-                                        keyboardType={'number-pad'}
-                                        secureTextEntry={false}
-                                        autoCompleteType={'off'}
-                                        selectionColor={COLORS.GREY}
-                                        error={incomeError}
-                                        maxLength={8}
-                                        onFocus={() => _onFocusAnimation('income')}
-                                        onEndEditing={() => _onBlurAnimation()}
-                                        onSubmitEditing={() => incomeRef.current.focus()}
-                                        onChangeText={value => {
-                                            setIncome(value);
-                                        }} />
-                                </View>
+                            {/* tax paying  status */}
+                            <View style={[(nationalityStatus == 2) && Styles.marginTopMinus16]}>
+                                <RadioGroup
+                                    data={TAX_PAYING_DATA}
+                                    type={4}
+                                    label={"Are you a tax-paying resident in any other country?"}
+                                    selectedItem={taxPayingStatus}
+                                    onSelectItem={_handleSelectItem} />
                                 {
-                                    (isKycComplaint == false) &&
-                                    <Fragment>
+                                    (taxPayingStatus == 1) &&
+                                    <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
+                                        <Dropdown label={'Tax paying country*'}
+                                            type={'country'}
+                                            data={countryData}
+                                            selectedId={taxPayingCountryId}
+                                            placeholder={'Select'}
+                                            error={taxPayingCountryError}
+                                            onSelect={(data, status) => _handleDropdown(data, status, 5)} />
 
-                                        {/* upload pan card  */}
-                                        < FileSelector label={"Upload PAN card image*(max. 5mb)"}
-                                            type={1}
-                                            fileName={pan}
-                                            error={panError}
-                                            docType={'image'}
-                                            onRemoveDoc={() => setPan('')}
-                                            onToastError={_handleToastError}
-                                            onSelect={_handleFileSelect} />
+                                        <Dropdown label={'Tax proof*'}
+                                            type={'taxProof'}
+                                            data={userGeneralData.fatca_verification}
+                                            selectedId={taxProofId}
+                                            placeholder={'Select'}
+                                            error={taxProofError}
+                                            updateModalStatus={_handleProofModal}
+                                            onSelect={(data, status) => _handleDropdown(data, status, 4)} />
 
-                                        {/* upload photo */}
-                                        <FileSelector label={"Upload your photo*(max. 5mb)"}
-                                            type={2}
-                                            fileName={userImage}
-                                            error={userImageError}
-                                            docType={'image'}
-                                            onRemoveDoc={() => setUserImage('')}
-                                            onToastError={_handleToastError}
-                                            onSelect={_handleFileSelect} />
-
-                                        {/* upload signature */}
-                                        <FileSelector label={"Upload your signature*(max. 5mb)"}
-                                            type={3}
-                                            fileName={signature}
-                                            error={signatureError}
-                                            docType={'image'}
-                                            onRemoveDoc={() => setSignature('')}
-                                            onToastError={_handleToastError}
-                                            onSelect={_handleFileSelect} />
-                                    </Fragment>
-
-                                }
-
-                                <View style={[Styles.row, Styles.marginHorizontal16, Styles.marginBottom66, Styles.marginTop16]}>
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        onPress={_handleTerm}>
-
-                                        <Icon name={(term) ? 'box-check' : 'box-uncheck'}
-                                            size={CONSTANTS.Width24}
-                                            color={(term) ? COLORS.BLUE : (termError) ? COLORS.RED : COLORS.LIVER}
-                                            style={[Styles.width24]} />
-                                    </TouchableOpacity>
-
-                                    <View style={[Styles.flexOne, Styles.justifyCenter, Styles.paddingLeft8]}>
-                                        <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsRegular, Styles.colorBlack]}>
-                                            I agree to the Index Funds Sahi Hai{' '}
-                                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlue, Styles.underLine]}
-                                                onPress={() => Linking.openURL('https://www.google.com/webhp?hl=en&sa=X&ved=0ahUKEwj905eR4MyBAxURXWwGHelTBIsQPAgJ')}>
-                                                terms and conditions.
-                                            </Text>
-                                            {' '}Also, I assure that I will read KIM & SID of funds before investments.
-                                        </Text>
+                                        <CustomTextInput id={'taxRefNumber'}
+                                            label={'Tax Reference number*'}
+                                            placeholder={'AYHE12345'}
+                                            value={taxRefNumber}
+                                            autoCapitalize='characters'
+                                            focusId={focusId}
+                                            editable={true}
+                                            inputRef={taxRefNumberRef}
+                                            placeholderTextColor={COLORS.LIGHT_GREY}
+                                            returnKeyType={'next'}
+                                            keyboardType={'default'}
+                                            secureTextEntry={false}
+                                            autoCompleteType={'off'}
+                                            selectionColor={COLORS.GREY}
+                                            error={taxRefNumberError}
+                                            maxLength={null}
+                                            onFocus={() => _onFocusAnimation('taxRefNumber')}
+                                            onEndEditing={() => _onBlurAnimation()}
+                                            onChangeText={value => {
+                                                setTaxRefNumber(value);
+                                            }} />
                                     </View>
 
+                                }
+                            </View>
+
+                            {/* income */}
+                            <View style={[Styles.paddingHorizontal16, (taxPayingStatus == 2) && Styles.paddingTop16]}>
+                                <Dropdown label={'Occupation*'}
+                                    type={'occupation'}
+                                    data={userGeneralData.occupation}
+                                    selectedId={occupationId}
+                                    placeholder={'Select'}
+                                    error={occupationIdError}
+                                    onSelect={(id, status) => _handleDropdown(id, status, 1)} />
+
+                                <Dropdown label={'Source of income*'}
+                                    type={'incomeSource'}
+                                    data={userGeneralData.source_of_wealths}
+                                    selectedId={incomeSourceId}
+                                    placeholder={'Select'}
+                                    error={incomeSourceIdError}
+                                    onSelect={(id, status) => _handleDropdown(id, status, 2)} />
+
+                            </View>
+
+                            {/* income */}
+
+                            {/* income */}
+                            <View style={[Styles.paddingHorizontal16]}>
+
+                                <AmountTextInput id={'income'}
+                                    label={'Annual income*'}
+                                    placeHolder={'1,80,000'}
+                                    type={2}
+                                    value={income}
+                                    autoCapitalize='none'
+                                    focusId={focusId}
+                                    editable={true}
+                                    inputRef={incomeRef}
+                                    placeholderTextColor={COLORS.LIGHT_GREY}
+                                    returnKeyType={'next'}
+                                    keyboardType={'number-pad'}
+                                    secureTextEntry={false}
+                                    autoCompleteType={'off'}
+                                    selectionColor={COLORS.GREY}
+                                    error={incomeError}
+                                    maxLength={8}
+                                    onFocus={() => _onFocusAnimation('income')}
+                                    onEndEditing={() => _onBlurAnimation()}
+                                    onSubmitEditing={() => incomeRef.current.focus()}
+                                    onChangeText={value => {
+                                        setIncome(value);
+                                    }} />
+                            </View>
+                            {
+                                (isKycComplaint == false) &&
+                                <Fragment>
+
+                                    {/* upload pan card  */}
+                                    < FileSelector label={"Upload PAN card image*(max. 5mb)"}
+                                        type={1}
+                                        fileName={pan}
+                                        error={panError}
+                                        docType={'image'}
+                                        onRemoveDoc={() => setPan('')}
+                                        onToastError={_handleToastError}
+                                        onSelect={_handleFileSelect} />
+
+                                    {/* upload photo */}
+                                    <FileSelector label={"Upload your photo*(max. 5mb)"}
+                                        type={2}
+                                        fileName={userImage}
+                                        error={userImageError}
+                                        docType={'image'}
+                                        onRemoveDoc={() => setUserImage('')}
+                                        onToastError={_handleToastError}
+                                        onSelect={_handleFileSelect} />
+
+                                    {/* upload signature */}
+                                    <FileSelector label={"Upload your signature*(max. 5mb)"}
+                                        type={3}
+                                        fileName={signature}
+                                        error={signatureError}
+                                        docType={'image'}
+                                        onRemoveDoc={() => setSignature('')}
+                                        onToastError={_handleToastError}
+                                        onSelect={_handleFileSelect} />
+                                </Fragment>
+
+                            }
+
+                            <View style={[Styles.row, Styles.marginHorizontal16, Styles.marginBottom66, Styles.marginTop16]}>
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={_handleTerm}>
+
+                                    <Icon name={(term) ? 'box-check' : 'box-uncheck'}
+                                        size={CONSTANTS.Width24}
+                                        color={(term) ? COLORS.BLUE : (termError) ? COLORS.RED : COLORS.LIVER}
+                                        style={[Styles.width24]} />
+                                </TouchableOpacity>
+
+                                <View style={[Styles.flexOne, Styles.justifyCenter, Styles.paddingLeft8]}>
+                                    <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsRegular, Styles.colorBlack]}>
+                                        I agree to the Index Funds Sahi Hai{' '}
+                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlue, Styles.underLine]}
+                                            onPress={() => Linking.openURL('https://www.google.com/webhp?hl=en&sa=X&ved=0ahUKEwj905eR4MyBAxURXWwGHelTBIsQPAgJ')}>
+                                            terms and conditions.
+                                        </Text>
+                                        {' '}Also, I assure that I will read KIM & SID of funds before investments.
+                                    </Text>
                                 </View>
-                            </Fragment>
-                        }
+
+                            </View>
+                        </Fragment>
+                        {/* } */}
                     </View>
 
                 </ScrollView>
                 {/* save and continue button*/}
                 {
-                    (otpPressed || verifiedUser) &&
+                    // (otpPressed || verifiedUser) &&
                     <View style={[Styles.marginBottom24, Styles.marginHorizontal16, Styles.marginTop8]}>
                         <PrimaryButton label={"Save & continue"}
                             loading={apiLoading}
@@ -1127,6 +1147,13 @@ export default function PersonalDetails(props) {
                         selectedId={taxProof}
                         onClose={() => _closeModal(1)}
                         onSelect={_handleGuardianRelation} />
+                }
+
+                {
+                    (emailOtpModal == true) &&
+                    <ManageEmailModal show={emailOtpModal}
+                        confirm={_confirm}
+                        onClose={_onCloseModal} />
                 }
             </KeyboardAvoidingView>
         </SafeAreaView >
