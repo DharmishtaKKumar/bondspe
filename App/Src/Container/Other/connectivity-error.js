@@ -7,7 +7,7 @@
 */
 
 import React, { useState, useEffect, useContext } from "react";
-import { View, Text, SafeAreaView, TouchableOpacity, ActivityIndicator } from "react-native";
+import { View, Text, SafeAreaView, TouchableOpacity, ActivityIndicator, Image } from "react-native";
 import NetInfo from "@react-native-community/netinfo";
 import { useNavigation } from "@react-navigation/native";
 
@@ -15,6 +15,7 @@ import { useNavigation } from "@react-navigation/native";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { AuthContext } from "../../../Navigator/route";
 import EncryptedStorage from 'react-native-encrypted-storage';
+import { Store } from "../../../Store";
 
 export default function ConnectivityError(props) {
 
@@ -36,6 +37,7 @@ export default function ConnectivityError(props) {
             if (state.isConnected) {
                 _handleNavigation();
                 // setIsNetwork(state.isConnected);
+              
             }
         });
         return () => unsubscribe();
@@ -62,6 +64,7 @@ export default function ConnectivityError(props) {
 
     // handle try again navigation 
     function _handleNavigation() {
+        console.log('type', type);
         if (type == 1) {
             // _navigateToUnlock();
             navigation.navigate('unlock');
@@ -70,6 +73,13 @@ export default function ConnectivityError(props) {
         } else {
             navigation.navigate('home');
         }
+        // if (Store.getState().Reducer.REFRESH_TOKEN == null) {
+        //     console.log('fnjfcnfjcnfc', Store.getState().Reducer.REFRESH_TOKEN);
+        //     navigation.navigate('home');
+        // } else {
+        //     console.log('mckfmckffkcfk', Store.getState().Reducer.REFRESH_TOKEN);
+        //     navigation.navigate('home')
+        // }
     }
 
     // handle navigation to unlock
@@ -85,10 +95,15 @@ export default function ConnectivityError(props) {
             forceInset={CONSTANTS.forceInset}>
             <View style={[Styles.center]}>
                 <View style={[Styles.paddingTop16]}>
-                    <Text style={[Styles.fontSize18, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack, Styles.textAlignCenter]}
-                        numberOfLines={1}>
-                        No internet connection
-                    </Text>
+                    <Image source={require("../../../Assets/images/connectivity.png")}
+                        style={[Styles.width328, Styles.height158]}
+                        resizeMode="contain" />
+                    <View style={[Styles.paddingTop24]}>
+                        <Text style={[Styles.fontSize18, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack, Styles.textAlignCenter]}
+                            numberOfLines={1}>
+                            No Internet connection !
+                        </Text>
+                    </View>
                 </View>
 
 

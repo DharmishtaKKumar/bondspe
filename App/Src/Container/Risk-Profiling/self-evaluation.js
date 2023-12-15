@@ -33,11 +33,12 @@ export default function SelfEvaluation(props) {
     const [quizProgress, setQuizProgress] = useState(Store.getState().Reducer.QUIZ_DATA);
     const [selectedRate, setSelectedRate] = useState(null);
 
-
+  
+    
     useEffect(() => {
         setPageLoadingStatus(true);
         _setDefaultData();
-        console.log('heading', JSON.stringify(questionData), questionData[0].name);
+        // console.log('heading', JSON.stringify(questionData), questionData[0].name);
     }, [props.route.params.data]);
 
     // Handle - outstanding loans status
@@ -64,7 +65,7 @@ export default function SelfEvaluation(props) {
 
     function _setDefaultData(params) {
         let data = props.route.params.data;
-        console.log('data :: ', JSON.stringify(data))
+        // console.log('data :: ', JSON.stringify(data))
         let selected_category = {};
         let risk_score_questionnaire_index = data.findIndex((item, index) => item.order == 3);
 
@@ -72,6 +73,7 @@ export default function SelfEvaluation(props) {
             let selected_category = data[risk_score_questionnaire_index];
             setQuestionData(selected_category.questions);
             setSelectedRate(selected_category.questions[0]?.answers[0]);
+            console.log('selectedRate', selected_category.questions[0]?.answers[0]);
             setQuizProgress({});
         }
         // const category_3 = selected_category.questions.map((item, index) => {

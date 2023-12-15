@@ -208,9 +208,9 @@ export default function PersonalDetails(props) {
 
 
     // clear otp error
-    useEffect(() => {
-        setOtpError('');
-    }, [otp]);
+    // useEffect(() => {
+    //     setOtpError('');
+    // }, [otp]);
 
     // clear name error
     useEffect(() => {
@@ -328,17 +328,6 @@ export default function PersonalDetails(props) {
             if (emailRef.current) {
                 emailRef.current.focus();
             }
-            return false;
-        } else if (otp.length == 0 && editButtonStatus == false) {
-            setOtpError('OTP is required');
-            setTimeout(() => {
-                if (otpRef.current) {
-                    otpRef.current.focus();
-                }
-            }, 700);
-            return false;
-        } else if (otp.length < 4 && editButtonStatus == false) {
-            setOtpError('Enter a valid OTP');
             return false;
         } else if (name.length == 0) {
             setNameError('Name is required');
@@ -637,7 +626,7 @@ export default function PersonalDetails(props) {
         let api = 'kyc/save-personal-data';
         let params = {
             "name": name,
-            "email_otp": otp,
+            // "email_otp": otp,
             "father_name": fatherName,
             "mother_name": motherName,
             "dob": dateOfBirth,
