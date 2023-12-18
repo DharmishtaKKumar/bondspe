@@ -119,7 +119,7 @@ export default function VerifyOTPModal(props) {
     async function _requestOtp(type) {
         try {
             let response = await _get2FAOtp(type);
-            console.log('request otp response ::=>', response);
+            // console.log('request otp response ::=>', response);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
             } else {
