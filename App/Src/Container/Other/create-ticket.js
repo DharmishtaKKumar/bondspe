@@ -72,9 +72,11 @@ export default function CreateTicket(props) {
     const _validate = () => {
         if (subject.length == 0) {
             setSubjectError('Please give the subject');
+            subjectRef.current.focus();
             return false;
         } else if (summary.length == 0) {
             setSummaryError('Please summary in detail');
+            summaryRef.current.focus();
             return false;
         } else if (image.length == 0) {
             setImageError('Please upload the Image');
@@ -84,16 +86,17 @@ export default function CreateTicket(props) {
     }
 
     function _handleFileSelect(data) {
+        console.log('data', data);
         setImage(data);
     }
 
     const _handlePrimaryButton = () => {
+        Keyboard.dismiss();
         const is_valid = _validate();
         if (is_valid) {
-            Keyboard.dismiss();
             setApiLoading(true);
             _newTicket();
-            navigation.navigate('support');
+
         }
     }
 
@@ -111,10 +114,11 @@ export default function CreateTicket(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('list ticket response', response);
+            console.log('list ticket response', response, params);
             if (response.status_code == 200) {
                 setNewTicket(response.data);
                 Toast.show({ type: 'success', text1: response.message });
+                navigation.navigate('support');
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
@@ -183,7 +187,7 @@ export default function CreateTicket(props) {
                                     label={'Describe your issue in detail*'}
                                     placeholder={'For a better response, kindly include a screenshot or photograph.'}
                                     value={summary}
-                                    autoCapitalize=''
+                                    autoCapitalize='sentence'
                                     focusId={focusId}
                                     inputRef={summaryRef}
                                     placeholderTextColor={COLORS.LITE_LIGHT_GREY}

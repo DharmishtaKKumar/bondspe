@@ -208,9 +208,9 @@ export default function PersonalDetails(props) {
 
 
     // clear otp error
-    useEffect(() => {
-        setOtpError('');
-    }, [otp]);
+    // useEffect(() => {
+    //     setOtpError('');
+    // }, [otp]);
 
     // clear name error
     useEffect(() => {
@@ -627,7 +627,7 @@ export default function PersonalDetails(props) {
         let api = 'kyc/save-personal-data';
         let params = {
             "name": name,
-            "email_otp": otp,
+            // "email_otp": otp,
             "father_name": fatherName,
             "mother_name": motherName,
             "dob": dateOfBirth,
