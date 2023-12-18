@@ -51,16 +51,7 @@ export default function Unlock(props) {
     useEffect(() => {
         SplashScreen.hide();
         setPin('');
-    }, [])
-
-    useEffect(() => {
-        const subscribe = navigation.addListener('focus', () => {
-            setLoading(true)
-            _getRefreshToken();
-            _getBiometricInfo();
-        })
-        return subscribe;
-    }, [isFocused]);
+    }, []);
 
     // Callback  - check_network_status
     useEffect(() => {
@@ -72,6 +63,15 @@ export default function Unlock(props) {
 
         return unsubscribe;
     }, []);
+
+    useEffect(() => {
+        const subscribe = navigation.addListener('focus', () => {
+            setLoading(true)
+            _getRefreshToken();
+            _getBiometricInfo();
+        })
+        return subscribe;
+    }, [isFocused]);
 
     useEffect(() => {
         if (pin.length > 3) {

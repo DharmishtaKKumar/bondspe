@@ -142,7 +142,6 @@ function Calculator(props) {
     // calculate sip 
     // https://www.advisorkhoj.com/tools-and-calculators/sip-with-annual-increase
     function _calculateSip(monthly_investment, annual_interest_rate, years, stepup_rate, inflation_rate) {
-        console.log('sip calculation variables  :;=>', monthly_investment, annual_interest_rate, years, stepup_rate);
         let future_value = 0;
         let monthly_rate = (annual_interest_rate / 12) / 100;
         let totalMonths = years * 12;

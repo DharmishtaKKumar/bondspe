@@ -274,10 +274,11 @@ export default function InvestmentSummary(props) {
     // handle update OTP
     const _handleUpdateOtp = (status, data) => {
         setOtpError('');
-        if (status) {
+        if (status == true) {
             setOtp(data);
+        } else {
+            setOtp('');
         }
-
     }
 
     // Set timer
@@ -1068,7 +1069,7 @@ export default function InvestmentSummary(props) {
                                 }
                             </ScrollView>
 
-                            <View style={[Styles.paddingHorizontal16, Styles.marginBottom16,Styles.paddingTop8]}>
+                            <View style={[Styles.paddingHorizontal16, Styles.marginBottom16, Styles.paddingTop8]}>
                                 <PrimaryButton label={(mandate === false && selectedTab == 0) ? "Create mandate"
                                     : (isReInvest == null && (type === 'Goal' || type === 'Basket')) ? "Invest now"
                                         : (selectedTab == 1) ? "Invest lumpsum"

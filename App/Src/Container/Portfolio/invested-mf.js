@@ -221,7 +221,7 @@ export default function InvestedMf(props) {
                                                     <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop2, (Number(fundSummary.summary.returns_amount) > 0) ? [Styles.colorGreen] : (Number(fundSummary.summary.returns_amount) < 0) ? [Styles.colorTomatoRed] : [Styles.colorBlack]]}>
                                                         {fundSummary.summary.returns_amount_text}{' '}
                                                         <Text style={[Styles.interSemiBold, Styles.fontSize10, Styles.lineHeight20, Styles.marginTop4]}>
-                                                            {(Number(fundSummary.summary.returns_amount) >= 0) ? '+' : '-'}{fundSummary.summary.returns_percentage_text}
+                                                            {(Number(fundSummary.summary.returns_percentage) >= 0) ? '+' : '-'}{fundSummary.summary.returns_percentage_text}
                                                         </Text>
                                                     </Text>
                                                 </View>
@@ -252,7 +252,7 @@ export default function InvestedMf(props) {
                                             <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop2, (Number(fundSummary.summary.current_nav) > 0) ? [Styles.colorGreen] : (Number(fundSummary.summary.current_nav) < 0) ? [Styles.colorTomatoRed] : [Styles.colorBlack]]}>
                                                 {fundSummary.summary.current_nav_text}{' '}
                                                 <Text style={[Styles.interSemiBold, Styles.fontSize10, Styles.lineHeight20, Styles.marginTop4]}>
-                                                    {(Number(fundSummary.summary.current_nav) >= 0) ? '+' : '-'}{fundSummary.summary.nav_returns_text}
+                                                    {(Number(fundSummary.summary.nav_returns) >= 0) ? '+' : '-'}{fundSummary.summary.nav_returns_text}
                                                 </Text>
                                             </Text>
                                         </View>
