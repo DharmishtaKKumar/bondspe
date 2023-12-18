@@ -44,7 +44,7 @@ import { Detail } from '../Src/Container/Basket';
 // hide warnings
 LogBox.ignoreAllLogs();
 
-// import iconmoon
+// import icomoon
 import icoMoonConfig from '../../App/Assets/icomoon/selection';
 Icon = createIconSetFromIcoMoon(icoMoonConfig);
 
@@ -284,9 +284,9 @@ function Login() {
 function Unlock() {
     return (
         <Stack.Navigator headerShown='none'
-            initialRouteName='unlock'>
-
-            <Stack.Screen name='unlock'
+            // initialRouteName='unlockRouter'
+            >
+            <Stack.Screen name='unlockRouter'
                 component={unlock}
                 options={{
                     headerShown: false,
@@ -300,7 +300,7 @@ function Unlock() {
                     gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
-            <Stack.Screen name='verifyoptreset'
+            <Stack.Screen name='verifyotpreset'
                 component={verifyOtp}
                 options={{
                     headerShown: false,
@@ -694,7 +694,7 @@ export default function App() {
 
     const [state, dispatch] = React.useReducer(
         (prevState, action) => {
-            // console.log(action)
+            console.log('k ==>', action.type, action.unlock, action.token, action)
             switch (action.type) {
                 case 'RESTORE_TOKEN':
                     return {
@@ -754,6 +754,7 @@ export default function App() {
 
     const authContext = React.useMemo(() => ({
         unlock: async (data) => {
+             console.log('AuthContext unlock!!!',data);
             user_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
             dispatch({ type: 'UNLOCK', unlock: true, token: data });
         },
@@ -762,7 +763,7 @@ export default function App() {
             dispatch({ type: 'SIGN_IN', token: auth_token });
         },
         signOut: async (is_force_logout) => {
-            // console.log('sign out function is working');
+           
             _clearAll();
             if (is_force_logout == true) {
                 dispatch({ type: 'SIGN_OUT', token: null, isSignup: false, unlock: false });
@@ -830,6 +831,8 @@ export default function App() {
         codePush();
     }, []);
 
+
+    console.log('state.unlock', state.unlock, state.userToken);
     return (
         <ReduxProvider store={Store}>
             <AuthContext.Provider value={authContext}>
