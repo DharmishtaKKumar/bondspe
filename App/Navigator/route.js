@@ -225,6 +225,7 @@ function Tabs() {
 
 // login stack
 function Login() {
+    console.log('login flow');
     return (
 
         <Stack.Navigator headerShown='none'>
@@ -282,10 +283,11 @@ function Login() {
 
 // unlock function 
 function Unlock() {
+    console.log('unlock flow');
     return (
         <Stack.Navigator headerShown='none'
-            // initialRouteName='unlockRouter'
-            >
+        // initialRouteName='unlockRouter'
+        >
             <Stack.Screen name='unlockRouter'
                 component={unlock}
                 options={{
@@ -338,6 +340,7 @@ function Unlock() {
 }
 
 function SingIn() {
+    console.log('signin navigation');
     return (
         <Stack.Navigator headerShown='none'>
             <Stack.Group>
@@ -694,7 +697,7 @@ export default function App() {
 
     const [state, dispatch] = React.useReducer(
         (prevState, action) => {
-            console.log('k ==>', action.type, action.unlock, action.token, action)
+            // console.log('k ==>', action.type, action.unlock, action.token, action)
             switch (action.type) {
                 case 'RESTORE_TOKEN':
                     return {
@@ -754,16 +757,17 @@ export default function App() {
 
     const authContext = React.useMemo(() => ({
         unlock: async (data) => {
-             console.log('AuthContext unlock!!!',data);
+            console.log('AuthContext unlock!!!', data);
             user_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
             dispatch({ type: 'UNLOCK', unlock: true, token: data });
         },
         signIn: async data => {
+            console.log('AuthContext unlock!!!', data);
             let auth_token = await Store.getState().Reducer.USER_TOKEN;
             dispatch({ type: 'SIGN_IN', token: auth_token });
         },
         signOut: async (is_force_logout) => {
-           
+            console.log('is_force_logout signout!!!', is_force_logout);
             _clearAll();
             if (is_force_logout == true) {
                 dispatch({ type: 'SIGN_OUT', token: null, isSignup: false, unlock: false });
@@ -832,7 +836,7 @@ export default function App() {
     }, []);
 
 
-    console.log('state.unlock', state.unlock, state.userToken);
+    console.log('state.unlock', state.unlock, state);
     return (
         <ReduxProvider store={Store}>
             <AuthContext.Provider value={authContext}>
@@ -842,12 +846,12 @@ export default function App() {
                             (state.appInstallationStatus == null) ?
                                 <Introduction />
                                 :
-                                (state.unlock == true) ?
-                                    (state.userToken == null) ?
-                                        <Login />
+                                    (state.unlock == true) ?
+                                        (state.userToken == null) ?
+                                            <Login />
                                         :
-                                        <Unlock />
-                                    :
+                                            <Unlock />
+                                :
                                     <SingIn />
                         )
                     }

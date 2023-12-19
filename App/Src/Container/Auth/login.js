@@ -51,7 +51,7 @@ export default function Login(props) {
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
             if (!state.isConnected) {
-                navigation.push('connectivityError', { type: 2 });
+                navigation.navigate('connectivityError', { type: 2 });
             }
         });
 

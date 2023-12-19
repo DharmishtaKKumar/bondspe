@@ -10,6 +10,7 @@ import React, { useState, useEffect, useContext } from "react";
 import { View, Text, SafeAreaView, TouchableOpacity, ActivityIndicator, Image } from "react-native";
 import NetInfo from "@react-native-community/netinfo";
 import { useNavigation } from "@react-navigation/native";
+import { StackActions } from '@react-navigation/native';
 
 
 // manual import
@@ -25,6 +26,8 @@ export default function ConnectivityError(props) {
 
     // context variable
     const { unlock } = useContext(AuthContext);
+    const { signOut } = useContext(AuthContext);
+
 
     // useState variable
     const [loading, setLoading] = useState(false);
@@ -34,8 +37,9 @@ export default function ConnectivityError(props) {
 
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
-            console.log('state connected ::=>', state.isConnected);
             if (state.isConnected) {
+                console.log('state connected ::=>', state.isConnected);
+                setIsNetwork(state.isConnected);
                 _handleNavigation();
 
             }
@@ -44,14 +48,20 @@ export default function ConnectivityError(props) {
 
     }, [isAvailable]);
 
+    useEffect(() => {
+        // if (isNetwork == true) {
+        //     navigation.navigate('home')
+        // }
+        console.log('type', props.route.params.type);
+    }, [props.route.params.type]);
+
     useEffect(() =>
         navigation.addListener('beforeRemove', (e) => {
             if (isNetwork == true) {
                 return;
             }
             e.preventDefault();
-        }), []
-    );
+        }), []);
 
     // handle try again
     function _tryAgain() {
@@ -64,37 +74,39 @@ export default function ConnectivityError(props) {
 
     // handle try again navigation 
     function _handleNavigation() {
-        // console.log('type', type);
-        // if (type == 1) {
-        //     // _navigateToUnlock();
-        //     navigation.navigate('unlock');
-        // } else if (type == 2) {
-        //     navigation.navigate('login');
-        // } else {
-        //     navigation.navigate('home');
-        // }
-        // if (Store.getState().Reducer.REFRESH_TOKEN != null) {
-        //     console.log('fnjfcnfjcnfc', Store.getState().Reducer.REFRESH_TOKEN);
-        //     navigation.navigate('home');
-        // } else {
-        //     console.log('mckfmckffkcfk', Store.getState().Reducer.REFRESH_TOKEN);
-        //     navigation.navigate('unlock')
-        // }
-        _navigateToUnlock();
-
+        if (type == 1) {
+            _navigateToUnlock();
+        } else if (type == 2) {
+            _navigateToLogin();
+        } else {
+            navigation.navigate('home');
+        }
         console.log('Navigation :: ', navigation.getState())
     }
 
     // handle navigation to unlock
     async function _navigateToUnlock() {
         let refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
-        console.log('refresh token ||', refresh_token);
-        // navigation.navigate('refer')
+        console.log('_navigateToUnlock');
         setTimeout(() => {
             unlock(refresh_token);
-            navigation.replace('unlockRouter')
+            navigation.replace('unlockRouter');
         }, 200);
     };
+
+    function _navigateToLogin() {
+        // signOut(false);
+       
+        // setTimeout(() => {
+            // navigation.goBack();
+            // navigation.navigate('home');
+            // _navigateToUnlock();
+            // navigation.replace('unlock');
+            navigation.dispatch(StackActions.popToTop());
+            console.log('Navigation info', navigation.getState())
+        // }, 1000);
+
+    }
 
 
     return (

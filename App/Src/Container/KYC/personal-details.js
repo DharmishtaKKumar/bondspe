@@ -309,7 +309,7 @@ export default function PersonalDetails(props) {
     // const handle pan
     const _handleSave = () => {
         const is_valid = validateFields();
-        console.log('is_valid ::=>',is_valid);
+        console.log('is_valid ::=>', is_valid);
         if (is_valid) {
             _savePersonalDetails();
             setApiLoading(true);
@@ -369,7 +369,7 @@ export default function PersonalDetails(props) {
                 return false;
             }
         }
-        if (dateOfBirth == null) {
+        if (dateOfBirth.length == 0) {
             setDateOfBirthError('Date of birth is required');
             return false;
         } else if (nationalityStatus == 2) {
