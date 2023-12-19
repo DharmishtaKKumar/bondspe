@@ -127,7 +127,6 @@ export default function EditNominee(props) {
         const is_valid = validateFields();
         if (is_valid == true) {
             if (nominee != props.route.params.nomineeData) {
-                console.log('nominee!=nomineedata');
                 setNomineeOtpModal(true);
             }
 
@@ -228,6 +227,7 @@ export default function EditNominee(props) {
 
         try {
             let response = await Service(get, api, params);
+            console.log('response edit nominee', response, params);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: response.message });
                 setSuccessModal(true);

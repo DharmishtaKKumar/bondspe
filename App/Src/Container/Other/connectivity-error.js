@@ -11,9 +11,10 @@ import { View, Text, SafeAreaView, TouchableOpacity, ActivityIndicator, Image } 
 import NetInfo from "@react-native-community/netinfo";
 import { useNavigation } from "@react-navigation/native";
 
+
 // manual import
-import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { AuthContext } from "../../../Navigator/route";
+import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import { Store } from "../../../Store";
 
@@ -36,8 +37,7 @@ export default function ConnectivityError(props) {
             console.log('state connected ::=>', state.isConnected);
             if (state.isConnected) {
                 _handleNavigation();
-                // setIsNetwork(state.isConnected);
-              
+
             }
         });
         return () => unsubscribe();
@@ -64,31 +64,38 @@ export default function ConnectivityError(props) {
 
     // handle try again navigation 
     function _handleNavigation() {
-        console.log('type', type);
-        if (type == 1) {
-            // _navigateToUnlock();
-            navigation.navigate('unlock');
-        } else if (type == 2) {
-            navigation.navigate('login');
-        } else {
-            navigation.navigate('home');
-        }
-        // if (Store.getState().Reducer.REFRESH_TOKEN == null) {
+        // console.log('type', type);
+        // if (type == 1) {
+        //     // _navigateToUnlock();
+        //     navigation.navigate('unlock');
+        // } else if (type == 2) {
+        //     navigation.navigate('login');
+        // } else {
+        //     navigation.navigate('home');
+        // }
+        // if (Store.getState().Reducer.REFRESH_TOKEN != null) {
         //     console.log('fnjfcnfjcnfc', Store.getState().Reducer.REFRESH_TOKEN);
         //     navigation.navigate('home');
         // } else {
         //     console.log('mckfmckffkcfk', Store.getState().Reducer.REFRESH_TOKEN);
-        //     navigation.navigate('home')
+        //     navigation.navigate('unlock')
         // }
+        _navigateToUnlock();
+
+        console.log('Navigation :: ', navigation.getState())
     }
 
     // handle navigation to unlock
-    // async function _navigateToUnlock() {
-    //     let refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
-    //     setTimeout(()=> {
-    //         unlock(refresh_token);
-    //     }, 200);
-    // };
+    async function _navigateToUnlock() {
+        let refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
+        console.log('refresh token ||', refresh_token);
+        // navigation.navigate('refer')
+        setTimeout(() => {
+            unlock(refresh_token);
+            navigation.replace('unlockRouter')
+        }, 200);
+    };
+
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.center, Styles.backgroundColorWhite]}
