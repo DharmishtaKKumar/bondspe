@@ -391,7 +391,6 @@ export default function EditNominee(props) {
                 (failureModal) &&
                 <KYCStatusModal show={failureModal}
                     type={2}
-                    status={2} // 1- Success, 2- Failure
                     kycStatus={false} // kyc complaint or not
                     title={'Failed!'}
                     description={'Your nominee details is not updated. Please try again'}

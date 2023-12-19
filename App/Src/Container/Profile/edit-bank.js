@@ -18,7 +18,6 @@ import { CustomTextInput, RadioGroup } from "../../Components/FormElement";
 import { KYCStatusModal } from "../../Components/Modal";
 import { Service } from "../../../Service";
 import { Store } from "../../../Store";
-import { Statusbar } from "../../Components/Banner";
 
 // joint type data
 const JOINT_ACCOUNT_TYPE = [

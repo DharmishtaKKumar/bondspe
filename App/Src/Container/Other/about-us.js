@@ -132,6 +132,7 @@ export default function AboutUs() {
                         <FlatList data={TEAM_DATA}
                             bounces={false}
                             showsVerticalScrollIndicator={false}
+                            showsHorizontalScrollIndicator={false}
                             horizontal={true}
                             overScrollMode={'never'}
                             keyExtractor={(item, i) => `key-${i}`}
