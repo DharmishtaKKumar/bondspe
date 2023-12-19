@@ -157,6 +157,7 @@ export default function AccountSettings() {
     // getting biometric info
     async function _getBiometricInfo() {
         let is_auth_enrolled = await LocalAuthentication.isEnrolledAsync();
+        console.log('is_auth_enrolled ::=>', is_auth_enrolled);
         if (is_auth_enrolled == true) {
             setShowBiometric(true);
             _checkBiometricStatus();

@@ -193,6 +193,7 @@ export default function ConfigurePin(props) {
 
             // handle biometric modal action
             let authenticate = await LocalAuthentication.authenticateAsync(LocalAuthenticationOptions);
+            console.log('authenticate ::=>', authenticate);
             if (authenticate.success) {
                 _biometricAuth();
             } else {
@@ -215,6 +216,7 @@ export default function ConfigurePin(props) {
 
         try {
             let response = await Service(get, api, params, token);
+            console.log('_biometricAuth ::=>', response);
             if (response.status_code == 200) {
                 _biometricLogin(response.data.secure_string);
             } else {
@@ -237,6 +239,7 @@ export default function ConfigurePin(props) {
 
         try {
             let response = await Service(get, api, params, token);
+            console.log('_biometricLogin response ::=>',response);
             if (response.status_code == 200) {
                 await EncryptedStorage.setItem('@SECURE_STRING', secure_string);
                 await EncryptedStorage.setItem('@REFRESH_TOKEN', response.data.refresh_token);

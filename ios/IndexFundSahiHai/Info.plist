@@ -43,6 +43,8 @@
 	<string></string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>$(PRODUCT_NAME) needs access to your Microphone.</string>
+	<key>NSFaceIDUsageDescription</key>
+    <string>Allow $(PRODUCT_NAME) to use FaceID</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>icomoon.ttf</string>
