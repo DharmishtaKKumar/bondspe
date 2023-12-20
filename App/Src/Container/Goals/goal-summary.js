@@ -10,7 +10,7 @@
 import React, { useState, useRef, Fragment, useEffect } from "react";
 import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ScrollView, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import  Toast  from 'react-native-toast-message';
+import Toast from 'react-native-toast-message';
 import { useSelector } from 'react-redux';
 
 // manual import
@@ -81,6 +81,8 @@ export default function GoalSummary(props) {
     const [mfTableData, setMfTableData] = useState([]);
     const [selectLumpsum, setSelectLumpsum] = useState(1);
     const [editModal, setEditModal] = useState(false);
+    const [minTenure, setMinTenure] = useState(props.route.params.min_tenure ? props.route.params.min_tenure : 1);
+    const [maxTenure, setMaxTenure] = useState(props.route.params.max_tenure ? props.route.params.max_tenure : 25);
 
 
     // initial get goal data
@@ -191,7 +193,7 @@ export default function GoalSummary(props) {
     async function _getGoalInfo(goalId) {
         try {
             let response = await _getGoalDetail(goalId);
-            // console.log('goal summary response ::=>', JSON.stringify(response.data));
+            console.log('goal summary response ::=>', JSON.stringify(response.data));
             if (response.status_code == 200) {
                 let data = response.data;
                 setGoalData(data);
@@ -543,6 +545,8 @@ export default function GoalSummary(props) {
                 <EditGoalModal show={editModal}
                     sipAmt={sipAmount}
                     tenture={tenure}
+                    minTenure={minTenure}
+                    maxTenure={maxTenure}
                     lumpsumAmt={lumpsumAmount}
                     onUpdate={UpdateGoalModal}
                     onClose={_onCloseModal} />

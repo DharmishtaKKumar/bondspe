@@ -74,6 +74,7 @@ function FundDetail(props) {
     const [holdingsData, setHoldingsData] = useState([]);
     const [sectorData, setSectorData] = useState([]);
     const [sip, setSIP] = useState('');
+    const [stepUpSip, setStepUpSip] = useState('');
     const [lumpsum, setLumpsum] = useState('');
     const [sipError, setSIPError] = useState(null);
     const [lumpsumError, setLumpsumError] = useState(null);
@@ -86,6 +87,12 @@ function FundDetail(props) {
     useEffect(() => {
         _getFundDetail();
     }, []);
+
+
+    // temp useState
+    useEffect(() => {
+        console.log('stepUpSip ::=>', stepUpSip);
+    }, [stepUpSip]);
 
 
     // get initial fund performance data
@@ -207,6 +214,7 @@ function FundDetail(props) {
                     selected_tab: selectedCalculatorTab,
                     lumpsum: lumpsum,
                     sip: sip,
+                    sip_step: stepUpSip,
                     tenure: tenure,
                 });
             } else {
@@ -510,7 +518,7 @@ function FundDetail(props) {
                                             <Image source={{ uri: fundData.image }}
                                                 style={[Styles.heightWidth48, Styles.borderRadius8, Styles.alignSelfFlexStart]}
                                                 resizeMode='contain' />
-                                            <View style={[Styles.flexOne,Styles.paddingLeft14, Styles.paddingRight16]}>
+                                            <View style={[Styles.flexOne, Styles.paddingLeft14, Styles.paddingRight16]}>
                                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack,]}>
                                                     {fundData.scheme_name}
                                                 </Text>
@@ -638,6 +646,7 @@ function FundDetail(props) {
                                             onChange={(value) => setSIP(value)}
                                             onchangeLumpsum={(value) => setLumpsum(value)}
                                             onchangeTenure={(value) => setTenure(value)}
+                                            onChangeStepSip={(value) => setStepUpSip(value)}
                                             onSwitchTab={(id) => _handleCalculatorSelectedTab(id)}
                                         />
                                     }
@@ -661,7 +670,7 @@ function FundDetail(props) {
                         {/* primary button */}
                         {
                             (status != true) &&
-                            <View style={[Styles.paddingHorizontal16, Styles.marginBottom16,Styles.paddingTop8]}>
+                            <View style={[Styles.paddingHorizontal16, Styles.marginBottom16, Styles.paddingTop8]}>
                                 <PrimaryButton
                                     label={'Invest now'}
                                     loading={apiLoading}

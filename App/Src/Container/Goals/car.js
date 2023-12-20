@@ -72,6 +72,8 @@ export default function CarGoal(props) {
     const [selectLumpsum, setSelectLumpsum] = useState(1);
     const [apiLoading, setApiLoading] = useState(false);
     const [pageLoading, setPageLoading] = useState(true);
+    const [minTenure, setMinTenure] = useState(1);
+    const [maxTenure, setMaxTenure] = useState(25);
 
     // initial get data
     useEffect(() => {
@@ -149,6 +151,7 @@ export default function CarGoal(props) {
     async function _getGoalDetail(goalId) {
         try {
             let response = await _getGoal(goalId);
+            console.log('car data new ::=>', JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
                 setGoalData(data);
@@ -156,7 +159,11 @@ export default function CarGoal(props) {
                     setCarCost(data.user_configured.target_amount);
                     setTenure(data.user_configured.tenure);
                     setLumpsumAmount(data.user_configured.lumpsum);
+                }
+                if (Object.keys(data.admin_configured).length != 0) {
                     setSelectInflation((data.admin_configured.meta_data.inflation_rate == 6) ? 1 : 2);
+                    setMinTenure(data.admin_configured.meta_data.tenure.min);
+                    setMaxTenure(data.admin_configured.meta_data.tenure.max);
                 }
                 setTimeout(() => {
                     setPageLoading(false);
@@ -199,7 +206,7 @@ export default function CarGoal(props) {
             // console.log('response...', {params}, JSON.stringify(response));
             if (response.status_code == 200) {
                 setApiLoading(false);
-                navigation.navigate('goalSummary', { goal_id: goalId });
+                navigation.navigate('goalSummary', { goal_id: goalId, min_tenure: minTenure, max_tenure: maxTenure });
             } else if (response.status_code == 400) {
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
@@ -276,8 +283,8 @@ export default function CarGoal(props) {
                                             </Text>
                                         </View>
                                         <CustomerSlider
-                                            min={1}
-                                            max={25}
+                                            min={minTenure}
+                                            max={maxTenure}
                                             values={[tenure]}
                                             type={1}
                                             sliderLength={CONSTANTS.Width295}

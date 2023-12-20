@@ -15,6 +15,7 @@ import { AmountTextInput, CustomerSlider, RadioGroup } from "../FormElement";
 import { PrimaryButton, SecondaryButton } from "../Button";
 import { AmountChip } from "../Chip";
 
+// lumsum amt data
 const LUMPSUM_AMT = [
     {
         id: 1,
@@ -41,8 +42,11 @@ export default function EditGoalModal(props) {
     const [selectLumpsum, setSelectLumpsum] = useState(props.lumpsumAmt != 0 ? 1 : 2);
     const [lumpsumAmt, setLumpsumAmt] = useState(props.lumpsumAmt);
     const [lumpsumAmtError, setLumpsumAmtError] = useState('');
+    const [minTenure, setMinTenure] = useState(props.minTenure ? props.minTenure : 1);
+    const [maxTenure, setMaxTenure] = useState(props.maxTenure ? props.maxTenure : 25);
 
 
+    // keyboard event listener
     useEffect(() => {
         const keyboardWillShowListener = Keyboard.addListener("keyboardDidShow", (e) => {
             setKeyboardOffsetHeight(e.endCoordinates.height);
@@ -207,11 +211,12 @@ export default function EditGoalModal(props) {
                                     </Text>
                                 </View>
 
-                                <CustomerSlider min={1}
-                                    max={20}
+                                <CustomerSlider min={minTenure}
+                                    max={maxTenure}
                                     values={[tenure]}
-                                    sliderLength={CONSTANTS.Width312}
+                                    sliderLength={CONSTANTS.Width328}
                                     step={1}
+                                    showMinMaxLabel={true}
                                     onValuesChange={(value) => _handleSlider(value)}
                                 />
                             </View>

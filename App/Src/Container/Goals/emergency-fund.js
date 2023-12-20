@@ -70,6 +70,8 @@ export default function EmergencyFund(props) {
     const [selectLumpsum, setSelectLumpsum] = useState(1);
     const [pageLoading, setPageLoading] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
+    const [minTenure, setMinTenure] = useState(1);
+    const [maxTenure, setMaxTenure] = useState(25);
     // const [sip, setSip] = useState('');
 
     // initial get data
@@ -152,12 +154,16 @@ export default function EmergencyFund(props) {
             if (response.status_code == 200) {
                 let data = response.data;
                 setGoalData(data);
-                setSelectInflation((data.admin_configured.meta_data.inflation_rate == 6) ? 1 : 2);
+                console.log('emergency fund data ::=>', JSON.stringify(data));
                 if (Object.keys(data.user_configured).length != 0) {
                     setEmergency(data.user_configured.target_amount);
                     setTenure(data.user_configured.tenure);
                     setLumpsumAmount(data.user_configured.lumpsum);
+                }
+                if (Object.keys(data.admin_configured).length != 0) {
                     setSelectInflation((data.admin_configured.meta_data.inflation_rate == 6) ? 1 : 2);
+                    setMinTenure(data.admin_configured.meta_data.tenure.min);
+                    setMaxTenure(data.admin_configured.meta_data.tenure.max);
                 }
                 setTimeout(() => {
                     setPageLoading(false);
@@ -186,7 +192,7 @@ export default function EmergencyFund(props) {
             "goal_id": goalId,
             "target_value": emergency,
             "lumpsum": {
-                "amount":  (selectLumpsum == 1) ? lumpsumAmount : 0,
+                "amount": (selectLumpsum == 1) ? lumpsumAmount : 0,
             },
             "sip": {
                 "amount": 0,
@@ -203,7 +209,7 @@ export default function EmergencyFund(props) {
 
             if (response.status_code == 200) {
                 setApiLoading(false);
-                navigation.navigate('goalSummary', { goal_id: goalId });
+                navigation.navigate('goalSummary', { goal_id: goalId, min_tenure: minTenure, max_tenure: maxTenure });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
@@ -280,8 +286,8 @@ export default function EmergencyFund(props) {
                                                 {(tenure == 1) ? tenure + 'Yr' : tenure + 'Yrs'}
                                             </Text>
                                         </View>
-                                        <CustomerSlider min={1}
-                                            max={25}
+                                        <CustomerSlider min={minTenure}
+                                            max={maxTenure}
                                             values={[tenure]}
                                             type={1}
                                             sliderLength={CONSTANTS.Width295}
