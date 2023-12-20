@@ -42,6 +42,7 @@ export default function Signup(props) {
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
     const [loginFlow, setLoginFlow] = useState(props.route.params?.login);
+    const [type, setType] = useState(props.route.params?.type);
 
 
     // hide splashScreen 
@@ -50,7 +51,9 @@ export default function Signup(props) {
             SplashScreen.hide();
             Store.dispatch({ type: 'PROFILE', data: [{ name: "user1" }] });
             setTimeout(() => {
-                nameRef.current.focus();
+                if (nameRef.current) {
+                    nameRef.current.focus();
+                }
             }, 800);
         })
 
@@ -136,9 +139,13 @@ export default function Signup(props) {
 
         try {
             let response = await Service(get, api, params, token, true);
-            console.log('error massage :;=>', response);
+            console.log('auth/get-signin-otp :;=>', response, params);
             if (response.status_code == 200) {
-                navigation.navigate('verifyotp', { type: 2, phone: phone, isLogin: false, isReset: false });
+                if (type == 'forgotpin') {
+                    navigation.navigate('verifyotpreset', { type: 2, phone: phone, isLogin: false, isReset: false });
+                } else {
+                    navigation.navigate('verifyotp', { type: 2, phone: phone, isLogin: false, isReset: false });
+                }
             } else {
 
                 // if (response.status_code != 400) {

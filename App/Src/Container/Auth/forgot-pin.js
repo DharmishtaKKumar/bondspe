@@ -108,7 +108,7 @@ export default function ForgotPin(props) {
 
                 //  mobile number is not registered on FINVESTO, navigate to sigUp flow
                 if (response.status_code == 400 && response?.data?.flow == 'SIGNUP') {
-                    navigation.replace('signup', { phone: phone });
+                    navigation.replace('signup', { phone: phone , type: 'forgotpin'});
                 };
             };
 
