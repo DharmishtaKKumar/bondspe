@@ -9,7 +9,7 @@
 */
 
 import React, { useState, useRef, useEffect, Fragment } from 'react';
-import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, Linking, TouchableOpacity, Text, Platform } from 'react-native';
+import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, Linking, TouchableOpacity, Text, Platform, Keyboard } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 import { useSelector } from 'react-redux';
 import Toast from 'react-native-toast-message';
@@ -149,7 +149,7 @@ export default function PersonalDetails(props) {
     // set initial data
     useEffect(() => {
         console.log('SIGNUP_PROGRESS_DATA ::=>', SIGNUP_PROGRESS_DATA.current_step);
-        if (SIGNUP_PROGRESS_DATA.current_step > 1) {
+        if (SIGNUP_PROGRESS_DATA.current_step > 2) {
             setKycComplaint(SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant);
             setVerifiedUser(SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified);
             setEmail(SIGNUP_PROGRESS_DATA.kyc_data.email);
@@ -369,7 +369,8 @@ export default function PersonalDetails(props) {
                 return false;
             }
         }
-        if (dateOfBirth == null) {
+        console.log('data of birth ::=>',dateOfBirth.length);
+        if (dateOfBirth.length== 0 || dateOfBirth == null) {
             setDateOfBirthError('Date of birth is required');
             return false;
         } else if (nationalityStatus == 2) {

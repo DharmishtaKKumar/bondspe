@@ -260,9 +260,9 @@ export default function ManageEmailModal(props) {
             animationType={"fade"}
             transparent={true}
             visible={visible}
-            onRequestClose={() => _onClose(true)} >
+            onRequestClose={() => _goBack()} >
 
-            <TouchableWithoutFeedback onPress={() => _onClose(true)}>
+            <TouchableWithoutFeedback onPress={() => _goBack()}>
                 <View style={[Styles.backgroundColorBlur, Styles.flexOne]} />
             </TouchableWithoutFeedback>
 

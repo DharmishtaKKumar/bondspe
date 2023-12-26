@@ -10,7 +10,7 @@
 import React, { useState, useRef, Fragment, useEffect } from "react";
 import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ScrollView, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import  Toast  from 'react-native-toast-message';
+import Toast from 'react-native-toast-message';
 import { useSelector } from 'react-redux';
 
 // manual import
@@ -26,36 +26,9 @@ import { RiskometerChart } from "../../Components/Chart";
 import { MFTable } from "../../Components/Table";
 import { _getGoalDetail, _setGoal } from "../../../Helper/api";
 import { EditGoalModal } from "../../Components/Modal";
-import goal from "../../Components/Cards/goal";
-
-// lumpsum selection data
-const ALLOCATION_OPTIONS = [{
-    id: 1,
-    label: 'SIP'
-},
-{
-    id: 2,
-    label: 'Lumpsum'
-},]
-
-// lumpsum selection data
-const LUMPSUM_SELECTION = [
-    {
-        id: 1,
-        label: 'Yes'
-    },
-    {
-        id: 2,
-        label: 'No'
-    },
-]
 
 
 export default function GoalSummary(props) {
-
-    // useRef variables 
-    const sipAmountRef = useRef();
-    const lumpsumAmountRef = useRef();
 
     // navigation variable
     const navigation = useNavigation();
@@ -73,15 +46,13 @@ export default function GoalSummary(props) {
     const [tenure, setTenure] = useState(1);
     const [focusId, setFocusId] = useState('');
     const [sipAmount, setSipAmount] = useState('');
-    const [sipAmountError, setSipAmountError] = useState('');
-    const [lumpsumAmountError, setLumpsumAmountError] = useState('');
     const [riskScoreValue, setRiskScoreValue] = useState('');
     const [riskScoreText, setRiskScoreText] = useState('');
     const [selectAllocationId, setSelectAllocationId] = useState(1);
     const [mfTableData, setMfTableData] = useState([]);
-    const [selectLumpsum, setSelectLumpsum] = useState(1);
     const [editModal, setEditModal] = useState(false);
-
+    const [minTenure, setMinTenure] = useState(props.route.params.min_tenure ? props.route.params.min_tenure : 1);
+    const [maxTenure, setMaxTenure] = useState(props.route.params.max_tenure ? props.route.params.max_tenure : 25);
 
     // initial get goal data
     useEffect(() => {
@@ -122,6 +93,7 @@ export default function GoalSummary(props) {
     // handle calculation
     function _handleInvestNow() {
         const is_valid = validateField();
+        console.log('is_valid ::=>', is_valid);
         if (is_valid) {
             setApiLoading(true);
             _setGoalInvestment();
@@ -139,21 +111,6 @@ export default function GoalSummary(props) {
         navigation.navigate('fundDetail', { data: data, status: true });
     }
 
-    // handle toggle button
-    function _handleChange(item) {
-        setSelectAllocationId(item);
-    }
-
-    // handle toggle add lumpsum radio button
-    function _handleSelectItem(data) {
-        setSelectLumpsum(data);
-
-        if (data == 2) {
-            setSelectAllocationId(1);
-            setLumpsumAmount('0');
-        }
-    }
-
     //handling edit button
     const _handleEdit = () => {
         setEditModal(true);
@@ -168,12 +125,6 @@ export default function GoalSummary(props) {
         if (Number(sipAmount) == 0 && Number(lumpsumAmount) == 0) {
             Toast.show({ type: 'failure', text1: "SIP or Lumpsum amount is required" });
             return false;
-        }
-        if (selectLumpsum == 1) {
-            if (Number(lumpsumAmount) === 0) {
-                setLumpsumAmountError('Lumpsum amount is required');
-                return false;
-            }
         }
         return true;
     }
@@ -191,17 +142,13 @@ export default function GoalSummary(props) {
     async function _getGoalInfo(goalId) {
         try {
             let response = await _getGoalDetail(goalId);
-            // console.log('goal summary response ::=>', JSON.stringify(response.data));
+            console.log('goal summary response ::=>', JSON.stringify(response.data));
             if (response.status_code == 200) {
                 let data = response.data;
                 setGoalData(data);
                 setRiskProfile(data.risk_score);
                 setSipAmount(data.calculated_sip);
                 setLumpsumAmount(data.lumpsum);
-                if (data.additional_data != undefined) {
-                    let show_lumpsum = data.additional_data.add_lumpsum_now;
-                    setSelectLumpsum(show_lumpsum === true ? 1 : 2)
-                }
                 setTenure(data.tenure);
                 setRiskScoreValue(Number(data.risk_score.score));
                 setRiskScoreText(data.risk_score.score_text);
@@ -218,6 +165,7 @@ export default function GoalSummary(props) {
 
     // API - set goal
     async function _setGoalInvestment() {
+        console.log('invest in goal ::=>');
         params = {
             "general_data": {
                 "image": goalData.icon,
@@ -228,21 +176,18 @@ export default function GoalSummary(props) {
             "goal_id": goalId,
             "target_value": goalData.target_value,
             "lumpsum": {
-                "amount": (selectLumpsum == 1) ? lumpsumAmount : 0,
+                "amount": lumpsumAmount
             },
             "sip": {
                 "amount": sipAmount,
                 "step_sip": 1
             },
-            // "additional_data": {
-            //     "add_lumpsum_now": (selectLumpsum == 1),
-            //     // "lumpsum": lumpsumAmount
-            // },
         }
+        console.log('set goal data  ::=>', params);
         try {
             let response = await _setGoal(params);
 
-            console.log
+            console.log('set goal  ::=>', response);
 
             if (response.status_code == 200) {
                 if (riskProfile == null) {
@@ -397,82 +342,6 @@ export default function GoalSummary(props) {
 
                                 }
 
-                                {/* sip and lumpsum amount input*/}
-                                {/* <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop16, Styles.paddingVertical16, (riskProfile) ? Styles.marginBottom16 : Styles.marginBottom40]}>
-                                    <View style={[Styles.paddingHorizontal16]}> */}
-                                {/* sip amount input */}
-                                {/* <AmountTextInput id={'sip_amount'}
-                                            type={1}
-                                            label={'Monthly SIP amount'}
-                                            rightLabel={`Min: ₹ ${_formatToRupees(goalData.suggestion.min_sip_investment)}`}
-                                            placeHolder={'5,000'}
-                                            value={sipAmount}
-                                            focusId={focusId}
-                                            error={sipAmountError}
-                                            inputRef={sipAmountRef}
-                                            keyboardType={'number-pad'}
-                                            maxLength={8}
-                                            returnKeyType={'done'}
-                                            onFocus={() => _onFocusAnimation('sip_amount')}
-                                            onEndEditing={() => _onBlurAnimation()}
-                                            onChangeText={(value) => {
-                                                setSipAmount(value);
-                                            }} /> */}
-                                {/* </View> */}
-
-                                {/* put lumpsum amount now */}
-                                {/* <RadioGroup wrapperStyle={[Styles.marginTop2]}
-                                        data={LUMPSUM_SELECTION}
-                                        // type={2}
-                                        label={"Are you wish to put a lumpsum amount now?"}
-                                        addMargin={true}
-                                        selectedItem={selectLumpsum}
-                                        onSelectItem={_handleSelectItem} /> */}
-
-                                {/* <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}> */}
-                                {/* lumpsum amount input */}
-                                {/* {
-                                            (selectLumpsum == 1) &&
-                                            <AmountTextInput id={'lumpsum_amount'}
-                                                type={1}
-                                                label={'Lumpsum amount'}
-                                                rightLabel={`Min: ₹ ${_formatToRupees(goalData.suggestion.min_lumpsum_investment)}`}
-                                                placeHolder={'5,000'}
-                                                value={lumpsumAmount}
-                                                focusId={focusId}
-                                                error={lumpsumAmountError}
-                                                inputRef={lumpsumAmountRef}
-                                                keyboardType={'number-pad'}
-                                                maxLength={8}
-                                                returnKeyType={'done'}
-                                                onFocus={() => _onFocusAnimation('lumpsum_amount')}
-                                                onEndEditing={() => _onBlurAnimation()}
-                                                onChangeText={(value) => {
-                                                    setLumpsumAmount(value);
-                                                }} />
-                                        } */}
-
-                                {/* tenure slider */}
-                                {/* <View style={[Styles.row, Styles.spaceBetween]}>
-                                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                                {'Tenure'}
-                                            </Text>
-                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                                {(tenure == 1) ? tenure + 'Yr' : tenure + 'Yrs'}
-                                            </Text>
-                                        </View> */}
-
-                                {/* <CustomerSlider min={1}
-                                            max={25}
-                                            values={[tenure]}
-                                            type={1}
-                                            sliderLength={CONSTANTS.Width295}
-                                            step={1}
-                                            showMinMaxLabel={true}
-                                            onValuesChange={(value) => _handleSlider(value, 1)} /> */}
-                                {/* </View>
-                                </View> */}
-
                                 {/* fund allocation card */}
                                 {(riskProfile != null) &&
                                     <View style={[Styles.paddingTop16]}>
@@ -506,20 +375,6 @@ export default function GoalSummary(props) {
                                                 enableHorizontalMargin={true} />
                                         </View>
 
-                                        {/* Fund allocations */}
-                                        {/* {
-                                            (selectLumpsum == 1) &&
-                                            <View style={[Styles.paddingTop16]}>
-                                                <SectionTitle title={'Fund allocations'}
-                                                    style={[Styles.marginHorizontal0]} />
-
-                                                <RadioGroup data={ALLOCATION_OPTIONS}
-                                                    wrapperStyle={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginTopMinus2, Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite]}
-                                                    selectedItem={selectAllocationId}
-                                                    onSelectItem={_handleChange} />
-                                            </View>
-                                        } */}
-
                                         {/* fund allocation card */}
                                         <View style={[Styles.marginTop16, Styles.marginBottom32]}>
                                             <MFTable data={mfTableData}
@@ -543,6 +398,8 @@ export default function GoalSummary(props) {
                 <EditGoalModal show={editModal}
                     sipAmt={sipAmount}
                     tenture={tenure}
+                    minTenure={minTenure}
+                    maxTenure={maxTenure}
                     lumpsumAmt={lumpsumAmount}
                     onUpdate={UpdateGoalModal}
                     onClose={_onCloseModal} />
