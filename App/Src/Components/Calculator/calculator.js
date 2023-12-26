@@ -248,6 +248,7 @@ function Calculator(props) {
             }
         } else {
             setStepSip(step);
+            props.onChangeStepSip(step);
         }
     }
 

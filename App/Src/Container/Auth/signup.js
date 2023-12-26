@@ -141,7 +141,7 @@ export default function Signup(props) {
             let response = await Service(get, api, params, token, true);
             console.log('auth/get-signin-otp :;=>', response, params);
             if (response.status_code == 200) {
-                if (type == 'forgotpin') {
+                if (type == 'forgotPin') {
                     navigation.navigate('verifyotpreset', { type: 2, phone: phone, isLogin: false, isReset: false });
                 } else {
                     navigation.navigate('verifyotp', { type: 2, phone: phone, isLogin: false, isReset: false });
