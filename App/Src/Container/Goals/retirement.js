@@ -15,7 +15,7 @@ import Toast from 'react-native-toast-message';
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { CustomHeader } from "../../Components/Header";
-import { AmountTextInput,  RadioGroup } from "../../Components/FormElement";
+import { AmountTextInput, RadioGroup } from "../../Components/FormElement";
 import { AmountChip } from "../../Components/Chip";
 import { PrimaryButton } from "../../Components/Button";
 import { _getGoal, _setGoal } from "../../../Helper";
@@ -69,6 +69,10 @@ export default function Retirement(props) {
     const [currentAge, setCurrentAge] = useState('');
     const [retirementAge, setRetirementAge] = useState('');
     const [expense, setExpense] = useState('');
+    const [adminConfigData, setAdminConfigData] = useState('');
+    const [userConfigured, setUserConfigured] = useState('');
+
+
 
     // initial get data
     useEffect(() => {
@@ -161,11 +165,16 @@ export default function Retirement(props) {
             // console.log('response', response);
             if (response.status_code == 200) {
                 let data = response.data;
+                console.log('retirement details ::=>', JSON.stringify(data));
                 setGoalData(data);
-                setSelectInflation((data.admin_configured.meta_data.inflation_rate == 6) ? 1 : 2);
                 if (Object.keys(data.user_configured).length != 0) {
                     setLumpsumAmount(data.user_configured.lumpsum);
+                    console.log('user configure ::=>',)
+
+                }
+                if (Object.keys(data.admin_configured).length != 0) {
                     setSelectInflation((data.admin_configured.meta_data.inflation_rate == 6) ? 1 : 2);
+                    setAdminConfigData(data.admin_configured.meta_data);
                 }
                 setTimeout(() => {
                     setPageLoading(false);
@@ -215,7 +224,7 @@ export default function Retirement(props) {
             // console.log('response _setGoal', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 setApiLoading(false);
-                navigation.navigate('goalSummary', { goal_id: goalId });
+                navigation.navigate('goalSummary', { goal_id: goalId, min_tenure: 20, max_tenure: 70});
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
@@ -369,7 +378,8 @@ export default function Retirement(props) {
             {/* calculate corpus modal */}
             {
                 (corpusModal == true) &&
-                <CalculateCorpusModal show={corpusModal}
+                <CalculateCorpusModal data={adminConfigData}
+                    show={corpusModal}
                     cntAge={currentAge}
                     retireAge={retirementAge}
                     expenses={expense}

@@ -7,7 +7,7 @@
 
 
 import React, { Fragment, memo, useEffect, useState, useRef } from "react";
-import { View, Text, SafeAreaView, TouchableOpacity, FlatList, ScrollView, Platform } from "react-native";
+import { View, Text, SafeAreaView, TouchableOpacity, FlatList, Platform } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 
 //manual imports
@@ -29,6 +29,7 @@ function Funds(props) {
     const initialRender = useRef(true);
     const searchEnabled = useRef(false);
     const fetchDataRef = useRef(false);
+    const pageRef = useRef(1);
 
     //useState variables
     const [fundData, setFundData] = useState([]);
@@ -94,6 +95,7 @@ function Funds(props) {
     useEffect(() => {
         if (pageNum > 1) {
             if (fetchDataRef.current == false && searchEnabled.current == false && searchResult.length == 0) {
+                console.log('function 1');
                 _getExploreFundList();
             } else if ((searchEnabled.current == true) && (searchQuery.length > 0) && (searchResult.length > 0)) {
                 _handleSearch();
@@ -104,6 +106,8 @@ function Funds(props) {
 
     useEffect(() => {
         if (amcFilterSelection.length > 0 || categoryFilterSelection.length > 0) {
+            pageRef.current = 1;
+            console.log('function 2');
             _getExploreFundList();
         };
 
@@ -133,7 +137,10 @@ function Funds(props) {
             setPageNum(1);
             fundData.length = 0;
             setFundData([]);
+            console.log('function 3');
+            pageRef.current = 1;
             _getExploreFundList();
+
         }
     }, [sortType]);
 
@@ -174,6 +181,7 @@ function Funds(props) {
     // handling the pagination
     const _handlePagination = () => {
         if (pageLoading == false && endReached == false) {
+            pageRef.current = pageNum + 1;
             setPageNum(pageNum + 1);
             setPageLoading(true);
         }
@@ -219,7 +227,7 @@ function Funds(props) {
         let api = 'scheme/list';
         let auth_token = null;
         let params = {
-            page_num: pageNum,
+            page_num: pageRef.current,
             page_size: 10,
             scheme_name: '',
             amc_code: amcFilterSelection[0] == null ? null : amcFilterSelection,    // Array of id [180, 181]
@@ -227,9 +235,12 @@ function Funds(props) {
             scheme_category: scheme_category,     // Array of category ["Debt", "Hybrid"]
         };
 
-        
+
         try {
             let response = await Service(is_get, api, params, auth_token);
+
+
+            console.log('explore funds list  ::=>', params);
 
             fetchDataRef.current = false;
             initialRender.current = false;
@@ -406,7 +417,7 @@ function Funds(props) {
                                                     <Fragment>
                                                         {
                                                             (pageLoading == true) &&
-                                                            <View style={[Styles.marginBottom16,Styles.marginTopMinus24]}>
+                                                            <View style={[Styles.marginBottom16, Styles.marginTopMinus24]}>
                                                                 <ActivityIndicators />
                                                             </View>
                                                         }

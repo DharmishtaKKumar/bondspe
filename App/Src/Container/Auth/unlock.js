@@ -84,8 +84,10 @@ export default function Unlock(props) {
     // getting biometric info
     async function _getBiometricInfo() {
         let secure_string = await EncryptedStorage.getItem('@SECURE_STRING');
+        console.log('secure_string ::=>', secure_string);
         if (secure_string != null || secure_string != undefined) {
             let is_auth_enrolled = await LocalAuthentication.isEnrolledAsync();
+            console.log('is_auth_enrolled ::=>', is_auth_enrolled);
             if (is_auth_enrolled == true) {
                 const LocalAuthenticationOptions = {
                     promptMessage: 'Authentication Required',
@@ -93,6 +95,7 @@ export default function Unlock(props) {
                     disableDeviceFallback: true
                 }
                 let authenticate = await LocalAuthentication.authenticateAsync(LocalAuthenticationOptions);
+                console.log('authenticate ::=>', authenticate);
                 if (authenticate.success) {
                     setLoading(true);
                     _biometricLogin(secure_string);

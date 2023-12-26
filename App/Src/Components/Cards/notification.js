@@ -63,10 +63,10 @@ export default function NotificationCard(props) {
                                 : null
                         ]}>
 
-
                             <Image source={{ uri: item.image }}
                                 resizeMode='contain'
-                                style={[Styles.heightWidth42]} />
+                                style={[Styles.heightWidth42, Styles.borderWidth1, Styles.borderRadius24]} />
+
                             <View style={[Styles.marginLeft8]}>
                                 <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, Styles.paddingBottom4]}>
                                     {item.title}

@@ -8,7 +8,7 @@
 */
 
 import React, { useEffect, useState } from "react";
-import { View, Text, Modal, TouchableWithoutFeedback, Image, Keyboard, KeyboardAvoidingView, Platform, ScrollView,TouchableOpacity} from "react-native";
+import { View, Text, Modal, TouchableWithoutFeedback, Image, Keyboard, KeyboardAvoidingView, Platform, ScrollView, TouchableOpacity } from "react-native";
 import Toast from "react-native-toast-message";
 import { useNavigation } from "@react-navigation/native";
 
@@ -25,15 +25,22 @@ export default function CalculateCorpusModal(props) {
 
     // useState variable
     const [visible, setVisible] = useState(props.show);
-    const [ageTenure, setAgeTenure] = useState(18);
+    const [ageTenure, setAgeTenure] = useState(20);
     const [retireTenure, setRetireTenure] = useState(45);
-    const [expenses, setExpenses] = useState('');
+    const [expenses, setExpenses] = useState(props.expenses ? props.expenses : 0);
     const [expensesError, setExpensesError] = useState('');
     const [focusId, setFocusId] = useState('');
     const [corpusValidation, setCorpusValidation] = useState(1);
     const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
     const [calculatedData, setCalculatedData] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
+    const [currentMinTenure, setCurrentMinTenure] = useState(props.data.current_age.min_age ? props.data.current_age.min_age : 1);
+    const [currentMaxTenure, setCurrentMaxTenure] = useState(props.data.current_age.max_age ? props.data.current_age.max_age : 70);
+    const [retirementMinTenure, setRetirementMinTenure] = useState(props.data.retirement_age.min ? props.data.retirement_age.min : 45);
+    const [retirementMaxTenure, setRetirementMaxTenure] = useState(props.data.retirement_age.max ? props.data.retirement_age.max : 70);
+
+
+
 
 
     useEffect(() => {
@@ -50,6 +57,11 @@ export default function CalculateCorpusModal(props) {
             keyboardWillShowListener.remove();
         };
     }, []);
+
+
+    useEffect(() => {
+        console.log('props data ::=>', props.data);
+    }, [props.data]);
 
 
     // clear expenses error
@@ -128,7 +140,7 @@ export default function CalculateCorpusModal(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log('get corpus value response', response);
+            console.log('get corpus value response ::=>', JSON.stringify(response.data), params);
             if (response.status_code == 200) {
                 let data = response.data;
                 setCalculatedData(data);
@@ -210,13 +222,13 @@ export default function CalculateCorpusModal(props) {
                                                         {(ageTenure == 1) ? ageTenure + 'Yr' : ageTenure + 'Yrs'}
                                                     </Text>
                                                 </View>
-                                                <CustomerSlider min={18}
-                                                    max={70}
+                                                <CustomerSlider min={currentMinTenure}
+                                                    max={currentMaxTenure}
                                                     values={[ageTenure]}
-                                                    type={1}
                                                     sliderLength={CONSTANTS.Width295}
+                                                    showMinMaxLabel={true}
                                                     step={1}
-                                                    // showMinMaxLabel={true}
+                                                    type={1}
                                                     onValuesChange={(value) => _handleSlider(value, 1)}
                                                 />
 
@@ -229,10 +241,11 @@ export default function CalculateCorpusModal(props) {
                                                     </Text>
                                                 </View>
 
-                                                <CustomerSlider min={18}
-                                                    max={70}
+                                                <CustomerSlider min={retirementMinTenure}
+                                                    max={retirementMaxTenure}
                                                     values={[retireTenure]}
                                                     sliderLength={CONSTANTS.Width295}
+                                                    showMinMaxLabel={true}
                                                     step={1}
                                                     type={2}
                                                     onValuesChange={(value) => _handleSlider(value, 2)}

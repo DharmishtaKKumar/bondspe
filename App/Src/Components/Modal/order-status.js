@@ -60,8 +60,8 @@ export default function OrderStatusModal(props) {
                 break;
             case 6:     // order place success without payment (sip from next month)
                 setTitle('Order successful');
-                setDescription(`Lorem Ipsum has been the industry's standard dummy text ever since.`);
-                setImage(require('../../../Assets/images/failed.png'));
+                setDescription(`SIP scheduled successfully`);
+                setImage(require('../../../Assets/images/success.png'));
                 break;
             default:
                 break;
@@ -87,7 +87,7 @@ export default function OrderStatusModal(props) {
                                 resizeMode="contain"
                                 style={[Styles.width173, Styles.height156, Styles.marginTop8]} />
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize20, Styles.marginTop16,
-                            (type == 1 || type == 4) ? Styles.colorDarkGreen : (type == 2 || type == 5) ? Styles.colorTomatoRed : Styles.colorOrangeYellow]}>
+                            (type == 1 || type == 4 || type == 6) ? Styles.colorDarkGreen : (type == 2 || type == 5) ? Styles.colorTomatoRed : Styles.colorOrangeYellow]}>
                                 {title}
                             </Text>
                             <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.colorDarkishGrey, Styles.marginTop8, Styles.textAlignCenter, Styles.paddingHorizontal16]}>
@@ -105,7 +105,7 @@ export default function OrderStatusModal(props) {
                             </TouchableOpacity>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _handleModal(2)}
-                                style={[Styles.width160, Styles.height48,Styles.borderRadius24,
+                                style={[Styles.width160, Styles.height48, Styles.borderRadius24,
                                 Styles.center, Styles.backgroundColorBlue]}>
                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18, Styles.colorWhite, Styles.paddingVertical6]}>
                                     Home
@@ -115,7 +115,7 @@ export default function OrderStatusModal(props) {
                     </ImageBackground>
                 </View>
             </View>
-            
+
             <Toast position='bottom'
                 bottomOffset={20}
                 config={toastConfig}
