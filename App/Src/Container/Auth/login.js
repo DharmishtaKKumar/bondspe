@@ -50,6 +50,7 @@ export default function Login(props) {
     // Callback  - check_network_status
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
+            console.log('login');
             if (!state.isConnected) {
                 navigation.navigate('connectivityError', { type: 2 });
             }

@@ -284,7 +284,7 @@ export default function KidsEducationGoal(props) {
                                                 {'Tenure'}
                                             </Text>
                                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                                {(tenure == 1) ? tenure + 'Yr' : tenure + 'Yrs'}
+                                                {(tenure == 1) ? tenure + ' Yr' : tenure + ' Yrs'}
                                             </Text>
                                         </View>
                                         <CustomerSlider

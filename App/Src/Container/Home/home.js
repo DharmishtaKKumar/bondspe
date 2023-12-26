@@ -59,6 +59,7 @@ export default function Home() {
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
+            console.log('home');
             setPageLoadingStatus(true);
             _getInitialHomeData();
             _signupProgress();      // initial get signup progress data

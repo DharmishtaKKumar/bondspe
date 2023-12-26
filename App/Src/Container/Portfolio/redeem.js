@@ -312,7 +312,7 @@ export default function Redeem(props) {
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
-                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
+                style={[Styles.flexOne]}>
 
                 {
                     overviewLoading ?
