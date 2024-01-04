@@ -221,6 +221,7 @@ export default function Unlock(props) {
         try {
             let response = await Service(get, api, params, token);
 
+            console.log('auth/verify-pin ===> ', response, params);
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'SIGN_IN', payload: response.data.access_token });
                 await EncryptedStorage.setItem('@REFRESH_TOKEN', refreshToken);

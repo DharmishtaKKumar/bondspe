@@ -647,8 +647,7 @@ function FundDetail(props) {
                                             onchangeLumpsum={(value) => setLumpsum(value)}
                                             onchangeTenure={(value) => setTenure(value)}
                                             onChangeStepSip={(value) => setStepUpSip(value)}
-                                            onSwitchTab={(id) => _handleCalculatorSelectedTab(id)}
-                                        />
+                                            onSwitchTab={(id) => _handleCalculatorSelectedTab(id)} />
                                     }
 
 

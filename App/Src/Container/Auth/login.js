@@ -123,7 +123,8 @@ export default function Login(props) {
 
         try {
             let response = await Service(get, api, params, token, true);
-            // console.log("request OTP !!! ", { params }, JSON.stringify(response));
+            console.log("auth/get-login-otp !!! ", { params }, JSON.stringify(response));
+
             if (response.status_code == 200) {
                 navigation.navigate('verifyotp', { type: 1, phone: phone, isLogin: true, isReset: false });
             } else {
@@ -133,7 +134,9 @@ export default function Login(props) {
 
                 //  mobile number is not registered on FINVESTO, navigate to sigUp flow
                 if (response.status_code == 400 && response?.data?.flow == 'SIGNUP') {
-                    navigation.replace('signup', { phone: phone });
+                    // navigation.replace('signup', { phone: phone , type: 'forgotpin'});
+                    navigation.replace('signup', { phone: phone , type: 'loginflow'});
+
                 };
             };
 

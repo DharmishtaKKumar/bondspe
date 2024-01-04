@@ -116,7 +116,11 @@ export default function Signup(props) {
 
     // handle navigation 
     function _handleNavigation() {
-        navigation.navigate('login', { phone: phone });
+        if (type == 'forgotpin' || type != 'loginflow') {
+            navigation.navigate('loginsignup', { phone: phone });
+        } else {
+            navigation.navigate('login', { phone: phone });
+        }
     };
 
     // handle back navigation
@@ -137,15 +141,28 @@ export default function Signup(props) {
             type: null  // 'RESEND' -For resend OTP,   'null' -For normal flow
         };
 
+        console.log('params,,,,', params);
         try {
             let response = await Service(get, api, params, token, true);
             console.log('auth/get-signin-otp :;=>', response, params);
+
             if (response.status_code == 200) {
-                if (type == 'forgotPin') {
-                    navigation.navigate('verifyotpreset', { type: 2, phone: phone, isLogin: false, isReset: false });
-                } else {
+                console.log('type ....', type);
+                if (type == 'loginflow') {
                     navigation.navigate('verifyotp', { type: 2, phone: phone, isLogin: false, isReset: false });
+                } else {
+                    navigation.navigate('verifyotpreset', { type: 2, phone: phone, isLogin: false, isReset: false });
                 }
+
+
+                // if (type == 'loginflow') {
+
+                //     console.log('verify otp reset');
+                //     navigation.navigate('verifyotpreset', { type: 2, phone: phone, isLogin: false, isReset: false });
+
+                // } else if (register == 'registerOtp') {
+                //     navigation.navigate('verifyotpreset', { type: 2, phone: phone, isLogin: false, isReset: false });
+                // }
             } else {
 
                 // if (response.status_code != 400) {
