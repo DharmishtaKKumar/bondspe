@@ -107,23 +107,28 @@ export default function ConfigurePin(props) {
 
     // handle update OTP
     const _handleNewPin = (status, data) => {
-        // console.log("vvv ||", {status}, {data});
-        if (status) {
+        setPinError('');
+        if (status == true) {
             // focusConfirmPinRef.current = true;
             setPin(data);
             setFocusconfirmPin(true);
+        } else {
+            setPin('');
         }
-        setPinError('');
+
     }
 
     // handle confirm pin error
     const _handleConfirmPin = (status, data) => {
-        if (status) {
+        setConfirmPinError('');
+        if (status == true) {
             setConfirmPin(data);
             setFocusconfirmPin(false);
             // focusConfirmPinRef.current = false;
+        } else {
+            setConfirmPin('');
         }
-        setConfirmPinError('');
+  
     }
 
 
@@ -239,7 +244,7 @@ export default function ConfigurePin(props) {
 
         try {
             let response = await Service(get, api, params, token);
-            console.log('_biometricLogin response ::=>',response);
+            console.log('_biometricLogin response ::=>', response);
             if (response.status_code == 200) {
                 await EncryptedStorage.setItem('@SECURE_STRING', secure_string);
                 await EncryptedStorage.setItem('@REFRESH_TOKEN', response.data.refresh_token);

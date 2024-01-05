@@ -221,13 +221,18 @@ export default function Retirement(props) {
         try {
             let response = await _setGoal(params);
 
-            // console.log('response _setGoal', { params }, JSON.stringify(response));
+            console.log('response _setGoal', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 setApiLoading(false);
-                navigation.navigate('goalSummary', { goal_id: goalId, min_tenure: 20, max_tenure: 70});
+                navigation.navigate('goalSummary', { goal_id: goalId, min_tenure: 20, max_tenure: 70 });
             } else {
-                Toast.show({ type: 'failure', text1: response.message });
-                setApiLoading(false);
+                if (retirementAmt == 0) {
+                    Toast.show({ type: 'failure', text1: 'Corpus amount cannot be zero' })
+                    setApiLoading(false);
+                } else {
+                    Toast.show({ type: 'failure', text1: response.message })
+                    setApiLoading(false);
+                }
             }
 
         } catch (error) {
@@ -367,7 +372,7 @@ export default function Retirement(props) {
 
                         {/* calculate button */}
                         <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.paddingTop16]}>
-                            <PrimaryButton label={"Calculate"}
+                            <PrimaryButton label={(retirementAmt == 0) ? "Calculate" : "Continue"}
                                 loading={apiLoading}
                                 onPress={() => _handleCalculation()} />
                         </View>

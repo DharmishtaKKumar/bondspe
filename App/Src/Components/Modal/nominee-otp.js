@@ -22,7 +22,7 @@ import { toastConfig } from "../../../Navigator/route";
 
 
 export default function NomineeOtp(props) {
-    
+
     // reference variable
     const otpRef = createRef();
 
@@ -48,8 +48,10 @@ export default function NomineeOtp(props) {
 
     const _handleUpdateOtp = (status, data) => {
         setOtpError('');
-        if (status) {
+        if (status == true) {
             setOtp(data);
+        } else {
+            setOtp('');
         }
     }
 
@@ -105,8 +107,8 @@ export default function NomineeOtp(props) {
                         </View>
 
                         <View style={[Styles.paddingTop24]}>
-                            <OTPInput 
-                            // reference={otpRef}
+                            <OTPInput
+                                // reference={otpRef}
                                 onChangeOTP={_handleUpdateOtp}
                                 type={1}
                                 label={"Enter your OTP*"}
