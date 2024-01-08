@@ -40,7 +40,9 @@ export default function Login(props) {
         const subscribe = navigation.addListener('focus', () => {
             SplashScreen.hide();
             setTimeout(() => {
-                phoneRef.current.focus();
+                if (phoneRef.current) {
+                    phoneRef.current.focus();
+                }
             }, 800);
         })
 
@@ -135,7 +137,7 @@ export default function Login(props) {
                 //  mobile number is not registered on FINVESTO, navigate to sigUp flow
                 if (response.status_code == 400 && response?.data?.flow == 'SIGNUP') {
                     // navigation.replace('signup', { phone: phone , type: 'forgotpin'});
-                    navigation.replace('signup', { phone: phone , type: 'loginflow'});
+                    navigation.replace('signup', { phone: phone, type: 'loginflow' });
 
                 };
             };

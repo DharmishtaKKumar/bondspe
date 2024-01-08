@@ -257,7 +257,7 @@ export default function Redeem(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log('fund redeem ::=>', response);
+            console.log('fund redeem ::=>', params, response);
 
             if (response.status_code == 200) {
                 setOrderId(response.data.order_id);

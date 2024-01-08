@@ -89,9 +89,10 @@ export default function ConnectivityError(props) {
         let refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
 
         setTimeout(() => {
-            console.log('_navigateToUnlock');
             unlock(refresh_token);
             navigation.push('unlockRouter');
+            
+            console.log('connectvity screen');
         }, 200);
     };
 

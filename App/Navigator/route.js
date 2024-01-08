@@ -244,13 +244,13 @@ function Login() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
-            <Stack.Screen name='unlock'
+            {/* <Stack.Screen name='unlock'
                 component={unlock}
                 options={{
                     headerShown: false,
                     gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
-                }} />
+                }} /> */}
             <Stack.Screen name='signup'
                 component={signup}
                 options={{

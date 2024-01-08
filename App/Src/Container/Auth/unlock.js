@@ -59,7 +59,6 @@ export default function Unlock(props) {
             if (!state.isConnected) {
                 navigation.push('connectivityError', { type: 1 });
             }
-            console.log('unsubscribe', unsubscribe);
         });
 
         return unsubscribe;

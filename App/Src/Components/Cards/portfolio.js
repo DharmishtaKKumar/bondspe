@@ -42,10 +42,8 @@ export default function PortfolioCard(props) {
 
         if (props.textColor === true) {
             if (Number(props.value) > 0) {
-                console.log('colorGreen', props.value);
                 value_color = Styles.colorGreen;
             } else if (Number(props.value) < 0) {
-                console.log('colorred', props.value);
                 value_color = Styles.colorTomatoRed;
             }
             if (Number(props.sub_value) > 0) {
