@@ -219,7 +219,7 @@ export default function CalculateCorpusModal(props) {
                                                         {'What is your current age?  '}
                                                     </Text>
                                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                                        {(ageTenure == 1) ? ageTenure + 'Yr' : ageTenure + 'Yrs'}
+                                                        {(ageTenure == 1) ? ageTenure + ' Yr' : ageTenure + ' Yrs'}
                                                     </Text>
                                                 </View>
                                                 <CustomerSlider min={currentMinTenure}
@@ -237,7 +237,7 @@ export default function CalculateCorpusModal(props) {
                                                         {'At what age do you want to retire?'}
                                                     </Text>
                                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                                        {(retireTenure == 2) ? retireTenure + 'Yr' : retireTenure + 'Yrs'}
+                                                        {(retireTenure == 2) ? retireTenure + ' Yr' : retireTenure + ' Yrs'}
                                                     </Text>
                                                 </View>
 

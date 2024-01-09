@@ -244,13 +244,13 @@ function Login() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
-            <Stack.Screen name='unlock'
+            {/* <Stack.Screen name='unlock'
                 component={unlock}
                 options={{
                     headerShown: false,
                     gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
-                }} />
+                }} /> */}
             <Stack.Screen name='signup'
                 component={signup}
                 options={{
@@ -762,7 +762,7 @@ export default function App() {
             dispatch({ type: 'UNLOCK', unlock: true, token: data });
         },
         signIn: async data => {
-            console.log('AuthContext unlock!!!', data);
+            console.log('AuthContext signin!!!', data);
             let auth_token = await Store.getState().Reducer.USER_TOKEN;
             dispatch({ type: 'SIGN_IN', token: auth_token });
         },
@@ -836,7 +836,6 @@ export default function App() {
     }, []);
 
 
-    console.log('state.unlock', state.unlock, state);
     return (
         <ReduxProvider store={Store}>
             <AuthContext.Provider value={authContext}>

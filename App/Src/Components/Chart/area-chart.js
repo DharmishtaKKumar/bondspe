@@ -120,7 +120,7 @@ function AreaChart(props) {
                         <Fragment>
                             <Chart data={chartData}
                                 style={[Styles.height164, Styles.marginRight8]}
-                                xDomain={{ min: 0, max: (labels.length - 1) }}
+                                xDomain={{ min: 0, max: (labels.length - 0.8) }}
                                 yDomain={{ min: 0, max: yaxis + 20 }}
                                 padding={{ left: 20, top: 10, bottom: 10, right: 10 }}
                                 disableGestures={false}>

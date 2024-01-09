@@ -57,7 +57,7 @@ export default function ForgotPin(props) {
 
         if (valid == true) {
             setApiLoading(true);
-            _login();
+            _requestResetOTP();
         }
     }
     // validate 
@@ -85,7 +85,7 @@ export default function ForgotPin(props) {
     };
 
     // API - auth login
-    async function _login() {
+    async function _requestResetOTP() {
         let country_code = '+91';
         let get = false;
         let api = 'auth/get-login-otp';
@@ -98,18 +98,18 @@ export default function ForgotPin(props) {
 
         try {
             let response = await Service(get, api, params, token, true);
-            console.log("response ||", {params}, JSON.stringify(response));
+            console.log("response ||", { params }, JSON.stringify(response));
             if (response.status_code == 200) {
-                // navigation.push('verifyotpreset', { type: 3, phone: phone, isLogin: false, isReset: true, is_auth_configured: true });
+                navigation.push('verifyotpreset', { type: 3, phone: phone, isLogin: false, isReset: true, is_auth_configured: true });
             } else {
-                if (response.status_code != 400) {
-                    Toast.show({ type: 'failure', text1: response.message });  
-                };
+                // if (response.status_code != 400) {
+                Toast.show({ type: 'failure', text1: response.message });
+                // };
 
-                //  mobile number is not registered on FINVESTO, navigate to sigUp flow
-                if (response.status_code == 400 && response?.data?.flow == 'SIGNUP') {
-                    navigation.replace('signup', { phone: phone , type: 'forgotpin'});
-                };
+                // //  mobile number is not registered on FINVESTO, navigate to sigUp flow
+                // if (response.status_code == 400 && response?.data?.flow == 'SIGNUP') {
+                //     navigation.replace('signup', { phone: phone , type: 'forgotpin'});
+                // };
             };
 
             setTimeout(() => {
@@ -177,14 +177,14 @@ export default function ForgotPin(props) {
                 </ScrollView>
 
 
-                <View style={[Styles.marginBottom24,Styles.paddingHorizontal16]}>
+                <View style={[Styles.marginBottom24, Styles.paddingHorizontal16]}>
                     {/* get otp button */}
                     <PrimaryButton label={"Get OTP"}
                         loading={apiLoading}
                         isDisabled={false}
                         onPress={() => _handleGetOtp()} />
 
-                    <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
+                    {/* <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter]}>
                             New to Index fund?
                         </Text>
@@ -194,7 +194,7 @@ export default function ForgotPin(props) {
                                 Register
                             </Text>
                         </TouchableOpacity>
-                    </View>
+                    </View> */}
                 </View>
             </KeyboardAvoidingView>
         </SafeAreaView >

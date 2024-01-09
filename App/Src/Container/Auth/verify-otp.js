@@ -23,7 +23,7 @@ import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
 
 export default function VerifyOtp(props) {
-    
+
     const otpRef = createRef();
 
     // navigation variable
@@ -90,6 +90,8 @@ export default function VerifyOtp(props) {
             Keyboard.dismiss();
             setApiLoading(true);
             _verifyOtp();
+        } else {
+            setApiLoading(false);
         }
     }
 
@@ -106,8 +108,10 @@ export default function VerifyOtp(props) {
     // handle update OTP
     const _handleUpdateOtp = (status, data) => {
         setOtpError('');
-        if (status) {
+        if (status == true) {
             setOtp(data);
+        } else {
+            setOtp('')
         }
 
     }
@@ -131,17 +135,17 @@ export default function VerifyOtp(props) {
     async function _navigateToUnlock(refresh_token) {
         await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
 
-        setTimeout(()=> {
+        setTimeout(() => {
             unlock(refresh_token);
         }, 200);
     };
 
     // API - Verify otp
     async function _verifyOtp() {
-        let type= null;
+        let type = null;
 
         if (props.route.params.is_auth_configured == true && props.route.params.isReset === true) {
-            type='RESET'
+            type = 'RESET'
         }
 
         let country_code = '+91';
@@ -157,11 +161,11 @@ export default function VerifyOtp(props) {
 
         try {
             let response = await Service(get, api, params, token);
-            // console.log('Verification Response :: ---- ', {params}, response);
+            console.log('Verification Response :: ---- ', { params }, response);
             if (response.status_code == 200) {
                 let refresh_token = response.data.refresh_token;
                 try {
-                   
+
                     if (response.data.is_auth_configured == true && props.route.params.isLogin && props.route.params.isReset === false) {
                         //  Block to handle log-in flow to unlock
                         _navigateToUnlock(refresh_token);
@@ -244,7 +248,7 @@ export default function VerifyOtp(props) {
                     {/* Resend otp timer */}
                     <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            disabled = {second !=0}
+                            disabled={second != 0}
                             onPress={_handleResendOtp} >
                             <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue]}>
                                 Re-send OTP

@@ -61,6 +61,7 @@ function Calculator(props) {
         setSipTenure(15);
         setLumpsum(props.minLumpsum != undefined ? props.minLumpsum : 25000);
         setLumpsumTenure(15);
+
     }, []);
 
 
@@ -92,7 +93,6 @@ function Calculator(props) {
         let other_fund_interest_rate = 11.5; // other fund interest rate            // returns % for other funds: 11.5%
         let years = sipTenure; // Number of years
         let step_up_percent = stepSip; // Annual step-up rate
-        console.log('step_up_percent', step_up_percent);
         let inflation_rate = 0; // Annual inflation rate
         if (selectedTab == 0) {
             _calculateSip(monthly_investment, interest_rate, years, step_up_percent, inflation_rate);
@@ -248,7 +248,9 @@ function Calculator(props) {
             }
         } else {
             setStepSip(step);
-            props.onChangeStepSip(step);
+            if (props.onChangeStepSip != undefined) {
+                props.onChangeStepSip(step);
+            }
         }
     }
 

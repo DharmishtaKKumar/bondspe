@@ -56,6 +56,8 @@ function Funds(props) {
             if (selected_category != undefined) {
 
                 if (selected_category.category != undefined) {
+                    setSearchQuery('');
+                    searchEnabled.current = false;
                     setCategoryFilterSelection([...selected_category.category]);
                     setPageLoading(true);
                     setEndReached(false);
@@ -281,8 +283,10 @@ function Funds(props) {
             if (response.status_code == 200) {
                 if ((pageNum > 1) && (searchResult.length > 0)) {
                     setSearchResult(searchResult.concat(response.data.funds));
+                  
                 } else {
                     setSearchResult([...response.data.funds]);
+                
                 };
 
                 setApiLoading(false);
@@ -332,7 +336,7 @@ function Funds(props) {
                             {
                                 <View>
                                     {
-                                        (searchEnabled.current === true && searchQuery.length > 0 && searchResult.length > 0) ?
+                                        (searchEnabled.current === true && searchQuery.length > 0) ?
                                             <View>
                                                 <SectionTitle style={[Styles.marginHorizontal0]}
                                                     title={'Search results'} />

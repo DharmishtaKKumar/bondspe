@@ -533,9 +533,12 @@ export default function InvestmentSummary(props) {
         let api = 'mandate/check';
         let params = {
             create: true,
+            Platform: 'mobile'
         };
+
         try {
             let response = await Service(get, api, params);
+            // console.log('response>>>>>', params, response);
             if (response.status_code == 200) {
                 if (response.data.mandate_url != null) {
                     navigation.navigate("webview", {
@@ -634,6 +637,7 @@ export default function InvestmentSummary(props) {
             otp: otp,
             lumpsum: lumpsum_amount,
             type: isReInvest,// null => For initial investment  || REINVEST => For reinvesting (Only for lumpsum)
+            platform: 'mobile'
         }
 
         if (isReInvest == null) {   // including SIP for Normal Investment
@@ -682,6 +686,7 @@ export default function InvestmentSummary(props) {
             otp: otp,
             mf_id: fundId,
             type: isReInvest,  // null => For initial investment  || REINVEST => For reinvesting (Only for lumpsum)
+            platform: 'mobile'
         }
 
         if (selectedTab == 1) {
@@ -732,6 +737,7 @@ export default function InvestmentSummary(props) {
             basket_id: basketId,
             lumpsum: lumpsum_amount,
             type: isReInvest,  // null => For initial investment  || REINVEST => For reinvesting (Only for lumpsum)
+            platform: 'mobile'
 
         }
 

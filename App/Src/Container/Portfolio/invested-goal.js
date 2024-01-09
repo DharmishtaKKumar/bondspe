@@ -8,7 +8,7 @@
 
 
 import React, { useState, useEffect } from 'react';
-import { View, Text, Image, TouchableOpacity, SafeAreaView, ScrollView, FlatList,ActivityIndicator } from 'react-native';
+import { View, Text, Image, TouchableOpacity, SafeAreaView, ScrollView, FlatList, ActivityIndicator } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 
@@ -55,10 +55,10 @@ export default function InvestedGoalDetail(props) {
 
     // handle investment
     const _handleInvest = () => {
-        navigation.navigate('investmentSummary', { 
-            goal_id: goalId, 
-            type: 'Goal', 
-            is_invest_more: true 
+        navigation.navigate('investmentSummary', {
+            goal_id: goalId,
+            type: 'Goal',
+            is_invest_more: true
         });
     }
 
@@ -218,12 +218,12 @@ export default function InvestedGoalDetail(props) {
                                         <View style={[Styles.flexOne]}>
                                             <Details label={'Invested'}
                                                 symbol={'₹'}
-                                                value={goalSummaryData.summary.invested_amount} />
+                                                value={_formatToRupees(goalSummaryData.summary.invested_amount)} />
                                         </View>
                                         <View style={[Styles.flexOne]}>
                                             <Details label={'Current'}
                                                 symbol={'₹'}
-                                                value={goalSummaryData.summary.current_amount} />
+                                                value={_formatToRupees(goalSummaryData.summary.current_amount)} />
                                         </View>
                                     </View>
                                     <View style={[Styles.row, Styles.paddingTop16]}>
@@ -239,15 +239,23 @@ export default function InvestedGoalDetail(props) {
                                                     <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop2, (Number(goalSummaryData.summary.returns_amount) > 0) ? [Styles.colorGreen] : (Number(goalSummaryData.summary.returns_amount) < 0) ? [Styles.colorTomatoRed] : [Styles.colorBlack]]}>
                                                         {goalSummaryData.summary.returns_amount_text}{' '}
                                                         <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4]}>
-                                                            {(Number(goalSummaryData.summary.returns_amount) >= 0) ? '+' : '-'}{goalSummaryData.summary.returns_percentage_text}
+                                                            ({(Number(goalSummaryData.summary.returns_amount) >= 0) ? '+' : '-'}{goalSummaryData.summary.returns_percentage_text})
                                                         </Text>
                                                     </Text>
                                                 </View>
                                             </View>
                                         </View>
                                         <View style={[Styles.flexOne]}>
-                                            <Details label={'XIRR'}
-                                                value={goalSummaryData.summary.xirr_text} />
+                                            {/* <Details label={'XIRR'}
+                                                value={goalSummaryData.summary.xirr_text} /> */}
+                                            <View style={[Styles.flexOne]}>
+                                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
+                                                    XIRR
+                                                </Text>
+                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (Number(goalSummaryData.summary.xirr > 0) ? Styles.colorGreen : Styles.colorRed)]}>
+                                                    {goalSummaryData.summary.xirr_text}
+                                                </Text>
+                                            </View>
                                         </View>
                                     </View>
                                 </View>

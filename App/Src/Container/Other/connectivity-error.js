@@ -87,23 +87,26 @@ export default function ConnectivityError(props) {
     // handle navigation to unlock
     async function _navigateToUnlock() {
         let refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
-        console.log('_navigateToUnlock');
+
         setTimeout(() => {
             unlock(refresh_token);
-            navigation.replace('unlockRouter');
+            navigation.push('unlockRouter');
+            
+            console.log('connectvity screen');
         }, 200);
     };
 
     function _navigateToLogin() {
         // signOut(false);
-       
+
         // setTimeout(() => {
-            // navigation.goBack();
-            // navigation.navigate('home');
-            // _navigateToUnlock();
-            // navigation.replace('unlock');
-            navigation.dispatch(StackActions.popToTop());
-            console.log('Navigation info', navigation.getState())
+        // navigation.goBack();
+        // navigation.navigate('home');
+        // _navigateToUnlock();
+        // navigation.replace('unlock');
+        // navigation.dispatch(StackActions.popToTop());
+        navigation.push('login');
+        console.log('Navigation info', navigation.getState())
         // }, 1000);
 
     }
