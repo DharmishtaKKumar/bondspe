@@ -82,8 +82,8 @@ export default function Home() {
         Orientation.lockToPortrait();   // lock App orientation to portrait mode 
         _handleWelcomeModal();
         const unsubscribe = NetInfo.addEventListener(state => {
-            if (!state.isConnected) {
-                navigation.push('connectivityError', { type: 3 });
+            if (!state.isInternetReachable) {
+                navigation.navigate('connectivityError', { type: 3 });
             }
         });
         return unsubscribe;

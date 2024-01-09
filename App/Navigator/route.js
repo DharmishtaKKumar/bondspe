@@ -225,7 +225,6 @@ function Tabs() {
 
 // login stack
 function Login() {
-    console.log('login flow');
     return (
 
         <Stack.Navigator headerShown='none'>
@@ -283,7 +282,6 @@ function Login() {
 
 // unlock function 
 function Unlock() {
-    console.log('unlock flow');
     return (
         <Stack.Navigator headerShown='none'
         // initialRouteName='unlockRouter'
@@ -756,13 +754,13 @@ export default function App() {
 
 
     const authContext = React.useMemo(() => ({
-        unlock: async (data) => {
-            console.log('AuthContext unlock!!!', data);
-            user_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
-            dispatch({ type: 'UNLOCK', unlock: true, token: data });
+        unlock: async () => {
+            // console.log('AuthContext unlock!!!', data);
+            refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
+            dispatch({ type: 'UNLOCK', unlock: true, token: refresh_token });
         },
-        signIn: async data => {
-            console.log('AuthContext signin!!!', data);
+        signIn: async () => {
+            // console.log('AuthContext signin!!!', data);
             let auth_token = await Store.getState().Reducer.USER_TOKEN;
             dispatch({ type: 'SIGN_IN', token: auth_token });
         },

@@ -56,8 +56,8 @@ export default function Unlock(props) {
     // Callback  - check_network_status
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
-            if (!state.isConnected) {
-                navigation.push('connectivityError', { type: 1 });
+            if (!state.isInternetReachable) {
+                navigation.navigate('connectivityError', { type: 1 });
             }
         });
 
@@ -76,7 +76,6 @@ export default function Unlock(props) {
     useEffect(() => {
         if (pin.length > 3) {
             Keyboard.dismiss();
-            // _handleConfirm();
         }
         setPinError('');
     }, [pin]);
@@ -134,7 +133,7 @@ export default function Unlock(props) {
     }
 
     // Function - update user profile details with API call
-    async function _updateProfileData(params) {
+    async function _updateProfileData() {
         let profile_details = await _getProfile();
         signIn();
     };
@@ -225,7 +224,7 @@ export default function Unlock(props) {
                 Store.dispatch({ type: 'SIGN_IN', payload: response.data.access_token });
                 await EncryptedStorage.setItem('@REFRESH_TOKEN', refreshToken);
 
-                _updateProfileData();   // trigger function for update user Profile
+                await _updateProfileData();   // trigger function for update user Profile
                 setApiLoading(false);   // prevent loader get false navigation get delay from timeOut
             } else if (response.status_code == 400) {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -258,7 +257,7 @@ export default function Unlock(props) {
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'SIGN_IN', payload: response.data.access_token });
                 await EncryptedStorage.setItem('@REFRESH_TOKEN', response.data.refresh_token);
-                _updateProfileData();
+                await _updateProfileData();
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
@@ -316,7 +315,7 @@ export default function Unlock(props) {
 
                                 <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        onPress={_handleForgotPin}>
+                                        onPress={() => _handleForgotPin()}>
                                         <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue]}>
                                             Forgot pin?
                                         </Text>

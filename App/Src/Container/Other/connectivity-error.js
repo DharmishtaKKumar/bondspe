@@ -7,16 +7,13 @@
 */
 
 import React, { useState, useEffect, useContext } from "react";
-import { View, Text, SafeAreaView, TouchableOpacity, ActivityIndicator, Image } from "react-native";
+import { View, Text, SafeAreaView, TouchableOpacity, ActivityIndicator, Image, BackHandler } from "react-native";
 import NetInfo from "@react-native-community/netinfo";
 import { useNavigation } from "@react-navigation/native";
-import { StackActions } from '@react-navigation/native';
-
 
 // manual import
 import { AuthContext } from "../../../Navigator/route";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import EncryptedStorage from 'react-native-encrypted-storage';
 import { Store } from "../../../Store";
 
 export default function ConnectivityError(props) {
@@ -26,8 +23,6 @@ export default function ConnectivityError(props) {
 
     // context variable
     const { unlock } = useContext(AuthContext);
-    const { signOut } = useContext(AuthContext);
-
 
     // useState variable
     const [loading, setLoading] = useState(false);
@@ -37,11 +32,9 @@ export default function ConnectivityError(props) {
 
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
-            if (state.isConnected) {
+            if (state.isInternetReachable) {
                 console.log('state connected ::=>', state.isConnected);
                 setIsNetwork(state.isConnected);
-                _handleNavigation();
-
             }
         });
         return () => unsubscribe();
@@ -49,19 +42,17 @@ export default function ConnectivityError(props) {
     }, [isAvailable]);
 
     useEffect(() => {
-        // if (isNetwork == true) {
-        //     navigation.navigate('home')
-        // }
-        console.log('type', props.route.params.type);
-    }, [props.route.params.type]);
+        if (isNetwork == true) {
+            _handleNavigation();
+        }
+    }, [isNetwork]);
 
-    useEffect(() =>
-        navigation.addListener('beforeRemove', (e) => {
-            if (isNetwork == true) {
-                return;
-            }
-            e.preventDefault();
-        }), []);
+    useEffect(() => {
+        const backHandler = BackHandler.addEventListener('hardwareBackPress', () => {
+            return true;
+        });
+        return () => backHandler.remove();
+    }, []);
 
     // handle try again
     function _tryAgain() {
@@ -74,41 +65,23 @@ export default function ConnectivityError(props) {
 
     // handle try again navigation 
     function _handleNavigation() {
-        if (type == 1) {
+        if (type == 3) {
             _navigateToUnlock();
-        } else if (type == 2) {
-            _navigateToLogin();
         } else {
-            navigation.navigate('home');
+            navigation.popToTop();
         }
-        console.log('Navigation :: ', navigation.getState())
     }
 
     // handle navigation to unlock
     async function _navigateToUnlock() {
-        let refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
-
-        setTimeout(() => {
-            unlock(refresh_token);
-            navigation.push('unlockRouter');
-            
-            console.log('connectvity screen');
-        }, 200);
+        navigation.popToTop();
+        Store.dispatch({ type: 'SIGN_IN', payload: null });
+        unlock();
     };
 
     function _navigateToLogin() {
-        // signOut(false);
-
-        // setTimeout(() => {
-        // navigation.goBack();
-        // navigation.navigate('home');
-        // _navigateToUnlock();
-        // navigation.replace('unlock');
-        // navigation.dispatch(StackActions.popToTop());
+        navigation.popToTop();
         navigation.push('login');
-        console.log('Navigation info', navigation.getState())
-        // }, 1000);
-
     }
 
 

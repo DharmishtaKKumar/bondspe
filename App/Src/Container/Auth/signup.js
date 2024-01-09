@@ -44,7 +44,6 @@ export default function Signup(props) {
     const [loginFlow, setLoginFlow] = useState(props.route.params?.login);
     const [type, setType] = useState(props.route.params?.type);
 
-
     // hide splashScreen 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -58,7 +57,6 @@ export default function Signup(props) {
         })
 
         return subscribe;
-        console.log('login flow ::=>', loginFlow);
     }, [isFocused]);
 
 
@@ -116,11 +114,12 @@ export default function Signup(props) {
 
     // handle navigation 
     function _handleNavigation() {
-        if (type == 'forgotpin' || type != 'loginflow') {
-            navigation.navigate('loginsignup', { phone: phone });
-        } else {
-            navigation.navigate('login', { phone: phone });
-        }
+        // if (type == 'forgotpin' || type != 'loginflow') {
+        //     navigation.navigate('loginsignup', { phone: phone });
+        // } else {
+        //     navigation.navigate('login', { phone: phone });
+        // }
+        navigation.navigate('login', { phone: phone });
     };
 
     // handle back navigation
@@ -171,10 +170,8 @@ export default function Signup(props) {
 
                 if (response.status_code == 400 && response?.data?.flow == 'LOGIN') {
                     setTimeout(() => {
-                        navigation.replace('login', { phone: phone });
-
+                        navigation.navigate('login', { phone: phone });
                     }, 1500);
-
                 }
             }
             setTimeout(() => {
@@ -277,7 +274,7 @@ export default function Signup(props) {
                         </Text>
                         <TouchableOpacity
                             activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={_handleNavigation}>
+                            onPress={() => _handleNavigation()}>
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue, Styles.marginLeft4]}>
                                 Login
                             </Text>

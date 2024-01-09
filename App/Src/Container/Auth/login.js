@@ -52,8 +52,7 @@ export default function Login(props) {
     // Callback  - check_network_status
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
-            console.log('login');
-            if (!state.isConnected) {
+            if (!state.isInternetReachable) {
                 navigation.navigate('connectivityError', { type: 2 });
             }
         });
@@ -137,8 +136,7 @@ export default function Login(props) {
                 //  mobile number is not registered on FINVESTO, navigate to sigUp flow
                 if (response.status_code == 400 && response?.data?.flow == 'SIGNUP') {
                     // navigation.replace('signup', { phone: phone , type: 'forgotpin'});
-                    navigation.replace('signup', { phone: phone, type: 'loginflow' });
-
+                    navigation.navigate('signup', { phone: phone, type: 'loginflow' });
                 };
             };
 
@@ -212,7 +210,7 @@ export default function Login(props) {
                             New to Index fund?
                         </Text>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={_handleNavigation}>
+                            onPress={() => _handleNavigation()}>
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue, Styles.marginLeft4]}>
                                 Register
                             </Text>
