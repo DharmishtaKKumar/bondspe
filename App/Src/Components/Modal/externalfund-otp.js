@@ -22,7 +22,7 @@ import { toastConfig } from "../../../Navigator/route";
 
 
 export default function ExternalFundOtp(props) {
-    
+
     const pinRef = createRef();
 
     const navigation = useNavigation();
@@ -66,7 +66,7 @@ export default function ExternalFundOtp(props) {
         if (second == 0) {
             setResend('RESEND');
             setOtp('');
-            setSecond(60);
+            setSecond(30);
             console.log('handle resend otp');
         }
     }
@@ -78,8 +78,10 @@ export default function ExternalFundOtp(props) {
 
     const _handleUpdateOtp = (status, data) => {
         setOtpError('');
-        if (status) {
+        if (status == true) {
             setOtp(data);
+        } else {
+            setOtp('');
         }
     }
 
@@ -123,7 +125,7 @@ export default function ExternalFundOtp(props) {
             user_subject_reference: otpRef,
             client_ref_no: clientRef
         };
-        console.log('req_id',otp, requiredId, otpRef,otpRef, clientRef )
+        console.log('req_id', otp, requiredId, otpRef, otpRef, clientRef)
         try {
             let response = await Service(get, api, params);
             console.log('response mf-services/cas/initiate', response)
@@ -146,12 +148,12 @@ export default function ExternalFundOtp(props) {
             client_ref_no: clientRef
         };
 
-        console.log('_getStatement fileds',requiredId, clientRef )
+        console.log('_getStatement fileds', requiredId, clientRef)
         try {
             let response = await Service(get, api, params);
             console.log('get statement response', response);
             if (response.status_code == 200) {
-                
+
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
@@ -170,14 +172,15 @@ export default function ExternalFundOtp(props) {
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 enabled={true}
-                style={[Styles.flexOne, Styles.backgroundColorBlur]}
+                style={[Styles.flexOne]}
                 keyboardShouldPersistTaps={'always'}>
 
                 {/* close modal */}
                 <TouchableWithoutFeedback>
                     <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
                 </TouchableWithoutFeedback>
-                <View style={[Styles.flexGrowOne, Styles.maxHeightFull70,  Styles.justifyFlexEnd, Styles.marginTopMinus24, Styles.backgroundColorBlur]}>
+
+                <View style={[Styles.flexGrowOne, Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.marginTopMinus24, Styles.backgroundColorBlur]}>
                     <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
 
                         <View style={[Styles.row, Styles.spaceBetween]}>
@@ -203,7 +206,8 @@ export default function ExternalFundOtp(props) {
                         </View>
 
                         <View style={[Styles.paddingTop24]}>
-                            <OTPInput reference={pinRef}
+                            <OTPInput
+                                // reference={pinRef}
                                 onChangeOTP={_handleUpdateOtp}
                                 type={1}
                                 label={"Enter your OTP*"}
@@ -258,7 +262,7 @@ export default function ExternalFundOtp(props) {
                     />
                 }
             </KeyboardAvoidingView>
-            
+
             <Toast position='bottom'
                 bottomOffset={20}
                 config={toastConfig}

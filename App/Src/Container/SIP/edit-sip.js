@@ -128,8 +128,10 @@ export default function EditSip(props) {
     // handle update OTP
     const _handleUpdateOtp = (status, data) => {
         setOtpError('');
-        if (status) {
+        if (status == true) {
             setOtp(data);
+        } else {
+            setOtp('');
         }
     };
 
@@ -191,7 +193,7 @@ export default function EditSip(props) {
         let api = 'sip/edit';
         let params = {
             sip_id: sipId,
-            sip_date: Number(sipDate),
+            sip_date: sipDate,
             amount: sip,
             otp: otp,
             type: null,  // null => To edit active sip,     ACTIVATE => For activating cancelled sips

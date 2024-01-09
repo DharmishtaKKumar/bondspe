@@ -13,6 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Toast from 'react-native-toast-message';
+import * as LocalAuthentication from 'expo-local-authentication';
 
 // manual import
 import { Store } from '../../../Store';
@@ -44,6 +45,7 @@ export default function ConfigurePin(props) {
     const [status, setStatus] = useState(props.route.params.signup);
     const [refreshToken, setUserRefreshToken] = useState(props.route.params.token);
     const [focusId, setFocusId] = useState('');
+    const [focusconfirmPin, setFocusconfirmPin] = useState(false);
 
     // clear pin error
     useEffect(() => {
@@ -66,16 +68,16 @@ export default function ConfigurePin(props) {
     };
 
     // focus input
-    const _getFocusInput = (focused) => {
-        setFocusId(focused);
-        if (focused == 'enter') {
-            pinRef.current.focus();
-            repeatPinRef.current.blur();
-        } else if (focused == 'repeat') {
-            pinRef.current.blur();
-            repeatPinRef.current.focus();
-        }
-    }
+    // const _getFocusInput = (focused) => {
+    //     setFocusId(focused);
+    //     if (focused == 'enter') {
+    //         repeatPinRef.current.blur();
+    //         pinRef.current.focus();
+    //     } else if (focused == 'repeat') {
+    //         pinRef.current.blur();
+    //         repeatPinRef.current.focus();
+    //     }
+    // }
 
     // sample handle button function 
     function _handleConfirm() {
@@ -105,20 +107,28 @@ export default function ConfigurePin(props) {
 
     // handle update OTP
     const _handleNewPin = (status, data) => {
-        if (status) {
-            focusConfirmPinRef.current = true;
-            setPin(data);
-        }
         setPinError('');
+        if (status == true) {
+            // focusConfirmPinRef.current = true;
+            setPin(data);
+            setFocusconfirmPin(true);
+        } else {
+            setPin('');
+        }
+
     }
 
     // handle confirm pin error
     const _handleConfirmPin = (status, data) => {
-        if (status) {
-            setConfirmPin(data);
-            focusConfirmPinRef.current = false;
-        }
         setConfirmPinError('');
+        if (status == true) {
+            setConfirmPin(data);
+            setFocusconfirmPin(false);
+            // focusConfirmPinRef.current = false;
+        } else {
+            setConfirmPin('');
+        }
+  
     }
 
 
@@ -160,7 +170,8 @@ export default function ConfigurePin(props) {
                     Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: refresh_token });
                     Store.dispatch({ type: 'SIGN_IN', payload: access_token })
                     await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
-                    _updateProfileData(); // trigger function to update profile details
+                    _getBiometricInfo();
+
                 } catch (err) {
                     Toast.show({ type: 'failure', text1: err });
                     setApiLoading(false);
@@ -174,6 +185,78 @@ export default function ConfigurePin(props) {
             setApiLoading(false);
         }
     }
+
+    // getting biometric info
+    async function _getBiometricInfo() {
+        let is_auth_enrolled = await LocalAuthentication.isEnrolledAsync();
+        if (is_auth_enrolled == true) {
+            const LocalAuthenticationOptions = {
+                promptMessage: 'Authentication Required',
+                cancelLabel: 'Cancel',
+                disableDeviceFallback: true
+            }
+
+            // handle biometric modal action
+            let authenticate = await LocalAuthentication.authenticateAsync(LocalAuthenticationOptions);
+            console.log('authenticate ::=>', authenticate);
+            if (authenticate.success) {
+                _biometricAuth();
+            } else {
+                _updateProfileData();
+            }
+        }
+        else {
+            _updateProfileData();
+        }
+    }
+
+
+
+    // API - Biometric auth
+    async function _biometricAuth() {
+        let get = true;
+        let api = 'profile/enable-biometric-auth';
+        let token = null;
+        let params = null;
+
+        try {
+            let response = await Service(get, api, params, token);
+            console.log('_biometricAuth ::=>', response);
+            if (response.status_code == 200) {
+                _biometricLogin(response.data.secure_string);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
+
+    // API - Biometric login
+    async function _biometricLogin(secure_string) {
+        let get = false;
+        let api = 'auth/biometric-login';
+        let token = null;
+        let params = {
+            "refresh_token": refreshToken,
+            "secure_string": secure_string
+        };
+
+        try {
+            let response = await Service(get, api, params, token);
+            console.log('_biometricLogin response ::=>', response);
+            if (response.status_code == 200) {
+                await EncryptedStorage.setItem('@SECURE_STRING', secure_string);
+                await EncryptedStorage.setItem('@REFRESH_TOKEN', response.data.refresh_token);
+                _updateProfileData();
+            } else {
+                console.log('api error ::=>', response.message);
+            }
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
+
     return (
         <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: COLORS.LAVENDER_MIST }]}
             forceInset={CONSTANTS.forceInset}>
@@ -203,22 +286,23 @@ export default function ConfigurePin(props) {
                     <View style={[Styles.marginTop16]}>
                         <OTPInput label={"Set your pin*"}
                             error={pinError}
-                            isMultiple={true}
-                            id={'enter'}
-                            focusId={focusId}
-                            reference={pinRef}
-                            onFocus={_getFocusInput}
+                            // isMultiple={true}
+                            // id={'enter'}
+                            // focusId={focusId}
+                            // reference={pinRef}
+                            // onFocus={_getFocusInput}
                             onChangeOTP={_handleNewPin} />
                     </View>
 
                     {/* configure pin input */}
                     <OTPInput label={"Re-enter your pin*"}
-                        isMultiple={true}
-                        id={'repeat'}
-                        focusId={focusId}
-                        reference={repeatPinRef}
+                        // isMultiple={true}
+                        // id={'repeat'}
+                        // focusId={focusId}
+                        // reference={repeatPinRef}
                         error={confirmPinError}
-                        onFocus={_getFocusInput}
+                        // onFocus={_getFocusInput}
+                        onFocus={focusconfirmPin}
                         onChangeOTP={_handleConfirmPin} />
                 </ScrollView>
 

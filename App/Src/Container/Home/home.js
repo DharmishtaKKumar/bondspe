@@ -14,6 +14,7 @@ import Orientation from 'react-native-orientation-locker';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
 import NetInfo from '@react-native-community/netinfo';
 import Toast from 'react-native-toast-message';
+import { OneSignal } from 'react-native-onesignal';
 
 // manual import
 import { Store } from '../../../Store';
@@ -31,7 +32,7 @@ import { _getSignupProgress, _getGeneralData, _getNotificationCount } from '../.
 export default function Home() {
 
     //useSelector variable
-    const NOTIFICATION_COUNT = useSelector((state) => state.Reducer.NOTIFICATION ? state.Reducer.NOTIFICATION : null);
+    const NOTIFICATION_COUNT = useSelector((state) => state.Reducer.NOTIFICATION_COUNT ? state.Reducer.NOTIFICATION_COUNT : null);
 
     // navigation variable
     const navigation = useNavigation();
@@ -53,18 +54,21 @@ export default function Home() {
     const [kycData, setKycData] = useState([]);   // KYC status related data object
     const [basketData, setBasketData] = useState([]); // basket data
     const [investmentData, setInvestmentData] = useState(); // investment data
-    const [notificationCount, setNotificationCount] = useState(Store.getState().Reducer.NOTIFICATION_COUNT);
+
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
+            console.log('home');
             setPageLoadingStatus(true);
             _getInitialHomeData();
             _signupProgress();      // initial get signup progress data
+            _getNotificationId();
         })
         return subscribe;
     }, [isFocused]);
 
+    // Callback - initial_callback get user data
     useEffect(() => {
         const unSubscribe = navigation.addListener('focus', () => {
             _getUserData();
@@ -86,6 +90,7 @@ export default function Home() {
     }, []);
 
 
+    // handle import
     const _handleImport = () => {
         navigation.navigate('external-portfolio');
     }
@@ -93,13 +98,16 @@ export default function Home() {
     // get signup progress
     async function _signupProgress() {
         let update_signup_progress = await _getSignupProgress();
-        // console.log('update_signup_progress |', update_signup_progress);
         setKycStatus(update_signup_progress.data.kyc_data.is_kyc_compliant);
     }
 
     // handle goal navigation
     function _handleGoalNavigation() {
         navigation.navigate('lifegoals');
+    }
+
+    function _handleExploreNavigation() {
+        navigation.navigate('explorefund');
     }
 
     // handle kyc card navigation
@@ -141,9 +149,7 @@ export default function Home() {
         navigation.navigate('portfolio');
     }
 
-    const _getUserData = async () => {
-        await _getGeneralData();
-    };
+
 
     // handel kyc navigation
     function _handleKycNavigation(type) {
@@ -161,15 +167,20 @@ export default function Home() {
 
     }
 
-    const _notificationCount = async () => {
-        await _getNotificationCount();
-        // console.log('count', count)
-    };
 
     // handle basket navigation
     function _handleBasketNavigation(data) {
         navigation.navigate('detail', { data: data });
     }
+
+    // handle  notification count
+    const _notificationCount = async () => {
+        await _getNotificationCount();
+    };
+    // get user data
+    const _getUserData = async () => {
+        await _getGeneralData();
+    };
 
     // API  - GET: home_screen default_data
     async function _getInitialHomeData() {
@@ -180,7 +191,6 @@ export default function Home() {
         try {
             let response = await Service(get, api, params);
             // console.log("hh || home |", JSON.stringify(response));
-
             if (response.status_code == 200) {
                 let data = response.data;
                 let kyc_data = response.data.kyc;
@@ -238,13 +248,44 @@ export default function Home() {
         }
     }
 
+    // Player Id from One signal
+    const _getNotificationId = async () => {
+        let permission = OneSignal.Notifications.hasPermission();
+        // console.log('permission ::=>', permission);
+        let device_id = await OneSignal.User.pushSubscription.getPushSubscriptionId();
+        if (permission === true) {
+            _saveNotificationId(device_id);
+            // console.log('device_id ::=>', device_id);
+        };
+    };
+
+
+    // API - save notification id
+    async function _saveNotificationId(device_id) {
+        let get = false;
+        let api = 'notification/save-id';
+        let params = {
+            player_id: device_id
+        };
+        try {
+            let response = await Service(get, api, params);
+            if (response.status_code == 200) {
+                console.log('saveNotification Id ::=>', response);
+            }
+        }
+        catch (error) {
+            Toast.show({ type: 'failure', text1: error });
+
+        }
+    }
+
     // INLINE COMPONENT for the basket card 
     function BasketCard(props) {
-        let background_colour= props.data.color;
+        let background_colour = props.data.color;
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 onPress={() => { _handleBasketNavigation(props.data) }}
-                style={[Styles.width104, Styles.borderRadius16, Styles.paddingVertical12, Styles.paddingHorizontal8, {backgroundColor: background_colour}]}>
+                style={[Styles.width104, Styles.borderRadius16, Styles.paddingVertical12, Styles.paddingHorizontal8, { backgroundColor: background_colour }]}>
                 <View style={[Styles.heightWidth38, Styles.borderRadius38, Styles.backgroundColorBlur]}>
                     <Image source={{ uri: props.data.icon }}
                         resizeMode='contain'
@@ -286,7 +327,7 @@ export default function Home() {
 
                 {/* Header  - navigation tab =>  //? 'drawer-screen-button', 'user-name' and 'notification-button' */}
                 <TabHeader
-                    notificationCount={notificationCount} />
+                    notificationCount={NOTIFICATION_COUNT} />
 
                 {
                     (pageLoading) ?
@@ -411,7 +452,8 @@ export default function Home() {
                                             }} />
 
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginTop16]}>
+                                            style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginTop16]}
+                                            onPress={_handleExploreNavigation}>
                                             <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
                                                 See all
                                             </Text>
@@ -428,7 +470,8 @@ export default function Home() {
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={_handleLearn}
                                 style={[Styles.borderRadius16, Styles.width328, Styles.marginHorizontal16, Styles.marginTop24, Styles.backgroundColorOrangeYellowLight]}>
-                                <ImageBackground source={require('../../../Assets/images/learnbg.png')}>
+                                {/* <ImageBackground source={require('../../../Assets/images/learnbg.png')}> */}
+                                <ImageBackground source={{ uri: bannerData.banner_data?.image_url }}>
                                     <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.padding16]}>
                                         <Image source={require('../../../Assets/images/learnlogo.png')}
                                             style={[Styles.heightWidth48]} />

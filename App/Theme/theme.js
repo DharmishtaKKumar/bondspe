@@ -358,7 +358,9 @@ export default StyleSheet.create({
 	backgroundCOlorTitanWhite: {
 		...BASE.backgroundCOlorTitanWhite
 	},
-
+	backgroundColorSoftPeach: {
+		...BASE.backgroundColorSoftPeach
+	},
 
 	// font size
 	fontSize9: {
@@ -697,9 +699,11 @@ export default StyleSheet.create({
 	colorDarkMintGreen: {
 		...BASE.colorDarkMintGreen
 	},
-
 	colorDarkishGrey: {
 		...BASE.colorDarkishGrey
+	},
+	colorDarkGrey: {
+		...BASE.colorDarkGrey
 	},
 	colorLightGray: {
 		...BASE.colorLightGray
@@ -1036,6 +1040,9 @@ export default StyleSheet.create({
 	},
 	marginBottom86: {
 		...BASE.marginBottom86
+	},
+	marginBottom150: {
+		...BASE.marginBottom150
 	},
 
 	// margin left

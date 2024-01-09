@@ -3,12 +3,12 @@
     File: calculate-corpus.js
     Description: calculate corpus modal
     Author URI : https://evoqins.com
-    Integration: react-native-toast-message
+    Integration: react-native-toast-message,@react-navigation/native
     Version: V1.1
 */
 
 import React, { useEffect, useState } from "react";
-import { View, Text, Modal, TouchableWithoutFeedback, Image, Keyboard, KeyboardAvoidingView, Platform, ScrollView } from "react-native";
+import { View, Text, Modal, TouchableWithoutFeedback, Image, Keyboard, KeyboardAvoidingView, Platform, ScrollView, TouchableOpacity } from "react-native";
 import Toast from "react-native-toast-message";
 import { useNavigation } from "@react-navigation/native";
 
@@ -25,16 +25,23 @@ export default function CalculateCorpusModal(props) {
 
     // useState variable
     const [visible, setVisible] = useState(props.show);
-    const [ageTenure, setAgeTenure] = useState('');
-    const [retireTenure, setRetireTenure] = useState('');
-    const [expenses, setExpenses] = useState('');
+    const [ageTenure, setAgeTenure] = useState(20);
+    const [retireTenure, setRetireTenure] = useState(45);
+    const [expenses, setExpenses] = useState(props.expenses ? props.expenses : 0);
     const [expensesError, setExpensesError] = useState('');
     const [focusId, setFocusId] = useState('');
     const [corpusValidation, setCorpusValidation] = useState(1);
     const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
     const [calculatedData, setCalculatedData] = useState('');
+    const [apiLoading, setApiLoading] = useState(false);
+    const [currentMinTenure, setCurrentMinTenure] = useState(props.data.current_age.min_age ? props.data.current_age.min_age : 1);
+    const [currentMaxTenure, setCurrentMaxTenure] = useState(props.data.current_age.max_age ? props.data.current_age.max_age : 70);
+    const [retirementMinTenure, setRetirementMinTenure] = useState(props.data.retirement_age.min ? props.data.retirement_age.min : 45);
+    const [retirementMaxTenure, setRetirementMaxTenure] = useState(props.data.retirement_age.max ? props.data.retirement_age.max : 70);
 
-    console.log('calculateddata', calculatedData);
+
+
+
 
     useEffect(() => {
         const keyboardWillShowListener = Keyboard.addListener("keyboardDidShow", (e) => {
@@ -51,10 +58,13 @@ export default function CalculateCorpusModal(props) {
         };
     }, []);
 
-    // useEffect(() => {
-    //     _getCorpusValue();
-    // }, [])
 
+    useEffect(() => {
+        console.log('props data ::=>', props.data);
+    }, [props.data]);
+
+
+    // clear expenses error
     useEffect(() => {
         setExpensesError('');
     }, [expenses]);
@@ -70,7 +80,6 @@ export default function CalculateCorpusModal(props) {
     }
     // handle tenure step
     function _handleSlider(step, type) {
-        console.log('type...', step, type);
         if (type == 1) {
             setAgeTenure(step);
         } else if (type == 2) {
@@ -94,12 +103,13 @@ export default function CalculateCorpusModal(props) {
     // validate field
     const validateField = () => {
         if (expenses.length == 0) {
-            setExpensesError('Retirement corpus amount is required');
+            setExpensesError('Retirement corpus is required');
             return false;
         }
         return true;
     }
 
+    // handle calculation
     const _handleCalculate = () => {
         const is_valid = validateField();
         if (is_valid) {
@@ -109,17 +119,16 @@ export default function CalculateCorpusModal(props) {
 
     // handling go back
     const _goBack = () => {
-        props.onClose();
+        props.onClose(false);
     }
 
     const _handleCorpus = () => {
-        console.log('_handleCorpus');
-        navigation.navigate(_goBack(), {
-            corpusAmt: calculatedData.corpus_amount
-        })
+        let corpusVal = calculatedData.corpus_amount;
+        props.onClose(true, corpusVal, ageTenure, retireTenure, expenses);
     }
 
 
+    // API - get corpus value
     async function _getCorpusValue() {
         let get = false;
         let api = 'goal/calculate-corpus';
@@ -128,9 +137,10 @@ export default function CalculateCorpusModal(props) {
             retirement_age: retireTenure,
             monthly_expenses: expenses
         };
+
         try {
             let response = await Service(get, api, params);
-            console.log('get corpus value response', response);
+            console.log('get corpus value response ::=>', JSON.stringify(response.data), params);
             if (response.status_code == 200) {
                 let data = response.data;
                 setCalculatedData(data);
@@ -139,7 +149,7 @@ export default function CalculateCorpusModal(props) {
                 Toast.show({ type: 'failure', text1: response.message });
             }
         } catch (error) {
-            console.log('api error', error)
+            // console.log('api error', error)
         }
     }
 
@@ -152,8 +162,8 @@ export default function CalculateCorpusModal(props) {
             onRequestClose={() => _goBack()}>
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
-                enabled={keyBoardOffsetHeight != 0}
-                style={[Styles.flexOne, Styles.backgroundColorBlur]}
+                enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
+                style={[Styles.flexOne]}
                 keyboardShouldPersistTaps={'always'}>
 
                 {/* close modal */}
@@ -166,22 +176,24 @@ export default function CalculateCorpusModal(props) {
                         {/* title and close button */}
                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16, Styles.marginHorizontal16]}>
                             {
-                                corpusValidation == 1 ?
+                                (corpusValidation == 1) ?
                                     <Text style={[Styles.fontSize18, Styles.poppinsSemiBold, Styles.lineHeight32, Styles.colorBlack]}>
                                         Calculate corpus
                                     </Text>
                                     :
                                     <Text style={[Styles.fontSize18, Styles.poppinsSemiBold, Styles.lineHeight32, Styles.colorBlack]}>
-                                        My carpus amount
+                                        My corpus amount
                                     </Text>
                             }
 
-                            <View style={[Styles.heightWidth32, Styles.borderRadius32, Styles.backgroundColorTealishBlue, Styles.center]}>
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}
+                                onPress={() => _onClose(false)}>
                                 <Icon name={'close'}
                                     size={CONSTANTS.Width20}
-                                    color={COLORS.BLACK}
-                                    onPress={() => _onClose(true)} />
-                            </View>
+                                    color={COLORS.BLACK} />
+                            </TouchableOpacity>
+
                         </View>
                         <ScrollView showsVerticalScrollIndicator={false}
                             scrollEnabled={true}
@@ -189,7 +201,7 @@ export default function CalculateCorpusModal(props) {
                             overScrollMode={'never'}>
 
                             {
-                                corpusValidation == 1 ?
+                                (corpusValidation == 1) ?
                                     <View>
                                         <View style={[Styles.row, Styles.marginHorizontal16, Styles.alignItemsCenter, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginBottom16]}>
                                             <Image source={require("../../../Assets/images/retirements.png")}
@@ -207,16 +219,16 @@ export default function CalculateCorpusModal(props) {
                                                         {'What is your current age?  '}
                                                     </Text>
                                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                                        {(ageTenure == 1) ? ageTenure + 'Yr' : ageTenure + 'Yrs'}
+                                                        {(ageTenure == 1) ? ageTenure + ' Yr' : ageTenure + ' Yrs'}
                                                     </Text>
                                                 </View>
-                                                <CustomerSlider min={18}
-                                                    max={70}
+                                                <CustomerSlider min={currentMinTenure}
+                                                    max={currentMaxTenure}
                                                     values={[ageTenure]}
-                                                    type={1}
                                                     sliderLength={CONSTANTS.Width295}
+                                                    showMinMaxLabel={true}
                                                     step={1}
-                                                    // showMinMaxLabel={true}
+                                                    type={1}
                                                     onValuesChange={(value) => _handleSlider(value, 1)}
                                                 />
 
@@ -225,14 +237,15 @@ export default function CalculateCorpusModal(props) {
                                                         {'At what age do you want to retire?'}
                                                     </Text>
                                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                                        {(retireTenure == 2) ? retireTenure + 'Yr' : retireTenure + 'Yrs'}
+                                                        {(retireTenure == 2) ? retireTenure + ' Yr' : retireTenure + ' Yrs'}
                                                     </Text>
                                                 </View>
 
-                                                <CustomerSlider min={18}
-                                                    max={70}
+                                                <CustomerSlider min={retirementMinTenure}
+                                                    max={retirementMaxTenure}
                                                     values={[retireTenure]}
                                                     sliderLength={CONSTANTS.Width295}
+                                                    showMinMaxLabel={true}
                                                     step={1}
                                                     type={2}
                                                     onValuesChange={(value) => _handleSlider(value, 2)}
@@ -286,7 +299,7 @@ export default function CalculateCorpusModal(props) {
                                             <View style={[Styles.paddingTop12]}>
                                                 {/* <Text style={[Styles.fontSize24, Styles.interSemiBold, Styles.lineHeight28, Styles.colorBlue]}>
                                                     ₹ */}
-                                                <Text style={[Styles.fontSize24, Styles.poppinsSemiBold, Styles.lineHeight28, Styles.colorBlue]}>
+                                                <Text style={[Styles.fontSize24, Styles.interSemiBold, Styles.lineHeight28, Styles.colorBlue]}>
                                                     {/* 3.64cr */}
                                                     {calculatedData.corpus_amount_text}
                                                 </Text>
@@ -299,13 +312,15 @@ export default function CalculateCorpusModal(props) {
                         </ScrollView>
 
 
-                        <View style={[Styles.paddingHorizontal16, Styles.marginTop46]}>
+                        <View style={[Styles.paddingHorizontal16, Styles.marginTop8]}>
                             {
                                 (corpusValidation == 1) ?
                                     <PrimaryButton label={"Calculate"}
+                                        loading={apiLoading}
                                         onPress={() => _handleCalculate()} />
                                     :
                                     <PrimaryButton label={"Reflect retirement corpus"}
+                                        loading={apiLoading}
                                         onPress={() => _handleCorpus()} />
                             }
 

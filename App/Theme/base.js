@@ -350,6 +350,10 @@ export default StyleSheet.create({
 	backgroundCOlorTitanWhite: {
 		backgroundColor: COLOURS.TITAN_WHITE
 	},
+	backgroundColorSoftPeach: {
+		backgroundColor: COLOURS.SOFT_PEACH
+
+	},
 
 	// font size
 	fontSize9: {
@@ -656,9 +660,9 @@ export default StyleSheet.create({
 	colorDarkMintGreen: {
 		color: COLOURS.DARK_MINT_GREEN
 	},
-
-
-
+	colorDarkGrey: {
+		color: COLOURS.DARKGREY
+	},
 	colorDarkishGrey: {
 		color: COLOURS.DARKISH_GREY
 	},
@@ -1008,6 +1012,9 @@ export default StyleSheet.create({
 	},
 	marginBottom86: {
 		marginBottom: CONSTANTS.Width86
+	},
+	marginBottom150: {
+		marginBottom: CONSTANTS.Width150
 	},
 
 	// marginLeft
@@ -1956,7 +1963,9 @@ export default StyleSheet.create({
 	maxHeightFull80: {
 		maxHeight: CONSTANTS.FullHeight80,
 	},
-
+	maxHeightFull95: {
+		maxHeight: CONSTANTS.FullHeight95,
+	},
 	// opacity
 	opacity0: {
 		opacity: CONSTANTS.opacity0

@@ -25,8 +25,7 @@ export default function TabHeader(props) {
 
     useEffect(() => {
         setData(props.notificationCount);
-        console.log('notification count', data)
-    }, [])
+    }, [props.notificationCount])
 
 
     // user-name from redux
@@ -87,8 +86,8 @@ export default function TabHeader(props) {
                     {
                         (data > 0) &&
                         <View style={[Styles.marginLeftMinus8, Styles.marginTopMinus8]}>
-                            <View style={[Styles.heightWidth18, Styles.borderRadius10, Styles.backgroundColorBlue,Styles.right0]}>
-                                <Text style={[Styles.fontSize12, Styles.lineHeight17, Styles.interRegular, Styles.textAlignCenter, Styles.colorWhite]}>
+                            <View style={[Styles.height18, Styles.paddingHorizontal6, Styles.borderRadius10, Styles.backgroundColorBlue]}>
+                                <Text style={[Styles.fontSize10, Styles.lineHeight17, Styles.interRegular, Styles.textAlignCenter, Styles.colorWhite]}>
                                     {data}
                                 </Text>
                             </View>

@@ -26,7 +26,6 @@ export default function Country(props) {
     // initial data 
     useEffect(() => {
         setData(props.data);
-        console.log('country data  dropwon ::=>', props.data);
     }, [props.data]);
 
 
@@ -60,17 +59,19 @@ export default function Country(props) {
 
             {/* name of the  dropdown and list*/}
             <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal24,Styles.paddingTop24,Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.maxHeightFull80]}>
+                <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal24, Styles.paddingTop24, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.maxHeightFull80]}>
 
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16]}>
                         <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack, Styles.paddingTop4]}>
                             Country
                         </Text>
-                        <Icon name={'close'}
-                            onPress={() => _onClose()}
-                            size={CONSTANTS.Width20}
-                            color={COLORS.BLACK}
-                            style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}
+                            onPress={_onClose}>
+                            <Icon name={'close'}
+                                size={CONSTANTS.Width20}
+                                color={COLORS.BLACK} />
+                        </TouchableOpacity>
                     </View>
 
                     <FlatList data={data}
@@ -101,7 +102,7 @@ export default function Country(props) {
                         }} />
                 </View>
             </View>
-            
+
             <Toast position='bottom'
                 bottomOffset={20}
                 config={toastConfig}

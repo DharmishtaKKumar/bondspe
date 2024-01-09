@@ -1,13 +1,13 @@
 /* File : edit-bank.js
  * Description :  edit-bank screen
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations :react-native-toast-message,@react-navigation/native
  * Version : v1.1
 */
 
 
 import React, { useEffect, useState, useRef } from "react";
-import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, StatusBar, Keyboard, Platform } from "react-native";
+import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, StatusBar, Platform, TouchableOpacity } from "react-native";
 import Toast from "react-native-toast-message";
 import { useNavigation } from "@react-navigation/native";
 
@@ -18,9 +18,6 @@ import { CustomTextInput, RadioGroup } from "../../Components/FormElement";
 import { KYCStatusModal } from "../../Components/Modal";
 import { Service } from "../../../Service";
 import { Store } from "../../../Store";
-import { Reports } from "../Other";
-import { _getProfile } from "../../../Helper";
-
 
 // joint type data
 const JOINT_ACCOUNT_TYPE = [
@@ -36,12 +33,13 @@ const JOINT_ACCOUNT_TYPE = [
 
 export default function EditBank(props) {
 
+    // useNavigation variable
     const navigation = useNavigation();
 
+    // useRef variable
     const accountNoRef = useRef();
     const nameRef = useRef();
     const ifscRef = useRef();
-    const accountProofRef = useRef();
 
     //useState variables
     const [apiLoading, setApiLoading] = useState(false);
@@ -53,39 +51,40 @@ export default function EditBank(props) {
     const [ifsc, setIfsc] = useState('');
     const [ifscError, setIfscError] = useState('');
     const [accountType, setAccountType] = useState(2);
-    const [data, setData] = useState(props.route.params.data);
-    const [jointType, setJointType] = useState(1);
+    const [jointType, setJointType] = useState('');
     const [successModal, setSuccessModal] = useState(false);
     const [failureModal, setFailureModal] = useState(false);
     const [userGeneralData, setUserGeneralData] = useState(Store.getState().Reducer.USER_KYC_DATA);
     const [modalMessage, setModalMessage] = useState('');
 
-
     // callback for data 
     useEffect(() => {
         if (props.route.params.data != undefined) {
-            setName(data.name);
-            setAccountNo(data.accountNumber);
-            setIfsc(data.ifscCode);
-            setAccountType(data.accountType);
+            let data = props.route.params.data;
+            setName(data.user_name);
+            setAccountNo(data.account_number);
+            setIfsc(data.ifsc_code);
+            setAccountType(data.account_type);
+            setJointType(data.joint_account == true ? 1 : 2);
         }
     }, [props.route.params.data]);
 
     //clear account number error
     useEffect(() => {
         setAccountNoError('');
-    }, [accountNo])
+    }, [accountNo]);
 
     //clear name error
     useEffect(() => {
         setNameError('');
-    }, [name])
+    }, [name]);
 
     //clear isfc error
     useEffect(() => {
         setIfscError('');
-    }, [ifsc])
+    }, [ifsc]);
 
+    // handle modal close
     const _onClose = () => {
         navigation.goBack();
     }
@@ -153,18 +152,19 @@ export default function EditBank(props) {
         }
         try {
             let response = await Service(get, api, params);
+            // console.log('profile/bank/update responsee.....', JSON.stringify(response), params, response.data.mandate_url);
             if (response.status_code == 200) {
                 if (response.data.mandate_url != null) {
+                    // console.log('response.data.mandate_url', response.data.mandate_url);
                     navigation.navigate("webview", {
-                        type: 1,
+                        type: 2,
                         url: response.data.mandate_url,
                         title: 'Create bank mandate',
                     });
                 } else {
                     setSuccessModal(true);
-                    const profile = await _getProfile();
                     setModalMessage(response.message);
-                    Toast.show({ type: 'success', text1: response.message });
+
                 }
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -173,29 +173,22 @@ export default function EditBank(props) {
             }
             setApiLoading(false);
         } catch (err) {
-            // console.log('Something went wrong while fetching data. ', err);
+            console.log('Something went wrong while fetching data. ', err);
 
         }
     };
-
-
 
 
     //handling primary button
     const _handleUpdate = () => {
         const is_valid = validateFields();
         if (is_valid) {
-            setApiLoading(true); 0
+            setApiLoading(true);
             _updateBank();
         }
     }
 
-    // handling failure modal
-    const _handleClose = () => {
-        setFailureModal(true);
-    }
-
-
+    // handle failure modal
     function _handleFailureModal() {
         setFailureModal(false);
         navigation.goBack();
@@ -227,11 +220,13 @@ export default function EditBank(props) {
                             <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
                                 Edit bank details
                             </Text>
-                            <Icon name={'close'}
-                                onPress={() => _onClose()}
-                                size={CONSTANTS.Width20}
-                                color={COLORS.BLACK}
-                                style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}
+                                onPress={_onClose}>
+                                <Icon name={'close'}
+                                    size={CONSTANTS.Width20}
+                                    color={COLORS.BLACK} />
+                            </TouchableOpacity>
                         </View>
 
                         <ScrollView style={[Styles.flexGrowOne]}
@@ -329,7 +324,7 @@ export default function EditBank(props) {
                                 />
                             </View>
 
-                            <View style={[Styles.row, Styles.marginHorizontal16, Styles.paddingHorizontal12, Styles.paddingVertical8, Styles.backgroundColorLightOrange, Styles.borderRadius16, Styles.height64]}>
+                            <View style={[Styles.row, Styles.marginHorizontal16, Styles.paddingHorizontal12, Styles.paddingVertical8, Styles.backgroundColorLightOrange, Styles.borderRadius16, Styles.height64, Styles.marginBottom24]}>
                                 <Icon name={'info-circle'}
                                     size={CONSTANTS.Width20}
                                     color={COLORS.GOLDEN_ORANGE}
@@ -341,16 +336,16 @@ export default function EditBank(props) {
 
                         </ScrollView>
 
-                        <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24, Styles.paddingHorizontal16, Styles.paddingBottom14]}>
+                        <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop8, Styles.paddingHorizontal16, Styles.paddingBottom14]}>
                             <View style={[Styles.paddingRight8, Styles.flexOne]}>
                                 <SecondaryButton
                                     label={'Cancel'}
-                                    loading={apiLoading}
+                                    loading={false}
                                     isDisabled={false}
-                                    onPress={_handleClose} />
+                                    onPress={_onClose} />
                             </View>
 
-                            <View style={[, Styles.flexOne]}>
+                            <View style={[Styles.flexOne]}>
                                 <PrimaryButton
                                     label={"Update"}
                                     loading={apiLoading}
@@ -371,7 +366,7 @@ export default function EditBank(props) {
                     status={2} // 1- Success, 2- Failure
                     kycStatus={false} // kyc complaint or not
                     title={'Failed'}
-                    description={modalMessage}
+                    description={'Your bank detail is not updated. Please try again later'}
                     onSelect={_handleFailureModal}
                 />
             }
@@ -383,7 +378,7 @@ export default function EditBank(props) {
                     status={1} // 1- Success, 2- Failure
                     kycStatus={false} // kyc complaint or not
                     title={'Congratulations!'}
-                    description={modalMessage}
+                    description={'Your bank detail has successfully updated'}
                     onSelect={_handleSuccessModal}
                 />
             }

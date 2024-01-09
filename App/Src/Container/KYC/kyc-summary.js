@@ -9,7 +9,7 @@
 
 
 import React, { useState, useEffect } from "react";
-import { View, Text, Image, SafeAreaView, ScrollView, FlatList, ActivityIndicator } from "react-native";
+import { View, Text, Image, SafeAreaView, ScrollView, FlatList } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { useSelector } from 'react-redux';
 
@@ -22,6 +22,7 @@ import { Store } from "../../../Store";
 import { Service } from "../../../Service";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 import { _getSignupProgress } from "../../../Helper";
+import { ManageEmailModal } from "../../Components/Modal";
 
 export default function KycSummary(props) {
 
@@ -39,10 +40,12 @@ export default function KycSummary(props) {
     const [isKycComplaint, setKycComplaint] = useState(props.route.params.status);
     const [kycStepData, setKycStepData] = useState((SIGNUP_PROGRESS_DATA != null && SIGNUP_PROGRESS_DATA?.step_detail) ? SIGNUP_PROGRESS_DATA.step_detail : '');
     const [kycCheckList, setKycCheckList] = useState((SIGNUP_PROGRESS_DATA != null && SIGNUP_PROGRESS_DATA?.check_list) ? SIGNUP_PROGRESS_DATA.check_list : '');
+    const [emailOtpModal, setEmailOtpModal] = useState(false);
 
     // get initial data
     useEffect(() => {
         // setApiLoading(true);
+        console.log('SIGNUP_PROGRESS_DATA ::=>', SIGNUP_PROGRESS_DATA);
         _getGeneralData();  // API call for common data for dropdown and radio-buttons
     }, []);
 
@@ -50,28 +53,68 @@ export default function KycSummary(props) {
         const subscribe = navigation.addListener('focus', () => {
             setApiLoading(true);
             _getSignUpProgressErrors();
-            console.log('props.route.params.status |', props.route.params.status);
+            // console.log('props.route.params.status |', props.route.params.status);
         })
         return subscribe;
     }, [isFocused]);
 
-// console.log(" kkk | lll |", JSON.stringify(kycStepData));
+    //handling modal
+    const _onCloseModal = (status) => {
+        setEmailOtpModal(status);
+    }
 
-    // handle continue button
-    async function _handleContinue() {
-        console.log('isKycComplaint |', isKycComplaint);
+
+    const _validate = () => {
+        let pan_step_error_status = false;
         if (errorMode === false) {
+            setEmailOtpModal(false);
             navigation.navigate('personalDetails', { status: isKycComplaint });
-        } else {
-            let step_0 = kycStepData.find(item => item.step === 0);
 
-            if (step_0 != undefined && step_0.error === true) { // navigate to verify pan if error in step-1 is true
+        } else {
+            let pan_step_index = kycStepData.findIndex(item => item.step === 1);
+
+            if (pan_step_index != -1) {
+                pan_step_error_status = kycStepData[pan_step_index].error;
+            }
+
+            if (pan_step_error_status === true) { // navigate to verify pan if error in step-1 is true
                 navigation.navigate('verifypan');
             } else {
                 navigation.navigate('personalDetails', { status: isKycComplaint });
             }
         }
     }
+
+    // handle continue button
+    async function _handleContinue() {
+        // setEmailOtpModal(true);
+
+        let pan_step_error_status = false;
+        console.log('isKycComplaint |', kycStepData);
+        if (SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified == false) {
+            setEmailOtpModal(true);
+        } else {
+            if (errorMode === false) {
+                navigation.navigate('personalDetails', { status: isKycComplaint });
+
+            } else {
+                let pan_step_index = kycStepData.findIndex(item => item.step === 1);
+
+                if (pan_step_index != -1) {
+                    pan_step_error_status = kycStepData[pan_step_index].error;
+                }
+
+                if (pan_step_error_status === true) { // navigate to verify pan if error in step-1 is true
+                    navigation.navigate('verifypan');
+                } else {
+                    navigation.navigate('personalDetails', { status: isKycComplaint });
+                }
+            }
+
+        }
+    }
+
+
 
     // API - get general data list   [ Dropdown and Radio-button]
     async function _getGeneralData() {
@@ -80,7 +123,7 @@ export default function KycSummary(props) {
         let params = null;
         try {
             let response = await Service(is_get, api, params);
-            console.log("GENERAL_KYC_INFO ", JSON.stringify(response));
+            // console.log("GENERAL_KYC_INFO ", JSON.stringify(response));
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'GENERAL_KYC_INFO', data: response.data });
             } else {
@@ -124,7 +167,7 @@ export default function KycSummary(props) {
 
             {(apiLoading) ?
                 <View style={[Styles.flexGrowOne, Styles.center]}>
-                    <ActivityIndicators/>
+                    <ActivityIndicators />
                 </View>
                 :
                 <ScrollView bounces={false}
@@ -136,19 +179,19 @@ export default function KycSummary(props) {
 
                     {/* step header card */}
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginTop4, Styles.paddingLeft19, Styles.paddingRight16,
-                                    (errorMode) ? Styles.backgroundColorLightWarningRed : Styles.backgroundColorSmokeWhite]}>
+                    (errorMode) ? Styles.backgroundColorLightWarningRed : Styles.backgroundColorSmokeWhite]}>
                         <Text style={[Styles.width207, Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}>
-                            {(errorMode) ? 'Reason for rejection' :'Things to keep in mind when opening an account.'}
+                            {(errorMode) ? 'Reason for rejection' : 'Things to keep in mind when opening an account.'}
                         </Text>
-                        <Image source={ (errorMode) ? require("../../../Assets/images/kyc_summary_fail.png")
-                                            : require("../../../Assets/images/bulb.png")
-                                }
+                        <Image source={(errorMode) ? require("../../../Assets/images/kyc_summary_fail.png")
+                            : require("../../../Assets/images/bulb.png")
+                        }
                             resizeMode="contain"
                             style={[Styles.Width78, Styles.height74, Styles.marginLeft40]} />
                     </View>
-                    
+
                     {
-                        (errorMode) ? 
+                        (errorMode) ?
                             // error list card for kyc
                             <View style={[Styles.margin16, Styles.borderRadius16, Styles.backgroundColorLightWarningRed, Styles.paddingTop16]}>
                                 <FlatList data={errorData}
@@ -157,7 +200,7 @@ export default function KycSummary(props) {
                                     contentContainerStyle={[Styles.flexOne]}
                                     renderItem={({ item, index }) => {
                                         return (
-                                            <View style={[Styles.row,Styles.paddingBottom16, Styles.paddingHorizontal16]}>
+                                            <View style={[Styles.row, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
                                                 <View style={[Styles.heightWidth24, Styles.center, Styles.backgroundColorPeach, Styles.borderRadius6, Styles.marginRight8]}>
                                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
                                                         {index + 1}
@@ -174,7 +217,7 @@ export default function KycSummary(props) {
                                     }}
                                 />
                             </View>
-                        :
+                            :
                             <>
                                 {/* step card */}
                                 <View style={[Styles.margin16, Styles.borderRadius16, Styles.backgroundColorDarkViolet]}>
@@ -212,7 +255,7 @@ export default function KycSummary(props) {
                                         }}
                                     />
                                 </View>
-                        
+
                                 {/* checklist card */}
                                 <View style={[Styles.marginHorizontal16, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSkyBlue]}>
                                     <View style={[Styles.row, Styles.alignItemsCenter]}>
@@ -266,8 +309,14 @@ export default function KycSummary(props) {
                 </ScrollView>
 
             }
-
-
+            {
+                (emailOtpModal == true) &&
+                <ManageEmailModal show={emailOtpModal}
+                    type={1}
+                    label={1}
+                    validate={_validate}
+                    onClose={_onCloseModal} />
+            }
 
         </SafeAreaView>
     )

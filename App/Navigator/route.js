@@ -44,7 +44,7 @@ import { Detail } from '../Src/Container/Basket';
 // hide warnings
 LogBox.ignoreAllLogs();
 
-// import iconmoon
+// import icomoon
 import icoMoonConfig from '../../App/Assets/icomoon/selection';
 Icon = createIconSetFromIcoMoon(icoMoonConfig);
 
@@ -225,6 +225,7 @@ function Tabs() {
 
 // login stack
 function Login() {
+    console.log('login flow');
     return (
 
         <Stack.Navigator headerShown='none'>
@@ -243,13 +244,13 @@ function Login() {
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
-            <Stack.Screen name='unlock'
+            {/* <Stack.Screen name='unlock'
                 component={unlock}
                 options={{
                     headerShown: false,
                     gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
-                }} />
+                }} /> */}
             <Stack.Screen name='signup'
                 component={signup}
                 options={{
@@ -282,11 +283,12 @@ function Login() {
 
 // unlock function 
 function Unlock() {
+    console.log('unlock flow');
     return (
         <Stack.Navigator headerShown='none'
-            initialRouteName='unlock'>
-
-            <Stack.Screen name='unlock'
+        // initialRouteName='unlockRouter'
+        >
+            <Stack.Screen name='unlockRouter'
                 component={unlock}
                 options={{
                     headerShown: false,
@@ -300,7 +302,7 @@ function Unlock() {
                     gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
-            <Stack.Screen name='verifyoptreset'
+            <Stack.Screen name='verifyotpreset'
                 component={verifyOtp}
                 options={{
                     headerShown: false,
@@ -338,6 +340,7 @@ function Unlock() {
 }
 
 function SingIn() {
+    console.log('signin navigation');
     return (
         <Stack.Navigator headerShown='none'>
             <Stack.Group>
@@ -509,8 +512,13 @@ function SingIn() {
                 <Stack.Screen name='edit-nominee'
                     component={EditNominee}
                     options={{
+                        cardStyle: {
+                            backgroundColor: COLORS.MODAL
+                        },
+                        presentation: 'transparentModal',
                         headerShown: false,
-                        ...TransitionPresets.RevealFromBottomAndroid
+                        cardOverlayEnabled: false,
+                        ...TransitionPresets.ModalSlideFromBottomIOS
                     }} />
                 <Stack.Screen name='edit-bank'
                     component={EditBank}
@@ -657,7 +665,8 @@ function SingIn() {
                     component={CreateTicket}
                     options={{
                         cardStyle: {
-                            backgroundColor: COLORS.RED
+                            // backgroundColor: COLORS.RED
+                            backgroundColor: COLORS.MODAL
                         },
                         presentation: 'transparentModal',
                         headerShown: false,
@@ -669,7 +678,8 @@ function SingIn() {
                     component={Redeem}
                     options={{
                         cardStyle: {
-                            backgroundColor: COLORS.RED
+                            // backgroundColor: COLORS.RED
+                            backgroundColor: COLORS.MODAL
                         },
                         presentation: 'transparentModal',
                         headerShown: false,
@@ -687,7 +697,7 @@ export default function App() {
 
     const [state, dispatch] = React.useReducer(
         (prevState, action) => {
-            // console.log(action)
+            // console.log('k ==>', action.type, action.unlock, action.token, action)
             switch (action.type) {
                 case 'RESTORE_TOKEN':
                     return {
@@ -747,15 +757,17 @@ export default function App() {
 
     const authContext = React.useMemo(() => ({
         unlock: async (data) => {
+            console.log('AuthContext unlock!!!', data);
             user_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
             dispatch({ type: 'UNLOCK', unlock: true, token: data });
         },
         signIn: async data => {
+            console.log('AuthContext signin!!!', data);
             let auth_token = await Store.getState().Reducer.USER_TOKEN;
             dispatch({ type: 'SIGN_IN', token: auth_token });
         },
         signOut: async (is_force_logout) => {
-            // console.log('sign out function is working');
+            console.log('is_force_logout signout!!!', is_force_logout);
             _clearAll();
             if (is_force_logout == true) {
                 dispatch({ type: 'SIGN_OUT', token: null, isSignup: false, unlock: false });
@@ -783,9 +795,11 @@ export default function App() {
     // initializing onesignal
     const _initializeOneSignal = async () => {
         await OneSignal.initialize(Config.ONESIGNAL_APPID);
-        if (OneSignal.Notifications.canRequestPermission == true) {
-            await OneSignal.Notifications.requestPermission(true);
-        }
+        // console.log('this is new testing ::=>')
+        // if (OneSignal.Notifications.canRequestPermission == true) {
+        //     console.log('required permission');
+        //     await OneSignal.Notifications.requestPermission(true);
+        // }
     }
 
     useEffect(() => {
@@ -821,6 +835,7 @@ export default function App() {
         codePush();
     }, []);
 
+
     return (
         <ReduxProvider store={Store}>
             <AuthContext.Provider value={authContext}>
@@ -830,12 +845,12 @@ export default function App() {
                             (state.appInstallationStatus == null) ?
                                 <Introduction />
                                 :
-                                (state.unlock == true) ?
-                                    (state.userToken == null) ?
-                                        <Login />
+                                    (state.unlock == true) ?
+                                        (state.userToken == null) ?
+                                            <Login />
                                         :
-                                        <Unlock />
-                                    :
+                                            <Unlock />
+                                :
                                     <SingIn />
                         )
                     }

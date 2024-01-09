@@ -8,7 +8,7 @@
 
 
 import React, { useEffect, useState } from "react";
-import { View, Text, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, ScrollView, Modal, FlatList, Platform } from "react-native";
+import { View, Text, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, Modal, FlatList, Platform } from "react-native";
 import Toast from "react-native-toast-message";
 
 //manual imports
@@ -22,6 +22,7 @@ export default function FundPortfolio(props) {
     const [data, setData] = useState(props.data);
     const [title, setTitle] = useState(props.title);
 
+    // initial set data
     useEffect(() => {
         setData(props.data);
     }, [props.data]);
@@ -59,11 +60,13 @@ export default function FundPortfolio(props) {
                                 <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>
                                     {title}
                                 </Text>
+
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}
                                     onPress={() => _goBack()}>
                                     <Icon name={'close'}
                                         size={CONSTANTS.Width20}
-                                        style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2, Styles.colorBlack]} />
+                                        color={COLORS.BLACK} />
                                 </TouchableOpacity>
                             </View>
 
@@ -72,7 +75,6 @@ export default function FundPortfolio(props) {
                                 overScrollMode="never"
                                 showsHorizontalScrollIndicator={false}
                                 renderItem={({ item, index }) => {
-                                    // console.log('item :: ', item)
                                     return (
                                         <View style={[Styles.row, Styles.spaceBetween, Styles.flexOne, Styles.paddingVertical8, Styles.paddingHorizontal16,]}>
                                             <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack, Styles.flexSeven]}>

@@ -7,7 +7,7 @@
 */
 
 import React, { useRef, memo, useState, useEffect, Fragment } from "react";
-import { View, Text, Image, FlatList, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { View, Text, Image, } from 'react-native';
 import { Chart, VerticalAxis, HorizontalAxis, Line } from 'react-native-responsive-linechart';
 
 //manual imports 
@@ -22,7 +22,6 @@ function AreaChart(props) {
 
     //useState variables
     const [returns, setReturns] = useState(0);
-    const [periods, setPeriods] = useState(props.periods.fund_perf_filters);
     const [selectedPeriod, setSelectedPeriod] = useState(props.filterId);
     const [chartData, setChartData] = useState([]);
     const [isApiLoading, setApiLoading] = useState(props.apiLoading);
@@ -85,7 +84,7 @@ function AreaChart(props) {
                 }
                 ]}>
                     <Text style={[Styles.fontSize10, Styles.interRegular, Styles.colorWhite]}>
-                        NAV ₹ {nav.toFixed(3)}{' '}{nav_date}
+                        NAV ₹ {nav.toFixed(3)}{' '}({nav_date})
                     </Text>
                 </View>
 
@@ -121,7 +120,7 @@ function AreaChart(props) {
                         <Fragment>
                             <Chart data={chartData}
                                 style={[Styles.height164, Styles.marginRight8]}
-                                xDomain={{ min: 0, max: (labels.length - 1) }}
+                                xDomain={{ min: 0, max: (labels.length - 0.8) }}
                                 yDomain={{ min: 0, max: yaxis + 20 }}
                                 padding={{ left: 20, top: 10, bottom: 10, right: 10 }}
                                 disableGestures={false}>

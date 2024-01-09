@@ -6,7 +6,7 @@
  *   Version : v1.1
  */
 
-import React, { memo } from "react";
+import React, { memo, useEffect } from "react";
 import { View, Image, Text } from 'react-native'
 import MultiSlider from "@ptomasroos/react-native-multi-slider";
 
@@ -34,6 +34,7 @@ function Slider(props) {
             </View>
         )
     }
+
     return (
         <View style={[Styles.marginTop16]}>
             <MultiSlider min={props.min}
@@ -51,22 +52,22 @@ function Slider(props) {
                 containerStyle={[Styles.height34]}
                 markerContainerStyle={[Styles.heightWidth24]}
                 customMarker={CustomMarker}
-                onValuesChange={_handleSlider} />
+                onValuesChangeFinish={_handleSlider} />
 
             {/* min-max label */}
             {
                 (props.showMinMaxLabel) &&
-                    <View style={[ Styles.row, Styles.spaceBetween]}>
-                        {/* min */}
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLiteLightGrey]}>
-                            {props.min}
-                        </Text>
-                        
-                        {/* max */}
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLiteLightGrey]}>
-                            {props.max}
-                        </Text>
-                    </View>
+                <View style={[Styles.row, Styles.spaceBetween]}>
+                    {/* min */}
+                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLiteLightGrey]}>
+                        {props.min}
+                    </Text>
+
+                    {/* max */}
+                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLiteLightGrey]}>
+                        {props.max}
+                    </Text>
+                </View>
             }
         </View>
     )

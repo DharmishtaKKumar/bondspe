@@ -20,7 +20,6 @@ import { CustomHeader } from '../../Components/Header';
 import { MfActiveSip } from '../../Components/Table';
 import { Service } from '../../../Service';
 import { _formatToRupees } from '../../../Helper';
-import fund from '../../Components/Cards/fund';
 
 
 export default function InvestedMf(props) {
@@ -30,15 +29,10 @@ export default function InvestedMf(props) {
 
     // useState variables
     const [pageLoading, setPageLoadingStatus] = useState(true);
-    const [apiLoading, setApiLoading] = useState(false);
-    const [fundSummary, setFundSummary] = useState(props.route.params.investedCard);
+    const [fundSummary, setFundSummary] = useState('');
     const [mfid, setMfid] = useState((props.route.params.investedCard?.mf_id != undefined) ? props.route.params.investedCard.mf_id : null);
 
-
-    useEffect(() => {
-        setFundSummary(props.investedCard);
-    }, [])
-
+    // initial get dashboard data
     useEffect(() => {
         setPageLoadingStatus(true);
         _dashboardFund();
@@ -52,6 +46,7 @@ export default function InvestedMf(props) {
         });
     }
 
+    // handle investment
     const _handleInvest = () => {
         navigation.navigate('investmentSummary', { mf_id: mfid, type: 'MF', is_invest_more: true });
     }
@@ -66,7 +61,7 @@ export default function InvestedMf(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log("dash-details ||",{params}, JSON.stringify(response));
+            // console.log("dash-details ||", { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 setFundSummary(response.data);
                 setPageLoadingStatus(false);
@@ -208,19 +203,16 @@ export default function InvestedMf(props) {
                                         <View style={[Styles.flexOne]}>
                                             <Details label={'Invested'}
                                                 symbol={'₹'}
-                                                value={fundSummary.summary.invested_amount} />
+                                                value={_formatToRupees(fundSummary.summary.invested_amount)} />
                                         </View>
                                         <View style={[Styles.flexOne]}>
                                             <Details label={'Current'}
                                                 symbol={'₹'}
-                                                value={fundSummary.summary.current_amount} />
+                                                value={_formatToRupees(fundSummary.summary.current_amount)} />
                                         </View>
                                     </View>
                                     <View style={[Styles.row, Styles.paddingTop16]}>
                                         <View style={[Styles.flexOne]}>
-                                            {/* <Details label={'Returns'}
-                                                symbol={'₹'}
-                                                value={'53.02 +0.9%'} /> */}
                                             <View>
                                                 <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
                                                     Returns
@@ -229,15 +221,23 @@ export default function InvestedMf(props) {
                                                     <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop2, (Number(fundSummary.summary.returns_amount) > 0) ? [Styles.colorGreen] : (Number(fundSummary.summary.returns_amount) < 0) ? [Styles.colorTomatoRed] : [Styles.colorBlack]]}>
                                                         {fundSummary.summary.returns_amount_text}{' '}
                                                         <Text style={[Styles.interSemiBold, Styles.fontSize10, Styles.lineHeight20, Styles.marginTop4]}>
-                                                            {(Number(fundSummary.summary.returns_amount) >= 0) ? '+' : '-'}{fundSummary.summary.returns_percentage_text}
+                                                            ({(Number(fundSummary.summary.returns_percentage) >= 0) ? '+' : '-'}{fundSummary.summary.returns_percentage_text})
                                                         </Text>
                                                     </Text>
                                                 </View>
                                             </View>
                                         </View>
-                                        <View style={[Styles.flexOne]}>
+                                        {/* <View style={[Styles.flexOne]}>
                                             <Details label={'XIRR'}
                                                 value={fundSummary.summary.xirr_text} />
+                                        </View> */}
+                                        <View style={[Styles.flexOne]}>
+                                            <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
+                                                XIRR
+                                            </Text>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (Number(fundSummary.summary.xirr > 0) ? Styles.colorGreen : Styles.colorRed)]}>
+                                                {fundSummary.summary.xirr_text}
+                                            </Text>
                                         </View>
                                     </View>
                                     <View style={[Styles.row, Styles.paddingTop16]}>
@@ -245,7 +245,7 @@ export default function InvestedMf(props) {
                                             <Details label={'Avg.'}
                                                 subLabel={'NAV'}
                                                 symbol={'₹'}
-                                                value={fundSummary.summary.average_nav} />
+                                                value={_formatToRupees(fundSummary.summary.average_nav)} />
                                         </View>
                                         <View style={[Styles.flexOne]}>
                                             <Details label={'Units'}
@@ -257,10 +257,10 @@ export default function InvestedMf(props) {
                                             <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
                                                 Cur. <Text style={[Styles.interRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorLiteLightGrey]}>NAV</Text>  {''} ({fundSummary.summary.nav_date})
                                             </Text>
-                                            <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop2, (Number(fundSummary.summary.returns_amount) > 0) ? [Styles.colorGreen] : (Number(fundSummary.summary.returns_amount) < 0) ? [Styles.colorTomatoRed] : [Styles.colorBlack]]}>
-                                                {fundSummary.summary.returns_amount_text}{' '}
+                                            <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop2, (Number(fundSummary.summary.current_nav) > 0) ? [Styles.colorGreen] : (Number(fundSummary.summary.current_nav) < 0) ? [Styles.colorTomatoRed] : [Styles.colorBlack]]}>
+                                                {fundSummary.summary.current_nav_text}{' '}
                                                 <Text style={[Styles.interSemiBold, Styles.fontSize10, Styles.lineHeight20, Styles.marginTop4]}>
-                                                    {(Number(fundSummary.summary.current_nav) >= 0) ? '+' : '-'}{fundSummary.summary.nav_returns_text}
+                                                    ({(Number(fundSummary.summary.nav_returns) >= 0) ? '+' : '-'}{fundSummary.summary.nav_returns_text})
                                                 </Text>
                                             </Text>
                                         </View>
@@ -282,20 +282,6 @@ export default function InvestedMf(props) {
                                         </View>
                                     </>
                                 }
-
-                                {/* <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.paddingTop16]} />
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        style={[Styles.row, Styles.spaceBetween]}
-                                        onPress={_handleMangeSip}>
-                                        <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                            Manage SIP
-                                        </Text>
-                                        <Icon name={'child-arrow'}
-                                            size={CONSTANTS.Width24}
-                                            style={[Styles.colorBlack, Styles.transForm270, Styles.marginLeft16]} />
-                                    </TouchableOpacity>
-                                    <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.paddingTop16]} />
-                                 */}
                             </View>
                         </ScrollView>
 

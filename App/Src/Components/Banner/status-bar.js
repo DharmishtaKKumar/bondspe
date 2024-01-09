@@ -12,9 +12,9 @@ import { StatusBar } from "react-native";
 // manual import 
 import { COLORS } from "../../../Theme";
 
-export default function Statusbar() {
+export default function Statusbar(props) {
     return (
         <StatusBar barStyle={'dark-content'}
-            backgroundColor={COLORS.LAVENDER_MIST} />
+            backgroundColor={props.type == 1 ? COLORS.BLUR : COLORS.LAVENDER_MIST} />
     )
 }

@@ -23,6 +23,8 @@ import { DateRangePicker } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { Service } from "../../../Service";
 
+
+// Report details data
 const REPORT_DETAILS = [
     {
         id: 1,
@@ -54,24 +56,31 @@ export default function Reports(props) {
     const [endDate, setEndDate] = useState('');
 
     // function - handle open & close Accordion
-    function _handleAccordionHeader(content, index, id, is_active, data) {
-        setActiveSection([id]);
+    function _handleAccordionHeader(content, index, is_active, section) {
+        setStartDate('');
+        setEndDate('');
+        if (is_active == true) {
+            setActiveSection([]);
+        } else {
+            setActiveSection([index]);
+        }
     };
 
+
+    // handle scroll
     const _handleScroll = (event) => {
         let { y } = event.nativeEvent.contentOffset;
         yPosition.current = y;
     }
 
+    // handle start date
     const _handleStartDate = (start_date) => {
         // console.log('startDate')
         setStartDate(start_date);
     }
 
     const _handleEndDate = (end_date) => {
-        // console.log('endDate')
         setEndDate(end_date);
-        // console.log('endDate', end_date)
     }
 
     // handling download
@@ -91,6 +100,7 @@ export default function Reports(props) {
 
     // dates validation
     const validateFields = (data) => {
+        console.log('data :;=>', data);
         const start_date = new Date(startDate);
         const end_date = new Date(endDate);
         if (data.id != 3) {
@@ -113,7 +123,6 @@ export default function Reports(props) {
     // handling permission
     const _checkPermission = async () => {
         let permission_check = await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE);
-        // console.log('permission_check |', permission_check);
         if (permission_check == false) {
             return _requestPermission();
         } else {
@@ -190,7 +199,6 @@ export default function Reports(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            // console.log(api, 'response |', response, params);
             if (response.status_code == 200) {
                 if (response.data?.url != null && response.data?.url != undefined) {
                     _downloadFile(response.data.url);
@@ -200,29 +208,30 @@ export default function Reports(props) {
                 setApiLoading(false);
             }
         } catch (error) {
-            // console.log(api, 'error |', error);
+            console.log(api, 'error |', error);
         }
     }
 
-    const _renderHeader = (data, is_active, id) => {
+    // INLINE - COMPONENT render content
+    const _renderHeader = (content, index, is_active, section) => {
         return (
             <Fragment>
                 <View>
                     < View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.marginTop16]} />
                     <TouchableOpacity style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.paddingTop16, Styles.spaceBetween]}
                         activeOpacity={CONSTANTS.activeOpacity}
-                        onPress={() => _handleAccordionHeader(data, id, is_active)}>
+                        onPress={() => _handleAccordionHeader(content, index, is_active, section)}>
                         <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                            {data.heading}
+                            {content.heading}
                         </Text>
 
                         <Icon name={'child-arrow'}
                             size={CONSTANTS.Width24}
-                            style={[Styles.colorBlack]} />
+                            style={[Styles.colorBlack, (is_active == true) ? Styles.transForm180 : null]} />
                     </TouchableOpacity>
 
                     {
-                        data.isDate != true &&
+                        content.isDate != true &&
                         < View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.paddingTop16]} />
                     }
                 </View>
@@ -231,6 +240,8 @@ export default function Reports(props) {
         )
     }
 
+
+    // INLINE - COMPONENT render content
     const _renderContent = (data) => {
         return (
             <View>

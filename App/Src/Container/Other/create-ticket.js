@@ -8,14 +8,16 @@
 
 
 import React, { useState, useEffect, useRef } from "react";
-import { View, Text, SafeAreaView, TouchableOpacity, KeyboardAvoidingView, ScrollView, Platform } from "react-native";
+import { View, Text, SafeAreaView, TouchableOpacity, KeyboardAvoidingView, ScrollView, Platform, Keyboard } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import Toast from 'react-native-toast-message';
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { CustomTextInput, FileSelector } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
+import { Service } from "../../../Service";
 
 export default function CreateTicket(props) {
 
@@ -29,11 +31,12 @@ export default function CreateTicket(props) {
     const [subjectError, setSubjectError] = useState('');
     const [summary, setSummary] = useState('');
     const [summaryError, setSummaryError] = useState('');
-    const [image, setImage] = useState({});
+    const [image, setImage] = useState('');
     const [imageError, setImageError] = useState('');
     const [focusId, setFocusId] = useState('');
-    const [data, setData] = useState(props.route.params.data);
+    const [queryType, setQueryType] = useState(props.route.params.data);
     const [apiLoading, setApiLoading] = useState(false);
+    const [newTicket, setNewTicket] = useState([]);
 
 
     useEffect(() => {
@@ -46,7 +49,7 @@ export default function CreateTicket(props) {
 
     useEffect(() => {
         setImageError('');
-    }, image);
+    }, [image]);
 
     const _close = () => {
         navigation.goBack();
@@ -61,40 +64,77 @@ export default function CreateTicket(props) {
         setFocusId('');
     }
 
+    // handle toast error
+    function _handleToastError(error) {
+        Toast.show({ type: 'failure', text1: error });
+    }
+
     const _validate = () => {
         if (subject.length == 0) {
             setSubjectError('Please give the subject');
+            subjectRef.current.focus();
             return false;
         } else if (summary.length == 0) {
             setSummaryError('Please summary in detail');
+            summaryRef.current.focus();
             return false;
         } else if (image.length == 0) {
-            setImageError('Image is required');
+            setImageError('Please upload the Image');
             return false;
         }
         return true;
     }
 
-    function _handleFileSelect(data, type) {
-        // console.log('file data :;=>', data, type);
-        if (type == 1) {
-            setImage(data);
-        }
+    function _handleFileSelect(data) {
+        console.log('data', data);
+        setImage(data);
     }
 
     const _handlePrimaryButton = () => {
+        Keyboard.dismiss();
         const is_valid = _validate();
         if (is_valid) {
-            navigation.navigate('support');
+            setApiLoading(true);
+            _newTicket();
+
         }
     }
 
+    // API- list of tickets
+    async function _newTicket() {
+        setApiLoading(true);
+        let get = false;
+        let api = 'support/new-ticket';
+        let params = {
+            query_type: queryType.id,
+            subject: subject,
+            description: summary,
+            image_url: image,
+        };
+
+        try {
+            let response = await Service(get, api, params);
+            console.log('list ticket response', response, params);
+            if (response.status_code == 200) {
+                setNewTicket(response.data);
+                Toast.show({ type: 'success', text1: response.message });
+                navigation.navigate('support');
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+                setApiLoading(false);
+            }
+        } catch (error) {
+            console.log('catch');
+            setApiLoading(false);
+        }
+    }
 
     return (
-        <SafeAreaView style={[Styles.flexOne]}>
+        <SafeAreaView style={[Styles.flexGrowOne]}
+            forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
-            <Statusbar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} />
+            <Statusbar type={1} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
@@ -111,7 +151,7 @@ export default function CreateTicket(props) {
                         <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
                             <View style={[Styles.row, Styles.spaceBetween, Styles.padding16]}>
                                 <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
-                                    {data.title}
+                                    {queryType.title}
                                 </Text>
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                     onPress={() => _close()}>
@@ -147,7 +187,7 @@ export default function CreateTicket(props) {
                                     label={'Describe your issue in detail*'}
                                     placeholder={'For a better response, kindly include a screenshot or photograph.'}
                                     value={summary}
-                                    autoCapitalize=''
+                                    autoCapitalize='sentence'
                                     focusId={focusId}
                                     inputRef={summaryRef}
                                     placeholderTextColor={COLORS.LITE_LIGHT_GREY}
@@ -164,13 +204,12 @@ export default function CreateTicket(props) {
                             </View>
 
                             <View style={[Styles.marginBottom32]}>
-                                <FileSelector
-                                    label={"Upload*(max. 5mb)"}
-                                    data={image}
-                                    type={1}
+                                <FileSelector label={"Upload*(max. 5mb)"}
+                                    fileName={image}
                                     error={imageError}
                                     docType={'image'}
                                     onRemoveDoc={() => setImage('')}
+                                    onToastError={_handleToastError}
                                     onSelect={_handleFileSelect} />
                             </View>
                         </View>

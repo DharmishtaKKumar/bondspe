@@ -81,7 +81,7 @@ var Service = async function (isGet, api, params, auth_token) {
                         return (error.response.data);
                     } else if (error.response.status === 422) {
                         // sign out code goes here
-                        return (error.response.data);
+                        return (error.response.data); 
                     } else if (error.response.status === 504) {
                         // sign out code goes here
                         return {

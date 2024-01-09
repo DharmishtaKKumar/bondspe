@@ -15,11 +15,12 @@ import Toast from 'react-native-toast-message';
 // manual import 
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { PrimaryButton } from '../../Components/Button';
-import { VerifyRedeemOTPModal, KYCStatusModal, OrderStatusModal } from '../../Components/Modal';
+import { VerifyOTPModal, OrderStatusModal } from '../../Components/Modal';
 import { Chip } from '../../Components/Chip';
 import { Service } from '../../../Service';
 import { AmountTextInput } from '../../Components/FormElement';
 import { ActivityIndicators } from '../../Components/Activity-Indicator';
+import { Statusbar } from '../../Components/Banner';
 
 export default function Redeem(props) {
 
@@ -32,7 +33,6 @@ export default function Redeem(props) {
     // useState variable
     const [unit, setUnit] = useState(0);
     const [focusId, setFocusId] = useState('');
-    const [unitError, setUnitError] = useState('');
     const [overviewLoading, setOverviewLoading] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
     const [redeemAll, setRedeemAll] = useState(false);
@@ -46,7 +46,7 @@ export default function Redeem(props) {
     const [redeemAmount, setRedeemAmount] = useState('');
     const [redeemAmountError, setRedeemAmountError] = useState('');
     const [failureMessage, setFailureMessage] = useState('');
-    const [tostMessage, setToastMessage] = useState('');
+    const [orderId, setOrderId] = useState('');
 
     // get initial data
     useState(() => {
@@ -84,6 +84,7 @@ export default function Redeem(props) {
         } else {
             setUnit(0);
         }
+        console.log('redeem amount', redeemAmount);
     }, [redeemAmount]);
 
     // clear unit error
@@ -147,7 +148,10 @@ export default function Redeem(props) {
     function _handelOrderModal(status_type) {
         setShowOrderModal(false);
         if (status_type == 1) {
-            navigation.replace('orders', { type: type });
+            navigation.popToTop();
+            navigation.navigate('orderDetail', {
+                data: { 'order_id': orderId }
+            });
         } else {
             navigation.navigate('home');
         }
@@ -171,10 +175,10 @@ export default function Redeem(props) {
         let params = {
             goal_id: goal_id
         };
-        
+
         try {
             let response = await Service(is_get, api, params);
-            
+            console.log('goal/redeem-overview', response);
             if (response.status_code == 200) {
                 setData(response.data);
                 setOverviewLoading(false);
@@ -196,7 +200,7 @@ export default function Redeem(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            
+            console.log('mf/redeem-overview', response);
             if (response.status_code == 200) {
                 setData(response.data);
                 setOverviewLoading(false);
@@ -216,13 +220,15 @@ export default function Redeem(props) {
         let params = {
             goal_id: goalId,
             amount: (redeemAll == true) ? null : redeemAmount,
-            redeem_all: redeemAll
+            redeem_all: redeemAll,
+            otp: otp
         }
         try {
             let response = await Service(is_get, api, params);
-            // console.log("response | redeem =>",{params}, JSON.stringify(response));
-            
+            console.log("response | redeem =>", { params }, JSON.stringify(response));
+
             if (response.status_code == 200) {
+                setOrderId(response.data.order_id);
                 setOrderStatus(true); // Order success
             } else {
                 setFailureMessage(response.message); // Failure message 
@@ -246,12 +252,15 @@ export default function Redeem(props) {
         let params = {
             mf_id: goalId,
             amount: (redeemAll == true) ? null : redeemAmount,
-            redeem_all: redeemAll
+            redeem_all: redeemAll,
+            otp: otp
         }
         try {
             let response = await Service(is_get, api, params);
+            console.log('fund redeem ::=>', params, response);
 
             if (response.status_code == 200) {
+                setOrderId(response.data.order_id);
                 setOrderStatus(true); // Order success
             } else {
                 setFailureMessage(response.message); // Failure message 
@@ -294,41 +303,45 @@ export default function Redeem(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
+        <SafeAreaView style={[Styles.flexGrowOne]}
             forceInset={CONSTANTS.forceInset}>
 
-            {
-                overviewLoading ?
-                    <View style={[Styles.flexGrowOne, Styles.center]}>
-                        <ActivityIndicators color={COLORS.BLUE}
-                            size={CONSTANTS.Width24} />
-                    </View>
-                :
-                    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
-                        enabled={true}
-                        style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
+            {/* status bar */}
+            <Statusbar type={1} />
 
-                        <ScrollView bounces={false}
-                            overScrollMode={'never'}
-                            keyboardShouldPersistTaps={'always'}
-                            contentContainerStyle={Styles.flexGrowOne}
-                            showsVerticalScrollIndicator={false}>
 
-                            <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                                <View style={[Styles.backgroundColorWhite, Styles.padding16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+                enabled={true}
+                style={[Styles.flexOne]}>
 
-                                    {/* title and close button */}
-                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
-                                        <Text style={[Styles.fontSize18, Styles.poppinsSemiBold, Styles.lineHeight32, Styles.colorBlack]}>
-                                            Redeem
-                                        </Text>
-                                        <View style={[Styles.heightWidth32, Styles.borderRadius32, Styles.backgroundColorTealishBlue, Styles.center]}>
-                                            <Icon name={'close'}
-                                                onPress={() => _handelClose()}
-                                                size={CONSTANTS.Width20}
-                                                color={COLORS.BLACK} />
-                                        </View>
+                {
+                    overviewLoading ?
+                        <View style={[Styles.flexGrowOne, Styles.center]}>
+                            <ActivityIndicators color={COLORS.BLUE}
+                                size={CONSTANTS.Width24} />
+                        </View>
+                        :
+                        <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                            <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal16, Styles.paddingTop16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.maxHeightFull95]}>
+
+                                {/* title and close button */}
+                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16]}>
+                                    <Text style={[Styles.fontSize18, Styles.poppinsSemiBold, Styles.lineHeight32, Styles.colorBlack]}>
+                                        Redeem
+                                    </Text>
+                                    <View style={[Styles.heightWidth32, Styles.borderRadius32, Styles.backgroundColorTealishBlue, Styles.center]}>
+                                        <Icon name={'close'}
+                                            onPress={() => _handelClose()}
+                                            size={CONSTANTS.Width20}
+                                            color={COLORS.BLACK} />
                                     </View>
+                                </View>
+                                <ScrollView bounces={false}
+                                    overScrollMode={'never'}
+                                    keyboardShouldPersistTaps={'always'}
+                                    contentContainerStyle={Styles.flexGrowOne}
+                                    showsVerticalScrollIndicator={false}>
+
 
                                     <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16]}>
 
@@ -408,7 +421,8 @@ export default function Redeem(props) {
                                     {/* redeem all units radio button */}
                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom24]}>
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            onPress={_handleRedeemAll}>
+                                            onPress={_handleRedeemAll}
+                                            disabled={(data.redeemable_amount <= 0) && true}>
                                             <Icon name={(redeemAll) ? 'box-check' : 'box-uncheck'}
                                                 size={CONSTANTS.Width24}
                                                 color={(redeemAll) ? COLORS.BLUE : (redeemAllError) ? COLORS.RED : COLORS.LIVER}
@@ -431,38 +445,42 @@ export default function Redeem(props) {
                                         </Text>
                                     </View>
 
-                                    {/* verify redeem otp modal */}
-                                    {
-                                        (showModal) &&
-                                        <VerifyRedeemOTPModal show={showModal}
-                                            type={type == 'Fund' ? 'MF' : type}   // type of investment
-                                            loadingStatus={apiLoading}
-                                            onClose={_handleModal}
-                                            onPress={_handleRedeemOtpModal} />
-                                    }
 
-                                    {/* payment status modal */}
-                                    {
-                                        (showOrderModal) &&
-                                        <OrderStatusModal type={(orderStatus == true) ? 4 : 5}
-                                            show={showOrderModal}
-                                            message={(orderStatus == false) && failureMessage}
-                                            onClose={_handelOrderModal} />
-                                    }
+                                </ScrollView>
+
+                                <View style={[Styles.paddingTop8, Styles.paddingBottom16]}>
+                                    <PrimaryButton type={1}
+                                        label={"Request OTP"}
+                                        loading={apiLoading}
+                                        isDisabled={(data.redeemable_amount <= 0) && true}
+                                        onPress={_handleRequestOtp} />
                                 </View>
-                            </View>
 
-                        </ScrollView>
-                        <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16]}>
-                            <PrimaryButton type={1}
-                                label={"Request OTP"}
-                                loading={apiLoading}
-                                isDisabled={false}
-                                onPress={_handleRequestOtp} />
+                            </View>
                         </View>
-                    </KeyboardAvoidingView>
+
+
+                }
+            </KeyboardAvoidingView>
+
+            {/* verify redeem otp modal */}
+            {
+                (showModal) &&
+                <VerifyOTPModal show={showModal}
+                    type={type == 'Fund' ? 'MF' : type}   // type of investment
+                    loadingStatus={apiLoading}
+                    onClose={_handleModal}
+                    onPress={_handleRedeemOtpModal} />
             }
 
+            {/* payment status modal */}
+            {
+                (showOrderModal) &&
+                <OrderStatusModal type={(orderStatus == true) ? 4 : 5}
+                    show={showOrderModal}
+                    message={(orderStatus == false) && failureMessage}
+                    onClose={_handelOrderModal} />
+            }
         </SafeAreaView >
     )
 }

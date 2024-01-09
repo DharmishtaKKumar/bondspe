@@ -285,7 +285,7 @@ export default function NomineeCard(props) {
                     label={'Nominee name*'}
                     placeholder={'Jane Doe'}
                     value={name}
-                    autoCapitalize=''
+                    autoCapitalize='words'
                     focusId={focusId}
                     editable={true}
                     inputRef={nameRef}
@@ -387,7 +387,7 @@ export default function NomineeCard(props) {
                             label={'Guardian name*'}
                             placeholder={'John Doe '}
                             value={guardianName}
-                            autoCapitalize=''
+                            autoCapitalize='words'
                             focusId={focusId}
                             editable={true}
                             inputRef={guardianNameRef}
@@ -444,7 +444,7 @@ export default function NomineeCard(props) {
 
             {/* nominee relation */}
             {
-                showRelationModal == true &&
+                (showRelationModal == true) &&
                 <RelationModal show={showRelationModal}
                     title={'Nominee relation'}
                     data={props.nomineeRelation}
@@ -455,7 +455,7 @@ export default function NomineeCard(props) {
 
             {/* guardian relation */}
             {
-                showGuardianRelationModal == true &&
+                (showGuardianRelationModal == true) &&
                 <RelationModal show={showGuardianRelationModal}
                     title={'Relation to guardian'}
                     data={props.minorNomineeRelation}

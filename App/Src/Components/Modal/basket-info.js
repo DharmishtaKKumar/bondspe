@@ -8,7 +8,7 @@
  */
 
 import React, { Fragment, useState } from 'react';
-import { View, Text, Modal, TouchableWithoutFeedback, FlatList } from 'react-native';
+import { View, Text, Modal, TouchableWithoutFeedback, FlatList, TouchableOpacity } from 'react-native';
 import Toast from 'react-native-toast-message';
 
 // manual import
@@ -44,12 +44,14 @@ export default function BasketInfoModal(props) {
                         {props.title}
                     </Text>
                     {(props.index == 0) &&
-                        <View style={[Styles.heightWidth34, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}>
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}
+                            onPress={_onClose}>
                             <Icon name={'close'}
-                                onPress={_onClose}
                                 size={CONSTANTS.Width20}
                                 color={COLORS.BLACK} />
-                        </View>
+                        </TouchableOpacity>
+
                     }
                 </View>
 
@@ -72,7 +74,7 @@ export default function BasketInfoModal(props) {
             </TouchableWithoutFeedback>
 
             <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                <View style={[Styles.flexOne,Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
+                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.paddingTop16]}>
 
                     {/* modal title and close button  */}
 
@@ -85,7 +87,6 @@ export default function BasketInfoModal(props) {
                         overScrollMode={'never'}
                         keyExtractor={(item, i) => `key-${i}`}
                         renderItem={({ item, index }) => {
-                            console.log('this is data ::=>', item,index);
                             return (
                                 <View>
                                     <Detail index={index}

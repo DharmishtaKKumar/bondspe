@@ -3,7 +3,7 @@
 /* File : account-settings.js
  * Description :  account-settings screen
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations :react-native-toast-message,react-native-encrypted-storage
  * Version : v1.1
 */
 
@@ -11,9 +11,10 @@
 import React, { useEffect, useState, createRef } from "react";
 import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, Keyboard } from "react-native";
 import Toast from "react-native-toast-message";
+import EncryptedStorage from 'react-native-encrypted-storage';
+import * as LocalAuthentication from 'expo-local-authentication';
 
 //manual imports
-import { Store } from "../../../Store";
 import { Service } from "../../../Service";
 import { Styles, CONSTANTS } from "../../../Theme";
 import { CustomHeader } from "../../Components/Header";
@@ -23,7 +24,7 @@ import { Statusbar } from "../../Components/Banner";
 
 
 export default function AccountSettings() {
-    
+
     // reference variables
     const oldPinRef = createRef();
     const newPinRef = createRef();
@@ -46,17 +47,21 @@ export default function AccountSettings() {
     const [clearNewPin, setClearNewPinStatus] = useState(false);
     const [clearConfirmPin, setClearConfirmPinStatus] = useState(false);
     const [focusId, setFocusId] = useState('');
+    const [showBiometric, setShowBiometric] = useState(false);
 
+    // initial check biometric status
     useEffect(() => {
+        _getBiometricInfo()
         setTimeout(() => {
             Keyboard.dismiss();
-            // console.log('gg');
         }, 600);
     }, []);
 
+
     // focus input
     const _getFocusInput = (focused) => {
-        setFocusId(focused);
+        console.log('focused ::=>', focused);
+
         if (focused == 'old') {
             oldPinRef.current.focus();
             newPinRef.current.blur();
@@ -75,6 +80,7 @@ export default function AccountSettings() {
     // handle update OTP
     const _handleOldPin = (status, data) => {
         if (status) {
+            // setFocusId(focused);
             setOldPin(data);
             setFocusNewPin(true);
         }
@@ -82,6 +88,7 @@ export default function AccountSettings() {
         setClearOldPinStatus(false);
     }
 
+    // handle new pin
     const _handleNewPin = (status, data) => {
         if (status) {
             // console.log('new pin data ::=>', data);
@@ -93,6 +100,7 @@ export default function AccountSettings() {
         setClearNewPinStatus(false);
     }
 
+    // handle confirmpin
     const _handleConfirmPin = (status, data) => {
         if (status) {
             // console.log('new pin data ::=>', data);
@@ -116,30 +124,57 @@ export default function AccountSettings() {
     // validation function
     function _handleValidation() {
         if (oldPin.length != 4) {
-            setOldPinError('Invalid old  pin');
+            setOldPinError('Old  pin is required');
             return false;
         } else if (newPin.length != 4) {
-            setNewPinError('Invalid new pin');
-            return false;
-        } else if (newPin != confirmPin) {
-            setNewPinError('The new pin does not match the confirmed pin. Check and retry again.');
+            setNewPinError('New pin is required');
             return false;
         } else if (confirmPin.length != 4) {
-            setConfirmPinError('Invalid confirm pin');
+            setConfirmPinError('Confirm pin is required');
+            return false;
+        } else if (newPin != confirmPin) {
+            ('The confirmed pin does not match with new pin.Check and retry again.');
             return false;
         }
         return true;
     }
 
     // handle switch change
-    function _handleChange(type) {
+    async function _handleChange(type) {
         if (type == 1) {
             setBiometric(!biometric);
+            if (!biometric) {
+                _biometricAuth();
+            } else {
+                await EncryptedStorage.removeItem('@SECURE_STRING');
+            };
         } else {
             setNotification(!notification);
         }
 
     };
+
+    // getting biometric info
+    async function _getBiometricInfo() {
+        let is_auth_enrolled = await LocalAuthentication.isEnrolledAsync();
+        console.log('is_auth_enrolled ::=>', is_auth_enrolled);
+        if (is_auth_enrolled == true) {
+            setShowBiometric(true);
+            _checkBiometricStatus();
+        } else {
+            setShowBiometric(false);
+        }
+    }
+
+    // check biometric status
+    async function _checkBiometricStatus() {
+        let secure_string = await EncryptedStorage.getItem('@SECURE_STRING');
+        if (secure_string != null) {
+            setBiometric(true);
+        } else {
+            setBiometric(false);
+        }
+    }
 
     // API - Set pin 
     async function _updatePin() {
@@ -179,6 +214,26 @@ export default function AccountSettings() {
         }
     };
 
+
+    // API - Biometric auth
+    async function _biometricAuth() {
+        let get = true;
+        let api = 'profile/enable-biometric-auth';
+        let token = null;
+        let params = null;
+        try {
+            let response = await Service(get, api, params, token);
+            if (response.status_code == 200) {
+                await EncryptedStorage.setItem('@SECURE_STRING', response.data.secure_string);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+                setBiometric(false);
+            }
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
+
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -208,37 +263,39 @@ export default function AccountSettings() {
 
                         <View style={[Styles.marginHorizontal16, Styles.borderRadius16, Styles.paddingVertical16, Styles.backgroundColorSmokeWhite]}>
                             {/* old pin input */}
-                            <OTPInput onChangeOTP={_handleOldPin}
+                            <OTPInput
                                 label={"Enter your old PIN*"}
                                 isMultiple={true}
-                                id={'old'}
-                                focusId={focusId}
-                                reference={oldPinRef}
+                                // id={'old'}
+                                // focusId={focusOldPin}
+                                // reference={oldPinRef}
                                 error={oldPinError}
                                 pinInvalid={clearOldPin}
-                                onFocus={_getFocusInput} />
+                                onChangeOTP={_handleOldPin} />
 
                             {/* new pin input */}
-                            <OTPInput onChangeOTP={_handleNewPin}
+                            <OTPInput
                                 label={"Set new 4 digit PIN*"}
                                 isMultiple={true}
-                                id={'new'}
-                                focusId={focusId}
-                                reference={newPinRef}
+                                // id={'new'}
+                                // focusId={focusNewPin}
+                                // reference={newPinRef}
                                 error={newPinError}
                                 pinInvalid={clearNewPin}
-                                onFocus={_getFocusInput} />
+                                onFocus={focusNewPin}
+                                onChangeOTP={_handleNewPin} />
 
                             {/* confirm pin input */}
-                            <OTPInput onChangeOTP={_handleConfirmPin}
+                            <OTPInput
                                 label={"Confirm your 4 digit PIN*"}
                                 isMultiple={true}
-                                id={'confirm'}
-                                focusId={focusId}
-                                reference={confirmPinRef}
+                                // id={'confirm'}
+                                // focusId={focusConfirmPin}
+                                // reference={confirmPinRef}
                                 error={confirmPinError}
                                 pinInvalid={clearConfirmPin}
-                                onFocus={_getFocusInput} />
+                                onFocus={focusConfirmPin}
+                                onChangeOTP={_handleConfirmPin} />
 
                             {/* update pin Button */}
                             <View style={[Styles.paddingHorizontal16]}>
@@ -251,18 +308,22 @@ export default function AccountSettings() {
                         </View>
 
                         {/* screen lock */}
-                        <View style={[Styles.paddingTop16]}>
-                            <SectionTitle title={'Screen lock'} />
+                        {
+                            (showBiometric) &&
+                            <View style={[Styles.paddingTop16]}>
+                                <SectionTitle title={'Screen lock'} />
 
-                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginHorizontal16,
-                            Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite]}>
-                                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>
-                                    Unlock with Biometric
-                                </Text>
-                                <Switch active={biometric} // true or false
-                                    onChange={() => { _handleChange(1) }} />
+                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginHorizontal16,
+                                Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite]}>
+                                    <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>
+                                        Unlock with Biometric
+                                    </Text>
+                                    <Switch active={biometric} // true or false
+                                        onChange={() => { _handleChange(1) }} />
+                                </View>
                             </View>
-                        </View>
+                        }
+
 
                         {/* Push notification settings */}
                         <View style={[Styles.paddingTop16, Styles.paddingBottom16]}>

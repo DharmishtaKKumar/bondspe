@@ -52,17 +52,19 @@ export default function Relation(props) {
 
             {/* name of the  dropdown and list*/}
             <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
+                <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
 
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16]}>
                         <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack, Styles.paddingTop4]}>
                             {props.title}
                         </Text>
-                        <Icon name={'close'}
-                            onPress={() => _onClose()}
-                            size={CONSTANTS.Width20}
-                            color={COLORS.BLACK}
-                            style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}
+                            onPress={_onClose}>
+                            <Icon name={'close'}
+                                size={CONSTANTS.Width20}
+                                color={COLORS.BLACK} />
+                        </TouchableOpacity>
                     </View>
 
                     <FlatList data={props.data}
@@ -78,21 +80,20 @@ export default function Relation(props) {
                                         (item.id == selectedId) &&
                                         <Icon name={'tick'}
                                             size={CONSTANTS.Width12}
-                                            style={[Styles.paddingTop8, Styles.colorBlue]}/>
+                                            style={[Styles.paddingTop8, Styles.colorBlue]} />
                                     }
                                     <View style={[Styles.paddingTop6]}>
                                         <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.paddingHorizontal16, item.id == selectedId ? [Styles.colorBlue, Styles.poppinsSemiBold] : [Styles.colorLiteLightGrey, Styles.poppinsRegular, Styles.paddingLeft32]]}>
                                             {item.name}
                                         </Text>
                                     </View>
-
                                 </TouchableOpacity>
                             )
                         }} />
 
                 </View>
             </View>
-            
+
             <Toast position='bottom'
                 bottomOffset={20}
                 config={toastConfig}

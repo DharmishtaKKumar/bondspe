@@ -3,36 +3,34 @@
     File: manage-bank.js
     Description:  manage bank screen
     Author URL: https://evoqins.com
-    Integration: NA
+    Integration: @react-navigation/native
     Version:V1.1
 */
 
 import React, { useState, useEffect } from 'react';
-import { Text, View, TouchableOpacity, Linking, Image, ScrollView, SafeAreaView } from 'react-native';
+import { Text, View, TouchableOpacity, ScrollView, SafeAreaView } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 //manual imports
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from "../../Components/Header";
-import { Store } from '../../../Store';
-import { _getSignupProgress } from '../../../Helper';
+import { _getProfile } from '../../../Helper';
 import { ActivityIndicators } from '../../Components/Activity-Indicator';
 
 
 export default function ManageBank(props) {
 
+    // useNavigation variable
     const navigation = useNavigation();
 
+    // useState variable
     const [screenLoading, setScreenLoading] = useState(true);
-    const [data, setData] = useState(Store.getState().Reducer.USER_DATA);
+    const [data, setData] = useState([]);
 
 
-    useEffect(() => {
-        setData();
-        console.log('data', data);
-    }, [])
 
+    // initial get bank data
     useEffect(() => {
         const unSubscribe = navigation.addListener('focus', () => {
             _getBankData();
@@ -41,22 +39,23 @@ export default function ManageBank(props) {
     }, [navigation]);
 
 
+    // get bank data
     const _getBankData = async () => {
         setScreenLoading(true);
-        await _getSignupProgress();
-        let user_data = Store.getState().Reducer.USER_DATA;
-        setData(user_data);
+        let user_back_detail = await _getProfile();
+        setData(user_back_detail.data.bank);
         setScreenLoading(false);
     }
 
+    // handle edit
     const _handleEdit = () => {
         navigation.navigate('edit-bank', {
             data: {
-                name: data?.bank != undefined ? data.bank.account_holder_name : null,
-                accountNumber: data?.bank != undefined ? data.bank.account_number : null,
-                ifscCode: data?.bank != undefined ? data.bank.ifsc : null,
-                accountType: data?.bank != undefined ? data.bank.account_type_id : null,
-                jointAccount: data?.bank != undefined ? data.bank.is_joint_account : null,
+                user_name: data.account_holder_name,
+                account_number: data.account_number,
+                ifsc_code: data.ifsc,
+                account_type: data.account_type_id,
+                joint_account: data.is_joint_account
             }
 
         });
@@ -74,7 +73,7 @@ export default function ManageBank(props) {
                 label={"Manage bank accounts"} />
 
             {
-                screenLoading == false ?
+                (screenLoading == false) ?
                     <ScrollView bounces={false}
                         overScrollMode={'never'}
                         keyboardShouldPersistTaps={'always'}
@@ -96,7 +95,7 @@ export default function ManageBank(props) {
                                         Bank name
                                     </Text>
                                     <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                        {data?.bank != undefined ? data.bank.bank_name : null}
+                                        {data.bank_name ? data.bank_name : '-'}
                                     </Text>
                                 </View>
                                 <View>
@@ -118,7 +117,7 @@ export default function ManageBank(props) {
                                         Account holder
                                     </Text>
                                     <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                        {data?.bank != undefined ? data.bank.account_holder_name : null}
+                                        {data.account_holder_name ? data.account_holder_name : '-'}
                                     </Text>
                                 </View>
                                 <View style={[Styles.flexOne]}>
@@ -126,7 +125,7 @@ export default function ManageBank(props) {
                                         IFSC
                                     </Text>
                                     <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                        {data?.bank != undefined ? data.bank.ifsc : null}
+                                        {data.ifsc ? data.ifsc : '-'}
                                     </Text>
                                 </View>
                             </View>
@@ -137,7 +136,7 @@ export default function ManageBank(props) {
                                         Account type
                                     </Text>
                                     <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                        {data?.bank != undefined ? data.bank.account_type : null}
+                                        {data.account_type ? data.account_type : '-'}
                                     </Text>
                                 </View>
                                 <View style={[Styles.flexOne]}>
@@ -145,7 +144,7 @@ export default function ManageBank(props) {
                                         Account number
                                     </Text>
                                     <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                        {data?.bank != undefined ? data.bank.account_number : null}
+                                        {data.account_number ? data.account_number : '-'}
                                     </Text>
                                 </View>
                             </View>
@@ -155,10 +154,9 @@ export default function ManageBank(props) {
                                     Joint account
                                 </Text>
                                 <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                    {data?.bank != undefined ? (data.bank.is_joint_account == true ? 'Yes' : 'No') : null}
+                                    {data.is_joint_account == true ? 'Yes' : 'No'}
                                 </Text>
                             </View>
-
 
                         </View>
 

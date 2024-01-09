@@ -83,7 +83,7 @@ export default function IpvScreen(props) {
         }
         setCameraLoader(false);
     };
-    
+
     // request permission
     async function _requestPermission() {
         const CameraPermissionRequest = await Camera.requestCameraPermission();
@@ -181,9 +181,10 @@ export default function IpvScreen(props) {
             file: "ipv.mp4",
             is_public: true
         };
-        
+
         try {
             let response = await Service(get, api, params, token);
+            console.log('file/upload', response, params);
             let aws_URL = '';
             if (response.status_code == 200) {
                 aws_URL = response.data.upload_info.url;
@@ -195,7 +196,7 @@ export default function IpvScreen(props) {
                 }
 
                 try {
-                    let awsResponse = await await AwsService(response.data.upload_info.fields, file_param, aws_URL); 
+                    let awsResponse = await await AwsService(response.data.upload_info.fields, file_param, aws_URL);
                     if (awsResponse.status == 'ok') {
                         _submitVideo(uri);
                     } else {
@@ -228,8 +229,7 @@ export default function IpvScreen(props) {
 
         try {
             let response = await Service(get, api, params);
-            
-
+            console.log('response....', response, params);
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
                 setShowKYCStatus(true);
@@ -246,20 +246,20 @@ export default function IpvScreen(props) {
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
-                
+
             {/* status bar */}
             <Statusbar />
 
+            {/* custom header */}
+            <CustomHeader type={1}
+                label={"Account setup"} />
 
             <ScrollView bounces={false}
                 overScrollMode={'never'}
                 keyboardShouldPersistTaps={'always'}
+                style={[Styles.flexOne]}
                 contentContainerStyle={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
                 showsVerticalScrollIndicator={false}>
-
-                {/* custom header */}
-                <CustomHeader type={1}
-                    label={"Account setup"} />
 
                 {/* step card */}
                 <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
@@ -415,34 +415,31 @@ export default function IpvScreen(props) {
                                 </TouchableOpacity>
                             </View>
                 }
-
-                {
-                    (showFullScreen === false) &&
-                    <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14, Styles.marginTop24, [(second > 0 || apiLoading || loading) && Styles.opacity48]]}>
-                        <PrimaryButton label={(videoFile == null) ? 'Record video' : 'Save & continue'}
-                            loading={apiLoading || loading}
-                            isDisabled={(second > 0 || apiLoading || loading)}
-                            onPress={() => { !hasPermission ? _requestPermission() : _handleButton() }} />
-                    </View>
-                }
-
-                {/* kyc status modal */}
-                <Fragment>
-                    {
-                        (showKYCStatus) &&
-                        <KYCStatusModal show={showKYCStatus}
-                            status={1} // 1- Success, 2- Failure
-                            kycStatus={false} // kyc complaint or not
-                            title={'Processing!'}
-                            description={'Your KYC request under verification. Will take 1-2 mins to get it processed. Need to complete E-Sign to update KRA details.'}
-                            onSelect={_handleKycModal}
-                        />
-                    }
-                </Fragment>
-                
             </ScrollView>
 
+            {
+                (showFullScreen === false) &&
+                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14, Styles.marginTop24, [(second > 0 || apiLoading || loading) && Styles.opacity48]]}>
+                    <PrimaryButton label={(videoFile == null) ? 'Record video' : 'Save & continue'}
+                        loading={apiLoading || loading}
+                        isDisabled={(second > 0 || apiLoading || loading)}
+                        onPress={() => { !hasPermission ? _requestPermission() : _handleButton() }} />
+                </View>
+            }
 
+            {/* kyc status modal */}
+            <Fragment>
+                {
+                    (showKYCStatus) &&
+                    <KYCStatusModal show={showKYCStatus}
+                        status={1} // 1- Success, 2- Failure
+                        kycStatus={false} // kyc complaint or not
+                        title={'Processing!'}
+                        description={'Your KYC request under verification. Will take 1-2 mins to get it processed. Need to complete E-Sign to update KRA details.'}
+                        onSelect={_handleKycModal}
+                    />
+                }
+            </Fragment>
         </SafeAreaView>
     )
 }

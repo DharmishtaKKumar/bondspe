@@ -25,17 +25,19 @@ import AccountProof from "./account-proof";
 import RelationModal from "./relation";
 import KYCStatusModal from "./kyc-status";
 import TaxProofModal from "./tax-proof";
-import VerifyRedeemOTPModal from "./verify-redeem-otp";
+import VerifyOTPModal from "./verify-otp";
 import PortfolioModal from "./portfolio";
 import ExternalFundOtp from "./externalfund-otp";
 import BasketInfoModal from "./basket-info";
 import CancelSIPModal from "./cancel-SIP";
 import CalculateCorpusModal from "./calculate-corpus";
+import EditGoalModal from "./edit-goal";
+import ManageEmailModal from "./manage-email";
 
 export {
     WelcomeModal, AMCFilterModal, FundSortModal, FundMangerModal, SIPDatesModal, OrderStatusModal,
     CustomCalender, OrderFilterModal, IndexFundModal, HoldingsFilterModal, Occupation, IncomeSource, Country, State, AddressProof
-    , AccountProof, RelationModal, KYCStatusModal, TaxProofModal, VerifyRedeemOTPModal, PortfolioModal, ExternalFundOtp, BasketInfoModal,
-    CancelSIPModal, CalculateCorpusModal
+    , AccountProof, RelationModal, KYCStatusModal, TaxProofModal, VerifyOTPModal, PortfolioModal, ExternalFundOtp, BasketInfoModal,
+    CancelSIPModal, CalculateCorpusModal, EditGoalModal, ManageEmailModal
 }
 

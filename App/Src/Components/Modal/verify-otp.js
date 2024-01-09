@@ -1,7 +1,7 @@
 
 /*
-    File: verify-redeem-otp.js
-    Description:  verify-redeem-otp modal 
+    File: verify-otp.js
+    Description:  verify-otp modal 
     Author URL: https://evoqins.com
     Integration: react-redux, react-native-toast-message
     Version:V1.1
@@ -19,7 +19,7 @@ import { SecondaryButton, PrimaryButton } from "../Button";
 import { _get2FAOtp } from '../../../Helper';
 import { toastConfig } from "../../../Navigator/route";
 
-export default function VerifyRedeemOTPModal(props) {
+export default function VerifyOTPModal(props) {
 
     // reference variable
     const otpRef = createRef();
@@ -80,8 +80,10 @@ export default function VerifyRedeemOTPModal(props) {
     // handle update OTP
     const _handleUpdateOtp = (status, data) => {
         setOtpError('');
-        if (status) {
+        if (status == true) {
             setOtp(data);
+        } else {
+            setOtp('');
         }
     }
 
@@ -119,7 +121,6 @@ export default function VerifyRedeemOTPModal(props) {
     async function _requestOtp(type) {
         try {
             let response = await _get2FAOtp(type);
-            console.log('request otp response ::=>', response);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
             } else {
@@ -148,7 +149,7 @@ export default function VerifyRedeemOTPModal(props) {
 
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
-                enabled={keyBoardOffsetHeight != 0}
+                enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
                 style={[Styles.flexOne, Styles.backgroundColorBlur]}
                 keyboardShouldPersistTaps={'always'}>
 
@@ -160,12 +161,15 @@ export default function VerifyRedeemOTPModal(props) {
                             <Text style={[Styles.fontSize18, Styles.poppinsSemiBold, Styles.lineHeight32, Styles.colorBlack]}>
                                 Enter OTP
                             </Text>
-                            <View style={[Styles.heightWidth32, Styles.borderRadius32, Styles.backgroundColorTealishBlue, Styles.center]}>
+
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}
+                                onPress={() => _onClose(true)}>
                                 <Icon name={'close'}
-                                    onPress={() => _onClose(true)}
                                     size={CONSTANTS.Width20}
                                     color={COLORS.BLACK} />
-                            </View>
+                            </TouchableOpacity>
+
                         </View>
 
                         <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.marginVertical16, Styles.paddingHorizontal16]}>
@@ -177,7 +181,6 @@ export default function VerifyRedeemOTPModal(props) {
 
                         {/* otp input */}
                         <OTPInput label={"Enter your OTP*"}
-                            reference={otpRef}
                             error={otpError}
                             pinInvalid={invalidOtp}
                             onFocus={false}
@@ -227,7 +230,7 @@ export default function VerifyRedeemOTPModal(props) {
                     </View>
                 </View>
             </KeyboardAvoidingView>
-            
+
             <Toast position='bottom'
                 bottomOffset={20}
                 config={toastConfig}

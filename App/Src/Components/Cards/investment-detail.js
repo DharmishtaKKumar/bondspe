@@ -32,14 +32,14 @@ export default function InvestmentDetailCard(props) {
                 <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorLiteLightGrey]}>
                     {props.label}
                 </Text>
-                <View style={[Styles.row, Styles.alignItemsCenter]}>
+                <View style={[Styles.row,Styles.alignItemsCenter]}>
                     {
                         (props.symbol != null) &&
                         <Text style={[Styles.interSemiBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorBlack]} >
                             {props.symbol} {''}
                         </Text>
                     }
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight22, Styles.marginTop4, (props.label == 'Avg returns') ? [Styles.colorGreen] : [Styles.colorBlack]]}>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight22, (props.label == 'Avg returns') ? [Styles.colorGreen] : [Styles.colorBlack]]}>
                         {props.value}{(props.label == 'Avg returns') && '%'}
                         {
                             (props.year) &&
@@ -94,7 +94,7 @@ export default function InvestmentDetailCard(props) {
                     <View style={[Styles.row, Styles.marginTop12]}>
                         <Details label={'Min investment'}
                             symbol={'₹'}
-                            value={data.min_investment.min_invest} />
+                            value={_formatToRupees(data.min_investment.min_invest)} />
                         <View style={[Styles.marginLeft73]}>
                             <Details label={'Avg returns'}
                                 value={data.returns.returns_percentage}
@@ -104,7 +104,7 @@ export default function InvestmentDetailCard(props) {
                     <View style={[Styles.row, Styles.marginTop20]}>
                         <Details label={'Min SIP'}
                             symbol={'₹'}
-                            value={data.min_investment.min_invest_sip} />
+                            value={_formatToRupees(data.min_investment.min_invest_sip)} />
                         <View style={[Styles.marginLeft73, Styles.center]}>
                             <Image source={{ uri: `${data.risk_icon}` }}
                                 style={[Styles.heightWidth48]}

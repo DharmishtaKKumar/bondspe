@@ -351,7 +351,6 @@ export default function NomineeDetail(props) {
                         (optInNominee == 1) &&
 
                         nomineeData.map((item, index) => {
-                            console.log('nomineedata???????????????', item)
                             return (
                                 <View key={index}>
                                     {
@@ -394,14 +393,15 @@ export default function NomineeDetail(props) {
                             null
                     }
 
-                    <View style={[Styles.marginBottom24, Styles.paddingHorizontal16, (nomineeData.length === 0) ? Styles.marginTop32 : Styles.marginTop70]}>
+                </ScrollView>
+
+                {/* save and continue  */}
+                <View style={[Styles.marginBottom24, Styles.paddingHorizontal16, Styles.marginTop8]}>
                         <PrimaryButton label={(is_kyc_complaint) ? 'Submit' : 'Save & continue'}
                             loading={apiLoading}
                             isDisabled={false}
                             onPress={_proceedToSave} />
                     </View>
-
-                </ScrollView>
             </KeyboardAvoidingView>
 
             {/* kyc status modal */}

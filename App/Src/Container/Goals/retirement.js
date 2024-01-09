@@ -10,21 +10,18 @@ import React, { useEffect, useState, useRef, Fragment } from "react";
 import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, ScrollView, Platform } from "react-native";
 import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
-import { useSelector } from 'react-redux';
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { CustomHeader } from "../../Components/Header";
-import { AmountTextInput, CustomerSlider, RadioGroup } from "../../Components/FormElement";
+import { AmountTextInput, RadioGroup } from "../../Components/FormElement";
 import { AmountChip } from "../../Components/Chip";
 import { PrimaryButton } from "../../Components/Button";
 import { _getGoal, _setGoal } from "../../../Helper";
-import { ActivityIndicators } from "../../Components/Activity-Indicator";
 import { TouchableOpacity } from "react-native-gesture-handler";
-import constants from "../../../Theme/constants";
-import { login } from "../Auth";
 import { CalculateCorpusModal } from "../../Components/Modal";
+import { ActivityIndicators } from "../../Components/Activity-Indicator";
 
 // inflation selection data
 const INFLATION = [
@@ -38,6 +35,7 @@ const INFLATION = [
     },
 ];
 
+// lumpusum amt data
 const LUMPSUM_AMT = [
     {
         id: 1,
@@ -47,7 +45,7 @@ const LUMPSUM_AMT = [
         id: 2,
         label: 'No'
     },
-]
+];
 
 export default function Retirement(props) {
 
@@ -60,7 +58,7 @@ export default function Retirement(props) {
     const [pageLoading, setPageLoading] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
     const [goalData, setGoalData] = useState('');
-    const [retirementAmt, setRetirementAmt] = useState('');
+    const [retirementAmt, setRetirementAmt] = useState('0');
     const [retirementAmtError, setRetirementAmtError] = useState('');
     const [focusId, setFocusId] = useState('');
     const [selectInflation, setSelectInflation] = useState(1);
@@ -68,21 +66,21 @@ export default function Retirement(props) {
     const [lumpsumAmount, setLumpsumAmount] = useState(5000);
     const [lumpsumAmountError, setLumpsumAmountError] = useState('');
     const [corpusModal, setCorpusModal] = useState(false);
-    const [currentAge, setCurrentAge] = useState(30);
-    const [retirementAge, setRetirementAge] = useState(55);
+    const [currentAge, setCurrentAge] = useState('');
+    const [retirementAge, setRetirementAge] = useState('');
     const [expense, setExpense] = useState('');
-    const [corpusVal, setCorpusVal] = useState(props.route.params.corpusAmt);
+    const [adminConfigData, setAdminConfigData] = useState('');
+    const [userConfigured, setUserConfigured] = useState('');
 
-    console.log('corpus', corpusVal);
+
 
     // initial get data
     useEffect(() => {
         setPageLoading(true);
         _getGoalDetail(goalId);
-        console.log('goaldata', JSON.stringify(goalData));
     }, [goalId]);
 
-
+    // clear retirement amount error
     useEffect(() => {
         setRetirementAmtError('');
     }, [retirementAmt]);
@@ -104,15 +102,13 @@ export default function Retirement(props) {
     };
 
 
+    // handle calculation
     const _handleCalculate = () => {
-        console.log('calculate');
         setCorpusModal(true);
-        // navigation.navigate('')
     }
 
     // handle selected item 
     function _handleSelectItem(data, type) {
-        console.log('data, type', data, type);
         if (type == 1) {
             setSelectInflation(data);
         } else if (type == 2) {
@@ -135,9 +131,16 @@ export default function Retirement(props) {
         }
     }
 
-    const _closeCorpusModal = (status) => {
-        console.log('corpus', status);
-        setCorpusModal(status)
+    const _closeCorpusModal = (status, corpusVal, ageTenure, retireTenure, expenses) => {
+        // console.log('corpus', corpusVal, ageTenure, retireTenure, expenses);
+        if (status) {
+            let amount = Number(corpusVal).toFixed();
+            setCurrentAge(ageTenure);
+            setRetirementAge(retireTenure);
+            setExpense(expenses);
+            setRetirementAmt(amount);
+        }
+        setCorpusModal(false);
     }
 
 
@@ -159,14 +162,19 @@ export default function Retirement(props) {
     async function _getGoalDetail(goalId) {
         try {
             let response = await _getGoal(goalId);
-            console.log('response', response);
+            // console.log('response', response);
             if (response.status_code == 200) {
                 let data = response.data;
+                console.log('retirement details ::=>', JSON.stringify(data));
                 setGoalData(data);
-                setSelectInflation((data.admin_configured.meta_data.inflation_rate == 6) ? 1 : 2);
                 if (Object.keys(data.user_configured).length != 0) {
                     setLumpsumAmount(data.user_configured.lumpsum);
+                    console.log('user configure ::=>',)
+
+                }
+                if (Object.keys(data.admin_configured).length != 0) {
                     setSelectInflation((data.admin_configured.meta_data.inflation_rate == 6) ? 1 : 2);
+                    setAdminConfigData(data.admin_configured.meta_data);
                 }
                 setTimeout(() => {
                     setPageLoading(false);
@@ -190,33 +198,41 @@ export default function Retirement(props) {
                 "image": goalData.admin_configured.icon,
                 "is_inflation_enabled": selectInflation === 1,
                 "name": goalData.admin_configured.short_name,
-                // "tenure": tenure
+                "tenure": retirementAge - currentAge
             },
             "goal_id": goalId,
             "target_value": retirementAmt,
             "lumpsum": {
                 "amount": (selectLumpsum == 1) ? lumpsumAmount : 0,
             },
+            "sip": {
+                "amount": null,
+            },
             "additional_data": {
                 "add_lumpsum_now": (selectLumpsum == 1),
                 "current_age": currentAge,
                 "retirement_age": retirementAge,
-                "expense": expense
+                "monthly_expenses": expense
                 // "lumpsum": lumpsumAmount
             },
 
         };
-        console.log('age...', retirementAge - currentAge);
+
         try {
             let response = await _setGoal(params);
 
-            console.log('response _setGoal', JSON.stringify(response));
+            console.log('response _setGoal', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 setApiLoading(false);
-                navigation.navigate('goalSummary', { goal_id: goalId });
+                navigation.navigate('goalSummary', { goal_id: goalId, min_tenure: 20, max_tenure: 70 });
             } else {
-                Toast.show({ type: 'failure', text1: response.message });
-                setApiLoading(false);
+                if (retirementAmt == 0) {
+                    Toast.show({ type: 'failure', text1: 'Corpus amount cannot be zero' })
+                    setApiLoading(false);
+                } else {
+                    Toast.show({ type: 'failure', text1: response.message })
+                    setApiLoading(false);
+                }
             }
 
         } catch (error) {
@@ -234,130 +250,145 @@ export default function Retirement(props) {
             {/* custom header */}
             <CustomHeader type={1} />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
-                enabled={true}
-                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
+            {
+                (pageLoading == true) ?
+                    <Fragment>
+                        <ActivityIndicators />
+                    </Fragment>
+                    :
+
+                    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+                        enabled={true}
+                        style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
 
-                <ScrollView bounces={false}
-                    overScrollMode={'never'}
-                    keyboardShouldPersistTaps={'always'}
-                    contentContainerStyle={Styles.flexGrowOne}
-                    showsVerticalScrollIndicator={false}>
+                        <ScrollView bounces={false}
+                            overScrollMode={'never'}
+                            keyboardShouldPersistTaps={'always'}
+                            contentContainerStyle={Styles.flexGrowOne}
+                            showsVerticalScrollIndicator={false}>
 
-                    <View style={[Styles.paddingHorizontal16, Styles.marginTop4]}>
+                            <View style={[Styles.paddingHorizontal16, Styles.marginTop4]}>
 
-                        {/* retirement goal card */}
-                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginBottom16]}>
-                            <Image source={{ uri: goalData.admin_configured?.icon }}
-                                resizeMode="contain"
-                                style={[Styles.heightWidth44]} />
+                                {/* retirement goal card */}
+                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginBottom16]}>
+                                    <Image source={{ uri: goalData.admin_configured?.icon }}
+                                        resizeMode="contain"
+                                        style={[Styles.heightWidth44]} />
 
-                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.marginLeft8]}>
-                                Life goal: {goalData.admin_configured?.short_name}
-                            </Text>
-                        </View>
-
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            style={[Styles.backgroundColorLiteDarkGreen, Styles.borderRadius16, Styles.paddingVertical8, Styles.paddingHorizontal12]}
-                            onPress={_handleCalculate}>
-                            <View style={[Styles.row]}>
-                                <Icon name={'info-circle'}
-                                    color={COLORS.DARKISH_GREEN}
-                                    size={CONSTANTS.Width20}
-                                    style={[Styles.paddingRight8]} />
-                                <Text style={[Styles.fontSize12, Styles.poppinsRegular, Styles.lineHeight18, Styles.colorDarkishGreen, Styles.width156]}>
-                                    Want to calculate your retirement corpus?
-                                </Text>
-
-                                <View style={[Styles.backgroundColorDarkerGreen, Styles.marginLeft40, Styles.borderRadius32, Styles.paddingVertical6, Styles.paddingHorizontal12]}>
-                                    <Text style={[Styles.fontSize10, Styles.poppinsMedium, Styles.lineHeight21, Styles.colorWhite, Styles.textAlignCenter, Styles.alignSelfCenter]}>
-                                        Calculate
+                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.marginLeft8]}>
+                                        Life goal: {goalData.admin_configured?.short_name}
                                     </Text>
                                 </View>
-                            </View>
-                        </TouchableOpacity>
 
-                        <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop16, Styles.paddingVertical16]}>
-                            <View style={[Styles.paddingHorizontal16]}>
 
-                                <AmountTextInput id={'retirement'}
-                                    type={1}
-                                    label={'Enter your retirement corpus*'}
-                                    placeHolder={'3,00,000'}
-                                    value={retirementAmt}
-                                    focusId={focusId}
-                                    error={retirementAmtError}
-                                    inputRef={retirementRef}
-                                    keyboardType={'number-pad'}
-                                    maxLength={8}
-                                    returnKeyType={'done'}
-                                    onFocus={() => _onFocusAnimation('retirement')}
-                                    onEndEditing={() => _onBlurAnimation()}
-                                    onChangeText={(value) => {
-                                        setRetirementAmt(value);
-                                    }} />
-                            </View>
-                            <RadioGroup
-                                label={'Inflation adjusted amount(in 6%)'}
-                                data={INFLATION}
-                                type={1}
-                                selectedItem={selectInflation}
-                                onSelectItem={_handleSelectItem} />
-                        </View>
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    style={[Styles.backgroundColorLiteDarkGreen, Styles.borderRadius16, Styles.paddingVertical8, Styles.paddingHorizontal12]}
+                                    onPress={_handleCalculate}>
+                                    <View style={[Styles.row, Styles.spaceBetween]}>
+                                        <View style={[Styles.row]}>
+                                            <Icon name={'info-circle'}
+                                                color={COLORS.DARKISH_GREEN}
+                                                size={CONSTANTS.Width20}
+                                                style={[Styles.paddingRight8]} />
+                                            <Text style={[Styles.fontSize12, Styles.poppinsRegular, Styles.lineHeight18, Styles.colorDarkishGreen, Styles.width156]}>
+                                                Want to calculate your retirement corpus?
+                                            </Text>
+                                        </View>
 
-                        <RadioGroup
-                            label={'Are you wish to put a lumpsum amount now?'}
-                            data={LUMPSUM_AMT}
-                            type={2}
-                            selectedItem={selectLumpsum}
-                            onSelectItem={_handleSelectItem} />
+                                        <View style={[Styles.backgroundColorDarkerGreen, Styles.marginLeft40, Styles.height28, Styles.borderRadius32, Styles.paddingVertical6, Styles.paddingHorizontal12, Styles.alignSelfCenter]}>
+                                            <Text style={[Styles.fontSize10, Styles.poppinsMedium, Styles.colorWhite, Styles.textAlignCenter, Styles.alignSelfCenter]}>
+                                                {
+                                                    retirementAmt == 0 ?
+                                                        'Calculate'
+                                                        :
+                                                        'Edit'
+                                                }
 
-                        {
-                            (selectLumpsum == 1) &&
-                            <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop24]}>
-                                <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
-                                    <AmountTextInput id={'lumpsum_amount'}
+                                            </Text>
+                                        </View>
+                                    </View>
+                                </TouchableOpacity>
+
+
+
+                                <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop16, Styles.paddingVertical16]}>
+                                    <View style={[Styles.paddingHorizontal16]}>
+
+                                        <AmountTextInput id={'retirement'}
+                                            type={1}
+                                            label={'Enter your retirement corpus*'}
+                                            value={retirementAmt}
+                                            error={retirementAmtError}
+                                            editable={false}
+                                        />
+                                    </View>
+                                    <RadioGroup
+                                        label={'Inflation adjusted amount(in 6%)'}
+                                        data={INFLATION}
                                         type={1}
-                                        label={'Lumpsum amount'}
-                                        placeHolder={'0'}
-                                        value={lumpsumAmount}
-                                        focusId={focusId}
-                                        error={lumpsumAmountError}
-                                        inputRef={lumpsumAmountRef}
-                                        keyboardType={'number-pad'}
-                                        maxLength={8}
-                                        returnKeyType={'done'}
-                                        onFocus={() => _onFocusAnimation('lumpsum_amount')}
-                                        onEndEditing={() => _onBlurAnimation()}
-                                        onChangeText={(value) => {
-                                            setLumpsumAmount(value);
-                                        }} />
+                                        selectedItem={selectInflation}
+                                        onSelectItem={_handleSelectItem} />
                                 </View>
 
-                                {/* amount chip */}
-                                <AmountChip
-                                    onSelectAmount={_handleAmount} />
+                                <RadioGroup
+                                    label={'Are you wish to put a lumpsum amount now?'}
+                                    data={LUMPSUM_AMT}
+                                    type={2}
+                                    selectedItem={selectLumpsum}
+                                    onSelectItem={_handleSelectItem} />
+
+                                {
+                                    (selectLumpsum == 1) &&
+                                    <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop24]}>
+                                        <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+                                            <AmountTextInput id={'lumpsum_amount'}
+                                                type={1}
+                                                label={'Lumpsum amount'}
+                                                placeHolder={'0'}
+                                                value={lumpsumAmount}
+                                                focusId={focusId}
+                                                error={lumpsumAmountError}
+                                                inputRef={lumpsumAmountRef}
+                                                keyboardType={'number-pad'}
+                                                maxLength={8}
+                                                returnKeyType={'done'}
+                                                onFocus={() => _onFocusAnimation('lumpsum_amount')}
+                                                onEndEditing={() => _onBlurAnimation()}
+                                                onChangeText={(value) => {
+                                                    setLumpsumAmount(value);
+                                                }} />
+                                        </View>
+
+                                        {/* amount chip */}
+                                        <AmountChip
+                                            onSelectAmount={_handleAmount} />
+                                    </View>
+                                }
+
                             </View>
 
-                        }
+                        </ScrollView>
 
-                        <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.marginTop59]}>
-                            <PrimaryButton label={"Calculate"}
+                        {/* calculate button */}
+                        <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.paddingTop16]}>
+                            <PrimaryButton label={(retirementAmt == 0) ? "Calculate" : "Continue"}
                                 loading={apiLoading}
                                 onPress={() => _handleCalculation()} />
                         </View>
-                    </View>
 
-                </ScrollView>
+                    </KeyboardAvoidingView >
+            }
 
-            </KeyboardAvoidingView >
+            {/* calculate corpus modal */}
             {
-                corpusModal == true &&
-                <CalculateCorpusModal show={corpusModal}
+                (corpusModal == true) &&
+                <CalculateCorpusModal data={adminConfigData}
+                    show={corpusModal}
                     cntAge={currentAge}
                     retireAge={retirementAge}
-                    onClose={() => _closeCorpusModal(false)} />
+                    expenses={expense}
+                    onClose={_closeCorpusModal} />
             }
         </SafeAreaView >
     )

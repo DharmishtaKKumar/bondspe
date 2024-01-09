@@ -18,13 +18,13 @@ import { CustomHeader } from "../../Components/Header";
 import { RadioGroup } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { ActivityIndicators } from '../../Components/Activity-Indicator';
-import { Store } from '../../../Store';
 import { _get2FAOtp, _getProfile, _getSignupProgress } from '../../../Helper';
 import { Service } from '../../../Service';
 import { ToastView } from '../../Components/Toast';
-import { KYCStatusModal, VerifyRedeemOTPModal } from '../../Components/Modal';
-import { EmptyScreen } from '../../Components/EmptyScreen';
+import { KYCStatusModal, VerifyOTPModal } from '../../Components/Modal';
 
+
+// nominee option data
 const NOMINEE_OPTION = [
     {
         id: 1,
@@ -87,7 +87,7 @@ export default function ManageNominee(props) {
     //handling failure modal
     function _handleFailureUpdateModal() {
         setFailureUpdate(false);
-        navigation.goBack();
+        // navigation.goBack();
     }
 
     //handling verify redeem otp modal
@@ -98,13 +98,15 @@ export default function ManageNominee(props) {
     // API - Signup progress for Nominee details
     const _getNominee = async () => {
         setScreenLoading(true);
+        const profile = await _getProfile();
+        console.log('profile data ::=>', profile.data.nominee);
         await _getSignupProgress();
-        let user_data = Store.getState().Reducer.USER_DATA;
-        if (user_data.nominee.length == 0) {
+        let nominee_data = profile.data.nominee;
+        if (nominee_data.length == 0) {
             setNomineeOption(2);
         } else {
-            setNomineeOption(1)
-            setNomineeData(user_data.nominee);
+            setNomineeOption(1);
+            setNomineeData(nominee_data);
         }
         setScreenLoading(false);
     }
@@ -131,11 +133,11 @@ export default function ManageNominee(props) {
             let response = await Service(get, api, params);
             console.log('response', response, { params });
             if (response.status_code == 200) {
-                Toast.show({ type: 'success', text1: response.message });
+                // Toast.show({ type: 'success', text1: response.message });
                 const profile = await _getProfile();
                 setSuccessUpdate(true);
             } else {
-                Toast.show({ type: 'failure', text1: response.message });
+                // Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
                 setFailureUpdate(true);
             }
@@ -325,7 +327,9 @@ export default function ManageNominee(props) {
                 <KYCStatusModal show={failureUpdate}
                     type={2}
                     status={2} // 1- Success, 2- Failure
-                    kycStatus={true} // kyc complaint or not
+                    kycStatus={false} // kyc complaint or not
+                    title={'Failed!'}
+                    description={'Your nominee details is not updated. Please try again'}
                     onSelect={_handleFailureUpdateModal}
                 />
             }
@@ -334,17 +338,20 @@ export default function ManageNominee(props) {
                 (successUpdate) &&
                 <KYCStatusModal show={successUpdate}
                     status={1} // 1- Success, 2- Failure
-                    kycStatus={true} // kyc complaint or not
+                    kycStatus={false} // kyc complaint or not
+                    title={'Congratulations!'}
+                    description={'Your nominee details has successfully updated.'}
                     onSelect={_handleSuccessUpdateModal}
                 />
+
+
             }
 
             {/* otp modal */}
             {
                 nomineeAvlOtp == true &&
-                <VerifyRedeemOTPModal show={nomineeAvlOtp}
+                <VerifyOTPModal show={nomineeAvlOtp}
                     type={type}
-                    lable={'label'}
                     loadingStatus={apiLoading}
                     onClose={() => _closeNomineeOtpModal(false)}
                     onPress={_handleNomineeOtpModal} />

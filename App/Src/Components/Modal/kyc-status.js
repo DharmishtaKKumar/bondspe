@@ -48,7 +48,6 @@ export default function KYCStatusModal(props) {
         props.onSelect();
     }
 
-    console.log("visible", visible);
     return (
         <Modal
             animationType={'fade'}
@@ -56,7 +55,7 @@ export default function KYCStatusModal(props) {
             transparent
             visible={visible}>
             <View style={[Styles.flexOne, Styles.center, Styles.backgroundColorBlur]}>
-                <View style={[Styles.width360, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16,
+                <View style={[Styles.width360, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24,
                 Styles.position, Styles.bottom0, Styles.backgroundColorWhite]}>
                     <ImageBackground
                         source={require('../../../Assets/images/success_modal_bg.png')}

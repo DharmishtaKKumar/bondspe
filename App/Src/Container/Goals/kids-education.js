@@ -72,6 +72,8 @@ export default function KidsEducationGoal(props) {
     const [selectLumpsum, setSelectLumpsum] = useState(1);
     const [apiLoading, setApiLoading] = useState(false);
     const [pageLoading, setPageLoading] = useState(true);
+    const [minTenure, setMinTenure] = useState(1);
+    const [maxTenure, setMaxTenure] = useState(25);
 
     // initial get data
     useEffect(() => {
@@ -151,13 +153,18 @@ export default function KidsEducationGoal(props) {
         try {
             let response = await _getGoal(goalId);
             if (response.status_code == 200) {
+                console.log('_getGoalDetails ::=>', JSON.stringify(response));
                 let data = response.data;
                 setGoalData(data);
                 if (Object.keys(data.user_configured).length != 0) {
                     setEducationCost(data.user_configured.target_amount);
                     setTenure(data.user_configured.tenure);
                     setLumpsumAmount(data.user_configured.lumpsum);
+                }
+                if (Object.keys(data.admin_configured).length != 0) {
                     setSelectInflation((data.admin_configured.meta_data.inflation_rate == 6) ? 1 : 2);
+                    setMinTenure(data.admin_configured.meta_data.from.min);
+                    setMaxTenure(data.admin_configured.meta_data.from.max);
                 }
                 setTimeout(() => {
                     setPageLoading(false);
@@ -201,7 +208,7 @@ export default function KidsEducationGoal(props) {
             let response = await _setGoal(params);
             if (response.status_code == 200) {
                 setApiLoading(false);
-                navigation.navigate('goalSummary', { goal_id: goalId });
+                navigation.navigate('goalSummary', { goal_id: goalId, min_tenure: minTenure, max_tenure: maxTenure });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
@@ -277,12 +284,12 @@ export default function KidsEducationGoal(props) {
                                                 {'Tenure'}
                                             </Text>
                                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                                {(tenure == 1) ? tenure + 'Yr' : tenure + 'Yrs'}
+                                                {(tenure == 1) ? tenure + ' Yr' : tenure + ' Yrs'}
                                             </Text>
                                         </View>
                                         <CustomerSlider
-                                            min={1}
-                                            max={25}
+                                            min={minTenure}
+                                            max={maxTenure}
                                             values={[tenure]}
                                             type={1}
                                             sliderLength={CONSTANTS.Width295}

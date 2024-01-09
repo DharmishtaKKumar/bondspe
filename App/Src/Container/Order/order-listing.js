@@ -170,7 +170,7 @@ export default function OrdersListing(props) {
         try {
             let response = await Service(is_get, api, params);
             // console.log("stus ||", {params}, JSON.stringify(response));
-            
+
             if (response.status_code == 200) {
                 let order_data = response.data;
                 if (selectedTab == 0) {
@@ -259,28 +259,27 @@ export default function OrdersListing(props) {
                         <ActivityIndicator color={COLORS.BLUE}
                             size={CONSTANTS.Width24} />
                     </View>
-                :
+                    :
                     <Fragment>
-                        {
-                            ((selectedTab == 0 && goalOrderList.length != 0) || (selectedTab == 1 && basketOrderList.length != 0) || (selectedTab == 2 && fundOrderList.length != 0)) &&
-                            <View style={[Styles.paddingTop32, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween, Styles.paddingBottom4]}>
-                                <Text style={[Styles.fontSize16, Styles.paddingTop2, Styles.poppinsMedium, Styles.lineHeight25, Styles.colorBlack]}>
-                                    Recent orders{ }
-                                </Text>
-                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    onPress={() => _closeFilterModal(true)}
-                                    disabled={loader}
-                                    style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
-                                    <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
-                                        Filter
-                                    </Text>
-                                    <Icon name={'child-arrow'}
-                                        color={COLORS.LIVER}
-                                        size={CONSTANTS.Width24} />
-                                </TouchableOpacity>
-                            </View>
 
-                        }
+                        <View style={[Styles.paddingTop32, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween, Styles.paddingBottom4]}>
+                            <Text style={[Styles.fontSize16, Styles.paddingTop2, Styles.poppinsMedium, Styles.lineHeight25, Styles.colorBlack]}>
+                                Recent orders{ }
+                            </Text>
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={() => _closeFilterModal(true)}
+                                disabled={loader}
+                                style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
+                                <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
+                                    Filter
+                                </Text>
+                                <Icon name={'child-arrow'}
+                                    color={COLORS.LIVER}
+                                    size={CONSTANTS.Width24} />
+                            </TouchableOpacity>
+                        </View>
+
+
 
                         {
                             (pageLoading) ?
@@ -353,7 +352,7 @@ export default function OrdersListing(props) {
                                                     renderItem={({ item, index }) => {
                                                         return (
                                                             <View style={[Styles.flexOne]}>
-                                                                <OrderCard data={item} 
+                                                                <OrderCard data={item}
                                                                     icon={true} />
                                                             </View>
                                                         )
@@ -397,8 +396,8 @@ export default function OrdersListing(props) {
                                                     renderItem={({ item, index }) => {
                                                         return (
                                                             // <View style={[Styles.flexOne]}>
-                                                                <OrderCard data={item}
-                                                                    fund={true} />
+                                                            <OrderCard data={item}
+                                                                fund={true} />
                                                             // </View>
                                                         )
                                                     }}

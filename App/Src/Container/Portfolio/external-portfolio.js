@@ -8,7 +8,7 @@
 
 
 import React, { useEffect, useState } from "react";
-import { View, Text, Image, TouchableOpacity, SafeAreaView, StatusBar, KeyboardAvoidingView, ScrollView, Modal } from "react-native";
+import { View, Text, Image, TouchableOpacity, SafeAreaView, StatusBar } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 
@@ -32,6 +32,7 @@ export default function ExternalFundsModal(props) {
     const [number, setNumber] = useState([]);
     const [panNum, setPanNum] = useState([]);
 
+    // callback- initial get data
     useEffect(() => {
         setScreenLoading(true);
         _numberDetail();
@@ -66,7 +67,6 @@ export default function ExternalFundsModal(props) {
     //handling modal
     const _closeExternalOtpModal = (status) => {
         setExternalOtpModal(status);
-        console.log('status', status)
     }
 
 
@@ -81,7 +81,6 @@ export default function ExternalFundsModal(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('responseee????', response)
             if (response.status_code == 200) {
                 navigation.navigate('');
                 setApiLoading(false);
@@ -208,7 +207,7 @@ export default function ExternalFundsModal(props) {
 
 
             {
-                externalOtpModal == true &&
+                (externalOtpModal == true) &&
                 <ExternalFundOtp show={externalOtpModal}
                     countryCode={number.phone.country_code}
                     number={number.phone.number}

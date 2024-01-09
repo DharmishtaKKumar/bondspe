@@ -14,6 +14,7 @@ import { useNavigation } from "@react-navigation/native";
 // manual import
 import { CONSTANTS, Styles } from '../../../Theme';
 import { Chip } from '../Chip';
+import { _formatToRupees } from '../../../Helper';
 
 export default memo(FundCard);
 function FundCard(props) {
@@ -47,14 +48,20 @@ function FundCard(props) {
                     {
                         (props.symbol != null) &&
                         <Text style={[Styles.fontSize12, Styles.paddingTop2, Styles.lineHeight20, Styles.interMedium, Styles.colorBlack]} >
-                            {props.symbol} {''}
+                            {props.symbol}
                         </Text>
                     }
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (props.label == `CAGR`) ? [Styles.colorGreen] : [Styles.colorBlack]]}>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, [(props.cagr <= 0) ? [Styles.colorRed] : [Styles.colorGreen ]]]}>
+                        {props.cagr}
+                    </Text>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4]}>
                         {props.value}
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
                             {' '}{props.year}
                         </Text>
+                    </Text>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, Styles.colorBlack]}>
+                        {props.amount}
                     </Text>
                 </View>
             </View>
@@ -65,7 +72,7 @@ function FundCard(props) {
         <Fragment>
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 onPress={() => _handleNavigation(data.mf_id)}>
-                <View style={[Styles.marginBottom8, Styles.backgroundColorSkyBlue, Styles.borderRadius16, (props.lastItem == false && type == 2) && Styles.marginRight8]}>
+                <View style={[Styles.marginBottom8, Styles.backgroundColorSkyBlue, Styles.borderRadius16, (props.lastItem == true && type == 1) && Styles.marginBottom150, (props.lastItem == false && type == 2) && Styles.marginRight8]}>
                     {/* company information */}
                     <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter1, Styles.paddingTop16, Styles.paddingLeft16]}>
 
@@ -122,12 +129,14 @@ function FundCard(props) {
                                 <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop8, Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.alignItemsCenter]}>
                                     <Details label={'AUM'}
                                         symbol={'₹'}
-                                        value={data.fund_size} />
+                                        amount={data.fund_size} />
+                                    {/* value={_formatToRupees(String(data.fund_size))} /> */}
 
                                     <Details label={'CAGR'}     // Compound Annual Growth Rate (CAGR)
-                                        value={data.returns?.returns_percentage_text}
+                                        data={data.risk}
+                                        cagr={data.returns?.returns_percentage_text}
                                         year={`(${data.returns?.tenure_text})`} />
-                                    
+
                                     <View style={[Styles.heightWidth48]}>
                                         <Image source={{ uri: (data.risk_icon) }}
                                             style={[Styles.fullHeight, Styles.fullWidth]}

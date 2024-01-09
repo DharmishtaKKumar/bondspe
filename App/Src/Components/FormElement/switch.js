@@ -32,13 +32,13 @@ export default function Switch(props) {
                 onPress={_toggleSwitch}>
                 {
                     (isEnabled == true) ?
-                        <Image source={require('../../../Assets/images/toggle_select.png')}
+                        <Image source={require('../../../Assets/images/toggle_on.png')}
                             resizeMode={'contain'}
-                            style={[Styles.height24,Styles.Width48]} />
+                            style={[Styles.height24, Styles.Width48]} />
                         :
-                        <Image source={require('../../../Assets/images/toggle_select.png')}
+                        <Image source={require('../../../Assets/images/toggle_off.png')}
                             resizeMode={'contain'}
-                            style={[Styles.height24,Styles.Width48]} />
+                            style={[Styles.height24, Styles.Width48]} />
                 }
             </TouchableOpacity>
         </View>
