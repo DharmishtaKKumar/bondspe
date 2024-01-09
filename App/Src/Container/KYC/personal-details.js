@@ -148,7 +148,6 @@ export default function PersonalDetails(props) {
 
     // set initial data
     useEffect(() => {
-        console.log('SIGNUP_PROGRESS_DATA ::=>', SIGNUP_PROGRESS_DATA.current_step);
         if (SIGNUP_PROGRESS_DATA.current_step > 2) {
             setKycComplaint(SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant);
             setVerifiedUser(SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified);
@@ -180,7 +179,6 @@ export default function PersonalDetails(props) {
             setEditButtonStatus(true);
             setEmail(SIGNUP_PROGRESS_DATA.kyc_data.email);
         }
-        // console.log("SIGNUP_PROGRESS_DATA  ====>>", JSON.stringify(SIGNUP_PROGRESS_DATA));
     }, [SIGNUP_PROGRESS_DATA]);
 
 
@@ -309,7 +307,6 @@ export default function PersonalDetails(props) {
     // const handle pan
     const _handleSave = () => {
         const is_valid = validateFields();
-        console.log('is_valid ::=>', is_valid);
         if (is_valid) {
             _savePersonalDetails();
             setApiLoading(true);
@@ -369,7 +366,6 @@ export default function PersonalDetails(props) {
                 return false;
             }
         }
-        console.log('data of birth ::=>',dateOfBirth.length);
         if (dateOfBirth.length== 0 || dateOfBirth == null) {
             setDateOfBirthError('Date of birth is required');
             return false;
@@ -521,7 +517,6 @@ export default function PersonalDetails(props) {
 
     // handle selected item 
     function _handleSelectItem(data, type) {
-        console.log('data', data);
         if (type == 1) {
             setGender(data);
         } else if (type == 2) {
@@ -606,7 +601,6 @@ export default function PersonalDetails(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log('send otp response ::=>', JSON.stringify(response));
             if (response.status_code == 200) {
                 if (type == 'null') {
                     _showOtpInput();
@@ -650,7 +644,6 @@ export default function PersonalDetails(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            // console.log(' RES personal-details ||', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
                 navigation.navigate('addressDetail', { status: isKycComplaint });

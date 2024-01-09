@@ -73,7 +73,6 @@ export default function SelfEvaluation(props) {
             let selected_category = data[risk_score_questionnaire_index];
             setQuestionData(selected_category.questions);
             setSelectedRate(selected_category.questions[0]?.answers[0]);
-            console.log('selectedRate', selected_category.questions[0]?.answers[0]);
             setQuizProgress({});
         }
         // const category_3 = selected_category.questions.map((item, index) => {
@@ -131,7 +130,6 @@ export default function SelfEvaluation(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log(" res || ==>> ", JSON.stringify(response), params);
 
             if (response.status_code == 200) {
                 let risk_data = response.data;

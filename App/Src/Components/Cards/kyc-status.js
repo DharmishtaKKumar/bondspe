@@ -29,7 +29,6 @@ export default function KYCStatusCard(props) {
     // handle api loading
     useEffect(() => {
         setApiLoading(props.apiLoading);
-        // console.log('Type :', props.type, );
     }, [props.apiLoading]);
 
     // handle navigation

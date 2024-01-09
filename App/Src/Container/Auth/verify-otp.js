@@ -161,7 +161,6 @@ export default function VerifyOtp(props) {
 
         try {
             let response = await Service(get, api, params, token);
-            console.log('Verification Response :: ---- ', { params }, response);
             if (response.status_code == 200) {
                 let refresh_token = response.data.refresh_token;
                 try {

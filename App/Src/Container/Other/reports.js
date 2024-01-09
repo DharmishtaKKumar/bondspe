@@ -75,7 +75,6 @@ export default function Reports(props) {
 
     // handle start date
     const _handleStartDate = (start_date) => {
-        // console.log('startDate')
         setStartDate(start_date);
     }
 
@@ -100,7 +99,6 @@ export default function Reports(props) {
 
     // dates validation
     const validateFields = (data) => {
-        console.log('data :;=>', data);
         const start_date = new Date(startDate);
         const end_date = new Date(endDate);
         if (data.id != 3) {
@@ -133,7 +131,6 @@ export default function Reports(props) {
     // request permission
     const _requestPermission = async () => {
         let permission_request = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE);
-        // console.log('permission_request |', permission_request);
         if (permission_request == 'granted' || permission_request == 'unavailable') {
             return true;
         } else {

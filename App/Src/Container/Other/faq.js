@@ -36,7 +36,6 @@ export default function FAQ(props) {
     // Handle - select chip item
     const _handleChipSelection = (item) => {
         setSelectedChip(item.id);
-        // console.log('selectedChip ||', item);
     };
 
     return (

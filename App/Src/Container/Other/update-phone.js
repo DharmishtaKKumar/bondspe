@@ -233,7 +233,7 @@ export default function UpdatePhoneModal(props) {
         };
         try {
             let response = await Service(is_get, api, params);
-            console.log('verify otp response ::=>', params, response);
+            
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: 'Success' });
                 setTimeout(() => {

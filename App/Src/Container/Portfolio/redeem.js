@@ -21,6 +21,7 @@ import { Service } from '../../../Service';
 import { AmountTextInput } from '../../Components/FormElement';
 import { ActivityIndicators } from '../../Components/Activity-Indicator';
 import { Statusbar } from '../../Components/Banner';
+import { _formatToRupees } from '../../../Helper';
 
 export default function Redeem(props) {
 
@@ -50,7 +51,6 @@ export default function Redeem(props) {
 
     // get initial data
     useState(() => {
-        console.log('type of goal ::=>', type, goalId);
         if (type == 'Goal' || type == 'Basket') {
             _getGoalRedeemOverview(goalId);
         } else if (type == 'Fund') {
@@ -63,7 +63,7 @@ export default function Redeem(props) {
         if (redeemAll == true) {
             setRedeemAmount(data.redeemable_amount);
         } else {
-            setRedeemAmount('');
+            setRedeemAmount(redeemAmount);
             setUnit(0);
         }
     }, [redeemAll]);
@@ -75,16 +75,14 @@ export default function Redeem(props) {
         let calculate_apporox_unit = redeemAmount / per_unit;
         if (redeemAmount > 0) {
             if (redeemAmount > data.redeemable_amount) {
-                Toast.show({ type: 'failure', text1: `Maximum amount you can redeem is ₹${data.redeemable_amount}` });
+                Toast.show({ type: 'failure', text1: `Maximum amount you can redeem is ₹${_formatToRupees(data.redeemable_amount)}` });
                 setUnit(0);
             } else {
                 setUnit(calculate_apporox_unit.toFixed(4));
-                console.log('calculate_apporox_unit ::=>', calculate_apporox_unit);
             }
         } else {
             setUnit(0);
         }
-        console.log('redeem amount', redeemAmount);
     }, [redeemAmount]);
 
     // clear unit error
@@ -107,6 +105,9 @@ export default function Redeem(props) {
     // handle redeem 
     function _handleRedeemAll() {
         setRedeemAll(!redeemAll);
+        if (redeemAll == true) {
+            setRedeemAmount('');
+        }
     }
 
     // handle request otp
@@ -126,11 +127,11 @@ export default function Redeem(props) {
     // handle validation
     const validateFields = () => {
         if (Number(redeemAmount) === 0) {
-            setRedeemAmountError('redeem amount is required');
+            setRedeemAmountError('Redeem amount is required');
             return false;
         }
         if (Number(redeemAmount) > data.redeemable_amount) {
-            setRedeemAmountError(`Maximum amount you can redeem is ₹${data.redeemable_amount}`);
+            setRedeemAmountError(`Maximum amount you can redeem is ₹${_formatToRupees(data.redeemable_amount)}`);
             return false;
         }
         return true;
@@ -178,7 +179,7 @@ export default function Redeem(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            console.log('goal/redeem-overview', response);
+
             if (response.status_code == 200) {
                 setData(response.data);
                 setOverviewLoading(false);
@@ -200,7 +201,7 @@ export default function Redeem(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log('mf/redeem-overview', response);
+
             if (response.status_code == 200) {
                 setData(response.data);
                 setOverviewLoading(false);
@@ -225,7 +226,6 @@ export default function Redeem(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log("response | redeem =>", { params }, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 setOrderId(response.data.order_id);
@@ -257,7 +257,6 @@ export default function Redeem(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log('fund redeem ::=>', params, response);
 
             if (response.status_code == 200) {
                 setOrderId(response.data.order_id);
@@ -381,7 +380,7 @@ export default function Redeem(props) {
                                             <View style={[Styles.paddingLeft52]}>
                                                 <Details title={'Approx.value'}
                                                     symbol={`₹`}
-                                                    value={data.redeemable_amount} />
+                                                    value={_formatToRupees(data.redeemable_amount)} />
                                             </View>
                                         </View>
                                         <View style={[Styles.paddingTop16]}>
@@ -392,30 +391,80 @@ export default function Redeem(props) {
 
                                     {/* units to redeem input */}
                                     <View style={[Styles.marginTop16]}>
-                                        <AmountTextInput id={'redeemAmount'}
-                                            label={'Amount to redeem'}
-                                            placeHolder={'1,000'}
-                                            type={1}
-                                            value={redeemAmount}
-                                            autoCapitalize='none'
-                                            focusId={focusId}
-                                            editable={redeemAll == false}
-                                            inputRef={redeemAmountRef}
-                                            placeholderTextColor={COLORS.LIGHT_GREY}
-                                            returnKeyType={'done'}
-                                            keyboardType={'number-pad'}
-                                            secureTextEntry={false}
-                                            autoCompleteType={'off'}
-                                            selectionColor={COLORS.GREY}
-                                            error={redeemAmountError}
-                                            maxLength={8}
-                                            approxInput={true}
-                                            approxValue={unit}
-                                            onFocus={() => _onFocusAnimation('redeemAmount')}
-                                            onEndEditing={() => _onBlurAnimation()}
-                                            onChangeText={(value) => {
-                                                setRedeemAmount(value);
-                                            }} />
+                                        {
+                                            (redeemAll == false) ?
+                                                <AmountTextInput id={'redeemAmount'}
+                                                    label={'Amount to redeem'}
+                                                    placeHolder={'1,000'}
+                                                    type={1}
+                                                    autoCapitalize='none'
+                                                    focusId={focusId}
+                                                    editable={true}
+                                                    inputRef={redeemAmountRef}
+                                                    placeholderTextColor={COLORS.LIGHT_GREY}
+                                                    returnKeyType={'done'}
+                                                    keyboardType={'number-pad'}
+                                                    secureTextEntry={false}
+                                                    autoCompleteType={'off'}
+                                                    selectionColor={COLORS.GREY}
+                                                    error={redeemAmountError}
+                                                    maxLength={8}
+                                                    approxInput={true}
+                                                    approxValue={unit}
+                                                    onFocus={() => _onFocusAnimation('redeemAmount')}
+                                                    onEndEditing={() => _onBlurAnimation()}
+                                                    onChangeText={(value) => {
+                                                        setRedeemAmount(value);
+                                                    }} />
+                                                :
+                                                <View style={[Styles.marginBottom18]}>
+                                                    <View style={[Styles.marginBottom8]}>
+                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                                            Amount to redeem
+                                                        </Text>
+                                                    </View>
+                                                    <View style={[Styles.height48, Styles.borderWidth1, Styles.borderRadius12, Styles.paddingHorizontal16, Styles.borderColorBlue]}>
+                                                        <View style={[Styles.row, Styles.spaceBetween, Styles.flexOne]}>
+                                                            <Text style={[Styles.interMedium, Styles.alignSelfCenter, Styles.fontSize18, Styles.lineHeight20, Styles.colorBlack, Styles.marginRight8]}>
+                                                                ₹ {_formatToRupees(redeemAmount)}
+                                                            </Text>
+
+                                                            <Text style={[Styles.poppinsRegular, Styles.alignSelfCenter, Styles.fontSize10, Styles.lineHeight22, Styles.colorLiteLightGrey]}>
+                                                                Approx. unit :{' '}
+                                                                <Text style={[Styles.poppinsRegular, Styles.alignSelfCenter, Styles.fontSize12, Styles.lineHeight22, Styles.colorBlack]}>
+                                                                    {data.units}
+                                                                </Text>
+                                                            </Text>
+                                                        </View>
+                                                    </View>
+                                                </View>
+                                            // <AmountTextInput id={'redeemAmount'}
+                                            //     label={'Amount to redeem'}
+                                            //     placeHolder={'1,000'}
+                                            //     type={1}
+                                            //     value={redeemAmount}
+                                            //     autoCapitalize='none'
+                                            //     // focusId={focusId}
+                                            //     // editable={redeemAll == false}
+                                            //     // inputRef={redeemAmountRef}
+                                            //     placeholderTextColor={COLORS.LIGHT_GREY}
+                                            //     // returnKeyType={'done'}
+                                            //     // keyboardType={'number-pad'}
+                                            //     // secureTextEntry={false}
+                                            //     // autoCompleteType={'off'}
+                                            //     selectionColor={COLORS.GREY}
+                                            //     error={redeemAmountError}
+                                            //     maxLength={8}
+                                            //     approxInput={true}
+                                            //     approxValue={unit}
+                                            //     // onFocus={() => _onFocusAnimation('redeemAmount')}
+                                            //     // onEndEditing={() => _onBlurAnimation()}
+                                            //     // onChangeText={(value) => {
+                                            //     //     setRedeemAmount(value);
+                                            //     // }} 
+                                            //     />
+                                        }
+
                                     </View>
 
                                     {/* redeem all units radio button */}

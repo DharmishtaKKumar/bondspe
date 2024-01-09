@@ -153,7 +153,7 @@ export default function KidsEducationGoal(props) {
         try {
             let response = await _getGoal(goalId);
             if (response.status_code == 200) {
-                console.log('_getGoalDetails ::=>', JSON.stringify(response));
+                
                 let data = response.data;
                 setGoalData(data);
                 if (Object.keys(data.user_configured).length != 0) {

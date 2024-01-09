@@ -99,7 +99,6 @@ export default function UpdatePhoneModal(props) {
             setResend('RESEND');
             setOtp('');
             setSecond(60);
-            console.log('handle resend otp');
         }
     }
 

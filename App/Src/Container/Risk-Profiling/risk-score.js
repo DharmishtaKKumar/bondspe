@@ -72,8 +72,7 @@ export default function RiskScore(props) {
 
 
     useEffect(() => {
-        setData();
-        console.log('data>>>>', props.route.params?.data);
+        setData(props.route.params?.data);
     }, [props.route.params?.data]);
 
     useEffect(() => {

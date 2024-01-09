@@ -86,7 +86,6 @@ export default function CreateTicket(props) {
     }
 
     function _handleFileSelect(data) {
-        console.log('data', data);
         setImage(data);
     }
 
@@ -114,7 +113,6 @@ export default function CreateTicket(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('list ticket response', response, params);
             if (response.status_code == 200) {
                 setNewTicket(response.data);
                 Toast.show({ type: 'success', text1: response.message });

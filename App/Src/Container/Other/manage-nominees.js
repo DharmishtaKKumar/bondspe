@@ -99,7 +99,6 @@ export default function ManageNominee(props) {
     const _getNominee = async () => {
         setScreenLoading(true);
         const profile = await _getProfile();
-        console.log('profile data ::=>', profile.data.nominee);
         await _getSignupProgress();
         let nominee_data = profile.data.nominee;
         if (nominee_data.length == 0) {
@@ -131,7 +130,7 @@ export default function ManageNominee(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('response', response, { params });
+            
             if (response.status_code == 200) {
                 // Toast.show({ type: 'success', text1: response.message });
                 const profile = await _getProfile();

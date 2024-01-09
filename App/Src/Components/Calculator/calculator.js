@@ -176,7 +176,6 @@ function Calculator(props) {
         setTotalReturn(total_return.toFixed(2));
         let invest_amount_percent = (total_investment / future_value) * 100;
         setInvestAmountPercent((invest_amount_percent == 'NaN') ? 100 : invest_amount_percent.toFixed(2));
-        // console.log('invest_amount_percent ::=>', invest_amount_percent);
 
     }
 
@@ -191,7 +190,6 @@ function Calculator(props) {
         setTotalAmount(principal_amount && principal_amount.toFixed(2));
         setTotalReturn(total_return.toFixed(2));
         let invest_amount_percent = (principal_amount / future_value) * 100;
-        // console.log('invest_amount_percent ::=>', invest_amount_percent);
         setInvestAmountPercent(invest_amount_percent.toFixed(2));
 
     }
@@ -224,7 +222,6 @@ function Calculator(props) {
 
     // handle annual step
     function _handleSlider(step, type) {
-        console.log('type????', type, step);
         if (type == 1) {
             if (props.type == 3) {
                 if (selectedTab == 0) {
@@ -233,7 +230,6 @@ function Calculator(props) {
                     setLumpsumReturnRate(step);
                 }
             } else {
-                console.log('step sip ::=>', step);
                 setStepSip(step);
             }
         } else if (type == 2) {
@@ -260,11 +256,9 @@ function Calculator(props) {
     }
 
     function _handleSIP(value) {
-        console.log('sip value ::=>', value);
         setSip(value);
         if (props.onChange != undefined) {
             props.onChange(value);
-            // console.log('value', value);
         }
 
     }
@@ -273,7 +267,6 @@ function Calculator(props) {
         setLumpsum(value);
         if (props.onchangeLumpsum != undefined) {
             props.onchangeLumpsum(value);
-            // console.log('lumpsump value', value);
         }
     }
 

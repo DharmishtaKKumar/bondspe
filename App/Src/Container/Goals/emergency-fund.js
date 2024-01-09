@@ -154,7 +154,7 @@ export default function EmergencyFund(props) {
             if (response.status_code == 200) {
                 let data = response.data;
                 setGoalData(data);
-                console.log('emergency fund data ::=>', JSON.stringify(data));
+                
                 if (Object.keys(data.user_configured).length != 0) {
                     setEmergency(data.user_configured.target_amount);
                     setTenure(data.user_configured.tenure);

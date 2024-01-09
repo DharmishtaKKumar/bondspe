@@ -62,7 +62,6 @@ export default function NomineeOtp(props) {
             setResend('RESEND');
             setOtp('');
             setSecond(60);
-            console.log('handle resend otp');
         }
     }
 

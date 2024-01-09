@@ -59,7 +59,6 @@ export default function Home() {
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
-            console.log('home');
             setPageLoadingStatus(true);
             _getInitialHomeData();
             _signupProgress();      // initial get signup progress data
@@ -153,7 +152,6 @@ export default function Home() {
 
     // handel kyc navigation
     function _handleKycNavigation(type) {
-        // console.log("TYPE ====>>", type);
         if (type == 0) {
             navigation.navigate('verifypan');
         } else if (type == 1 || type == 3) {    // 
@@ -190,7 +188,7 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
-            // console.log("hh || home |", JSON.stringify(response));
+
             if (response.status_code == 200) {
                 let data = response.data;
                 let kyc_data = response.data.kyc;
@@ -251,11 +249,9 @@ export default function Home() {
     // Player Id from One signal
     const _getNotificationId = async () => {
         let permission = OneSignal.Notifications.hasPermission();
-        // console.log('permission ::=>', permission);
         let device_id = await OneSignal.User.pushSubscription.getPushSubscriptionId();
         if (permission === true) {
             _saveNotificationId(device_id);
-            // console.log('device_id ::=>', device_id);
         };
     };
 
@@ -270,7 +266,6 @@ export default function Home() {
         try {
             let response = await Service(get, api, params);
             if (response.status_code == 200) {
-                console.log('saveNotification Id ::=>', response);
             }
         }
         catch (error) {
@@ -371,7 +366,6 @@ export default function Home() {
                                     </View>
                             }
 
-                            {/* {console.log('KYC data :: ', kycData)} */}
                             {/* kyc status card */}
                             <Fragment>
                                 {
@@ -514,15 +508,15 @@ export default function Home() {
                             }
 
                             {/* sip/ lumpsum calculator */}
-                            <View style={[Styles.marginTop24]}>
+                            <View style={[Styles.marginTop24, Styles.marginBottom32]}>
                                 <Calculator type={1} />
                             </View>
 
                             {/* import fund card */}
 
-                            <ImportFundCard
+                            {/* <ImportFundCard
                                 type={1}
-                                onPress={_handleImport} />
+                                onPress={_handleImport} /> */}
 
 
                             {/* welcome modal */}

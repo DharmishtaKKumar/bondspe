@@ -172,9 +172,8 @@ export default function EditSip(props) {
     // API - get otp
     async function _requestOtp() {
         try {
-            console.log('this is otp function');
             let response = await _get2FAOtp('Edit SIP');
-            console.log('otp response ::=>', response);
+
             if (response.status_code == 200) {
                 setSecond(30);
                 Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
@@ -201,7 +200,6 @@ export default function EditSip(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log("edit !!!!   ||", { params }, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: response.message });

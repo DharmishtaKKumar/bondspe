@@ -151,7 +151,7 @@ export default function CarGoal(props) {
     async function _getGoalDetail(goalId) {
         try {
             let response = await _getGoal(goalId);
-            console.log('car data new ::=>', JSON.stringify(response));
+
             if (response.status_code == 200) {
                 let data = response.data;
                 setGoalData(data);
@@ -203,7 +203,7 @@ export default function CarGoal(props) {
         }
         try {
             let response = await _setGoal(params);
-            // console.log('response...', {params}, JSON.stringify(response));
+            
             if (response.status_code == 200) {
                 setApiLoading(false);
                 navigation.navigate('goalSummary', { goal_id: goalId, min_tenure: minTenure, max_tenure: maxTenure });

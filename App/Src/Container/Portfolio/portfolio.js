@@ -22,7 +22,7 @@ import { HoldingsFilterModal, PortfolioModal } from "../../Components/Modal";
 import { TabHeader } from "../../Components/Header";
 import { EmptyScreen } from "../../Components/EmptyScreen";
 import { Store } from "../../../Store";
-import { _getProfile } from "../../../Helper";
+import { _formatToRupees, _getProfile } from "../../../Helper";
 
 // portfolio filter
 const PORTFOLIO_FILTER = [
@@ -235,13 +235,13 @@ export default function Portfolio(props) {
                     </View>
                     <Icon name={'child-arrow'}
                         size={CONSTANTS.Width28}
-                        color={COLORS.BLACK}
+                        color={COLORS.BLACK}    
                         style={[Styles.transForm270]} />
 
                 </View>
                 <View style={[Styles.paddingTop8, Styles.paddingLeft2]}>
                     <Text style={[Styles.fontSize18, Styles.lineHeight22, Styles.interMedium, Styles.colorBlue]}>
-                        {processing_data.total_text}
+                        {_formatToRupees(processing_data.total)}
                         <Text style={[Styles.fontSize10, Styles.lineHeight21, Styles.ItalicRegular, Styles.colorLiteLightGrey]}>
                             {' '}(Will get invested in T+3 days)
                         </Text>
@@ -283,12 +283,13 @@ export default function Portfolio(props) {
                                 showsVerticalScrollIndicator={false}>
 
                                 <View>
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                         onPress={() => _handleInvestmentFilter(true)}>
                                         <SectionTitle title={activeName}
                                             type={1} />
                                     </TouchableOpacity>
-                                    <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.marginHorizontal16]} />
+                                    <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.marginHorizontal16]} /> */}
+                                    <SectionTitle title={activeName} />
                                 </View>
 
 

@@ -151,7 +151,7 @@ export default function HomeGoal(props) {
     async function _getGoalDetail(goalId) {
         try {
             let response = await _getGoal(goalId);
-            console.log('house', JSON.stringify(response));
+
             if (response.status_code == 200) {
                 let data = response.data;
                 setGoalData(data);
@@ -210,7 +210,7 @@ export default function HomeGoal(props) {
         }
         try {
             let response = await _setGoal(params);
-            // console.log('set goal response ::=>', JSON.stringify(response), params);
+            
             if (response.status_code == 200) {
                 setApiLoading(false);
                 navigation.navigate('goalSummary', { goal_id: goalId, min_tenure: minTenure, max_tenure: maxTenure });

@@ -44,7 +44,6 @@ export default function AddressProof(props) {
     const _handleSelect = (item) => {
         props.onSelect(item.id, true, item.display_name);
         props.onClose();
-        // console.log('seleted', item.id, item.name)
     }
 
     return (

@@ -116,7 +116,6 @@ export default function Support(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log('respose,,,,', response)
             if (response.status_code == 200) {
                 setQueryList(response.data);
             } else {
@@ -139,7 +138,7 @@ export default function Support(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log('list ticket response', params, response);
+            
             if (response.status_code == 200) {
                 let ticket_list = response.data;
                 let full_list = listTicket.concat(...ticket_list);

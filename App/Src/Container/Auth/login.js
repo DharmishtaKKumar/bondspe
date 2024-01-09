@@ -52,7 +52,6 @@ export default function Login(props) {
     // Callback  - check_network_status
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
-            console.log('login');
             if (!state.isConnected) {
                 navigation.navigate('connectivityError', { type: 2 });
             }
@@ -125,7 +124,6 @@ export default function Login(props) {
 
         try {
             let response = await Service(get, api, params, token, true);
-            console.log("auth/get-login-otp !!! ", { params }, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 navigation.navigate('verifyotp', { type: 1, phone: phone, isLogin: true, isReset: false });

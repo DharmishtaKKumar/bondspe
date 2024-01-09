@@ -28,7 +28,6 @@ export default function PortfolioCard(props) {
 
     useEffect(() => {
         setPortfolio(props.portfolio);
-        console.log('portfolio', props.portfolio);
     }, []);
 
     // handle fund card
@@ -76,7 +75,7 @@ export default function PortfolioCard(props) {
                             (props.sub_value) &&
                             <Text style={[Styles.fontSize12, Styles.poppinsSemiBold, Styles.lineHeight26, value_color]}>
                                 {'  '}
-                                ({(props.sub_value > 0) ? '+' : '-'} {props.sub_value}%)
+                                ({(props.sub_value > 0) && '+' } {props.sub_value}%)
                             </Text>
                         }
                     </Text>
