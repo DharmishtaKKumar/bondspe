@@ -113,8 +113,10 @@ export default function AccountSettings() {
 
     // handle update pin 
     const _handleUpdatPin = () => {
+        console.log('NFJNFJFJCN');
         Keyboard.dismiss();
         let valid = _handleValidation();
+        console.log('valid', valid);
         if (valid) {
             setApiLoading(true);
             _updatePin();
@@ -123,6 +125,7 @@ export default function AccountSettings() {
 
     // validation function
     function _handleValidation() {
+        console.log('cndjcndjc');
         if (oldPin.length != 4) {
             setOldPinError('Old  pin is required');
             return false;
@@ -178,6 +181,7 @@ export default function AccountSettings() {
 
     // API - Set pin 
     async function _updatePin() {
+        console.log('dcjdjducjdi');
         setApiLoading(true);
         Keyboard.dismiss();
         let get = false;

@@ -40,7 +40,9 @@ export default function CalculateCorpusModal(props) {
     const [retirementMaxTenure, setRetirementMaxTenure] = useState(props.data.retirement_age.max ? props.data.retirement_age.max : 70);
 
 
-
+    useEffect(() => {
+        console.log('expense', expenses);
+    }, []);
 
 
     useEffect(() => {
@@ -100,21 +102,21 @@ export default function CalculateCorpusModal(props) {
     };
 
 
+    // handle calculation
+    const _handleCalculate = () => {
+        const is_valid = validateField();
+        if (is_valid == true) {
+            _getCorpusValue();
+        }
+    }
+
     // validate field
     const validateField = () => {
-        if (expenses.length == 0) {
+        if (expenses == 0) {
             setExpensesError('Retirement corpus is required');
             return false;
         }
         return true;
-    }
-
-    // handle calculation
-    const _handleCalculate = () => {
-        const is_valid = validateField();
-        if (is_valid) {
-            _getCorpusValue();
-        }
     }
 
     // handling go back
@@ -123,6 +125,7 @@ export default function CalculateCorpusModal(props) {
     }
 
     const _handleCorpus = () => {
+        console.log('_handleCorpus');
         let corpusVal = calculatedData.corpus_amount;
         props.onClose(true, corpusVal, ageTenure, retireTenure, expenses);
     }

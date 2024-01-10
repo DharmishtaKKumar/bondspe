@@ -147,7 +147,7 @@ export default function Signup(props) {
                 if (type == 'loginflow') {
                     navigation.navigate('verifyotp', { type: 2, phone: phone, isLogin: false, isReset: false });
                 } else {
-                    navigation.navigate('verifyotpreset', { type: 2, phone: phone, isLogin: false, isReset: false });
+                    navigation.navigate('verifyotp', { type: 2, phone: phone, isLogin: false, isReset: false });
                 }
 
 
