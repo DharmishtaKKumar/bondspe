@@ -344,12 +344,20 @@ export default function PersonalDetails(props) {
                 setFatherNameError('Father name is required');
                 fatherNameRef.current.focus();
                 return false;
+            } else if (fatherName.length <= 2) {
+                setFatherNameError('Name must contain atleast 2 character');
+                fatherNameRef.current.focus();
+                return false;
             } else if (/^[a-zA-Z .]+$/.test(fatherName) == false) {
                 setFatherNameError('Enter a valid father name');
                 fatherNameRef.current.focus();
                 return false;
             } else if (motherName.length == 0) {
                 setMotherNameError('Mother name is required');
+                motherNameRef.current.focus();
+                return false;
+            } else if (motherName.length <= 2) {
+                setMotherNameError('Name must contain atleast 2 character');
                 motherNameRef.current.focus();
                 return false;
             } else if (/^[a-zA-Z .]+$/.test(motherName) == false) {
@@ -366,7 +374,7 @@ export default function PersonalDetails(props) {
                 return false;
             }
         }
-        if (dateOfBirth.length== 0 || dateOfBirth == null) {
+        if (dateOfBirth.length == 0 || dateOfBirth == null) {
             setDateOfBirthError('Date of birth is required');
             return false;
         } else if (nationalityStatus == 2) {

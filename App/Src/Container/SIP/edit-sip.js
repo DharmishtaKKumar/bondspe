@@ -90,7 +90,7 @@ export default function EditSip(props) {
     }, [second]);
 
 
-
+    //handling goback
     const _goBack = () => {
         navigation.goBack();
     }
@@ -154,6 +154,7 @@ export default function EditSip(props) {
         }
     }
 
+    //validation
     const _validateField = () => {
         if (sip == 0) {
             setSipError('SIP amount is required');
@@ -269,6 +270,7 @@ export default function EditSip(props) {
                                         </View>
                                     </View>
                                 </View>
+                                
                                 <View style={[Styles.paddingHorizontal16]}>
                                     <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
                                         Monthly SIP amount

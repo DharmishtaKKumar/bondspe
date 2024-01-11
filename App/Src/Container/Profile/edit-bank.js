@@ -18,6 +18,7 @@ import { CustomTextInput, RadioGroup } from "../../Components/FormElement";
 import { KYCStatusModal } from "../../Components/Modal";
 import { Service } from "../../../Service";
 import { Store } from "../../../Store";
+import { ToastView } from "../../Components/Toast";
 
 // joint type data
 const JOINT_ACCOUNT_TYPE = [
@@ -110,7 +111,7 @@ export default function EditBank(props) {
 
 
     //validating fields
-    const validateFields = () => {
+    const _validateFields = () => {
         let IFSC_Regex = /^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]+$/;
         if (accountNo.length == 0) {
             setAccountNoError('Account number is required');
@@ -120,18 +121,19 @@ export default function EditBank(props) {
             setAccountNoError('Enter a valid account number');
             accountNoRef.current.focus();
             return false;
-        }
-        else if (name.length == 0) {
+        } else if (name.length == 0) {
             setNameError('Name is required');
             nameRef.current.focus();
             return false;
-        }
-        else if (ifsc.length == 0) {
+        } else if (name.length <= 2) {
+            setNameError('Name must contain atleast 2 character');
+            nameRef.current.focus();
+            return false;
+        } else if (ifsc.length == 0) {
             setIfscError('ifsc is required');
             ifscRef.current.focus();
             return false;
-        }
-        else if (IFSC_Regex.test(ifsc) == false) {
+        } else if (IFSC_Regex.test(ifsc) == false) {
             setIfscError('Enter a valid IFSC code');
             ifscRef.current.focus();
             return false;
@@ -162,8 +164,8 @@ export default function EditBank(props) {
                         title: 'Create bank mandate',
                     });
                 } else {
-                    setSuccessModal(true);
                     setModalMessage(response.message);
+                    setSuccessModal(true);
 
                 }
             } else {
@@ -181,7 +183,7 @@ export default function EditBank(props) {
 
     //handling primary button
     const _handleUpdate = () => {
-        const is_valid = validateFields();
+        const is_valid = _validateFields();
         if (is_valid) {
             setApiLoading(true);
             _updateBank();
@@ -282,7 +284,7 @@ export default function EditBank(props) {
                                 />
                             </View>
 
-                            <View style={[Styles.marginTopMinus16]}>
+                            <View style={[Styles.marginTopMinus8]}>
                                 <RadioGroup data={userGeneralData.bank_account_types}
                                     label={"Account type*"}
                                     type={1}
@@ -324,30 +326,21 @@ export default function EditBank(props) {
                                 />
                             </View>
 
-                            <View style={[Styles.row, Styles.marginHorizontal16, Styles.paddingHorizontal12, Styles.paddingVertical8, Styles.backgroundColorLightOrange, Styles.borderRadius16, Styles.height64, Styles.marginBottom24]}>
-                                <Icon name={'info-circle'}
-                                    size={CONSTANTS.Width20}
-                                    color={COLORS.GOLDEN_ORANGE}
-                                    style={[Styles.marginRight8]} />
-                                <Text style={[Styles.width258, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorGoldenOrange]}>
-                                    Penny drop info widget
-                                </Text>
-                            </View>
+                            {/* <Vieiw> */}
 
                         </ScrollView>
 
+                        {/* update and cancel */}
                         <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop8, Styles.paddingHorizontal16, Styles.paddingBottom14]}>
                             <View style={[Styles.paddingRight8, Styles.flexOne]}>
-                                <SecondaryButton
-                                    label={'Cancel'}
+                                <SecondaryButton label={'Cancel'}
                                     loading={false}
                                     isDisabled={false}
                                     onPress={_onClose} />
                             </View>
 
                             <View style={[Styles.flexOne]}>
-                                <PrimaryButton
-                                    label={"Update"}
+                                <PrimaryButton label={"Update"}
                                     loading={apiLoading}
                                     isDisabled={false}
                                     onPress={_handleUpdate} />
@@ -367,8 +360,7 @@ export default function EditBank(props) {
                     kycStatus={false} // kyc complaint or not
                     title={'Failed'}
                     description={'Your bank detail is not updated. Please try again later'}
-                    onSelect={_handleFailureModal}
-                />
+                    onSelect={_handleFailureModal} />
             }
 
             {/* success modal */}
@@ -379,10 +371,11 @@ export default function EditBank(props) {
                     kycStatus={false} // kyc complaint or not
                     title={'Congratulations!'}
                     description={'Your bank detail has successfully updated'}
-                    onSelect={_handleSuccessModal}
-                />
+                    onSelect={_handleSuccessModal} />
             }
 
+            {/* ToastView */}
+            <ToastView />
         </SafeAreaView >
 
     )

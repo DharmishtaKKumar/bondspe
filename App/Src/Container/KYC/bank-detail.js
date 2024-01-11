@@ -122,10 +122,14 @@ export default function BankDetails(props) {
     }
 
     //validating 
-    const validateFields = () => {
+    const _validateFields = () => {
         let IFSC_Regex = /^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]+$/;
         if (accountNo.length == 0) {
             setAccountNoError('Account number is required');
+            accountNoRef.current.focus();
+            return false;
+        } else if (accountNo.length <= 8) {
+            setAccountNoError('Enter valid account number');
             accountNoRef.current.focus();
             return false;
         } else if (/[^0-9]/g.test(accountNo)) {
@@ -137,7 +141,16 @@ export default function BankDetails(props) {
             setNameError('Name is required');
             nameRef.current.focus();
             return false;
+        } else if (name.length <= 2) {
+            setNameError('Name must contain atleast 2 character');
+            nameRef.current.focus();
+            return false;
         }
+        // else if (/([a-zA-Z]{2,}).*?\1/.test(name) == false) {
+        //     setNameError('Name must contain atleast 2 character');
+        //     nameRef.current.focus();
+        //     return false;
+        // }
         else if (ifsc.length == 0) {
             setIfscError('IFSC is required');
             ifscRef.current.focus();
@@ -172,8 +185,8 @@ export default function BankDetails(props) {
 
     //handling primary button
     const _handlePrimaryButton = () => {
-        const is_valid = validateFields();
-        if (is_valid) {
+        const is_valid = _validateFields();
+        if (is_valid == true) {
             setApiLoading(true);
             _updateBankDetails();
         }
@@ -369,7 +382,7 @@ export default function BankDetails(props) {
                 </ScrollView>
 
                 {/* save and continue button */}
-                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14,Styles.marginTop8]}>
+                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14, Styles.marginTop8]}>
                     <PrimaryButton label={'Save & continue'}
                         loading={apiLoading}
                         isDisabled={false}

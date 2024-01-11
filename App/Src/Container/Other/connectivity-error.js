@@ -18,6 +18,7 @@ import { AuthContext } from "../../../Navigator/route";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import { Store } from "../../../Store";
+import { PrimaryButton } from "../../Components/Button";
 
 export default function ConnectivityError(props) {
 
@@ -91,8 +92,6 @@ export default function ConnectivityError(props) {
         setTimeout(() => {
             unlock(refresh_token);
             navigation.push('unlockRouter');
-            
-            console.log('connectvity screen');
         }, 200);
     };
 
@@ -123,27 +122,29 @@ export default function ConnectivityError(props) {
                     <View style={[Styles.paddingTop24]}>
                         <Text style={[Styles.fontSize18, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack, Styles.textAlignCenter]}
                             numberOfLines={1}>
-                            No Internet connection !
+                            No Internet connection!
                         </Text>
                     </View>
                 </View>
 
 
-                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     disabled={loading}
                     onPress={() => { _tryAgain() }}
-                    style={[Styles.backgroundColorBlue, Styles.center, Styles.padding16, Styles.marginTop16]}>
-                    {
-                        loading ?
-                            <ActivityIndicator color={COLORS.WHITE} size={'small'} />
-                            :
-                            <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorWhite, Styles.textAlignCenter]}>
-                                Try again
-                            </Text>
-                    }
-                </TouchableOpacity>
+                    style={[Styles.backgroundColorBlue, Styles.center, Styles.padding16, Styles.marginTop16]}> */}
+                {
+                    loading ?
+                        <ActivityIndicator color={COLORS.WHITE} size={'small'} />
+                        :
+                        <View style={[Styles.backgroundColorBlue, Styles.center, Styles.paddingHorizontal16, Styles.marginTop16, Styles.borderRadius24]} >
+                            <PrimaryButton label={"Update"}
+                                disabled={loading}
+                                onPress={() => _tryAgain()} />
+                        </View>
+                }
+                {/* // </TouchableOpacity> */}
 
             </View>
-        </SafeAreaView>
+        </SafeAreaView >
     )
 }
