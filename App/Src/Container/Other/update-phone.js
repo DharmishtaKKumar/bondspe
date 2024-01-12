@@ -134,8 +134,6 @@ export default function UpdatePhoneModal(props) {
             setSecond(30);
             _changePhoneNumber(null);
         }
-
-
     }
 
     // handle resend otp
@@ -233,7 +231,7 @@ export default function UpdatePhoneModal(props) {
         };
         try {
             let response = await Service(is_get, api, params);
-            
+
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: 'Success' });
                 setTimeout(() => {
@@ -328,6 +326,7 @@ export default function UpdatePhoneModal(props) {
                                             onFocus={focusNewNumber}
                                             onChangeOTP={(status, data) => { _handleUpdateOtp(status, data, 2) }} />
 
+                                        {/* resend otp */}
                                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
                                             {
                                                 (second > 0) ?
@@ -351,6 +350,7 @@ export default function UpdatePhoneModal(props) {
                                             </TouchableOpacity>
                                         </View>
 
+                                        {/* cancel and update button */}
                                         <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
                                             <View style={[Styles.flexOne, Styles.paddingRight8]}>
                                                 <SecondaryButton label={'Cancel'}
@@ -370,7 +370,6 @@ export default function UpdatePhoneModal(props) {
                                 }
                             </View>
                         }
-
                     </View>
 
                     <Toast position='bottom'

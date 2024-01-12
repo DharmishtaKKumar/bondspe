@@ -1,4 +1,3 @@
-
 /* File : connectivity-error.js
  * Description : internet connection file
  *  Author URI : https://evoqins.com
@@ -11,7 +10,6 @@ import { View, Text, SafeAreaView, TouchableOpacity, ActivityIndicator, Image } 
 import NetInfo from "@react-native-community/netinfo";
 import { useNavigation } from "@react-navigation/native";
 import { StackActions } from '@react-navigation/native';
-
 
 // manual import
 import { AuthContext } from "../../../Navigator/route";
@@ -28,7 +26,6 @@ export default function ConnectivityError(props) {
     // context variable
     const { unlock } = useContext(AuthContext);
     const { signOut } = useContext(AuthContext);
-
 
     // useState variable
     const [loading, setLoading] = useState(false);
@@ -109,7 +106,6 @@ export default function ConnectivityError(props) {
         // }, 1000);
 
     }
-
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.center, Styles.backgroundColorWhite]}

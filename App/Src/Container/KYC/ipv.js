@@ -111,11 +111,14 @@ export default function IpvScreen(props) {
 
     // start recording function
     async function _startRecording() {
+        console.log('start rec');
         cameraRef.current.startRecording({
             onRecordingError: (error) => {
                 _stopRecording();
+                console.log('dhcdbcdhcbd', error);
             },
             onRecordingFinished: (video) => {
+                console.log('video', video, loading);
                 const path = video.path
                 setVideoFile(video);
                 setApiLoading(false);

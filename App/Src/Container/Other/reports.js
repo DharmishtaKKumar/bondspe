@@ -7,7 +7,6 @@
     Version:V1.1
 */
 
-
 import React, { useState, useRef, Fragment } from "react";
 import { View, Text, SafeAreaView, ScrollView, TouchableOpacity, PermissionsAndroid, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
@@ -22,7 +21,6 @@ import Accordion from 'react-native-collapsible/Accordion';
 import { DateRangePicker } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { Service } from "../../../Service";
-
 
 // Report details data
 const REPORT_DETAILS = [
@@ -65,7 +63,6 @@ export default function Reports(props) {
             setActiveSection([index]);
         }
     };
-
 
     // handle scroll
     const _handleScroll = (event) => {

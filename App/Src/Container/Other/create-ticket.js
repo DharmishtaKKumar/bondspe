@@ -69,6 +69,7 @@ export default function CreateTicket(props) {
         Toast.show({ type: 'failure', text1: error });
     }
 
+    //handling validation
     const _validate = () => {
         if (subject.length == 0) {
             setSubjectError('Please give the subject');
@@ -85,17 +86,18 @@ export default function CreateTicket(props) {
         return true;
     }
 
+    //file selection
     function _handleFileSelect(data) {
         setImage(data);
     }
 
+    //handling primary button
     const _handlePrimaryButton = () => {
         Keyboard.dismiss();
         const is_valid = _validate();
         if (is_valid) {
             setApiLoading(true);
             _newTicket();
-
         }
     }
 
@@ -177,8 +179,7 @@ export default function CreateTicket(props) {
                                     error={subjectError}
                                     onChangeText={value => {
                                         setSubject(value);
-                                    }}
-                                />
+                                    }}/>
 
                                 <CustomTextInput id={'summary'}
                                     type={1}
@@ -197,8 +198,7 @@ export default function CreateTicket(props) {
                                     error={summaryError}
                                     onChangeText={value => {
                                         setSummary(value);
-                                    }}
-                                />
+                                    }}/>
                             </View>
 
                             <View style={[Styles.marginBottom32]}>

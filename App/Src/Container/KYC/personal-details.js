@@ -344,7 +344,7 @@ export default function PersonalDetails(props) {
                 setFatherNameError('Father name is required');
                 fatherNameRef.current.focus();
                 return false;
-            } else if (fatherName.length <= 2) {
+            } else if (fatherName.length < 2) {
                 setFatherNameError('Name must contain atleast 2 character');
                 fatherNameRef.current.focus();
                 return false;
@@ -356,7 +356,7 @@ export default function PersonalDetails(props) {
                 setMotherNameError('Mother name is required');
                 motherNameRef.current.focus();
                 return false;
-            } else if (motherName.length <= 2) {
+            } else if (motherName.length < 2) {
                 setMotherNameError('Name must contain atleast 2 character');
                 motherNameRef.current.focus();
                 return false;

@@ -154,6 +154,11 @@ export default function NomineeDetail(props) {
                     index: i,
                     name: 'Name is required'
                 };
+            } else if (local_nominees[i]['name'].length < 2) {
+                nominee_errors = {
+                    index: i,
+                    name: 'Name should atleast contain 2 letters'
+                };
             } else if (local_nominees[i]['relation_id'] == null) {
                 nominee_errors = {
                     index: i,
@@ -180,6 +185,11 @@ export default function NomineeDetail(props) {
                             nominee_errors = {
                                 index: i,
                                 guardianName: 'Guardian name is required'
+                            }
+                        } else if (((local_nominees[i]['guardian_name'].length < 2))) {
+                            nominee_errors = {
+                                index: i,
+                                guardianName: 'Name should contain atleast 2 letters'
                             }
                         } else if ((local_nominees[i]['guardian_relationship_id'] == null) || (local_nominees[i]['guardian_relationship_id'].length == 0)) {
                             nominee_errors = {
@@ -280,7 +290,7 @@ export default function NomineeDetail(props) {
                 } else {
                     navigation.navigate('ipvScreen', { otp: response.data.otp });
                 }
-                
+
             } else {
                 // 401
                 Toast.show({ type: 'failure', text1: response.message });
@@ -390,11 +400,11 @@ export default function NomineeDetail(props) {
 
                 {/* save and continue  */}
                 <View style={[Styles.marginBottom24, Styles.paddingHorizontal16, Styles.marginTop8]}>
-                        <PrimaryButton label={(is_kyc_complaint) ? 'Submit' : 'Save & continue'}
-                            loading={apiLoading}
-                            isDisabled={false}
-                            onPress={_proceedToSave} />
-                    </View>
+                    <PrimaryButton label={(is_kyc_complaint) ? 'Submit' : 'Save & continue'}
+                        loading={apiLoading}
+                        isDisabled={false}
+                        onPress={_proceedToSave} />
+                </View>
             </KeyboardAvoidingView>
 
             {/* kyc status modal */}

@@ -7,7 +7,6 @@
  * Version : v1.1
 */
 
-
 import React, { useEffect } from "react";
 import { View, SafeAreaView, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";

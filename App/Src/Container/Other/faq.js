@@ -31,6 +31,7 @@ export default function FAQ(props) {
     //navigation 
     const navigation = useNavigation();
 
+    //useState variable
     const [selectedChip, setSelectedChip] = useState(null);
 
     // Handle - select chip item

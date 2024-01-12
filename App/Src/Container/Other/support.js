@@ -11,7 +11,6 @@ import React, { Fragment, useState, useEffect, useRef } from "react";
 import { View, Text, SafeAreaView, ScrollView, FlatList, TouchableOpacity, ActivityIndicator } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
-
 //manual imports 
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { CustomHeader, CustomTab } from "../../Components/Header";
@@ -20,7 +19,6 @@ import { Statusbar } from "../../Components/Banner";
 import { Service } from "../../../Service";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 import { EmptyScreen } from "../../Components/EmptyScreen";
-
 
 SUPPORTTAB = [
     {
@@ -41,7 +39,7 @@ export default function Support(props) {
     //navigation 
     const navigation = useNavigation();
 
-
+    //useState variables
     const [pageLoading, setPageLoading] = useState(true);
     const [selectedTab, setSelectedTab] = useState(0);
     const [queryList, setQueryList] = useState([]);
@@ -86,7 +84,7 @@ export default function Support(props) {
         setSelectedTab(id);
     }
 
-
+    //handling the tickets and navigate accordingly
     const _handleTicket = (name, id) => {
         navigation.navigate('createTicket', {
             data: {
@@ -107,7 +105,6 @@ export default function Support(props) {
         }
     }
 
-
     //API- get the types of query
     async function _getQueryTypes() {
         let get = true;
@@ -127,7 +124,6 @@ export default function Support(props) {
         }
     };
 
-
     // API- list of tickets
     async function _listTicket() {
         let get = false;
@@ -138,7 +134,7 @@ export default function Support(props) {
 
         try {
             let response = await Service(get, api, params);
-            
+
             if (response.status_code == 200) {
                 let ticket_list = response.data;
                 let full_list = listTicket.concat(...ticket_list);
