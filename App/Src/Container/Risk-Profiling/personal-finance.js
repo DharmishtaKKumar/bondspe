@@ -42,6 +42,7 @@ export default function PersonalFinance() {
     const navigation = useNavigation();
     const isFocused = useIsFocused();
 
+    //useState variables
     const [apiLoading, setApiLoading] = useState(false);
     const [pageLoading, setPageLoadingStatus] = useState(true);
     const [questionData, setQuestionData] = useState([]);

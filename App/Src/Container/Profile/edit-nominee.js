@@ -322,6 +322,7 @@ export default function EditNominee(props) {
                                     return (
                                         <View key={index}>
                                             {
+                                                // adding and deleting nominee
                                                 <View style={[Styles.row, Styles.marginTop24, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.alignItemsCenter]}>
                                                     <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.poppinsSemiBold, Styles.colorBlack]}>
                                                         Nominee {index + 1}
@@ -336,6 +337,7 @@ export default function EditNominee(props) {
                                                 </View>
                                             }
 
+                                            {/* nominee card */}
                                             <NomineeCard data={item}
                                                 style={'flexone'}
                                                 nomineeRelation={userGeneralData.kyc_relationship}
@@ -365,18 +367,17 @@ export default function EditNominee(props) {
                             }
                         </ScrollView>
 
+                        {/* cancel and update button */}
                         <View style={[Styles.row, Styles.marginTop24, Styles.paddingHorizontal16, Styles.paddingBottom14]}>
                             <View style={[Styles.paddingRight8, Styles.flexOne]}>
-                                <SecondaryButton
-                                    label={'Cancel'}
+                                <SecondaryButton label={'Cancel'}
                                     loading={false}
                                     isDisabled={false}
                                     onPress={_handleClose} />
                             </View>
 
                             <View style={[, Styles.flexOne]}>
-                                <PrimaryButton
-                                    label={"Update"}
+                                <PrimaryButton label={"Update"}
                                     loading={apiLoading}
                                     isDisabled={false}
                                     onPress={_handleUpdate} />
@@ -388,6 +389,7 @@ export default function EditNominee(props) {
             </KeyboardAvoidingView>
 
             {
+                // failure modal
                 (failureModal) &&
                 <KYCStatusModal show={failureModal}
                     type={2}
@@ -398,6 +400,7 @@ export default function EditNominee(props) {
             }
 
             {
+                // success modal
                 (successModal) &&
                 <KYCStatusModal show={successModal}
                     status={1} // 1- Success, 2- Failure
@@ -409,6 +412,7 @@ export default function EditNominee(props) {
 
 
             {
+                // nominee otp modal
                 (nomineeOtpModal == true) &&
                 <VerifyOTPModal show={nomineeOtpModal}
                     type={'Nominee'}

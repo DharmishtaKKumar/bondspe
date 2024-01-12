@@ -73,8 +73,6 @@ export default function InvestedMf(props) {
         }
     }
 
-
-
     // INLINE COMPONENT for the card details
     const Details = (props) => {
         return (
@@ -285,6 +283,7 @@ export default function InvestedMf(props) {
                             </View>
                         </ScrollView>
 
+                        {/* redeem and invest button */}
                         <View style={[Styles.row, Styles.paddingTop24, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
                             <View style={[Styles.flexOne, Styles.paddingRight8]}>
                                 <SecondaryButton

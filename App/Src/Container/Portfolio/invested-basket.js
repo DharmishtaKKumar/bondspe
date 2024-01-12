@@ -26,7 +26,7 @@ export default function InvestedGoalDetail(props) {
     // navigation variables
     const navigation = useNavigation();
 
-    // state variables
+    // usestate variables
     const [pageLoading, setPageLoadingStatus] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
     const [goalId, setGoalId] = useState((props.route.params.investedCard?.goal_id != undefined) ? props.route.params.investedCard.goal_id : null);
@@ -259,7 +259,8 @@ export default function InvestedGoalDetail(props) {
                                     </View>
                                 </View>
 
-                                {   // Active SIP list
+                                {
+                                    // Active SIP list
                                     (goalSummaryData.active_sip == true) &&
                                     <>
                                         <View style={[Styles.paddingVertical16]}>
@@ -340,18 +341,16 @@ export default function InvestedGoalDetail(props) {
                             </View> */}
                         </ScrollView>
 
-
+                        {/* redeem and invest buttons */}
                         <View style={[Styles.row, Styles.paddingTop20, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
                             <View style={[Styles.flexOne, Styles.paddingRight8]}>
-                                <SecondaryButton
-                                    label={'Redeem'}
-                                    isDisabled={false}
-                                    onPress={() => _handleRedeem()} />
+                                <SecondaryButton label={'Redeem'}
+                                isDisabled={false}
+                                onPress={() => _handleRedeem()} />
                             </View>
 
                             <View style={[Styles.flexOne]}>
-                                <PrimaryButton
-                                    label={"Invest more"}
+                                <PrimaryButton label={"Invest more"}
                                     isDisabled={false}
                                     onPress={() => _handleInvest()} />
                             </View>

@@ -56,6 +56,7 @@ export default function Portfolio(props) {
     const [typeId, setTypeId] = useState(null);
     const [holdingData, setHoldingData] = useState([]);
 
+    //initial call-back on screen called
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
             setPageLoadingStatus(true);

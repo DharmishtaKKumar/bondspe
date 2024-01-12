@@ -32,7 +32,6 @@ export default function AccountSettings() {
 
     // useState variables
     const [apiLoading, setApiLoading] = useState(false);
-
     const [oldPin, setOldPin] = useState('');
     const [oldPinError, setOldPinError] = useState('');
     const [newPin, setNewPin] = useState('');
@@ -79,36 +78,44 @@ export default function AccountSettings() {
 
     // handle update OTP
     const _handleOldPin = (status, data) => {
-        if (status) {
+        setOldPinError('');
+        if (status == true) {
             // setFocusId(focused);
             setOldPin(data);
             setFocusNewPin(true);
+        } else {
+            setOldPin('');
+            setClearOldPinStatus(false);
         }
-        setOldPinError('');
-        setClearOldPinStatus(false);
+
     }
 
     // handle new pin
     const _handleNewPin = (status, data) => {
-        if (status) {
+        setNewPinError('');
+        if (status == true) {
             // console.log('new pin data ::=>', data);
             setNewPin(data);
             setFocusNewPin(false);
             setFocusConfirmPin(true);
+        } else {
+            setNewPin('');
+            setClearNewPinStatus(false);
         }
-        setNewPinError('');
-        setClearNewPinStatus(false);
     }
 
     // handle confirmpin
     const _handleConfirmPin = (status, data) => {
-        if (status) {
+        setConfirmPinError('');
+        if (status == true) {
             // console.log('new pin data ::=>', data);
             setConfirmPin(data);
             setFocusConfirmPin(true);
+        } else {
+            setConfirmPin('');
+            setClearConfirmPinStatus(false);
         }
-        setConfirmPinError('');
-        setClearConfirmPinStatus(false);
+
     }
 
     // handle update pin 
@@ -136,7 +143,7 @@ export default function AccountSettings() {
             setConfirmPinError('Confirm pin is required');
             return false;
         } else if (newPin != confirmPin) {
-            ('The confirmed pin does not match with new pin.Check and retry again.');
+           setConfirmPinError ('The confirmed pin does not match with new pin.Check and retry again.');
             return false;
         }
         return true;

@@ -132,16 +132,17 @@ export default function BankDetails(props) {
             setAccountNoError('Enter valid account number');
             accountNoRef.current.focus();
             return false;
-        } else if (/[^0-9]/g.test(accountNo)) {
-            setAccountNoError('Enter a valid account number');
-            accountNoRef.current.focus();
-            return false;
         }
+        //  else if (/[^0-9]/g.test(accountNo)) {
+        //     setAccountNoError('Enter a valid account number');
+        //     accountNoRef.current.focus();
+        //     return false;
+        // }
         else if (name.length == 0) {
             setNameError('Name is required');
             nameRef.current.focus();
             return false;
-        } else if (name.length <= 2) {
+        } else if (name.length <= 1) {
             setNameError('Name must contain atleast 2 character');
             nameRef.current.focus();
             return false;

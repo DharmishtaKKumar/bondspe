@@ -39,14 +39,13 @@ export default function RiskAssessment(props) {
     // navigation declaration
     const navigation = useNavigation();
 
+    //useState variables
     const [apiLoading, setApiLoading] = useState(false);
     const [pageLoading, setPageLoadingStatus] = useState(false);
     const [questionData, setQuestionData] = useState(props.route.params?.data);
     const [selectedAnswers, setSelectedAnswers] = useState([]);
     const [questionnaire, setQuestionnaire] = useState([]);
     const [questionnaireCount, setQuestionnaireCount] = useState(0);
-
-
     const [emergencyFundStatus, setEmergencyFundStatus] = useState(false);
     const [emergencyTimePeriod, setEmergencyTimePeriod] = useState(1);
 

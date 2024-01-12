@@ -11,6 +11,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { View, Text, SafeAreaView, KeyboardAvoidingView, ScrollView, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
+//useState variables
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { CustomHeader } from "../../Components/Header";
 import { Statusbar } from "../../Components/Banner";
@@ -155,9 +156,6 @@ export default function RiskScore(props) {
                                 enableHorizontalMargin={true} /> */}
                         {/* </View> */}
                     </View>
-
-
-
 
                 </ScrollView>
 

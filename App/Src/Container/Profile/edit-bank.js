@@ -117,15 +117,20 @@ export default function EditBank(props) {
             setAccountNoError('Account number is required');
             accountNoRef.current.focus();
             return false;
-        } else if (/[^0-9]/g.test(accountNo)) {
-            setAccountNoError('Enter a valid account number');
+        } else if (accountNo.length <= 8) {
+            setAccountNoError('Enter valid account number');
             accountNoRef.current.focus();
             return false;
+            // }
+            // else if (/[^0-9]/g.test(accountNo)) {
+            //     setAccountNoError('Enter a valid account number');
+            //     accountNoRef.current.focus();
+            //     return false;
         } else if (name.length == 0) {
             setNameError('Name is required');
             nameRef.current.focus();
             return false;
-        } else if (name.length <= 2) {
+        } else if (name.length <= 1) {
             setNameError('Name must contain atleast 2 character');
             nameRef.current.focus();
             return false;
@@ -258,8 +263,7 @@ export default function EditBank(props) {
                                     onSubmitEditing={() => nameRef.current.focus()}
                                     onChangeText={value => {
                                         setAccountNo(value);
-                                    }}
-                                />
+                                    }} />
 
                                 <CustomTextInput id={'name'}
                                     label={'Account holder name*'}
@@ -280,8 +284,7 @@ export default function EditBank(props) {
                                     onSubmitEditing={() => nameRef.current.focus()}
                                     onChangeText={value => {
                                         setName(value);
-                                    }}
-                                />
+                                    }} />
                             </View>
 
                             <View style={[Styles.marginTopMinus8]}>
@@ -322,12 +325,8 @@ export default function EditBank(props) {
                                     onEndEditing={() => _onBlurAnimation()}
                                     onChangeText={value => {
                                         setIfsc(value);
-                                    }}
-                                />
+                                    }} />
                             </View>
-
-                            {/* <Vieiw> */}
-
                         </ScrollView>
 
                         {/* update and cancel */}

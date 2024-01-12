@@ -122,7 +122,7 @@ export default function ConnectivityError(props) {
                     <View style={[Styles.paddingTop24]}>
                         <Text style={[Styles.fontSize18, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack, Styles.textAlignCenter]}
                             numberOfLines={1}>
-                            No Internet connection!
+                            No Internet connection !
                         </Text>
                     </View>
                 </View>
