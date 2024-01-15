@@ -186,7 +186,7 @@ export default function NomineeDetail(props) {
                                 index: i,
                                 guardianName: 'Guardian name is required'
                             }
-                        } else if (((local_nominees[i]['guardian_name'].length < 2))) {
+                        } else if (((local_nominees[i]['guardian_name'].length <= 2))) {
                             nominee_errors = {
                                 index: i,
                                 guardianName: 'Name should contain atleast 2 letters'

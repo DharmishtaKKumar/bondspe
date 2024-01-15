@@ -80,7 +80,7 @@ export default function NomineeCard(props) {
     // clear nominee name error
     useEffect(() => {
         setNameError('');
-        if (name != null && name.length >=2) {
+        if (name != null && name.length >= 2) {
             _updateNominee();
         }
     }, [name]);

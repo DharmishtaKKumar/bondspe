@@ -533,6 +533,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(get, api, params);
+            console.log('check mandate', JSON.stringify(response), params);
 
             if (response.status_code == 200) {
                 if (response.data.mandate_url != null) {
@@ -598,7 +599,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await _setGoal(params);
-
+            console.log('goal investments', JSON.stringify(response));
             if (response.status_code == 200) {
                 _investInGoal() // calling invest goal api
             } else {
@@ -640,7 +641,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(get, api, params);
-
+            console.log('invest in goal', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
@@ -688,7 +689,7 @@ export default function InvestmentSummary(props) {
         }
         try {
             let response = await Service(get, api, params);
-
+            console.log('invest in fund', response);
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
@@ -737,7 +738,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(get, api, params);
-
+            console.log('invest in basket', JSON.stringify(response));
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {

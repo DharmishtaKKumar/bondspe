@@ -171,7 +171,6 @@ export default function EditBank(props) {
                 } else {
                     setModalMessage(response.message);
                     setSuccessModal(true);
-
                 }
             } else {
                 Toast.show({ type: 'failure', text1: response.message });

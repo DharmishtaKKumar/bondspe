@@ -61,6 +61,11 @@ export default function EditNominee(props) {
                     index: i,
                     name: 'Name is required'
                 };
+            } else if (((local_nominees[i]['name'].length < 2))) {
+                nominee_errors = {
+                    index: i,
+                    name: 'Name should contain atleast 2 letters'
+                }
             } else if (local_nominees[i]['relation_id'] == null) {
                 nominee_errors = {
                     index: i,
@@ -87,6 +92,11 @@ export default function EditNominee(props) {
                             nominee_errors = {
                                 index: i,
                                 guardianName: 'Guardian name is required'
+                            }
+                        } else if (((local_nominees[i]['guardian_name'].length < 2))) {
+                            nominee_errors = {
+                                index: i,
+                                guardianName: 'Name should contain atleast 2 letters'
                             }
                         } else if ((local_nominees[i]['guardian_relationship_id'] == null) || (local_nominees[i]['guardian_relationship_id'].length == 0)) {
                             nominee_errors = {
