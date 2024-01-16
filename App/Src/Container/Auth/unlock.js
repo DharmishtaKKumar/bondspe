@@ -141,7 +141,7 @@ export default function Unlock(props) {
     // validation function
     function _validateFields() {
         if (pin.length != 4) {
-            setPinError('Invalid pin');
+            setPinError('Please enter valid PIN to proceed');
             return false;
         }
         return true;

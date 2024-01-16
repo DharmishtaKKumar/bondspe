@@ -665,7 +665,6 @@ export default function Address(props) {
         };
         try {
             let response = await Service(is_get, api, params);
-
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
                 navigation.navigate('bankDetail', { status: isKycComplaint });

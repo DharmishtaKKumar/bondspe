@@ -127,7 +127,7 @@ export default function EditBank(props) {
             //     accountNoRef.current.focus();
             //     return false;
         } else if (name.length == 0) {
-            setNameError('Name is required');
+            setNameError('Provide your full name, as it is a required field');
             nameRef.current.focus();
             return false;
         } else if (name.length <= 1) {
@@ -138,10 +138,10 @@ export default function EditBank(props) {
             setIfscError('ifsc is required');
             ifscRef.current.focus();
             return false;
-        } else if (IFSC_Regex.test(ifsc) == false) {
-            setIfscError('Enter a valid IFSC code');
-            ifscRef.current.focus();
-            return false;
+        // } else if (IFSC_Regex.test(ifsc) == false) {
+        //     setIfscError('Enter a valid IFSC code');
+        //     ifscRef.current.focus();
+        //     return false;
         }
         return true;
     }
@@ -159,10 +159,10 @@ export default function EditBank(props) {
         }
         try {
             let response = await Service(get, api, params);
-            // console.log('profile/bank/update responsee.....', JSON.stringify(response), params, response.data.mandate_url);
+            console.log('profile/bank/update responsee.....', JSON.stringify(response), params, response.data.mandate_url);
             if (response.status_code == 200) {
                 if (response.data.mandate_url != null) {
-                    // console.log('response.data.mandate_url', response.data.mandate_url);
+                    console.log('response.data.mandate_url', response.data.mandate_url);
                     navigation.navigate("webview", {
                         type: 2,
                         url: response.data.mandate_url,

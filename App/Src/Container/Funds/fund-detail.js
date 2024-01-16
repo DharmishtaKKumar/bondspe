@@ -589,7 +589,7 @@ function FundDetail(props) {
                                             <FundDetail title={`NAV (${fundData.nav_date})`}
                                                 symbol={`₹`}
                                                 type={1}
-                                                value={fundData.nav} />
+                                                value={(fundData.nav).toFixed(2)} />
                                             <FundDetail title={'Fund size'}
                                                 symbol={`₹`}
                                                 type={1}

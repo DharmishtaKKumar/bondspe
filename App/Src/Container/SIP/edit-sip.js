@@ -270,7 +270,7 @@ export default function EditSip(props) {
                                         </View>
                                     </View>
                                 </View>
-                                
+
                                 <View style={[Styles.paddingHorizontal16]}>
                                     <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
                                         Monthly SIP amount

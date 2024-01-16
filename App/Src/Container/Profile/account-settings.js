@@ -134,13 +134,13 @@ export default function AccountSettings() {
     function _handleValidation() {
         console.log('cndjcndjc');
         if (oldPin.length != 4) {
-            setOldPinError('Old  pin is required');
+            setOldPinError('Please enter your old PIN for verification');
             return false;
         } else if (newPin.length != 4) {
-            setNewPinError('New pin is required');
+            setNewPinError('Please set a new PIN for your account security');
             return false;
         } else if (confirmPin.length != 4) {
-            setConfirmPinError('Confirm pin is required');
+            setConfirmPinError('Please re-enter the new PIN for confirmation.');
             return false;
         } else if (newPin != confirmPin) {
            setConfirmPinError ('The confirmed pin does not match with new pin.Check and retry again.');

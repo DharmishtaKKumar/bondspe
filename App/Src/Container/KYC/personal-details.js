@@ -375,7 +375,7 @@ export default function PersonalDetails(props) {
             }
         }
         if (dateOfBirth.length == 0 || dateOfBirth == null) {
-            setDateOfBirthError('Date of birth is required');
+            setDateOfBirthError('Please enter your date of birth');
             return false;
         } else if (nationalityStatus == 2) {
             if (countryId == null || countryId == 251) {
@@ -403,10 +403,10 @@ export default function PersonalDetails(props) {
             setOccupationIdError('Occupation type is required');
             return false;
         } else if (incomeSourceId == null) {
-            setIncomeSourceIdError('Income source is required');
+            setIncomeSourceIdError('Please provide your income information');
             return false;
         } else if (income.length == 0 || income == 0) {
-            setIncomeError('Income is required');
+            setIncomeError('Please provide your income information');
             incomeRef.current.focus();
             return false;
         } else if (isKycComplaint == false) {
@@ -652,6 +652,7 @@ export default function PersonalDetails(props) {
         }
         try {
             let response = await Service(is_get, api, params);
+            console.log('response', JSON.stringify(response));
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
                 navigation.navigate('addressDetail', { status: isKycComplaint });

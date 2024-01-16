@@ -106,7 +106,8 @@ export default function InvestedGoalDetail(props) {
                         </Text>
                     }
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (props.label == `Total returns`) ? [Styles.colorGreen] : [Styles.colorBlack]]}>
-                        {props.symbol == '₹' ? _formatToRupees(props.value) : props.value}
+                    {/* {props.symbol == '₹' ? _formatToRupees(props.value) : props.value} */}
+                        {props.value}
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
                             {props.year}
                         </Text>
@@ -221,12 +222,12 @@ export default function InvestedGoalDetail(props) {
                                         <View style={[Styles.flexOne]}>
                                             <Details label={'Invested'}
                                                 symbol={'₹'}
-                                                value={_formatToRupees(goalSummaryData.summary.invested_amount)} />
+                                                value={(goalSummaryData.summary.invested_amount).toFixed(2)} />
                                         </View>
                                         <View style={[Styles.flexOne]}>
                                             <Details label={'Current'}
                                                 symbol={'₹'}
-                                                value={_formatToRupees(goalSummaryData.summary.current_amount)} />
+                                                value={(goalSummaryData.summary.current_amount).toFixed(2)} />
                                         </View>
                                     </View>
                                     <View style={[Styles.row, Styles.paddingTop16]}>
@@ -241,8 +242,8 @@ export default function InvestedGoalDetail(props) {
                                                 <View style={[Styles.row]}>
                                                     <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop2, (Number(goalSummaryData.summary.returns_amount) > 0) ? [Styles.colorGreen] : (Number(goalSummaryData.summary.returns_amount) < 0) ? [Styles.colorTomatoRed] : [Styles.colorBlack]]}>
                                                         {goalSummaryData.summary.returns_amount_text}{' '}
-                                                        <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (Number(goalSummaryData.summary.returns_percentage) > 0 ? Styles.colorGreen : Styles.colorRed)]}>
-                                                            ({(Number(goalSummaryData.summary.returns_percentage) >= 0) ? '+' : '-'}{goalSummaryData.summary.returns_percentage_text})
+                                                        <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (Number(goalSummaryData.summary.returns_percentage) >= 0 ? Styles.colorGreen : Styles.colorRed)]}>
+                                                            ({(Number(goalSummaryData.summary.returns_percentage) >= 0) && '+'}{goalSummaryData.summary.returns_percentage_text})
                                                         </Text>
                                                     </Text>
                                                 </View>
@@ -345,8 +346,8 @@ export default function InvestedGoalDetail(props) {
                         <View style={[Styles.row, Styles.paddingTop20, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
                             <View style={[Styles.flexOne, Styles.paddingRight8]}>
                                 <SecondaryButton label={'Redeem'}
-                                isDisabled={false}
-                                onPress={() => _handleRedeem()} />
+                                    isDisabled={false}
+                                    onPress={() => _handleRedeem()} />
                             </View>
 
                             <View style={[Styles.flexOne]}>

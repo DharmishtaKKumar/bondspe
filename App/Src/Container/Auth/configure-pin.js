@@ -93,10 +93,10 @@ export default function ConfigurePin(props) {
 
     function _validateFields() {
         if (pin.length != 4) {
-            setPinError('Invalid pin');
+            setPinError('Please enter valid PIN to proceed');
             return false;
         } else if (confirmPin.length != 4) {
-            setConfirmPinError('Invalid pin');
+            setConfirmPinError('Please enter valid PIN to proceed');
             return false;
         } else if (confirmPin != pin) {
             setConfirmPinError("Entered PINs are not identical");

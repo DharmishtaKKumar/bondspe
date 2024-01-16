@@ -157,11 +157,11 @@ export default function BankDetails(props) {
             ifscRef.current.focus();
             return false;
         }
-        else if (IFSC_Regex.test(ifsc) == false) {
-            setIfscError('Enter a valid IFSC code');
-            ifscRef.current.focus();
-            return false;
-        }
+        // else if (IFSC_Regex.test(ifsc) == false) {
+        //     setIfscError('Enter a valid IFSC code');
+        //     ifscRef.current.focus();
+        //     return false;
+        // }
         else if (isKycComplaint === false) {
             // if (accountProof.length === 0) {
             //     setAccountProofError('Account proof document is required');

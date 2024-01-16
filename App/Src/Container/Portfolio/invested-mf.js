@@ -88,7 +88,8 @@ export default function InvestedMf(props) {
                         </Text>
                     }
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, Styles.colorBlack]}>
-                        {props.symbol == '₹' ? _formatToRupees(props.value) : props.value}
+                        {/* {props.symbol == '₹' ? _formatToRupees(props.value) : props.value} */}
+                        {props.value}
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
                             {props.year}
                         </Text>
@@ -201,12 +202,12 @@ export default function InvestedMf(props) {
                                         <View style={[Styles.flexOne]}>
                                             <Details label={'Invested'}
                                                 symbol={'₹'}
-                                                value={_formatToRupees(fundSummary.summary.invested_amount)} />
+                                                value={(fundSummary.summary.invested_amount).toFixed(2)} />
                                         </View>
                                         <View style={[Styles.flexOne]}>
                                             <Details label={'Current'}
                                                 symbol={'₹'}
-                                                value={_formatToRupees(fundSummary.summary.current_amount)} />
+                                                value={(fundSummary.summary.current_amount).toFixed(2)} />
                                         </View>
                                     </View>
                                     <View style={[Styles.row, Styles.paddingTop16]}>
@@ -218,8 +219,8 @@ export default function InvestedMf(props) {
                                                 <View style={[Styles.row]}>
                                                     <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop2, (Number(fundSummary.summary.returns_amount) > 0) ? [Styles.colorGreen] : (Number(fundSummary.summary.returns_amount) < 0) ? [Styles.colorTomatoRed] : [Styles.colorBlack]]}>
                                                         {fundSummary.summary.returns_amount_text}{' '}
-                                                        <Text style={[Styles.interSemiBold, Styles.fontSize10, Styles.lineHeight20, Styles.marginTop4]}>
-                                                            ({(Number(fundSummary.summary.returns_percentage) >= 0) ? '+' : '-'}{fundSummary.summary.returns_percentage_text})
+                                                        <Text style={[Styles.interSemiBold, Styles.fontSize10, Styles.lineHeight20, Styles.marginTop4, (fundSummary.summary.returns_percentage) >= 0 ? [Styles.colorGreen] : [Styles.colorTomatoRed]]}>
+                                                            ({(Number(fundSummary.summary.returns_percentage) >= 0) && '+'}{fundSummary.summary.returns_percentage_text})
                                                         </Text>
                                                     </Text>
                                                 </View>
@@ -243,7 +244,7 @@ export default function InvestedMf(props) {
                                             <Details label={'Avg.'}
                                                 subLabel={'NAV'}
                                                 symbol={'₹'}
-                                                value={_formatToRupees(fundSummary.summary.average_nav)} />
+                                                value={(fundSummary.summary.average_nav).toFixed(2)} />
                                         </View>
                                         <View style={[Styles.flexOne]}>
                                             <Details label={'Units'}
@@ -257,8 +258,8 @@ export default function InvestedMf(props) {
                                             </Text>
                                             <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop2, (Number(fundSummary.summary.current_nav) > 0) ? [Styles.colorGreen] : (Number(fundSummary.summary.current_nav) < 0) ? [Styles.colorTomatoRed] : [Styles.colorBlack]]}>
                                                 {fundSummary.summary.current_nav_text}{' '}
-                                                <Text style={[Styles.interSemiBold, Styles.fontSize10, Styles.lineHeight20, Styles.marginTop4]}>
-                                                    ({(Number(fundSummary.summary.nav_returns) >= 0) ? '+' : '-'}{fundSummary.summary.nav_returns_text})
+                                                <Text style={[Styles.interSemiBold, Styles.fontSize10, Styles.lineHeight20, Styles.marginTop4, (fundSummary.summary.nav_returns) >= 0 ? [Styles.colorGreen] : [Styles.colorTomatoRed]]}>
+                                                    ({(Number(fundSummary.summary.nav_returns) >= 0) && '+'}{fundSummary.summary.nav_returns_text})
                                                 </Text>
                                             </Text>
                                         </View>

@@ -204,6 +204,7 @@ export default function Redeem(props) {
 
             if (response.status_code == 200) {
                 setData(response.data);
+                console.log('funddate', response.data);
                 setOverviewLoading(false);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -380,7 +381,7 @@ export default function Redeem(props) {
                                             <View style={[Styles.paddingLeft52]}>
                                                 <Details title={'Approx.value'}
                                                     symbol={`₹`}
-                                                    value={_formatToRupees(data.redeemable_amount)} />
+                                                    value={(data.redeemable_amount)} />
                                             </View>
                                         </View>
                                         <View style={[Styles.paddingTop16]}>
@@ -426,7 +427,7 @@ export default function Redeem(props) {
                                                     <View style={[Styles.height48, Styles.borderWidth1, Styles.borderRadius12, Styles.paddingHorizontal16, Styles.borderColorBlue]}>
                                                         <View style={[Styles.row, Styles.spaceBetween, Styles.flexOne]}>
                                                             <Text style={[Styles.interMedium, Styles.alignSelfCenter, Styles.fontSize18, Styles.lineHeight20, Styles.colorBlack, Styles.marginRight8]}>
-                                                                ₹ {_formatToRupees(redeemAmount)}
+                                                                ₹ {(redeemAmount)}
                                                             </Text>
 
                                                             <Text style={[Styles.poppinsRegular, Styles.alignSelfCenter, Styles.fontSize10, Styles.lineHeight22, Styles.colorLiteLightGrey]}>
