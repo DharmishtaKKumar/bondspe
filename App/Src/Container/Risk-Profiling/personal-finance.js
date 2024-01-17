@@ -48,7 +48,7 @@ export default function PersonalFinance() {
     const [questionData, setQuestionData] = useState([]);
     const [selectedAnswers, setSelectedAnswers] = useState([]);
     const [emergencyFundStatus, setEmergencyFundStatus] = useState(false);
-    const [emergencyTimePeriod, setEmergencyTimePeriod] = useState(1);
+    const [emergencyTimePeriod, setEmergencyTimePeriod] = useState('');
 
 
     // Callback  - initial_callback on screen_focused
@@ -177,7 +177,7 @@ export default function PersonalFinance() {
                                 answer_id: 1
                             };
                             setEmergencyFundStatus(true);
-                            setEmergencyTimePeriod(item.answer);
+                            setEmergencyTimePeriod(item.config.min_max.default);
                         };
                     }
 
@@ -320,7 +320,7 @@ export default function PersonalFinance() {
                                                         sliderLength={CONSTANTS.Width295}
                                                         showMinMaxLabel={true}
                                                         step={1}
-                                                        onValuesChangeFixed={(value) => _handleSlider(value, item.question_id)} />
+                                                        onValuesChange={(value) => _handleSlider(value, item.question_id)} />
                                                 </View>
                                             }
                                         </View>

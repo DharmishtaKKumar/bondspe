@@ -21,15 +21,9 @@ function Slider(props) {
     // handling slider
     const _handleSlider = (data) => {
         console.log('data', data);
-        // props.onValuesChange(data[0], props.type);
-        props.onValuesChangeFixed(data[0], props.type)
-        
+        props.onValuesChange(data[0], props.type);
     }
 
-    const _handleValues = (vals) => {
-        console.log('vals ??????????', vals);
-        props.onValueVaries(vals[0]);
-    }
 
     // custom marker of slider
     const CustomMarker = () => {
@@ -60,8 +54,7 @@ function Slider(props) {
                 containerStyle={[Styles.height34]}
                 markerContainerStyle={[Styles.heightWidth24]}
                 customMarker={CustomMarker}
-                onValuesChangeFinish={_handleSlider} 
-                onValueChanges={_handleValues}/>
+                onValuesChangeFinish={_handleSlider} />
 
             {/* min-max label */}
             {

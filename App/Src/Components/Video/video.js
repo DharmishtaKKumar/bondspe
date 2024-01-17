@@ -243,7 +243,7 @@ const VideoCard = (props, tempref) => {
                             }}
                             // markerContainerStyle={[Styles.heightWidth4, {backgroundColor: 'red'}]}
                             customMarker={CustomMarker}     // type 3 is for video player seek bar
-                            onValuesChangeFixed={(value) => {
+                            onValuesChange={(value) => {
                                 if (typeof value[0] === 'number' && !isNaN(value[0])) {
                                     // tempref.current?.seek(parseInt(value))
                                     console.log('gg ||', value[0]);

@@ -18,6 +18,7 @@ import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
 import Toast, { BaseToast, ErrorToast } from 'react-native-toast-message';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import CodePush from 'react-native-code-push';
+import * as Sentry from "@sentry/react-native";
 var codePush = require('react-native-code-push');
 import { OneSignal } from 'react-native-onesignal';
 import Config from 'react-native-config';
@@ -694,7 +695,12 @@ function SingIn() {
 
 
 export default function App() {
-
+    Sentry.init({
+        dsn: "https://989e3178b9dcef3bdbc6c0f53eeb3bcd@o302461.ingest.sentry.io/4506578570510336",
+        // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
+        // We recommend adjusting this value in production.
+        tracesSampleRate: 1.0,
+      });
     const [state, dispatch] = React.useReducer(
         (prevState, action) => {
             // console.log('k ==>', action.type, action.unlock, action.token, action)
@@ -791,6 +797,9 @@ export default function App() {
     //         installMode: codePush.InstallMode.IMMEDIATE
     //     })
     // }
+
+
+    // Sentry.nativeCrash();     // intentionally making an error
 
     // initializing onesignal
     const _initializeOneSignal = async () => {

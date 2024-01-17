@@ -290,7 +290,7 @@ export default function CarGoal(props) {
                                             sliderLength={CONSTANTS.Width295}
                                             step={1}
                                             showMinMaxLabel={true}
-                                            onValuesChangeFixed={(value) => _handleSlider(value, 1)} />
+                                            onValuesChange={(value) => _handleSlider(value, 1)} />
                                     </View>
 
                                     {/* inflation selection radio button */}

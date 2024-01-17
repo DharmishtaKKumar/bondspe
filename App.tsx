@@ -24,6 +24,11 @@ import {
   LearnMoreLinks,
   ReloadInstructions,
 } from 'react-native/Libraries/NewAppScreen';
+import * as Sentry from '@sentry/react-native';
+
+Sentry.init({
+  dsn: 'https://989e3178b9dcef3bdbc6c0f53eeb3bcd@o302461.ingest.sentry.io/4506578570510336',
+});
 
 type SectionProps = PropsWithChildren<{
   title: string;

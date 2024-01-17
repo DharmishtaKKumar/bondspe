@@ -238,6 +238,7 @@ function Funds(props) {
         try {
             let response = await Service(is_get, api, params, auth_token);
 
+            console.log('dnchdbcdhjdjc', params, JSON.stringify(response));
             fetchDataRef.current = false;
             initialRender.current = false;
 
@@ -276,10 +277,10 @@ function Funds(props) {
             if (response.status_code == 200) {
                 if ((pageNum > 1) && (searchResult.length > 0)) {
                     setSearchResult(searchResult.concat(response.data.funds));
-                  
+
                 } else {
                     setSearchResult([...response.data.funds]);
-                
+
                 };
 
                 setApiLoading(false);

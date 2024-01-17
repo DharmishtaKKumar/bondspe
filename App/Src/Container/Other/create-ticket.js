@@ -189,7 +189,7 @@ export default function CreateTicket(props) {
                                     autoCapitalize='sentence'
                                     focusId={focusId}
                                     inputRef={summaryRef}
-                                    placeholderTextColor={COLORS.LITE_LIGHT_GREY}
+                                    placeholderTextColor={COLORS.LAVENDER_GREY}
                                     onFocus={() => _onFocusAnimation('summary')}
                                     onEndEditing={() => _onBlurAnimation()}
                                     onSubmitEditing={() => summaryRef.current.focus()}

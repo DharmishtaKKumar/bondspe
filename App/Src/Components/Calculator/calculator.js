@@ -41,7 +41,7 @@ function Calculator(props) {
     const [sipTenure, setSipTenure] = useState(15);
     const [lumpsum, setLumpsum] = useState('');
     const [lumpsumTenure, setLumpsumTenure] = useState(15);
-    const [sipReturnRate, setSipReturnRate] = useState(0);
+    const [sipReturnRate, setSipReturnRate] = useState([0]);
     const [lumpsumReturnRate, setLumpsumReturnRate] = useState(0);
     const [stepSip, setStepSip] = useState(0);
     const [totalAmount, setTotalAmount] = useState(0);
@@ -53,6 +53,7 @@ function Calculator(props) {
     const [sipError, sipSetError] = useState('');
     const [lumpsumError, SetLumpsumError] = useState('');
     const [graphHeights, setGraphHeights] = useState({});
+    const [sipSlider, setSipSlider] = useState({});
 
 
     // initial sip and lumpsum calculation
@@ -221,11 +222,12 @@ function Calculator(props) {
 
 
     // handle annual step
-    function _handleSlider(step, type) {
+    function _handleSlider(step, type, value) {
+        console.log('sipReturnRate', sipReturnRate);
         if (type == 1) {
             if (props.type == 3) {
                 if (selectedTab == 0) {
-                    setSipReturnRate(step);
+                    setSipReturnRate(value);
                 } else {
                     setLumpsumReturnRate(step);
                 }
@@ -251,9 +253,7 @@ function Calculator(props) {
     }
 
 
-   const _handleValues = () => {
-    console.log('dhcbdshcbsdc');
-   }
+
 
     // handle explore fund
     function _handleExploreFund() {
@@ -335,25 +335,26 @@ function Calculator(props) {
                                     </Text>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
                                         {(selectedTab == 0) ? sipReturnRate : lumpsumReturnRate}%
+                                        {/* {sipReturnRate[0]} */}
                                     </Text>
                                 </View>
                                 <CustomerSlider
-                                    min={0}
-                                    max={30}
-                                    values={[(selectedTab == 0) ? sipReturnRate : lumpsumReturnRate]}
+                                    // min={0}
+                                    min={sipSlider[0]}
+                                    // max={30}
+                                    max={currentAgeSlider[30]}
+                                    values={[(selectedTab == 0) ? [sipReturnRate] : [lumpsumReturnRate]]}
                                     type={1}
                                     sliderLength={CONSTANTS.Width327}
                                     step={0.5}
-                                    onValuesChangeFixed={(value) => {
+                                    onValuesChange={(value) => {
+                                        console.log('dcjdchdcjdc', value);
                                         (props.type == 1) ?
                                             _handleSlider(value, 3)
                                             :
                                             _handleSlider(value, 1)
-                                    }} 
-                                    onValueVaries={(vals) => {
-                                        console.log('ucheehje');
-                                        _handleValues(vals)
-                                    }}/>
+                                    }
+                                    } />
                             </Fragment>
                             :
                             <Fragment>
@@ -375,7 +376,7 @@ function Calculator(props) {
                                             type={1}
                                             sliderLength={CONSTANTS.Width295}
                                             step={0.5}
-                                            onValuesChangeFixed={(value) => {
+                                            onValuesChange={(value) => {
                                                 (props.type == 1) ?
                                                     _handleSlider(value, 3)
                                                     :
@@ -408,7 +409,7 @@ function Calculator(props) {
                             type={2}
                             sliderLength={(props.type == 3) ? CONSTANTS.Width327 : CONSTANTS.Width295}
                             step={1}
-                            onValuesChangeFixed={(value) => _handleSlider(value, 2)} />
+                            onValuesChange={(value) => _handleSlider(value, 2)} />
                     </Fragment>
 
                     {/* step up SIP*/}
@@ -430,7 +431,7 @@ function Calculator(props) {
                                 type={2}
                                 sliderLength={CONSTANTS.Width327}
                                 step={1}
-                                onValuesChangeFixed={(value) => _handleSlider(value, 3)} />
+                                onValuesChange={(value) => _handleSlider(value, 3)} />
                         </Fragment>
                     }
 

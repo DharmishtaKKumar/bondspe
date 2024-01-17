@@ -232,7 +232,7 @@ export default function CalculateCorpusModal(props) {
                                                     showMinMaxLabel={true}
                                                     step={1}
                                                     type={1}
-                                                    onValuesChangeFixed={(value) => _handleSlider(value, 1)}
+                                                    onValuesChange={(value) => _handleSlider(value, 1)}
                                                 />
 
                                                 <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop24]}>
@@ -251,7 +251,7 @@ export default function CalculateCorpusModal(props) {
                                                     showMinMaxLabel={true}
                                                     step={1}
                                                     type={2}
-                                                    onValuesChangeFixed={(value) => _handleSlider(value, 2)}
+                                                    onValuesChange={(value) => _handleSlider(value, 2)}
                                                 />
 
                                                 <View style={[Styles.paddingTop24]}>
