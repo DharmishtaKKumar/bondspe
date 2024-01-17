@@ -320,7 +320,7 @@ export default function PersonalFinance() {
                                                         sliderLength={CONSTANTS.Width295}
                                                         showMinMaxLabel={true}
                                                         step={1}
-                                                        onValuesChange={(value) => _handleSlider(value, item.question_id)} />
+                                                        onValuesChangeFixed={(value) => _handleSlider(value, item.question_id)} />
                                                 </View>
                                             }
                                         </View>

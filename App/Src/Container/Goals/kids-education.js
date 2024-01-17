@@ -295,7 +295,7 @@ export default function KidsEducationGoal(props) {
                                             sliderLength={CONSTANTS.Width295}
                                             step={1}
                                             showMinMaxLabel={true}
-                                            onValuesChange={(value) => _handleSlider(value, 1)} />
+                                            onValuesChangeFixed={(value) => _handleSlider(value, 1)} />
                                         {/* gender */}
                                     </View>
                                     <RadioGroup

@@ -217,7 +217,7 @@ export default function EditGoalModal(props) {
                                     sliderLength={CONSTANTS.Width328}
                                     step={1}
                                     showMinMaxLabel={true}
-                                    onValuesChange={(value) => _handleSlider(value)}
+                                    onValuesChangeFixed={(value) => _handleSlider(value)}
                                 />
                             </View>
 

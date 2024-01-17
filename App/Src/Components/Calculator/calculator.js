@@ -250,6 +250,11 @@ function Calculator(props) {
         }
     }
 
+
+   const _handleValues = () => {
+    console.log('dhcbdshcbsdc');
+   }
+
     // handle explore fund
     function _handleExploreFund() {
         navigation.navigate('explorefund');
@@ -339,13 +344,16 @@ function Calculator(props) {
                                     type={1}
                                     sliderLength={CONSTANTS.Width327}
                                     step={0.5}
-                                    onValuesChange={(value) => {
+                                    onValuesChangeFixed={(value) => {
                                         (props.type == 1) ?
                                             _handleSlider(value, 3)
                                             :
                                             _handleSlider(value, 1)
-                                    }
-                                    } />
+                                    }} 
+                                    onValueVaries={(vals) => {
+                                        console.log('ucheehje');
+                                        _handleValues(vals)
+                                    }}/>
                             </Fragment>
                             :
                             <Fragment>
@@ -367,7 +375,7 @@ function Calculator(props) {
                                             type={1}
                                             sliderLength={CONSTANTS.Width295}
                                             step={0.5}
-                                            onValuesChange={(value) => {
+                                            onValuesChangeFixed={(value) => {
                                                 (props.type == 1) ?
                                                     _handleSlider(value, 3)
                                                     :
@@ -400,7 +408,7 @@ function Calculator(props) {
                             type={2}
                             sliderLength={(props.type == 3) ? CONSTANTS.Width327 : CONSTANTS.Width295}
                             step={1}
-                            onValuesChange={(value) => _handleSlider(value, 2)} />
+                            onValuesChangeFixed={(value) => _handleSlider(value, 2)} />
                     </Fragment>
 
                     {/* step up SIP*/}
@@ -422,7 +430,7 @@ function Calculator(props) {
                                 type={2}
                                 sliderLength={CONSTANTS.Width327}
                                 step={1}
-                                onValuesChange={(value) => _handleSlider(value, 3)} />
+                                onValuesChangeFixed={(value) => _handleSlider(value, 3)} />
                         </Fragment>
                     }
 
