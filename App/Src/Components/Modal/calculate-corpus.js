@@ -90,6 +90,14 @@ export default function CalculateCorpusModal(props) {
 
     }
 
+    function _handleChangeValue(value, type) {
+        if (type == 1) {
+            setAgeTenure(value);
+        } else if (type == 2) {
+            setRetireTenure(value);
+        }
+    }
+
     // text input functions for focus
     const _onFocusAnimation = (data) => {
         setFocusId(data);
@@ -233,7 +241,7 @@ export default function CalculateCorpusModal(props) {
                                                     step={1}
                                                     type={1}
                                                     onValuesChange={(value) => _handleSlider(value, 1)}
-                                                />
+                                                    onChangeValue={(value) => _handleChangeValue(value, 1)} />
 
                                                 <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop24]}>
                                                     <Text style={[Styles.fontSize12, Styles.poppinsMedium, Styles.lineHeight14, Styles.colorBlack]}>
@@ -252,7 +260,7 @@ export default function CalculateCorpusModal(props) {
                                                     step={1}
                                                     type={2}
                                                     onValuesChange={(value) => _handleSlider(value, 2)}
-                                                />
+                                                    onChangeValue={(value) => _handleChangeValue(value, 2)} />
 
                                                 <View style={[Styles.paddingTop24]}>
                                                     <AmountTextInput id={'expenses'}

@@ -95,6 +95,12 @@ export default function EmergencyFund(props) {
         setTenure(step);
     }
 
+    //handling changing event in slider
+    function _handleChangeValue(value) {
+        setTenure(value);
+        console.log('change value', value);
+    }
+
     // handle selected item 
     function _handleSelectItem(data, type) {
         if (type == 1) {
@@ -154,7 +160,7 @@ export default function EmergencyFund(props) {
             if (response.status_code == 200) {
                 let data = response.data;
                 setGoalData(data);
-                
+
                 if (Object.keys(data.user_configured).length != 0) {
                     setEmergency(data.user_configured.target_amount);
                     setTenure(data.user_configured.tenure);
@@ -293,7 +299,8 @@ export default function EmergencyFund(props) {
                                             sliderLength={CONSTANTS.Width295}
                                             step={1}
                                             showMinMaxLabel={true}
-                                            onValuesChange={(value) => _handleSlider(value, 1)} />
+                                            onValuesChange={(value) => _handleSlider(value, 1)}
+                                            onChangeValue={(value) => _handleChangeValue(value, 1)} />
                                     </View>
 
                                     {/* inflation selection radio button */}

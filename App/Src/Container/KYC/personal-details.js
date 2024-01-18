@@ -60,7 +60,7 @@ export default function PersonalDetails(props) {
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
     const CUSTOMER_NAME = useSelector((state) => state.Reducer.USER_DATA?.name != undefined ? state.Reducer.USER_DATA?.name : null);
 
-
+console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
     // useRef variable
     const emailRef = useRef();
     const otpRef = useRef();
@@ -148,6 +148,7 @@ export default function PersonalDetails(props) {
 
     // set initial data
     useEffect(() => {
+        console.log('SIGNUP_PROGRESS_DATA.current_step', SIGNUP_PROGRESS_DATA.current_step);
         if (SIGNUP_PROGRESS_DATA.current_step > 2) {
             setKycComplaint(SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant);
             setVerifiedUser(SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified);

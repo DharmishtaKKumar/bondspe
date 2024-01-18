@@ -223,7 +223,7 @@ function Calculator(props) {
 
     // handle annual step
     function _handleSlider(step, type, value) {
-        console.log('sipReturnRate', sipReturnRate);
+        console.log('sipReturnRate', step, type, value);
         if (type == 1) {
             if (props.type == 3) {
                 if (selectedTab == 0) {
@@ -339,10 +339,8 @@ function Calculator(props) {
                                     </Text>
                                 </View>
                                 <CustomerSlider
-                                    // min={0}
-                                    min={sipSlider[0]}
-                                    // max={30}
-                                    max={currentAgeSlider[30]}
+                                    min={0}
+                                    max={30}
                                     values={[(selectedTab == 0) ? [sipReturnRate] : [lumpsumReturnRate]]}
                                     type={1}
                                     sliderLength={CONSTANTS.Width327}

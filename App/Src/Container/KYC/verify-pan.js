@@ -92,6 +92,7 @@ export default function VerifyPan(props) {
         };
         try {
             let response = await Service(is_get, api, params);
+            console.log('pan verify ', JSON.stringify(response));
             if (response.status_code == 200) {
                 setValidInput(true);
                 setPanNumberError('Your PAN is valid.');
