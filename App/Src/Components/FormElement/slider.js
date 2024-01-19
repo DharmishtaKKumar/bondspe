@@ -20,13 +20,12 @@ function Slider(props) {
 
     // handling slider
     const _handleSlider = (data) => {
-        console.log('data', data);
         props.onValuesChange(data[0], props.type);
     }
 
     //handling change value
     const _handleOnChange = (changeValue) => {
-        props.onChangeValue(changeValue[0], props.type);
+        props.onValueVaries(changeValue[0], props.type);
     }
 
 

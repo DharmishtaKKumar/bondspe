@@ -223,7 +223,7 @@ export default function EditGoalModal(props) {
                                     step={1}
                                     showMinMaxLabel={true}
                                     onValuesChange={(value) => _handleSlider(value)}
-                                    onChangeValue={(value) => _handleChangeValue(value)} />
+                                    onValueVaries={(value) => _handleChangeValue(value)} />
                             </View>
 
                             {/* lumpsum radio button */}

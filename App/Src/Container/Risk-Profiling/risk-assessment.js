@@ -75,6 +75,9 @@ export default function RiskAssessment(props) {
         setSelectedAnswers([...selected_answers]);
     };
 
+    function _handleChangeValue(varies, question_id) {
+      setEmergencyTimePeriod(Number(varies));
+    }
 
     // Handle - Risk status
     const _handleSelectRiskStatus = (item, question_id) => {
@@ -142,7 +145,6 @@ export default function RiskAssessment(props) {
                     }
                 }
                 if (defaultAnswer == null) {
-                    // console.log('answer .....1', answer);
                     // setting default answer by selecting the first item
                     defaultAnswer = {
                         question_id: item.question_id,
@@ -185,11 +187,8 @@ export default function RiskAssessment(props) {
             answers: selectedAnswers
         };
 
-        // console.log('api response ::=>', params);
-
         try {
             let response = await Service(get, api, params);
-            // console.log('response quiz', response, params);
             if (response.status_code == 200) {
                 setTimeout(() => {
                     navigation.navigate('selfEvaluation', { data: questionData }); // navigate to next screen after 300 MS
@@ -201,7 +200,6 @@ export default function RiskAssessment(props) {
                 setApiLoading(false);
             };
         } catch (error) {
-            // console.log('error_in_'+api, {error});
             setApiLoading(false);
         }
     };
@@ -249,7 +247,6 @@ export default function RiskAssessment(props) {
 
                             {
                                 questionData[1].questions.map((item, index) => {
-                                    // console.log(' item....', item, index);
                                     let serial_no = index + 1;
                                     let selected_item = -1;
                                     let selected_index = selectedAnswers.findIndex((selected_item) => selected_item?.question_id == item.question_id);
@@ -296,7 +293,8 @@ export default function RiskAssessment(props) {
                                                         sliderLength={CONSTANTS.Width295}
                                                         showMinMaxLabel={true}
                                                         step={1}
-                                                        onValuesChange={(value) => _handleSlider(value, item.question_id)} />
+                                                        onValuesChange={(value) => _handleSlider(value, item.question_id)} 
+                                                        onValueVaries={(varies) => _handleChangeValue(varies, item.question_id)}/>
                                                 </View>
                                             }
                                         </View>

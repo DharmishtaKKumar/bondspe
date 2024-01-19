@@ -418,7 +418,7 @@ export default function Home() {
                             {/* basket card */}
                             <View style={[Styles.marginTop24]}>
                                 <SectionTitle title={'Invest in baskets'} />
-                                <FlatList data={basketData34}
+                                <FlatList data={basketData}
                                     bounces={false}
                                     showsVerticalScrollIndicator={false}
                                     showsHorizontalScrollIndicator={false}

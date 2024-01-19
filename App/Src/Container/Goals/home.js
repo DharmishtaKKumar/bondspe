@@ -309,7 +309,7 @@ export default function HomeGoal(props) {
                                             step={1}
                                             showMinMaxLabel={true}
                                             onValuesChange={(value) => _handleSlider(value, 1)}
-                                            onChangeValue={(value) => _handleChangeValue(value, 1)} />
+                                            onValueVaries={(value) => _handleChangeValue(value, 1)} />
                                     </View>
                                     {/* inflation selection radio button */}
                                     <RadioGroup

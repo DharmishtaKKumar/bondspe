@@ -63,9 +63,7 @@ export default function PersonalFinance() {
 
     // handle slider
     const _handleSlider = (val, question_id) => {
-        console.log('val', val, question_id);
         setEmergencyTimePeriod(Number(val));
-        console.log('val', val);
         let selected_answers = [...selectedAnswers];
         let updated_answer = [];
         updated_answer = {
@@ -81,6 +79,10 @@ export default function PersonalFinance() {
         }
         setSelectedAnswers([...selected_answers]);
     };
+
+    const _handleChangeValue = (value) => {
+        setEmergencyTimePeriod(Number(value))
+    }
 
     // Handle - on continue
     const _handleContinue = () => {
@@ -133,7 +135,6 @@ export default function PersonalFinance() {
 
         try {
             let response = await Service(get, api, params);
-            console.log('cbhdbdchc', JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
                 let selected_answers = [];
@@ -179,7 +180,6 @@ export default function PersonalFinance() {
                                 answer: item.answer,
                                 answer_id: 1
                             };
-                            console.log('sdcbdcbd');
                             setEmergencyFundStatus(true);
                             setEmergencyTimePeriod(item.config.min_max.default);
 
@@ -320,12 +320,13 @@ export default function PersonalFinance() {
                                                     <CustomerSlider
                                                         min={item.config.min_max.min}
                                                         max={item.config.min_max.max}
-                                                        values={[Number( item.config.min_max.default)]}
+                                                        values={[Number(item.config.min_max.default)]}
                                                         // type={1}
                                                         sliderLength={CONSTANTS.Width295}
                                                         showMinMaxLabel={true}
                                                         step={1}
-                                                        onValuesChange={(value) => _handleSlider(value, item.question_id, item.config.min_max.config)} />
+                                                        onValuesChange={(value) => _handleSlider(value, item.question_id, item.config.min_max.config)}
+                                                        onValueVaries={(value) => _handleChangeValue(value)} />
                                                 </View>
                                             }
                                         </View>

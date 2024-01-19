@@ -231,6 +231,7 @@ export default function InvestmentSummary(props) {
 
     // handle radio selected item
     function _handleSelectItem(id) {
+        console.log('id', id);
         setSelectedItem(id)
     }
 
@@ -955,19 +956,27 @@ export default function InvestmentSummary(props) {
                                     }
                                 </View>
 
-                                {/* payment type card */}
-                                {(mandate && selectedTab == 0 && paymentMethodList || selectedTab == 1 && paymentMethodList) &&
-                                    <View style={[Styles.marginTop16, Styles.marginBottom16]}>
-                                        <SectionTitle title={'Payment methods'} />
-                                        <View style={[Styles.marginHorizontal16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}>
-                                            {paymentMethodList.map((item, index) => (
-                                                <PaymentTypeCard data={item}
-                                                    index={index}
-                                                    lastItem={paymentMethodList.length - 1 == index} />
-                                            ))}
-                                        </View>
+                                {
+                                    (selectedItem == 1) &&
+                                    <View>
+                                        {/* payment type card */}
+
+                                        {
+                                            (mandate && selectedTab == 0 && paymentMethodList || selectedTab == 1 && paymentMethodList) &&
+                                            <View style={[Styles.marginTop16, Styles.marginBottom16]}>
+                                                <SectionTitle title={'Payment methods'} />
+                                                <View style={[Styles.marginHorizontal16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}>
+                                                    {paymentMethodList.map((item, index) => (
+                                                        <PaymentTypeCard data={item}
+                                                            index={index}
+                                                            lastItem={paymentMethodList.length - 1 == index} />
+                                                    ))}
+                                                </View>
+                                            </View>
+                                        }
                                     </View>
                                 }
+
 
                                 {/* otp input */}
                                 {
@@ -1097,6 +1106,8 @@ export default function InvestmentSummary(props) {
                     (showOrderSuccessModal) &&
                     <OrderStatusModal type={6}
                         show={showOrderSuccessModal}
+                        date={sipDate} 
+                        suffixe={suffixes}
                         onClose={_handelSuccessModal} />
                 }
 

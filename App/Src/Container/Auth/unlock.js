@@ -84,7 +84,6 @@ export default function Unlock(props) {
     // getting biometric info
     async function _getBiometricInfo() {
         let secure_string = await EncryptedStorage.getItem('@SECURE_STRING');
-        console.log('secure_string ::=>', secure_string);
         if (secure_string != null || secure_string != undefined) {
             let is_auth_enrolled = await LocalAuthentication.isEnrolledAsync();
             console.log('is_auth_enrolled ::=>', is_auth_enrolled);
@@ -218,8 +217,6 @@ export default function Unlock(props) {
 
         try {
             let response = await Service(get, api, params, token);
-
-            console.log('auth/verify-pin ===> ', response, params);
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'SIGN_IN', payload: response.data.access_token });
                 await EncryptedStorage.setItem('@REFRESH_TOKEN', refreshToken);
