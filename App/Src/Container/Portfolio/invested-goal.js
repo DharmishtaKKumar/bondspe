@@ -72,9 +72,14 @@ export default function InvestedGoalDetail(props) {
 
         try {
             let response = await Service(get, api, params);
-
+            console.log('cdcdhdjc', response);
             if (response.status_code == 200) {
                 let data = response.data;
+                setGoalSummaryData(data);
+                setPageLoadingStatus(false);
+            } else if (response.status_code == 400) {
+                let data = response.data;
+                console.log('data....', data);
                 setGoalSummaryData(data);
                 setPageLoadingStatus(false);
             } else {
@@ -185,149 +190,152 @@ export default function InvestedGoalDetail(props) {
                             contentContainerStyle={Styles.flexGrowOne}
                             style={[Styles.flexOne]}
                             showsVerticalScrollIndicator={false}>
-                            <View style={[Styles.paddingHorizontal16]}>
 
-                                {/* Goal name */}
-                                <View style={[Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite, Styles.marginTop4]}>
-                                    <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                        <Image source={{ uri: goalSummaryData.icon }}
-                                            resizeMode="contain"
-                                            style={[Styles.heightWidth44]} />
+                            {
+                                (goalSummaryData != undefined) &&
+                                <View style={[Styles.paddingHorizontal16]}>
 
-                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.marginLeft8]}>
-                                            Life goal: {goalSummaryData.name}
+                                    {/* Goal name */}
+                                    <View style={[Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite, Styles.marginTop4]}>
+                                        <View style={[Styles.row, Styles.alignItemsCenter]}>
+                                            <Image source={{ uri: goalSummaryData?.icon }}
+                                                resizeMode="contain"
+                                                style={[Styles.heightWidth44]} />
+
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.marginLeft8]}>
+                                                Life goal: {goalSummaryData.name}
+                                            </Text>
+                                        </View>
+                                    </View>
+
+                                    {   // Processing-amount
+                                        (goalSummaryData.summary?.processing_amount != undefined && Number(goalSummaryData.summary?.processing_amount?.total) > 0) &&
+                                        <View style={[Styles.marginTop16]}>
+                                            <ProcessingAmountCard data={goalSummaryData.summary?.processing_amount} />
+                                        </View>
+                                    }
+
+                                    {/* summary card */}
+                                    <View style={[Styles.paddingVertical16]}>
+                                        <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                            Summary
                                         </Text>
                                     </View>
-                                </View>
 
-                                {   // Processing-amount
-                                    (goalSummaryData.summary?.processing_amount != undefined && Number(goalSummaryData.summary?.processing_amount?.total) > 0) &&
-                                    <View style={[Styles.marginTop16]}>
-                                        <ProcessingAmountCard data={goalSummaryData.summary?.processing_amount} />
-                                    </View>
-                                }
-
-                                {/* summary card */}
-                                <View style={[Styles.paddingVertical16]}>
-                                    <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                        Summary
-                                    </Text>
-                                </View>
-
-                                <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16]}>
-                                    <View style={[Styles.row]}>
-                                        <View style={[Styles.flexOne]}>
-                                            <Details label={'Invested'}
-                                                symbol={'₹'}
-                                                value={(goalSummaryData.summary.invested_amount).toFixed(2)} />
+                                    <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16]}>
+                                        <View style={[Styles.row]}>
+                                            <View style={[Styles.flexOne]}>
+                                                <Details label={'Invested'}
+                                                    symbol={'₹'}
+                                                    value={(goalSummaryData.summary.invested_amount).toFixed(2)} />
+                                            </View>
+                                            <View style={[Styles.flexOne]}>
+                                                <Details label={'Current'}
+                                                    symbol={'₹'}
+                                                    value={(goalSummaryData.summary.current_amount).toFixed(2)} />
+                                                {/* value={(68767.898).toFixed(2)} */}
+                                                {/* /> */}
+                                            </View>
                                         </View>
-                                        <View style={[Styles.flexOne]}>
-                                            <Details label={'Current'}
-                                                symbol={'₹'}
-                                                value={(goalSummaryData.summary.current_amount).toFixed(2)} />
-                                            {/* value={(68767.898).toFixed(2)} */}
-                                            {/* /> */}
-                                        </View>
-                                    </View>
-                                    <View style={[Styles.row, Styles.paddingTop16]}>
-                                        <View style={[Styles.flexOne]}>
-                                            {/* <Details label={'Total returns'}
+                                        <View style={[Styles.row, Styles.paddingTop16]}>
+                                            <View style={[Styles.flexOne]}>
+                                                {/* <Details label={'Total returns'}
                                                 // symbol={'₹'}
                                                 value={`${goalSummaryData.summary.returns_amount_text} ${goalSummaryData.summary.returns_percentage_text}`} /> */}
-                                            <View>
-                                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
-                                                    Total returns
-                                                </Text>
-                                                <View style={[Styles.row]}>
-                                                    <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop2, (Number(goalSummaryData.summary.returns_amount) > 0) ? [Styles.colorGreen] : (Number(goalSummaryData.summary.returns_amount) < 0) ? [Styles.colorTomatoRed] : [Styles.colorBlack]]}>
-                                                        {goalSummaryData.summary.returns_amount_text}{' '}
-                                                        <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4]}>
-                                                            ({(Number(goalSummaryData.summary.returns_amount) >= 0) && '+'}{goalSummaryData.summary.returns_percentage_text})
+                                                <View>
+                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
+                                                        Total returns
+                                                    </Text>
+                                                    <View style={[Styles.row]}>
+                                                        <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop2, (Number(goalSummaryData.summary.returns_amount) > 0) ? [Styles.colorGreen] : (Number(goalSummaryData.summary.returns_amount) < 0) ? [Styles.colorTomatoRed] : [Styles.colorBlack]]}>
+                                                            {goalSummaryData.summary.returns_amount_text}{' '}
+                                                            <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4]}>
+                                                                ({(Number(goalSummaryData.summary.returns_amount) >= 0) && '+'}{goalSummaryData.summary.returns_percentage_text})
+                                                            </Text>
                                                         </Text>
+                                                    </View>
+                                                </View>
+                                            </View>
+                                            <View style={[Styles.flexOne]}>
+                                                {/* <Details label={'XIRR'}
+                                                value={goalSummaryData.summary.xirr_text} /> */}
+                                                <View style={[Styles.flexOne]}>
+                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
+                                                        XIRR
+                                                    </Text>
+                                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (Number(goalSummaryData.summary.xirr > 0) ? Styles.colorGreen : Styles.colorRed)]}>
+                                                        {goalSummaryData.summary.xirr_text}
                                                     </Text>
                                                 </View>
                                             </View>
                                         </View>
-                                        <View style={[Styles.flexOne]}>
-                                            {/* <Details label={'XIRR'}
-                                                value={goalSummaryData.summary.xirr_text} /> */}
-                                            <View style={[Styles.flexOne]}>
-                                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
-                                                    XIRR
-                                                </Text>
-                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (Number(goalSummaryData.summary.xirr > 0) ? Styles.colorGreen : Styles.colorRed)]}>
-                                                    {goalSummaryData.summary.xirr_text}
+                                    </View>
+
+                                    {
+                                        // Active SIP list
+                                        (goalSummaryData.active_sip == true) &&
+                                        <>
+                                            <View style={[Styles.paddingVertical16]}>
+                                                <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                                    Active SIP's
                                                 </Text>
                                             </View>
+
+                                            <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16]}>
+                                                <MfActiveSip />
+                                            </View>
+                                        </>
+                                    }
+
+                                    {/* investment allocations list [Title] */}
+                                    <View style={[Styles.paddingVertical16]}>
+                                        <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                            Your investment allocations
+                                        </Text>
+                                    </View>
+
+                                    {/* investment allocations list */}
+                                    <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.marginBottom24]}>
+                                        <View style={[Styles.row, Styles.spaceBetween, Styles.flexOne, Styles.paddingVertical8, Styles.paddingHorizontal16]}>
+                                            <View style={[Styles.flex45]}>
+                                                <Title title={'Fund name'} />
+                                            </View>
+                                            <View style={[Styles.flex30, Styles.alignItemsCenter]}>
+                                                <Title title={'Weightage'} />
+                                            </View>
+                                            <View style={[Styles.flex30, Styles.alignItemsFlexEnd]}>
+                                                <Title title={'Cur.value'} />
+                                            </View>
                                         </View>
+                                        <FlatList data={goalSummaryData.funds}
+                                            showsHorizontalScrollIndicator={false}
+                                            keyExtractor={(item, i) => `key-${i}`}
+                                            overScrollMode={'never'}
+                                            renderItem={({ item, index }) => {
+                                                return (
+                                                    <View style={[Styles.row, Styles.flexOne, Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.alignItemsCenter]}>
+                                                        <View style={[Styles.flex45]}>
+                                                            <Text style={[Styles.fontSize12, Styles.lineHeight20, Styles.poppinsRegular, Styles.colorBlack]}>
+                                                                {item.scheme_name}
+                                                            </Text>
+                                                        </View>
+                                                        <View style={[Styles.flex30, Styles.alignItemsCenter, Styles.justifyCenter]}>
+                                                            <Text style={[Styles.fontSize12, Styles.lineHeight20, Styles.poppinsRegular, Styles.colorBlack]}>
+                                                                {item.allocation_text}
+                                                            </Text>
+                                                        </View>
+                                                        <View style={[Styles.flex30, Styles.alignItemsFlexEnd]}>
+                                                            <Text style={[Styles.fontSize12, Styles.lineHeight20, Styles.interMedium, Styles.colorBlack]}>
+                                                                {item.current_amount_text}
+                                                            </Text>
+                                                        </View>
+
+                                                    </View>
+                                                )
+                                            }} />
                                     </View>
                                 </View>
-
-                                {
-                                    // Active SIP list
-                                    (goalSummaryData.active_sip == true) &&
-                                    <>
-                                        <View style={[Styles.paddingVertical16]}>
-                                            <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                                Active SIP's
-                                            </Text>
-                                        </View>
-
-                                        <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16]}>
-                                            <MfActiveSip />
-                                        </View>
-                                    </>
-                                }
-
-                                {/* investment allocations list [Title] */}
-                                <View style={[Styles.paddingVertical16]}>
-                                    <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                        Your investment allocations
-                                    </Text>
-                                </View>
-
-                                {/* investment allocations list */}
-                                <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.marginBottom24]}>
-                                    <View style={[Styles.row, Styles.spaceBetween, Styles.flexOne, Styles.paddingVertical8, Styles.paddingHorizontal16]}>
-                                        <View style={[Styles.flex45]}>
-                                            <Title title={'Fund name'} />
-                                        </View>
-                                        <View style={[Styles.flex30, Styles.alignItemsCenter]}>
-                                            <Title title={'Weightage'} />
-                                        </View>
-                                        <View style={[Styles.flex30, Styles.alignItemsFlexEnd]}>
-                                            <Title title={'Cur.value'} />
-                                        </View>
-                                    </View>
-                                    <FlatList data={goalSummaryData.funds}
-                                        showsHorizontalScrollIndicator={false}
-                                        keyExtractor={(item, i) => `key-${i}`}
-                                        overScrollMode={'never'}
-                                        renderItem={({ item, index }) => {
-                                            return (
-                                                <View style={[Styles.row, Styles.flexOne, Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.alignItemsCenter]}>
-                                                    <View style={[Styles.flex45]}>
-                                                        <Text style={[Styles.fontSize12, Styles.lineHeight20, Styles.poppinsRegular, Styles.colorBlack]}>
-                                                            {item.scheme_name}
-                                                        </Text>
-                                                    </View>
-                                                    <View style={[Styles.flex30, Styles.alignItemsCenter, Styles.justifyCenter]}>
-                                                        <Text style={[Styles.fontSize12, Styles.lineHeight20, Styles.poppinsRegular, Styles.colorBlack]}>
-                                                            {item.allocation_text}
-                                                        </Text>
-                                                    </View>
-                                                    <View style={[Styles.flex30, Styles.alignItemsFlexEnd]}>
-                                                        <Text style={[Styles.fontSize12, Styles.lineHeight20, Styles.interMedium, Styles.colorBlack]}>
-                                                            {item.current_amount_text}
-                                                        </Text>
-                                                    </View>
-
-                                                </View>
-                                            )
-                                        }} />
-                                </View>
-                            </View>
-
+                            }
                             {/* manage SIP nav button */}
                             {/* <View style={[Styles.marginTop18, Styles.paddingHorizontal16]}>
                                 <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom14]} />
@@ -347,19 +355,22 @@ export default function InvestedGoalDetail(props) {
 
 
                         {/* redeem and invest button */}
-                        <View style={[Styles.row, Styles.paddingTop20, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
-                            <View style={[Styles.flexOne, Styles.paddingRight8, (goalSummaryData.summary?.current_amount < 1) && Styles.opacity48]}>
-                                <SecondaryButton label={'Redeem'}
-                                    isDisabled={(goalSummaryData.summary?.current_amount < 1)}  // Redeem button disabled if "current_amount" is less than 1
-                                    onPress={() => _handleRedeem()} />
-                            </View>
+                        {
+                            (goalSummaryData != undefined) &&
+                            <View style={[Styles.row, Styles.paddingTop20, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
+                                <View style={[Styles.flexOne, Styles.paddingRight8, (goalSummaryData.summary?.current_amount < 1) && Styles.opacity48]}>
+                                    <SecondaryButton label={'Redeem'}
+                                        isDisabled={(goalSummaryData.summary?.current_amount < 1)}  // Redeem button disabled if "current_amount" is less than 1
+                                        onPress={() => _handleRedeem()} />
+                                </View>
 
-                            <View style={[Styles.flexOne]}>
-                                <PrimaryButton label={"Invest more"}
-                                    isDisabled={false}
-                                    onPress={() => _handleInvest()} />
+                                <View style={[Styles.flexOne]}>
+                                    <PrimaryButton label={"Invest more"}
+                                        isDisabled={false}
+                                        onPress={() => _handleInvest()} />
+                                </View>
                             </View>
-                        </View>
+                        }
                     </>
             }
         </SafeAreaView>

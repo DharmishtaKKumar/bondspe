@@ -19,7 +19,7 @@ import Toast, { BaseToast, ErrorToast } from 'react-native-toast-message';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import CodePush from 'react-native-code-push';
 import * as Sentry from "@sentry/react-native";
-var codePush = require('react-native-code-push');
+// var codePush = require('react-native-code-push');
 import { OneSignal } from 'react-native-onesignal';
 import Config from 'react-native-config';
 
@@ -823,12 +823,15 @@ export default function App() {
         }
     }
 
-    // function codePush() {
-    //     codePush.sync({
-    //         updateDialog: false,
-    //         installMode: codePush.InstallMode.IMMEDIATE
-    //     })
-    // }
+    function _codePush() {
+        // console.log('code push ');
+        CodePush.sync({
+            updateDialog: false,
+            // installMode: codePush.installMod
+            installMode: CodePush.InstallMode.ON_NEXT_RESTART,
+            minimumBackgroundDuration: 30*60 // 30 minutes
+        })
+    }
 
 
     // Sentry.nativeCrash();     // intentionally making an error
@@ -878,7 +881,7 @@ export default function App() {
             _initializeOneSignal();
         }
 
-        codePush();
+        _codePush();
     }, []);
 
 

@@ -55,29 +55,7 @@ export default function Home() {
     const [kycData, setKycData] = useState([]);   // KYC status related data object
     const [basketData, setBasketData] = useState([]); // basket data
     const [investmentData, setInvestmentData] = useState(); // investment data
-
-    // function onSignIn(user) {
-    //     console.log('button, user', user);
-    //     crashlytics().log('Updating user count.');
-    //     try {
-    //         crashlytics().setUserId(user.uid),
-    //             crashlytics().setAttribute('userName', 'userName Value'),
-    //             crashlytics().setAttributes({
-    //                 role: 'admin',
-    //                 followers: '13',
-    //                 email: user.email,
-    //                 username: user.username,
-    //             })
-    //     } catch (err) {
-    //         crashlytics().recordError(err);
-    //         console.log(err);
-    //     }
-    // };
-
-    // useEffect(() => {
-    //     crashlytics().log('App mounted.');
-    // }, []);
-
+  
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
@@ -347,6 +325,8 @@ export default function Home() {
                 <TabHeader
                     notificationCount={NOTIFICATION_COUNT} />
 
+             
+
                 {
                     (pageLoading) ?
                         <View style={[Styles.flexGrowOne, Styles.center]}>
@@ -359,21 +339,6 @@ export default function Home() {
                             keyboardShouldPersistTaps={'always'}
                             contentContainerStyle={Styles.flexGrowOne}
                             showsVerticalScrollIndicator={false}>
-
-                            {/* <View>
-                                <Button
-                                    title="Sign In"
-                                    onPress={() =>
-                                        onSignIn({
-                                            uid: 'Aa0Bb1Cc2Dd3Ee4Ff5Gg6Hh7Ii8Jj9',
-                                            username: 'Joaquin Phoenix',
-                                            email: 'phoenix@example.com',
-                                            credits: 42,
-                                        })
-                                    }
-                                />
-                                <Button title="Test Crash" onPress={() => crashlytics().crash()} />
-                            </View> */}
 
 
                             {/* Header  -Banner || Investment-Summary-Card */}

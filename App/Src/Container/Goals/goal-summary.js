@@ -278,7 +278,7 @@ export default function GoalSummary(props) {
                                     </View>
 
                                     <View style={[Styles.paddingTop16, Styles.row, Styles.spaceBetween]}>
-                                        <View style={[Styles.flexOne]}>
+                                        <View>
                                             <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
                                                 Tenure:
                                                 <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlue]}>
@@ -289,7 +289,7 @@ export default function GoalSummary(props) {
                                                 </Text>
                                             </Text>
                                         </View>
-                                        <View style={[Styles.flexOne]}>
+                                        <View>
                                             <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
                                                 Lumpsum: {''}
                                                 <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.colorBlue, Styles.lineHeight28]}>

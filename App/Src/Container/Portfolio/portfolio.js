@@ -167,7 +167,6 @@ export default function Portfolio(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log('dashboard/get  ::=>', response);
 
             if (response.status_code == 200) {
                 _getHoldingData(typeId);
@@ -182,7 +181,6 @@ export default function Portfolio(props) {
             setPageLoadingStatus(false);
         } catch (err) {
             setPageLoadingStatus(false);
-            // console.log('err', err);
         }
     };
 
@@ -197,13 +195,11 @@ export default function Portfolio(props) {
 
         try {
             let response = await Service(get, api, params);
-            // console.log("HOLDING data  ||", { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
                 setHoldingData(data)
             } else {
                 setHoldingData([]);
-                // console.log('holdinding data', holdingData);
                 // if (response.status_code != 400) {
                 //     Toast.show({ type: 'failure', text1: response.message });
                 // }
@@ -211,7 +207,6 @@ export default function Portfolio(props) {
             setHoldingDataLoadingStatus(false);
         } catch (err) {
             setHoldingDataLoadingStatus(false);
-            // console.log('err', err);
         }
     };
 

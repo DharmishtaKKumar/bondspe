@@ -73,7 +73,7 @@ function InvestmentSummaryCard(props) {
                                 style={[Styles.fontSize24, Styles.paddingLeft2]} />
                         </View>
 
-                        <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.lineHeight24,{color: (Number(data?.returns_percentage) > 0) ? COLORS.GREEN : COLORS.TOMATO_RED}]}>
+                        <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.lineHeight24, { color: (Number(data?.returns_percentage) > 0) ? COLORS.GREEN : COLORS.TOMATO_RED }]}>
                             {data?.returns_amount_text}
                             <Text style={[(Number(data?.returns_percentage) > 0) ? Styles.colorGreen : (Number(data?.returns_percentage) < 0) ? Styles.colorTomatoRed : Styles.colorBlack]}>
                                 {` (${data?.returns_percentage_text})`}
@@ -86,7 +86,7 @@ function InvestmentSummaryCard(props) {
                         <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack]}>
                             XIRR
                         </Text>
-                        <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.colorBlack]}>
+                        <Text style={[Styles.interSemiBold, Styles.fontSize16, (data?.xirr > 0) ? Styles.colorBlack : Styles.colorTomatoRed]}>
                             {data?.xirr}%
                         </Text>
                     </View>

@@ -12,6 +12,7 @@ import { View, Text, SafeAreaView, ScrollView, TouchableOpacity, PermissionsAndr
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 import RNFetchBlob from 'rn-fetch-blob';
+import DeviceInfo from "react-native-device-info";
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -117,11 +118,17 @@ export default function Reports(props) {
 
     // handling permission
     const _checkPermission = async () => {
+        // let deviceVersion = DeviceInfo.getSystemVersion();
+        let deviceVersion = DeviceInfo.getSystemVersion();
         let permission_check = await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE);
-        if (permission_check == false) {
-            return _requestPermission();
+        if (deviceVersion >= 11) {
+            granted = PermissionsAndroid.RESULTS.GRANTED;
         } else {
-            return true;
+            if (permission_check == false) {
+                return _requestPermission();
+            } else {
+                return true;
+            }
         }
     }
 

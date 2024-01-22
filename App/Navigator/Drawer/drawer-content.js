@@ -7,7 +7,7 @@
  */
 
 import React, { Fragment, useEffect, useRef, useState, useContext } from 'react';
-import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, Linking } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useDrawerStatus } from '@react-navigation/drawer';
 import EncryptedStorage from 'react-native-encrypted-storage';
@@ -252,6 +252,7 @@ export default function DrawerContent({ navigation }) {
 
                     <View>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                         onPress={() => Linking.openURL('https://indexfundssahihai.com/terms')}
                             style={[Styles.marginTop58, Styles.marginLeft22]}>
                             <Text style={[Styles.fontSize12, Styles.poppinsRegular, Styles.underLine, Styles.colorSecondaryGrey]}>
                                 Terms & conditions
