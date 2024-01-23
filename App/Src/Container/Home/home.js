@@ -55,7 +55,7 @@ export default function Home() {
     const [kycData, setKycData] = useState([]);   // KYC status related data object
     const [basketData, setBasketData] = useState([]); // basket data
     const [investmentData, setInvestmentData] = useState(); // investment data
-  
+
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
@@ -325,7 +325,6 @@ export default function Home() {
                 <TabHeader
                     notificationCount={NOTIFICATION_COUNT} />
 
-             
 
                 {
                     (pageLoading) ?

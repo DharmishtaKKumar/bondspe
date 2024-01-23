@@ -121,6 +121,7 @@ export default function KycSummary(props) {
         let params = null;
         try {
             let response = await Service(is_get, api, params);
+            console.log('bhdcndjbcdjc', JSON.stringify(response));
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'GENERAL_KYC_INFO', data: response.data });
             } else {
@@ -134,6 +135,7 @@ export default function KycSummary(props) {
 
     async function _getSignUpProgressErrors() {
         let update_signup_progress = await _getSignupProgress();
+        console.log('update_signup_progress', update_signup_progress);
         // Handle - errors      // handling ERRORS
         let err_arr = update_signup_progress.data.step_detail.filter(item => item.error == true);
         let err_msg_arr = err_arr.length > 0 ? err_arr.map(item => item.message) : [];

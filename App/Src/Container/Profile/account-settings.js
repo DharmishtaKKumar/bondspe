@@ -58,23 +58,23 @@ export default function AccountSettings() {
 
 
     // focus input
-    const _getFocusInput = (focused) => {
-        console.log('focused ::=>', focused);
+    // const _getFocusInput = (focused) => {
+    //     console.log('focused ::=>', focused);
 
-        if (focused == 'old') {
-            oldPinRef.current.focus();
-            newPinRef.current.blur();
-            confirmPinRef.current.blur();
-        } else if (focused == 'new') {
-            oldPinRef.current.blur();
-            confirmPinRef.current.blur();
-            newPinRef.current.focus();
-        } else if (focused == 'confirm') {
-            newPinRef.current.blur();
-            oldPinRef.current.blur();
-            confirmPinRef.current.focus();
-        }
-    }
+    //     if (focused == 'old') {
+    //         oldPinRef.current.focus();
+    //         newPinRef.current.blur();
+    //         confirmPinRef.current.blur();
+    //     } else if (focused == 'new') {
+    //         oldPinRef.current.blur();
+    //         confirmPinRef.current.blur();
+    //         newPinRef.current.focus();
+    //     } else if (focused == 'confirm') {
+    //         newPinRef.current.blur();
+    //         oldPinRef.current.blur();
+    //         confirmPinRef.current.focus();
+    //     }
+    // }
 
     // handle update OTP
     const _handleOldPin = (status, data) => {
@@ -143,7 +143,7 @@ export default function AccountSettings() {
             setConfirmPinError('Please re-enter the new PIN for confirmation.');
             return false;
         } else if (newPin != confirmPin) {
-           setConfirmPinError ('The confirmed pin does not match with new pin.Check and retry again.');
+            setConfirmPinError('The confirmed pin does not match with new pin.Check and retry again.');
             return false;
         }
         return true;
@@ -188,7 +188,6 @@ export default function AccountSettings() {
 
     // API - Set pin 
     async function _updatePin() {
-        console.log('dcjdjducjdi');
         setApiLoading(true);
         Keyboard.dismiss();
         let get = false;
@@ -258,6 +257,7 @@ export default function AccountSettings() {
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
+                keyboardShouldPersistTaps={'always'}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
                 <ScrollView
@@ -277,6 +277,7 @@ export default function AccountSettings() {
                             <OTPInput
                                 label={"Enter your old PIN*"}
                                 isMultiple={true}
+                                onFocus={false}
                                 // id={'old'}
                                 // focusId={focusOldPin}
                                 // reference={oldPinRef}
