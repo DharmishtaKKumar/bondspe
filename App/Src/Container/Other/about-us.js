@@ -43,10 +43,7 @@ const TEAM_DATA = [
         post: 'Founder & CEO',
         image: require('../../../Assets/images/ceo.png')
     },
-
-]
-
-
+];
 
 export default function AboutUs() {
 
@@ -57,7 +54,6 @@ export default function AboutUs() {
     function _handleReferFriend() {
         navigation.navigate('refer');
     }
-
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
@@ -128,7 +124,6 @@ export default function AboutUs() {
                     <SectionTitle title={"Meet our team"} />
 
                     <View>
-
                         <FlatList data={TEAM_DATA}
                             bounces={false}
                             showsVerticalScrollIndicator={false}

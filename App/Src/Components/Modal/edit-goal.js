@@ -97,6 +97,11 @@ export default function EditGoalModal(props) {
         setTenure(step);
     }
 
+    //handling changing event in slider
+    function _handleChangeValue(value) {
+        setTenure(value);
+    }
+
     // handling radio button
     function _handleSelectItem(data) {
         setSipAmountError('');
@@ -218,7 +223,7 @@ export default function EditGoalModal(props) {
                                     step={1}
                                     showMinMaxLabel={true}
                                     onValuesChange={(value) => _handleSlider(value)}
-                                />
+                                    onValueVaries={(value) => _handleChangeValue(value)} />
                             </View>
 
                             {/* lumpsum radio button */}

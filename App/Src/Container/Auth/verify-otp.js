@@ -161,7 +161,6 @@ export default function VerifyOtp(props) {
 
         try {
             let response = await Service(get, api, params, token);
-            console.log('Verification Response :: ---- ', { params }, response);
             if (response.status_code == 200) {
                 let refresh_token = response.data.refresh_token;
                 try {
@@ -232,7 +231,7 @@ export default function VerifyOtp(props) {
                 <View style={[Styles.marginBottom24]}>
                     {/* terms */}
                     <View style={[Styles.alignItemsCenter, Styles.paddingTop20]}>
-                        <Text style={[Styles.width273, Styles.textAlignLeft, Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight16]}>
+                        <Text style={[Styles.width273, Styles.textAlignLeft, Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
                             I agree to the terms and conditions and privacy policy by verifying the OTP.
                         </Text>
                     </View>

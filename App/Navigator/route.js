@@ -18,7 +18,8 @@ import { createIconSetFromIcoMoon } from 'react-native-vector-icons';
 import Toast, { BaseToast, ErrorToast } from 'react-native-toast-message';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import CodePush from 'react-native-code-push';
-var codePush = require('react-native-code-push');
+import * as Sentry from "@sentry/react-native";
+// var codePush = require('react-native-code-push');
 import { OneSignal } from 'react-native-onesignal';
 import Config from 'react-native-config';
 
@@ -40,12 +41,14 @@ import { PersonalFinance, RiskAssessment, SelfEvaluation, RiskScore } from '../S
 import { AboutUs, Calculators, FAQ, Webview } from '../Src/Container/Other';
 import { HomeGoal, GoalSummary, CarGoal, EmergencyFund, KidsEducationGoal, Retirement } from '../Src/Container/Goals';
 import { Detail } from '../Src/Container/Basket';
+import { Update } from '../Src/Container/Other';
 
 // hide warnings
 LogBox.ignoreAllLogs();
 
 // import icomoon
 import icoMoonConfig from '../../App/Assets/icomoon/selection';
+import { Service } from '../Service';
 Icon = createIconSetFromIcoMoon(icoMoonConfig);
 
 // create auth context
@@ -70,7 +73,7 @@ export const toastConfig = {
                     <BaseToast {...props}
                         style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorGreen, Styles.backgroundColorToastGreen]}
                         contentContainerStyle={[Styles.paddingHorizontal16]}
-                        text1Style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.interMedium]}
+                        text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.interMedium]}
                         text1NumberOfLines={10}
                         renderTrailingIcon={() =>
                             <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.backgroundColorToastGreen, Styles.borderBottomRightRadius8, Styles.borderTopRightRadius8]}>
@@ -88,7 +91,7 @@ export const toastConfig = {
             <BaseToast {...props}
                 style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorRed, Styles.borderRightColorRed]}
                 contentContainerStyle={[Styles.backgroundColorToastRed, Styles.paddingVertical8]}
-                text1Style={[Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.interMedium]}
+                text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.interMedium]}
                 text1NumberOfLines={10}
                 renderTrailingIcon={() =>
                     <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.borderTopRightRadius8, Styles.borderBottomRightRadius8, Styles.backgroundColorToastRed]}>
@@ -339,8 +342,23 @@ function Unlock() {
     )
 }
 
+
+// Updation needed
+function Updation() {
+    return (
+        <Stack.Navigator headerShown='none'>
+            <Stack.Screen name='update'
+                component={Update}
+                options={{
+                    headerShown: false,
+                    gestureEnabled: true,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
+        </Stack.Navigator>
+    )
+}
+
 function SingIn() {
-    console.log('signin navigation');
     return (
         <Stack.Navigator headerShown='none'>
             <Stack.Group>
@@ -694,7 +712,12 @@ function SingIn() {
 
 
 export default function App() {
-
+    Sentry.init({
+        dsn: "https://989e3178b9dcef3bdbc6c0f53eeb3bcd@o302461.ingest.sentry.io/4506578570510336",
+        // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
+        // We recommend adjusting this value in production.
+        tracesSampleRate: 1.0,
+    });
     const [state, dispatch] = React.useReducer(
         (prevState, action) => {
             // console.log('k ==>', action.type, action.unlock, action.token, action)
@@ -703,6 +726,7 @@ export default function App() {
                     return {
                         ...prevState,
                         userToken: action.token,
+                        isUpdation: false,
                         isLoading: false,
                         loadingCompleted: true,
                         appInstallationStatus: action.appInstallationStatus,
@@ -714,6 +738,7 @@ export default function App() {
                         ...prevState,
                         userToken: action.token,
                         loadingCompleted: true,
+                        isUpdation: false,
                         isLoading: false,
                         appInstallationStatus: true,
                         isSignup: false,
@@ -735,13 +760,24 @@ export default function App() {
                         ...prevState,
                         userToken: action.token,
                         isLoading: false,
+                        isUpdation: false,
                         loadingCompleted: true,
                         appInstallationStatus: true,
                         isSignup: false,
                         unlock: action.unlock
 
                     };
-
+                case 'UPDATION':
+                    return {
+                        ...prevState,
+                        userToken: null,
+                        isLoading: false,
+                        isUpdation: true,
+                        loadingCompleted: true,
+                        appInstallationStatus: true,
+                        isSignup: false,
+                        unlock: false
+                    };
             }
         },
         {
@@ -762,7 +798,6 @@ export default function App() {
             dispatch({ type: 'UNLOCK', unlock: true, token: data });
         },
         signIn: async data => {
-            console.log('AuthContext signin!!!', data);
             let auth_token = await Store.getState().Reducer.USER_TOKEN;
             dispatch({ type: 'SIGN_IN', token: auth_token });
         },
@@ -777,6 +812,9 @@ export default function App() {
         }
     }), []);
 
+
+
+
     async function _clearAll() {
         try {
             await EncryptedStorage.removeItem("@ACCESS_TOKEN");
@@ -785,12 +823,18 @@ export default function App() {
         }
     }
 
-    // function codePush() {
-    //     codePush.sync({
-    //         updateDialog: false,
-    //         installMode: codePush.InstallMode.IMMEDIATE
-    //     })
-    // }
+    function _codePush() {
+        // console.log('code push ');
+        CodePush.sync({
+            updateDialog: false,
+            // installMode: codePush.installMod
+            installMode: CodePush.InstallMode.ON_NEXT_RESTART,
+            minimumBackgroundDuration: 30*60 // 30 minutes
+        })
+    }
+
+
+    // Sentry.nativeCrash();     // intentionally making an error
 
     // initializing onesignal
     const _initializeOneSignal = async () => {
@@ -801,6 +845,11 @@ export default function App() {
         //     await OneSignal.Notifications.requestPermission(true);
         // }
     }
+
+    useEffect(() => {
+        console.log('updation api ');
+        _getUpdateStatus();
+    }, []);
 
     useEffect(() => {
         const bootstrapAsync = async () => {
@@ -832,9 +881,32 @@ export default function App() {
             _initializeOneSignal();
         }
 
-        codePush();
+        _codePush();
     }, []);
 
+
+    // API - get updation status
+    async function _getUpdateStatus() {
+        let get = true;
+        let api = 'general/latest-version';
+        let params = null
+
+        try {
+            let response = await Service(get, api, params);
+            if (response.status_code == 200) {
+                if (Platform.OS === "android") {
+                    // console.log(' response.data.android_app_version', response.data.android, Config);
+                    if (Config.APP_VERSION_ANDROID < response.data.android) {
+                        dispatch({ type: 'UPDATION' });
+                    }
+                } else if (Config.APP_VERSION_IOS < response.data.ios) {
+                    dispatch({ type: 'UPDATION' });
+                }
+            };
+        } catch (err) {
+            console.log('Something went wrong while fetching data. ', err);
+        }
+    }
 
     return (
         <ReduxProvider store={Store}>
@@ -845,13 +917,16 @@ export default function App() {
                             (state.appInstallationStatus == null) ?
                                 <Introduction />
                                 :
+                                (state.isUpdation == true) ?
+                                    <Updation />
+                                    :
                                     (state.unlock == true) ?
                                         (state.userToken == null) ?
                                             <Login />
-                                        :
+                                            :
                                             <Unlock />
-                                :
-                                    <SingIn />
+                                        :
+                                        <SingIn />
                         )
                     }
                 </NavigationContainer>

@@ -42,12 +42,13 @@ export default function PersonalFinance() {
     const navigation = useNavigation();
     const isFocused = useIsFocused();
 
+    //useState variables
     const [apiLoading, setApiLoading] = useState(false);
     const [pageLoading, setPageLoadingStatus] = useState(true);
     const [questionData, setQuestionData] = useState([]);
     const [selectedAnswers, setSelectedAnswers] = useState([]);
     const [emergencyFundStatus, setEmergencyFundStatus] = useState(false);
-    const [emergencyTimePeriod, setEmergencyTimePeriod] = useState(1);
+    const [emergencyTimePeriod, setEmergencyTimePeriod] = useState('');
 
 
     // Callback  - initial_callback on screen_focused
@@ -78,6 +79,10 @@ export default function PersonalFinance() {
         }
         setSelectedAnswers([...selected_answers]);
     };
+
+    const _handleChangeValue = (value) => {
+        setEmergencyTimePeriod(Number(value))
+    }
 
     // Handle - on continue
     const _handleContinue = () => {
@@ -176,7 +181,8 @@ export default function PersonalFinance() {
                                 answer_id: 1
                             };
                             setEmergencyFundStatus(true);
-                            setEmergencyTimePeriod(item.answer);
+                            setEmergencyTimePeriod(item.config.min_max.default);
+
                         };
                     }
 
@@ -307,19 +313,20 @@ export default function PersonalFinance() {
                                                             Time period
                                                         </Text>
                                                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                                            {emergencyTimePeriod} {emergencyTimePeriod === 1 ? 'Month' : 'Months'}
+                                                            {emergencyTimePeriod ? emergencyTimePeriod : item.config.min_max.default} {emergencyTimePeriod === 1 ? 'Month' : 'Months'}
                                                         </Text>
                                                     </View>
 
                                                     <CustomerSlider
                                                         min={item.config.min_max.min}
                                                         max={item.config.min_max.max}
-                                                        values={[Number(emergencyTimePeriod)]}
+                                                        values={[Number(item.config.min_max.default)]}
                                                         // type={1}
                                                         sliderLength={CONSTANTS.Width295}
                                                         showMinMaxLabel={true}
                                                         step={1}
-                                                        onValuesChange={(value) => _handleSlider(value, item.question_id)} />
+                                                        onValuesChange={(value) => _handleSlider(value, item.question_id, item.config.min_max.config)}
+                                                        onValueVaries={(value) => _handleChangeValue(value)} />
                                                 </View>
                                             }
                                         </View>

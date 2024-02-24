@@ -80,7 +80,6 @@ export default function NotificationCard(props) {
                 )}
                 renderSectionHeader={({ section: { title } }, index) => (
                     <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.colorBlack, Styles.paddingVertical16]}>
-                        {/* {console.log(' renderSectionHeader::=>', title)} */}
                         {title}
                     </Text>
                 )}

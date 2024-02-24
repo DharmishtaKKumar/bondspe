@@ -17,8 +17,9 @@ import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from "../../Components/Header";
 import { _getProfile } from '../../../Helper';
 import { ActivityIndicators } from '../../Components/Activity-Indicator';
+import { ToastView } from '../../Components/Toast';
 
-
+// TO Do memo
 export default function ManageBank(props) {
 
     // useNavigation variable
@@ -27,8 +28,6 @@ export default function ManageBank(props) {
     // useState variable
     const [screenLoading, setScreenLoading] = useState(true);
     const [data, setData] = useState([]);
-
-
 
     // initial get bank data
     useEffect(() => {
@@ -57,7 +56,6 @@ export default function ManageBank(props) {
                 account_type: data.account_type_id,
                 joint_account: data.is_joint_account
             }
-
         });
     }
 
@@ -88,8 +86,9 @@ export default function ManageBank(props) {
                         </View>
 
                         <View style={[Styles.marginHorizontal16, Styles.marginTop16, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
-
+                            
                             <View style={[Styles.row, Styles.spaceBetween]}>
+                                {/* bank name */}
                                 <View>
                                     <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
                                         Bank name
@@ -98,9 +97,12 @@ export default function ManageBank(props) {
                                         {data.bank_name ? data.bank_name : '-'}
                                     </Text>
                                 </View>
+
+                                {/* edit link */}
                                 <View>
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                         style={[Styles.column, Styles.paddingTop8]}
+                                        hitSlop= {CONSTANTS.normalHitSlop}
                                         onPress={() => _handleEdit()}>
                                         <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlue]}>
                                             Edit
@@ -161,11 +163,13 @@ export default function ManageBank(props) {
                         </View>
 
                     </ScrollView>
-
                     :
                     <ActivityIndicators color={COLORS.PRIMARY_COLOR}
                         size={'small'} />
             }
+
+            {/* Toast view */}
+            <ToastView />
         </SafeAreaView>
     )
 }

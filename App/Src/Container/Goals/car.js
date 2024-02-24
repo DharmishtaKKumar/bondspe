@@ -86,6 +86,12 @@ export default function CarGoal(props) {
         setTenure(step);
     }
 
+    //handling changing event in slider
+    function _handleChangeValue(value) {
+        setTenure(value);
+        console.log('change value', value);
+    }
+
     // clear car cost error
     useEffect(() => {
         setCarCostError('');
@@ -151,7 +157,7 @@ export default function CarGoal(props) {
     async function _getGoalDetail(goalId) {
         try {
             let response = await _getGoal(goalId);
-            console.log('car data new ::=>', JSON.stringify(response));
+
             if (response.status_code == 200) {
                 let data = response.data;
                 setGoalData(data);
@@ -203,7 +209,7 @@ export default function CarGoal(props) {
         }
         try {
             let response = await _setGoal(params);
-            // console.log('response...', {params}, JSON.stringify(response));
+
             if (response.status_code == 200) {
                 setApiLoading(false);
                 navigation.navigate('goalSummary', { goal_id: goalId, min_tenure: minTenure, max_tenure: maxTenure });
@@ -290,7 +296,8 @@ export default function CarGoal(props) {
                                             sliderLength={CONSTANTS.Width295}
                                             step={1}
                                             showMinMaxLabel={true}
-                                            onValuesChange={(value) => _handleSlider(value, 1)} />
+                                            onValuesChange={(value) => _handleSlider(value, 1)}
+                                            onValueVaries={(value) => _handleChangeValue(value, 1)} />
                                     </View>
 
                                     {/* inflation selection radio button */}

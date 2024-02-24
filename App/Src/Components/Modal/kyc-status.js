@@ -43,7 +43,6 @@ export default function KYCStatusModal(props) {
             setVisible(false);
             navigation.popToTop();
             // navigation.navigate('home');
-            // console.log('navigation for update');
         }
         props.onSelect();
     }

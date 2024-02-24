@@ -18,6 +18,17 @@ buildscript {
     }
     dependencies {
         classpath("com.android.tools.build:gradle")
+        classpath 'com.google.gms:google-services:4.3.10'
         classpath("com.facebook.react:react-native-gradle-plugin")
+        classpath 'com.google.firebase:firebase-crashlytics-gradle:2.7.1'
+  
     }
+    
+    // plugins {
+    //     id("com.android.application") version "7.3.0" apply false
+    // // ...
+
+    // // Add the dependency for the Google services Gradle plugin
+    // id("com.google.gms.google-services") version "4.4.0" apply false
+    // }
 }

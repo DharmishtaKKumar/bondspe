@@ -31,12 +31,12 @@ export default function FAQ(props) {
     //navigation 
     const navigation = useNavigation();
 
+    //useState variable
     const [selectedChip, setSelectedChip] = useState(null);
 
     // Handle - select chip item
     const _handleChipSelection = (item) => {
         setSelectedChip(item.id);
-        // console.log('selectedChip ||', item);
     };
 
     return (

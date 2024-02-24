@@ -86,6 +86,12 @@ export default function KidsEducationGoal(props) {
         setTenure(step);
     }
 
+    //handling changing event in slider
+    function _handleChangeValue(value) {
+        setTenure(value);
+        console.log('change value', value);
+    }
+
     // clear eduction cost error
     useEffect(() => {
         setEducationCostError('');
@@ -153,7 +159,7 @@ export default function KidsEducationGoal(props) {
         try {
             let response = await _getGoal(goalId);
             if (response.status_code == 200) {
-                console.log('_getGoalDetails ::=>', JSON.stringify(response));
+
                 let data = response.data;
                 setGoalData(data);
                 if (Object.keys(data.user_configured).length != 0) {
@@ -295,7 +301,8 @@ export default function KidsEducationGoal(props) {
                                             sliderLength={CONSTANTS.Width295}
                                             step={1}
                                             showMinMaxLabel={true}
-                                            onValuesChange={(value) => _handleSlider(value, 1)} />
+                                            onValuesChange={(value) => _handleSlider(value, 1)}
+                                            onValueVaries={(value) => _handleChangeValue(value, 1)} />
                                         {/* gender */}
                                     </View>
                                     <RadioGroup

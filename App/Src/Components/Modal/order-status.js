@@ -21,13 +21,14 @@ export default function OrderStatusModal(props) {
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
     const [image, setImage] = useState('');
+    const [sipDate, setSipDate] = useState(props.date);
+    const [suffixes, setSuffixes] = useState(props.suffixe);
 
 
     // handle  modal
     function _handleModal(val) {
         props.onClose(val);
     }
-
 
     // initial set data
     useEffect(() => {
@@ -59,8 +60,8 @@ export default function OrderStatusModal(props) {
                 setImage(require('../../../Assets/images/failed.png'));
                 break;
             case 6:     // order place success without payment (sip from next month)
-                setTitle('Order successful');
-                setDescription(`SIP scheduled successfully`);
+                setTitle('SIP configured successfully');
+                setDescription(`You have successfully configured SIP ${sipDate}${suffixes} successfully`);
                 setImage(require('../../../Assets/images/success.png'));
                 break;
             default:

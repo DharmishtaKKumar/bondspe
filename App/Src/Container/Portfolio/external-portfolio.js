@@ -92,7 +92,6 @@ export default function ExternalFundsModal(props) {
             setApiLoading(false);
             // console.log('api error', error);
         }
-
     }
 
     return (
@@ -102,7 +101,6 @@ export default function ExternalFundsModal(props) {
             <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} />
 
             <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-
                 <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
                     <View style={[Styles.row, Styles.spaceBetween, Styles.padding16]}>
 

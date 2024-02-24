@@ -28,12 +28,12 @@ export default function PortfolioCard(props) {
 
     useEffect(() => {
         setPortfolio(props.portfolio);
-        console.log('portfolio', props.portfolio);
     }, []);
 
     // handle fund card
     function _handlePortfolioCard(type, data) {
-        props.onPress(type, data);
+        (data.current_amount != 0) &&
+            props.onPress(type, data);
     }
 
     // INLINE COMPONENT for the card details
@@ -76,7 +76,7 @@ export default function PortfolioCard(props) {
                             (props.sub_value) &&
                             <Text style={[Styles.fontSize12, Styles.poppinsSemiBold, Styles.lineHeight26, value_color]}>
                                 {'  '}
-                                ({(props.sub_value > 0) ? '+' : '-'} {props.sub_value}%)
+                                ({(props.sub_value > 0) && '+'} {props.sub_value}%)
                             </Text>
                         }
                     </Text>
@@ -116,10 +116,14 @@ export default function PortfolioCard(props) {
                             {portfolio.name}
                         </Text>
                     </View>
-                    <View style={[Styles.paddingLeft40]}>
-                        <Icon name={'back-arrow'}
-                            style={[Styles.transForm180, Styles.colorBlack]} />
-                    </View>
+                    {
+                        (portfolio.current_amount != 0) &&
+                        <View style={[Styles.paddingLeft40]}>
+                            <Icon name={'back-arrow'}
+                                style={[Styles.transForm180, Styles.colorBlack]} />
+                        </View>
+                    }
+
                 </View>
 
                 {/* portfolio type */}
@@ -136,11 +140,11 @@ export default function PortfolioCard(props) {
                     <Details
                         title={'Current'}
                         symbol={`₹`}
-                        value={_formatToRupees(portfolio.current_amount)} />
+                        value={portfolio.current_amount} />
                     <Details
                         title={'Invested'}
                         symbol={`₹`}
-                        value={_formatToRupees(portfolio.invested_amount)} />
+                        value={portfolio.invested_amount} />
                 </View>
 
                 {/* return and xirr */}

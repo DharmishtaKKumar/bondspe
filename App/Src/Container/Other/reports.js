@@ -7,12 +7,12 @@
     Version:V1.1
 */
 
-
 import React, { useState, useRef, Fragment } from "react";
 import { View, Text, SafeAreaView, ScrollView, TouchableOpacity, PermissionsAndroid, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 import RNFetchBlob from 'rn-fetch-blob';
+import DeviceInfo from "react-native-device-info";
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -22,7 +22,6 @@ import Accordion from 'react-native-collapsible/Accordion';
 import { DateRangePicker } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { Service } from "../../../Service";
-
 
 // Report details data
 const REPORT_DETAILS = [
@@ -66,7 +65,6 @@ export default function Reports(props) {
         }
     };
 
-
     // handle scroll
     const _handleScroll = (event) => {
         let { y } = event.nativeEvent.contentOffset;
@@ -75,7 +73,6 @@ export default function Reports(props) {
 
     // handle start date
     const _handleStartDate = (start_date) => {
-        // console.log('startDate')
         setStartDate(start_date);
     }
 
@@ -100,7 +97,6 @@ export default function Reports(props) {
 
     // dates validation
     const validateFields = (data) => {
-        console.log('data :;=>', data);
         const start_date = new Date(startDate);
         const end_date = new Date(endDate);
         if (data.id != 3) {
@@ -122,18 +118,23 @@ export default function Reports(props) {
 
     // handling permission
     const _checkPermission = async () => {
+        // let deviceVersion = DeviceInfo.getSystemVersion();
+        let deviceVersion = DeviceInfo.getSystemVersion();
         let permission_check = await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE);
-        if (permission_check == false) {
-            return _requestPermission();
+        if (deviceVersion >= 11) {
+            granted = PermissionsAndroid.RESULTS.GRANTED;
         } else {
-            return true;
+            if (permission_check == false) {
+                return _requestPermission();
+            } else {
+                return true;
+            }
         }
     }
 
     // request permission
     const _requestPermission = async () => {
         let permission_request = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE);
-        // console.log('permission_request |', permission_request);
         if (permission_request == 'granted' || permission_request == 'unavailable') {
             return true;
         } else {

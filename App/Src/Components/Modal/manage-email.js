@@ -102,9 +102,7 @@ export default function ManageEmailModal(props) {
     // handle send otp
     function _handleSendOtp(type) {
         setEmailError('');
-        console.log('type', type);
         if (type == 1 && validEmail != true) {
-            console.log('valid email id :=>', validEmail);
             setEditButtonStatus(true);
             _emailOtp('null');
         } else if (validEmail == true) {
@@ -129,7 +127,6 @@ export default function ManageEmailModal(props) {
 
     // handle resend otp
     function _handleResendOtp(type) {
-        console.log('type....resend', type);
         if (second == 0) {
             _emailOtp('RESEND');
             setOtp('');
@@ -160,7 +157,8 @@ export default function ManageEmailModal(props) {
         } else if (otpRequested.current == false) {
             setEmailError('Send OTP to verify Email');
             return false;
-        } else if (otp.length == 0 && editButtonStatus == false) {
+        } else if (otp.length == 0) {
+            // else if (otp.length == 0 && editButtonStatus == false) {
             setOtpError('OTP is required');
             setTimeout(() => {
                 if (otpRef.current) {
@@ -213,7 +211,6 @@ export default function ManageEmailModal(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log('response......', response);
             if (response.status_code == 200) {
                 if (type == 'null') {
                     _showOtpInput();
@@ -236,7 +233,6 @@ export default function ManageEmailModal(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log('otp response', response);
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
                 if (props.type == 1) {
@@ -294,32 +290,33 @@ export default function ManageEmailModal(props) {
                                 numberOfLines={2}>
                                 Email verification is required to receive updates on the order status.
                             </Text>
-                        
-                                <CustomTextInput id={'email'}
-                                    placeholder={'johndoe@gmail.com'}
-                                    value={email}
-                                    focusId={focusId}
-                                    editable={editButtonStatus == false}
-                                    inputRef={emailRef}
-                                    autoCapitalize={'none'}
-                                    placeholderTextColor={COLORS.LIGHT_GREY}
-                                    keyboardType={'email-address'}
-                                    secureTextEntry={false}
-                                    autoCompleteType={'off'}
-                                    selectionColor={COLORS.GREY}
-                                    error={emailError}
-                                    maxLength={null}
-                                    validInput={false}
-                                    inputButton={validEmail != true}
-                                    buttonType={(editButtonStatus == false) ? 1 : 2}
-                                    // disableButton={otpSend}
-                                    onEndEditing={() => _onBlurAnimation()}
-                                    onFocus={() => _onFocusAnimation('email')}
-                                    onSubmitEditing={() => { _handleSendOtp((editButtonStatus == false) ? 1 : 2) }}
-                                    onSendOtp={_handleSendOtp}
-                                    onChangeText={value => {
-                                        setEmail(value);
-                                    }} />
+
+                            <CustomTextInput id={'email'}
+                                placeholder={'johndoe@gmail.com'}
+                                value={email}
+                                focusId={focusId}
+                                editable={editButtonStatus == false}
+                                inputRef={emailRef}
+                                autoCapitalize={'none'}
+                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                keyboardType={'email-address'}
+                                secureTextEntry={false}
+                                autoCompleteType={'off'}
+                                selectionColor={COLORS.GREY}
+                                error={emailError}
+                                maxLength={null}
+                                caretHidden = {false}
+                                validInput={false}
+                                inputButton={validEmail != true}
+                                buttonType={(editButtonStatus == false) ? 1 : 2}
+                                // disableButton={otpSend}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onFocus={() => _onFocusAnimation('email')}
+                                onSubmitEditing={() => { _handleSendOtp((editButtonStatus == false) ? 1 : 2) }}
+                                onSendOtp={_handleSendOtp}
+                                onChangeText={value => {
+                                    setEmail(value);
+                                }} />
 
                             {
                                 (otpPressed && editButtonStatus == true) &&

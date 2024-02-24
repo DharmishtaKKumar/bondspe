@@ -83,7 +83,6 @@ export default function Detail(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            // console.log('basket details???', params, JSON.stringify(response));
             if (response.status_code == 200) {
                 setBasketData(response.data);
                 setApiLoading(false);

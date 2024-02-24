@@ -97,7 +97,6 @@ function Funds(props) {
     useEffect(() => {
         if (pageNum > 1) {
             if (fetchDataRef.current == false && searchEnabled.current == false && searchResult.length == 0) {
-                console.log('function 1');
                 _getExploreFundList();
             } else if ((searchEnabled.current == true) && (searchQuery.length > 0) && (searchResult.length > 0)) {
                 _handleSearch();
@@ -109,7 +108,6 @@ function Funds(props) {
     useEffect(() => {
         if (amcFilterSelection.length > 0 || categoryFilterSelection.length > 0) {
             pageRef.current = 1;
-            console.log('function 2');
             _getExploreFundList();
         };
 
@@ -139,7 +137,6 @@ function Funds(props) {
             setPageNum(1);
             fundData.length = 0;
             setFundData([]);
-            console.log('function 3');
             pageRef.current = 1;
             _getExploreFundList();
 
@@ -241,9 +238,7 @@ function Funds(props) {
         try {
             let response = await Service(is_get, api, params, auth_token);
 
-
-            console.log('explore funds list  ::=>', params);
-
+            console.log('dnchdbcdhjdjc', params, JSON.stringify(response));
             fetchDataRef.current = false;
             initialRender.current = false;
 
@@ -278,15 +273,14 @@ function Funds(props) {
 
         try {
             let response = await Service(is_get, api, params, auth_token);
-            // console.log('!!!! _handleSearch Search???', { params }, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 if ((pageNum > 1) && (searchResult.length > 0)) {
                     setSearchResult(searchResult.concat(response.data.funds));
-                  
+
                 } else {
                     setSearchResult([...response.data.funds]);
-                
+
                 };
 
                 setApiLoading(false);

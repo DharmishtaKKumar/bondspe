@@ -35,7 +35,6 @@ function OrderFilterModal(props) {
     useEffect(() => {
         let final_data = [];
         let order_status = props.orderType;
-        console.log('order_status ::=>',props.orderType);
         order_status.forEach((element) => {
             if (element != null) {
                 final_data.push(element);
@@ -52,7 +51,6 @@ function OrderFilterModal(props) {
     useEffect(() => {
         let final_data = [];
         let payment_status = props.paymentStatus;
-        console.log('payment data ::=>',props.paymentStatus);
         payment_status.forEach((element) => {
             if (element != null) {
                 final_data.push(element);
@@ -139,7 +137,6 @@ function OrderFilterModal(props) {
     function _handleApplyButton() {
         props.onChangeFilter(selectedPayment, orderType);
         props.onClose();
-        console.log('onChangeFilter', selectedPayment, orderType);
     }
 
     return (

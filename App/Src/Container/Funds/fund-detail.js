@@ -240,7 +240,7 @@ function FundDetail(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params, auth_token);
-            // console.log('response | _getFundDetail', JSON.stringify(response.data));
+
             if (response.status_code == 200) {
                 setFundData(response.data);
                 setFundManager(response.data.fund_manager);
@@ -263,7 +263,7 @@ function FundDetail(props) {
 
     }
 
-    // get fund performance
+    //API - get fund performance
     async function _getFundPerformance(id) {
         let is_get = false;
         let api = 'fund/performance';
@@ -275,7 +275,7 @@ function FundDetail(props) {
         try {
             setChartLoading(true);
             let response = await Service(is_get, api, params, auth_token);
-            // console.log('response', response)
+
             if (response.status_code == 200) {
                 setChartData(response.data);
             } else {
@@ -589,7 +589,7 @@ function FundDetail(props) {
                                             <FundDetail title={`NAV (${fundData.nav_date})`}
                                                 symbol={`₹`}
                                                 type={1}
-                                                value={fundData.nav} />
+                                                value={(fundData.nav).toFixed(2)} />
                                             <FundDetail title={'Fund size'}
                                                 symbol={`₹`}
                                                 type={1}

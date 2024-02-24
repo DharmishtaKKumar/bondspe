@@ -69,6 +69,7 @@ export default function CreateTicket(props) {
         Toast.show({ type: 'failure', text1: error });
     }
 
+    //handling validation
     const _validate = () => {
         if (subject.length == 0) {
             setSubjectError('Please give the subject');
@@ -85,18 +86,18 @@ export default function CreateTicket(props) {
         return true;
     }
 
+    //file selection
     function _handleFileSelect(data) {
-        console.log('data', data);
         setImage(data);
     }
 
+    //handling primary button
     const _handlePrimaryButton = () => {
         Keyboard.dismiss();
         const is_valid = _validate();
         if (is_valid) {
             setApiLoading(true);
             _newTicket();
-
         }
     }
 
@@ -114,7 +115,6 @@ export default function CreateTicket(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('list ticket response', response, params);
             if (response.status_code == 200) {
                 setNewTicket(response.data);
                 Toast.show({ type: 'success', text1: response.message });
@@ -179,8 +179,7 @@ export default function CreateTicket(props) {
                                     error={subjectError}
                                     onChangeText={value => {
                                         setSubject(value);
-                                    }}
-                                />
+                                    }}/>
 
                                 <CustomTextInput id={'summary'}
                                     type={1}
@@ -190,7 +189,7 @@ export default function CreateTicket(props) {
                                     autoCapitalize='sentence'
                                     focusId={focusId}
                                     inputRef={summaryRef}
-                                    placeholderTextColor={COLORS.LITE_LIGHT_GREY}
+                                    placeholderTextColor={COLORS.LAVENDER_GREY}
                                     onFocus={() => _onFocusAnimation('summary')}
                                     onEndEditing={() => _onBlurAnimation()}
                                     onSubmitEditing={() => summaryRef.current.focus()}
@@ -199,8 +198,7 @@ export default function CreateTicket(props) {
                                     error={summaryError}
                                     onChangeText={value => {
                                         setSummary(value);
-                                    }}
-                                />
+                                    }}/>
                             </View>
 
                             <View style={[Styles.marginBottom32]}>

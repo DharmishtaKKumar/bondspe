@@ -79,7 +79,6 @@ export default function NomineeDetail(props) {
 
 
     useEffect(() => {
-        // console.log('this is sign up data ::=>', SIGNUP_PROGRESS_DATA);
         if (optInNominee === 1) {
             if (NOMINEE_DATA != null && NOMINEE_DATA.length > 0) {
                 setNomineeData([...NOMINEE_DATA]);
@@ -136,7 +135,6 @@ export default function NomineeDetail(props) {
         temp_data[index] = data;
 
         setNomineeData([...temp_data]);
-        // console.log('temp_data:: ',temp_data)
     };
 
     // const handle pan
@@ -148,7 +146,6 @@ export default function NomineeDetail(props) {
         let validation_status = false;
 
         for (let i = 0; i < (local_nominees.length); i++) {
-            // console.log('Item :: ',local_nominees[i])
             const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
             nominee_errors = {};
 
@@ -156,6 +153,11 @@ export default function NomineeDetail(props) {
                 nominee_errors = {
                     index: i,
                     name: 'Name is required'
+                };
+            } else if (local_nominees[i]['name'].length < 2) {
+                nominee_errors = {
+                    index: i,
+                    name: 'Name should atleast contain 2 letters'
                 };
             } else if (local_nominees[i]['relation_id'] == null) {
                 nominee_errors = {
@@ -183,6 +185,11 @@ export default function NomineeDetail(props) {
                             nominee_errors = {
                                 index: i,
                                 guardianName: 'Guardian name is required'
+                            }
+                        } else if (((local_nominees[i]['guardian_name'].length <= 2))) {
+                            nominee_errors = {
+                                index: i,
+                                guardianName: 'Name should contain atleast 2 letters'
                             }
                         } else if ((local_nominees[i]['guardian_relationship_id'] == null) || (local_nominees[i]['guardian_relationship_id'].length == 0)) {
                             nominee_errors = {
@@ -214,10 +221,8 @@ export default function NomineeDetail(props) {
                 nominee_validation.push(nominee_errors);
             };
         }
-        // console.log('nominee_validation:: ',nominee_validation)
         validation_status = (nominee_validation.length === 0);
         setNomineeErrors(nominee_validation);
-        // console.log('nominee_validation ||', nominee_validation);
         return validation_status;
     }
 
@@ -264,7 +269,6 @@ export default function NomineeDetail(props) {
 
     // API - update Nominee details
     async function _updateNominee() {
-        console.log('this is nominee api')
 
         let nominee_list = (optInNominee === 1) ? nomineeData : [];
 
@@ -277,7 +281,6 @@ export default function NomineeDetail(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('responsee nomineee',{params}, JSON.stringify(response))
 
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
@@ -287,7 +290,7 @@ export default function NomineeDetail(props) {
                 } else {
                     navigation.navigate('ipvScreen', { otp: response.data.otp });
                 }
-                
+
             } else {
                 // 401
                 Toast.show({ type: 'failure', text1: response.message });
@@ -397,11 +400,11 @@ export default function NomineeDetail(props) {
 
                 {/* save and continue  */}
                 <View style={[Styles.marginBottom24, Styles.paddingHorizontal16, Styles.marginTop8]}>
-                        <PrimaryButton label={(is_kyc_complaint) ? 'Submit' : 'Save & continue'}
-                            loading={apiLoading}
-                            isDisabled={false}
-                            onPress={_proceedToSave} />
-                    </View>
+                    <PrimaryButton label={(is_kyc_complaint) ? 'Submit' : 'Save & continue'}
+                        loading={apiLoading}
+                        isDisabled={false}
+                        onPress={_proceedToSave} />
+                </View>
             </KeyboardAvoidingView>
 
             {/* kyc status modal */}

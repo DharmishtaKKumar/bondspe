@@ -58,7 +58,6 @@ export default function Signup(props) {
         })
 
         return subscribe;
-        console.log('login flow ::=>', loginFlow);
     }, [isFocused]);
 
 
@@ -141,17 +140,14 @@ export default function Signup(props) {
             type: null  // 'RESEND' -For resend OTP,   'null' -For normal flow
         };
 
-        console.log('params,,,,', params);
         try {
             let response = await Service(get, api, params, token, true);
-            console.log('auth/get-signin-otp :;=>', response, params);
 
             if (response.status_code == 200) {
-                console.log('type ....', type);
                 if (type == 'loginflow') {
                     navigation.navigate('verifyotp', { type: 2, phone: phone, isLogin: false, isReset: false });
                 } else {
-                    navigation.navigate('verifyotpreset', { type: 2, phone: phone, isLogin: false, isReset: false });
+                    navigation.navigate('verifyotp', { type: 2, phone: phone, isLogin: false, isReset: false });
                 }
 
 

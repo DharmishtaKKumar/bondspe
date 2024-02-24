@@ -7,7 +7,7 @@
 */
 
 
-import React, { Fragment } from 'react';
+import React, { Fragment, useState } from 'react';
 import { View, Text, FlatList, TouchableOpacity } from 'react-native';
 
 
@@ -44,8 +44,11 @@ const AMOUNT_DATA = [
 
 export default function AmountChip(props) {
 
+    const [selectedAmt, setSelectedAmt] = useState()
+
     // handle selected amount 
     function _handleSelectedAmount(amount) {
+        setSelectedAmt(amount);
         props.onSelectAmount(amount);
     }
 
@@ -65,8 +68,8 @@ export default function AmountChip(props) {
                     return (
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity} style={[Styles.marginBottom16]}
                             onPress={() => { _handleSelectedAmount(item.amount) }}>
-                            <View style={[Styles.borderWidth2, Styles.borderRadius8, Styles.borderColorBlue, Styles.marginRight8]}>
-                                <Text style={[Styles.interMedium, Styles.fontSize14, Styles.lineHeight19, Styles.colorBlue, Styles.paddingHorizontal12, Styles.paddingVertical8]}>
+                            <View style={[Styles.borderWidth2, Styles.borderRadius8, (item.amount == selectedAmt) ? Styles.borderColorBlue : Styles.borderColorLiteLightGrey, Styles.marginRight8]}>
+                                <Text style={[Styles.interMedium, Styles.fontSize14, Styles.lineHeight19, (item.amount == selectedAmt) ? Styles.colorBlue : Styles.colorLiteLightGrey, Styles.paddingHorizontal12, Styles.paddingVertical8]}>
                                     ₹{' '}
                                     <Text style={[Styles.poppinsRegular]}>
                                         {_amountInWords(item.amount)}
