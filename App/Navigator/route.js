@@ -795,12 +795,7 @@ export default function App() {
             refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
             dispatch({ type: 'UNLOCK', unlock: true, token: refresh_token });
         },
-<<<<<<< HEAD
         signIn: async data => {
-=======
-        signIn: async () => {
-            // console.log('AuthContext signin!!!', data);
->>>>>>> origin/sampath-dev
             let auth_token = await Store.getState().Reducer.USER_TOKEN;
             dispatch({ type: 'SIGN_IN', token: auth_token });
         },
