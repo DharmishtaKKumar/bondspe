@@ -28,7 +28,6 @@ export default function TaxProof(props) {
     // initial data 
     useEffect(() => {
         setData(props.data);
-        // console.log('props data ::=>',props.data);
     }, [props.data]);
 
     // initial selected id

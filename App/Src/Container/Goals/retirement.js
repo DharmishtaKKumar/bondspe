@@ -132,7 +132,7 @@ export default function Retirement(props) {
     }
 
     const _closeCorpusModal = (status, corpusVal, ageTenure, retireTenure, expenses) => {
-        // console.log('corpus', corpusVal, ageTenure, retireTenure, expenses);
+
         if (status) {
             let amount = Number(corpusVal).toFixed();
             setCurrentAge(ageTenure);
@@ -162,16 +162,14 @@ export default function Retirement(props) {
     async function _getGoalDetail(goalId) {
         try {
             let response = await _getGoal(goalId);
-            // console.log('response', response);
+
             if (response.status_code == 200) {
                 let data = response.data;
-                console.log('retirement details ::=>', JSON.stringify(data));
                 setGoalData(data);
                 if (Object.keys(data.user_configured).length != 0) {
                     setLumpsumAmount(data.user_configured.lumpsum);
-                    console.log('user configure ::=>',)
-
                 }
+                
                 if (Object.keys(data.admin_configured).length != 0) {
                     setSelectInflation((data.admin_configured.meta_data.inflation_rate == 6) ? 1 : 2);
                     setAdminConfigData(data.admin_configured.meta_data);

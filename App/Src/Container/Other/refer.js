@@ -17,6 +17,7 @@ import { CustomHeader } from "../../Components/Header";
 
 export default function Refer() {
 
+    //handle whats app link
     async function _openUrl() {
         let url = `whatsapp://send?phone=${+91987654321}&text=${''}`
         let indexFund_url = 'https://evoqins.com/'
@@ -36,7 +37,6 @@ export default function Refer() {
                 message:
                     'need to add link here'
             });
-            console.log('result ::=>', result);
 
         } catch (error) {
             Alert.alert(error.message);

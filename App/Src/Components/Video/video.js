@@ -15,7 +15,6 @@ import MultiSlider from "@ptomasroos/react-native-multi-slider";
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { CustomerSlider } from "../FormElement";
 
 const VideoCard = (props, tempref) => {
 

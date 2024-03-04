@@ -45,7 +45,6 @@ export default function KycSummary(props) {
     // get initial data
     useEffect(() => {
         // setApiLoading(true);
-        console.log('SIGNUP_PROGRESS_DATA ::=>', SIGNUP_PROGRESS_DATA);
         _getGeneralData();  // API call for common data for dropdown and radio-buttons
     }, []);
 
@@ -53,7 +52,6 @@ export default function KycSummary(props) {
         const subscribe = navigation.addListener('focus', () => {
             setApiLoading(true);
             _getSignUpProgressErrors();
-            // console.log('props.route.params.status |', props.route.params.status);
         })
         return subscribe;
     }, [isFocused]);
@@ -123,7 +121,7 @@ export default function KycSummary(props) {
         let params = null;
         try {
             let response = await Service(is_get, api, params);
-            // console.log("GENERAL_KYC_INFO ", JSON.stringify(response));
+            console.log('bhdcndjbcdjc', JSON.stringify(response));
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'GENERAL_KYC_INFO', data: response.data });
             } else {
@@ -137,7 +135,7 @@ export default function KycSummary(props) {
 
     async function _getSignUpProgressErrors() {
         let update_signup_progress = await _getSignupProgress();
-        // console.log("update_signup_progress ||", JSON.stringify(update_signup_progress));
+        console.log('update_signup_progress', update_signup_progress);
         // Handle - errors      // handling ERRORS
         let err_arr = update_signup_progress.data.step_detail.filter(item => item.error == true);
         let err_msg_arr = err_arr.length > 0 ? err_arr.map(item => item.message) : [];

@@ -130,6 +130,7 @@ export default function Profile(props) {
 
 
                         <View style={[Styles.marginTop4]}>
+                            {/* personal details */}
                             <LinearGradient colors={['#E2E3FF', '#EADEFF']}
                                 style={[Styles.borderRadius16, Styles.marginHorizontal16]}>
                                 <View style={[Styles.paddingVertical16, Styles.paddingHorizontal16]}>
@@ -166,6 +167,7 @@ export default function Profile(props) {
                                 <SubHeading title={'Contact details'} />
                             </View>
 
+                            {/* contact details */}
                             <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16, Styles.marginHorizontal16]}>
                                 <View style={[Styles.row, Styles.spaceBetween]}>
                                     <View style={[Styles.row]}>
@@ -220,13 +222,12 @@ export default function Profile(props) {
                             </View>
 
 
+                            {/* Pancard and bank details */}
                             <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.padding16, Styles.marginHorizontal16]}>
                                 <View style={[Styles.row]}>
-                                    <Icon
-                                        name='pancard'
+                                    <Icon name='pancard'
                                         size={CONSTANTS.Width24}
-                                        color={COLORS.PRIMARY_COLOR}
-                                    />
+                                        color={COLORS.PRIMARY_COLOR} />
                                     <View style={[Styles.column, Styles.paddingLeft8]}>
                                         <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
                                             PAN card details
@@ -236,13 +237,10 @@ export default function Profile(props) {
                                         </Text>
                                     </View>
                                 </View>
-
                                 <View style={[Styles.row, Styles.paddingTop16]}>
-                                    <Icon
-                                        name='bank'
+                                    <Icon name='bank'
                                         size={CONSTANTS.Width24}
-                                        color={COLORS.PRIMARY_COLOR}
-                                    />
+                                        color={COLORS.PRIMARY_COLOR} />
                                     <View style={[Styles.column, Styles.paddingLeft8]}>
                                         <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
                                             Bank name

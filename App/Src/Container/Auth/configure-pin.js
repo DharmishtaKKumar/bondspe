@@ -93,10 +93,10 @@ export default function ConfigurePin(props) {
 
     function _validateFields() {
         if (pin.length != 4) {
-            setPinError('Invalid pin');
+            setPinError('Please enter valid PIN to proceed');
             return false;
         } else if (confirmPin.length != 4) {
-            setConfirmPinError('Invalid pin');
+            setConfirmPinError('Please enter valid PIN to proceed');
             return false;
         } else if (confirmPin != pin) {
             setConfirmPinError("Entered PINs are not identical");
@@ -198,7 +198,6 @@ export default function ConfigurePin(props) {
 
             // handle biometric modal action
             let authenticate = await LocalAuthentication.authenticateAsync(LocalAuthenticationOptions);
-            console.log('authenticate ::=>', authenticate);
             if (authenticate.success) {
                 _biometricAuth();
             } else {
@@ -221,7 +220,6 @@ export default function ConfigurePin(props) {
 
         try {
             let response = await Service(get, api, params, token);
-            console.log('_biometricAuth ::=>', response);
             if (response.status_code == 200) {
                 _biometricLogin(response.data.secure_string);
             } else {
@@ -244,7 +242,6 @@ export default function ConfigurePin(props) {
 
         try {
             let response = await Service(get, api, params, token);
-            console.log('_biometricLogin response ::=>', response);
             if (response.status_code == 200) {
                 await EncryptedStorage.setItem('@SECURE_STRING', secure_string);
                 await EncryptedStorage.setItem('@REFRESH_TOKEN', response.data.refresh_token);

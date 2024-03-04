@@ -89,7 +89,6 @@ export default function HoldingsFilterModal(props) {
     //applying filter
     const _handleApply = () => {
         props.onChangeFilter(filterSelect);
-        // console.log('applyied', filterSelect)
     }
 
     return (

@@ -21,10 +21,8 @@ export default function PortfolioModal(props) {
     const [selectedId, setSelectedId] = useState(props.selectedId)
     const [data, setData] = useState('');
 
-    console.log('selectedID', selectedId)
     useEffect(() => {
         setData(props.data);
-        console.log('data', data)
     }, [props.data])
 
     // handling go back
@@ -34,7 +32,6 @@ export default function PortfolioModal(props) {
 
     // handle select item
     const _handleSelect = (item) => {
-        console.log('item', item)
         props.onSelect(item);
         // props.onClose();
     }

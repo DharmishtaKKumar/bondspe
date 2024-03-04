@@ -49,12 +49,10 @@ export default function DateRangePicker(props) {
 
     useEffect(() => {
         setStartDate(props.startDate);
-        console.log('startDate', startDate)
     }, [props.startDate])
 
     useEffect(() => {
         setEndDate(props.endDate);
-        console.log('endate', endDate)
     }, [props.endDate]);
 
     useEffect(() => {

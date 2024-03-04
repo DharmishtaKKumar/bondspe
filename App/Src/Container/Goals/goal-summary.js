@@ -93,7 +93,7 @@ export default function GoalSummary(props) {
     // handle calculation
     function _handleInvestNow() {
         const is_valid = validateField();
-        console.log('is_valid ::=>', is_valid);
+
         if (is_valid) {
             setApiLoading(true);
             _setGoalInvestment();
@@ -130,7 +130,7 @@ export default function GoalSummary(props) {
     }
 
     const UpdateGoalModal = (sipAmt, lumpsumAmt, tenure) => {
-        console.log('sipAmt, lumpsumAmt, tenure', typeof (sipAmt), lumpsumAmt, tenure);
+
         setSipAmount(sipAmt);
         setTenure(tenure);
         setLumpsumAmount(lumpsumAmt);
@@ -142,7 +142,7 @@ export default function GoalSummary(props) {
     async function _getGoalInfo(goalId) {
         try {
             let response = await _getGoalDetail(goalId);
-            console.log('goal summary response ::=>', JSON.stringify(response.data));
+
             if (response.status_code == 200) {
                 let data = response.data;
                 setGoalData(data);
@@ -165,7 +165,7 @@ export default function GoalSummary(props) {
 
     // API - set goal
     async function _setGoalInvestment() {
-        console.log('invest in goal ::=>');
+
         params = {
             "general_data": {
                 "image": goalData.icon,
@@ -183,11 +183,9 @@ export default function GoalSummary(props) {
                 "step_sip": 1
             },
         }
-        console.log('set goal data  ::=>', params);
+
         try {
             let response = await _setGoal(params);
-
-            console.log('set goal  ::=>', response);
 
             if (response.status_code == 200) {
                 if (riskProfile == null) {
@@ -280,7 +278,7 @@ export default function GoalSummary(props) {
                                     </View>
 
                                     <View style={[Styles.paddingTop16, Styles.row, Styles.spaceBetween]}>
-                                        <View style={[Styles.flexOne]}>
+                                        <View>
                                             <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
                                                 Tenure:
                                                 <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlue]}>
@@ -291,7 +289,7 @@ export default function GoalSummary(props) {
                                                 </Text>
                                             </Text>
                                         </View>
-                                        <View style={[Styles.flexOne]}>
+                                        <View>
                                             <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
                                                 Lumpsum: {''}
                                                 <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.colorBlue, Styles.lineHeight28]}>

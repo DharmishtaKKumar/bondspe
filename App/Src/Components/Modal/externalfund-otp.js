@@ -67,7 +67,6 @@ export default function ExternalFundOtp(props) {
             setResend('RESEND');
             setOtp('');
             setSecond(30);
-            console.log('handle resend otp');
         }
     }
 
@@ -125,7 +124,6 @@ export default function ExternalFundOtp(props) {
             user_subject_reference: otpRef,
             client_ref_no: clientRef
         };
-        console.log('req_id', otp, requiredId, otpRef, otpRef, clientRef)
         try {
             let response = await Service(get, api, params);
             console.log('response mf-services/cas/initiate', response)
@@ -148,7 +146,6 @@ export default function ExternalFundOtp(props) {
             client_ref_no: clientRef
         };
 
-        console.log('_getStatement fileds', requiredId, clientRef)
         try {
             let response = await Service(get, api, params);
             console.log('get statement response', response);

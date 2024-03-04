@@ -17,8 +17,6 @@ export default function NomineeDetailCard(props) {
 
     const [data, setData] = useState(props.data);
 
-    console.log('data', data);
-
     
     return (
         <View style={[Styles.marginHorizontal16, Styles.marginTop16, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>

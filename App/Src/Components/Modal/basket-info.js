@@ -25,7 +25,6 @@ export default function BasketInfoModal(props) {
 
     // initial set data
     useState(() => {
-        console.log('props data ;;=>', props.data);
         setData(props.data);
     }, [props.data]);
 
@@ -36,7 +35,6 @@ export default function BasketInfoModal(props) {
 
     // INLINE COMPONENT 
     function Detail(props) {
-        console.log(props.title);
         return (
             <View>
                 <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingTop16]}>

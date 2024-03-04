@@ -9,7 +9,7 @@
 import React, { useRef, useState, useEffect, Fragment } from "react";
 import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, SafeAreaView } from 'react-native';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
-import { Camera } from 'react-native-vision-camera';
+import { Camera, useCameraDevice, useCameraFormat, videoQuality } from 'react-native-vision-camera';
 import Toast from "react-native-toast-message";
 
 
@@ -44,12 +44,18 @@ export default function IpvScreen(props) {
 
     // check if camera page is active
     const devices = Camera.getAvailableCameraDevices();
-    const device = devices.find((d) => d.position === 'front')
+    // const device = devices.find((d) => d.position === 'front')
+    const device = useCameraDevice('front');
+    // const device = useCameraDevice(cameraType);
     const cameraRef = useRef();
     const playerRef = useRef(null);
     const isRecording = useRef(false);
     const isFocused = useIsFocused();
-
+    const format = useCameraFormat(device, [
+        { videoResolution: { width: 1920, height: 1088 } },
+        { fps: 60 }
+      ])
+    // const format = useCameraFormat(device);
 
     // set timeout for check mobile permission 
     useEffect(() => {
@@ -111,11 +117,14 @@ export default function IpvScreen(props) {
 
     // start recording function
     async function _startRecording() {
+        console.log('start rec');
         cameraRef.current.startRecording({
             onRecordingError: (error) => {
                 _stopRecording();
+                console.log('dhcdbcdhcbd', error);
             },
             onRecordingFinished: (video) => {
+                console.log('video', video, loading);
                 const path = video.path
                 setVideoFile(video);
                 setApiLoading(false);
@@ -312,12 +321,17 @@ export default function IpvScreen(props) {
                                     <Camera style={[Styles.width328, Styles.height336, Styles.backgroundColorBlack]}
                                         resizeMode={'contain'}
                                         device={device}
-                                        isActive={isFocused}
                                         video={true}
+                                        isActive={isFocused}
+                                        // video={{
+                                        //     preset: Camera.Constants.VideoQuality['2160p'],
+                                        //     }}
                                         audio={false}
                                         onError={onError}
                                         ref={cameraRef}
-                                        videoStabilizationMode={'off'} />
+                                        videoStabilizationMode={'off'}
+                                        format={format}
+                                    />
                                 </View>
 
                                 :

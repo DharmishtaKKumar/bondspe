@@ -60,7 +60,7 @@ export default function PersonalDetails(props) {
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
     const CUSTOMER_NAME = useSelector((state) => state.Reducer.USER_DATA?.name != undefined ? state.Reducer.USER_DATA?.name : null);
 
-
+console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
     // useRef variable
     const emailRef = useRef();
     const otpRef = useRef();
@@ -148,7 +148,7 @@ export default function PersonalDetails(props) {
 
     // set initial data
     useEffect(() => {
-        console.log('SIGNUP_PROGRESS_DATA ::=>', SIGNUP_PROGRESS_DATA.current_step);
+        console.log('SIGNUP_PROGRESS_DATA.current_step', SIGNUP_PROGRESS_DATA.current_step);
         if (SIGNUP_PROGRESS_DATA.current_step > 2) {
             setKycComplaint(SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant);
             setVerifiedUser(SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified);
@@ -180,7 +180,6 @@ export default function PersonalDetails(props) {
             setEditButtonStatus(true);
             setEmail(SIGNUP_PROGRESS_DATA.kyc_data.email);
         }
-        // console.log("SIGNUP_PROGRESS_DATA  ====>>", JSON.stringify(SIGNUP_PROGRESS_DATA));
     }, [SIGNUP_PROGRESS_DATA]);
 
 
@@ -309,7 +308,6 @@ export default function PersonalDetails(props) {
     // const handle pan
     const _handleSave = () => {
         const is_valid = validateFields();
-        console.log('is_valid ::=>', is_valid);
         if (is_valid) {
             _savePersonalDetails();
             setApiLoading(true);
@@ -347,12 +345,20 @@ export default function PersonalDetails(props) {
                 setFatherNameError('Father name is required');
                 fatherNameRef.current.focus();
                 return false;
+            } else if (fatherName.length < 2) {
+                setFatherNameError('Name must contain atleast 2 character');
+                fatherNameRef.current.focus();
+                return false;
             } else if (/^[a-zA-Z .]+$/.test(fatherName) == false) {
                 setFatherNameError('Enter a valid father name');
                 fatherNameRef.current.focus();
                 return false;
             } else if (motherName.length == 0) {
                 setMotherNameError('Mother name is required');
+                motherNameRef.current.focus();
+                return false;
+            } else if (motherName.length < 2) {
+                setMotherNameError('Name must contain atleast 2 character');
                 motherNameRef.current.focus();
                 return false;
             } else if (/^[a-zA-Z .]+$/.test(motherName) == false) {
@@ -369,9 +375,8 @@ export default function PersonalDetails(props) {
                 return false;
             }
         }
-        console.log('data of birth ::=>',dateOfBirth.length);
-        if (dateOfBirth.length== 0 || dateOfBirth == null) {
-            setDateOfBirthError('Date of birth is required');
+        if (dateOfBirth.length == 0 || dateOfBirth == null) {
+            setDateOfBirthError('Please enter your date of birth');
             return false;
         } else if (nationalityStatus == 2) {
             if (countryId == null || countryId == 251) {
@@ -399,10 +404,10 @@ export default function PersonalDetails(props) {
             setOccupationIdError('Occupation type is required');
             return false;
         } else if (incomeSourceId == null) {
-            setIncomeSourceIdError('Income source is required');
+            setIncomeSourceIdError('Please provide your income information');
             return false;
         } else if (income.length == 0 || income == 0) {
-            setIncomeError('Income is required');
+            setIncomeError('Please provide your income information');
             incomeRef.current.focus();
             return false;
         } else if (isKycComplaint == false) {
@@ -521,7 +526,6 @@ export default function PersonalDetails(props) {
 
     // handle selected item 
     function _handleSelectItem(data, type) {
-        console.log('data', data);
         if (type == 1) {
             setGender(data);
         } else if (type == 2) {
@@ -606,7 +610,6 @@ export default function PersonalDetails(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log('send otp response ::=>', JSON.stringify(response));
             if (response.status_code == 200) {
                 if (type == 'null') {
                     _showOtpInput();
@@ -650,7 +653,7 @@ export default function PersonalDetails(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            // console.log(' RES personal-details ||', { params }, JSON.stringify(response));
+            console.log('response', JSON.stringify(response));
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
                 navigation.navigate('addressDetail', { status: isKycComplaint });

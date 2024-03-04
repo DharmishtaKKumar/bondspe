@@ -90,7 +90,7 @@ export default function EditSip(props) {
     }, [second]);
 
 
-
+    //handling goback
     const _goBack = () => {
         navigation.goBack();
     }
@@ -154,6 +154,7 @@ export default function EditSip(props) {
         }
     }
 
+    //validation
     const _validateField = () => {
         if (sip == 0) {
             setSipError('SIP amount is required');
@@ -172,9 +173,8 @@ export default function EditSip(props) {
     // API - get otp
     async function _requestOtp() {
         try {
-            console.log('this is otp function');
             let response = await _get2FAOtp('Edit SIP');
-            console.log('otp response ::=>', response);
+
             if (response.status_code == 200) {
                 setSecond(30);
                 Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
@@ -201,8 +201,7 @@ export default function EditSip(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log("edit !!!!   ||", { params }, JSON.stringify(response));
-
+            console.log('response', JSON.stringify(response));
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: response.message });
                 setTimeout(() => {
@@ -210,16 +209,54 @@ export default function EditSip(props) {
                     navigation.dispatch(popAction);
                     setApiLoading(false);
                 }, 1200);
+            } else if (response.status_code == 400) {
+                _checkMandate();
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
-
             }
         } catch (err) {
             setApiLoading(false);
             // console.log('err', err);  
         }
     };
+
+    // API - check mandate-url
+    async function _checkMandate() {
+        let get = false;
+        let api = 'mandate/check';
+        let params = {
+            create: true,
+            Platform: 'mobile'
+        };
+
+        try {
+            let response = await Service(get, api, params);
+            console.log('check mandate edit', JSON.stringify(response), params);
+
+            if (response.status_code == 200) {
+                if (response.data.mandate_url != null) {
+                    navigation.navigate("webview", {
+                        type: 2,
+                        url: response.data.mandate_url,
+                        title: 'Create Bank Mandate for SIP',
+                        navigateId: "manageSip",
+                        isGoback: false,
+                    });
+                    setApiLoading(false);
+                }
+            } else {
+                setApiLoading(false);
+                Toast.show({ type: 'failure', text1: response.message });
+                // 401 or 400
+            }
+
+        } catch (err) {
+            console.log('err', err);
+            setApiLoading(false);
+        }
+    };
+
 
     return (
         <SafeAreaView style={[Styles.flexOne]}>
@@ -271,6 +308,7 @@ export default function EditSip(props) {
                                         </View>
                                     </View>
                                 </View>
+
                                 <View style={[Styles.paddingHorizontal16]}>
                                     <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
                                         Monthly SIP amount

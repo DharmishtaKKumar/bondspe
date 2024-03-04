@@ -123,13 +123,11 @@ export default function Address(props) {
         _getCountry();
         _getState();
         let general_info = Store.getState().Reducer.USER_KYC_DATA;
-        // console.log('general_info ::=>', general_info);
         setUserGeneralData(general_info);
     }, []);
 
     // initial set data
     useEffect(() => {
-        console.log('SIGNUP_PROGRESS_DATA.current_step :: ', SIGNUP_PROGRESS_DATA)
         setCountryId(SIGNUP_PROGRESS_DATA.kyc_data.country_code);
         setKycComplaint(SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant);
         setIndianTaxPayer(SIGNUP_PROGRESS_DATA.kyc_data.is_indian_tax_payer);
@@ -565,7 +563,6 @@ export default function Address(props) {
         let params = null;
         try {
             let response = await Service(is_get, api, params);
-            console.log('response of country ::=>', response);
 
             if (response.status_code == 200) {
                 setCountryData(response.data.countries);
@@ -668,7 +665,6 @@ export default function Address(props) {
         };
         try {
             let response = await Service(is_get, api, params);
-
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
                 navigation.navigate('bankDetail', { status: isKycComplaint });

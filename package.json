@@ -13,11 +13,14 @@
     "@ptomasroos/react-native-multi-slider": "^2.2.2",
     "@react-native-async-storage/async-storage": "^1.19.3",
     "@react-native-community/netinfo": "^9.4.1",
+    "@react-native-firebase/app": "^18.7.3",
+    "@react-native-firebase/crashlytics": "^18.7.3",
     "@react-native-masked-view/masked-view": "^0.2.9",
     "@react-navigation/bottom-tabs": "^6.5.8",
     "@react-navigation/drawer": "^6.6.3",
     "@react-navigation/native": "^6.1.7",
     "@react-navigation/stack": "^6.3.17",
+    "@sentry/react-native": "^5.16.0",
     "appcenter": "5.0.0",
     "axios": "^1.5.1",
     "expo": "^49.0.18",
@@ -29,6 +32,7 @@
     "react-native-code-push": "^8.1.0",
     "react-native-collapsible": "^1.6.1",
     "react-native-config": "^1.5.1",
+    "react-native-device-info": "^10.12.0",
     "react-native-document-picker": "^9.0.1",
     "react-native-encrypted-storage": "^4.0.3",
     "react-native-gesture-handler": "^2.12.1",
@@ -46,10 +50,11 @@
     "react-native-toast-message": "^2.1.6",
     "react-native-vector-icons": "^10.0.0",
     "react-native-video": "^5.2.1",
-    "react-native-vision-camera": "^3.3.1",
+    "react-native-vision-camera": "^3.7.1",
     "react-native-webview": "^13.6.2",
     "react-redux": "^8.1.2",
     "recyclerlistview": "^4.2.0",
+    "redux": "^5.0.1",
     "redux-saga": "^1.2.3",
     "rn-fetch-blob": "^0.12.0"
   },
@@ -84,5 +89,8 @@
         "expo-font"
       ]
     }
+  },
+  "react-native": {
+    "crashlytics_debug_enabled": true
   }
 }

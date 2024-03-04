@@ -33,14 +33,12 @@ export default function FundPortfolio(props) {
         props.onClose();
     }
 
-
     return (
         <Modal animationType={'fade'}
             statusBarTranslucent
             transparent
             visible={visible}
             onRequestClose={() => _goBack()}>
-
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 enabled={true}

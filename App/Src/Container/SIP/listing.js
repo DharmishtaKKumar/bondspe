@@ -98,7 +98,7 @@ export default function Listing() {
 
         try {
             let response = await Service(get, api, params);
-            // console.log("active-list   ||", JSON.stringify(response.data));
+
             if (response.status_code == 200) {
                 setActiveSipData([...activeSipData, ...response.data]);
             } else {
@@ -148,7 +148,7 @@ export default function Listing() {
 
         try {
             let response = await Service(get, api, params);
-            console.log('this is cancelled sip list');
+            
             if (response.status_code == 200) {
                 setCancelledSipData(response.data);
             } else {

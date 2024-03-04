@@ -32,7 +32,7 @@ export default function Notification() {
     const [footerLoader, setFooterLoaderStatus] = useState(false);
 
 
-    // inital get data
+    // initial get data
     useEffect(() => {
         setPageLoading(true);
         _notificationList();
@@ -60,8 +60,6 @@ export default function Notification() {
             });
         }
     }
-
-
 
     // handling the pagination
     const _handlePagination = () => {
