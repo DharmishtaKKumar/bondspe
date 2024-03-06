@@ -143,23 +143,23 @@ export default function ManageEmailModal(props) {
     //validating the input
     const validateFields = () => {
         if (email.length == 0) {
-            setEmailError('Email is required');
+            setEmailError('Please provide your email id.');
             if (emailRef.current) {
                 emailRef.current.focus();
             }
             return false;
         } else if (!/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/.test(email)) {
-            setEmailError('Invalid email');
+            setEmailError('Please enter a valid email id.');
             if (emailRef.current) {
                 emailRef.current.focus();
             }
             return false;
         } else if (otpRequested.current == false) {
-            setEmailError('Send OTP to verify Email');
+            setEmailError('Press the "Send OTP" button to verify email id.');
             return false;
         } else if (otp.length == 0) {
             // else if (otp.length == 0 && editButtonStatus == false) {
-            setOtpError('OTP is required');
+            setOtpError('Enter the OTP received on your registered mail id.');
             setTimeout(() => {
                 if (otpRef.current) {
                     otpRef.current.focus();
@@ -167,7 +167,7 @@ export default function ManageEmailModal(props) {
             }, 700);
             return false;
         } else if (otp.length < 4 && editButtonStatus == false) {
-            setOtpError('Enter a valid OTP');
+            setOtpError('Please enter a valid OTP.');
             return false;
         }
         // {

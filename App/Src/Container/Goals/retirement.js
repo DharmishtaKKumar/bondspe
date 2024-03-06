@@ -62,6 +62,7 @@ export default function Retirement(props) {
     const [retirementAmtError, setRetirementAmtError] = useState('');
     const [focusId, setFocusId] = useState('');
     const [selectInflation, setSelectInflation] = useState(1);
+    const [inflationRate, setInflationRate] = useState('');
     const [selectLumpsum, setSelectLumpsum] = useState(1);
     const [lumpsumAmount, setLumpsumAmount] = useState(5000);
     const [lumpsumAmountError, setLumpsumAmountError] = useState('');
@@ -151,7 +152,7 @@ export default function Retirement(props) {
             return false;
         } else if (selectLumpsum == 1) {
             if (Number(lumpsumAmount) === 0) {
-                setLumpsumAmountError('Lumpsum amount is required');
+                setLumpsumAmountError('Please provide the lumpsum amount to proceed.');
                 return false;
             }
         }
@@ -169,8 +170,9 @@ export default function Retirement(props) {
                 if (Object.keys(data.user_configured).length != 0) {
                     setLumpsumAmount(data.user_configured.lumpsum);
                 }
-                
+
                 if (Object.keys(data.admin_configured).length != 0) {
+                    setInflationRate(data.admin_configured.meta_data.inflation_rate)
                     setSelectInflation((data.admin_configured.meta_data.inflation_rate == 6) ? 1 : 2);
                     setAdminConfigData(data.admin_configured.meta_data);
                 }
@@ -322,7 +324,7 @@ export default function Retirement(props) {
                                         />
                                     </View>
                                     <RadioGroup
-                                        label={'Inflation adjusted amount(in 6%)'}
+                                        label={'Inflation adjusted amount ' + "(" + ('in' + ` ${inflationRate}%`) + ")"}
                                         data={INFLATION}
                                         type={1}
                                         selectedItem={selectInflation}

@@ -114,11 +114,11 @@ export default function EditBank(props) {
     const _validateFields = () => {
         let IFSC_Regex = /^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]+$/;
         if (accountNo.length == 0) {
-            setAccountNoError('Account number is required');
+            setAccountNoError('Provide your bank account number.');
             accountNoRef.current.focus();
             return false;
         } else if (accountNo.length <= 8) {
-            setAccountNoError('Enter valid account number');
+            setAccountNoError('please enter a valid account number');
             accountNoRef.current.focus();
             return false;
             // }
@@ -135,7 +135,7 @@ export default function EditBank(props) {
             nameRef.current.focus();
             return false;
         } else if (ifsc.length == 0) {
-            setIfscError('ifsc is required');
+            setIfscError(`Please provide your bank's IFSC for transactions.`);
             ifscRef.current.focus();
             return false;
         // } else if (IFSC_Regex.test(ifsc) == false) {

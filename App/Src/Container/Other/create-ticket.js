@@ -72,15 +72,15 @@ export default function CreateTicket(props) {
     //handling validation
     const _validate = () => {
         if (subject.length == 0) {
-            setSubjectError('Please give the subject');
+            setSubjectError('Please specify the subject of your request.');
             subjectRef.current.focus();
             return false;
         } else if (summary.length == 0) {
-            setSummaryError('Please summary in detail');
+            setSummaryError('Please provide a detailed summary of your request.');
             summaryRef.current.focus();
             return false;
         } else if (image.length == 0) {
-            setImageError('Please upload the Image');
+            setImageError('Please upload a clear image.');
             return false;
         }
         return true;

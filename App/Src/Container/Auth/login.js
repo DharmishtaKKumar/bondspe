@@ -95,7 +95,7 @@ export default function Login(props) {
     function _validate() {
         if (!phone) {
             phoneRef.current.focus();
-            setPhoneError('Phone number can not be empty');
+            setPhoneError('Please enter a valid 10-digit phone number.');
             return false;
         } else if (phone.length != 10) {
             phoneRef.current.focus();

@@ -178,7 +178,7 @@ function FundDetail(props) {
         let min_sip = fundData.min_investment?.min_invest_sip;
         if (selectedCalculatorTab == 0) {
             if (String(sip).trim().length == 0) {
-                setSIPError('SIP amount is required');
+                setSIPError('Please provide the SIP amount to proceed.');
                 sipRef.current.focus();
                 return false;
             }
@@ -189,7 +189,7 @@ function FundDetail(props) {
             }
         } else {
             if (String(lumpsum).trim().length == 0) {
-                setLumpsumError('Lumpsum amount is required');
+                setLumpsumError('Please provide the lumpsum amount to proceed.');
                 lumpsumRef.current.focus();
                 return false;
             }
