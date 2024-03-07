@@ -250,7 +250,7 @@ export default function GoalSummary(props) {
                                     </Text>
 
                                     <Text style={[Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, Styles.marginTop4, Styles.poppinsRegular]}>
-                                        Based on the corpus, tenure, inflation, and lump sum amount, you must invest subsequent monthly SIP amounts to achieve your life goal.
+                                        Based on the cost, tenure, inflation, and lumpsum amount, you must invest subsequent monthly SIP amounts to achieve your smart goal.
                                     </Text>
                                     <View style={[Styles.row, Styles.spaceBetween]}>
                                         <View>
@@ -304,7 +304,7 @@ export default function GoalSummary(props) {
 
                                     <View style={[Styles.paddingTop12]}>
                                         <Text style={[Styles.fontSize10, Styles.lineHeight16, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
-                                            *Based on what you selected from Step 1. Click on "Change" to update it if you wish to change.
+                                            *Based on what you have selected from step 1. Click on “change” to update it if you wish to change the goal amount.
                                         </Text>
                                     </View>
                                 </View>
@@ -316,11 +316,11 @@ export default function GoalSummary(props) {
                                         <View style={[Styles.row, Styles.spaceBetween,]}>
                                             <View style={[Styles.marginTop16, Styles.marginLeft16]}>
                                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight19, Styles.colorBlack]}>
-                                                    What's your risk profile
+                                                    What's your risk profile?
                                                 </Text>
                                                 <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorLightBlack,
                                                 Styles.marginTop4, Styles.width193]}>
-                                                    Import & manage your external portfolio in just 5 minutes.
+                                                    Import and export your external portfolio in just 5 minutes.
                                                 </Text>
 
                                                 {/* handle profile risk button */}

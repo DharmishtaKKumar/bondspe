@@ -148,7 +148,7 @@ export default function Retirement(props) {
     // validate field
     const validateField = () => {
         if (retirementAmt.length == 0) {
-            setRetirementAmtError('Retirement corpus is required');
+            setRetirementAmtError('Please specify the details of your retirement fund.');
             return false;
         } else if (selectLumpsum == 1) {
             if (Number(lumpsumAmount) === 0) {
@@ -292,7 +292,7 @@ export default function Retirement(props) {
                                                 size={CONSTANTS.Width20}
                                                 style={[Styles.paddingRight8]} />
                                             <Text style={[Styles.fontSize12, Styles.poppinsRegular, Styles.lineHeight18, Styles.colorDarkishGreen, Styles.width156]}>
-                                                Want to calculate your retirement corpus?
+                                                Calculate your retirement corpus
                                             </Text>
                                         </View>
 
@@ -332,7 +332,7 @@ export default function Retirement(props) {
                                 </View>
 
                                 <RadioGroup
-                                    label={'Are you wish to put a lumpsum amount now?'}
+                                    label={'Do you wish to invest a lumpsum amount now?'}
                                     data={LUMPSUM_AMT}
                                     type={2}
                                     selectedItem={selectLumpsum}

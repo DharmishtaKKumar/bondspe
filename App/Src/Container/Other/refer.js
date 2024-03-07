@@ -20,12 +20,13 @@ export default function Refer() {
     //handle whats app link
     async function _openUrl() {
         let url = `whatsapp://send?phone=${+91987654321}&text=${''}`
-        let indexFund_url = 'https://evoqins.com/'
+        let indexFund_url = 'https://indexfundssahihai.com'
 
         const supported = await Linking.canOpenURL(url);
         if (supported == true) {
             await Linking.openURL(url);
         } else {
+            console.log('else');
             await Linking.openURL(indexFund_url);
         }
     };

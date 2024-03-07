@@ -525,7 +525,7 @@ function Calculator(props) {
                             Returns comparison
                         </Text>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.marginTop8, Styles.colorLiteLightGrey, Styles.paddingLeft16]}>
-                            *The estimated returns are determined by analyzing {'\n'} the historical returns of the mutual funds.
+                            *The estimated returns are determined by analyzing {'\n'} the historical returns of the index funds.
                         </Text>
 
                         {/* return caparison chart */}
@@ -574,7 +574,7 @@ function Calculator(props) {
 
 
                         <View style={[Styles.marginTop32, Styles.paddingHorizontal16, Styles.marginBottom16]}>
-                            <PrimaryButton label={"Explore fund"}
+                            <PrimaryButton label={"Explore funds"}
                                 isDisabled={false}
                                 onPress={() => _handleExploreFund()} />
                         </View>

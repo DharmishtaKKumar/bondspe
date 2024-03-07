@@ -308,7 +308,7 @@ export default function EmergencyFund(props) {
                                     {/* inflation selection radio button */}
                                     <RadioGroup data={INFLATION_SELECTION}
                                         type={1}
-                                        label={'Inflation adjusted amount ' + "(" + ('in' + ` ${inflationRate}%`) + ")"}
+                                        label={`Inflation adjusted amount (in ${inflationRate}%)`}
                                         selectedItem={selectInflation}
                                         onSelectItem={_handleSelectItem} />
 
@@ -318,7 +318,7 @@ export default function EmergencyFund(props) {
                             {/* lumpsum selection radio button */}
                             <RadioGroup data={LUMPSUM_SELECTION}
                                 type={2}
-                                label={"Are you wish to put a lumpsum amount now?"}
+                                label={"Do you wish to invest a lumpsum amount now?"}
                                 addMargin={true}
                                 selectedItem={selectLumpsum}
                                 onSelectItem={_handleSelectItem} />

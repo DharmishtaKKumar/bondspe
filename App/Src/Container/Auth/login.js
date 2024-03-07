@@ -170,7 +170,7 @@ export default function Login(props) {
                     <AuthBanner
                         imageurl={require("../../../Assets/images/authbg1.png")}
                         title={"Welcome"}
-                        subtitle={`Login using your registered phone number and start your wealth creation.`} />
+                        subtitle={`Login using your registered phone number and create goal-based portfolios at a low cost`} />
 
 
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>

@@ -230,7 +230,7 @@ export default function EditGoalModal(props) {
                             {/* lumpsum radio button */}
                             <View>
                                 <RadioGroup
-                                    label={'Are you wish to put a lumpsum amount now?'}
+                                    label={'Do you wish to invest a lumpsum amount now?'}
                                     addMargin={true}
                                     data={LUMPSUM_AMT}
                                     selectedItem={selectLumpsum}

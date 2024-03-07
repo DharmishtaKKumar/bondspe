@@ -316,7 +316,7 @@ export default function HomeGoal(props) {
                                     {/* inflation selection radio button */}
                                     <RadioGroup
                                         data={INFLATION_SELECTION}
-                                        label={'Inflation adjusted amount ' + "(" + ('in' + ` ${inflationRate}%`) + ")"}
+                                        label={`Inflation adjusted amount (in ${inflationRate}%)`}
                                         selectedItem={selectInflation}
                                         onSelectItem={_handleSelectItem} />
 
@@ -327,7 +327,7 @@ export default function HomeGoal(props) {
                             <RadioGroup
                                 data={LUMPSUM_SELECTION}
                                 type={2}
-                                label={"Are you wish to put a lumpsum amount now?"}
+                                label={"Do you wish to invest a lumpsum amount now?"}
                                 addMargin={true}
                                 selectedItem={selectLumpsum}
                                 onSelectItem={_handleSelectItem} />

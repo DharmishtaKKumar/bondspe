@@ -137,7 +137,7 @@ export default function CreateTicket(props) {
             <Statusbar type={1} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
-                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
+                style={[Styles.flexOne]}>
 
                 <ScrollView style={[Styles.flexOne]}
                     keyboardShouldPersistTaps={'always'}
@@ -146,7 +146,7 @@ export default function CreateTicket(props) {
                     contentContainerStyle={[Styles.flexGrowOne]}
                     overScrollMode={'never'}>
 
-                    <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                    <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
 
                         <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
                             <View style={[Styles.row, Styles.spaceBetween, Styles.padding16]}>
@@ -214,7 +214,7 @@ export default function CreateTicket(props) {
                     </View>
                 </ScrollView>
 
-                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14]}>
+                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14, Styles.backgroundColorMilkWhite]}>
                     <PrimaryButton label={'Submit'}
                         loading={apiLoading}
                         isDisabled={false}
