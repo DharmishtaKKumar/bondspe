@@ -125,11 +125,11 @@ export default function BankDetails(props) {
     const _validateFields = () => {
         let IFSC_Regex = /^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]+$/;
         if (accountNo.length == 0) {
-            setAccountNoError('Account number is required');
+            setAccountNoError('Provide your bank account number.');
             accountNoRef.current.focus();
             return false;
         } else if (accountNo.length <= 8) {
-            setAccountNoError('Enter valid account number');
+            setAccountNoError('Please enter valid account number');
             accountNoRef.current.focus();
             return false;
         }
@@ -139,7 +139,7 @@ export default function BankDetails(props) {
         //     return false;
         // }
         else if (name.length == 0) {
-            setNameError('Name is required');
+            setNameError('Provide your full name, as it is a required field');
             nameRef.current.focus();
             return false;
         } else if (name.length <= 1) {
@@ -153,7 +153,7 @@ export default function BankDetails(props) {
         //     return false;
         // }
         else if (ifsc.length == 0) {
-            setIfscError('IFSC is required');
+            setIfscError(`Please provide your bank's IFSC.`);
             ifscRef.current.focus();
             return false;
         }
@@ -169,7 +169,7 @@ export default function BankDetails(props) {
             //     return false;
             // } else 
             if (bankDoc.length === 0) {
-                setBankDocError('Please upload the document');
+                setBankDocError('Please upload the required document.');
                 return false;
             }
         }

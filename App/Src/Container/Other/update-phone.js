@@ -158,18 +158,18 @@ export default function UpdatePhoneModal(props) {
         }
         if (otpPressed) {
             if (oldOtp.length == 0) {
-                setOldOtpError('Old phone number otp required');
+                setOldOtpError('Please provide the OTP received in old phone number');
                 return false;
             }
             else if (oldOtp.length != 4) {
-                setOldOtpError('Provide valid old phone number otp');
+                setOldOtpError('please give a valid OTP');
                 return false;
             } else if (newOtp.length == 0) {
-                setNewOtpError('New phone number otp required');
+                setNewOtpError('Please provide the OTP received in new phone number');
                 return false;
 
             } else if (newOtp.length != 4) {
-                setNewOtpError('Provide valid new phone number otp ');
+                setNewOtpError('Please give a valid OTP');
                 return false;
             }
         }

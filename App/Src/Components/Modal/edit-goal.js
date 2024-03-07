@@ -167,7 +167,7 @@ export default function EditGoalModal(props) {
                 <View style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
                     <View style={[Styles.backgroundColorWhite, Styles.paddingVertical16, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
 
-                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.paddingBottom16]}>
+                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.paddingBottom24]}>
                             <Text style={[Styles.fontSize18, Styles.poppinsSemiBold, Styles.lineHeight32, Styles.colorBlack]}>
                                 Edit details
                             </Text>
@@ -187,8 +187,9 @@ export default function EditGoalModal(props) {
                             overScrollMode={'never'}>
 
                             {/* sip amount input */}
-                            <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
+                            <View style={[ Styles.paddingHorizontal16]}>
                                 <AmountTextInput id={'sipAmt'}
+                                    type={1}
                                     label={'Monthly SIP amount*'}
                                     placeHolder={'3,00,000'}
                                     value={sipAmt}
@@ -239,7 +240,7 @@ export default function EditGoalModal(props) {
                             {/* lumpsumAmt input */}
                             {
                                 (selectLumpsum == 1) &&
-                                <View style={[Styles.borderRadius16, Styles.marginHorizontal16, Styles.marginBottom48, Styles.backgroundColorSmokeWhite, Styles.marginTop24]}>
+                                <View style={[Styles.borderRadius16, Styles.marginHorizontal16, Styles.marginBottom22, Styles.backgroundColorSmokeWhite, Styles.marginTop24]}>
                                     <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
                                         <AmountTextInput id={'lumpsum_amount'}
                                             type={1}
@@ -266,7 +267,7 @@ export default function EditGoalModal(props) {
                         </ScrollView>
 
                         {/* button */}
-                        <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.marginBottom14, Styles.paddingHorizontal16]}>
+                        <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingHorizontal16]}>
                             <View style={[Styles.flexOne, Styles.paddingRight8]}>
                                 <SecondaryButton
                                     label={'Cancel'}

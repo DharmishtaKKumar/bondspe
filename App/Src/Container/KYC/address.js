@@ -272,11 +272,11 @@ export default function Address(props) {
 
         //validating address details
         if (countryId == null) {
-            setCountryError('Country name is required');
+            setCountryError('Please provide your country name');
             return false;
         }
         if (addressOne.length == 0) {
-            setAddressOneError('Address line 1 is required');
+            setAddressOneError('Please provide your address details.');
             addressOneRef.current.focus();
             return false;
         }
@@ -286,7 +286,7 @@ export default function Address(props) {
             return false;
         }
         if (addressTwo.length == 0) {
-            setAddressTwoError('Address line 2 is required');
+            setAddressTwoError('Please provide your additional address details.');
             addressTwoRef.current.focus();
             return false;
         }
@@ -298,16 +298,16 @@ export default function Address(props) {
 
         if (countryId == 251) {       // validation on permenent country is INDIA
             if (stateId === null) {
-                setStateError('State is required');
+                setStateError('Please select your state');
                 return false;
             };
             if (cityId === null && city.trim().length === 0) {
-                setCityError('City is required');
+                setCityError('Please select your city');
                 return false;
             };
         } else {
             if (stateName.trim().length === 0) {
-                setStateError('State is required');
+                setStateError('Please provide your state name');
                 setTimeout(() => {
                     if (stateRef.current) {
                         stateRef.current.focus();
@@ -316,7 +316,7 @@ export default function Address(props) {
                 return false;
             };
             if (city.trim().length === 0) {
-                setCityError('City is required');
+                setCityError('Please provide your city name');
                 setTimeout(() => {
                     if (cityRef.current) {
                         cityRef.current.focus();
@@ -327,12 +327,12 @@ export default function Address(props) {
         };
 
         if (pincode.length == 0) {
-            setPincodeError((countryId == 251) ? 'Pincode is required' : 'Zip code is required');
+            setPincodeError((countryId == 251) ? 'Provide your PIN code.' : 'Provide your ZIP code.');
             pincodeRef.current.focus();
             return false;
         }
         if (/^[1-9][0-9]{5}$/.test(pincode) == false && countryId == 251) {
-            setPincodeError('Enter a valid pincode');
+            setPincodeError('Enter a valid PIN code');
             pincodeRef.current.focus();
             return false;
         }
@@ -414,7 +414,7 @@ export default function Address(props) {
         if (isKycComplaint == false) {
             //address proof validation
             if (addressProofId == null) {
-                setAddressProofIdError('Address proof is required')
+                setAddressProofIdError('Please select your address proof')
                 setTimeout(() => {
                     if (addressProofRef.current) {
                         addressProofRef.current.focus();
@@ -424,28 +424,28 @@ export default function Address(props) {
                 return false;
             }
             if (proofNumber.length == 0) {
-                setProofNumberError('Id number is required')
+                setProofNumberError('Please provide a valid ID number.')
                 proofNumberRef.current.focus();
                 return false;
             }
             if (addressProofId == 25 || addressProofId == 26) {
                 if (issueDate.length == 0) {
-                    setIssueDateError('Issue date is required')
+                    setIssueDateError(`Select your Id's issue date`)
                     return false;
                 }
                 if (expiryDate.length == 0) {
-                    setExpiryDateError('Expiry date is required')
+                    setExpiryDateError(`Select your Id's expiry date`)
                     return false;
                 }
             }
 
             //document upload validation
             if (frontSideDoc.length == 0) {
-                setFrontSideDocError('Please upload the document')
+                setFrontSideDocError(`Please upload the document's front image.`)
                 return false;
             }
             if (backSideDoc.length == 0) {
-                setBackSideDocError('Please upload the document')
+                setBackSideDocError(`Please upload the document's back image.`)
                 return false;
             }
         }

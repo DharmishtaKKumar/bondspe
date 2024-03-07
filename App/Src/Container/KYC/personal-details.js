@@ -60,7 +60,6 @@ export default function PersonalDetails(props) {
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
     const CUSTOMER_NAME = useSelector((state) => state.Reducer.USER_DATA?.name != undefined ? state.Reducer.USER_DATA?.name : null);
 
-console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
     // useRef variable
     const emailRef = useRef();
     const otpRef = useRef();
@@ -148,7 +147,7 @@ console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
 
     // set initial data
     useEffect(() => {
-        console.log('SIGNUP_PROGRESS_DATA.current_step', SIGNUP_PROGRESS_DATA.current_step);
+        console.log('SIGNUP_PROGRESS_DATA.current_step personal ', SIGNUP_PROGRESS_DATA.current_step);
         if (SIGNUP_PROGRESS_DATA.current_step > 2) {
             setKycComplaint(SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant);
             setVerifiedUser(SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified);
@@ -342,23 +341,23 @@ console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
             return false;
         } else if (isKycComplaint === false) {
             if (fatherName.length == 0) {
-                setFatherNameError('Father name is required');
+                setFatherNameError(`Please provide your father's name.`);
                 fatherNameRef.current.focus();
                 return false;
             } else if (fatherName.length < 2) {
-                setFatherNameError('Name must contain atleast 2 character');
+                setFatherNameError('Please enter a name with at least 2 characters.');
                 fatherNameRef.current.focus();
                 return false;
             } else if (/^[a-zA-Z .]+$/.test(fatherName) == false) {
-                setFatherNameError('Enter a valid father name');
+                setFatherNameError('Please enter a name with at least 2 characters.');
                 fatherNameRef.current.focus();
                 return false;
             } else if (motherName.length == 0) {
-                setMotherNameError('Mother name is required');
+                setMotherNameError(`Please provide your mother's name.`);
                 motherNameRef.current.focus();
                 return false;
             } else if (motherName.length < 2) {
-                setMotherNameError('Name must contain atleast 2 character');
+                setMotherNameError('Please enter a name with at least 2 characters.');
                 motherNameRef.current.focus();
                 return false;
             } else if (/^[a-zA-Z .]+$/.test(motherName) == false) {
@@ -366,7 +365,7 @@ console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
                 motherNameRef.current.focus();
                 return false;
             } else if (aadharNumber.length == 0) {
-                setAadharNumberError('Aadhar number is required');
+                setAadharNumberError('Please provide last 4 digit of aadhaar number');
                 aadharNumberRef.current.focus();
                 return false;
             } else if (aadharNumber.length < 4) {
@@ -376,23 +375,23 @@ console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
             }
         }
         if (dateOfBirth.length == 0 || dateOfBirth == null) {
-            setDateOfBirthError('Please enter your date of birth');
+            setDateOfBirthError('Please select your date of birth');
             return false;
         } else if (nationalityStatus == 2) {
             if (countryId == null || countryId == 251) {
-                setCountryError('Country name is required');
+                setCountryError('Please select your country');
                 return false;
             }
         }
         if (taxPayingStatus == 1) {
             if (taxPayingCountryId == null) {
-                setTaxPayingCountryError('Tax paying country is required');
+                setTaxPayingCountryError('Please select country to which tax is paid');
                 return false;
             } else if (taxProofId == null) {
-                setTaxProofError('Tax proof is required');
+                setTaxProofError('Please select tax proof');
                 return false;
             } else if (taxRefNumber.length == 0 || taxRefNumber == null) {
-                setTaxRefNumberError('Tax ref number is required');
+                setTaxRefNumberError('Please provide tax ref. number');
                 taxRefNumberRef.current.focus();
                 return false;
             }
@@ -401,10 +400,10 @@ console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
             setDateOfBirthError('Age must be minimum of 18 years');
             return false;
         } else if (occupationId == null) {
-            setOccupationIdError('Occupation type is required');
+            setOccupationIdError('Please select your occupation');
             return false;
         } else if (incomeSourceId == null) {
-            setIncomeSourceIdError('Please provide your income information');
+            setIncomeSourceIdError('Please select your income source');
             return false;
         } else if (income.length == 0 || income == 0) {
             setIncomeError('Please provide your income information');
@@ -412,13 +411,13 @@ console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
             return false;
         } else if (isKycComplaint == false) {
             if (pan.length == 0) {
-                setPanError(`Pan photo can't be empty`);
+                setPanError(`Please upload a photo of your PAN card.`);
                 return false;
             } else if (userImage.length == 0) {
-                setUserImageError(`Photo can't be empty`);
+                setUserImageError(`Please upload a clear photograph.`);
                 return false;
             } else if (signature.length == 0) {
-                setSignatureError(`Signature photo can't be empty`);
+                setSignatureError('Please upload a clear image of your signature.');
                 return false;
             }
         } if (term == false) {
@@ -705,6 +704,7 @@ console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
                                 focusId={focusId}
                                 editable={false}
                                 inputButton={true}
+                                keyboardType={'email-address'}
                                 buttonType={2}
                                 onSendOtp={_handleSendOtp}
                             // buttonType={(editButtonStatus == false) ? 1 : 2}

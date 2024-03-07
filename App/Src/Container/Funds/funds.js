@@ -238,7 +238,7 @@ function Funds(props) {
         try {
             let response = await Service(is_get, api, params, auth_token);
 
-            console.log('dnchdbcdhjdjc', params, JSON.stringify(response));
+            console.log('response', params, JSON.stringify(response));
             fetchDataRef.current = false;
             initialRender.current = false;
 
