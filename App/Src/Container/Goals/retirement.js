@@ -35,7 +35,7 @@ const INFLATION = [
     },
 ];
 
-// lumpusum amt data
+// lumpsum amt data
 const LUMPSUM_AMT = [
     {
         id: 1,

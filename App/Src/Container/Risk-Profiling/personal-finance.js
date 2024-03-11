@@ -167,7 +167,7 @@ export default function PersonalFinance() {
                             };
 
                         }
-                    } else if (item.question_type == 2) {   // [type-2] => booleon with slider-value
+                    } else if (item.question_type == 2) {   // [type-2] => boolean with slider-value
                         if (item.answer == null) {
                             defaultAnswer = {
                                 question_id: item.question_id,

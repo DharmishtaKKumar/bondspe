@@ -9,6 +9,7 @@ import React, { useState, useRef } from "react";
 import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, TouchableOpacity, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
+import { useIsFocused } from '@react-navigation/native';
 
 //manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
@@ -210,6 +211,12 @@ export default function EditNominee(props) {
         _updateNominee(otp);
     }
 
+    //handling the statusbar
+    function FocusAwareStatusBar(props) {
+        const isFocused = useIsFocused();
+
+        return isFocused ? <StatusBar {...props} /> : null;
+    }
 
     //API - profile/update-nominee
     async function _updateNominee(otp) {
@@ -255,7 +262,8 @@ export default function EditNominee(props) {
         <SafeAreaView style={[Styles.flexGrowOne]}>
 
             {/* status bar */}
-            <Statusbar type={1} />
+            {/* <Statusbar type={1} /> */}
+            <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.LAVENDER_MIST} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}

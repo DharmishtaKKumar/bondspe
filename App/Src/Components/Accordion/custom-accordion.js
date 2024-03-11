@@ -82,7 +82,7 @@ export default function CustomAccordion(props) {
         };
     };
 
-    // function - onChage section
+    // function - onChange section
     function UpdateChildSection(section) {
         // console.log("section  ::", {section});
     };
@@ -142,7 +142,6 @@ export default function CustomAccordion(props) {
                         (content.contentNo == true) ?
 
                             optionData.map((item, index) => {
-                                console.log('dbcjdcnd', item);
                                 return (
                                     <View style={[Styles.row, Styles.spaceBetween,  Styles.width328]}>
                                         <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorLightBlack]}>

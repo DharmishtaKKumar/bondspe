@@ -21,7 +21,7 @@ export default function AuthBanner(props) {
             <ImageBackground source={props.imageurl} style={[Styles.height258, Styles.fullWidth]}
                 resizeMode={'stretch'}>
 
-                {/* back navigation buttton */}
+                {/* back navigation button */}
                 {
                     (props.backButton) &&
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -33,10 +33,14 @@ export default function AuthBanner(props) {
                 }
 
             </ImageBackground>
-            <View style={[Styles.marginTop32,Styles.paddingHorizontal16]}>
+            <View style={[Styles.marginTop32, Styles.paddingHorizontal16]}>
                 {/* title */}
-                <Text style={[Styles.poppinsSemiBold, Styles.fontSize22, Styles.lineHeight25, Styles.colorBlack,Styles.paddingBottom2]}>{props.title}</Text>
-                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight26, Styles.colorLightBlack]}>{props.subtitle}</Text>
+                <Text style={[Styles.poppinsSemiBold, Styles.fontSize22, Styles.lineHeight25, Styles.colorBlack, Styles.paddingBottom2]}>
+                    {props.title}
+                </Text>
+                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight26, Styles.colorLightBlack]}>
+                    {props.subtitle}
+                </Text>
             </View>
         </Fragment>
 

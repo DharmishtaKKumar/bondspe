@@ -27,7 +27,7 @@ export default function Profile(props) {
     const isFocused = useIsFocused();
 
     //useState variables
-    const [updatePhoneModalVisible, setUpdatephoneModalVisible] = useState(false);
+    const [updatePhoneModalVisible, setUpdatePhoneModalVisible] = useState(false);
     const [profileData, setProfileData] = useState(Store.getState().Reducer.USER_DATA)
     const [pageLoading, setPageLoadingStatus] = useState(true);
 
@@ -42,7 +42,7 @@ export default function Profile(props) {
 
     //handling modal visible
     const _handleUpdatePhone = (status) => {
-        setUpdatephoneModalVisible(status);
+        setUpdatePhoneModalVisible(status);
         _getProfile();
     };
 
@@ -59,7 +59,6 @@ export default function Profile(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('profile data >>>', response);
             if (response.status_code == 200) {
                 let data = response.data;
 

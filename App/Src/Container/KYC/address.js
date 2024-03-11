@@ -296,7 +296,7 @@ export default function Address(props) {
             return false;
         }
 
-        if (countryId == 251) {       // validation on permenent country is INDIA
+        if (countryId == 251) {       // validation on permanent country is INDIA
             if (stateId === null) {
                 setStateError('Please select your state');
                 return false;
@@ -337,7 +337,7 @@ export default function Address(props) {
             return false;
         }
 
-        // correspondance address validation
+        // correspondence address validation
         if (correspondenceAddress == true) {
             if (corresCountry == 0 || corresCountry == null) {
                 setCorresCountryError('Country is required');
@@ -603,9 +603,9 @@ export default function Address(props) {
             let response = await Service(is_get, api, params);
 
             if (response.status_code == 200) {
-                if (type === 1) {  // set perminantAddreess CityList
+                if (type === 1) {  // set permanent address CityList
                     setCityData(response.data);
-                } else {    // set corresspondingAddreess CityList
+                } else {    // set corresponding address CityList
                     setCorresCityData(response.data);
                 }
             } else {
@@ -885,7 +885,7 @@ export default function Address(props) {
 
                     {
                         (correspondenceAddress == true) &&
-                        // correspondance address inputs
+                        // correspondence address inputs
                         <View>
                             <View style={[Styles.marginTop24]}>
                                 <SectionTitle title={(indianTaxPayer) ? 'correspondence address details' : 'Overseas address details'} />

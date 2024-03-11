@@ -395,7 +395,7 @@ export default function GoalSummary(props) {
                 (editModal == true) &&
                 <EditGoalModal show={editModal}
                     sipAmt={sipAmount}
-                    tenture={tenure}
+                    tenure={tenure}
                     minTenure={minTenure}
                     maxTenure={maxTenure}
                     lumpsumAmt={lumpsumAmount}

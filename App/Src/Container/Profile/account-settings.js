@@ -104,7 +104,7 @@ export default function AccountSettings() {
         }
     }
 
-    // handle confirmpin
+    // handle confirm pin
     const _handleConfirmPin = (status, data) => {
         setConfirmPinError('');
         if (status == true) {
@@ -132,7 +132,6 @@ export default function AccountSettings() {
 
     // validation function
     function _handleValidation() {
-        console.log('cndjcndjc');
         if (oldPin.length != 4) {
             setOldPinError('Please enter your old PIN for verification');
             return false;
@@ -199,7 +198,7 @@ export default function AccountSettings() {
 
         try {
             let response = await Service(get, api, params);
-            console.log('set-pin res ||', { params }, JSON.stringify(response));
+            // console.log('set-pin res ||', { params }, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 try {

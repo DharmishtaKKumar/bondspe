@@ -30,7 +30,7 @@ export default function InvestedMf(props) {
     // useState variables
     const [pageLoading, setPageLoadingStatus] = useState(true);
     const [fundSummary, setFundSummary] = useState('');
-    const [mfid, setMfid] = useState((props.route.params.investedCard?.mf_id != undefined) ? props.route.params.investedCard.mf_id : null);
+    const [mfid, setMfid] = useState((props.route.params.investedCard.mf_id));
 
     // initial get dashboard data
     useEffect(() => {
@@ -73,6 +73,11 @@ export default function InvestedMf(props) {
         }
     }
 
+
+    const _handleProcessingAmt = () => {
+        navigation.navigate('orders')
+    }
+
     // INLINE COMPONENT for the card details
     const Details = (props) => {
         return (
@@ -105,7 +110,7 @@ export default function InvestedMf(props) {
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 style={[Styles.padding16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}
-                onPress={() => _handleOrder()}>
+                onPress={() => _handleProcessingAmt()}>
                 <View style={[Styles.row, Styles.spaceBetween]}>
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.center, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.backgroundColorOrangeYellowLight]}>
                         <Icon name={'clock'}

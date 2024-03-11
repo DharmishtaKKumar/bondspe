@@ -228,7 +228,7 @@ export default function NomineeCard(props) {
         let age = _getAge(date.date);
         setDateOfBirth(date.string);
 
-        if (age < 18) {   // handle guardian section for minor condinationally
+        if (age < 18) {   // handle guardian section for minor conditionally
             setGuardianSectionStatus(true);
         } else {
             setGuardianName(null);

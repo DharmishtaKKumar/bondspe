@@ -56,7 +56,6 @@ export default function AboutUs() {
     }
 
     function _handleFeedback() {
-        console.log('dcjkscndjc');
         Linking.openURL('mailto:feedbacks@indexfundsahai.com')
     }
 

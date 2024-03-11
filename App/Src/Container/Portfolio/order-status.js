@@ -35,7 +35,7 @@ export default function OrderStatusModal(props) {
         switch (props.type) {
             case 1:
                 setTitle('Payment successful');
-                setDescription('Your order is in the process; it will reflect in your account in T+3 days.');
+                setDescription('Your order is in the process, it will reflect in your account in T+3 days.');
                 setImage(require('../../../Assets/images/success.png'));
                 break;
             case 2:
@@ -45,7 +45,7 @@ export default function OrderStatusModal(props) {
                 break;
             case 3:
                 setTitle('Payment Pending');
-                setDescription('Your order is in the process; It will reflect in your account in T+3 days.');
+                setDescription('Your order is in the process, It will reflect in your account in T+3 days.');
                 setImage(require('../../../Assets/images/pending.png'));
                 break;
             case 4:

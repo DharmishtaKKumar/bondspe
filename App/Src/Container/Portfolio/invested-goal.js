@@ -62,6 +62,10 @@ export default function InvestedGoalDetail(props) {
         });
     }
 
+    const _handleProcessingAmt = () => {
+        navigation.navigate('orders')
+    }
+
     // API - get portfolio goal detail
     async function _getGoalDashboard() {
         let get = false;
@@ -72,7 +76,6 @@ export default function InvestedGoalDetail(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('cdcdhdjc', response);
             if (response.status_code == 200) {
                 let data = response.data;
                 setGoalSummaryData(data);
@@ -138,7 +141,7 @@ export default function InvestedGoalDetail(props) {
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 style={[Styles.padding16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}
-                onPress={[]}>
+                onPress={() => _handleProcessingAmt()}>
                 <View style={[Styles.row, Styles.spaceBetween]}>
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.center, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.backgroundColorOrangeYellowLight]}>
                         <Icon name={'clock'}

@@ -35,7 +35,6 @@ function RateCard(props) {
 
     // callback function to 
     const _onSelect = (item) => {
-        console.log('fvmkfmvfv', item);
         props.onSelectScore(item);
     }
 

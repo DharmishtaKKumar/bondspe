@@ -322,7 +322,7 @@ export default function CarGoal(props) {
                                 selectedItem={selectLumpsum}
                                 onSelectItem={_handleSelectItem} />
 
-                            {/* lumpsum amout card */}
+                            {/* lumpsum amount card */}
                             {
                                 (selectLumpsum == 1) &&
                                 <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop24, Styles.marginHorizontal16]}>

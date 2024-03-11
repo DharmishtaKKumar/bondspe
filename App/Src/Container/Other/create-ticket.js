@@ -11,6 +11,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { View, Text, SafeAreaView, TouchableOpacity, KeyboardAvoidingView, ScrollView, Platform, Keyboard } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
+import { useIsFocused } from '@react-navigation/native';
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -67,6 +68,13 @@ export default function CreateTicket(props) {
     // handle toast error
     function _handleToastError(error) {
         Toast.show({ type: 'failure', text1: error });
+    }
+
+    //handling the statusbar
+    function FocusAwareStatusBar(props) {
+        const isFocused = useIsFocused();
+
+        return isFocused ? <StatusBar {...props} /> : null;
     }
 
     //handling validation
@@ -134,7 +142,8 @@ export default function CreateTicket(props) {
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
-            <Statusbar type={1} />
+            {/* <Statusbar type={1} /> */}
+            <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.LAVENDER_MIST} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 style={[Styles.flexOne]}>
@@ -179,7 +188,7 @@ export default function CreateTicket(props) {
                                     error={subjectError}
                                     onChangeText={value => {
                                         setSubject(value);
-                                    }}/>
+                                    }} />
 
                                 <CustomTextInput id={'summary'}
                                     type={1}
@@ -198,7 +207,7 @@ export default function CreateTicket(props) {
                                     error={summaryError}
                                     onChangeText={value => {
                                         setSummary(value);
-                                    }}/>
+                                    }} />
                             </View>
 
                             <View style={[Styles.marginBottom32]}>

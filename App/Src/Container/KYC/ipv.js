@@ -54,7 +54,7 @@ export default function IpvScreen(props) {
     const format = useCameraFormat(device, [
         { videoResolution: { width: 1920, height: 1088 } },
         { fps: 60 }
-      ])
+    ])
     // const format = useCameraFormat(device);
 
     // set timeout for check mobile permission 
@@ -121,7 +121,6 @@ export default function IpvScreen(props) {
         cameraRef.current.startRecording({
             onRecordingError: (error) => {
                 _stopRecording();
-                console.log('dhcdbcdhcbd', error);
             },
             onRecordingFinished: (video) => {
                 console.log('video', video, loading);
@@ -278,7 +277,9 @@ export default function IpvScreen(props) {
 
                 {/* content - Label, Description, OTP preview */}
                 <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>In person verification</Text>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
+                        In person verification
+                    </Text>
 
                     <View style={[Styles.marginTop8]}>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorLightBlack]}>

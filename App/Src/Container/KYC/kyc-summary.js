@@ -220,8 +220,7 @@ export default function KycSummary(props) {
                                 {/* step card */}
                                 <View style={[Styles.margin16, Styles.borderRadius16, Styles.backgroundColorDarkViolet]}>
                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.padding16]}>
-                                        <View style={[Styles.heightWidth44, Styles.center, Styles.marginRight8, Styles.borderRadius8,
-                                        Styles.backgroundColorDarkishViolet,]}>
+                                        <View style={[Styles.heightWidth44, Styles.center, Styles.marginRight8, Styles.borderRadius8, Styles.backgroundColorDarkishViolet]}>
                                             <Icon name={'user-edit'}
                                                 size={CONSTANTS.Width24}
                                                 color={COLORS.BLACK} />
@@ -257,8 +256,7 @@ export default function KycSummary(props) {
                                 {/* checklist card */}
                                 <View style={[Styles.marginHorizontal16, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSkyBlue]}>
                                     <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                        <View style={[Styles.heightWidth44, Styles.center, Styles.marginRight8, Styles.borderRadius8,
-                                        Styles.backgroundColorDarkishSkyblue,]}>
+                                        <View style={[Styles.heightWidth44, Styles.center, Styles.marginRight8, Styles.borderRadius8, Styles.backgroundColorDarkishSkyblue]}>
                                             <Icon name={'task-square'}
                                                 size={CONSTANTS.Width22}
                                                 color={COLORS.BLACK} />

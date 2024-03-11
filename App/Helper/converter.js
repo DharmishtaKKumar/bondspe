@@ -62,7 +62,7 @@ export const _getAge = (dateString) => {
     return age;
 };
 
-// Function to return reverse formated date in YYYY-MM-DD
+// Function to return reverse formatted date in YYYY-MM-DD
 export const _formatDate = (dateString) => {
     return dateString.split("-").reverse().join("-");
 };

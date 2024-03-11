@@ -10,6 +10,7 @@ import React, { useEffect, useState, useRef } from "react";
 import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, StatusBar, Platform, TouchableOpacity } from "react-native";
 import Toast from "react-native-toast-message";
 import { useNavigation } from "@react-navigation/native";
+import { useIsFocused } from '@react-navigation/native';
 
 //manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
@@ -109,6 +110,13 @@ export default function EditBank(props) {
         }
     }
 
+    //handling the statusbar
+    function FocusAwareStatusBar(props) {
+        const isFocused = useIsFocused();
+
+        return isFocused ? <StatusBar {...props} /> : null;
+    }
+
 
     //validating fields
     const _validateFields = () => {
@@ -138,10 +146,10 @@ export default function EditBank(props) {
             setIfscError(`Please provide your bank's IFSC for transactions.`);
             ifscRef.current.focus();
             return false;
-        // } else if (IFSC_Regex.test(ifsc) == false) {
-        //     setIfscError('Enter a valid IFSC code');
-        //     ifscRef.current.focus();
-        //     return false;
+            // } else if (IFSC_Regex.test(ifsc) == false) {
+            //     setIfscError('Enter a valid IFSC code');
+            //     ifscRef.current.focus();
+            //     return false;
         }
         return true;
     }
@@ -159,7 +167,7 @@ export default function EditBank(props) {
         }
         try {
             let response = await Service(get, api, params);
-            console.log('profile/bank/update responsee.....', JSON.stringify(response), params, response.data.mandate_url);
+            // console.log('profile/bank/update responsee.....', JSON.stringify(response), params, response.data.mandate_url);
             if (response.status_code == 200) {
                 if (response.data.mandate_url != null) {
                     console.log('response.data.mandate_url', response.data.mandate_url);
@@ -211,7 +219,8 @@ export default function EditBank(props) {
         <SafeAreaView style={[Styles.flexGrowOne]}>
 
             {/* status bar */}
-            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} />
+            {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} /> */}
+            <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}

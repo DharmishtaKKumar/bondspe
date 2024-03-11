@@ -132,7 +132,7 @@ export default function Login(props) {
                     Toast.show({ type: 'failure', text1: response.message });
                 };
 
-                //  mobile number is not registered on FINVESTO, navigate to sigUp flow
+                //  mobile number is not registered on Indexfund, navigate to sigUp flow
                 if (response.status_code == 400 && response?.data?.flow == 'SIGNUP') {
                     // navigation.replace('signup', { phone: phone , type: 'forgotpin'});
                     navigation.navigate('signup', { phone: phone, type: 'loginflow' });

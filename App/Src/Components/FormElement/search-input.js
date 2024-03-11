@@ -19,7 +19,7 @@ export default function SearchInput(props) {
 
     //useState variables
     const [fundsData, setFundsData] = useState(props.list);
-
+    
 
     useEffect(() => {
         setFundsData(props.list);
@@ -43,6 +43,7 @@ export default function SearchInput(props) {
                 placeholderTextColor={COLORS.LITE_GREY}
                 inputContainerStyle={[Styles.borderRadius16]} 
                 onChangeText={(val) => _handleQuery(val, false)}
+                editable={props.editable}
                 renderTextInput={(inputProps) => {
                     return (
                         <View style={[Styles.row, Styles.flexOne, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.borderColorTealishBlue, { width: CONSTANTS.Width - CONSTANTS.Width32 }]}>

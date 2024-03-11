@@ -76,7 +76,7 @@ export default function Webview(props) {
 
     // finish mandate
     function _onFinishMandate(status) {
-        if (props.route.params?.navigateId) {   // navigate to 'navigatioId'
+        if (props.route.params?.navigateId) {   // navigate to 'navigationId'
             let nav_id = props.route.params?.navigateId;
             navigation.navigate(`${nav_id}`, {
                 create_mandate: status,

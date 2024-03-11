@@ -10,6 +10,7 @@ import React, { useEffect, useState, useRef, createRef } from "react";
 import { View, Text, SafeAreaView, StatusBar, BackHandler, TouchableOpacity, Image, ActivityIndicator, ScrollView } from "react-native";
 import { useNavigation, StackActions } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
+import { useIsFocused } from '@react-navigation/native';
 
 //manual imports
 import { Service } from "../../../Service";
@@ -118,7 +119,7 @@ export default function EditSip(props) {
     }
 
     // handle edit sip
-    function _handlEditSip() {
+    function _handleEditSip() {
         let valid = _validateField();
         if (valid) {
             _updateSipData();
@@ -153,6 +154,14 @@ export default function EditSip(props) {
             setSuffixes('th');
         }
     }
+
+    //handling the statusbar
+    function FocusAwareStatusBar(props) {
+        const isFocused = useIsFocused();
+
+        return isFocused ? <StatusBar {...props} /> : null;
+    }
+
 
     //validation
     const _validateField = () => {
@@ -262,7 +271,8 @@ export default function EditSip(props) {
         <SafeAreaView style={[Styles.flexOne]}>
 
             {/* status bar */}
-            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} />
+            {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} /> */}
+            <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} />
 
             <View style={[Styles.flexOne, Styles.justifyFlexEnd]}>
                 {
@@ -390,7 +400,7 @@ export default function EditSip(props) {
                                     <PrimaryButton label={"Save"}
                                         loading={apiLoading}
                                         isDisabled={false}
-                                        onPress={_handlEditSip} />
+                                        onPress={_handleEditSip} />
                                 </View>
                             </View>
                         </ScrollView>
