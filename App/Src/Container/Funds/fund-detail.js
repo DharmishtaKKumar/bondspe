@@ -80,13 +80,13 @@ function FundDetail(props) {
     const [lumpsumError, setLumpsumError] = useState(null);
     const [portfolioVisible, setPortfolioVisible] = useState(false);
     const [tenure, setTenure] = useState(15);
- 
+    const [returnInYr, setReturnInYr] = useState(null);
+
 
     // initial set fund data
     useEffect(() => {
         _getFundDetail();
     }, []);
-
 
     // temp useState
     useEffect(() => {
@@ -226,7 +226,6 @@ function FundDetail(props) {
         }
     }
 
-
     // API - get fund detail
     async function _getFundDetail() {
         let is_get = false;
@@ -242,11 +241,15 @@ function FundDetail(props) {
 
             if (response.status_code == 200) {
                 setFundData(response.data);
-                console.log('funddata', fundData.returns_percentage);
                 setFundManager(response.data.fund_manager);
                 setHoldingsData(response.data.portfolio.holdings);
                 setSectorData(response.data.portfolio.sector);
                 setChartFilterId(response.data.fund_perf_filters[0].filter_type);
+
+                let trailingReturns = response.data.trailing_returns;
+                let filteredReturn = trailingReturns[trailingReturns.length - 2]
+                setReturnInYr(filteredReturn);
+
                 if (response.data.min_investment?.min_invest_sip != undefined) {
                     setSIP(response.data.min_investment?.min_invest_sip);
                 }
@@ -638,6 +641,7 @@ function FundDetail(props) {
                                             sipRef={sipRef}
                                             error={sipError}
                                             returnsPercent={fundData.returns_percentage}
+                                            returnYrData={returnInYr}
                                             lumpsumRef={lumpsumRef}
                                             errorLumpsum={lumpsumError}
                                             minSIP={fundData.min_investment?.min_invest_sip}

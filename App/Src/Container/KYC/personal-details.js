@@ -147,7 +147,7 @@ export default function PersonalDetails(props) {
 
     // set initial data
     useEffect(() => {
-        console.log('SIGNUP_PROGRESS_DATA.current_step personal ', SIGNUP_PROGRESS_DATA.current_step);
+        // console.log('SIGNUP_PROGRESS_DATA.current_step personal ', SIGNUP_PROGRESS_DATA.current_step);
         if (SIGNUP_PROGRESS_DATA.current_step > 2) {
             setKycComplaint(SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant);
             setVerifiedUser(SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified);
@@ -369,7 +369,7 @@ export default function PersonalDetails(props) {
                 aadhaarNumberRef.current.focus();
                 return false;
             } else if (aadhaarNumber.length < 4) {
-                setAadhaarNumberError('Enter a valid aadhar number');
+                setAadhaarNumberError('Enter a valid aadhaar number');
                 aadhaarNumberRef.current.focus();
                 return false;
             }
@@ -379,11 +379,8 @@ export default function PersonalDetails(props) {
             return false;
         }
         if (nationalityStatus == 2) {
-            console.log('nationalityStatus', nationalityStatus);
-            console.log('country id', countryId);
             if (countryId == null) {
-                console.log('null', countryId);
-                setCountryError('Please select your country');
+                setCountryError('Please select your country name');
                 return false;
             }
         }
@@ -518,6 +515,7 @@ export default function PersonalDetails(props) {
             else if (type == 2) {
                 setIncomeSourceId(id);
             } else if (type == 3) {
+                setCountryError('');
                 setCountryId(id.id);
             } else if (type == 4) {
                 setTaxProofId(id);
@@ -529,15 +527,15 @@ export default function PersonalDetails(props) {
 
     // handle selected item 
     function _handleSelectItem(data, type) {
-        console.log('type, data', data, type);
         if (type == 1) {
             setGender(data);
         } else if (type == 2) {
             setMaritalStatus(data);
         } else if (type == 3) {
             if (data == 1) {
-                // this id for india
                 setCountryId(251);
+            } else {
+                setCountryId(countryData.id)
             }
             setNationalityStatus(data);
         } else {
@@ -955,7 +953,7 @@ export default function PersonalDetails(props) {
                                         selectedId={countryId}
                                         placeholder={'Select'}
                                         error={countryError}
-                                        onSelect={(data, status) => _handleDropdown(data, status, 3)} />
+                                        onSelect={(id, status) => _handleDropdown(id, status, 3)} />
                                 </View>
                             }
 

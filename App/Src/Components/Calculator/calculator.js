@@ -43,6 +43,7 @@ function Calculator(props) {
     const [lumpsumTenure, setLumpsumTenure] = useState(15);
     const [sipReturnRate, setSipReturnRate] = useState([0]);
     const [returnsPercentage, setReturnsPercentage] = useState(parseInt(props.returnsPercent));
+    const [returnYr, setReturnYr] = useState(props.returnYrData);
     const [lumpsumReturnRate, setLumpsumReturnRate] = useState(0);
     const [stepSip, setStepSip] = useState(0);
     const [totalAmount, setTotalAmount] = useState(0);
@@ -56,7 +57,7 @@ function Calculator(props) {
     const [graphHeights, setGraphHeights] = useState({});
     const [sipSlider, setSipSlider] = useState({});
 
- 
+
 
     // initial sip and lumpsum calculation
     useEffect(() => {
@@ -64,13 +65,14 @@ function Calculator(props) {
         setSipTenure(15);
         setLumpsum(props.minLumpsum != undefined ? props.minLumpsum : 25000);
         setLumpsumTenure(15);
-
+        // console.log('return ear', returnYr);
     }, []);
 
 
-    // useEffect(() => {
-    //     setReturnsPercentage(props.returnsPercent)
-    // }, [props.returnsPercent]);
+    useEffect(() => {
+        // setReturnYr(props.returnYrData);
+console.log('bdshcbsdhcd', returnYr);
+    }, []);
 
 
     useEffect(() => {
@@ -489,7 +491,7 @@ function Calculator(props) {
                         (props.type == 2) &&
                         <Fragment>
                             <Text style={[Styles.fontSize10, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorLiteLightGrey, Styles.marginTop8]}>
-                                *Estimated return is calculated based on the funds 2y returns: 12.5%.
+                                *Estimated return is calculated based on the funds {returnYr.period} returns: {returnYr.savings}%.
                             </Text>
                         </Fragment>
                     }
