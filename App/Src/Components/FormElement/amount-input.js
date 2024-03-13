@@ -86,7 +86,7 @@ function AmountTextInput(props) {
                         autoCorrect={false}
                         spellCheck={false}
                         style={[, Styles.colorBlack, Styles.height48, Styles.flexOne,
-                            (props.type == 1) ? [Styles.poppinsMedium, Styles.fontSize18] : [Styles.poppinsRegular, Styles.fontSize14]
+                            (props.type == 1) ? [Styles.poppinsMedium, Styles.fontSize18, Styles.lineHeight24, Styles.justifyCenter] : [Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20]
                         ]}
                         onSubmitEditing={props.onSubmitEditing}
                         selectionColor={COLORS.LAVENDER_GREY}

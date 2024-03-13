@@ -8,13 +8,13 @@
 
 
 import React, { useEffect } from "react";
-import { View, Text, SafeAreaView, ScrollView, Image, FlatList, TouchableOpacity } from "react-native";
+import { View, Text, SafeAreaView, ScrollView, Image, FlatList,Linking, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
-import { CustomHeader} from "../../Components/Header";
+import { CustomHeader } from "../../Components/Header";
 import { SectionTitle } from "../../Components/FormElement";
 
 // team data
@@ -43,10 +43,7 @@ const TEAM_DATA = [
         post: 'Founder & CEO',
         image: require('../../../Assets/images/ceo.png')
     },
-
-]
-
-
+];
 
 export default function AboutUs() {
 
@@ -58,6 +55,9 @@ export default function AboutUs() {
         navigation.navigate('refer');
     }
 
+    function _handleFeedback() {
+        Linking.openURL('mailto:feedbacks@indexfundsahai.com')
+    }
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
@@ -87,16 +87,14 @@ export default function AboutUs() {
 
                     <View style={[Styles.paddingTop32]}>
                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorBlack]}>
-                            Simplifying Mutual {'\n'}Investments for You!
+                            Simplifying index fund{'\n'} investments for you!
                         </Text>
                     </View>
 
                     <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorLightBlack,
                     Styles.paddingTop8]}>
-                        Lorem ipsum dolor sit amet consectetur. Scelerisque odio vulputate duis
-                        vulputate nulla sit in metus malesuada. Netus scelerisque nibh facilisi ut praesent
-                        fames pulvinar. Eu tortor ullamcorper diam ac id vitae. Urna vitae justo cras ut massa
-                        elementum id tellus.
+                        Index Funds Sahi Hai offers globally diversified portfolios using "Alpha-on-Index" methodologies. Their cutting-edge technology helps with disciplined rebalancing, intelligent asset allocation, and low-cost investment. They provide smart solutions to save funds for education, retirement, and emergencies with up to 30%* additional savings.
+
                     </Text>
                 </View>
 
@@ -106,8 +104,7 @@ export default function AboutUs() {
                         title={"Our vision "} />
                     <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorLightBlack,
                     Styles.paddingHorizontal16, Styles.marginTopMinus8]}>
-                        Our vision is to create a world where financial empowerment is within
-                        reach of every individual.
+                        Provide exceptional and innovative investment solutions with high ethical standards. We are committed to delivering superior investment results and extraordinary client service.
                     </Text>
                 </View>
 
@@ -117,18 +114,16 @@ export default function AboutUs() {
                         title={"Our mission"} />
                     <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorLightBlack,
                     Styles.paddingHorizontal16, Styles.marginTopMinus8]}>
-                        Our vision is to create a world where financial empowerment is within
-                        reach of every individual.
+                        To take a stand for all INDIANS, treat them fairly, and give them the best chance for investment success.
                     </Text>
                 </View>
 
                 {/* our team */}
                 <View style={[Styles.marginTop16]}>
 
-                    <SectionTitle title={"Meet our team"} />
+                    <SectionTitle title={"Expert team "} />
 
                     <View>
-
                         <FlatList data={TEAM_DATA}
                             bounces={false}
                             showsVerticalScrollIndicator={false}
@@ -163,7 +158,7 @@ export default function AboutUs() {
                     style={[Styles.marginHorizontal16, Styles.paddingLeft16, Styles.borderRadius16, Styles.marginTop40, { backgroundColor: '#C1DAED' }]}>
                     <View style={[Styles.row, Styles.spaceBetween]}>
                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineheight24, Styles.colorBlack, Styles.marginTop32]}>
-                            Invite Friends: Grow {'\n'}Together Financially!
+                            Invite friends: Grow  {'\n'}together financially!
                         </Text>
                         <View>
                             <Image source={require('../../../Assets/images/invite_friend.png')}
@@ -184,13 +179,16 @@ export default function AboutUs() {
                 </TouchableOpacity>
 
                 {/* send feedback */}
-                <View style={[Styles.center, Styles.paddingVertical24, Styles.marginBottom32]}>
+                <View style={[Styles.center, Styles.paddingVertical24]}>
                     <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorLightBlack]}>
                         Send your feedbacks at
                     </Text>
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorBlue]}>
-                        feedbacks@indexfundsahai.com
-                    </Text>
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        onPress={_handleFeedback}>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorBlue]}>
+                            feedbacks@indexfundsahai.com
+                        </Text>
+                    </TouchableOpacity>
                 </View>
 
             </ScrollView>

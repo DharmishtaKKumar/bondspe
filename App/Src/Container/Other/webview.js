@@ -38,7 +38,7 @@ export default function Webview(props) {
     const [goalId, setGoalId] = useState(props.route.params?.goalId);
 
     const [failureMessage, setFailureMessage] = useState('');
-    const [showPaymentSuccesModal, setPaymentSuccesModalStatus] = useState(false);
+    const [showPaymentSuccessModal, setPaymentSuccessModalStatus] = useState(false);
     const [paymentStatus, setPaymentStatus] = useState(null);
     const [showKYCStatus, setShowKYCStatus] = useState(false);
     const [esignStatus, setEsignStatus] = useState(null);
@@ -49,7 +49,7 @@ export default function Webview(props) {
             setTimeout(() => {
                 if (type == 1) {
                     setPaymentStatus(true);
-                    setPaymentSuccesModalStatus(true);
+                    setPaymentSuccessModalStatus(true);
                 } else if (type == 2) {
                     Toast.show({ type: 'success', text1: 'Your mandate got created successfully' });
                     _onFinishMandate(true);
@@ -62,7 +62,7 @@ export default function Webview(props) {
             setTimeout(() => {
                 if (type == 1) {
                     setPaymentStatus(false);
-                    setPaymentSuccesModalStatus(true);
+                    setPaymentSuccessModalStatus(true);
                 } else if (type == 2) {
                     Toast.show({ type: 'failure', text1: "Failed to create mandate" });
                     _onFinishMandate(false);
@@ -76,7 +76,7 @@ export default function Webview(props) {
 
     // finish mandate
     function _onFinishMandate(status) {
-        if (props.route.params?.navigateId) {   // navigate to 'navigatioId'
+        if (props.route.params?.navigateId) {   // navigate to 'navigationId'
             let nav_id = props.route.params?.navigateId;
             navigation.navigate(`${nav_id}`, {
                 create_mandate: status,
@@ -99,7 +99,7 @@ export default function Webview(props) {
             navigation.popToTop();
             navigation.navigate('home');
         }
-        setPaymentSuccesModalStatus(false);
+        setPaymentSuccessModalStatus(false);
     };
 
     // handle kyc status modal
@@ -162,10 +162,10 @@ export default function Webview(props) {
 
             {/* payment status modal */}
             {
-                (showPaymentSuccesModal) &&
+                (showPaymentSuccessModal) &&
                 <OrderStatusModal
                     type={(paymentStatus === false) ? 2 : 1}
-                    show={showPaymentSuccesModal}
+                    show={showPaymentSuccessModal}
                     message={(paymentStatus === false && failureMessage.trim().length > 0) && failureMessage}
                     onClose={_handelOrderModal} />
             }

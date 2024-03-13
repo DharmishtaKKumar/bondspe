@@ -10,6 +10,7 @@ import React, { useEffect, useState, useRef, createRef } from "react";
 import { View, Text, SafeAreaView, StatusBar, BackHandler, TouchableOpacity, Image, ActivityIndicator, ScrollView } from "react-native";
 import { useNavigation, StackActions } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
+import { useIsFocused } from '@react-navigation/native';
 
 //manual imports
 import { Service } from "../../../Service";
@@ -90,7 +91,7 @@ export default function EditSip(props) {
     }, [second]);
 
 
-
+    //handling goback
     const _goBack = () => {
         navigation.goBack();
     }
@@ -118,7 +119,7 @@ export default function EditSip(props) {
     }
 
     // handle edit sip
-    function _handlEditSip() {
+    function _handleEditSip() {
         let valid = _validateField();
         if (valid) {
             _updateSipData();
@@ -128,8 +129,10 @@ export default function EditSip(props) {
     // handle update OTP
     const _handleUpdateOtp = (status, data) => {
         setOtpError('');
-        if (status) {
+        if (status == true) {
             setOtp(data);
+        } else {
+            setOtp('');
         }
     };
 
@@ -152,15 +155,24 @@ export default function EditSip(props) {
         }
     }
 
+    //handling the statusbar
+    function FocusAwareStatusBar(props) {
+        const isFocused = useIsFocused();
+
+        return isFocused ? <StatusBar {...props} /> : null;
+    }
+
+
+    //validation
     const _validateField = () => {
         if (sip == 0) {
-            setSipError('SIP amount is required');
+            setSipError('Please provide the SIP amount to proceed.');
             return false;
         } if (otp.length == 0) {
-            setOtpError('OTP is required');
+            setOtpError('Please enter the OTP');
             return false;
         } else if (otp.length < 3) {
-            setOtpError('Please enter the valid otp');
+            setOtpError('Please enter a valid OTP');
             return false;
         }
 
@@ -170,9 +182,8 @@ export default function EditSip(props) {
     // API - get otp
     async function _requestOtp() {
         try {
-            console.log('this is otp function');
             let response = await _get2FAOtp('Edit SIP');
-            console.log('otp response ::=>', response);
+
             if (response.status_code == 200) {
                 setSecond(30);
                 Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
@@ -199,8 +210,7 @@ export default function EditSip(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log("edit !!!!   ||", { params }, JSON.stringify(response));
-
+            console.log('response', JSON.stringify(response));
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: response.message });
                 setTimeout(() => {
@@ -208,10 +218,11 @@ export default function EditSip(props) {
                     navigation.dispatch(popAction);
                     setApiLoading(false);
                 }, 1200);
+            } else if (response.status_code == 400) {
+                _checkMandate();
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
-
             }
         } catch (err) {
             setApiLoading(false);
@@ -219,11 +230,49 @@ export default function EditSip(props) {
         }
     };
 
+    // API - check mandate-url
+    async function _checkMandate() {
+        let get = false;
+        let api = 'mandate/check';
+        let params = {
+            create: true,
+            Platform: 'mobile'
+        };
+
+        try {
+            let response = await Service(get, api, params);
+            console.log('check mandate edit', JSON.stringify(response), params);
+
+            if (response.status_code == 200) {
+                if (response.data.mandate_url != null) {
+                    navigation.navigate("webview", {
+                        type: 2,
+                        url: response.data.mandate_url,
+                        title: 'Create Bank Mandate for SIP',
+                        navigateId: "manageSip",
+                        isGoback: false,
+                    });
+                    setApiLoading(false);
+                }
+            } else {
+                setApiLoading(false);
+                Toast.show({ type: 'failure', text1: response.message });
+                // 401 or 400
+            }
+
+        } catch (err) {
+            console.log('err', err);
+            setApiLoading(false);
+        }
+    };
+
+
     return (
         <SafeAreaView style={[Styles.flexOne]}>
 
             {/* status bar */}
-            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} />
+            {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} /> */}
+            <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} />
 
             <View style={[Styles.flexOne, Styles.justifyFlexEnd]}>
                 {
@@ -269,6 +318,7 @@ export default function EditSip(props) {
                                         </View>
                                     </View>
                                 </View>
+
                                 <View style={[Styles.paddingHorizontal16]}>
                                     <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
                                         Monthly SIP amount
@@ -350,7 +400,7 @@ export default function EditSip(props) {
                                     <PrimaryButton label={"Save"}
                                         loading={apiLoading}
                                         isDisabled={false}
-                                        onPress={_handlEditSip} />
+                                        onPress={_handleEditSip} />
                                 </View>
                             </View>
                         </ScrollView>

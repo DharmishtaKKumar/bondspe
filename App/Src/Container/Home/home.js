@@ -8,13 +8,14 @@
 
 import React, { useState, useEffect, Fragment } from 'react';
 import { useSelector } from 'react-redux';
-import { View, Text, FlatList, ScrollView, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image, ActivityIndicator, LogBox, Platform } from 'react-native';
+import { View, Text, FlatList, ScrollView, Button, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image, ActivityIndicator, LogBox, Platform } from 'react-native';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Orientation from 'react-native-orientation-locker';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
 import NetInfo from '@react-native-community/netinfo';
 import Toast from 'react-native-toast-message';
 import { OneSignal } from 'react-native-onesignal';
+import crashlytics from '@react-native-firebase/crashlytics';
 
 // manual import
 import { Store } from '../../../Store';
@@ -81,8 +82,8 @@ export default function Home() {
         Orientation.lockToPortrait();   // lock App orientation to portrait mode 
         _handleWelcomeModal();
         const unsubscribe = NetInfo.addEventListener(state => {
-            if (!state.isConnected) {
-                navigation.push('connectivityError', { type: 3 });
+            if (!state.isInternetReachable) {
+                navigation.navigate('connectivityError', { type: 3 });
             }
         });
         return unsubscribe;
@@ -152,7 +153,6 @@ export default function Home() {
 
     // handel kyc navigation
     function _handleKycNavigation(type) {
-        // console.log("TYPE ====>>", type);
         if (type == 0) {
             navigation.navigate('verifypan');
         } else if (type == 1 || type == 3) {    // 
@@ -189,7 +189,7 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
-            // console.log("hh || home |", JSON.stringify(response));
+
             if (response.status_code == 200) {
                 let data = response.data;
                 let kyc_data = response.data.kyc;
@@ -250,11 +250,9 @@ export default function Home() {
     // Player Id from One signal
     const _getNotificationId = async () => {
         let permission = OneSignal.Notifications.hasPermission();
-        // console.log('permission ::=>', permission);
         let device_id = await OneSignal.User.pushSubscription.getPushSubscriptionId();
         if (permission === true) {
             _saveNotificationId(device_id);
-            // console.log('device_id ::=>', device_id);
         };
     };
 
@@ -269,7 +267,6 @@ export default function Home() {
         try {
             let response = await Service(get, api, params);
             if (response.status_code == 200) {
-                console.log('saveNotification Id ::=>', response);
             }
         }
         catch (error) {
@@ -328,6 +325,7 @@ export default function Home() {
                 <TabHeader
                     notificationCount={NOTIFICATION_COUNT} />
 
+
                 {
                     (pageLoading) ?
                         <View style={[Styles.flexGrowOne, Styles.center]}>
@@ -370,7 +368,6 @@ export default function Home() {
                                     </View>
                             }
 
-                            {/* {console.log('KYC data :: ', kycData)} */}
                             {/* kyc status card */}
                             <Fragment>
                                 {
@@ -405,7 +402,7 @@ export default function Home() {
                             {/* invest life goals */}
                             <View style={[Styles.marginTop24]}>
 
-                                <SectionTitle title={'Invest in life goals'} />
+                                <SectionTitle title={'Invest in smart goals'} />
 
                                 <View style={[Styles.paddingHorizontal16]}>
 
@@ -417,7 +414,7 @@ export default function Home() {
                                         onPress={_handleGoalNavigation}
                                         style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter]}>
                                         <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
-                                            See all
+                                            View all
                                         </Text>
                                         <Icon name={'back-arrow'}
                                             color={COLORS.BLACK}
@@ -430,7 +427,7 @@ export default function Home() {
                             {
                                 (fundList) &&
                                 <View style={[Styles.marginTop24]}>
-                                    <SectionTitle title={'Explore top fund’s'} />
+                                    <SectionTitle title={'Explore funds'} />
                                     <View style={[Styles.fullWidth]}>
                                         <FlatList data={fundList}
                                             bounces={false}
@@ -454,7 +451,7 @@ export default function Home() {
                                             style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginTop16]}
                                             onPress={_handleExploreNavigation}>
                                             <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
-                                                See all
+                                                View all
                                             </Text>
                                             <Icon name={'back-arrow'}
                                                 color={COLORS.BLACK}
@@ -476,7 +473,7 @@ export default function Home() {
                                             style={[Styles.heightWidth48]} />
                                         <View>
                                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>
-                                                Learn how index fund works
+                                                Learn how an index fund works.
                                             </Text>
                                             <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack, Styles.marginTop4]}>
                                                 Start your investment journey here
@@ -513,15 +510,15 @@ export default function Home() {
                             }
 
                             {/* sip/ lumpsum calculator */}
-                            <View style={[Styles.marginTop24]}>
+                            <View style={[Styles.marginTop24, Styles.marginBottom32]}>
                                 <Calculator type={1} />
                             </View>
 
                             {/* import fund card */}
 
-                            <ImportFundCard
+                            {/* <ImportFundCard
                                 type={1}
-                                onPress={_handleImport} />
+                                onPress={_handleImport} /> */}
 
 
                             {/* welcome modal */}

@@ -40,7 +40,9 @@ export default function Login(props) {
         const subscribe = navigation.addListener('focus', () => {
             SplashScreen.hide();
             setTimeout(() => {
-                phoneRef.current.focus();
+                if (phoneRef.current) {
+                    phoneRef.current.focus();
+                }
             }, 800);
         })
 
@@ -50,8 +52,8 @@ export default function Login(props) {
     // Callback  - check_network_status
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
-            if (!state.isConnected) {
-                navigation.push('connectivityError', { type: 2 });
+            if (!state.isInternetReachable) {
+                navigation.navigate('connectivityError', { type: 2 });
             }
         });
 
@@ -93,7 +95,7 @@ export default function Login(props) {
     function _validate() {
         if (!phone) {
             phoneRef.current.focus();
-            setPhoneError('Phone number can not be empty');
+            setPhoneError('Please enter a valid 10-digit phone number.');
             return false;
         } else if (phone.length != 10) {
             phoneRef.current.focus();
@@ -122,7 +124,7 @@ export default function Login(props) {
 
         try {
             let response = await Service(get, api, params, token, true);
-            // console.log("request OTP !!! ", { params }, JSON.stringify(response));
+
             if (response.status_code == 200) {
                 navigation.navigate('verifyotp', { type: 1, phone: phone, isLogin: true, isReset: false });
             } else {
@@ -130,9 +132,10 @@ export default function Login(props) {
                     Toast.show({ type: 'failure', text1: response.message });
                 };
 
-                //  mobile number is not registered on FINVESTO, navigate to sigUp flow
+                //  mobile number is not registered on Indexfund, navigate to sigUp flow
                 if (response.status_code == 400 && response?.data?.flow == 'SIGNUP') {
-                    navigation.replace('signup', { phone: phone });
+                    // navigation.replace('signup', { phone: phone , type: 'forgotpin'});
+                    navigation.navigate('signup', { phone: phone, type: 'loginflow' });
                 };
             };
 
@@ -167,7 +170,7 @@ export default function Login(props) {
                     <AuthBanner
                         imageurl={require("../../../Assets/images/authbg1.png")}
                         title={"Welcome"}
-                        subtitle={`Login using your registered phone number and start your wealth creation.`} />
+                        subtitle={`Login using your registered phone number and create goal-based portfolios at a low cost`} />
 
 
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
@@ -206,7 +209,7 @@ export default function Login(props) {
                             New to Index fund?
                         </Text>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={_handleNavigation}>
+                            onPress={() => _handleNavigation()}>
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue, Styles.marginLeft4]}>
                                 Register
                             </Text>

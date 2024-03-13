@@ -68,6 +68,7 @@ export default function HomeGoal(props) {
     const [lumpsumAmountError, setLumpsumAmountError] = useState('');
     const [tenure, setTenure] = useState(1);
     const [selectInflation, setSelectInflation] = useState(1);
+    const [inflationRate, setInflationRate] = useState('');
     const [selectLumpsum, setSelectLumpsum] = useState(1);
     const [apiLoading, setApiLoading] = useState(false);
     const [pageLoading, setPageLoading] = useState(true);
@@ -94,6 +95,13 @@ export default function HomeGoal(props) {
     function _handleSlider(step, type) {
         setTenure(step);
     }
+
+    //handling changing event in slider
+    function _handleChangeValue(value) {
+        setTenure(value);
+        console.log('change value', value);
+    }
+
     // handle selected item 
     function _handleSelectItem(data, type) {
         if (type == 1) {
@@ -139,7 +147,7 @@ export default function HomeGoal(props) {
         }
         if (selectLumpsum == 1) {
             if (Number(lumpsumAmount) === 0) {
-                setLumpsumAmountError('Lumpsum amount is required');
+                setLumpsumAmountError('Please provide the lumpsum amount to proceed.');
                 return false;
             }
         }
@@ -151,7 +159,7 @@ export default function HomeGoal(props) {
     async function _getGoalDetail(goalId) {
         try {
             let response = await _getGoal(goalId);
-            console.log('house', JSON.stringify(response));
+
             if (response.status_code == 200) {
                 let data = response.data;
                 setGoalData(data);
@@ -164,6 +172,7 @@ export default function HomeGoal(props) {
                     setMaxTenure(data.admin_configured.meta_data.tenure.max);
                 }
                 if (Object.keys(data.admin_configured).length != 0) {
+                    setInflationRate(data.admin_configured.meta_data.inflation_rate)
                     setSelectInflation((data.admin_configured.meta_data.inflation_rate == 6) ? 1 : 2);
                     setMinTenure(data.admin_configured.meta_data.tenure.min);
                     setMaxTenure(data.admin_configured.meta_data.tenure.max);
@@ -210,7 +219,7 @@ export default function HomeGoal(props) {
         }
         try {
             let response = await _setGoal(params);
-            // console.log('set goal response ::=>', JSON.stringify(response), params);
+
             if (response.status_code == 200) {
                 setApiLoading(false);
                 navigation.navigate('goalSummary', { goal_id: goalId, min_tenure: minTenure, max_tenure: maxTenure });
@@ -290,7 +299,7 @@ export default function HomeGoal(props) {
                                                 {'Tenure'}
                                             </Text>
                                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                                {(tenure == 1) ? tenure + 'Yr' : tenure + 'Yrs'}
+                                                {(tenure == 1) ? tenure + ' Yr' : tenure + ' Yrs'}
                                             </Text>
                                         </View>
                                         <CustomerSlider
@@ -301,13 +310,13 @@ export default function HomeGoal(props) {
                                             sliderLength={CONSTANTS.Width295}
                                             step={1}
                                             showMinMaxLabel={true}
-                                            onValuesChange={(value) => _handleSlider(value, 1)} />
+                                            onValuesChange={(value) => _handleSlider(value, 1)}
+                                            onValueVaries={(value) => _handleChangeValue(value, 1)} />
                                     </View>
                                     {/* inflation selection radio button */}
                                     <RadioGroup
                                         data={INFLATION_SELECTION}
-                                        type={1}
-                                        label={"Inflation adjusted amount(in 6%)"}
+                                        label={`Inflation adjusted amount (in ${inflationRate}%)`}
                                         selectedItem={selectInflation}
                                         onSelectItem={_handleSelectItem} />
 
@@ -318,12 +327,12 @@ export default function HomeGoal(props) {
                             <RadioGroup
                                 data={LUMPSUM_SELECTION}
                                 type={2}
-                                label={"Are you wish to put a lumpsum amount now?"}
+                                label={"Do you wish to invest a lumpsum amount now?"}
                                 addMargin={true}
                                 selectedItem={selectLumpsum}
                                 onSelectItem={_handleSelectItem} />
 
-                            {/* lumpsum amout card */}
+                            {/* lumpsum amount card */}
                             {
                                 (selectLumpsum == 1) &&
                                 <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop24, Styles.marginHorizontal16]}>

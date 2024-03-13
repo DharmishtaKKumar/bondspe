@@ -13,7 +13,7 @@ import { TouchableOpacity, View, ImageBackground, Text } from 'react-native';
 // manual import
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 
-const DATA = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+// const DATA = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
 export default memo(RateCard);
 function RateCard(props) {
@@ -22,6 +22,10 @@ function RateCard(props) {
     // const CurrentSteps = props.currentStep;
     const [selectedItem, setSelectedItem] = useState(props.selected);
     const [data, setData] = useState(props.data);
+
+    useEffect(() => {
+        console.log('questionData[0]?.answers', props.data);
+    },[])
 
     useEffect(() => {
         if (props.selected != selectedItem) {

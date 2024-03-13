@@ -25,7 +25,6 @@ export default function BasketInfoModal(props) {
 
     // initial set data
     useState(() => {
-        console.log('props data ;;=>', props.data);
         setData(props.data);
     }, [props.data]);
 
@@ -36,7 +35,6 @@ export default function BasketInfoModal(props) {
 
     // INLINE COMPONENT 
     function Detail(props) {
-        console.log(props.title);
         return (
             <View>
                 <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingTop16]}>
@@ -74,7 +72,7 @@ export default function BasketInfoModal(props) {
             </TouchableWithoutFeedback>
 
             <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.paddingTop16]}>
+                <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.paddingTop16]}>
 
                     {/* modal title and close button  */}
 

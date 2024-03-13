@@ -29,21 +29,17 @@ function CustomCalender(props) {
 
     useEffect(() => {
         setMaxDate(props.maxDate);
-        console.log('max date new ::=>',props.maxDate);
     }, [props.maxDate]);
 
 
     useEffect(() => {
         setMinDate(props.minDate);
-        console.log('min data new ::=>',props.minDate);
     }, [props.minDate]);
 
-    // programmetically selecting the date if the selected date is available
+    // programmatically selecting the date if the selected date is available
     useEffect(() => {
         var date = props.dateSelected;
-        console.log(dateSelected)
         if (date != null && date?.length != 0) {
-            console.log('date', date)
             var parts = date.split('-');
             var hours = new Date().getHours();
             var min = new Date().getMinutes();
@@ -89,7 +85,6 @@ function CustomCalender(props) {
 
     // INLINE COMPONENT - previous and next button components
     const NavButtons = ({ type }) => {
-        console.log('type navbutton ::=>',type);
         return (
             <View style={[Styles.padding8]}>
                 <Icon name={'back-arrow'}

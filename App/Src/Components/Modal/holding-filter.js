@@ -89,7 +89,6 @@ export default function HoldingsFilterModal(props) {
     //applying filter
     const _handleApply = () => {
         props.onChangeFilter(filterSelect);
-        // console.log('applyied', filterSelect)
     }
 
     return (
@@ -105,7 +104,7 @@ export default function HoldingsFilterModal(props) {
             </TouchableWithoutFeedback>
 
             <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                <View style={[Styles.backgroundColorWhite, Styles.paddingBottom24, Styles.paddingTop16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
+                <View style={[Styles.backgroundColorWhite, Styles.paddingBottom24, Styles.paddingTop16, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
 
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                         <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>

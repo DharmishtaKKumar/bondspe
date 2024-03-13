@@ -38,7 +38,7 @@ export default function EditGoalModal(props) {
     const [focusId, setFocusId] = useState('');
     const [sipAmt, setSipAmt] = useState(props.sipAmt);
     const [sipAmtError, setSipAmountError] = useState('');
-    const [tenure, setTenure] = useState(props.tenture);
+    const [tenure, setTenure] = useState(props.tenure);
     const [selectLumpsum, setSelectLumpsum] = useState(props.lumpsumAmt != 0 ? 1 : 2);
     const [lumpsumAmt, setLumpsumAmt] = useState(props.lumpsumAmt);
     const [lumpsumAmtError, setLumpsumAmtError] = useState('');
@@ -95,6 +95,11 @@ export default function EditGoalModal(props) {
     // handling slider
     function _handleSlider(step) {
         setTenure(step);
+    }
+
+    //handling changing event in slider
+    function _handleChangeValue(value) {
+        setTenure(value);
     }
 
     // handling radio button
@@ -162,7 +167,7 @@ export default function EditGoalModal(props) {
                 <View style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
                     <View style={[Styles.backgroundColorWhite, Styles.paddingVertical16, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
 
-                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.paddingBottom16]}>
+                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.paddingBottom24]}>
                             <Text style={[Styles.fontSize18, Styles.poppinsSemiBold, Styles.lineHeight32, Styles.colorBlack]}>
                                 Edit details
                             </Text>
@@ -182,8 +187,9 @@ export default function EditGoalModal(props) {
                             overScrollMode={'never'}>
 
                             {/* sip amount input */}
-                            <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
+                            <View style={[ Styles.paddingHorizontal16]}>
                                 <AmountTextInput id={'sipAmt'}
+                                    type={1}
                                     label={'Monthly SIP amount*'}
                                     placeHolder={'3,00,000'}
                                     value={sipAmt}
@@ -207,7 +213,7 @@ export default function EditGoalModal(props) {
                                         {'Tenure*'}
                                     </Text>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                        {(tenure == 1) ? tenure + 'Yr' : tenure + 'Yrs'}
+                                        {(tenure == 1) ? tenure + ' Yr' : tenure + ' Yrs'}
                                     </Text>
                                 </View>
 
@@ -218,13 +224,13 @@ export default function EditGoalModal(props) {
                                     step={1}
                                     showMinMaxLabel={true}
                                     onValuesChange={(value) => _handleSlider(value)}
-                                />
+                                    onValueVaries={(value) => _handleChangeValue(value)} />
                             </View>
 
                             {/* lumpsum radio button */}
                             <View>
                                 <RadioGroup
-                                    label={'Are you wish to put a lumpsum amount now?'}
+                                    label={'Do you wish to invest a lumpsum amount now?'}
                                     addMargin={true}
                                     data={LUMPSUM_AMT}
                                     selectedItem={selectLumpsum}
@@ -234,7 +240,7 @@ export default function EditGoalModal(props) {
                             {/* lumpsumAmt input */}
                             {
                                 (selectLumpsum == 1) &&
-                                <View style={[Styles.borderRadius16, Styles.marginHorizontal16, Styles.marginBottom48, Styles.backgroundColorSmokeWhite, Styles.marginTop24]}>
+                                <View style={[Styles.borderRadius16, Styles.marginHorizontal16, Styles.marginBottom22, Styles.backgroundColorSmokeWhite, Styles.marginTop24]}>
                                     <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
                                         <AmountTextInput id={'lumpsum_amount'}
                                             type={1}
@@ -261,7 +267,7 @@ export default function EditGoalModal(props) {
                         </ScrollView>
 
                         {/* button */}
-                        <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.marginBottom14, Styles.paddingHorizontal16]}>
+                        <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingHorizontal16]}>
                             <View style={[Styles.flexOne, Styles.paddingRight8]}>
                                 <SecondaryButton
                                     label={'Cancel'}

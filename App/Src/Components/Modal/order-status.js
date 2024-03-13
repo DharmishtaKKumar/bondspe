@@ -21,6 +21,8 @@ export default function OrderStatusModal(props) {
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
     const [image, setImage] = useState('');
+    const [sipDate, setSipDate] = useState(props.date);
+    const [suffixes, setSuffixes] = useState(props.suffixe);
 
 
     // handle  modal
@@ -28,14 +30,13 @@ export default function OrderStatusModal(props) {
         props.onClose(val);
     }
 
-
     // initial set data
     useEffect(() => {
         setType(props.type)
         switch (props.type) {
             case 1:
                 setTitle('Payment successful');
-                setDescription('Your order is in the process; it will reflect in your account in T+3 days.');
+                setDescription('Your order is in the process, it will reflect in your account in T+3 days.');
                 setImage(require('../../../Assets/images/success.png'));
                 break;
             case 2:
@@ -45,7 +46,7 @@ export default function OrderStatusModal(props) {
                 break;
             case 3:
                 setTitle('Payment Pending');
-                setDescription('Your order is in the process; it will reflect in your account in T+3 days.');
+                setDescription('Your order is in the process, it will reflect in your account in T+3 days.');
                 setImage(require('../../../Assets/images/pending.png'));
                 break;
             case 4:
@@ -59,8 +60,8 @@ export default function OrderStatusModal(props) {
                 setImage(require('../../../Assets/images/failed.png'));
                 break;
             case 6:     // order place success without payment (sip from next month)
-                setTitle('Order successful');
-                setDescription(`SIP scheduled successfully`);
+                setTitle('SIP configured successfully');
+                setDescription(`You have successfully configured SIP ${sipDate}${suffixes} successfully`);
                 setImage(require('../../../Assets/images/success.png'));
                 break;
             default:
@@ -78,7 +79,7 @@ export default function OrderStatusModal(props) {
             transparent
             visible={visible}>
             <View style={[Styles.flexOne, Styles.center, Styles.backgroundColorBlur]}>
-                <View style={[Styles.width360, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.position, Styles.bottom0, Styles.backgroundColorWhite]}>
+                <View style={[Styles.width360, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.position, Styles.bottom0, Styles.backgroundColorWhite]}>
                     <ImageBackground
                         source={require('../../../Assets/images/success_modal_bg.png')}
                         style={[Styles.padding16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>

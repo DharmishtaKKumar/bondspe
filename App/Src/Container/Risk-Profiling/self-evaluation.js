@@ -27,18 +27,17 @@ export default function SelfEvaluation(props) {
     // navigation declaration
     const navigation = useNavigation();
 
+    //useState variables
     const [apiLoading, setApiLoading] = useState(false);
     const [pageLoading, setPageLoadingStatus] = useState(false);
     const [questionData, setQuestionData] = useState(props.route.params?.data);
     const [quizProgress, setQuizProgress] = useState(Store.getState().Reducer.QUIZ_DATA);
-    const [selectedRate, setSelectedRate] = useState(null);
+    const [selectedRate, setSelectedRate] = useState('');
 
-  
-    
+
     useEffect(() => {
         setPageLoadingStatus(true);
         _setDefaultData();
-        // console.log('heading', JSON.stringify(questionData), questionData[0].name);
     }, [props.route.params.data]);
 
     // Handle - outstanding loans status
@@ -47,9 +46,10 @@ export default function SelfEvaluation(props) {
         let data = {
             question_id: questionData[0].question_id,
             answer_id: item.answer_id,
-            answer: null
+            answer: item.answer
         }
 
+        console.log('data', data);
         // console.log('question_id', typeof(questionData), JSON.stringify(questionData[0].));
 
         // let index = full_list.findIndex(item => item?.question_id === data.question_id);
@@ -73,7 +73,6 @@ export default function SelfEvaluation(props) {
             let selected_category = data[risk_score_questionnaire_index];
             setQuestionData(selected_category.questions);
             setSelectedRate(selected_category.questions[0]?.answers[0]);
-            console.log('selectedRate', selected_category.questions[0]?.answers[0]);
             setQuizProgress({});
         }
         // const category_3 = selected_category.questions.map((item, index) => {
@@ -131,7 +130,6 @@ export default function SelfEvaluation(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log(" res || ==>> ", JSON.stringify(response), params);
 
             if (response.status_code == 200) {
                 let risk_data = response.data;
@@ -190,7 +188,7 @@ export default function SelfEvaluation(props) {
                             <SectionTitle style={[Styles.marginTop16, Styles.marginBottom8]}
                                 title={'Personal risk view'} />
 
-
+                            {/* rating card */}
                             <RateCard label={questionData[0]?.question}
                                 data={questionData[0]?.answers}
                                 // data={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}

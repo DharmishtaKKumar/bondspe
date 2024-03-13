@@ -11,6 +11,7 @@ import React, { useEffect, useState } from "react";
 import { View, Text, Image, TouchableOpacity, SafeAreaView, StatusBar } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
+import { useIsFocused } from '@react-navigation/native';
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -69,6 +70,13 @@ export default function ExternalFundsModal(props) {
         setExternalOtpModal(status);
     }
 
+    //handling the statusbar
+    function FocusAwareStatusBar(props) {
+        const isFocused = useIsFocused();
+
+        return isFocused ? <StatusBar {...props} /> : null;
+    }
+
 
     // API - mf-services/cas/initiate
     async function _casInitiate() {
@@ -92,17 +100,16 @@ export default function ExternalFundsModal(props) {
             setApiLoading(false);
             // console.log('api error', error);
         }
-
     }
 
     return (
         <SafeAreaView style={[Styles.flexOne]}>
 
             {/* status bar */}
-            <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} />
+            {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} /> */}
+            <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} />
 
             <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-
                 <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
                     <View style={[Styles.row, Styles.spaceBetween, Styles.padding16]}>
 
@@ -213,7 +220,7 @@ export default function ExternalFundsModal(props) {
                     number={number.phone.number}
                     onClose={() => _closeExternalOtpModal(false)} />
             }
-            
+
         </SafeAreaView >
     )
 }

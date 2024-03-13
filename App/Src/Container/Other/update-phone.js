@@ -42,6 +42,7 @@ export default function UpdatePhoneModal(props) {
     const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
     const [focusOldNumber, setFocusOldNumber] = useState(false);
     const [focusNewNumber, setFocusNewNumber] = useState(false);
+    const [createdNum, setCreatedNum] = useState(false);
 
 
     useEffect(() => {
@@ -74,7 +75,6 @@ export default function UpdatePhoneModal(props) {
     useEffect(() => {
         setOldOtpError('');
     }, [oldOtp]);
-
 
     // clear new otp error
     useEffect(() => {
@@ -109,7 +109,7 @@ export default function UpdatePhoneModal(props) {
     // handle update otp
     function _handleUpdateOtp(status, data, type) {
         setOldOtpError('');
-        if (status) {
+        if (status == true) {
             if (type == 1) {
                 setFocusOldNumber(false);
                 setFocusNewNumber(true);
@@ -118,6 +118,9 @@ export default function UpdatePhoneModal(props) {
                 setNewOpt(data);
                 setFocusNewNumber(false);
             }
+        } else {
+            setOldOtp('')
+            setNewOpt('');
         }
     }
 
@@ -131,8 +134,6 @@ export default function UpdatePhoneModal(props) {
             setSecond(30);
             _changePhoneNumber(null);
         }
-
-
     }
 
     // handle resend otp
@@ -157,18 +158,18 @@ export default function UpdatePhoneModal(props) {
         }
         if (otpPressed) {
             if (oldOtp.length == 0) {
-                setOldOtpError('Old phone number otp required');
+                setOldOtpError('Please provide the OTP received in old phone number');
                 return false;
             }
             else if (oldOtp.length != 4) {
-                setOldOtpError('Provide valid old phone number otp');
+                setOldOtpError('please give a valid OTP');
                 return false;
             } else if (newOtp.length == 0) {
-                setNewOtpError('New phone number otp required');
+                setNewOtpError('Please provide the OTP received in new phone number');
                 return false;
 
             } else if (newOtp.length != 4) {
-                setNewOtpError('Provide valid new phone number otp ');
+                setNewOtpError('Please give a valid OTP');
                 return false;
             }
         }
@@ -203,10 +204,14 @@ export default function UpdatePhoneModal(props) {
         };
         try {
             let response = await Service(is_get, api, params);
-            console.log('change mobile response ::=>', response);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: 'Otp send on your old and new phone number' });
+                setCreatedNum(true);
             } else {
+
+                if (response.message == 'An account already exists with this mobile number') {
+                    setCreatedNum(false);
+                }
                 Toast.show({ type: 'failure', text1: response.message });
             }
         } catch (error) {
@@ -226,7 +231,7 @@ export default function UpdatePhoneModal(props) {
         };
         try {
             let response = await Service(is_get, api, params);
-            console.log('verify otp response ::=>', params, response);
+
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: 'Success' });
                 setTimeout(() => {
@@ -305,60 +310,66 @@ export default function UpdatePhoneModal(props) {
                         {
                             (otpPressed == true) &&
                             <View>
-                                <OTPInput id={'old'}
-                                    label={"OTP received on old phone number*"}
-                                    error={oldOtpError}
-                                    onFocus={focusOldNumber}
-                                    onChangeOTP={(status, data) => { _handleUpdateOtp(status, data, 1) }} />
+                                {
+                                    (createdNum == true) &&
+                                    <View>
+                                        <OTPInput id={'old'}
+                                            label={"OTP received on old phone number*"}
+                                            error={oldOtpError}
+                                            onFocus={focusOldNumber}
+                                            onChangeOTP={(status, data) => { _handleUpdateOtp(status, data, 1) }} />
 
-                                <OTPInput id={'new'}
-                                    reference={newOtpRef}
-                                    label={"OTP received on new phone number*"}
-                                    error={newOtpError}
-                                    onFocus={focusNewNumber}
-                                    onChangeOTP={(status, data) => { _handleUpdateOtp(status, data, 2) }} />
+                                        <OTPInput id={'new'}
+                                            reference={newOtpRef}
+                                            label={"OTP received on new phone number*"}
+                                            error={newOtpError}
+                                            onFocus={focusNewNumber}
+                                            onChangeOTP={(status, data) => { _handleUpdateOtp(status, data, 2) }} />
 
-                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
-                                    {
-                                        (second > 0) ?
-                                            <Fragment>
-                                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
-                                                    Time remaining {second} {(second > 1) ? 'seconds' : 'second'}
+                                        {/* resend otp */}
+                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
+                                            {
+                                                (second > 0) ?
+                                                    <Fragment>
+                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
+                                                            Time remaining {second} {(second > 1) ? 'seconds' : 'second'}
+                                                        </Text>
+                                                    </Fragment>
+                                                    :
+                                                    <View />
+                                            }
+
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                disabled={second > 0}
+                                                onPress={_handleResendOtp}
+                                                style={[Styles.paddingLeft32, Styles.column, Styles.paddingTop4]}>
+                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, (second > 0) ? Styles.colorLiteLightGrey : Styles.colorBlue]}>
+                                                    Resend OTP
                                                 </Text>
-                                            </Fragment>
-                                            :
-                                            <View />
-                                    }
+                                                <View style={[Styles.borderBottomWidth1, (second > 0) ? Styles.borderColorLightGrey : Styles.borderColorBlue]} />
+                                            </TouchableOpacity>
+                                        </View>
 
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        disabled={second > 0}
-                                        onPress={_handleResendOtp}
-                                        style={[Styles.paddingLeft32, Styles.column, Styles.paddingTop4]}>
-                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, (second > 0) ? Styles.colorLiteLightGrey : Styles.colorBlue]}>
-                                            Resend OTP
-                                        </Text>
-                                        <View style={[Styles.borderBottomWidth1, (second > 0) ? Styles.borderColorLightGrey : Styles.borderColorBlue]} />
-                                    </TouchableOpacity>
-                                </View>
+                                        {/* cancel and update button */}
+                                        <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
+                                            <View style={[Styles.flexOne, Styles.paddingRight8]}>
+                                                <SecondaryButton label={'Cancel'}
+                                                    loading={apiLoading}
+                                                    isDisabled={false}
+                                                    onPress={_goBack} />
+                                            </View>
 
-                                <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
-                                    <View style={[Styles.flexOne, Styles.paddingRight8]}>
-                                        <SecondaryButton label={'Cancel'}
-                                            loading={apiLoading}
-                                            isDisabled={false}
-                                            onPress={_goBack} />
+                                            <View style={[Styles.flexOne]}>
+                                                <PrimaryButton label={"Update"}
+                                                    loading={apiLoading}
+                                                    isDisabled={false}
+                                                    onPress={_handleUpdate} />
+                                            </View>
+                                        </View>
                                     </View>
-
-                                    <View style={[Styles.flexOne]}>
-                                        <PrimaryButton label={"Update"}
-                                            loading={apiLoading}
-                                            isDisabled={false}
-                                            onPress={_handleUpdate} />
-                                    </View>
-                                </View>
+                                }
                             </View>
                         }
-
                     </View>
 
                     <Toast position='bottom'

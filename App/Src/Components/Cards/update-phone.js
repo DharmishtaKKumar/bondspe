@@ -79,8 +79,10 @@ export default function UpdatePhoneModal(props) {
 
     const _handleUpdateOtp = (status, data) => {
         setOtpError('');
-        if (status) {
+        if (status == true) {
             setOtp(data);
+        } else {
+            setOtp('');
         }
     }
 
@@ -97,7 +99,6 @@ export default function UpdatePhoneModal(props) {
             setResend('RESEND');
             setOtp('');
             setSecond(60);
-            console.log('handle resend otp');
         }
     }
 
@@ -150,7 +151,7 @@ export default function UpdatePhoneModal(props) {
                 <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24]}>
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                         <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                            Edit phone number 
+                            Edit phone number
                         </Text>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => _goBack()}>
@@ -191,8 +192,8 @@ export default function UpdatePhoneModal(props) {
                     {
                         (otpPressed == true) &&
                         <View>
-                            <OTPInput 
-                            // reference={otpRef}
+                            <OTPInput
+                                // reference={otpRef}
                                 onChangeOTP={_handleUpdateOtp}
                                 label={"OTP received on phone number*"}
                                 error={otpError}
@@ -236,7 +237,7 @@ export default function UpdatePhoneModal(props) {
                     </View>
                 </View>
             </KeyboardAvoidingView>
-            
+
             <Toast position='bottom'
                 bottomOffset={20}
                 config={toastConfig}

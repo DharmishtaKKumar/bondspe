@@ -44,7 +44,6 @@ export default function AddressProof(props) {
     const _handleSelect = (item) => {
         props.onSelect(item.id, true, item.display_name);
         props.onClose();
-        // console.log('seleted', item.id, item.name)
     }
 
     return (
@@ -60,7 +59,7 @@ export default function AddressProof(props) {
 
             {/* name of the  dropdown and list*/}
             <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur, Styles.maxHeightFull80]}>
-                <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
+                <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
 
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16]}>
                         <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack, Styles.paddingTop4]}>

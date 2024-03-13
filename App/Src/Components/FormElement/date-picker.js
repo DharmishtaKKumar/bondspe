@@ -54,7 +54,6 @@ export default function DatePicker(props) {
     }
 
     const _confirmDate = (data) => {
-        console.log('data |', data);
         props.onConfirm(data);
         setCalendarVisible(false);
     }

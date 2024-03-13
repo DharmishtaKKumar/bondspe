@@ -80,15 +80,17 @@ export default function VerifyOTPModal(props) {
     // handle update OTP
     const _handleUpdateOtp = (status, data) => {
         setOtpError('');
-        if (status) {
+        if (status == true) {
             setOtp(data);
+        } else {
+            setOtp('');
         }
     }
 
     // validation function
     function _validateFields() {
         if (otp.length != 4) {
-            setOtpError('Invalid OTP')
+            setOtpError('Please enter a valid OTP.')
             return false;
         }
         return true;

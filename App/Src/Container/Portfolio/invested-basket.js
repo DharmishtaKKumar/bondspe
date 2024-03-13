@@ -8,7 +8,7 @@
 
 
 import React, { useState, useEffect } from 'react';
-import { View, Text, Image, TouchableOpacity, SafeAreaView, ScrollView, FlatList,ActivityIndicator } from 'react-native';
+import { View, Text, Image, TouchableOpacity, SafeAreaView, ScrollView, FlatList, ActivityIndicator } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 // manual import 
@@ -26,7 +26,7 @@ export default function InvestedGoalDetail(props) {
     // navigation variables
     const navigation = useNavigation();
 
-    // state variables
+    // usestate variables
     const [pageLoading, setPageLoadingStatus] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
     const [goalId, setGoalId] = useState((props.route.params.investedCard?.goal_id != undefined) ? props.route.params.investedCard.goal_id : null);
@@ -38,6 +38,7 @@ export default function InvestedGoalDetail(props) {
     useEffect(() => {
         setPageLoadingStatus(true);
         _getGoalDashboard();
+        console.log('goalSummaryData', goalSummaryData);
     }, []);
 
     // handle manage sip
@@ -53,9 +54,15 @@ export default function InvestedGoalDetail(props) {
         });
     }
 
+
+    const _handleProcessingAmt = () => {
+        navigation.navigate('orders')
+    }
+
+
     // handle investment
     const _handleInvest = () => {
-        navigation.navigate('investmentSummary', { 
+        navigation.navigate('investmentSummary', {
             data: goalSummaryData,
             type: 'Basket',
             basket_id: basketId,
@@ -105,7 +112,8 @@ export default function InvestedGoalDetail(props) {
                         </Text>
                     }
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (props.label == `Total returns`) ? [Styles.colorGreen] : [Styles.colorBlack]]}>
-                        {props.symbol == '₹' ? _formatToRupees(props.value) : props.value}
+                        {/* {props.symbol == '₹' ? _formatToRupees(props.value) : props.value} */}
+                        {props.value}
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
                             {props.year}
                         </Text>
@@ -134,7 +142,7 @@ export default function InvestedGoalDetail(props) {
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 style={[Styles.padding16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}
-                onPress={() => _handleOrder()}>
+                onPress={() => _handleProcessingAmt()}>
                 <View style={[Styles.row, Styles.spaceBetween]}>
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.center, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.backgroundColorOrangeYellowLight]}>
                         <Icon name={'clock'}
@@ -220,12 +228,12 @@ export default function InvestedGoalDetail(props) {
                                         <View style={[Styles.flexOne]}>
                                             <Details label={'Invested'}
                                                 symbol={'₹'}
-                                                value={goalSummaryData.summary.invested_amount} />
+                                                value={(goalSummaryData.summary.invested_amount).toFixed(2)} />
                                         </View>
                                         <View style={[Styles.flexOne]}>
                                             <Details label={'Current'}
                                                 symbol={'₹'}
-                                                value={goalSummaryData.summary.current_amount} />
+                                                value={(goalSummaryData.summary.current_amount).toFixed(2)} />
                                         </View>
                                     </View>
                                     <View style={[Styles.row, Styles.paddingTop16]}>
@@ -240,21 +248,26 @@ export default function InvestedGoalDetail(props) {
                                                 <View style={[Styles.row]}>
                                                     <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop2, (Number(goalSummaryData.summary.returns_amount) > 0) ? [Styles.colorGreen] : (Number(goalSummaryData.summary.returns_amount) < 0) ? [Styles.colorTomatoRed] : [Styles.colorBlack]]}>
                                                         {goalSummaryData.summary.returns_amount_text}{' '}
-                                                        <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4]}>
-                                                            {(Number(goalSummaryData.summary.returns_amount) >= 0) ? '+' : '-'}{goalSummaryData.summary.returns_percentage_text}
+                                                        <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (Number(goalSummaryData.summary.returns_percentage) >= 0 ? Styles.colorGreen : Styles.colorRed)]}>
+                                                            ({(Number(goalSummaryData.summary.returns_percentage) >= 0) && '+'}{goalSummaryData.summary.returns_percentage_text})
                                                         </Text>
                                                     </Text>
                                                 </View>
                                             </View>
                                         </View>
                                         <View style={[Styles.flexOne]}>
-                                            <Details label={'XIRR'}
-                                                value={goalSummaryData.summary.xirr_text} />
+                                            <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
+                                                XIRR
+                                            </Text>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (Number(goalSummaryData.summary.xirr > 0) ? Styles.colorGreen : Styles.colorRed)]}>
+                                                {goalSummaryData.summary.xirr_text}
+                                            </Text>
                                         </View>
                                     </View>
                                 </View>
 
-                                {   // Active SIP list
+                                {
+                                    // Active SIP list
                                     (goalSummaryData.active_sip == true) &&
                                     <>
                                         <View style={[Styles.paddingVertical16]}>
@@ -335,18 +348,16 @@ export default function InvestedGoalDetail(props) {
                             </View> */}
                         </ScrollView>
 
-
+                        {/* redeem and invest buttons */}
                         <View style={[Styles.row, Styles.paddingTop20, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
                             <View style={[Styles.flexOne, Styles.paddingRight8]}>
-                                <SecondaryButton
-                                    label={'Redeem'}
+                                <SecondaryButton label={'Redeem'}
                                     isDisabled={false}
                                     onPress={() => _handleRedeem()} />
                             </View>
 
                             <View style={[Styles.flexOne]}>
-                                <PrimaryButton
-                                    label={"Invest more"}
+                                <PrimaryButton label={"Invest more"}
                                     isDisabled={false}
                                     onPress={() => _handleInvest()} />
                             </View>

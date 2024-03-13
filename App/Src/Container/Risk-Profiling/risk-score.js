@@ -11,6 +11,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { View, Text, SafeAreaView, KeyboardAvoidingView, ScrollView, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
+//useState variables
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { CustomHeader } from "../../Components/Header";
 import { Statusbar } from "../../Components/Banner";
@@ -18,27 +19,6 @@ import { FundAllocationCard } from "../../Components/Cards";
 import { RiskometerChart } from "../../Components/Chart";
 import { SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
-
-const DEMO_DATA = [
-    {
-        id: 1,
-        label: 'Large cap',
-        allocation: '45%',
-        colour: '#1C359F'
-    },
-    {
-        id: 2,
-        label: 'Mid cap',
-        allocation: '25%',
-        colour: '#8B9EEB'
-    },
-    {
-        id: 3,
-        label: 'Small cap',
-        allocation: '30%',
-        colour: '#C5CEF5'
-    }
-];
 
 
 const GUAGE_CHART_DATA = [
@@ -72,8 +52,7 @@ export default function RiskScore(props) {
 
 
     useEffect(() => {
-        setData();
-        console.log('data>>>>', props.route.params?.data);
+        setData(props.route.params?.data);
     }, [props.route.params?.data]);
 
     useEffect(() => {
@@ -99,6 +78,7 @@ export default function RiskScore(props) {
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
+
             {/* status bar */}
             <Statusbar />
 
@@ -122,7 +102,9 @@ export default function RiskScore(props) {
                         title={'Recommended risk'} />
 
                     <View style={[Styles.paddingHorizontal16]}>
-                        <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack]}>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</Text>
+                        <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack]}>
+                            Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+                        </Text>
 
                         {/* guage chart */}
                         <View style={[Styles.width328, Styles.height164, Styles.marginTop16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.padding24, Styles.center]}>
@@ -156,9 +138,6 @@ export default function RiskScore(props) {
                                 enableHorizontalMargin={true} /> */}
                         {/* </View> */}
                     </View>
-
-
-
 
                 </ScrollView>
 

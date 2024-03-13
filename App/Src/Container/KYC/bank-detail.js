@@ -47,19 +47,19 @@ export default function BankDetails(props) {
     const ifscRef = useRef();
     const accountProofRef = useRef();
 
-    const signUpProgessData = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
-    const bankProgressData = signUpProgessData.kyc_data?.bank_details != undefined ? signUpProgessData.kyc_data?.bank_details : null;
+    const signUpProgressData = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+    const bankProgressData = signUpProgressData.kyc_data?.bank_details != undefined ? signUpProgressData.kyc_data?.bank_details : null;
 
     // Drop-down list data
     const accountTypeList = useSelector((state) => state.Reducer.USER_KYC_DATA.bank_account_types ? state.Reducer.USER_KYC_DATA.bank_account_types : []);
     // const bankProofList= useSelector( (state) =>  state.Reducer.USER_KYC_DATA.bank_account_types ? state.Reducer.USER_KYC_DATA.bank_account_types : [] );
 
     //useState variables
-    const [isKycComplaint, setKycComplaint] = useState(signUpProgessData.kyc_data?.is_kyc_compliant);
+    const [isKycComplaint, setKycComplaint] = useState(signUpProgressData.kyc_data?.is_kyc_compliant);
     const [apiLoading, setApiLoading] = useState(false);
     const [focusId, setFocusId] = useState('');
 
-    const [bankDoc, setBankDoc] = useState((!isKycComplaint && signUpProgessData != null && signUpProgessData.kyc_data?.bank_proof_url) ? signUpProgessData.kyc_data?.bank_proof_url : '');
+    const [bankDoc, setBankDoc] = useState((!isKycComplaint && signUpProgressData != null && signUpProgressData.kyc_data?.bank_proof_url) ? signUpProgressData.kyc_data?.bank_proof_url : '');
     const [accountNo, setAccountNo] = useState((bankProgressData != null && bankProgressData.account_number) ? bankProgressData.account_number : '');
     const [name, setName] = useState((bankProgressData != null && bankProgressData.account_holder_name) ? bankProgressData.account_holder_name : '');
     const [accountType, setAccountType] = useState((bankProgressData != null && bankProgressData.account_type_id) ? bankProgressData.account_type_id : accountTypeList[0]?.id);
@@ -122,32 +122,46 @@ export default function BankDetails(props) {
     }
 
     //validating 
-    const validateFields = () => {
+    const _validateFields = () => {
         let IFSC_Regex = /^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]+$/;
         if (accountNo.length == 0) {
-            setAccountNoError('Account number is required');
+            setAccountNoError('Provide your bank account number.');
             accountNoRef.current.focus();
             return false;
-        } else if (/[^0-9]/g.test(accountNo)) {
-            setAccountNoError('Enter a valid account number');
+        } else if (accountNo.length <= 8) {
+            setAccountNoError('Please enter valid account number');
             accountNoRef.current.focus();
             return false;
         }
+        //  else if (/[^0-9]/g.test(accountNo)) {
+        //     setAccountNoError('Enter a valid account number');
+        //     accountNoRef.current.focus();
+        //     return false;
+        // }
         else if (name.length == 0) {
-            setNameError('Name is required');
+            setNameError('Provide your full name, as it is a required field');
+            nameRef.current.focus();
+            return false;
+        } else if (name.length <= 1) {
+            setNameError('Name must contain atleast 2 character');
             nameRef.current.focus();
             return false;
         }
+        // else if (/([a-zA-Z]{2,}).*?\1/.test(name) == false) {
+        //     setNameError('Name must contain atleast 2 character');
+        //     nameRef.current.focus();
+        //     return false;
+        // }
         else if (ifsc.length == 0) {
-            setIfscError('IFSC is required');
+            setIfscError(`Please provide your bank's IFSC.`);
             ifscRef.current.focus();
             return false;
         }
-        else if (IFSC_Regex.test(ifsc) == false) {
-            setIfscError('Enter a valid IFSC code');
-            ifscRef.current.focus();
-            return false;
-        }
+        // else if (IFSC_Regex.test(ifsc) == false) {
+        //     setIfscError('Enter a valid IFSC code');
+        //     ifscRef.current.focus();
+        //     return false;
+        // }
         else if (isKycComplaint === false) {
             // if (accountProof.length === 0) {
             //     setAccountProofError('Account proof document is required');
@@ -155,7 +169,7 @@ export default function BankDetails(props) {
             //     return false;
             // } else 
             if (bankDoc.length === 0) {
-                setBankDocError('Please upload the document');
+                setBankDocError('Please upload the required document.');
                 return false;
             }
         }
@@ -172,8 +186,8 @@ export default function BankDetails(props) {
 
     //handling primary button
     const _handlePrimaryButton = () => {
-        const is_valid = validateFields();
-        if (is_valid) {
+        const is_valid = _validateFields();
+        if (is_valid == true) {
             setApiLoading(true);
             _updateBankDetails();
         }
@@ -369,7 +383,7 @@ export default function BankDetails(props) {
                 </ScrollView>
 
                 {/* save and continue button */}
-                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14,Styles.marginTop8]}>
+                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14, Styles.marginTop8]}>
                     <PrimaryButton label={'Save & continue'}
                         loading={apiLoading}
                         isDisabled={false}

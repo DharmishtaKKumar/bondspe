@@ -98,7 +98,7 @@ export default function OTPInput(props) {
             inputRef.current.focus();
         }
     }
-    
+
     return (
         <View style={[props.type == 1 ? null : Styles.paddingHorizontal16]}>
             {
@@ -168,7 +168,7 @@ export default function OTPInput(props) {
                         (props.error != undefined && props.error.length != 0) &&
                         <View>
                             <Text style={[Styles.poppinsRegular, Styles.fontSize9, Styles.colorRed, Styles.lineHeight14]}
-                                numberOfLines={1}>
+                                numberOfLines={2}>
                                 {'* '}{props.error}
                             </Text>
                         </View>

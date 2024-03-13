@@ -10,6 +10,7 @@ import React, { useState, useEffect } from "react";
 import { View, Text, TouchableOpacity, Modal, ImageBackground, Image } from 'react-native';
 import Toast from "react-native-toast-message";
 
+//manual imports
 import { CONSTANTS, Styles } from "../../../Theme";
 import { toastConfig } from "../../../Navigator/route";
 
@@ -34,7 +35,7 @@ export default function OrderStatusModal(props) {
         switch (props.type) {
             case 1:
                 setTitle('Payment successful');
-                setDescription('Your order is in the process; it will reflect in your account in T+3 days.');
+                setDescription('Your order is in the process, it will reflect in your account in T+3 days.');
                 setImage(require('../../../Assets/images/success.png'));
                 break;
             case 2:
@@ -44,11 +45,11 @@ export default function OrderStatusModal(props) {
                 break;
             case 3:
                 setTitle('Payment Pending');
-                setDescription('Your order is in the process; It will reflect in your account in T+3 days.');
+                setDescription('Your order is in the process, It will reflect in your account in T+3 days.');
                 setImage(require('../../../Assets/images/pending.png'));
                 break;
             case 4:
-                setTitle('redeem request successful'); 
+                setTitle('redeem request successful');
                 setDescription(`redeem order placed successfully. It will take upto 3 business days to complete.`);
                 setImage(require('../../../Assets/images/success.png'));
                 break;
@@ -63,7 +64,7 @@ export default function OrderStatusModal(props) {
     }, [props.type]);
 
     return (
-        <Modal  animationType={'fade'}
+        <Modal animationType={'fade'}
             statusBarTranslucent
             transparent
             visible={visible}>
@@ -86,7 +87,7 @@ export default function OrderStatusModal(props) {
                             </Text>
                         </View>
 
-
+                        {/* order and home button */}
                         <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24]}>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _handleModal(1)}
@@ -108,7 +109,7 @@ export default function OrderStatusModal(props) {
                     </ImageBackground>
                 </View>
             </View>
-            
+
             <Toast position='bottom'
                 bottomOffset={20}
                 config={toastConfig}

@@ -48,6 +48,7 @@ function Funds(props) {
     const [sortType, setSortType] = useState(1);
     const [showFilterBadge, setFilterBadgeStatus] = useState(false);
     const [FilterBadgeCount, setFilterBadgeCount] = useState(0);
+    const [filterLoading, setFilterLoading] = useState(false);
 
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => {
@@ -56,6 +57,8 @@ function Funds(props) {
             if (selected_category != undefined) {
 
                 if (selected_category.category != undefined) {
+                    setSearchQuery('');
+                    searchEnabled.current = false;
                     setCategoryFilterSelection([...selected_category.category]);
                     setPageLoading(true);
                     setEndReached(false);
@@ -95,7 +98,6 @@ function Funds(props) {
     useEffect(() => {
         if (pageNum > 1) {
             if (fetchDataRef.current == false && searchEnabled.current == false && searchResult.length == 0) {
-                console.log('function 1');
                 _getExploreFundList();
             } else if ((searchEnabled.current == true) && (searchQuery.length > 0) && (searchResult.length > 0)) {
                 _handleSearch();
@@ -107,7 +109,6 @@ function Funds(props) {
     useEffect(() => {
         if (amcFilterSelection.length > 0 || categoryFilterSelection.length > 0) {
             pageRef.current = 1;
-            console.log('function 2');
             _getExploreFundList();
         };
 
@@ -137,7 +138,6 @@ function Funds(props) {
             setPageNum(1);
             fundData.length = 0;
             setFundData([]);
-            console.log('function 3');
             pageRef.current = 1;
             _getExploreFundList();
 
@@ -153,6 +153,7 @@ function Funds(props) {
     const _handleChangeFilter = (amc_list, category_list) => {
         setApiLoading(true);
         setEndReached(false);
+        setFilterLoading(true);
         setAmcFilterSelection([...amc_list]);
         setCategoryFilterSelection([...category_list]);
         fundData.length = 0;
@@ -239,9 +240,7 @@ function Funds(props) {
         try {
             let response = await Service(is_get, api, params, auth_token);
 
-
-            console.log('explore funds list  ::=>', params);
-
+            // console.log('response', params, JSON.stringify(response));
             fetchDataRef.current = false;
             initialRender.current = false;
 
@@ -276,13 +275,14 @@ function Funds(props) {
 
         try {
             let response = await Service(is_get, api, params, auth_token);
-            // console.log('!!!! _handleSearch Search???', { params }, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 if ((pageNum > 1) && (searchResult.length > 0)) {
                     setSearchResult(searchResult.concat(response.data.funds));
+
                 } else {
                     setSearchResult([...response.data.funds]);
+
                 };
 
                 setApiLoading(false);
@@ -319,6 +319,7 @@ function Funds(props) {
                                 searchEnabled.current = false;
                             }
                         }}
+                        editable={(filterLoading != false) ? true : false}
                         onPressFund={_handleFund} />
                 </View>
             </View>
@@ -332,7 +333,7 @@ function Funds(props) {
                             {
                                 <View>
                                     {
-                                        (searchEnabled.current === true && searchQuery.length > 0 && searchResult.length > 0) ?
+                                        (searchEnabled.current === true && searchQuery.length > 0) ?
                                             <View>
                                                 <SectionTitle style={[Styles.marginHorizontal0]}
                                                     title={'Search results'} />

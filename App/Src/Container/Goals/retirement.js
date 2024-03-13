@@ -35,7 +35,7 @@ const INFLATION = [
     },
 ];
 
-// lumpusum amt data
+// lumpsum amt data
 const LUMPSUM_AMT = [
     {
         id: 1,
@@ -62,6 +62,7 @@ export default function Retirement(props) {
     const [retirementAmtError, setRetirementAmtError] = useState('');
     const [focusId, setFocusId] = useState('');
     const [selectInflation, setSelectInflation] = useState(1);
+    const [inflationRate, setInflationRate] = useState('');
     const [selectLumpsum, setSelectLumpsum] = useState(1);
     const [lumpsumAmount, setLumpsumAmount] = useState(5000);
     const [lumpsumAmountError, setLumpsumAmountError] = useState('');
@@ -132,7 +133,7 @@ export default function Retirement(props) {
     }
 
     const _closeCorpusModal = (status, corpusVal, ageTenure, retireTenure, expenses) => {
-        // console.log('corpus', corpusVal, ageTenure, retireTenure, expenses);
+
         if (status) {
             let amount = Number(corpusVal).toFixed();
             setCurrentAge(ageTenure);
@@ -147,11 +148,11 @@ export default function Retirement(props) {
     // validate field
     const validateField = () => {
         if (retirementAmt.length == 0) {
-            setRetirementAmtError('Retirement corpus is required');
+            setRetirementAmtError('Please specify the details of your retirement fund.');
             return false;
         } else if (selectLumpsum == 1) {
             if (Number(lumpsumAmount) === 0) {
-                setLumpsumAmountError('Lumpsum amount is required');
+                setLumpsumAmountError('Please provide the lumpsum amount to proceed.');
                 return false;
             }
         }
@@ -162,17 +163,16 @@ export default function Retirement(props) {
     async function _getGoalDetail(goalId) {
         try {
             let response = await _getGoal(goalId);
-            // console.log('response', response);
+
             if (response.status_code == 200) {
                 let data = response.data;
-                console.log('retirement details ::=>', JSON.stringify(data));
                 setGoalData(data);
                 if (Object.keys(data.user_configured).length != 0) {
                     setLumpsumAmount(data.user_configured.lumpsum);
-                    console.log('user configure ::=>',)
-
                 }
+
                 if (Object.keys(data.admin_configured).length != 0) {
+                    setInflationRate(data.admin_configured.meta_data.inflation_rate)
                     setSelectInflation((data.admin_configured.meta_data.inflation_rate == 6) ? 1 : 2);
                     setAdminConfigData(data.admin_configured.meta_data);
                 }
@@ -221,13 +221,18 @@ export default function Retirement(props) {
         try {
             let response = await _setGoal(params);
 
-            // console.log('response _setGoal', { params }, JSON.stringify(response));
+            console.log('response _setGoal', { params }, JSON.stringify(response));
             if (response.status_code == 200) {
                 setApiLoading(false);
-                navigation.navigate('goalSummary', { goal_id: goalId, min_tenure: 20, max_tenure: 70});
+                navigation.navigate('goalSummary', { goal_id: goalId, min_tenure: 20, max_tenure: 70 });
             } else {
-                Toast.show({ type: 'failure', text1: response.message });
-                setApiLoading(false);
+                if (retirementAmt == 0) {
+                    Toast.show({ type: 'failure', text1: 'Corpus amount cannot be zero' })
+                    setApiLoading(false);
+                } else {
+                    Toast.show({ type: 'failure', text1: response.message })
+                    setApiLoading(false);
+                }
             }
 
         } catch (error) {
@@ -287,7 +292,7 @@ export default function Retirement(props) {
                                                 size={CONSTANTS.Width20}
                                                 style={[Styles.paddingRight8]} />
                                             <Text style={[Styles.fontSize12, Styles.poppinsRegular, Styles.lineHeight18, Styles.colorDarkishGreen, Styles.width156]}>
-                                                Want to calculate your retirement corpus?
+                                                Calculate your retirement corpus
                                             </Text>
                                         </View>
 
@@ -319,7 +324,7 @@ export default function Retirement(props) {
                                         />
                                     </View>
                                     <RadioGroup
-                                        label={'Inflation adjusted amount(in 6%)'}
+                                        label={'Inflation adjusted amount ' + "(" + ('in' + ` ${inflationRate}%`) + ")"}
                                         data={INFLATION}
                                         type={1}
                                         selectedItem={selectInflation}
@@ -327,7 +332,7 @@ export default function Retirement(props) {
                                 </View>
 
                                 <RadioGroup
-                                    label={'Are you wish to put a lumpsum amount now?'}
+                                    label={'Do you wish to invest a lumpsum amount now?'}
                                     data={LUMPSUM_AMT}
                                     type={2}
                                     selectedItem={selectLumpsum}
@@ -367,7 +372,7 @@ export default function Retirement(props) {
 
                         {/* calculate button */}
                         <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.paddingTop16]}>
-                            <PrimaryButton label={"Calculate"}
+                            <PrimaryButton label={(retirementAmt == 0) ? "Calculate" : "Continue"}
                                 loading={apiLoading}
                                 onPress={() => _handleCalculation()} />
                         </View>

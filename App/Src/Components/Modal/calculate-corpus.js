@@ -40,7 +40,9 @@ export default function CalculateCorpusModal(props) {
     const [retirementMaxTenure, setRetirementMaxTenure] = useState(props.data.retirement_age.max ? props.data.retirement_age.max : 70);
 
 
-
+    useEffect(() => {
+        console.log('expense', expenses);
+    }, []);
 
 
     useEffect(() => {
@@ -88,6 +90,14 @@ export default function CalculateCorpusModal(props) {
 
     }
 
+    function _handleChangeValue(value, type) {
+        if (type == 1) {
+            setAgeTenure(value);
+        } else if (type == 2) {
+            setRetireTenure(value);
+        }
+    }
+
     // text input functions for focus
     const _onFocusAnimation = (data) => {
         setFocusId(data);
@@ -100,21 +110,21 @@ export default function CalculateCorpusModal(props) {
     };
 
 
-    // validate field
-    const validateField = () => {
-        if (expenses.length == 0) {
-            setExpensesError('Retirement corpus is required');
-            return false;
-        }
-        return true;
-    }
-
     // handle calculation
     const _handleCalculate = () => {
         const is_valid = validateField();
-        if (is_valid) {
+        if (is_valid == true) {
             _getCorpusValue();
         }
+    }
+
+    // validate field
+    const validateField = () => {
+        if (expenses == 0) {
+            setExpensesError('Please specify the details of your retirement fund.');
+            return false;
+        }
+        return true;
     }
 
     // handling go back
@@ -123,6 +133,7 @@ export default function CalculateCorpusModal(props) {
     }
 
     const _handleCorpus = () => {
+        console.log('_handleCorpus');
         let corpusVal = calculatedData.corpus_amount;
         props.onClose(true, corpusVal, ageTenure, retireTenure, expenses);
     }
@@ -219,7 +230,7 @@ export default function CalculateCorpusModal(props) {
                                                         {'What is your current age?  '}
                                                     </Text>
                                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                                        {(ageTenure == 1) ? ageTenure + 'Yr' : ageTenure + 'Yrs'}
+                                                        {(ageTenure == 1) ? ageTenure + ' Yr' : ageTenure + ' Yrs'}
                                                     </Text>
                                                 </View>
                                                 <CustomerSlider min={currentMinTenure}
@@ -230,14 +241,14 @@ export default function CalculateCorpusModal(props) {
                                                     step={1}
                                                     type={1}
                                                     onValuesChange={(value) => _handleSlider(value, 1)}
-                                                />
+                                                    onValueVaries={(value) => _handleChangeValue(value, 1)} />
 
                                                 <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop24]}>
                                                     <Text style={[Styles.fontSize12, Styles.poppinsMedium, Styles.lineHeight14, Styles.colorBlack]}>
                                                         {'At what age do you want to retire?'}
                                                     </Text>
                                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                                        {(retireTenure == 2) ? retireTenure + 'Yr' : retireTenure + 'Yrs'}
+                                                        {(retireTenure == 2) ? retireTenure + ' Yr' : retireTenure + ' Yrs'}
                                                     </Text>
                                                 </View>
 
@@ -249,7 +260,7 @@ export default function CalculateCorpusModal(props) {
                                                     step={1}
                                                     type={2}
                                                     onValuesChange={(value) => _handleSlider(value, 2)}
-                                                />
+                                                    onValueVaries={(value) => _handleChangeValue(value, 2)} />
 
                                                 <View style={[Styles.paddingTop24]}>
                                                     <AmountTextInput id={'expenses'}

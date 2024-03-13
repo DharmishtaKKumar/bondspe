@@ -66,17 +66,17 @@ export default function VerifyPan(props) {
     const validateFields = () => {
         const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
         if (panNumber.length == 0) {
-            setPanNumberError('PAN card number is required');
+            setPanNumberError('Provide your PAN card number to continue.');
             panRef.current.focus();
             return false;
         }
         if (panNumber.length != 10) {
-            setPanNumberError('Enter a valid PAN number');
+            setPanNumberError('Please provide a valid PAN number.');
             panRef.current.focus();
             return false;
         }
         if (!pan_regex.test(panNumber)) {
-            setPanNumberError('Enter a valid PAN number');
+            setPanNumberError('Please provide a valid PAN number.');
             panRef.current.focus();
             return false;
         }
@@ -92,6 +92,7 @@ export default function VerifyPan(props) {
         };
         try {
             let response = await Service(is_get, api, params);
+            console.log('pan verify ', JSON.stringify(response));
             if (response.status_code == 200) {
                 setValidInput(true);
                 setPanNumberError('Your PAN is valid.');

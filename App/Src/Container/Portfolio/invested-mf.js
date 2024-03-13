@@ -30,7 +30,7 @@ export default function InvestedMf(props) {
     // useState variables
     const [pageLoading, setPageLoadingStatus] = useState(true);
     const [fundSummary, setFundSummary] = useState('');
-    const [mfid, setMfid] = useState((props.route.params.investedCard?.mf_id != undefined) ? props.route.params.investedCard.mf_id : null);
+    const [mfid, setMfid] = useState((props.route.params.investedCard.mf_id));
 
     // initial get dashboard data
     useEffect(() => {
@@ -74,6 +74,9 @@ export default function InvestedMf(props) {
     }
 
 
+    const _handleProcessingAmt = () => {
+        navigation.navigate('orders')
+    }
 
     // INLINE COMPONENT for the card details
     const Details = (props) => {
@@ -90,7 +93,8 @@ export default function InvestedMf(props) {
                         </Text>
                     }
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, Styles.colorBlack]}>
-                        {props.symbol == '₹' ? _formatToRupees(props.value) : props.value}
+                        {/* {props.symbol == '₹' ? _formatToRupees(props.value) : props.value} */}
+                        {props.value}
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
                             {props.year}
                         </Text>
@@ -106,7 +110,7 @@ export default function InvestedMf(props) {
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 style={[Styles.padding16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}
-                onPress={() => _handleOrder()}>
+                onPress={() => _handleProcessingAmt()}>
                 <View style={[Styles.row, Styles.spaceBetween]}>
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.center, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.backgroundColorOrangeYellowLight]}>
                         <Icon name={'clock'}
@@ -203,12 +207,12 @@ export default function InvestedMf(props) {
                                         <View style={[Styles.flexOne]}>
                                             <Details label={'Invested'}
                                                 symbol={'₹'}
-                                                value={fundSummary.summary.invested_amount} />
+                                                value={(fundSummary.summary.invested_amount).toFixed(2)} />
                                         </View>
                                         <View style={[Styles.flexOne]}>
                                             <Details label={'Current'}
                                                 symbol={'₹'}
-                                                value={fundSummary.summary.current_amount} />
+                                                value={(fundSummary.summary.current_amount).toFixed(2)} />
                                         </View>
                                     </View>
                                     <View style={[Styles.row, Styles.paddingTop16]}>
@@ -220,16 +224,24 @@ export default function InvestedMf(props) {
                                                 <View style={[Styles.row]}>
                                                     <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop2, (Number(fundSummary.summary.returns_amount) > 0) ? [Styles.colorGreen] : (Number(fundSummary.summary.returns_amount) < 0) ? [Styles.colorTomatoRed] : [Styles.colorBlack]]}>
                                                         {fundSummary.summary.returns_amount_text}{' '}
-                                                        <Text style={[Styles.interSemiBold, Styles.fontSize10, Styles.lineHeight20, Styles.marginTop4]}>
-                                                            {(Number(fundSummary.summary.returns_percentage) >= 0) ? '+' : '-'}{fundSummary.summary.returns_percentage_text}
+                                                        <Text style={[Styles.interSemiBold, Styles.fontSize10, Styles.lineHeight20, Styles.marginTop4, (fundSummary.summary.returns_percentage) >= 0 ? [Styles.colorGreen] : [Styles.colorTomatoRed]]}>
+                                                            ({(Number(fundSummary.summary.returns_percentage) >= 0) && '+'}{fundSummary.summary.returns_percentage_text})
                                                         </Text>
                                                     </Text>
                                                 </View>
                                             </View>
                                         </View>
-                                        <View style={[Styles.flexOne]}>
+                                        {/* <View style={[Styles.flexOne]}>
                                             <Details label={'XIRR'}
                                                 value={fundSummary.summary.xirr_text} />
+                                        </View> */}
+                                        <View style={[Styles.flexOne]}>
+                                            <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
+                                                XIRR
+                                            </Text>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (Number(fundSummary.summary.xirr > 0) ? Styles.colorGreen : Styles.colorRed)]}>
+                                                {fundSummary.summary.xirr_text}
+                                            </Text>
                                         </View>
                                     </View>
                                     <View style={[Styles.row, Styles.paddingTop16]}>
@@ -237,7 +249,7 @@ export default function InvestedMf(props) {
                                             <Details label={'Avg.'}
                                                 subLabel={'NAV'}
                                                 symbol={'₹'}
-                                                value={fundSummary.summary.average_nav} />
+                                                value={(fundSummary.summary.average_nav).toFixed(2)} />
                                         </View>
                                         <View style={[Styles.flexOne]}>
                                             <Details label={'Units'}
@@ -251,8 +263,8 @@ export default function InvestedMf(props) {
                                             </Text>
                                             <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop2, (Number(fundSummary.summary.current_nav) > 0) ? [Styles.colorGreen] : (Number(fundSummary.summary.current_nav) < 0) ? [Styles.colorTomatoRed] : [Styles.colorBlack]]}>
                                                 {fundSummary.summary.current_nav_text}{' '}
-                                                <Text style={[Styles.interSemiBold, Styles.fontSize10, Styles.lineHeight20, Styles.marginTop4]}>
-                                                    {(Number(fundSummary.summary.nav_returns) >= 0) ? '+' : '-'}{fundSummary.summary.nav_returns_text}
+                                                <Text style={[Styles.interSemiBold, Styles.fontSize10, Styles.lineHeight20, Styles.marginTop4, (fundSummary.summary.nav_returns) >= 0 ? [Styles.colorGreen] : [Styles.colorTomatoRed]]}>
+                                                    ({(Number(fundSummary.summary.nav_returns) >= 0) && '+'}{fundSummary.summary.nav_returns_text})
                                                 </Text>
                                             </Text>
                                         </View>
@@ -277,6 +289,7 @@ export default function InvestedMf(props) {
                             </View>
                         </ScrollView>
 
+                        {/* redeem and invest button */}
                         <View style={[Styles.row, Styles.paddingTop24, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
                             <View style={[Styles.flexOne, Styles.paddingRight8]}>
                                 <SecondaryButton

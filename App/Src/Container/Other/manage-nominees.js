@@ -23,7 +23,6 @@ import { Service } from '../../../Service';
 import { ToastView } from '../../Components/Toast';
 import { KYCStatusModal, VerifyOTPModal } from '../../Components/Modal';
 
-
 // nominee option data
 const NOMINEE_OPTION = [
     {
@@ -35,7 +34,6 @@ const NOMINEE_OPTION = [
         label: 'No'
     },
 ];
-
 
 export default function ManageNominee(props) {
 
@@ -99,7 +97,6 @@ export default function ManageNominee(props) {
     const _getNominee = async () => {
         setScreenLoading(true);
         const profile = await _getProfile();
-        console.log('profile data ::=>', profile.data.nominee);
         await _getSignupProgress();
         let nominee_data = profile.data.nominee;
         if (nominee_data.length == 0) {
@@ -131,7 +128,7 @@ export default function ManageNominee(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('response', response, { params });
+            
             if (response.status_code == 200) {
                 // Toast.show({ type: 'success', text1: response.message });
                 const profile = await _getProfile();
@@ -330,8 +327,7 @@ export default function ManageNominee(props) {
                     kycStatus={false} // kyc complaint or not
                     title={'Failed!'}
                     description={'Your nominee details is not updated. Please try again'}
-                    onSelect={_handleFailureUpdateModal}
-                />
+                    onSelect={_handleFailureUpdateModal} />
             }
 
             {
@@ -341,9 +337,7 @@ export default function ManageNominee(props) {
                     kycStatus={false} // kyc complaint or not
                     title={'Congratulations!'}
                     description={'Your nominee details has successfully updated.'}
-                    onSelect={_handleSuccessUpdateModal}
-                />
-
+                    onSelect={_handleSuccessUpdateModal} />
 
             }
 

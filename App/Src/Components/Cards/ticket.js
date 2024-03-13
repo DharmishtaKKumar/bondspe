@@ -24,7 +24,6 @@ export default function TicketCard(props) {
 
     useEffect(() => {
         setData(props.data)
-        // console.log('data????????????', data);
     }, [props.data]);
 
 

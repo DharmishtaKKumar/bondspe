@@ -11,6 +11,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { View, Text, SafeAreaView, TouchableOpacity, KeyboardAvoidingView, ScrollView, Platform, Keyboard } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
+import { useIsFocused } from '@react-navigation/native';
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -69,34 +70,42 @@ export default function CreateTicket(props) {
         Toast.show({ type: 'failure', text1: error });
     }
 
+    //handling the statusbar
+    function FocusAwareStatusBar(props) {
+        const isFocused = useIsFocused();
+
+        return isFocused ? <StatusBar {...props} /> : null;
+    }
+
+    //handling validation
     const _validate = () => {
         if (subject.length == 0) {
-            setSubjectError('Please give the subject');
+            setSubjectError('Please specify the subject of your request.');
             subjectRef.current.focus();
             return false;
         } else if (summary.length == 0) {
-            setSummaryError('Please summary in detail');
+            setSummaryError('Please provide a detailed summary of your request.');
             summaryRef.current.focus();
             return false;
         } else if (image.length == 0) {
-            setImageError('Please upload the Image');
+            setImageError('Please upload a clear image.');
             return false;
         }
         return true;
     }
 
+    //file selection
     function _handleFileSelect(data) {
-        console.log('data', data);
         setImage(data);
     }
 
+    //handling primary button
     const _handlePrimaryButton = () => {
         Keyboard.dismiss();
         const is_valid = _validate();
         if (is_valid) {
             setApiLoading(true);
             _newTicket();
-
         }
     }
 
@@ -114,7 +123,6 @@ export default function CreateTicket(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('list ticket response', response, params);
             if (response.status_code == 200) {
                 setNewTicket(response.data);
                 Toast.show({ type: 'success', text1: response.message });
@@ -134,10 +142,11 @@ export default function CreateTicket(props) {
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
-            <Statusbar type={1} />
+            {/* <Statusbar type={1} /> */}
+            <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.LAVENDER_MIST} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
-                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
+                style={[Styles.flexOne]}>
 
                 <ScrollView style={[Styles.flexOne]}
                     keyboardShouldPersistTaps={'always'}
@@ -146,7 +155,7 @@ export default function CreateTicket(props) {
                     contentContainerStyle={[Styles.flexGrowOne]}
                     overScrollMode={'never'}>
 
-                    <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                    <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
 
                         <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
                             <View style={[Styles.row, Styles.spaceBetween, Styles.padding16]}>
@@ -179,8 +188,7 @@ export default function CreateTicket(props) {
                                     error={subjectError}
                                     onChangeText={value => {
                                         setSubject(value);
-                                    }}
-                                />
+                                    }} />
 
                                 <CustomTextInput id={'summary'}
                                     type={1}
@@ -190,7 +198,7 @@ export default function CreateTicket(props) {
                                     autoCapitalize='sentence'
                                     focusId={focusId}
                                     inputRef={summaryRef}
-                                    placeholderTextColor={COLORS.LITE_LIGHT_GREY}
+                                    placeholderTextColor={COLORS.LAVENDER_GREY}
                                     onFocus={() => _onFocusAnimation('summary')}
                                     onEndEditing={() => _onBlurAnimation()}
                                     onSubmitEditing={() => summaryRef.current.focus()}
@@ -199,8 +207,7 @@ export default function CreateTicket(props) {
                                     error={summaryError}
                                     onChangeText={value => {
                                         setSummary(value);
-                                    }}
-                                />
+                                    }} />
                             </View>
 
                             <View style={[Styles.marginBottom32]}>
@@ -216,7 +223,7 @@ export default function CreateTicket(props) {
                     </View>
                 </ScrollView>
 
-                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14]}>
+                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14, Styles.backgroundColorMilkWhite]}>
                     <PrimaryButton label={'Submit'}
                         loading={apiLoading}
                         isDisabled={false}

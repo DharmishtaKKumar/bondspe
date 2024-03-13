@@ -35,7 +35,6 @@ function GoalCard(props) {
                 overScrollMode={'never'}
                 keyExtractor={(item, i) => `key-${i}`}
                 renderItem={({ item }) => {
-                    // console.log('item', item);
                     return (
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             style={[Styles.marginBottom16]}

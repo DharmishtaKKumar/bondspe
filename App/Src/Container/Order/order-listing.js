@@ -169,7 +169,6 @@ export default function OrdersListing(props) {
         };
         try {
             let response = await Service(is_get, api, params);
-            // console.log("stus ||", {params}, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 let order_data = response.data;

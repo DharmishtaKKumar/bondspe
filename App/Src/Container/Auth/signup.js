@@ -42,7 +42,7 @@ export default function Signup(props) {
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
     const [loginFlow, setLoginFlow] = useState(props.route.params?.login);
-
+    const [type, setType] = useState(props.route.params?.type);
 
     // hide splashScreen 
     useEffect(() => {
@@ -50,12 +50,13 @@ export default function Signup(props) {
             SplashScreen.hide();
             Store.dispatch({ type: 'PROFILE', data: [{ name: "user1" }] });
             setTimeout(() => {
-                nameRef.current.focus();
+                if (nameRef.current) {
+                    nameRef.current.focus();
+                }
             }, 800);
         })
 
         return subscribe;
-        console.log('login flow ::=>', loginFlow);
     }, [isFocused]);
 
 
@@ -96,12 +97,12 @@ export default function Signup(props) {
     function _validate() {
         if (!name) {
             nameRef.current.focus();
-            setNameError('Name can not be empty');
+            setNameError('Please provide your full name, as it is mandatory.');
             return false;
         }
         else if (!phone) {
             phoneRef.current.focus();
-            setPhoneError('Phone number can not be empty');
+            setPhoneError('Please enter a valid 10-digit phone number.');
             return false;
         } else if (phone.length != 10) {
             phoneRef.current.focus();
@@ -113,6 +114,11 @@ export default function Signup(props) {
 
     // handle navigation 
     function _handleNavigation() {
+        // if (type == 'forgotpin' || type != 'loginflow') {
+        //     navigation.navigate('loginsignup', { phone: phone });
+        // } else {
+        //     navigation.navigate('login', { phone: phone });
+        // }
         navigation.navigate('login', { phone: phone });
     };
 
@@ -136,14 +142,23 @@ export default function Signup(props) {
 
         try {
             let response = await Service(get, api, params, token, true);
-            console.log('error massage :;=>', response);
+
             if (response.status_code == 200) {
-                if (type == 'forgotPin') {
-                    navigation.navigate('verifyotpreset', { type: 2, phone: phone, isLogin: false, isReset: false });
+                if (type == 'loginflow') {
+                    navigation.navigate('verifyotp', { type: 2, phone: phone, isLogin: false, isReset: false });
                 } else {
                     navigation.navigate('verifyotp', { type: 2, phone: phone, isLogin: false, isReset: false });
                 }
 
+
+                // if (type == 'loginflow') {
+
+                //     console.log('verify otp reset');
+                //     navigation.navigate('verifyotpreset', { type: 2, phone: phone, isLogin: false, isReset: false });
+
+                // } else if (register == 'registerOtp') {
+                //     navigation.navigate('verifyotpreset', { type: 2, phone: phone, isLogin: false, isReset: false });
+                // }
             } else {
 
                 // if (response.status_code != 400) {
@@ -152,10 +167,8 @@ export default function Signup(props) {
 
                 if (response.status_code == 400 && response?.data?.flow == 'LOGIN') {
                     setTimeout(() => {
-                        navigation.replace('login', { phone: phone });
-
+                        navigation.navigate('login', { phone: phone });
                     }, 1500);
-
                 }
             }
             setTimeout(() => {
@@ -192,7 +205,7 @@ export default function Signup(props) {
                         backButton={(loginFlow) ? true : false}
                         imageurl={require("../../../Assets/images/authbanner1.png")}
                         title={"Welcome"}
-                        subtitle={`Start your wealth creation journey by ${"\n"}creating your account.`}
+                        subtitle={`Create your account and get a personalized portfolio in less than 3 minutes.`}
                         onPress={_handleBackNavigation} />
 
 
@@ -258,7 +271,7 @@ export default function Signup(props) {
                         </Text>
                         <TouchableOpacity
                             activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={_handleNavigation}>
+                            onPress={() => _handleNavigation()}>
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue, Styles.marginLeft4]}>
                                 Login
                             </Text>

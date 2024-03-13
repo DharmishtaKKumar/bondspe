@@ -18,6 +18,21 @@ export const _formatToRupees = (val) => {
     return res;
 }
 
+export function _amountFormat(val) {
+    let value = Math.floor(val * 100) / 100;     // rounds value to two decimal places
+    value = value.toString().split('.');
+
+    var lastThree = value[0].substring(value[0].length - 3);
+    var otherNumbers = value[0].substring(0, value[0].length - 3);
+    var decimalValue = (value[1] != undefined) ? Number('0.' + value[1]).toFixed(2).replace(/^0+/, '') : '.00';
+
+    if (otherNumbers != '' && otherNumbers != '-')
+        lastThree = ',' + lastThree;
+
+    var res = otherNumbers.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + lastThree + decimalValue;
+    return res;
+};
+
 // for converting amount value to amount in words
 export const _amountInWords = (val) => {
     // console.log('value for amount fix :;=>', val);
@@ -47,7 +62,7 @@ export const _getAge = (dateString) => {
     return age;
 };
 
-// Function to return reverse formated date in YYYY-MM-DD
+// Function to return reverse formatted date in YYYY-MM-DD
 export const _formatDate = (dateString) => {
     return dateString.split("-").reverse().join("-");
 };

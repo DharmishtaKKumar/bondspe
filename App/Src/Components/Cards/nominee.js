@@ -80,7 +80,7 @@ export default function NomineeCard(props) {
     // clear nominee name error
     useEffect(() => {
         setNameError('');
-        if (name != null) {
+        if (name != null && name.length >= 2) {
             _updateNominee();
         }
     }, [name]);
@@ -228,7 +228,7 @@ export default function NomineeCard(props) {
         let age = _getAge(date.date);
         setDateOfBirth(date.string);
 
-        if (age < 18) {   // handle guardian section for minor condinationally
+        if (age < 18) {   // handle guardian section for minor conditionally
             setGuardianSectionStatus(true);
         } else {
             setGuardianName(null);

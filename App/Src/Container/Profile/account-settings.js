@@ -32,7 +32,6 @@ export default function AccountSettings() {
 
     // useState variables
     const [apiLoading, setApiLoading] = useState(false);
-
     const [oldPin, setOldPin] = useState('');
     const [oldPinError, setOldPinError] = useState('');
     const [newPin, setNewPin] = useState('');
@@ -59,62 +58,72 @@ export default function AccountSettings() {
 
 
     // focus input
-    const _getFocusInput = (focused) => {
-        console.log('focused ::=>', focused);
+    // const _getFocusInput = (focused) => {
+    //     console.log('focused ::=>', focused);
 
-        if (focused == 'old') {
-            oldPinRef.current.focus();
-            newPinRef.current.blur();
-            confirmPinRef.current.blur();
-        } else if (focused == 'new') {
-            oldPinRef.current.blur();
-            confirmPinRef.current.blur();
-            newPinRef.current.focus();
-        } else if (focused == 'confirm') {
-            newPinRef.current.blur();
-            oldPinRef.current.blur();
-            confirmPinRef.current.focus();
-        }
-    }
+    //     if (focused == 'old') {
+    //         oldPinRef.current.focus();
+    //         newPinRef.current.blur();
+    //         confirmPinRef.current.blur();
+    //     } else if (focused == 'new') {
+    //         oldPinRef.current.blur();
+    //         confirmPinRef.current.blur();
+    //         newPinRef.current.focus();
+    //     } else if (focused == 'confirm') {
+    //         newPinRef.current.blur();
+    //         oldPinRef.current.blur();
+    //         confirmPinRef.current.focus();
+    //     }
+    // }
 
     // handle update OTP
     const _handleOldPin = (status, data) => {
-        if (status) {
+        setOldPinError('');
+        if (status == true) {
             // setFocusId(focused);
             setOldPin(data);
             setFocusNewPin(true);
+        } else {
+            setOldPin('');
+            setClearOldPinStatus(false);
         }
-        setOldPinError('');
-        setClearOldPinStatus(false);
+
     }
 
     // handle new pin
     const _handleNewPin = (status, data) => {
-        if (status) {
+        setNewPinError('');
+        if (status == true) {
             // console.log('new pin data ::=>', data);
             setNewPin(data);
             setFocusNewPin(false);
             setFocusConfirmPin(true);
+        } else {
+            setNewPin('');
+            setClearNewPinStatus(false);
         }
-        setNewPinError('');
-        setClearNewPinStatus(false);
     }
 
-    // handle confirmpin
+    // handle confirm pin
     const _handleConfirmPin = (status, data) => {
-        if (status) {
+        setConfirmPinError('');
+        if (status == true) {
             // console.log('new pin data ::=>', data);
             setConfirmPin(data);
             setFocusConfirmPin(true);
+        } else {
+            setConfirmPin('');
+            setClearConfirmPinStatus(false);
         }
-        setConfirmPinError('');
-        setClearConfirmPinStatus(false);
+
     }
 
     // handle update pin 
     const _handleUpdatPin = () => {
+        console.log('NFJNFJFJCN');
         Keyboard.dismiss();
         let valid = _handleValidation();
+        console.log('valid', valid);
         if (valid) {
             setApiLoading(true);
             _updatePin();
@@ -124,16 +133,16 @@ export default function AccountSettings() {
     // validation function
     function _handleValidation() {
         if (oldPin.length != 4) {
-            setOldPinError('Old  pin is required');
+            setOldPinError('Please enter your old PIN for verification');
             return false;
         } else if (newPin.length != 4) {
-            setNewPinError('New pin is required');
+            setNewPinError('Please set a new PIN for your account security');
             return false;
         } else if (confirmPin.length != 4) {
-            setConfirmPinError('Confirm pin is required');
+            setConfirmPinError('Please re-enter the new PIN for confirmation.');
             return false;
         } else if (newPin != confirmPin) {
-            ('The confirmed pin does not match with new pin.Check and retry again.');
+            setConfirmPinError('The confirmed pin does not match with new pin.Check and retry again.');
             return false;
         }
         return true;
@@ -189,7 +198,7 @@ export default function AccountSettings() {
 
         try {
             let response = await Service(get, api, params);
-            console.log('set-pin res ||', { params }, JSON.stringify(response));
+            // console.log('set-pin res ||', { params }, JSON.stringify(response));
 
             if (response.status_code == 200) {
                 try {
@@ -247,6 +256,7 @@ export default function AccountSettings() {
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
+                keyboardShouldPersistTaps={'always'}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
                 <ScrollView
@@ -266,6 +276,7 @@ export default function AccountSettings() {
                             <OTPInput
                                 label={"Enter your old PIN*"}
                                 isMultiple={true}
+                                onFocus={false}
                                 // id={'old'}
                                 // focusId={focusOldPin}
                                 // reference={oldPinRef}

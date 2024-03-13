@@ -1,4 +1,3 @@
-
 /* File : connectivity-error.js
  * Description : internet connection file
  *  Author URI : https://evoqins.com
@@ -7,16 +6,15 @@
 */
 
 import React, { useState, useEffect, useContext } from "react";
-import { View, Text, SafeAreaView, TouchableOpacity, ActivityIndicator, Image } from "react-native";
+import { View, Text, SafeAreaView, TouchableOpacity, ActivityIndicator, Image, BackHandler } from "react-native";
 import NetInfo from "@react-native-community/netinfo";
-import { useNavigation } from "@react-navigation/native";
-
+import { useNavigation, StackActions } from "@react-navigation/native";
 
 // manual import
 import { AuthContext } from "../../../Navigator/route";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import EncryptedStorage from 'react-native-encrypted-storage';
 import { Store } from "../../../Store";
+import { PrimaryButton } from "../../Components/Button";
 
 export default function ConnectivityError(props) {
 
@@ -24,7 +22,7 @@ export default function ConnectivityError(props) {
     const navigation = useNavigation();
 
     // context variable
-    const { unlock } = useContext(AuthContext);
+    const { unlock, signOut } = useContext(AuthContext);
 
     // useState variable
     const [loading, setLoading] = useState(false);
@@ -34,24 +32,27 @@ export default function ConnectivityError(props) {
 
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
-            console.log('state connected ::=>', state.isConnected);
-            if (state.isConnected) {
-                _handleNavigation();
-
+            if (state.isInternetReachable) {
+                console.log('state connected ::=>', state.isConnected);
+                setIsNetwork(state.isConnected);
             }
         });
         return () => unsubscribe();
 
     }, [isAvailable]);
 
-    useEffect(() =>
-        navigation.addListener('beforeRemove', (e) => {
-            if (isNetwork == true) {
-                return;
-            }
-            e.preventDefault();
-        }), []
-    );
+    useEffect(() => {
+        if (isNetwork == true) {
+            _handleNavigation();
+        }
+    }, [isNetwork]);
+
+    useEffect(() => {
+        const backHandler = BackHandler.addEventListener('hardwareBackPress', () => {
+            return true;
+        });
+        return () => backHandler.remove();
+    }, []);
 
     // handle try again
     function _tryAgain() {
@@ -64,38 +65,30 @@ export default function ConnectivityError(props) {
 
     // handle try again navigation 
     function _handleNavigation() {
-        // console.log('type', type);
-        // if (type == 1) {
-        //     // _navigateToUnlock();
-        //     navigation.navigate('unlock');
-        // } else if (type == 2) {
-        //     navigation.navigate('login');
-        // } else {
-        //     navigation.navigate('home');
-        // }
-        // if (Store.getState().Reducer.REFRESH_TOKEN != null) {
-        //     console.log('fnjfcnfjcnfc', Store.getState().Reducer.REFRESH_TOKEN);
-        //     navigation.navigate('home');
-        // } else {
-        //     console.log('mckfmckffkcfk', Store.getState().Reducer.REFRESH_TOKEN);
-        //     navigation.navigate('unlock')
-        // }
-        _navigateToUnlock();
-
-        console.log('Navigation :: ', navigation.getState())
+        if (type == 3) {
+            _navigateToUnlock();
+        } else {
+            navigation.popToTop();
+        }
     }
 
     // handle navigation to unlock
     async function _navigateToUnlock() {
-        let refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
-        console.log('refresh token ||', refresh_token);
-        // navigation.navigate('refer')
-        setTimeout(() => {
-            unlock(refresh_token);
-            navigation.replace('unlockRouter')
-        }, 200);
+        // let refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
+
+        // setTimeout(() => {
+        //     unlock(refresh_token);
+        //     navigation.push('unlockRouter');
+        // }, 200);
+        navigation.popToTop();
+        Store.dispatch({ type: 'SIGN_IN', payload: null });
+        unlock();
     };
 
+    function _navigateToLogin() {
+        navigation.popToTop();
+        navigation.push('login');
+    }
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.center, Styles.backgroundColorWhite]}
@@ -114,21 +107,23 @@ export default function ConnectivityError(props) {
                 </View>
 
 
-                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     disabled={loading}
                     onPress={() => { _tryAgain() }}
-                    style={[Styles.backgroundColorBlue, Styles.center, Styles.padding16, Styles.marginTop16]}>
-                    {
-                        loading ?
-                            <ActivityIndicator color={COLORS.WHITE} size={'small'} />
-                            :
-                            <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorWhite, Styles.textAlignCenter]}>
-                                Try again
-                            </Text>
-                    }
-                </TouchableOpacity>
+                    style={[Styles.backgroundColorBlue, Styles.center, Styles.padding16, Styles.marginTop16]}> */}
+                {
+                    loading ?
+                        <ActivityIndicator color={COLORS.WHITE} size={'small'} />
+                        :
+                        <View style={[Styles.backgroundColorBlue, Styles.center, Styles.paddingHorizontal16, Styles.marginTop16, Styles.borderRadius24]} >
+                            <PrimaryButton label={"Update"}
+                                disabled={loading}
+                                onPress={() => _tryAgain()} />
+                        </View>
+                }
+                {/* // </TouchableOpacity> */}
 
             </View>
-        </SafeAreaView>
+        </SafeAreaView >
     )
 }

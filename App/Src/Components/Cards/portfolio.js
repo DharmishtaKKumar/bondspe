@@ -15,6 +15,7 @@ import { useNavigation } from "@react-navigation/native";
 //manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../Button";
+import { _formatToRupees } from "../../../Helper";
 
 export default function PortfolioCard(props) {
 
@@ -31,7 +32,8 @@ export default function PortfolioCard(props) {
 
     // handle fund card
     function _handlePortfolioCard(type, data) {
-        props.onPress(type, data);
+        // (data.current_amount != 0) &&
+            props.onPress(type, data);
     }
 
     // INLINE COMPONENT for the card details
@@ -42,6 +44,11 @@ export default function PortfolioCard(props) {
             if (Number(props.value) > 0) {
                 value_color = Styles.colorGreen;
             } else if (Number(props.value) < 0) {
+                value_color = Styles.colorTomatoRed;
+            }
+            if (Number(props.sub_value) > 0) {
+                value_color = Styles.colorGreen;
+            } else if (Number(props.sub_value) < 0) {
                 value_color = Styles.colorTomatoRed;
             }
         }
@@ -60,43 +67,63 @@ export default function PortfolioCard(props) {
                     <Text style={[Styles.fontSize16, Styles.poppinsSemiBold, Styles.lineHeight26, value_color]}>
                         {props.value}
                         {
+                            (props.percentage == true) &&
+                            <Text style={[Styles.fontSize16, Styles.poppinsSemiBold, Styles.lineHeight26, value_color]}>
+                                %
+                            </Text>
+                        }
+                        {
                             (props.sub_value) &&
                             <Text style={[Styles.fontSize12, Styles.poppinsSemiBold, Styles.lineHeight26, value_color]}>
-                                {'  '}{props.sub_value}
+                                {'  '}
+                                ({(props.sub_value > 0) && '+'} {props.sub_value}%)
                             </Text>
                         }
                     </Text>
                 </View>
-            </View>
+            </View >
         )
     }
 
 
     return (
         <View style={[Styles.flexOne]}>
-            <View style={[Styles.width328, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
-                <View style={[]}>
-                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
+            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                hitSlop={CONSTANTS.normalHitSlop}
+                style={[Styles.width328, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}
+                onPress={() => _handlePortfolioCard(1, portfolio)}>
+                <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
 
-                        {/* image */}
-                        <Image source={{ uri: portfolio.icon }}
-                            style={[Styles.Width32, Styles.height34, Styles.borderRadius8]}
-                            resizeMode='contain' />
+                    {/* image */}
+                    {
+                        (portfolio.type !== 'Basket') ?
+                            <View style={[Styles.padding4, Styles.backgroundColorWhite, Styles.borderRadius12]}>
+                                <Image source={{ uri: portfolio.icon }}
+                                    style={[Styles.Width32, Styles.height34, Styles.borderRadius8]}
+                                    resizeMode='contain' />
+                            </View>
+                            :
+                            <Image source={{ uri: portfolio.icon }}
+                                style={[Styles.Width32, Styles.height34, Styles.borderRadius8]}
+                                resizeMode='contain' />
 
-                        {/* title */}
-                        <View style={[Styles.width210, Styles.paddingLeft8]}>
-                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.width224]}>
-                                {portfolio.name}
-                            </Text>
-                        </View>
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            hitSlop={CONSTANTS.normalHitSlop}
-                            style={[Styles.paddingLeft40]}
-                            onPress={() => _handlePortfolioCard(1, portfolio)}>
+                    }
+
+
+                    {/* title */}
+                    <View style={[Styles.width210, Styles.paddingLeft8]}>
+                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.width224]}>
+                            {portfolio.name}
+                        </Text>
+                    </View>
+                    {
+                        (portfolio.current_amount != 0) &&
+                        <View style={[Styles.paddingLeft40]}>
                             <Icon name={'back-arrow'}
                                 style={[Styles.transForm180, Styles.colorBlack]} />
-                        </TouchableOpacity>
-                    </View>
+                        </View>
+                    }
+
                 </View>
 
                 {/* portfolio type */}
@@ -125,11 +152,15 @@ export default function PortfolioCard(props) {
                     <Details
                         title={'Returns'}
                         value={portfolio.returns_amount}
+                        // value={-78}
                         textColor={true}
-                        sub_value={portfolio.returns_percentage_text} />
+                        sub_value={portfolio.returns_percentage} />
                     <Details
                         title={'XIRR'}
-                        value={portfolio.xirr_text} />
+                        textColor={true}
+                        value={portfolio.xirr}
+                        percentage={true}
+                    />
                 </View>
 
                 {/* redeem and invest buttons */}
@@ -150,8 +181,8 @@ export default function PortfolioCard(props) {
                             onPress={() => _handlePortfolioCard(3, portfolio)} />
                     </View>
                 </View>
-            </View>
-        </View>
+            </TouchableOpacity>
+        </View >
     )
 };
 

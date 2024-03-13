@@ -59,7 +59,7 @@ export default function Introduction() {
     // handle navigation
     function _handleNavigation() {
         signOut(false);
-        
+
     }
     return (
         <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: COLORS.LAVENDER_MIST }]}
@@ -88,10 +88,11 @@ export default function Introduction() {
                 <View style={[Styles.position, Styles.flexOne, Styles.fullWidth, Styles.bottom24]}>
                     <View style={[Styles.paddingHorizontal16]}>
                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize40, Styles.lineHeight48, Styles.colorBlack]}>
-                            Invest with Confidence
+                            Invest with confidence
                         </Text>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorLightBlack, Styles.marginTop8]}>
-                            Login using your registered phone number{'\n'}and Invest in your dreams today.
+                            Login using your registered phone number{'\n'}and invest in your smart goals today.
+
                         </Text>
                     </View>
 

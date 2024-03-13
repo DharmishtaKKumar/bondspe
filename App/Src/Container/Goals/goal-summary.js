@@ -93,7 +93,7 @@ export default function GoalSummary(props) {
     // handle calculation
     function _handleInvestNow() {
         const is_valid = validateField();
-        console.log('is_valid ::=>', is_valid);
+
         if (is_valid) {
             setApiLoading(true);
             _setGoalInvestment();
@@ -130,7 +130,7 @@ export default function GoalSummary(props) {
     }
 
     const UpdateGoalModal = (sipAmt, lumpsumAmt, tenure) => {
-        console.log('sipAmt, lumpsumAmt, tenure', typeof (sipAmt), lumpsumAmt, tenure);
+
         setSipAmount(sipAmt);
         setTenure(tenure);
         setLumpsumAmount(lumpsumAmt);
@@ -142,7 +142,7 @@ export default function GoalSummary(props) {
     async function _getGoalInfo(goalId) {
         try {
             let response = await _getGoalDetail(goalId);
-            console.log('goal summary response ::=>', JSON.stringify(response.data));
+
             if (response.status_code == 200) {
                 let data = response.data;
                 setGoalData(data);
@@ -165,7 +165,7 @@ export default function GoalSummary(props) {
 
     // API - set goal
     async function _setGoalInvestment() {
-        console.log('invest in goal ::=>');
+
         params = {
             "general_data": {
                 "image": goalData.icon,
@@ -183,11 +183,9 @@ export default function GoalSummary(props) {
                 "step_sip": 1
             },
         }
-        console.log('set goal data  ::=>', params);
+
         try {
             let response = await _setGoal(params);
-
-            console.log('set goal  ::=>', response);
 
             if (response.status_code == 200) {
                 if (riskProfile == null) {
@@ -252,7 +250,7 @@ export default function GoalSummary(props) {
                                     </Text>
 
                                     <Text style={[Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, Styles.marginTop4, Styles.poppinsRegular]}>
-                                        Based on the corpus, tenure, inflation, and lump sum amount, you must invest subsequent monthly SIP amounts to achieve your life goal.
+                                        Based on the cost, tenure, inflation, and lumpsum amount, you must invest subsequent monthly SIP amounts to achieve your smart goal.
                                     </Text>
                                     <View style={[Styles.row, Styles.spaceBetween]}>
                                         <View>
@@ -280,7 +278,7 @@ export default function GoalSummary(props) {
                                     </View>
 
                                     <View style={[Styles.paddingTop16, Styles.row, Styles.spaceBetween]}>
-                                        <View style={[Styles.flexOne]}>
+                                        <View>
                                             <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
                                                 Tenure:
                                                 <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlue]}>
@@ -291,7 +289,7 @@ export default function GoalSummary(props) {
                                                 </Text>
                                             </Text>
                                         </View>
-                                        <View style={[Styles.flexOne]}>
+                                        <View>
                                             <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
                                                 Lumpsum: {''}
                                                 <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.colorBlue, Styles.lineHeight28]}>
@@ -306,7 +304,7 @@ export default function GoalSummary(props) {
 
                                     <View style={[Styles.paddingTop12]}>
                                         <Text style={[Styles.fontSize10, Styles.lineHeight16, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
-                                            *Based on what you selected from Step 1. Click on "Change" to update it if you wish to change.
+                                            *Based on what you have selected from step 1. Click on “change” to update it if you wish to change the goal amount.
                                         </Text>
                                     </View>
                                 </View>
@@ -318,11 +316,11 @@ export default function GoalSummary(props) {
                                         <View style={[Styles.row, Styles.spaceBetween,]}>
                                             <View style={[Styles.marginTop16, Styles.marginLeft16]}>
                                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight19, Styles.colorBlack]}>
-                                                    What's your risk profile
+                                                    What's your risk profile?
                                                 </Text>
                                                 <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorLightBlack,
                                                 Styles.marginTop4, Styles.width193]}>
-                                                    Import & manage your external portfolio in just 5 minutes.
+                                                    Import and export your external portfolio in just 5 minutes.
                                                 </Text>
 
                                                 {/* handle profile risk button */}
@@ -397,7 +395,7 @@ export default function GoalSummary(props) {
                 (editModal == true) &&
                 <EditGoalModal show={editModal}
                     sipAmt={sipAmount}
-                    tenture={tenure}
+                    tenure={tenure}
                     minTenure={minTenure}
                     maxTenure={maxTenure}
                     lumpsumAmt={lumpsumAmount}
