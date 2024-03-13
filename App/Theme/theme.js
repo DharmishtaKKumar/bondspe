@@ -1342,6 +1342,9 @@ export default StyleSheet.create({
 	heightWidth20: {
 		...BASE.heightWidth20
 	},
+	heightWidth22: {
+		...BASE.heightWidth22
+	},
 	heightWidth24: {
 		...BASE.heightWidth24
 	},

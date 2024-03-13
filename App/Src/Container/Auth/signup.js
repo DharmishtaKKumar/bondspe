@@ -97,12 +97,12 @@ export default function Signup(props) {
     function _validate() {
         if (!name) {
             nameRef.current.focus();
-            setNameError('Name can not be empty');
+            setNameError('Please provide your full name, as it is mandatory.');
             return false;
         }
         else if (!phone) {
             phoneRef.current.focus();
-            setPhoneError('Phone number can not be empty');
+            setPhoneError('Please enter a valid 10-digit phone number.');
             return false;
         } else if (phone.length != 10) {
             phoneRef.current.focus();
@@ -205,7 +205,7 @@ export default function Signup(props) {
                         backButton={(loginFlow) ? true : false}
                         imageurl={require("../../../Assets/images/authbanner1.png")}
                         title={"Welcome"}
-                        subtitle={`Start your wealth creation journey by ${"\n"}creating your account.`}
+                        subtitle={`Create your account and get a personalized portfolio in less than 3 minutes.`}
                         onPress={_handleBackNavigation} />
 
 

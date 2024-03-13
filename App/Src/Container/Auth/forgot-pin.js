@@ -64,7 +64,7 @@ export default function ForgotPin(props) {
     function _validate() {
         if (!phone) {
             phoneRef.current.focus();
-            setPhoneError('Phone number can not be empty');
+            setPhoneError('Please enter a valid 10-digit phone number.');
             return false;
         } else if (phone.length != 10) {
             phoneRef.current.focus();
@@ -146,7 +146,7 @@ export default function ForgotPin(props) {
                             backButton={true}
                             imageurl={require("../../../Assets/images/authbanner1.png")}
                             title={"Forgot pin"}
-                            subtitle={`Login using your registered phone number and start your wealth creation.`}
+                            subtitle={`Forgot your PIN? No worries. Login with your phone number and follow the steps to create a new PIN   `}
                             onPress={_handleNavigation} />
 
 

@@ -48,6 +48,7 @@ function Funds(props) {
     const [sortType, setSortType] = useState(1);
     const [showFilterBadge, setFilterBadgeStatus] = useState(false);
     const [FilterBadgeCount, setFilterBadgeCount] = useState(0);
+    const [filterLoading, setFilterLoading] = useState(false);
 
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => {
@@ -152,6 +153,7 @@ function Funds(props) {
     const _handleChangeFilter = (amc_list, category_list) => {
         setApiLoading(true);
         setEndReached(false);
+        setFilterLoading(true);
         setAmcFilterSelection([...amc_list]);
         setCategoryFilterSelection([...category_list]);
         fundData.length = 0;
@@ -238,7 +240,7 @@ function Funds(props) {
         try {
             let response = await Service(is_get, api, params, auth_token);
 
-            console.log('dnchdbcdhjdjc', params, JSON.stringify(response));
+            // console.log('response', params, JSON.stringify(response));
             fetchDataRef.current = false;
             initialRender.current = false;
 
@@ -317,6 +319,7 @@ function Funds(props) {
                                 searchEnabled.current = false;
                             }
                         }}
+                        editable={(filterLoading != false) ? true : false}
                         onPressFund={_handleFund} />
                 </View>
             </View>

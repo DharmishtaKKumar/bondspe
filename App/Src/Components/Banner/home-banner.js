@@ -27,7 +27,7 @@ export default function HomeBanner() {
                 <Image source={require("../../../Assets/images/home_banner.png")}
                     style={[Styles.width328, Styles.height158]}
                 />
-            </TouchableOpacity>
+            </TouchableOpacity>   
         </View>
     )
 }

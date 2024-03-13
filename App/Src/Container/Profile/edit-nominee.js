@@ -9,6 +9,7 @@ import React, { useState, useRef } from "react";
 import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, TouchableOpacity, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
+import { useIsFocused } from '@react-navigation/native';
 
 //manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
@@ -59,29 +60,29 @@ export default function EditNominee(props) {
             if (local_nominees[i]['name'] == null || local_nominees[i]['name'].length == 0) {
                 nominee_errors = {
                     index: i,
-                    name: 'Name is required'
+                    name: `Provide the nominee's name, as it is a required field.`
                 };
             } else if (((local_nominees[i]['name'].length < 2))) {
                 nominee_errors = {
                     index: i,
-                    name: 'Name should contain atleast 2 letters'
+                    name: 'Please enter a name with at least 2 characters.'
                 }
             } else if (local_nominees[i]['relation_id'] == null) {
                 nominee_errors = {
                     index: i,
-                    relation: 'Relation is required'
+                    relation: 'Please select the relationship with the nominee.'
                 };
             } else if (local_nominees[i]['allocation'] == null || local_nominees[i]['allocation'] == 0) {
                 nominee_errors = {
                     index: i,
-                    allocation: 'Allocation is required'
+                    allocation: 'Please specify the allocation details.'
                 };
 
             } else if (local_nominees[i]['dob'] != null) {
                 if (local_nominees[i]['dob'].length == 0) {
                     nominee_errors = {
                         index: i,
-                        dateOfBirth: 'Date of birth is required'
+                        dateOfBirth: `Select nominee's DOB`
                     }
                 } else {
                     let new_date = _formatDate(local_nominees[i]['dob']);
@@ -91,32 +92,32 @@ export default function EditNominee(props) {
                         if ((local_nominees[i]['guardian_name'] == undefined) || (local_nominees[i]['guardian_name'] == null) || (local_nominees[i]['guardian_name'].length == 0)) {
                             nominee_errors = {
                                 index: i,
-                                guardianName: 'Guardian name is required'
+                                guardianName: `Please provide guardian's name`
                             }
                         } else if (((local_nominees[i]['guardian_name'].length < 2))) {
                             nominee_errors = {
                                 index: i,
-                                guardianName: 'Name should contain atleast 2 letters'
+                                guardianName: 'Please enter a name with at least 2 characters.'
                             }
                         } else if ((local_nominees[i]['guardian_relationship_id'] == null) || (local_nominees[i]['guardian_relationship_id'].length == 0)) {
                             nominee_errors = {
                                 index: i,
-                                guardianRelation: 'Choose relation with nominee'
+                                guardianRelation: 'Please select the relationship with nominee'
                             }
                         } else if ((local_nominees[i]['guardian_pan'] == undefined) || (local_nominees[i]['guardian_pan'] == null) || (local_nominees[i]['guardian_pan'].length == 0)) {
                             nominee_errors = {
                                 index: i,
-                                guardianPan: 'Guardian PAN number is required'
+                                guardianPan: `Please provide guardian's PAN details`
                             }
                         } else if (local_nominees[i]['guardian_pan'].length != 10) {
                             nominee_errors = {
                                 index: i,
-                                guardianPan: 'Enter a valid PAN number'
+                                guardianPan: 'Please enter a valid PAN details'
                             }
                         } else if (!pan_regex.test(local_nominees[i]['guardian_pan'])) {
                             nominee_errors = {
                                 index: i,
-                                guardianPan: 'PAN number is invalid'
+                                guardianPan: 'Given PAN number is invalid'
                             }
                         }
                     }
@@ -210,6 +211,12 @@ export default function EditNominee(props) {
         _updateNominee(otp);
     }
 
+    //handling the statusbar
+    function FocusAwareStatusBar(props) {
+        const isFocused = useIsFocused();
+
+        return isFocused ? <StatusBar {...props} /> : null;
+    }
 
     //API - profile/update-nominee
     async function _updateNominee(otp) {
@@ -255,7 +262,8 @@ export default function EditNominee(props) {
         <SafeAreaView style={[Styles.flexGrowOne]}>
 
             {/* status bar */}
-            <Statusbar type={1} />
+            {/* <Statusbar type={1} /> */}
+            <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.LAVENDER_MIST} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}

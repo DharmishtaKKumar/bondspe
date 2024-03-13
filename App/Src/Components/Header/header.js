@@ -86,9 +86,11 @@ export default function TabHeader(props) {
                     {
                         (data > 0) &&
                         <View style={[Styles.marginLeftMinus8, Styles.marginTopMinus8]}>
-                            <View style={[Styles.height18, Styles.paddingHorizontal6, Styles.borderRadius10, Styles.backgroundColorBlue]}>
-                                <Text style={[Styles.fontSize10, Styles.lineHeight17, Styles.interRegular, Styles.textAlignCenter, Styles.colorWhite]}>
-                                    {data}
+                            <View style={[Styles.borderRadius10, Styles.heightWidth20, Styles.backgroundColorBlue, Styles.justifyCenter]}>
+                                <Text style={[Styles.fontSize10, Styles.lineHeight17, Styles.interRegular, Styles.alignSelfCenter, Styles.colorWhite]}>
+                                    {
+                                        (data <= 99) ? (data) : '99+'
+                                    }
                                 </Text>
                             </View>
                         </View>

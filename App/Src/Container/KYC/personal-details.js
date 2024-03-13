@@ -60,7 +60,6 @@ export default function PersonalDetails(props) {
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
     const CUSTOMER_NAME = useSelector((state) => state.Reducer.USER_DATA?.name != undefined ? state.Reducer.USER_DATA?.name : null);
 
-console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
     // useRef variable
     const emailRef = useRef();
     const otpRef = useRef();
@@ -68,7 +67,7 @@ console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
     const fatherNameRef = useRef('');
     const motherNameRef = useRef('');
     const incomeRef = useRef('');
-    const aadharNumberRef = useRef('');
+    const aadhaarNumberRef = useRef('');
     const taxRefNumberRef = useRef('');
 
     // useState variable
@@ -131,8 +130,8 @@ console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
     const [otpSend, setOtpSend] = useState(false);
 
 
-    const [aadharNumber, setAadharNumber] = useState('');
-    const [aadharNumberError, setAadharNumberError] = useState('');
+    const [aadhaarNumber, setAadhaarNumber] = useState('');
+    const [aadhaarNumberError, setAadhaarNumberError] = useState('');
     const [editButtonStatus, setEditButtonStatus] = useState(false);
     const [emailOtpModal, setEmailOtpModal] = useState(false);
     const [showTaxProofModal, setTaxProofStatus] = useState(false);
@@ -148,7 +147,7 @@ console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
 
     // set initial data
     useEffect(() => {
-        console.log('SIGNUP_PROGRESS_DATA.current_step', SIGNUP_PROGRESS_DATA.current_step);
+        // console.log('SIGNUP_PROGRESS_DATA.current_step personal ', SIGNUP_PROGRESS_DATA.current_step);
         if (SIGNUP_PROGRESS_DATA.current_step > 2) {
             setKycComplaint(SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant);
             setVerifiedUser(SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified);
@@ -157,7 +156,7 @@ console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
             setName(SIGNUP_PROGRESS_DATA.kyc_data.name);
             setFatherName(SIGNUP_PROGRESS_DATA.kyc_data.father_name);
             setMotherName(SIGNUP_PROGRESS_DATA.kyc_data.mother_name);
-            setAadharNumber(SIGNUP_PROGRESS_DATA.kyc_data.aadhaar_card_number);
+            setAadhaarNumber(SIGNUP_PROGRESS_DATA.kyc_data.aadhaar_card_number);
             setDateOfBirth(SIGNUP_PROGRESS_DATA.kyc_data.dob);
             setGender(SIGNUP_PROGRESS_DATA.kyc_data.gender_id);
             setMaritalStatus(SIGNUP_PROGRESS_DATA.kyc_data.marital_status_id);
@@ -229,8 +228,8 @@ console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
 
     // clear mother name error
     useEffect(() => {
-        setAadharNumberError('');
-    }, [aadharNumber]);
+        setAadhaarNumberError('');
+    }, [aadhaarNumber]);
 
 
     // clear date of birth error
@@ -342,57 +341,58 @@ console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
             return false;
         } else if (isKycComplaint === false) {
             if (fatherName.length == 0) {
-                setFatherNameError('Father name is required');
+                setFatherNameError(`Please provide your father's name.`);
                 fatherNameRef.current.focus();
                 return false;
             } else if (fatherName.length < 2) {
-                setFatherNameError('Name must contain atleast 2 character');
+                setFatherNameError('Please enter a name with at least 2 characters.');
                 fatherNameRef.current.focus();
                 return false;
             } else if (/^[a-zA-Z .]+$/.test(fatherName) == false) {
-                setFatherNameError('Enter a valid father name');
+                setFatherNameError('Please enter a name with at least 2 characters.');
                 fatherNameRef.current.focus();
                 return false;
             } else if (motherName.length == 0) {
-                setMotherNameError('Mother name is required');
+                setMotherNameError(`Please provide your mother's name.`);
                 motherNameRef.current.focus();
                 return false;
             } else if (motherName.length < 2) {
-                setMotherNameError('Name must contain atleast 2 character');
+                setMotherNameError('Please enter a name with at least 2 characters.');
                 motherNameRef.current.focus();
                 return false;
             } else if (/^[a-zA-Z .]+$/.test(motherName) == false) {
                 setFatherNameError('Enter a valid mother name');
                 motherNameRef.current.focus();
                 return false;
-            } else if (aadharNumber.length == 0) {
-                setAadharNumberError('Aadhar number is required');
-                aadharNumberRef.current.focus();
+            } else if (aadhaarNumber.length == 0) {
+                setAadhaarNumberError('Please provide last 4 digit of aadhaar number');
+                aadhaarNumberRef.current.focus();
                 return false;
-            } else if (aadharNumber.length < 4) {
-                setAadharNumberError('Enter a valid aadhar number');
-                aadharNumberRef.current.focus();
+            } else if (aadhaarNumber.length < 4) {
+                setAadhaarNumberError('Enter a valid aadhaar number');
+                aadhaarNumberRef.current.focus();
                 return false;
             }
         }
         if (dateOfBirth.length == 0 || dateOfBirth == null) {
-            setDateOfBirthError('Please enter your date of birth');
+            setDateOfBirthError('Please select your date of birth');
             return false;
-        } else if (nationalityStatus == 2) {
-            if (countryId == null || countryId == 251) {
-                setCountryError('Country name is required');
+        }
+        if (nationalityStatus == 2) {
+            if (countryId == null) {
+                setCountryError('Please select your country name');
                 return false;
             }
         }
         if (taxPayingStatus == 1) {
             if (taxPayingCountryId == null) {
-                setTaxPayingCountryError('Tax paying country is required');
+                setTaxPayingCountryError('Please select country to which tax is paid');
                 return false;
             } else if (taxProofId == null) {
-                setTaxProofError('Tax proof is required');
+                setTaxProofError('Please select tax proof');
                 return false;
             } else if (taxRefNumber.length == 0 || taxRefNumber == null) {
-                setTaxRefNumberError('Tax ref number is required');
+                setTaxRefNumberError('Please provide tax ref. number');
                 taxRefNumberRef.current.focus();
                 return false;
             }
@@ -401,10 +401,10 @@ console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
             setDateOfBirthError('Age must be minimum of 18 years');
             return false;
         } else if (occupationId == null) {
-            setOccupationIdError('Occupation type is required');
+            setOccupationIdError('Please select your occupation');
             return false;
         } else if (incomeSourceId == null) {
-            setIncomeSourceIdError('Please provide your income information');
+            setIncomeSourceIdError('Please select your income source');
             return false;
         } else if (income.length == 0 || income == 0) {
             setIncomeError('Please provide your income information');
@@ -412,13 +412,13 @@ console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
             return false;
         } else if (isKycComplaint == false) {
             if (pan.length == 0) {
-                setPanError(`Pan photo can't be empty`);
+                setPanError(`Please upload a photo of your PAN card.`);
                 return false;
             } else if (userImage.length == 0) {
-                setUserImageError(`Photo can't be empty`);
+                setUserImageError(`Please upload a clear photograph.`);
                 return false;
             } else if (signature.length == 0) {
-                setSignatureError(`Signature photo can't be empty`);
+                setSignatureError('Please upload a clear image of your signature.');
                 return false;
             }
         } if (term == false) {
@@ -515,6 +515,7 @@ console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
             else if (type == 2) {
                 setIncomeSourceId(id);
             } else if (type == 3) {
+                setCountryError('');
                 setCountryId(id.id);
             } else if (type == 4) {
                 setTaxProofId(id);
@@ -532,8 +533,9 @@ console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
             setMaritalStatus(data);
         } else if (type == 3) {
             if (data == 1) {
-                // this id for india
                 setCountryId(251);
+            } else {
+                setCountryId(countryData.id)
             }
             setNationalityStatus(data);
         } else {
@@ -646,7 +648,7 @@ console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
             "occupation_id": occupationId,
             "income_source_id": incomeSourceId,
             "annual_income": income,
-            "aadhaar_card_number": aadharNumber,
+            "aadhaar_card_number": aadhaarNumber,
             "photo_proof_url": userImage,
             "signature_proof_url": signature,
             "identity_proof_url": pan,
@@ -705,6 +707,7 @@ console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
                                 focusId={focusId}
                                 editable={false}
                                 inputButton={true}
+                                keyboardType={'email-address'}
                                 buttonType={2}
                                 onSendOtp={_handleSendOtp}
                             // buttonType={(editButtonStatus == false) ? 1 : 2}
@@ -871,31 +874,31 @@ console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
                                                 maxLength={null}
                                                 onFocus={() => _onFocusAnimation('motherName')}
                                                 onEndEditing={() => _onBlurAnimation()}
-                                                onSubmitEditing={() => { aadharNumberRef.current.focus() }}
+                                                onSubmitEditing={() => { aadhaarNumberRef.current.focus() }}
                                                 onChangeText={value => {
                                                     setMotherName(value);
                                                 }} />
                                             {/* mother name input */}
-                                            <CustomTextInput id={'aadharNumber'}
+                                            <CustomTextInput id={'aadhaarNumber'}
                                                 label={'Last 4 digit of your aadhaar'}
                                                 placeholder={'4843'}
-                                                value={aadharNumber}
+                                                value={aadhaarNumber}
                                                 autoCapitalize='words'
                                                 focusId={focusId}
                                                 editable={true}
-                                                inputRef={aadharNumberRef}
+                                                inputRef={aadhaarNumberRef}
                                                 placeholderTextColor={COLORS.LAVENDER_GREY}
                                                 returnKeyType={'next'}
                                                 keyboardType={'number-pad'}
                                                 secureTextEntry={false}
                                                 autoCompleteType={'off'}
                                                 selectionColor={COLORS.GREY}
-                                                error={aadharNumberError}
+                                                error={aadhaarNumberError}
                                                 maxLength={4}
-                                                onFocus={() => _onFocusAnimation('aadharNumberRef')}
+                                                onFocus={() => _onFocusAnimation('aadhaarNumberRef')}
                                                 onEndEditing={() => _onBlurAnimation()}
                                                 onChangeText={value => {
-                                                    setAadharNumber(value);
+                                                    setAadhaarNumber(value);
                                                 }} />
                                         </Fragment>
                                     }
@@ -950,7 +953,7 @@ console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
                                         selectedId={countryId}
                                         placeholder={'Select'}
                                         error={countryError}
-                                        onSelect={(data, status) => _handleDropdown(data, status, 3)} />
+                                        onSelect={(id, status) => _handleDropdown(id, status, 3)} />
                                 </View>
                             }
 

@@ -32,7 +32,7 @@ export default function PortfolioCard(props) {
 
     // handle fund card
     function _handlePortfolioCard(type, data) {
-        (data.current_amount != 0) &&
+        // (data.current_amount != 0) &&
             props.onPress(type, data);
     }
 

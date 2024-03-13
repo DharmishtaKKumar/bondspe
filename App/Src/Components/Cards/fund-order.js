@@ -26,7 +26,7 @@ export default function FundOrderCard(props) {
         setData(props.data)
     }, []);
 
-    // INLINE COMPONENET for the card details
+    // INLINE COMPONENT for the card details
     const Details = (props) => {
         return (
             <View style={props.type == 1 ? [Styles.row] : [Styles.column]}>

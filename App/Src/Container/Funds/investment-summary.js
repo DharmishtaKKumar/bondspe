@@ -331,13 +331,13 @@ export default function InvestmentSummary(props) {
                 Toast.show({ type: 'failure', text1: "Sip or Lumpsum amount is required" });
                 return false;
             } else if (isReInvest != null && Number(lumpsum) == 0) {
-                Toast.show({ type: 'failure', text1: "Lumpsum amount is required" });
+                Toast.show({ type: 'failure', text1: "Please provide the lumpsum amount to proceed." });
                 return false;
             }
         } else {
             if (selectedTab == 0) {
                 if (Number(sip) == 0) {
-                    setSipError('SIP amount is required');
+                    setSipError('Please provide the SIP amount to proceed');
                     return false;
                 }
                 if (Number(sip) < Number(min_sip)) {
@@ -346,7 +346,7 @@ export default function InvestmentSummary(props) {
                 }
             } else {
                 if (Number(lumpsum) == 0) {
-                    setLumpsumError('Lumpsum amount is required');
+                    setLumpsumError('Please provide the lumpsum amount to proceed.');
                     return false;
                 }
                 if (Number(lumpsum) < Number(min_lumpsum)) {
@@ -358,10 +358,10 @@ export default function InvestmentSummary(props) {
 
         if (selectedTab == 0 && mandate == true || selectedTab == 1) {
             if (otp.length == 0) {
-                setOtpError('OTP is required');
+                setOtpError('Please enter the OTP');
                 return false;
             } else if (otp.length < 3) {
-                setOtpError('Please enter the valid otp');
+                setOtpError('Please enter a valid OTP');
                 return false;
             }
         }

@@ -34,6 +34,8 @@ export default function Address(props) {
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
     const COUNTRY_LIST = useState([...Store.getState().Reducer.COUNTRY_LIST]);
 
+    // console.log('address details', SIGNUP_PROGRESS_DATA);
+
     // useRef variables
     const countryRef = useRef();
     const addressOneRef = useRef();
@@ -50,6 +52,13 @@ export default function Address(props) {
     const corresCityRef = useRef();
     const corresPincodeRef = useRef();
 
+    // useRef var for oversea address
+    const overSeaAddressOneRef = useRef();
+    const overSeaAddressTwoRef = useRef();
+    const overSeaStateRef = useRef();
+    const overSeaCityRef = useRef();
+    const overSeaPincodeRef = useRef();
+
     // useRef variables for addressProof 
     const addressProofRef = useRef();
     const proofNumberRef = useRef();
@@ -61,7 +70,7 @@ export default function Address(props) {
     const [indianTaxPayer, setIndianTaxPayer] = useState(true);
 
     // useState variables for address 
-    const [countryId, setCountryId] = useState('');
+    const [taxPayingCountryId, setTaxPayingCountryId] = useState('');
     const [countryName, setCountryName] = useState('');
     const [countryError, setCountryError] = useState('');
     const [countryCode, setCountryCode] = useState('');
@@ -97,6 +106,20 @@ export default function Address(props) {
     const [corresPincode, setCorresPincode] = useState('');
     const [corresPincodeError, setCorresPincodeError] = useState('');
 
+    //oversea address 
+    const [overseaCountry, setOverseaCountry] = useState('');
+    const [overSeaCountryError, setOverSeaCountryError] = useState('');
+    const [overSeaAddressOne, setOverSeaAddressOne] = useState('');
+    const [overSeaAddressOneError, setOverSeaAddressOneError] = useState('');
+    const [overSeaAddressTwo, setOverSeaAddressTwo] = useState('');
+    const [overSeaAddressTwoError, setOverSeaAddressTwoError] = useState('');
+    const [overSeaState, setOverSeaState] = useState('');
+    const [overSeaStateError, setOverSeaStateError] = useState('');
+    const [overSeaCity, setOverSeaCity] = useState('');
+    const [overSeaCityError, setOverSeaCityError] = useState('');
+    const [overSeaPincode, setOverSeaPincode] = useState('');
+    const [overSeaPincodeError, setOverSeaPincodeError] = useState('');
+
 
     //address proof useState variables
     const [addressProofId, setAddressProofId] = useState(null);
@@ -128,7 +151,11 @@ export default function Address(props) {
 
     // initial set data
     useEffect(() => {
-        setCountryId(SIGNUP_PROGRESS_DATA.kyc_data.country_code);
+        setTaxPayingCountryId(SIGNUP_PROGRESS_DATA.kyc_data.tax_country_id);
+        if (taxPayingCountryId != null) {
+            setOverseaCountry(SIGNUP_PROGRESS_DATA.kyc_data.tax_country_id);
+
+        }
         setKycComplaint(SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant);
         setIndianTaxPayer(SIGNUP_PROGRESS_DATA.kyc_data.is_indian_tax_payer);
         if (SIGNUP_PROGRESS_DATA.current_step > 2) {
@@ -251,10 +278,41 @@ export default function Address(props) {
         setAddressProofIdError('');
     }, [addressProofId]);
 
+
+
+    useEffect(() => {
+        setOverSeaCountryError('')
+    }, [overseaCountry]);
+
+    useEffect(() => {
+        setOverSeaAddressOneError('')
+    }, [overSeaAddressOne]);
+
+    useEffect(() => {
+        setOverSeaAddressTwoError('')
+    }, [overSeaAddressTwo]);
+
+    useEffect(() => {
+        setOverSeaStateError('')
+    }, [overSeaState]);
+
+    useEffect(() => {
+        setOverSeaCityError('')
+    }, [overSeaCity]);
+
+    useEffect(() => {
+        setIssueDateError('')
+    }, [issueDate]);
+
+    useEffect(() => {
+        setOverSeaPincodeError('')
+    }, [overSeaPincode]);
+
     // clear address doc error
     useEffect(() => {
         setBackSideDocError('')
     }, [backSideDoc]);
+
 
 
     // text input functions for focus
@@ -271,12 +329,12 @@ export default function Address(props) {
     const validateFields = () => {
 
         //validating address details
-        if (countryId == null) {
-            setCountryError('Country name is required');
+        if (taxPayingCountryId == null) {
+            setCountryError('Please provide your country name');
             return false;
         }
         if (addressOne.length == 0) {
-            setAddressOneError('Address line 1 is required');
+            setAddressOneError('Please provide your address details.');
             addressOneRef.current.focus();
             return false;
         }
@@ -286,7 +344,7 @@ export default function Address(props) {
             return false;
         }
         if (addressTwo.length == 0) {
-            setAddressTwoError('Address line 2 is required');
+            setAddressTwoError('Please provide your additional address details.');
             addressTwoRef.current.focus();
             return false;
         }
@@ -296,18 +354,18 @@ export default function Address(props) {
             return false;
         }
 
-        if (countryId == 251) {       // validation on permenent country is INDIA
+        if (taxPayingCountryId == 251) {       // validation on permanent country is INDIA
             if (stateId === null) {
-                setStateError('State is required');
+                setStateError('Please select your state');
                 return false;
             };
             if (cityId === null && city.trim().length === 0) {
-                setCityError('City is required');
+                setCityError('Please select your city');
                 return false;
             };
         } else {
             if (stateName.trim().length === 0) {
-                setStateError('State is required');
+                setStateError('Please provide your state name');
                 setTimeout(() => {
                     if (stateRef.current) {
                         stateRef.current.focus();
@@ -316,7 +374,7 @@ export default function Address(props) {
                 return false;
             };
             if (city.trim().length === 0) {
-                setCityError('City is required');
+                setCityError('Please provide your city name');
                 setTimeout(() => {
                     if (cityRef.current) {
                         cityRef.current.focus();
@@ -327,17 +385,17 @@ export default function Address(props) {
         };
 
         if (pincode.length == 0) {
-            setPincodeError((countryId == 251) ? 'Pincode is required' : 'Zip code is required');
+            setPincodeError((taxPayingCountryId == 251) ? 'Provide your PIN code.' : 'Provide your ZIP code.');
             pincodeRef.current.focus();
             return false;
         }
-        if (/^[1-9][0-9]{5}$/.test(pincode) == false && countryId == 251) {
-            setPincodeError('Enter a valid pincode');
+        if (/^[1-9][0-9]{5}$/.test(pincode) == false && taxPayingCountryId == 251) {
+            setPincodeError('Enter a valid PIN code');
             pincodeRef.current.focus();
             return false;
         }
 
-        // correspondance address validation
+        // correspondence address validation
         if (correspondenceAddress == true) {
             if (corresCountry == 0 || corresCountry == null) {
                 setCorresCountryError('Country is required');
@@ -411,10 +469,39 @@ export default function Address(props) {
             }
         }
 
+        if (taxPayingCountryId != null || taxPayingCountryId != 251) {
+            if (overSeaAddressOne.length == 0) {
+                setOverSeaAddressOneError('Address line 1 is required');
+                overSeaAddressOneRef.current.focus();
+                return false;
+            } if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(overSeaAddressOne) == false) {
+                setOverSeaAddressOneError('Please enter a valid address');
+                overSeaAddressOneRef.current.focus();
+                return false;
+            } if (overSeaAddressTwo.length == 0) {
+                setOverSeaAddressTwoError('Address line 2 is required');
+                overSeaAddressTwoRef.current.focus();
+                return false;
+            } if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(overSeaAddressTwo) == false) {
+                setOverSeaAddressTwoError('Please enter a valid address');
+                overSeaAddressTwoRef.current.focus();
+                return false;
+            } if (overSeaState.length == 0) {
+                setOverSeaStateError('Please enter state name');
+                return false;
+            } if (overSeaCity.length == 0) {
+                setOverSeaCityError('Please enter city name');
+                return false
+            } if (overSeaPincode.length == 0) {
+                setOverSeaPincodeError('Zipcode is required');
+                overSeaPincodeRef.current.focus();
+                return false;
+            }
+        }
         if (isKycComplaint == false) {
             //address proof validation
             if (addressProofId == null) {
-                setAddressProofIdError('Address proof is required')
+                setAddressProofIdError('Please select your address proof')
                 setTimeout(() => {
                     if (addressProofRef.current) {
                         addressProofRef.current.focus();
@@ -424,28 +511,28 @@ export default function Address(props) {
                 return false;
             }
             if (proofNumber.length == 0) {
-                setProofNumberError('Id number is required')
+                setProofNumberError('Please provide a valid ID number.')
                 proofNumberRef.current.focus();
                 return false;
             }
             if (addressProofId == 25 || addressProofId == 26) {
                 if (issueDate.length == 0) {
-                    setIssueDateError('Issue date is required')
+                    setIssueDateError(`Select your Id's issue date`)
                     return false;
                 }
                 if (expiryDate.length == 0) {
-                    setExpiryDateError('Expiry date is required')
+                    setExpiryDateError(`Select your Id's expiry date`)
                     return false;
                 }
             }
 
             //document upload validation
             if (frontSideDoc.length == 0) {
-                setFrontSideDocError('Please upload the document')
+                setFrontSideDocError(`Please upload the document's front image.`)
                 return false;
             }
             if (backSideDoc.length == 0) {
-                setBackSideDocError('Please upload the document')
+                setBackSideDocError(`Please upload the document's back image.`)
                 return false;
             }
         }
@@ -502,7 +589,7 @@ export default function Address(props) {
     const _handleDropdown = (data, status, type) => {
         if (status == true) {
             if (type == 1) {
-                setCountryId(data.id);
+                setTaxPayingCountryId(data.id);
                 setCountryCode(data.ansi_code);
                 setCountryError('');
                 setCity('');
@@ -603,9 +690,9 @@ export default function Address(props) {
             let response = await Service(is_get, api, params);
 
             if (response.status_code == 200) {
-                if (type === 1) {  // set perminantAddreess CityList
+                if (type === 1) {  // set permanent address CityList
                     setCityData(response.data);
-                } else {    // set corresspondingAddreess CityList
+                } else {    // set corresponding address CityList
                     setCorresCityData(response.data);
                 }
             } else {
@@ -624,11 +711,11 @@ export default function Address(props) {
             "address_line1": addressOne,
             "address_line2": addressTwo,
             "pincode": pincode,
-            "country_id": Number(countryId),
-            "state_name": (Number(countryId) == 251) ? null : stateName,
+            "country_id": Number(taxPayingCountryId),
+            "state_name": (Number(taxPayingCountryId) == 251) ? null : stateName,
             "city": city,
-            "state_id": (Number(countryId) == 251) ? Number(stateId) : null,
-            "city_id": (Number(countryId) == 251) ? cityId : null
+            "state_id": (Number(taxPayingCountryId) == 251) ? Number(stateId) : null,
+            "city_id": (Number(taxPayingCountryId) == 251) ? cityId : null
         }
 
         if (correspondenceAddress == false) {
@@ -645,6 +732,9 @@ export default function Address(props) {
                 "city_id": (Number(corresCountry) == 251) ? corresCityId : null
             }
         }
+
+
+        //have to do the oversea address
 
         let is_get = false;
         let api = 'kyc/save-address';
@@ -713,15 +803,15 @@ export default function Address(props) {
                     {/* address one  */}
                     <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
 
-                        {(countryId != 251) &&
+                        {/* {(taxPayingCountryId != 251) &&
                             <Dropdown label={'Country*'}
                                 type={'country'}
                                 data={countryData}
                                 placeholder={'Select'}
-                                selectedId={countryId}
+                                selectedId={taxPayingCountryId}
                                 error={countryError}
                                 onSelect={(data, status) => _handleDropdown(data, status, 1)} />
-                        }
+                        } */}
 
 
 
@@ -771,38 +861,38 @@ export default function Address(props) {
                         <View style={[Styles.row]}>
                             <View style={[Styles.flexTwo]}>
                                 {
-                                    (countryId == 251) ?
-                                        <Fragment>
-                                            <Dropdown label={'State*'}
-                                                type={'state'}
-                                                data={stateData}
-                                                placeholder={'Select'}
-                                                selectedId={stateId}
-                                                error={stateError}
-                                                onSelect={(id, status) => _handleDropdown(id, status, 2)} />
-                                        </Fragment>
-                                        :
-                                        <Fragment>
-                                            <CustomTextInput id={'state'}
-                                                label={'State*'}
-                                                placeholder={'Karnataka'}
-                                                value={stateName}
-                                                autoCapitalize='words'
-                                                focusId={focusId}
-                                                // editable={true}
-                                                inputRef={stateRef}
-                                                placeholderTextColor={COLORS.LIGHT_GREY}
-                                                onFocus={() => _onFocusAnimation('state')}
-                                                onEndEditing={() => _onBlurAnimation()}
-                                                onSubmitEditing={() => cityRef.current.focus()}
-                                                returnKeyType={'next'}
-                                                autoCompleteType={'off'}
-                                                error={stateError}
-                                                maxLength={null}
-                                                onChangeText={value => {
-                                                    setStateName(value);
-                                                }} />
-                                        </Fragment>
+                                    // (taxPayingCountryId == 251) ?
+                                    <Fragment>
+                                        <Dropdown label={'State*'}
+                                            type={'state'}
+                                            data={stateData}
+                                            placeholder={'Select'}
+                                            selectedId={stateId}
+                                            error={stateError}
+                                            onSelect={(id, status) => _handleDropdown(id, status, 2)} />
+                                    </Fragment>
+                                    // :
+                                    // <Fragment>
+                                    //     <CustomTextInput id={'state'}
+                                    //         label={'State*'}
+                                    //         placeholder={'Karnataka'}
+                                    //         value={stateName}
+                                    //         autoCapitalize='words'
+                                    //         focusId={focusId}
+                                    //         // editable={true}
+                                    //         inputRef={stateRef}
+                                    //         placeholderTextColor={COLORS.LIGHT_GREY}
+                                    //         onFocus={() => _onFocusAnimation('state')}
+                                    //         onEndEditing={() => _onBlurAnimation()}
+                                    //         onSubmitEditing={() => cityRef.current.focus()}
+                                    //         returnKeyType={'next'}
+                                    //         autoCompleteType={'off'}
+                                    //         error={stateError}
+                                    //         maxLength={null}
+                                    //         onChangeText={value => {
+                                    //             setStateName(value);
+                                    //         }} />
+                                    // </Fragment>
 
                                 }
 
@@ -810,51 +900,51 @@ export default function Address(props) {
 
                             <View style={[Styles.flexTwo, Styles.marginLeft8]}>
                                 {
-                                    (countryId == 251) ?
-                                        <Fragment>
-                                            <Dropdown label={'City*'}
-                                                type={'city'}
-                                                data={cityData}
-                                                placeholder={'Select'}
-                                                selectedId={cityId}
-                                                selectedName={city}
-                                                disabled={stateId == null}
-                                                error={cityError}
-                                                onSelect={(id, status) => _handleDropdown(id, status, 6)} />
-                                        </Fragment>
-                                        :
-                                        <CustomTextInput id={'city'}
-                                            label={'City*'}
-                                            placeholder={'Kannur'}
-                                            value={city}
-                                            autoCapitalize='words'
-                                            focusId={focusId}
-                                            // editable={true}
-                                            inputRef={cityRef}
-                                            placeholderTextColor={COLORS.LIGHT_GREY}
-                                            onFocus={() => _onFocusAnimation('city')}
-                                            onEndEditing={() => _onBlurAnimation()}
-                                            onSubmitEditing={() => pincodeRef.current.focus()}
-                                            returnKeyType={'next'}
-                                            autoCompleteType={'off'}
+                                    // (taxPayingCountryId == 251) ?
+                                    <Fragment>
+                                        <Dropdown label={'City*'}
+                                            type={'city'}
+                                            data={cityData}
+                                            placeholder={'Select'}
+                                            selectedId={cityId}
+                                            selectedName={city}
+                                            disabled={stateId == null}
                                             error={cityError}
-                                            maxLength={null}
-                                            onChangeText={value => {
-                                                setCity(value);
-                                            }}
-                                        />
+                                            onSelect={(id, status) => _handleDropdown(id, status, 6)} />
+                                    </Fragment>
+                                    // :
+                                    // <CustomTextInput id={'city'}
+                                    //     label={'City*'}
+                                    //     placeholder={'Bangalore'}
+                                    //     value={city}
+                                    //     autoCapitalize='words'
+                                    //     focusId={focusId}
+                                    //     // editable={true}
+                                    //     inputRef={cityRef}
+                                    //     placeholderTextColor={COLORS.LIGHT_GREY}
+                                    //     onFocus={() => _onFocusAnimation('city')}
+                                    //     onEndEditing={() => _onBlurAnimation()}
+                                    //     onSubmitEditing={() => pincodeRef.current.focus()}
+                                    //     returnKeyType={'next'}
+                                    //     autoCompleteType={'off'}
+                                    //     error={cityError}
+                                    //     maxLength={null}
+                                    //     onChangeText={value => {
+                                    //         setCity(value);
+                                    //     }}
+                                    // />
                                 }
                             </View>
                         </View>
 
                         <CustomTextInput id={'pincode'}
-                            label={(countryId == 251) ? 'Pincode*' : 'Zipcode*'}
+                            label={'Pincode*'}
                             placeholder={'787878'}
                             value={pincode}
                             focusId={focusId}
                             // editable={true}
                             inputRef={pincodeRef}
-                            keyboardType={(countryId == 251) ? 'numeric' : 'default'}
+                            keyboardType={'numeric'}
                             placeholderTextColor={COLORS.LIGHT_GREY}
                             onFocus={() => _onFocusAnimation('pincode')}
                             onEndEditing={() => _onBlurAnimation()}
@@ -862,13 +952,15 @@ export default function Address(props) {
                             returnKeyType={'done'}
                             autoCompleteType={'off'}
                             error={pincodeError}
-                            maxLength={(countryId == 251) ? 6 : null}
+                            maxLength={6}
                             onChangeText={value => {
                                 setPincode(value);
                             }}
                         />
 
-                        {(countryId != 251 || indianTaxPayer != true) &&
+                        {/* {(taxPayingCountryId != 251 || indianTaxPayer != true) && */}
+                        {
+                            (taxPayingCountryId == null) &&
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={_handleCorAddress}
                                 style={[Styles.rowCenter, Styles.paddingLeft4, (isKycComplaint == true) && Styles.marginBottom22]}>
@@ -877,29 +969,34 @@ export default function Address(props) {
                                     color={COLORS.BLUE}
                                     style={[Styles.paddingRight8]} />
                                 <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlack]}>
-                                    Have different {(indianTaxPayer) ? 'correspondence address' : 'Overseas address'}
+                                    Have different correspondence address
                                 </Text>
                             </TouchableOpacity>
                         }
+
+                        {/* } */}
                     </View>
 
                     {
                         (correspondenceAddress == true) &&
-                        // correspondance address inputs
+                        // correspondence address inputs
                         <View>
                             <View style={[Styles.marginTop24]}>
-                                <SectionTitle title={(indianTaxPayer) ? 'correspondence address details' : 'Overseas address details'} />
+                                <SectionTitle title={'correspondence address details'} />
                             </View>
 
                             <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
 
-                                <Dropdown label={'Country*'}
-                                    data={countryData}
-                                    type={'country'}
-                                    placeholder={'Select'}
-                                    selectedId={corresCountry}
-                                    error={corresCountryError}
-                                    onSelect={(id, status) => _handleDropdown(id, status, 3)} />
+                                {
+                                    (SIGNUP_PROGRESS_DATA.kyc_data.country != 'India') &&
+                                    <Dropdown label={'Country*'}
+                                        type={'country'}
+                                        data={countryData}
+                                        placeholder={'Select'}
+                                        selectedId={taxPayingCountryId}
+                                        error={countryError}
+                                        onSelect={(data, status) => _handleDropdown(data, status, 1)} />
+                                }
 
                                 <CustomTextInput id={'corresAddressOne'}
                                     label={'Address line 1*'}
@@ -943,7 +1040,7 @@ export default function Address(props) {
 
                                 <View style={[Styles.row]}>
                                     <View style={[Styles.flexTwo]}>
-                                        {(corresCountry == 251) ?
+                                        {(taxPayingCountryId == null || taxPayingCountryId == 251) ?
                                             (
                                                 <Dropdown label={'State*'}
                                                     data={stateData}
@@ -955,7 +1052,7 @@ export default function Address(props) {
                                             ) :
                                             <CustomTextInput id={'state'}
                                                 label={'State*'}
-                                                placeholder={'Kannur'}
+                                                placeholder={'Karnataka'}
                                                 value={corresStateName}
                                                 autoCapitalize='words'
                                                 focusId={focusId}
@@ -979,7 +1076,7 @@ export default function Address(props) {
 
                                     <View style={[Styles.flexTwo, Styles.marginLeft8]}>
                                         {
-                                            (corresCountry == 251) ?
+                                            (taxPayingCountryId == null || taxPayingCountryId == 251) ?
                                                 <Dropdown label={'City*'}
                                                     type={'city'}
                                                     data={corresCityData}
@@ -992,7 +1089,7 @@ export default function Address(props) {
                                                 :
                                                 <CustomTextInput id={'corresCity'}
                                                     label={'City*'}
-                                                    placeholder={'Kannur'}
+                                                    placeholder={'Bangalore'}
                                                     value={corresCity}
                                                     autoCapitalize='words'
                                                     focusId={focusId}
@@ -1014,7 +1111,7 @@ export default function Address(props) {
                                     </View>
                                 </View>
                                 <CustomTextInput id={'corresPincode'}
-                                    label={(corresCountry == 251) ? 'Pincode*' : 'Zipcode*'}
+                                    label={(taxPayingCountryId == null) ? 'Pincode*' : 'Zipcode*'}
                                     placeholder={'787878'}
                                     value={corresPincode}
                                     focusId={focusId}
@@ -1025,11 +1122,148 @@ export default function Address(props) {
                                     onEndEditing={() => _onBlurAnimation('corresPincode')}
                                     returnKeyType={'next'}
                                     autoCompleteType={'off'}
-                                    keyboardType={(corresCountry == 251) ? 'numeric' : 'default'}
+                                    keyboardType={(taxPayingCountryId == null) ? 'numeric' : 'default'}
                                     error={corresPincodeError}
-                                    maxLength={(corresCountry == 251) ? 6 : null}
+                                    maxLength={(taxPayingCountryId == null) ? 6 : null}
                                     onChangeText={value => {
                                         setCorresPincode(value);
+                                    }}
+                                />
+                            </View>
+                        </View>
+                    }
+
+                    {/* if the tax paying country is not india */}
+                    {
+                        (taxPayingCountryId != null) &&
+                        <View>
+                            <View style={[Styles.marginTop24]}>
+                                <SectionTitle title={'Overseas address details'} />
+                            </View>
+
+                            <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
+
+                                {
+                                    (taxPayingCountryId != null || indianTaxPayer != true) &&
+                                    <Dropdown label={'Country*'}
+                                        data={countryData}
+                                        type={'country'}
+                                        placeholder={'Select'}
+                                        selectedId={overseaCountry}
+                                        error={overSeaCountryError}
+                                        onSelect={(id, status) => _handleDropdown(id, status, 8)} />
+                                }
+
+
+
+                                <CustomTextInput id={'overSeaAddressOne'}
+                                    label={'Address line 1*'}
+                                    placeholder={'202, Madhav Apts, Jawahar Road.....'}
+                                    value={overSeaAddressOne}
+                                    autoCapitalize='words'
+                                    focusId={focusId}
+                                    // editable={true}
+                                    inputRef={overSeaAddressOneRef}
+                                    placeholderTextColor={COLORS.LIGHT_GREY}
+                                    onFocus={() => _onFocusAnimation('overSeaAddressOne')}
+                                    onEndEditing={() => _onBlurAnimation()}
+                                    onSubmitEditing={() => overSeaAddressTwoRef.current.focus()}
+                                    returnKeyType={'next'}
+                                    autoCompleteType={'off'}
+                                    error={overSeaAddressOneError}
+                                    maxLength={null}
+                                    onChangeText={value => {
+                                        setOverSeaAddressOne(value);
+                                    }}
+                                />
+                                <CustomTextInput id={'overSeaAddressTwo'}
+                                    label={'Address line 2*'}
+                                    placeholder={'202, Madhav Apts, Jawahar Road.....'}
+                                    value={overSeaAddressTwo}
+                                    autoCapitalize='words'
+                                    focusId={focusId}
+                                    // editable={true}
+                                    inputRef={overSeaAddressTwoRef}
+                                    placeholderTextColor={COLORS.LIGHT_GREY}
+                                    onFocus={() => _onFocusAnimation('overSeaAddressTwo')}
+                                    onEndEditing={() => _onBlurAnimation()}
+                                    returnKeyType={'next'}
+                                    autoCompleteType={'off'}
+                                    error={overSeaAddressTwoError}
+                                    maxLength={null}
+                                    onChangeText={value => {
+                                        setOverSeaAddressTwo(value);
+                                    }}
+                                />
+
+                                <View style={[Styles.row]}>
+                                    <View style={[Styles.flexTwo]}>
+                                        <CustomTextInput id={'state'}
+                                            label={'State*'}
+                                            placeholder={'Karnataka'}
+                                            value={overSeaState}
+                                            autoCapitalize='words'
+                                            focusId={focusId}
+                                            // editable={true}
+                                            inputRef={overSeaCityRef}
+                                            placeholderTextColor={COLORS.LIGHT_GREY}
+                                            onFocus={() => _onFocusAnimation('state')}
+                                            onSubmitEditing={() => overSeaCityRef.current.focus()}
+                                            onEndEditing={() => _onBlurAnimation()}
+                                            returnKeyType={'next'}
+                                            autoCompleteType={'off'}
+                                            error={overSeaStateError}
+                                            maxLength={null}
+                                            onChangeText={value => {
+                                                setOverSeaState(value);
+                                            }}
+                                        />
+
+
+                                    </View>
+
+                                    <View style={[Styles.flexTwo, Styles.marginLeft8]}>
+
+                                        <CustomTextInput id={'overSeaCity'}
+                                            label={'City*'}
+                                            placeholder={'Bangalore'}
+                                            value={overSeaCity}
+                                            autoCapitalize='words'
+                                            focusId={focusId}
+                                            // editable={true}
+                                            inputRef={overSeaCityRef}
+                                            placeholderTextColor={COLORS.LIGHT_GREY}
+                                            onFocus={() => _onFocusAnimation('overSeaCity')}
+                                            onSubmitEditing={() => overSeaPincodeRef.current.focus()}
+                                            onEndEditing={() => _onBlurAnimation()}
+                                            returnKeyType={'next'}
+                                            autoCompleteType={'off'}
+                                            error={overSeaCityError}
+                                            maxLength={null}
+                                            onChangeText={value => {
+                                                setOverSeaCity(value);
+                                            }}
+                                        />
+
+                                    </View>
+                                </View>
+                                <CustomTextInput id={'overSeaPincode'}
+                                    label={(taxPayingCountryId == 251) ? 'Pincode*' : 'Zipcode*'}
+                                    placeholder={'787878'}
+                                    value={overSeaPincode}
+                                    focusId={focusId}
+                                    // editable={true}
+                                    inputRef={overSeaPincodeRef}
+                                    placeholderTextColor={COLORS.LIGHT_GREY}
+                                    onFocus={() => _onFocusAnimation('overSeaPincode')}
+                                    onEndEditing={() => _onBlurAnimation('overSeaPincode')}
+                                    returnKeyType={'next'}
+                                    autoCompleteType={'off'}
+                                    keyboardType={(taxPayingCountryId == 251) ? 'numeric' : 'default'}
+                                    error={overSeaPincodeError}
+                                    maxLength={(taxPayingCountryId == 251) ? 6 : null}
+                                    onChangeText={value => {
+                                        setOverSeaPincode(value);
                                     }}
                                 />
                             </View>

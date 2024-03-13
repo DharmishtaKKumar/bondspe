@@ -54,6 +54,12 @@ export default function InvestedGoalDetail(props) {
         });
     }
 
+
+    const _handleProcessingAmt = () => {
+        navigation.navigate('orders')
+    }
+
+
     // handle investment
     const _handleInvest = () => {
         navigation.navigate('investmentSummary', {
@@ -106,7 +112,7 @@ export default function InvestedGoalDetail(props) {
                         </Text>
                     }
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (props.label == `Total returns`) ? [Styles.colorGreen] : [Styles.colorBlack]]}>
-                    {/* {props.symbol == '₹' ? _formatToRupees(props.value) : props.value} */}
+                        {/* {props.symbol == '₹' ? _formatToRupees(props.value) : props.value} */}
                         {props.value}
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
                             {props.year}
@@ -136,7 +142,7 @@ export default function InvestedGoalDetail(props) {
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 style={[Styles.padding16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}
-                onPress={() => _handleOrder()}>
+                onPress={() => _handleProcessingAmt()}>
                 <View style={[Styles.row, Styles.spaceBetween]}>
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.center, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.backgroundColorOrangeYellowLight]}>
                         <Icon name={'clock'}

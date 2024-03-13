@@ -7,7 +7,7 @@
     Version: V1.1
 */
 
-import React, { useRef, useState, useEffect, Fragment, useContext, memo } from "react";
+import React, { useRef, useState, useEffect, Fragment, memo } from "react";
 import { View, Text } from "react-native";
 import { useNavigation } from '@react-navigation/native';
 
@@ -42,6 +42,8 @@ function Calculator(props) {
     const [lumpsum, setLumpsum] = useState('');
     const [lumpsumTenure, setLumpsumTenure] = useState(15);
     const [sipReturnRate, setSipReturnRate] = useState([0]);
+    const [returnsPercentage, setReturnsPercentage] = useState(parseInt(props.returnsPercent));
+    const [returnYr, setReturnYr] = useState(props.returnYrData);
     const [lumpsumReturnRate, setLumpsumReturnRate] = useState(0);
     const [stepSip, setStepSip] = useState(0);
     const [totalAmount, setTotalAmount] = useState(0);
@@ -56,13 +58,20 @@ function Calculator(props) {
     const [sipSlider, setSipSlider] = useState({});
 
 
+
     // initial sip and lumpsum calculation
     useEffect(() => {
         setSip(props.minSIP != undefined ? props.minSIP : 5000);
         setSipTenure(15);
         setLumpsum(props.minLumpsum != undefined ? props.minLumpsum : 25000);
         setLumpsumTenure(15);
+        // console.log('return ear', returnYr);
+    }, []);
 
+
+    useEffect(() => {
+        // setReturnYr(props.returnYrData);
+console.log('bdshcbsdhcd', returnYr);
     }, []);
 
 
@@ -79,10 +88,10 @@ function Calculator(props) {
     }, [props.errorLumpsum])
 
     useEffect(() => {
-        let max_retruns = Math.max(...[indexFund, otherFund]);
+        let max_returns = Math.max(...[indexFund, otherFund]);
         setGraphHeights({
-            index_fund: _getGraphHeight(indexFund, max_retruns),
-            other_fund: _getGraphHeight(otherFund, max_retruns)
+            index_fund: _getGraphHeight(indexFund, max_returns),
+            other_fund: _getGraphHeight(otherFund, max_returns)
         })
     }, [indexFund, otherFund]);
 
@@ -90,11 +99,12 @@ function Calculator(props) {
     // sip calculation
     useEffect(() => {
         let monthly_investment = sip; // Monthly investment amount
-        let interest_rate = (props.type == 3) ? sipReturnRate : 14.5; // Annual interest rate       // returns % for Index-fund: 14.5%
+        let interest_rate = (props.type == 3) ? sipReturnRate : parseInt(returnsPercentage); // Annual interest rate       // returns % for Index-fund: 14.5%
         let other_fund_interest_rate = 11.5; // other fund interest rate            // returns % for other funds: 11.5%
         let years = sipTenure; // Number of years
         let step_up_percent = stepSip; // Annual step-up rate
         let inflation_rate = 0; // Annual inflation rate
+        console.log('interest_rate', interest_rate);
         if (selectedTab == 0) {
             _calculateSip(monthly_investment, interest_rate, years, step_up_percent, inflation_rate);
             _calculateSipOtherFund(monthly_investment, other_fund_interest_rate, years, step_up_percent, inflation_rate);
@@ -104,14 +114,14 @@ function Calculator(props) {
 
     // lumpsum calculation
     useEffect(() => {
-        // calculate lumsum
+        // calculate lumpsum
         let principal_amount = lumpsum;
-        let interest_rate = (props.type == 3) ? lumpsumReturnRate : 10; // Annual interest rate
+        let interest_rate = (props.type == 3) ? lumpsumReturnRate : parseInt(returnsPercentage); // Annual interest rate
         let other_fund_interest_rate = 6; // other fund interest rate
         let years = lumpsumTenure; // Number of years
         if (selectedTab == 1) {
-            _calculateLumsum(principal_amount, interest_rate, years);
-            _calculateLumsumOtherFund(principal_amount, other_fund_interest_rate, years);
+            _calculateLumpsum(principal_amount, interest_rate, years);
+            _calculateLumpsumOtherFund(principal_amount, other_fund_interest_rate, years);
         }
 
     }, [lumpsumTenure, lumpsum, selectedTab, lumpsumReturnRate]);
@@ -181,7 +191,7 @@ function Calculator(props) {
     }
 
     // calculate Lumpsum 
-    function _calculateLumsum(principal_amount, annual_rate, years) {
+    function _calculateLumpsum(principal_amount, annual_rate, years) {
         const rate = annual_rate / 100;
         // Calculate the future value
         const future_value = principal_amount * Math.pow(1 + rate, years);
@@ -210,8 +220,8 @@ function Calculator(props) {
         setOtherFund(future_value.toFixed(2));
     }
 
-    // calculate other funds lumsum
-    function _calculateLumsumOtherFund(principal_amount, annual_rate, years) {
+    // calculate other funds lumpsum
+    function _calculateLumpsumOtherFund(principal_amount, annual_rate, years) {
         // Convert the annual rate to decimal
         const rate = annual_rate / 100;
         // Calculate the future value
@@ -355,6 +365,7 @@ function Calculator(props) {
                     {/* annual step up slider */}
                     <Fragment>
                         {(props.type == 3) ?
+                            //expected return rate calculator 
                             <Fragment>
                                 <View style={[Styles.row, Styles.spaceBetween]}>
                                     <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
@@ -388,6 +399,7 @@ function Calculator(props) {
                             </Fragment>
                             :
                             <Fragment>
+                                {/* calculator component inside the fund details */}
                                 {
                                     (selectedTab == 0) &&
                                     <Fragment>
@@ -450,6 +462,7 @@ function Calculator(props) {
 
                     {/* step up SIP*/}
                     {
+                        //selectedTab == 0 && props.type == 3 => calculator inside the drawer and calculating if it has sip
                         (selectedTab == 0 && props.type == 3) &&
                         <Fragment>
                             <View style={[Styles.row, Styles.spaceBetween, (selectedTab == 0) && Styles.marginTop16]}>
@@ -478,7 +491,7 @@ function Calculator(props) {
                         (props.type == 2) &&
                         <Fragment>
                             <Text style={[Styles.fontSize10, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorLiteLightGrey, Styles.marginTop8]}>
-                                *Estimated return is calculated based on the funds 2y returns: 12.5%.
+                                *Estimated return is calculated based on the funds {returnYr.period} returns: {returnYr.savings}%.
                             </Text>
                         </Fragment>
                     }
@@ -525,7 +538,7 @@ function Calculator(props) {
                             Returns comparison
                         </Text>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.marginTop8, Styles.colorLiteLightGrey, Styles.paddingLeft16]}>
-                            *The estimated returns are determined by analyzing {'\n'} the historical returns of the mutual funds.
+                            *The estimated returns are determined by analyzing {'\n'} the historical returns of the index funds.
                         </Text>
 
                         {/* return caparison chart */}
@@ -574,7 +587,7 @@ function Calculator(props) {
 
 
                         <View style={[Styles.marginTop32, Styles.paddingHorizontal16, Styles.marginBottom16]}>
-                            <PrimaryButton label={"Explore fund"}
+                            <PrimaryButton label={"Explore funds"}
                                 isDisabled={false}
                                 onPress={() => _handleExploreFund()} />
                         </View>

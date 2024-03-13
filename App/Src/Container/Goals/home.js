@@ -68,6 +68,7 @@ export default function HomeGoal(props) {
     const [lumpsumAmountError, setLumpsumAmountError] = useState('');
     const [tenure, setTenure] = useState(1);
     const [selectInflation, setSelectInflation] = useState(1);
+    const [inflationRate, setInflationRate] = useState('');
     const [selectLumpsum, setSelectLumpsum] = useState(1);
     const [apiLoading, setApiLoading] = useState(false);
     const [pageLoading, setPageLoading] = useState(true);
@@ -146,7 +147,7 @@ export default function HomeGoal(props) {
         }
         if (selectLumpsum == 1) {
             if (Number(lumpsumAmount) === 0) {
-                setLumpsumAmountError('Lumpsum amount is required');
+                setLumpsumAmountError('Please provide the lumpsum amount to proceed.');
                 return false;
             }
         }
@@ -171,6 +172,7 @@ export default function HomeGoal(props) {
                     setMaxTenure(data.admin_configured.meta_data.tenure.max);
                 }
                 if (Object.keys(data.admin_configured).length != 0) {
+                    setInflationRate(data.admin_configured.meta_data.inflation_rate)
                     setSelectInflation((data.admin_configured.meta_data.inflation_rate == 6) ? 1 : 2);
                     setMinTenure(data.admin_configured.meta_data.tenure.min);
                     setMaxTenure(data.admin_configured.meta_data.tenure.max);
@@ -314,8 +316,7 @@ export default function HomeGoal(props) {
                                     {/* inflation selection radio button */}
                                     <RadioGroup
                                         data={INFLATION_SELECTION}
-                                        type={1}
-                                        label={"Inflation adjusted amount(in 6%)"}
+                                        label={`Inflation adjusted amount (in ${inflationRate}%)`}
                                         selectedItem={selectInflation}
                                         onSelectItem={_handleSelectItem} />
 
@@ -326,12 +327,12 @@ export default function HomeGoal(props) {
                             <RadioGroup
                                 data={LUMPSUM_SELECTION}
                                 type={2}
-                                label={"Are you wish to put a lumpsum amount now?"}
+                                label={"Do you wish to invest a lumpsum amount now?"}
                                 addMargin={true}
                                 selectedItem={selectLumpsum}
                                 onSelectItem={_handleSelectItem} />
 
-                            {/* lumpsum amout card */}
+                            {/* lumpsum amount card */}
                             {
                                 (selectLumpsum == 1) &&
                                 <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop24, Styles.marginHorizontal16]}>

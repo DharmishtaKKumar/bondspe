@@ -98,8 +98,12 @@ export default function VerifyOtp(props) {
     // validation function
 
     function _validateFields() {
-        if (otp.length != 4) {
-            setOtpError('Invalid OTP')
+        if (otp.length == 0) {
+            setOtpError('Please enter the OTP received on your registered phone number.');
+            return false;
+        }
+        if (otp.length > 1 && otp.length != 4) {
+            setOtpError('Please enter a valid OTP.')
             return false;
         }
         return true;
@@ -217,7 +221,7 @@ export default function VerifyOtp(props) {
                             backButton={true}
                             imageurl={require("../../../Assets/images/authbg2.png")}
                             title={"OTP Verification"}
-                            subtitle={`Enter the 4 digit OTP received on your registered phone number.`}
+                            subtitle={`Enter the 4-digit OTP received on your registered phone number.`}
                             onPress={_handleNavigation} />
 
                         {/* otp input */}

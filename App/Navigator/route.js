@@ -341,7 +341,7 @@ function Unlock() {
 }
 
 
-// Updation needed
+// updation needed
 function Updation() {
     return (
         <Stack.Navigator headerShown='none'>
@@ -710,12 +710,12 @@ function SingIn() {
 
 
 export default function App() {
-    Sentry.init({
-        dsn: "https://989e3178b9dcef3bdbc6c0f53eeb3bcd@o302461.ingest.sentry.io/4506578570510336",
-        // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
-        // We recommend adjusting this value in production.
-        tracesSampleRate: 1.0,
-    });
+    // Sentry.init({
+    //     dsn: "https://989e3178b9dcef3bdbc6c0f53eeb3bcd@o302461.ingest.sentry.io/4506578570510336",
+    //     // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
+    //     // We recommend adjusting this value in production.
+    //     tracesSampleRate: 1.0,
+    // });
     const [state, dispatch] = React.useReducer(
         (prevState, action) => {
             // console.log('k ==>', action.type, action.unlock, action.token, action)
@@ -795,12 +795,7 @@ export default function App() {
             refresh_token = await EncryptedStorage.getItem('@REFRESH_TOKEN');
             dispatch({ type: 'UNLOCK', unlock: true, token: refresh_token });
         },
-<<<<<<< HEAD
         signIn: async data => {
-=======
-        signIn: async () => {
-            // console.log('AuthContext signin!!!', data);
->>>>>>> origin/sampath-dev
             let auth_token = await Store.getState().Reducer.USER_TOKEN;
             dispatch({ type: 'SIGN_IN', token: auth_token });
         },

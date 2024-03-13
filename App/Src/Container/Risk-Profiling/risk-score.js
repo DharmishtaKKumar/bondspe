@@ -20,27 +20,6 @@ import { RiskometerChart } from "../../Components/Chart";
 import { SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 
-const DEMO_DATA = [
-    {
-        id: 1,
-        label: 'Large cap',
-        allocation: '45%',
-        colour: '#1C359F'
-    },
-    {
-        id: 2,
-        label: 'Mid cap',
-        allocation: '25%',
-        colour: '#8B9EEB'
-    },
-    {
-        id: 3,
-        label: 'Small cap',
-        allocation: '30%',
-        colour: '#C5CEF5'
-    }
-];
-
 
 const GUAGE_CHART_DATA = [
     {
@@ -99,6 +78,7 @@ export default function RiskScore(props) {
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
+
             {/* status bar */}
             <Statusbar />
 
@@ -122,7 +102,9 @@ export default function RiskScore(props) {
                         title={'Recommended risk'} />
 
                     <View style={[Styles.paddingHorizontal16]}>
-                        <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack]}>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</Text>
+                        <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack]}>
+                            Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+                        </Text>
 
                         {/* guage chart */}
                         <View style={[Styles.width328, Styles.height164, Styles.marginTop16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.padding24, Styles.center]}>

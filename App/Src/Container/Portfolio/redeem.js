@@ -11,6 +11,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, Image, TouchableOpacity, SafeAreaView, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
+import { useIsFocused } from '@react-navigation/native';
 
 // manual import 
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
@@ -109,6 +110,13 @@ export default function Redeem(props) {
             setRedeemAmount('');
         }
     }
+    
+    //handling the statusbar
+    function FocusAwareStatusBar(props) {
+        const isFocused = useIsFocused();
+
+        return isFocused ? <StatusBar {...props} /> : null;
+    }
 
     // handle request otp
     function _handleRequestOtp() {
@@ -127,7 +135,7 @@ export default function Redeem(props) {
     // handle validation
     const validateFields = () => {
         if (Number(redeemAmount) === 0) {
-            setRedeemAmountError('Redeem amount is required');
+            setRedeemAmountError('Please specify the amount you wish to redeem.');
             return false;
         }
         if (Number(redeemAmount) > data.redeemable_amount) {
@@ -307,7 +315,8 @@ export default function Redeem(props) {
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
-            <Statusbar type={1} />
+            {/* <Statusbar type={1} /> */}
+            <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.LAVENDER_MIST} />
 
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
