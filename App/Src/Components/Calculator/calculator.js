@@ -73,7 +73,7 @@ function Calculator(props) {
         // setReturnYr(props.returnYrData);
 console.log('bdshcbsdhcd', returnYr);
     }, []);
-
+  
 
     useEffect(() => {
         if (props.error != null) {
@@ -377,6 +377,9 @@ console.log('bdshcbsdhcd', returnYr);
                                     </Text>
                                 </View>
                                 <CustomerSlider
+                                    showMinMaxLabel={true}
+                                    minSuffices={'%'}
+                                    maxSuffices={'%'}
                                     min={0}
                                     max={30}
                                     values={[(selectedTab == 0) ? sipReturnRate : lumpsumReturnRate]}
@@ -412,6 +415,9 @@ console.log('bdshcbsdhcd', returnYr);
                                             </Text>
                                         </View>
                                         <CustomerSlider
+                                            showMinMaxLabel={true}
+                                            minSuffices={'%'}
+                                            maxSuffices={'%'}
                                             min={0}
                                             max={50}
                                             values={[stepSip]}
@@ -450,6 +456,9 @@ console.log('bdshcbsdhcd', returnYr);
                             </Text>
                         </View>
                         <CustomerSlider
+                            showMinMaxLabel={true}
+                            minSuffices={'Yr'}
+                            maxSuffices={'Yr'}
                             min={1}
                             max={40}
                             values={(selectedTab == 0) ? [sipTenure] : [lumpsumTenure]}
@@ -474,6 +483,9 @@ console.log('bdshcbsdhcd', returnYr);
                                 </Text>
                             </View>
                             <CustomerSlider
+                                showMinMaxLabel={true}
+                                minSuffices={'%'}
+                                maxSuffices={'%'}
                                 min={0}
                                 max={50}
                                 values={[stepSip]}

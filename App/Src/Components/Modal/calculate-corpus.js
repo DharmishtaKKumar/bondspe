@@ -238,6 +238,8 @@ export default function CalculateCorpusModal(props) {
                                                     values={[ageTenure]}
                                                     sliderLength={CONSTANTS.Width295}
                                                     showMinMaxLabel={true}
+                                                    minSuffices={'Yr'}
+                                                    maxSuffices={'Yr'}
                                                     step={1}
                                                     type={1}
                                                     onValuesChange={(value) => _handleSlider(value, 1)}
@@ -257,6 +259,8 @@ export default function CalculateCorpusModal(props) {
                                                     values={[retireTenure]}
                                                     sliderLength={CONSTANTS.Width295}
                                                     showMinMaxLabel={true}
+                                                    minSuffices={'Yr'}
+                                                    maxSuffices={'Yr'}
                                                     step={1}
                                                     type={2}
                                                     onValuesChange={(value) => _handleSlider(value, 2)}

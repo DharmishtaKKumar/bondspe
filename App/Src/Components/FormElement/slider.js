@@ -64,16 +64,26 @@ function Slider(props) {
             {/* min-max label */}
             {
                 (props.showMinMaxLabel) &&
-                <View style={[Styles.row, Styles.spaceBetween]}>
+                <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom8]}>
                     {/* min */}
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLiteLightGrey]}>
-                        {props.min}
-                    </Text>
+                    <View style={[Styles.row, Styles.paddingLeft2]}>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLiteLightGrey]}>
+                            {props.min}{props.minSuffices}
+                        </Text>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLiteLightGrey]}>
+                            {props.minSuffices}
+                        </Text>
+                    </View>
 
                     {/* max */}
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLiteLightGrey]}>
-                        {props.max}
-                    </Text>
+                    <View style={[Styles.row]}>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLiteLightGrey]}>
+                            {props.max}
+                        </Text>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLiteLightGrey]}>
+                            {props.maxSuffices}
+                        </Text>
+                    </View>
                 </View>
             }
         </View>

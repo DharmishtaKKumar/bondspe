@@ -76,7 +76,7 @@ export default function RiskAssessment(props) {
     };
 
     function _handleChangeValue(varies, question_id) {
-      setEmergencyTimePeriod(Number(varies));
+        setEmergencyTimePeriod(Number(varies));
     }
 
     // Handle - Risk status
@@ -292,9 +292,11 @@ export default function RiskAssessment(props) {
                                                         // type={1}
                                                         sliderLength={CONSTANTS.Width295}
                                                         showMinMaxLabel={true}
+                                                        minSuffices={'Yr'}
+                                                        maxSuffices={'Yr'}
                                                         step={1}
-                                                        onValuesChange={(value) => _handleSlider(value, item.question_id)} 
-                                                        onValueVaries={(varies) => _handleChangeValue(varies, item.question_id)}/>
+                                                        onValuesChange={(value) => _handleSlider(value, item.question_id)}
+                                                        onValueVaries={(varies) => _handleChangeValue(varies, item.question_id)} />
                                                 </View>
                                             }
                                         </View>
