@@ -156,7 +156,10 @@ export default function Home() {
         if (type == 0) {
             navigation.navigate('verifypan');
         } else if (type == 1 || type == 3) {    // 
-            navigation.navigate('kycSummary', { status: kycStatus });
+            navigation.navigate('kycSummary', {
+                status: kycStatus
+            })
+            // navigation.navigate('kycSummary', { status: kycStatus });
         } else if (type == 2) {
             setApiLoading(true);
             _getEsignUrl();

@@ -301,6 +301,8 @@ export default function EmergencyFund(props) {
                                             sliderLength={CONSTANTS.Width295}
                                             step={1}
                                             showMinMaxLabel={true}
+                                            minSuffices={'Yr'}
+                                            maxSuffices={'Yr'}
                                             onValuesChange={(value) => _handleSlider(value, 1)}
                                             onValueVaries={(value) => _handleChangeValue(value, 1)} />
                                     </View>

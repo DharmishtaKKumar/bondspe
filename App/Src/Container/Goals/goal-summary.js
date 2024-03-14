@@ -267,7 +267,7 @@ export default function GoalSummary(props) {
                                         </View>
                                         <View>
                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                style={[Styles.column, Styles.paddingTop8]}
+                                                style={[Styles.column, Styles.paddingTop12]}
                                                 onPress={() => _handleEdit()}>
                                                 <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlue]}>
                                                     Change

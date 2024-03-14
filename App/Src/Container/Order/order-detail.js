@@ -30,7 +30,7 @@ export default function OrderDetail(props) {
     // initial set order detail
     useEffect(() => {
         setOrderDetail(props.route.params.data);
-    }, [props]);
+    }, [props.route.params.data]);
 
     // initial get order detail
     useEffect(() => {

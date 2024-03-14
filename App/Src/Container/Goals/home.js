@@ -308,8 +308,10 @@ export default function HomeGoal(props) {
                                             values={[tenure]}
                                             type={1}
                                             sliderLength={CONSTANTS.Width295}
-                                            step={1}
+                                            step={1}    
                                             showMinMaxLabel={true}
+                                            minSuffices={'Yr'}
+                                            maxSuffices={'Yr'}
                                             onValuesChange={(value) => _handleSlider(value, 1)}
                                             onValueVaries={(value) => _handleChangeValue(value, 1)} />
                                     </View>
