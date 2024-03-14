@@ -99,7 +99,7 @@ console.log('bdshcbsdhcd', returnYr);
     // sip calculation
     useEffect(() => {
         let monthly_investment = sip; // Monthly investment amount
-        let interest_rate = (props.type == 3) ? sipReturnRate : parseInt(returnsPercentage); // Annual interest rate       // returns % for Index-fund: 14.5%
+        let interest_rate = (props.type == 3 || props.type == 1) ? sipReturnRate : parseInt(returnsPercentage); // Annual interest rate       // returns % for Index-fund: 14.5%
         let other_fund_interest_rate = 11.5; // other fund interest rate            // returns % for other funds: 11.5%
         let years = sipTenure; // Number of years
         let step_up_percent = stepSip; // Annual step-up rate
@@ -116,7 +116,7 @@ console.log('bdshcbsdhcd', returnYr);
     useEffect(() => {
         // calculate lumpsum
         let principal_amount = lumpsum;
-        let interest_rate = (props.type == 3) ? lumpsumReturnRate : parseInt(returnsPercentage); // Annual interest rate
+        let interest_rate = (props.type == 3 || props.type ==1) ? lumpsumReturnRate : parseInt(returnsPercentage); // Annual interest rate
         let other_fund_interest_rate = 6; // other fund interest rate
         let years = lumpsumTenure; // Number of years
         if (selectedTab == 1) {
@@ -458,7 +458,7 @@ console.log('bdshcbsdhcd', returnYr);
                         <CustomerSlider
                             showMinMaxLabel={true}
                             minSuffices={'Yr'}
-                            maxSuffices={'Yr'}
+                            maxSuffices={'Yrs'}
                             min={1}
                             max={40}
                             values={(selectedTab == 0) ? [sipTenure] : [lumpsumTenure]}

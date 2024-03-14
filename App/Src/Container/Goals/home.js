@@ -311,7 +311,7 @@ export default function HomeGoal(props) {
                                             step={1}    
                                             showMinMaxLabel={true}
                                             minSuffices={'Yr'}
-                                            maxSuffices={'Yr'}
+                                            maxSuffices={'Yrs'}
                                             onValuesChange={(value) => _handleSlider(value, 1)}
                                             onValueVaries={(value) => _handleChangeValue(value, 1)} />
                                     </View>

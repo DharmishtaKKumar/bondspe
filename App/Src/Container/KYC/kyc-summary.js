@@ -41,6 +41,14 @@ export default function KycSummary(props) {
     const [kycStepData, setKycStepData] = useState((SIGNUP_PROGRESS_DATA != null && SIGNUP_PROGRESS_DATA?.step_detail) ? SIGNUP_PROGRESS_DATA.step_detail : '');
     const [kycCheckList, setKycCheckList] = useState((SIGNUP_PROGRESS_DATA != null && SIGNUP_PROGRESS_DATA?.check_list) ? SIGNUP_PROGRESS_DATA.check_list : '');
     const [emailOtpModal, setEmailOtpModal] = useState(false);
+    const [panNumber, setPanNumber] = useState(props.route.params.panNum);
+
+
+
+    useEffect(() => {
+        setPanNumber(props.route.params.panNum);
+        // console.log('props.route.params.panNum', props.route.params.panNum);
+    }, [props.route.params.panNum])
 
     // get initial data
     useEffect(() => {
@@ -63,7 +71,7 @@ export default function KycSummary(props) {
 
 
     const _validate = () => {
-        let pan_step_error_status = false;
+        let pan_step_error_status = 1;
         if (errorMode === false) {
             setEmailOtpModal(false);
             navigation.navigate('personalDetails', { status: isKycComplaint });
@@ -72,10 +80,10 @@ export default function KycSummary(props) {
             let pan_step_index = kycStepData.findIndex(item => item.step === 1);
 
             if (pan_step_index != -1) {
-                pan_step_error_status = kycStepData[pan_step_index].error;
+                pan_step_error_status = kycStepData[pan_step_index].step;
             }
 
-            if (pan_step_error_status === true) { // navigate to verify pan if error in step-1 is true
+            if (pan_step_error_status === 1) { // navigate to verify pan if error in step-1 is true
                 navigation.navigate('verifypan');
             } else {
                 navigation.navigate('personalDetails', { status: isKycComplaint });
@@ -87,8 +95,7 @@ export default function KycSummary(props) {
     async function _handleContinue() {
         // setEmailOtpModal(true);
 
-        let pan_step_error_status = false;
-        console.log('isKycComplaint |', kycStepData);
+        let pan_step_error_status = 1;
         if (SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified == false) {
             setEmailOtpModal(true);
         } else {
@@ -98,22 +105,14 @@ export default function KycSummary(props) {
             } else {
                 let pan_step_index = kycStepData.findIndex(item => item.step === 1);
                 if (pan_step_index != -1) {
-                    pan_step_error_status = kycStepData[pan_step_index].error;
+                    // pan_step_error_status = kycStepData[pan_step_index].error;
+                    pan_step_error_status = kycStepData[pan_step_index].step;
                 }
-                if (pan_step_error_status === false) {
+                if (pan_step_error_status === 1 && panNumber == undefined) {
                     navigation.navigate('verifypan');
-                } else {
+                } else if (panNumber != 0 || pan_step_error_status !== 1) {
                     navigation.navigate('personalDetails', { status: isKycComplaint });
                 }
-                // if (pan_step_index != -1) {
-                //     pan_step_error_status = kycStepData[pan_step_index].error;
-                // }
-
-                // if (pan_step_error_status === true) { // navigate to verify pan if error in step-1 is true
-                //     navigation.navigate('verifypan');
-                // } else {
-                //     navigation.navigate('personalDetails', { status: isKycComplaint });
-                // }
             }
 
         }
@@ -149,6 +148,7 @@ export default function KycSummary(props) {
         let mergedArray = [].concat(...err_msg_arr);    // to merge items inside message[] to single array
         setErrorData(mergedArray);
 
+        console.log('mergedArray', mergedArray);
         // enable Error mode 
         if (mergedArray.length > 0) {
             setErrorModeStatus(true);

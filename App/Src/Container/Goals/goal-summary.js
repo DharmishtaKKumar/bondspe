@@ -289,7 +289,7 @@ export default function GoalSummary(props) {
                                                 </Text>
                                             </Text>
                                         </View>
-                                        <View>
+                                        <View style={[Styles.paddingTop2]}>
                                             <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
                                                 Lumpsum: {''}
                                                 <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.colorBlue, Styles.lineHeight28]}>

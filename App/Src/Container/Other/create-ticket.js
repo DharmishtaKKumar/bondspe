@@ -8,14 +8,13 @@
 
 
 import React, { useState, useEffect, useRef } from "react";
-import { View, Text, SafeAreaView, TouchableOpacity, KeyboardAvoidingView, ScrollView, Platform, Keyboard } from "react-native";
+import { View, Text, SafeAreaView, TouchableOpacity, KeyboardAvoidingView, ScrollView, Platform, Keyboard, StatusBar } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
 import { useIsFocused } from '@react-navigation/native';
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { Statusbar } from "../../Components/Banner";
 import { CustomTextInput, FileSelector } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { Service } from "../../../Service";
