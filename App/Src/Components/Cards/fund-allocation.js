@@ -38,9 +38,12 @@ function FundAllocationCard(props) {
 
             {/* progressBar minMax label */}
             <View style={[Styles.row, Styles.spaceBetween]}>
-                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorSecondaryGrey]}>0</Text>
+                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorSecondaryGrey]}>
+                    0
+                </Text>
 
-                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorSecondaryGrey]}>100%</Text>
+                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorSecondaryGrey]}>
+                    100%</Text>
             </View>
 
             {/* progressBar wrapper */}
@@ -63,8 +66,12 @@ function FundAllocationCard(props) {
                 (type != 3) ?
                     <Fragment>
                         <View style={[Styles.row, Styles.spaceBetween, Styles.overFlow, Styles.marginTop16]}>
-                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.letterSpacingMinus2]}>Name</Text>
-                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.letterSpacingMinus2]}>{(type == 1) ? 'Allocation' : 'Distribution'}</Text>
+                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.letterSpacingMinus2]}>
+                                Name
+                            </Text>
+                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.letterSpacingMinus2]}>
+                                {(type == 1) ? 'Allocation' : 'Distribution'}
+                            </Text>
                         </View>
 
                         <View style={[Styles.overFlow]}>

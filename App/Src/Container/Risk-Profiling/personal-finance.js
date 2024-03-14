@@ -167,7 +167,7 @@ export default function PersonalFinance() {
                             };
 
                         }
-                    } else if (item.question_type == 2) {   // [type-2] => booleon with slider-value
+                    } else if (item.question_type == 2) {   // [type-2] => boolean with slider-value
                         if (item.answer == null) {
                             defaultAnswer = {
                                 question_id: item.question_id,
@@ -324,6 +324,8 @@ export default function PersonalFinance() {
                                                         // type={1}
                                                         sliderLength={CONSTANTS.Width295}
                                                         showMinMaxLabel={true}
+                                                        minSuffices={'Yr'}
+                                                        maxSuffices={'Yr'}
                                                         step={1}
                                                         onValuesChange={(value) => _handleSlider(value, item.question_id, item.config.min_max.config)}
                                                         onValueVaries={(value) => _handleChangeValue(value)} />

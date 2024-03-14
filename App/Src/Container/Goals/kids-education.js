@@ -303,6 +303,8 @@ export default function KidsEducationGoal(props) {
                                             sliderLength={CONSTANTS.Width295}
                                             step={1}
                                             showMinMaxLabel={true}
+                                            minSuffices={'Yr'}
+                                            maxSuffices={'Yr'}
                                             onValuesChange={(value) => _handleSlider(value, 1)}
                                             onValueVaries={(value) => _handleChangeValue(value, 1)} />
                                         {/* gender */}
@@ -310,7 +312,7 @@ export default function KidsEducationGoal(props) {
                                     <RadioGroup
                                         data={INFLATION_SELECTION}
                                         type={1}
-                                        label={'Inflation adjusted amount ' + "(" + ('in' + ` ${inflationRate}%`) + ")"}
+                                        label={`Inflation adjusted amount (in ${inflationRate}%)`}
                                         selectedItem={selectInflation}
                                         onSelectItem={_handleSelectItem} />
 
@@ -321,12 +323,12 @@ export default function KidsEducationGoal(props) {
                             <RadioGroup
                                 data={LUMPSUM_SELECTION}
                                 type={2}
-                                label={"Are you wish to put a lumpsum amount now?"}
+                                label={"Do you wish to invest a lumpsum amount now?"}
                                 addMargin={true}
                                 selectedItem={selectLumpsum}
                                 onSelectItem={_handleSelectItem} />
 
-                            {/* lumpsum amout card */}
+                            {/* lumpsum amount card */}
                             {
                                 (selectLumpsum == 1) &&
                                 <View style={[Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop24, Styles.marginHorizontal16]}>

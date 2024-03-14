@@ -156,7 +156,10 @@ export default function Home() {
         if (type == 0) {
             navigation.navigate('verifypan');
         } else if (type == 1 || type == 3) {    // 
-            navigation.navigate('kycSummary', { status: kycStatus });
+            navigation.navigate('kycSummary', {
+                status: kycStatus
+            })
+            // navigation.navigate('kycSummary', { status: kycStatus });
         } else if (type == 2) {
             setApiLoading(true);
             _getEsignUrl();
@@ -402,7 +405,7 @@ export default function Home() {
                             {/* invest life goals */}
                             <View style={[Styles.marginTop24]}>
 
-                                <SectionTitle title={'Invest in life goals'} />
+                                <SectionTitle title={'Invest in smart goals'} />
 
                                 <View style={[Styles.paddingHorizontal16]}>
 
@@ -414,7 +417,7 @@ export default function Home() {
                                         onPress={_handleGoalNavigation}
                                         style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter]}>
                                         <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
-                                            See all
+                                            View all
                                         </Text>
                                         <Icon name={'back-arrow'}
                                             color={COLORS.BLACK}
@@ -427,7 +430,7 @@ export default function Home() {
                             {
                                 (fundList) &&
                                 <View style={[Styles.marginTop24]}>
-                                    <SectionTitle title={'Explore top fund’s'} />
+                                    <SectionTitle title={'Explore funds'} />
                                     <View style={[Styles.fullWidth]}>
                                         <FlatList data={fundList}
                                             bounces={false}
@@ -451,7 +454,7 @@ export default function Home() {
                                             style={[Styles.row, Styles.justifyCenter, Styles.alignItemsCenter, Styles.marginTop16]}
                                             onPress={_handleExploreNavigation}>
                                             <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
-                                                See all
+                                                View all
                                             </Text>
                                             <Icon name={'back-arrow'}
                                                 color={COLORS.BLACK}
@@ -473,7 +476,7 @@ export default function Home() {
                                             style={[Styles.heightWidth48]} />
                                         <View>
                                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlack]}>
-                                                Learn how index fund works
+                                                Learn how an index fund works.
                                             </Text>
                                             <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack, Styles.marginTop4]}>
                                                 Start your investment journey here

@@ -146,7 +146,7 @@ export default function ForgotPin(props) {
                             backButton={true}
                             imageurl={require("../../../Assets/images/authbanner1.png")}
                             title={"Forgot pin"}
-                            subtitle={`Login using your registered phone number and start your wealth creation.`}
+                            subtitle={`Forgot your PIN? No worries. Login with your phone number and follow the steps to create a new PIN   `}
                             onPress={_handleNavigation} />
 
 

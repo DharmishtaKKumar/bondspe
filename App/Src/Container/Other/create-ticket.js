@@ -11,6 +11,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { View, Text, SafeAreaView, TouchableOpacity, KeyboardAvoidingView, ScrollView, Platform, Keyboard } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
+import { useIsFocused } from '@react-navigation/native';
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -67,6 +68,13 @@ export default function CreateTicket(props) {
     // handle toast error
     function _handleToastError(error) {
         Toast.show({ type: 'failure', text1: error });
+    }
+
+    //handling the statusbar
+    function FocusAwareStatusBar(props) {
+        const isFocused = useIsFocused();
+
+        return isFocused ? <StatusBar {...props} /> : null;
     }
 
     //handling validation
@@ -134,10 +142,11 @@ export default function CreateTicket(props) {
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
-            <Statusbar type={1} />
+            {/* <Statusbar type={1} /> */}
+            <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.LAVENDER_MIST} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
-                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
+                style={[Styles.flexOne]}>
 
                 <ScrollView style={[Styles.flexOne]}
                     keyboardShouldPersistTaps={'always'}
@@ -146,7 +155,7 @@ export default function CreateTicket(props) {
                     contentContainerStyle={[Styles.flexGrowOne]}
                     overScrollMode={'never'}>
 
-                    <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                    <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
 
                         <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
                             <View style={[Styles.row, Styles.spaceBetween, Styles.padding16]}>
@@ -179,7 +188,7 @@ export default function CreateTicket(props) {
                                     error={subjectError}
                                     onChangeText={value => {
                                         setSubject(value);
-                                    }}/>
+                                    }} />
 
                                 <CustomTextInput id={'summary'}
                                     type={1}
@@ -198,7 +207,7 @@ export default function CreateTicket(props) {
                                     error={summaryError}
                                     onChangeText={value => {
                                         setSummary(value);
-                                    }}/>
+                                    }} />
                             </View>
 
                             <View style={[Styles.marginBottom32]}>
@@ -214,7 +223,7 @@ export default function CreateTicket(props) {
                     </View>
                 </ScrollView>
 
-                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14]}>
+                <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14, Styles.backgroundColorMilkWhite]}>
                     <PrimaryButton label={'Submit'}
                         loading={apiLoading}
                         isDisabled={false}

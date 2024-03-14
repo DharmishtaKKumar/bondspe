@@ -138,7 +138,7 @@ export default function Reports(props) {
         if (permission_request == 'granted' || permission_request == 'unavailable') {
             return true;
         } else {
-            Toast.show({ type: 'failure', text1: 'Please allow storage permission' });
+            Toast.show({ type: 'failure', text1: 'Please enable storage permission to proceed.' });
             return false;
         }
     }

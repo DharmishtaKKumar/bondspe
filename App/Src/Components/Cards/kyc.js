@@ -26,14 +26,14 @@ function KYCCard(props) {
             // disabled={true}
             onPress={_handleNavigation}>
             <ImageBackground source={require('../../../Assets/images/kyc_status.png')}
-                style={[Styles.width328, Styles.height130, Styles.backgroundColorBlue, Styles.borderRadius12]}>
-                <View style={[Styles.marginTop24, Styles.paddingHorizontal16]}>
+                style={[Styles.width328, Styles.height153, Styles.backgroundColorBlue, Styles.borderRadius12]}>
+                <View style={[Styles.marginVertical24, Styles.paddingHorizontal16]}>
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorWhite, Styles.width231]}>
-                        Start your wealth creation today
+                        Get various index funds that suit your investment objectives.
                     </Text>
                     <View style={[Styles.row, Styles.alignItemsCenter]}>
                         <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight24, Styles.colorWhite, Styles.marginTop8]}>
-                            Create your account
+                            Create your account and invest now
                         </Text>
                         <Icon name={'back-arrow'}
                             size={CONSTANTS.Width8}

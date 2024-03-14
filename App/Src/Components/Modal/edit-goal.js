@@ -38,7 +38,7 @@ export default function EditGoalModal(props) {
     const [focusId, setFocusId] = useState('');
     const [sipAmt, setSipAmt] = useState(props.sipAmt);
     const [sipAmtError, setSipAmountError] = useState('');
-    const [tenure, setTenure] = useState(props.tenture);
+    const [tenure, setTenure] = useState(props.tenure);
     const [selectLumpsum, setSelectLumpsum] = useState(props.lumpsumAmt != 0 ? 1 : 2);
     const [lumpsumAmt, setLumpsumAmt] = useState(props.lumpsumAmt);
     const [lumpsumAmtError, setLumpsumAmtError] = useState('');
@@ -223,6 +223,8 @@ export default function EditGoalModal(props) {
                                     sliderLength={CONSTANTS.Width328}
                                     step={1}
                                     showMinMaxLabel={true}
+                                    minSuffices={'Yr'}
+                                    maxSuffices={'Yr'}
                                     onValuesChange={(value) => _handleSlider(value)}
                                     onValueVaries={(value) => _handleChangeValue(value)} />
                             </View>
@@ -230,7 +232,7 @@ export default function EditGoalModal(props) {
                             {/* lumpsum radio button */}
                             <View>
                                 <RadioGroup
-                                    label={'Are you wish to put a lumpsum amount now?'}
+                                    label={'Do you wish to invest a lumpsum amount now?'}
                                     addMargin={true}
                                     data={LUMPSUM_AMT}
                                     selectedItem={selectLumpsum}

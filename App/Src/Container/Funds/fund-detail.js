@@ -60,7 +60,7 @@ function FundDetail(props) {
     const [chartLoading, setChartLoading] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
     const [fundData, setFundData] = useState([]);
-    const [status, setStatus] = useState(props.route.params.status);
+    const [investmentEnabled, setInvestmentEnabled] = useState(props.route.params.status);
     const [fundId, setFundId] = useState(props.route.params.fundId);
     const [selectedTab, setSelectedTab] = useState(0);
     const [selectedCalculatorTab, setSelectedCalculatorTab] = useState(0);
@@ -80,14 +80,13 @@ function FundDetail(props) {
     const [lumpsumError, setLumpsumError] = useState(null);
     const [portfolioVisible, setPortfolioVisible] = useState(false);
     const [tenure, setTenure] = useState(15);
-
+    const [returnInYr, setReturnInYr] = useState(null);
 
 
     // initial set fund data
     useEffect(() => {
         _getFundDetail();
     }, []);
-
 
     // temp useState
     useEffect(() => {
@@ -130,7 +129,7 @@ function FundDetail(props) {
 
 
     // handle close fund manager modal
-    const _handleFundMagerModal = () => {
+    const _handleFundMangerModal = () => {
         setFundMangerModalVisible(false);
     }
 
@@ -227,7 +226,6 @@ function FundDetail(props) {
         }
     }
 
-
     // API - get fund detail
     async function _getFundDetail() {
         let is_get = false;
@@ -247,6 +245,11 @@ function FundDetail(props) {
                 setHoldingsData(response.data.portfolio.holdings);
                 setSectorData(response.data.portfolio.sector);
                 setChartFilterId(response.data.fund_perf_filters[0].filter_type);
+
+                let trailingReturns = response.data.trailing_returns;
+                let filteredReturn = trailingReturns[trailingReturns.length - 2]
+                setReturnInYr(filteredReturn);
+
                 if (response.data.min_investment?.min_invest_sip != undefined) {
                     setSIP(response.data.min_investment?.min_invest_sip);
                 }
@@ -633,10 +636,12 @@ function FundDetail(props) {
 
                                     {/* returns calculator */}
                                     {
-                                        (status != true) &&
+                                        (investmentEnabled != true) &&
                                         <Calculator type={2}
                                             sipRef={sipRef}
                                             error={sipError}
+                                            returnsPercent={fundData.returns_percentage}
+                                            returnYrData={returnInYr}
                                             lumpsumRef={lumpsumRef}
                                             errorLumpsum={lumpsumError}
                                             minSIP={fundData.min_investment?.min_invest_sip}
@@ -654,7 +659,7 @@ function FundDetail(props) {
                                     {/* line */}
                                     <View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.marginTop24]} />
 
-                                    <View style={[(status == true) && Styles.paddingBottom24]}>
+                                    <View style={[(investmentEnabled == true) && Styles.paddingBottom24]}>
                                         <Accordion activeSections={activeSection}
                                             sections={detailsData}
                                             touchableComponent={View}
@@ -668,7 +673,7 @@ function FundDetail(props) {
 
                         {/* primary button */}
                         {
-                            (status != true) &&
+                            (investmentEnabled != true) &&
                             <View style={[Styles.paddingHorizontal16, Styles.marginBottom16, Styles.paddingTop8]}>
                                 <PrimaryButton
                                     label={'Invest now'}
@@ -685,7 +690,7 @@ function FundDetail(props) {
                 (fundMangerModalVisible) &&
                 <FundMangerModal data={fundManagerData}
                     show={fundMangerModalVisible}
-                    onClose={_handleFundMagerModal} />
+                    onClose={_handleFundMangerModal} />
             }
 
             {
@@ -701,5 +706,5 @@ function FundDetail(props) {
 
 // setting default props
 FundDetail.defaultProps = {
-    status: false
+    investmentEnabled: false
 };

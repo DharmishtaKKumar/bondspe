@@ -47,19 +47,19 @@ export default function BankDetails(props) {
     const ifscRef = useRef();
     const accountProofRef = useRef();
 
-    const signUpProgessData = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
-    const bankProgressData = signUpProgessData.kyc_data?.bank_details != undefined ? signUpProgessData.kyc_data?.bank_details : null;
+    const signUpProgressData = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+    const bankProgressData = signUpProgressData.kyc_data?.bank_details != undefined ? signUpProgressData.kyc_data?.bank_details : null;
 
     // Drop-down list data
     const accountTypeList = useSelector((state) => state.Reducer.USER_KYC_DATA.bank_account_types ? state.Reducer.USER_KYC_DATA.bank_account_types : []);
     // const bankProofList= useSelector( (state) =>  state.Reducer.USER_KYC_DATA.bank_account_types ? state.Reducer.USER_KYC_DATA.bank_account_types : [] );
 
     //useState variables
-    const [isKycComplaint, setKycComplaint] = useState(signUpProgessData.kyc_data?.is_kyc_compliant);
+    const [isKycComplaint, setKycComplaint] = useState(signUpProgressData.kyc_data?.is_kyc_compliant);
     const [apiLoading, setApiLoading] = useState(false);
     const [focusId, setFocusId] = useState('');
 
-    const [bankDoc, setBankDoc] = useState((!isKycComplaint && signUpProgessData != null && signUpProgessData.kyc_data?.bank_proof_url) ? signUpProgessData.kyc_data?.bank_proof_url : '');
+    const [bankDoc, setBankDoc] = useState((!isKycComplaint && signUpProgressData != null && signUpProgressData.kyc_data?.bank_proof_url) ? signUpProgressData.kyc_data?.bank_proof_url : '');
     const [accountNo, setAccountNo] = useState((bankProgressData != null && bankProgressData.account_number) ? bankProgressData.account_number : '');
     const [name, setName] = useState((bankProgressData != null && bankProgressData.account_holder_name) ? bankProgressData.account_holder_name : '');
     const [accountType, setAccountType] = useState((bankProgressData != null && bankProgressData.account_type_id) ? bankProgressData.account_type_id : accountTypeList[0]?.id);

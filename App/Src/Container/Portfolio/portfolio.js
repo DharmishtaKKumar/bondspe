@@ -100,7 +100,7 @@ export default function Portfolio(props) {
         setHoldingsModalVisible(false);
     }
 
-    const _handleOrder = () => {
+    const _handleProcessingAmt = () => {
         navigation.navigate('orders')
     }
 
@@ -126,7 +126,7 @@ export default function Portfolio(props) {
                     type: investment_type
                 });
             } else if (investment_type == 'Fund' && data.current_amount > 0) {    // navigate to dashboard-detail => ['FUND']
-              
+              console.log('investmf');
                 navigation.navigate('invested-mf', {
                     investedCard: data,
                     type: investment_type
@@ -222,7 +222,7 @@ export default function Portfolio(props) {
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 style={[Styles.margin16, Styles.padding16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}
-                onPress={() => _handleOrder()}>
+                onPress={() => _handleProcessingAmt()}>
                 <View style={[Styles.row, Styles.spaceBetween]}>
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.center, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.backgroundColorOrangeYellowLight]}>
                         <Icon name={'clock'}

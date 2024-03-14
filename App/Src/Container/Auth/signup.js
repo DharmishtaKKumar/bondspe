@@ -205,7 +205,7 @@ export default function Signup(props) {
                         backButton={(loginFlow) ? true : false}
                         imageurl={require("../../../Assets/images/authbanner1.png")}
                         title={"Welcome"}
-                        subtitle={`Start your wealth creation journey by ${"\n"}creating your account.`}
+                        subtitle={`Create your account and get a personalized portfolio in less than 3 minutes.`}
                         onPress={_handleBackNavigation} />
 
 
