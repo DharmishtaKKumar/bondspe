@@ -875,9 +875,10 @@ export default function App() {
 
         if (Platform.OS == 'android') {     // needs to remove this condition after ios setup
             _initializeOneSignal();
+            _codePush();
         }
 
-        _codePush();
+        
     }, []);
 
 
