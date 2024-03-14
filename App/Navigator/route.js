@@ -19,7 +19,6 @@ import Toast, { BaseToast, ErrorToast } from 'react-native-toast-message';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import CodePush from 'react-native-code-push';
 import * as Sentry from "@sentry/react-native";
-// var codePush = require('react-native-code-push');
 import { OneSignal } from 'react-native-onesignal';
 import Config from 'react-native-config';
 
@@ -837,11 +836,10 @@ export default function App() {
     // initializing onesignal
     const _initializeOneSignal = async () => {
         await OneSignal.initialize(Config.ONESIGNAL_APPID);
-        // console.log('this is new testing ::=>')
-        // if (OneSignal.Notifications.canRequestPermission == true) {
-        //     console.log('required permission');
-        //     await OneSignal.Notifications.requestPermission(true);
-        // }
+        await OneSignal.Notifications.requestPermission(true);
+        OneSignal.Notifications.addEventListener('click', (event) => {
+            console.log('OneSignal: notification clicked:', event);
+        });
     }
 
     useEffect(() => {
