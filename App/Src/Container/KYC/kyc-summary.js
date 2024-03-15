@@ -93,9 +93,6 @@ export default function KycSummary(props) {
 
     // handle continue button
     async function _handleContinue() {
-        // setEmailOtpModal(true);
-
-        let pan_step_error_status = 1;
         if (SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified == false) {
             setEmailOtpModal(true);
         } else {
@@ -104,17 +101,21 @@ export default function KycSummary(props) {
 
             } else {
                 let pan_step_index = kycStepData.findIndex(item => item.step === 1);
-                if (pan_step_index != -1) {
-                    // pan_step_error_status = kycStepData[pan_step_index].error;
-                    pan_step_error_status = kycStepData[pan_step_index].step;
-                }
-                if (pan_step_error_status === 1 && panNumber == undefined) {
-                    navigation.navigate('verifypan');
-                } else if (panNumber != 0 || pan_step_error_status !== 1) {
-                    navigation.navigate('personalDetails', { status: isKycComplaint });
-                }
-            }
+                let pan_step_error_status = kycStepData[pan_step_index].error;
+                let pan_step_error = kycStepData[pan_step_index].errors;
 
+                if (pan_step_index != -1) {
+                    pan_step_error_status = kycStepData[pan_step_index].error;
+                }
+                if (pan_step_error != null && pan_step_error_status == false && panNumber == undefined) {
+                    navigation.navigate('verifypan');
+                    console.log('1');
+                } else if (pan_step_error == null) {
+                    navigation.navigate('personalDetails', { status: isKycComplaint });
+                    console.log('2');
+                }
+
+            }
         }
     }
 
@@ -127,7 +128,7 @@ export default function KycSummary(props) {
         let params = null;
         try {
             let response = await Service(is_get, api, params);
-            console.log('response', JSON.stringify(response));
+            // console.log('response', JSON.stringify(response));
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'GENERAL_KYC_INFO', data: response.data });
             } else {
@@ -148,7 +149,6 @@ export default function KycSummary(props) {
         let mergedArray = [].concat(...err_msg_arr);    // to merge items inside message[] to single array
         setErrorData(mergedArray);
 
-        console.log('mergedArray', mergedArray);
         // enable Error mode 
         if (mergedArray.length > 0) {
             setErrorModeStatus(true);

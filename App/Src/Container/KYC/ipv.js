@@ -46,15 +46,23 @@ export default function IpvScreen(props) {
     const devices = Camera.getAvailableCameraDevices();
     // const device = devices.find((d) => d.position === 'front')
     const device = useCameraDevice('front');
+
     // const device = useCameraDevice(cameraType);
     const cameraRef = useRef();
     const playerRef = useRef(null);
     const isRecording = useRef(false);
     const isFocused = useIsFocused();
+
     const format = useCameraFormat(device, [
-        { videoResolution: { width: 1920, height: 1088 } },
+        { videoAspectRatio: 16 / 9 },
+        { videoResolution: { width: 3048, height: 2160 } },
         { fps: 60 }
-    ])
+
+    ]);
+
+    
+    const fps = (format.maxFps >= 240 )? 240 : format.maxFps
+
     // const format = useCameraFormat(device);
 
     // set timeout for check mobile permission 
@@ -295,7 +303,7 @@ export default function IpvScreen(props) {
                 </View>
 
                 {/* video section */}
-                <View style={[Styles.marginTop16, Styles.paddingHorizontal16, (showFullScreen) && [Styles.position, Styles.bottom0, Styles.fullHeight, Styles.fullWidth, Styles.center]]}>
+                <View style={[Styles.marginTop16, Styles.paddingHorizontal16, (showFullScreen) && [Styles.bottom0, Styles.fullHeight, Styles.fullWidth, Styles.center]]}>
                     {
                         ((hasPermission === false) || (device == undefined || device == null)) ?
                             <View style={[Styles.width328, Styles.height336, Styles.center, Styles.backgroundColorDarkGrey]}>
@@ -318,8 +326,13 @@ export default function IpvScreen(props) {
                             </View>
 
                             : (videoFile == null) ?
-                                <View>
-                                    <Camera style={[Styles.width328, Styles.height336, Styles.backgroundColorBlack]}
+
+                                // <View style={[Styles.backgroundColorBlue, Styles.height208]}>
+                                <View style={[ Styles.height316]}>
+                                    {console.log('format', format)}
+                                    <Camera 
+                                    style={[Styles.flexOne, Styles.height316]}
+                                        // style={[Styles.flexOne, Styles.width210, Styles.marginHorizontal16, Styles.marginVertical8, {height:290} ]}
                                         resizeMode={'contain'}
                                         device={device}
                                         video={true}
@@ -328,12 +341,15 @@ export default function IpvScreen(props) {
                                         //     preset: Camera.Constants.VideoQuality['2160p'],
                                         //     }}
                                         audio={false}
+                                        orientation= {'portrait'}
                                         onError={onError}
                                         ref={cameraRef}
+                                        fps={fps}
                                         videoStabilizationMode={'off'}
                                         format={format}
                                     />
                                 </View>
+                                // </View>
 
                                 :
                                 // <View style={[Styles.width328, Styles.height336, {backgroundColor: 'red'}]} />
