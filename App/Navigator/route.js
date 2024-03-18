@@ -197,6 +197,8 @@ function Tabs() {
                 })} />
 
 
+
+
             <Tab.Screen name='lifegoals'
                 component={Goals}
                 options={({ route }) => ({
@@ -826,7 +828,7 @@ export default function App() {
             updateDialog: false,
             // installMode: codePush.installMod
             installMode: CodePush.InstallMode.ON_NEXT_RESTART,
-            minimumBackgroundDuration: 30*60 // 30 minutes
+            minimumBackgroundDuration: 30 * 60 // 30 minutes
         })
     }
 
@@ -878,7 +880,7 @@ export default function App() {
             _codePush();
         }
 
-        
+
     }, []);
 
 
