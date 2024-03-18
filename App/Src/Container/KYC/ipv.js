@@ -7,7 +7,7 @@
  */
 
 import React, { useRef, useState, useEffect, Fragment } from "react";
-import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, SafeAreaView } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, SafeAreaView, BackHandler } from 'react-native';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { Camera, useCameraDevice, useCameraFormat, videoQuality } from 'react-native-vision-camera';
 import Toast from "react-native-toast-message";
@@ -42,6 +42,8 @@ export default function IpvScreen(props) {
     const [isPaused, setPausedStatus] = useState(true);
     const [showKYCStatus, setShowKYCStatus] = useState(false);
 
+    console.log('cameraLoader', cameraLoader);
+    console.log('setHasPermission', hasPermission);
     // check if camera page is active
     const devices = Camera.getAvailableCameraDevices();
     // const device = devices.find((d) => d.position === 'front')
@@ -60,8 +62,9 @@ export default function IpvScreen(props) {
 
     ]);
 
-    
-    const fps = (format.maxFps >= 240 )? 240 : format.maxFps
+
+
+    // const fps = (format.maxFps >= 240) ? 240 : format.maxFps
 
     // const format = useCameraFormat(device);
 
@@ -98,6 +101,7 @@ export default function IpvScreen(props) {
         setCameraLoader(false);
     };
 
+
     // request permission
     async function _requestPermission() {
         const CameraPermissionRequest = await Camera.requestCameraPermission();
@@ -110,6 +114,19 @@ export default function IpvScreen(props) {
         }
     };
 
+
+    //handling the camera loader
+    useEffect(() => {
+        if (cameraLoader == true) {
+            const backHandler = BackHandler.addEventListener('hardwareBackPress', () => true)
+            return () => backHandler.remove();
+        } else {
+            null
+        }
+    }, [cameraLoader]);
+
+
+
     // check permission for recording
     function _handleRecording() {
         {
@@ -119,7 +136,8 @@ export default function IpvScreen(props) {
                     _startRecording()
                 )
 
-                : _checkPermission();
+                :
+                _checkPermission();
         };
     };
 
@@ -328,12 +346,10 @@ export default function IpvScreen(props) {
                             : (videoFile == null) ?
 
                                 // <View style={[Styles.backgroundColorBlue, Styles.height208]}>
-                                <View style={[ Styles.height316]}>
-                                    {console.log('format', format)}
-                                    <Camera 
-                                    style={[Styles.flexOne, Styles.height316]}
-                                        // style={[Styles.flexOne, Styles.width210, Styles.marginHorizontal16, Styles.marginVertical8, {height:290} ]}
-                                        resizeMode={'contain'}
+                                <View style={[Styles.height336, Styles.width328]}>
+                                    <Camera
+                                        style={[Styles.flexOne]}
+                                        resizeMode={'cover'}
                                         device={device}
                                         video={true}
                                         isActive={isFocused}
@@ -341,10 +357,10 @@ export default function IpvScreen(props) {
                                         //     preset: Camera.Constants.VideoQuality['2160p'],
                                         //     }}
                                         audio={false}
-                                        orientation= {'portrait'}
+                                        orientation={'portrait'}
                                         onError={onError}
                                         ref={cameraRef}
-                                        fps={fps}
+                                        // fps={fps}
                                         videoStabilizationMode={'off'}
                                         format={format}
                                     />

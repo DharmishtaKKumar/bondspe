@@ -324,7 +324,7 @@ function Funds(props) {
                 </View>
             </View>
 
-            <View style={[Styles.flexGrowOne, Styles.marginTop70, Styles.paddingHorizontal16]}>
+            <View style={[Styles.flexGrowOne, Styles.marginTop70, Styles.paddingHorizontal16, Platform.OS == 'ios' ? Styles.paddingTop16 : null]}>
                 {
                     (apiLoading) == true ?
                         <ActivityIndicators />
@@ -339,7 +339,7 @@ function Funds(props) {
                                                     title={'Search results'} />
                                             </View>
                                             :
-                                            <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop8, Styles.paddingBottom81, { marginBottom: 12 }]}>
+                                            <View style={[Styles.row, Styles.spaceBetween, { marginBottom: 12 }]}>
                                                 {
                                                     <Fragment>
                                                         {/* filter modal */}

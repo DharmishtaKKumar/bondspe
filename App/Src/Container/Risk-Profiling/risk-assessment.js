@@ -292,8 +292,8 @@ export default function RiskAssessment(props) {
                                                         // type={1}
                                                         sliderLength={CONSTANTS.Width295}
                                                         showMinMaxLabel={true}
-                                                        minSuffices={'Yr'}
-                                                        maxSuffices={'Yrs'}
+                                                        minSuffices={item.config.singular_postfix}
+                                                        maxSuffices={item.config.plural_postfix}
                                                         step={1}
                                                         onValuesChange={(value) => _handleSlider(value, item.question_id)}
                                                         onValueVaries={(varies) => _handleChangeValue(varies, item.question_id)} />
