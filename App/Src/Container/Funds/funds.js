@@ -339,7 +339,7 @@ function Funds(props) {
                                                     title={'Search results'} />
                                             </View>
                                             :
-                                            <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop8, Styles.paddingBottom81, { marginBottom: 12 }]}>
+                                            <View style={[Styles.row, Styles.spaceBetween, { marginBottom: 12 }]}>
                                                 {
                                                     <Fragment>
                                                         {/* filter modal */}

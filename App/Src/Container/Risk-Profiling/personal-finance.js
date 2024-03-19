@@ -325,7 +325,7 @@ export default function PersonalFinance() {
                                                         sliderLength={CONSTANTS.Width295}
                                                         showMinMaxLabel={true}
                                                         minSuffices={'Yr'}
-                                                        maxSuffices={'Yr'}
+                                                        maxSuffices={'Yrs'}
                                                         step={1}
                                                         onValuesChange={(value) => _handleSlider(value, item.question_id, item.config.min_max.config)}
                                                         onValueVaries={(value) => _handleChangeValue(value)} />

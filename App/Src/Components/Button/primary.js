@@ -8,13 +8,15 @@
 */
 
 
-import React from "react";
+import React, { memo } from "react";
 import { View, Text, TouchableOpacity, ActivityIndicator, StyleSheet } from "react-native";
 
 // manual import
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 
-export default function PrimaryButton(props) {
+
+export default memo(PrimaryButton);
+function PrimaryButton(props) {
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
             style={[Styles.height48, Styles.borderRadius24, Styles.backgroundColorBlue, Styles.alignItemsCenter, Styles.justifyCenter]}
@@ -28,7 +30,7 @@ export default function PrimaryButton(props) {
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     onPress={() => props.onPress()}
                     disabled={props.isDisabled}>
-                    <Text style={[Styles.poppinsSemiBold, Styles.textAlignCenter, Styles.colorWhite, (props.type == 1) ? [Styles.fontSize14, Styles.lineHeight18,] :[Styles.fontSize16, Styles.lineHeight20]]}> 
+                    <Text style={[Styles.poppinsSemiBold, Styles.textAlignCenter, Styles.colorWhite, (props.type == 1) ? [Styles.fontSize14, Styles.lineHeight18,] : [Styles.fontSize16, Styles.lineHeight20]]}>
                         {props.label}
                     </Text>
                     {/* type =1 for order and sip card  */}

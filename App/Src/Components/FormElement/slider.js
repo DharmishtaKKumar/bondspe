@@ -68,7 +68,7 @@ function Slider(props) {
                     {/* min */}
                     <View style={[Styles.row, Styles.paddingLeft2]}>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLiteLightGrey]}>
-                            {props.min}{props.minSuffices}
+                            {props.min}
                         </Text>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLiteLightGrey]}>
                             {props.minSuffices}

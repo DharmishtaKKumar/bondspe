@@ -8,7 +8,7 @@
 
 import React, { useRef, memo, useState, useEffect, Fragment } from "react";
 import { View, Text, Image, } from 'react-native';
-import { Chart, VerticalAxis, HorizontalAxis, Line } from 'react-native-responsive-linechart';
+import { Chart, VerticalAxis, HorizontalAxis, Line, Area } from 'react-native-responsive-linechart';
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -119,8 +119,8 @@ function AreaChart(props) {
 
                         <Fragment>
                             <Chart data={chartData}
-                                style={[Styles.height164, Styles.marginRight8]}
-                                xDomain={{ min: 0, max: (labels.length - 0.8) }}
+                                style={[Styles.height164, Styles.marginRight8,]}
+                                xDomain={{ min: 0, max: (labels.length - 1) }}
                                 yDomain={{ min: 0, max: yaxis + 20 }}
                                 padding={{ left: 20, top: 10, bottom: 10, right: 10 }}
                                 disableGestures={false}>
@@ -160,6 +160,13 @@ function AreaChart(props) {
                                     initialTooltipIndex={0}
                                     tooltipComponent={<CustomToolTip />}
                                 />
+                                <Area smoothing={'cubic-spline'}
+                                    theme={{
+                                        gradient: {
+                                            from: { color: COLORS.BLUE, opacity: 0.5 },
+                                            to: { color: COLORS.BLUE, opacity: 0 }
+                                        }
+                                    }} />
                             </Chart>
 
                         </Fragment>
