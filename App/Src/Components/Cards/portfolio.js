@@ -33,7 +33,7 @@ export default function PortfolioCard(props) {
     // handle fund card
     function _handlePortfolioCard(type, data) {
         // (data.current_amount != 0) &&
-            props.onPress(type, data);
+        props.onPress(type, data);
     }
 
     // INLINE COMPONENT for the card details
@@ -74,8 +74,7 @@ export default function PortfolioCard(props) {
                         }
                         {
                             (props.sub_value) &&
-                            <Text style={[Styles.fontSize12, Styles.poppinsSemiBold, Styles.lineHeight26, value_color]}>
-                                {'  '}
+                            <Text style={[Styles.fontSize12, Styles.poppinsSemiBold, Styles.lineHeight26, value_color, Styles.marginLeft11]}>
                                 ({(props.sub_value > 0) && '+'} {props.sub_value}%)
                             </Text>
                         }
@@ -154,7 +153,8 @@ export default function PortfolioCard(props) {
                         value={portfolio.returns_amount}
                         // value={-78}
                         textColor={true}
-                        sub_value={portfolio.returns_percentage} />
+                        // sub_value={`${portfolio.returns_percentage}`}
+                        sub_value={(portfolio.returns_percentage != 0) ? portfolio.returns_percentage : '0'} />
                     <Details
                         title={'XIRR'}
                         textColor={true}

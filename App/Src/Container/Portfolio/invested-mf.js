@@ -239,7 +239,7 @@ export default function InvestedMf(props) {
                                             <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
                                                 XIRR
                                             </Text>
-                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (Number(fundSummary.summary.xirr > 0) ? Styles.colorGreen : Styles.colorRed)]}>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, Styles.colorGreen]}>
                                                 {fundSummary.summary.xirr_text}
                                             </Text>
                                         </View>

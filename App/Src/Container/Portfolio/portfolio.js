@@ -202,6 +202,8 @@ export default function Portfolio(props) {
             if (response.status_code == 200) {
                 let data = response.data;
                 setHoldingData(data)
+                console.log('holding data', data );
+                console.log('holding length', data.length);
             } else {
                 setHoldingData([]);
                 // if (response.status_code != 400) {
