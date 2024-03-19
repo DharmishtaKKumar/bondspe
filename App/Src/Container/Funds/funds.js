@@ -309,7 +309,7 @@ function Funds(props) {
                 title={'Explore funds'} />
 
             {/* search input */}
-            <View style={[Styles.position, Styles.paddingHorizontal16, Styles.paddingTop16, Platform.OS == 'ios' ? Styles.marginTop86 : Styles.marginTop40]}>
+            <View style={[Styles.position, Styles.paddingHorizontal16, Styles.paddingTop16, Platform.OS == 'ios' ? [Styles.marginTop86] : Styles.marginTop40]}>
                 <View style={[Styles.paddingBottom16]}>
                     <SearchInput value={searchQuery}
                         list={searchResult}
@@ -324,14 +324,14 @@ function Funds(props) {
                 </View>
             </View>
 
-            <View style={[Styles.flexGrowOne, Styles.marginTop70, Styles.paddingHorizontal16, Platform.OS == 'ios' ? Styles.paddingTop16 : null]}>
+            <View style={[Styles.flexGrowOne, Styles.marginTop70, Styles.paddingHorizontal16, (Platform.OS == 'ios') ? Styles.paddingTop16 : null]}>
                 {
                     (apiLoading) == true ?
                         <ActivityIndicators />
                         :
                         <Fragment>
                             {
-                                <View>
+                                <View style={[]}>
                                     {
                                         (searchEnabled.current === true && searchQuery.length > 0) ?
                                             <View>

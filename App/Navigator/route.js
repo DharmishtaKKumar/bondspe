@@ -19,7 +19,6 @@ import Toast, { BaseToast, ErrorToast } from 'react-native-toast-message';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import CodePush from 'react-native-code-push';
 import * as Sentry from "@sentry/react-native";
-// var codePush = require('react-native-code-push');
 import { OneSignal } from 'react-native-onesignal';
 import Config from 'react-native-config';
 
@@ -196,6 +195,8 @@ function Tabs() {
                         <TabElement index={0} isFocused={focused} />
                     )
                 })} />
+
+
 
 
             <Tab.Screen name='lifegoals'
@@ -827,7 +828,7 @@ export default function App() {
             updateDialog: false,
             // installMode: codePush.installMod
             installMode: CodePush.InstallMode.ON_NEXT_RESTART,
-            minimumBackgroundDuration: 30*60 // 30 minutes
+            minimumBackgroundDuration: 30 * 60 // 30 minutes
         })
     }
 
@@ -837,11 +838,10 @@ export default function App() {
     // initializing onesignal
     const _initializeOneSignal = async () => {
         await OneSignal.initialize(Config.ONESIGNAL_APPID);
-        // console.log('this is new testing ::=>')
-        // if (OneSignal.Notifications.canRequestPermission == true) {
-        //     console.log('required permission');
-        //     await OneSignal.Notifications.requestPermission(true);
-        // }
+        await OneSignal.Notifications.requestPermission(true);
+        OneSignal.Notifications.addEventListener('click', (event) => {
+            console.log('OneSignal: notification clicked:', event);
+        });
     }
 
     useEffect(() => {
@@ -877,9 +877,10 @@ export default function App() {
 
         if (Platform.OS == 'android') {     // needs to remove this condition after ios setup
             _initializeOneSignal();
+            _codePush();
         }
 
-        _codePush();
+
     }, []);
 
 
