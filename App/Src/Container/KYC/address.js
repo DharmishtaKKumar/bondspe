@@ -87,7 +87,7 @@ export default function Address(props) {
 
     //correspondence address useState variables
     const [correspondenceAddress, setCorrespondenceAddress] = useState(false);
-    const [corresCountry, setCorresCountry] = useState('');
+    const [corresCountry, setCorresCountry] = useState(null);
     const [corresCountryError, setCorresCountryError] = useState('');
     const [corresAddressOne, setCorresAddressOne] = useState('');
     const [corresAddressOneError, setCorresAddressOneError] = useState('');
@@ -101,7 +101,6 @@ export default function Address(props) {
     const [corresCityError, setCorresCityError] = useState('');
     const [corresPincode, setCorresPincode] = useState('');
     const [corresPincodeError, setCorresPincodeError] = useState('');
-
 
     //address proof useState variables
     const [addressProofId, setAddressProofId] = useState(null);
@@ -133,15 +132,14 @@ export default function Address(props) {
 
     // initial set data
     useEffect(() => {
-        if (countryName != 'India') {
-            setCorresCountry(SIGNUP_PROGRESS_DATA.kyc_data.country_code);
-        } else if (taxPayingCountryId != null || indianTaxPayer != true) {
-            setCorresCountry(SIGNUP_PROGRESS_DATA.kyc_data.tax_country_id);
-        }
-
         setKycComplaint(SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant);
         setTaxPayingCountryId(SIGNUP_PROGRESS_DATA.kyc_data.tax_country_id);
         setIndianTaxPayer(SIGNUP_PROGRESS_DATA.kyc_data.is_indian_tax_payer);
+        if (SIGNUP_PROGRESS_DATA.kyc_data.country != 'India') {
+            setCorresCountry(SIGNUP_PROGRESS_DATA.kyc_data.country_code);
+        } else {
+            setCorresCountry(SIGNUP_PROGRESS_DATA.kyc_data.tax_country_id);
+        }
         if (SIGNUP_PROGRESS_DATA.current_step > 2) {
             setCountryName(SIGNUP_PROGRESS_DATA.kyc_data.country);
             setAddressOne(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.address_line1);
@@ -173,6 +171,11 @@ export default function Address(props) {
                     setCorresCityId(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.city_id);
                 }
 
+                // if (SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.country_id != 251) {
+                //     let corres_state_id = SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.state_id
+                //     setCorresCountry(corres_state_id);
+                // }
+
             }
             setAddressProofId(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.proof_id);
             setProofNumber(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.proof_number);
@@ -182,6 +185,8 @@ export default function Address(props) {
             setExpiryDate(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.expiry_date);
         }
     }, [SIGNUP_PROGRESS_DATA]);
+
+
 
     // clear address one error
     useEffect(() => {
@@ -265,7 +270,7 @@ export default function Address(props) {
     useEffect(() => {
         setIssueDateError('')
     }, [issueDate]);
-        // clear address doc error
+    // clear address doc error
     useEffect(() => {
         setBackSideDocError('')
     }, [backSideDoc]);
@@ -349,7 +354,7 @@ export default function Address(props) {
 
         // correspondence address validation
         if (correspondenceAddress == true) {
-    
+
             if (corresAddressOne.length == 0) {
                 setCorresAddressOneError('Address line 1 is required');
                 corresAddressOneRef.current.focus();
@@ -418,7 +423,8 @@ export default function Address(props) {
             }
         }
         //validation for overseas address
-        if (taxPayingCountryId != null || SIGNUP_PROGRESS_DATA.kyc_data.country != 'India') {
+        if (SIGNUP_PROGRESS_DATA.kyc_data.tax_country_id != null || SIGNUP_PROGRESS_DATA.kyc_data.country != 'India') {
+      
             if (corresAddressOne.length == 0) {
                 setCorresAddressOneError('Address line 1 is required');
                 corresAddressOneRef.current.focus();
@@ -683,7 +689,7 @@ export default function Address(props) {
                 "address_line1": corresAddressOne,
                 "address_line2": corresAddressTwo,
                 "pincode": corresPincode,
-                "country_id": (taxPayingCountryId != null || indianTaxPayer != true || countryName != 'India') ? corresCountry : 251,
+                "country_id": (SIGNUP_PROGRESS_DATA.kyc_data.tax_country_id != null || SIGNUP_PROGRESS_DATA.kyc_data.is_indian_tax_payer != true || countryName != 'India') ? corresCountry : 251,
                 "state_name": (Number(corresCountry) == 251) ? null : corresStateName,
                 "city": corresCity,
                 "state_id": (Number(corresCountry) == 251) ? Number(corresState) : null,
@@ -908,7 +914,7 @@ export default function Address(props) {
 
                         {/* {(taxPayingCountryId != 251 || indianTaxPayer != true) && */}
                         {
-                            (SIGNUP_PROGRESS_DATA.kyc_data.country == 'India' && taxPayingCountryId == null) &&
+                            (SIGNUP_PROGRESS_DATA.kyc_data.country == 'India' && SIGNUP_PROGRESS_DATA.kyc_data.tax_country_id == null) &&
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={_handleCorAddress}
                                 style={[Styles.rowCenter, Styles.paddingLeft4, (isKycComplaint == true) && Styles.marginBottom22]}>
@@ -1072,7 +1078,7 @@ export default function Address(props) {
 
                     {/* if the tax paying country is not india */}
                     {
-                        (taxPayingCountryId != null || SIGNUP_PROGRESS_DATA.kyc_data.country != 'India') &&
+                        (SIGNUP_PROGRESS_DATA.kyc_data.tax_country_id != null || SIGNUP_PROGRESS_DATA.kyc_data.country != 'India') &&
                         <View>
                             <View style={[Styles.marginTop24]}>
                                 <SectionTitle title={'Overseas address details'} />
@@ -1081,21 +1087,14 @@ export default function Address(props) {
                             <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
 
                                 {
-                                    (taxPayingCountryId != null || indianTaxPayer != true || countryName != 'India') &&
-                                    // <Dropdown label={'Country overseas*'}
-                                    //     data={countryData}
-                                    //     type={'country'}
-                                    //     placeholder={'Select'}
-                                    //     selectedId={overseaCountry}
-                                    //     error={overSeaCountryError}
-                                    //     onSelect={(id, status) => _handleDropdown(id, status, 8)} />
+                                    (SIGNUP_PROGRESS_DATA.kyc_data.tax_country_id != null || SIGNUP_PROGRESS_DATA.kyc_data.is_indian_tax_payer != true || countryName != 'India') &&
 
                                     <Dropdown label={'Country overseas*'}
                                         type={'country'}
                                         data={countryData}
                                         placeholder={'Select'}
                                         selectedId={corresCountry}
-                                        error={countryError}
+                                        error={corresCountryError}
                                         onSelect={(data, status) => _handleDropdown(data, status, 1)} />
                                 }
 

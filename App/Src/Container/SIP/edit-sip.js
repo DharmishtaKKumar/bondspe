@@ -210,7 +210,7 @@ export default function EditSip(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('response', JSON.stringify(response));
+            console.log('response ... sip', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: response.message });
                 setTimeout(() => {
@@ -218,7 +218,11 @@ export default function EditSip(props) {
                     navigation.dispatch(popAction);
                     setApiLoading(false);
                 }, 1200);
+
+            } else if (response.message == 'OTP is not matching. Check the OTP and try again.') {
+                Toast.show({ type: 'failure', text1: response.message });
             } else if (response.status_code == 400) {
+                Toast.show({ type: 'failure', text1: response.message });
                 _checkMandate();
             } else {
                 Toast.show({ type: 'failure', text1: response.message });

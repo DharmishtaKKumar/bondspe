@@ -6,7 +6,7 @@
  *   Version : v1.1
  */
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, memo } from "react";
 import { View, Text, Modal, ImageBackground, Image } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
@@ -17,7 +17,8 @@ import { Styles } from "../../../Theme";
 import { PrimaryButton } from "../Button";
 import { toastConfig } from "../../../Navigator/route";
 
-export default function KYCStatusModal(props) {
+export default memo (KYCStatusModal);
+function KYCStatusModal (props) {
 
     // navigation variable
     const navigation = useNavigation();

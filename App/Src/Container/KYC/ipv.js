@@ -7,7 +7,7 @@
  */
 
 import React, { useRef, useState, useEffect, Fragment } from "react";
-import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, SafeAreaView } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, SafeAreaView, BackHandler } from 'react-native';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { Camera, useCameraDevice, useCameraFormat, videoQuality } from 'react-native-vision-camera';
 import Toast from "react-native-toast-message";
@@ -42,19 +42,30 @@ export default function IpvScreen(props) {
     const [isPaused, setPausedStatus] = useState(true);
     const [showKYCStatus, setShowKYCStatus] = useState(false);
 
+    console.log('cameraLoader', cameraLoader);
+    console.log('setHasPermission', hasPermission);
     // check if camera page is active
     const devices = Camera.getAvailableCameraDevices();
     // const device = devices.find((d) => d.position === 'front')
     const device = useCameraDevice('front');
+
     // const device = useCameraDevice(cameraType);
     const cameraRef = useRef();
     const playerRef = useRef(null);
     const isRecording = useRef(false);
     const isFocused = useIsFocused();
+
     const format = useCameraFormat(device, [
-        { videoResolution: { width: 1920, height: 1088 } },
+        { videoAspectRatio: 16 / 9 },
+        { videoResolution: { width: 3048, height: 2160 } },
         { fps: 60 }
-    ])
+
+    ]);
+
+
+
+    // const fps = (format.maxFps >= 240) ? 240 : format.maxFps
+
     // const format = useCameraFormat(device);
 
     // set timeout for check mobile permission 
@@ -90,6 +101,7 @@ export default function IpvScreen(props) {
         setCameraLoader(false);
     };
 
+
     // request permission
     async function _requestPermission() {
         const CameraPermissionRequest = await Camera.requestCameraPermission();
@@ -102,6 +114,19 @@ export default function IpvScreen(props) {
         }
     };
 
+
+    //handling the camera loader
+    useEffect(() => {
+        if (cameraLoader == true) {
+            const backHandler = BackHandler.addEventListener('hardwareBackPress', () => true)
+            return () => backHandler.remove();
+        } else {
+            null
+        }
+    }, [cameraLoader]);
+
+
+
     // check permission for recording
     function _handleRecording() {
         {
@@ -111,7 +136,8 @@ export default function IpvScreen(props) {
                     _startRecording()
                 )
 
-                : _checkPermission();
+                :
+                _checkPermission();
         };
     };
 
@@ -295,7 +321,7 @@ export default function IpvScreen(props) {
                 </View>
 
                 {/* video section */}
-                <View style={[Styles.marginTop16, Styles.paddingHorizontal16, (showFullScreen) && [Styles.position, Styles.bottom0, Styles.fullHeight, Styles.fullWidth, Styles.center]]}>
+                <View style={[Styles.marginTop16, Styles.paddingHorizontal16, (showFullScreen) && [Styles.bottom0, Styles.fullHeight, Styles.fullWidth, Styles.center]]}>
                     {
                         ((hasPermission === false) || (device == undefined || device == null)) ?
                             <View style={[Styles.width328, Styles.height336, Styles.center, Styles.backgroundColorDarkGrey]}>
@@ -318,9 +344,12 @@ export default function IpvScreen(props) {
                             </View>
 
                             : (videoFile == null) ?
-                                <View>
-                                    <Camera style={[Styles.width328, Styles.height336, Styles.backgroundColorBlack]}
-                                        resizeMode={'contain'}
+
+                                // <View style={[Styles.backgroundColorBlue, Styles.height208]}>
+                                <View style={[Styles.height336, Styles.width328]}>
+                                    <Camera
+                                        style={[Styles.flexOne]}
+                                        resizeMode={'cover'}
                                         device={device}
                                         video={true}
                                         isActive={isFocused}
@@ -328,12 +357,15 @@ export default function IpvScreen(props) {
                                         //     preset: Camera.Constants.VideoQuality['2160p'],
                                         //     }}
                                         audio={false}
+                                        orientation={'portrait'}
                                         onError={onError}
                                         ref={cameraRef}
+                                        // fps={fps}
                                         videoStabilizationMode={'off'}
                                         format={format}
                                     />
                                 </View>
+                                // </View>
 
                                 :
                                 // <View style={[Styles.width328, Styles.height336, {backgroundColor: 'red'}]} />

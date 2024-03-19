@@ -224,7 +224,7 @@ export default function EditGoalModal(props) {
                                     step={1}
                                     showMinMaxLabel={true}
                                     minSuffices={'Yr'}
-                                    maxSuffices={'Yr'}
+                                    maxSuffices={'Yrs'}
                                     onValuesChange={(value) => _handleSlider(value)}
                                     onValueVaries={(value) => _handleChangeValue(value)} />
                             </View>

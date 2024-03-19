@@ -142,13 +142,17 @@ export default function PersonalDetails(props) {
         _maxDate(18);
         _getCountry();
         let general_info = Store.getState().Reducer.USER_KYC_DATA;
+        // console.log('general_info', general_info);
         setUserGeneralData(general_info);
     }, []);
 
     // set initial data
     useEffect(() => {
-        // console.log('SIGNUP_PROGRESS_DATA.current_step personal ', SIGNUP_PROGRESS_DATA.current_step);
+
+       
         if (SIGNUP_PROGRESS_DATA.current_step > 2) {
+            console.log('SIGNUP_PROGRESS_DATA.current_step', SIGNUP_PROGRESS_DATA.current_step);
+
             setKycComplaint(SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant);
             setVerifiedUser(SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified);
             setEmail(SIGNUP_PROGRESS_DATA.kyc_data.email);
@@ -655,9 +659,10 @@ export default function PersonalDetails(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log('response', JSON.stringify(response));
+            console.log('response personal', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
+                console.log('update_signup_progress', update_signup_progress);
                 navigation.navigate('addressDetail', { status: isKycComplaint });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });

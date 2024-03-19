@@ -935,6 +935,9 @@ export default StyleSheet.create({
 	marginBottomMinus16: {
 		marginBottom: CONSTANTS.WidthMinus16
 	},
+	marginBottomMinus120: {
+		marginBottom: CONSTANTS.WidthMinus120
+	},
 	marginBottom2: {
 		marginBottom: CONSTANTS.Width2
 	},

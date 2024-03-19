@@ -7,7 +7,7 @@
     Version:V1.1
 */
 
-import React, { useState, useRef, Fragment, useEffect } from 'react';
+import React, { useState, useRef, Fragment, useEffect , memo} from 'react';
 import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text, Platform } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 import { useSelector } from 'react-redux';
@@ -54,7 +54,8 @@ const EMPTY_NOMINEE = [
 ];
 
 
-export default function NomineeDetail(props) {
+export default memo (NomineeDetail);
+function NomineeDetail (props) {
 
     // navigation declaration
     const navigation = useNavigation();

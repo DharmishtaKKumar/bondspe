@@ -6,7 +6,7 @@
     Version:V1.1
 */
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, memo } from 'react';
 import { View, } from 'react-native';
 
 //manual imports
@@ -15,7 +15,9 @@ import { CustomTextInput, DatePicker, Dropdown } from '../FormElement';
 import { _getAge } from '../../../Helper';
 import { RelationModal } from "../Modal";
 
-export default function NomineeCard(props) {
+
+export default memo(NomineeCard);
+function NomineeCard(props) {
 
 
     //useRef variables

@@ -962,6 +962,9 @@ export default StyleSheet.create({
 	marginBottomMinus16: {
 		...BASE.marginBottomMinus16
 	},
+	marginBottomMinus120: {
+		...BASE.marginBottomMinus120
+	},
 	marginBottom2: {
 		...BASE.marginBottom2
 	},

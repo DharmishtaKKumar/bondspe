@@ -92,12 +92,14 @@ export default function VerifyPan(props) {
         };
         try {
             let response = await Service(is_get, api, params);
-            console.log('pan verify ', JSON.stringify(response));
+            console.log('pan verify ', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 setValidInput(true);
                 setPanNumberError('Your PAN is valid.');
                 let update_signup_progress = await _getSignupProgress();
-                navigation.replace('kycSummary', { status: response.data.is_kyc_compliant });
+
+                navigation.replace('kycSummary', { status: response.data.is_kyc_compliant , 
+                panNum: response.data.pan});
 
             } else if (response.status_code == 400) {
                 Toast.show({ type: 'failure', text1: response.message });
