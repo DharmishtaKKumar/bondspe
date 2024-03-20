@@ -81,6 +81,7 @@ function FundDetail(props) {
     const [portfolioVisible, setPortfolioVisible] = useState(false);
     const [tenure, setTenure] = useState(15);
     const [returnInYr, setReturnInYr] = useState(null);
+    const [returnsPercentage, setReturnsPercentage] = useState('');
 
 
     // initial set fund data
@@ -238,17 +239,26 @@ function FundDetail(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params, auth_token);
-
             if (response.status_code == 200) {
                 setFundData(response.data);
+                // console.log('setFundData', fundData);
                 setFundManager(response.data.fund_manager);
                 setHoldingsData(response.data.portfolio.holdings);
                 setSectorData(response.data.portfolio.sector);
                 setChartFilterId(response.data.fund_perf_filters[0].filter_type);
 
                 let trailingReturns = response.data.trailing_returns;
-                let filteredReturn = trailingReturns[trailingReturns.length - 2]
-                setReturnInYr(filteredReturn);
+                let threeYrPeriod = trailingReturns.filter(timePeriod => timePeriod.period == '3Y'); //  filtering if we have time period 3y 
+                let filteredReturn = trailingReturns[trailingReturns.length - 2] // if we don't have time period 3y we will filter the data of last 2nd one
+
+                if (threeYrPeriod.length > 0) {
+                    setReturnInYr(threeYrPeriod);
+                    setReturnsPercentage(threeYrPeriod[0].fund)
+                } else {
+                    setReturnInYr(filteredReturn);
+                    setReturnsPercentage(filteredReturn.fund)
+                }
+
 
                 if (response.data.min_investment?.min_invest_sip != undefined) {
                     setSIP(response.data.min_investment?.min_invest_sip);
@@ -612,7 +622,7 @@ function FundDetail(props) {
                                         <View style={[Styles.row]}>
                                             <FundDetail title={'Expense ratio'}
                                                 symbol={null}
-                                                value={fundData.direct_expense} />
+                                                value={fundData.regular_expense} />
                                             <FundDetail title={'Stamp duty '}
                                                 symbol={null}
                                                 type={1}
@@ -623,7 +633,7 @@ function FundDetail(props) {
                                             <FundDetail title={'Exit load'}
                                                 symbol={null}
                                                 type={1}
-                                                value={fundData.regular_expense} />
+                                                value={fundData.exit_load.exit_load_rate} />
                                             <FundDetail type={2}
                                                 symbol={null}
                                             // value={fundData.risk}
@@ -640,7 +650,7 @@ function FundDetail(props) {
                                         <Calculator type={2}
                                             sipRef={sipRef}
                                             error={sipError}
-                                            returnsPercent={fundData.returns_percentage}
+                                            returnsPercent={returnsPercentage}
                                             returnYrData={returnInYr}
                                             lumpsumRef={lumpsumRef}
                                             errorLumpsum={lumpsumError}

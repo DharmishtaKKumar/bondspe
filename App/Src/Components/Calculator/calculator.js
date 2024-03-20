@@ -42,7 +42,7 @@ function Calculator(props) {
     const [lumpsum, setLumpsum] = useState('');
     const [lumpsumTenure, setLumpsumTenure] = useState(15);
     const [sipReturnRate, setSipReturnRate] = useState(14.5);
-    const [returnsPercentage, setReturnsPercentage] = useState(parseInt(props.returnsPercent));
+    const [returnsPercentage, setReturnsPercentage] = useState(props.returnsPercent);
     const [returnYr, setReturnYr] = useState(props.returnYrData);
     const [lumpsumReturnRate, setLumpsumReturnRate] = useState(10);
     const [stepSip, setStepSip] = useState(0);
@@ -58,22 +58,18 @@ function Calculator(props) {
     const [sipSlider, setSipSlider] = useState({});
 
 
-
     // initial sip and lumpsum calculation
     useEffect(() => {
         setSip(props.minSIP != undefined ? props.minSIP : 5000);
         setSipTenure(15);
         setLumpsum(props.minLumpsum != undefined ? props.minLumpsum : 25000);
         setLumpsumTenure(15);
-        // console.log('return ear', returnYr);
-    }, []);
-
-
-    useEffect(() => {
-        // setReturnYr(props.returnYrData);
-        console.log('bdshcbsdhcd', returnYr);
         console.log('returnsPercentage', returnsPercentage);
     }, []);
+
+    useEffect(() => {
+        setReturnYr(props.returnYrData)
+    }, [props.returnYrData]);
 
 
     useEffect(() => {
@@ -100,7 +96,7 @@ function Calculator(props) {
     // sip calculation
     useEffect(() => {
         let monthly_investment = sip; // Monthly investment amount
-        let interest_rate = (props.type == 3 || props.type == 1) ? sipReturnRate : parseInt(returnsPercentage); // Annual interest rate       // returns % for Index-fund: 14.5%
+        let interest_rate = (props.type == 3 || props.type == 1) ? sipReturnRate : parseFloat(returnsPercentage); // Annual interest rate       // returns % for Index-fund: 14.5%
         let other_fund_interest_rate = 11.5; // other fund interest rate            // returns % for other funds: 11.5%
         let years = sipTenure; // Number of years
         let step_up_percent = stepSip; // Annual step-up rate
@@ -117,7 +113,7 @@ function Calculator(props) {
     useEffect(() => {
         // calculate lumpsum
         let principal_amount = lumpsum;
-        let interest_rate = (props.type == 3 || props.type == 1) ? lumpsumReturnRate : parseInt(returnsPercentage); // Annual interest rate
+        let interest_rate = (props.type == 3 || props.type == 1) ? lumpsumReturnRate : parseFloat(returnsPercentage); // Annual interest rate
         let other_fund_interest_rate = 6; // other fund interest rate
         let years = lumpsumTenure; // Number of years
         if (selectedTab == 1) {
@@ -504,7 +500,7 @@ function Calculator(props) {
                         (props.type == 2) &&
                         <Fragment>
                             <Text style={[Styles.fontSize10, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorLiteLightGrey, Styles.marginTop8]}>
-                                *Estimated return is calculated based on the funds {returnYr.period} returns: {returnYr.savings}%.
+                                {/* *Estimated return is calculated based on the funds {returnYr.period} returns: {returnYr.fund}%. */}
                             </Text>
                         </Fragment>
                     }
