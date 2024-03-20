@@ -8,14 +8,15 @@
 
 import React, { useState, useEffect, Fragment } from 'react';
 import { useSelector } from 'react-redux';
-import { View, Text, FlatList, ScrollView, Button, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image, ActivityIndicator, LogBox, Platform } from 'react-native';
+import { View, Text, FlatList, ScrollView, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image, ActivityIndicator, LogBox, Platform } from 'react-native';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Orientation from 'react-native-orientation-locker';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
 import NetInfo from '@react-native-community/netinfo';
 import Toast from 'react-native-toast-message';
 // import { OneSignal } from 'react-native-onesignal';
-// import crashlytics from '@react-native-firebase/crashlytics';
+import crashlytics from '@react-native-firebase/crashlytics';
+
 
 // manual import
 import { Store } from '../../../Store';
@@ -64,6 +65,7 @@ export default function Home() {
             _getInitialHomeData();
             _signupProgress();      // initial get signup progress data
             // _getNotificationId();
+            // crashlytics().crash();
         })
         return subscribe;
     }, [isFocused]);
@@ -73,6 +75,7 @@ export default function Home() {
         const unSubscribe = navigation.addListener('focus', () => {
             _getUserData();
             _notificationCount();
+            
         });
         return unSubscribe;
     }, [navigation]);
