@@ -40,7 +40,7 @@ function InvestmentSummaryCard(props) {
                                 Invested amount
                             </Text>
                             <Text style={[Styles.interSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorWhite, Styles.textAlignCenter]}>
-                                ₹ {_formatToRupees(data.invested_amount)}
+                                ₹{_formatToRupees(data.invested_amount)}
                             </Text>
                         </View>
                     }
@@ -55,7 +55,7 @@ function InvestmentSummaryCard(props) {
                             Current value
                         </Text>
                         <Text style={[Styles.interSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorWhite, Styles.textAlignCenter]}>
-                            ₹ {_formatToRupees(data?.current_amount)}
+                            ₹{_formatToRupees(data?.current_amount)}
                             {/* {props.data.current_amount_text} */}
                         </Text>
                     </View>
@@ -86,7 +86,7 @@ function InvestmentSummaryCard(props) {
                         <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack]}>
                             XIRR
                         </Text>
-                        <Text style={[Styles.interSemiBold, Styles.fontSize16, (data?.xirr > 0) ? Styles.colorBlack : Styles.colorTomatoRed]}>
+                        <Text style={[Styles.interSemiBold, Styles.fontSize16, (data?.xirr >= 0) ? Styles.colorGreen : Styles.colorTomatoRed]}>
                             {data?.xirr}%
                         </Text>
                     </View>
