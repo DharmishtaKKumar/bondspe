@@ -39,8 +39,8 @@ export default function Update(props) {
 
     // open url
     async function _openUrl() {
-        let android_url = 'https://icomoon.io/app/#/select';
-        let ios_url = 'https://icomoon.io/app/#/select';
+        let android_url = 'https://indexfundssahihai.com/';
+        let ios_url = 'https://indexfundssahihai.com/';
         let url = Platform.OS == 'ios' ? ios_url : android_url;
 
         const supported = await Linking.canOpenURL(url);

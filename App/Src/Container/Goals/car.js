@@ -169,7 +169,7 @@ export default function CarGoal(props) {
                 }
                 if (Object.keys(data.admin_configured).length != 0) {
                     setInflationRate(data.admin_configured.meta_data.inflation_rate)
-                    setSelectInflation((data.admin_configured.meta_data.inflation_rate == 6) ? 1 : 2);
+                    setSelectInflation((data.admin_configured.meta_data.inflation_rate) ? 1 : 2);
                     setMinTenure(data.admin_configured.meta_data.tenure.min);
                     setMaxTenure(data.admin_configured.meta_data.tenure.max);
                 }
