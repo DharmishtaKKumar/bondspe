@@ -243,7 +243,7 @@ function Login() {
                 component={verifyOtp}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
+                    // gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -264,14 +264,12 @@ function Login() {
                 component={configurePin}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
             <Stack.Screen name='forgotpin'
                 component={forgotPin}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
             <Stack.Screen name='connectivityError'
@@ -294,28 +292,25 @@ function Unlock() {
                 component={unlock}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
+                    // gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
             <Stack.Screen name='forgotpin'
                 component={forgotPin}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
             <Stack.Screen name='verifyotpreset'
                 component={verifyOtp}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
             <Stack.Screen name='configurePin'
                 component={configurePin}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
             <Stack.Screen name='signup'
@@ -350,7 +345,6 @@ function Updation() {
                 component={Update}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
         </Stack.Navigator>
@@ -365,21 +359,18 @@ function SingIn() {
                     component={DrawerScreen}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
                 <Stack.Screen name='fundDetail'
                     component={FundDetail}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
                 <Stack.Screen name='investmentSummary'
                     component={InvestmentSummary}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
 
@@ -387,7 +378,6 @@ function SingIn() {
                     component={VerifyPan}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
 
@@ -395,7 +385,6 @@ function SingIn() {
                     component={KycSummary}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
 
@@ -403,7 +392,6 @@ function SingIn() {
                     component={PersonalDetails}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
 
@@ -411,14 +399,12 @@ function SingIn() {
                     component={Address}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
                 <Stack.Screen name='ipvScreen'
                     component={IpvScreen}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
 
@@ -426,7 +412,6 @@ function SingIn() {
                     component={BankDetails}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
 
@@ -434,7 +419,6 @@ function SingIn() {
                     component={NomineeDetail}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
 

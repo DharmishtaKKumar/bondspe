@@ -53,6 +53,7 @@ export default function GoalSummary(props) {
     const [editModal, setEditModal] = useState(false);
     const [minTenure, setMinTenure] = useState(props.route.params.min_tenure ? props.route.params.min_tenure : 1);
     const [maxTenure, setMaxTenure] = useState(props.route.params.max_tenure ? props.route.params.max_tenure : 25);
+    const [alias, setAlias] = useState('');
 
     // initial get goal data
     useEffect(() => {
@@ -63,6 +64,7 @@ export default function GoalSummary(props) {
     // handle mftable amount according to allocation percentage
     useEffect(() => {
         let data = goalData.suggestion?.data[0].data;
+        console.log('data ===>', data);
         if (data?.length > 0) {
             for (let i = 0; i < data.length; i++) {
                 let total_amount = (selectAllocationId === 1 || selectAllocationId === 2 && lumpsumAmount == 0) ? sipAmount : lumpsumAmount;
@@ -70,6 +72,7 @@ export default function GoalSummary(props) {
                 amount = amount.toFixed(2);
                 let new_data = { ...data[i], amount: amount };
                 setMfTableData([new_data]);
+                setAlias(new_data.fund_alias);
             }
         }
     }, [goalData, sipAmount, lumpsumAmount, selectAllocationId]);
@@ -142,7 +145,6 @@ export default function GoalSummary(props) {
     async function _getGoalInfo(goalId) {
         try {
             let response = await _getGoalDetail(goalId);
-
             if (response.status_code == 200) {
                 let data = response.data;
                 setGoalData(data);
@@ -369,6 +371,7 @@ export default function GoalSummary(props) {
                                         {/* Progress Bar */}
                                         <View style={[Styles.width328, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.center]}>
                                             <FundAllocationCard data={goalData.graph_data?.allocation}
+                                                alias={alias}
                                                 type={1}
                                                 enableHorizontalMargin={true} />
                                         </View>

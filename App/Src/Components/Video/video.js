@@ -93,11 +93,12 @@ const VideoCard = (props, tempref) => {
 
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-            style={[Styles.fullHeight, Styles.fullWidth, Styles.backgroundColorBlack, [props.style && props.style], (fullScreen) && [Styles.fullHeight, Styles.fullWidth]]}
+            style={[Styles.fullHeight, Styles.fullWidth,[props.style && props.style], (fullScreen) && [Styles.fullHeight, Styles.fullWidth]]}
             onPress={() => _toggleClicked()}>
-            <Video style={[Styles.backgroundColorBlack, Styles.fullWidth, Styles.fullHeight, [props.style && props.style],
-            fullScreen && [Styles.fullHeight, Styles.fullWidth, Styles.positionAbsoluteBottom]
-            ]}
+            <Video style={[Styles.width328, Styles.height336, Styles.backgroundColorBlack, [props.style && props.style], fullScreen && [Styles.fullHeight, Styles.fullWidth, Styles.positionAbsoluteBottom]]}
+                // style={[Styles.backgroundColorBlack, Styles.fullWidth, Styles.fullHeight, [props.style && props.style],
+                // fullScreen && [Styles.fullHeight, Styles.fullWidth, Styles.positionAbsoluteBottom]
+                // ]}
                 paused={paused}
                 source={props.videoSource}
                 ref={tempref}
@@ -112,7 +113,8 @@ const VideoCard = (props, tempref) => {
                     };
                     setProgress(x);
                 }}
-                resizeMode={fullScreen ? 'contain' : (props.type === 2) ? 'cover' : 'contain'}
+                // resizeMode={fullScreen ? 'contain' : (props.type === 2) ? 'cover' : 'contain'}
+                resizeMode={fullScreen ? 'contain' : (props.type !== 2) ? 'cover' : 'contain'}
                 onEnd={() => {
                     setReachEndStatus(true);
                     setPaused(true);

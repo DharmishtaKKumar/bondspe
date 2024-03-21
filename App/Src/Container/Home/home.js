@@ -153,6 +153,7 @@ export default function Home() {
 
     // handel kyc navigation
     function _handleKycNavigation(type) {
+        console.log('type>>>', type);
         if (type == 0) {
             navigation.navigate('verifypan');
         } else if (type == 1 || type == 3) {    // 
@@ -192,11 +193,11 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
-
+            // console.log('response home', response);
             if (response.status_code == 200) {
                 let data = response.data;
                 let kyc_data = response.data.kyc;
-
+                console.log('kyc data', kyc_data);
                 // update variables
                 setFundList(data.fund_list);
                 setGoalList(data.goal);

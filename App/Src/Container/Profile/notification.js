@@ -88,7 +88,7 @@ export default function Notification() {
                 if (pageNum === 1) {
                     setNotification([]);
                 }
-                Toast.show({ type: 'failure', text1: response.message });
+                // Toast.show({ type: 'failure', text1: response.message });
             }
             setPageLoading(false);
             setEndReached(true);

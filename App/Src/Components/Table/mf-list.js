@@ -31,6 +31,9 @@ export default function MFTable(props) {
     // handle fund detail 
     function _handleFundDetail(data) {
         // navigation.navigate('fundDetail', { data: data, status: true });
+        navigation.navigate('fundDetail', {
+            fundId: data.mf_id
+        })
     }
     return (
         <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.paddingHorizontal16]}>
@@ -62,7 +65,7 @@ export default function MFTable(props) {
                     return (
                         <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter, Styles.marginBottom16]}>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => { _handleFundDetail(item) }}
+                                onPress={() => _handleFundDetail(item)}
                                 style={[Styles.flexSix]}>
                                 <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack,]}>
                                     {(item.fundName) ? item.fundName : item.scheme_name}

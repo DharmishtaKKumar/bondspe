@@ -18,9 +18,12 @@ function FundAllocationCard(props) {
 
     const [data, setData] = useState(props.data);
     const [type, setType] = useState(props.type);
+    const [aliasName, setAliasName] = useState(props.alias);
+
 
     useEffect(() => {
         setData(props.data);
+        console.log('data', data);
     }, [props.data])
 
     return (
@@ -76,9 +79,11 @@ function FundAllocationCard(props) {
 
                         <View style={[Styles.overFlow]}>
                             {data.map((item, index) => {
+                                console.log('itemmm', item);
                                 let item_allocation = (item.allocation) ? item.allocation : item.percentage;
                                 let item_color = (item.colour) ? item.colour : item.color;
                                 let item_label = (item.label) ? item.label : item.asset_class;
+                                console.log('item_label', item_label);
                                 return (
                                     <View style={[Styles.row, Styles.spaceBetween, (index == data.length - 1) ? Styles.marginTop8 : Styles.marginVertical8, Styles.alignItemsCenter]}
                                         key={index}>
@@ -88,7 +93,7 @@ function FundAllocationCard(props) {
                                                 <View style={[Styles.heightWidth10, Styles.borderRadius24, { backgroundColor: item_color }]} />
                                             </View>
                                             <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack]}>
-                                                {item_label}
+                                                {aliasName}
                                             </Text>
                                         </View>
 

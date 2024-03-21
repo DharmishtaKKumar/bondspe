@@ -42,11 +42,24 @@ export default function Detail(props) {
     const [basketData, setBasketData] = useState('');
     const [viewMoreBasketData, setViewMoreBasketData] = useState('');
     const [basketId, setBasketId] = useState(props.route.params.data.basket_id);
+    const [alias, setAlias] = useState('');
 
     // initial get basket data
     useEffect(() => {
         _getBasketDetail(props.route.params.data.basket_id);
     }, [props.route.params.data]);
+
+
+    useEffect(() => {
+        let alisaName = basketData.scheme_allocation;
+        if (alisaName?.length > 0) {
+            for (let i = 0; i < alisaName?.length; i++) {
+                let newData = { ...alisaName[i] }
+                console.log('new data ===>', newData);
+                setAlias(newData.fund_alias);
+            }
+        }
+    }, [basketData]);
 
     // handle invest now
     function _handleInvestNow() {
@@ -154,6 +167,7 @@ export default function Detail(props) {
                                 {/* Progress Bar */}
                                 <View style={[Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginHorizontal16, Styles.marginTop24]}>
                                     <FundAllocationCard data={basketData.asset_allocation}
+                                        alias={alias}
                                         type={2}
                                         enableHorizontalMargin={true} />
                                 </View>
