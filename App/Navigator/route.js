@@ -695,12 +695,12 @@ function SingIn() {
 
 
 export default function App() {
-    // Sentry.init({
-    //     dsn: "https://989e3178b9dcef3bdbc6c0f53eeb3bcd@o302461.ingest.sentry.io/4506578570510336",
-    //     // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
-    //     // We recommend adjusting this value in production.
-    //     tracesSampleRate: 1.0,
-    // });
+    Sentry.init({
+        dsn: "https://989e3178b9dcef3bdbc6c0f53eeb3bcd@o302461.ingest.sentry.io/4506578570510336",
+        // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
+        // We recommend adjusting this value in production.
+        tracesSampleRate: 1.0,
+    });
     const [state, dispatch] = React.useReducer(
         (prevState, action) => {
             // console.log('k ==>', action.type, action.unlock, action.token, action)
@@ -817,7 +817,7 @@ export default function App() {
     }
 
 
-    // Sentry.nativeCrash();     // intentionally making an error
+    Sentry.nativeCrash();     // intentionally making an error
 
     // initializing onesignal
     const _initializeOneSignal = async () => {
@@ -858,11 +858,14 @@ export default function App() {
             }
         };
         bootstrapAsync();
+   
 
         if (Platform.OS == 'android') {     // needs to remove this condition after ios setup
-            _initializeOneSignal();
-            _codePush();
+           
+           
         }
+        _initializeOneSignal();
+        _codePush();
 
 
     }, []);
