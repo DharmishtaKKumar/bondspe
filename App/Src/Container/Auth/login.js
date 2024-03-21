@@ -214,6 +214,7 @@ export default function Login(props) {
                                 Register
                             </Text>
                         </TouchableOpacity>
+                        <Text>Code push testing</Text>
                     </View>
                 </View>
             </KeyboardAvoidingView>

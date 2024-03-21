@@ -25,6 +25,8 @@ linkage = ENV['USE_FRAMEWORKS']
 if linkage != nil
   Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
   use_frameworks! :linkage => linkage.to_sym
+  `use_frameworks! :linkage => :static`
+  $RNFirebaseAsStaticFramework = true
 end
 
 target 'IndexFundSahiHai' do
@@ -48,6 +50,8 @@ target 'IndexFundSahiHai' do
   pod 'FirebaseInstallations', :modular_headers => true
   pod 'GoogleDataTransport', :modular_headers => true
   pod 'nanopb', :modular_headers => true
+  pod 'FirebaseCrashlytics'
+
 
   use_react_native!(
     :path => config[:reactNativePath],
