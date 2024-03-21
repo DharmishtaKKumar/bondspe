@@ -14,8 +14,8 @@ import Orientation from 'react-native-orientation-locker';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
 import NetInfo from '@react-native-community/netinfo';
 import Toast from 'react-native-toast-message';
-// import { OneSignal } from 'react-native-onesignal';
-import crashlytics from '@react-native-firebase/crashlytics';
+import { OneSignal } from 'react-native-onesignal';
+// import crashlytics from '@react-native-firebase/crashlytics';
 
 
 // manual import
@@ -64,7 +64,7 @@ export default function Home() {
             setPageLoadingStatus(true);
             _getInitialHomeData();
             _signupProgress();      // initial get signup progress data
-            // _getNotificationId();
+            _getNotificationId();
             // crashlytics().crash();
         })
         return subscribe;
@@ -254,13 +254,13 @@ export default function Home() {
     }
 
     // Player Id from One signal
-    // const _getNotificationId = async () => {
-    //     let permission = OneSignal.Notifications.hasPermission();
-    //     let device_id = await OneSignal.User.pushSubscription.getPushSubscriptionId();
-    //     if (permission === true) {
-    //         _saveNotificationId(device_id);
-    //     };
-    // };
+    const _getNotificationId = async () => {
+        let permission = OneSignal.Notifications.hasPermission();
+        let device_id = await OneSignal.User.pushSubscription.getPushSubscriptionId();
+        if (permission === true) {
+            _saveNotificationId(device_id);
+        };
+    };
 
 
     // API - save notification id

@@ -1301,6 +1301,7 @@ DEPENDENCIES:
   - FBReactNativeSpec (from `../node_modules/react-native/React/FBReactNativeSpec`)
   - FirebaseCore
   - FirebaseCoreExtension
+  - FirebaseCrashlytics
   - FirebaseInstallations
   - FirebaseSessions
   - glog (from `../node_modules/react-native/third-party-podspecs/glog.podspec`)
@@ -1660,6 +1661,6 @@ SPEC CHECKSUMS:
   VisionCamera: 4b98b273902ac18491bb68481b6601f1f0da0f2d
   Yoga: 9e6a04eacbd94f97d94577017e9f23b3ab41cf6c
 
-PODFILE CHECKSUM: bef430a9396b88151901e253eb28abf6ad0fdc9b
+PODFILE CHECKSUM: 31d2aaa1f985c4bf6e306f2cc76ce8a0eeddc224
 
 COCOAPODS: 1.14.3

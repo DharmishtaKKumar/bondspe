@@ -833,7 +833,7 @@ export default function App() {
     }
 
 
-    Sentry.nativeCrash();     // intentionally making an error
+    // Sentry.nativeCrash();     // intentionally making an error
 
     // initializing onesignal
     const _initializeOneSignal = async () => {
@@ -876,9 +876,8 @@ export default function App() {
         bootstrapAsync();
    
 
-        if (Platform.OS == 'android') {     // needs to remove this condition after ios setup
-           
-           
+        if (Platform.OS == 'android') {     // needs to remove this condition after ios setup 
+            
         }
         _initializeOneSignal();
         _codePush();
