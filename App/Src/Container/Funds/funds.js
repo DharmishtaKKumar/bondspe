@@ -71,7 +71,7 @@ function Funds(props) {
             setApiLoading(true);
             setPageNum(1);
             _getAMCfilterData();
-             crashlytics().crash();
+            //  crashlytics().crash();
         });
 
         // Return the function to unsubscribe from the event so it gets removed on unmount

@@ -75,7 +75,7 @@ function AmountTextInput(props) {
                     </Text>
                 }
 
-                <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter, Styles.spaceBetween]}>
+                <View style={[Styles.row, Styles.flexOne, Styles.height48, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingTop4]}>
                     <TextInput value={value}
                         ref={props.inputRef}
                         keyboardType={props.keyboardType && props.keyboardType}
@@ -85,8 +85,8 @@ function AmountTextInput(props) {
                         placeholder={props.placeHolder && props.placeHolder}
                         autoCorrect={false}
                         spellCheck={false}
-                        style={[, Styles.colorBlack, Styles.height48, Styles.flexOne,
-                            (props.type == 1) ? [Styles.poppinsMedium, Styles.fontSize18, Styles.lineHeight24, Styles.justifyCenter] : [Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20]
+                        style={[Styles.colorBlack, Styles.height48, Styles.flexOne,
+                        (props.type == 1) ? [Styles.height48, Styles.poppinsMedium, Styles.fontSize18, Styles.lineHeight20, Styles.justifyCenter] : [Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20]
                         ]}
                         onSubmitEditing={props.onSubmitEditing}
                         selectionColor={COLORS.LAVENDER_GREY}

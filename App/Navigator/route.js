@@ -90,12 +90,12 @@ export const toastConfig = {
             <BaseToast {...props}
                 style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorRed, Styles.borderRightColorRed]}
                 contentContainerStyle={[Styles.backgroundColorToastRed, Styles.paddingVertical8]}
-                text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.interMedium]}
+                text1Style={[Styles.fontSize12,Styles.lineHeight16, Styles.colorWhite, Styles.interRegular, {fontFamily: 'Inter-Medium', fontWeight: '500'}]}
                 text1NumberOfLines={10}
                 renderTrailingIcon={() =>
                     <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.borderTopRightRadius8, Styles.borderBottomRightRadius8, Styles.backgroundColorToastRed]}>
                         <Icon name={'close'}
-                            size={CONSTANTS.Width24}
+                            size={CONSTANTS.Width20}
                             color={COLORS.WHITE} />
                     </View>
                 } />
@@ -817,19 +817,18 @@ export default function App() {
     }
 
 
-    Sentry.nativeCrash();     // intentionally making an error
+    // Sentry.nativeCrash();     // intentionally making an error
 
     // initializing onesignal
     const _initializeOneSignal = async () => {
         await OneSignal.initialize(Config.ONESIGNAL_APPID);
         await OneSignal.Notifications.requestPermission(true);
-        OneSignal.Notifications.addEventListener('click', (event) => {
-            console.log('OneSignal: notification clicked:', event);
-        });
+        // OneSignal.Notifications.addEventListener('click', (event) => {
+        //     console.log('OneSignal: notification clicked:', event);
+        // });
     }
 
     useEffect(() => {
-        console.log('updation api ');
         _getUpdateStatus();
     }, []);
 

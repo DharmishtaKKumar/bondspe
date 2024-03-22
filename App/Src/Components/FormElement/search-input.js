@@ -58,17 +58,21 @@ export default function SearchInput(props) {
                                     selectionColor={COLORS.LAVENDER_GREY}
                                     placeholderTextColor={COLORS.LAVENDER_GREY}
                                     cursorColor={COLORS.PRIMARY_COLOR}
-                                    style={[Styles.height56, Styles.poppinsRegular, Styles.fontSize14, Styles.paddingLeft16, Styles.colorBlack, { width: '80%', textAlign:'justify'}]} />
+                                    style={[Styles.height56, Styles.poppinsRegular, Styles.fontSize14, Styles.paddingLeft16,  Styles.colorBlack, { width: '82%', textAlign:'justify'}]} />
                             
-                                <View style={[Styles.marginLeft161]}>
+                                <View>
                                     {
                                         (props.value != null && props.value.length != 0) &&
                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                hitSlop={{
+                                                    bottom: 10, left: 10,
+                                                    right: 10, top: 10
+                                                }}
                                                 onPress={() => _handleQuery('', true)}>
                                                 <Icon name={'close'}
                                                     size={CONSTANTS.Width24}
                                                     color={COLORS.BLACK}
-                                                    style={[Styles.flexOne, Styles.marginLeft16]} />
+                                                    style={[Styles.flexOne, Styles.marginLeft8, Styles.marginRight8]} />
                                             </TouchableOpacity>
                                     }
                                 </View>

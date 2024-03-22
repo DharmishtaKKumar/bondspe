@@ -6,15 +6,15 @@
     Version:V1.1
 */
 
-import React, { createRef, useEffect, useRef, useState } from 'react';
+import React, { createRef, useEffect, useRef, useState, memo } from 'react';
 import { View, Text, TextInput, TouchableOpacity, Keyboard } from 'react-native';
-
 
 // Manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 
-export default function OTPInput(props) {
 
+export default memo(OTPInput);
+function OTPInput(props) {
 
     // UseState variables
     const [value, setValue] = useState('');
@@ -56,9 +56,6 @@ export default function OTPInput(props) {
     }, [props.onFocus]);
 
 
-
-
-
     //Call back for values
     useEffect(() => {
 
@@ -73,13 +70,13 @@ export default function OTPInput(props) {
         } else {
             props.onChangeOTP(false, value);
         }
-    }, [value])
+    }, [value]);
 
     useEffect(() => {
         if (props.pinInvalid) {
             setValue("")
         }
-    }, [props.pinInvalid])
+    }, [props.pinInvalid]);
 
     // Focus on click
     function _focusFields() {
@@ -88,6 +85,10 @@ export default function OTPInput(props) {
             setSelected(1);
         } else if (value.length == 4) {
             setSelected(4);
+            // TODO
+            inputRef.current.blur();
+            inputRef.current.focus();
+
         } else {
             setSelected(value.length + 1);
         }

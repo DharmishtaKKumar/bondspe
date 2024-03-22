@@ -32,7 +32,7 @@ export default function PhoneTextInput(props) {
             }
 
             {/* text input */}
-            <View style={[Styles.row, Styles.borderWidth1, Styles.borderRadius12, Styles.paddingHorizontal14, (focusId == id) ? Styles.borderColorBlue : Styles.borderColorGrey]}>
+            <View style={[Styles.row, Styles.borderWidth1, Styles.height52, Styles.borderRadius12, Styles.paddingHorizontal14, (focusId == id) ? Styles.borderColorBlue : Styles.borderColorGrey]}>
                 {/* country code */}
                 <View style={[Styles.row, Styles.alignItemsCenter]}>
                     <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.colorBlack, Styles.lineHeight20, Styles.paddingRight8]}>
@@ -42,28 +42,30 @@ export default function PhoneTextInput(props) {
                         <View style={[Styles.height24, Styles.backgroundColorLevenderGrey, Styles.width1]} />
                     </View>
                 </View>
-                <TextInput style={[Styles.flexOne, Styles.poppinsRegular, Styles.fontSize14, Styles.colorBlack, Styles.paddingLeft8, Styles.alignItemsCenter, Styles.height52]}
-                    placeholder={placeholder}
-                    autoCorrect={false}
-                    spellCheck={false}
-                    value={value}
-                    allowFontScaling={false}
-                    editable={editable != undefined ? editable : true}
-                    ref={inputRef}
-                    returnKeyType={returnKeyType != undefined ? returnKeyType : 'done'}
-                    keyboardType={keyboardType != undefined ? keyboardType : 'default'}
-                    autoComplete='off'
-                    autoCompleteType='off'
-                    autoFocus={false}
-                    maxLength={10}
-                    onChangeText={onChangeText}
-                    onSubmitEditing={onSubmitEditing}
-                    selectionColor={COLORS.LAVENDER_GREY}
-                    placeholderTextColor={COLORS.LAVENDER_GREY}
-                    cursorColor={COLORS.LAVENDER_GREY}
-                    onFocus={() => onFocus(id)}
-                    onBlur={onBlur()}
-                />
+                <View style={[Styles.flexOne, Styles.height52]}>
+                    <TextInput style={[Styles.flexOne, Styles.poppinsRegular, Styles.fontSize14, Styles.colorBlack, Styles.paddingLeft8, Styles.alignItemsCenter, Styles.height48, { lineHeight: 19 }]}
+                        placeholder={placeholder}
+                        autoCorrect={false}
+                        spellCheck={false}
+                        value={value}
+                        allowFontScaling={false}
+                        editable={editable != undefined ? editable : true}
+                        ref={inputRef}
+                        returnKeyType={returnKeyType != undefined ? returnKeyType : 'done'}
+                        keyboardType={keyboardType != undefined ? keyboardType : 'default'}
+                        autoComplete='off'
+                        autoCompleteType='off'
+                        autoFocus={false}
+                        maxLength={10}
+                        onChangeText={onChangeText}
+                        onSubmitEditing={onSubmitEditing}
+                        selectionColor={COLORS.LAVENDER_GREY}
+                        placeholderTextColor={COLORS.LAVENDER_GREY}
+                        cursorColor={COLORS.BLACK}
+                        onFocus={() => onFocus(id)}
+                        onBlur={onBlur()}
+                    />
+                </View>
             </View>
 
             {/* error */}
@@ -73,7 +75,7 @@ export default function PhoneTextInput(props) {
                     {
                         (error != undefined && error.length != 0) &&
                         <View>
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24,Styles.colorRed]}
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorRed]}
                                 numberOfLines={1}>
                                 {'* '}{error}
                             </Text>

@@ -90,10 +90,14 @@ function FundDetail(props) {
     }, []);
 
     // temp useState
-    useEffect(() => {
-        console.log('stepUpSip ::=>', stepUpSip);
-    }, [stepUpSip]);
+    // useEffect(() => {
+    //     console.log('stepUpSip ::=>', stepUpSip);
+    // }, [stepUpSip]);
 
+
+    useEffect(() => {
+        console.log('lump', lumpsum);
+    }, [lumpsum])
 
     // get initial fund performance data
     useEffect(() => {
@@ -266,7 +270,8 @@ function FundDetail(props) {
                 }
 
                 if (response.data.min_investment?.min_invest != undefined) {
-                    setLumpsum(fundData.min_investment?.min_invest);
+                    // setLumpsum(fundData.min_investment?.min_invest);
+                    { console.log('fundData.min_investment?.min_invest', fundData.min_investment.min_invest) }
                 }
             }
             setScreenLoading(false);
@@ -542,7 +547,7 @@ function FundDetail(props) {
                                         <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, { paddingLeft: 80 }]}>
                                             <Chip name={fundData.option_name}
                                                 disabled={true} />
-                                                {console.log('fundData.option_name', fundData.option_name)}
+                                            {console.log('fundData.option_name', fundData.option_name)}
                                             <View style={[Styles.marginLeft8]}>
                                                 <Chip name={fundData.asset_category}
                                                     disabled={true} />

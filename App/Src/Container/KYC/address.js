@@ -64,7 +64,6 @@ export default function Address(props) {
     const [userGeneralData, setUserGeneralData] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
     const [indianTaxPayer, setIndianTaxPayer] = useState(true);
-    console.log('indianTaxPayer', indianTaxPayer);
 
     // useState variables for address 
     const [taxPayingCountryId, setTaxPayingCountryId] = useState('');
@@ -136,7 +135,6 @@ export default function Address(props) {
         setKycComplaint(SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant);
         setTaxPayingCountryId(SIGNUP_PROGRESS_DATA.kyc_data.tax_country_id);
         setIndianTaxPayer(SIGNUP_PROGRESS_DATA.kyc_data.is_indian_tax_payer);
-        console.log('SIGNUP_PROGRESS_DATA.kyc_data.tax_country_id', SIGNUP_PROGRESS_DATA.kyc_data.tax_country_id);
         // if (SIGNUP_PROGRESS_DATA.kyc_data.country != 'India') {
         //     setCorresCountry(SIGNUP_PROGRESS_DATA.kyc_data.country_code);
         // } else {
@@ -724,7 +722,7 @@ export default function Address(props) {
         };
         try {
             let response = await Service(is_get, api, params);
-            console.log('jndcjdsnbc', response, params);
+            console.log('response', response, params);
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
                 navigation.navigate('bankDetail', { status: isKycComplaint });

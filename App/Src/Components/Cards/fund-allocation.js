@@ -18,12 +18,10 @@ function FundAllocationCard(props) {
 
     const [data, setData] = useState(props.data);
     const [type, setType] = useState(props.type);
-    const [aliasName, setAliasName] = useState(props.alias);
-
+    const [chartDetails, setChartDetails] = useState(props.chart);
 
     useEffect(() => {
         setData(props.data);
-        console.log('data', data);
     }, [props.data])
 
     return (
@@ -50,19 +48,33 @@ function FundAllocationCard(props) {
             </View>
 
             {/* progressBar wrapper */}
-            <View style={[Styles.row, Styles.height40, Styles.borderRadius12, Styles.overFlow, Styles.marginTop4]}>
-                {data.map((item, index) => {
-                    let item_width = (item.allocation) ? item.allocation : item.percentage;
-                    let item_color = (item.colour) ? item.colour : item.color;
+            {(props.type != 3) ?
+                <View style={[Styles.row, Styles.height40, Styles.borderRadius12, Styles.overFlow, Styles.marginTop4]}>
+                    {chartDetails.map((item, index) => {
+                        let item_width = (item.allocation) ? item.allocation : item.percentage;
+                        let item_color = (item.colour) ? item.colour : item.color;
 
-                    return (
-                        <View style={[Styles.height40, { width: `${item_width}%`, backgroundColor: item_color }]}
-                            key={index} />
-                    )
-                }
-                )
-                }
-            </View>
+                        return (
+                            <View style={[Styles.height40, { width: `${item_width}%`, backgroundColor: item_color }]}
+                                key={index} />
+                        )
+                    })
+                    }
+                </View>
+                :
+                <View style={[Styles.row, Styles.height40, Styles.borderRadius12, Styles.overFlow, Styles.marginTop4]}>
+                    {data.map((item, index) => {
+                        let item_width = (item.allocation) ? item.allocation : item.percentage;
+                        let item_color = (item.colour) ? item.colour : item.color;
+
+                        return (
+                            <View style={[Styles.height40, { width: `${item_width}%`, backgroundColor: item_color }]}
+                                key={index} />
+                        )
+                    })
+                    }
+                </View>
+            }
 
             {/* progress Item list */}
             {
@@ -78,14 +90,12 @@ function FundAllocationCard(props) {
                         </View>
 
                         <View style={[Styles.overFlow]}>
-                            {data.map((item, index) => {
-                                console.log('itemmm', item);
+                            {chartDetails.map((item, index) => {
                                 let item_allocation = (item.allocation) ? item.allocation : item.percentage;
                                 let item_color = (item.colour) ? item.colour : item.color;
                                 let item_label = (item.label) ? item.label : item.asset_class;
-                                console.log('item_label', item_label);
                                 return (
-                                    <View style={[Styles.row, Styles.spaceBetween, (index == data.length - 1) ? Styles.marginTop8 : Styles.marginVertical8, Styles.alignItemsCenter]}
+                                    <View style={[Styles.row, Styles.spaceBetween, (index == chartDetails.length - 1) ? Styles.marginTop8 : Styles.marginVertical8, Styles.alignItemsCenter]}
                                         key={index}>
                                         {/* legend and label */}
                                         <View style={[Styles.flexSeven, Styles.row, Styles.flexSeven, Styles.height24]}>
@@ -93,7 +103,7 @@ function FundAllocationCard(props) {
                                                 <View style={[Styles.heightWidth10, Styles.borderRadius24, { backgroundColor: item_color }]} />
                                             </View>
                                             <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack]}>
-                                                {aliasName}
+                                                {item_label}
                                             </Text>
                                         </View>
 

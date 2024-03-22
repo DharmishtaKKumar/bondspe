@@ -8,7 +8,7 @@
 */
 
 import React, { useState, useEffect, useContext, createRef } from 'react';
-import { KeyboardAvoidingView, ScrollView, View, Text, TouchableOpacity, Keyboard, Platform } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, View, Text, TouchableOpacity, Linking, Keyboard, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import EncryptedStorage from 'react-native-encrypted-storage';
@@ -239,7 +239,12 @@ export default function VerifyOtp(props) {
                     {/* terms */}
                     <View style={[Styles.alignItemsCenter, Styles.paddingTop20]}>
                         <Text style={[Styles.width273, Styles.textAlignLeft, Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
-                            I agree to the terms and conditions and privacy policy by verifying the OTP.
+                            *I agree to the{' '}
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorBlue, Styles.underLine]}
+                                onPress={() => Linking.openURL('https://indexfundssahihai.com/terms')}>
+                                terms and conditions.
+                            </Text>
+                            {' '}and privacy policy by verifying the OTP.
                         </Text>
                     </View>
 

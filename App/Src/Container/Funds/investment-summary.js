@@ -117,6 +117,7 @@ export default function InvestmentSummary(props) {
     const [isReInvest, setIsReInvestStatus] = useState(props.route.params.is_invest_more == true ? 'REINVEST' : null);
     const [showOrderSuccessModal, setOrderSuccessModalStatus] = useState(false);
 
+    // console.log('lumosum', props.route.params);
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -147,6 +148,7 @@ export default function InvestmentSummary(props) {
         if (type === 'MF') {
             setSip(props.route.params.sip ? String(props.route.params.sip) : '');
             setLumpsum(props.route.params.lumpsum ? String(props.route.params.lumpsum) : '');
+            console.log('lumosum', lumpsum);
         }
         // setData(props.route.params.data);
 
