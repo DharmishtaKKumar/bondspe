@@ -8,16 +8,22 @@
 */
 
 import React from 'react';
-import { View, TextInput, Text } from 'react-native';
+import { View, TextInput, Text, TouchableOpacity } from 'react-native';
 
 // manual import
-import { COLORS, Styles } from '../../../Theme';
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 
 
 export default function PhoneTextInput(props) {
 
     // common props for text input
-    let { id, label, value, placeholder, onChangeText, onSubmitEditing, editable, returnKeyType, keyboardType, onFocus = () => { }, onBlur = () => { }, selectionColor, error, focusId, inputRef } = { ...props };
+    let { id, label, value, placeholder, onChangeText, onSubmitEditing, editable, returnKeyType, keyboardType, onFocus = () => { }, onBlur = () => { }, selectionColor, error, focusId, inputRef, inputButton, buttonType, disableButton } = { ...props };
+
+
+    // handle send otp
+    function _handleSendOtp() {
+        props.onSendOtp(buttonType);
+    }
 
     return (
         <View>
@@ -35,15 +41,16 @@ export default function PhoneTextInput(props) {
             <View style={[Styles.row, Styles.borderWidth1, Styles.height52, Styles.borderRadius12, Styles.paddingHorizontal14, (focusId == id) ? Styles.borderColorBlue : Styles.borderColorGrey]}>
                 {/* country code */}
                 <View style={[Styles.row, Styles.alignItemsCenter]}>
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.colorBlack, Styles.lineHeight20, Styles.paddingRight8]}>
-                        +91
-                    </Text>
+                    <TextInput style={[Styles.poppinsRegular, Styles.fontSize14, Styles.colorBlack, Styles.paddingRight8, Styles.lineHeight20]}
+                        value={'+91'}
+                        editable={false}
+                    />
                     <View>
                         <View style={[Styles.height24, Styles.backgroundColorLevenderGrey, Styles.width1]} />
                     </View>
                 </View>
                 <View style={[Styles.flexOne, Styles.height52]}>
-                    <TextInput style={[Styles.flexOne, Styles.poppinsRegular, Styles.fontSize14, Styles.colorBlack, Styles.paddingLeft8, Styles.alignItemsCenter, Styles.height48, { lineHeight: 19 }]}
+                    <TextInput style={[Styles.flexOne, Styles.poppinsRegular, Styles.fontSize14, Styles.colorBlack, Styles.paddingLeft8, Styles.alignItemsCenter, Styles.height48, { lineHeight: 20 }]}
                         placeholder={placeholder}
                         autoCorrect={false}
                         spellCheck={false}
@@ -66,6 +73,17 @@ export default function PhoneTextInput(props) {
                         onBlur={onBlur()}
                     />
                 </View>
+
+                {
+                    (inputButton) &&
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        disabled={disableButton}
+                        onPress={_handleSendOtp}
+                        style={[Styles.justifyCenter]}>
+                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue,
+                        Styles.borderBottomWidth1, Styles.borderColorBlue]}>{(buttonType == 1) ? 'Send OTP' : 'Edit'}</Text>
+                    </TouchableOpacity>
+                }
             </View>
 
             {/* error */}
@@ -86,4 +104,13 @@ export default function PhoneTextInput(props) {
 
         </View>
     )
+}
+
+PhoneTextInput.defaultProps = {
+    disableButton: false,
+    validInput: false,
+    inputButton: false,
+    buttonType: 1,
+    approxInput: false,
+    approxValue: 0
 }

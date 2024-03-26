@@ -11,6 +11,7 @@ import { View, Text, Image, TouchableOpacity, ScrollView, ActivityIndicator } fr
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import LinearGradient from "react-native-linear-gradient";
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useSelector } from 'react-redux';
 
 //manual imports
 import { Store } from "../../../Store";
@@ -21,6 +22,10 @@ import { Statusbar } from "../../Components/Banner";
 import { UpdatePhoneModal } from "../Other";
 
 export default function Profile(props) {
+
+
+    // useSelector variable
+    const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
 
     //navigation 
     const navigation = useNavigation();
@@ -184,17 +189,23 @@ export default function Profile(props) {
                                         </View>
                                     </View>
 
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        style={[Styles.marginTop4]}
-                                        onPress={() => _handleUpdatePhone(true)}>
+                                    {
+                                        (SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED') &&
+                                        <View>
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                style={[Styles.marginTop4]}
+                                                onPress={() => _handleUpdatePhone(true)}>
 
-                                        <View style={[Styles.paddingTop6]}>
-                                            <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlue]}>
-                                                Edit
-                                            </Text>
-                                            <View style={[Styles.borderBottomWidth1, Styles.borderColorBlue]} />
+                                                <View style={[Styles.paddingTop6]}>
+                                                    <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlue]}>
+                                                        Edit
+                                                    </Text>
+                                                    <View style={[Styles.borderBottomWidth1, Styles.borderColorBlue]} />
+                                                </View>
+                                            </TouchableOpacity>
                                         </View>
-                                    </TouchableOpacity>
+                                    }
+
                                 </View>
 
 

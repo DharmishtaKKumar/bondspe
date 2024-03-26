@@ -295,7 +295,7 @@ export default function IpvScreen(props) {
             <ScrollView bounces={false}
                 overScrollMode={'never'}
                 keyboardShouldPersistTaps={'always'}
-                style={[Styles.flexOne]}
+                style={[Styles.flexOne, (showFullScreen == true) && [Styles.paddingBottom16,]]}
                 contentContainerStyle={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
                 showsVerticalScrollIndicator={false}>
 

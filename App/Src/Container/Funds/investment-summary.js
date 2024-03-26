@@ -117,7 +117,7 @@ export default function InvestmentSummary(props) {
     const [isReInvest, setIsReInvestStatus] = useState(props.route.params.is_invest_more == true ? 'REINVEST' : null);
     const [showOrderSuccessModal, setOrderSuccessModalStatus] = useState(false);
 
-    // console.log('lumosum', props.route.params);
+    // console.log('props.route.params ====', props.route.params, props.route.params.lumpsum);
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -148,7 +148,6 @@ export default function InvestmentSummary(props) {
         if (type === 'MF') {
             setSip(props.route.params.sip ? String(props.route.params.sip) : '');
             setLumpsum(props.route.params.lumpsum ? String(props.route.params.lumpsum) : '');
-            console.log('lumosum', lumpsum);
         }
         // setData(props.route.params.data);
 
@@ -866,12 +865,21 @@ export default function InvestmentSummary(props) {
                                         {
                                             (type == 'MF') &&
                                             <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, Styles.paddingLeft70]}>
-                                                <Chip name={summaryData.option_name}
-                                                    disabled={true} />
-                                                <View style={[Styles.marginLeft8]}>
-                                                    <Chip name={summaryData.scheme_category}
-                                                        disabled={true} />
-                                                </View>
+                                                {
+                                                    (summaryData.option_name != null) &&
+                                                    <View style={[Styles.marginRight8]}>
+                                                        <Chip name={summaryData.option_name}
+                                                            disabled={true} />
+                                                    </View>
+                                                }
+                                                {
+                                                    (summaryData.scheme_category != null) &&
+                                                    <View>
+                                                        <Chip name={summaryData.scheme_category}
+                                                            disabled={true} />
+                                                    </View>
+                                                }
+
                                             </View>
                                         }
 
@@ -1108,7 +1116,7 @@ export default function InvestmentSummary(props) {
                     (showOrderSuccessModal) &&
                     <OrderStatusModal type={6}
                         show={showOrderSuccessModal}
-                        date={sipDate} 
+                        date={sipDate}
                         suffixe={suffixes}
                         onClose={_handelSuccessModal} />
                 }

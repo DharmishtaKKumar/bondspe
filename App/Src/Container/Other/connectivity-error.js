@@ -99,7 +99,7 @@ export default function ConnectivityError(props) {
                         style={[Styles.width328, Styles.height158]}
                         resizeMode="contain" />
                     <View style={[Styles.paddingTop24]}>
-                        <Text style={[Styles.fontSize18, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack, Styles.textAlignCenter]}
+                        <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack, Styles.textAlignCenter]}
                             numberOfLines={1}>
                             No Internet connection !
                         </Text>
@@ -116,7 +116,7 @@ export default function ConnectivityError(props) {
                         <ActivityIndicator color={COLORS.WHITE} size={'small'} />
                         :
                         <View style={[Styles.backgroundColorBlue, Styles.center, Styles.paddingHorizontal16, Styles.marginTop16, Styles.borderRadius24]} >
-                            <PrimaryButton label={"Update"}
+                            <PrimaryButton label={"Retry"}
                                 disabled={loading}
                                 onPress={() => _tryAgain()} />
                         </View>

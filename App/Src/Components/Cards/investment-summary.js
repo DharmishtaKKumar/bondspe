@@ -73,7 +73,7 @@ function InvestmentSummaryCard(props) {
                                 Returns
                             </Text>
                             <Icon name={'returns-grow'}
-                                color={(Number(data?.returns_percentage) > 0) ? COLORS.GREEN : COLORS.TOMATO_RED}
+                                color={(Number(data?.returns_percentage) >= 0) ? COLORS.GREEN : COLORS.TOMATO_RED}
                                 style={[Styles.fontSize24, Styles.paddingLeft2]} />
                         </View>
 

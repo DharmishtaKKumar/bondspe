@@ -20,7 +20,7 @@ export default function CustomTextInput(props) {
         props.onSendOtp(buttonType);
     }
 
-    let { id, label, value, placeholder, onChangeText, onSubmitEditing, editable, autoFocus, returnKeyType, keyboardType, secureTextEntry, autoCompleteType, autoCapitalize, maxLength, onFocus = () => { }, onBlur = () => { }, error, focusId, inputRef, validInput, inputButton, buttonType, disableButton, approxInput, approxValue } = { ...props };
+    let { id, label, value, placeholder, onChangeText, onSubmitEditing, editable, autoFocus, returnKeyType, keyboardType, secureTextEntry, autoCompleteType, caretHidden, autoCapitalize, maxLength, onFocus = () => { }, onBlur = () => { }, error, focusId, inputRef, validInput, inputButton, buttonType, disableButton, approxInput, approxValue } = { ...props };
 
     return (
         <Fragment>
@@ -52,6 +52,7 @@ export default function CustomTextInput(props) {
                     autoCompleteType={autoCompleteType}
                     importantForAutofill={'no'}
                     autoFocus={autoFocus}
+                    caretHidden={caretHidden}
                     textAlignVertical={props.multiline == true ? 'top' : 'center'}
                     placeholder={placeholder}
                     onChangeText={onChangeText}

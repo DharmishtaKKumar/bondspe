@@ -65,11 +65,11 @@ const VideoCard = (props, tempref) => {
 
     // Handle - switch between fullScreen
     const _toggleFullScreen = (status) => {
-        if (fullScreen) {
-            Orientation.lockToPortrait();
-        } else {
-            Orientation.lockToLandscape();
-        }
+        // if (fullScreen) {
+        //     // Orientation.lockToPortrait();
+        // } else {
+        //     // Orientation.lockToLandscape();
+        // }
         console.log('full-screen stat ||', status);
         if (props.onChangeFullScreen) {
             props.onChangeFullScreen(status);

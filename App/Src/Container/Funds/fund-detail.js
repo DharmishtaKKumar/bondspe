@@ -95,9 +95,9 @@ function FundDetail(props) {
     // }, [stepUpSip]);
 
 
-    useEffect(() => {
-        console.log('lump', lumpsum);
-    }, [lumpsum])
+    // useEffect(() => {
+    //     console.log('lump', lumpsum);
+    // }, [lumpsum])
 
     // get initial fund performance data
     useEffect(() => {
@@ -270,8 +270,8 @@ function FundDetail(props) {
                 }
 
                 if (response.data.min_investment?.min_invest != undefined) {
-                    // setLumpsum(fundData.min_investment?.min_invest);
-                    { console.log('fundData.min_investment?.min_invest', fundData.min_investment.min_invest) }
+                    setLumpsum(response.data.min_investment?.min_invest);
+                   
                 }
             }
             setScreenLoading(false);
@@ -545,13 +545,21 @@ function FundDetail(props) {
                                         </View>
 
                                         <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, { paddingLeft: 80 }]}>
-                                            <Chip name={fundData.option_name}
-                                                disabled={true} />
-                                            {console.log('fundData.option_name', fundData.option_name)}
-                                            <View style={[Styles.marginLeft8]}>
-                                                <Chip name={fundData.asset_category}
-                                                    disabled={true} />
-                                            </View>
+                                            {
+                                                (fundData.option_name != null) &&
+                                                <View style={[Styles.marginRight8]}>
+                                                    <Chip name={fundData.option_name}
+                                                        disabled={true} />
+                                                </View>
+                                            }
+                                            {
+                                                (fundData.asset_category != null) &&
+                                                <View>
+                                                    <Chip name={fundData.asset_category}
+                                                        disabled={true} />
+                                                </View>
+                                            }
+
                                         </View>
                                     </View>
                                 </View>

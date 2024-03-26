@@ -137,7 +137,7 @@ export default function AccountSettings() {
             setConfirmPinError('Please re-enter the new PIN for confirmation.');
             return false;
         } else if (newPin != confirmPin) {
-            setConfirmPinError('The confirmed pin does not match with new pin.Check and retry again.');
+            setConfirmPinError('The confirmed pin does not match with new pin.');
             return false;
         }
         return true;

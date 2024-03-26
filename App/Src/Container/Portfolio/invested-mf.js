@@ -180,12 +180,23 @@ export default function InvestedMf(props) {
                                     </View>
 
                                     <View style={[Styles.row, Styles.marginVertical8, Styles.paddingLeft62]}>
-                                        <Chip name={'Equity '}
-                                            disabled={true} />
-                                        <View style={[Styles.marginLeft8]}>
-                                            <Chip name={'Small cap'}
-                                                disabled={true} />
-                                        </View>
+                                  
+                                        {
+                                            (fundSummary.option_name != null) &&
+                                            <View style={[Styles.marginRight8]}>
+                                                <Chip name={fundSummary.option_name}
+                                                    disabled={true} />
+                                            </View>
+                                        }
+
+                                        {
+                                            (fundSummary.asset_category != null) &&
+                                            <View>
+                                                <Chip name={fundSummary.asset_category}
+                                                    disabled={true} />
+                                            </View>
+                                        }
+
                                     </View>
                                 </View>
 
