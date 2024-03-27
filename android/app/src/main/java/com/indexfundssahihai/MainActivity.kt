@@ -1,4 +1,4 @@
-package com.index_funds
+package com.indexfundssahihai
 
 import expo.modules.ReactActivityDelegateWrapper
 import com.facebook.react.ReactActivity
@@ -51,7 +51,7 @@ class MainActivity : ReactActivity() {
     sendBroadcast(intent)
   }
 
-  override fun getMainComponentName(): String = "Index Fund Sahi Hai"
+  override fun getMainComponentName(): String = "Index Funds Sahi Hai"
 
   /**
    * Returns the instance of the [ReactActivityDelegate]. We use [DefaultReactActivityDelegate]

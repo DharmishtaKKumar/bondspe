@@ -29,7 +29,7 @@ if linkage != nil
   $RNFirebaseAsStaticFramework = true
 end
 
-target 'IndexFundSahiHai' do
+target 'IndexFundsSahiHai' do
   use_expo_modules!
 	  post_integrate do |installer|
 	    begin
@@ -67,7 +67,7 @@ target 'IndexFundSahiHai' do
   
   pod 'react-native-config/Extension', :path => '../node_modules/react-native-config'
 
-  target 'IndexFundSahiHaiTests' do
+  target 'IndexFundsSahiHaiTests' do
     inherit! :complete
     # Pods for testing
   end
