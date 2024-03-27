@@ -659,10 +659,10 @@ export default function PersonalDetails(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log('response personal', JSON.stringify(response), params);
+            // console.log('response personal', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
-                console.log('update_signup_progress', update_signup_progress);
+                // console.log('update_signup_progress', update_signup_progress);
                 navigation.navigate('addressDetail', { status: isKycComplaint });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });

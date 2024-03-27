@@ -257,35 +257,36 @@ export default function UpdatePhoneModal(props) {
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
-                style={[Styles.flexGrowOne, Styles.backgroundColorBlur]}
+                style={[Styles.flexOne, Styles.backgroundColorBlur]}
                 keyboardShouldPersistTaps={'always'}>
 
-                <ScrollView style={[Styles.flexOne]}
-                    keyboardShouldPersistTaps={'always'}
-                    bounces={false}
-                    showsVerticalScrollIndicator={false}
-                    contentContainerStyle={[Styles.flexGrowOne]}
-                    overScrollMode={'never'}>
+                {/* close modal */}
+                <TouchableWithoutFeedback>
+                    <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
+                </TouchableWithoutFeedback>
 
-                    {/* close modal */}
-                    <TouchableWithoutFeedback>
-                        <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]} />
-                    </TouchableWithoutFeedback>
 
-                    <View style={[Styles.flexGrowOne, Styles.fullHeight, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                        <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.justifyFlexEnd, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24,]}>
-                            <View style={[Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
-                                <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                    Edit phone number
-                                </Text>
-                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}
-                                    onPress={_goBack}>
-                                    <Icon name={'close'}
-                                        size={CONSTANTS.Width20}
-                                        color={COLORS.BLACK} />
-                                </TouchableOpacity>
-                            </View>
+                <View style={[ Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                    <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.justifyFlexEnd, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
+
+                        <View style={[Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
+                            <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                Edit phone number
+                            </Text>
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}
+                                onPress={_goBack}>
+                                <Icon name={'close'}
+                                    size={CONSTANTS.Width20}
+                                    color={COLORS.BLACK} />
+                            </TouchableOpacity>
+                        </View>
+
+                        <ScrollView showsVerticalScrollIndicator={false}
+                            scrollEnabled={true}
+                            bounces={false}
+                            overScrollMode={'never'}>
+                                
 
                             <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
 
@@ -380,16 +381,17 @@ export default function UpdatePhoneModal(props) {
                                     }
                                 </View>
                             }
-                        </View>
 
-                        <Toast position='bottom'
-                            bottomOffset={20}
-                            config={toastConfig}
-                            autoHide={true}
-                            onPress={() => Toast.hide()} />
-
+                        </ScrollView>
                     </View>
-                </ScrollView>
+
+                    <Toast position='bottom'
+                        bottomOffset={20}
+                        config={toastConfig}
+                        autoHide={true}
+                        onPress={() => Toast.hide()} />
+
+                </View>
             </KeyboardAvoidingView >
         </Modal >
     )

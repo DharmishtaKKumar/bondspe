@@ -2065,11 +2065,14 @@ export default StyleSheet.create({
 	paddingRight8: {
 		...BASE.paddingRight8
 	},
+	paddingRight10: {
+		...BASE.paddingRight10
+	},
 	paddingRight11: {
 		...BASE.paddingRight11
 	},
-	paddingRight10: {
-		...BASE.paddingRight10
+	paddingRight14: {
+		...BASE.paddingRight14
 	},
 	paddingRight16: {
 		...BASE.paddingRight16

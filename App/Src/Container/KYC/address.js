@@ -34,10 +34,6 @@ export default function Address(props) {
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
     const COUNTRY_LIST = useState([...Store.getState().Reducer.COUNTRY_LIST]);
 
-    useEffect(() => {
-        console.log('address details', SIGNUP_PROGRESS_DATA);
-    }, []);
-
 
     // useRef variables
     const countryRef = useRef();

@@ -115,13 +115,13 @@ export default function IpvScreen(props) {
 
     //handling the camera loader
     useEffect(() => {
-        if (cameraLoader == true) {
+        if (cameraLoader == true || loading == true) {
             const backHandler = BackHandler.addEventListener('hardwareBackPress', () => true)
             return () => backHandler.remove();
         } else {
             null
         }
-    }, [cameraLoader]);
+    }, [cameraLoader, loading]);
 
 
 
@@ -205,6 +205,7 @@ export default function IpvScreen(props) {
 
     async function _getPresignedUrl(file) {
         console.log('file ||', file);
+        setLoading(true);
         let get = false;
         let api = 'file/upload';
         let token = null;
@@ -235,10 +236,12 @@ export default function IpvScreen(props) {
                         Toast.show({ type: 'failure', text1: awsResponse.message });
 
                         setApiLoading(false);
+                        setLoading(false);
                     }
                 } catch (err) {
                     Toast.show({ type: 'failure', text1: `File upload failed, try again.` });
                     setApiLoading(false);
+                    setLoading(false);
                 }
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -331,7 +334,7 @@ export default function IpvScreen(props) {
                 }
 
                 {/* video section */}
-                <View style={[Styles.marginTop16, Styles.paddingHorizontal16, (showFullScreen) && [Styles.bottom0, Styles.fullHeight, Styles.fullWidth, Styles.center]]}>
+                <View style={[(showFullScreen) ? [Styles.bottom0, Styles.fullHeight, Styles.fullWidth, Styles.center] : [Styles.paddingHorizontal16, Styles.marginTop16]]}>
                     {
                         ((hasPermission === false) || (device == undefined || device == null)) ?
                             <View style={[Styles.width328, Styles.height336, Styles.center, Styles.backgroundColorDarkGrey]}>

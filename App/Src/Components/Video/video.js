@@ -178,7 +178,7 @@ const VideoCard = (props, tempref) => {
                         </View>
 
                         {/* fullscreen button */}
-                        <View style={[Styles.fullWidth, Styles.position, Styles.top14, Styles.paddingLeft14, Styles.alignItemsFlexStart]}>
+                        <View style={[Styles.fullWidth, Styles.position, Styles.top14, Styles.alignItemsFlexEnd, Styles.paddingRight14]}>
                             <TouchableOpacity
                                 onPress={() => _toggleFullScreen(!fullScreen)}>
                                 <Image source={fullScreen ? require('../../../Assets/images/minimize.png') : require('../../../Assets/images/full-screen.png')}
@@ -214,7 +214,7 @@ const VideoCard = (props, tempref) => {
 
             {
                 ((progress) && (progress?.currentTime != null) && (progress?.seekableDuration != null)) &&
-                <View style={[Styles.fullWidth, Styles.row, Styles.spaceBetween, Styles.positionAbsoluteBottom, Styles.paddingHorizontal8, Styles.alignItemsCenter, !clicked && { backgroundColor: 'rgba(0,0,0,0.3)' }]}>
+                <View style={[Styles.fullWidth,  Styles.row, Styles.spaceBetween, Styles.positionAbsoluteBottom, Styles.paddingHorizontal8, Styles.alignItemsCenter, !clicked && { backgroundColor: 'rgba(0,0,0,0.3)' }, (fullScreen) && [Styles.marginBottom16]]}>
 
                     <View style={[Styles.Width48, Styles.center]}>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight21, Styles.colorWhite]}>

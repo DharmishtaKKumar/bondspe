@@ -196,6 +196,11 @@ export default function DrawerContent({ navigation }) {
                             icon={'reports'} />
                     }
 
+                    {/* risk profiling */}
+                    <DrawerItem label={'Risk profiling'}
+                        navigationId={'personalFinance'}
+                        icon={''} />
+
                     {/* calculator */}
                     <DrawerItem label={'Calculator'}
                         navigationId={'calculator'}
@@ -218,7 +223,7 @@ export default function DrawerContent({ navigation }) {
                         navigationId={'support'}
                         icon={'support'} />
 
-                
+
                     {/* Login / Signup */}
                     {
                         (!logStatus) ?
@@ -237,7 +242,7 @@ export default function DrawerContent({ navigation }) {
 
                     <View>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                         onPress={() => Linking.openURL('https://indexfundssahihai.com/terms')}
+                            onPress={() => Linking.openURL('https://indexfundssahihai.com/terms')}
                             style={[Styles.marginTop58, Styles.marginLeft22]}>
                             <Text style={[Styles.fontSize12, Styles.poppinsRegular, Styles.underLine, Styles.colorSecondaryGrey]}>
                                 Terms & conditions
