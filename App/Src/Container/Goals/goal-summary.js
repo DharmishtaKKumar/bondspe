@@ -142,7 +142,6 @@ export default function GoalSummary(props) {
     async function _getGoalInfo(goalId) {
         try {
             let response = await _getGoalDetail(goalId);
-
             if (response.status_code == 200) {
                 let data = response.data;
                 setGoalData(data);
@@ -368,9 +367,10 @@ export default function GoalSummary(props) {
 
                                         {/* Progress Bar */}
                                         <View style={[Styles.width328, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.center]}>
-                                            <FundAllocationCard data={goalData.graph_data?.allocation}
+                                            <FundAllocationCard chart={goalData.graph_data?.allocation}
                                                 type={1}
                                                 enableHorizontalMargin={true} />
+
                                         </View>
 
                                         {/* fund allocation card */}

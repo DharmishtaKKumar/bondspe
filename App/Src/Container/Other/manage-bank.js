@@ -29,6 +29,8 @@ export default function ManageBank(props) {
     const [screenLoading, setScreenLoading] = useState(true);
     const [data, setData] = useState([]);
 
+
+
     // initial get bank data
     useEffect(() => {
         const unSubscribe = navigation.addListener('focus', () => {
@@ -86,7 +88,7 @@ export default function ManageBank(props) {
                         </View>
 
                         <View style={[Styles.marginHorizontal16, Styles.marginTop16, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
-                            
+
                             <View style={[Styles.row, Styles.spaceBetween]}>
                                 {/* bank name */}
                                 <View>
@@ -102,7 +104,7 @@ export default function ManageBank(props) {
                                 <View>
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                         style={[Styles.column, Styles.paddingTop8]}
-                                        hitSlop= {CONSTANTS.normalHitSlop}
+                                        hitSlop={CONSTANTS.normalHitSlop}
                                         onPress={() => _handleEdit()}>
                                         <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.poppinsMedium, Styles.colorBlue]}>
                                             Edit
@@ -151,13 +153,23 @@ export default function ManageBank(props) {
                                 </View>
                             </View>
 
-                            <View style={[Styles.flexOne, Styles.paddingTop16]}>
-                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
-                                    Joint account
-                                </Text>
-                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                    {data.is_joint_account == true ? 'Yes' : 'No'}
-                                </Text>
+                            <View style={[Styles.row, Styles.paddingTop16]}>
+                                <View style={[Styles.flexOne]}>
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
+                                        Joint account
+                                    </Text>
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
+                                        {data.is_joint_account == true ? 'Yes' : 'No'}
+                                    </Text>
+                                </View>
+                                <View style={[Styles.flexOne]}>
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
+                                        Autopay ID
+                                    </Text>
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
+                                        {data.autopay_id ? data.autopay_id : '-'}
+                                    </Text>
+                                </View>
                             </View>
 
                         </View>

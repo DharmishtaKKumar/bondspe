@@ -73,7 +73,7 @@ def jscFlavor = 'org.webkit:android-jsc:+'
 
 project.ext.envConfigFiles = [
     debug: ".env",
-    release: ".env",
+    release: ".env.production",   // in dev mode remove production
 ]
 apply from: project(':react-native-config').projectDir.getPath() + "/dotenv.gradle"
 // apply from: "../../node_modules/react-native-code-push/android/codepush.gradle"

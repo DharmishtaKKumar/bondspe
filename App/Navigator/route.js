@@ -21,6 +21,7 @@ import CodePush from 'react-native-code-push';
 import * as Sentry from "@sentry/react-native";
 import { OneSignal } from 'react-native-onesignal';
 import Config from 'react-native-config';
+import crashlytics from '@react-native-firebase/crashlytics';
 
 // manual import
 import { Home, Goals } from '../Src/Container/Home';
@@ -90,12 +91,12 @@ export const toastConfig = {
             <BaseToast {...props}
                 style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorRed, Styles.borderRightColorRed]}
                 contentContainerStyle={[Styles.backgroundColorToastRed, Styles.paddingVertical8]}
-                text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.interMedium]}
+                text1Style={[Styles.fontSize12,Styles.lineHeight16, Styles.colorWhite, Styles.interRegular, {fontFamily: 'Inter-Medium', fontWeight: '500'}]}
                 text1NumberOfLines={10}
                 renderTrailingIcon={() =>
                     <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.borderTopRightRadius8, Styles.borderBottomRightRadius8, Styles.backgroundColorToastRed]}>
                         <Icon name={'close'}
-                            size={CONSTANTS.Width24}
+                            size={CONSTANTS.Width20}
                             color={COLORS.WHITE} />
                     </View>
                 } />
@@ -243,7 +244,7 @@ function Login() {
                 component={verifyOtp}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
+                    // gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -264,14 +265,12 @@ function Login() {
                 component={configurePin}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
             <Stack.Screen name='forgotpin'
                 component={forgotPin}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
             <Stack.Screen name='connectivityError'
@@ -294,28 +293,25 @@ function Unlock() {
                 component={unlock}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
+                    // gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
             <Stack.Screen name='forgotpin'
                 component={forgotPin}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
             <Stack.Screen name='verifyotpreset'
                 component={verifyOtp}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
             <Stack.Screen name='configurePin'
                 component={configurePin}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
             <Stack.Screen name='signup'
@@ -350,7 +346,6 @@ function Updation() {
                 component={Update}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
         </Stack.Navigator>
@@ -365,21 +360,18 @@ function SingIn() {
                     component={DrawerScreen}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
                 <Stack.Screen name='fundDetail'
                     component={FundDetail}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
                 <Stack.Screen name='investmentSummary'
                     component={InvestmentSummary}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
 
@@ -387,7 +379,6 @@ function SingIn() {
                     component={VerifyPan}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
 
@@ -395,7 +386,6 @@ function SingIn() {
                     component={KycSummary}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
 
@@ -403,7 +393,6 @@ function SingIn() {
                     component={PersonalDetails}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
 
@@ -411,14 +400,12 @@ function SingIn() {
                     component={Address}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
                 <Stack.Screen name='ipvScreen'
                     component={IpvScreen}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
 
@@ -426,7 +413,6 @@ function SingIn() {
                     component={BankDetails}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
 
@@ -434,7 +420,6 @@ function SingIn() {
                     component={NomineeDetail}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
 
@@ -839,13 +824,12 @@ export default function App() {
     const _initializeOneSignal = async () => {
         await OneSignal.initialize(Config.ONESIGNAL_APPID);
         await OneSignal.Notifications.requestPermission(true);
-        OneSignal.Notifications.addEventListener('click', (event) => {
-            console.log('OneSignal: notification clicked:', event);
-        });
+        // OneSignal.Notifications.addEventListener('click', (event) => {
+        //     console.log('OneSignal: notification clicked:', event);
+        // });
     }
 
     useEffect(() => {
-        console.log('updation api ');
         _getUpdateStatus();
     }, []);
 

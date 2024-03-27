@@ -42,8 +42,6 @@ export default function IpvScreen(props) {
     const [isPaused, setPausedStatus] = useState(true);
     const [showKYCStatus, setShowKYCStatus] = useState(false);
 
-    console.log('cameraLoader', cameraLoader);
-    console.log('setHasPermission', hasPermission);
     // check if camera page is active
     const devices = Camera.getAvailableCameraDevices();
     // const device = devices.find((d) => d.position === 'front')
@@ -284,41 +282,53 @@ export default function IpvScreen(props) {
             {/* status bar */}
             <Statusbar />
 
-            {/* custom header */}
-            <CustomHeader type={1}
-                label={"Account setup"} />
+            {
+                (showFullScreen === false) &&
+                <View>
+                    {/* custom header */}
+                    < CustomHeader type={1}
+                        label={"Account setup"} />
+                </View>
+            }
+
 
             <ScrollView bounces={false}
                 overScrollMode={'never'}
                 keyboardShouldPersistTaps={'always'}
-                style={[Styles.flexOne]}
+                style={[Styles.flexOne, (showFullScreen == true) && [Styles.paddingBottom16,]]}
                 contentContainerStyle={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
                 showsVerticalScrollIndicator={false}>
 
-                {/* step card */}
-                <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
-                    <KYCStepProgressCard totalStep={5}
-                        currentStep={5} />
-                </View>
+                {
+                    (showFullScreen === false) &&
+                    <View>
+                        {/* step card */}
+                        < View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
+                            <KYCStepProgressCard totalStep={5}
+                                currentStep={5} />
+                        </View>
 
-                {/* content - Label, Description, OTP preview */}
-                <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
-                        In person verification
-                    </Text>
+                        {/* content - Label, Description, OTP preview */}
+                        <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
+                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
+                                In person verification
+                            </Text>
 
-                    <View style={[Styles.marginTop8]}>
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorLightBlack]}>
-                            Copy the code below clearly on a white paper and hold it up while recording the video
-                        </Text>
+                            <View style={[Styles.marginTop8]}>
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorLightBlack]}>
+                                    Copy the code below clearly on a white paper and hold it up while recording the video
+                                </Text>
+                            </View>
+
+                            <View style={[Styles.width89, Styles.height44, Styles.marginTop16, Styles.borderRadius6, Styles.borderWidth2, Styles.center, { borderStyle: 'dashed', borderCurve: 'circular' }]}>
+                                <Text style={[Styles.poppinsBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorLightBlack]}>
+                                    {otp}
+                                </Text>
+                            </View>
+                        </View>
                     </View>
 
-                    <View style={[Styles.width89, Styles.height44, Styles.marginTop16, Styles.borderRadius6, Styles.borderWidth2, Styles.center, { borderStyle: 'dashed', borderCurve: 'circular' }]}>
-                        <Text style={[Styles.poppinsBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorLightBlack]}>
-                            {otp}
-                        </Text>
-                    </View>
-                </View>
+                }
 
                 {/* video section */}
                 <View style={[Styles.marginTop16, Styles.paddingHorizontal16, (showFullScreen) && [Styles.bottom0, Styles.fullHeight, Styles.fullWidth, Styles.center]]}>
@@ -371,8 +381,9 @@ export default function IpvScreen(props) {
                                 // <View style={[Styles.width328, Styles.height336, {backgroundColor: 'red'}]} />
                                 <VideoCard
                                     // type={2}
+
                                     ref={playerRef}
-                                    style={[Styles.width328, Styles.height336, Styles.flexOne]}
+                                    style={[Styles.flexOne]}
                                     videoSource={{ uri: `file://+${videoFile.path}` }}
                                     fullScreen={showFullScreen}
                                     isPause={isPaused}
@@ -487,6 +498,6 @@ export default function IpvScreen(props) {
                     />
                 }
             </Fragment>
-        </SafeAreaView>
+        </SafeAreaView >
     )
 }

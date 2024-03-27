@@ -286,7 +286,7 @@ export default function Unlock(props) {
                                     <AuthBanner backButton={(status) ? true : false}
                                         imageurl={require("../../../Assets/images/authbg3.png")}
                                         title={"Glad to have you back!"}
-                                        subtitle={`Enter your secret pin to continue ${"\n"}You almost there`}
+                                        subtitle={`Enter your secret pin to continue ${"\n"}You almost there.`}
                                         onPress={_handleNavigation} />
 
                                     {/* new pin input */}

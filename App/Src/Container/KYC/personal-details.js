@@ -637,7 +637,7 @@ export default function PersonalDetails(props) {
         let api = 'kyc/save-personal-data';
         let params = {
             "name": name,
-            // "email_otp": otp,
+            "email_otp": otp,
             "father_name": fatherName,
             "mother_name": motherName,
             "dob": dateOfBirth,
@@ -1116,7 +1116,7 @@ export default function PersonalDetails(props) {
                                     <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsRegular, Styles.colorBlack]}>
                                         I agree to the Index Funds Sahi Hai{' '}
                                         <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlue, Styles.underLine]}
-                                            onPress={() => Linking.openURL('https://www.google.com/webhp?hl=en&sa=X&ved=0ahUKEwj905eR4MyBAxURXWwGHelTBIsQPAgJ')}>
+                                            onPress={() => Linking.openURL('https://indexfundssahihai.com/terms')}>
                                             terms and conditions.
                                         </Text>
                                         {' '}Also, I assure that I will read KIM & SID of funds before investments.

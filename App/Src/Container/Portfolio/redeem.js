@@ -8,7 +8,7 @@
 
 
 import React, { useState, useEffect, useRef } from 'react';
-import { View, Text, Image, TouchableOpacity, SafeAreaView, ScrollView, KeyboardAvoidingView, Platform , StatusBar} from 'react-native';
+import { View, Text, Image, TouchableOpacity, SafeAreaView, ScrollView, KeyboardAvoidingView, Platform, StatusBar } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 import { useIsFocused } from '@react-navigation/native';
@@ -110,7 +110,7 @@ export default function Redeem(props) {
             setRedeemAmount('');
         }
     }
-    
+
     //handling the statusbar
     function FocusAwareStatusBar(props) {
         const isFocused = useIsFocused();
@@ -369,14 +369,25 @@ export default function Redeem(props) {
                                                 {
                                                     (type == "Fund") &&
                                                     <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14]}>
-                                                        <Chip
-                                                            name={'Equity'}
-                                                            disabled={true} />
-                                                        <View style={[Styles.marginLeft8]}>
-                                                            <Chip
-                                                                name={'Small cap'}
-                                                                disabled={true} />
-                                                        </View>
+                                   
+                                                        {
+                                                            (data.option_name != null) &&
+                                                            <View style={[Styles.marginRight8]}>
+                                                                <Chip
+                                                                    name={data.option_name}
+                                                                    disabled={true} />
+                                                            </View>
+                                                        }
+
+                                                        {
+                                                            (data.asset_category != null) &&
+                                                            <View>
+                                                                <Chip
+                                                                    name={data.asset_category}
+                                                                    disabled={true} />
+                                                            </View>
+                                                        }
+
                                                     </View>
                                                 }
 

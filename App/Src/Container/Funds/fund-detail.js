@@ -90,10 +90,14 @@ function FundDetail(props) {
     }, []);
 
     // temp useState
-    useEffect(() => {
-        console.log('stepUpSip ::=>', stepUpSip);
-    }, [stepUpSip]);
+    // useEffect(() => {
+    //     console.log('stepUpSip ::=>', stepUpSip);
+    // }, [stepUpSip]);
 
+
+    // useEffect(() => {
+    //     console.log('lump', lumpsum);
+    // }, [lumpsum])
 
     // get initial fund performance data
     useEffect(() => {
@@ -217,6 +221,7 @@ function FundDetail(props) {
                     sip_step: stepUpSip,
                     tenure: tenure,
                 });
+
             } else {
                 if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_SUBMITTED') {
                     Toast.show({ type: 'failure', text1: "Your KYC under verification. Resume investment once it is completed." });
@@ -265,7 +270,8 @@ function FundDetail(props) {
                 }
 
                 if (response.data.min_investment?.min_invest != undefined) {
-                    setLumpsum(fundData.min_investment?.min_invest);
+                    setLumpsum(response.data.min_investment?.min_invest);
+                   
                 }
             }
             setScreenLoading(false);
@@ -539,12 +545,21 @@ function FundDetail(props) {
                                         </View>
 
                                         <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, { paddingLeft: 80 }]}>
-                                            <Chip name={fundData.option_name}
-                                                disabled={true} />
-                                            <View style={[Styles.marginLeft8]}>
-                                                <Chip name={fundData.asset_category}
-                                                    disabled={true} />
-                                            </View>
+                                            {
+                                                (fundData.option_name != null) &&
+                                                <View style={[Styles.marginRight8]}>
+                                                    <Chip name={fundData.option_name}
+                                                        disabled={true} />
+                                                </View>
+                                            }
+                                            {
+                                                (fundData.asset_category != null) &&
+                                                <View>
+                                                    <Chip name={fundData.asset_category}
+                                                        disabled={true} />
+                                                </View>
+                                            }
+
                                         </View>
                                     </View>
                                 </View>
@@ -602,7 +617,8 @@ function FundDetail(props) {
                                             <FundDetail title={`NAV (${fundData.nav_date})`}
                                                 symbol={`₹`}
                                                 type={1}
-                                                value={(fundData.nav).toFixed(2)} />
+                                                // value={(fundData.nav).toFixed(2)}
+                                                value={fundData.nav} />
                                             <FundDetail title={'Fund size'}
                                                 symbol={`₹`}
                                                 type={1}
@@ -616,7 +632,7 @@ function FundDetail(props) {
                                             <FundDetail title={'Min Lumpsum'}
                                                 symbol={`₹`}
                                                 type={1}
-                                                value={_formatToRupees(fundData.min_investment.min_invest)} />
+                                                value={_formatToRupees(fundData.min_investment?.min_invest)} />
                                         </View>
 
                                         <View style={[Styles.row]}>
@@ -633,7 +649,7 @@ function FundDetail(props) {
                                             <FundDetail title={'Exit load'}
                                                 symbol={null}
                                                 type={1}
-                                                value={fundData.exit_load.exit_load_rate} />
+                                                value={fundData.exit_load?.exit_load_rate} />
                                             <FundDetail type={2}
                                                 symbol={null}
                                             // value={fundData.risk}

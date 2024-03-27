@@ -15,8 +15,6 @@ import { useNavigation, useIsFocused } from '@react-navigation/native';
 import NetInfo from '@react-native-community/netinfo';
 import Toast from 'react-native-toast-message';
 import { OneSignal } from 'react-native-onesignal';
-// import crashlytics from '@react-native-firebase/crashlytics';
-
 
 // manual import
 import { Store } from '../../../Store';
@@ -65,7 +63,6 @@ export default function Home() {
             _getInitialHomeData();
             _signupProgress();      // initial get signup progress data
             _getNotificationId();
-            // crashlytics().crash();
         })
         return subscribe;
     }, [isFocused]);
@@ -156,6 +153,7 @@ export default function Home() {
 
     // handel kyc navigation
     function _handleKycNavigation(type) {
+        console.log('type>>>', type);
         if (type == 0) {
             navigation.navigate('verifypan');
         } else if (type == 1 || type == 3) {    // 
@@ -195,11 +193,11 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
-
+            // console.log('response home', response);
             if (response.status_code == 200) {
                 let data = response.data;
                 let kyc_data = response.data.kyc;
-
+                console.log('kyc data', kyc_data);
                 // update variables
                 setFundList(data.fund_list);
                 setGoalList(data.goal);

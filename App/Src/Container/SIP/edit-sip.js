@@ -183,7 +183,7 @@ export default function EditSip(props) {
     async function _requestOtp() {
         try {
             let response = await _get2FAOtp('Edit SIP');
-
+            console.log('reponse otp>>>', response);
             if (response.status_code == 200) {
                 setSecond(30);
                 Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
@@ -221,10 +221,10 @@ export default function EditSip(props) {
 
             } else if (response.message == 'OTP is not matching. Check the OTP and try again.') {
                 Toast.show({ type: 'failure', text1: response.message });
-            } else if (response.status_code == 400) {
+            } else if (response.message == 'No active mandate found') {
                 Toast.show({ type: 'failure', text1: response.message });
                 _checkMandate();
-            } else {
+            } else if (response.status_code == 400) {
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
             }

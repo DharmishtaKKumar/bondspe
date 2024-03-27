@@ -13,6 +13,7 @@ import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, Keyboard } 
 import Toast from "react-native-toast-message";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import * as LocalAuthentication from 'expo-local-authentication';
+import { OneSignal } from 'react-native-onesignal';
 
 //manual imports
 import { Service } from "../../../Service";
@@ -24,11 +25,6 @@ import { Statusbar } from "../../Components/Banner";
 
 
 export default function AccountSettings() {
-
-    // reference variables
-    const oldPinRef = createRef();
-    const newPinRef = createRef();
-    const confirmPinRef = createRef();
 
     // useState variables
     const [apiLoading, setApiLoading] = useState(false);
@@ -119,8 +115,7 @@ export default function AccountSettings() {
     }
 
     // handle update pin 
-    const _handleUpdatPin = () => {
-        console.log('NFJNFJFJCN');
+    const _handleUpdatePin = () => {
         Keyboard.dismiss();
         let valid = _handleValidation();
         console.log('valid', valid);
@@ -142,7 +137,7 @@ export default function AccountSettings() {
             setConfirmPinError('Please re-enter the new PIN for confirmation.');
             return false;
         } else if (newPin != confirmPin) {
-            setConfirmPinError('The confirmed pin does not match with new pin.Check and retry again.');
+            setConfirmPinError('The confirmed pin does not match with new pin.');
             return false;
         }
         return true;
@@ -158,15 +153,23 @@ export default function AccountSettings() {
                 await EncryptedStorage.removeItem('@SECURE_STRING');
             };
         } else {
-            setNotification(!notification);
-        }
 
+            if (notification == true) {
+                OneSignal.User.pushSubscription.optOut();
+                setNotification(false);
+            } else {
+                OneSignal.User.pushSubscription.optIn();
+                setNotification(true);
+            }
+        }
     };
 
     // getting biometric info
     async function _getBiometricInfo() {
         let is_auth_enrolled = await LocalAuthentication.isEnrolledAsync();
-        console.log('is_auth_enrolled ::=>', is_auth_enrolled);
+        let permission = await OneSignal.User.pushSubscription.getOptedInAsync();
+        setNotification(permission);
+       
         if (is_auth_enrolled == true) {
             setShowBiometric(true);
             _checkBiometricStatus();
@@ -314,7 +317,7 @@ export default function AccountSettings() {
                                 <PrimaryButton label={"Update PIN"}
                                     isDisabled={apiLoading}
                                     loading={apiLoading}
-                                    onPress={_handleUpdatPin} />
+                                    onPress={_handleUpdatePin} />
                             </View>
                         </View>
 

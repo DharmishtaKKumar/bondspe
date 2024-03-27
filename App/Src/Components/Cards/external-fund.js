@@ -12,7 +12,7 @@ import React from "react";
 import { View, Text, Image } from "react-native";
 
 //manual imports
-import { Styles, COLORS, CONSTANTS } from "../../../Theme";
+import { Styles } from "../../../Theme";
 
 export default function ExternalFundCard(props) {
 

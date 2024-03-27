@@ -150,7 +150,7 @@ export default function PortfolioCard(props) {
                 <View style={[Styles.row, Styles.marginTop16, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                     <Details
                         title={'Returns'}
-                        value={portfolio.returns_amount}
+                        value={portfolio.returns_amount_text}
                         // value={-78}
                         textColor={true}
                         // sub_value={`${portfolio.returns_percentage}`}

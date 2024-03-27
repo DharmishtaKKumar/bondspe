@@ -25,8 +25,12 @@ function InvestmentSummaryCard(props) {
     useEffect(() => {
         setData(props.data);
     }, [props.data]);
+
+
     return (
+
         <Fragment>
+
             <LinearGradient colors={['#1A2B75', '#1C359F']}
                 style={[Styles.borderRadius16]}
                 start={{ x: 0.1, y: 0.2 }}>
@@ -69,13 +73,13 @@ function InvestmentSummaryCard(props) {
                                 Returns
                             </Text>
                             <Icon name={'returns-grow'}
-                                color={(Number(data?.returns_percentage) > 0) ? COLORS.GREEN : COLORS.TOMATO_RED}
+                                color={(Number(data?.returns_percentage) >= 0) ? COLORS.GREEN : COLORS.TOMATO_RED}
                                 style={[Styles.fontSize24, Styles.paddingLeft2]} />
                         </View>
 
-                        <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.lineHeight24, { color: (Number(data?.returns_percentage) > 0) ? COLORS.GREEN : COLORS.TOMATO_RED }]}>
+                        <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.lineHeight24, { color: (data?.returns_amount_text >= '0') ? COLORS.GREEN : COLORS.TOMATO_RED }]}>
                             {data?.returns_amount_text}
-                            <Text style={[(Number(data?.returns_percentage) > 0) ? Styles.colorGreen : (Number(data?.returns_percentage) < 0) ? Styles.colorTomatoRed : Styles.colorBlack]}>
+                            <Text style={[(Number(data?.returns_percentage) >= 0) ? Styles.colorGreen : (Number(data?.returns_percentage) < 0) ? Styles.colorTomatoRed : Styles.colorBlack]}>
                                 {` (${data?.returns_percentage_text})`}
                             </Text>
                         </Text>

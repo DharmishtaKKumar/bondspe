@@ -305,7 +305,7 @@ export default function ManageEmailModal(props) {
                                 selectionColor={COLORS.GREY}
                                 error={emailError}
                                 maxLength={null}
-                                caretHidden = {false}
+                                caretHidden={false}
                                 validInput={false}
                                 inputButton={validEmail != true}
                                 buttonType={(editButtonStatus == false) ? 1 : 2}

@@ -89,6 +89,7 @@ function Funds(props) {
         } else {
             searchEnabled.current = false;
             searchResult.length = 0;
+            setFilterLoading(true);
             setSearchResult([]);
             setEndReached(false);
             setPageNum(1);

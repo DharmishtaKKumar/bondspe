@@ -20,6 +20,7 @@ import { AuthBanner, Statusbar } from '../../Components/Banner';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { PhoneInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
+import { toastConfig } from "../../../Navigator/route";
 
 export default function Login(props) {
 
@@ -170,7 +171,7 @@ export default function Login(props) {
                     <AuthBanner
                         imageurl={require("../../../Assets/images/authbg1.png")}
                         title={"Welcome"}
-                        subtitle={`Login using your registered phone number and create goal-based portfolios at a low cost`} />
+                        subtitle={`Login using your registered phone number and create goal-based portfolios at a low cost.`} />
 
 
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
@@ -217,6 +218,12 @@ export default function Login(props) {
                     </View>
                 </View>
             </KeyboardAvoidingView>
+
+            {/* <Toast position='bottom'
+                bottomOffset={20}
+                config={toastConfig}
+                autoHide={true}
+                onPress={() => Toast.hide()} /> */}
         </SafeAreaView >
     )
 }

@@ -123,7 +123,7 @@ function AreaChart(props) {
                                 xDomain={{ min: 0, max: (labels.length - 1) }}
                                 yDomain={{ min: 0, max: yaxis + 20 }}
                                 padding={{ left: 20, top: 10, bottom: 10, right: 10 }}
-                                disableGestures={false}>
+                                disableGestures={true}>
 
                                 <VerticalAxis
                                     theme={{
