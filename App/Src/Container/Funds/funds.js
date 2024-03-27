@@ -19,7 +19,6 @@ import { EmptyScreen } from "../../Components/EmptyScreen";
 import { TabHeader } from "../../Components/Header";
 import { Service } from "../../../Service";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
-import crashlytics from '@react-native-firebase/crashlytics';
 
 export default memo(Funds);
 function Funds(props) {
@@ -70,8 +69,7 @@ function Funds(props) {
             }
             setApiLoading(true);
             setPageNum(1);
-            _getAMCfilterData();
-            //  crashlytics().crash();
+            _getAMCfilterData()
         });
 
         // Return the function to unsubscribe from the event so it gets removed on unmount

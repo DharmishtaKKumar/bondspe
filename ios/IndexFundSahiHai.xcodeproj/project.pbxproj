@@ -27,8 +27,8 @@
 		7D532B101CE693914AD46D96 /* libPods-IndexFundSahiHai-IndexFundSahiHaiTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 59E95EAAADBE2B51757B2C0D /* libPods-IndexFundSahiHai-IndexFundSahiHaiTests.a */; };
 		7DB02667DB3A65CA44416621 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F0FD897512A727CB23BA382 /* ExpoModulesProvider.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
-		97A5FA802BAAE41E0081F3C5 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97A5FA7F2BAAE41E0081F3C5 /* NotificationService.swift */; };
-		97A5FA842BAAE41E0081F3C5 /* OneSignalNotificationServiceExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 97A5FA7D2BAAE41E0081F3C5 /* OneSignalNotificationServiceExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		97895EB82BAC3E7100129C9C /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97895EB72BAC3E7100129C9C /* NotificationService.swift */; };
+		97895EBC2BAC3E7100129C9C /* OneSignalNotificationServiceExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 97895EB52BAC3E7100129C9C /* OneSignalNotificationServiceExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		97E1C0462BA3139C0078D8A5 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 97E1C0452BA3139B0078D8A5 /* GoogleService-Info.plist */; };
 /* End PBXBuildFile section */
 
@@ -40,11 +40,11 @@
 			remoteGlobalIDString = 13B07F861A680F5B00A75B9A;
 			remoteInfo = IndexFundSahiHai;
 		};
-		97A5FA822BAAE41E0081F3C5 /* PBXContainerItemProxy */ = {
+		97895EBA2BAC3E7100129C9C /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 97A5FA7C2BAAE41E0081F3C5;
+			remoteGlobalIDString = 97895EB42BAC3E7100129C9C;
 			remoteInfo = OneSignalNotificationServiceExtension;
 		};
 /* End PBXContainerItemProxy section */
@@ -56,7 +56,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				97A5FA842BAAE41E0081F3C5 /* OneSignalNotificationServiceExtension.appex in Embed Foundation Extensions */,
+				97895EBC2BAC3E7100129C9C /* OneSignalNotificationServiceExtension.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 1;
@@ -92,8 +92,12 @@
 		739C3C5E6D0CAA4EE2C67260 /* Pods-IndexFundSahiHai.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-IndexFundSahiHai.debug.xcconfig"; path = "Target Support Files/Pods-IndexFundSahiHai/Pods-IndexFundSahiHai.debug.xcconfig"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = IndexFundSahiHai/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		94D916CAB691659F075EA3BE /* libPods-IndexFundSahiHai.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-IndexFundSahiHai.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		97895EA82BAC3A4900129C9C /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		97895EAA2BAC3A4900129C9C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		97895EB52BAC3E7100129C9C /* OneSignalNotificationServiceExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OneSignalNotificationServiceExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		97895EB72BAC3E7100129C9C /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		97895EB92BAC3E7100129C9C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		97A5FA782BAAE38C0081F3C5 /* IndexFundSahiHai.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = IndexFundSahiHai.entitlements; path = IndexFundSahiHai/IndexFundSahiHai.entitlements; sourceTree = "<group>"; };
-		97A5FA7D2BAAE41E0081F3C5 /* OneSignalNotificationServiceExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OneSignalNotificationServiceExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		97A5FA7F2BAAE41E0081F3C5 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		97A5FA812BAAE41E0081F3C5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		97A5FA892BAAE5230081F3C5 /* OneSignalNotificationServiceExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OneSignalNotificationServiceExtension.entitlements; sourceTree = "<group>"; };
@@ -119,7 +123,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		97A5FA7A2BAAE41E0081F3C5 /* Frameworks */ = {
+		97895EB22BAC3E7100129C9C /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -213,6 +217,8 @@
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				00E356EF1AD99517003FC87E /* IndexFundSahiHaiTests */,
 				97A5FA7E2BAAE41E0081F3C5 /* OneSignalNotificationServiceExtension */,
+				97895EA72BAC3A4900129C9C /* OneSignalNotificationServiceExtension */,
+				97895EB62BAC3E7100129C9C /* OneSignalNotificationServiceExtension */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
@@ -228,7 +234,7 @@
 			children = (
 				13B07F961A680F5B00A75B9A /* IndexFundSahiHai.app */,
 				00E356EE1AD99517003FC87E /* IndexFundSahiHaiTests.xctest */,
-				97A5FA7D2BAAE41E0081F3C5 /* OneSignalNotificationServiceExtension.appex */,
+				97895EB52BAC3E7100129C9C /* OneSignalNotificationServiceExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -240,6 +246,24 @@
 				31C88EE37BCFC9633550DB8C /* IndexFundSahiHaiTests */,
 			);
 			name = ExpoModulesProviders;
+			sourceTree = "<group>";
+		};
+		97895EA72BAC3A4900129C9C /* OneSignalNotificationServiceExtension */ = {
+			isa = PBXGroup;
+			children = (
+				97895EA82BAC3A4900129C9C /* NotificationService.swift */,
+				97895EAA2BAC3A4900129C9C /* Info.plist */,
+			);
+			path = OneSignalNotificationServiceExtension;
+			sourceTree = "<group>";
+		};
+		97895EB62BAC3E7100129C9C /* OneSignalNotificationServiceExtension */ = {
+			isa = PBXGroup;
+			children = (
+				97895EB72BAC3E7100129C9C /* NotificationService.swift */,
+				97895EB92BAC3E7100129C9C /* Info.plist */,
+			);
+			path = OneSignalNotificationServiceExtension;
 			sourceTree = "<group>";
 		};
 		97A5FA7E2BAAE41E0081F3C5 /* OneSignalNotificationServiceExtension */ = {
@@ -316,20 +340,20 @@
 			buildRules = (
 			);
 			dependencies = (
-				97A5FA832BAAE41E0081F3C5 /* PBXTargetDependency */,
+				97895EBB2BAC3E7100129C9C /* PBXTargetDependency */,
 			);
 			name = IndexFundSahiHai;
 			productName = IndexFundSahiHai;
 			productReference = 13B07F961A680F5B00A75B9A /* IndexFundSahiHai.app */;
 			productType = "com.apple.product-type.application";
 		};
-		97A5FA7C2BAAE41E0081F3C5 /* OneSignalNotificationServiceExtension */ = {
+		97895EB42BAC3E7100129C9C /* OneSignalNotificationServiceExtension */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 97A5FA852BAAE41F0081F3C5 /* Build configuration list for PBXNativeTarget "OneSignalNotificationServiceExtension" */;
+			buildConfigurationList = 97895EBD2BAC3E7100129C9C /* Build configuration list for PBXNativeTarget "OneSignalNotificationServiceExtension" */;
 			buildPhases = (
-				97A5FA792BAAE41E0081F3C5 /* Sources */,
-				97A5FA7A2BAAE41E0081F3C5 /* Frameworks */,
-				97A5FA7B2BAAE41E0081F3C5 /* Resources */,
+				97895EB12BAC3E7100129C9C /* Sources */,
+				97895EB22BAC3E7100129C9C /* Frameworks */,
+				97895EB32BAC3E7100129C9C /* Resources */,
 			);
 			buildRules = (
 			);
@@ -337,7 +361,7 @@
 			);
 			name = OneSignalNotificationServiceExtension;
 			productName = OneSignalNotificationServiceExtension;
-			productReference = 97A5FA7D2BAAE41E0081F3C5 /* OneSignalNotificationServiceExtension.appex */;
+			productReference = 97895EB52BAC3E7100129C9C /* OneSignalNotificationServiceExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
@@ -356,7 +380,7 @@
 					13B07F861A680F5B00A75B9A = {
 						LastSwiftMigration = 1120;
 					};
-					97A5FA7C2BAAE41E0081F3C5 = {
+					97895EB42BAC3E7100129C9C = {
 						CreatedOnToolsVersion = 14.2;
 					};
 				};
@@ -376,7 +400,7 @@
 			targets = (
 				13B07F861A680F5B00A75B9A /* IndexFundSahiHai */,
 				00E356ED1AD99517003FC87E /* IndexFundSahiHaiTests */,
-				97A5FA7C2BAAE41E0081F3C5 /* OneSignalNotificationServiceExtension */,
+				97895EB42BAC3E7100129C9C /* OneSignalNotificationServiceExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -410,7 +434,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		97A5FA7B2BAAE41E0081F3C5 /* Resources */ = {
+		97895EB32BAC3E7100129C9C /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -649,11 +673,11 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		97A5FA792BAAE41E0081F3C5 /* Sources */ = {
+		97895EB12BAC3E7100129C9C /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				97A5FA802BAAE41E0081F3C5 /* NotificationService.swift in Sources */,
+				97895EB82BAC3E7100129C9C /* NotificationService.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -665,10 +689,10 @@
 			target = 13B07F861A680F5B00A75B9A /* IndexFundSahiHai */;
 			targetProxy = 00E356F41AD99517003FC87E /* PBXContainerItemProxy */;
 		};
-		97A5FA832BAAE41E0081F3C5 /* PBXTargetDependency */ = {
+		97895EBB2BAC3E7100129C9C /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 97A5FA7C2BAAE41E0081F3C5 /* OneSignalNotificationServiceExtension */;
-			targetProxy = 97A5FA822BAAE41E0081F3C5 /* PBXContainerItemProxy */;
+			target = 97895EB42BAC3E7100129C9C /* OneSignalNotificationServiceExtension */;
+			targetProxy = 97895EBA2BAC3E7100129C9C /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -678,6 +702,7 @@
 			baseConfigurationReference = 38372813D13C06A761D1A830 /* Pods-IndexFundSahiHai-IndexFundSahiHaiTests.debug.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = ZGSRQ6NBLN;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
 					"$(inherited)",
@@ -709,6 +734,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COPY_PHASE_STRIP = NO;
+				DEVELOPMENT_TEAM = ZGSRQ6NBLN;
 				INFOPLIST_FILE = IndexFundSahiHaiTests/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 13.4;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -736,12 +762,15 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = IndexFundSahiHai/IndexFundSahiHai.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = ZGSRQ6NBLN;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = IndexFundSahiHai/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Index Funds Sahi Hai";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
 				INFOPLIST_PREPROCESS = NO;
 				IPHONEOS_DEPLOYMENT_TARGET = 13.4;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -769,11 +798,14 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = IndexFundSahiHai/IndexFundSahiHai.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = ZGSRQ6NBLN;
 				INFOPLIST_FILE = IndexFundSahiHai/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Index Funds Sahi Hai";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
 				INFOPLIST_PREPROCESS = NO;
 				IPHONEOS_DEPLOYMENT_TARGET = 13.4;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -939,7 +971,7 @@
 			};
 			name = Release;
 		};
-		97A5FA862BAAE41F0081F3C5 /* Debug */ = {
+		97895EBE2BAC3E7100129C9C /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ANALYZER_NONNULL = YES;
@@ -967,7 +999,7 @@
 				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.indexfundssahihai.OneSignalNotificationServiceExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.indexfundssahihai;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
@@ -978,7 +1010,7 @@
 			};
 			name = Debug;
 		};
-		97A5FA872BAAE41F0081F3C5 /* Release */ = {
+		97895EBF2BAC3E7100129C9C /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ANALYZER_NONNULL = YES;
@@ -992,7 +1024,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = ZGSRQ6NBLN;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = OneSignalNotificationServiceExtension/Info.plist;
@@ -1006,7 +1038,7 @@
 				);
 				MARKETING_VERSION = 1.0;
 				MTL_FAST_MATH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.indexfunds.OneSignalNotificationServiceExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.indexfundssahihai;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
@@ -1047,11 +1079,11 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		97A5FA852BAAE41F0081F3C5 /* Build configuration list for PBXNativeTarget "OneSignalNotificationServiceExtension" */ = {
+		97895EBD2BAC3E7100129C9C /* Build configuration list for PBXNativeTarget "OneSignalNotificationServiceExtension" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				97A5FA862BAAE41F0081F3C5 /* Debug */,
-				97A5FA872BAAE41F0081F3C5 /* Release */,
+				97895EBE2BAC3E7100129C9C /* Debug */,
+				97895EBF2BAC3E7100129C9C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
