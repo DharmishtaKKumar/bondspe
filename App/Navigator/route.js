@@ -21,6 +21,7 @@ import CodePush from 'react-native-code-push';
 import * as Sentry from "@sentry/react-native";
 import { OneSignal } from 'react-native-onesignal';
 import Config from 'react-native-config';
+import crashlytics from '@react-native-firebase/crashlytics';
 
 // manual import
 import { Home, Goals } from '../Src/Container/Home';
@@ -859,9 +860,8 @@ export default function App() {
         bootstrapAsync();
    
 
-        if (Platform.OS == 'android') {     // needs to remove this condition after ios setup
-           
-           
+        if (Platform.OS == 'android') {     // needs to remove this condition after ios setup 
+            
         }
         _initializeOneSignal();
         _codePush();

@@ -15,8 +15,6 @@ import { useNavigation, useIsFocused } from '@react-navigation/native';
 import NetInfo from '@react-native-community/netinfo';
 import Toast from 'react-native-toast-message';
 import { OneSignal } from 'react-native-onesignal';
-import crashlytics from '@react-native-firebase/crashlytics';
-
 
 // manual import
 import { Store } from '../../../Store';
@@ -64,8 +62,7 @@ export default function Home() {
             setPageLoadingStatus(true);
             _getInitialHomeData();
             _signupProgress();      // initial get signup progress data
-            // _getNotificationId();
-            // crashlytics().crash();
+            _getNotificationId();
         })
         return subscribe;
     }, [isFocused]);
