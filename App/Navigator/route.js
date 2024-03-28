@@ -69,16 +69,16 @@ export const toastConfig = {
         <View>
             {
                 props.text1 != undefined && // block to avoid unwanted toast while initiating RP SDK. https://github.com/calintamas/react-native-toast-message/issues/428
-                <View style={[Styles.row, Styles.backgroundColorToastGreen, Styles.borderRadius8, Styles.margin8, Styles.height48, Styles.marginHorizontal16]}>
+                <View style={[Styles.row, Styles.borderRadius8, Styles.margin8, Styles.marginHorizontal16, { minHeight: CONSTANTS.Width48 }]}>
                     <BaseToast {...props}
                         style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorGreen, Styles.backgroundColorToastGreen]}
-                        contentContainerStyle={[Styles.paddingHorizontal16]}
-                        text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.interMedium]}
+                        contentContainerStyle={[Styles.backgroundColorToastGreen, Styles.paddingVertical8]}
+                        text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.interRegular, {fontFamily: 'Inter-Medium', fontWeight: '500'}]}
                         text1NumberOfLines={10}
                         renderTrailingIcon={() =>
                             <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.backgroundColorToastGreen, Styles.borderBottomRightRadius8, Styles.borderTopRightRadius8]}>
                                 <Icon name={'close'}
-                                    size={CONSTANTS.Width24}
+                                    size={CONSTANTS.Width20}
                                     color={COLORS.WHITE} />
                             </View>
                         } />

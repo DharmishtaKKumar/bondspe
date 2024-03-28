@@ -41,6 +41,7 @@ export default function IpvScreen(props) {
     const [showFullScreen, setFullScreenStatus] = useState(false);
     const [isPaused, setPausedStatus] = useState(true);
     const [showKYCStatus, setShowKYCStatus] = useState(false);
+    const [hack, doHack] = useState(0);
 
     // check if camera page is active
     const devices = Camera.getAvailableCameraDevices();
@@ -174,7 +175,8 @@ export default function IpvScreen(props) {
 
     // record again
     function _recordAgain() {
-        setVideoFile(null);
+        setVideoFile(null);   
+        doHack(0);
     };
 
     // record again
@@ -357,18 +359,13 @@ export default function IpvScreen(props) {
                             </View>
 
                             : (videoFile == null) ?
-
-                                // <View style={[Styles.backgroundColorBlue, Styles.height208]}>
                                 <View style={[Styles.height336, Styles.width328]}>
-                                    <Camera
-                                        style={[Styles.flexOne]}
-                                        resizeMode={'cover'}
+                                    {/* https://github.com/mrousavy/react-native-vision-camera/issues/2631 */}
+                                    <Camera style={[Styles.absoluteFill, { width: CONSTANTS.Width328 + hack }]}
                                         device={device}
+                                        onInitialized={() => doHack(1)}
                                         video={true}
                                         isActive={isFocused}
-                                        // video={{
-                                        //     preset: Camera.Constants.VideoQuality['2160p'],
-                                        //     }}
                                         audio={false}
                                         orientation={'portrait'}
                                         onError={onError}
@@ -378,13 +375,8 @@ export default function IpvScreen(props) {
                                         format={format}
                                     />
                                 </View>
-                                // </View>
-
                                 :
-                                // <View style={[Styles.width328, Styles.height336, {backgroundColor: 'red'}]} />
                                 <VideoCard
-                                    // type={2}
-
                                     ref={playerRef}
                                     style={[Styles.flexOne]}
                                     videoSource={{ uri: `file://+${videoFile.path}` }}
@@ -394,10 +386,8 @@ export default function IpvScreen(props) {
                                         setFullScreenStatus(val);
                                     }}
                                     onChangePauseStatus={(x) => {
-                                        // console.log("x ||", x);
                                         setPausedStatus(x);
-                                    }}
-                                />
+                                    }} />
                     }
 
                     {   // FRAME
