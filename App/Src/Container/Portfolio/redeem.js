@@ -161,7 +161,9 @@ export default function Redeem(props) {
             navigation.navigate('orderDetail', {
                 data: { 'order_id': orderId }
             });
-        } else {
+        } else if (status_type == 3) {
+            setShowOrderModal(false);
+        } else if (status_type == 2) {
             navigation.navigate('home');
         }
     }
@@ -369,7 +371,7 @@ export default function Redeem(props) {
                                                 {
                                                     (type == "Fund") &&
                                                     <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14]}>
-                                   
+
                                                         {
                                                             (data.option_name != null) &&
                                                             <View style={[Styles.marginRight8]}>

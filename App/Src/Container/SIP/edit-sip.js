@@ -222,6 +222,9 @@ export default function EditSip(props) {
             } else if (response.message == 'OTP is not matching. Check the OTP and try again.') {
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
+            } else if (response.message == 'Unable to process your request now') {
+                Toast.show({ type: 'failure', text1: response.message });
+                setApiLoading(false);
             } else if (response.message == 'No active mandate found') {
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);

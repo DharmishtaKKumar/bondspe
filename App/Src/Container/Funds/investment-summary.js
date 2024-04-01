@@ -149,9 +149,7 @@ export default function InvestmentSummary(props) {
             setSip(props.route.params.sip ? String(props.route.params.sip) : '');
             setLumpsum(props.route.params.lumpsum ? String(props.route.params.lumpsum) : '');
         }
-        // setData(props.route.params.data);
-
-    }, [props.route.params.data]);
+    }, [props.route.params.sip, props.route.params.lumpsum]);
 
     // set suffixes date
     useEffect(() => {
@@ -484,13 +482,22 @@ export default function InvestmentSummary(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-
+            console.log('response ===', JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
-                setMandate(data.mandate_status); // getting the mandate status for SIP
+                console.log('dsjsdbncjdsncdk', data);
                 setSummaryData(data);
+                setMandate(data.mandate_status); // getting the mandate status for SIP
                 setPaymentMethodList(data.payment_types);
-                setPaymentMethod(data.payment_types[0].id); // default item in the payment method
+
+                setSip((data.sip != null) ? data.sip.amount : data.min_investment.sip);
+                setLumpsum((data.lumpsum != null) ? data.lumpsum.amount : data.min_investment.lumpsum);
+                // setSip((data.sip != null) && data.sip.amount);
+                // setLumpsum((data.lumpsum != null) && data.lumpsum.amount);
+                setMinInvest(data.min_investment);
+                setMinLumpsumValue(data.min_investment.lumpsum);
+                setMinSipValue(data.min_investment.sip);
+                setSipDatesAllowed(sip_date_array);
 
                 // convert SIP to array of strings
                 let sip_date = data.sip_dates;
@@ -510,10 +517,13 @@ export default function InvestmentSummary(props) {
                     }
                 }
 
-                setMinInvest(data.min_investment);
-                setMinLumpsumValue(data.min_investment.lumpsum);
-                setMinSipValue(data.min_investment.sip);
-                setSipDatesAllowed(sip_date_array);
+
+                setPaymentMethod(data.payment_types[0].id); // default item in the payment method
+
+                // setMinInvest(data.min_investment);
+                // setMinLumpsumValue(data.min_investment.lumpsum);
+                // setMinSipValue(data.min_investment.sip);
+                // setSipDatesAllowed(sip_date_array);
                 setPageLoadingStatus(false);
 
             }
@@ -994,7 +1004,7 @@ export default function InvestmentSummary(props) {
                                         <View style={[Styles.marginTop16, Styles.marginBottom16]}>
                                             <SectionTitle title={'Purchase confirmation OTP'} />
                                             <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.paddingBottom16, Styles.marginHorizontal16]}>
-                                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.padding16]}>
+                                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorLightBlack, Styles.padding16]}>
                                                     An OTP has been sent to your registered mobile number.{' '}
                                                     <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
                                                         {usePhoneNumber.country_code} {usePhoneNumber.number}

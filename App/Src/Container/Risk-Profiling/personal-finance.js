@@ -118,7 +118,7 @@ export default function PersonalFinance() {
 
         }
 
-        let selected_index = selectedAnswers.findIndex((selected_item) => selected_item.question_id == question_id);
+        let selected_index = selectedAnswers.findIndex((selected_item) => selected_item?.question_id == question_id);
         if (selected_index != -1) {
             selected_answers[selected_index] = updated_answer;
         } else {
@@ -283,7 +283,7 @@ export default function PersonalFinance() {
                                 questionData[0].questions.map((item, index) => {
                                     let serial_no = index + 1;
                                     let selected_item = -1;
-                                    let selected_index = selectedAnswers.findIndex((selected_item) => selected_item.question_id == item.question_id);
+                                    let selected_index = selectedAnswers.findIndex((selected_item) => selected_item?.question_id == item?.question_id);
                                     if (selected_index != -1) {
                                         selected_item = selectedAnswers[selected_index].answer_id;
                                     }
