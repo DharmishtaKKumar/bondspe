@@ -8,7 +8,7 @@
 */
 
 import React, { Fragment, memo, useState } from 'react';
-import { View, TouchableOpacity, ImageBackground, Image, Text, FlatList } from 'react-native';
+import { View, TouchableOpacity, ImageBackground, Text } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 import { CONSTANTS, Styles, COLORS } from '../../../Theme';

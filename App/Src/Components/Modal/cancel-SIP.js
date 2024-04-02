@@ -58,7 +58,7 @@ export default function CancelSIPModal(props) {
 
                     <View style={[Styles.paddingTop16]}>
                         <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                            Are you really want to cancel the SIP order? This will blowback your wealth creation journey.
+                            Are you really want to cancel the SIP? This will blowback your wealth creation journey.
                         </Text>
                     </View>
 

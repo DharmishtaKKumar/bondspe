@@ -70,9 +70,6 @@ export default function CustomAccordion(props) {
     // const [optionData, setOptionData] = useState([]);
 
 
-    // useEffect(() => {
-    //     filterData();
-    // }, [])
     // function - handle open & close Accordion
     function _handleSectionSelection(content, index, isActive) {
         if (isActive) {

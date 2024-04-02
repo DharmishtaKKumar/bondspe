@@ -395,7 +395,7 @@ export default function PersonalDetails(props) {
             } else if (taxProofId == null) {
                 setTaxProofError('Please select tax proof');
                 return false;
-            } else if (taxRefNumber.length == 0 || taxRefNumber == null) {
+            } else if (taxRefNumber == 0 || taxRefNumber == null) {
                 setTaxRefNumberError('Please provide tax ref. number');
                 taxRefNumberRef.current.focus();
                 return false;

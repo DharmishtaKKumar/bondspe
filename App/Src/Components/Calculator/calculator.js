@@ -55,7 +55,6 @@ function Calculator(props) {
     const [sipError, sipSetError] = useState('');
     const [lumpsumError, SetLumpsumError] = useState('');
     const [graphHeights, setGraphHeights] = useState({});
-    const [sipSlider, setSipSlider] = useState({});
 
 
     // initial sip and lumpsum calculation

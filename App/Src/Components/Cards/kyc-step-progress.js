@@ -8,10 +8,10 @@
 */
 
 import React, { memo, useState } from 'react';
-import { TouchableOpacity, View, ImageBackground, Text } from 'react-native';
+import { View, Text } from 'react-native';
 
 // manual import
-import { COLORS, CONSTANTS, Styles } from '../../../Theme';
+import { COLORS, Styles } from '../../../Theme';
 
 export default memo(KYCStepProgressCard);
 function KYCStepProgressCard(props) {

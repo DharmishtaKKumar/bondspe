@@ -8,7 +8,7 @@
 */
 
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { View, Text, Image } from 'react-native';
 import { _formatToRupees } from '../../../Helper';
 

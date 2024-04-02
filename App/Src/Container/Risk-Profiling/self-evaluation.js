@@ -48,8 +48,6 @@ export default function SelfEvaluation(props) {
             answer_id: item.answer_id,
             answer: item.answer
         }
-
-        console.log('data', data);
         // console.log('question_id', typeof(questionData), JSON.stringify(questionData[0].));
 
         // let index = full_list.findIndex(item => item?.question_id === data.question_id);
@@ -61,6 +59,7 @@ export default function SelfEvaluation(props) {
 
         setQuizProgress(data);
         setSelectedRate(data);
+
     };
 
     function _setDefaultData(params) {
@@ -72,7 +71,7 @@ export default function SelfEvaluation(props) {
         if (risk_score_questionnaire_index != -1) {
             let selected_category = data[risk_score_questionnaire_index];
             setQuestionData(selected_category.questions);
-            setSelectedRate(selected_category.questions[0]?.answers[0]);
+            setSelectedRate(selected_category.questions[0]?.answers[0].answer_id);
             setQuizProgress({});
         }
         // const category_3 = selected_category.questions.map((item, index) => {
@@ -133,7 +132,6 @@ export default function SelfEvaluation(props) {
 
             if (response.status_code == 200) {
                 let risk_data = response.data;
-
                 Store.dispatch({ type: 'RISK_PROFILLING', payload: quizProgress }); // update redux
 
                 setTimeout(() => {

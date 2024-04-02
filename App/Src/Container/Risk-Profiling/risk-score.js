@@ -53,21 +53,15 @@ export default function RiskScore(props) {
 
     const [data, setData] = useState(props.route.params?.data);
     const [riskScoreValue, setRiskScoreValue] = useState(props.route.params?.data.risk_score != undefined ? _convertToPercentage(props.route.params?.data.risk_score?.score) : '0');
-    const [allocation, setAllocation] = useState('');
 
     useEffect(() => {
         setData(props.route.params?.data);
-        // console.log('props.route.params?.data====', JSON.stringify(data));
     }, [props.route.params?.data]);
 
     useEffect(() => {
         setRiskScoreValue();
     }, [props.route.params?.data.risk_score?.score]);
 
-    useEffect(() => {
-        setAllocation(data.graph_data);
-        console.log('dbcdsjcndjcd', allocation);
-    }, [data.graph_data]);
 
 
     // Handle - on click ExploreFund
@@ -144,9 +138,9 @@ export default function RiskScore(props) {
                     {/* Progress Bar */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginBottom32]}>
                         <View style={[Styles.width328, Styles.marginTop12, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.center]}>
-                            {/* <FundAllocationCard data={allocation}
-                                type={3}
-                                enableHorizontalMargin={true} /> */}
+                            <FundAllocationCard chart={data.graph_data?.allocation}
+                                type={1}
+                                enableHorizontalMargin={true} />
 
                         </View>
                     </View>
