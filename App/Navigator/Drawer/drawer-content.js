@@ -197,9 +197,10 @@ export default function DrawerContent({ navigation }) {
                     }
 
                     {/* risk profiling */}
-                    <DrawerItem label={'Risk profiling'}
-                        navigationId={'personalFinance'}
-                        icon={''} />
+                        <DrawerItem label={'Risk profiling'}
+                            navigationId={'personalFinance'}
+                            icon={'risk-profiling'} />
+
 
                     {/* calculator */}
                     <DrawerItem label={'Calculator'}

@@ -99,6 +99,7 @@ export default function InvestmentSummary(props) {
     const [mandate, setMandate] = useState(false);
     const [otp, setOtp] = useState('');
     const [otpError, setOtpError] = useState('');
+    const [focus, setFocus] = useState(false);
     const [second, setSecond] = useState(0);
     const [tenure, setTenure] = useState(props.route.params.tenure ? props.route.params.tenure : 1);
     const [resend, setResend] = useState(null);
@@ -358,14 +359,14 @@ export default function InvestmentSummary(props) {
         if (selectedTab == 0 && mandate == true || selectedTab == 1) {
             if (otp.length == 0) {
                 setOtpError('Please enter the OTP');
+                setFocus(true);
                 return false;
             } else if (otp.length < 3) {
                 setOtpError('Please enter a valid OTP');
+                setFocus(true);
                 return false;
             }
         }
-
-
         return true;
     }
 
@@ -393,6 +394,7 @@ export default function InvestmentSummary(props) {
                 setPaymentMethodList(data.payment_types);
                 setPaymentMethod(data.payment_types[0].id); // default item in the payment method
                 setSip(data.sip != null && data.sip.amount);
+                console.log('sip 2', sip);
                 setLumpsum(data.lumpsum != null && data.lumpsum.amount);
                 setMinLumpsumValue(data.min_investment?.min_invest);
                 setMinSipValue(data.min_investment?.min_invest_sip);
@@ -1014,7 +1016,7 @@ export default function InvestmentSummary(props) {
                                                 <OTPInput label={"Enter your OTP *"}
                                                     reference={otpRef}
                                                     error={otpError}
-                                                    onFocus={false}
+                                                    onFocus={focus}
                                                     onChangeOTP={_handleUpdateOtp} />
 
                                                 {/* Resend otp timer */}

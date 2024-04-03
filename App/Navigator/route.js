@@ -73,7 +73,7 @@ export const toastConfig = {
                     <BaseToast {...props}
                         style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorGreen, Styles.backgroundColorToastGreen]}
                         contentContainerStyle={[Styles.backgroundColorToastGreen, Styles.paddingVertical8]}
-                        text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.interRegular, {fontFamily: 'Inter-Medium', fontWeight: '500'}]}
+                        text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.interRegular, { fontFamily: 'Inter-Medium', fontWeight: '500' }]}
                         text1NumberOfLines={10}
                         renderTrailingIcon={() =>
                             <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.backgroundColorToastGreen, Styles.borderBottomRightRadius8, Styles.borderTopRightRadius8]}>
@@ -91,7 +91,7 @@ export const toastConfig = {
             <BaseToast {...props}
                 style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorRed, Styles.borderRightColorRed]}
                 contentContainerStyle={[Styles.backgroundColorToastRed, Styles.paddingVertical8]}
-                text1Style={[Styles.fontSize12,Styles.lineHeight16, Styles.colorWhite, Styles.interRegular, {fontFamily: 'Inter-Medium', fontWeight: '500'}]}
+                text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.interRegular, { fontFamily: 'Inter-Medium', fontWeight: '500' }]}
                 text1NumberOfLines={10}
                 renderTrailingIcon={() =>
                     <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.borderTopRightRadius8, Styles.borderBottomRightRadius8, Styles.backgroundColorToastRed]}>
@@ -858,10 +858,10 @@ export default function App() {
             }
         };
         bootstrapAsync();
-   
+
 
         if (Platform.OS == 'android') {     // needs to remove this condition after ios setup 
-            
+
         }
         _initializeOneSignal();
         _codePush();
@@ -880,11 +880,10 @@ export default function App() {
             let response = await Service(get, api, params);
             if (response.status_code == 200) {
                 if (Platform.OS === "android") {
-                    // console.log(' response.data.android_app_version', response.data.android, Config);
-                    if (Config.APP_VERSION_ANDROID < response.data.android) {
+                    if (response.data.android != null && Config.ANDROID_RELEASE_VERSION < response.data.android) {
                         dispatch({ type: 'UPDATION' });
                     }
-                } else if (Config.APP_VERSION_IOS < response.data.ios) {
+                } else if (response.data.ios != null && Config.IOS_RELEASE_VERSION < response.data.ios) {
                     dispatch({ type: 'UPDATION' });
                 }
             };

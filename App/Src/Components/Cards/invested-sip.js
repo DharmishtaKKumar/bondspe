@@ -26,10 +26,6 @@ export default function InvestedSipCard(props) {
     const [apiLoading, setApiLoading] = useState(false);
     const [cancelSipmodal, setCancelSipmodal] = useState(false);
 
-    // // initial set data
-    // useEffect(() => {
-    //     setData(props.data);
-    // }, []);
 
     // handle on cancel sip
     const _onCancelSip = () => {

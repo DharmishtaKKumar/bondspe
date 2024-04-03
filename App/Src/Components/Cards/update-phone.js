@@ -8,7 +8,7 @@
 
 
 import React, { useEffect, useState, useRef, createRef } from "react";
-import { View, Text, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, ScrollView, Modal, Platform } from "react-native";
+import { View, Text, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, Modal, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 

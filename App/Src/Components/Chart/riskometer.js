@@ -12,7 +12,7 @@ import { View, Text, Image,Pressable } from 'react-native';
 import { SegmentedArc } from './guage-chart';
 
 //manual imports 
-import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { Styles, CONSTANTS } from "../../../Theme";
 
 // guage chart data
 const GUAGE_CHART_DATA = [

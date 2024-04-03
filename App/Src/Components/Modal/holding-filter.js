@@ -11,7 +11,7 @@ import { View, Text, Modal, TouchableWithoutFeedback, FlatList, TouchableOpacity
 import Toast from "react-native-toast-message";
 
 //manual imports 
-import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { Styles, CONSTANTS } from "../../../Theme";
 import { FilterChip } from "../Chip";
 import { PrimaryButton, SecondaryButton } from "../Button";
 import { toastConfig } from "../../../Navigator/route";

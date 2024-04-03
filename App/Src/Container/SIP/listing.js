@@ -21,17 +21,17 @@ import { Statusbar } from "../../Components/Banner";
 
 // tab data
 const TAB_DATA = [{
-        id: 0,
-        label: 'Active'
-    },
-    {
-        id: 1,
-        label: 'Executed'
-    },
-    {
-        id: 2,
-        label: 'Cancelled'
-    },
+    id: 0,
+    label: 'Active'
+},
+{
+    id: 1,
+    label: 'Executed'
+},
+{
+    id: 2,
+    label: 'Cancelled'
+},
 ];
 
 export default function Listing() {
@@ -148,7 +148,7 @@ export default function Listing() {
 
         try {
             let response = await Service(get, api, params);
-            
+
             if (response.status_code == 200) {
                 setCancelledSipData(response.data);
             } else {
@@ -180,8 +180,9 @@ export default function Listing() {
             let response = await Service(get, api, params);
             if (response.status_code == 200) {
                 activeSipData.length = 0;
-                setActiveSipData([]);
-                _getActiveSipList();
+                setSelectedTabs(2);
+                setCancelledSipData([]);
+                _getCancelledSipList();
                 Toast.show({ type: 'success', text1: 'SIP cancelled successfully' });
             } else {
                 setPageLoadingStatus(false);

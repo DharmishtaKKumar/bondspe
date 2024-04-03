@@ -118,12 +118,6 @@ export default function CustomAccordion(props) {
 
 
 
-    // function filterData() {
-    //     SECTIONS.filter(section => section.steps).map((item, index) => {
-    //         setOptionData(item.steps);
-    //     });
-    // }
-
     // Section-List content jsx
     function SectionContent(content, index, isActive, sections) {
         return (

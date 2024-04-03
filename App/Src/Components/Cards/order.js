@@ -7,7 +7,7 @@
     Version:V1.1
 */
 
-import React, { useState, useEffect, memo } from "react";
+import React, { useState, memo } from "react";
 import { View, Text, Image, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 

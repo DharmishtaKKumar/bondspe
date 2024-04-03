@@ -6,11 +6,11 @@
     Version:V1.1
 */
 
-import React, { useState, useRef, useEffect } from 'react';
-import { Text, View, KeyboardAvoidingView, SafeAreaView, TouchableOpacity, ScrollView } from 'react-native';
+import React, { useState } from 'react';
+import { Text, View } from 'react-native';
 
 //manual imports
-import { Styles, COLORS, CONSTANTS } from '../../../Theme';
+import { Styles } from '../../../Theme';
 import { _getAge } from '../../../Helper';
 
 export default function NomineeDetailCard(props) {

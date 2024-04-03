@@ -30,9 +30,6 @@ export default function SearchInput(props) {
         props.onChange(val, disable_search);
     };
 
-    // const _handleFund = (id) => {
-    //     props.onPressFund(id);
-    // }
 
     return (
         <View style={[Styles.marginTop16]}>

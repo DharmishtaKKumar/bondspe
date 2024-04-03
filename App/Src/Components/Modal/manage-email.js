@@ -7,15 +7,15 @@
 */
 
 
-import React, { useEffect, useState, useRef, createRef, Fragment } from "react";
-import { View, Text, Image, TouchableOpacity, TouchableWithoutFeedback, Keyboard, SafeAreaView, StatusBar, KeyboardAvoidingView, ScrollView, Modal, Platform } from "react-native";
+import React, { useEffect, useState, useRef, Fragment } from "react";
+import { View, Text, TouchableOpacity, TouchableWithoutFeedback, Keyboard, KeyboardAvoidingView, Modal, Platform } from "react-native";
 import { useSelector } from 'react-redux';
 import Toast from "react-native-toast-message";
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
-import { CustomTextInput, OTPInput } from "../../Components/FormElement";
+import { CustomTextInput } from "../../Components/FormElement";
 import { Service } from "../../../Service";
 import { _getSignupProgress } from "../../../Helper";
 import { toastConfig } from "../../../Navigator/route";
