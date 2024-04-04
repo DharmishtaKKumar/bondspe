@@ -482,6 +482,7 @@ export default function InvestmentSummary(props) {
             mf_id: id,
             type: isReInvest          // 'REINVEST' For reinvest : 'null'  
         }
+        console.log('params', params);
         try {
             let response = await Service(is_get, api, params);
             console.log('response ===', JSON.stringify(response));
@@ -492,12 +493,17 @@ export default function InvestmentSummary(props) {
                 setMandate(data.mandate_status); // getting the mandate status for SIP
                 setPaymentMethodList(data.payment_types);
 
-                setSip((data.sip != null) ? data.sip.amount : data.min_investment.sip);
-                setLumpsum((data.lumpsum != null) ? data.lumpsum.amount : data.min_investment.lumpsum);
-                // setSip((data.sip != null) && data.sip.amount);
-                // setLumpsum((data.lumpsum != null) && data.lumpsum.amount);
+                if (props.route.params.sip == undefined) {
+                    setSip(data.min_investment.sip);
+                }
+
+                if (props.route.params.lumpsum == undefined) {
+                    setLumpsum(data.min_investment.lumpsum);
+                }
+
                 setMinInvest(data.min_investment);
                 setMinLumpsumValue(data.min_investment.lumpsum);
+
                 setMinSipValue(data.min_investment.sip);
                 setSipDatesAllowed(sip_date_array);
 

@@ -166,7 +166,7 @@ export default function EditSip(props) {
     //validation
     const _validateField = () => {
         if (sip == 0) {
-            setSipError('Please provide the SIP amount to proceed.');
+            setSipError('Please provide the SIP amount to proceed');
             return false;
         } if (otp.length == 0) {
             setOtpError('Please enter the OTP');

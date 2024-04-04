@@ -288,7 +288,7 @@ export default function Address(props) {
     const validateFields = () => {
 
         if (addressOne.length == 0) {
-            setAddressOneError('Please provide your address details.');
+            setAddressOneError('Please provide your address details');
             addressOneRef.current.focus();
             return false;
         }
@@ -298,7 +298,7 @@ export default function Address(props) {
             return false;
         }
         if (addressTwo.length == 0) {
-            setAddressTwoError('Please provide your additional address details.');
+            setAddressTwoError('Please provide your additional address details');
             addressTwoRef.current.focus();
             return false;
         }
@@ -470,7 +470,7 @@ export default function Address(props) {
                 return false;
             }
             if (proofNumber.length == 0) {
-                setProofNumberError('Please provide a valid ID number.')
+                setProofNumberError('Please provide a valid ID number')
                 proofNumberRef.current.focus();
                 return false;
             }
@@ -487,11 +487,11 @@ export default function Address(props) {
 
             //document upload validation
             if (frontSideDoc.length == 0) {
-                setFrontSideDocError(`Please upload the document's front image.`)
+                setFrontSideDocError(`Please upload the document's front image`)
                 return false;
             }
             if (backSideDoc.length == 0) {
-                setBackSideDocError(`Please upload the document's back image.`)
+                setBackSideDocError(`Please upload the document's back image`)
                 return false;
             }
         }

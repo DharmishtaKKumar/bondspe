@@ -99,11 +99,11 @@ export default function VerifyOtp(props) {
 
     function _validateFields() {
         if (otp.length == 0) {
-            setOtpError('Please enter the OTP received on your registered phone number.');
+            setOtpError('Please enter the OTP received on your registered phone number');
             return false;
         }
         if (otp.length > 1 && otp.length != 4) {
-            setOtpError('Please enter a valid OTP.')
+            setOtpError('Please enter a valid OTP')
             return false;
         }
         return true;

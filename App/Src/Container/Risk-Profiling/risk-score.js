@@ -42,9 +42,7 @@ const GUAGE_CHART_DATA = [
     }
 ];
 
-const DEMO_DATA = [
 
-]
 
 export default function RiskScore(props) {
 
@@ -136,8 +134,8 @@ export default function RiskScore(props) {
                         title={'Allocations based on your risk score'} />
 
                     {/* Progress Bar */}
-                    <View style={[Styles.paddingHorizontal16, Styles.marginBottom32]}>
-                        <View style={[Styles.width328, Styles.marginTop12, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.center]}>
+                    <View style={[Styles.width328, Styles.marginBottom32, Styles.marginHorizontal16]}>
+                        <View style={[ Styles.marginTop12, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
                             <FundAllocationCard chart={data.graph_data?.allocation}
                                 type={1}
                                 enableHorizontalMargin={true} />

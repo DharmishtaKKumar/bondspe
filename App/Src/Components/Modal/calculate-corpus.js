@@ -121,7 +121,7 @@ export default function CalculateCorpusModal(props) {
     // validate field
     const validateField = () => {
         if (expenses == 0) {
-            setExpensesError('Please specify the details of your retirement fund.');
+            setExpensesError('Please specify the details of your retirement fund');
             return false;
         }
         return true;

@@ -90,7 +90,7 @@ export default function VerifyOTPModal(props) {
     // validation function
     function _validateFields() {
         if (otp.length != 4) {
-            setOtpError('Please enter a valid OTP.')
+            setOtpError('Please enter a valid OTP')
             return false;
         }
         return true;

@@ -135,10 +135,10 @@ export default function AccountSettings() {
             setNewPinError('Please set a new PIN for your account security');
             return false;
         } else if (confirmPin.length != 4) {
-            setConfirmPinError('Please re-enter the new PIN for confirmation.');
+            setConfirmPinError('Please re-enter the new PIN for confirmation');
             return false;
         } else if (newPin != confirmPin) {
-            setConfirmPinError('The confirmed pin does not match with new pin.');
+            setConfirmPinError('The confirmed pin does not match with new pin');
             return false;
         }
         return true;

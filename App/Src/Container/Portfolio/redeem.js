@@ -135,7 +135,7 @@ export default function Redeem(props) {
     // handle validation
     const validateFields = () => {
         if (Number(redeemAmount) === 0) {
-            setRedeemAmountError('Please specify the amount you wish to redeem.');
+            setRedeemAmountError('Please specify the amount you wish to redeem');
             return false;
         }
         if (Number(redeemAmount) > data.redeemable_amount) {

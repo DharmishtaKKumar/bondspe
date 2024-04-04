@@ -345,23 +345,23 @@ export default function PersonalDetails(props) {
             return false;
         } else if (isKycComplaint === false) {
             if (fatherName.length == 0) {
-                setFatherNameError(`Please provide your father's name.`);
+                setFatherNameError(`Please provide your father's name`);
                 fatherNameRef.current.focus();
                 return false;
             } else if (fatherName.length < 2) {
-                setFatherNameError('Please enter a name with at least 2 characters.');
+                setFatherNameError('Please enter a name with at least 2 characters');
                 fatherNameRef.current.focus();
                 return false;
             } else if (/^[a-zA-Z .]+$/.test(fatherName) == false) {
-                setFatherNameError('Please enter a name with at least 2 characters.');
+                setFatherNameError('Please enter a name with at least 2 characters');
                 fatherNameRef.current.focus();
                 return false;
             } else if (motherName.length == 0) {
-                setMotherNameError(`Please provide your mother's name.`);
+                setMotherNameError(`Please provide your mother's name`);
                 motherNameRef.current.focus();
                 return false;
             } else if (motherName.length < 2) {
-                setMotherNameError('Please enter a name with at least 2 characters.');
+                setMotherNameError('Please enter a name with at least 2 characters');
                 motherNameRef.current.focus();
                 return false;
             } else if (/^[a-zA-Z .]+$/.test(motherName) == false) {
@@ -416,13 +416,13 @@ export default function PersonalDetails(props) {
             return false;
         } else if (isKycComplaint == false) {
             if (pan.length == 0) {
-                setPanError(`Please upload a photo of your PAN card.`);
+                setPanError(`Please upload a photo of your PAN card`);
                 return false;
             } else if (userImage.length == 0) {
-                setUserImageError(`Please upload a clear photograph.`);
+                setUserImageError(`Please upload a clear photograph`);
                 return false;
             } else if (signature.length == 0) {
-                setSignatureError('Please upload a clear image of your signature.');
+                setSignatureError('Please upload a clear image of your signature');
                 return false;
             }
         } if (term == false) {

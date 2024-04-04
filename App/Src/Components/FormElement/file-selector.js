@@ -64,7 +64,7 @@ function FileSelector(props) {
                     type: document.assets[0].type,
                 }
                 if (document.assets[0].fileSize > 5000000) {
-                    props.onToastError("Image should not be greater than 5mb.");
+                    props.onToastError("Image should not be greater than 5mb");
                     // setError("Image should not be greater than 5mb.");
                 } else {
                     _uploadFile(file);
