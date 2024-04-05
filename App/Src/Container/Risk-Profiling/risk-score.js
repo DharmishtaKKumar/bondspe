@@ -119,8 +119,6 @@ export default function RiskScore(props) {
                                 <View style={[Styles.paddingTop8]}>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight21, Styles.colorBlack]}>
                                         {props.route.params?.data.risk_score.score_text}
-                                        {/* {data?.risk_score.score} */}
-                                        {/* You are high-risk, high-return investor */}
                                     </Text>
                                 </View>
                             }

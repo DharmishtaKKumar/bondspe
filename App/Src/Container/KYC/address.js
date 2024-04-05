@@ -1225,6 +1225,7 @@ export default function Address(props) {
                                                 maxDate={getFutureYear(20)}
                                                 minDate={new Date()}
                                                 switchInitialDate={true}
+                                                defaultDate={''}
                                                 type={1}
                                                 error={expiryDateError}
                                                 onConfirm={_handleExpiryDate} />

@@ -804,7 +804,9 @@ export default function InvestmentSummary(props) {
                                     source={require('../../../Assets/images/net_banking.png')}
                                     defaultSource={require('../../../Assets/images/net_banking.png')} />
                             </View>
-                            <Text style={[Styles.semiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorBlack, Styles.marginLeft8]}>Net banking</Text>
+                            <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight22, Styles.colorBlack, Styles.marginLeft8]}>
+                                Net banking
+                            </Text>
                         </View>
                     }
 
@@ -817,7 +819,9 @@ export default function InvestmentSummary(props) {
                                     source={require('../../../Assets/images/upi_payment_icon.png')}
                                     defaultSource={require('../../../Assets/images/upi_payment_icon.png')} />
                             </View>
-                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.semiBold, Styles.colorBlack, Styles.marginLeft8]}>UPI</Text>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack, Styles.marginLeft8]}>
+                                UPI
+                            </Text>
                         </View >
 
                     }

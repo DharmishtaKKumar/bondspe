@@ -54,9 +54,9 @@ export default function WelcomeModal(props) {
                         Hey! Welcome
                     </Text>
 
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.marginTop8, Styles.textAlignCenter]}>
+                    {/* <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.marginTop8, Styles.textAlignCenter]}>
                         Lorem Ipsum is simply dummy text of {'\n'}the printing and typesetting industry.
-                    </Text>
+                    </Text> */}
 
                     <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight21, Styles.colorBlack, Styles.marginTop16, Styles.paddingBottom4, Styles.paddingHorizontal16]}>
                         Why are we different?

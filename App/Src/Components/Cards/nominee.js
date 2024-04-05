@@ -51,6 +51,9 @@ function NomineeCard(props) {
     // dropdown component handlers
     const [showRelationModal, setRelationModalStatus] = useState(false);
     const [showGuardianRelationModal, setGuardianRelationModalStatus] = useState(false);
+    const [defaultDate, setDefaultDate] = useState('');
+
+
 
     // initial callback 
     useEffect(() => {
@@ -317,7 +320,7 @@ function NomineeCard(props) {
 
                 {
                     props.style == 'flexone' ?
-                        <View style={[ Styles.row, Styles.spaceBetween]}>
+                        <View style={[Styles.row, Styles.spaceBetween]}>
                             <View style={[Styles.flexOne, Styles.paddingRight16]}>
                                 <CustomTextInput id={'allocation'}
                                     label={'Allocation%*'}
@@ -346,6 +349,8 @@ function NomineeCard(props) {
                                 <DatePicker label={'Date of birth*'}
                                     value={dateOfBirth}
                                     error={dateOfBirthError}
+                                    defaultDate={defaultDate}
+                                    switchInitialDate={true}
                                     onConfirm={_handleDOBDate} />
                             </View>
                         </View>
@@ -377,6 +382,8 @@ function NomineeCard(props) {
                             <DatePicker label={'Date of birth*'}
                                 value={dateOfBirth}
                                 error={dateOfBirthError}
+                                defaultDate={defaultDate}
+                                switchInitialDate={true}
                                 onConfirm={_handleDOBDate} />
                         </View>
                 }
