@@ -92,15 +92,16 @@ export default function Listing() {
 
     // API - Get Active sip_list
     async function _getActiveSipList() {
-        let get = true;
+        let get = false;
         let api = 'sip/active-list';
-        let params = null
-
+        let params = {
+            page_num: 1,
+            page_size: 100
+        }
         try {
             let response = await Service(get, api, params);
-
             if (response.status_code == 200) {
-                setActiveSipData([...activeSipData, ...response.data]);
+                setActiveSipData([...activeSipData, ...response.data.sips]);
             } else {
                 setActiveSipData([]);
                 // if (response.status_code != 400) {
@@ -117,14 +118,17 @@ export default function Listing() {
 
     // API - Get Executed (processed) sip_list
     async function _getExecutedSipList() {
-        let get = true;
+        let get = false;
         let api = 'sip/processed-list';
-        let params = null
+        let params = {
+            page_num: 1,
+            page_size: 100,
+        }
 
         try {
             let response = await Service(get, api, params);
             if (response.status_code == 200) {
-                setExecutedSipData([...executedSipData, ...response.data]);
+                setExecutedSipData([...executedSipData, ...response.data.sips]);
             } else {
                 setExecutedSipData([]);
                 // if (response.status_code != 400) {
@@ -142,15 +146,18 @@ export default function Listing() {
 
     // API - Get cancel sip list
     async function _getCancelledSipList() {
-        let get = true;
+        let get = false;
         let api = 'sip/cancelled-list';
-        let params = null
+        let params = {
+            page_num: 1,
+            page_size: 100,
+        }
 
         try {
             let response = await Service(get, api, params);
 
             if (response.status_code == 200) {
-                setCancelledSipData(response.data);
+                setCancelledSipData([...cancelledSipData, ...response.data.sips]);
             } else {
                 setCancelledSipData([]);
                 // if (response.status_code != 400) {
