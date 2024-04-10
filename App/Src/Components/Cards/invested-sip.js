@@ -30,7 +30,7 @@ export default function InvestedSipCard(props) {
 
     // handle on cancel sip
     const _onCancelSip = () => {
-        navigation.navigate('cancelSip')
+        navigation.navigate('cancelSip', { canceldata: data });
     }
 
     // handle edit sip
@@ -38,13 +38,6 @@ export default function InvestedSipCard(props) {
         navigation.navigate('editSip', { data: data });   // navigate to edit-sip-modal with sip-data
     };
 
-    // handle cancel sip
-    const _handleCancelSip = (type, sip_id) => {
-        setCancelSipmodal(false);
-        if (type == 2) {
-            props.onCancelSip(sip_id);
-        }
-    }
 
     //  INLINE COMPONENT for the card details
     const Details = (props) => {
@@ -121,14 +114,6 @@ export default function InvestedSipCard(props) {
                     </View>
                 </View>
             </View>
-
-            {/* cancel sip modal */}
-            {
-                (cancelSipmodal == true) &&
-                <CancelSIPModal show={cancelSipmodal}
-                    data={data}
-                    onClose={_handleCancelSip} />
-            }
 
         </Fragment>
     )

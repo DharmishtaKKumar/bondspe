@@ -30,9 +30,10 @@ export default function CancelSIP(props) {
 
     const [data, setData] = useState('');
     const [reasonData, setReasonData] = useState([]);
+    const [selectedReason, setSelectedReason] = useState({});
     const [reasonId, setReasonId] = useState(null);
     const [reasonError, setReasonError] = useState('');
-
+    const [canceldata, setCancelData] = useState(props.route.params.canceldata);
 
     useEffect(() => {
         _sipCancelReason();
@@ -40,7 +41,7 @@ export default function CancelSIP(props) {
 
     useEffect(() => {
         setReasonError('');
-    }, [reasonError]);
+    }, [reasonId]);
 
     //handling the statusbar
     function FocusAwareStatusBar(props) {
@@ -56,26 +57,26 @@ export default function CancelSIP(props) {
     }
 
     const _validate = () => {
-        if (reasonId == null) {
+        if (reasonId === null) {
             setReasonError('Reason is required');
             return false;
         }
         return true;
     }
 
+    
     const _cancelled = () => {
         let valid = _validate();
         if (valid == true) {
-            console.log('navigation');
+            _cancelSip();
         }
     }
 
+
     const _handleDropdown = (data, status) => {
         console.log('data', data);
-        if (status == true) {
-            setReasonId(data.id);
-            setReasonData(data.reason)
-        }
+        setReasonId(data.id);
+        setReasonData(data.reason);
     }
 
 
@@ -93,10 +94,31 @@ export default function CancelSIP(props) {
                 console.log('error');
             }
         } catch (error) {
-            console.log('api error', error);
+            // console.log('api error', error);
         }
     };
 
+
+    // API - Cancel sip
+    async function _cancelSip(id) {
+        let get = false;
+        let api = 'sip/cancel';
+        let params = {
+            sip_id: canceldata.sip_id,
+            cancellation_reason_id: reasonId
+        }
+        try {
+            let response = await Service(get, api, params);
+            if (response.status_code == 200) {
+                Toast.show({ type: 'success', text1: 'SIP cancelled successfully' });
+                navigation.goBack();
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (err) {
+            console.log('err', err);
+        }
+    };
 
     return (
         <SafeAreaView style={[Styles.flexOne]}>
@@ -116,7 +138,7 @@ export default function CancelSIP(props) {
 
                                 {/* heading of the page */}
                                 <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                    Cancel dncjdncj
+                                    Cancel SIP
                                 </Text>
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                     onPress={_onClose}>

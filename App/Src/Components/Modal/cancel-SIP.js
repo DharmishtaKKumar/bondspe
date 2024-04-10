@@ -12,15 +12,7 @@ import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, FlatList
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { PrimaryButton, SecondaryButton } from "../Button";
-import { Service } from "../../../Service";
 
-const DATA = [
-    {
-        id: 1,
-        label: 'djcndjc'
-    },
-]
 export default function CancelSIPModal(props) {
 
     //useState variables
@@ -34,7 +26,7 @@ export default function CancelSIPModal(props) {
 
     useEffect(() => {
         setSelectedId(props.selectedId);
-        console.log('selected ---', selectedId);
+        console.log('selected ---', props.selectedId);
     }, [props.selectedId]);
 
     //not cancelled the sip

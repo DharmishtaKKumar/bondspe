@@ -37,6 +37,7 @@ export default function Dropdown(props) {
     useEffect(() => {
         setData(props.data);
         setSelectedId(props.selectedId);
+        console.log('selected id====', selectedId);
     }, [props.data, props.selectedId]);
 
     // initial find select id
@@ -79,7 +80,7 @@ export default function Dropdown(props) {
         } else if (props.type == 'taxProof') {
             setTaxProof(props.taxProof);
         } else if (props.type == 'cancelSip') {
-            setCancelSip(props.cancelSip);
+            setCancelSip(props.selectedId); 
         }
     }, [props.selectedId]);
 

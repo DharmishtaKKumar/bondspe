@@ -19,7 +19,6 @@ import { CancelledSIPCard, ExecutedSIPCard, InvestedSipCard } from "../../Compon
 import { EmptyScreen } from "../../Components/EmptyScreen";
 import { Statusbar } from "../../Components/Banner";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
-import { cancel } from "redux-saga/effects";
 
 // tab data
 const TAB_DATA = [{
@@ -131,17 +130,20 @@ export default function Listing() {
         setSelectedTabs(id);
         setPageLoadingStatus(true);
         if (id === 0) {   // active list
+            setActivePageNum(0);
             activeSipData.length = 0;
             setActiveSipData([]);
-            _getActiveSipList();
+            // _getActiveSipList();
         } else if (id === 1) {    // executed list
             executedSipData.length = 0;
+            setExecutedPageNum(0);
             setExecutedSipData([]);
-            _getExecutedSipList();
+            // _getExecutedSipList();
         } else {    // cancelled list
             cancelledSipData.length = 0;
+            setCancelledPageNum(0)
             setCancelledSipData([]);
-            _getCancelledSipList();
+            // _getCancelledSipList();
         };
     }
 
@@ -152,7 +154,6 @@ export default function Listing() {
                 setActivePageNum(1);
             } else {
                 if (pageLoading == false && endReachedActive == false) {
-                    console.log('canceled page ===>', activePageNum);
                     setActivePageNum(activePageNum + 1);
                 }
             }
@@ -161,7 +162,6 @@ export default function Listing() {
                 setExecutedPageNum(1);
             } else {
                 if (pageLoading == false && endReachedExecuted == false) {
-                    console.log('canceled page ===>', executedPageNum);
                     setExecutedPageNum(executedPageNum + 1);
                 }
             }
@@ -170,7 +170,6 @@ export default function Listing() {
                 setCancelledPageNum(1);
             } else {
                 if (pageLoading == false && endReachedCancel == false) {
-                    console.log('canceled page ===>', cancelledPageNum);
                     setCancelledPageNum(cancelledPageNum + 1);
                 }
             }
@@ -188,26 +187,17 @@ export default function Listing() {
         }
         try {
             let response = await Service(get, api, params);
-            console.log('response========>', response, params);
-            let active_data = response.data.sips;
-            let merged_active_data = activeSipData.concat(...active_data);
+          
             if (response.status_code == 200) {
-                console.log('successs');
-                console.log('2');
+                let active_data = response.data.sips;
+                let merged_active_data = activeSipData.concat(...active_data);
                 setActiveSipData(merged_active_data);
                 setEndReachedActive(false);
                 setFooterLoaderActiveStatus(false);
                 setPageLoadingStatus(false);
 
             } else if (response.status_code == 400) {
-                console.log('failure');
-                if (activePageNum == 1) {
-                    console.log('bcncdcjkd e');
-                } else {
-                    console.log('nxcmxcnxbcs');
-                }
-                console.log('3');
-                setExecutedSipData(merged_active_data);
+                // setExecutedSipData([]);
                 setEndReachedActive(true);
                 setFooterLoaderActiveStatus(false);
                 setPageLoadingStatus(false);
@@ -216,6 +206,7 @@ export default function Listing() {
             initialRenderRef.current = false;
             setPageLoadingStatus(false);
         } catch (err) {
+            console.log('1');
             setFooterLoaderActiveStatus(false);
             setPageLoadingStatus(false);
             console.log('err', err);
@@ -270,7 +261,6 @@ export default function Listing() {
         console.log('params...', params);
         try {
             let response = await Service(get, api, params);
-            console.log('response===>', response);
             if (response.status_code == 200) {
                 if (response.data.sips.length == 0) {
                     // setCancelledSipData([]);
@@ -300,7 +290,7 @@ export default function Listing() {
         } catch (err) {
             setFooterLoaderCancelStatus(false);
             setPageLoadingStatus(false);
-            console.log('err', err);
+            // console.log('err', err);
         }
 
     }
@@ -309,6 +299,7 @@ export default function Listing() {
 
     // API - Cancel sip
     async function _cancelSip(id) {
+        console.log('id', id);
         setPageLoadingStatus(true);
         let get = false;
         let api = 'sip/cancel';
