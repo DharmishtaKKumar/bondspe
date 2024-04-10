@@ -15,6 +15,7 @@ import { useNavigation } from "@react-navigation/native";
 import { Styles } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../Button";
 import { CancelSIPModal } from "../Modal";
+import { Dropdown } from "../FormElement";
 
 export default function InvestedSipCard(props) {
 
@@ -29,7 +30,7 @@ export default function InvestedSipCard(props) {
 
     // handle on cancel sip
     const _onCancelSip = () => {
-        setCancelSipmodal(true);
+        navigation.navigate('cancelSip')
     }
 
     // handle edit sip

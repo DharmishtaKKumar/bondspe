@@ -12,7 +12,8 @@ import { View, Text, TouchableOpacity, TextInput } from "react-native";
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { Country, IncomeSource, Occupation, State, AddressProof, AccountProof, TaxProofModal } from "../Modal";
+import { Country, IncomeSource, Occupation, State, AddressProof, AccountProof, TaxProofModal, CancelSIPModal } from "../Modal";
+import { CancelSIP } from "../../Container/SIP";
 
 export default function Dropdown(props) {
 
@@ -26,6 +27,7 @@ export default function Dropdown(props) {
     const [addressProof, setAddressProof] = useState(null);
     const [bankAccountProof, setBankAccountProof] = useState(null);
     const [taxProof, setTaxProof] = useState(null);
+    const [cancelSip, setCancelSip] = useState(null);
     const [placeholder, setPlaceholder] = useState(props.placeholder);
     const [value, setValue] = useState('');
     const [showModal, setShowModal] = useState(false);
@@ -39,7 +41,7 @@ export default function Dropdown(props) {
 
     // initial find select id
     useEffect(() => {
-        
+
         if (props.data != undefined) {
             let index = props.data.findIndex((item) => item.id == selectedId);
             if (index != -1) {
@@ -76,6 +78,8 @@ export default function Dropdown(props) {
             setAddressProof(props.selectedId);
         } else if (props.type == 'taxProof') {
             setTaxProof(props.taxProof);
+        } else if (props.type == 'cancelSip') {
+            setCancelSip(props.cancelSip);
         }
     }, [props.selectedId]);
 
@@ -98,6 +102,7 @@ export default function Dropdown(props) {
 
     // handle dropdown
     const _handleDropdowns = (status, id, name) => {
+        console.log('statsus', status);
         setValue(name);
         props.onSelect(status, id, name);
     }
@@ -120,16 +125,16 @@ export default function Dropdown(props) {
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     disabled={props.disabled && props.disabled}
                     onPress={() => _handleModal(true)}
-                    style={[Styles.row,Styles.flexOne,Styles.spaceBetween,Styles.paddingHorizontal16,Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorLiteLightGrey, ]}>
+                    style={[Styles.row, Styles.flexOne, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorLiteLightGrey,]}>
                     <TextInput value={value}
                         numberOfLines={1}
                         placeholder={placeholder}
-                        selection={{start:0}}
+                        selection={{ start: 0 }}
                         editable={false}
                         selectionColor={COLORS.LAVENDER_GREY}
                         placeholderTextColor={COLORS.LAVENDER_GREY}
                         cursorColor={COLORS.PRIMARY_COLOR}
-                        style={[Styles.height52,Styles.flexOne, Styles.poppinsRegular, Styles.fontSize14,Styles.borderColorLiteLightGrey, Styles.colorBlack,(props.disabled) && Styles.opacity48]}
+                        style={[Styles.height52, Styles.flexOne, Styles.poppinsRegular, Styles.fontSize14, Styles.borderColorLiteLightGrey, Styles.colorBlack, (props.disabled) && Styles.opacity48]}
                         pointerEvents='none' />
 
                     <View style={[Styles.alignSelfFlexEnd, Styles.paddingVertical14]}>
@@ -189,15 +194,22 @@ export default function Dropdown(props) {
                                                             onClose={() => _closeModal(false)}
                                                             selectedId={bankAccountProof}
                                                             onSelect={_handleDropdowns} />
+                                                        :
+                                                        (props.type == 'cancelSip') ?
+                                                            <CancelSIPModal show={showModal}
+                                                                data={data}
+                                                                selectedId={cancelSip}
+                                                                onClose={() => _closeModal(false)}
+                                                                onSelect={_handleDropdowns} />
                                                             :
-                                                                (props.type == 'taxProof') ?
-                                                                    <TaxProofModal show={showModal}
-                                                                        data={data}
-                                                                        selectedId={taxProof}
-                                                                        onClose={() => _closeModal(false)}
-                                                                        onSelect={_handleDropdowns} />
-                                                                    :
-                                                                    null
+                                                            (props.type == 'taxProof') ?
+                                                                <TaxProofModal show={showModal}
+                                                                    data={data}
+                                                                    selectedId={taxProof}
+                                                                    onClose={() => _closeModal(false)}
+                                                                    onSelect={_handleDropdowns} />
+                                                                :
+                                                                null
                         )
 
                     }

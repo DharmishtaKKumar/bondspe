@@ -26,7 +26,7 @@ import crashlytics from '@react-native-firebase/crashlytics';
 // manual import
 import { Home, Goals } from '../Src/Container/Home';
 import { FundDetail, Funds, InvestmentSummary } from '../Src/Container/Funds';
-import { EditSip, Listing } from '../Src/Container/SIP';
+import { CancelSIP, EditSip, Listing } from '../Src/Container/SIP';
 import { OrderDetail, OrdersListing } from '../Src/Container/Order';
 import { Profile, AccountSettings, Notification, EditNominee, EditBank } from '../Src/Container/Profile';
 import { ConnectivityError, CreateTicket, ManageBank, ManageNominee, Refer, Reports, Support } from '../Src/Container/Other';
@@ -443,6 +443,17 @@ function SingIn() {
                     }} />
                 <Stack.Screen name='editSip'
                     component={EditSip}
+                    options={{
+                        cardStyle: {
+                            backgroundColor: COLORS.MODAL
+                        },
+                        presentation: 'transparentModal',
+                        headerShown: false,
+                        cardOverlayEnabled: false,
+                        ...TransitionPresets.ModalSlideFromBottomIOS
+                    }} />
+                <Stack.Screen name='cancelSip'
+                    component={CancelSIP}
                     options={{
                         cardStyle: {
                             backgroundColor: COLORS.MODAL

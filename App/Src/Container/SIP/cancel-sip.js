@@ -1,0 +1,161 @@
+
+/* 
+    File: cancel-SIP.js
+    Description: cancel sip modal
+    Author URI : https://evoqins.com
+    Integration: NA
+    Version: V1.1
+*/
+
+import React, { useEffect, useState, useRef, createRef } from "react";
+import { View, Text, SafeAreaView, StatusBar, BackHandler, TouchableOpacity, Image, ActivityIndicator, ScrollView } from "react-native";
+import { useNavigation, StackActions } from "@react-navigation/native";
+import Toast from "react-native-toast-message";
+import { useIsFocused } from '@react-navigation/native';
+
+// manual import
+import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import primary from "../../Components/Button/primary";
+import { PrimaryButton, SecondaryButton } from "../../Components/Button";
+import { Dropdown } from "../../Components/FormElement";
+import { Service } from "../../../Service";
+
+
+export default function CancelSIP(props) {
+
+    const scrollRef = useRef();
+
+    //navigation variables
+    const navigation = useNavigation();
+
+    const [data, setData] = useState('');
+    const [reasonData, setReasonData] = useState([]);
+    const [reasonId, setReasonId] = useState(null);
+    const [reasonError, setReasonError] = useState('');
+
+
+    useEffect(() => {
+        _sipCancelReason();
+    }, []);
+
+    useEffect(() => {
+        setReasonError('');
+    }, [reasonError]);
+
+    //handling the statusbar
+    function FocusAwareStatusBar(props) {
+        const isFocused = useIsFocused();
+
+        return isFocused ? <StatusBar {...props} /> : null;
+    }
+
+
+    //close modal
+    const _onClose = () => {
+        navigation.goBack();
+    }
+
+    const _validate = () => {
+        if (reasonId == null) {
+            setReasonError('Reason is required');
+            return false;
+        }
+        return true;
+    }
+
+    const _cancelled = () => {
+        let valid = _validate();
+        if (valid == true) {
+            console.log('navigation');
+        }
+    }
+
+    const _handleDropdown = (data, status) => {
+        console.log('data', data);
+        if (status == true) {
+            setReasonId(data.id);
+            setReasonData(data.reason)
+        }
+    }
+
+
+    //API - list of reasons for cancel sip
+    async function _sipCancelReason() {
+        let get = true;
+        let api = 'sip/cancel-reason';
+        let params = null;
+
+        try {
+            let response = await Service(get, api, params);
+            if (response.status_code == 200) {
+                setReasonData(response.data);
+            } else {
+                console.log('error');
+            }
+        } catch (error) {
+            console.log('api error', error);
+        }
+    };
+
+
+    return (
+        <SafeAreaView style={[Styles.flexOne]}>
+
+            <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} />
+
+            <View style={[Styles.flexOne, Styles.justifyFlexEnd]}>
+                {
+                    <ScrollView bounces={false}
+                        overScrollMode={'never'}
+                        keyboardShouldPersistTaps={'always'}
+                        contentContainerStyle={[Styles.flexGrowOne, Styles.backgroundTransparent, Styles.justifyFlexEnd]}
+                        ref={scrollRef}
+                        showsVerticalScrollIndicator={false}>
+                        <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
+                            <View style={[Styles.row, Styles.spaceBetween, Styles.padding16]}>
+
+                                {/* heading of the page */}
+                                <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                    Cancel dncjdncj
+                                </Text>
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={_onClose}>
+                                    <Icon name={'close'}
+                                        size={CONSTANTS.Width20}
+                                        style={[Styles.backgroundColorTealishBlue, Styles.colorBlack, Styles.borderRadius38, Styles.padding4]} />
+                                </TouchableOpacity>
+                            </View>
+
+
+                            <View style={[Styles.paddingHorizontal16]}>
+                                <Dropdown label={'Reason for cancelling SIP*'}
+                                    type={'cancelSip'}
+                                    data={reasonData}
+                                    selectedId={reasonId}
+                                    placeholder={'Select'}
+                                    error={reasonError}
+                                    onSelect={(id, status, item) => _handleDropdown(id, status, item)} />
+                            </View>
+
+                            <View style={[Styles.row, Styles.paddingTop24, Styles.paddingBottom24, Styles.paddingHorizontal16]}>
+                                <View style={[Styles.flexOne, Styles.paddingRight8]}>
+                                    <SecondaryButton label={'No,Cancel'}
+                                        loading={null}
+                                        onPress={_onClose} />
+                                </View>
+
+                                <View style={[Styles.flexOne]}>
+                                    <PrimaryButton label={"Yes, I want"}
+                                        loading={null}
+                                        onPress={_cancelled} />
+                                </View>
+                            </View>
+                        </View>
+                    </ScrollView>
+                }
+            </View>
+
+        </SafeAreaView>
+
+    )
+}
