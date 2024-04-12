@@ -366,7 +366,7 @@ export default function GoalSummary(props) {
                                             title={'Allocations based on your risk score'} />
 
                                         {/* Progress Bar */}
-                                        <View style={[Styles.width328, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.center]}>
+                                        <View style={[Styles.width328, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
                                             <FundAllocationCard chart={goalData.graph_data?.allocation}
                                                 type={1}
                                                 enableHorizontalMargin={true} />

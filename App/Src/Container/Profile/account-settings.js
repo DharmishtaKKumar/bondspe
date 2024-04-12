@@ -106,7 +106,8 @@ export default function AccountSettings() {
         if (status == true) {
             // console.log('new pin data ::=>', data);
             setConfirmPin(data);
-            setFocusConfirmPin(true);
+            // setFocusOldPin(true);
+            setFocusConfirmPin(false);
         } else {
             setConfirmPin('');
             setClearConfirmPinStatus(false);
@@ -134,10 +135,10 @@ export default function AccountSettings() {
             setNewPinError('Please set a new PIN for your account security');
             return false;
         } else if (confirmPin.length != 4) {
-            setConfirmPinError('Please re-enter the new PIN for confirmation.');
+            setConfirmPinError('Please re-enter the new PIN for confirmation');
             return false;
         } else if (newPin != confirmPin) {
-            setConfirmPinError('The confirmed pin does not match with new pin.');
+            setConfirmPinError('The confirmed pin does not match with new pin');
             return false;
         }
         return true;
@@ -169,7 +170,7 @@ export default function AccountSettings() {
         let is_auth_enrolled = await LocalAuthentication.isEnrolledAsync();
         let permission = await OneSignal.User.pushSubscription.getOptedInAsync();
         setNotification(permission);
-       
+
         if (is_auth_enrolled == true) {
             setShowBiometric(true);
             _checkBiometricStatus();

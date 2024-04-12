@@ -9,7 +9,7 @@
 import React, {useState, useEffect, useRef} from 'react';
 import { View, Text, TouchableOpacity, FlatList } from 'react-native';
 
-import { Styles, CONSTANTS, COLORS } from '../../../Theme';
+import { Styles, CONSTANTS } from '../../../Theme';
 
 export default function ChipList(props) {
 

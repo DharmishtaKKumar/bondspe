@@ -160,7 +160,7 @@ export default function OrdersListing(props) {
             investment_type = 1;// MF
         }
         let is_get = false;
-        let api = 'order/list';
+        let api = 'order/list-order';
         let params = {
             investment_type: investment_type,      // 2=> Goal level  ||  1=> Fund level || 3=> Growth Basket
             payment_status: paymentStatus,
@@ -171,7 +171,7 @@ export default function OrdersListing(props) {
             let response = await Service(is_get, api, params);
 
             if (response.status_code == 200) {
-                let order_data = response.data;
+                let order_data = response.data.orders;
                 if (selectedTab == 0) {
                     let merged_goal_orders = goalOrderList.concat(...order_data);
                     setGoalOrderList(merged_goal_orders);

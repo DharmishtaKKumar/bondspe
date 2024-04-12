@@ -135,7 +135,11 @@ export default function Redeem(props) {
     // handle validation
     const validateFields = () => {
         if (Number(redeemAmount) === 0) {
-            setRedeemAmountError('Please specify the amount you wish to redeem.');
+            setRedeemAmountError('Please specify the amount you wish to redeem');
+            return false;
+        }
+        if (Number(redeemAmount < data.min_withdrawal_amount)) {
+            setRedeemAmountError(`Minimum withdrawal amount is ₹${_formatToRupees(data.min_withdrawal_amount)}`);
             return false;
         }
         if (Number(redeemAmount) > data.redeemable_amount) {
@@ -161,7 +165,9 @@ export default function Redeem(props) {
             navigation.navigate('orderDetail', {
                 data: { 'order_id': orderId }
             });
-        } else {
+        } else if (status_type == 3) {
+            setShowOrderModal(false);
+        } else if (status_type == 2) {
             navigation.navigate('home');
         }
     }
@@ -187,7 +193,6 @@ export default function Redeem(props) {
 
         try {
             let response = await Service(is_get, api, params);
-
             if (response.status_code == 200) {
                 setData(response.data);
                 setOverviewLoading(false);
@@ -209,7 +214,6 @@ export default function Redeem(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-
             if (response.status_code == 200) {
                 setData(response.data);
                 console.log('funddate', response.data);
@@ -235,7 +239,6 @@ export default function Redeem(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-
             if (response.status_code == 200) {
                 setOrderId(response.data.order_id);
                 setOrderStatus(true); // Order success
@@ -369,7 +372,7 @@ export default function Redeem(props) {
                                                 {
                                                     (type == "Fund") &&
                                                     <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14]}>
-                                   
+
                                                         {
                                                             (data.option_name != null) &&
                                                             <View style={[Styles.marginRight8]}>
@@ -489,7 +492,7 @@ export default function Redeem(props) {
                                     </View>
 
                                     {/* redeem all units radio button */}
-                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom24]}>
+                                    <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottomf24, Styles.marginBottom4]}>
                                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                             onPress={_handleRedeemAll}
                                             disabled={(data.redeemable_amount <= 0) && true}>
@@ -498,9 +501,18 @@ export default function Redeem(props) {
                                                 color={(redeemAll) ? COLORS.BLUE : (redeemAllError) ? COLORS.RED : COLORS.LIVER}
                                                 style={[Styles.width24]} />
                                         </TouchableOpacity>
-
                                         <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack, Styles.marginLeft8]}>
                                             Redeem all
+                                        </Text>
+                                    </View>
+
+                                    <View style={[Styles.marginBottom24]}>
+                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack, Styles.paddingLeft2]}>
+                                            {/* Min. withdrawal amount: {_formatToRupees(data.min_withdrawal_amount)} */}
+                                            Min. withdrawal amount is{' '}
+                                            <Text style={[Styles.interMedium, Styles.fontSize12, Styles.lineHeight22, Styles.colorBlack]}>
+                                                ₹
+                                            </Text> {_formatToRupees(data.min_withdrawal_amount)}
                                         </Text>
                                     </View>
 

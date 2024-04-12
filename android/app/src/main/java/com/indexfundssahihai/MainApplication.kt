@@ -1,4 +1,4 @@
-package com.index_funds
+package com.indexfundssahihai
 
 import android.content.res.Configuration
 import expo.modules.ApplicationLifecycleDispatcher

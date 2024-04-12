@@ -26,7 +26,7 @@ import crashlytics from '@react-native-firebase/crashlytics';
 // manual import
 import { Home, Goals } from '../Src/Container/Home';
 import { FundDetail, Funds, InvestmentSummary } from '../Src/Container/Funds';
-import { EditSip, Listing } from '../Src/Container/SIP';
+import { CancelSIP, EditSip, Listing } from '../Src/Container/SIP';
 import { OrderDetail, OrdersListing } from '../Src/Container/Order';
 import { Profile, AccountSettings, Notification, EditNominee, EditBank } from '../Src/Container/Profile';
 import { ConnectivityError, CreateTicket, ManageBank, ManageNominee, Refer, Reports, Support } from '../Src/Container/Other';
@@ -69,16 +69,16 @@ export const toastConfig = {
         <View>
             {
                 props.text1 != undefined && // block to avoid unwanted toast while initiating RP SDK. https://github.com/calintamas/react-native-toast-message/issues/428
-                <View style={[Styles.row, Styles.backgroundColorToastGreen, Styles.borderRadius8, Styles.margin8, Styles.height48, Styles.marginHorizontal16]}>
+                <View style={[Styles.row, Styles.borderRadius8, Styles.margin8, Styles.marginHorizontal16, { minHeight: CONSTANTS.Width48 }]}>
                     <BaseToast {...props}
                         style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorGreen, Styles.backgroundColorToastGreen]}
-                        contentContainerStyle={[Styles.paddingHorizontal16]}
-                        text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.interMedium]}
+                        contentContainerStyle={[Styles.backgroundColorToastGreen, Styles.paddingVertical8]}
+                        text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.interRegular, { fontFamily: 'Inter-Medium', fontWeight: '500' }]}
                         text1NumberOfLines={10}
                         renderTrailingIcon={() =>
                             <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.backgroundColorToastGreen, Styles.borderBottomRightRadius8, Styles.borderTopRightRadius8]}>
                                 <Icon name={'close'}
-                                    size={CONSTANTS.Width24}
+                                    size={CONSTANTS.Width20}
                                     color={COLORS.WHITE} />
                             </View>
                         } />
@@ -91,7 +91,7 @@ export const toastConfig = {
             <BaseToast {...props}
                 style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorRed, Styles.borderRightColorRed]}
                 contentContainerStyle={[Styles.backgroundColorToastRed, Styles.paddingVertical8]}
-                text1Style={[Styles.fontSize12,Styles.lineHeight16, Styles.colorWhite, Styles.interRegular, {fontFamily: 'Inter-Medium', fontWeight: '500'}]}
+                text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.interRegular, { fontFamily: 'Inter-Medium', fontWeight: '500' }]}
                 text1NumberOfLines={10}
                 renderTrailingIcon={() =>
                     <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.borderTopRightRadius8, Styles.borderBottomRightRadius8, Styles.backgroundColorToastRed]}>
@@ -443,6 +443,17 @@ function SingIn() {
                     }} />
                 <Stack.Screen name='editSip'
                     component={EditSip}
+                    options={{
+                        cardStyle: {
+                            backgroundColor: COLORS.MODAL
+                        },
+                        presentation: 'transparentModal',
+                        headerShown: false,
+                        cardOverlayEnabled: false,
+                        ...TransitionPresets.ModalSlideFromBottomIOS
+                    }} />
+                <Stack.Screen name='cancelSip'
+                    component={CancelSIP}
                     options={{
                         cardStyle: {
                             backgroundColor: COLORS.MODAL
@@ -858,10 +869,10 @@ export default function App() {
             }
         };
         bootstrapAsync();
-   
+
 
         if (Platform.OS == 'android') {     // needs to remove this condition after ios setup 
-            
+
         }
         _initializeOneSignal();
         _codePush();
@@ -880,11 +891,10 @@ export default function App() {
             let response = await Service(get, api, params);
             if (response.status_code == 200) {
                 if (Platform.OS === "android") {
-                    // console.log(' response.data.android_app_version', response.data.android, Config);
-                    if (Config.APP_VERSION_ANDROID < response.data.android) {
+                    if (response.data.android != null && Config.ANDROID_RELEASE_VERSION < response.data.android) {
                         dispatch({ type: 'UPDATION' });
                     }
-                } else if (Config.APP_VERSION_IOS < response.data.ios) {
+                } else if (response.data.ios != null && Config.IOS_RELEASE_VERSION < response.data.ios) {
                     dispatch({ type: 'UPDATION' });
                 }
             };

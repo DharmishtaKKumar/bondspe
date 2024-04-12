@@ -7,13 +7,13 @@
 */
 
 
-import React, { useEffect, useState, useRef, createRef } from "react";
-import { View, Text, Image, TouchableOpacity, TouchableWithoutFeedback, SafeAreaView, StatusBar, KeyboardAvoidingView, ScrollView, Modal, Platform } from "react-native";
+import React, { useEffect, useState, createRef } from "react";
+import { View, Text, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, Modal, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 
 //manual imports
-import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { Styles, CONSTANTS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { OTPInput } from "../../Components/FormElement";
 import KYCStatusModal from "./kyc-status";

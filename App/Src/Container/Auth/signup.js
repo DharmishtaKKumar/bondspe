@@ -97,12 +97,12 @@ export default function Signup(props) {
     function _validate() {
         if (!name) {
             nameRef.current.focus();
-            setNameError('Please provide your full name, as it is mandatory.');
+            setNameError('Please provide your full name, as it is mandatory');
             return false;
         }
         else if (!phone) {
             phoneRef.current.focus();
-            setPhoneError('Please enter a valid 10-digit phone number.');
+            setPhoneError('Please enter a valid 10-digit phone number');
             return false;
         } else if (phone.length != 10) {
             phoneRef.current.focus();

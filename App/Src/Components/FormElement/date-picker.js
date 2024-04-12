@@ -22,6 +22,7 @@ export default function DatePicker(props) {
     const [calendarVisible, setCalendarVisible] = useState(false);
     const [maxDate, setMaxDate] = useState(props.maxDate);
     const [minDate, setMinDate] = useState(props.minDate);
+    const [defaultDates, setDefaultDates] = useState(props.defaultDate);
     const [selectedDate, setSelectedDate] = useState(null);
 
     useEffect(() => {
@@ -34,6 +35,11 @@ export default function DatePicker(props) {
             let day = today.getDate() - 1;
             let max_date = new Date(year, month, day);
             setMaxDate(max_date);
+            let year18 = today.getFullYear() - 18;
+            let month18 = today.getMonth();
+            let day18 = today.getDate();
+            let defaultYr = new Date(year18, month18, day18);
+            setDefaultDates(defaultYr);
         }
         if (props.minDate) {
             setMinDate(props.minDate);
@@ -110,8 +116,10 @@ export default function DatePicker(props) {
                 calendarVisible == true &&
                 <CustomCalender show={calendarVisible}
                     dateSelected={selectedDate}
+                    defaultItem={defaultDates}
                     selectedType={props.type}
-                    initialDate={(props.switchInitialDate === true) ? minDate : maxDate}   // to show 18 years ago
+                    // initialDate={(props.switchInitialDate === true) ? minDate : maxDate}   // to show 18 years ago
+                    initialDate={(props.switchInitialDate == true && defaultDates.length == 0) ? minDate : (props.switchInitialDate == true && defaultDates.length != 0) ? defaultDates : maxDate}
                     maxDate={maxDate}   // to avoid selecting under 18 years
                     minDate={minDate}
                     onClose={_closeCalendar}

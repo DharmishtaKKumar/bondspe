@@ -34,10 +34,6 @@ export default function Address(props) {
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
     const COUNTRY_LIST = useState([...Store.getState().Reducer.COUNTRY_LIST]);
 
-    useEffect(() => {
-        console.log('address details', SIGNUP_PROGRESS_DATA);
-    }, []);
-
 
     // useRef variables
     const countryRef = useRef();
@@ -147,16 +143,18 @@ export default function Address(props) {
             setCountryName(SIGNUP_PROGRESS_DATA.kyc_data.country);
             setAddressOne(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.address_line1);
             setAddressTwo(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.address_line2);
-
-            if (SIGNUP_PROGRESS_DATA.kyc_data.country_code == 251) {
-                let state_id = SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.state_id
-                _getCityList(state_id, 1);
-                setStateId(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.state_id);
-                setCityId(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.city_id);
-            }
-
-            setCity(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.city);
+            setStateId(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.state_id);
+            setCityId(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.city_id);
+           
+            // if (SIGNUP_PROGRESS_DATA.kyc_data.country_code == 251) {
+            //     let state_id = SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.state_id
+            //     _getCityList(state_id, 1);
+            //     setStateId(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.state_id);
+            //     setCityId(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.city_id);
+            // }
+            
             setStateName(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.state);
+            setCity(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.city);
             setPincode(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.pincode);
             if (SIGNUP_PROGRESS_DATA.kyc_data.is_same_corresponding_address == false) {
                 // setCorrespondenceAddress(true);
@@ -174,10 +172,6 @@ export default function Address(props) {
                     setCorresCityId(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.city_id);
                 }
 
-                // if (SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.country_id != 251) {
-                //     let corres_state_id = SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.state_id
-                //     setCorresCountry(corres_state_id);
-                // }
 
             }
             setAddressProofId(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.proof_id);
@@ -294,7 +288,7 @@ export default function Address(props) {
     const validateFields = () => {
 
         if (addressOne.length == 0) {
-            setAddressOneError('Please provide your address details.');
+            setAddressOneError('Please provide your address details');
             addressOneRef.current.focus();
             return false;
         }
@@ -304,7 +298,7 @@ export default function Address(props) {
             return false;
         }
         if (addressTwo.length == 0) {
-            setAddressTwoError('Please provide your additional address details.');
+            setAddressTwoError('Please provide your additional address details');
             addressTwoRef.current.focus();
             return false;
         }
@@ -356,78 +350,77 @@ export default function Address(props) {
         }
 
         // correspondence address validation
-        if (correspondenceAddress == true) {
+        // if (correspondenceAddress == true) {
 
-            if (corresAddressOne.length == 0) {
-                setCorresAddressOneError('Address line 1 is required');
-                corresAddressOneRef.current.focus();
-                return false;
-            }
+        //     if (corresAddressOne.length == 0) {
+        //         setCorresAddressOneError('Address line 1 is required');
+        //         corresAddressOneRef.current.focus();
+        //         return false;
+        //     }
 
-            if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(corresAddressOne) == false) {
-                setCorresAddressOneError('Please enter a valid address');
-                addressOneRef.current.focus();
-                return false;
-            }
-            if (corresAddressTwo.length == 0) {
-                setCorresAddressTwoError('Address line 2 is required');
-                corresAddressTwoRef.current.focus();
-                return false;
-            }
-            if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(corresAddressTwo) == false) {
-                setCorresAddressTwoError('Please enter a valid address');
-                corresAddressTwoRef.current.focus();
-                return false;
-            }
-            if (corresCountry == 251) {
-                if (corresState == null) {
-                    setCorresStateError('State is required');
-                    return false;
-                };
-                if (corresCityId == null && corresCity.trim().length == 0) {
-                    setCorresCityError('City is required');
-                    return false;
-                };
-            } else {
-                if (corresStateName.trim().length == 0) {
-                    setCorresStateError('State is required');
-                    setTimeout(() => {
-                        if (corresStateRef.current) {
-                            corresStateRef.current.focus();
-                        }
-                    }, 700);
-                    return false;
-                };
-                if (corresCity.trim().length == 0) {
-                    setCorresCityError('City is required');
-                    setTimeout(() => {
-                        if (corresCityRef.current) {
-                            corresCityRef.current.focus();
-                        }
-                    }, 700);
-                    return false;
-                };
-            };
+        //     if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(corresAddressOne) == false) {
+        //         setCorresAddressOneError('Please enter a valid address');
+        //         addressOneRef.current.focus();
+        //         return false;
+        //     }
+        //     if (corresAddressTwo.length == 0) {
+        //         setCorresAddressTwoError('Address line 2 is required');
+        //         corresAddressTwoRef.current.focus();
+        //         return false;
+        //     }
+        //     if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(corresAddressTwo) == false) {
+        //         setCorresAddressTwoError('Please enter a valid address');
+        //         corresAddressTwoRef.current.focus();
+        //         return false;
+        //     }
+        //     if (corresCountry == 251) {
+        //         if (corresState == null) {
+        //             setCorresStateError('State is required');
+        //             return false;
+        //         };
+        //         if (corresCityId == null && corresCity.trim().length == 0) {
+        //             setCorresCityError('City is required');
+        //             return false;
+        //         };
+        //     } else {
+        //         if (corresStateName.trim().length == 0) {
+        //             setCorresStateError('State is required');
+        //             setTimeout(() => {
+        //                 if (corresStateRef.current) {
+        //                     corresStateRef.current.focus();
+        //                 }
+        //             }, 700);
+        //             return false;
+        //         };
+        //         if (corresCity.trim().length == 0) {
+        //             setCorresCityError('City is required');
+        //             setTimeout(() => {
+        //                 if (corresCityRef.current) {
+        //                     corresCityRef.current.focus();
+        //                 }
+        //             }, 700);
+        //             return false;
+        //         };
+        //     };
 
-            if (/^\s*[a-zA-Z]{1}[0-9a-zA-Z][0-9a-zA-Z '-.=#/]*$/.test(corresCity) == false) {
-                setCorresCityError('Please a valid city name');
-                corresCityRef.current.focus();
-                return false;
-            }
-            if (corresPincode.length == 0) {
-                setCorresPincodeError('Pincode is required');
-                corresPincodeRef.current.focus();
-                return false;
-            }
-            if (/^[1-9][0-9]{5}$/.test(corresPincode) == false && corresCountry == 251) {
-                setCorresPincodeError('Enter a valid pincode');
-                corresPincodeRef.current.focus();
-                return false;
-            }
-        }
+        //     if (/^\s*[a-zA-Z]{1}[0-9a-zA-Z][0-9a-zA-Z '-.=#/]*$/.test(corresCity) == false) {
+        //         setCorresCityError('Please a valid city name');
+        //         corresCityRef.current.focus();
+        //         return false;
+        //     }
+        //     if (corresPincode.length == 0) {
+        //         setCorresPincodeError('Pincode is required');
+        //         corresPincodeRef.current.focus();
+        //         return false;
+        //     }
+        //     if (/^[1-9][0-9]{5}$/.test(corresPincode) == false && corresCountry == 251) {
+        //         setCorresPincodeError('Enter a valid pincode');
+        //         corresPincodeRef.current.focus();
+        //         return false;
+        //     }
+        // }
         //validation for overseas address
-        if (SIGNUP_PROGRESS_DATA.kyc_data.tax_country_id != null || SIGNUP_PROGRESS_DATA.kyc_data.country != 'India') {
-
+        if (SIGNUP_PROGRESS_DATA.kyc_data.tax_country_id != null) {
             if (corresAddressOne.length == 0) {
                 setCorresAddressOneError('Address line 1 is required');
                 corresAddressOneRef.current.focus();
@@ -477,7 +470,7 @@ export default function Address(props) {
                 return false;
             }
             if (proofNumber.length == 0) {
-                setProofNumberError('Please provide a valid ID number.')
+                setProofNumberError('Please provide a valid ID number')
                 proofNumberRef.current.focus();
                 return false;
             }
@@ -494,11 +487,11 @@ export default function Address(props) {
 
             //document upload validation
             if (frontSideDoc.length == 0) {
-                setFrontSideDocError(`Please upload the document's front image.`)
+                setFrontSideDocError(`Please upload the document's front image`)
                 return false;
             }
             if (backSideDoc.length == 0) {
-                setBackSideDocError(`Please upload the document's back image.`)
+                setBackSideDocError(`Please upload the document's back image`)
                 return false;
             }
         }
@@ -699,8 +692,6 @@ export default function Address(props) {
                 "city_id": (Number(corresCountry) == 251) ? corresCityId : null
             }
         }
-
-
         //have to do the oversea address
 
         let is_get = false;
@@ -829,28 +820,6 @@ export default function Address(props) {
                                             error={stateError}
                                             onSelect={(id, status) => _handleDropdown(id, status, 2)} />
                                     </Fragment>
-                                    // :
-                                    // <Fragment>
-                                    //     <CustomTextInput id={'state'}
-                                    //         label={'State*'}
-                                    //         placeholder={'Karnataka'}
-                                    //         value={stateName}
-                                    //         autoCapitalize='words'
-                                    //         focusId={focusId}
-                                    //         // editable={true}
-                                    //         inputRef={stateRef}
-                                    //         placeholderTextColor={COLORS.LIGHT_GREY}
-                                    //         onFocus={() => _onFocusAnimation('state')}
-                                    //         onEndEditing={() => _onBlurAnimation()}
-                                    //         onSubmitEditing={() => cityRef.current.focus()}
-                                    //         returnKeyType={'next'}
-                                    //         autoCompleteType={'off'}
-                                    //         error={stateError}
-                                    //         maxLength={null}
-                                    //         onChangeText={value => {
-                                    //             setStateName(value);
-                                    //         }} />
-                                    // </Fragment>
 
                                 }
 
@@ -870,27 +839,6 @@ export default function Address(props) {
                                             error={cityError}
                                             onSelect={(id, status) => _handleDropdown(id, status, 6)} />
                                     </Fragment>
-                                    // :
-                                    // <CustomTextInput id={'city'}
-                                    //     label={'City*'}
-                                    //     placeholder={'Bangalore'}
-                                    //     value={city}
-                                    //     autoCapitalize='words'
-                                    //     focusId={focusId}
-                                    //     // editable={true}
-                                    //     inputRef={cityRef}
-                                    //     placeholderTextColor={COLORS.LIGHT_GREY}
-                                    //     onFocus={() => _onFocusAnimation('city')}
-                                    //     onEndEditing={() => _onBlurAnimation()}
-                                    //     onSubmitEditing={() => pincodeRef.current.focus()}
-                                    //     returnKeyType={'next'}
-                                    //     autoCompleteType={'off'}
-                                    //     error={cityError}
-                                    //     maxLength={null}
-                                    //     onChangeText={value => {
-                                    //         setCity(value);
-                                    //     }}
-                                    // />
                                 }
                             </View>
                         </View>
@@ -945,7 +893,7 @@ export default function Address(props) {
 
                             <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
 
-                                <CustomTextInput id={'corresAddressOne'}
+                                {/* <CustomTextInput id={'corresAddressOne'}
                                     label={'Address line 1*'}
                                     placeholder={'202, Madhav Apts, Jawahar Road.....'}
                                     value={corresAddressOne}
@@ -983,10 +931,10 @@ export default function Address(props) {
                                     onChangeText={value => {
                                         setCorresAddressTwo(value);
                                     }}
-                                />
+                                /> */}
 
                                 <View style={[Styles.row]}>
-                                    <View style={[Styles.flexTwo]}>
+                                    {/* <View style={[Styles.flexTwo]}>
                                         {(taxPayingCountryId == null || taxPayingCountryId == 251) ?
                                             (
                                                 <Dropdown label={'State*'}
@@ -1019,9 +967,9 @@ export default function Address(props) {
                                             />
                                         }
 
-                                    </View>
+                                    </View> */}
 
-                                    <View style={[Styles.flexTwo, Styles.marginLeft8]}>
+                                    {/* <View style={[Styles.flexTwo, Styles.marginLeft8]}>
                                         {
                                             (taxPayingCountryId == null || taxPayingCountryId == 251) ?
                                                 <Dropdown label={'City*'}
@@ -1055,9 +1003,9 @@ export default function Address(props) {
                                                     }}
                                                 />
                                         }
-                                    </View>
+                                    </View> */}
                                 </View>
-                                <CustomTextInput id={'corresPincode'}
+                                {/* <CustomTextInput id={'corresPincode'}
                                     label={(taxPayingCountryId == null) ? 'Pincode*' : 'Zipcode*'}
                                     placeholder={'787878'}
                                     value={corresPincode}
@@ -1075,14 +1023,13 @@ export default function Address(props) {
                                     onChangeText={value => {
                                         setCorresPincode(value);
                                     }}
-                                />
+                                /> */}
                             </View>
                         </View>
                     }
 
                     {/* if the tax paying country is not india */}
                     {
-                        // (SIGNUP_PROGRESS_DATA.kyc_data.tax_country_id != null || SIGNUP_PROGRESS_DATA.kyc_data.country != 'India') &&
                         (indianTaxPayer == false) &&
                         <View>
                             <View style={[Styles.marginTop24]}>
@@ -1104,28 +1051,6 @@ export default function Address(props) {
                                         onSelect={(data, status) => _handleDropdown(data, status, 1)} />
                                 }
 
-
-
-                                {/* <CustomTextInput id={'overSeaAddressOne'}
-                                    label={'Address line 1*'}
-                                    placeholder={'202, Madhav Apts, Jawahar Road.....'}
-                                    value={overSeaAddressOne}
-                                    autoCapitalize='words'
-                                    focusId={focusId}
-                                    // editable={true}
-                                    inputRef={overSeaAddressOneRef}
-                                    placeholderTextColor={COLORS.LIGHT_GREY}
-                                    onFocus={() => _onFocusAnimation('overSeaAddressOne')}
-                                    onEndEditing={() => _onBlurAnimation()}
-                                    onSubmitEditing={() => overSeaAddressTwoRef.current.focus()}
-                                    returnKeyType={'next'}
-                                    autoCompleteType={'off'}
-                                    error={overSeaAddressOneError}
-                                    maxLength={null}
-                                    onChangeText={value => {
-                                        setOverSeaAddressOne(value);
-                                    }}
-                                /> */}
 
                                 <CustomTextInput id={'corresAddressOne'}
                                     label={'Address line 1*'}
@@ -1300,6 +1225,7 @@ export default function Address(props) {
                                                 maxDate={getFutureYear(20)}
                                                 minDate={new Date()}
                                                 switchInitialDate={true}
+                                                defaultDate={''}
                                                 type={1}
                                                 error={expiryDateError}
                                                 onConfirm={_handleExpiryDate} />

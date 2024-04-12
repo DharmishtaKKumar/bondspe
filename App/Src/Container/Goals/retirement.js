@@ -148,11 +148,11 @@ export default function Retirement(props) {
     // validate field
     const validateField = () => {
         if (retirementAmt.length == 0) {
-            setRetirementAmtError('Please specify the details of your retirement fund.');
+            setRetirementAmtError('Please specify the details of your retirement fund');
             return false;
         } else if (selectLumpsum == 1) {
             if (Number(lumpsumAmount) === 0) {
-                setLumpsumAmountError('Please provide the lumpsum amount to proceed.');
+                setLumpsumAmountError('Please provide the lumpsum amount to proceed');
                 return false;
             }
         }

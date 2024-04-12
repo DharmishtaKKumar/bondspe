@@ -12,7 +12,7 @@ import { View, Text } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 //manual imports 
-import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { Styles } from "../../../Theme";
 
 export default function TicketCard(props) {
 

@@ -137,7 +137,7 @@ export default function KidsEducationGoal(props) {
         }
         if (selectLumpsum == 1) {
             if (Number(lumpsumAmount) === 0) {
-                setLumpsumAmountError('Please provide the lumpsum amount to proceed.');
+                setLumpsumAmountError('Please provide the lumpsum amount to proceed');
                 return false;
             }
         }

@@ -167,7 +167,6 @@ export default function Home() {
         } else if (type == 5) {
             navigation.navigate('explorefund');
         }
-
     }
 
 
@@ -213,6 +212,7 @@ export default function Home() {
                 // update kyc-status if it's not empty
                 if (Object.keys(kyc_data).length != 0) {
                     setKycData(kyc_data);
+                    console.log('setKycData', kycData);
                 };
 
                 // update notification-count to redux

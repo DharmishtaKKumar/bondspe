@@ -9,7 +9,7 @@
 
 
 import React, { memo } from "react";
-import { View, Text, TouchableOpacity, ActivityIndicator, StyleSheet } from "react-native";
+import { View, Text, TouchableOpacity, ActivityIndicator } from "react-native";
 
 // manual import
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";

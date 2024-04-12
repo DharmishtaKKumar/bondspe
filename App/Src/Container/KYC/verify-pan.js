@@ -66,17 +66,17 @@ export default function VerifyPan(props) {
     const validateFields = () => {
         const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
         if (panNumber.length == 0) {
-            setPanNumberError('Provide your PAN card number to continue.');
+            setPanNumberError('Provide your PAN card number to continue');
             panRef.current.focus();
             return false;
         }
         if (panNumber.length != 10) {
-            setPanNumberError('Please provide a valid PAN number.');
+            setPanNumberError('Please provide a valid PAN number');
             panRef.current.focus();
             return false;
         }
         if (!pan_regex.test(panNumber)) {
-            setPanNumberError('Please provide a valid PAN number.');
+            setPanNumberError('Please provide a valid PAN number');
             panRef.current.focus();
             return false;
         }
@@ -95,7 +95,7 @@ export default function VerifyPan(props) {
             console.log('pan verify ', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 setValidInput(true);
-                setPanNumberError('Your PAN is valid.');
+                setPanNumberError('Your PAN is valid');
                 let update_signup_progress = await _getSignupProgress();
 
                 navigation.replace('kycSummary', { status: response.data.is_kyc_compliant , 
