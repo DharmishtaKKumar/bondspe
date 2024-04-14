@@ -82,6 +82,22 @@ target 'IndexFundsSahiHai' do
     'Release' => '$(PODS_ROOT)/../../.env.production',
   }
 
+  pre_install do |installer|
+    installer.pod_targets.each do |pod|
+      if pod.name.start_with?("Firebase")
+        def pod.build_type;
+          Pod::BuildType.dynamic_framework
+        end
+
+        pod.recursive_dependent_targets.each do |dep_pod|
+          def dep_pod.build_type;
+            Pod::BuildType.dynamic_framework
+          end
+        end
+      end
+    end
+  end
+
   post_install do |installer|
     # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
     react_native_post_install(
