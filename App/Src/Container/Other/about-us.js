@@ -18,32 +18,32 @@ import { CustomHeader } from "../../Components/Header";
 import { SectionTitle } from "../../Components/FormElement";
 
 // team data
-const TEAM_DATA = [
-    {
-        id: 1,
-        name: 'Ishank Jay',
-        post: 'Founder & CEO',
-        image: require('../../../Assets/images/ceo.png')
-    },
-    {
-        id: 2,
-        name: 'Ananya',
-        post: 'CMO',
-        image: require('../../../Assets/images/cmo.png')
-    },
-    {
-        id: 3,
-        name: 'Laksh Raj',
-        post: 'Head of sales',
-        image: require('../../../Assets/images/hos.png')
-    },
-    {
-        id: 4,
-        name: 'Ishank Jay',
-        post: 'Founder & CEO',
-        image: require('../../../Assets/images/ceo.png')
-    },
-];
+// const TEAM_DATA = [
+//     {
+//         id: 1,
+//         name: 'Ishank Jay',
+//         post: 'Founder & CEO',
+//         image: require('../../../Assets/images/ceo.png')
+//     },
+//     {
+//         id: 2,
+//         name: 'Ananya',
+//         post: 'CMO',
+//         image: require('../../../Assets/images/cmo.png')
+//     },
+//     {
+//         id: 3,
+//         name: 'Laksh Raj',
+//         post: 'Head of sales',
+//         image: require('../../../Assets/images/hos.png')
+//     },
+//     {
+//         id: 4,
+//         name: 'Ishank Jay',
+//         post: 'Founder & CEO',
+//         image: require('../../../Assets/images/ceo.png')
+//     },
+// ];
 
 export default function AboutUs() {
 
@@ -119,7 +119,7 @@ export default function AboutUs() {
                 </View>
 
                 {/* our team */}
-                <View style={[Styles.marginTop16]}>
+                {/* <View style={[Styles.marginTop16]}>
 
                     <SectionTitle title={"Expert team "} />
 
@@ -150,12 +150,12 @@ export default function AboutUs() {
                                 )
                             }} />
                     </View>
-                </View>
+                </View> */}
 
                 {/* invite friend card */}
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     onPress={_handleReferFriend}
-                    style={[Styles.marginHorizontal16, Styles.paddingLeft16, Styles.borderRadius16, Styles.marginTop40, { backgroundColor: '#C1DAED' }]}>
+                    style={[Styles.marginHorizontal16, Styles.paddingLeft16, Styles.borderRadius16, Styles.marginTop24, { backgroundColor: '#C1DAED' }]}>
                     <View style={[Styles.row, Styles.spaceBetween]}>
                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineheight24, Styles.colorBlack, Styles.marginTop32]}>
                             Invite friends: Grow  {'\n'}together financially!

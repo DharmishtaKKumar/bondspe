@@ -57,14 +57,14 @@ function FileSelector(props) {
         if (props.docType == 'image') {
             try {
                 let document = await launchImageLibrary(options);
-                console.log('document ::=>', document);
+                // console.log('document ::=>', document);
                 let file = {
                     name: document.assets[0].fileName,
                     uri: document.assets[0].uri,
                     type: document.assets[0].type,
                 }
                 if (document.assets[0].fileSize > 5000000) {
-                    props.onToastError("Image should not be greater than 5mb.");
+                    props.onToastError("Image should not be greater than 5mb");
                     // setError("Image should not be greater than 5mb.");
                 } else {
                     _uploadFile(file);
@@ -116,7 +116,7 @@ function FileSelector(props) {
                 let aws_url = response.data.upload_info.url;
                 try {
                     let awsResponse = await await AwsService(aws_fields, file, aws_url);
-                    console.log('awsResponse  ::=>', awsResponse);
+                    // console.log('awsResponse  ::=>', awsResponse);
                     if (awsResponse.status == 'ok') {
                         setFileName(file.name);
                         setFileLoading(false);

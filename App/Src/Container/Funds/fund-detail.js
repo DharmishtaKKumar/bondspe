@@ -81,6 +81,7 @@ function FundDetail(props) {
     const [portfolioVisible, setPortfolioVisible] = useState(false);
     const [tenure, setTenure] = useState(15);
     const [returnInYr, setReturnInYr] = useState(null);
+    const [returnsPercentage, setReturnsPercentage] = useState('');
 
 
     // initial set fund data
@@ -89,10 +90,14 @@ function FundDetail(props) {
     }, []);
 
     // temp useState
-    useEffect(() => {
-        console.log('stepUpSip ::=>', stepUpSip);
-    }, [stepUpSip]);
+    // useEffect(() => {
+    //     console.log('stepUpSip ::=>', stepUpSip);
+    // }, [stepUpSip]);
 
+
+    // useEffect(() => {
+    //     console.log('lump', lumpsum);
+    // }, [lumpsum])
 
     // get initial fund performance data
     useEffect(() => {
@@ -177,7 +182,7 @@ function FundDetail(props) {
         let min_sip = fundData.min_investment?.min_invest_sip;
         if (selectedCalculatorTab == 0) {
             if (String(sip).trim().length == 0) {
-                setSIPError('Please provide the SIP amount to proceed.');
+                setSIPError('Please provide the SIP amount to proceed');
                 sipRef.current.focus();
                 return false;
             }
@@ -188,7 +193,7 @@ function FundDetail(props) {
             }
         } else {
             if (String(lumpsum).trim().length == 0) {
-                setLumpsumError('Please provide the lumpsum amount to proceed.');
+                setLumpsumError('Please provide the lumpsum amount to proceed');
                 lumpsumRef.current.focus();
                 return false;
             }
@@ -216,6 +221,7 @@ function FundDetail(props) {
                     sip_step: stepUpSip,
                     tenure: tenure,
                 });
+
             } else {
                 if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_SUBMITTED') {
                     Toast.show({ type: 'failure', text1: "Your KYC under verification. Resume investment once it is completed." });
@@ -238,24 +244,34 @@ function FundDetail(props) {
         try {
             setScreenLoading(true);
             let response = await Service(is_get, api, params, auth_token);
-
             if (response.status_code == 200) {
                 setFundData(response.data);
+                // console.log('setFundData', fundData);
                 setFundManager(response.data.fund_manager);
                 setHoldingsData(response.data.portfolio.holdings);
                 setSectorData(response.data.portfolio.sector);
                 setChartFilterId(response.data.fund_perf_filters[0].filter_type);
 
                 let trailingReturns = response.data.trailing_returns;
-                let filteredReturn = trailingReturns[trailingReturns.length - 2]
-                setReturnInYr(filteredReturn);
+                let threeYrPeriod = trailingReturns.filter(timePeriod => timePeriod.period == '3Y'); //  filtering if we have time period 3y 
+                let filteredReturn = trailingReturns[trailingReturns.length - 2] // if we don't have time period 3y we will filter the data of last 2nd one
+
+                if (threeYrPeriod.length > 0) {
+                    setReturnInYr(threeYrPeriod);
+                    setReturnsPercentage(threeYrPeriod[0].fund)
+                } else {
+                    setReturnInYr(filteredReturn);
+                    setReturnsPercentage(filteredReturn.fund)
+                }
+
 
                 if (response.data.min_investment?.min_invest_sip != undefined) {
                     setSIP(response.data.min_investment?.min_invest_sip);
                 }
 
                 if (response.data.min_investment?.min_invest != undefined) {
-                    setLumpsum(fundData.min_investment?.min_invest);
+                    setLumpsum(response.data.min_investment?.min_invest);
+                   
                 }
             }
             setScreenLoading(false);
@@ -529,12 +545,21 @@ function FundDetail(props) {
                                         </View>
 
                                         <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, { paddingLeft: 80 }]}>
-                                            <Chip name={fundData.option_name}
-                                                disabled={true} />
-                                            <View style={[Styles.marginLeft8]}>
-                                                <Chip name={fundData.asset_category}
-                                                    disabled={true} />
-                                            </View>
+                                            {
+                                                (fundData.option_name != null) &&
+                                                <View style={[Styles.marginRight8]}>
+                                                    <Chip name={fundData.option_name}
+                                                        disabled={true} />
+                                                </View>
+                                            }
+                                            {
+                                                (fundData.asset_category != null) &&
+                                                <View>
+                                                    <Chip name={fundData.asset_category}
+                                                        disabled={true} />
+                                                </View>
+                                            }
+
                                         </View>
                                     </View>
                                 </View>
@@ -592,7 +617,8 @@ function FundDetail(props) {
                                             <FundDetail title={`NAV (${fundData.nav_date})`}
                                                 symbol={`₹`}
                                                 type={1}
-                                                value={(fundData.nav).toFixed(2)} />
+                                                // value={(fundData.nav).toFixed(2)}
+                                                value={fundData.nav} />
                                             <FundDetail title={'Fund size'}
                                                 symbol={`₹`}
                                                 type={1}
@@ -606,13 +632,13 @@ function FundDetail(props) {
                                             <FundDetail title={'Min Lumpsum'}
                                                 symbol={`₹`}
                                                 type={1}
-                                                value={_formatToRupees(fundData.min_investment.min_invest)} />
+                                                value={_formatToRupees(fundData.min_investment?.min_invest)} />
                                         </View>
 
                                         <View style={[Styles.row]}>
                                             <FundDetail title={'Expense ratio'}
                                                 symbol={null}
-                                                value={fundData.direct_expense} />
+                                                value={fundData.regular_expense} />
                                             <FundDetail title={'Stamp duty '}
                                                 symbol={null}
                                                 type={1}
@@ -623,7 +649,7 @@ function FundDetail(props) {
                                             <FundDetail title={'Exit load'}
                                                 symbol={null}
                                                 type={1}
-                                                value={fundData.regular_expense} />
+                                                value={fundData.exit_load?.exit_load_rate} />
                                             <FundDetail type={2}
                                                 symbol={null}
                                             // value={fundData.risk}
@@ -640,7 +666,7 @@ function FundDetail(props) {
                                         <Calculator type={2}
                                             sipRef={sipRef}
                                             error={sipError}
-                                            returnsPercent={fundData.returns_percentage}
+                                            returnsPercent={returnsPercentage}
                                             returnYrData={returnInYr}
                                             lumpsumRef={lumpsumRef}
                                             errorLumpsum={lumpsumError}

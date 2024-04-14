@@ -36,7 +36,6 @@ export default function DrawerContent({ navigation }) {
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
 
 
-
     // scroll to top
     useEffect(() => {
         if (isDrawerOpen) {
@@ -141,13 +140,10 @@ export default function DrawerContent({ navigation }) {
             <ScrollView bounces={false}
                 overScrollMode={'never'}
                 showsVerticalScrollIndicator={false}
-                // contentContainerStyle= {{flexGrow: 1}}
-                // style={[Styles.flexOne1, Styles.backgroundColorRed1]}
                 style={[Styles.width258, Styles.backgroundColorWhite]}
                 ref={scrollRef}>
 
                 <View >
-
                     {/* back navigation button */}
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         onPress={_closeDrawer}
@@ -156,7 +152,6 @@ export default function DrawerContent({ navigation }) {
                             color={COLORS.BLACK}
                             style={[Styles.fontSize12]} />
                     </TouchableOpacity>
-
 
 
                     {/* Profile */}
@@ -201,10 +196,11 @@ export default function DrawerContent({ navigation }) {
                             icon={'reports'} />
                     }
 
-                    {/* Risk profiling */}
-                    {/* <DrawerItem label={'Risk profiling'}    //? commented for production
-                        navigationId={'personalFinance'}
-                        icon={'manage-risk'} /> */}
+                    {/* risk profiling */}
+                        <DrawerItem label={'Risk profiling'}
+                            navigationId={'personalFinance'}
+                            icon={'risk-profiling'} />
+
 
                     {/* calculator */}
                     <DrawerItem label={'Calculator'}
@@ -228,11 +224,6 @@ export default function DrawerContent({ navigation }) {
                         navigationId={'support'}
                         icon={'support'} />
 
-                    {/* FAQ */}
-                    {/* <DrawerItem label={'FAQ'}
-                        navigationId={'faqPage'}
-                        icon={'faq-icon'} /> */}
-
 
                     {/* Login / Signup */}
                     {
@@ -252,7 +243,7 @@ export default function DrawerContent({ navigation }) {
 
                     <View>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                         onPress={() => Linking.openURL('https://indexfundssahihai.com/terms')}
+                            onPress={() => Linking.openURL('https://indexfundssahihai.com/terms')}
                             style={[Styles.marginTop58, Styles.marginLeft22]}>
                             <Text style={[Styles.fontSize12, Styles.poppinsRegular, Styles.underLine, Styles.colorSecondaryGrey]}>
                                 Terms & conditions

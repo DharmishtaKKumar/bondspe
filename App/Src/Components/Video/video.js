@@ -65,11 +65,11 @@ const VideoCard = (props, tempref) => {
 
     // Handle - switch between fullScreen
     const _toggleFullScreen = (status) => {
-        if (fullScreen) {
-            Orientation.lockToPortrait();
-        } else {
-            Orientation.lockToLandscape();
-        }
+        // if (fullScreen) {
+        //     // Orientation.lockToPortrait();
+        // } else {
+        //     // Orientation.lockToLandscape();
+        // }
         console.log('full-screen stat ||', status);
         if (props.onChangeFullScreen) {
             props.onChangeFullScreen(status);
@@ -93,11 +93,12 @@ const VideoCard = (props, tempref) => {
 
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-            style={[Styles.fullHeight, Styles.fullWidth, Styles.backgroundColorBlack, [props.style && props.style], (fullScreen) && [Styles.fullHeight, Styles.fullWidth]]}
+            style={[Styles.fullHeight, Styles.fullWidth,[props.style && props.style], (fullScreen) && [Styles.fullHeight, Styles.fullWidth]]}
             onPress={() => _toggleClicked()}>
-            <Video style={[Styles.backgroundColorBlack, Styles.fullWidth, Styles.fullHeight, [props.style && props.style],
-            fullScreen && [Styles.fullHeight, Styles.fullWidth, Styles.positionAbsoluteBottom]
-            ]}
+            <Video style={[Styles.width328, Styles.height336, Styles.backgroundColorBlack, [props.style && props.style], fullScreen && [Styles.fullHeight, Styles.fullWidth, Styles.positionAbsoluteBottom]]}
+                // style={[Styles.backgroundColorBlack, Styles.fullWidth, Styles.fullHeight, [props.style && props.style],
+                // fullScreen && [Styles.fullHeight, Styles.fullWidth, Styles.positionAbsoluteBottom]
+                // ]}
                 paused={paused}
                 source={props.videoSource}
                 ref={tempref}
@@ -112,7 +113,8 @@ const VideoCard = (props, tempref) => {
                     };
                     setProgress(x);
                 }}
-                resizeMode={fullScreen ? 'contain' : (props.type === 2) ? 'cover' : 'contain'}
+                // resizeMode={fullScreen ? 'contain' : (props.type === 2) ? 'cover' : 'contain'}
+                resizeMode={fullScreen ? 'contain' : (props.type !== 2) ? 'cover' : 'contain'}
                 onEnd={() => {
                     setReachEndStatus(true);
                     setPaused(true);
@@ -176,7 +178,7 @@ const VideoCard = (props, tempref) => {
                         </View>
 
                         {/* fullscreen button */}
-                        <View style={[Styles.fullWidth, Styles.position, Styles.top14, Styles.paddingLeft14, Styles.alignItemsFlexStart]}>
+                        <View style={[Styles.fullWidth, Styles.position, Styles.top14, Styles.alignItemsFlexEnd, Styles.paddingRight14]}>
                             <TouchableOpacity
                                 onPress={() => _toggleFullScreen(!fullScreen)}>
                                 <Image source={fullScreen ? require('../../../Assets/images/minimize.png') : require('../../../Assets/images/full-screen.png')}
@@ -212,7 +214,7 @@ const VideoCard = (props, tempref) => {
 
             {
                 ((progress) && (progress?.currentTime != null) && (progress?.seekableDuration != null)) &&
-                <View style={[Styles.fullWidth, Styles.row, Styles.spaceBetween, Styles.positionAbsoluteBottom, Styles.paddingHorizontal8, Styles.alignItemsCenter, !clicked && { backgroundColor: 'rgba(0,0,0,0.3)' }]}>
+                <View style={[Styles.fullWidth,  Styles.row, Styles.spaceBetween, Styles.positionAbsoluteBottom, Styles.paddingHorizontal8, Styles.alignItemsCenter, !clicked && { backgroundColor: 'rgba(0,0,0,0.3)' }, (fullScreen) && [Styles.marginBottom16]]}>
 
                     <View style={[Styles.Width48, Styles.center]}>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight21, Styles.colorWhite]}>

@@ -114,19 +114,19 @@ export default function Portfolio(props) {
         let investment_type = data.type;
         if (type === 1) {   // type={1} => DETAIL-PAGE
             if (investment_type == 'Goal' && data.current_amount > 0) {  // navigate to dashboard-detail => ['GOAL' || 'BASKET']
-             
+
                 navigation.navigate('invested-goal-detail', {
                     investedCard: data,
                     type: investment_type
                 });
             } else if (investment_type == 'Basket' && data.current_amount > 0) {
-              
+
                 navigation.navigate('invested-basket-detail', {
                     investedCard: data,
                     type: investment_type
                 });
             } else if (investment_type == 'Fund' && data.current_amount > 0) {    // navigate to dashboard-detail => ['FUND']
-              console.log('investmf');
+                console.log('investmf');
                 navigation.navigate('invested-mf', {
                     investedCard: data,
                     type: investment_type
@@ -241,7 +241,7 @@ export default function Portfolio(props) {
                 </View>
                 <View style={[Styles.paddingTop8, Styles.paddingLeft2]}>
                     <Text style={[Styles.fontSize18, Styles.lineHeight22, Styles.interMedium, Styles.colorBlue]}>
-                        {_formatToRupees(processing_data.total)}
+                        ₹{_formatToRupees(processing_data.total)}
                         <Text style={[Styles.fontSize10, Styles.lineHeight21, Styles.ItalicRegular, Styles.colorLiteLightGrey]}>
                             {' '}(Will get invested in T+3 days)
                         </Text>

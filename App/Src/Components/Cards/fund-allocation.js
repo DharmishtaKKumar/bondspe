@@ -18,6 +18,7 @@ function FundAllocationCard(props) {
 
     const [data, setData] = useState(props.data);
     const [type, setType] = useState(props.type);
+    const [chartDetails, setChartDetails] = useState(props.chart);
 
     useEffect(() => {
         setData(props.data);
@@ -47,19 +48,33 @@ function FundAllocationCard(props) {
             </View>
 
             {/* progressBar wrapper */}
-            <View style={[Styles.row, Styles.height40, Styles.borderRadius12, Styles.overFlow, Styles.marginTop4]}>
-                {data.map((item, index) => {
-                    let item_width = (item.allocation) ? item.allocation : item.percentage;
-                    let item_color = (item.colour) ? item.colour : item.color;
+            {(props.type != 3) ?
+                <View style={[Styles.row, Styles.height40, Styles.borderRadius12, Styles.overFlow, Styles.marginTop4]}>
+                    {chartDetails.map((item, index) => {
+                        let item_width = (item.allocation) ? item.allocation : item.percentage;
+                        let item_color = (item.colour) ? item.colour : item.color;
 
-                    return (
-                        <View style={[Styles.height40, { width: `${item_width}%`, backgroundColor: item_color }]}
-                            key={index} />
-                    )
-                }
-                )
-                }
-            </View>
+                        return (
+                            <View style={[Styles.height40, { width: `${item_width}%`, backgroundColor: item_color }]}
+                                key={index} />
+                        )
+                    })
+                    }
+                </View>
+                :
+                <View style={[Styles.row, Styles.height40, Styles.borderRadius12, Styles.overFlow, Styles.marginTop4]}>
+                    {data.map((item, index) => {
+                        let item_width = (item.allocation) ? item.allocation : item.percentage;
+                        let item_color = (item.colour) ? item.colour : item.color;
+
+                        return (
+                            <View style={[Styles.height40, { width: `${item_width}%`, backgroundColor: item_color }]}
+                                key={index} />
+                        )
+                    })
+                    }
+                </View>
+            }
 
             {/* progress Item list */}
             {
@@ -75,12 +90,12 @@ function FundAllocationCard(props) {
                         </View>
 
                         <View style={[Styles.overFlow]}>
-                            {data.map((item, index) => {
+                            {chartDetails.map((item, index) => {
                                 let item_allocation = (item.allocation) ? item.allocation : item.percentage;
                                 let item_color = (item.colour) ? item.colour : item.color;
                                 let item_label = (item.label) ? item.label : item.asset_class;
                                 return (
-                                    <View style={[Styles.row, Styles.spaceBetween, (index == data.length - 1) ? Styles.marginTop8 : Styles.marginVertical8, Styles.alignItemsCenter]}
+                                    <View style={[Styles.row, Styles.spaceBetween, (index == chartDetails.length - 1) ? Styles.marginTop8 : Styles.marginVertical8, Styles.alignItemsCenter]}
                                         key={index}>
                                         {/* legend and label */}
                                         <View style={[Styles.flexSeven, Styles.row, Styles.flexSeven, Styles.height24]}>

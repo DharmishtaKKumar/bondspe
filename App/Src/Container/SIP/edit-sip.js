@@ -166,7 +166,7 @@ export default function EditSip(props) {
     //validation
     const _validateField = () => {
         if (sip == 0) {
-            setSipError('Please provide the SIP amount to proceed.');
+            setSipError('Please provide the SIP amount to proceed');
             return false;
         } if (otp.length == 0) {
             setOtpError('Please enter the OTP');
@@ -183,7 +183,7 @@ export default function EditSip(props) {
     async function _requestOtp() {
         try {
             let response = await _get2FAOtp('Edit SIP');
-
+            console.log('reponse otp>>>', response);
             if (response.status_code == 200) {
                 setSecond(30);
                 Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
@@ -210,17 +210,25 @@ export default function EditSip(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('response', JSON.stringify(response));
+            // console.log('response ... sip', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: response.message });
                 setTimeout(() => {
                     const popAction = StackActions.pop(1);
                     navigation.dispatch(popAction);
                     setApiLoading(false);
-                }, 1200);
-            } else if (response.status_code == 400) {
-                _checkMandate();
-            } else {
+                }, 1200);    
+            // else if (response.message == 'OTP is not matching. Check the OTP and try again.') {
+            //     Toast.show({ type: 'failure', text1: response.message });
+            //     setApiLoading(false);
+            // } else if (response.message == 'Unable to process your request now') {
+            //     Toast.show({ type: 'failure', text1: response.message });
+            //     setApiLoading(false);
+            // } else if (response.message == 'No active mandate found') {
+            //     Toast.show({ type: 'failure', text1: response.message });
+            //     setApiLoading(false);
+            //     _checkMandate();
+            } else  {
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
             }

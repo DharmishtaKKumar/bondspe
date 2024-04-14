@@ -42,11 +42,24 @@ export default function Detail(props) {
     const [basketData, setBasketData] = useState('');
     const [viewMoreBasketData, setViewMoreBasketData] = useState('');
     const [basketId, setBasketId] = useState(props.route.params.data.basket_id);
+    const [alias, setAlias] = useState('');
+    const [chartDetail, setChartDetail] = useState('');
 
     // initial get basket data
     useEffect(() => {
         _getBasketDetail(props.route.params.data.basket_id);
     }, [props.route.params.data]);
+
+
+    useEffect(() => {
+        let chartData = basketData.asset_allocation;
+        if (chartData?.length > 0) {
+            for (let i = 0; i < chartData?.length; i++) {
+                let newData = { ...chartData[i] }
+                setChartDetail([newData]);
+            }
+        }
+    }, [basketData]);
 
     // handle invest now
     function _handleInvestNow() {
@@ -153,7 +166,8 @@ export default function Detail(props) {
 
                                 {/* Progress Bar */}
                                 <View style={[Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginHorizontal16, Styles.marginTop24]}>
-                                    <FundAllocationCard data={basketData.asset_allocation}
+                                    <FundAllocationCard data={basketData.scheme_allocation}
+                                        chart={chartDetail}
                                         type={2}
                                         enableHorizontalMargin={true} />
                                 </View>

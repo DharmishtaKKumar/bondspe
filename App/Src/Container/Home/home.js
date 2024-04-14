@@ -8,14 +8,13 @@
 
 import React, { useState, useEffect, Fragment } from 'react';
 import { useSelector } from 'react-redux';
-import { View, Text, FlatList, ScrollView, Button, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image, ActivityIndicator, LogBox, Platform } from 'react-native';
+import { View, Text, FlatList, ScrollView, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image, ActivityIndicator, LogBox, Platform } from 'react-native';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Orientation from 'react-native-orientation-locker';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
 import NetInfo from '@react-native-community/netinfo';
 import Toast from 'react-native-toast-message';
 import { OneSignal } from 'react-native-onesignal';
-import crashlytics from '@react-native-firebase/crashlytics';
 
 // manual import
 import { Store } from '../../../Store';
@@ -73,6 +72,7 @@ export default function Home() {
         const unSubscribe = navigation.addListener('focus', () => {
             _getUserData();
             _notificationCount();
+            
         });
         return unSubscribe;
     }, [navigation]);
@@ -153,6 +153,7 @@ export default function Home() {
 
     // handel kyc navigation
     function _handleKycNavigation(type) {
+        console.log('type>>>', type);
         if (type == 0) {
             navigation.navigate('verifypan');
         } else if (type == 1 || type == 3) {    // 
@@ -166,7 +167,6 @@ export default function Home() {
         } else if (type == 5) {
             navigation.navigate('explorefund');
         }
-
     }
 
 
@@ -192,11 +192,11 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
-
+            // console.log('response home', response);
             if (response.status_code == 200) {
                 let data = response.data;
                 let kyc_data = response.data.kyc;
-
+                console.log('kyc data', kyc_data);
                 // update variables
                 setFundList(data.fund_list);
                 setGoalList(data.goal);
@@ -212,6 +212,7 @@ export default function Home() {
                 // update kyc-status if it's not empty
                 if (Object.keys(kyc_data).length != 0) {
                     setKycData(kyc_data);
+                    console.log('setKycData', kycData);
                 };
 
                 // update notification-count to redux

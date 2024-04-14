@@ -7,7 +7,7 @@
     Version:V1.1
 */
 
-import React, { useState, useRef, Fragment, useEffect } from 'react';
+import React, { useState, useRef, Fragment, useEffect , memo} from 'react';
 import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text, Platform } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 import { useSelector } from 'react-redux';
@@ -54,7 +54,8 @@ const EMPTY_NOMINEE = [
 ];
 
 
-export default function NomineeDetail(props) {
+export default memo (NomineeDetail);
+function NomineeDetail (props) {
 
     // navigation declaration
     const navigation = useNavigation();
@@ -152,22 +153,22 @@ export default function NomineeDetail(props) {
             if (local_nominees[i]['name'] == null || local_nominees[i]['name'].length == 0) {
                 nominee_errors = {
                     index: i,
-                    name: `Provide the nominee's name, as it is a required field.`
+                    name: `Provide the nominee's name, as it is a required field`
                 };
             } else if (local_nominees[i]['name'].length < 2) {
                 nominee_errors = {
                     index: i,
-                    name: 'Please enter a name with at least 2 characters.'
+                    name: 'Please enter a name with at least 2 characters'
                 };
             } else if (local_nominees[i]['relation_id'] == null) {
                 nominee_errors = {
                     index: i,
-                    relation: 'Please select the relationship with the nominee.'
+                    relation: 'Please select the relationship with the nominee'
                 };
             } else if (local_nominees[i]['allocation'] == null || local_nominees[i]['allocation'] == 0) {
                 nominee_errors = {
                     index: i,
-                    allocation: 'Please specify the allocation details.'
+                    allocation: 'Please specify the allocation details'
                 };
 
             } else if (local_nominees[i]['dob'] != null) {
@@ -189,7 +190,7 @@ export default function NomineeDetail(props) {
                         } else if (((local_nominees[i]['guardian_name'].length <= 2))) {
                             nominee_errors = {
                                 index: i,
-                                guardianName: 'Please enter a name with at least 2 characters.'
+                                guardianName: 'Please enter a name with at least 2 characters'
                             }
                         } else if ((local_nominees[i]['guardian_relationship_id'] == null) || (local_nominees[i]['guardian_relationship_id'].length == 0)) {
                             nominee_errors = {

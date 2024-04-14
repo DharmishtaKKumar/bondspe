@@ -7,15 +7,15 @@
 */
 
 
-import React, { useEffect, useState, useRef, createRef, Fragment } from "react";
-import { View, Text, Image, TouchableOpacity, TouchableWithoutFeedback, Keyboard, SafeAreaView, StatusBar, KeyboardAvoidingView, ScrollView, Modal, Platform } from "react-native";
+import React, { useEffect, useState, useRef, Fragment } from "react";
+import { View, Text, TouchableOpacity, TouchableWithoutFeedback, Keyboard, KeyboardAvoidingView, Modal, Platform } from "react-native";
 import { useSelector } from 'react-redux';
 import Toast from "react-native-toast-message";
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
-import { CustomTextInput, OTPInput } from "../../Components/FormElement";
+import { CustomTextInput } from "../../Components/FormElement";
 import { Service } from "../../../Service";
 import { _getSignupProgress } from "../../../Helper";
 import { toastConfig } from "../../../Navigator/route";
@@ -143,23 +143,23 @@ export default function ManageEmailModal(props) {
     //validating the input
     const validateFields = () => {
         if (email.length == 0) {
-            setEmailError('Please provide your email id.');
+            setEmailError('Please provide your email id');
             if (emailRef.current) {
                 emailRef.current.focus();
             }
             return false;
         } else if (!/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/.test(email)) {
-            setEmailError('Please enter a valid email id.');
+            setEmailError('Please enter a valid email id');
             if (emailRef.current) {
                 emailRef.current.focus();
             }
             return false;
         } else if (otpRequested.current == false) {
-            setEmailError('Press the "Send OTP" button to verify email id.');
+            setEmailError('Press the "Send OTP" button to verify email id');
             return false;
         } else if (otp.length == 0) {
             // else if (otp.length == 0 && editButtonStatus == false) {
-            setOtpError('Enter the OTP received on your registered mail id.');
+            setOtpError('Enter the OTP received on your registered mail id');
             setTimeout(() => {
                 if (otpRef.current) {
                     otpRef.current.focus();
@@ -167,7 +167,7 @@ export default function ManageEmailModal(props) {
             }, 700);
             return false;
         } else if (otp.length < 4 && editButtonStatus == false) {
-            setOtpError('Please enter a valid OTP.');
+            setOtpError('Please enter a valid OTP');
             return false;
         }
         // {
@@ -305,7 +305,7 @@ export default function ManageEmailModal(props) {
                                 selectionColor={COLORS.GREY}
                                 error={emailError}
                                 maxLength={null}
-                                caretHidden = {false}
+                                caretHidden={false}
                                 validInput={false}
                                 inputButton={validEmail != true}
                                 buttonType={(editButtonStatus == false) ? 1 : 2}

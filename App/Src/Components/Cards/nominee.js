@@ -6,7 +6,7 @@
     Version:V1.1
 */
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, memo } from 'react';
 import { View, } from 'react-native';
 
 //manual imports
@@ -15,7 +15,9 @@ import { CustomTextInput, DatePicker, Dropdown } from '../FormElement';
 import { _getAge } from '../../../Helper';
 import { RelationModal } from "../Modal";
 
-export default function NomineeCard(props) {
+
+export default memo(NomineeCard);
+function NomineeCard(props) {
 
 
     //useRef variables
@@ -49,6 +51,9 @@ export default function NomineeCard(props) {
     // dropdown component handlers
     const [showRelationModal, setRelationModalStatus] = useState(false);
     const [showGuardianRelationModal, setGuardianRelationModalStatus] = useState(false);
+    const [defaultDate, setDefaultDate] = useState('');
+
+
 
     // initial callback 
     useEffect(() => {
@@ -315,7 +320,7 @@ export default function NomineeCard(props) {
 
                 {
                     props.style == 'flexone' ?
-                        <View style={[ Styles.row, Styles.spaceBetween]}>
+                        <View style={[Styles.row, Styles.spaceBetween]}>
                             <View style={[Styles.flexOne, Styles.paddingRight16]}>
                                 <CustomTextInput id={'allocation'}
                                     label={'Allocation%*'}
@@ -344,6 +349,8 @@ export default function NomineeCard(props) {
                                 <DatePicker label={'Date of birth*'}
                                     value={dateOfBirth}
                                     error={dateOfBirthError}
+                                    defaultDate={defaultDate}
+                                    switchInitialDate={true}
                                     onConfirm={_handleDOBDate} />
                             </View>
                         </View>
@@ -375,6 +382,8 @@ export default function NomineeCard(props) {
                             <DatePicker label={'Date of birth*'}
                                 value={dateOfBirth}
                                 error={dateOfBirthError}
+                                defaultDate={defaultDate}
+                                switchInitialDate={true}
                                 onConfirm={_handleDOBDate} />
                         </View>
                 }

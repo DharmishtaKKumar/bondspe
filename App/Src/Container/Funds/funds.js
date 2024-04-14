@@ -69,7 +69,7 @@ function Funds(props) {
             }
             setApiLoading(true);
             setPageNum(1);
-            _getAMCfilterData();
+            _getAMCfilterData()
         });
 
         // Return the function to unsubscribe from the event so it gets removed on unmount
@@ -89,6 +89,7 @@ function Funds(props) {
         } else {
             searchEnabled.current = false;
             searchResult.length = 0;
+            setFilterLoading(true);
             setSearchResult([]);
             setEndReached(false);
             setPageNum(1);
@@ -309,7 +310,7 @@ function Funds(props) {
                 title={'Explore funds'} />
 
             {/* search input */}
-            <View style={[Styles.position, Styles.paddingHorizontal16, Styles.paddingTop16, Platform.OS == 'ios' ? Styles.marginTop86 : Styles.marginTop40]}>
+            <View style={[Styles.position, Styles.paddingHorizontal16, Styles.paddingTop16, Platform.OS == 'ios' ? [Styles.marginTop86] : Styles.marginTop40]}>
                 <View style={[Styles.paddingBottom16]}>
                     <SearchInput value={searchQuery}
                         list={searchResult}
@@ -324,14 +325,14 @@ function Funds(props) {
                 </View>
             </View>
 
-            <View style={[Styles.flexGrowOne, Styles.marginTop70, Styles.paddingHorizontal16]}>
+            <View style={[Styles.flexGrowOne, Styles.marginTop70, Styles.paddingHorizontal16, (Platform.OS == 'ios') ? Styles.paddingTop16 : null]}>
                 {
                     (apiLoading) == true ?
                         <ActivityIndicators />
                         :
                         <Fragment>
                             {
-                                <View>
+                                <View style={[]}>
                                     {
                                         (searchEnabled.current === true && searchQuery.length > 0) ?
                                             <View>
@@ -339,7 +340,7 @@ function Funds(props) {
                                                     title={'Search results'} />
                                             </View>
                                             :
-                                            <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop8, Styles.paddingBottom81, { marginBottom: 12 }]}>
+                                            <View style={[Styles.row, Styles.spaceBetween, { marginBottom: 12 }]}>
                                                 {
                                                     <Fragment>
                                                         {/* filter modal */}

@@ -7,7 +7,7 @@
     Version:V1.1
 */
 
-import React, { useState, useEffect, Fragment } from "react";
+import React, { useState, Fragment } from "react";
 import { View, Text, Image } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
@@ -15,6 +15,7 @@ import { useNavigation } from "@react-navigation/native";
 import { Styles } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../Button";
 import { CancelSIPModal } from "../Modal";
+import { Dropdown } from "../FormElement";
 
 export default function InvestedSipCard(props) {
 
@@ -26,14 +27,10 @@ export default function InvestedSipCard(props) {
     const [apiLoading, setApiLoading] = useState(false);
     const [cancelSipmodal, setCancelSipmodal] = useState(false);
 
-    // // initial set data
-    // useEffect(() => {
-    //     setData(props.data);
-    // }, []);
 
     // handle on cancel sip
     const _onCancelSip = () => {
-        setCancelSipmodal(true);
+        navigation.navigate('cancelSip', { canceldata: data });
     }
 
     // handle edit sip
@@ -41,13 +38,6 @@ export default function InvestedSipCard(props) {
         navigation.navigate('editSip', { data: data });   // navigate to edit-sip-modal with sip-data
     };
 
-    // handle cancel sip
-    const _handleCancelSip = (type, sip_id) => {
-        setCancelSipmodal(false);
-        if (type == 2) {
-            props.onCancelSip(sip_id);
-        }
-    }
 
     //  INLINE COMPONENT for the card details
     const Details = (props) => {
@@ -124,14 +114,6 @@ export default function InvestedSipCard(props) {
                     </View>
                 </View>
             </View>
-
-            {/* cancel sip modal */}
-            {
-                (cancelSipmodal == true) &&
-                <CancelSIPModal show={cancelSipmodal}
-                    data={data}
-                    onClose={_handleCancelSip} />
-            }
 
         </Fragment>
     )

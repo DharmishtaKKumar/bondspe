@@ -41,10 +41,10 @@ function Calculator(props) {
     const [sipTenure, setSipTenure] = useState(15);
     const [lumpsum, setLumpsum] = useState('');
     const [lumpsumTenure, setLumpsumTenure] = useState(15);
-    const [sipReturnRate, setSipReturnRate] = useState([0]);
-    const [returnsPercentage, setReturnsPercentage] = useState(parseInt(props.returnsPercent));
+    const [sipReturnRate, setSipReturnRate] = useState(14.5);
+    const [returnsPercentage, setReturnsPercentage] = useState(props.returnsPercent);
     const [returnYr, setReturnYr] = useState(props.returnYrData);
-    const [lumpsumReturnRate, setLumpsumReturnRate] = useState(0);
+    const [lumpsumReturnRate, setLumpsumReturnRate] = useState(10);
     const [stepSip, setStepSip] = useState(0);
     const [totalAmount, setTotalAmount] = useState(0);
     const [totalReturn, setTotalReturn] = useState(0);
@@ -55,8 +55,6 @@ function Calculator(props) {
     const [sipError, sipSetError] = useState('');
     const [lumpsumError, SetLumpsumError] = useState('');
     const [graphHeights, setGraphHeights] = useState({});
-    const [sipSlider, setSipSlider] = useState({});
-
 
 
     // initial sip and lumpsum calculation
@@ -65,15 +63,13 @@ function Calculator(props) {
         setSipTenure(15);
         setLumpsum(props.minLumpsum != undefined ? props.minLumpsum : 25000);
         setLumpsumTenure(15);
-        // console.log('return ear', returnYr);
+        console.log('returnsPercentage', returnsPercentage);
     }, []);
-
 
     useEffect(() => {
-        // setReturnYr(props.returnYrData);
-console.log('bdshcbsdhcd', returnYr);
-    }, []);
-  
+        setReturnYr(props.returnYrData)
+    }, [props.returnYrData]);
+
 
     useEffect(() => {
         if (props.error != null) {
@@ -99,7 +95,7 @@ console.log('bdshcbsdhcd', returnYr);
     // sip calculation
     useEffect(() => {
         let monthly_investment = sip; // Monthly investment amount
-        let interest_rate = (props.type == 3) ? sipReturnRate : parseInt(returnsPercentage); // Annual interest rate       // returns % for Index-fund: 14.5%
+        let interest_rate = (props.type == 3 || props.type == 1) ? sipReturnRate : parseFloat(returnsPercentage); // Annual interest rate       // returns % for Index-fund: 14.5%
         let other_fund_interest_rate = 11.5; // other fund interest rate            // returns % for other funds: 11.5%
         let years = sipTenure; // Number of years
         let step_up_percent = stepSip; // Annual step-up rate
@@ -116,7 +112,7 @@ console.log('bdshcbsdhcd', returnYr);
     useEffect(() => {
         // calculate lumpsum
         let principal_amount = lumpsum;
-        let interest_rate = (props.type == 3) ? lumpsumReturnRate : parseInt(returnsPercentage); // Annual interest rate
+        let interest_rate = (props.type == 3 || props.type == 1) ? lumpsumReturnRate : parseFloat(returnsPercentage); // Annual interest rate
         let other_fund_interest_rate = 6; // other fund interest rate
         let years = lumpsumTenure; // Number of years
         if (selectedTab == 1) {
@@ -458,7 +454,7 @@ console.log('bdshcbsdhcd', returnYr);
                         <CustomerSlider
                             showMinMaxLabel={true}
                             minSuffices={'Yr'}
-                            maxSuffices={'Yr'}
+                            maxSuffices={'Yrs'}
                             min={1}
                             max={40}
                             values={(selectedTab == 0) ? [sipTenure] : [lumpsumTenure]}
@@ -503,7 +499,7 @@ console.log('bdshcbsdhcd', returnYr);
                         (props.type == 2) &&
                         <Fragment>
                             <Text style={[Styles.fontSize10, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorLiteLightGrey, Styles.marginTop8]}>
-                                *Estimated return is calculated based on the funds {returnYr.period} returns: {returnYr.savings}%.
+                                {/* *Estimated return is calculated based on the funds {returnYr.period} returns: {returnYr.fund}%. */}
                             </Text>
                         </Fragment>
                     }

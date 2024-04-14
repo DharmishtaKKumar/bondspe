@@ -21,11 +21,12 @@ import CodePush from 'react-native-code-push';
 import * as Sentry from "@sentry/react-native";
 import { OneSignal } from 'react-native-onesignal';
 import Config from 'react-native-config';
+import crashlytics from '@react-native-firebase/crashlytics';
 
 // manual import
 import { Home, Goals } from '../Src/Container/Home';
 import { FundDetail, Funds, InvestmentSummary } from '../Src/Container/Funds';
-import { EditSip, Listing } from '../Src/Container/SIP';
+import { CancelSIP, EditSip, Listing } from '../Src/Container/SIP';
 import { OrderDetail, OrdersListing } from '../Src/Container/Order';
 import { Profile, AccountSettings, Notification, EditNominee, EditBank } from '../Src/Container/Profile';
 import { ConnectivityError, CreateTicket, ManageBank, ManageNominee, Refer, Reports, Support } from '../Src/Container/Other';
@@ -68,16 +69,16 @@ export const toastConfig = {
         <View>
             {
                 props.text1 != undefined && // block to avoid unwanted toast while initiating RP SDK. https://github.com/calintamas/react-native-toast-message/issues/428
-                <View style={[Styles.row, Styles.backgroundColorToastGreen, Styles.borderRadius8, Styles.margin8, Styles.height48, Styles.marginHorizontal16]}>
+                <View style={[Styles.row, Styles.borderRadius8, Styles.margin8, Styles.marginHorizontal16, { minHeight: CONSTANTS.Width48 }]}>
                     <BaseToast {...props}
                         style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorGreen, Styles.backgroundColorToastGreen]}
-                        contentContainerStyle={[Styles.paddingHorizontal16]}
-                        text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.interMedium]}
+                        contentContainerStyle={[Styles.backgroundColorToastGreen, Styles.paddingVertical8]}
+                        text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.interRegular, { fontFamily: 'Inter-Medium', fontWeight: '500' }]}
                         text1NumberOfLines={10}
                         renderTrailingIcon={() =>
                             <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.backgroundColorToastGreen, Styles.borderBottomRightRadius8, Styles.borderTopRightRadius8]}>
                                 <Icon name={'close'}
-                                    size={CONSTANTS.Width24}
+                                    size={CONSTANTS.Width20}
                                     color={COLORS.WHITE} />
                             </View>
                         } />
@@ -90,12 +91,12 @@ export const toastConfig = {
             <BaseToast {...props}
                 style={[Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.borderLeftColorRed, Styles.borderRightColorRed]}
                 contentContainerStyle={[Styles.backgroundColorToastRed, Styles.paddingVertical8]}
-                text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.interMedium]}
+                text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.interRegular, { fontFamily: 'Inter-Medium', fontWeight: '500' }]}
                 text1NumberOfLines={10}
                 renderTrailingIcon={() =>
                     <View style={[Styles.justifyCenter, Styles.paddingRight16, Styles.borderTopRightRadius8, Styles.borderBottomRightRadius8, Styles.backgroundColorToastRed]}>
                         <Icon name={'close'}
-                            size={CONSTANTS.Width24}
+                            size={CONSTANTS.Width20}
                             color={COLORS.WHITE} />
                     </View>
                 } />
@@ -197,6 +198,8 @@ function Tabs() {
                 })} />
 
 
+
+
             <Tab.Screen name='lifegoals'
                 component={Goals}
                 options={({ route }) => ({
@@ -241,7 +244,7 @@ function Login() {
                 component={verifyOtp}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
+                    // gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -262,14 +265,12 @@ function Login() {
                 component={configurePin}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
             <Stack.Screen name='forgotpin'
                 component={forgotPin}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
             <Stack.Screen name='connectivityError'
@@ -292,28 +293,25 @@ function Unlock() {
                 component={unlock}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
+                    // gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
             <Stack.Screen name='forgotpin'
                 component={forgotPin}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
             <Stack.Screen name='verifyotpreset'
                 component={verifyOtp}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
             <Stack.Screen name='configurePin'
                 component={configurePin}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
             <Stack.Screen name='signup'
@@ -348,7 +346,6 @@ function Updation() {
                 component={Update}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
         </Stack.Navigator>
@@ -363,21 +360,18 @@ function SingIn() {
                     component={DrawerScreen}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
                 <Stack.Screen name='fundDetail'
                     component={FundDetail}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
                 <Stack.Screen name='investmentSummary'
                     component={InvestmentSummary}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
 
@@ -385,7 +379,6 @@ function SingIn() {
                     component={VerifyPan}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
 
@@ -393,7 +386,6 @@ function SingIn() {
                     component={KycSummary}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
 
@@ -401,7 +393,6 @@ function SingIn() {
                     component={PersonalDetails}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
 
@@ -409,14 +400,12 @@ function SingIn() {
                     component={Address}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
                 <Stack.Screen name='ipvScreen'
                     component={IpvScreen}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
 
@@ -424,7 +413,6 @@ function SingIn() {
                     component={BankDetails}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
 
@@ -432,7 +420,6 @@ function SingIn() {
                     component={NomineeDetail}
                     options={{
                         headerShown: false,
-                        gestureEnabled: true,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
 
@@ -456,6 +443,17 @@ function SingIn() {
                     }} />
                 <Stack.Screen name='editSip'
                     component={EditSip}
+                    options={{
+                        cardStyle: {
+                            backgroundColor: COLORS.MODAL
+                        },
+                        presentation: 'transparentModal',
+                        headerShown: false,
+                        cardOverlayEnabled: false,
+                        ...TransitionPresets.ModalSlideFromBottomIOS
+                    }} />
+                <Stack.Screen name='cancelSip'
+                    component={CancelSIP}
                     options={{
                         cardStyle: {
                             backgroundColor: COLORS.MODAL
@@ -709,12 +707,12 @@ function SingIn() {
 
 
 export default function App() {
-    // Sentry.init({
-    //     dsn: "https://989e3178b9dcef3bdbc6c0f53eeb3bcd@o302461.ingest.sentry.io/4506578570510336",
-    //     // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
-    //     // We recommend adjusting this value in production.
-    //     tracesSampleRate: 1.0,
-    // });
+    Sentry.init({
+        dsn: "https://989e3178b9dcef3bdbc6c0f53eeb3bcd@o302461.ingest.sentry.io/4506578570510336",
+        // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
+        // We recommend adjusting this value in production.
+        tracesSampleRate: 1.0,
+    });
     const [state, dispatch] = React.useReducer(
         (prevState, action) => {
             // console.log('k ==>', action.type, action.unlock, action.token, action)
@@ -826,7 +824,7 @@ export default function App() {
             updateDialog: false,
             // installMode: codePush.installMod
             installMode: CodePush.InstallMode.ON_NEXT_RESTART,
-            minimumBackgroundDuration: 30*60 // 30 minutes
+            minimumBackgroundDuration: 30 * 60 // 30 minutes
         })
     }
 
@@ -837,13 +835,12 @@ export default function App() {
     const _initializeOneSignal = async () => {
         await OneSignal.initialize(Config.ONESIGNAL_APPID);
         await OneSignal.Notifications.requestPermission(true);
-        OneSignal.Notifications.addEventListener('click', (event) => {
-            console.log('OneSignal: notification clicked:', event);
-        });
+        // OneSignal.Notifications.addEventListener('click', (event) => {
+        //     console.log('OneSignal: notification clicked:', event);
+        // });
     }
 
     useEffect(() => {
-        console.log('updation api ');
         _getUpdateStatus();
     }, []);
 
@@ -873,11 +870,14 @@ export default function App() {
         };
         bootstrapAsync();
 
-        if (Platform.OS == 'android') {     // needs to remove this condition after ios setup
-            _initializeOneSignal();
-        }
 
+        if (Platform.OS == 'android') {     // needs to remove this condition after ios setup 
+
+        }
+        _initializeOneSignal();
         _codePush();
+
+
     }, []);
 
 
@@ -891,11 +891,10 @@ export default function App() {
             let response = await Service(get, api, params);
             if (response.status_code == 200) {
                 if (Platform.OS === "android") {
-                    // console.log(' response.data.android_app_version', response.data.android, Config);
-                    if (Config.APP_VERSION_ANDROID < response.data.android) {
+                    if (response.data.android != null && Config.ANDROID_RELEASE_VERSION < response.data.android) {
                         dispatch({ type: 'UPDATION' });
                     }
-                } else if (Config.APP_VERSION_IOS < response.data.ios) {
+                } else if (response.data.ios != null && Config.IOS_RELEASE_VERSION < response.data.ios) {
                     dispatch({ type: 'UPDATION' });
                 }
             };

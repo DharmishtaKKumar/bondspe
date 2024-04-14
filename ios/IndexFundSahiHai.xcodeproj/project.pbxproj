@@ -7,13 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		00E356F31AD99517003FC87E /* IndexFundSahiHaiTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* IndexFundSahiHaiTests.m */; };
-		13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
-		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
-		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
+		00E356F31AD99517003FC87E /* IndexFundsSahiHaiTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* IndexFundsSahiHaiTests.m */; };
 		35EAD58E2B048A57000193D8 /* icomoon.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 35EAD5832B048A56000193D8 /* icomoon.ttf */; };
 		35EAD58F2B048A57000193D8 /* Inter-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 35EAD5842B048A56000193D8 /* Inter-Medium.ttf */; };
-		35EAD5902B048A57000193D8 /* Inter-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 35EAD5852B048A56000193D8 /* Inter-Light.ttf */; };
 		35EAD5912B048A57000193D8 /* Poppins-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 35EAD5862B048A56000193D8 /* Poppins-Medium.ttf */; };
 		35EAD5922B048A57000193D8 /* Inter-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 35EAD5872B048A56000193D8 /* Inter-Bold.ttf */; };
 		35EAD5932B048A57000193D8 /* Inter-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 35EAD5882B048A56000193D8 /* Inter-Regular.ttf */; };
@@ -23,10 +19,17 @@
 		35EAD5972B048A57000193D8 /* Poppins-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 35EAD58C2B048A56000193D8 /* Poppins-SemiBold.ttf */; };
 		35EAD5982B048A57000193D8 /* Inter-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 35EAD58D2B048A56000193D8 /* Inter-SemiBold.ttf */; };
 		4A150772BE2A0BD24C3DB911 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2960C21136CA00DC8735D070 /* ExpoModulesProvider.swift */; };
-		61827A010AA848467FA2024E /* libPods-IndexFundSahiHai.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 94D916CAB691659F075EA3BE /* libPods-IndexFundSahiHai.a */; };
-		7D532B101CE693914AD46D96 /* libPods-IndexFundSahiHai-IndexFundSahiHaiTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 59E95EAAADBE2B51757B2C0D /* libPods-IndexFundSahiHai-IndexFundSahiHaiTests.a */; };
+		61827A010AA848467FA2024E /* libPods-IndexFundsSahiHai.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 94D916CAB691659F075EA3BE /* libPods-IndexFundsSahiHai.a */; };
+		7D532B101CE693914AD46D96 /* libPods-IndexFundsSahiHai-IndexFundsSahiHaiTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 59E95EAAADBE2B51757B2C0D /* libPods-IndexFundsSahiHai-IndexFundsSahiHaiTests.a */; };
 		7DB02667DB3A65CA44416621 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F0FD897512A727CB23BA382 /* ExpoModulesProvider.swift */; };
-		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		97895EBC2BAC3E7100129C9C /* OneSignalNotificationServiceExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 97895EB52BAC3E7100129C9C /* OneSignalNotificationServiceExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		97E1C0462BA3139C0078D8A5 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 97E1C0452BA3139B0078D8A5 /* GoogleService-Info.plist */; };
+		F29AA4502BC92E7B0070E339 /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = F29AA4492BC92E7B0070E339 /* AppDelegate.mm */; };
+		F29AA4512BC92E7B0070E339 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F29AA44A2BC92E7B0070E339 /* Images.xcassets */; };
+		F29AA4532BC92E7B0070E339 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = F29AA44D2BC92E7B0070E339 /* LaunchScreen.storyboard */; };
+		F29AA4542BC92E7B0070E339 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = F29AA44E2BC92E7B0070E339 /* main.m */; };
+		F29AA45D2BC92E9D0070E339 /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = F29AA4562BC92E9D0070E339 /* AppDelegate.mm */; };
+		F29AA4612BC92E9D0070E339 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = F29AA45B2BC92E9D0070E339 /* main.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -35,22 +38,38 @@
 			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 13B07F861A680F5B00A75B9A;
-			remoteInfo = IndexFundSahiHai;
+			remoteInfo = IndexFundsSahiHai;
+		};
+		97895EBA2BAC3E7100129C9C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 97895EB42BAC3E7100129C9C;
+			remoteInfo = OneSignalNotificationServiceExtension;
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		97A5FA882BAAE41F0081F3C5 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 8;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				97895EBC2BAC3E7100129C9C /* OneSignalNotificationServiceExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 1;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
-		00E356EE1AD99517003FC87E /* IndexFundSahiHaiTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = IndexFundSahiHaiTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		00E356EE1AD99517003FC87E /* IndexFundsSahiHaiTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = IndexFundsSahiHaiTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		00E356F21AD99517003FC87E /* IndexFundSahiHaiTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = IndexFundSahiHaiTests.m; sourceTree = "<group>"; };
-		13B07F961A680F5B00A75B9A /* IndexFundSahiHai.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IndexFundSahiHai.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		13B07FAF1A68108700A75B9A /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = IndexFundSahiHai/AppDelegate.h; sourceTree = "<group>"; };
-		13B07FB01A68108700A75B9A /* AppDelegate.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AppDelegate.mm; path = IndexFundSahiHai/AppDelegate.mm; sourceTree = "<group>"; };
-		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = IndexFundSahiHai/Images.xcassets; sourceTree = "<group>"; };
-		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = IndexFundSahiHai/Info.plist; sourceTree = "<group>"; };
-		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = IndexFundSahiHai/main.m; sourceTree = "<group>"; };
-		18D28C7C3ACCDEFEDFACC83C /* Pods-IndexFundSahiHai.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-IndexFundSahiHai.release.xcconfig"; path = "Target Support Files/Pods-IndexFundSahiHai/Pods-IndexFundSahiHai.release.xcconfig"; sourceTree = "<group>"; };
-		2960C21136CA00DC8735D070 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-IndexFundSahiHai/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
+		00E356F21AD99517003FC87E /* IndexFundsSahiHaiTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = IndexFundsSahiHaiTests.m; sourceTree = "<group>"; };
+		13B07F961A680F5B00A75B9A /* IndexFundsSahiHai.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IndexFundsSahiHai.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		18D28C7C3ACCDEFEDFACC83C /* Pods-IndexFundsSahiHai.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-IndexFundsSahiHai.release.xcconfig"; path = "Target Support Files/Pods-IndexFundsSahiHai/Pods-IndexFundsSahiHai.release.xcconfig"; sourceTree = "<group>"; };
+		2960C21136CA00DC8735D070 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-IndexFundsSahiHai/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
 		35EAD5832B048A56000193D8 /* icomoon.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = icomoon.ttf; sourceTree = "<group>"; };
 		35EAD5842B048A56000193D8 /* Inter-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Medium.ttf"; sourceTree = "<group>"; };
 		35EAD5852B048A56000193D8 /* Inter-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-Light.ttf"; sourceTree = "<group>"; };
@@ -62,14 +81,32 @@
 		35EAD58B2B048A56000193D8 /* Poppins-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-Bold.ttf"; sourceTree = "<group>"; };
 		35EAD58C2B048A56000193D8 /* Poppins-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Poppins-SemiBold.ttf"; sourceTree = "<group>"; };
 		35EAD58D2B048A56000193D8 /* Inter-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Inter-SemiBold.ttf"; sourceTree = "<group>"; };
-		38372813D13C06A761D1A830 /* Pods-IndexFundSahiHai-IndexFundSahiHaiTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-IndexFundSahiHai-IndexFundSahiHaiTests.debug.xcconfig"; path = "Target Support Files/Pods-IndexFundSahiHai-IndexFundSahiHaiTests/Pods-IndexFundSahiHai-IndexFundSahiHaiTests.debug.xcconfig"; sourceTree = "<group>"; };
-		59E95EAAADBE2B51757B2C0D /* libPods-IndexFundSahiHai-IndexFundSahiHaiTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-IndexFundSahiHai-IndexFundSahiHaiTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		5F0FD897512A727CB23BA382 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-IndexFundSahiHai-IndexFundSahiHaiTests/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
-		739C3C5E6D0CAA4EE2C67260 /* Pods-IndexFundSahiHai.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-IndexFundSahiHai.debug.xcconfig"; path = "Target Support Files/Pods-IndexFundSahiHai/Pods-IndexFundSahiHai.debug.xcconfig"; sourceTree = "<group>"; };
-		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = IndexFundSahiHai/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		94D916CAB691659F075EA3BE /* libPods-IndexFundSahiHai.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-IndexFundSahiHai.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		38372813D13C06A761D1A830 /* Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests.debug.xcconfig"; path = "Target Support Files/Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests/Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests.debug.xcconfig"; sourceTree = "<group>"; };
+		59E95EAAADBE2B51757B2C0D /* libPods-IndexFundsSahiHai-IndexFundsSahiHaiTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-IndexFundsSahiHai-IndexFundsSahiHaiTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5F0FD897512A727CB23BA382 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
+		739C3C5E6D0CAA4EE2C67260 /* Pods-IndexFundsSahiHai.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-IndexFundsSahiHai.debug.xcconfig"; path = "Target Support Files/Pods-IndexFundsSahiHai/Pods-IndexFundsSahiHai.debug.xcconfig"; sourceTree = "<group>"; };
+		94D916CAB691659F075EA3BE /* libPods-IndexFundsSahiHai.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-IndexFundsSahiHai.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		97895EB52BAC3E7100129C9C /* OneSignalNotificationServiceExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OneSignalNotificationServiceExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		97A5FA7F2BAAE41E0081F3C5 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		97A5FA812BAAE41E0081F3C5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		97A5FA892BAAE5230081F3C5 /* OneSignalNotificationServiceExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OneSignalNotificationServiceExtension.entitlements; sourceTree = "<group>"; };
+		97E1C0452BA3139B0078D8A5 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		F42A5B83447856FEC717A7A4 /* Pods-IndexFundSahiHai-IndexFundSahiHaiTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-IndexFundSahiHai-IndexFundSahiHaiTests.release.xcconfig"; path = "Target Support Files/Pods-IndexFundSahiHai-IndexFundSahiHaiTests/Pods-IndexFundSahiHai-IndexFundSahiHaiTests.release.xcconfig"; sourceTree = "<group>"; };
+		F29AA4482BC92E7B0070E339 /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
+		F29AA4492BC92E7B0070E339 /* AppDelegate.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = AppDelegate.mm; sourceTree = "<group>"; };
+		F29AA44A2BC92E7B0070E339 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
+		F29AA44B2BC92E7B0070E339 /* IndexFundSahiHai.entitlements */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.entitlements; path = IndexFundSahiHai.entitlements; sourceTree = "<group>"; };
+		F29AA44C2BC92E7B0070E339 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F29AA44D2BC92E7B0070E339 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		F29AA44E2BC92E7B0070E339 /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		F29AA4552BC92E9D0070E339 /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
+		F29AA4562BC92E9D0070E339 /* AppDelegate.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; path = AppDelegate.mm; sourceTree = "<group>"; };
+		F29AA4572BC92E9D0070E339 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
+		F29AA4582BC92E9D0070E339 /* IndexFundSahiHai.entitlements */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.entitlements; path = IndexFundSahiHai.entitlements; sourceTree = "<group>"; };
+		F29AA4592BC92E9D0070E339 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F29AA45A2BC92E9D0070E339 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		F29AA45B2BC92E9D0070E339 /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		F42A5B83447856FEC717A7A4 /* Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests.release.xcconfig"; path = "Target Support Files/Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests/Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests.release.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -77,7 +114,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7D532B101CE693914AD46D96 /* libPods-IndexFundSahiHai-IndexFundSahiHaiTests.a in Frameworks */,
+				7D532B101CE693914AD46D96 /* libPods-IndexFundsSahiHai-IndexFundsSahiHaiTests.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -85,20 +122,27 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				61827A010AA848467FA2024E /* libPods-IndexFundSahiHai.a in Frameworks */,
+				61827A010AA848467FA2024E /* libPods-IndexFundsSahiHai.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		97895EB22BAC3E7100129C9C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		00E356EF1AD99517003FC87E /* IndexFundSahiHaiTests */ = {
+		00E356EF1AD99517003FC87E /* IndexFundsSahiHaiTests */ = {
 			isa = PBXGroup;
 			children = (
-				00E356F21AD99517003FC87E /* IndexFundSahiHaiTests.m */,
+				00E356F21AD99517003FC87E /* IndexFundsSahiHaiTests.m */,
 				00E356F01AD99517003FC87E /* Supporting Files */,
 			);
-			path = IndexFundSahiHaiTests;
+			path = IndexFundsSahiHaiTests;
 			sourceTree = "<group>";
 		};
 		00E356F01AD99517003FC87E /* Supporting Files */ = {
@@ -109,35 +153,22 @@
 			name = "Supporting Files";
 			sourceTree = "<group>";
 		};
-		13B07FAE1A68108700A75B9A /* IndexFundSahiHai */ = {
-			isa = PBXGroup;
-			children = (
-				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
-				13B07FB01A68108700A75B9A /* AppDelegate.mm */,
-				13B07FB51A68108700A75B9A /* Images.xcassets */,
-				13B07FB61A68108700A75B9A /* Info.plist */,
-				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
-				13B07FB71A68108700A75B9A /* main.m */,
-			);
-			name = IndexFundSahiHai;
-			sourceTree = "<group>";
-		};
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				94D916CAB691659F075EA3BE /* libPods-IndexFundSahiHai.a */,
-				59E95EAAADBE2B51757B2C0D /* libPods-IndexFundSahiHai-IndexFundSahiHaiTests.a */,
+				94D916CAB691659F075EA3BE /* libPods-IndexFundsSahiHai.a */,
+				59E95EAAADBE2B51757B2C0D /* libPods-IndexFundsSahiHai-IndexFundsSahiHaiTests.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		31C88EE37BCFC9633550DB8C /* IndexFundSahiHaiTests */ = {
+		31C88EE37BCFC9633550DB8C /* IndexFundsSahiHaiTests */ = {
 			isa = PBXGroup;
 			children = (
 				5F0FD897512A727CB23BA382 /* ExpoModulesProvider.swift */,
 			);
-			name = IndexFundSahiHaiTests;
+			name = IndexFundsSahiHaiTests;
 			sourceTree = "<group>";
 		};
 		35EAD5822B048A56000193D8 /* fonts */ = {
@@ -169,10 +200,12 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				F29AA45C2BC92E9D0070E339 /* IndexFundSahiHai */,
+				97E1C0452BA3139B0078D8A5 /* GoogleService-Info.plist */,
 				35EAD5822B048A56000193D8 /* fonts */,
-				13B07FAE1A68108700A75B9A /* IndexFundSahiHai */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
-				00E356EF1AD99517003FC87E /* IndexFundSahiHaiTests */,
+				00E356EF1AD99517003FC87E /* IndexFundsSahiHaiTests */,
+				97A5FA7E2BAAE41E0081F3C5 /* OneSignalNotificationServiceExtension */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
@@ -186,8 +219,9 @@
 		83CBBA001A601CBA00E9B192 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				13B07F961A680F5B00A75B9A /* IndexFundSahiHai.app */,
-				00E356EE1AD99517003FC87E /* IndexFundSahiHaiTests.xctest */,
+				13B07F961A680F5B00A75B9A /* IndexFundsSahiHai.app */,
+				00E356EE1AD99517003FC87E /* IndexFundsSahiHaiTests.xctest */,
+				97895EB52BAC3E7100129C9C /* OneSignalNotificationServiceExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -195,37 +229,76 @@
 		901562D769C0FD99B3DA4D3D /* ExpoModulesProviders */ = {
 			isa = PBXGroup;
 			children = (
-				E3D5059D4AB156084780018F /* IndexFundSahiHai */,
-				31C88EE37BCFC9633550DB8C /* IndexFundSahiHaiTests */,
+				F29AA44F2BC92E7B0070E339 /* IndexFundSahiHai */,
+				E3D5059D4AB156084780018F /* IndexFundsSahiHai */,
+				31C88EE37BCFC9633550DB8C /* IndexFundsSahiHaiTests */,
 			);
 			name = ExpoModulesProviders;
+			sourceTree = "<group>";
+		};
+		97A5FA7E2BAAE41E0081F3C5 /* OneSignalNotificationServiceExtension */ = {
+			isa = PBXGroup;
+			children = (
+				97A5FA892BAAE5230081F3C5 /* OneSignalNotificationServiceExtension.entitlements */,
+				97A5FA7F2BAAE41E0081F3C5 /* NotificationService.swift */,
+				97A5FA812BAAE41E0081F3C5 /* Info.plist */,
+			);
+			path = OneSignalNotificationServiceExtension;
 			sourceTree = "<group>";
 		};
 		BBD78D7AC51CEA395F1C20DB /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				739C3C5E6D0CAA4EE2C67260 /* Pods-IndexFundSahiHai.debug.xcconfig */,
-				18D28C7C3ACCDEFEDFACC83C /* Pods-IndexFundSahiHai.release.xcconfig */,
-				38372813D13C06A761D1A830 /* Pods-IndexFundSahiHai-IndexFundSahiHaiTests.debug.xcconfig */,
-				F42A5B83447856FEC717A7A4 /* Pods-IndexFundSahiHai-IndexFundSahiHaiTests.release.xcconfig */,
+				739C3C5E6D0CAA4EE2C67260 /* Pods-IndexFundsSahiHai.debug.xcconfig */,
+				18D28C7C3ACCDEFEDFACC83C /* Pods-IndexFundsSahiHai.release.xcconfig */,
+				38372813D13C06A761D1A830 /* Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests.debug.xcconfig */,
+				F42A5B83447856FEC717A7A4 /* Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
 		};
-		E3D5059D4AB156084780018F /* IndexFundSahiHai */ = {
+		E3D5059D4AB156084780018F /* IndexFundsSahiHai */ = {
 			isa = PBXGroup;
 			children = (
 				2960C21136CA00DC8735D070 /* ExpoModulesProvider.swift */,
 			);
-			name = IndexFundSahiHai;
+			name = IndexFundsSahiHai;
+			sourceTree = "<group>";
+		};
+		F29AA44F2BC92E7B0070E339 /* IndexFundSahiHai */ = {
+			isa = PBXGroup;
+			children = (
+				F29AA4482BC92E7B0070E339 /* AppDelegate.h */,
+				F29AA4492BC92E7B0070E339 /* AppDelegate.mm */,
+				F29AA44A2BC92E7B0070E339 /* Images.xcassets */,
+				F29AA44B2BC92E7B0070E339 /* IndexFundSahiHai.entitlements */,
+				F29AA44C2BC92E7B0070E339 /* Info.plist */,
+				F29AA44D2BC92E7B0070E339 /* LaunchScreen.storyboard */,
+				F29AA44E2BC92E7B0070E339 /* main.m */,
+			);
+			path = IndexFundSahiHai;
+			sourceTree = "<group>";
+		};
+		F29AA45C2BC92E9D0070E339 /* IndexFundSahiHai */ = {
+			isa = PBXGroup;
+			children = (
+				F29AA4552BC92E9D0070E339 /* AppDelegate.h */,
+				F29AA4562BC92E9D0070E339 /* AppDelegate.mm */,
+				F29AA4572BC92E9D0070E339 /* Images.xcassets */,
+				F29AA4582BC92E9D0070E339 /* IndexFundSahiHai.entitlements */,
+				F29AA4592BC92E9D0070E339 /* Info.plist */,
+				F29AA45A2BC92E9D0070E339 /* LaunchScreen.storyboard */,
+				F29AA45B2BC92E9D0070E339 /* main.m */,
+			);
+			path = IndexFundSahiHai;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		00E356ED1AD99517003FC87E /* IndexFundSahiHaiTests */ = {
+		00E356ED1AD99517003FC87E /* IndexFundsSahiHaiTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 00E357021AD99517003FC87E /* Build configuration list for PBXNativeTarget "IndexFundSahiHaiTests" */;
+			buildConfigurationList = 00E357021AD99517003FC87E /* Build configuration list for PBXNativeTarget "IndexFundsSahiHaiTests" */;
 			buildPhases = (
 				ECF17F618A464EABEBBCB5FE /* [CP] Check Pods Manifest.lock */,
 				011776273259F7A77D21C35E /* [Expo] Configure project */,
@@ -240,14 +313,14 @@
 			dependencies = (
 				00E356F51AD99517003FC87E /* PBXTargetDependency */,
 			);
-			name = IndexFundSahiHaiTests;
-			productName = IndexFundSahiHaiTests;
-			productReference = 00E356EE1AD99517003FC87E /* IndexFundSahiHaiTests.xctest */;
+			name = IndexFundsSahiHaiTests;
+			productName = IndexFundsSahiHaiTests;
+			productReference = 00E356EE1AD99517003FC87E /* IndexFundsSahiHaiTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		13B07F861A680F5B00A75B9A /* IndexFundSahiHai */ = {
+		13B07F861A680F5B00A75B9A /* IndexFundsSahiHai */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "IndexFundSahiHai" */;
+			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "IndexFundsSahiHai" */;
 			buildPhases = (
 				173E9347EC9B1788518111D7 /* [CP] Check Pods Manifest.lock */,
 				B68306AC5E4A50F08C6A9C56 /* [Expo] Configure project */,
@@ -260,15 +333,34 @@
 				6CD0D81F1898E90551D21E9D /* [CP] Copy Pods Resources */,
 				A857EE263BFA17362F484E67 /* [CP-User] [RNFB] Core Configuration */,
 				D90D418D0D97466F61DF53D8 /* [CP-User] [RNFB] Crashlytics Configuration */,
+				97A5FA882BAAE41F0081F3C5 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				97895EBB2BAC3E7100129C9C /* PBXTargetDependency */,
+			);
+			name = IndexFundsSahiHai;
+			productName = IndexFundsSahiHai;
+			productReference = 13B07F961A680F5B00A75B9A /* IndexFundsSahiHai.app */;
+			productType = "com.apple.product-type.application";
+		};
+		97895EB42BAC3E7100129C9C /* OneSignalNotificationServiceExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 97895EBD2BAC3E7100129C9C /* Build configuration list for PBXNativeTarget "OneSignalNotificationServiceExtension" */;
+			buildPhases = (
+				97895EB12BAC3E7100129C9C /* Sources */,
+				97895EB22BAC3E7100129C9C /* Frameworks */,
+				97895EB32BAC3E7100129C9C /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
-			name = IndexFundSahiHai;
-			productName = IndexFundSahiHai;
-			productReference = 13B07F961A680F5B00A75B9A /* IndexFundSahiHai.app */;
-			productType = "com.apple.product-type.application";
+			name = OneSignalNotificationServiceExtension;
+			productName = OneSignalNotificationServiceExtension;
+			productReference = 97895EB52BAC3E7100129C9C /* OneSignalNotificationServiceExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -276,6 +368,7 @@
 		83CBB9F71A601CBA00E9B192 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
+				LastSwiftUpdateCheck = 1420;
 				LastUpgradeCheck = 1210;
 				TargetAttributes = {
 					00E356ED1AD99517003FC87E = {
@@ -284,6 +377,9 @@
 					};
 					13B07F861A680F5B00A75B9A = {
 						LastSwiftMigration = 1120;
+					};
+					97895EB42BAC3E7100129C9C = {
+						CreatedOnToolsVersion = 14.2;
 					};
 				};
 			};
@@ -300,8 +396,9 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				13B07F861A680F5B00A75B9A /* IndexFundSahiHai */,
-				00E356ED1AD99517003FC87E /* IndexFundSahiHaiTests */,
+				13B07F861A680F5B00A75B9A /* IndexFundsSahiHai */,
+				00E356ED1AD99517003FC87E /* IndexFundsSahiHaiTests */,
+				97895EB42BAC3E7100129C9C /* OneSignalNotificationServiceExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -318,19 +415,26 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				35EAD5902B048A57000193D8 /* Inter-Light.ttf in Resources */,
 				35EAD58F2B048A57000193D8 /* Inter-Medium.ttf in Resources */,
 				35EAD58E2B048A57000193D8 /* icomoon.ttf in Resources */,
 				35EAD5942B048A57000193D8 /* Poppins-Regular.ttf in Resources */,
 				35EAD5982B048A57000193D8 /* Inter-SemiBold.ttf in Resources */,
 				35EAD5922B048A57000193D8 /* Inter-Bold.ttf in Resources */,
+				F29AA4532BC92E7B0070E339 /* LaunchScreen.storyboard in Resources */,
+				F29AA4512BC92E7B0070E339 /* Images.xcassets in Resources */,
 				35EAD5912B048A57000193D8 /* Poppins-Medium.ttf in Resources */,
-				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				35EAD5962B048A57000193D8 /* Poppins-Bold.ttf in Resources */,
 				35EAD5932B048A57000193D8 /* Inter-Regular.ttf in Resources */,
 				35EAD5972B048A57000193D8 /* Poppins-SemiBold.ttf in Resources */,
-				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				35EAD5952B048A57000193D8 /* Italic-Regular.ttf in Resources */,
+				97E1C0462BA3139C0078D8A5 /* GoogleService-Info.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		97895EB32BAC3E7100129C9C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -370,7 +474,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-IndexFundSahiHai-IndexFundSahiHaiTests/expo-configure-project.sh\"\n";
+			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests/expo-configure-project.sh\"\n";
 		};
 		173E9347EC9B1788518111D7 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -387,7 +491,7 @@
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-IndexFundSahiHai-checkManifestLockResult.txt",
+				"$(DERIVED_FILE_DIR)/Pods-IndexFundsSahiHai-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -406,7 +510,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "/bin/sh ../node_modules/@sentry/react-native/scripts/sentry-xcode-debug-files.sh";
+			shellScript = "/bin/sh ../node_modules/@sentry/react-native/scripts/sentry-xcode-debug-files.sh\n";
 		};
 		6CD0D81F1898E90551D21E9D /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -414,15 +518,15 @@
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-IndexFundSahiHai/Pods-IndexFundSahiHai-resources-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-IndexFundsSahiHai/Pods-IndexFundsSahiHai-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-IndexFundSahiHai/Pods-IndexFundSahiHai-resources-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-IndexFundsSahiHai/Pods-IndexFundsSahiHai-resources-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-IndexFundSahiHai/Pods-IndexFundSahiHai-resources.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-IndexFundsSahiHai/Pods-IndexFundsSahiHai-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		8E36DF5542ADAA937C24A3E1 /* [CP] Copy Pods Resources */ = {
@@ -431,15 +535,15 @@
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-IndexFundSahiHai-IndexFundSahiHaiTests/Pods-IndexFundSahiHai-IndexFundSahiHaiTests-resources-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests/Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-IndexFundSahiHai-IndexFundSahiHaiTests/Pods-IndexFundSahiHai-IndexFundSahiHaiTests-resources-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests/Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests-resources-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-IndexFundSahiHai-IndexFundSahiHaiTests/Pods-IndexFundSahiHai-IndexFundSahiHaiTests-resources.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests/Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		9A96884167ACC6A30C0CF5E3 /* [CP] Embed Pods Frameworks */ = {
@@ -448,15 +552,15 @@
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-IndexFundSahiHai-IndexFundSahiHaiTests/Pods-IndexFundSahiHai-IndexFundSahiHaiTests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests/Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-IndexFundSahiHai-IndexFundSahiHaiTests/Pods-IndexFundSahiHai-IndexFundSahiHaiTests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests/Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-IndexFundSahiHai-IndexFundSahiHaiTests/Pods-IndexFundSahiHai-IndexFundSahiHaiTests-frameworks.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests/Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		A857EE263BFA17362F484E67 /* [CP-User] [RNFB] Core Configuration */ = {
@@ -489,7 +593,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-IndexFundSahiHai/expo-configure-project.sh\"\n";
+			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-IndexFundsSahiHai/expo-configure-project.sh\"\n";
 		};
 		D90D418D0D97466F61DF53D8 /* [CP-User] [RNFB] Crashlytics Configuration */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -511,15 +615,15 @@
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-IndexFundSahiHai/Pods-IndexFundSahiHai-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-IndexFundsSahiHai/Pods-IndexFundsSahiHai-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-IndexFundSahiHai/Pods-IndexFundSahiHai-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-IndexFundsSahiHai/Pods-IndexFundsSahiHai-frameworks-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-IndexFundSahiHai/Pods-IndexFundSahiHai-frameworks.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-IndexFundsSahiHai/Pods-IndexFundsSahiHai-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		ECF17F618A464EABEBBCB5FE /* [CP] Check Pods Manifest.lock */ = {
@@ -537,7 +641,7 @@
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-IndexFundSahiHai-IndexFundSahiHaiTests-checkManifestLockResult.txt",
+				"$(DERIVED_FILE_DIR)/Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -551,7 +655,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				00E356F31AD99517003FC87E /* IndexFundSahiHaiTests.m in Sources */,
+				00E356F31AD99517003FC87E /* IndexFundsSahiHaiTests.m in Sources */,
 				7DB02667DB3A65CA44416621 /* ExpoModulesProvider.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -560,9 +664,18 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */,
-				13B07FC11A68108700A75B9A /* main.m in Sources */,
+				F29AA4612BC92E9D0070E339 /* main.m in Sources */,
+				F29AA4542BC92E7B0070E339 /* main.m in Sources */,
+				F29AA4502BC92E7B0070E339 /* AppDelegate.mm in Sources */,
+				F29AA45D2BC92E9D0070E339 /* AppDelegate.mm in Sources */,
 				4A150772BE2A0BD24C3DB911 /* ExpoModulesProvider.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		97895EB12BAC3E7100129C9C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -571,22 +684,28 @@
 /* Begin PBXTargetDependency section */
 		00E356F51AD99517003FC87E /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 13B07F861A680F5B00A75B9A /* IndexFundSahiHai */;
+			target = 13B07F861A680F5B00A75B9A /* IndexFundsSahiHai */;
 			targetProxy = 00E356F41AD99517003FC87E /* PBXContainerItemProxy */;
+		};
+		97895EBB2BAC3E7100129C9C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 97895EB42BAC3E7100129C9C /* OneSignalNotificationServiceExtension */;
+			targetProxy = 97895EBA2BAC3E7100129C9C /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		00E356F61AD99517003FC87E /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 38372813D13C06A761D1A830 /* Pods-IndexFundSahiHai-IndexFundSahiHaiTests.debug.xcconfig */;
+			baseConfigurationReference = 38372813D13C06A761D1A830 /* Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests.debug.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = ZGSRQ6NBLN;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
 					"$(inherited)",
 				);
-				INFOPLIST_FILE = IndexFundSahiHaiTests/Info.plist;
+				INFOPLIST_FILE = IndexFundsSahiHaiTests/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 13.4;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -600,18 +719,21 @@
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
 				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = com.indexfundssahihaiTests;
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=macosx*]" = com.indexfundssahihaiTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/IndexFundSahiHai.app/IndexFundSahiHai";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/IndexFundsSahiHai.app/IndexFundsSahiHai";
 			};
 			name = Debug;
 		};
 		00E356F71AD99517003FC87E /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = F42A5B83447856FEC717A7A4 /* Pods-IndexFundSahiHai-IndexFundSahiHaiTests.release.xcconfig */;
+			baseConfigurationReference = F42A5B83447856FEC717A7A4 /* Pods-IndexFundsSahiHai-IndexFundsSahiHaiTests.release.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COPY_PHASE_STRIP = NO;
-				INFOPLIST_FILE = IndexFundSahiHaiTests/Info.plist;
+				DEVELOPMENT_TEAM = ZGSRQ6NBLN;
+				INFOPLIST_FILE = IndexFundsSahiHaiTests/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 13.4;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -625,20 +747,29 @@
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
 				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=iphoneos*]" = com.indexfundssahihaiTests;
+				"PRODUCT_BUNDLE_IDENTIFIER[sdk=macosx*]" = com.indexfundssahihaiTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/IndexFundSahiHai.app/IndexFundSahiHai";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/IndexFundsSahiHai.app/IndexFundsSahiHai";
 			};
 			name = Release;
 		};
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 739C3C5E6D0CAA4EE2C67260 /* Pods-IndexFundSahiHai.debug.xcconfig */;
+			baseConfigurationReference = 739C3C5E6D0CAA4EE2C67260 /* Pods-IndexFundsSahiHai.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = IndexFundSahiHai/IndexFundSahiHai.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = ZGSRQ6NBLN;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = IndexFundSahiHai/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Index Funds Sahi Hai";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
 				INFOPLIST_PREPROCESS = NO;
 				IPHONEOS_DEPLOYMENT_TARGET = 13.4;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -652,8 +783,9 @@
 					"-lc++",
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
-				PRODUCT_BUNDLE_IDENTIFIER = com.indexfunds;
-				PRODUCT_NAME = IndexFundSahiHai;
+				PRODUCT_BUNDLE_IDENTIFIER = com.indexfundssahihai;
+				PRODUCT_NAME = IndexFundsSahiHai;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -662,12 +794,17 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 18D28C7C3ACCDEFEDFACC83C /* Pods-IndexFundSahiHai.release.xcconfig */;
+			baseConfigurationReference = 18D28C7C3ACCDEFEDFACC83C /* Pods-IndexFundsSahiHai.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = IndexFundSahiHai/IndexFundSahiHai.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = ZGSRQ6NBLN;
 				INFOPLIST_FILE = IndexFundSahiHai/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Index Funds Sahi Hai";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
 				INFOPLIST_PREPROCESS = NO;
 				IPHONEOS_DEPLOYMENT_TARGET = 13.4;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -681,8 +818,8 @@
 					"-lc++",
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
-				PRODUCT_BUNDLE_IDENTIFIER = com.indexfunds;
-				PRODUCT_NAME = IndexFundSahiHai;
+				PRODUCT_BUNDLE_IDENTIFIER = com.indexfundssahihai;
+				PRODUCT_NAME = IndexFundsSahiHai;
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
@@ -757,10 +894,7 @@
 					"-DFOLLY_USE_LIBCPP=1",
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
@@ -828,10 +962,7 @@
 					"-DFOLLY_USE_LIBCPP=1",
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
@@ -839,10 +970,90 @@
 			};
 			name = Release;
 		};
+		97895EBE2BAC3E7100129C9C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = OneSignalNotificationServiceExtension/OneSignalNotificationServiceExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = ZGSRQ6NBLN;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = OneSignalNotificationServiceExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = OneSignalNotificationServiceExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
+				PRODUCT_BUNDLE_IDENTIFIER = com.indexfundssahihai;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		97895EBF2BAC3E7100129C9C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = OneSignalNotificationServiceExtension/OneSignalNotificationServiceExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = ZGSRQ6NBLN;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = OneSignalNotificationServiceExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = OneSignalNotificationServiceExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				MTL_FAST_MATH = YES;
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
+				PRODUCT_BUNDLE_IDENTIFIER = com.indexfundssahihai;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		00E357021AD99517003FC87E /* Build configuration list for PBXNativeTarget "IndexFundSahiHaiTests" */ = {
+		00E357021AD99517003FC87E /* Build configuration list for PBXNativeTarget "IndexFundsSahiHaiTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				00E356F61AD99517003FC87E /* Debug */,
@@ -851,7 +1062,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "IndexFundSahiHai" */ = {
+		13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "IndexFundsSahiHai" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				13B07F941A680F5B00A75B9A /* Debug */,
@@ -865,6 +1076,15 @@
 			buildConfigurations = (
 				83CBBA201A601CBA00E9B192 /* Debug */,
 				83CBBA211A601CBA00E9B192 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		97895EBD2BAC3E7100129C9C /* Build configuration list for PBXNativeTarget "OneSignalNotificationServiceExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				97895EBE2BAC3E7100129C9C /* Debug */,
+				97895EBF2BAC3E7100129C9C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

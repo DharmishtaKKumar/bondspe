@@ -8,13 +8,13 @@
 
 
 import React, { useEffect, useState, useRef, Fragment } from "react";
-import { View, Text, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, Modal, Keyboard, Platform } from "react-native";
+import { View, Text, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, ScrollView, Modal, Keyboard, Platform } from "react-native";
 import Toast from 'react-native-toast-message';
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
-import { CustomTextInput, OTPInput } from "../../Components/FormElement";
+import { CustomTextInput, OTPInput, PhoneInput } from "../../Components/FormElement";
 import { Service } from "../../../Service";
 import { toastConfig } from "../../../Navigator/route";
 
@@ -108,19 +108,21 @@ export default function UpdatePhoneModal(props) {
 
     // handle update otp
     function _handleUpdateOtp(status, data, type) {
-        setOldOtpError('');
-        if (status == true) {
-            if (type == 1) {
+        if (type == 1) {
+            if (status == true) {
                 setFocusOldNumber(false);
                 setFocusNewNumber(true);
                 setOldOtp(data);
             } else {
+                setOldOtp('');
+            }
+        } if (type == 2) {
+            if (status == true) {
                 setNewOpt(data);
                 setFocusNewNumber(false);
+            } else {
+                setNewOpt('');
             }
-        } else {
-            setOldOtp('')
-            setNewOpt('');
         }
     }
 
@@ -255,16 +257,18 @@ export default function UpdatePhoneModal(props) {
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
-                style={[Styles.flexGrowOne, Styles.backgroundColorBlur]}
+                style={[Styles.flexOne, Styles.backgroundColorBlur]}
                 keyboardShouldPersistTaps={'always'}>
 
                 {/* close modal */}
                 <TouchableWithoutFeedback>
-                    <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd]} />
+                    <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
                 </TouchableWithoutFeedback>
 
-                <View style={[Styles.fullHeight, Styles.justifyFlexEnd]}>
-                    <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.justifyFlexEnd, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24,]}>
+
+                <View style={[ Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                    <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.justifyFlexEnd, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
+
                         <View style={[Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                             <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>
                                 Edit phone number
@@ -278,98 +282,107 @@ export default function UpdatePhoneModal(props) {
                             </TouchableOpacity>
                         </View>
 
-                        <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
-                            <CustomTextInput id={'number'}
-                                label={'Phone number*'}
-                                placeholder={'9876543210'}
-                                value={number}
-                                focusId={focusId}
-                                editable={true}
-                                inputRef={numberRef}
-                                placeholderTextColor={COLORS.LIGHT_GREY}
-                                onFocus={() => _onFocusAnimation('number')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => numberRef.current.blur()}
-                                returnKeyType={'done'}
-                                keyboardType={'number-pad'}
-                                secureTextEntry={false}
-                                autoCompleteType={'off'}
-                                selectionColor={COLORS.GREY}
-                                error={numberError}
-                                maxLength={10}
-                                autoFocus={true}
-                                inputButton={(number.length == 10) && true}
-                                disableButton={validNumber || second > 0}
-                                onSendOtp={_handleSendOtp}
-                                onChangeText={value => {
-                                    setNumber(value);
-                                }} />
-                        </View>
+                        <ScrollView showsVerticalScrollIndicator={false}
+                            scrollEnabled={true}
+                            bounces={false}
+                            overScrollMode={'never'}>
+                                
 
-                        {/* otp input */}
-                        {
-                            (otpPressed == true) &&
-                            <View>
-                                {
-                                    (createdNum == true) &&
-                                    <View>
-                                        <OTPInput id={'old'}
-                                            label={"OTP received on old phone number*"}
-                                            error={oldOtpError}
-                                            onFocus={focusOldNumber}
-                                            onChangeOTP={(status, data) => { _handleUpdateOtp(status, data, 1) }} />
+                            <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
 
-                                        <OTPInput id={'new'}
-                                            reference={newOtpRef}
-                                            label={"OTP received on new phone number*"}
-                                            error={newOtpError}
-                                            onFocus={focusNewNumber}
-                                            onChangeOTP={(status, data) => { _handleUpdateOtp(status, data, 2) }} />
-
-                                        {/* resend otp */}
-                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
-                                            {
-                                                (second > 0) ?
-                                                    <Fragment>
-                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
-                                                            Time remaining {second} {(second > 1) ? 'seconds' : 'second'}
-                                                        </Text>
-                                                    </Fragment>
-                                                    :
-                                                    <View />
-                                            }
-
-                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                disabled={second > 0}
-                                                onPress={_handleResendOtp}
-                                                style={[Styles.paddingLeft32, Styles.column, Styles.paddingTop4]}>
-                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, (second > 0) ? Styles.colorLiteLightGrey : Styles.colorBlue]}>
-                                                    Resend OTP
-                                                </Text>
-                                                <View style={[Styles.borderBottomWidth1, (second > 0) ? Styles.borderColorLightGrey : Styles.borderColorBlue]} />
-                                            </TouchableOpacity>
-                                        </View>
-
-                                        {/* cancel and update button */}
-                                        <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
-                                            <View style={[Styles.flexOne, Styles.paddingRight8]}>
-                                                <SecondaryButton label={'Cancel'}
-                                                    loading={apiLoading}
-                                                    isDisabled={false}
-                                                    onPress={_goBack} />
-                                            </View>
-
-                                            <View style={[Styles.flexOne]}>
-                                                <PrimaryButton label={"Update"}
-                                                    loading={apiLoading}
-                                                    isDisabled={false}
-                                                    onPress={_handleUpdate} />
-                                            </View>
-                                        </View>
-                                    </View>
-                                }
+                                <PhoneInput
+                                    id={'phone'}
+                                    label={'Mobile number*'}
+                                    placeholder={'9876543210'}
+                                    value={number}
+                                    focusId={focusId}
+                                    editable={true}
+                                    inputRef={numberRef}
+                                    returnKeyType={'done'}
+                                    keyboardType={'number-pad'}
+                                    placeholderTextColor={COLORS.LIGHT_GREY}
+                                    multiline={false}
+                                    maxLength={10}
+                                    error={numberError}
+                                    onFocus={() => _onFocusAnimation('phone')}
+                                    onEndEditing={() => _onBlurAnimation()}
+                                    // onSubmitEditing={_handleGetOtp}
+                                    inputButton={(number.length == 10) && true}
+                                    disableButton={validNumber || second > 0}
+                                    onSendOtp={_handleSendOtp}
+                                    onSubmitEditing={() => Keyboard.dismiss()}
+                                    onChangeText={(value) => {
+                                        setNumber(value);
+                                    }}
+                                />
                             </View>
-                        }
+
+                            {/* otp input */}
+                            {
+                                (otpPressed == true) &&
+                                <View>
+                                    {
+                                        (createdNum == true) &&
+                                        <View>
+                                            <OTPInput id={'old'}
+                                                label={"OTP received on old phone number*"}
+                                                error={oldOtpError}
+                                                onFocus={focusOldNumber}
+                                                onChangeOTP={(status, data) => { _handleUpdateOtp(status, data, 1) }} />
+
+                                            <OTPInput id={'new'}
+                                                reference={newOtpRef}
+                                                label={"OTP received on new phone number*"}
+                                                error={newOtpError}
+                                                onFocus={focusNewNumber}
+                                                onChangeOTP={(status, data) => { _handleUpdateOtp(status, data, 2) }} />
+
+                                            {/* resend otp */}
+                                            <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
+                                                {
+                                                    (second > 0) ?
+                                                        <Fragment>
+                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
+                                                                Time remaining {second} {(second > 1) ? 'seconds' : 'second'}
+                                                            </Text>
+                                                        </Fragment>
+                                                        :
+                                                        <View />
+                                                }
+
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    disabled={second > 0}
+                                                    onPress={_handleResendOtp}
+                                                    style={[Styles.paddingLeft32, Styles.column, Styles.paddingTop4]}>
+                                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, (second > 0) ? Styles.colorLiteLightGrey : Styles.colorBlue]}>
+                                                        Resend OTP
+                                                    </Text>
+                                                    <View style={[Styles.borderBottomWidth1, (second > 0) ? Styles.borderColorLightGrey : Styles.borderColorBlue]} />
+                                                </TouchableOpacity>
+                                            </View>
+
+                                            {/* cancel and update button */}
+                                            <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingBottom16, Styles.paddingHorizontal16]}>
+                                                <View style={[Styles.flexOne, Styles.paddingRight8]}>
+                                                    <SecondaryButton label={'Cancel'}
+                                                        loading={apiLoading}
+                                                        isDisabled={false}
+                                                        onPress={_goBack} />
+                                                </View>
+
+                                                <View style={[Styles.flexOne]}>
+                                                    <PrimaryButton label={"Update"}
+                                                        loading={apiLoading}
+                                                        isDisabled={false}
+                                                        onPress={_handleUpdate} />
+                                                </View>
+                                            </View>
+                                        </View>
+                                    }
+                                </View>
+                            }
+
+                        </ScrollView>
                     </View>
 
                     <Toast position='bottom'

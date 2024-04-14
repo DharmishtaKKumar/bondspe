@@ -119,10 +119,11 @@ export default function FundSortModal(props) {
                             Sort by
                         </Text>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}
                             onPress={() => _goBack()}>
                             <Icon name={'close'}
                                 size={CONSTANTS.Width20}
-                                style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2, Styles.colorBlack]} />
+                                color={COLORS.BLACK} />
                         </TouchableOpacity>
                     </View>
 

@@ -248,7 +248,7 @@ export default function InvestedGoalDetail(props) {
                                                 <View style={[Styles.row]}>
                                                     <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop2, (Number(goalSummaryData.summary.returns_amount) > 0) ? [Styles.colorGreen] : (Number(goalSummaryData.summary.returns_amount) < 0) ? [Styles.colorTomatoRed] : [Styles.colorBlack]]}>
                                                         {goalSummaryData.summary.returns_amount_text}{' '}
-                                                        <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (Number(goalSummaryData.summary.returns_percentage) >= 0 ? Styles.colorGreen : Styles.colorRed)]}>
+                                                        <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (goalSummaryData.summary.returns_percentage >= 0 ? Styles.colorGreen : Styles.colorTomatoRed)]}>
                                                             ({(Number(goalSummaryData.summary.returns_percentage) >= 0) && '+'}{goalSummaryData.summary.returns_percentage_text})
                                                         </Text>
                                                     </Text>
@@ -259,7 +259,7 @@ export default function InvestedGoalDetail(props) {
                                             <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
                                                 XIRR
                                             </Text>
-                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (Number(goalSummaryData.summary.xirr > 0) ? Styles.colorGreen : Styles.colorRed)]}>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, Styles.colorGreen]}>
                                                 {goalSummaryData.summary.xirr_text}
                                             </Text>
                                         </View>

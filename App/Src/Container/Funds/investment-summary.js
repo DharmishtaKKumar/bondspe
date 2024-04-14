@@ -99,6 +99,7 @@ export default function InvestmentSummary(props) {
     const [mandate, setMandate] = useState(false);
     const [otp, setOtp] = useState('');
     const [otpError, setOtpError] = useState('');
+    const [focus, setFocus] = useState(false);
     const [second, setSecond] = useState(0);
     const [tenure, setTenure] = useState(props.route.params.tenure ? props.route.params.tenure : 1);
     const [resend, setResend] = useState(null);
@@ -117,6 +118,7 @@ export default function InvestmentSummary(props) {
     const [isReInvest, setIsReInvestStatus] = useState(props.route.params.is_invest_more == true ? 'REINVEST' : null);
     const [showOrderSuccessModal, setOrderSuccessModalStatus] = useState(false);
 
+    // console.log('props.route.params ====', props.route.params, props.route.params.lumpsum);
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -148,9 +150,7 @@ export default function InvestmentSummary(props) {
             setSip(props.route.params.sip ? String(props.route.params.sip) : '');
             setLumpsum(props.route.params.lumpsum ? String(props.route.params.lumpsum) : '');
         }
-        // setData(props.route.params.data);
-
-    }, [props.route.params.data]);
+    }, [props.route.params.sip, props.route.params.lumpsum]);
 
     // set suffixes date
     useEffect(() => {
@@ -359,14 +359,14 @@ export default function InvestmentSummary(props) {
         if (selectedTab == 0 && mandate == true || selectedTab == 1) {
             if (otp.length == 0) {
                 setOtpError('Please enter the OTP');
+                setFocus(true);
                 return false;
             } else if (otp.length < 3) {
                 setOtpError('Please enter a valid OTP');
+                setFocus(true);
                 return false;
             }
         }
-
-
         return true;
     }
 
@@ -394,6 +394,7 @@ export default function InvestmentSummary(props) {
                 setPaymentMethodList(data.payment_types);
                 setPaymentMethod(data.payment_types[0].id); // default item in the payment method
                 setSip(data.sip != null && data.sip.amount);
+                console.log('sip 2', sip);
                 setLumpsum(data.lumpsum != null && data.lumpsum.amount);
                 setMinLumpsumValue(data.min_investment?.min_invest);
                 setMinSipValue(data.min_investment?.min_invest_sip);
@@ -481,15 +482,30 @@ export default function InvestmentSummary(props) {
             mf_id: id,
             type: isReInvest          // 'REINVEST' For reinvest : 'null'  
         }
+        console.log('params', params);
         try {
             let response = await Service(is_get, api, params);
-
+            console.log('response ===', JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
-                setMandate(data.mandate_status); // getting the mandate status for SIP
+                console.log('dsjsdbncjdsncdk', data);
                 setSummaryData(data);
+                setMandate(data.mandate_status); // getting the mandate status for SIP
                 setPaymentMethodList(data.payment_types);
-                setPaymentMethod(data.payment_types[0].id); // default item in the payment method
+
+                if (props.route.params.sip == undefined) {
+                    setSip(data.min_investment.sip);
+                }
+
+                if (props.route.params.lumpsum == undefined) {
+                    setLumpsum(data.min_investment.lumpsum);
+                }
+
+                setMinInvest(data.min_investment);
+                setMinLumpsumValue(data.min_investment.lumpsum);
+
+                setMinSipValue(data.min_investment.sip);
+                setSipDatesAllowed(sip_date_array);
 
                 // convert SIP to array of strings
                 let sip_date = data.sip_dates;
@@ -509,10 +525,13 @@ export default function InvestmentSummary(props) {
                     }
                 }
 
-                setMinInvest(data.min_investment);
-                setMinLumpsumValue(data.min_investment.lumpsum);
-                setMinSipValue(data.min_investment.sip);
-                setSipDatesAllowed(sip_date_array);
+
+                setPaymentMethod(data.payment_types[0].id); // default item in the payment method
+
+                // setMinInvest(data.min_investment);
+                // setMinLumpsumValue(data.min_investment.lumpsum);
+                // setMinSipValue(data.min_investment.sip);
+                // setSipDatesAllowed(sip_date_array);
                 setPageLoadingStatus(false);
 
             }
@@ -690,7 +709,6 @@ export default function InvestmentSummary(props) {
         }
         try {
             let response = await Service(get, api, params);
-            console.log('invest in fund', response);
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
@@ -785,7 +803,9 @@ export default function InvestmentSummary(props) {
                                     source={require('../../../Assets/images/net_banking.png')}
                                     defaultSource={require('../../../Assets/images/net_banking.png')} />
                             </View>
-                            <Text style={[Styles.semiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorBlack, Styles.marginLeft8]}>Net banking</Text>
+                            <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight22, Styles.colorBlack, Styles.marginLeft8]}>
+                                Net banking
+                            </Text>
                         </View>
                     }
 
@@ -798,7 +818,9 @@ export default function InvestmentSummary(props) {
                                     source={require('../../../Assets/images/upi_payment_icon.png')}
                                     defaultSource={require('../../../Assets/images/upi_payment_icon.png')} />
                             </View>
-                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.semiBold, Styles.colorBlack, Styles.marginLeft8]}>UPI</Text>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack, Styles.marginLeft8]}>
+                                UPI
+                            </Text>
                         </View >
 
                     }
@@ -864,12 +886,21 @@ export default function InvestmentSummary(props) {
                                         {
                                             (type == 'MF') &&
                                             <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, Styles.paddingLeft70]}>
-                                                <Chip name={summaryData.option_name}
-                                                    disabled={true} />
-                                                <View style={[Styles.marginLeft8]}>
-                                                    <Chip name={summaryData.scheme_category}
-                                                        disabled={true} />
-                                                </View>
+                                                {
+                                                    (summaryData.option_name != null) &&
+                                                    <View style={[Styles.marginRight8]}>
+                                                        <Chip name={summaryData.option_name}
+                                                            disabled={true} />
+                                                    </View>
+                                                }
+                                                {
+                                                    (summaryData.scheme_category != null) &&
+                                                    <View>
+                                                        <Chip name={summaryData.scheme_category}
+                                                            disabled={true} />
+                                                    </View>
+                                                }
+
                                             </View>
                                         }
 
@@ -984,7 +1015,7 @@ export default function InvestmentSummary(props) {
                                         <View style={[Styles.marginTop16, Styles.marginBottom16]}>
                                             <SectionTitle title={'Purchase confirmation OTP'} />
                                             <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.paddingBottom16, Styles.marginHorizontal16]}>
-                                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.padding16]}>
+                                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorLightBlack, Styles.padding16]}>
                                                     An OTP has been sent to your registered mobile number.{' '}
                                                     <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
                                                         {usePhoneNumber.country_code} {usePhoneNumber.number}
@@ -994,7 +1025,7 @@ export default function InvestmentSummary(props) {
                                                 <OTPInput label={"Enter your OTP *"}
                                                     reference={otpRef}
                                                     error={otpError}
-                                                    onFocus={false}
+                                                    onFocus={focus}
                                                     onChangeOTP={_handleUpdateOtp} />
 
                                                 {/* Resend otp timer */}
@@ -1106,7 +1137,7 @@ export default function InvestmentSummary(props) {
                     (showOrderSuccessModal) &&
                     <OrderStatusModal type={6}
                         show={showOrderSuccessModal}
-                        date={sipDate} 
+                        date={sipDate}
                         suffixe={suffixes}
                         onClose={_handelSuccessModal} />
                 }

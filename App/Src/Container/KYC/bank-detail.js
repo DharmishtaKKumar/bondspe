@@ -125,7 +125,7 @@ export default function BankDetails(props) {
     const _validateFields = () => {
         let IFSC_Regex = /^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]+$/;
         if (accountNo.length == 0) {
-            setAccountNoError('Provide your bank account number.');
+            setAccountNoError('Provide your bank account number');
             accountNoRef.current.focus();
             return false;
         } else if (accountNo.length <= 8) {
@@ -153,7 +153,7 @@ export default function BankDetails(props) {
         //     return false;
         // }
         else if (ifsc.length == 0) {
-            setIfscError(`Please provide your bank's IFSC.`);
+            setIfscError(`Please provide your bank's IFSC`);
             ifscRef.current.focus();
             return false;
         }
@@ -169,7 +169,7 @@ export default function BankDetails(props) {
             //     return false;
             // } else 
             if (bankDoc.length === 0) {
-                setBankDocError('Please upload the required document.');
+                setBankDocError('Please upload the required document');
                 return false;
             }
         }

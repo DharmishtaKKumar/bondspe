@@ -7,7 +7,7 @@
  * Version:V1.1
  */
 
-import React, { Fragment, useState } from 'react';
+import React, { useState } from 'react';
 import { View, Text, Modal, TouchableWithoutFeedback, FlatList, TouchableOpacity } from 'react-native';
 import Toast from 'react-native-toast-message';
 

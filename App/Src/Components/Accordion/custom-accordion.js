@@ -70,9 +70,6 @@ export default function CustomAccordion(props) {
     // const [optionData, setOptionData] = useState([]);
 
 
-    // useEffect(() => {
-    //     filterData();
-    // }, [])
     // function - handle open & close Accordion
     function _handleSectionSelection(content, index, isActive) {
         if (isActive) {
@@ -120,12 +117,6 @@ export default function CustomAccordion(props) {
     };
 
 
-
-    // function filterData() {
-    //     SECTIONS.filter(section => section.steps).map((item, index) => {
-    //         setOptionData(item.steps);
-    //     });
-    // }
 
     // Section-List content jsx
     function SectionContent(content, index, isActive, sections) {

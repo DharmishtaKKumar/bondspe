@@ -121,7 +121,7 @@ export default function CalculateCorpusModal(props) {
     // validate field
     const validateField = () => {
         if (expenses == 0) {
-            setExpensesError('Please specify the details of your retirement fund.');
+            setExpensesError('Please specify the details of your retirement fund');
             return false;
         }
         return true;
@@ -239,7 +239,7 @@ export default function CalculateCorpusModal(props) {
                                                     sliderLength={CONSTANTS.Width295}
                                                     showMinMaxLabel={true}
                                                     minSuffices={'Yr'}
-                                                    maxSuffices={'Yr'}
+                                                    maxSuffices={'Yrs'}
                                                     step={1}
                                                     type={1}
                                                     onValuesChange={(value) => _handleSlider(value, 1)}
@@ -260,7 +260,7 @@ export default function CalculateCorpusModal(props) {
                                                     sliderLength={CONSTANTS.Width295}
                                                     showMinMaxLabel={true}
                                                     minSuffices={'Yr'}
-                                                    maxSuffices={'Yr'}
+                                                    maxSuffices={'Yrs'}
                                                     step={1}
                                                     type={2}
                                                     onValuesChange={(value) => _handleSlider(value, 2)}

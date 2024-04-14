@@ -180,12 +180,23 @@ export default function InvestedMf(props) {
                                     </View>
 
                                     <View style={[Styles.row, Styles.marginVertical8, Styles.paddingLeft62]}>
-                                        <Chip name={'Equity '}
-                                            disabled={true} />
-                                        <View style={[Styles.marginLeft8]}>
-                                            <Chip name={'Small cap'}
-                                                disabled={true} />
-                                        </View>
+                                  
+                                        {
+                                            (fundSummary.option_name != null) &&
+                                            <View style={[Styles.marginRight8]}>
+                                                <Chip name={fundSummary.option_name}
+                                                    disabled={true} />
+                                            </View>
+                                        }
+
+                                        {
+                                            (fundSummary.asset_category != null) &&
+                                            <View>
+                                                <Chip name={fundSummary.asset_category}
+                                                    disabled={true} />
+                                            </View>
+                                        }
+
                                     </View>
                                 </View>
 
@@ -239,7 +250,7 @@ export default function InvestedMf(props) {
                                             <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
                                                 XIRR
                                             </Text>
-                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (Number(fundSummary.summary.xirr > 0) ? Styles.colorGreen : Styles.colorRed)]}>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, Styles.colorGreen]}>
                                                 {fundSummary.summary.xirr_text}
                                             </Text>
                                         </View>

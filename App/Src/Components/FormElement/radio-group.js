@@ -6,7 +6,7 @@
  *   Version : v1.1
  */
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, memo } from "react";
 import { View, Text, TouchableOpacity, FlatList } from 'react-native'
 
 
@@ -14,7 +14,8 @@ import { View, Text, TouchableOpacity, FlatList } from 'react-native'
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 
 
-export default function RadioGroup(props) {
+export default memo(RadioGroup);
+function RadioGroup(props) {
 
     // useState variable
     const [data, setData] = useState(props.data);

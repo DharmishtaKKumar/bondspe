@@ -49,12 +49,12 @@ export default function OrderStatusModal(props) {
                 setImage(require('../../../Assets/images/pending.png'));
                 break;
             case 4:
-                setTitle('redeem request successful');
-                setDescription(`redeem order placed successfully. It will take upto 3 business days to complete.`);
+                setTitle('Redeem request successful');
+                setDescription(`Redeem order placed successfully. It will take upto 3 business days to complete.`);
                 setImage(require('../../../Assets/images/success.png'));
                 break;
             case 5:
-                setTitle('redeem request failed');
+                setTitle('Redeem request failed');
                 setDescription(`Lorem Ipsum has been the industry's standard dummy text ever since.`);
                 setImage(require('../../../Assets/images/failed.png'));
                 break;

@@ -6,7 +6,7 @@
 */
 
 import React, { useState, useRef } from "react";
-import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, TouchableOpacity, Platform } from "react-native";
+import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, TouchableOpacity, Platform, StatusBar } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 import { useIsFocused } from '@react-navigation/native';
@@ -60,22 +60,22 @@ export default function EditNominee(props) {
             if (local_nominees[i]['name'] == null || local_nominees[i]['name'].length == 0) {
                 nominee_errors = {
                     index: i,
-                    name: `Provide the nominee's name, as it is a required field.`
+                    name: `Provide the nominee's name, as it is a required field`
                 };
             } else if (((local_nominees[i]['name'].length < 2))) {
                 nominee_errors = {
                     index: i,
-                    name: 'Please enter a name with at least 2 characters.'
+                    name: 'Please enter a name with at least 2 characters'
                 }
             } else if (local_nominees[i]['relation_id'] == null) {
                 nominee_errors = {
                     index: i,
-                    relation: 'Please select the relationship with the nominee.'
+                    relation: 'Please select the relationship with the nominee'
                 };
             } else if (local_nominees[i]['allocation'] == null || local_nominees[i]['allocation'] == 0) {
                 nominee_errors = {
                     index: i,
-                    allocation: 'Please specify the allocation details.'
+                    allocation: 'Please specify the allocation details'
                 };
 
             } else if (local_nominees[i]['dob'] != null) {
@@ -97,7 +97,7 @@ export default function EditNominee(props) {
                         } else if (((local_nominees[i]['guardian_name'].length < 2))) {
                             nominee_errors = {
                                 index: i,
-                                guardianName: 'Please enter a name with at least 2 characters.'
+                                guardianName: 'Please enter a name with at least 2 characters'
                             }
                         } else if ((local_nominees[i]['guardian_relationship_id'] == null) || (local_nominees[i]['guardian_relationship_id'].length == 0)) {
                             nominee_errors = {

@@ -142,7 +142,6 @@ export default function GoalSummary(props) {
     async function _getGoalInfo(goalId) {
         try {
             let response = await _getGoalDetail(goalId);
-
             if (response.status_code == 200) {
                 let data = response.data;
                 setGoalData(data);
@@ -289,7 +288,7 @@ export default function GoalSummary(props) {
                                                 </Text>
                                             </Text>
                                         </View>
-                                        <View>
+                                        <View style={[Styles.paddingTop2]}>
                                             <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlack]}>
                                                 Lumpsum: {''}
                                                 <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.colorBlue, Styles.lineHeight28]}>
@@ -367,10 +366,11 @@ export default function GoalSummary(props) {
                                             title={'Allocations based on your risk score'} />
 
                                         {/* Progress Bar */}
-                                        <View style={[Styles.width328, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.center]}>
-                                            <FundAllocationCard data={goalData.graph_data?.allocation}
+                                        <View style={[Styles.width328, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
+                                            <FundAllocationCard chart={goalData.graph_data?.allocation}
                                                 type={1}
                                                 enableHorizontalMargin={true} />
+
                                         </View>
 
                                         {/* fund allocation card */}

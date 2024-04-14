@@ -8,7 +8,7 @@
 */
 
 import React, { useState, useRef, useEffect } from "react";
-import { View, Text, SafeAreaView, KeyboardAvoidingView, ScrollView, Platform } from "react-native";
+import { View, Text, SafeAreaView, KeyboardAvoidingView, ScrollView, Platform, FlatList } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 //useState variables
@@ -42,6 +42,8 @@ const GUAGE_CHART_DATA = [
     }
 ];
 
+
+
 export default function RiskScore(props) {
 
     // navigation declaration
@@ -50,7 +52,6 @@ export default function RiskScore(props) {
     const [data, setData] = useState(props.route.params?.data);
     const [riskScoreValue, setRiskScoreValue] = useState(props.route.params?.data.risk_score != undefined ? _convertToPercentage(props.route.params?.data.risk_score?.score) : '0');
 
-
     useEffect(() => {
         setData(props.route.params?.data);
     }, [props.route.params?.data]);
@@ -58,6 +59,8 @@ export default function RiskScore(props) {
     useEffect(() => {
         setRiskScoreValue();
     }, [props.route.params?.data.risk_score?.score]);
+
+
 
     // Handle - on click ExploreFund
     const _handleExploreFund = () => {
@@ -116,8 +119,6 @@ export default function RiskScore(props) {
                                 <View style={[Styles.paddingTop8]}>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight21, Styles.colorBlack]}>
                                         {props.route.params?.data.risk_score.score_text}
-                                        {/* {data?.risk_score.score} */}
-                                        {/* You are high-risk, high-return investor */}
                                     </Text>
                                 </View>
                             }
@@ -127,16 +128,17 @@ export default function RiskScore(props) {
 
 
                     {/* title */}
-                    {/* <SectionTitle style={[Styles.marginTop24, Styles.marginBottom4]}
-                        title={'Allocations based on your risk score'} /> */}
+                    <SectionTitle style={[Styles.marginTop24, Styles.marginBottom4]}
+                        title={'Allocations based on your risk score'} />
 
                     {/* Progress Bar */}
-                    <View style={[Styles.paddingHorizontal16, Styles.marginBottom32]}>
-                        {/* <View style={[Styles.width328, Styles.marginTop12, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.center]}> */}
-                        {/* <FundAllocationCard data={DEMO_DATA}
-                                type={3}
-                                enableHorizontalMargin={true} /> */}
-                        {/* </View> */}
+                    <View style={[Styles.width328, Styles.marginBottom32, Styles.marginHorizontal16]}>
+                        <View style={[ Styles.marginTop12, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
+                            <FundAllocationCard chart={data.graph_data?.allocation}
+                                type={1}
+                                enableHorizontalMargin={true} />
+
+                        </View>
                     </View>
 
                 </ScrollView>

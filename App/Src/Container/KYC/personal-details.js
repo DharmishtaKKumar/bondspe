@@ -142,13 +142,17 @@ export default function PersonalDetails(props) {
         _maxDate(18);
         _getCountry();
         let general_info = Store.getState().Reducer.USER_KYC_DATA;
+        // console.log('general_info', general_info);
         setUserGeneralData(general_info);
     }, []);
 
     // set initial data
     useEffect(() => {
-        // console.log('SIGNUP_PROGRESS_DATA.current_step personal ', SIGNUP_PROGRESS_DATA.current_step);
-        if (SIGNUP_PROGRESS_DATA.current_step > 2) {
+
+
+        if (SIGNUP_PROGRESS_DATA.current_step > 1) {
+            console.log('SIGNUP_PROGRESS_DATA.current_step', SIGNUP_PROGRESS_DATA.current_step);
+
             setKycComplaint(SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant);
             setVerifiedUser(SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified);
             setEmail(SIGNUP_PROGRESS_DATA.kyc_data.email);
@@ -341,23 +345,23 @@ export default function PersonalDetails(props) {
             return false;
         } else if (isKycComplaint === false) {
             if (fatherName.length == 0) {
-                setFatherNameError(`Please provide your father's name.`);
+                setFatherNameError(`Please provide your father's name`);
                 fatherNameRef.current.focus();
                 return false;
             } else if (fatherName.length < 2) {
-                setFatherNameError('Please enter a name with at least 2 characters.');
+                setFatherNameError('Please enter a name with at least 2 characters');
                 fatherNameRef.current.focus();
                 return false;
             } else if (/^[a-zA-Z .]+$/.test(fatherName) == false) {
-                setFatherNameError('Please enter a name with at least 2 characters.');
+                setFatherNameError('Please enter a name with at least 2 characters');
                 fatherNameRef.current.focus();
                 return false;
             } else if (motherName.length == 0) {
-                setMotherNameError(`Please provide your mother's name.`);
+                setMotherNameError(`Please provide your mother's name`);
                 motherNameRef.current.focus();
                 return false;
             } else if (motherName.length < 2) {
-                setMotherNameError('Please enter a name with at least 2 characters.');
+                setMotherNameError('Please enter a name with at least 2 characters');
                 motherNameRef.current.focus();
                 return false;
             } else if (/^[a-zA-Z .]+$/.test(motherName) == false) {
@@ -391,7 +395,7 @@ export default function PersonalDetails(props) {
             } else if (taxProofId == null) {
                 setTaxProofError('Please select tax proof');
                 return false;
-            } else if (taxRefNumber.length == 0 || taxRefNumber == null) {
+            } else if (taxRefNumber == 0 || taxRefNumber == null) {
                 setTaxRefNumberError('Please provide tax ref. number');
                 taxRefNumberRef.current.focus();
                 return false;
@@ -412,13 +416,13 @@ export default function PersonalDetails(props) {
             return false;
         } else if (isKycComplaint == false) {
             if (pan.length == 0) {
-                setPanError(`Please upload a photo of your PAN card.`);
+                setPanError(`Please upload a photo of your PAN card`);
                 return false;
             } else if (userImage.length == 0) {
-                setUserImageError(`Please upload a clear photograph.`);
+                setUserImageError(`Please upload a clear photograph`);
                 return false;
             } else if (signature.length == 0) {
-                setSignatureError('Please upload a clear image of your signature.');
+                setSignatureError('Please upload a clear image of your signature');
                 return false;
             }
         } if (term == false) {
@@ -633,7 +637,7 @@ export default function PersonalDetails(props) {
         let api = 'kyc/save-personal-data';
         let params = {
             "name": name,
-            // "email_otp": otp,
+            "email_otp": otp,
             "father_name": fatherName,
             "mother_name": motherName,
             "dob": dateOfBirth,
@@ -655,9 +659,10 @@ export default function PersonalDetails(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log('response', JSON.stringify(response));
+            // console.log('response personal', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
+                // console.log('update_signup_progress', update_signup_progress);
                 navigation.navigate('addressDetail', { status: isKycComplaint });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -1111,7 +1116,7 @@ export default function PersonalDetails(props) {
                                     <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsRegular, Styles.colorBlack]}>
                                         I agree to the Index Funds Sahi Hai{' '}
                                         <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlue, Styles.underLine]}
-                                            onPress={() => Linking.openURL('https://www.google.com/webhp?hl=en&sa=X&ved=0ahUKEwj905eR4MyBAxURXWwGHelTBIsQPAgJ')}>
+                                            onPress={() => Linking.openURL('https://indexfundssahihai.com/terms')}>
                                             terms and conditions.
                                         </Text>
                                         {' '}Also, I assure that I will read KIM & SID of funds before investments.

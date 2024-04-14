@@ -73,7 +73,7 @@ def jscFlavor = 'org.webkit:android-jsc:+'
 
 project.ext.envConfigFiles = [
     debug: ".env",
-    release: ".env",
+    release: ".env.production",   // in dev mode remove production
 ]
 apply from: project(':react-native-config').projectDir.getPath() + "/dotenv.gradle"
 // apply from: "../../node_modules/react-native-code-push/android/codepush.gradle"
@@ -86,13 +86,13 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.index_funds"
+    namespace "com.indexfundssahihai"
     defaultConfig {
-        applicationId "com.index_funds"
+        applicationId "com.indexfundssahihai"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode 3
+        versionName "1.0.3"
     }
     signingConfigs {
         debug {
@@ -101,6 +101,14 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        // release {
+        //     if (project.hasProperty('MYAPP_UPLOAD_STORE_FILE')) {
+        //         storeFile file(MYAPP_UPLOAD_STORE_FILE)
+        //         storePassword MYAPP_UPLOAD_STORE_PASSWORD
+        //         keyAlias MYAPP_UPLOAD_KEY_ALIAS
+        //         keyPassword MYAPP_UPLOAD_KEY_PASSWORD
+        //     }
+        // }
         release {
             if (project.hasProperty('MYAPP_UPLOAD_STORE_FILE')) {
                 storeFile file(MYAPP_UPLOAD_STORE_FILE)

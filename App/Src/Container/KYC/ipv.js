@@ -7,7 +7,7 @@
  */
 
 import React, { useRef, useState, useEffect, Fragment } from "react";
-import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, SafeAreaView } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, SafeAreaView, BackHandler } from 'react-native';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { Camera, useCameraDevice, useCameraFormat, videoQuality } from 'react-native-vision-camera';
 import Toast from "react-native-toast-message";
@@ -41,20 +41,30 @@ export default function IpvScreen(props) {
     const [showFullScreen, setFullScreenStatus] = useState(false);
     const [isPaused, setPausedStatus] = useState(true);
     const [showKYCStatus, setShowKYCStatus] = useState(false);
+    const [hack, doHack] = useState(0);
 
     // check if camera page is active
     const devices = Camera.getAvailableCameraDevices();
     // const device = devices.find((d) => d.position === 'front')
     const device = useCameraDevice('front');
+
     // const device = useCameraDevice(cameraType);
     const cameraRef = useRef();
     const playerRef = useRef(null);
     const isRecording = useRef(false);
     const isFocused = useIsFocused();
+
     const format = useCameraFormat(device, [
-        { videoResolution: { width: 1920, height: 1088 } },
+        { videoAspectRatio: 16 / 9 },
+        { videoResolution: { width: 3048, height: 2160 } },
         { fps: 60 }
-    ])
+
+    ]);
+
+
+
+    // const fps = (format.maxFps >= 240) ? 240 : format.maxFps
+
     // const format = useCameraFormat(device);
 
     // set timeout for check mobile permission 
@@ -90,6 +100,7 @@ export default function IpvScreen(props) {
         setCameraLoader(false);
     };
 
+
     // request permission
     async function _requestPermission() {
         const CameraPermissionRequest = await Camera.requestCameraPermission();
@@ -102,6 +113,19 @@ export default function IpvScreen(props) {
         }
     };
 
+
+    //handling the camera loader
+    useEffect(() => {
+        if (cameraLoader == true || loading == true) {
+            const backHandler = BackHandler.addEventListener('hardwareBackPress', () => true)
+            return () => backHandler.remove();
+        } else {
+            null
+        }
+    }, [cameraLoader, loading]);
+
+
+
     // check permission for recording
     function _handleRecording() {
         {
@@ -111,7 +135,8 @@ export default function IpvScreen(props) {
                     _startRecording()
                 )
 
-                : _checkPermission();
+                :
+                _checkPermission();
         };
     };
 
@@ -150,7 +175,8 @@ export default function IpvScreen(props) {
 
     // record again
     function _recordAgain() {
-        setVideoFile(null);
+        setVideoFile(null);   
+        doHack(0);
     };
 
     // record again
@@ -181,6 +207,7 @@ export default function IpvScreen(props) {
 
     async function _getPresignedUrl(file) {
         console.log('file ||', file);
+        setLoading(true);
         let get = false;
         let api = 'file/upload';
         let token = null;
@@ -211,10 +238,12 @@ export default function IpvScreen(props) {
                         Toast.show({ type: 'failure', text1: awsResponse.message });
 
                         setApiLoading(false);
+                        setLoading(false);
                     }
                 } catch (err) {
                     Toast.show({ type: 'failure', text1: `File upload failed, try again.` });
                     setApiLoading(false);
+                    setLoading(false);
                 }
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -258,44 +287,56 @@ export default function IpvScreen(props) {
             {/* status bar */}
             <Statusbar />
 
-            {/* custom header */}
-            <CustomHeader type={1}
-                label={"Account setup"} />
+            {
+                (showFullScreen === false) &&
+                <View>
+                    {/* custom header */}
+                    < CustomHeader type={1}
+                        label={"Account setup"} />
+                </View>
+            }
+
 
             <ScrollView bounces={false}
                 overScrollMode={'never'}
                 keyboardShouldPersistTaps={'always'}
-                style={[Styles.flexOne]}
+                style={[Styles.flexOne, (showFullScreen == true) && [Styles.paddingBottom16,]]}
                 contentContainerStyle={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
                 showsVerticalScrollIndicator={false}>
 
-                {/* step card */}
-                <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
-                    <KYCStepProgressCard totalStep={5}
-                        currentStep={5} />
-                </View>
+                {
+                    (showFullScreen === false) &&
+                    <View>
+                        {/* step card */}
+                        < View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
+                            <KYCStepProgressCard totalStep={5}
+                                currentStep={5} />
+                        </View>
 
-                {/* content - Label, Description, OTP preview */}
-                <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
-                        In person verification
-                    </Text>
+                        {/* content - Label, Description, OTP preview */}
+                        <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
+                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack]}>
+                                In person verification
+                            </Text>
 
-                    <View style={[Styles.marginTop8]}>
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorLightBlack]}>
-                            Copy the code below clearly on a white paper and hold it up while recording the video
-                        </Text>
+                            <View style={[Styles.marginTop8]}>
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorLightBlack]}>
+                                    Copy the code below clearly on a white paper and hold it up while recording the video
+                                </Text>
+                            </View>
+
+                            <View style={[Styles.width89, Styles.height44, Styles.marginTop16, Styles.borderRadius6, Styles.borderWidth2, Styles.center, { borderStyle: 'dashed', borderCurve: 'circular' }]}>
+                                <Text style={[Styles.poppinsBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorLightBlack]}>
+                                    {otp}
+                                </Text>
+                            </View>
+                        </View>
                     </View>
 
-                    <View style={[Styles.width89, Styles.height44, Styles.marginTop16, Styles.borderRadius6, Styles.borderWidth2, Styles.center, { borderStyle: 'dashed', borderCurve: 'circular' }]}>
-                        <Text style={[Styles.poppinsBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorLightBlack]}>
-                            {otp}
-                        </Text>
-                    </View>
-                </View>
+                }
 
                 {/* video section */}
-                <View style={[Styles.marginTop16, Styles.paddingHorizontal16, (showFullScreen) && [Styles.position, Styles.bottom0, Styles.fullHeight, Styles.fullWidth, Styles.center]]}>
+                <View style={[(showFullScreen) ? [Styles.bottom0, Styles.fullHeight, Styles.fullWidth, Styles.center] : [Styles.paddingHorizontal16, Styles.marginTop16]]}>
                     {
                         ((hasPermission === false) || (device == undefined || device == null)) ?
                             <View style={[Styles.width328, Styles.height336, Styles.center, Styles.backgroundColorDarkGrey]}>
@@ -318,29 +359,26 @@ export default function IpvScreen(props) {
                             </View>
 
                             : (videoFile == null) ?
-                                <View>
-                                    <Camera style={[Styles.width328, Styles.height336, Styles.backgroundColorBlack]}
-                                        resizeMode={'contain'}
+                                <View style={[Styles.height336, Styles.width328]}>
+                                    {/* https://github.com/mrousavy/react-native-vision-camera/issues/2631 */}
+                                    <Camera style={[Styles.absoluteFill, { width: CONSTANTS.Width328 + hack }]}
                                         device={device}
+                                        onInitialized={() => doHack(1)}
                                         video={true}
                                         isActive={isFocused}
-                                        // video={{
-                                        //     preset: Camera.Constants.VideoQuality['2160p'],
-                                        //     }}
                                         audio={false}
+                                        orientation={'portrait'}
                                         onError={onError}
                                         ref={cameraRef}
+                                        // fps={fps}
                                         videoStabilizationMode={'off'}
                                         format={format}
                                     />
                                 </View>
-
                                 :
-                                // <View style={[Styles.width328, Styles.height336, {backgroundColor: 'red'}]} />
                                 <VideoCard
-                                    // type={2}
                                     ref={playerRef}
-                                    style={[Styles.width328, Styles.height336, Styles.flexOne]}
+                                    style={[Styles.flexOne]}
                                     videoSource={{ uri: `file://+${videoFile.path}` }}
                                     fullScreen={showFullScreen}
                                     isPause={isPaused}
@@ -348,10 +386,8 @@ export default function IpvScreen(props) {
                                         setFullScreenStatus(val);
                                     }}
                                     onChangePauseStatus={(x) => {
-                                        // console.log("x ||", x);
                                         setPausedStatus(x);
-                                    }}
-                                />
+                                    }} />
                     }
 
                     {   // FRAME
@@ -455,6 +491,6 @@ export default function IpvScreen(props) {
                     />
                 }
             </Fragment>
-        </SafeAreaView>
+        </SafeAreaView >
     )
 }

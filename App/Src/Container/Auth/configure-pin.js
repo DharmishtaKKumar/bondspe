@@ -68,16 +68,16 @@ export default function ConfigurePin(props) {
     };
 
     // focus input
-    // const _getFocusInput = (focused) => {
-    //     setFocusId(focused);
-    //     if (focused == 'enter') {
-    //         repeatPinRef.current.blur();
-    //         pinRef.current.focus();
-    //     } else if (focused == 'repeat') {
-    //         pinRef.current.blur();
-    //         repeatPinRef.current.focus();
-    //     }
-    // }
+    const _getFocusInput = (focused) => {
+        setFocusId(focused);
+        if (focused == 'enter') {
+            repeatPinRef.current.blur();
+            pinRef.current.focus();
+        } else if (focused == 'repeat') {
+            pinRef.current.blur();
+            repeatPinRef.current.focus();
+        }
+    }
 
     // sample handle button function 
     function _handleConfirm() {

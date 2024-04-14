@@ -24,7 +24,6 @@ export default function OrderStatusModal(props) {
     const [sipDate, setSipDate] = useState(props.date);
     const [suffixes, setSuffixes] = useState(props.suffixe);
 
-
     // handle  modal
     function _handleModal(val) {
         props.onClose(val);
@@ -51,7 +50,7 @@ export default function OrderStatusModal(props) {
                 break;
             case 4:
                 setTitle('Redeem request successful');
-                setDescription(`Lorem Ipsum has been the industry's standard dummy text ever since.`);
+                setDescription(`Redeem order placed successfully. It will take upto 3 business days to complete.`);
                 setImage(require('../../../Assets/images/success.png'));
                 break;
             case 5:
@@ -97,11 +96,11 @@ export default function OrderStatusModal(props) {
                         </View>
                         <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24]}>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => _handleModal(1)}
+                                onPress={() => _handleModal((type == 5) ? 3 : 1)}
                                 style={[Styles.width160, Styles.height48, Styles.borderWidth1,
                                 Styles.borderRadius24, Styles.borderColorTealishBlue, Styles.center]}>
                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18, Styles.colorBlack, Styles.paddingVertical6]}>
-                                    {(type == 6) ? 'View SIP' : 'View order'}
+                                    {(type == 6) ? 'View SIP' : (type == 5) ? 'Go back' : 'View order'}
                                 </Text>
                             </TouchableOpacity>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}

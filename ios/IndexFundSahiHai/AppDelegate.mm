@@ -1,21 +1,28 @@
 #import "AppDelegate.h"
+#import <CodePush/CodePush.h>
+#import <Firebase.h> // add firbase in ios
+
 
 #import <React/RCTBundleURLProvider.h>
 #import "Orientation.h"
 #import "RNSplashScreen.h"
 
+
 @implementation AppDelegate
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-  self.moduleName = @"Index Fund Sahi Hai";
+  [FIRApp configure];
+  self.moduleName = @"Index Funds Sahi Hai";
   // You can add your custom initial props in the dictionary below.
   // They will be passed down to the ViewController used by React Native.
   self.initialProps = @{};
 
   // return [super application:application didFinishLaunchingWithOptions:launchOptions];
+ 
   bool didFinish=[super application:application didFinishLaunchingWithOptions:launchOptions];
   [RNSplashScreen show];
+  
   return didFinish;
 }
 
@@ -29,7 +36,8 @@
 #if DEBUG
   return [[RCTBundleURLProvider sharedSettings] jsBundleURLForBundleRoot:@"index"];
 #else
-  return [[NSBundle mainBundle] URLForResource:@"main" withExtension:@"jsbundle"];
+  return [CodePush bundleURL]; 
+  // [[NSBundle mainBundle] URLForResource:@”main” withExtension:@”jsbundle”] Replace with [CodePush bundleURL];
 #endif
 }
 

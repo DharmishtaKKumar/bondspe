@@ -64,7 +64,7 @@ export default function ForgotPin(props) {
     function _validate() {
         if (!phone) {
             phoneRef.current.focus();
-            setPhoneError('Please enter a valid 10-digit phone number.');
+            setPhoneError('Please enter a valid 10-digit phone number');
             return false;
         } else if (phone.length != 10) {
             phoneRef.current.focus();

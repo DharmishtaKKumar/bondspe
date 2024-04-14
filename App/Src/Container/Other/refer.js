@@ -8,14 +8,17 @@
 */
 
 import React from 'react';
-import { Text, View, TouchableOpacity, Linking, Image, SafeAreaView, Share, Alert } from 'react-native';
+import { Text, View, TouchableOpacity, Linking, Image, SafeAreaView, Share, Alert, Platform } from 'react-native';
 
 //manual imports
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from "../../Components/Header";
+import Config from 'react-native-config';
 
 export default function Refer() {
+
+
 
     //handle whats app link
     async function _openUrl() {
@@ -33,16 +36,21 @@ export default function Refer() {
 
     // handle share link
     async function _handleSharelink() {
-        try {
-            const result = await Share.share({
-                message:
-                    'need to add link here'
-            });
+        // try {
+        //     const result = await Share.share({
+        //         message:
+        //             'need to add link here'
+        //     });
 
-        } catch (error) {
-            Alert.alert(error.message);
+        // } catch (error) {
+        //     Alert.alert(error.message);
+        // }
+
+        if (Platform.OS == "android") {
+            await Linking.openURL(Config.ANDROID_INVITE_LINK);
+        } else {
+            await Linking.openURL(Config.IOS_INVITE_LINK);
         }
-
     }
 
 

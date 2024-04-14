@@ -51,7 +51,7 @@ function FundCard(props) {
                             {props.symbol}
                         </Text>
                     }
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, [(props.cagr <= 0) ? [Styles.colorRed] : [Styles.colorGreen ]]]}>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, [(props.cagr <= 0) ? [Styles.colorRed] : [Styles.colorGreen]]]}>
                         {props.cagr}
                     </Text>
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4]}>
@@ -106,15 +106,24 @@ function FundCard(props) {
 
                     {/* equity and small cap button */}
                     <View style={[Styles.row, Styles.marginVertical8, (type == 3) ? [Styles.paddingLeft70] : [Styles.paddingLeft62]]}>
-                        <Chip name={data.asset_category}
-                            disabled={true} />
-                        <View style={[Styles.marginLeft8]}>
-                            {(type != 2) &&
-                                (data.option_name != null) &&
-                                <Chip name={data.option_name}
+                        {
+                            (data.asset_category != null) &&
+                            <View style={[Styles.marginRight8]}>
+                                <Chip name={data.asset_category}
                                     disabled={true} />
-                            }
-                        </View>
+                            </View>
+                        }
+                        {
+                            <View>
+                                {(type != 2) &&
+                                    (data.option_name != null) &&
+                                    <Chip name={data.option_name}
+                                        disabled={true} />
+                                }
+                            </View>
+                        }
+
+
                     </View>
 
 

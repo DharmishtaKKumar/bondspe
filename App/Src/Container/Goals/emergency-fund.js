@@ -136,7 +136,7 @@ export default function EmergencyFund(props) {
         }
         if (selectLumpsum == 1) {
             if (Number(lumpsumAmount) === 0) {
-                setLumpsumAmountError('Please provide the lumpsum amount to proceed.');
+                setLumpsumAmountError('Please provide the lumpsum amount to proceed');
                 return false;
             }
         }
@@ -302,7 +302,7 @@ export default function EmergencyFund(props) {
                                             step={1}
                                             showMinMaxLabel={true}
                                             minSuffices={'Yr'}
-                                            maxSuffices={'Yr'}
+                                            maxSuffices={'Yrs'}
                                             onValuesChange={(value) => _handleSlider(value, 1)}
                                             onValueVaries={(value) => _handleChangeValue(value, 1)} />
                                     </View>

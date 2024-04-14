@@ -33,7 +33,7 @@ export default function PortfolioCard(props) {
     // handle fund card
     function _handlePortfolioCard(type, data) {
         // (data.current_amount != 0) &&
-            props.onPress(type, data);
+        props.onPress(type, data);
     }
 
     // INLINE COMPONENT for the card details
@@ -41,12 +41,12 @@ export default function PortfolioCard(props) {
         let value_color = Styles.colorBlack;
 
         if (props.textColor === true) {
-            if (Number(props.value) > 0) {
+            if (Number(props.value) >= 0) {
                 value_color = Styles.colorGreen;
             } else if (Number(props.value) < 0) {
                 value_color = Styles.colorTomatoRed;
             }
-            if (Number(props.sub_value) > 0) {
+            if (Number(props.sub_value) >= 0) {
                 value_color = Styles.colorGreen;
             } else if (Number(props.sub_value) < 0) {
                 value_color = Styles.colorTomatoRed;
@@ -60,11 +60,11 @@ export default function PortfolioCard(props) {
                 <View style={[Styles.row]}>
                     {
                         (props.symbol != null) &&
-                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interMedium, Styles.colorBlack]}>
-                            {props.symbol} {''}
+                        <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.interMedium, Styles.colorBlack]}>
+                            {props.symbol}
                         </Text>
                     }
-                    <Text style={[Styles.fontSize16, Styles.poppinsSemiBold, Styles.lineHeight26, value_color]}>
+                    <Text style={[Styles.fontSize16, Styles.interSemiBold, Styles.lineHeight26, value_color]}>
                         {props.value}
                         {
                             (props.percentage == true) &&
@@ -74,8 +74,7 @@ export default function PortfolioCard(props) {
                         }
                         {
                             (props.sub_value) &&
-                            <Text style={[Styles.fontSize12, Styles.poppinsSemiBold, Styles.lineHeight26, value_color]}>
-                                {'  '}
+                            <Text style={[Styles.fontSize12, Styles.poppinsSemiBold, Styles.lineHeight26, value_color, Styles.marginLeft11]}>
                                 ({(props.sub_value > 0) && '+'} {props.sub_value}%)
                             </Text>
                         }
@@ -139,22 +138,23 @@ export default function PortfolioCard(props) {
                 <View style={[Styles.row, Styles.marginTop16, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                     <Details
                         title={'Current'}
-                        symbol={`₹`}
-                        value={portfolio.current_amount} />
+                        // symbol={`₹`}
+                        value={portfolio.current_amount_text} />
                     <Details
                         title={'Invested'}
-                        symbol={`₹`}
-                        value={portfolio.invested_amount} />
+                        // symbol={`₹`}
+                        value={portfolio.invested_amount_text} />
                 </View>
 
                 {/* return and xirr */}
                 <View style={[Styles.row, Styles.marginTop16, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                     <Details
                         title={'Returns'}
-                        value={portfolio.returns_amount}
+                        value={portfolio.returns_amount_text}
                         // value={-78}
                         textColor={true}
-                        sub_value={portfolio.returns_percentage} />
+                        // sub_value={`${portfolio.returns_percentage}`}
+                        sub_value={(portfolio.returns_percentage != 0) ? portfolio.returns_percentage : '0'} />
                     <Details
                         title={'XIRR'}
                         textColor={true}
