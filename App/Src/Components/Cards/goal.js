@@ -37,10 +37,10 @@ function GoalCard(props) {
                 renderItem={({ item }) => {
                     return (
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            style={[Styles.marginBottom]}
+                            style={[Styles.marginBottom14]}
                             onPress={() => _goalList(item)}>
                             <Image source={{ uri: item.image }}
-                                style={[Styles.width328, Styles.height120]}
+                                style={[Styles.width328, Styles.height100]}
                                 resizeMode='contain'>
                             </Image>
                         </TouchableOpacity>

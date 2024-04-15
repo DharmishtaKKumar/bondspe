@@ -72,7 +72,7 @@ export default function Home() {
         const unSubscribe = navigation.addListener('focus', () => {
             _getUserData();
             _notificationCount();
-            
+
         });
         return unSubscribe;
     }, [navigation]);
@@ -98,7 +98,9 @@ export default function Home() {
     // get signup progress
     async function _signupProgress() {
         let update_signup_progress = await _getSignupProgress();
-        setKycStatus(update_signup_progress.data.kyc_data.is_kyc_compliant);
+        // if (update_signup_progress.data.kyc_data != undefined) {
+            setKycStatus(update_signup_progress.data.kyc_data?.is_kyc_compliant);
+        // }
     }
 
     // handle goal navigation
