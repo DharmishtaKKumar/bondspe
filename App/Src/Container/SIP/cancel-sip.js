@@ -28,16 +28,16 @@ export default function CancelSIP(props) {
     //navigation variables
     const navigation = useNavigation();
 
-    const [data, setData] = useState('');
     const [reasonData, setReasonData] = useState([]);
-    const [selectedReason, setSelectedReason] = useState({});
+    const [apiLoading, setApiLoading] = useState(false);
     const [reasonId, setReasonId] = useState(null);
     const [reasonError, setReasonError] = useState('');
     const [canceldata, setCancelData] = useState(props.route.params.canceldata);
 
+
     useEffect(() => {
         _sipCancelReason();
-    }, []);
+    }, [reasonData]);
 
     useEffect(() => {
         setReasonError('');
@@ -46,7 +46,6 @@ export default function CancelSIP(props) {
     //handling the statusbar
     function FocusAwareStatusBar(props) {
         const isFocused = useIsFocused();
-
         return isFocused ? <StatusBar {...props} /> : null;
     }
 
@@ -64,10 +63,11 @@ export default function CancelSIP(props) {
         return true;
     }
 
-    
+
     const _cancelled = () => {
         let valid = _validate();
-        if (valid == true) {
+        if (valid == true) {     
+            setApiLoading(true);
             _cancelSip();
         }
     }
@@ -75,7 +75,7 @@ export default function CancelSIP(props) {
 
     const _handleDropdown = (data, status) => {
         console.log('data', data);
-        setReasonId(data.id);
+        setReasonId(data);
         setReasonData(data.reason);
     }
 
@@ -88,6 +88,7 @@ export default function CancelSIP(props) {
 
         try {
             let response = await Service(get, api, params);
+            // console.log('response,,,', response);
             if (response.status_code == 200) {
                 setReasonData(response.data);
             } else {
@@ -100,7 +101,8 @@ export default function CancelSIP(props) {
 
 
     // API - Cancel sip
-    async function _cancelSip(id) {
+    async function _cancelSip() {
+        setApiLoading(true);
         let get = false;
         let api = 'sip/cancel';
         let params = {
@@ -114,9 +116,11 @@ export default function CancelSIP(props) {
                 navigation.goBack();
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
+                setApiLoading(false);
             }
         } catch (err) {
             console.log('err', err);
+            setApiLoading(false);
         }
     };
 
@@ -162,13 +166,13 @@ export default function CancelSIP(props) {
                             <View style={[Styles.row, Styles.paddingTop24, Styles.paddingBottom24, Styles.paddingHorizontal16]}>
                                 <View style={[Styles.flexOne, Styles.paddingRight8]}>
                                     <SecondaryButton label={'No,Cancel'}
-                                        loading={null}
+                                        loading={apiLoading}
                                         onPress={_onClose} />
                                 </View>
 
                                 <View style={[Styles.flexOne]}>
                                     <PrimaryButton label={"Yes, I want"}
-                                        loading={null}
+                                        loading={apiLoading}
                                         onPress={_cancelled} />
                                 </View>
                             </View>

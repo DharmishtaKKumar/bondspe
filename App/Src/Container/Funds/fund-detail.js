@@ -645,11 +645,13 @@ function FundDetail(props) {
                                                 value={fundData.stamp_duty} />
                                         </View>
 
+
                                         <View style={[Styles.row, Styles.paddingBottom16]}>
+                                            {/* {console.log('fundData.exit_load?.exit_load_rate', fundData.exit_load.exit_load_rate)} */}
                                             <FundDetail title={'Exit load'}
                                                 symbol={null}
                                                 type={1}
-                                                value={fundData.exit_load?.exit_load_rate} />
+                                                value={fundData.exit_load?.exit_load_rate == null ? '-' : fundData.exit_load?.exit_load_rate} />
                                             <FundDetail type={2}
                                                 symbol={null}
                                             // value={fundData.risk}

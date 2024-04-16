@@ -70,9 +70,9 @@ export default function IndexFundModal(props) {
                         </View>
 
                         {/* description */}
-                        <Text style={[Styles.width281, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorLightBlack, Styles.marginHorizontal16]}>
+                        {/* <Text style={[Styles.width281, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorLightBlack, Styles.marginHorizontal16]}>
                             Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.
-                        </Text>
+                        </Text> */}
 
                         {/* return comparison chart */}
 
