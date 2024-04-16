@@ -214,7 +214,7 @@ export default function Profile(props) {
                                         size={CONSTANTS.Width24}
                                         color={COLORS.PRIMARY_COLOR}
                                     />
-                                    <View style={[Styles.column, Styles.paddingLeft8]}>
+                                    <View style={[Styles.column, Styles.paddingLeft8, Styles.paddingRight20]}>
                                         <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
                                             Email address
                                         </Text>
@@ -251,7 +251,7 @@ export default function Profile(props) {
                                     <Icon name='bank'
                                         size={CONSTANTS.Width24}
                                         color={COLORS.PRIMARY_COLOR} />
-                                    <View style={[Styles.column, Styles.paddingLeft8]}>
+                                    <View style={[Styles.column, Styles.paddingLeft8, Styles.paddingRight20]}>
                                         <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
                                             Bank name
                                         </Text>

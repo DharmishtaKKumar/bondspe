@@ -32,19 +32,23 @@ export default function InvestmentDetailCard(props) {
                 <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorLiteLightGrey]}>
                     {props.label}
                 </Text>
-                <View style={[Styles.row,Styles.alignItemsCenter]}>
+                <View style={[Styles.row, Styles.alignItemsCenter]}>
                     {
                         (props.symbol != null) &&
-                        <Text style={[Styles.interSemiBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorBlack]} >
-                            {props.symbol} {''}
-                        </Text>
+                        <View style={[Styles.paddingBottom4]}>
+                            <Text style={[Styles.interSemiBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorBlack]} >
+                                {props.symbol} {''}
+                            </Text>
+                        </View>
                     }
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight22, (props.label == 'Avg returns') ? [Styles.colorGreen] : [Styles.colorBlack]]}>
                         {props.value}{(props.label == 'Avg returns') && '%'}
                         {
                             (props.year) &&
                             <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight22, Styles.colorBlack]}>
-                                ({props.year}Y)
+                                ({props.year}<Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight22, Styles.colorBlack]}>
+                                    {(props.year) == 1 ? 'Y' : ' Yrs'})
+                                </Text>
                             </Text>
                         }
                     </Text>
@@ -55,7 +59,7 @@ export default function InvestmentDetailCard(props) {
 
     return (
         <View style={[Styles.borderRadius16, Styles.marginHorizontal16, Styles.padding16, Styles.backgroundCOlorTitanWhite, Styles.marginBottom24]}>
-            <View style={[Styles.row,Styles.alignItemsCenter]}>
+            <View style={[Styles.row, Styles.alignItemsCenter]}>
                 <Image source={{ uri: `${data.icon}` }}
                     resizeMode="contain"
                     style={[Styles.heightWidth48, Styles.borderRadius8]} />
@@ -68,20 +72,20 @@ export default function InvestmentDetailCard(props) {
                             <Text style={[Styles.width236, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkishGrey]}>
                                 {data.description}
                             </Text>
-                        :
+                            :
                             null
 
-                            //? Min-value removed as it confuse user on switching SIP and Lumpsum
-                            // <View style={[Styles.row,Styles.alignItemsCenter,Styles.marginTop4]}>
-                            //     <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorLiteLightGrey]}>Min investment: </Text>
+                        //? Min-value removed as it confuse user on switching SIP and Lumpsum
+                        // <View style={[Styles.row,Styles.alignItemsCenter,Styles.marginTop4]}>
+                        //     <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorLiteLightGrey]}>Min investment: </Text>
 
-                            //     <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight20, Styles.colorBlack]}>
-                            //         <Text style={[Styles.interSemiBold,]}>
-                            //              ₹{' '}
-                            //         </Text>
-                            //         {_formatToRupees(data.min_investment?.min_invest)}
-                            //     </Text>
-                            // </View>
+                        //     <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight20, Styles.colorBlack]}>
+                        //         <Text style={[Styles.interSemiBold,]}>
+                        //              ₹{' '}
+                        //         </Text>
+                        //         {_formatToRupees(data.min_investment?.min_invest)}
+                        //     </Text>
+                        // </View>
 
                     }
 

@@ -29,7 +29,6 @@ export default function Refer() {
         if (supported == true) {
             await Linking.openURL(url);
         } else {
-            console.log('else');
             await Linking.openURL(indexFund_url);
         }
     };

@@ -37,7 +37,6 @@ export default function Dropdown(props) {
     useEffect(() => {
         setData(props.data);
         setSelectedId(props.selectedId);
-        console.log('selected id====', selectedId);
     }, [props.data, props.selectedId]);
 
     // initial find select id
@@ -46,9 +45,11 @@ export default function Dropdown(props) {
         if (props.data != undefined) {
             let index = props.data.findIndex((item) => item.id == selectedId);
             if (index != -1) {
-                let temp_item = data[index]
+                let temp_item = data[index];
                 if (props.type == 'country' || props.type == 'state') {
                     setValue(temp_item.name);
+                }else if (props.type == 'cancelSip'){
+                    setValue(temp_item.reason)
                 } else {
                     setValue(temp_item.display_name);
                 }
@@ -80,7 +81,8 @@ export default function Dropdown(props) {
         } else if (props.type == 'taxProof') {
             setTaxProof(props.taxProof);
         } else if (props.type == 'cancelSip') {
-            setCancelSip(props.selectedId); 
+            setCancelSip(props.selectedId);
+            setValue(props.selectedName);
         }
     }, [props.selectedId]);
 
@@ -103,7 +105,6 @@ export default function Dropdown(props) {
 
     // handle dropdown
     const _handleDropdowns = (status, id, name) => {
-        console.log('statsus', status);
         setValue(name);
         props.onSelect(status, id, name);
     }
