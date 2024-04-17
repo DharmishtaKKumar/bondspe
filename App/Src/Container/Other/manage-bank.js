@@ -8,7 +8,8 @@
 */
 
 import React, { useState, useEffect } from 'react';
-import { Text, View, TouchableOpacity, ScrollView, SafeAreaView } from 'react-native';
+import { Text, View, TouchableOpacity, ScrollView } from 'react-native';
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from '@react-navigation/native';
 
 //manual imports

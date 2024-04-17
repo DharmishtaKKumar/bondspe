@@ -8,7 +8,8 @@
 */
 
 import React, { useState, useRef, Fragment, useEffect } from "react";
-import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, TouchableOpacity, ScrollView, Platform } from "react-native";
+import { View, Text, Image, KeyboardAvoidingView, TouchableOpacity, ScrollView, Platform } from "react-native";
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
 import { useSelector } from 'react-redux';

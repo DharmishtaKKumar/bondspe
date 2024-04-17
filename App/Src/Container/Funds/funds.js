@@ -7,7 +7,8 @@
 
 
 import React, { Fragment, memo, useEffect, useState, useRef } from "react";
-import { View, Text, SafeAreaView, TouchableOpacity, FlatList, Platform } from "react-native";
+import { View, Text, TouchableOpacity, FlatList, Platform } from "react-native";
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 
 //manual imports

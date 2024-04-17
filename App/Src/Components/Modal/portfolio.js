@@ -56,11 +56,14 @@ export default function PortfolioModal(props) {
                         <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack]}>
                             Portfolio
                         </Text>
-                        <Icon name={'close'}
+
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => _goBack()}
-                            size={CONSTANTS.Width20}
-                            color={COLORS.BLACK}
-                            style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]} />
+                            style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.padding2, Styles.borderRadius38]}>
+                            <Icon name={'close'}
+                                size={CONSTANTS.Width20}
+                                color={COLORS.BLACK} />
+                        </TouchableOpacity>
                     </View>
 
                     <FlatList data={data}
@@ -95,7 +98,7 @@ export default function PortfolioModal(props) {
 
                 </View>
             </View>
-            
+
             <Toast position='bottom'
                 bottomOffset={20}
                 config={toastConfig}

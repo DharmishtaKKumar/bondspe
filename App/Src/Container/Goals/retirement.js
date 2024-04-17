@@ -7,7 +7,8 @@
 */
 
 import React, { useEffect, useState, useRef, Fragment } from "react";
-import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, ScrollView, Platform } from "react-native";
+import { View, Text, Image, KeyboardAvoidingView, ScrollView, Platform } from "react-native";
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 

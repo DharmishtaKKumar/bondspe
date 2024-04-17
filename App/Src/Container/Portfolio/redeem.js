@@ -8,7 +8,8 @@
 
 
 import React, { useState, useEffect, useRef } from 'react';
-import { View, Text, Image, TouchableOpacity, SafeAreaView, ScrollView, KeyboardAvoidingView, Platform, StatusBar } from 'react-native';
+import { View, Text, Image, TouchableOpacity, ScrollView, KeyboardAvoidingView, Platform, StatusBar } from 'react-native';
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 import { useIsFocused } from '@react-navigation/native';
@@ -441,7 +442,7 @@ export default function Redeem(props) {
                                                         setRedeemAmount(value);
                                                     }} />
                                                 :
-                                                <View style={[Styles.marginBottom18]}>
+                                                <View style={[Styles.height94]}>
                                                     <View style={[Styles.marginBottom8]}>
                                                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
                                                             Amount to redeem

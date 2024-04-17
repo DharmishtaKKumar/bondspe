@@ -11,7 +11,7 @@
 
 import React, { useEffect, useContext } from 'react';
 import { View, Text, TouchableOpacity, ImageBackground, Image, Platform } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import SafeAreaView from 'react-native-safe-area-view';
 import SplashScreen from 'react-native-splash-screen';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import { useNavigation } from '@react-navigation/native';
@@ -119,6 +119,6 @@ export default function Introduction() {
 
                 </View>
             </ImageBackground>
-        </SafeAreaView >
+        </SafeAreaView>
     )
 }

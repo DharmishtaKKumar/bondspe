@@ -7,7 +7,8 @@
 
 
 import React, { useEffect, useState, useRef } from "react";
-import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, StatusBar, Platform, TouchableOpacity } from "react-native";
+import { View, Text, ScrollView, KeyboardAvoidingView, StatusBar, Platform, TouchableOpacity } from "react-native";
+import SafeAreaView from 'react-native-safe-area-view';
 import Toast from "react-native-toast-message";
 import { useNavigation } from "@react-navigation/native";
 import { useIsFocused } from '@react-navigation/native';
@@ -216,7 +217,8 @@ export default function EditBank(props) {
 
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne]}>
+        <SafeAreaView style={[Styles.flexGrowOne]}
+            forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
             {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} /> */}
@@ -224,7 +226,7 @@ export default function EditBank(props) {
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
-                style={[Styles.backgroundColorMilkWhite, Styles.flexGrowOne]}>
+                style={[Styles.flexGrowOne]}>
 
 
                 <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>

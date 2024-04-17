@@ -8,7 +8,8 @@
 
 
 import React, { Fragment, useState, useEffect, useRef } from "react";
-import { View, Text, SafeAreaView, ScrollView, FlatList, TouchableOpacity, ActivityIndicator } from "react-native";
+import { View, Text, ScrollView, FlatList, TouchableOpacity, ActivityIndicator } from "react-native";
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 
 //manual imports 
@@ -212,7 +213,7 @@ export default function Support(props) {
                                                                     style={[Styles.transForm270]} />
 
                                                             </View>
-                                                            < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16]} />
+                                                            <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16]} />
                                                         </TouchableOpacity>
                                                     </View>
                                                 )

@@ -89,10 +89,11 @@ export default function NomineeOtp(props) {
                                 Enter OTP
                             </Text>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding4]}
                                 onPress={() => _goBack()}>
                                 <Icon name={'close'}
                                     size={CONSTANTS.Width20}
-                                    style={[Styles.backgroundColorTealishBlue, Styles.colorBlack, Styles.borderRadius38, Styles.padding4]} />
+                                    color={COLORS.BLACK} />
                             </TouchableOpacity>
                         </View>
 
