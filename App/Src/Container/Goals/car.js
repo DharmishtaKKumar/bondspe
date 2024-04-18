@@ -296,7 +296,8 @@ export default function CarGoal(props) {
                                             max={maxTenure}
                                             values={[tenure]}
                                             type={1}
-                                            sliderLength={CONSTANTS.Width295}
+                                            sliderLength={CONSTANTS.Width273}
+                                            extraFrontLine={true}
                                             step={1}
                                             showMinMaxLabel={true}
                                             minSuffices={'Yr'}

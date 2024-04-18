@@ -68,16 +68,16 @@ function InvestmentSummaryCard(props) {
                 <View style={[Styles.borderRadius16, Styles.backgroundColorWhite, Styles.padding16, Styles.marginHorizontal8, Styles.marginBottom8]}>
                     {/* returns */}
                     <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
-                        <View style={[Styles.row]}>
+                        <View style={[Styles.row, Styles.alignItemsCenter]}>
                             <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack,]}>
                                 Returns
                             </Text>
                             <Icon name={'returns-grow'}
                                 color={(Number(data?.returns_percentage) >= 0) ? COLORS.GREEN : COLORS.TOMATO_RED}
-                                style={[Styles.fontSize24, Styles.paddingLeft2]} />
+                                style={[Styles.fontSize24, Styles.paddingLeft2, (Number(data?.returns_percentage) < 0) && Styles.transForm90]} />
                         </View>
 
-                        <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.lineHeight24, { color: (data?.returns_amount_text >= '0') ? COLORS.GREEN : COLORS.TOMATO_RED }]}>
+                        <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.lineHeight24, { color: (data?.returns_amount >= 0) ? COLORS.GREEN : COLORS.TOMATO_RED }]}>
                             {data?.returns_amount_text}
                             <Text style={[(Number(data?.returns_percentage) >= 0) ? Styles.colorGreen : (Number(data?.returns_percentage) < 0) ? Styles.colorTomatoRed : Styles.colorBlack]}>
                                 {` (${data?.returns_percentage_text})`}

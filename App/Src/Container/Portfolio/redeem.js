@@ -442,52 +442,27 @@ export default function Redeem(props) {
                                                         setRedeemAmount(value);
                                                     }} />
                                                 :
-                                                <View style={[Styles.height94]}>
+                                                <View style={[ Styles.paddingBottom24]}>
                                                     <View style={[Styles.marginBottom8]}>
                                                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
                                                             Amount to redeem
                                                         </Text>
                                                     </View>
-                                                    <View style={[Styles.height48, Styles.borderWidth1, Styles.borderRadius12, Styles.paddingHorizontal16, Styles.borderColorBlue]}>
-                                                        <View style={[Styles.row, Styles.spaceBetween, Styles.flexOne]}>
-                                                            <Text style={[Styles.interMedium, Styles.alignSelfCenter, Styles.fontSize18, Styles.lineHeight20, Styles.colorBlack, Styles.marginRight8]}>
-                                                                ₹ {(redeemAmount)}
-                                                            </Text>
+                                                    <View style={[Styles.flexOne, Styles.height48, Styles.spaceBetween, Styles.row, Styles.alignItemsCenter, Styles.borderWidth1, Styles.borderRadius12, Styles.paddingHorizontal16, Styles.borderColorBlue]}>
+                                                        {/* <View style={[Styles.row, Styles.spaceBetween, Styles.flexOne]}> */}
+                                                        <Text style={[Styles.interMedium, Styles.alignSelfCenter, Styles.fontSize18, Styles.lineHeight20, Styles.colorBlack, Styles.marginRight8]}>
+                                                            ₹ {(redeemAmount)}
+                                                        </Text>
 
-                                                            <Text style={[Styles.poppinsRegular, Styles.alignSelfCenter, Styles.fontSize10, Styles.lineHeight22, Styles.colorLiteLightGrey]}>
-                                                                Approx. unit :{' '}
-                                                                <Text style={[Styles.poppinsRegular, Styles.alignSelfCenter, Styles.fontSize12, Styles.lineHeight22, Styles.colorBlack]}>
-                                                                    {data.units}
-                                                                </Text>
+                                                        <Text style={[Styles.poppinsRegular, Styles.alignSelfCenter, Styles.fontSize10, Styles.lineHeight22, Styles.colorLiteLightGrey]}>
+                                                            Approx. unit :{' '}
+                                                            <Text style={[Styles.poppinsRegular, Styles.alignSelfCenter, Styles.fontSize12, Styles.lineHeight22, Styles.colorBlack]}>
+                                                                {data.units}
                                                             </Text>
-                                                        </View>
+                                                        </Text>
+                                                        {/* </View> */}
                                                     </View>
                                                 </View>
-                                            // <AmountTextInput id={'redeemAmount'}
-                                            //     label={'Amount to redeem'}
-                                            //     placeHolder={'1,000'}
-                                            //     type={1}
-                                            //     value={redeemAmount}
-                                            //     autoCapitalize='none'
-                                            //     // focusId={focusId}
-                                            //     // editable={redeemAll == false}
-                                            //     // inputRef={redeemAmountRef}
-                                            //     placeholderTextColor={COLORS.LIGHT_GREY}
-                                            //     // returnKeyType={'done'}
-                                            //     // keyboardType={'number-pad'}
-                                            //     // secureTextEntry={false}
-                                            //     // autoCompleteType={'off'}
-                                            //     selectionColor={COLORS.GREY}
-                                            //     error={redeemAmountError}
-                                            //     maxLength={8}
-                                            //     approxInput={true}
-                                            //     approxValue={unit}
-                                            //     // onFocus={() => _onFocusAnimation('redeemAmount')}
-                                            //     // onEndEditing={() => _onBlurAnimation()}
-                                            //     // onChangeText={(value) => {
-                                            //     //     setRedeemAmount(value);
-                                            //     // }} 
-                                            //     />
                                         }
 
                                     </View>

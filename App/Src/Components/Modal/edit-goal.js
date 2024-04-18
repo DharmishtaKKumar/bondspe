@@ -220,7 +220,8 @@ export default function EditGoalModal(props) {
                                 <CustomerSlider min={minTenure}
                                     max={maxTenure}
                                     values={[tenure]}
-                                    sliderLength={CONSTANTS.Width328}
+                                    sliderLength={CONSTANTS.Width302}
+                                    extraFrontLine={true}
                                     step={1}
                                     showMinMaxLabel={true}
                                     minSuffices={'Yr'}

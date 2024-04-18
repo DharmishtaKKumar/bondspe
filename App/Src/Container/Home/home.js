@@ -99,9 +99,9 @@ export default function Home() {
     // get signup progress
     async function _signupProgress() {
         let update_signup_progress = await _getSignupProgress();
-        // if (update_signup_progress.data.kyc_data != undefined) {
-            setKycStatus(update_signup_progress.data.kyc_data?.is_kyc_compliant);
-        // }
+        if (update_signup_progress?.data?.kyc_data != undefined) {
+            setKycStatus(update_signup_progress?.data?.kyc_data?.is_kyc_compliant);
+        }
     }
 
     // handle goal navigation
@@ -199,7 +199,6 @@ export default function Home() {
             if (response.status_code == 200) {
                 let data = response.data;
                 let kyc_data = response.data.kyc;
-                console.log('kyc data', kyc_data);
                 // update variables
                 setFundList(data.fund_list);
                 setGoalList(data.goal);
@@ -215,7 +214,6 @@ export default function Home() {
                 // update kyc-status if it's not empty
                 if (Object.keys(kyc_data).length != 0) {
                     setKycData(kyc_data);
-                    console.log('setKycData', kycData);
                 };
 
                 // update notification-count to redux

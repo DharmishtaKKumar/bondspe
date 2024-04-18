@@ -11,7 +11,7 @@ import { View, Image, Text } from 'react-native'
 import MultiSlider from "@ptomasroos/react-native-multi-slider";
 
 // manual imports
-import { Styles } from "../../../Theme";
+import { CONSTANTS, Styles } from "../../../Theme";
 
 
 
@@ -32,7 +32,7 @@ function Slider(props) {
     // custom marker of slider
     const CustomMarker = () => {
         return (
-            <View style={[Styles.heightWidth24, (props.max == props.values) && Styles.marginRight44]}>
+            <View style={[Styles.heightWidth24]}>
                 <Image source={require('../../../Assets/images/knob.png')}
                     defaultSource={require('../../../Assets/images/knob.png')}
                     style={[{ height: '100%', width: '100%' }]}
@@ -43,23 +43,33 @@ function Slider(props) {
 
     return (
         <View style={[Styles.marginTop16]}>
-            <MultiSlider min={props.min}
-                max={props.max}
-                values={props.values}
-                sliderLength={props.sliderLength}
-                allowOverlap={true}
-                isMarkersSeparated={false}
-                trackStyle={[Styles.height2]}
-                selectedStyle={[Styles.backgroundColorBlue]}
-                unselectedStyle={[Styles.backgroundColorPeriwinkle]}
-                step={props.step}
-                markerOffsetY={12}
-                markerOffsetX={24}
-                containerStyle={[Styles.height34]}
-                markerContainerStyle={[Styles.heightWidth24]}
-                customMarker={CustomMarker}
-                onValuesChangeFinish={_handleSlider}
-                onValuesChange={_handleOnChange} />
+            <View style={[Styles.rowCenter]}>
+                {
+                    (props.extraFrontLine) &&
+                    <View style={[Styles.height2, Styles.backgroundColorBlue, { width: CONSTANTS.Width24, top: CONSTANTS.Width0, right: 0 }]} />
+                }
+                <MultiSlider min={props.min}
+                    max={props.max}
+                    values={props.values}
+                    sliderLength={props.sliderLength}
+                    allowOverlap={true}
+                    isMarkersSeparated={false}
+                    trackStyle={[Styles.height2]}
+                    selectedStyle={[Styles.backgroundColorBlue]}
+                    unselectedStyle={[Styles.backgroundColorPeriwinkle]}
+                    step={props.step}
+                    markerOffsetY={12}
+                    markerOffsetX={(props.extraLine) && 24}
+                    containerStyle={[Styles.height34]}
+                    markerContainerStyle={[Styles.heightWidth24]}
+                    customMarker={CustomMarker}
+                    onValuesChangeFinish={_handleSlider}
+                    onValuesChange={_handleOnChange} />
+                {
+                    (props.extraBackLine) &&
+                    <View style={[Styles.height2, Styles.backgroundColorPeriwinkle, Styles.position, { width: CONSTANTS.Width24, top: CONSTANTS.Width16, right: 2 }]} />
+                }
+            </View>
 
             {/* min-max label */}
             {
