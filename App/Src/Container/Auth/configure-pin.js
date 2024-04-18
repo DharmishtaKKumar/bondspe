@@ -9,7 +9,7 @@
 
 import React, { useState, useEffect, useContext, useRef, createRef } from 'react';
 import { KeyboardAvoidingView, ScrollView, View, Keyboard, Platform } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from '@react-navigation/native';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Toast from 'react-native-toast-message';
@@ -311,6 +311,6 @@ export default function ConfigurePin(props) {
                         onPress={() => _handleConfirm()} />
                 </View>
             </KeyboardAvoidingView>
-        </SafeAreaView >
+        </SafeAreaView>
     )
 }

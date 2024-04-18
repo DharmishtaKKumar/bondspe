@@ -9,7 +9,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import SafeAreaView from 'react-native-safe-area-view';
 import SplashScreen from "react-native-splash-screen";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
@@ -279,6 +279,6 @@ export default function Signup(props) {
                     </View>
                 </View>
             </KeyboardAvoidingView>
-        </SafeAreaView >
+        </SafeAreaView>
     )
 }

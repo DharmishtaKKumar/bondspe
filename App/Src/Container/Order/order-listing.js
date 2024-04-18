@@ -268,7 +268,7 @@ export default function OrdersListing(props) {
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _closeFilterModal(true)}
                                 disabled={loader}
-                                style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
+                                style={[Styles.borderRadius16, Styles.row, Styles.alignItemsCenter, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
                                 <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
                                     Filter
                                 </Text>

@@ -11,7 +11,7 @@ import { View, Text, Modal, TouchableWithoutFeedback, FlatList, TouchableOpacity
 import Toast from "react-native-toast-message";
 
 //manual imports 
-import { Styles, CONSTANTS } from "../../../Theme";
+import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { FilterChip } from "../Chip";
 import { PrimaryButton, SecondaryButton } from "../Button";
 import { toastConfig } from "../../../Navigator/route";
@@ -111,10 +111,11 @@ export default function HoldingsFilterModal(props) {
                             Filter
                         </Text>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding4]}
                             onPress={() => _goBack()}>
                             <Icon name={'close'}
                                 size={CONSTANTS.Width20}
-                                style={[Styles.backgroundColorTealishBlue, Styles.colorBlack, Styles.borderRadius38, Styles.padding4]} />
+                                color={COLORS.BLACK} />
                         </TouchableOpacity>
                     </View>
 

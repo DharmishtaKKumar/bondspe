@@ -8,7 +8,8 @@
 */
 
 import React, { useState, useRef, useEffect } from 'react';
-import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, Platform } from 'react-native';
+import { View, KeyboardAvoidingView, ScrollView, Platform } from 'react-native';
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
 
@@ -98,8 +99,10 @@ export default function VerifyPan(props) {
                 setPanNumberError('Your PAN is valid');
                 let update_signup_progress = await _getSignupProgress();
 
-                navigation.replace('kycSummary', { status: response.data.is_kyc_compliant , 
-                panNum: response.data.pan});
+                navigation.replace('kycSummary', {
+                    status: response.data.is_kyc_compliant,
+                    panNum: response.data.pan
+                });
 
             } else if (response.status_code == 400) {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -172,6 +175,6 @@ export default function VerifyPan(props) {
                         onPress={_handleVerifyPan} />
                 </View>
             </KeyboardAvoidingView>
-        </SafeAreaView >
+        </SafeAreaView>
     )
 }

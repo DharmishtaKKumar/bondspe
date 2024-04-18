@@ -79,9 +79,9 @@ export default function OrderStatusModal(props) {
             visible={visible}>
             <View style={[Styles.flexOne, Styles.center, Styles.backgroundColorBlur]}>
                 <View style={[Styles.width360, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.position, Styles.bottom0, Styles.backgroundColorWhite]}>
-                    <ImageBackground
+                    <ImageBackground imageStyle={[Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}
                         source={require('../../../Assets/images/success_modal_bg.png')}
-                        style={[Styles.padding16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
+                        style={[Styles.padding16]}>
                         <View style={[Styles.center]}>
                             <Image source={image}
                                 resizeMode="contain"

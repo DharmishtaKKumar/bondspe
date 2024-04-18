@@ -21,6 +21,7 @@ import CodePush from 'react-native-code-push';
 import * as Sentry from "@sentry/react-native";
 import { OneSignal } from 'react-native-onesignal';
 import Config from 'react-native-config';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import crashlytics from '@react-native-firebase/crashlytics';
 
 // manual import
@@ -905,32 +906,34 @@ export default function App() {
 
     return (
         <ReduxProvider store={Store}>
-            <AuthContext.Provider value={authContext}>
-                <NavigationContainer>
-                    {
-                        state.isLoading == false && (
-                            (state.appInstallationStatus == null) ?
-                                <Introduction />
-                                :
-                                (state.isUpdation == true) ?
-                                    <Updation />
+            <SafeAreaProvider>
+                <AuthContext.Provider value={authContext}>
+                    <NavigationContainer>
+                        {
+                            state.isLoading == false && (
+                                (state.appInstallationStatus == null) ?
+                                    <Introduction />
                                     :
-                                    (state.unlock == true) ?
-                                        (state.userToken == null) ?
-                                            <Login />
-                                            :
-                                            <Unlock />
+                                    (state.isUpdation == true) ?
+                                        <Updation />
                                         :
-                                        <SingIn />
-                        )
-                    }
-                </NavigationContainer>
-                <Toast position='bottom'
-                    bottomOffset={20}
-                    config={toastConfig}
-                    autoHide={true}
-                    onPress={() => Toast.hide()} />
-            </AuthContext.Provider>
+                                        (state.unlock == true) ?
+                                            (state.userToken == null) ?
+                                                <Login />
+                                                :
+                                                <Unlock />
+                                            :
+                                            <SingIn />
+                            )
+                        }
+                    </NavigationContainer>
+                    <Toast position='bottom'
+                        bottomOffset={20}
+                        config={toastConfig}
+                        autoHide={true}
+                        onPress={() => Toast.hide()} />
+                </AuthContext.Provider>
+            </SafeAreaProvider>
         </ReduxProvider>
     )
 }

@@ -9,7 +9,8 @@
 */
 
 import React, { useState, useRef, useEffect, Fragment } from 'react';
-import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, Linking, TouchableOpacity, Text, Platform, Keyboard } from 'react-native';
+import { View, KeyboardAvoidingView, ScrollView, Linking, TouchableOpacity, Text, Platform, Keyboard } from 'react-native';
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import { useSelector } from 'react-redux';
 import Toast from 'react-native-toast-message';
@@ -893,7 +894,7 @@ export default function PersonalDetails(props) {
                                                 editable={true}
                                                 inputRef={aadhaarNumberRef}
                                                 placeholderTextColor={COLORS.LAVENDER_GREY}
-                                                returnKeyType={'next'}
+                                                returnKeyType={'done'}
                                                 keyboardType={'number-pad'}
                                                 secureTextEntry={false}
                                                 autoCompleteType={'off'}
@@ -1051,7 +1052,7 @@ export default function PersonalDetails(props) {
                                     editable={true}
                                     inputRef={incomeRef}
                                     placeholderTextColor={COLORS.LIGHT_GREY}
-                                    returnKeyType={'next'}
+                                    returnKeyType={'done'}
                                     keyboardType={'number-pad'}
                                     secureTextEntry={false}
                                     autoCompleteType={'off'}
@@ -1158,6 +1159,6 @@ export default function PersonalDetails(props) {
                         onClose={_onCloseModal} />
                 }
             </KeyboardAvoidingView>
-        </SafeAreaView >
+        </SafeAreaView>
     )
 }

@@ -7,7 +7,8 @@
  */
 
 import React, { useRef, useState, useEffect, Fragment } from "react";
-import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, SafeAreaView, BackHandler } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, BackHandler } from 'react-native';
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { Camera, useCameraDevice, useCameraFormat, videoQuality } from 'react-native-vision-camera';
 import Toast from "react-native-toast-message";

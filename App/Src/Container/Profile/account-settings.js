@@ -9,7 +9,7 @@
 
 
 import React, { useEffect, useState, createRef } from "react";
-import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, Keyboard } from "react-native";
+import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, Keyboard, Platform } from "react-native";
 import Toast from "react-native-toast-message";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import * as LocalAuthentication from 'expo-local-authentication';

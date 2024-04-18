@@ -8,7 +8,8 @@
 */
 
 import React, { useState, createRef } from "react";
-import { View, SafeAreaView } from "react-native";
+import { View } from "react-native";
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import { WebView } from "react-native-webview";
 import Toast from "react-native-toast-message";

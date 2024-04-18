@@ -9,7 +9,8 @@
 
 
 import React, { useState, useEffect } from "react";
-import { View, Text, Image, SafeAreaView, ScrollView, FlatList } from "react-native";
+import { View, Text, Image, ScrollView, FlatList } from "react-native";
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { useSelector } from 'react-redux';
 

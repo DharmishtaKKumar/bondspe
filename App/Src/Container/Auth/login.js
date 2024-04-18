@@ -9,7 +9,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
-import { SafeAreaView } from 'react-native-safe-area-context';
+import SafeAreaView from 'react-native-safe-area-view';
 import SplashScreen from 'react-native-splash-screen';
 import Toast from 'react-native-toast-message';
 import NetInfo from '@react-native-community/netinfo';
@@ -224,6 +224,6 @@ export default function Login(props) {
                 config={toastConfig}
                 autoHide={true}
                 onPress={() => Toast.hide()} /> */}
-        </SafeAreaView >
+        </SafeAreaView>
     )
 }

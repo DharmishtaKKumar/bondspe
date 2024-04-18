@@ -8,7 +8,8 @@
 
 
 import React, { useState, useEffect, useRef } from "react";
-import { View, Text, SafeAreaView, TouchableOpacity, KeyboardAvoidingView, ScrollView, Platform, Keyboard, StatusBar } from "react-native";
+import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Platform, Keyboard, StatusBar } from "react-native";
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
 import { useIsFocused } from '@react-navigation/native';
@@ -162,10 +163,11 @@ export default function CreateTicket(props) {
                                     {queryType.title}
                                 </Text>
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    onPress={() => _close()}>
+                                    onPress={() => _close()}
+                                    style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2]}>
                                     <Icon name={'close'}
                                         size={CONSTANTS.Width20}
-                                        style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2, Styles.colorBlack]} />
+                                        color={COLORS.BLACK} />
                                 </TouchableOpacity>
 
                             </View>
@@ -230,6 +232,6 @@ export default function CreateTicket(props) {
                 </View>
 
             </KeyboardAvoidingView>
-        </SafeAreaView >
+        </SafeAreaView>
     )
 }
