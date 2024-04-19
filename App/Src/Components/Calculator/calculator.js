@@ -461,8 +461,9 @@ function Calculator(props) {
                             max={40}
                             values={(selectedTab == 0) ? [sipTenure] : [lumpsumTenure]}
                             type={2}
-                            sliderLength={(props.type == 3) ? CONSTANTS.Width327 : CONSTANTS.Width273}
-                            extraFrontLine={(props.type != 3) && true}
+                            sliderLength={((props.type == 3)) ? CONSTANTS.Width302 : CONSTANTS.Width273}
+                            extraFrontLine={(props.type == (3) || (props.type == 2) || (props.type == 1)) && true}
+                            // extraBackLine={(props.type != 3) && true}
                             step={1}
                             onValuesChange={(value) => _handleSlider(value, 2)}
                             onValueVaries={(varies) => _handleChangeValue(varies, 2)} />

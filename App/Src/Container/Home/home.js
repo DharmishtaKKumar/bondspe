@@ -83,8 +83,8 @@ export default function Home() {
         Orientation.lockToPortrait();   // lock App orientation to portrait mode 
         _handleWelcomeModal();
         const unsubscribe = NetInfo.addEventListener(state => {
-            if (!state.isInternetReachable) {
-                navigation.navigate('connectivityError', { type: 3 });
+            if (state.isInternetReachable == false) {
+                navigation.navigate('connectivityErrorHome', { type: 3 });
             }
         });
         return unsubscribe;
@@ -214,6 +214,7 @@ export default function Home() {
                 // update kyc-status if it's not empty
                 if (Object.keys(kyc_data).length != 0) {
                     setKycData(kyc_data);
+                    console.log('kyc data', kycData, kyc_data);
                 };
 
                 // update notification-count to redux
@@ -507,7 +508,8 @@ export default function Home() {
 
                             {/* kyc status */}
                             {   // 0 : YET_TO_START   1: PENDING    2: E-sign    3:KYC_REJECTED     4: KYC-Submitted      5: Completed
-                                (kycData.status == 0 || kycData.status == 1) &&
+                                // (kycData.status == 0 || kycData.status == 1) &&
+                                (kycData.status == 0) &&
                                 <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
                                     <KYCCard
                                         onPress={_handleKyc} />

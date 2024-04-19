@@ -88,7 +88,7 @@ export default function NotificationCard(props) {
                         <View style={[Styles.alignItemsCenter, Styles.paddingTop156, Styles.marginTop32]}>
                             <EmptyScreen
                                 image={require("../../../Assets/images/empty_screen.png")}
-                                title={"No result found !"}
+                                title={"No result found"}
                                 message={"You have no notifications"} />
                         </View>
                     )

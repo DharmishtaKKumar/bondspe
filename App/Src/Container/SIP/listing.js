@@ -378,7 +378,7 @@ export default function Listing() {
                                             <View style={[Styles.flexOne]}>
                                                 <EmptyScreen
                                                     image={require("../../../Assets/images/empty_screen.png")}
-                                                    title={"No result found !"}
+                                                    title={"No result found"}
                                                     message={"You haven't placed any active SIP"} />
                                             </View>
                                         )
@@ -420,7 +420,7 @@ export default function Listing() {
                                                 <View style={[Styles.flexOne]}>
                                                     <EmptyScreen
                                                         image={require("../../../Assets/images/empty_screen.png")}
-                                                        title={"No result found !"}
+                                                        title={"No result found"}
                                                         message={"You don't have any executed SIP"} />
                                                 </View>
                                             )
@@ -462,7 +462,7 @@ export default function Listing() {
                                                     <View style={[Styles.flexOne]}>
                                                         <EmptyScreen
                                                             image={require("../../../Assets/images/empty_screen.png")}
-                                                            title={"No result found !"}
+                                                            title={"No result found"}
                                                             message={"You haven't cancelled any SIP"} />
                                                     </View>
                                                 )

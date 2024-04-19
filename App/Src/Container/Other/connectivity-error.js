@@ -6,7 +6,7 @@
 */
 
 import React, { useState, useEffect, useContext } from "react";
-import { View, Text, SafeAreaView, TouchableOpacity, ActivityIndicator, Image, BackHandler } from "react-native";
+import { View, Text, SafeAreaView, ActivityIndicator, Image, BackHandler } from "react-native";
 import NetInfo from "@react-native-community/netinfo";
 import { useNavigation, StackActions } from "@react-navigation/native";
 
@@ -80,9 +80,10 @@ export default function ConnectivityError(props) {
         //     unlock(refresh_token);
         //     navigation.push('unlockRouter');
         // }, 200);
-        navigation.popToTop();
-        Store.dispatch({ type: 'SIGN_IN', payload: null });
         unlock();
+        // navigation.popToTop();
+        // Store.dispatch({ type: 'SIGN_IN', payload: null });
+      
     };
 
     function _navigateToLogin() {
@@ -106,11 +107,6 @@ export default function ConnectivityError(props) {
                     </View>
                 </View>
 
-
-                {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                    disabled={loading}
-                    onPress={() => { _tryAgain() }}
-                    style={[Styles.backgroundColorBlue, Styles.center, Styles.padding16, Styles.marginTop16]}> */}
                 {
                     loading ?
                         <ActivityIndicator color={COLORS.WHITE} size={'small'} />
@@ -121,7 +117,6 @@ export default function ConnectivityError(props) {
                                 onPress={() => _tryAgain()} />
                         </View>
                 }
-                {/* // </TouchableOpacity> */}
 
             </View>
         </SafeAreaView >
