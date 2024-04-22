@@ -270,7 +270,7 @@ export default function RiskAssessment(props) {
                                                 itemid={(item.question_type != 2) && 'answer_id'}
                                                 selectedItem={selected_item}
                                                 wrapperStyle={[Styles.marginTop4]}
-                                                itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
+                                                itemStyle={[, Styles.Width134, Styles.marginTop8, Styles.marginBottom8]}
                                                 textStyle={[Styles.interMedium]}
                                                 onSelectItem={_handleSelectRiskStatus} />
                                             {

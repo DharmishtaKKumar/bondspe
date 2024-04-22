@@ -301,7 +301,7 @@ export default function PersonalFinance() {
                                                 itemid={(item.question_type != 2) && 'answer_id'}
                                                 selectedItem={selected_item}
                                                 wrapperStyle={[Styles.marginTop4]}
-                                                itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
+                                                itemStyle={[Styles.marginTop8, Styles.marginBottom8, Styles.Width134]}
                                                 textStyle={[Styles.interMedium]}
                                                 onSelectItem={_handleSelectAnswers} />
 

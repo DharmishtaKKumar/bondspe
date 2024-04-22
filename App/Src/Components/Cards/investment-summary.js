@@ -72,9 +72,18 @@ function InvestmentSummaryCard(props) {
                             <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack,]}>
                                 Returns
                             </Text>
-                            <Icon name={'returns-grow'}
-                                color={(Number(data?.returns_percentage) >= 0) ? COLORS.GREEN : COLORS.TOMATO_RED}
-                                style={[Styles.fontSize24, Styles.paddingLeft2, (Number(data?.returns_percentage) < 0) && Styles.transForm90]} />
+
+                            {
+                                (Number(data?.returns_percentage) > 0) ?
+
+                                    <Icon name={'returns-grow'}
+                                        color={(Number(data?.returns_percentage) >= 0) ? COLORS.GREEN : COLORS.TOMATO_RED}
+                                        style={[Styles.fontSize24, Styles.paddingLeft2]} />
+                                    :
+                                    <Icon name={'returns-down'}
+                                        color={(Number(data?.returns_percentage) >= 0) ? COLORS.GREEN : COLORS.TOMATO_RED}
+                                        style={[Styles.fontSize24, Styles.paddingLeft2]} />
+                            }
                         </View>
 
                         <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.lineHeight24, { color: (data?.returns_amount >= 0) ? COLORS.GREEN : COLORS.TOMATO_RED }]}>
