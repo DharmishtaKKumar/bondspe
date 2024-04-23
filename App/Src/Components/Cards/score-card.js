@@ -8,10 +8,10 @@
 */
 
 import React, { memo, useEffect, useState } from 'react';
-import { TouchableOpacity, View, ImageBackground, Text } from 'react-native';
+import { TouchableOpacity, View, Text } from 'react-native';
 
 // manual import
-import { COLORS, CONSTANTS, Styles } from '../../../Theme';
+import { CONSTANTS, Styles } from '../../../Theme';
 
 // const DATA = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 

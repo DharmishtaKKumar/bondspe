@@ -2,7 +2,7 @@
 /* File : listing.js
  * Description : listing file
  *  Author URI : https://evoqins.com
- * Integrations :@react-navigation/native,
+ * Integrations :@react-navigation/native,react-native-toast-message
  * Version : v1.1
 */
 
@@ -188,7 +188,7 @@ export default function Listing() {
         }
         try {
             let response = await Service(get, api, params);
-          
+
             if (response.status_code == 200) {
                 let active_data = response.data.sips;
                 let merged_active_data = activeSipData.concat(...active_data);

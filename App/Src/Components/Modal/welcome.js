@@ -9,12 +9,12 @@
 */
 
 import React, { useState } from "react";
-import { View, Text, Modal, Image,TouchableWithoutFeedback } from 'react-native';
+import { View, Text, Modal, Image, TouchableWithoutFeedback } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import Toast from "react-native-toast-message";
 
 // manual import
-import { CONSTANTS, Styles } from "../../../Theme";
+import { Styles } from "../../../Theme";
 import { PrimaryButton } from "../Button";
 import { toastConfig } from "../../../Navigator/route";
 
@@ -36,7 +36,7 @@ export default function WelcomeModal(props) {
                 <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur, Styles.center]} />
             </TouchableWithoutFeedback>
 
-            <View style={[Styles.flexGrowOne,Styles.alignItemsCenter,Styles.backgroundColorBlur]}>
+            <View style={[Styles.flexGrowOne, Styles.alignItemsCenter, Styles.backgroundColorBlur]}>
                 <LinearGradient locations={[0.4, 1]}
                     useAngle={true}
                     angle={180}
@@ -75,7 +75,7 @@ export default function WelcomeModal(props) {
                     </View>
                 </LinearGradient>
             </View>
-            
+
             <Toast position='bottom'
                 bottomOffset={20}
                 config={toastConfig}

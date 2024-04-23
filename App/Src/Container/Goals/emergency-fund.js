@@ -74,7 +74,6 @@ export default function EmergencyFund(props) {
     const [apiLoading, setApiLoading] = useState(false);
     const [minTenure, setMinTenure] = useState(1);
     const [maxTenure, setMaxTenure] = useState(25);
-    // const [sip, setSip] = useState('');
 
     // initial get data
     useEffect(() => {

@@ -3,7 +3,7 @@
 /* File : account-settings.js
  * Description :  account-settings screen
  *  Author URI : https://evoqins.com
- * Integrations :react-native-toast-message,react-native-encrypted-storage
+ * Integrations :react-native-toast-message,react-native-encrypted-storage, react-native-onesignal
  * Version : v1.1
 */
 

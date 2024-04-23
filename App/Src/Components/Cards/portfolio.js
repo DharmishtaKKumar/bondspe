@@ -3,7 +3,7 @@
     File: portfolio.js
     Description: portfolio card file
     Author URI : https://evoqins.com
-    Integration: NA
+    Integration: @react-navigation/native
     Version: V1.1
 */
 

@@ -3,7 +3,7 @@
  * File : self-evaluation.js
  * Description : Rate the customer risk score by customer themselves
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations :@react-navigation/native,react-native-toast-message
  * Version : v1.1
 */
 

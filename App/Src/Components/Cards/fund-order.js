@@ -9,16 +9,13 @@
 
 import React, { useState, useEffect } from "react";
 import { View, Text, Image } from "react-native";
-import { useNavigation } from "@react-navigation/native";
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 
 export default function FundOrderCard(props) {
 
-    //navigation 
-    const navigation = useNavigation();
-
+  
     //useState variables
     const [data, setData] = useState(props.data);
 

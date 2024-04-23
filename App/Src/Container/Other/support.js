@@ -2,7 +2,7 @@
 /* File : support.js
  * Description : support file
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations :@react-navigation/native
  * Version : v1.1
 */
 

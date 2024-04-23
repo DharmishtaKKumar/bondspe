@@ -3,7 +3,7 @@
     File: cancel-SIP.js
     Description: cancel sip modal
     Author URI : https://evoqins.com
-    Integration: NA
+    Integration: @react-navigation/native, react-native-toast-message
     Version: V1.1
 */
 

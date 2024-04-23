@@ -7,22 +7,18 @@
     Version: V1.1
 */
 
-
 import React, { useState } from 'react';
 import { View, Text, Image } from 'react-native';
 import { _formatToRupees } from '../../../Helper';
 
-
 // manual import
 import { Styles } from '../../../Theme';
-
 
 export default function InvestmentDetailCard(props) {
 
     // uesState variable
     const [data, setData] = useState(props.data);
     const [type, setType] = useState(props.type);
-
 
 
     // INLINE COMPONENT for the card details

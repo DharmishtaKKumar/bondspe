@@ -6,7 +6,7 @@
     Version:V1.1
 */
 
-import React, { useState } from 'react';
+import React from 'react';
 import { Text, View } from 'react-native';
 
 //manual imports
@@ -15,9 +15,6 @@ import { _getAge } from '../../../Helper';
 
 export default function NomineeDetailCard(props) {
 
-    const [data, setData] = useState(props.data);
-
-    
     return (
         <View style={[Styles.marginHorizontal16, Styles.marginTop16, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
             <View style={[Styles.row]}>

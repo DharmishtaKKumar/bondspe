@@ -17,7 +17,6 @@ import { EmptyScreen } from '../EmptyScreen';
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 
 
-
 export default function NotificationCard(props) {
 
     // useState variables`

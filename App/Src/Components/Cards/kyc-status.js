@@ -13,7 +13,6 @@ import { TouchableOpacity, View, Text, ActivityIndicator } from 'react-native';
 // manual import
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 
-
 export default function KYCStatusCard(props) {
     // useState variable
     const [type, setType] = useState(props.type);

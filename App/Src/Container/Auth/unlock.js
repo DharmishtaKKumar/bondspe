@@ -132,8 +132,11 @@ export default function Unlock(props) {
 
     // Function - update user profile details with API call
     async function _updateProfileData() {
+        setLoading(true);
         let profile_details = await _getProfile();
-        signIn();
+        if (profile_details.status_code == 200) {
+            signIn();
+        }
     };
 
     // validation function

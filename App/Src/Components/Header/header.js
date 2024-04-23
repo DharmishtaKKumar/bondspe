@@ -4,7 +4,7 @@
  *   File : header-tab.js
  *   Author URI : https://evoqins.com
  *   Description : header tab file for app
- *   Integrations :
+ *   Integrations :react-redux, @react-navigation/native
  *   Version : v1.1
  */
 

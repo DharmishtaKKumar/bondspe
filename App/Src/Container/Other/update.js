@@ -2,7 +2,7 @@
  *   File : update.js
  *   Author URI : https://evoqins.com
  *   Description : update screen 
- *   Integrations : Nil
+ *   Integrations : @react-navigation/native
  *   Version : v1.1
  */
 

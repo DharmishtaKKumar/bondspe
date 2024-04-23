@@ -3,7 +3,7 @@
     File: calculator.js
     Description: card component for calculator
     Author URI : https://evoqins.com
-    Integration: NA
+    Integration: @react-navigation/native
     Version: V1.1
 */
 
@@ -626,9 +626,14 @@ function Calculator(props) {
                             </Text>
                         </View>
 
-                        <View style={[Styles.height40, Styles.fullWidth, Styles.borderRadius12, Styles.backgroundColorMantis, Styles.marginTop8]}>
+                        {/* <View style={[Styles.height40, Styles.fullWidth, Styles.borderRadius12, Styles.backgroundColorMantis, Styles.marginTop8]}>
                             <View style={[Styles.height40, Styles.backgroundColorBlue, Styles.borderTopLeftRadius12, Styles.borderBottomLeftRadius12, (investAmountPercent >= 99 || totalAmount == 0) && [Styles.borderTopRightRadius12, Styles.borderBottomRightRadius12], { width: investAmountPercent + '%' }]}>
                             </View>
+                        </View> */}
+
+                        <View style={[Styles.row, Styles.height40, Styles.fullWidth, Styles.borderRadius12]}>
+                            <View style={[Styles.backgroundColorBlue, Styles.paddingRight14, Styles.borderTopLeftRadius12, Styles.borderBottomLeftRadius12, { width: investAmountPercent + '%' }]} />
+                            <View style={[Styles.backgroundColorMantis, Styles.borderBottomRightRadius12, Styles.borderTopRightRadius12, { width: 100 - investAmountPercent + '%' }]} />
                         </View>
 
                         <View style={[Styles.row, Styles.marginTop16]}>

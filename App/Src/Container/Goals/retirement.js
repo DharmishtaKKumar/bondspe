@@ -52,7 +52,6 @@ export default function Retirement(props) {
 
     // useRef variables 
     const navigation = useNavigation();
-    const retirementRef = useRef();
     const lumpsumAmountRef = useRef();
 
     const [goalId, setGoalId] = useState(props.route.params.goal_id);
@@ -72,7 +71,6 @@ export default function Retirement(props) {
     const [retirementAge, setRetirementAge] = useState('');
     const [expense, setExpense] = useState('');
     const [adminConfigData, setAdminConfigData] = useState('');
-    const [userConfigured, setUserConfigured] = useState('');
 
 
 

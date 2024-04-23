@@ -3,7 +3,7 @@
  * File : risk-assessment.js
  * Description : Risk profiling of the individual
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations :@react-navigation/native, react-native-toast-message
  * Version : v1.1
 */
 

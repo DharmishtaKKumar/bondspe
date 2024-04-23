@@ -1,7 +1,7 @@
 /* File : connectivity-error.js
  * Description : internet connection file
  *  Author URI : https://evoqins.com
- * Integrations :react-native-community/netinfo
+ * Integrations :react-native-community/netinfo, @react-navigation/native
  * Version : v1.1
 */
 

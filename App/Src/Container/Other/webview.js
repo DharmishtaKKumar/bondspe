@@ -3,7 +3,7 @@
  * File : webview.js
 *  Author URI : https://evoqins.com
  * Description : Common webview file
- * Integrations :@react-navigation/native,react-native-webview
+ * Integrations :@react-navigation/native,react-native-webview, react-native-toast-message
  * Version : v1.1
 */
 

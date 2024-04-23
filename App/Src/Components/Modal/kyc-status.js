@@ -2,7 +2,7 @@
  *   File : kyc-status.js
  *   Author URI : https://evoqins.com
  *   Description : kyc-status modal
- *   Integrations : react-native-toast-message
+ *   Integrations : react-native-toast-message, @react-navigation/native
  *   Version : v1.1
  */
 

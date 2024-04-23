@@ -98,9 +98,10 @@ export default function Home() {
 
     // get signup progress
     async function _signupProgress() {
+        setPageLoadingStatus(true);
         let update_signup_progress = await _getSignupProgress();
-        if (update_signup_progress?.data?.kyc_data != undefined) {
-            setKycStatus(update_signup_progress?.data?.kyc_data?.is_kyc_compliant);
+        if (update_signup_progress.status_code == 200) {
+            setKycStatus(update_signup_progress.data.kyc_data.is_kyc_compliant);
         }
     }
 
@@ -195,7 +196,7 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
-            // console.log('response home', response);
+            console.log('response home', response);
             if (response.status_code == 200) {
                 let data = response.data;
                 let kyc_data = response.data.kyc;

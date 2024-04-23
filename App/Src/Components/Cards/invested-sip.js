@@ -14,8 +14,6 @@ import { useNavigation } from "@react-navigation/native";
 //manual imports 
 import { Styles } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../Button";
-import { CancelSIPModal } from "../Modal";
-import { Dropdown } from "../FormElement";
 
 export default function InvestedSipCard(props) {
 
@@ -25,7 +23,6 @@ export default function InvestedSipCard(props) {
     //useState variables
     const [data, setData] = useState(props.data);
     const [apiLoading, setApiLoading] = useState(false);
-    const [cancelSipmodal, setCancelSipmodal] = useState(false);
 
 
     // handle on cancel sip

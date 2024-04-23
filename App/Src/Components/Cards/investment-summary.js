@@ -3,7 +3,7 @@
     File: investment-summary.js
     Description: investment summary card component
     Author URL: https://evoqins.com
-    Integration: NA
+    Integration: react-native-linear-gradient
     Version:V1.1
 */
 
@@ -28,7 +28,6 @@ function InvestmentSummaryCard(props) {
 
 
     return (
-
         <Fragment>
 
             <LinearGradient colors={['#1A2B75', '#1C359F']}

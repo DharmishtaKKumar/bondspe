@@ -6,7 +6,7 @@
     Version:V1.1
 */
 
-import React, { createRef, useEffect, useRef, useState, memo } from 'react';
+import React, { useEffect, useRef, useState, memo } from 'react';
 import { View, Text, TextInput, TouchableOpacity, Keyboard } from 'react-native';
 
 // Manual import

@@ -14,7 +14,6 @@ import MultiSlider from "@ptomasroos/react-native-multi-slider";
 import { CONSTANTS, Styles } from "../../../Theme";
 
 
-
 export default memo(Slider);
 function Slider(props) {
 

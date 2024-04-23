@@ -7,12 +7,11 @@
 */
 
 import React, { useState, useEffect } from "react";
-import { View, Text, Modal, TouchableWithoutFeedback, FlatList, ScrollView, TouchableOpacity } from "react-native";
+import { View, Text, Modal, TouchableWithoutFeedback, FlatList, TouchableOpacity } from "react-native";
 import Toast from "react-native-toast-message";
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import constants from "../../../Theme/constants";
 import { toastConfig } from "../../../Navigator/route";
 
 export default function PortfolioModal(props) {

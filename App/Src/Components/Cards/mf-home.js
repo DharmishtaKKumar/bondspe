@@ -3,7 +3,7 @@
     File: mf-home.js
     Description:  mf categories card component
     Author URL: https://evoqins.com
-    Integration: NA
+    Integration: @react-navigation/native
     Version:V1.1
 */
 
