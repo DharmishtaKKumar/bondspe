@@ -2,7 +2,7 @@
 /* File : create-ticket.js
  * Description : create ticket file
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations :@react-navigation/native, react-native-toast-message,@react-navigation/native
  * Version : v1.1
 */
 

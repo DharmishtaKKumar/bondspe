@@ -233,7 +233,10 @@ function Tabs() {
 function Login() {
     return (
 
-        <Stack.Navigator headerShown='none'>
+        <Stack.Navigator headerShown='none'
+            screenOptions={{
+                gestureEnabled: false
+            }}>
             <Stack.Screen name='login'
                 component={login}
                 options={{
@@ -245,7 +248,6 @@ function Login() {
                 component={verifyOtp}
                 options={{
                     headerShown: false,
-                    // gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
 
@@ -253,7 +255,6 @@ function Login() {
                 component={unlock}
                 options={{
                     headerShown: false,
-                    gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} /> */}
             <Stack.Screen name='signup'
@@ -288,13 +289,15 @@ function Login() {
 function Unlock() {
     return (
         <Stack.Navigator headerShown='none'
+            screenOptions={{
+                gestureEnabled: false
+            }}
         // initialRouteName='unlockRouter'
         >
             <Stack.Screen name='unlockRouter'
                 component={unlock}
                 options={{
                     headerShown: false,
-                    // gestureEnabled: true,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
             <Stack.Screen name='forgotpin'
@@ -355,7 +358,10 @@ function Updation() {
 
 function SingIn() {
     return (
-        <Stack.Navigator headerShown='none'>
+        <Stack.Navigator headerShown='none'
+            screenOptions={{
+                gestureEnabled: false
+            }}>
             <Stack.Group>
                 <Stack.Screen name='DrawerScreen'
                     component={DrawerScreen}
@@ -659,7 +665,7 @@ function SingIn() {
                         headerShown: false,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
-                <Stack.Screen name='connectivityError'
+                <Stack.Screen name='connectivityErrorHome'
                     component={ConnectivityError}
                     options={{
                         headerShown: false,

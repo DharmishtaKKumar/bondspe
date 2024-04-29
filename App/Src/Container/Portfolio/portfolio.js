@@ -272,7 +272,7 @@ export default function Portfolio(props) {
                             <View style={[Styles.alignSelfCenter]}>
                                 <EmptyScreen
                                     image={require("../../../Assets/images/empty_screen.png")}
-                                    title={"No result found !"}
+                                    title={"No result found"}
                                     message={"You have no investments to show"} />
                             </View>
                             :
@@ -359,7 +359,7 @@ export default function Portfolio(props) {
                                                                 <View style={[Styles.alignItemsCenter, Styles.paddingTop86]}>
                                                                     <EmptyScreen
                                                                         image={require("../../../Assets/images/empty_screen.png")}
-                                                                        title={'No result found !'}
+                                                                        title={'No result found'}
                                                                         message='There is nothing to show right now ' />
                                                                 </View>
                                                             )

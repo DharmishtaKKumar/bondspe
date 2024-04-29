@@ -316,7 +316,7 @@ export default function OrdersListing(props) {
                                                         <View style={[Styles.flexGrowOne]}>
                                                             <EmptyScreen
                                                                 image={require("../../../Assets/images/empty_screen.png")}
-                                                                title={"No result found !"}
+                                                                title={"No result found"}
                                                                 message={"You haven't invested in any goals"} />
                                                         </View>
                                                     )
@@ -361,7 +361,7 @@ export default function OrdersListing(props) {
                                                             <View style={[Styles.flexGrowOne]}>
                                                                 <EmptyScreen
                                                                     image={require("../../../Assets/images/empty_screen.png")}
-                                                                    title={"No result found !"}
+                                                                    title={"No result found"}
                                                                     message={"You haven't invested in any baskets"} />
                                                             </View>
                                                         )
@@ -405,7 +405,7 @@ export default function OrdersListing(props) {
                                                             <View style={[Styles.flexGrowOne]}>
                                                                 <EmptyScreen
                                                                     image={require("../../../Assets/images/empty_screen.png")}
-                                                                    title={"No result found !"}
+                                                                    title={"No result found"}
                                                                     message={"You haven't invested in any mutual funds"} />
                                                             </View>
                                                         )

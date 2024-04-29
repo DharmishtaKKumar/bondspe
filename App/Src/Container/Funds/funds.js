@@ -410,7 +410,7 @@ function Funds(props) {
                                                     <View style={[Styles.alignItemsCenter, Styles.paddingTop86]}>
                                                         <EmptyScreen
                                                             image={require("../../../Assets/images/empty_screen.png")}
-                                                            title={(searchQuery.length > 0) && (searchResult.length === 0) ? 'No result found !' : 'Nothing in here'}
+                                                            title={(searchQuery.length > 0) && (searchResult.length === 0) ? 'No result found' : 'Nothing in here'}
                                                             message='There is nothing to show right now ' />
                                                     </View>
                                                 )

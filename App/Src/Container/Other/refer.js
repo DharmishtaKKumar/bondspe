@@ -18,8 +18,6 @@ import Config from 'react-native-config';
 
 export default function Refer() {
 
-
-
     //handle whats app link
     async function _openUrl() {
         let url = `whatsapp://send?phone=${+91987654321}&text=${''}`
@@ -51,7 +49,6 @@ export default function Refer() {
             await Linking.openURL(Config.IOS_INVITE_LINK);
         }
     }
-
 
 
     return (

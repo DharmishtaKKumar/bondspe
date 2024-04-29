@@ -8,14 +8,13 @@
 */
 
 import React, { useState, useEffect } from 'react';
-import { View, SafeAreaView, Text, ScrollView } from 'react-native';
+import { View, SafeAreaView, ScrollView } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import EncryptedStorage from 'react-native-encrypted-storage';
 
 // manual import
 import { CONSTANTS, Styles } from '../../../Theme';
 import { GoalCard } from '../../Components/Cards';
-import { Header } from '../../Components/FormElement';
 import { TabHeader } from '../../Components/Header';
 import { _getGoalList } from '../../../Helper/api';
 
@@ -57,8 +56,8 @@ export default function Goals(props) {
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
+
             {/* heading */}
-            {/* <Header title={'Life goals'} /> */}
             <TabHeader type={2}     //? Header tab updated with 'drawer-screen' and 'notification' buttons
                 title={'Life goals'} />
 

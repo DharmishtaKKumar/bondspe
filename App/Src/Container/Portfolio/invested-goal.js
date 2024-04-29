@@ -2,7 +2,7 @@
     File: invested-goal.js
     Description:  invested-goal screen for portfolio
     Author URL: https://evoqins.com
-    Integration: @react-navigation/native
+    Integration: @react-navigation/native, react-native-toast-message
     Version:V1.1
 */
 
@@ -16,8 +16,7 @@ import Toast from 'react-native-toast-message';
 // manual import 
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { PrimaryButton, SecondaryButton } from '../../Components/Button';
-import { Chip } from '../../Components/Chip';
-import { CustomHeader, TabHeader } from '../../Components/Header';
+import { CustomHeader } from '../../Components/Header';
 import { MfActiveSip } from '../../Components/Table';
 import { Service } from '../../../Service';
 import { _formatToRupees } from '../../../Helper';

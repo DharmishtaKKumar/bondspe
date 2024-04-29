@@ -2,7 +2,7 @@
     File: manage-nominees.js
     Description:  manage-nominees screen
     Author URL: https://evoqins.com
-    Integration: NA
+    Integration: @react-navigation/native
     Version:V1.1
 */
 

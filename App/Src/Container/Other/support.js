@@ -2,7 +2,7 @@
 /* File : support.js
  * Description : support file
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations :@react-navigation/native
  * Version : v1.1
 */
 
@@ -244,7 +244,7 @@ export default function Support(props) {
                                                     <Fragment>
                                                         {
                                                             (footerLoader == true) &&
-                                                            <View style={[Styles.flexOne, Styles.center]}>
+                                                            <View style={[Styles.flexOne, Styles.center, Styles.marginBottom16]}>
                                                                 <ActivityIndicators />
                                                             </View>
                                                         }
@@ -256,7 +256,7 @@ export default function Support(props) {
                                                     <View style={[Styles.alignItemsCenter, Styles.paddingTop86]}>
                                                         <EmptyScreen
                                                             image={require("../../../Assets/images/empty_screen.png")}
-                                                            title={"No result found !"}
+                                                            title={"No result found"}
                                                             message={"You don't have any tickets"} />
                                                     </View>
                                                 )

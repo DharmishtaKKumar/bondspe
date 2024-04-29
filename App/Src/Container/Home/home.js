@@ -83,8 +83,8 @@ export default function Home() {
         Orientation.lockToPortrait();   // lock App orientation to portrait mode 
         _handleWelcomeModal();
         const unsubscribe = NetInfo.addEventListener(state => {
-            if (!state.isInternetReachable) {
-                navigation.navigate('connectivityError', { type: 3 });
+            if (state.isInternetReachable == false) {
+                navigation.navigate('connectivityErrorHome', { type: 3 });
             }
         });
         return unsubscribe;
@@ -98,10 +98,11 @@ export default function Home() {
 
     // get signup progress
     async function _signupProgress() {
+        setPageLoadingStatus(true);
         let update_signup_progress = await _getSignupProgress();
-        // if (update_signup_progress.data.kyc_data != undefined) {
-            setKycStatus(update_signup_progress.data.kyc_data?.is_kyc_compliant);
-        // }
+        if (update_signup_progress.status_code == 200) {
+            setKycStatus(update_signup_progress.data.kyc_data.is_kyc_compliant);
+        }
     }
 
     // handle goal navigation
@@ -195,11 +196,10 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
-            // console.log('response home', response);
+            console.log('response home', response);
             if (response.status_code == 200) {
                 let data = response.data;
                 let kyc_data = response.data.kyc;
-                console.log('kyc data', kyc_data);
                 // update variables
                 setFundList(data.fund_list);
                 setGoalList(data.goal);
@@ -215,7 +215,7 @@ export default function Home() {
                 // update kyc-status if it's not empty
                 if (Object.keys(kyc_data).length != 0) {
                     setKycData(kyc_data);
-                    console.log('setKycData', kycData);
+                    console.log('kyc data', kycData, kyc_data);
                 };
 
                 // update notification-count to redux
@@ -509,7 +509,8 @@ export default function Home() {
 
                             {/* kyc status */}
                             {   // 0 : YET_TO_START   1: PENDING    2: E-sign    3:KYC_REJECTED     4: KYC-Submitted      5: Completed
-                                (kycData.status == 0 || kycData.status == 1) &&
+                                // (kycData.status == 0 || kycData.status == 1) &&
+                                (kycData.status == 0) &&
                                 <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
                                     <KYCCard
                                         onPress={_handleKyc} />

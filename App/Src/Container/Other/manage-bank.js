@@ -3,7 +3,7 @@
     File: manage-bank.js
     Description:  manage bank screen
     Author URL: https://evoqins.com
-    Integration: @react-navigation/native
+    Integration: @react-navigation/native, @react-navigation/native
     Version:V1.1
 */
 

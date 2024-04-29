@@ -12,7 +12,6 @@ import moment from "moment";
 import Toast from "react-native-toast-message";
 
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
-import { PrimaryButton, SecondaryButton } from "../Button";
 import { toastConfig } from "../../../Navigator/route";
 import CalendarPicker from './CalendarPicker';
 

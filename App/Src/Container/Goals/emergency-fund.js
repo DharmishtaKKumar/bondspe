@@ -74,7 +74,6 @@ export default function EmergencyFund(props) {
     const [apiLoading, setApiLoading] = useState(false);
     const [minTenure, setMinTenure] = useState(1);
     const [maxTenure, setMaxTenure] = useState(25);
-    // const [sip, setSip] = useState('');
 
     // initial get data
     useEffect(() => {
@@ -299,7 +298,8 @@ export default function EmergencyFund(props) {
                                             max={maxTenure}
                                             values={[tenure]}
                                             type={1}
-                                            sliderLength={CONSTANTS.Width295}
+                                            sliderLength={CONSTANTS.Width273}
+                                            extraFrontLine={true}
                                             step={1}
                                             showMinMaxLabel={true}
                                             minSuffices={'Yr'}

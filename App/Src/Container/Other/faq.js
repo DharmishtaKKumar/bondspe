@@ -3,7 +3,7 @@
  * File : faq.js
  * Description : faq file
  *  Author URI : https://evoqins.com
- * Integrations : NA
+ * Integrations : @react-navigation/native
  * Version : v1.1
 */
 

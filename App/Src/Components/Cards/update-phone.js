@@ -2,7 +2,7 @@
     File: update-phone.js
     Description: update phone card file
     Author URI : https://evoqins.com
-    Integration: react-native-toast-message
+    Integration: react-native-toast-message,@react-navigation/native
     Version: V1.1
 */
 

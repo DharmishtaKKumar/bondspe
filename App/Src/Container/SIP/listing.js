@@ -2,7 +2,7 @@
 /* File : listing.js
  * Description : listing file
  *  Author URI : https://evoqins.com
- * Integrations :@react-navigation/native,
+ * Integrations :@react-navigation/native,react-native-toast-message
  * Version : v1.1
 */
 
@@ -188,7 +188,7 @@ export default function Listing() {
         }
         try {
             let response = await Service(get, api, params);
-          
+
             if (response.status_code == 200) {
                 let active_data = response.data.sips;
                 let merged_active_data = activeSipData.concat(...active_data);
@@ -378,7 +378,7 @@ export default function Listing() {
                                             <View style={[Styles.flexOne]}>
                                                 <EmptyScreen
                                                     image={require("../../../Assets/images/empty_screen.png")}
-                                                    title={"No result found !"}
+                                                    title={"No result found"}
                                                     message={"You haven't placed any active SIP"} />
                                             </View>
                                         )
@@ -420,7 +420,7 @@ export default function Listing() {
                                                 <View style={[Styles.flexOne]}>
                                                     <EmptyScreen
                                                         image={require("../../../Assets/images/empty_screen.png")}
-                                                        title={"No result found !"}
+                                                        title={"No result found"}
                                                         message={"You don't have any executed SIP"} />
                                                 </View>
                                             )
@@ -462,7 +462,7 @@ export default function Listing() {
                                                     <View style={[Styles.flexOne]}>
                                                         <EmptyScreen
                                                             image={require("../../../Assets/images/empty_screen.png")}
-                                                            title={"No result found !"}
+                                                            title={"No result found"}
                                                             message={"You haven't cancelled any SIP"} />
                                                     </View>
                                                 )

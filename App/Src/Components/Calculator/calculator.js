@@ -3,7 +3,7 @@
     File: calculator.js
     Description: card component for calculator
     Author URI : https://evoqins.com
-    Integration: NA
+    Integration: @react-navigation/native
     Version: V1.1
 */
 
@@ -380,7 +380,8 @@ function Calculator(props) {
                                     max={30}
                                     values={[(selectedTab == 0) ? sipReturnRate : lumpsumReturnRate]}
                                     type={1}
-                                    sliderLength={CONSTANTS.Width327}
+                                    sliderLength={CONSTANTS.Width302}
+                                    extraFrontLine={true}
                                     step={0.5}
                                     onValuesChange={(value) => {
                                         (props.type == 1) ?
@@ -418,7 +419,8 @@ function Calculator(props) {
                                             max={50}
                                             values={[stepSip]}
                                             type={1}
-                                            sliderLength={CONSTANTS.Width295}
+                                            sliderLength={CONSTANTS.Width270}
+                                            extraFrontLine={true}
                                             step={0.5}
                                             onValuesChange={(value) => {
                                                 (props.type == 1) ?
@@ -459,7 +461,9 @@ function Calculator(props) {
                             max={40}
                             values={(selectedTab == 0) ? [sipTenure] : [lumpsumTenure]}
                             type={2}
-                            sliderLength={(props.type == 3) ? CONSTANTS.Width327 : CONSTANTS.Width295}
+                            sliderLength={((props.type == 3)) ? CONSTANTS.Width302 : CONSTANTS.Width273}
+                            extraFrontLine={(props.type == (3) || (props.type == 2) || (props.type == 1)) && true}
+                            // extraBackLine={(props.type != 3) && true}
                             step={1}
                             onValuesChange={(value) => _handleSlider(value, 2)}
                             onValueVaries={(varies) => _handleChangeValue(varies, 2)} />
@@ -486,7 +490,8 @@ function Calculator(props) {
                                 max={50}
                                 values={[stepSip]}
                                 type={2}
-                                sliderLength={CONSTANTS.Width327}
+                                sliderLength={CONSTANTS.Width302}
+                                extraFrontLine={true}
                                 step={1}
                                 onValuesChange={(value) => _handleSlider(value, 3)}
                                 onValueVaries={(varies) => _handleChangeValue(varies, 3)} />
@@ -621,9 +626,14 @@ function Calculator(props) {
                             </Text>
                         </View>
 
-                        <View style={[Styles.height40, Styles.fullWidth, Styles.borderRadius12, Styles.backgroundColorMantis, Styles.marginTop8]}>
+                        {/* <View style={[Styles.height40, Styles.fullWidth, Styles.borderRadius12, Styles.backgroundColorMantis, Styles.marginTop8]}>
                             <View style={[Styles.height40, Styles.backgroundColorBlue, Styles.borderTopLeftRadius12, Styles.borderBottomLeftRadius12, (investAmountPercent >= 99 || totalAmount == 0) && [Styles.borderTopRightRadius12, Styles.borderBottomRightRadius12], { width: investAmountPercent + '%' }]}>
                             </View>
+                        </View> */}
+
+                        <View style={[Styles.row, Styles.height40, Styles.fullWidth, Styles.borderRadius12]}>
+                            <View style={[Styles.backgroundColorBlue, Styles.paddingRight14, Styles.borderTopLeftRadius12, Styles.borderBottomLeftRadius12, { width: investAmountPercent + '%' }]} />
+                            <View style={[Styles.backgroundColorMantis, Styles.borderBottomRightRadius12, Styles.borderTopRightRadius12, { width: 100 - investAmountPercent + '%' }]} />
                         </View>
 
                         <View style={[Styles.row, Styles.marginTop16]}>
