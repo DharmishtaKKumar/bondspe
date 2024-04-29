@@ -66,10 +66,13 @@ export default function TabHeader(props) {
                             {props.title}
                         </Text>
                         :
-                        <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack, Styles.marginLeft8]}
-                            numberOfLines={1}>
-                            Hello {CUSTOMER_NAME !== null ? CUSTOMER_NAME : ''},
-                        </Text>
+                        <View style={[Styles.marginRight32, Styles.marginLeft8]}>
+                            <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack]}
+                                numberOfLines={1}>
+                                Hello {CUSTOMER_NAME !== null ? CUSTOMER_NAME : ''},
+                                {/* Dharmishta krishnakumar baby  */}
+                            </Text>
+                        </View>
                 }
             </View>
 

@@ -589,12 +589,16 @@ function Calculator(props) {
                                 </View>
                             </View>
                             <View style={[Styles.row, Styles.spaceAround, Styles.marginTop8]}>
-                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlue, Styles.paddingLeft16]}>
-                                    Index funds
-                                </Text>
-                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLightBlack]}>
-                                    Other mutual funds
-                                </Text>
+                                <View style={[ Styles.Width59]}>
+                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlue, Styles.textAlignCenter]}>
+                                        Alpha on Index
+                                    </Text>
+                                </View>
+                                <View style={[ Styles.Width59]}>
+                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLightBlack, Styles.textAlignCenter]}>
+                                        Other mutual funds
+                                    </Text>
+                                </View>
                             </View>
                         </View>
 

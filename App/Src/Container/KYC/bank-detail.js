@@ -44,6 +44,7 @@ export default function BankDetails(props) {
 
     // useRef variables
     const accountNoRef = useRef();
+    const confirmAccountNoRef = useRef();
     const nameRef = useRef();
     const ifscRef = useRef();
     const accountProofRef = useRef();
@@ -62,22 +63,29 @@ export default function BankDetails(props) {
 
     const [bankDoc, setBankDoc] = useState((!isKycComplaint && signUpProgressData != null && signUpProgressData.kyc_data?.bank_proof_url) ? signUpProgressData.kyc_data?.bank_proof_url : '');
     const [accountNo, setAccountNo] = useState((bankProgressData != null && bankProgressData.account_number) ? bankProgressData.account_number : '');
+    const [confirmAccountNo, setConfirmAccountNo] = useState((bankProgressData != null && bankProgressData.account_number) ? bankProgressData.account_number : '');
     const [name, setName] = useState((bankProgressData != null && bankProgressData.account_holder_name) ? bankProgressData.account_holder_name : '');
     const [accountType, setAccountType] = useState((bankProgressData != null && bankProgressData.account_type_id) ? bankProgressData.account_type_id : accountTypeList[0]?.id);
     const [ifsc, setIfsc] = useState((bankProgressData != null && bankProgressData.ifsc) ? bankProgressData.ifsc : '');
     const [accountNoError, setAccountNoError] = useState('');
+    const [confirmAccountNoError, setConfirmAccountNoError] = useState('');
     const [nameError, setNameError] = useState('');
     const [ifscError, setIfscError] = useState('');
     const [jointType, setJointType] = useState(2);
     const [accountProof, setAccountProof] = useState('');
     const [accountProofError, setAccountProofError] = useState('');
     const [bankDocError, setBankDocError] = useState('');
+    const [confirmVisible, setConfirmVisible] = useState(false);
 
 
     // clear account number error
     useEffect(() => {
         setAccountNoError('');
-    }, [accountNo])
+    }, [accountNo]);
+
+    useEffect(() => {
+        setConfirmAccountNoError('');
+    }, [confirmAccountNo]);
 
     // useEffect(()=> {  // for testing purpose
     //     _getProgressData();
@@ -86,22 +94,22 @@ export default function BankDetails(props) {
     // clear name error
     useEffect(() => {
         setNameError('');
-    }, [name])
+    }, [name]);
 
     // clear ifsc code error
     useEffect(() => {
         setIfscError('');
-    }, [ifsc])
+    }, [ifsc]);
 
     // clear account proof error
     useEffect(() => {
         setAccountProofError('');
-    }, [accountProof])
+    }, [accountProof]);
 
     // clear bank doc error
     useEffect(() => {
         setBankDocError('');
-    }, [bankDoc])
+    }, [bankDoc]);
 
     // text input functions for focus
     const _onFocusAnimation = (data) => {
@@ -112,6 +120,12 @@ export default function BankDetails(props) {
     const _onBlurAnimation = () => {
         setFocusId('');
     }
+
+    const MaskedAccountNumber = ({ value }) => {
+        console.log('value', value);
+        const maskedValue = value.replace(/.(?=.{4})/g, '*'); // Masking all but the last four digits
+        return <Text>{maskedValue}</Text>;
+    };
 
     // handle account type selection 
     const _handleSelectAccountType = (data, type) => {
@@ -134,11 +148,15 @@ export default function BankDetails(props) {
             accountNoRef.current.focus();
             return false;
         }
-        //  else if (/[^0-9]/g.test(accountNo)) {
-        //     setAccountNoError('Enter a valid account number');
-        //     accountNoRef.current.focus();
-        //     return false;
-        // }
+        if (confirmAccountNo.length == 0) {
+            setConfirmAccountNoError('Provide your bank account number to confirm');
+            confirmAccountNoRef.current.focus();
+            return false;
+        } else if (accountNo != confirmAccountNo) {
+            setConfirmAccountNoError('The account numbers is not matching');
+            confirmAccountNoRef.current.focus();
+            return false;
+        }
         else if (name.length == 0) {
             setNameError('Provide your full name, as it is a required field');
             nameRef.current.focus();
@@ -285,13 +303,42 @@ export default function BankDetails(props) {
                                 error={accountNoError}
                                 selectionColor={COLORS.GREY}
                                 maxLength={18}
+                                secureTextEntry={!confirmVisible}
                                 onFocus={() => _onFocusAnimation('accountNo')}
                                 onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => nameRef.current.focus()}
+                                onSubmitEditing={() => confirmAccountNoRef.current.focus()}
                                 onChangeText={value => {
                                     setAccountNo(value);
                                 }}
                             />
+
+                            {confirmVisible ? (
+                                <MaskedAccountNumber value={confirmAccountNumber} />
+                            ) : (
+
+                                <CustomTextInput id={'accountNo'}
+                                    label={'Account number*'}
+                                    placeholder={'5011997610'}
+                                    value={confirmAccountNo}
+                                    focusId={focusId}
+                                    editable={true}
+                                    inputRef={confirmAccountNoRef}
+                                    keyboardType={"number-pad"}
+                                    placeholderTextColor={COLORS.LIGHT_GREY}
+                                    returnKeyType={'next'}
+                                    autoCompleteType={'off'}
+                                    error={confirmAccountNoError}
+                                    selectionColor={COLORS.GREY}
+                                    maxLength={18}
+                                    secureTextEntry={!confirmVisible}
+                                    onFocus={() => _onFocusAnimation('accountNo')}
+                                    onEndEditing={() => _onBlurAnimation()}
+                                    onSubmitEditing={() => nameRef.current.focus()}
+                                    onChangeText={value => {
+                                        setConfirmAccountNo(value);
+                                    }}
+                                />
+                            )}
 
                             <CustomTextInput id={'name'}
                                 label={'Account holder name*'}
