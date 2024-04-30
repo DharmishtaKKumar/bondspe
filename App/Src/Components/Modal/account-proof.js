@@ -80,6 +80,8 @@ export default function AccountProof(props) {
                     </View>
 
                     <FlatList data={ACCOUNT_PROOF}
+                        bounces={false}
+                        overScrollMode={'never'}
                         vertical={true}
                         showsVerticalScrollIndicator={false}
                         keyExtractor={(item, i) => `key-${i}`}

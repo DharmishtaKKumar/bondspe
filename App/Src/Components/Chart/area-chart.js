@@ -7,7 +7,7 @@
 */
 
 import React, { useRef, memo, useState, useEffect, Fragment } from "react";
-import { View, Text, Image, } from 'react-native';
+import { View, Text, Image, StyleSheet, Platform, } from 'react-native';
 import { Chart, VerticalAxis, HorizontalAxis, Line, Area } from 'react-native-responsive-linechart';
 
 //manual imports 
@@ -94,7 +94,14 @@ function AreaChart(props) {
                 <Image source={require('../../../Assets/images/graph_point.png')}
                     style={[Styles.heightWidth16, Styles.position, { top: tooltip_props.position.y - 1, left: tooltip_props.position.x - -12 }]} />
 
-                <View style={[Styles.position, { borderLeftColor: COLORS.PRIMARY_COLOR, height: CONSTANTS.Width156, left: x + CONSTANTS.Width20, borderStyle: 'dashed' }, Styles.borderLeft1, Styles.position]} />
+                {/* <View style={[Styles.position, { borderLeftColor: COLORS.PRIMARY_COLOR, height: CONSTANTS.Width156, left: x + CONSTANTS.Width20, borderStyle: 'dashed' }, Styles.borderLeft1, Styles.position]} /> */}
+                <View style={[Styles.position, { height: CONSTANTS.Width156, width: StyleSheet.hairlineWidth, overflow: 'hidden', left: x + (Platform.OS == 'ios' ? CONSTANTS.Width19 : CONSTANTS.Width19) }]}>
+                    {
+                        Array.from({ length: 100 }, (_, index) => (
+                            <View style={[Styles.backgroundColorPrimary, Styles.marginBottom2, { height: CONSTANTS.Width2, width: StyleSheet.hairlineWidth }]} />
+                        ))
+                    }
+                </View>
             </View>
         )
     }
@@ -119,7 +126,7 @@ function AreaChart(props) {
 
                         <Fragment>
                             <Chart data={chartData}
-                                style={[Styles.height164, Styles.marginRight8,]}
+                                style={[Styles.height164, Styles.marginRight8]}
                                 xDomain={{ min: 0, max: (labels.length - 1) }}
                                 yDomain={{ min: 0, max: yaxis + 20 }}
                                 padding={{ left: 20, top: 10, bottom: 10, right: 10 }}

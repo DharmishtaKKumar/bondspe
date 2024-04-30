@@ -96,6 +96,7 @@ function OrderCard(props) {
                         {
                             (data?.icon != null) &&
                             <Image source={{ uri: data.icon }}
+                                resizeMode={'contain'}
                                 style={[Styles.heightWidth44, Styles.borderRadius8]} />
                         }
 

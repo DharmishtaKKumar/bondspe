@@ -128,6 +128,8 @@ export default function HoldingsFilterModal(props) {
                     <View style={[Styles.paddingHorizontal16, Styles.paddingTop4]}>
                         <FlatList data={TYPES}
                             horizontal={true}
+                            bounces={false}
+                            overScrollMode={'never'}
                             keyExtractor={(item, i) => `key-${i}`}
                             showsHorizontalScrollIndicator={false}
                             contentContainerStyle={[Styles.fullWidth, Styles.flexWrap]}

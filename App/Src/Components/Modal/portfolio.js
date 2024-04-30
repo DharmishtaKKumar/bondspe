@@ -67,6 +67,8 @@ export default function PortfolioModal(props) {
 
                     <FlatList data={data}
                         vertical={true}
+                        bounces={false}
+                        overScrollMode={'never'}
                         showsVerticalScrollIndicator={false}
                         keyExtractor={(item, i) => `key-${i}`}
                         renderItem={({ item, index }) => {

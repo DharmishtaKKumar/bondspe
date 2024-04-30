@@ -169,7 +169,8 @@ function OrderFilterModal(props) {
                     </View>
 
                     <ScrollView showsVerticalScrollIndicator={false}
-                        bounces={false}>
+                        bounces={false}
+                        overScrollMode={'never'}>
 
                         {/* goal list */}
                         {   // ======> PHASE-2  <======
@@ -194,6 +195,8 @@ function OrderFilterModal(props) {
                         {/* Payment */}
                         <FlatList data={data.payment_status}
                             horizontal={true}
+                            bounces={false}
+                            overScrollMode={'never'}
                             keyExtractor={(item, i) => `key-${i}`}
                             showsHorizontalScrollIndicator={false}
                             contentContainerStyle={[Styles.fullWidth, Styles.flexWrap]}
@@ -217,6 +220,8 @@ function OrderFilterModal(props) {
                         {/* type */}
                         <FlatList data={data.order_type}
                             horizontal={true}
+                            bounces={false}
+                            overScrollMode={'never'}
                             keyExtractor={(item, i) => `key-${i}`}
                             showsHorizontalScrollIndicator={false}
                             contentContainerStyle={[Styles.fullWidth, Styles.flexWrap]}

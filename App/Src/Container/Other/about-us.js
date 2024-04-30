@@ -56,8 +56,17 @@ export default function AboutUs() {
         navigation.navigate('refer');
     }
 
-    function _handleFeedback() {
-        Linking.openURL('mailto:feedbacks@indexfundsahai.com')
+    async function _handleFeedback() {
+        let url = 'mailto:feedbacks@indexfundsahai.com';
+        try {
+            let supported = await Linking.canOpenURL(url);
+            console.log('supported |', supported);
+            if (supported == true) {
+                await Linking.openURL(url);
+            }
+        } catch (error) {
+            console.log('error |', error);
+        }
     }
 
     return (
