@@ -101,15 +101,15 @@ export default function Reports(props) {
         const end_date = new Date(endDate);
         if (data.id != 3) {
             if (startDate.length == 0) {
-                Toast.show({ type: 'failure', text1: 'start date is required' });
+                Toast.show({ type: 'failure', text1: 'Start date is required' });
                 return false;
             }
             if (endDate.length == 0) {
-                Toast.show({ type: 'failure', text1: 'end date is required' });
+                Toast.show({ type: 'failure', text1: 'End date is required' });
                 return false;
             }
             if (start_date > end_date) {
-                Toast.show({ type: 'failure', text1: 'start date must be less than end date' });
+                Toast.show({ type: 'failure', text1: 'Start date must be less than end date' });
                 return false;
             }
         }

@@ -18,7 +18,7 @@ import { Service } from "../../../Service";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { AmountTextInput, SectionTitle, OTPInput } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
-import { SIPDatesModal } from "../../Components/Modal";
+import { SIPDatesModal, VerifyOTPModal } from "../../Components/Modal";
 import { _get2FAOtp } from "../../../Helper";
 
 export default function EditSip(props) {
@@ -44,15 +44,17 @@ export default function EditSip(props) {
     const [sipDatesAllowed, setSipDatesAllowed] = useState([]);
     const [sipDate, setSipDate] = useState(1);
     const [suffixes, setSuffixes] = useState('');
-    const [otp, setOtp] = useState('');
+    const [investOtp, setInvestOtp] = useState('');
     const [otpError, setOtpError] = useState('');
     const [second, setSecond] = useState(0);
+    const [showOtpModal, setShowOtpModal] = useState(false);
+
 
     // initial get data and request for otp
     useEffect(() => {
         setPageLoadingStatus(true);
         let data = props.route.params?.data;
-        _requestOtp();
+        // _requestOtp();
         setEditData(data);
         setSipId(data.sip_id);
         setSip(data.amount);
@@ -80,9 +82,9 @@ export default function EditSip(props) {
     }, [sip]);
 
     // clear otp error
-    useEffect(() => {
-        setOtpError('');
-    }, [otp]);
+    // useEffect(() => {
+    //     setOtpError('');
+    // }, [otp]);
 
     // Set timer
     useEffect(() => {
@@ -90,6 +92,13 @@ export default function EditSip(props) {
             setTimeout(() => setSecond(second - 1), 1000);
         }
     }, [second]);
+
+
+    useEffect(() => {
+        if (investOtp != '') {
+            _updateSipData(investOtp);
+        }
+    }, [investOtp]);
 
 
     //handling goback
@@ -123,9 +132,20 @@ export default function EditSip(props) {
     function _handleEditSip() {
         let valid = _validateField();
         if (valid) {
-            _updateSipData();
+            setShowOtpModal(true);
+            // _updateSipData();
         }
     }
+
+    const _handleCloseOtpModal = (status) => {
+        setShowOtpModal(false);
+    }
+
+    function _handleInvestOtpModal(otp) {
+        setInvestOtp(otp);
+        setShowOtpModal(false);
+    }
+
 
     // handle update OTP
     const _handleUpdateOtp = (status, data) => {
@@ -140,7 +160,7 @@ export default function EditSip(props) {
     // handle request otp
     async function _handleResendOtp(params) {
         // handle re-send otp
-        _requestOtp();
+        // _requestOtp();
     }
 
     // function to set the suffixes after the date
@@ -169,14 +189,14 @@ export default function EditSip(props) {
         if (sip == 0) {
             setSipError('Please provide the SIP amount to proceed');
             return false;
-        } if (otp.length == 0) {
-            setOtpError('Please enter the OTP');
-            return false;
-        } else if (otp.length < 3) {
-            setOtpError('Please enter a valid OTP');
-            return false;
+            // } if (otp.length == 0) {
+            //     setOtpError('Please enter the OTP');
+            //     return false;
+            // } else if (otp.length < 3) {
+            //     setOtpError('Please enter a valid OTP');
+            //     return false;
+            // }
         }
-
         return true;
     }
 
@@ -205,13 +225,13 @@ export default function EditSip(props) {
             sip_id: sipId,
             sip_date: sipDate,
             amount: sip,
-            otp: otp,
+            otp: investOtp,
             type: null,  // null => To edit active sip,     ACTIVATE => For activating cancelled sips
         }
 
         try {
             let response = await Service(get, api, params);
-            // console.log('response ... sip', JSON.stringify(response), params);
+            console.log('response ... sip', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: response.message });
                 setTimeout(() => {
@@ -358,7 +378,10 @@ export default function EditSip(props) {
                                             }} />
                                     </View>
 
-                                    <View style={[Styles.marginTop16, Styles.marginBottom16]}>
+                                    <View style={[Styles.marginTop16]}>
+                                        <SectionTitle title={'Select the SIP date'} />
+                                    </View>
+                                    {/* <View style={[Styles.marginTop16, Styles.marginBottom16]}>
                                         <SectionTitle title={'Purchase confirmation OTP'} />
 
                                         <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.paddingBottom16, Styles.marginHorizontal16]}>
@@ -369,10 +392,8 @@ export default function EditSip(props) {
                                                 label={"Enter your OTP *"}
                                                 error={otpError}
                                                 onFocus={false}
-                                                // pinInvalid={invalidOtp}
                                                 onChangeOTP={_handleUpdateOtp} />
 
-                                            {/* Resend otp timer */}
                                             <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.marginBottom8]}>
                                                 {
                                                     (second > 0) ?
@@ -395,9 +416,9 @@ export default function EditSip(props) {
                                                 *In accordance with regulatory, 2FA verification is required in order to create an order.
                                             </Text>
                                         </View>
-                                    </View>
+                                    </View> */}
 
-                                    <View style={[Styles.alignItemsCenter]}>
+                                    < View style={[Styles.alignItemsCenter]}>
                                         <TouchableOpacity
                                             activeOpacity={CONSTANTS.activeOpacity}
                                             onPress={_handleSipCalender}
@@ -413,7 +434,7 @@ export default function EditSip(props) {
                                     </View>
 
                                     <View style={[Styles.marginTop32, Styles.marginBottom16, Styles.paddingHorizontal16]}>
-                                        <PrimaryButton label={"Save"}
+                                        <PrimaryButton label={"Request OTP"}
                                             loading={apiLoading}
                                             isDisabled={false}
                                             onPress={_handleEditSip} />
@@ -421,16 +442,26 @@ export default function EditSip(props) {
                                 </View>
                             </ScrollView>
                     }
-                </View>
-            </KeyboardAvoidingView>
+                </View >
+            </KeyboardAvoidingView >
 
             {/* sip calender modal */}
-            <SIPDatesModal show={sipCalendarVisible}
+            < SIPDatesModal show={sipCalendarVisible}
                 datesAllowed={sipDatesAllowed}
                 defaultDate={sipDate}
                 isEdit={true}
                 onClose={() => setSipCalendarVisible(false)}
                 onSelectDate={_handleDatePicker} />
+
+            {
+                (showOtpModal) &&
+                <VerifyOTPModal show={showOtpModal}
+                    type={'Edit SIP'}
+                    loadingStatus={apiLoading}
+                    onClose={() => _handleCloseOtpModal(false)}
+                    onPress={_handleInvestOtpModal}
+                />
+            }
 
         </SafeAreaView >
 
