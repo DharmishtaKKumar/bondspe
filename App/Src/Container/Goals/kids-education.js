@@ -7,7 +7,8 @@
 */
 
 import React, { useEffect, useState, useRef, Fragment } from "react";
-import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, ScrollView, Platform } from "react-native";
+import { View, Text, Image, KeyboardAvoidingView, ScrollView, Platform } from "react-native";
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 import { useSelector } from 'react-redux';
@@ -300,7 +301,8 @@ export default function KidsEducationGoal(props) {
                                             max={maxTenure}
                                             values={[tenure]}
                                             type={1}
-                                            sliderLength={CONSTANTS.Width295}
+                                            sliderLength={CONSTANTS.Width273}
+                                            extraFrontLine={true}
                                             step={1}
                                             showMinMaxLabel={true}
                                             minSuffices={'Yr'}

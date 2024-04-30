@@ -3,12 +3,13 @@
  * File : self-evaluation.js
  * Description : Rate the customer risk score by customer themselves
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations :@react-navigation/native
  * Version : v1.1
 */
 
 import React, { useState, useRef, useEffect } from "react";
-import { View, Text, SafeAreaView, KeyboardAvoidingView, ScrollView, Platform, FlatList } from "react-native";
+import { View, Text, KeyboardAvoidingView, ScrollView, Platform, FlatList } from "react-native";
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 
 //useState variables
@@ -118,7 +119,7 @@ export default function RiskScore(props) {
                                 // (data?.risk_score?.score_text != undefined) &&
                                 <View style={[Styles.paddingTop8]}>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight21, Styles.colorBlack]}>
-                                        {props.route.params?.data.risk_score.score_text}
+                                        {(props.route.params?.data.risk_score.score_text != null) && props.route.params?.data.risk_score.score_text}
                                     </Text>
                                 </View>
                             }
@@ -133,7 +134,7 @@ export default function RiskScore(props) {
 
                     {/* Progress Bar */}
                     <View style={[Styles.width328, Styles.marginBottom32, Styles.marginHorizontal16]}>
-                        <View style={[ Styles.marginTop12, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
+                        <View style={[Styles.marginTop12, Styles.paddingVertical16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
                             <FundAllocationCard chart={data.graph_data?.allocation}
                                 type={1}
                                 enableHorizontalMargin={true} />

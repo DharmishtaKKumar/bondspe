@@ -9,7 +9,6 @@
 
 import React, { useState, useEffect } from "react";
 import { View, Text, Modal, TouchableWithoutFeedback, FlatList, ScrollView, TouchableOpacity } from "react-native";
-import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 
 //manual imports 
@@ -20,8 +19,6 @@ import { toastConfig } from "../../../Navigator/route";
 
 export default function AMCFilterModal(props) {
 
-    // navigation declaration
-    const navigation = useNavigation();
 
     //useState variables
     const [visible, setVisible] = useState(props.show);

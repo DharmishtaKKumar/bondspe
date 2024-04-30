@@ -9,15 +9,11 @@
 
 import React, { useState, useEffect } from "react";
 import { View, Text } from "react-native";
-import { useNavigation } from "@react-navigation/native";
 
 //manual imports 
 import { Styles } from "../../../Theme";
 
 export default function TicketCard(props) {
-
-    //navigation 
-    const navigation = useNavigation();
 
     //useState variables
     const [data, setData] = useState(props.data);

@@ -3,12 +3,13 @@
  * File : risk-assessment.js
  * Description : Risk profiling of the individual
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations :@react-navigation/native, react-native-toast-message
  * Version : v1.1
 */
 
 import React, { useState, useEffect } from "react";
-import { View, Text, SafeAreaView, ScrollView, ActivityIndicator } from "react-native";
+import { View, Text, ScrollView, ActivityIndicator } from "react-native";
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 
@@ -269,7 +270,7 @@ export default function RiskAssessment(props) {
                                                 itemid={(item.question_type != 2) && 'answer_id'}
                                                 selectedItem={selected_item}
                                                 wrapperStyle={[Styles.marginTop4]}
-                                                itemStyle={[Styles.flex50, Styles.marginTop8, Styles.marginBottom8]}
+                                                itemStyle={[, Styles.Width134, Styles.marginTop8, Styles.marginBottom8]}
                                                 textStyle={[Styles.interMedium]}
                                                 onSelectItem={_handleSelectRiskStatus} />
                                             {
@@ -290,7 +291,8 @@ export default function RiskAssessment(props) {
                                                         max={item.config.min_max.max}
                                                         values={[Number(emergencyTimePeriod)]}
                                                         // type={1}
-                                                        sliderLength={CONSTANTS.Width295}
+                                                        extraFrontLine={true}
+                                                        sliderLength={CONSTANTS.Width270}
                                                         showMinMaxLabel={true}
                                                         minSuffices={item.config.singular_postfix}
                                                         maxSuffices={item.config.plural_postfix}

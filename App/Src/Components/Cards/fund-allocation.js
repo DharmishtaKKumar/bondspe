@@ -3,7 +3,7 @@
     File: fund-allocation.js
     Description: fund allocation card
     Author URI : https://evoqins.com
-    Integration: @react-navigation/native
+    Integration: Nil
     Version: V1.1
 */
 

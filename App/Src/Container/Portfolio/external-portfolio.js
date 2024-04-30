@@ -2,7 +2,7 @@
     File: external-portfolio.js
     Description: external portfolio card file
     Author URI : https://evoqins.com
-    Integration: NA
+    Integration: @react-navigation/native, react-native-toast-message, @react-navigation/native
     Version: V1.1
 */
 

@@ -12,7 +12,7 @@ import { View, Text, Modal, TouchableWithoutFeedback, FlatList, ScrollView, Touc
 
 
 // manual imports 
-import { Styles, CONSTANTS } from "../../../Theme";
+import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { FilterChip } from "../Chip";
 import { PrimaryButton, SecondaryButton } from "../Button";
 
@@ -160,10 +160,11 @@ function OrderFilterModal(props) {
                             Filter
                         </Text>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={_handleClose}>
+                            onPress={_handleClose}
+                            style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2]}>
                             <Icon name={'close'}
                                 size={CONSTANTS.Width20}
-                                style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2, Styles.colorBlack]} />
+                                color={COLORS.BLACK} />
                         </TouchableOpacity>
                     </View>
 

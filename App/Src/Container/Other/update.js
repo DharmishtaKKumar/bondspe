@@ -2,7 +2,7 @@
  *   File : update.js
  *   Author URI : https://evoqins.com
  *   Description : update screen 
- *   Integrations : Nil
+ *   Integrations : @react-navigation/native
  *   Version : v1.1
  */
 
@@ -39,8 +39,8 @@ export default function Update(props) {
 
     // open url
     async function _openUrl() {
-        let android_url = 'https://indexfundssahihai.com/';
-        let ios_url = 'https://indexfundssahihai.com/';
+        let android_url = 'https://play.google.com/store/apps/details?id=com.indexfundssahihai&hl=en_IN&gl=US';
+        let ios_url = 'https://www.apple.com/in/app-store/';
         let url = Platform.OS == 'ios' ? ios_url : android_url;
 
         const supported = await Linking.canOpenURL(url);

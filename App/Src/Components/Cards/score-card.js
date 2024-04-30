@@ -8,10 +8,10 @@
 */
 
 import React, { memo, useEffect, useState } from 'react';
-import { TouchableOpacity, View, ImageBackground, Text } from 'react-native';
+import { TouchableOpacity, View, Text } from 'react-native';
 
 // manual import
-import { COLORS, CONSTANTS, Styles } from '../../../Theme';
+import { CONSTANTS, Styles } from '../../../Theme';
 
 // const DATA = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
@@ -22,16 +22,22 @@ function RateCard(props) {
     // const CurrentSteps = props.currentStep;
     const [selectedItem, setSelectedItem] = useState(props.selected);
     const [data, setData] = useState(props.data);
+    const [defaultRange, setDefaultRange] = useState(props.defaultValue);
+
 
     useEffect(() => {
         setData(props.data);
-    },[props.data])
+    }, [props.data])
 
     useEffect(() => {
         if (props.selected != selectedItem) {
             setSelectedItem(props.selected);
         }
     }, [props.selected]);
+
+    useEffect(() => {
+        setDefaultRange(props.defaultValue);
+    }, [props.defaultValue]);
 
     // callback function to 
     const _onSelect = (item) => {
@@ -48,20 +54,33 @@ function RateCard(props) {
                     </Text>
                 </View>
             }
-
             <View style={[Styles.fullWidth, Styles.row, Styles.borderRadius16, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.paddingVertical8, Styles.backgroundColorDarkGrey, Styles.overFlow]}>
                 {
                     data != undefined && data.map((item, index) => {
                         return (
-                            <TouchableOpacity key={index}
-                                // style={[Styles.height24, Styles.Width28, Styles.center, (selectedItem.answer === item) ? [Styles.backgroundColorLightViolet, Styles.borderRadius6,  Styles.center] : [Styles.backgroundTransparent]]}
-                                style={[Styles.height24, Styles.Width28, Styles.center, (selectedItem?.answer_id === item?.answer_id) ? [Styles.backgroundColorLightViolet, Styles.borderRadius6, Styles.center] : [Styles.backgroundTransparent]]}
-                                activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => _onSelect(item)}>
-                                <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.textAlignCenter, (selectedItem?.answer_id == item?.answer_id) ? [Styles.colorBlue, Styles.poppinsSemiBold] : [Styles.colorOrngoonGreen, Styles.poppinsMedium]]}>
-                                    {item.answer}
-                                </Text>
-                            </TouchableOpacity>
+
+                            (selectedItem?.answer_id == undefined) ?
+
+                                <TouchableOpacity key={index}
+                                    style={[Styles.height24, Styles.Width28, Styles.center, (defaultRange === item?.answer_id) ? [Styles.backgroundColorLightViolet, Styles.borderRadius6, Styles.center] : [Styles.backgroundTransparent]]}
+                                    activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={() => _onSelect(item)}>
+                                    <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.textAlignCenter, (selectedItem?.answer_id == item?.answer_id) ? [Styles.colorBlue, Styles.poppinsSemiBold] : [Styles.colorOrngoonGreen, Styles.poppinsMedium]]}>
+                                        {item.answer}
+                                    </Text>
+
+                                </TouchableOpacity>
+                                :
+                                <TouchableOpacity key={index}
+                                    style={[Styles.height24, Styles.Width28, Styles.center,
+                                    (selectedItem?.answer_id === item?.answer_id) ? [Styles.backgroundColorLightViolet, Styles.borderRadius6, Styles.center] : [Styles.backgroundTransparent]]}
+                                    activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={() => _onSelect(item)}>
+                                    <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.textAlignCenter, (selectedItem?.answer_id == item?.answer_id) ? [Styles.colorBlue, Styles.poppinsSemiBold] : [Styles.colorOrngoonGreen, Styles.poppinsMedium]]}>
+                                        {item.answer}
+                                    </Text>
+
+                                </TouchableOpacity>
 
                         );
                     })

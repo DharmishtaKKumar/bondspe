@@ -8,7 +8,8 @@
 
 
 import React, { useEffect, useState, useRef, memo } from "react";
-import { View, Text, SafeAreaView, Image, ScrollView, Dimensions, FlatList, TouchableOpacity, KeyboardAvoidingView, Platform } from "react-native";
+import { View, Text, Image, ScrollView, Dimensions, FlatList, TouchableOpacity, KeyboardAvoidingView, Platform } from "react-native";
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import Accordion from 'react-native-collapsible/Accordion';
 import Toast from "react-native-toast-message";

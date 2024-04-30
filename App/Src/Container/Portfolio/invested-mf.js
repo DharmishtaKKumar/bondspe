@@ -2,13 +2,13 @@
     File: invested-mf.js
     Description:  invested-mf screen for portfolio
     Author URL: https://evoqins.com
-    Integration: @react-navigation/native
+    Integration: @react-navigation/native, react-native-toast-message
     Version:V1.1
 */
 
-
 import React, { useState, useEffect } from 'react';
-import { View, Text, Image, TouchableOpacity, SafeAreaView, ScrollView, ActivityIndicator } from 'react-native';
+import { View, Text, Image, TouchableOpacity, ScrollView, ActivityIndicator } from 'react-native';
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 

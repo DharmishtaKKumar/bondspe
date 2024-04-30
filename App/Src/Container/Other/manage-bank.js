@@ -3,12 +3,13 @@
     File: manage-bank.js
     Description:  manage bank screen
     Author URL: https://evoqins.com
-    Integration: @react-navigation/native
+    Integration: @react-navigation/native, @react-navigation/native
     Version:V1.1
 */
 
 import React, { useState, useEffect } from 'react';
-import { Text, View, TouchableOpacity, ScrollView, SafeAreaView } from 'react-native';
+import { Text, View, TouchableOpacity, ScrollView } from 'react-native';
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from '@react-navigation/native';
 
 //manual imports

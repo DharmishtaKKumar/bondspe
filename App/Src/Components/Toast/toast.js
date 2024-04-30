@@ -6,7 +6,7 @@
  *   Version : v1.1
  */
 
-import React, { useEffect } from 'react';
+import React from 'react';
 import { View } from 'react-native';
 import Toast, { BaseToast } from "react-native-toast-message";
 

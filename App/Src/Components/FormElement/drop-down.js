@@ -13,7 +13,6 @@ import { View, Text, TouchableOpacity, TextInput } from "react-native";
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Country, IncomeSource, Occupation, State, AddressProof, AccountProof, TaxProofModal, CancelSIPModal } from "../Modal";
-import { CancelSIP } from "../../Container/SIP";
 
 export default function Dropdown(props) {
 

@@ -268,7 +268,7 @@ export default function OrdersListing(props) {
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _closeFilterModal(true)}
                                 disabled={loader}
-                                style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
+                                style={[Styles.borderRadius16, Styles.row, Styles.alignItemsCenter, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
                                 <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
                                     Filter
                                 </Text>
@@ -316,7 +316,7 @@ export default function OrdersListing(props) {
                                                         <View style={[Styles.flexGrowOne]}>
                                                             <EmptyScreen
                                                                 image={require("../../../Assets/images/empty_screen.png")}
-                                                                title={"No result found !"}
+                                                                title={"No result found"}
                                                                 message={"You haven't invested in any goals"} />
                                                         </View>
                                                     )
@@ -361,7 +361,7 @@ export default function OrdersListing(props) {
                                                             <View style={[Styles.flexGrowOne]}>
                                                                 <EmptyScreen
                                                                     image={require("../../../Assets/images/empty_screen.png")}
-                                                                    title={"No result found !"}
+                                                                    title={"No result found"}
                                                                     message={"You haven't invested in any baskets"} />
                                                             </View>
                                                         )
@@ -405,7 +405,7 @@ export default function OrdersListing(props) {
                                                             <View style={[Styles.flexGrowOne]}>
                                                                 <EmptyScreen
                                                                     image={require("../../../Assets/images/empty_screen.png")}
-                                                                    title={"No result found !"}
+                                                                    title={"No result found"}
                                                                     message={"You haven't invested in any mutual funds"} />
                                                             </View>
                                                         )

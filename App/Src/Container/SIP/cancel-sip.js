@@ -3,12 +3,13 @@
     File: cancel-SIP.js
     Description: cancel sip modal
     Author URI : https://evoqins.com
-    Integration: NA
+    Integration: @react-navigation/native, react-native-toast-message
     Version: V1.1
 */
 
 import React, { useEffect, useState, useRef, createRef } from "react";
-import { View, Text, SafeAreaView, StatusBar, BackHandler, TouchableOpacity, Image, ActivityIndicator, ScrollView } from "react-native";
+import { View, Text, StatusBar, BackHandler, TouchableOpacity, Image, ActivityIndicator, ScrollView } from "react-native";
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation, StackActions } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 import { useIsFocused } from '@react-navigation/native';
@@ -125,7 +126,8 @@ export default function CancelSIP(props) {
     };
 
     return (
-        <SafeAreaView style={[Styles.flexOne]}>
+        <SafeAreaView style={[Styles.flexOne]}
+            forceInset={CONSTANTS.forceInset}>
 
             <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} />
 
@@ -145,10 +147,11 @@ export default function CancelSIP(props) {
                                     Cancel SIP
                                 </Text>
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    onPress={_onClose}>
+                                    onPress={_onClose}
+                                    style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2]}>
                                     <Icon name={'close'}
                                         size={CONSTANTS.Width20}
-                                        style={[Styles.backgroundColorTealishBlue, Styles.colorBlack, Styles.borderRadius38, Styles.padding4]} />
+                                        color={COLORS.BLACK} />
                                 </TouchableOpacity>
                             </View>
 

@@ -272,7 +272,7 @@ export default function Portfolio(props) {
                             <View style={[Styles.alignSelfCenter]}>
                                 <EmptyScreen
                                     image={require("../../../Assets/images/empty_screen.png")}
-                                    title={"No result found !"}
+                                    title={"No result found"}
                                     message={"You have no investments to show"} />
                             </View>
                             :
@@ -317,7 +317,7 @@ export default function Portfolio(props) {
                                                 My holdings
                                             </Text>
                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                style={[Styles.row, Styles.borderRadius16, Styles.backgroundColorLightViolet, Styles.paddingHorizontal10]}
+                                                style={[Styles.row, Styles.alignItemsCenter, Styles.borderRadius16, Styles.backgroundColorLightViolet, Styles.paddingHorizontal10]}
                                                 onPress={() => _handleHoldingModal(true)}>
                                                 <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlue]}>
                                                     {typeId == null ? 'All' : typeId == 1 ? 'Fund' : typeId == 2 ? 'Goal' : typeId == 3 ? 'Basket' : 'All'}
@@ -359,7 +359,7 @@ export default function Portfolio(props) {
                                                                 <View style={[Styles.alignItemsCenter, Styles.paddingTop86]}>
                                                                     <EmptyScreen
                                                                         image={require("../../../Assets/images/empty_screen.png")}
-                                                                        title={'No result found !'}
+                                                                        title={'No result found'}
                                                                         message='There is nothing to show right now ' />
                                                                 </View>
                                                             )

@@ -7,12 +7,11 @@
     Version: V1.1
 */
 
-import React, { useEffect, useState } from 'react';
-import { View, Text, FlatList, TouchableOpacity } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import React from 'react';
+import { View, Text, FlatList } from 'react-native';
 
 // manual import
-import { Styles, CONSTANTS } from '../../../Theme';
+import { Styles } from '../../../Theme';
 import { _formatToRupees } from '../../../Helper';
 
 

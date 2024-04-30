@@ -10,7 +10,7 @@
 import React, { useState, useEffect, useContext, createRef } from 'react';
 import { Text, TouchableOpacity, View, KeyboardAvoidingView, ScrollView, Keyboard, Platform, ActivityIndicator } from 'react-native';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import SafeAreaView from 'react-native-safe-area-view';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Toast from 'react-native-toast-message';
 import SplashScreen from 'react-native-splash-screen';
@@ -56,7 +56,7 @@ export default function Unlock(props) {
     // Callback  - check_network_status
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
-            if (!state.isInternetReachable) {
+            if (state.isInternetReachable != null && state.isInternetReachable == false) {
                 navigation.navigate('connectivityError', { type: 1 });
             }
         });
@@ -132,8 +132,11 @@ export default function Unlock(props) {
 
     // Function - update user profile details with API call
     async function _updateProfileData() {
+        setLoading(true);
         let profile_details = await _getProfile();
-        signIn();
+        if (profile_details.status_code == 200) {
+            signIn();
+        }
     };
 
     // validation function

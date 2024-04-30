@@ -6,7 +6,8 @@
 */
 
 import React, { useState, useRef } from "react";
-import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, TouchableOpacity, Platform, StatusBar } from "react-native";
+import { View, Text, ScrollView, KeyboardAvoidingView, TouchableOpacity, Platform, StatusBar } from "react-native";
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 import { useIsFocused } from '@react-navigation/native';
@@ -259,7 +260,8 @@ export default function EditNominee(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne]}>
+        <SafeAreaView style={[Styles.flexGrowOne]}
+            forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
             {/* <Statusbar type={1} /> */}
@@ -267,7 +269,7 @@ export default function EditNominee(props) {
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                 enabled={true}
-                style={[Styles.backgroundColorMilkWhite, Styles.flexGrowOne]}>
+                style={[Styles.flexGrowOne]}>
 
                 <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
                     {/* <View style={[Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginTop16]}>

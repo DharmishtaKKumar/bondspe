@@ -1608,6 +1608,9 @@ export default StyleSheet.create({
 	Width134: {
 		width: CONSTANTS.Width134
 	},
+	Width138: {
+		width: CONSTANTS.Width138
+	},
 	Width140: {
 		width: CONSTANTS.Width140
 	},
@@ -1847,6 +1850,9 @@ export default StyleSheet.create({
 	},
 	height90: {
 		height: CONSTANTS.Width90
+	},
+	height94: {
+		height: CONSTANTS.Width94
 	},
 	height95: {
 		height: CONSTANTS.Width95

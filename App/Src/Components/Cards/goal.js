@@ -3,7 +3,7 @@
     File: goal.js
     Description:  goal card component
     Author URL: https://evoqins.com
-    Integration: NA
+    Integration: @react-navigation/native
     Version:V1.1
 */
 

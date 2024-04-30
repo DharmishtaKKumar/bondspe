@@ -7,7 +7,8 @@
 */
 
 import React, { useEffect, useState, useRef, Fragment } from "react";
-import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, ScrollView, Platform } from "react-native";
+import { View, Text, Image, KeyboardAvoidingView, ScrollView, Platform } from "react-native";
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 
@@ -51,7 +52,6 @@ export default function Retirement(props) {
 
     // useRef variables 
     const navigation = useNavigation();
-    const retirementRef = useRef();
     const lumpsumAmountRef = useRef();
 
     const [goalId, setGoalId] = useState(props.route.params.goal_id);
@@ -71,7 +71,6 @@ export default function Retirement(props) {
     const [retirementAge, setRetirementAge] = useState('');
     const [expense, setExpense] = useState('');
     const [adminConfigData, setAdminConfigData] = useState('');
-    const [userConfigured, setUserConfigured] = useState('');
 
 
 

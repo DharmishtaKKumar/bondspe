@@ -2,12 +2,13 @@
     File: manage-nominees.js
     Description:  manage-nominees screen
     Author URL: https://evoqins.com
-    Integration: NA
+    Integration: @react-navigation/native
     Version:V1.1
 */
 
 import React, { useState, useEffect } from 'react';
-import { Text, View, SafeAreaView, ScrollView } from 'react-native';
+import { Text, View, ScrollView } from 'react-native';
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 

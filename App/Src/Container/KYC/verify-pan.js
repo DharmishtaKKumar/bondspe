@@ -8,7 +8,8 @@
 */
 
 import React, { useState, useRef, useEffect } from 'react';
-import { View, SafeAreaView, KeyboardAvoidingView, ScrollView, Platform } from 'react-native';
+import { View, KeyboardAvoidingView, ScrollView, Platform } from 'react-native';
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
 
@@ -30,11 +31,12 @@ export default function VerifyPan(props) {
     const panRef = useRef();
 
     // useState variable
-    const [panNumber, setPanNumber] = useState('');
+    const [panNumber, setPanNumber] = useState(props.route.params?.panNum ? props.route.params?.panNum : '');
     const [panNumberError, setPanNumberError] = useState('');
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
     const [validInput, setValidInput] = useState(false);
+
 
     // clear error message
     useEffect(() => {
@@ -98,8 +100,17 @@ export default function VerifyPan(props) {
                 setPanNumberError('Your PAN is valid');
                 let update_signup_progress = await _getSignupProgress();
 
-                navigation.replace('kycSummary', { status: response.data.is_kyc_compliant , 
-                panNum: response.data.pan});
+                let emailVerified = update_signup_progress.data.kyc_data.is_email_verified;
+                if (emailVerified == true) {
+                    navigation.navigate('personalDetails', { status: response.data.is_kyc_compliant });
+                } else {
+                    navigation.replace('kycSummary', {
+                        status: response.data.is_kyc_compliant,
+                        panNum: response.data.pan
+                    });
+                }
+
+
 
             } else if (response.status_code == 400) {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -172,6 +183,6 @@ export default function VerifyPan(props) {
                         onPress={_handleVerifyPan} />
                 </View>
             </KeyboardAvoidingView>
-        </SafeAreaView >
+        </SafeAreaView>
     )
 }

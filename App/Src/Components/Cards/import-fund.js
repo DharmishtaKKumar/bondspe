@@ -17,10 +17,11 @@ import { Styles, CONSTANTS } from "../../../Theme";
 
 export default function ImportFundCard(props) {
 
-
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
+
             <View style={[Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginHorizontal16, Styles.marginTop24, Styles.marginBottom40, Styles.backgroundColorHawkesBlue]}>
+
                 <View style={[Styles.Width194]}>
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight18, Styles.colorBlack]}>
                         Import external portfolio
@@ -48,6 +49,7 @@ export default function ImportFundCard(props) {
                             </TouchableOpacity>
                     }
                 </View>
+
                 <View style={[Styles.marginTopMinus24]}>
                     <Image source={require('../../../Assets/images/cloud_money.png')}
                         resizeMode='contain'

@@ -3,12 +3,13 @@
  * File : self-evaluation.js
  * Description : Rate the customer risk score by customer themselves
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations :@react-navigation/native,react-native-toast-message
  * Version : v1.1
 */
 
-import React, { useState, useEffect, useRef } from "react";
-import { View, Text, SafeAreaView, KeyboardAvoidingView, ScrollView, ActivityIndicator, Platform } from "react-native";
+import React, { useState, useEffect } from "react";
+import { View, KeyboardAvoidingView, ScrollView, ActivityIndicator, Platform } from "react-native";
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 
@@ -19,7 +20,7 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { CustomHeader } from "../../Components/Header";
 import { Statusbar } from "../../Components/Banner";
 import { KYCStepProgressCard, RateCard } from "../../Components/Cards";
-import { RadioGroup, SectionTitle } from "../../Components/FormElement";
+import { SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 
 export default function SelfEvaluation(props) {
@@ -33,6 +34,7 @@ export default function SelfEvaluation(props) {
     const [questionData, setQuestionData] = useState(props.route.params?.data);
     const [quizProgress, setQuizProgress] = useState(Store.getState().Reducer.QUIZ_DATA);
     const [selectedRate, setSelectedRate] = useState('');
+    const [defaultRange, setDefaultRange] = useState('');
 
 
     useEffect(() => {
@@ -48,7 +50,6 @@ export default function SelfEvaluation(props) {
             answer_id: item.answer_id,
             answer: item.answer
         }
-        // console.log('question_id', typeof(questionData), JSON.stringify(questionData[0].));
 
         // let index = full_list.findIndex(item => item?.question_id === data.question_id);
         // if (index !== -1) {
@@ -64,14 +65,14 @@ export default function SelfEvaluation(props) {
 
     function _setDefaultData(params) {
         let data = props.route.params.data;
-        // console.log('data :: ', JSON.stringify(data))
+
         let selected_category = {};
         let risk_score_questionnaire_index = data.findIndex((item, index) => item.order == 3);
 
         if (risk_score_questionnaire_index != -1) {
             let selected_category = data[risk_score_questionnaire_index];
             setQuestionData(selected_category.questions);
-            setSelectedRate(selected_category.questions[0]?.answers[0].answer_id);
+            setDefaultRange(selected_category.questions[0]?.answers[0].answer_id);
             setQuizProgress({});
         }
         // const category_3 = selected_category.questions.map((item, index) => {
@@ -191,6 +192,7 @@ export default function SelfEvaluation(props) {
                                 data={questionData[0]?.answers}
                                 // data={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
                                 enableHorizontalMargin={true}
+                                defaultValue={defaultRange}
                                 selected={selectedRate}
                                 onSelectScore={_handleSelectScore} />
 

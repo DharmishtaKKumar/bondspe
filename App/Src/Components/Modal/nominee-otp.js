@@ -9,7 +9,6 @@
 
 import React, { useEffect, useState, useRef, createRef } from "react";
 import { View, Text, Image, TouchableOpacity, TouchableWithoutFeedback, SafeAreaView, StatusBar, KeyboardAvoidingView, ScrollView, Modal, Platform } from "react-native";
-import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 
 //manual imports
@@ -17,7 +16,6 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { OTPInput } from "../../Components/FormElement";
 import KYCStatusModal from "./kyc-status";
-import { Service } from "../../../Service";
 import { toastConfig } from "../../../Navigator/route";
 
 
@@ -89,10 +87,11 @@ export default function NomineeOtp(props) {
                                 Enter OTP
                             </Text>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding4]}
                                 onPress={() => _goBack()}>
                                 <Icon name={'close'}
                                     size={CONSTANTS.Width20}
-                                    style={[Styles.backgroundColorTealishBlue, Styles.colorBlack, Styles.borderRadius38, Styles.padding4]} />
+                                    color={COLORS.BLACK} />
                             </TouchableOpacity>
                         </View>
 

@@ -9,7 +9,8 @@
 
 
 import React, { useState, useEffect } from "react";
-import { View, Text, Image, SafeAreaView, ScrollView, FlatList } from "react-native";
+import { View, Text, Image, ScrollView, FlatList } from "react-native";
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { useSelector } from 'react-redux';
 
@@ -41,14 +42,8 @@ export default function KycSummary(props) {
     const [kycStepData, setKycStepData] = useState((SIGNUP_PROGRESS_DATA != null && SIGNUP_PROGRESS_DATA?.step_detail) ? SIGNUP_PROGRESS_DATA.step_detail : '');
     const [kycCheckList, setKycCheckList] = useState((SIGNUP_PROGRESS_DATA != null && SIGNUP_PROGRESS_DATA?.check_list) ? SIGNUP_PROGRESS_DATA.check_list : '');
     const [emailOtpModal, setEmailOtpModal] = useState(false);
-    const [panNumber, setPanNumber] = useState(props.route.params.panNum);
+    const [panNumber, setPanNumber] = useState('')
 
-
-
-    useEffect(() => {
-        setPanNumber(props.route.params.panNum);
-        // console.log('props.route.params.panNum', props.route.params.panNum);
-    }, [props.route.params.panNum])
 
     // get initial data
     useEffect(() => {
@@ -107,12 +102,13 @@ export default function KycSummary(props) {
                 if (pan_step_index != -1) {
                     pan_step_error_status = kycStepData[pan_step_index].error;
                 }
-                if (pan_step_error != null && pan_step_error_status == false && panNumber == undefined) {
-                    navigation.navigate('verifypan');
-                    console.log('1');
+                // if (pan_step_error != null && pan_step_error_status == false && panNumber == null) {
+                if (pan_step_error != null && pan_step_error_status == false) {
+                    navigation.navigate('verifypan', {
+                        panNum: panNumber
+                    });
                 } else if (pan_step_error == null) {
                     navigation.navigate('personalDetails', { status: isKycComplaint });
-                    console.log('2');
                 }
 
             }
@@ -142,7 +138,8 @@ export default function KycSummary(props) {
 
     async function _getSignUpProgressErrors() {
         let update_signup_progress = await _getSignupProgress();
-        console.log('update_signup_progress', update_signup_progress);
+        let signupPan = update_signup_progress.data.kyc_data.pan;
+        setPanNumber(signupPan)
         // Handle - errors      // handling ERRORS
         let err_arr = update_signup_progress.data.step_detail.filter(item => item.error == true);
         let err_msg_arr = err_arr.length > 0 ? err_arr.map(item => item.message) : [];

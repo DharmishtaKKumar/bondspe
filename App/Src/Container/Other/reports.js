@@ -3,7 +3,7 @@
     File: report.js
     Description:  report screen
     Author URL: https://evoqins.com
-    Integration: rn-fetch-blob
+    Integration: rn-fetch-blob, react-native-device-info, react-native-toast-message, @react-navigation/native
     Version:V1.1
 */
 
@@ -15,7 +15,7 @@ import RNFetchBlob from 'rn-fetch-blob';
 import DeviceInfo from "react-native-device-info";
 
 //manual imports
-import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { Styles, CONSTANTS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { CustomHeader } from "../../Components/Header";
 import Accordion from 'react-native-collapsible/Accordion';

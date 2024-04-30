@@ -18,7 +18,6 @@ import { toastConfig } from "../../../Navigator/route";
 
 export default function Occupation(props) {
 
-
     // useState variables
     const [data, setData] = useState(props.data);
     const [selectedId, setSelectedId] = useState(props.selectedId);

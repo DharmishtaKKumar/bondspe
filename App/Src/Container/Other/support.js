@@ -2,13 +2,14 @@
 /* File : support.js
  * Description : support file
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations :@react-navigation/native
  * Version : v1.1
 */
 
 
 import React, { Fragment, useState, useEffect, useRef } from "react";
-import { View, Text, SafeAreaView, ScrollView, FlatList, TouchableOpacity, ActivityIndicator } from "react-native";
+import { View, Text, ScrollView, FlatList, TouchableOpacity, ActivityIndicator } from "react-native";
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 
 //manual imports 
@@ -212,7 +213,7 @@ export default function Support(props) {
                                                                     style={[Styles.transForm270]} />
 
                                                             </View>
-                                                            < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16]} />
+                                                            <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16]} />
                                                         </TouchableOpacity>
                                                     </View>
                                                 )
@@ -243,7 +244,7 @@ export default function Support(props) {
                                                     <Fragment>
                                                         {
                                                             (footerLoader == true) &&
-                                                            <View style={[Styles.flexOne, Styles.center]}>
+                                                            <View style={[Styles.flexOne, Styles.center, Styles.marginBottom16]}>
                                                                 <ActivityIndicators />
                                                             </View>
                                                         }
@@ -255,7 +256,7 @@ export default function Support(props) {
                                                     <View style={[Styles.alignItemsCenter, Styles.paddingTop86]}>
                                                         <EmptyScreen
                                                             image={require("../../../Assets/images/empty_screen.png")}
-                                                            title={"No result found !"}
+                                                            title={"No result found"}
                                                             message={"You don't have any tickets"} />
                                                     </View>
                                                 )

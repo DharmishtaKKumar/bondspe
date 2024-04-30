@@ -7,7 +7,8 @@
 
 
 import React, { Fragment, memo, useEffect, useState, useRef } from "react";
-import { View, Text, SafeAreaView, TouchableOpacity, FlatList, Platform } from "react-native";
+import { View, Text, TouchableOpacity, FlatList, Platform } from "react-native";
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 
 //manual imports
@@ -409,7 +410,7 @@ function Funds(props) {
                                                     <View style={[Styles.alignItemsCenter, Styles.paddingTop86]}>
                                                         <EmptyScreen
                                                             image={require("../../../Assets/images/empty_screen.png")}
-                                                            title={(searchQuery.length > 0) && (searchResult.length === 0) ? 'No result found !' : 'Nothing in here'}
+                                                            title={(searchQuery.length > 0) && (searchResult.length === 0) ? 'No result found' : 'Nothing in here'}
                                                             message='There is nothing to show right now ' />
                                                     </View>
                                                 )

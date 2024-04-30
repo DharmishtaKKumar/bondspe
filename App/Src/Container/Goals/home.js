@@ -7,7 +7,8 @@
 */
 
 import React, { useEffect, useState, useRef, Fragment } from "react";
-import { View, Text, Image, SafeAreaView, KeyboardAvoidingView, ScrollView, Platform } from "react-native";
+import { View, Text, Image, KeyboardAvoidingView, ScrollView, Platform } from "react-native";
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 import { useSelector } from 'react-redux';
@@ -307,11 +308,13 @@ export default function HomeGoal(props) {
                                             max={maxTenure}
                                             values={[tenure]}
                                             type={1}
-                                            sliderLength={CONSTANTS.Width295}
+                                            sliderLength={CONSTANTS.Width273}
+                                            extraBackLine={true}
                                             step={1}    
                                             showMinMaxLabel={true}
                                             minSuffices={'Yr'}
                                             maxSuffices={'Yrs'}
+                                            extraLine={true}
                                             onValuesChange={(value) => _handleSlider(value, 1)}
                                             onValueVaries={(value) => _handleChangeValue(value, 1)} />
                                     </View>

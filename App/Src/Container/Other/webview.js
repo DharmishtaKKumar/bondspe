@@ -3,12 +3,13 @@
  * File : webview.js
 *  Author URI : https://evoqins.com
  * Description : Common webview file
- * Integrations :@react-navigation/native,react-native-webview
+ * Integrations :@react-navigation/native,react-native-webview, react-native-toast-message
  * Version : v1.1
 */
 
 import React, { useState, createRef } from "react";
-import { View, SafeAreaView } from "react-native";
+import { View } from "react-native";
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import { WebView } from "react-native-webview";
 import Toast from "react-native-toast-message";

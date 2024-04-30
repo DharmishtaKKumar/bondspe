@@ -2,7 +2,7 @@
     File: manage-email.js
     Description: manage email card file
     Author URI : https://evoqins.com
-    Integration: react-native-toast-message
+    Integration: react-native-toast-message, react-redux
     Version: V1.1
 */
 
