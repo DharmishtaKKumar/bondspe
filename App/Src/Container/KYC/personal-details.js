@@ -61,6 +61,7 @@ export default function PersonalDetails(props) {
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
     const CUSTOMER_NAME = useSelector((state) => state.Reducer.USER_DATA?.name != undefined ? state.Reducer.USER_DATA?.name : null);
 
+
     // useRef variable
     const emailRef = useRef();
     const otpRef = useRef();

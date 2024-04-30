@@ -18,6 +18,7 @@ import { useSelector } from 'react-redux';
 import { Store } from '../../Store';
 import { Styles, CONSTANTS, COLORS } from '../../Theme';
 import { AuthContext } from '../route';
+import { LogoutModal } from '../../Src/Components/Modal';
 
 export default function DrawerContent({ navigation }) {
 
@@ -33,6 +34,7 @@ export default function DrawerContent({ navigation }) {
     // useState variables
     const [navigationId, setNavigationId] = useState("");
     const [logStatus, setLogStatus] = useState(false);
+    const [logoutModalVisible, setLogoutModalVisible] = useState(false);
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
 
 
@@ -60,7 +62,8 @@ export default function DrawerContent({ navigation }) {
     // handle navigation 
     function _handleNavigation(navigationId) {
         if (navigationId == null) {
-            _logOut();
+            setLogoutModalVisible(true);
+            // _logOut();
         } else if (navigationId == 'login') {
             signOut(false);
         } else {
@@ -68,6 +71,11 @@ export default function DrawerContent({ navigation }) {
 
         }
         _closeDrawer();
+    }
+
+    function _logoutModalClose() {
+        setLogoutModalVisible(false); 
+        Toast.show({ type: 'failure', text1: 'Logout successfully cancelled' });
     }
 
     // get user log status
@@ -197,9 +205,9 @@ export default function DrawerContent({ navigation }) {
                     }
 
                     {/* risk profiling */}
-                        <DrawerItem label={'Risk profiling'}
-                            navigationId={'personalFinance'}
-                            icon={'risk-profiling'} />
+                    <DrawerItem label={'Risk profiling'}
+                        navigationId={'personalFinance'}
+                        icon={'risk-profiling'} />
 
 
                     {/* calculator */}
@@ -209,9 +217,9 @@ export default function DrawerContent({ navigation }) {
 
 
                     {/* Account settings */}
-                    <DrawerItem label={'Account settings'}
+                    {/* <DrawerItem label={'Account settings'}
                         navigationId={'accountSettings'}
-                        icon={'account-settings'} />
+                        icon={'account-settings'} /> */}
 
 
                     {/* About us */}
@@ -260,6 +268,15 @@ export default function DrawerContent({ navigation }) {
                     </View>
                 </View>
             </ScrollView>
+
+            {
+                (logoutModalVisible == true) &&
+                <LogoutModal show={logoutModalVisible}
+                onContinue={() => _logOut()}
+                onClose={() => _logoutModalClose()}
+                />
+
+            }
         </SafeAreaView >
     )
 }
