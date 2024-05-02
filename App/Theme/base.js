@@ -729,6 +729,9 @@ export default StyleSheet.create({
 	backgroundColorBlur: {
 		backgroundColor: COLOURS.BLUR
 	},
+	backgroundColorCompositeGreen: {
+		backgroundColor: COLOURS.COMPOSITE_GREEN
+	},
 	backgroundColorHaiti: {
 		backgroundColor: COLOURS.HAITI
 	},
@@ -1075,6 +1078,9 @@ export default StyleSheet.create({
 	marginLeft44: {
 		marginLeft: CONSTANTS.Width44
 	},
+	marginLeft48: {
+		marginLeft: CONSTANTS.Width48
+	},
 	marginLeft73: {
 		marginLeft: CONSTANTS.Width73
 	},
@@ -1168,6 +1174,9 @@ export default StyleSheet.create({
 	},
 	paddingBottom48: {
 		paddingBottom: CONSTANTS.Width48
+	},
+	paddingBottom50: {
+		paddingBottom: CONSTANTS.Width50
 	},
 	paddingBottom56: {
 		paddingBottom: CONSTANTS.Width56

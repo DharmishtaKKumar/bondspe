@@ -6,13 +6,14 @@
 */
 
 
-import React, { Fragment } from 'react';
+import React, { Fragment, memo } from 'react';
 import { View, Text, TextInput, TouchableOpacity } from 'react-native';
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 
-export default function CustomTextInput(props) {
+export default memo(CustomTextInput);
+function CustomTextInput(props) {
 
     // handle send otp
     function _handleSendOtp() {
