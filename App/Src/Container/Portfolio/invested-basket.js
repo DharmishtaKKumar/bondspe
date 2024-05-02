@@ -200,9 +200,12 @@ export default function InvestedGoalDetail(props) {
                                 {/* Goal name */}
                                 <View style={[Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite, Styles.marginTop4]}>
                                     <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                        <Image source={{ uri: goalSummaryData.icon }}
-                                            resizeMode="contain"
-                                            style={[Styles.heightWidth44]} />
+
+                                        <View style={[Styles.heightWidth44, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
+                                            <Image source={{ uri: goalSummaryData.icon }}
+                                                resizeMode="contain"
+                                                style={[Styles.heightWidth32]} />
+                                        </View>
 
                                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.marginLeft8]}>
                                             {goalSummaryData.name}

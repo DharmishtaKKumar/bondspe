@@ -95,9 +95,11 @@ function OrderCard(props) {
                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingHorizontal18]}>
                         {
                             (data?.icon != null) &&
-                            <Image source={{ uri: data.icon }}
-                                resizeMode={'contain'}
-                                style={[Styles.heightWidth44, Styles.borderRadius8]} />
+                            <View style={[Styles.heightWidth44, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
+                                <Image source={{ uri: data.icon }}
+                                    resizeMode={'contain'}
+                                    style={[Styles.heightWidth32]} />
+                            </View>
                         }
 
                         <View style={[Styles.flexOne, Styles.alignSelfCenter, (data?.icon != null) && Styles.paddingLeft8]}>

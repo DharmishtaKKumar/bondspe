@@ -56,9 +56,11 @@ export default function InvestedSipCard(props) {
             <View style={[Styles.borderRadius16, Styles.marginHorizontal16, Styles.marginBottom8, Styles.backgroundColorSmokeWhite]}>
                 <View style={[Styles.row, Styles.paddingTop16, Styles.paddingHorizontal16, (data.name.length < 35) ? Styles.alignItemsCenter : null]}>
                     {/* fund or goal image */}
-                    <Image source={{ uri: data.icon }}
-                        style={[Styles.heightWidth44, Styles.borderRadius8]}
-                        resizeMode="contain" />
+                    <View style={[Styles.heightWidth44, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
+                        <Image source={{ uri: data.icon }}
+                            style={[Styles.heightWidth30]}
+                            resizeMode={'contain'} />
+                    </View>
 
                     {/* fund or goal name */}
                     <View style={[Styles.flexOne, Styles.paddingLeft8]}>

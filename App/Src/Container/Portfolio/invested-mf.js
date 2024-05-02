@@ -167,9 +167,11 @@ export default function InvestedMf(props) {
                                 <View style={[Styles.width328, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
 
+                                    <View style={[Styles.heightWidth44, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
                                         <Image source={{ uri: fundSummary?.icon }}
-                                            style={[Styles.Width32, Styles.height34]}
+                                            style={[Styles.heightWidth32]}
                                             resizeMode='contain' />
+                                        </View>
 
 
                                         <View style={[Styles.paddingLeft20]}>

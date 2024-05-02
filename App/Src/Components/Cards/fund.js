@@ -77,9 +77,11 @@ function FundCard(props) {
                     <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter1, Styles.paddingTop16, Styles.paddingLeft16]}>
 
                         {/* image */}
-                        <Image source={{ uri: (data.logo) ? data.logo : `${data.image}` }}
-                            style={[Styles.borderRadius8, (type == 3) ? [Styles.heightWidth48, Styles.alignSelfFlexStart] : [Styles.heightWidth38, Styles.alignSelfFlexStart]]}
-                            resizeMode='contain' />
+                        <View style={[Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center, (type == 3) ? [Styles.heightWidth48] : [Styles.heightWidth38]]}>
+                            <Image source={{ uri: (data.logo) ? data.logo : `${data.image}` }}
+                                style={(type == 3) ? [Styles.heightWidth32] : [Styles.heightWidth24]}
+                                resizeMode='contain' />
+                        </View>
 
                         {/* title */}
                         <View style={[Styles.row, Styles.paddingLeft8, Styles.paddingRight16, (type == 2) ? [Styles.width210] : [Styles.flexOne]]}>
