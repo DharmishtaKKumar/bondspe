@@ -18,6 +18,7 @@ export default function ExecutedSIPCard(props) {
     //useState variables
     const [data, setData] = useState(props.data);
 
+
     // INLINE COMPONENT for the card details
     const Details = (props) => {
         return (
@@ -65,7 +66,7 @@ export default function ExecutedSIPCard(props) {
                     value={data.status} />
             </View>
             {
-                (data.status == 'Failed') &&
+                (data.status == 'Failed' && data.failure_reason != null) &&
                 <View style={[Styles.paddingHorizontal16, Styles.backgroundColorPeach, Styles.borderRadius24, Styles.marginHorizontal16, Styles.paddingVertical4, Styles.marginBottom16]}>
                     <Text style={[Styles.fontSize12, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorTomatoRed]}>
                         {data.failure_reason}

@@ -14,6 +14,7 @@ import LinearGradient from 'react-native-linear-gradient';
 // manual import
 import { COLORS, Styles } from '../../../Theme';
 import { _formatToRupees } from '../../../Helper';
+import COLOUR from '../../../Theme/colors';
 
 export default memo(InvestmentSummaryCard);
 function InvestmentSummaryCard(props) {
@@ -73,15 +74,21 @@ function InvestmentSummaryCard(props) {
                             </Text>
 
                             {
-                                (Number(data?.returns_percentage) > 0) ?
-
-                                    <Icon name={'returns-grow'}
-                                        color={(Number(data?.returns_percentage) >= 0) ? COLORS.GREEN : COLORS.TOMATO_RED}
-                                        style={[Styles.fontSize24, Styles.paddingLeft2]} />
+                                (Number(data?.returns_percentage) == 0) ?
+                                    null
                                     :
-                                    <Icon name={'returns-down'}
-                                        color={(Number(data?.returns_percentage) >= 0) ? COLORS.GREEN : COLORS.TOMATO_RED}
-                                        style={[Styles.fontSize24, Styles.paddingLeft2]} />
+                                    (
+                                        (Number(data?.returns_percentage) > 0) ?
+
+                                            <Icon name={'returns-grow'}
+                                                color={COLORS.GREEN}
+                                                style={[Styles.fontSize24, Styles.paddingLeft2]} />
+                                            :
+                                            <Icon name={'returns-down'}
+                                                color={COLOUR.TOMATO_RED}
+                                                style={[Styles.fontSize24, Styles.paddingLeft2]} />
+                                    )
+
                             }
                         </View>
 

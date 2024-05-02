@@ -159,7 +159,7 @@ export default function CarGoal(props) {
     async function _getGoalDetail(goalId) {
         try {
             let response = await _getGoal(goalId);
-            console.log('response goal', JSON.stringify(response));
+            // console.log('response goal', JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
                 setGoalData(data);

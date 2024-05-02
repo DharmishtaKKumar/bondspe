@@ -193,6 +193,7 @@ export default function EditBank(props) {
             // console.log('profile/bank/update responsee.....', JSON.stringify(response), params, response.data.mandate_url);
             if (response.status_code == 200) {
                 if (response.data.mandate_url != null) {
+                    Toast.show({ type: 'success', text1: 'Bank updated successfully. Creating mandate' });
                     console.log('response.data.mandate_url', response.data.mandate_url);
                     navigation.navigate("webview", {
                         type: 2,
@@ -306,32 +307,32 @@ export default function EditBank(props) {
                                     }} />
 
                                 {
-                                confirmVisible ? (
-                                    <MaskedAccountNumber value={confirmAccountNumber} />
-                                ) : (
+                                    confirmVisible ? (
+                                        <MaskedAccountNumber value={confirmAccountNumber} />
+                                    ) : (
 
-                                    <CustomTextInput id={'accountNo'}
-                                        label={'Account number*'}
-                                        placeholder={'5011997610'}
-                                        value={confirmAccountNo}
-                                        focusId={focusId}
-                                        editable={true}
-                                        inputRef={confirmAccountNoRef}
-                                        keyboardType={"number-pad"}
-                                        placeholderTextColor={COLORS.LIGHT_GREY}
-                                        returnKeyType={'next'}
-                                        autoCompleteType={'off'}
-                                        error={confirmAccountNoError}
-                                        selectionColor={COLORS.GREY}
-                                        maxLength={18}
-                                        secureTextEntry={!confirmVisible}
-                                        onFocus={() => _onFocusAnimation('accountNo')}
-                                        onEndEditing={() => _onBlurAnimation()}
-                                        onSubmitEditing={() => nameRef.current.focus()}
-                                        onChangeText={value => {
-                                            setConfirmAccountNo(value);
-                                        }} />
-                                )
+                                        <CustomTextInput id={'accountNo'}
+                                            label={'Account number*'}
+                                            placeholder={'5011997610'}
+                                            value={confirmAccountNo}
+                                            focusId={focusId}
+                                            editable={true}
+                                            inputRef={confirmAccountNoRef}
+                                            keyboardType={"number-pad"}
+                                            placeholderTextColor={COLORS.LIGHT_GREY}
+                                            returnKeyType={'next'}
+                                            autoCompleteType={'off'}
+                                            error={confirmAccountNoError}
+                                            selectionColor={COLORS.GREY}
+                                            maxLength={18}
+                                            secureTextEntry={!confirmVisible}
+                                            onFocus={() => _onFocusAnimation('accountNo')}
+                                            onEndEditing={() => _onBlurAnimation()}
+                                            onSubmitEditing={() => nameRef.current.focus()}
+                                            onChangeText={value => {
+                                                setConfirmAccountNo(value);
+                                            }} />
+                                    )
                                 }
 
                                 <CustomTextInput id={'name'}
