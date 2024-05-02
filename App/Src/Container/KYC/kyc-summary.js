@@ -103,7 +103,7 @@ export default function KycSummary(props) {
                     pan_step_error_status = kycStepData[pan_step_index].error;
                 }
                 // if (pan_step_error != null && pan_step_error_status == false && panNumber == null) {
-                if (pan_step_error != null && pan_step_error_status == false) {
+                if (pan_step_error != null && pan_step_error_status == true) {
                     navigation.navigate('verifypan', {
                         panNum: panNumber
                     });
@@ -198,6 +198,9 @@ export default function KycSummary(props) {
                             <View style={[Styles.margin16, Styles.borderRadius16, Styles.backgroundColorLightWarningRed, Styles.paddingTop16]}>
                                 <FlatList data={errorData}
                                     horizontal={false}
+                                    bounces={false}
+                                    overScrollMode={'never'}
+                                    showsVerticalScrollIndicator={false}
                                     keyExtractor={(item, i) => `key-${i}`}
                                     contentContainerStyle={[Styles.flexOne]}
                                     renderItem={({ item, index }) => {
@@ -237,6 +240,9 @@ export default function KycSummary(props) {
                                     {/* step list for kyc */}
                                     <FlatList data={kycStepData}
                                         horizontal={false}
+                                        bounces={false}
+                                        overScrollMode={'never'}
+                                        showsVerticalScrollIndicator={false}
                                         keyExtractor={(item, i) => `key-${i}`}
                                         contentContainerStyle={[Styles.flexOne]}
                                         renderItem={({ item, index }) => {
@@ -277,6 +283,9 @@ export default function KycSummary(props) {
 
                                     <FlatList data={kycCheckList}
                                         horizontal={false}
+                                        bounces={false}
+                                        overScrollMode={'never'}
+                                        showsVerticalScrollIndicator={false}
                                         keyExtractor={(item, i) => `key-${i}`}
                                         contentContainerStyle={[Styles.flexOne]}
                                         renderItem={({ item, index }) => {

@@ -21,13 +21,18 @@ export default function Refer() {
     //handle whats app link
     async function _openUrl() {
         let url = `whatsapp://send?phone=${+91987654321}&text=${''}`
-        let indexFund_url = 'https://indexfundssahihai.com'
+        let indexFund_url = 'https://indexfundssahihai.com/contact-us'
 
-        const supported = await Linking.canOpenURL(url);
-        if (supported == true) {
-            await Linking.openURL(url);
-        } else {
-            await Linking.openURL(indexFund_url);
+        try {
+            const supported = await Linking.canOpenURL(url);
+            console.log('supported |', supported);
+            if (supported == true) {
+                await Linking.openURL(url);
+            } else {
+                await Linking.openURL(indexFund_url);
+            }
+        } catch (error) {
+            console.log('error |', error);
         }
     };
 
@@ -77,7 +82,7 @@ export default function Refer() {
                 <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorLightBlack]}>
                     Invite your friends to join {''}
                     <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                        IndexFund Sahi Hai </Text>
+                        Index Funds Sahi Hai </Text>
                     and both of you can enjoy the journey to financial prosperity together.
                 </Text>
             </View>

@@ -420,8 +420,10 @@ function FundDetail(props) {
 
                     <FlatList data={(selectedTab == 0) ? holdingsData.slice(0, 10) : sectorData.slice(0, 10)}
                         showsHorizontalScrollIndicator={false}
+                        showsVerticalScrollIndicator={false}
                         keyExtractor={(item, i) => `key-${i}`}
                         contentContainerStyle={[Styles.paddingHorizontal16, Styles.paddingBottom16]}
+                        bounces={false}
                         overScrollMode={'never'}
                         renderItem={({ item, index }) => {
                             return (
@@ -473,7 +475,9 @@ function FundDetail(props) {
                         <View style={[Styles.paddingTop16, Styles.marginTop16, Styles.paddingHorizontal16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}>
                             <FlatList data={fundManger}
                                 showsHorizontalScrollIndicator={false}
+                                showsVerticalScrollIndicator={false}
                                 keyExtractor={(item, i) => `key-${i}`}
+                                bounces={false}
                                 overScrollMode={'never'}
                                 renderItem={({ item, index }) => {
                                     return (
@@ -535,9 +539,11 @@ function FundDetail(props) {
                                         <View style={[Styles.row, Styles.paddingTop16, Styles.paddingLeft16]}>
 
                                             {/* image */}
-                                            <Image source={{ uri: fundData.image }}
-                                                style={[Styles.heightWidth48, Styles.borderRadius8, Styles.alignSelfFlexStart]}
-                                                resizeMode='contain' />
+                                            <View style={[Styles.heightWidth48, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
+                                                <Image source={{ uri: fundData.image }}
+                                                    style={[Styles.heightWidth32]}
+                                                    resizeMode='contain' />
+                                            </View>
                                             <View style={[Styles.flexOne, Styles.paddingLeft14, Styles.paddingRight16]}>
                                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack,]}>
                                                     {fundData.scheme_name}
@@ -587,6 +593,9 @@ function FundDetail(props) {
                                     <View style={[Styles.paddingVertical8, Styles.height52, Styles.marginHorizontal16, Styles.alignSelfCenter, Styles.backgroundColorWhite, Styles.borderRadius16]}>
                                         <FlatList data={fundData.fund_perf_filters}
                                             horizontal={true}
+                                            bounces={false}
+                                            overScrollMode={'never'}
+                                            showsHorizontalScrollIndicator={false}
                                             keyExtractor={(item, i) => `key-${i}`}
                                             contentContainerStyle={[Styles.paddingHorizontal10]}
                                             renderItem={({ item, index }) => {

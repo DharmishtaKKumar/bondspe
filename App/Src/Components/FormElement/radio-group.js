@@ -55,6 +55,10 @@ function RadioGroup(props) {
                 <FlatList data={data}
                     keyExtractor={(item, index) => `radio-${index}`}
                     horizontal={!props.numColumns}
+                    bounces={false}
+                    overScrollMode={'never'}
+                    showsVerticalScrollIndicator={false}
+                    showsHorizontalScrollIndicator={false}
                     numColumns={props.numColumns && props.numColumns}
                     keyboardShouldPersistTaps={'always'}
                     contentContainerStyle={[props.containerStyle && props.containerStyle]}

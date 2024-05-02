@@ -169,6 +169,8 @@ export default function AMCFilterModal(props) {
                         {/* AMC fund names */}
                         <FlatList data={amcFilterData}
                             horizontal={true}
+                            bounces={false}
+                            overScrollMode={'never'}
                             keyExtractor={(item, i) => `key-${i}`}
                             showsHorizontalScrollIndicator={false}
                             contentContainerStyle={[Styles.fullWidth, Styles.flexWrap]}
@@ -192,6 +194,8 @@ export default function AMCFilterModal(props) {
                         {/* AMC fund names */}
                         <FlatList data={categoryFilterData}
                             horizontal={true}
+                            bounces={false}
+                            overScrollMode={'never'}
                             keyExtractor={(item, i) => `key-${i}`}
                             showsHorizontalScrollIndicator={false}
                             contentContainerStyle={[Styles.fullWidth, Styles.flexWrap]}

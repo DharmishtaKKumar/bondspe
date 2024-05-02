@@ -44,7 +44,9 @@ export default function NotificationCard(props) {
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
 
-            <SectionList
+            <SectionList bounces={false}
+                overScrollMode={'never'}
+                showsVerticalScrollIndicator={false}
                 sections={data}
                 keyExtractor={(item, index) => index}
                 style={[Styles.flexOne]}
@@ -62,9 +64,11 @@ export default function NotificationCard(props) {
                                 : null
                         ]}>
 
-                            <Image source={{ uri: item.image }}
-                                resizeMode='contain'
-                                style={[Styles.heightWidth42, Styles.borderWidth1, Styles.borderRadius24]} />
+                            <View style={[Styles.heightWidth42, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
+                                <Image source={{ uri: item.image }}
+                                    resizeMode='contain'
+                                    style={[Styles.heightWidth22]} />
+                            </View>
 
                             <View style={[Styles.marginLeft8]}>
                                 <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, Styles.paddingBottom4]}>
@@ -78,9 +82,11 @@ export default function NotificationCard(props) {
                     </TouchableOpacity>
                 )}
                 renderSectionHeader={({ section: { title } }, index) => (
-                    <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.colorBlack, Styles.paddingVertical16]}>
-                        {title}
-                    </Text>
+                    <View style={[Styles.backgroundColorWhite]}>
+                        <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.colorBlack, Styles.paddingVertical16]}>
+                            {title}
+                        </Text>
+                    </View>
                 )}
                 ListEmptyComponent={() => {
                     return (
