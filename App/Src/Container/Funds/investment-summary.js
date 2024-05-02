@@ -23,7 +23,7 @@ import { RadioGroup, AmountTextInput, OTPInput, SectionTitle } from '../../Compo
 import { AmountChip, Chip } from '../../Components/Chip';
 import { PrimaryButton } from '../../Components/Button';
 import { TouchableOpacity } from 'react-native-gesture-handler';
-import { SIPDatesModal, OrderStatusModal } from '../../Components/Modal';
+import { SIPDatesModal, OrderStatusModal, VerifyOTPModal } from '../../Components/Modal';
 import { _get2FAOtp, _setGoal } from '../../../Helper/api';
 import { _getSignupProgress } from '../../../Helper';
 
@@ -73,7 +73,7 @@ export default function InvestmentSummary(props) {
     // useRef variable
     const sipRef = useRef();
     const lumpsumRef = useRef();
-    const otpRequestRef = useRef(false);
+    // const otpRequestRef = useRef(false);
     const otpRef = createRef();
 
     // navigation variable
@@ -98,8 +98,7 @@ export default function InvestmentSummary(props) {
     const [minInvest, setMinInvest] = useState(null);
     const [suffixes, setSuffixes] = useState('');
     const [mandate, setMandate] = useState(false);
-    const [otp, setOtp] = useState('');
-    const [otpError, setOtpError] = useState('');
+    const [investOtp, setInvestOtp] = useState('');
     const [focus, setFocus] = useState(false);
     const [second, setSecond] = useState(0);
     const [tenure, setTenure] = useState(props.route.params.tenure ? props.route.params.tenure : 1);
@@ -118,6 +117,7 @@ export default function InvestmentSummary(props) {
     const [usePhoneNumber, setUserPhoneNumber] = useState(CUSTOMER_PHONE_NUMBER);
     const [isReInvest, setIsReInvestStatus] = useState(props.route.params.is_invest_more == true ? 'REINVEST' : null);
     const [showOrderSuccessModal, setOrderSuccessModalStatus] = useState(false);
+    const [showOtpModal, setShowOtpModal] = useState(false);
 
     // console.log('props.route.params ====', props.route.params, props.route.params.lumpsum);
     // Callback  - initial_callback on screen_focused
@@ -155,7 +155,6 @@ export default function InvestmentSummary(props) {
 
 
     useEffect(() => {
-        console.log('basket');
         if (type == 'Basket') {
             if (selectedTab == 0) {
                 setSip(summaryData.min_investment?.min_invest_sip ? summaryData.min_investment?.min_invest_sip : '');
@@ -165,9 +164,6 @@ export default function InvestmentSummary(props) {
                 setLumpsum(summaryData.min_investment?.min_invest ? summaryData.min_investment?.min_invest : '')
             }
         }
-        
-        console.log('sip', sip);
-        console.log('lumpsum', lumpsum);
     }, [selectedTab, summaryData.min_investment?.min_invest_sip, summaryData.min_investment?.min_invest, summaryData]);
 
     // set suffixes date
@@ -176,13 +172,14 @@ export default function InvestmentSummary(props) {
     }, [sipDate]);
 
     // handle request otp
-    useEffect(() => {
-        if ((selectedTab == 0 && mandate) || (selectedTab == 1)) {
-            if (otpRequestRef.current === false) {
-                _requestOtp();
-            }
-        }
-    }, [selectedTab, mandate]);
+    // useEffect(() => {
+    //     if ((selectedTab == 0 && mandate) || (selectedTab == 1)) {
+    //         if (otpRequestRef.current === false) {
+    //             // _requestOtp();
+    //             console.log('ndcjdncj');
+    //         }
+    //     }
+    // }, [selectedTab, mandate]);
 
     // clear sip error
     useEffect(() => {
@@ -195,9 +192,9 @@ export default function InvestmentSummary(props) {
     }, [lumpsum, selectedTab]);
 
     // clear otp error
-    useEffect(() => {
-        setOtpError('');
-    }, [otp]);
+    // useEffect(() => {
+    //     setOtpError('');
+    // }, [otp]);
 
     // text input functions for focus
     const _onFocusAnimation = (data) => {
@@ -249,7 +246,6 @@ export default function InvestmentSummary(props) {
 
     // handle radio selected item
     function _handleSelectItem(id) {
-        console.log('id', id);
         setSelectedItem(id)
     }
 
@@ -259,7 +255,9 @@ export default function InvestmentSummary(props) {
             setApiLoading(true);
             _checkMandate();
         } else {
-            _handleInvestSip();
+            // // _handleInvestSip();
+            // // _requestOtp();
+            setShowOtpModal(true);
         }
     };
 
@@ -309,15 +307,32 @@ export default function InvestmentSummary(props) {
         }
     }, [second]);
 
+    useEffect(() => {
+        if (investOtp != '') {
+            _handleInvestSip(investOtp);
+        }
+    }, [investOtp]);
+
     // handle resend otp
-    function _handleResendOtp() {
-        _requestOtp();
-    }
+    // function _handleResendOtp() {
+    //     _requestOtp();
+    // }
 
     // handle radio button for payment type
     const _handlePaymentMethod = (item) => {
         setPaymentMethod(item.id)
     };
+
+
+    const _handleCloseOtpModal = (status) => {
+        setShowOtpModal(false);
+    }
+
+    function _handleInvestOtpModal(otp) {
+        setInvestOtp(otp);
+        setShowOtpModal(false);
+    }
+
 
     // function - handle invest sip 
     function _handleInvestSip() {
@@ -337,6 +352,7 @@ export default function InvestmentSummary(props) {
             }
         }
     }
+
 
     // validate field
     const validateField = () => {
@@ -374,17 +390,17 @@ export default function InvestmentSummary(props) {
             }
         }
 
-        if (selectedTab == 0 && mandate == true || selectedTab == 1) {
-            if (otp.length == 0) {
-                setOtpError('Please enter the OTP');
-                setFocus(true);
-                return false;
-            } else if (otp.length < 3) {
-                setOtpError('Please enter a valid OTP');
-                setFocus(true);
-                return false;
-            }
-        }
+        // if (selectedTab == 0 && mandate == true || selectedTab == 1) {
+        //     if (otp.length == 0) {
+        //         setOtpError('Please enter the OTP');
+        //         setFocus(true);
+        //         return false;
+        //     } else if (otp.length < 3) {
+        //         setOtpError('Please enter a valid OTP');
+        //         setFocus(true);
+        //         return false;
+        //     }
+        // }
         return true;
     }
 
@@ -412,7 +428,6 @@ export default function InvestmentSummary(props) {
                 setPaymentMethodList(data.payment_types);
                 setPaymentMethod(data.payment_types[0].id); // default item in the payment method
                 setSip(data.sip != null && data.sip.amount);
-                console.log('sip 2', sip);
                 setLumpsum(data.lumpsum != null && data.lumpsum.amount);
                 setMinLumpsumValue(data.min_investment?.min_invest);
                 setMinSipValue(data.min_investment?.min_invest_sip);
@@ -500,13 +515,11 @@ export default function InvestmentSummary(props) {
             mf_id: id,
             type: isReInvest          // 'REINVEST' For reinvest : 'null'  
         }
-        console.log('params', params);
         try {
             let response = await Service(is_get, api, params);
             console.log('response ===', JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
-                console.log('dsjsdbncjdsncdk', data);
                 setSummaryData(data);
                 setMandate(data.mandate_status); // getting the mandate status for SIP
                 setPaymentMethodList(data.payment_types);
@@ -600,6 +613,7 @@ export default function InvestmentSummary(props) {
     async function _requestOtp() {
         try {
             let response = await _get2FAOtp(type);
+            console.log('type ====', type);
             if (response.status_code == 200) {
                 otpRequestRef.current = true;
                 setSecond(30);
@@ -637,7 +651,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await _setGoal(params);
-            console.log('goal investments', JSON.stringify(response));
+            console.log('goal investments', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 _investInGoal() // calling invest goal api
             } else {
@@ -666,7 +680,7 @@ export default function InvestmentSummary(props) {
         let params = {
             goal_id: goalId,
             payment_type: (paymentMethod == 1) ? "NETBANKING" : "UPI",
-            otp: otp,
+            otp: investOtp,
             lumpsum: lumpsum_amount,
             type: isReInvest,// null => For initial investment  || REINVEST => For reinvesting (Only for lumpsum)
             platform: 'mobile'
@@ -714,7 +728,7 @@ export default function InvestmentSummary(props) {
         let api = 'mf/invest';
         let params = {
             payment_type: (paymentMethod == 1) ? "NETBANKING" : "UPI",
-            otp: otp,
+            otp: investOtp,
             mf_id: fundId,
             type: isReInvest,  // null => For initial investment  || REINVEST => For reinvesting (Only for lumpsum)
             platform: 'mobile'
@@ -727,6 +741,7 @@ export default function InvestmentSummary(props) {
         }
         try {
             let response = await Service(get, api, params);
+            console.log('fund ...>', response, params);
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
@@ -760,7 +775,7 @@ export default function InvestmentSummary(props) {
         let api = 'baskets/invest';
         let params = {
             payment_type: (paymentMethod == 1) ? "NETBANKING" : "UPI",
-            otp: otp,
+            otp: investOtp,
             basket_id: basketId,
             lumpsum: lumpsum_amount,
             type: isReInvest,  // null => For initial investment  || REINVEST => For reinvesting (Only for lumpsum)
@@ -776,7 +791,6 @@ export default function InvestmentSummary(props) {
         try {
             let response = await Service(get, api, params);
             console.log('basket...', response, params);
-            console.log('invest in basket', JSON.stringify(response));
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
@@ -1030,107 +1044,108 @@ export default function InvestmentSummary(props) {
 
                                 {/* otp input */}
                                 {
-                                    ((mandate && selectedTab == 0) || (selectedTab == 1)) ?
-                                        <View style={[Styles.marginTop16, Styles.marginBottom16]}>
-                                            <SectionTitle title={'Purchase confirmation OTP'} />
-                                            <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.paddingBottom16, Styles.marginHorizontal16]}>
-                                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorLightBlack, Styles.padding16]}>
-                                                    An OTP has been sent to your registered mobile number.{' '}
-                                                    <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
-                                                        {usePhoneNumber.country_code} {usePhoneNumber.number}
+                                    // ((mandate && selectedTab == 0) || (selectedTab == 1)) ?
+                                    //     <View style={[Styles.marginTop16, Styles.marginBottom16]}>
+                                    //         <SectionTitle title={'Purchase confirmation OTP'} />
+                                    //         <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.paddingBottom16, Styles.marginHorizontal16]}>
+                                    //             <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorLightBlack, Styles.padding16]}>
+                                    //                 An OTP has been sent to your registered mobile number.{' '}
+                                    //                 <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
+                                    //                     {usePhoneNumber.country_code} {usePhoneNumber.number}
+                                    //                 </Text>
+                                    //             </Text>
+
+                                    //             <OTPInput label={"Enter your OTP *"}
+                                    //                 reference={otpRef}
+                                    //                 error={otpError}
+                                    //                 onFocus={focus}
+                                    //                 onChangeOTP={_handleUpdateOtp} />
+
+                                    //             {/* Resend otp timer */}
+                                    //             <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.marginBottom8]}>
+                                    //                 {
+                                    //                     (second > 0) ?
+                                    //                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLightBlack]}>
+                                    //                             Time remaining {second} {(second > 1) ? 'seconds' : 'second'}
+                                    //                         </Text>
+                                    //                         :
+                                    //                         <View />
+                                    //                 }
+
+                                    //                 {/* request OTP after 30 seconds  */}
+                                    //                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    //                     disabled={second > 0}
+                                    //                     onPress={_handleResendOtp} >
+                                    //                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.underLine, (second > 0) ? Styles.colorLiteLightGrey : Styles.colorBlue]}>
+                                    //                         Re-send OTP
+                                    //                     </Text>
+                                    //                 </TouchableOpacity>
+                                    //             </View>
+
+                                    //             <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.paddingHorizontal16, Styles.colorLiteLightGrey]}>
+                                    //                 *In accordance with regulatory, 2FA verification is required in order to create an order.
+                                    //             </Text>
+                                    //         </View>
+                                    //         {
+                                    //             (createMandate == true && selectedTab == 0) &&
+                                    //             <View style={[Styles.row, Styles.marginHorizontal16, Styles.paddingHorizontal16, Styles.paddingVertical8, Styles.borderRadius16, Styles.backgroundColorYellowWishGreen, Styles.marginTop16]}>
+                                    //                 <Icon name={"verify"}
+                                    //                     size={CONSTANTS.Width21}
+                                    //                     color={COLORS.DARK_MINT_GREEN} />
+                                    //                 <Text style={[Styles.flexOne, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkMintGreen, Styles.paddingLeft8,]}>
+                                    //                     Your mandate has been successfully created. Now, you can proceed with the {`\n`}first instalment
+                                    //                 </Text>
+                                    //             </View>
+                                    //         }
+                                    //     </View>
+
+                                    //     :
+                                    ((mandate == false && selectedTab == 0 || (selectedTab == 1))) &&
+                                    < Fragment >
+                                        {/* information card */}
+                                        {
+                                            (selectedTab == 0) &&
+                                            <View style={[Styles.width328, Styles.backgroundColorButteryWhite, Styles.borderRadius16,
+                                            Styles.marginHorizontal16, Styles.paddingTop16, Styles.paddingBottom8, Styles.paddingLeft16, Styles.marginTop24, Styles.marginBottom24]}>
+                                                <View style={[Styles.row]}>
+                                                    <Icon name={'info-circle'}
+                                                        size={CONSTANTS.Width20}
+                                                        color={COLORS.DARK_YELLOW} />
+                                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight19, Styles.colorDarkYellow, Styles.marginBottom16, Styles.marginLeft8]}>
+                                                        Information
                                                     </Text>
-                                                </Text>
-
-                                                <OTPInput label={"Enter your OTP *"}
-                                                    reference={otpRef}
-                                                    error={otpError}
-                                                    onFocus={focus}
-                                                    onChangeOTP={_handleUpdateOtp} />
-
-                                                {/* Resend otp timer */}
-                                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.marginBottom8]}>
-                                                    {
-                                                        (second > 0) ?
-                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLightBlack]}>
-                                                                Time remaining {second} {(second > 1) ? 'seconds' : 'second'}
-                                                            </Text>
-                                                            :
-                                                            <View />
-                                                    }
-
-                                                    {/* request OTP after 30 seconds  */}
-                                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                        disabled={second > 0}
-                                                        onPress={_handleResendOtp} >
-                                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.underLine, (second > 0) ? Styles.colorLiteLightGrey : Styles.colorBlue]}>
-                                                            Re-send OTP
-                                                        </Text>
-                                                    </TouchableOpacity>
                                                 </View>
-
-                                                <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.paddingHorizontal16, Styles.colorLiteLightGrey]}>
-                                                    *In accordance with regulatory, 2FA verification is required in order to create an order.
-                                                </Text>
+                                                <View>
+                                                    <FlatList data={INFORMATION_DATA}
+                                                        bounces={false}
+                                                        keyboardShouldPersistTaps={'always'}
+                                                        showsVerticalScrollIndicator={false}
+                                                        showsHorizontalScrollIndicator={false}
+                                                        horizontal={false}
+                                                        overScrollMode={'never'}
+                                                        keyExtractor={(item, i) => `key-${i}`}
+                                                        renderItem={({ item }) => {
+                                                            return (
+                                                                <View style={[Styles.row, Styles.width291, Styles.marginBottom8]}>
+                                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.colorLightBlack]}>
+                                                                        {item.id}.
+                                                                    </Text>
+                                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.colorLightBlack, Styles.marginLeft2]}>
+                                                                        {item.description}
+                                                                    </Text>
+                                                                </View>
+                                                            )
+                                                        }} />
+                                                </View>
                                             </View>
-                                            {
-                                                (createMandate == true && selectedTab == 0) &&
-                                                <View style={[Styles.row, Styles.marginHorizontal16, Styles.paddingHorizontal16, Styles.paddingVertical8, Styles.borderRadius16, Styles.backgroundColorYellowWishGreen, Styles.marginTop16]}>
-                                                    <Icon name={"verify"}
-                                                        size={CONSTANTS.Width21}
-                                                        color={COLORS.DARK_MINT_GREEN} />
-                                                    <Text style={[Styles.flexOne, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkMintGreen, Styles.paddingLeft8,]}>
-                                                        Your mandate has been successfully created. Now, you can proceed with the {`\n`}first instalment
-                                                    </Text>
-                                                </View>
-                                            }
-                                        </View>
-
-                                        :
-                                        <Fragment>
-                                            {/* information card */}
-                                            {
-                                                (selectedTab == 0) &&
-                                                <View style={[Styles.width328, Styles.backgroundColorButteryWhite, Styles.borderRadius16,
-                                                Styles.marginHorizontal16, Styles.paddingTop16, Styles.paddingBottom8, Styles.paddingLeft16, Styles.marginTop24, Styles.marginBottom24]}>
-                                                    <View style={[Styles.row]}>
-                                                        <Icon name={'info-circle'}
-                                                            size={CONSTANTS.Width20}
-                                                            color={COLORS.DARK_YELLOW} />
-                                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight19, Styles.colorDarkYellow, Styles.marginBottom16, Styles.marginLeft8]}>
-                                                            Information
-                                                        </Text>
-                                                    </View>
-                                                    <View>
-                                                        <FlatList data={INFORMATION_DATA}
-                                                            bounces={false}
-                                                            keyboardShouldPersistTaps={'always'}
-                                                            showsVerticalScrollIndicator={false}
-                                                            showsHorizontalScrollIndicator={false}
-                                                            horizontal={false}
-                                                            overScrollMode={'never'}
-                                                            keyExtractor={(item, i) => `key-${i}`}
-                                                            renderItem={({ item }) => {
-                                                                return (
-                                                                    <View style={[Styles.row, Styles.width291, Styles.marginBottom8]}>
-                                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.colorLightBlack]}>
-                                                                            {item.id}.
-                                                                        </Text>
-                                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.colorLightBlack, Styles.marginLeft2]}>
-                                                                            {item.description}
-                                                                        </Text>
-                                                                    </View>
-                                                                )
-                                                            }} />
-                                                    </View>
-                                                </View>
-                                            }
-                                        </Fragment>
+                                        }
+                                    </Fragment>
                                 }
                             </ScrollView>
 
                             <View style={[Styles.paddingHorizontal16, Styles.marginBottom16, Styles.paddingTop8]}>
-                                <PrimaryButton label={(mandate === false && selectedTab == 0) ? "Create mandate"
-                                    : (isReInvest == null && (type === 'Goal' || type === 'Basket')) ? "Invest now"
+                                <PrimaryButton label={(mandate === false && selectedTab == 0) ? "Create Mandate"
+                                    : (isReInvest == null && (type === 'Goal' || type === 'Basket')) ? "Request OTP"
                                         : (selectedTab == 1) ? "Invest lumpsum"
                                             : "Invest SIP"
                                 }
@@ -1161,8 +1176,17 @@ export default function InvestmentSummary(props) {
                         onClose={_handelSuccessModal} />
                 }
 
-            </KeyboardAvoidingView>
+            </KeyboardAvoidingView >
 
+            {
+                (showOtpModal) &&
+                <VerifyOTPModal show={showOtpModal}
+                    type={type}
+                    loadingStatus={apiLoading}
+                    onClose={() => _handleCloseOtpModal(false)}
+                    onPress={_handleInvestOtpModal}
+                />
+            }
         </SafeAreaView >
     )
 }

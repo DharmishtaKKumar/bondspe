@@ -1052,6 +1052,9 @@ export default StyleSheet.create({
 	marginLeftMinus8: {
 		...BASE.marginLeftMinus8
 	},
+	marginLeftMinus16: {
+		...BASE.marginLeftMinus16
+	},
 	marginLeft2: {
 		...BASE.marginLeft2
 	},
@@ -2039,6 +2042,9 @@ export default StyleSheet.create({
 	},
 
 	// padding left
+	paddingLeftMinus4: {
+		...BASE.paddingLeftMinus4
+	},
 	paddingLeft4: {
 		...BASE.paddingLeft4
 	},

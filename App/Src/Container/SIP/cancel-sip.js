@@ -156,7 +156,7 @@ export default function CancelSIP(props) {
                             </View>
 
 
-                            <View style={[Styles.paddingHorizontal16]}>
+                            <View style={[Styles.marginHorizontal16]}>
                                 <Dropdown label={'Reason for cancelling SIP*'}
                                     type={'cancelSip'}
                                     data={reasonData}
@@ -168,13 +168,13 @@ export default function CancelSIP(props) {
 
                             <View style={[Styles.row, Styles.paddingTop24, Styles.paddingBottom24, Styles.paddingHorizontal16]}>
                                 <View style={[Styles.flexOne, Styles.paddingRight8]}>
-                                    <SecondaryButton label={'No,Cancel'}
+                                    <SecondaryButton label={'Close'}
                                         loading={apiLoading}
                                         onPress={_onClose} />
                                 </View>
 
                                 <View style={[Styles.flexOne]}>
-                                    <PrimaryButton label={"Yes, I want"}
+                                    <PrimaryButton label={"Continue"}
                                         loading={apiLoading}
                                         onPress={_cancelled} />
                                 </View>
