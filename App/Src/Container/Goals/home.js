@@ -107,10 +107,7 @@ export default function HomeGoal(props) {
     function _handleSelectItem(data, type) {
         if (type == 1) {
             setSelectInflation(data);
-        } else {
-            // if (data == 2) {
-            //     setLumpsumAmount(0);
-            // }
+        } else if (type == 2) {
             setSelectLumpsum(data);
         }
     }
@@ -310,7 +307,7 @@ export default function HomeGoal(props) {
                                             type={1}
                                             sliderLength={CONSTANTS.Width273}
                                             extraBackLine={true}
-                                            step={1}    
+                                            step={1}
                                             showMinMaxLabel={true}
                                             minSuffices={'Yr'}
                                             maxSuffices={'Yrs'}
@@ -322,6 +319,7 @@ export default function HomeGoal(props) {
                                     <RadioGroup
                                         data={INFLATION_SELECTION}
                                         label={`Inflation adjusted amount (in ${inflationRate}%)`}
+                                        type={1}
                                         selectedItem={selectInflation}
                                         onSelectItem={_handleSelectItem} />
 

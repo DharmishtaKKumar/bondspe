@@ -313,8 +313,10 @@ export default function InvestedGoalDetail(props) {
                                         </View>
                                         <FlatList data={goalSummaryData.funds}
                                             showsHorizontalScrollIndicator={false}
+                                            showsVerticalScrollIndicator={false}
                                             keyExtractor={(item, i) => `key-${i}`}
                                             overScrollMode={'never'}
+                                            bounces={false}
                                             renderItem={({ item, index }) => {
                                                 return (
                                                     <View style={[Styles.row, Styles.flexOne, Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.alignItemsCenter]}>

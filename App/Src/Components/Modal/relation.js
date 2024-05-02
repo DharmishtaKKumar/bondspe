@@ -69,6 +69,8 @@ export default function Relation(props) {
 
                     <FlatList data={props.data}
                         vertical={true}
+                        bounces={false}
+                        overScrollMode={'never'}
                         showsVerticalScrollIndicator={false}
                         keyExtractor={(item, i) => `key-${i}`}
                         renderItem={({ item, index }) => {

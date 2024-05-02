@@ -47,6 +47,7 @@ function CustomTab(props) {
                 ref={ref}
                 horizontal={true}
                 numColumns={0}
+                bounces={false}
                 keyExtractor={(item, i) => `key-${i}`}
                 overScrollMode={'never'}
                 keyboardShouldPersistTaps={'always'}

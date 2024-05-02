@@ -153,6 +153,23 @@ export default function InvestmentSummary(props) {
         }
     }, [props.route.params.sip, props.route.params.lumpsum]);
 
+
+    useEffect(() => {
+        console.log('basket');
+        if (type == 'Basket') {
+            if (selectedTab == 0) {
+                setSip(summaryData.min_investment?.min_invest_sip ? summaryData.min_investment?.min_invest_sip : '');
+                setLumpsum(summaryData.min_investment?.min_invest ? summaryData.min_investment?.min_invest : '');
+            } else {
+                setSip(0);
+                setLumpsum(summaryData.min_investment?.min_invest ? summaryData.min_investment?.min_invest : '')
+            }
+        }
+        
+        console.log('sip', sip);
+        console.log('lumpsum', lumpsum);
+    }, [selectedTab, summaryData.min_investment?.min_invest_sip, summaryData.min_investment?.min_invest, summaryData]);
+
     // set suffixes date
     useEffect(() => {
         _setSuffixesDate();
@@ -758,6 +775,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(get, api, params);
+            console.log('basket...', response, params);
             console.log('invest in basket', JSON.stringify(response));
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {

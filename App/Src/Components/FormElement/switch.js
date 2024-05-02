@@ -23,7 +23,7 @@ export default function Switch(props) {
 
     const _toggleSwitch = () => {
         props.onChange();
-        setIsEnabled(!isEnabled);
+        // setIsEnabled(!isEnabled);
     };
 
     return (

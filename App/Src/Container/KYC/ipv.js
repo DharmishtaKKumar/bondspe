@@ -275,8 +275,9 @@ export default function IpvScreen(props) {
                 Toast.show({ type: 'failure', text1: "Server is busy. Please try again after a few minutes." });
             };
             setApiLoading(false);
+            setLoading(false);
         } catch (err) {
-            // console.log('Something went wrong while fetching data. ', err);
+            console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }
     };

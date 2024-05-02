@@ -41,13 +41,16 @@ export default function EditBank(props) {
 
     // useRef variable
     const accountNoRef = useRef();
+    const confirmAccountNoRef = useRef();
     const nameRef = useRef();
     const ifscRef = useRef();
 
     //useState variables
     const [apiLoading, setApiLoading] = useState(false);
     const [accountNo, setAccountNo] = useState('');
+    const [confirmAccountNo, setConfirmAccountNo] = useState('');
     const [accountNoError, setAccountNoError] = useState('');
+    const [confirmAccountNoError, setConfirmAccountNoError] = useState('');
     const [focusId, setFocusId] = useState('');
     const [name, setName] = useState('');
     const [nameError, setNameError] = useState('');
@@ -59,6 +62,8 @@ export default function EditBank(props) {
     const [failureModal, setFailureModal] = useState(false);
     const [userGeneralData, setUserGeneralData] = useState(Store.getState().Reducer.USER_KYC_DATA);
     const [modalMessage, setModalMessage] = useState('');
+    const [confirmVisible, setConfirmVisible] = useState(false);
+
 
     // callback for data 
     useEffect(() => {
@@ -66,6 +71,7 @@ export default function EditBank(props) {
             let data = props.route.params.data;
             setName(data.user_name);
             setAccountNo(data.account_number);
+            setConfirmAccountNo(data.account_number);
             setIfsc(data.ifsc_code);
             setAccountType(data.account_type);
             setJointType(data.joint_account == true ? 1 : 2);
@@ -76,6 +82,10 @@ export default function EditBank(props) {
     useEffect(() => {
         setAccountNoError('');
     }, [accountNo]);
+
+    useEffect(() => {
+        setConfirmAccountNoError('');
+    }, [confirmAccountNo]);
 
     //clear name error
     useEffect(() => {
@@ -135,6 +145,18 @@ export default function EditBank(props) {
             //     setAccountNoError('Enter a valid account number');
             //     accountNoRef.current.focus();
             //     return false;
+        } else if (confirmAccountNo.length == 0) {
+            setConfirmAccountNoError('Provide your bank account number');
+            confirmAccountNoRef.current.focus();
+            return false;
+        } else if (confirmAccountNo.length <= 8) {
+            setConfirmAccountNoError('please enter a valid account number');
+            confirmAccountNoRef.current.focus();
+            return false;
+        } else if (accountNo != confirmAccountNo) {
+            setConfirmAccountNoError('Account numbers are not matching');
+            confirmAccountNoRef.current.focus();
+            return false;
         } else if (name.length == 0) {
             setNameError('Provide your full name, as it is a required field');
             nameRef.current.focus();
@@ -216,6 +238,13 @@ export default function EditBank(props) {
     }
 
 
+    const MaskedAccountNumber = ({ value }) => {
+        console.log('value', value);
+        const maskedValue = value.replace(/.(?=.{4})/g, '*'); // Masking all but the last four digits
+        return <Text>{maskedValue}</Text>;
+    };
+
+
     return (
         <SafeAreaView style={[Styles.flexGrowOne]}
             forceInset={CONSTANTS.forceInset}>
@@ -268,12 +297,42 @@ export default function EditBank(props) {
                                     error={accountNoError}
                                     selectionColor={COLORS.GREY}
                                     maxLength={18}
+                                    secureTextEntry={!confirmVisible}
                                     onFocus={() => _onFocusAnimation('accountNo')}
                                     onEndEditing={() => _onBlurAnimation()}
-                                    onSubmitEditing={() => nameRef.current.focus()}
+                                    onSubmitEditing={() => confirmAccountNoRef.current.focus()}
                                     onChangeText={value => {
                                         setAccountNo(value);
                                     }} />
+
+                                {
+                                confirmVisible ? (
+                                    <MaskedAccountNumber value={confirmAccountNumber} />
+                                ) : (
+
+                                    <CustomTextInput id={'accountNo'}
+                                        label={'Account number*'}
+                                        placeholder={'5011997610'}
+                                        value={confirmAccountNo}
+                                        focusId={focusId}
+                                        editable={true}
+                                        inputRef={confirmAccountNoRef}
+                                        keyboardType={"number-pad"}
+                                        placeholderTextColor={COLORS.LIGHT_GREY}
+                                        returnKeyType={'next'}
+                                        autoCompleteType={'off'}
+                                        error={confirmAccountNoError}
+                                        selectionColor={COLORS.GREY}
+                                        maxLength={18}
+                                        secureTextEntry={!confirmVisible}
+                                        onFocus={() => _onFocusAnimation('accountNo')}
+                                        onEndEditing={() => _onBlurAnimation()}
+                                        onSubmitEditing={() => nameRef.current.focus()}
+                                        onChangeText={value => {
+                                            setConfirmAccountNo(value);
+                                        }} />
+                                )
+                                }
 
                                 <CustomTextInput id={'name'}
                                     label={'Account holder name*'}

@@ -147,11 +147,11 @@ export default function AccountSettings() {
     // handle switch change
     async function _handleChange(type) {
         if (type == 1) {
-            setBiometric(!biometric);
             if (!biometric) {
-                _biometricAuth();
+                _authenticateBiometric();
             } else {
                 await EncryptedStorage.removeItem('@SECURE_STRING');
+                setBiometric(false);
             };
         } else {
 
@@ -227,6 +227,19 @@ export default function AccountSettings() {
         }
     };
 
+    // authenticating biometric
+    const _authenticateBiometric = async () => {
+        const LocalAuthenticationOptions = {
+            promptMessage: 'Authentication Required',
+            cancelLabel: 'Cancel',
+            disableDeviceFallback: true
+        }
+        let authenticate = await LocalAuthentication.authenticateAsync(LocalAuthenticationOptions);
+        console.log('authenticate |', authenticate);
+        if (authenticate.success == true) {
+            _biometricAuth();
+        }
+    }
 
     // API - Biometric auth
     async function _biometricAuth() {
@@ -238,6 +251,7 @@ export default function AccountSettings() {
             let response = await Service(get, api, params, token);
             if (response.status_code == 200) {
                 await EncryptedStorage.setItem('@SECURE_STRING', response.data.secure_string);
+                setBiometric(true);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
                 setBiometric(false);

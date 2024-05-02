@@ -131,6 +131,8 @@ export default function FundSortModal(props) {
                         {/* AUM */}
                         <FlatList data={AUM}
                             horizontal={false}
+                            bounces={false}
+                            overScrollMode={'never'}
                             keyExtractor={(item, i) => `key-${i}`}
                             showsVerticalScrollIndicator={false}
                             style={[Styles.flexGrowOne, Styles.paddingBottom32]}

@@ -71,7 +71,8 @@ export default function FundPortfolio(props) {
                             <FlatList data={data}
                                 keyExtractor={(item, i) => `key-${i}`}
                                 overScrollMode="never"
-                                showsHorizontalScrollIndicator={false}
+                                bounces={false}
+                                showsVerticalScrollIndicator={false}
                                 renderItem={({ item, index }) => {
                                     return (
                                         <View style={[Styles.row, Styles.spaceBetween, Styles.flexOne, Styles.paddingVertical8, Styles.paddingHorizontal16,]}>
