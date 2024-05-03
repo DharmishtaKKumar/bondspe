@@ -427,6 +427,9 @@ export default StyleSheet.create({
 	backgroundColorBlur: {
 		...BASE.backgroundColorBlur
 	},
+	backgroundColorCompositeGreen: {
+		...BASE.backgroundColorCompositeGreen
+	},
 	backgroundColorBlack: {
 		...BASE.backgroundColorBlack
 	},
@@ -1103,6 +1106,9 @@ export default StyleSheet.create({
 	marginLeft44: {
 		...BASE.marginLeft44
 	},
+	marginLeft48: {
+		...BASE.marginLeft48
+	},
 	marginLeft73: {
 		...BASE.marginLeft73
 	},
@@ -1191,6 +1197,9 @@ export default StyleSheet.create({
 	},
 	paddingBottom48: {
 		...BASE.paddingBottom48
+	},
+	paddingBottom50: {
+		...BASE.paddingBottom50
 	},
 	paddingBottom56: {
 		...BASE.paddingBottom56

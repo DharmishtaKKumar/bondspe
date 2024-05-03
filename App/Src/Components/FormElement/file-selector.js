@@ -9,13 +9,14 @@
 
 import React, { useEffect, useState, memo } from "react";
 import { View, Text, TouchableOpacity, Image, ActivityIndicator } from 'react-native';
-import { launchImageLibrary } from 'react-native-image-picker';
+import { launchImageLibrary, launchCamera } from 'react-native-image-picker';
 import DocumentPicker from 'react-native-document-picker';
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 import { Service } from "../../../Service";
 import { AwsService } from "../../../Service";
+import { ImageSelector } from "../Modal";
 
 export default memo(FileSelector);
 function FileSelector(props) {
@@ -27,6 +28,7 @@ function FileSelector(props) {
     const [fileName, setFileName] = useState('');
     const [fileLoading, setFileLoading] = useState(false);
     const [error, setError] = useState('');
+    const [selectorModalVisible, setSelectorModalVisible] = useState(false);
 
 
     // initial set type of file selector
@@ -45,8 +47,63 @@ function FileSelector(props) {
         setFileName((defaultUrl != null) && defaultUrl.substring(defaultUrl.lastIndexOf('/') + 1, defaultUrl.length).split('?')[0].trim());
     }, [props.fileName]);
 
+
+    const _handleImageSelector = () => {
+        console.log('selection');
+        setSelectorModalVisible(true);
+    }
+
+
+    const _handleImageModalClose = () => {
+        setSelectorModalVisible(false);
+    }
+
+    const _handleImageSelect = (selectedSource) => {
+        console.log('type', selectedSource);
+        if (selectedSource == 1) {
+            _handleCamera();
+        } else if (selectedSource == 2) {
+            // setSelectorModalVisible(false);
+            _handleFileSelection();
+        }
+    }
+
+    async function _handleCamera() {
+        console.log('camerea');
+        setSelectorModalVisible(false);
+        const option = {
+            saveToPhotos: true,
+            mediaType: 'photo',
+            includeBase64: false,
+        };
+
+        console.log('camera 1', option);
+        if (props.docType == 'image') {
+            try {
+                let document = await launchCamera(option);
+
+                console.log('documenet', document);
+                let file = {
+                    name: document.assets[0].fileName,
+                    uri: document.assets[0].uri,
+                    type: document.assets[0].type,
+                }
+                if (document.assets[0].fileSize > 5000000) {
+                    props.onToastError("Image should not be greater than 5mb");
+                } else {
+                    _uploadFile(file);
+                }
+            } catch (error) {
+                console.log('error filePicker || catch ||', error);
+                // props.onToastError('failed');
+            }
+        }
+    }
+
     // handle file selection 
     async function _handleFileSelection() {
+        console.log('gallery');
+        setSelectorModalVisible(false);
         const options = {
             saveToPhotos: true,
             mediaType: 'photo',
@@ -101,6 +158,7 @@ function FileSelector(props) {
 
     // API - api to upload the file to server
     const _uploadFile = async (file) => {
+        console.log('file ::: =>', file);
         let api = 'file/upload';
         let isGet = false;
         let params = {
@@ -108,6 +166,7 @@ function FileSelector(props) {
             file: file.name,
             is_public: false
         }
+        console.log('params.....', params);
         try {
             setFileLoading(true);
             let response = await Service(isGet, api, params);
@@ -164,7 +223,8 @@ function FileSelector(props) {
                         </View>
                         :
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={_handleFileSelection}
+                            // onPress={_handleFileSelection}
+                            onPress={() => _handleImageSelector()}
                             style={[Styles.row]}>
                             {
                                 // document image
@@ -216,6 +276,14 @@ function FileSelector(props) {
                         null
                 }
             </View>
+
+            {
+                (selectorModalVisible) &&
+                <ImageSelector
+                    show={selectorModalVisible}
+                    onClose={_handleImageModalClose}
+                    onSelect={_handleImageSelect} />
+            }
         </View>
     );
 }

@@ -51,6 +51,17 @@ const TAX_PAYING_DATA = [{
 },
 ];
 
+const DATE_SELECT_METHOD = [
+    {
+        id: 1,
+        display_name: 'Calendar'
+    },
+    {
+        id: 2,
+        display_name: 'Date input'
+    },
+];
+
 export default function PersonalDetails(props) {
 
     // navigation declaration
@@ -71,6 +82,7 @@ export default function PersonalDetails(props) {
     const incomeRef = useRef('');
     const aadhaarNumberRef = useRef('');
     const taxRefNumberRef = useRef('');
+    const manualDateRef = useRef('');
 
     // useState variable
     const [isKycComplaint, setKycComplaint] = useState(props.route.params.status);
@@ -139,6 +151,11 @@ export default function PersonalDetails(props) {
     const [showTaxProofModal, setTaxProofStatus] = useState(false);
 
 
+    const [calenderMethod, setCalendarMethod] = useState(1);
+    const [manualDate, setManualDate] = useState('');
+    const [manualDateError, setManualDateError] = useState('');
+
+
     // initial get user general data
     useEffect(() => {
         _maxDate(18);
@@ -153,7 +170,7 @@ export default function PersonalDetails(props) {
 
 
         if (SIGNUP_PROGRESS_DATA.current_step > 1) {
-            console.log('SIGNUP_PROGRESS_DATA.current_step', SIGNUP_PROGRESS_DATA.current_step);
+            // console.log('SIGNUP_PROGRESS_DATA.current_step', SIGNUP_PROGRESS_DATA.current_step);
 
             setKycComplaint(SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant);
             setVerifiedUser(SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified);
@@ -163,7 +180,11 @@ export default function PersonalDetails(props) {
             setFatherName(SIGNUP_PROGRESS_DATA.kyc_data.father_name);
             setMotherName(SIGNUP_PROGRESS_DATA.kyc_data.mother_name);
             setAadhaarNumber(SIGNUP_PROGRESS_DATA.kyc_data.aadhaar_card_number);
-            setDateOfBirth(SIGNUP_PROGRESS_DATA.kyc_data.dob);
+            if (calenderMethod == 1) {
+                setDateOfBirth(SIGNUP_PROGRESS_DATA.kyc_data.dob);
+            } else {
+                setManualDate(SIGNUP_PROGRESS_DATA.kyc_data.dob);
+            }
             setGender(SIGNUP_PROGRESS_DATA.kyc_data.gender_id);
             setMaritalStatus(SIGNUP_PROGRESS_DATA.kyc_data.marital_status_id);
             setNationalityStatus((SIGNUP_PROGRESS_DATA.kyc_data.is_indian_citizen == true) ? 1 : 2);
@@ -292,6 +313,11 @@ export default function PersonalDetails(props) {
         setSignatureError('');
     }, [signature]);
 
+    // clear manual date error
+    useEffect(() => {
+        setManualDateError('');
+    }, [manualDate]);
+
     // Set timer
     useEffect(() => {
         if (second > 0) {
@@ -299,6 +325,11 @@ export default function PersonalDetails(props) {
             return () => clearTimeout(otp_timer);
         }
     }, [second]);
+
+
+    useEffect(() => {
+        console.log('Updated date :: ', manualDate);
+    }, [manualDate]);
 
     // text input functions for blur
     const _onBlurAnimation = () => {
@@ -321,6 +352,8 @@ export default function PersonalDetails(props) {
 
     // validating all the fields
     const validateFields = () => {
+        const manualDateRegex = /^((0[1-9]|1[0-2])-(0[1-9]|1\d|2\d|3[01])-(19|20)\d{2})$/;
+
         if (email.length == 0) {
             setEmailError('Email is required');
             if (emailRef.current) {
@@ -380,10 +413,23 @@ export default function PersonalDetails(props) {
                 return false;
             }
         }
-        if (dateOfBirth.length == 0 || dateOfBirth == null) {
-            setDateOfBirthError('Please select your date of birth');
-            return false;
+        if (calenderMethod == 1) {
+            if (dateOfBirth.length == 0 || dateOfBirth == null) {
+                setDateOfBirthError('Please select your date of birth');
+                return false;
+            }
+        } else {
+            if (manualDate.length == 0) {
+                setManualDateError('Please select your date of birth');
+                return false;
+            } else if (!manualDateRegex.test(manualDate)) {
+                setManualDateError('Invalid date');
+                return false;
+            }
+            console.log('3 hhjj');
+            _handleDate(manualDate);
         }
+
         if (nationalityStatus == 2) {
             if (countryId == null) {
                 setCountryError('Please select your country name');
@@ -404,8 +450,13 @@ export default function PersonalDetails(props) {
             }
         }
         if (minorStatus == true) {
-            setDateOfBirthError('Age must be minimum of 18 years');
-            return false;
+            if (calenderMethod == 1) {
+                setDateOfBirthError('Age must be minimum of 18 years');
+                return false;
+            } else {
+                setManualDateError('Age must be minimum of 18 years');
+                return false;
+            }
         } else if (occupationId == null) {
             setOccupationIdError('Please select your occupation');
             return false;
@@ -433,6 +484,25 @@ export default function PersonalDetails(props) {
         }
         return true;
     };
+
+
+
+    const _handleChangeDate = (value) => {
+        const FormattedInput = value.replace(/\D/g, ''); // 
+
+        let formattedDate = '';
+
+        if (FormattedInput.length <= 2) {
+            formattedDate = FormattedInput;
+        } else if (FormattedInput.length <= 4) {
+            formattedDate = FormattedInput.slice(0, 2) + '-' + FormattedInput.slice(2);
+        } else {
+            formattedDate = FormattedInput.slice(0, 2) + '-' + FormattedInput.slice(2, 4) + '-' + FormattedInput.slice(4);
+        }
+
+        setManualDate(formattedDate);
+    }
+
 
     // handle send otp
     function _handleSendOtp(type) {
@@ -487,16 +557,55 @@ export default function PersonalDetails(props) {
         return age;
     };
 
+
+    function _getManualAge(manualDate) {
+
+        const [day, month, year] = manualDate.split("-");
+        let today = new Date();
+        let age = today.getFullYear() - year;
+        let todayMonth = (today.getMonth() + 1) - month;
+        console.log('todayMonth ====', todayMonth);
+        if (todayMonth < 0 || (todayMonth === 0 && today.getDate() < day)) {
+            age--;
+        }
+        return age;
+
+        // console.log('ncnbcnxbc ????', `${todatDate}-${todayMonth}-${todayYear}`);
+
+
+    }
+
     // handle date
     function _handleDate(date) {
-        setDateOfBirthError('');
-        setDateOfBirth(date.string);
-        let age = _getAge(date.date);  // checking minor status
-        if (age < 18) {
-            setMinorStatus(true);
+        let stringManual = String(date);
+        console.log('type of ',  stringManual);
+        if (calenderMethod == 1) {
+            setDateOfBirthError('');
+            console.log('setDateOfBirth', dateOfBirth);
+            setDateOfBirth(date.string);
+
+
+            let age = _getAge(date.date);  // checking minor status
+            if (age < 18) {
+                setMinorStatus(true);
+            } else {
+                setMinorStatus(false);
+            }
+
         } else {
-            setMinorStatus(false);
+            setManualDateError('');
+            setManualDate(stringManual);
+            let age = _getManualAge(manualDate);  // checking minor status
+            if (age < 18) {
+                console.log('minor ----');
+                setMinorStatus(true);
+            } else {
+                console.log('major ----');
+                setMinorStatus(false);
+            }
+
         }
+
     }
 
     // get 18 year ago date
@@ -546,8 +655,19 @@ export default function PersonalDetails(props) {
             setNationalityStatus(data);
         } else {
             setTaxPayingStatus(data);
+        } if (type == 5) {
+            if (data == 1) {
+                setCalendarMethod(1);
+                setManualDate('');
+            } else if (data == 2) {
+                setCalendarMethod(2);
+                setDateOfBirth('');
+            }
         }
     }
+
+
+
 
     // handle file select
     function _handleFileSelect(data, type) {
@@ -642,7 +762,7 @@ export default function PersonalDetails(props) {
             "email_otp": otp,
             "father_name": fatherName,
             "mother_name": motherName,
-            "dob": dateOfBirth,
+            "dob": dateOfBirth ? dateOfBirth : manualDate,
             "gender_id": gender,
             "marital_status_id": maritalStatus,
             "is_indian_citizen": (nationalityStatus == 1) ? true : false,
@@ -659,6 +779,7 @@ export default function PersonalDetails(props) {
             "signature_proof_url": signature,
             "identity_proof_url": pan,
         }
+        console.log('params,,,,', params);
         try {
             let response = await Service(is_get, api, params);
             // console.log('response personal', JSON.stringify(response), params);
@@ -910,14 +1031,56 @@ export default function PersonalDetails(props) {
                                         </Fragment>
                                     }
                                 </Fragment>
+                            </View>
+                            {/* date picker */}
+                            <RadioGroup
+                                data={DATE_SELECT_METHOD}
+                                type={5}
+                                label={"Date of birth*"}
+                                selectedItem={calenderMethod}
+                                onSelectItem={_handleSelectItem} />
 
-                                {/* date picker */}
-                                <DatePicker label={'Date of birth* '}
+
+                            {
+                                (calenderMethod == 1) ?
+                                    <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+                                        <DatePicker
+                                            maxDate={maxDate}
+                                            value={dateOfBirth}
+                                            error={dateOfBirthError}
+                                            onConfirm={_handleDate} />
+                                    </View>
+                                    :
+                                    <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+                                        <CustomTextInput id={'manualDate'}
+                                            placeholder={'DD-MM-YYYY'}
+                                            value={manualDate}
+                                            focusId={focusId}
+                                            editable={true}
+                                            inputRef={manualDateRef}
+                                            placeholderTextColor={COLORS.LAVENDER_GREY}
+                                            returnKeyType={'done'}
+                                            keyboardType={'number-pad'}
+                                            secureTextEntry={false}
+                                            autoCompleteType={'off'}
+                                            selectionColor={COLORS.GREY}
+                                            error={manualDateError}
+                                            maxLength={10}
+                                            onFocus={() => _onFocusAnimation('manualDateRef')}
+                                            onEndEditing={() => _onBlurAnimation()}
+                                            // onChangeText={value => {
+                                            //     setManualDate(value);
+                                            // }} 
+                                            onChangeText={value => _handleChangeDate(value)}
+                                        />
+                                    </View>
+                            }
+                            {/* <DatePicker label={'Date of birth* '}
                                     maxDate={maxDate}
                                     value={dateOfBirth}
                                     error={dateOfBirthError}
-                                    onConfirm={_handleDate} />
-                            </View>
+                                    onConfirm={_handleDate} /> */}
+
 
                             {/* gender */}
 
@@ -1159,7 +1322,7 @@ export default function PersonalDetails(props) {
                         confirm={_confirm}
                         onClose={_onCloseModal} />
                 }
-            </KeyboardAvoidingView>
-        </SafeAreaView>
+            </KeyboardAvoidingView >
+        </SafeAreaView >
     )
 }

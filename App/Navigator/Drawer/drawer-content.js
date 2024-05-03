@@ -75,7 +75,6 @@ export default function DrawerContent({ navigation }) {
 
     function _logoutModalClose() {
         setLogoutModalVisible(false); 
-        Toast.show({ type: 'failure', text1: 'Logout successfully cancelled' });
     }
 
     // get user log status

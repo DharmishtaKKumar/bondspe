@@ -34,11 +34,12 @@ import CalculateCorpusModal from "./calculate-corpus";
 import EditGoalModal from "./edit-goal";
 import ManageEmailModal from "./manage-email";
 import LogoutModal from "./logout";
+import ImageSelector from "./image-selector";
 
 export {
     WelcomeModal, AMCFilterModal, FundSortModal, FundMangerModal, SIPDatesModal, OrderStatusModal,
     CustomCalender, OrderFilterModal, IndexFundModal, HoldingsFilterModal, Occupation, IncomeSource, Country, State, AddressProof
     , AccountProof, RelationModal, KYCStatusModal, TaxProofModal, VerifyOTPModal, PortfolioModal, ExternalFundOtp, BasketInfoModal,
-    CancelSIPModal, CalculateCorpusModal, EditGoalModal, ManageEmailModal, LogoutModal
+    CancelSIPModal, CalculateCorpusModal, EditGoalModal, ManageEmailModal, LogoutModal, ImageSelector
 }
 
