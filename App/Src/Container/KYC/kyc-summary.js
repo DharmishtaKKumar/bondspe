@@ -88,6 +88,7 @@ export default function KycSummary(props) {
 
     // handle continue button
     async function _handleContinue() {
+        console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
         if (SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified == false) {
             setEmailOtpModal(true);
         } else {
@@ -95,6 +96,7 @@ export default function KycSummary(props) {
                 navigation.navigate('personalDetails', { status: isKycComplaint });
 
             } else {
+                console.log('kycStepData', kycStepData);
                 let pan_step_index = kycStepData.findIndex(item => item.step === 1);
                 let pan_step_error_status = kycStepData[pan_step_index].error;
                 let pan_step_error = kycStepData[pan_step_index].errors;
