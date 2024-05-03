@@ -42,7 +42,7 @@ function ImageSelector(props) {
             <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur, Styles.maxHeightFull70]}>
                 <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom32]}>
-                        <Text style={[Styles.fontSize16, Styles.lineHeight21, Styles.poppinsBold, Styles.colorBlack, Styles.paddingTop4]}>
+                        <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack, Styles.paddingTop4]}>
                             Select a source
                         </Text>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -70,7 +70,7 @@ function ImageSelector(props) {
 
                         </TouchableOpacity>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            style={[Styles.marginLeft48]}
+                            style={[Styles.marginLeft32]}
                             onPress={() => _handleOnPress(2)}>
                             <View style={[Styles.heightWidth48, Styles.backgroundColorBlue, Styles.borderRadius24, Styles.center]}>
                                 <Icon name={'gallery'}

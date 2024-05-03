@@ -54,17 +54,22 @@ export default function WelcomeModal(props) {
                         Hey! Welcome
                     </Text>
 
-                    {/* <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.marginTop8, Styles.textAlignCenter]}>
-                        Lorem Ipsum is simply dummy text of {'\n'}the printing and typesetting industry.
-                    </Text> */}
+                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.marginTop8, Styles.textAlignCenter]}>
+                        {/* Lorem Ipsum is simply dummy text of {'\n'}the printing and typesetting industry. */}
+                        Invest smarter and build a stronger {'\n'} financial future for your family.
+                    </Text>
 
                     <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight21, Styles.colorBlack, Styles.marginTop16, Styles.paddingBottom4, Styles.paddingHorizontal16]}>
-                        Why are we different?
+                        {/* Why are we different? */}
+                        Why choose us?
                     </Text>
                     <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorLightBlack, Styles.marginRight21, Styles.paddingLeft16]}>
-                        1. Investments only in index funds.{'\n'}
+                        {/* 1. Investments only in index funds.{'\n'}
                         2. Curated rebalance based on the market trend.{'\n'}
-                        3. Comprehensive financial risk tolerance analysis.
+                        3. Comprehensive financial risk tolerance analysis. */}
+                        1.  Intelligent asset allocation{'\n'}
+                        2. Disciplined rebalancing{'\n'}
+                        3. Life goal-based planning Get started
                     </Text>
 
                     <View style={[Styles.marginTop24, Styles.marginBottom16, Styles.paddingHorizontal16]}>
