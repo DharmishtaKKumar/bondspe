@@ -96,15 +96,17 @@ export default function PortfolioCard(props) {
                     {/* image */}
                     {
                         (portfolio.type !== 'Basket') ?
-                            <View style={[Styles.padding4, Styles.backgroundColorWhite, Styles.borderRadius12]}>
+                            <View style={[Styles.heightWidth44, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
                                 <Image source={{ uri: portfolio.icon }}
-                                    style={[Styles.Width32, Styles.height34, Styles.borderRadius8]}
+                                    style={[Styles.heightWidth32]}
                                     resizeMode='contain' />
                             </View>
                             :
-                            <Image source={{ uri: portfolio.icon }}
-                                style={[Styles.Width32, Styles.height34, Styles.borderRadius8]}
-                                resizeMode='contain' />
+                            <View style={[Styles.heightWidth44, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
+                                <Image source={{ uri: portfolio.icon }}
+                                    style={[Styles.heightWidth32]}
+                                    resizeMode='contain' />
+                            </View>
 
                     }
 

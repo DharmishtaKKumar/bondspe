@@ -360,9 +360,12 @@ export default function Redeem(props) {
 
                                         <View style={[Styles.row, (type == 'Goal' || type == 'Basket') && Styles.alignItemsCenter]}>
                                             {/* image */}
-                                            <Image source={{ uri: data.icon }}
-                                                style={[Styles.heightWidth44, Styles.borderRadius8]}
-                                                resizeMode='contain' />
+
+                                            <View style={[Styles.heightWidth44, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
+                                                <Image source={{ uri: data.icon }}
+                                                    style={[Styles.heightWidth32]}
+                                                    resizeMode='contain' />
+                                            </View>
 
                                             {/* title */}
                                             <View style={[Styles.marginHorizontal8, { flex: 1 }]}>
@@ -442,7 +445,7 @@ export default function Redeem(props) {
                                                         setRedeemAmount(value);
                                                     }} />
                                                 :
-                                                <View style={[ Styles.paddingBottom24]}>
+                                                <View style={[Styles.paddingBottom24]}>
                                                     <View style={[Styles.marginBottom8]}>
                                                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
                                                             Amount to redeem

@@ -317,7 +317,7 @@ export default function BankDetails(props) {
                             ) : (
 
                                 <CustomTextInput id={'accountNo'}
-                                    label={'Account number*'}
+                                    label={'Confirm account number*'}
                                     placeholder={'5011997610'}
                                     value={confirmAccountNo}
                                     focusId={focusId}

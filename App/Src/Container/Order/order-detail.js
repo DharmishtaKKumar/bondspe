@@ -143,9 +143,11 @@ export default function OrderDetail(props) {
         return (
             <View style={[Styles.marginTop16, Styles.paddingVertical16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}>
                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16]}>
-                    <Image source={{ uri: data.icon }}
-                        style={[Styles.heightWidth44]}
-                        resizeMode={'contain'} />
+                    <View style={[Styles.heightWidth44, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
+                        <Image source={{ uri: data.icon }}
+                            style={[Styles.heightWidth30]}
+                            resizeMode={'contain'} />
+                    </View>
 
                     <View style={[Styles.flexOne, Styles.paddingLeft8]}>
                         <Text style={[Styles.fontSize14, Styles.lineHeight20, Styles.poppinsSemiBold, Styles.colorBlack]}>

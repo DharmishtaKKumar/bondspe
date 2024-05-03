@@ -80,6 +80,7 @@ apply from: project(':react-native-config').projectDir.getPath() + "/dotenv.grad
 
 
 apply from: new File(["node", "--print", "require.resolve('@sentry/react-native/package.json')"].execute().text.trim(), "../sentry.gradle")
+apply from: "../../node_modules/react-native-vector-icons/fonts.gradle"
 android {
     ndkVersion rootProject.ext.ndkVersion
 

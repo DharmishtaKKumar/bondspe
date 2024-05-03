@@ -904,9 +904,11 @@ export default function InvestmentSummary(props) {
                                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16, (type == 'Goal' || type === 'Basket') && Styles.paddingBottom16]}>
 
                                             {/* image */}
-                                            <Image source={{ uri: (type == 'MF') ? summaryData.image : (type == 'Goal') ? summaryData.icon : summaryData.icon }}
-                                                style={[Styles.heightWidth48, Styles.borderRadius8, Styles.alignSelfFlexStart]}
-                                                resizeMode='contain' />
+                                            <View style={[Styles.heightWidth48, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
+                                                <Image source={{ uri: (type == 'MF') ? summaryData.image : (type == 'Goal') ? summaryData.icon : summaryData.icon }}
+                                                    style={[Styles.heightWidth34]}
+                                                    resizeMode='contain' />
+                                            </View>
 
                                             <View style={[Styles.flexOne, Styles.paddingLeft14, Styles.paddingRight16]}>
                                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.alignItemsCenter]}>
