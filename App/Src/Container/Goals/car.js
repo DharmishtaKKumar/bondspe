@@ -253,9 +253,12 @@ export default function CarGoal(props) {
                             {/*  goal card */}
                             <View style={[Styles.paddingHorizontal16, Styles.marginTop4]}>
                                 <View style={[Styles.row, Styles.alignItemsCenter, Styles.padding16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
-                                    <Image source={{ uri: goalData.admin_configured?.icon }}
-                                        resizeMode="contain"
-                                        style={[Styles.heightWidth44]} />
+
+                                    <View style={[Styles.heightWidth44, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
+                                        <Image source={{ uri: goalData.admin_configured?.icon }}
+                                            resizeMode="contain"
+                                            style={[Styles.heightWidth32]} />
+                                    </View>
 
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.marginLeft8]}>
                                         Life goal: {goalData.admin_configured?.short_name}

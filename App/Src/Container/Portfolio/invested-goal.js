@@ -201,9 +201,11 @@ export default function InvestedGoalDetail(props) {
                                     {/* Goal name */}
                                     <View style={[Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite, Styles.marginTop4]}>
                                         <View style={[Styles.row, Styles.alignItemsCenter]}>
-                                            <Image source={{ uri: goalSummaryData?.icon }}
-                                                resizeMode="contain"
-                                                style={[Styles.heightWidth44]} />
+                                            <View style={[Styles.heightWidth44, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
+                                                <Image source={{ uri: goalSummaryData?.icon }}
+                                                    resizeMode="contain"
+                                                    style={[Styles.heightWidth32]} />
+                                            </View>
 
                                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.marginLeft8]}>
                                                 Life goal: {goalSummaryData.name}
@@ -252,9 +254,9 @@ export default function InvestedGoalDetail(props) {
                                                     <View style={[Styles.row]}>
                                                         <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop2, (Number(goalSummaryData.summary.returns_amount) > 0) ? [Styles.colorGreen] : (Number(goalSummaryData.summary.returns_amount) < 0) ? [Styles.colorTomatoRed] : [Styles.colorBlack]]}>
                                                             {goalSummaryData.summary.returns_amount_text}{' '}
-                                                            <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (goalSummaryData.summary.returns_amount >= 0) ? Styles.colorGreen: Styles.colorTomatoRed]}>
+                                                            <Text style={[Styles.interSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (goalSummaryData.summary.returns_amount >= 0) ? Styles.colorGreen : Styles.colorTomatoRed]}>
                                                                 ({(Number(goalSummaryData.summary.returns_amount) >= 0) && '+'}{goalSummaryData.summary.returns_percentage_text})
-                                                                {console.log('goalSummaryData.summary.returns_percentage_text',goalSummaryData.summary.returns_percentage_text, typeof(goalSummaryData.summary.returns_percentage_text))}
+                                                                {console.log('goalSummaryData.summary.returns_percentage_text', goalSummaryData.summary.returns_percentage_text, typeof (goalSummaryData.summary.returns_percentage_text))}
                                                             </Text>
                                                         </Text>
                                                     </View>

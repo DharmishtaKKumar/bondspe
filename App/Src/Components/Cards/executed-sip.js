@@ -41,9 +41,11 @@ export default function ExecutedSIPCard(props) {
 
             <View style={[Styles.row, Styles.paddingTop16, Styles.paddingHorizontal16, (data.name.length < 35) ? Styles.alignItemsCenter : null]}>
                 {/* fund or goal image */}
-                <Image source={{ uri: data.icon }}
-                    style={[Styles.heightWidth44, Styles.borderRadius8]}
-                    resizeMode={'contain'} />
+                <View style={[Styles.heightWidth44, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
+                    <Image source={{ uri: data.icon }}
+                        style={[Styles.heightWidth30]}
+                        resizeMode={'contain'} />
+                </View>
 
                 {/* fund or goal name */}
                 <Text style={[Styles.flexOne, Styles.paddingLeft8, Styles.fontSize14, Styles.poppinsSemiBold, Styles.lineHeight24, Styles.colorBlack]}>

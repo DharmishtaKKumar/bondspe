@@ -343,9 +343,12 @@ export default function EditSip(props) {
 
                                     <View style={[Styles.marginLeft16, Styles.marginRight16, Styles.marginBottom24, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
                                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.paddingVertical12]}>
-                                            <Image source={{ uri: editData.icon }}
-                                                style={[Styles.heightWidth44, Styles.borderRadius8]}
-                                                resizeMode="contain" />
+
+                                            <View style={[Styles.heightWidth44, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
+                                                <Image source={{ uri: editData.icon }}
+                                                    style={[Styles.heightWidth32]}
+                                                    resizeMode="contain" />
+                                            </View>
 
                                             <View style={[Styles.flexOne, Styles.paddingLeft8]}>
                                                 <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.poppinsSemiBold, Styles.colorBlack,]}>

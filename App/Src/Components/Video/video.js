@@ -8,9 +8,8 @@
  */
 
 import React, { useState, useEffect, forwardRef } from "react";
-import { View, Text, Image, TouchableOpacity } from 'react-native';
+import { View, Text, Image, TouchableOpacity, Platform } from 'react-native';
 import Video from 'react-native-video';
-import Orientation from 'react-native-orientation-locker';
 import MultiSlider from "@ptomasroos/react-native-multi-slider";
 
 //manual imports 
@@ -75,7 +74,7 @@ const VideoCard = (props, tempref) => {
             props.onChangeFullScreen(status);
         };
 
-        setFullScreen(status);
+        // setFullScreen(status);
     };
 
     // custom marker of slider for video player
@@ -93,19 +92,17 @@ const VideoCard = (props, tempref) => {
 
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-            style={[Styles.fullHeight, Styles.fullWidth,[props.style && props.style], (fullScreen) && [Styles.fullHeight, Styles.fullWidth]]}
+            style={[Styles.fullHeight, Styles.fullWidth, [props.style && props.style], (fullScreen) && [Styles.fullHeight, Styles.fullWidth]]}
             onPress={() => _toggleClicked()}>
+
             <Video style={[Styles.width328, Styles.height336, Styles.backgroundColorBlack, [props.style && props.style], fullScreen && [Styles.fullHeight, Styles.fullWidth, Styles.positionAbsoluteBottom]]}
-                // style={[Styles.backgroundColorBlack, Styles.fullWidth, Styles.fullHeight, [props.style && props.style],
-                // fullScreen && [Styles.fullHeight, Styles.fullWidth, Styles.positionAbsoluteBottom]
-                // ]}
                 paused={paused}
                 source={props.videoSource}
                 ref={tempref}
-                // repeat={true}
+                repeat={false}
                 fullscreen={fullScreen}
+                onFullscreenPlayerDidDismiss={() => _toggleFullScreen(false)}
                 onProgress={x => {
-                    // console.log("kk ||", {reachEnd},{paused}, x);
                     if (x.currentTime >= x.seekableDuration) {
                         setReachEndStatus(true);
                     } else {
@@ -113,19 +110,14 @@ const VideoCard = (props, tempref) => {
                     };
                     setProgress(x);
                 }}
-                // resizeMode={fullScreen ? 'contain' : (props.type === 2) ? 'cover' : 'contain'}
                 resizeMode={fullScreen ? 'contain' : (props.type !== 2) ? 'cover' : 'contain'}
                 onEnd={() => {
                     setReachEndStatus(true);
-                    setPaused(true);
                     props.onChangePauseStatus(true);
-                    tempref.current.seek(parseInt(progress.currentTime = 0))
-                }}
-                onPlaybackRateChange={x => {
-                    console.log('onPlaybackRateChange ||', x);
-                }}
-            // muted={true}
-            />
+                    if (Platform.OS == 'android') {
+                        tempref.current.seek(parseInt(progress.currentTime = 0));
+                    }
+                }} />
 
             {
                 (clicked) ?
@@ -151,7 +143,10 @@ const VideoCard = (props, tempref) => {
                                 (reachEnd === true) ?
                                     <TouchableOpacity style={[Styles.marginHorizontal30]}
                                         hitSlop={CONSTANTS.normalHitSlop}
-                                        onPress={() => _togglePlayPause()}>
+                                        onPress={() => {
+                                            tempref.current.seek(parseInt(progress.currentTime = 0));
+                                            _togglePlayPause();
+                                        }}>
                                         <Icon name={'re-record'}
                                             color={COLORS.WHITE}
                                             style={[Styles.fontSize32]} />
@@ -194,7 +189,10 @@ const VideoCard = (props, tempref) => {
                             {
                                 (reachEnd) ?
                                     <TouchableOpacity hitSlop={CONSTANTS.normalHitSlop}
-                                        onPress={() => _togglePlayPause()}>
+                                        onPress={() => {
+                                            tempref.current.seek(parseInt(progress.currentTime = 0));
+                                            _togglePlayPause();
+                                        }}>
                                         <Icon name={'re-record'}
                                             color={COLORS.WHITE}
                                             style={[Styles.fontSize32]} />
@@ -214,7 +212,7 @@ const VideoCard = (props, tempref) => {
 
             {
                 ((progress) && (progress?.currentTime != null) && (progress?.seekableDuration != null)) &&
-                <View style={[Styles.fullWidth,  Styles.row, Styles.spaceBetween, Styles.positionAbsoluteBottom, Styles.paddingHorizontal8, Styles.alignItemsCenter, !clicked && { backgroundColor: 'rgba(0,0,0,0.3)' }, (fullScreen) && [Styles.marginBottom16]]}>
+                <View style={[Styles.fullWidth, Styles.row, Styles.spaceBetween, Styles.positionAbsoluteBottom, Styles.paddingHorizontal8, Styles.alignItemsCenter, !clicked && { backgroundColor: 'rgba(0,0,0,0.3)' }, (fullScreen) && [Styles.marginBottom16]]}>
 
                     <View style={[Styles.Width48, Styles.center]}>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight21, Styles.colorWhite]}>
@@ -261,7 +259,6 @@ const VideoCard = (props, tempref) => {
                 </View>
             }
         </TouchableOpacity>
-
     )
 }
 
