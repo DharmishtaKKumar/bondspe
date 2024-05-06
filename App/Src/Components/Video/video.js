@@ -23,7 +23,7 @@ const VideoCard = (props, tempref) => {
     const [fullScreen, setFullScreen] = useState(props.fullScreen ? props.fullScreen : false);
     const [reply, setReplay] = useState(false);
     const [reachEnd, setReachEndStatus] = useState(false);
-
+    const [iosFullScreen, setIosFullScreen] = useState(false);
 
     useEffect(() => {
         if (paused == false) {
@@ -64,17 +64,12 @@ const VideoCard = (props, tempref) => {
 
     // Handle - switch between fullScreen
     const _toggleFullScreen = (status) => {
-        // if (fullScreen) {
-        //     // Orientation.lockToPortrait();
-        // } else {
-        //     // Orientation.lockToLandscape();
-        // }
-        console.log('full-screen stat ||', status);
-        if (props.onChangeFullScreen) {
-            props.onChangeFullScreen(status);
+        if (Platform.OS == 'ios') {
+            setIosFullScreen(status);
+            if (status == false) props.onChangePauseStatus(true);
+        } else {
+            props.onChangeFullScreen && props.onChangeFullScreen(status);
         };
-
-        // setFullScreen(status);
     };
 
     // custom marker of slider for video player
@@ -100,7 +95,7 @@ const VideoCard = (props, tempref) => {
                 source={props.videoSource}
                 ref={tempref}
                 repeat={false}
-                fullscreen={fullScreen}
+                fullscreen={Platform.OS == 'ios' ? iosFullScreen : fullScreen}
                 onFullscreenPlayerDidDismiss={() => _toggleFullScreen(false)}
                 onProgress={x => {
                     if (x.currentTime >= x.seekableDuration) {

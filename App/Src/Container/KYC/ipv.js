@@ -13,7 +13,6 @@ import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { Camera, useCameraDevice, useCameraFormat, videoQuality } from 'react-native-vision-camera';
 import Toast from "react-native-toast-message";
 
-
 // manual imports
 import { Service, AwsService } from "../../../Service";
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
@@ -24,7 +23,6 @@ import { KYCStepProgressCard } from "../../Components/Cards";
 import { PrimaryButton } from '../../Components/Button';
 import { KYCStatusModal } from "../../Components/Modal";
 import { _getSignupProgress } from '../../../Helper';
-import VideoPlayerIos from "../../Components/Video/video-player-ios";
 
 export default function IpvScreen(props) {
 
@@ -183,9 +181,7 @@ export default function IpvScreen(props) {
 
     // record again
     const _onPreview = () => {
-        console.log('playerRef.current |', playerRef.current?.state);
-        playerRef.current?.state?.isPlaying = true;
-        // playerRef.current.resume();
+        if (Platform.OS == 'ios') playerRef.current?.seek(0);
         setPausedStatus(false);
     };
 
@@ -382,23 +378,18 @@ export default function IpvScreen(props) {
                                     />
                                 </View>
                                 : (
-                                    Platform.OS == 'android' ?
-                                        <VideoCard
-                                            ref={playerRef}
-                                            style={[Styles.flexOne]}
-                                            videoSource={{ uri: `file://+${videoFile.path}` }}
-                                            fullScreen={showFullScreen}
-                                            isPause={isPaused}
-                                            onChangeFullScreen={(val) => {
-                                                setFullScreenStatus(val);
-                                            }}
-                                            onChangePauseStatus={(x) => {
-                                                setPausedStatus(x);
-                                            }} />
-                                        :
-                                        <VideoPlayerIos videoSource={{ uri: `file://+${videoFile.path}` }}
-                                            playerRef={playerRef}
-                                            isPause={isPaused} />
+                                    <VideoCard
+                                        ref={playerRef}
+                                        style={[Styles.flexOne]}
+                                        videoSource={{ uri: `file://+${videoFile.path}` }}
+                                        fullScreen={showFullScreen}
+                                        isPause={isPaused}
+                                        onChangeFullScreen={(val) => {
+                                            setFullScreenStatus(val);
+                                        }}
+                                        onChangePauseStatus={(x) => {
+                                            setPausedStatus(x);
+                                        }} />
                                 )
                     }
 
