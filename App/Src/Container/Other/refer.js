@@ -74,16 +74,18 @@ export default function Refer() {
 
             <View style={[Styles.paddingTop24, Styles.paddingHorizontal16, Styles.marginRight88]}>
                 <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                    Refer a Friend and Grow Your Wealth Together!
+                    {/* Refer a Friend and Grow Your Wealth Together! */}
+                    Share the joy of wealth: Refer a friend now!
                 </Text>
             </View>
 
             <View style={[Styles.paddingHorizontal16, Styles.paddingTop4]}>
                 <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorLightBlack]}>
-                    Invite your friends to join {''}
+                    Want to make investing more rewarding? Invite your friends to join{' '}
                     <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                        Index Funds Sahi Hai </Text>
-                    and both of you can enjoy the journey to financial prosperity together.
+                        Index Funds Sahi Hai,{' '}
+                    </Text>
+                    and let’s all enjoy financial freedom.
                 </Text>
             </View>
 
@@ -108,7 +110,7 @@ export default function Refer() {
                         color={COLORS.WHITE}
                         style={[Styles.paddingRight8]} />
                     <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsSemiBold, Styles.colorWhite]}>
-                        Invite via whatsapp
+                        Invite via WhatsApp
                     </Text>
                 </TouchableOpacity>
             </View>

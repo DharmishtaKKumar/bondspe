@@ -97,7 +97,7 @@ export default function AboutUs() {
 
                     <View style={[Styles.paddingTop32]}>
                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorBlack]}>
-                            Simplifying index fund{'\n'} investments for you!
+                            Simplifying index fund{'\n'}investments for you!
                         </Text>
                     </View>
 

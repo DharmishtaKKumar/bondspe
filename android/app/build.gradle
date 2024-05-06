@@ -93,6 +93,7 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 4
         versionName "1.0.4"
+        vectorDrawables.useSupportLibrary = true
     }
     signingConfigs {
         debug {
