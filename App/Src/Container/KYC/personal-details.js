@@ -151,9 +151,10 @@ export default function PersonalDetails(props) {
     const [showTaxProofModal, setTaxProofStatus] = useState(false);
 
 
-    const [calenderMethod, setCalendarMethod] = useState(1);
+    const [dateEnterMethod, setDateEnterMethod] = useState(1);
     const [manualDate, setManualDate] = useState('');
     const [manualDateError, setManualDateError] = useState('');
+    const [isValidManual, setIsValidManual] = useState(false);
 
 
     // initial get user general data
@@ -164,6 +165,7 @@ export default function PersonalDetails(props) {
         // console.log('general_info', general_info);
         setUserGeneralData(general_info);
     }, []);
+
 
     // set initial data
     useEffect(() => {
@@ -180,10 +182,12 @@ export default function PersonalDetails(props) {
             setFatherName(SIGNUP_PROGRESS_DATA.kyc_data.father_name);
             setMotherName(SIGNUP_PROGRESS_DATA.kyc_data.mother_name);
             setAadhaarNumber(SIGNUP_PROGRESS_DATA.kyc_data.aadhaar_card_number);
-            if (calenderMethod == 1) {
+            if (dateEnterMethod == 1) {
                 setDateOfBirth(SIGNUP_PROGRESS_DATA.kyc_data.dob);
+                console.log('date ---->', dateOfBirth);
             } else {
                 setManualDate(SIGNUP_PROGRESS_DATA.kyc_data.dob);
+                console.log('manual date ---->', manualDate);
             }
             setGender(SIGNUP_PROGRESS_DATA.kyc_data.gender_id);
             setMaritalStatus(SIGNUP_PROGRESS_DATA.kyc_data.marital_status_id);
@@ -328,8 +332,8 @@ export default function PersonalDetails(props) {
 
 
     useEffect(() => {
-        console.log('Updated date :: ', manualDate);
-    }, [manualDate]);
+        console.log('Updated date :: ', manualDate, dateOfBirth);
+    }, [manualDate, dateOfBirth]);
 
     // text input functions for blur
     const _onBlurAnimation = () => {
@@ -413,7 +417,7 @@ export default function PersonalDetails(props) {
                 return false;
             }
         }
-        if (calenderMethod == 1) {
+        if (dateEnterMethod == 1) {
             if (dateOfBirth.length == 0 || dateOfBirth == null) {
                 setDateOfBirthError('Please select your date of birth');
                 return false;
@@ -426,7 +430,7 @@ export default function PersonalDetails(props) {
                 setManualDateError('Invalid date');
                 return false;
             }
-            console.log('3 hhjj');
+            //manual date handle if it is valid date
             _handleDate(manualDate);
         }
 
@@ -450,7 +454,7 @@ export default function PersonalDetails(props) {
             }
         }
         if (minorStatus == true) {
-            if (calenderMethod == 1) {
+            if (dateEnterMethod == 1) {
                 setDateOfBirthError('Age must be minimum of 18 years');
                 return false;
             } else {
@@ -486,8 +490,9 @@ export default function PersonalDetails(props) {
     };
 
 
-
+    //handling the manually entered date in DD-MM-YYYY format
     const _handleChangeDate = (value) => {
+
         const FormattedInput = value.replace(/\D/g, ''); // 
 
         let formattedDate = '';
@@ -501,24 +506,14 @@ export default function PersonalDetails(props) {
         }
 
         setManualDate(formattedDate);
+        setDateOfBirth(formattedDate);
+
     }
 
 
     // handle send otp
-    function _handleSendOtp(type) {
+    function _handleSendOtp() {
         setEmailOtpModal(true);
-        // if (type == 1) {
-        //     if (email == oldEmail && verifiedUser) {
-        //         setEditButtonStatus(true);
-        //     } else {
-        //         setOtpLoading(true);
-        //         setOtpSend(true);
-        //         _sendOtp('null');
-        //     }
-
-        // } else {
-        //     setEditButtonStatus(false);
-        // }
     }
 
     // handle show otp input
@@ -534,17 +529,6 @@ export default function PersonalDetails(props) {
 
     }
 
-
-
-    // handle resend otp
-    function _handleResendOtp() {
-        if (second == 0) {
-            // _sendOtp('RESEND');
-            setOtp('');
-            setSecond(30);
-        }
-    }
-
     // get age
     function _getAge(dateString) {
         let today = new Date();
@@ -558,33 +542,35 @@ export default function PersonalDetails(props) {
     };
 
 
+    // handling and comparing the age from the entered date value
     function _getManualAge(manualDate) {
 
         const [day, month, year] = manualDate.split("-");
+
         let today = new Date();
         let age = today.getFullYear() - year;
         let todayMonth = (today.getMonth() + 1) - month;
-        console.log('todayMonth ====', todayMonth);
-        if (todayMonth < 0 || (todayMonth === 0 && today.getDate() < day)) {
+        let todayDay = today.getDate();
+        console.log('todayDay', todayDay);
+
+        if (todayMonth < 0 || (todayMonth === 0 && todayDay < day)) {
             age--;
         }
         return age;
-
-        // console.log('ncnbcnxbc ????', `${todatDate}-${todayMonth}-${todayYear}`);
-
-
     }
+
 
     // handle date
     function _handleDate(date) {
+
+        //manually entered date 
         let stringManual = String(date);
-        console.log('type of ',  stringManual);
-        if (calenderMethod == 1) {
+
+        if (dateEnterMethod == 1) {
             setDateOfBirthError('');
-            console.log('setDateOfBirth', dateOfBirth);
             setDateOfBirth(date.string);
-
-
+            setManualDate(date.string);
+            //validating minor age from calendar value
             let age = _getAge(date.date);  // checking minor status
             if (age < 18) {
                 setMinorStatus(true);
@@ -593,14 +579,17 @@ export default function PersonalDetails(props) {
             }
 
         } else {
+            setDateOfBirth('')
             setManualDateError('');
             setManualDate(stringManual);
+            setDateOfBirth(date);
+
+            //validating minor age from manually entered date 
             let age = _getManualAge(manualDate);  // checking minor status
+            console.log('age ===>', age);
             if (age < 18) {
-                console.log('minor ----');
                 setMinorStatus(true);
             } else {
-                console.log('major ----');
                 setMinorStatus(false);
             }
 
@@ -657,16 +646,12 @@ export default function PersonalDetails(props) {
             setTaxPayingStatus(data);
         } if (type == 5) {
             if (data == 1) {
-                setCalendarMethod(1);
-                setManualDate('');
+                setDateEnterMethod(1);
             } else if (data == 2) {
-                setCalendarMethod(2);
-                setDateOfBirth('');
+                setDateEnterMethod(2);
             }
         }
     }
-
-
 
 
     // handle file select
@@ -1037,12 +1022,12 @@ export default function PersonalDetails(props) {
                                 data={DATE_SELECT_METHOD}
                                 type={5}
                                 label={"Date of birth*"}
-                                selectedItem={calenderMethod}
+                                selectedItem={dateEnterMethod}
                                 onSelectItem={_handleSelectItem} />
 
 
                             {
-                                (calenderMethod == 1) ?
+                                (dateEnterMethod == 1) ?
                                     <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
                                         <DatePicker
                                             maxDate={maxDate}
@@ -1054,7 +1039,7 @@ export default function PersonalDetails(props) {
                                     <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
                                         <CustomTextInput id={'manualDate'}
                                             placeholder={'DD-MM-YYYY'}
-                                            value={manualDate}
+                                            value={manualDate ? manualDate : dateOfBirth}
                                             focusId={focusId}
                                             editable={true}
                                             inputRef={manualDateRef}
@@ -1068,18 +1053,10 @@ export default function PersonalDetails(props) {
                                             maxLength={10}
                                             onFocus={() => _onFocusAnimation('manualDateRef')}
                                             onEndEditing={() => _onBlurAnimation()}
-                                            // onChangeText={value => {
-                                            //     setManualDate(value);
-                                            // }} 
                                             onChangeText={value => _handleChangeDate(value)}
                                         />
                                     </View>
                             }
-                            {/* <DatePicker label={'Date of birth* '}
-                                    maxDate={maxDate}
-                                    value={dateOfBirth}
-                                    error={dateOfBirthError}
-                                    onConfirm={_handleDate} /> */}
 
 
                             {/* gender */}

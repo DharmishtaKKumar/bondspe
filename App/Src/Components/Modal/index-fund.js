@@ -56,7 +56,8 @@ export default function IndexFundModal(props) {
                         {/* title and  close button  */}
                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginHorizontal16]}>
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.colorBlack, Styles.width263]}>
-                                Learn how index fund works?
+                                {/* Learn how index fund works? */}
+                                How does an index fund work?
                             </Text>
                             <View style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}>
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -65,14 +66,16 @@ export default function IndexFundModal(props) {
                                         size={CONSTANTS.Width19}
                                         color={COLORS.BLACK} />
                                 </TouchableOpacity>
-
                             </View>
                         </View>
 
                         {/* description */}
-                        {/* <Text style={[Styles.width281, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorLightBlack, Styles.marginHorizontal16]}>
-                            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry.
-                        </Text> */}
+                        <View style={[Styles.width281, Styles.marginHorizontal16, Styles.paddingTop12]}>
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorLightBlack]}>
+                                {/* Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry. */}
+                                An index fund aims to match the performance of a specific market index, like the S&P 500. It enables investors to invest in all or a sample of the index's assets, offering diversification at a low cost.
+                            </Text>
+                        </View>
 
                         {/* return comparison chart */}
 
@@ -81,7 +84,7 @@ export default function IndexFundModal(props) {
                                 Returns comparison
                             </Text>
                             <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.marginTop8, Styles.colorLiteLightGrey, Styles.marginHorizontal16]}>
-                                *The estimated returns are determined by analyzing {'\n'} the historical returns of the mutual funds.
+                                *The estimated returns are determined by analyzing{'\n'}the historical returns of the mutual funds.
                             </Text>
 
                             {/* return caparison chart */}
@@ -110,12 +113,12 @@ export default function IndexFundModal(props) {
                                     </View>
                                 </View>
                                 <View style={[Styles.row, Styles.spaceAround, Styles.marginTop8]}>
-                                    <View style={[Styles.Width59]}>
+                                    <View style={[Styles.Width90]}>
                                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlue, Styles.textAlignCenter]}>
                                             Alpha on Index
                                         </Text>
                                     </View>
-                                    <View style={[Styles.Width59]}>
+                                    <View style={[Styles.Width90]}>
                                         <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLightBlack, Styles.textAlignCenter]}>
                                             Other mutual funds
                                         </Text>

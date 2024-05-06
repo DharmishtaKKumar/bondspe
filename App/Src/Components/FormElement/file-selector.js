@@ -11,6 +11,7 @@ import React, { useEffect, useState, memo } from "react";
 import { View, Text, TouchableOpacity, Image, ActivityIndicator } from 'react-native';
 import { launchImageLibrary, launchCamera } from 'react-native-image-picker';
 import DocumentPicker from 'react-native-document-picker';
+import ImageCropPicker, { openCamera } from "react-native-image-crop-picker";
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -63,41 +64,74 @@ function FileSelector(props) {
         if (selectedSource == 1) {
             _handleCamera();
         } else if (selectedSource == 2) {
-            // setSelectorModalVisible(false);
             _handleFileSelection();
         }
     }
 
+
+    //handling the camera image
     async function _handleCamera() {
-        console.log('camerea');
         setSelectorModalVisible(false);
         const option = {
             saveToPhotos: true,
-            mediaType: 'photo',
+            cropping: true,
+            showCropFrame: true,
             includeBase64: false,
-        };
-
-        console.log('camera 1', option);
+            mediaType: 'photo',
+            showCropGuidelines: true,
+            showCropFrame: true,
+            freeStyleCropEnabled: true,
+            cropperStatusBarColor: '#E2E3FF',
+            cropperToolbarTitle: 'Edit document',
+        }
         if (props.docType == 'image') {
             try {
-                let document = await launchCamera(option);
-
-                console.log('documenet', document);
+                let document = await ImageCropPicker.openCamera(option);
                 let file = {
-                    name: document.assets[0].fileName,
-                    uri: document.assets[0].uri,
-                    type: document.assets[0].type,
+                    name: document.path,
+                    uri: document.path,
+                    type: document.mime,
                 }
-                if (document.assets[0].fileSize > 5000000) {
+
+                if (document.size > 5000000) {
                     props.onToastError("Image should not be greater than 5mb");
                 } else {
                     _uploadFile(file);
                 }
             } catch (error) {
                 console.log('error filePicker || catch ||', error);
-                // props.onToastError('failed');
             }
         }
+
+        //     console.log('camerea');
+        //     setSelectorModalVisible(false);
+        //     const option = {
+        //         saveToPhotos: true,
+        //         mediaType: 'photo',
+        //         includeBase64: false,
+        //     };
+
+        //     console.log('camera 1', option);
+        //     if (props.docType == 'image') {
+        //         try {
+        //             let document = await launchCamera(option);
+
+        //             console.log('documenet', document);
+        //             let file = {
+        //                 name: document.assets[0].fileName,
+        //                 uri: document.assets[0].uri,
+        //                 type: document.assets[0].type,
+        //             }
+        //             if (document.assets[0].fileSize > 5000000) {
+        //                 props.onToastError("Image should not be greater than 5mb");
+        //             } else {
+        //                 _uploadFile(file);
+        //             }
+        //         } catch (error) {
+        //             console.log('error filePicker || catch ||', error);
+        //             // props.onToastError('failed');
+        //         }
+        //     }
     }
 
     // handle file selection 

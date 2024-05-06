@@ -107,7 +107,7 @@ export default function RiskScore(props) {
 
                     <View style={[Styles.paddingHorizontal16]}>
                         <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack]}>
-                            Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+                            Risk profilers assess your need, capability, and willingness to take risks based on your financial goals and the potential for higher returns
                         </Text>
 
                         {/* guage chart */}
