@@ -29,6 +29,7 @@ import { _getSignupProgress, _formatDate } from '../../../Helper';
 import { AmountTextInput } from '../../Components/FormElement';
 import { ActivityIndicators } from '../../Components/Activity-Indicator';
 import { ManageEmailModal } from '../../Components/Modal';
+import { _isValidDate } from '../../../Helper/converter';
 
 // nationality data
 const NATIONALITY_DATA = [
@@ -330,11 +331,6 @@ export default function PersonalDetails(props) {
         }
     }, [second]);
 
-
-    useEffect(() => {
-        console.log('Updated date :: ', manualDate, dateOfBirth);
-    }, [manualDate, dateOfBirth]);
-
     // text input functions for blur
     const _onBlurAnimation = () => {
         setFocusId('');
@@ -424,14 +420,20 @@ export default function PersonalDetails(props) {
             }
         } else {
             if (manualDate.length == 0) {
-                setManualDateError('Please select your date of birth');
-                return false;
-            } else if (!manualDateRegex.test(manualDate)) {
-                setManualDateError('Invalid date');
+                setManualDateError('Please enter your date of birth');
                 return false;
             }
-            //manual date handle if it is valid date
-            _handleDate(manualDate);
+            // else if (!manualDateRegex.test(manualDate)) {
+            //     setManualDateError('Invalid date');
+            //     return false;
+            // } 
+            else {
+                let is_valid = _isValidDate(manualDate);
+                if (!is_valid) {
+                    setManualDateError('Invalid date');
+                    return false;
+                }
+            }
         }
 
         if (nationalityStatus == 2) {
@@ -492,11 +494,8 @@ export default function PersonalDetails(props) {
 
     //handling the manually entered date in DD-MM-YYYY format
     const _handleChangeDate = (value) => {
-
         const FormattedInput = value.replace(/\D/g, ''); // 
-
         let formattedDate = '';
-
         if (FormattedInput.length <= 2) {
             formattedDate = FormattedInput;
         } else if (FormattedInput.length <= 4) {
@@ -504,12 +503,25 @@ export default function PersonalDetails(props) {
         } else {
             formattedDate = FormattedInput.slice(0, 2) + '-' + FormattedInput.slice(2, 4) + '-' + FormattedInput.slice(4);
         }
-
         setManualDate(formattedDate);
-        setDateOfBirth(formattedDate);
 
+        // validating manual date
+        if (value.length == 10) {
+            let is_valid = _isValidDate(formattedDate);
+            console.log('is_valid |', is_valid);
+            if (is_valid) {
+
+                // validating minor age from user entered custom date
+                let age = _getManualAge(formattedDate);  // checking minor status
+                console.log('age |', age);
+                if (age < 18) {
+                    setMinorStatus(true);
+                } else {
+                    setMinorStatus(false);
+                }
+            }
+        }
     }
-
 
     // handle send otp
     function _handleSendOtp() {
@@ -562,39 +574,16 @@ export default function PersonalDetails(props) {
 
     // handle date
     function _handleDate(date) {
+        setDateOfBirthError('');
+        setDateOfBirth(date.string);
 
-        //manually entered date 
-        let stringManual = String(date);
-
-        if (dateEnterMethod == 1) {
-            setDateOfBirthError('');
-            setDateOfBirth(date.string);
-            setManualDate(date.string);
-            //validating minor age from calendar value
-            let age = _getAge(date.date);  // checking minor status
-            if (age < 18) {
-                setMinorStatus(true);
-            } else {
-                setMinorStatus(false);
-            }
-
+        //validating minor age from calendar value
+        let age = _getAge(date.date);  // checking minor status
+        if (age < 18) {
+            setMinorStatus(true);
         } else {
-            setDateOfBirth('')
-            setManualDateError('');
-            setManualDate(stringManual);
-            setDateOfBirth(date);
-
-            //validating minor age from manually entered date 
-            let age = _getManualAge(manualDate);  // checking minor status
-            console.log('age ===>', age);
-            if (age < 18) {
-                setMinorStatus(true);
-            } else {
-                setMinorStatus(false);
-            }
-
+            setMinorStatus(false);
         }
-
     }
 
     // get 18 year ago date
@@ -747,7 +736,7 @@ export default function PersonalDetails(props) {
             "email_otp": otp,
             "father_name": fatherName,
             "mother_name": motherName,
-            "dob": dateOfBirth ? dateOfBirth : manualDate,
+            "dob": dateEnterMethod == 1 ? dateOfBirth : manualDate,
             "gender_id": gender,
             "marital_status_id": maritalStatus,
             "is_indian_citizen": (nationalityStatus == 1) ? true : false,
@@ -1029,8 +1018,7 @@ export default function PersonalDetails(props) {
                             {
                                 (dateEnterMethod == 1) ?
                                     <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
-                                        <DatePicker
-                                            maxDate={maxDate}
+                                        <DatePicker maxDate={maxDate}
                                             value={dateOfBirth}
                                             error={dateOfBirthError}
                                             onConfirm={_handleDate} />
@@ -1039,7 +1027,7 @@ export default function PersonalDetails(props) {
                                     <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
                                         <CustomTextInput id={'manualDate'}
                                             placeholder={'DD-MM-YYYY'}
-                                            value={manualDate ? manualDate : dateOfBirth}
+                                            value={manualDate}
                                             focusId={focusId}
                                             editable={true}
                                             inputRef={manualDateRef}
@@ -1212,7 +1200,7 @@ export default function PersonalDetails(props) {
                                 <Fragment>
 
                                     {/* upload pan card  */}
-                                    < FileSelector label={"Upload PAN card image*(max. 5mb)"}
+                                    <FileSelector label={"Upload PAN card image*(max. 5mb)"}
                                         type={1}
                                         fileName={pan}
                                         error={panError}
