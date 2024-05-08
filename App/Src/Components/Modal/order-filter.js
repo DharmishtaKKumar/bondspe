@@ -33,98 +33,163 @@ function OrderFilterModal(props) {
 
     // handle order type selection
     useEffect(() => {
-        let final_data = [];
-        let order_status = props.orderType;
-        order_status.forEach((element) => {
-            if (element != null) {
-                final_data.push(element);
+        // let final_data = [];
+        // let order_status = props.orderType;
+        // order_status.forEach((element) => {
+        //     if (element != null) {
+        //         final_data.push(element);
+        //     }
+        // });
+        // if (final_data.length == 0) {
+        //     setOrderTypes([null]);
+        // } else {
+        //     setOrderTypes([...final_data])
+        // }
+
+        let selected_filter_list = props.orderType;
+        if (selected_filter_list != null) {
+            if (selected_filter_list.length > 0) {
+                setOrderTypes(props.orderType);
+            } else {
+                setOrderTypes([null]);
             }
-        });
-        if (final_data.length == 0) {
-            setOrderTypes([null]);
         } else {
-            setOrderTypes([...final_data])
+            setOrderTypes([null]);
         }
     }, [props.orderType]);
 
     // handle payment selection
     useEffect(() => {
-        let final_data = [];
-        let payment_status = props.paymentStatus;
-        payment_status.forEach((element) => {
-            if (element != null) {
-                final_data.push(element);
+        // let final_data = [];
+        // let payment_status = props.paymentStatus;
+        // payment_status.forEach((element) => {
+        //     if (element != null) {
+        //         final_data.push(element);
+        //     }
+        // });
+        // if (final_data.length == 0) {
+        //     setSelectedPayment([null]);
+        // } else {
+        //     setSelectedPayment([...final_data])
+        // }
+
+        let selected_filter_list = props.paymentStatus;
+        if (selected_filter_list != null) {
+            if (selected_filter_list.length > 0) {
+                setSelectedPayment(props.paymentStatus);
+            } else {
+                setSelectedPayment([null]);
             }
-        });
-
-        if (final_data.length == 0) {
-            setSelectedPayment([null]);
         } else {
-            setSelectedPayment([...final_data])
+            setSelectedPayment([null]);
         }
-
     }, [props.paymentStatus]);
 
     // handle selection payment status filter
     const _onSelectPayment = (id, is_active) => {
-        let payment_status = selectedPayment;
+        // let payment_status = selectedPayment;
+        // if (id == null) {
+        //     setSelectedPayment([null]);
+        //     return false;
+        // } else {
+        //     let final_data = []
+        //     if (payment_status.includes(id) == true) {
+        //         // remove item
+        //         payment_status.forEach((element) => {
+        //             if (element != id) {
+        //                 final_data.push(element);
+        //             }
+        //         });
+        //     } else if (payment_status.length == data.payment_status.length - 2) {
+        //         setSelectedPayment([null]);
+        //         return false;
+        //     } else {
+        //         payment_status.filter((item) => item == null);
+        //         payment_status.push(id);
+        //         payment_status.forEach((element) => {
+        //             if (element != null) {
+        //                 final_data.push(element);
+        //             }
+        //         });
+        //     }
+        //     setSelectedPayment([...final_data]);
+        // }
+
+        //selection of All 
         if (id == null) {
             setSelectedPayment([null]);
             return false;
-        } else {
-            let final_data = []
-            if (payment_status.includes(id) == true) {
-                // remove item
-                payment_status.forEach((element) => {
-                    if (element != id) {
-                        final_data.push(element);
-                    }
-                });
-            } else if (payment_status.length == data.payment_status.length - 2) {
-                setSelectedPayment([null]);
-                return false;
-            } else {
-                payment_status.filter((item) => item == null);
-                payment_status.push(id);
-                payment_status.forEach((element) => {
-                    if (element != null) {
-                        final_data.push(element);
-                    }
-                });
-            }
-            setSelectedPayment([...final_data]);
+        }
+        if (is_active == true) {
+            //remove of ids
+            let item_id = selectedPayment != null && selectedPayment.indexOf(id);
+            let new_arr = (selectedPayment != null && selectedPayment.length > 0) ? [...selectedPayment] : [];
+            new_arr.splice(item_id, 1);
 
+            new_arr.length == 0 ? setSelectedPayment([null]) : setSelectedPayment(new_arr);
+        } else {
+            //selection of ids
+            let new_arr = (selectedPayment != null && selectedPayment.length > 0) ? [...selectedPayment] : [];
+            let select_all = new_arr.includes(null);
+            if (select_all) {
+                new_arr.splice(0, 1);
+            }
+            new_arr.push(id);
+            new_arr.length == data.payment_status.length - 1 ? setSelectedPayment([null]) : setSelectedPayment(new_arr);
         }
     }
 
     // handle selection of order type filter
     const _onSelectType = (id, is_active) => {
-        let order_status = orderType;
+        // let order_status = orderType;
+        // if (id == null) {
+        //     setOrderTypes([null]);
+        //     return false;
+        // } else {
+        //     let final_data = []
+        //     if (order_status.includes(id) == true) {
+        //         // remove item
+        //         order_status.forEach((element) => {
+        //             if (element != id) {
+        //                 final_data.push(element);
+        //             }
+        //         });
+        //     } else if (order_status.length == data.order_type.length - 2) {
+        //         setOrderTypes([null]);
+        //         return false;
+        //     } else {
+        //         order_status.filter((item) => item == null);
+        //         order_status.push(id);
+        //         order_status.forEach((element) => {
+        //             if (element != null) {
+        //                 final_data.push(element);
+        //             }
+        //         });
+        //     }
+        //     setOrderTypes([...final_data]);
+        // }
+
+        //selection of All 
         if (id == null) {
             setOrderTypes([null]);
             return false;
+        }
+        if (is_active == true) {
+            //remove of ids
+            let item_id = orderType != null && orderType.indexOf(id);
+            let new_arr = (orderType != null && orderType.length > 0) ? [...orderType] : [];
+            new_arr.splice(item_id, 1);
+
+            new_arr.length == 0 ? setOrderTypes([null]) : setOrderTypes(new_arr);
         } else {
-            let final_data = []
-            if (order_status.includes(id) == true) {
-                // remove item
-                order_status.forEach((element) => {
-                    if (element != id) {
-                        final_data.push(element);
-                    }
-                });
-            } else if (order_status.length == data.order_type.length - 2) {
-                setOrderTypes([null]);
-                return false;
-            } else {
-                order_status.filter((item) => item == null);
-                order_status.push(id);
-                order_status.forEach((element) => {
-                    if (element != null) {
-                        final_data.push(element);
-                    }
-                });
+            //selection of ids
+            let new_arr = (orderType != null && orderType.length > 0) ? [...orderType] : [];
+            let select_all = new_arr.includes(null);
+            if (select_all) {
+                new_arr.splice(0, 1);
             }
-            setOrderTypes([...final_data]);
+            new_arr.push(id);
+            new_arr.length == data.order_type.length - 1 ? setOrderTypes([null]) : setOrderTypes(new_arr);
         }
     }
 

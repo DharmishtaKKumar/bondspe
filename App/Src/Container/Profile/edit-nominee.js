@@ -153,7 +153,8 @@ export default function EditNominee(props) {
 
     //handle close button
     const _handleClose = () => {
-        setFailureModal(true);
+        // setFailureModal(true);
+        navigation.goBack();
     }
 
     //handling failure modal

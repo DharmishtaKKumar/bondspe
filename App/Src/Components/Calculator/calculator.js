@@ -380,7 +380,7 @@ function Calculator(props) {
                                     max={30}
                                     values={[(selectedTab == 0) ? sipReturnRate : lumpsumReturnRate]}
                                     type={1}
-                                    sliderLength={CONSTANTS.Width302}
+                                    sliderLength={CONSTANTS.Width328}
                                     extraFrontLine={true}
                                     step={0.5}
                                     onValuesChange={(value) => {
@@ -419,7 +419,7 @@ function Calculator(props) {
                                             max={50}
                                             values={[stepSip]}
                                             type={1}
-                                            sliderLength={CONSTANTS.Width270}
+                                            sliderLength={CONSTANTS.Width298}
                                             extraFrontLine={true}
                                             step={0.5}
                                             onValuesChange={(value) => {
@@ -461,7 +461,7 @@ function Calculator(props) {
                             max={40}
                             values={(selectedTab == 0) ? [sipTenure] : [lumpsumTenure]}
                             type={2}
-                            sliderLength={((props.type == 3)) ? CONSTANTS.Width302 : CONSTANTS.Width273}
+                            sliderLength={((props.type == 3)) ? CONSTANTS.Width328 : CONSTANTS.Width298}
                             extraFrontLine={(props.type == (3) || (props.type == 2) || (props.type == 1)) && true}
                             // extraBackLine={(props.type != 3) && true}
                             step={1}
@@ -490,7 +490,7 @@ function Calculator(props) {
                                 max={50}
                                 values={[stepSip]}
                                 type={2}
-                                sliderLength={CONSTANTS.Width302}
+                                sliderLength={CONSTANTS.Width328}
                                 extraFrontLine={true}
                                 step={1}
                                 onValuesChange={(value) => _handleSlider(value, 3)}
