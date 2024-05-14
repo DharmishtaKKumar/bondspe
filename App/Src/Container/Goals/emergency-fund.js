@@ -301,7 +301,7 @@ export default function EmergencyFund(props) {
                                             max={maxTenure}
                                             values={[tenure]}
                                             type={1}
-                                            sliderLength={CONSTANTS.Width273}
+                                            sliderLength={CONSTANTS.Width298}
                                             extraFrontLine={true}
                                             step={1}
                                             showMinMaxLabel={true}

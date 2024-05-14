@@ -324,7 +324,7 @@ export default function PersonalFinance() {
                                                         values={[Number(item.config.min_max.default)]}
                                                         // type={1}
                                                         extraFrontLine={true}
-                                                        sliderLength={CONSTANTS.Width270}
+                                                        sliderLength={CONSTANTS.Width298}
                                                         showMinMaxLabel={true}
                                                         minSuffices={'Yr'}
                                                         maxSuffices={'Yrs'}

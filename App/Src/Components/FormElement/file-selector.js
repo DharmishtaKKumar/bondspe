@@ -8,7 +8,7 @@
  */
 
 import React, { useEffect, useState, memo } from "react";
-import { View, Text, TouchableOpacity, Image, ActivityIndicator } from 'react-native';
+import { View, Text, TouchableOpacity, Image, ActivityIndicator, Platform } from 'react-native';
 import { launchImageLibrary, launchCamera } from 'react-native-image-picker';
 import DocumentPicker from 'react-native-document-picker';
 import ImageCropPicker, { openCamera } from "react-native-image-crop-picker";
@@ -75,6 +75,7 @@ function FileSelector(props) {
         const option = {
             saveToPhotos: true,
             cropping: true,
+            compressImageQuality: 0.9,
             showCropFrame: true,
             includeBase64: false,
             mediaType: 'photo',
@@ -86,24 +87,28 @@ function FileSelector(props) {
         }
         if (props.docType == 'image') {
             try {
-                let document = await ImageCropPicker.openCamera(option);
-                let file = {
-                    name: document.path,
-                    uri: document.path,
-                    type: document.mime,
-                }
+                setTimeout(async () => {
+                    let document = await ImageCropPicker.openCamera(option);
+                    // console.log('document |', document);
+                    let file_name = document.path.substring(document.path.lastIndexOf('/') + 1);
+                    let file = {
+                        name: file_name != undefined ? file_name : document.path,
+                        uri: document.path,
+                        type: document.mime,
+                    }
 
-                if (document.size > 5000000) {
-                    props.onToastError("Image should not be greater than 5mb");
-                } else {
-                    _uploadFile(file);
-                }
+                    if (document.size > 5000000) {
+                        props.onToastError("Image should not be greater than 5mb");
+                    } else {
+                        _uploadFile(file);
+                    }
+                }, Platform.OS == 'android' ? 0 : 1000);
             } catch (error) {
                 console.log('error filePicker || catch ||', error);
             }
         }
 
-        //     console.log('camerea');
+        //     console.log('camera');
         //     setSelectorModalVisible(false);
         //     const option = {
         //         saveToPhotos: true,
@@ -147,19 +152,21 @@ function FileSelector(props) {
         // image upload
         if (props.docType == 'image') {
             try {
-                let document = await launchImageLibrary(options);
-                // console.log('document ::=>', document);
-                let file = {
-                    name: document.assets[0].fileName,
-                    uri: document.assets[0].uri,
-                    type: document.assets[0].type,
-                }
-                if (document.assets[0].fileSize > 5000000) {
-                    props.onToastError("Image should not be greater than 5mb");
-                    // setError("Image should not be greater than 5mb.");
-                } else {
-                    _uploadFile(file);
-                }
+                setTimeout(async () => {
+                    let document = await launchImageLibrary(options);
+                    console.log('document ::=>', document);
+                    let file = {
+                        name: document.assets[0].fileName,
+                        uri: document.assets[0].uri,
+                        type: document.assets[0].type,
+                    }
+                    if (document.assets[0].fileSize > 5000000) {
+                        props.onToastError("Image should not be greater than 5mb");
+                        // setError("Image should not be greater than 5mb.");
+                    } else {
+                        _uploadFile(file);
+                    }
+                }, Platform.OS == 'android' ? 0 : 1000);
             } catch (error) {
                 console.log('error filePicker || catch ||', error);
                 // props.onToastError('failed');

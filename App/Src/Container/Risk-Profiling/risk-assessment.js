@@ -292,7 +292,7 @@ export default function RiskAssessment(props) {
                                                         values={[Number(emergencyTimePeriod)]}
                                                         // type={1}
                                                         extraFrontLine={true}
-                                                        sliderLength={CONSTANTS.Width270}
+                                                        sliderLength={CONSTANTS.Width298}
                                                         showMinMaxLabel={true}
                                                         minSuffices={item.config.singular_postfix}
                                                         maxSuffices={item.config.plural_postfix}
