@@ -74,7 +74,7 @@ export default function DrawerContent({ navigation }) {
     }
 
     function _logoutModalClose() {
-        setLogoutModalVisible(false); 
+        setLogoutModalVisible(false);
     }
 
     // get user log status
@@ -194,6 +194,14 @@ export default function DrawerContent({ navigation }) {
                             icon={'manage-nominee'} />
                     }
 
+                    {
+                        // (SIGNUP_PROGRESS_DATA.kyc_data != undefined ? SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED' : null) &&
+                        <DrawerItem label={'Manage family'}
+                            navigationId={'manage-family'}
+                            icon={'manage-nominee'} />
+                    }
+
+
 
                     {/* Reports */}
                     {
@@ -271,8 +279,8 @@ export default function DrawerContent({ navigation }) {
             {
                 (logoutModalVisible == true) &&
                 <LogoutModal show={logoutModalVisible}
-                onContinue={() => _logOut()}
-                onClose={() => _logoutModalClose()}
+                    onContinue={() => _logOut()}
+                    onClose={() => _logoutModalClose()}
                 />
 
             }

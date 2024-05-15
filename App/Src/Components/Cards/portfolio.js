@@ -119,7 +119,7 @@ export default function PortfolioCard(props) {
                     </View>
                     {
                         (portfolio.current_amount != 0) &&
-                        <View style={[Styles.paddingLeft40]}>
+                        <View style={[Styles.paddingLeft32]}>
                             <Icon name={'back-arrow'}
                                 style={[Styles.transForm180, Styles.colorBlack]} />
                         </View>
@@ -166,23 +166,29 @@ export default function PortfolioCard(props) {
                 </View>
 
                 {/* redeem and invest buttons */}
-                <View style={[Styles.row, Styles.alignSelfFlexEnd, Styles.justifyFlexEnd, Styles.marginTop24, Styles.paddingBottom16, Styles.marginRight16]}>
-                    <View style={[Styles.paddingRight8, Styles.width118, (portfolio.current_amount < 1) && Styles.opacity48]}>
-                        <SecondaryButton type={1}
-                            label={'Redeem'}
-                            loading={apiLoading}
-                            isDisabled={(portfolio.current_amount < 1)}     // Redeem button disabled if "current_amount" is less than 1
-                            onPress={() => _handlePortfolioCard(2, portfolio)} />
-                    </View>
+                {
+                    (props.button == true) ?
+                        <View style={[Styles.row, Styles.alignSelfFlexEnd, Styles.justifyFlexEnd, Styles.marginTop24, Styles.paddingBottom16, Styles.marginRight16]}>
+                            <View style={[Styles.paddingRight8, Styles.width118, (portfolio.current_amount < 1) && Styles.opacity48]}>
+                                <SecondaryButton type={1}
+                                    label={'Redeem'}
+                                    loading={apiLoading}
+                                    isDisabled={(portfolio.current_amount < 1)}     // Redeem button disabled if "current_amount" is less than 1
+                                    onPress={() => _handlePortfolioCard(2, portfolio)} />
+                            </View>
 
-                    <View style={[Styles.width118]}>
-                        <PrimaryButton type={1}
-                            label={"Invest more"}
-                            loading={apiLoading}
-                            isDisabled={false}
-                            onPress={() => _handlePortfolioCard(3, portfolio)} />
-                    </View>
-                </View>
+                            <View style={[Styles.width118]}>
+                                <PrimaryButton type={1}
+                                    label={"Invest more"}
+                                    loading={apiLoading}
+                                    isDisabled={false}
+                                    onPress={() => _handlePortfolioCard(3, portfolio)} />
+                            </View>
+                        </View>
+                        :
+                        <View style={[Styles.paddingBottom16]} />
+                }
+
             </TouchableOpacity>
         </View >
     )

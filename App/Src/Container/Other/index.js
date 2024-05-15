@@ -20,8 +20,9 @@ import Webview from "./webview";
 import ManageBank from "./manage-bank";
 import ManageNominee from "./manage-nominees";
 import Update from "./update";
+import ManageFamily from "./manage-family";
 
 export {
     Refer, AboutUs, Calculators, Support, CreateTicket, FAQ, UpdatePhoneModal, Reports, ConnectivityError,
-    FundPortfolio, Webview, ManageBank, ManageNominee, Update
+    FundPortfolio, Webview, ManageBank, ManageNominee, Update, ManageFamily
 };

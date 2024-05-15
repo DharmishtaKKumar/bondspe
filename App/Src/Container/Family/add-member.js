@@ -1,0 +1,301 @@
+/* File : edit-bank.js
+ * Description :  edit-bank screen
+ *  Author URI : https://evoqins.com
+ * Integrations :react-native-toast-message,@react-navigation/native
+ * Version : v1.1
+*/
+
+
+import React, { useEffect, useState, useRef } from "react";
+import { View, Text, ScrollView, KeyboardAvoidingView, StatusBar, Platform, TouchableOpacity } from "react-native";
+import SafeAreaView from 'react-native-safe-area-view';
+import { useIsFocused } from '@react-navigation/native';
+import { useNavigation } from "@react-navigation/native";
+
+
+import { Styles, COLORS, CONSTANTS } from "../../../Theme";
+import { CustomTextInput, PhoneInput } from "../../Components/FormElement";
+import { PrimaryButton } from "../../Components/Button";
+import { KYCStatusModal, VerifyOTPModal } from "../../Components/Modal";
+
+
+export default function AddMember() {
+
+    const navigation = useNavigation();
+
+    const clientIdRef = useRef();
+    const panRef = useRef();
+    const phoneNumRef = useRef();
+
+    const [focusId, setFocusId] = useState('');
+    const [clientId, setClientId] = useState('');
+    const [clientIdError, setClientIdError] = useState('');
+    const [pan, setPan] = useState('');
+    const [panError, setPanError] = useState('');
+    const [phoneNum, setPhoneNum] = useState('');
+    const [phoneNumError, setPhoneNumError] = useState();
+    const [showOtpModal, setShowOtpModal] = useState(false);
+    const [memberOtp, setMemberOtp] = useState('');
+    const [successModal, setSuccessModal] = useState(false);
+    const [failureModal, setFailureModal] = useState(false);
+
+    useEffect(() => {
+        setClientIdError('');
+    }, [clientId]);
+
+    useEffect(() => {
+        setPanError('');
+    }, [pan]);
+
+    useEffect(() => {
+        setPhoneNumError('');
+    }, [phoneNum]);
+
+    //handling the statusbar
+    function FocusAwareStatusBar(props) {
+        const isFocused = useIsFocused();
+
+        return isFocused ? <StatusBar {...props} /> : null;
+    }
+
+    // handle modal close
+    const _onClose = () => {
+        navigation.goBack();
+    }
+
+    // text input functions for focus
+    const _onFocusAnimation = (data) => {
+        setFocusId(data);
+    };
+
+    // text input functions for blur
+    const _onBlurAnimation = () => {
+        setFocusId('');
+    }
+
+    const _handleOtpRequest = () => {
+        let valid = _validateFiled();
+
+        if (valid) {
+            // navigation.goBack();
+            setShowOtpModal(true);
+        }
+    }
+
+    const _handleCloseOtpModal = (status) => {
+        setShowOtpModal(false);
+    }
+
+    function _handleInvestOtpModal(otp) {
+        console.log('fvnfdvmdf', otp);
+        setMemberOtp(otp);
+        setShowOtpModal(false);
+        setSuccessModal(true);
+        // navigation.popToTop();
+    }
+
+    // handle failure modal
+    function _handleFailureModal() {
+        setFailureModal(false);
+        navigation.goBack();
+    }
+
+    // handel nominee modal
+    function _handleSuccessModal() {
+        setSuccessModal(false);
+        navigation.popToTop();
+    }
+
+
+    const _validateFiled = () => {
+        const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
+        if (clientId.length == 0) {
+            setClientIdError('Please enter the client Id');
+            clientIdRef.current.focus();
+            return false;
+        } else if (clientId.length > 0 && clientId.length < 10) {
+            setClientIdError('Please enter a valid client Id');
+            clientIdRef.current.focus();
+            return false;
+        } else if (pan.length == 0) {
+            setPanError('Provide your PAN card number to continue');
+            panRef.current.focus();
+            return false;
+        } else if (!pan_regex.test(pan)) {
+            setPanError('Please provide a valid PAN number');
+            panRef.current.focus();
+            return false;
+        } else if (phoneNum.length == 0) {
+            setPhoneNumError('Please enter a valid 10-digit phone number');
+            phoneNumRef.current.focus();
+            return false;
+        } else if (phoneNum.length > 1 && phoneNum.length < 10) {
+            setPhoneNumError('Phone number should have ten digits');
+            phoneNumRef.current.focus();
+            return false;
+        } else if (/^[6-9]\d{9}$/gi.test(phoneNum) == false) {
+            setPhoneNumError('Please enter a valid phone number');
+            phoneNumRef.current.focus();
+            return false;
+        }
+        return true;
+    }
+
+    return (
+        <SafeAreaView style={[Styles.flexGrowOne]}
+            forceInset={CONSTANTS.forceInset}>
+
+            {/* status bar */}
+            {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} /> */}
+            <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} />
+
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+                enabled={true}
+                style={[Styles.flexGrowOne]}>
+            </KeyboardAvoidingView>
+
+            <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd]}>
+
+                <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, { maxHeight: '80%' }]}>
+
+                    <View style={[Styles.row, Styles.spaceBetween, Styles.padding16]}>
+                        <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
+                            Add family member
+                        </Text>
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}
+                            onPress={_onClose}>
+                            <Icon name={'close'}
+                                size={CONSTANTS.Width20}
+                                color={COLORS.BLACK} />
+                        </TouchableOpacity>
+                    </View>
+
+                    <ScrollView style={[Styles.flexGrowOne]}
+                        keyboardShouldPersistTaps={'always'}
+                        bounces={false}
+                        showsVerticalScrollIndicator={false}
+                        contentContainerStyle={[Styles.flexGrowOne]}
+                        overScrollMode={'never'}>
+
+                        <View style={[Styles.paddingHorizontal16]}>
+                            <CustomTextInput id={'clientId'}
+                                label={'Client ID*'}
+                                placeholder={'IFSH1985'}
+                                value={clientId}
+                                focusId={focusId}
+                                editable={true}
+                                inputRef={clientIdRef}
+                                keyboardType={"default"}
+                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                returnKeyType={'next'}
+                                autoCompleteType={'off'}
+                                error={clientIdError}
+                                selectionColor={COLORS.GREY}
+                                maxLength={10}
+                                onFocus={() => _onFocusAnimation('clientId')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => panRef.current.focus()}
+                                onChangeText={value => {
+                                    setClientId(value);
+                                }} />
+
+                            <CustomTextInput id={'pan'}
+                                label={'PAN*'}
+                                placeholder={'EHU890IK7'}
+                                value={pan}
+                                focusId={focusId}
+                                autoCapitalize='characters'
+                                editable={true}
+                                inputRef={panRef}
+                                keyboardType={'default'}
+                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                returnKeyType={'next'}
+                                autoCompleteType={'off'}
+                                error={panError}
+                                selectionColor={COLORS.GREY}
+                                maxLength={10}
+                                onFocus={() => _onFocusAnimation('pan')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => phoneNumRef.current.focus()}
+                                onChangeText={value => {
+                                    setPan(value);
+                                }} />
+
+                            <PhoneInput
+                                id={'phoneNum'}
+                                label={'Phone number*'}
+                                placeholder={'9876543210'}
+                                value={phoneNum}
+                                focusId={focusId}
+                                editable={true}
+                                inputRef={phoneNumRef}
+                                returnKeyType={'done'}
+                                keyboardType={'number-pad'}
+                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                multiline={false}
+                                maxLength={10}
+                                error={phoneNumError}
+                                onFocus={() => _onFocusAnimation('phoneNum')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => Keyboard.dismiss()}
+                                onChangeText={(value) => {
+                                    setPhoneNum(value);
+                                }}
+                            />
+                        </View>
+
+                        <View style={[Styles.row, Styles.margksinTop16, Styles.marginHorizontal16, Styles.paddingHorizontal12, Styles.paddingVertical8, Styles.backgroundColorLightOrange, Styles.borderRadius16]}>
+                            <Icon name={'info-circle'}
+                                size={CONSTANTS.Width20}
+                                color={COLORS.GOLDEN_ORANGE}
+                                style={[Styles.marginRight8]} />
+                            <Text style={[Styles.width258, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorGoldenOrange]}>
+                                Adding a family member allows you to manage their investments and financial goals through the app.
+                            </Text>
+                        </View>
+
+                    </ScrollView>
+
+                    <View style={[Styles.marginTop16, Styles.paddingHorizontal16, Styles.marginBottom16]}>
+                        <PrimaryButton label={"Request OTP"}
+                            // isDisabled={false}
+                            onPress={() => _handleOtpRequest()} />
+                    </View>
+                </View>
+            </View>
+
+            {
+                (showOtpModal) &&
+                <VerifyOTPModal show={showOtpModal}
+                    type={'Edit SIP'}  // has to change according to type
+                    // loadingStatus={apiLoading}
+                    onClose={() => _handleCloseOtpModal(false)}
+                    onPress={_handleInvestOtpModal}
+                />
+            }
+
+            {/* failure modal */}
+            {
+                (failureModal) &&
+                <KYCStatusModal show={failureModal}
+                    status={2} // 1- Success, 2- Failure
+                    kycStatus={false} // kyc complaint or not
+                    title={'Failed'}
+                    description={'Your bank detail is not updated. Please try again later'}
+                    onSelect={_handleFailureModal} />
+            }
+
+            {/* success modal */}
+            {
+                (successModal) &&
+                <KYCStatusModal show={successModal}
+                    status={1} // 1- Success, 2- Failure
+                    kycStatus={false} // kyc complaint or not
+                    title={'Family member added successful'}
+                    description={`Lorem Ipsum has been the industry's standard dummy text ever since`}
+                    onSelect={_handleSuccessModal} />
+            }
+        </SafeAreaView>
+    )
+}

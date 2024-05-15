@@ -350,6 +350,7 @@ export default function Portfolio(props) {
                                                             return (
                                                                 <View style={[Styles.flexOne, Styles.paddingBottom16]}>
                                                                     <PortfolioCard portfolio={item}
+                                                                        button={true}
                                                                         onPress={_handlePortfolio} />
                                                                 </View>
                                                             )

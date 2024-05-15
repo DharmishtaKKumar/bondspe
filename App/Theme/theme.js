@@ -415,6 +415,9 @@ export default StyleSheet.create({
 	backgroundColorViolet: {
 		...BASE.backgroundColorViolet
 	},
+	backgroundColorChineseWhite: {
+		...BASE.backgroundColorChineseWhite
+	},
 	backgroundColorElectricViolet: {
 		...BASE.backgroundColorElectricViolet
 	},
@@ -1597,6 +1600,9 @@ export default StyleSheet.create({
 	Width142: {
 		...BASE.Width142
 	},
+	Width144: {
+		...BASE.Width144
+	},
 	Width148: {
 		...BASE.Width148
 	},
@@ -1614,6 +1620,9 @@ export default StyleSheet.create({
 	},
 	width173: {
 		...BASE.width173
+	},
+	width178: {
+		...BASE.width178
 	},
 	width180: {
 		...BASE.width180

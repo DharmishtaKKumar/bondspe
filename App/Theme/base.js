@@ -720,6 +720,9 @@ export default StyleSheet.create({
 	backgroundColorViolet: {
 		backgroundColor: COLOURS.VIOLET
 	},
+	backgroundColorChineseWhite: {
+		backgroundColor: COLOURS.CHINESE_WHITE
+	},
 	backgroundColorElectricViolet: {
 		backgroundColor: COLOURS.ELECTRIC_VIOLET
 	},
@@ -1505,6 +1508,9 @@ export default StyleSheet.create({
 	Width164: {
 		width: CONSTANTS.Width164
 	},
+	width178: {
+		width: CONSTANTS.Width178
+	},
 	width180: {
 		width: CONSTANTS.Width180
 	},
@@ -1636,6 +1642,9 @@ export default StyleSheet.create({
 	},
 	Width142: {
 		width: CONSTANTS.Width142
+	},
+	Width144: {
+		width: CONSTANTS.Width144
 	},
 	Width148: {
 		width: CONSTANTS.Width148
