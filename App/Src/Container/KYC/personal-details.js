@@ -760,7 +760,14 @@ export default function PersonalDetails(props) {
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
                 // console.log('update_signup_progress', update_signup_progress);
-                navigation.navigate('addressDetail', { status: isKycComplaint });
+                // navigation.navigate('addressDetail', { status: isKycComplaint });
+                if (isKycComplaint == true) {
+                    navigation.navigate('addressDetail', { status: isKycComplaint });
+                } else {
+                    navigation.navigate('fetch-aadhaar', {
+                        status: isKycComplaint
+                    });
+                }
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
@@ -906,8 +913,8 @@ export default function PersonalDetails(props) {
                         {/* {
                             (otpPressed || verifiedUser) && */}
                         <Fragment>
-                            <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
-                                <CustomTextInput id={'name'}
+                            <View style={[Styles.paddingHorizontal16, Styles.marlginTop16]}>
+                                {/* <CustomTextInput id={'name'}
                                     label={'Full name* (as per PAN)'}
                                     placeholder={'John Doe'}
                                     value={name}
@@ -928,11 +935,11 @@ export default function PersonalDetails(props) {
                                     onSubmitEditing={() => { !isKycComplaint && fatherNameRef.current.focus() }}
                                     onChangeText={value => {
                                         setName(value);
-                                    }} />
+                                    }} /> */}
                                 <Fragment>
                                     {
                                         (isKycComplaint == false) &&
-                                        <Fragment>
+                                        <View style={[Styles.paddingTop16]}>
 
                                             {/* father name input */}
                                             <CustomTextInput id={'fatherName'}
@@ -1002,7 +1009,7 @@ export default function PersonalDetails(props) {
                                                 onChangeText={value => {
                                                     setAadhaarNumber(value);
                                                 }} />
-                                        </Fragment>
+                                        </View>
                                     }
                                 </Fragment>
                             </View>

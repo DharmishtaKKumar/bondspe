@@ -146,14 +146,14 @@ export default function Address(props) {
             setAddressTwo(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.address_line2);
             setStateId(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.state_id);
             setCityId(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.city_id);
-           
+
             // if (SIGNUP_PROGRESS_DATA.kyc_data.country_code == 251) {
             //     let state_id = SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.state_id
             //     _getCityList(state_id, 1);
             //     setStateId(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.state_id);
             //     setCityId(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.city_id);
             // }
-            
+
             setStateName(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.state);
             setCity(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.city);
             setPincode(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.pincode);
@@ -753,7 +753,7 @@ export default function Address(props) {
                     {/* step bar */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
                         <KYCStepProgressCard totalStep={(isKycComplaint == true) ? 4 : 5}
-                            currentStep={2} />
+                            currentStep={isKycComplaint == true ? 2 : 3} />
                     </View>
 
                     <View style={[Styles.marginTop16]}>

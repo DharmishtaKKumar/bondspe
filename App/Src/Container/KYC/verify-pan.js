@@ -29,6 +29,7 @@ export default function VerifyPan(props) {
     // navigation and useRef variable
     const navigation = useNavigation();
     const panRef = useRef();
+    const nameRef = useRef();
 
     // useState variable
     const [panNumber, setPanNumber] = useState(props.route.params?.panNum ? props.route.params?.panNum : '');
@@ -36,6 +37,8 @@ export default function VerifyPan(props) {
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
     const [validInput, setValidInput] = useState(false);
+    const [name, setName] = useState('');
+    const [nameError, setNameError] = useState('');
 
 
     // clear error message
@@ -43,6 +46,10 @@ export default function VerifyPan(props) {
         setPanNumberError('');
         setValidInput(false);
     }, [panNumber]);
+
+    useEffect(() => {
+        setNameError('');
+    }, [name]);
 
     // text input functions for focus
     const _onFocusAnimation = (data) => {
@@ -80,6 +87,20 @@ export default function VerifyPan(props) {
         if (!pan_regex.test(panNumber)) {
             setPanNumberError('Please provide a valid PAN number');
             panRef.current.focus();
+            return false;
+        }
+        if (name.length == 0) {
+            setNameError('Name is required');
+            if (nameRef.current) {
+                nameRef.current.focus();
+            }
+            return false;
+        }
+        if (/^[a-zA-Z .]+$/.test(name) == false) {
+            setNameError('Enter a valid name');
+            if (nameRef.current) {
+                nameRef.current.focus();
+            }
             return false;
         }
         return true;
@@ -159,7 +180,7 @@ export default function VerifyPan(props) {
                             placeholderTextColor={COLORS.LIGHT_GREY}
                             onFocus={() => _onFocusAnimation('pan')}
                             onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => panRef.current.focus()}
+                            onSubmitEditing={() => nameRef.current.focus()}
                             returnKeyType={'done'}
                             keyboardType={'default'}
                             secureTextEntry={false}
@@ -170,6 +191,29 @@ export default function VerifyPan(props) {
                             validInput={validInput}
                             onChangeText={value => {
                                 setPanNumber(value);
+                            }} />
+
+                        <CustomTextInput id={'name'}
+                            label={'Name on PAN'}
+                            placeholder={'John Doe'}
+                            value={name}
+                            autoCapitalize='words'
+                            focusId={focusId}
+                            editable={true}
+                            inputRef={nameRef}
+                            placeholderTextColor={COLORS.LAVENDER_GREY}
+                            returnKeyType={'next'}
+                            keyboardType={'default'}
+                            secureTextEntry={false}
+                            autoCompleteType={'off'}
+                            selectionColor={COLORS.GREY}
+                            error={nameError}
+                            maxLength={null}
+                            onFocus={() => _onFocusAnimation('name')}
+                            onEndEditing={() => _onBlurAnimation()}
+                            onSubmitEditing={() => { !isKycComplaint && fatherNameRef.current.focus() }}
+                            onChangeText={value => {
+                                setName(value);
                             }} />
                     </View>
 

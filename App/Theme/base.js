@@ -207,6 +207,9 @@ export default StyleSheet.create({
 	backgroundColorBlue: {
 		backgroundColor: COLOURS.BLUE
 	},
+	backgroundColorChinesBlue: {
+		backgroundColor: COLOURS.CHINES_BLUE
+	},
 	backgroundColorLiteDarkGreen: {
 		backgroundColor: COLOURS.LITE_DARK_GREEN
 	},

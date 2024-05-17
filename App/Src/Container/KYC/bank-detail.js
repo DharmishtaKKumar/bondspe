@@ -280,7 +280,7 @@ export default function BankDetails(props) {
                     {/* step bar */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
                         <KYCStepProgressCard totalStep={(isKycComplaint == true) ? 4 : 5}
-                            currentStep={3} />
+                            currentStep={isKycComplaint == true ? 3 : 4} />
                     </View>
 
                     <View style={[Styles.marginTop16]}>

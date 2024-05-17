@@ -13,5 +13,6 @@ import Address from "./address";
 import BankDetails from "./bank-detail";
 import NomineeDetail from "./nominee-detail";
 import IpvScreen from "./ipv";
+import FetchAadhaar from "./fetch-aadhaar";
 
-export { VerifyPan, KycSummary, PersonalDetails, Address, BankDetails, NomineeDetail, IpvScreen }
+export { VerifyPan, KycSummary, PersonalDetails, Address, BankDetails, NomineeDetail, IpvScreen, FetchAadhaar }
