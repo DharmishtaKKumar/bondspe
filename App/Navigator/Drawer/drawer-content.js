@@ -19,6 +19,7 @@ import { Store } from '../../Store';
 import { Styles, CONSTANTS, COLORS } from '../../Theme';
 import { AuthContext } from '../route';
 import { LogoutModal } from '../../Src/Components/Modal';
+import Config from 'react-native-config';
 
 export default function DrawerContent({ navigation }) {
 
@@ -36,7 +37,6 @@ export default function DrawerContent({ navigation }) {
     const [logStatus, setLogStatus] = useState(false);
     const [logoutModalVisible, setLogoutModalVisible] = useState(false);
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
-
 
     // scroll to top
     useEffect(() => {
@@ -267,7 +267,8 @@ export default function DrawerContent({ navigation }) {
 
                         <TouchableOpacity style={[Styles.marginTop8, Styles.marginBottom59]}
                             activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => _handleNavigation('faqPage')}>
+                            // onPress={() => _handleNavigation('faqPage')}>
+                            onPress={() => Linking.openURL(Config.FAQ_LINK)}>
                             <Text style={[Styles.fontSize12, Styles.poppinsRegular, Styles.colorSecondaryGrey, Styles.underLine, Styles.marginLeft22]}>
                                 Privacy policy & FAQ
                             </Text>

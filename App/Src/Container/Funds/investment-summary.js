@@ -530,6 +530,7 @@ export default function InvestmentSummary(props) {
         try {
             let response = await Service(is_get, api, params);
             console.log('response ===', JSON.stringify(response));
+
             if (response.status_code == 200) {
                 let data = response.data;
                 setSummaryData(data);
@@ -548,11 +549,12 @@ export default function InvestmentSummary(props) {
                 setMinLumpsumValue(data.min_investment.lumpsum);
 
                 setMinSipValue(data.min_investment.sip);
-                setSipDatesAllowed(sip_date_array);
+                // setSipDatesAllowed(sip_date_array);
 
                 // convert SIP to array of strings
                 let sip_date = data.sip_dates;
                 let sip_date_array = sip_date.split(",").map(Number);
+                setSipDatesAllowed(sip_date_array);
                 // sip_date_array = [4, 5, 6, 7, 8, 9, 10];
 
                 let today = new Date();

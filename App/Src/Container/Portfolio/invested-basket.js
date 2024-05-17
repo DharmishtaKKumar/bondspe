@@ -263,7 +263,7 @@ export default function InvestedGoalDetail(props) {
                                             <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
                                                 XIRR
                                             </Text>
-                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, Styles.colorGreen]}>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4,(goalSummaryData.summary.xirr_text >= '0') ? Styles.colorGreen : Styles.colorTomatoRed]}>
                                                 {goalSummaryData.summary.xirr_text}
                                             </Text>
                                         </View>
