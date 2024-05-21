@@ -157,7 +157,6 @@ export default function Home() {
 
     // handel kyc navigation
     function _handleKycNavigation(type) {
-        console.log('type>>>', type);
         if (type == 0) {
             navigation.navigate('verifypan');
         } else if (type == 1 || type == 3) {    // 

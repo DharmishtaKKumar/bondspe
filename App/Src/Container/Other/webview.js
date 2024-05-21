@@ -19,12 +19,13 @@ import Toast from "react-native-toast-message";
 //manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
 import { CustomHeader } from "../../Components/Header";
-import { OrderStatusModal, KYCStatusModal } from "../../Components/Modal";
+import { OrderStatusModal, KYCStatusModal, DigiLockerModal } from "../../Components/Modal";
 import { _getSignupProgress } from '../../../Helper';
 import { Statusbar } from "../../Components/Banner";
 
 
 export default function Webview(props) {
+    console.log('webview');
 
     // navigation variable
     const navigation = useNavigation();
@@ -43,31 +44,55 @@ export default function Webview(props) {
     const [paymentStatus, setPaymentStatus] = useState(null);
     const [showKYCStatus, setShowKYCStatus] = useState(false);
     const [esignStatus, setEsignStatus] = useState(null);
+    const [digiLockerStatus, setDigiLockerStatus] = useState(false);
+    const [digiStatus, setDigiStatus] = useState(null);
+
+    console.log('type===>', props.route.params?.type);
 
     // Function - handle the modal
     const _showModal = (status) => {
+        console.log('type =====....', type);
         if (status == 'SUCCESS') {
             setTimeout(() => {
                 if (type == 1) {
+                    console.log('1');
                     setPaymentStatus(true);
                     setPaymentSuccessModalStatus(true);
                 } else if (type == 2) {
+                    console.log('2');
                     Toast.show({ type: 'success', text1: 'Your mandate got created successfully' });
                     _onFinishMandate(true);
-                } else {
+                }
+                else if (type == 3) {
+                    console.log('3 success');
+                    setDigiStatus(true);
+                    setDigiLockerStatus(true);
+                }
+                else if (type != 3) {
+                    console.log('other');
                     setEsignStatus(true);
                     setShowKYCStatus(true);
                 }
             }, 1600);
         } else {
+            console.log('failure webpage');
             setTimeout(() => {
                 if (type == 1) {
+                    console.log('1');
                     setPaymentStatus(false);
                     setPaymentSuccessModalStatus(true);
                 } else if (type == 2) {
+                    console.log('2');
                     Toast.show({ type: 'failure', text1: "Failed to create mandate" });
                     _onFinishMandate(false);
-                } else {
+                }
+                else if (type == 3) {
+                    console.log('3 failure');
+                    setDigiStatus(false);
+                    setDigiLockerStatus(true);
+                }
+                else if (type != 3) {
+                    console.log('other');
                     setEsignStatus(false);
                     setShowKYCStatus(true);
                 }
@@ -91,6 +116,7 @@ export default function Webview(props) {
 
     // handle order modal
     function _handelOrderModal(type) {
+        console.log('_handelOrderModal', _handelOrderModal);
         if (type == 1) {
             navigation.popToTop();
             navigation.navigate('orderDetail', {
@@ -105,9 +131,17 @@ export default function Webview(props) {
 
     // handle kyc status modal
     function _handleKycModal() {
+        console.log('_handleKycModal', _handleKycModal);
         setShowKYCStatus(false);
     }
 
+    const _handleDigiLock = () => {
+        console.log('fetch');
+        // navigation.navigate('fetch-aadhaar')
+        navigation.goBack();
+        setDigiLockerStatus(false);
+        console.log('fetched');
+    }
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -147,7 +181,7 @@ export default function Webview(props) {
                         if (url.length > 1 && url_status == 'SUCCESS') {
                             setTimeout(() => {
                                 _showModal(url_status);
-                            }, 1200);
+                            }, 200);
                         } else if (url.length > 1 && url_status == 'FAILURE') {
                             setTimeout(() => {
                                 let url_message = url.length > 1 && url[1].split("=");
@@ -180,6 +214,17 @@ export default function Webview(props) {
                     title={(esignStatus === true) && 'KYC Submitted'}
                     description={(esignStatus == true) ? 'The account creation process has been initiated and the process will take 1-3 business days time. We will notify over mail once it is completed.' : failureMessage}
                     onSelect={_handleKycModal}
+                />
+            }
+
+            {/* digi locker status modal */}
+            {
+                (digiLockerStatus) &&
+                <DigiLockerModal show={digiLockerStatus}
+                    type={(digiStatus === true) ? 1 : 2} // 1- Success, 2- Failure
+                    // kycStatus={false} // kyc complaint or not
+                    message={(digiStatus == true) ? 'Digi lock successfully completed.' : failureMessage}
+                    onClose={() => _handleDigiLock()}
                 />
             }
         </SafeAreaView>

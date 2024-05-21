@@ -35,7 +35,7 @@ export default function Address(props) {
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
     const COUNTRY_LIST = useState([...Store.getState().Reducer.COUNTRY_LIST]);
 
-
+   
     // useRef variables
     const countryRef = useRef();
     const addressOneRef = useRef();
@@ -140,7 +140,8 @@ export default function Address(props) {
         if (SIGNUP_PROGRESS_DATA.kyc_data.is_indian_tax_payer == false) {
             setCorresCountry(SIGNUP_PROGRESS_DATA.kyc_data.tax_country_id);
         }
-        if (SIGNUP_PROGRESS_DATA.current_step > 2) {
+        if (SIGNUP_PROGRESS_DATA.current_step > 3) {
+            console.log('address data', SIGNUP_PROGRESS_DATA);
             setCountryName(SIGNUP_PROGRESS_DATA.kyc_data.country);
             setAddressOne(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.address_line1);
             setAddressTwo(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.address_line2);
@@ -458,44 +459,44 @@ export default function Address(props) {
 
         }
 
-        if (isKycComplaint == false) {
-            //address proof validation
-            if (addressProofId == null) {
-                setAddressProofIdError('Please select your address proof')
-                setTimeout(() => {
-                    if (addressProofRef.current) {
-                        addressProofRef.current.focus();
-                    }
-                }, 700);
+        // if (isKycComplaint == false) {
+        //     //address proof validation
+        //     if (addressProofId == null) {
+        //         setAddressProofIdError('Please select your address proof')
+        //         setTimeout(() => {
+        //             if (addressProofRef.current) {
+        //                 addressProofRef.current.focus();
+        //             }
+        //         }, 700);
 
-                return false;
-            }
-            if (proofNumber.length == 0) {
-                setProofNumberError('Please provide a valid ID number')
-                proofNumberRef.current.focus();
-                return false;
-            }
-            if (addressProofId == 25 || addressProofId == 26) {
-                if (issueDate.length == 0) {
-                    setIssueDateError(`Select your Id's issue date`)
-                    return false;
-                }
-                if (expiryDate.length == 0) {
-                    setExpiryDateError(`Select your Id's expiry date`)
-                    return false;
-                }
-            }
+        //         return false;
+        //     }
+        //     if (proofNumber.length == 0) {
+        //         setProofNumberError('Please provide a valid ID number')
+        //         proofNumberRef.current.focus();
+        //         return false;
+        //     }
+        //     if (addressProofId == 25 || addressProofId == 26) {
+        //         if (issueDate.length == 0) {
+        //             setIssueDateError(`Select your Id's issue date`)
+        //             return false;
+        //         }
+        //         if (expiryDate.length == 0) {
+        //             setExpiryDateError(`Select your Id's expiry date`)
+        //             return false;
+        //         }
+        //     }
 
-            //document upload validation
-            if (frontSideDoc.length == 0) {
-                setFrontSideDocError(`Please upload the document's front image`)
-                return false;
-            }
-            if (backSideDoc.length == 0) {
-                setBackSideDocError(`Please upload the document's back image`)
-                return false;
-            }
-        }
+        //     //document upload validation
+        //     if (frontSideDoc.length == 0) {
+        //         setFrontSideDocError(`Please upload the document's front image`)
+        //         return false;
+        //     }
+        //     if (backSideDoc.length == 0) {
+        //         setBackSideDocError(`Please upload the document's back image`)
+        //         return false;
+        //     }
+        // }
 
         return true;
     }
@@ -517,6 +518,7 @@ export default function Address(props) {
     //handling primary button
     const _handleSave = () => {
         const is_valid = validateFields();
+        console.log('validate', is_valid);
         if (is_valid == true) {
             Keyboard.dismiss();
             setApiLoading(true);
@@ -1173,70 +1175,70 @@ export default function Address(props) {
                         <View style={[Styles.paddingBottom32]}>
                             <View style={[Styles.paddingHorizontal16, Styles.paddingTop20]}>
 
-                                <Dropdown label={'Address proof*'}
+                                {/* <Dropdown label={'Address proof*'}
                                     type={'addressProof'}
                                     data={userGeneralData.individual_identity_proof}
                                     selectedId={addressProofId}
                                     placeholder={'Select'}
                                     error={addressProofIdError}
-                                    onSelect={(id, status) => _handleDropdown(id, status, 5)} />
+                                    onSelect={(id, status) => _handleDropdown(id, status, 5)} /> */}
 
 
                                 {
-                                    (addressProofId != null) &&
-                                    <CustomTextInput id={'proofNumber'}
-                                        label={addressProofId == 24 ? 'Voter ID number*' : addressProofId == 25 ? 'Passport number*' : 'Driving license*'}
-                                        placeholder={addressProofId == 24 ? 'ABC1234567' : addressProofId == 25 ? 'AA00011122' : 'AA-12-1234-1234567'}
-                                        value={proofNumber}
-                                        autoCapitalize='characters'
-                                        focusId={focusId}
-                                        // editable={true}
-                                        inputRef={proofNumberRef}
-                                        placeholderTextColor={COLORS.LIGHT_GREY}
-                                        onFocus={() => _onFocusAnimation('proofNumber')}
-                                        onEndEditing={() => _onBlurAnimation()}
-                                        onSubmitEditing={() => proofNumberRef.current.focus()}
-                                        returnKeyType={'next'}
-                                        autoCompleteType={'off'}
-                                        error={proofNumberError}
-                                        maxLength={null}
-                                        onChangeText={value => {
-                                            setProofNumber(value);
-                                        }}
-                                    />
+                                    // (addressProofId != null) &&
+                                    // <CustomTextInput id={'proofNumber'}
+                                    //     label={addressProofId == 24 ? 'Voter ID number*' : addressProofId == 25 ? 'Passport number*' : 'Driving license*'}
+                                    //     placeholder={addressProofId == 24 ? 'ABC1234567' : addressProofId == 25 ? 'AA00011122' : 'AA-12-1234-1234567'}
+                                    //     value={proofNumber}
+                                    //     autoCapitalize='characters'
+                                    //     focusId={focusId}
+                                    //     // editable={true}
+                                    //     inputRef={proofNumberRef}
+                                    //     placeholderTextColor={COLORS.LIGHT_GREY}
+                                    //     onFocus={() => _onFocusAnimation('proofNumber')}
+                                    //     onEndEditing={() => _onBlurAnimation()}
+                                    //     onSubmitEditing={() => proofNumberRef.current.focus()}
+                                    //     returnKeyType={'next'}
+                                    //     autoCompleteType={'off'}
+                                    //     error={proofNumberError}
+                                    //     maxLength={null}
+                                    //     onChangeText={value => {
+                                    //         setProofNumber(value);
+                                    //     }}
+                                    // />
 
                                 }
 
 
                                 {
-                                    (addressProofId == 25 || addressProofId == 26) &&
+                                    // (addressProofId == 25 || addressProofId == 26) &&
 
-                                    <View style={[Styles.row]}>
-                                        <View style={[Styles.flexTwo]}>
-                                            <DatePicker label={'Issue date* '}
-                                                value={issueDate}
-                                                type={1}
-                                                error={issueDateError}
-                                                onConfirm={_handleIssueDate} />
-                                        </View>
+                                    // <View style={[Styles.row]}>
+                                    //     <View style={[Styles.flexTwo]}>
+                                    //         <DatePicker label={'Issue date* '}
+                                    //             value={issueDate}
+                                    //             type={1}
+                                    //             error={issueDateError}
+                                    //             onConfirm={_handleIssueDate} />
+                                    //     </View>
 
-                                        <View style={[Styles.flexTwo, Styles.paddingLeft8]}>
-                                            <DatePicker label={'Expire date* '}
-                                                value={expiryDate}
-                                                maxDate={getFutureYear(20)}
-                                                minDate={new Date()}
-                                                switchInitialDate={true}
-                                                defaultDate={''}
-                                                type={1}
-                                                error={expiryDateError}
-                                                onConfirm={_handleExpiryDate} />
-                                        </View>
-                                    </View>
+                                    //     <View style={[Styles.flexTwo, Styles.paddingLeft8]}>
+                                    //         <DatePicker label={'Expire date* '}
+                                    //             value={expiryDate}
+                                    //             maxDate={getFutureYear(20)}
+                                    //             minDate={new Date()}
+                                    //             switchInitialDate={true}
+                                    //             defaultDate={''}
+                                    //             type={1}
+                                    //             error={expiryDateError}
+                                    //             onConfirm={_handleExpiryDate} />
+                                    //     </View>
+                                    // </View>
                                 }
                             </View>
 
                             {/* file uploads */}
-                            <FileSelector
+                            {/* <FileSelector
                                 label={(addressProofId == 24) ? "Front side for name and DOB*(max. 5mb) " : "Upload front side*(max. 5mb)"}
                                 type={1}
                                 fileName={frontSideDoc}
@@ -1244,9 +1246,9 @@ export default function Address(props) {
                                 error={frontSideDocError}
                                 onRemoveDoc={() => setFrontSideDoc('')}
                                 onToastError={_handleToastError}
-                                onSelect={_handleFileSelect} />
+                                onSelect={_handleFileSelect} /> */}
 
-                            <FileSelector
+                            {/* <FileSelector
                                 label={(addressProofId == 24) ? "Back side for address*(max. 5mb)" : "Upload back side*(max. 5mb)"}
                                 type={2}
                                 fileName={backSideDoc}
@@ -1254,7 +1256,7 @@ export default function Address(props) {
                                 error={backSideDocError}
                                 onRemoveDoc={() => setBackSideDoc('')}
                                 onToastError={_handleToastError}
-                                onSelect={_handleFileSelect} />
+                                onSelect={_handleFileSelect} /> */}
                         </View>
                     }
 

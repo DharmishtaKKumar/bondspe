@@ -111,7 +111,8 @@ export default function VerifyPan(props) {
         let is_get = false;
         let api = 'kyc/check-kyc-status';
         let params = {
-            "pan": panNumber
+            "pan": panNumber,
+            "name": name
         };
         try {
             let response = await Service(is_get, api, params);
@@ -130,8 +131,6 @@ export default function VerifyPan(props) {
                         panNum: response.data.pan
                     });
                 }
-
-
 
             } else if (response.status_code == 400) {
                 Toast.show({ type: 'failure', text1: response.message });

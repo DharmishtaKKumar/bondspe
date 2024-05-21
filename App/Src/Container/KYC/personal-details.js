@@ -145,8 +145,8 @@ export default function PersonalDetails(props) {
     const [otpSend, setOtpSend] = useState(false);
 
 
-    const [aadhaarNumber, setAadhaarNumber] = useState('');
-    const [aadhaarNumberError, setAadhaarNumberError] = useState('');
+    // const [aadhaarNumber, setAadhaarNumber] = useState('');
+    // const [aadhaarNumberError, setAadhaarNumberError] = useState('');
     const [editButtonStatus, setEditButtonStatus] = useState(false);
     const [emailOtpModal, setEmailOtpModal] = useState(false);
     const [showTaxProofModal, setTaxProofStatus] = useState(false);
@@ -170,7 +170,7 @@ export default function PersonalDetails(props) {
 
     // set initial data
     useEffect(() => {
-
+        // console.log('SIGNUP_PROGRESS_DATA ====>', SIGNUP_PROGRESS_DATA);
 
         if (SIGNUP_PROGRESS_DATA.current_step > 1) {
             // console.log('SIGNUP_PROGRESS_DATA.current_step', SIGNUP_PROGRESS_DATA.current_step);
@@ -182,7 +182,7 @@ export default function PersonalDetails(props) {
             setName(SIGNUP_PROGRESS_DATA.kyc_data.name);
             setFatherName(SIGNUP_PROGRESS_DATA.kyc_data.father_name);
             setMotherName(SIGNUP_PROGRESS_DATA.kyc_data.mother_name);
-            setAadhaarNumber(SIGNUP_PROGRESS_DATA.kyc_data.aadhaar_card_number);
+            // setAadhaarNumber(SIGNUP_PROGRESS_DATA.kyc_data.aadhaar_card_number);
             if (dateEnterMethod == 1) {
                 setDateOfBirth(SIGNUP_PROGRESS_DATA.kyc_data.dob);
                 console.log('date ---->', dateOfBirth);
@@ -259,9 +259,9 @@ export default function PersonalDetails(props) {
 
 
     // clear mother name error
-    useEffect(() => {
-        setAadhaarNumberError('');
-    }, [aadhaarNumber]);
+    // useEffect(() => {
+    //     setAadhaarNumberError('');
+    // }, [aadhaarNumber]);
 
 
     // clear date of birth error
@@ -373,12 +373,14 @@ export default function PersonalDetails(props) {
             }
             return false;
         } else if (/^[a-zA-Z .]+$/.test(name) == false) {
-            setNameError('Enter a valid name');
+            setNameError('Enter a valid name')
             if (nameRef.current) {
                 nameRef.current.focus();
+
             }
             return false;
-        } else if (isKycComplaint === false) {
+        }
+        else if (isKycComplaint === false) {
             if (fatherName.length == 0) {
                 setFatherNameError(`Please provide your father's name`);
                 fatherNameRef.current.focus();
@@ -403,15 +405,16 @@ export default function PersonalDetails(props) {
                 setFatherNameError('Enter a valid mother name');
                 motherNameRef.current.focus();
                 return false;
-            } else if (aadhaarNumber.length == 0) {
-                setAadhaarNumberError('Please provide last 4 digit of aadhaar number');
-                aadhaarNumberRef.current.focus();
-                return false;
-            } else if (aadhaarNumber.length < 4) {
-                setAadhaarNumberError('Enter a valid aadhaar number');
-                aadhaarNumberRef.current.focus();
-                return false;
             }
+            //  else if (aadhaarNumber.length == 0) {
+            //     setAadhaarNumberError('Please provide last 4 digit of aadhaar number');
+            //     aadhaarNumberRef.current.focus();
+            //     return false;
+            // } else if (aadhaarNumber.length < 4) {
+            //     setAadhaarNumberError('Enter a valid aadhaar number');
+            //     aadhaarNumberRef.current.focus();
+            //     return false;
+            // }
         }
         if (dateEnterMethod == 1) {
             if (dateOfBirth.length == 0 || dateOfBirth == null) {
@@ -748,7 +751,7 @@ export default function PersonalDetails(props) {
             "occupation_id": occupationId,
             "income_source_id": incomeSourceId,
             "annual_income": income,
-            "aadhaar_card_number": aadhaarNumber,
+            // "aadhaar_card_number": aadhaarNumber,
             "photo_proof_url": userImage,
             "signature_proof_url": signature,
             "identity_proof_url": pan,
@@ -759,15 +762,24 @@ export default function PersonalDetails(props) {
             // console.log('response personal', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
-                // console.log('update_signup_progress', update_signup_progress);
-                // navigation.navigate('addressDetail', { status: isKycComplaint });
+                // if (isKycComplaint == true && SIGNUP_PROGRESS_DATA.kyc_data.status === 'ADDRESS_PROOF') {
                 if (isKycComplaint == true) {
                     navigation.navigate('addressDetail', { status: isKycComplaint });
                 } else {
-                    navigation.navigate('fetch-aadhaar', {
-                        status: isKycComplaint
-                    });
+                    if (SIGNUP_PROGRESS_DATA.kyc_data.status === 'OTP_VERIFIED') {
+                        console.log('fetch');
+                        navigation.navigate('fetch-aadhaar', {
+                            status: isKycComplaint
+                        });
+                    } else {
+                        console.log('address');
+                        navigation.navigate('addressDetail', {
+                            status: isKycComplaint
+                        });
+                    }
+
                 }
+
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
@@ -987,8 +999,8 @@ export default function PersonalDetails(props) {
                                                 onChangeText={value => {
                                                     setMotherName(value);
                                                 }} />
-                                            {/* mother name input */}
-                                            <CustomTextInput id={'aadhaarNumber'}
+
+                                            {/* <CustomTextInput id={'aadhaarNumber'}
                                                 label={'Last 4 digit of your aadhaar'}
                                                 placeholder={'4843'}
                                                 value={aadhaarNumber}
@@ -1008,7 +1020,7 @@ export default function PersonalDetails(props) {
                                                 onEndEditing={() => _onBlurAnimation()}
                                                 onChangeText={value => {
                                                     setAadhaarNumber(value);
-                                                }} />
+                                                }} /> */}
                                         </View>
                                     }
                                 </Fragment>

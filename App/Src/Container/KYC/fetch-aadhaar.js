@@ -21,28 +21,56 @@ import { CustomHeader } from '../../Components/Header';
 import { KYCStepProgressCard } from '../../Components/Cards';
 import { SectionTitle } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
+import { Service } from '../../../Service';
+import { _getSignupProgress } from '../../../Helper';
 
 export default function FetchAadhaar(props) {
 
     //use navigation variable
     const navigation = useNavigation();
 
+    const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+
+    console.log('status ===>', SIGNUP_PROGRESS_DATA);
     //useState variables
     const [isKycComplaint, setKycComplaint] = useState(props.route.params.status);
+    const [apiLoading, setApiLoading] = useState(true);
+    const [successMsg, setSuccessMsg] = useState(false);
 
 
     //handling digilocker
     const _handleDigi = () => {
-        console.log('cal api');
+        _digiLock();
     }
 
     //handling save button
-    const _handleSave = () => {
-        navigation.navigate('addressDetail', {
+    async function  _handleSave () {
+        let updateSignup = await _getSignupProgress();
+        console.log('updateSignup', updateSignup);
+        navigation.replace('addressDetail', {
             status: isKycComplaint
         });
     }
 
+
+    async function _digiLock() {
+        let is_get = "true";
+        let api = "kyc/get-aadhaar";
+        try {
+            let response = await Service(is_get, api);
+            console.log('response===>', response);
+            if (response.status_code == 200) {
+                navigation.navigate('webview', { url: response.data.redirect_url, type: 3 });
+                setSuccessMsg(true);
+                setApiLoading(false);
+            } else {
+                console.log('failure');
+                setApiLoading(false);
+            }
+        } catch (error) {
+            // console.log('api error', error)
+        }
+    }
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -83,15 +111,19 @@ export default function FetchAadhaar(props) {
                             style={[Styles.width115, Styles.height28, Styles.alignSelfCenter]} />
                     </TouchableOpacity>
 
-                    <View style={[Styles.paddingTop16, Styles.row]}>
-                        <Text style={[Styles.fontSize14, Styles.lineHeight18, Styles.poppinsMedium, Styles.colorDarkGreen]}>
-                            Aadhaar fetched successfully
-                        </Text>
-                        <Icon name={'valid-check'}
-                            color={COLORS.DARK_GREEN}
-                            size={CONSTANTS.Width16}
-                            style={[Styles.paddingLeft8]} />
-                    </View>
+                    {
+                        (successMsg == true) &&
+                        <View style={[Styles.paddingTop16, Styles.row]}>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight18, Styles.poppinsMedium, Styles.colorDarkGreen]}>
+                                Aadhaar fetched successfully
+                            </Text>
+                            <Icon name={'valid-check'}
+                                color={COLORS.DARK_GREEN}
+                                size={CONSTANTS.Width16}
+                                style={[Styles.paddingLeft8]} />
+                        </View>
+                    }
+
                 </View>
 
             </ScrollView>
@@ -99,7 +131,7 @@ export default function FetchAadhaar(props) {
             {/* save and continue button */}
             <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14, Styles.marginTop8]}>
                 <PrimaryButton label={'Save & continue'}
-                    isDisabled={false}
+                    isDisabled={(apiLoading == true) ? true : false}
                     onPress={_handleSave} />
             </View>
 
