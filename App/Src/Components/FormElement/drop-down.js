@@ -47,7 +47,7 @@ export default function Dropdown(props) {
                 let temp_item = data[index];
                 if (props.type == 'country' || props.type == 'state') {
                     setValue(temp_item.name);
-                }else if (props.type == 'cancelSip'){
+                } else if (props.type == 'cancelSip') {
                     setValue(temp_item.reason)
                 } else {
                     setValue(temp_item.display_name);
@@ -135,7 +135,7 @@ export default function Dropdown(props) {
                         selectionColor={COLORS.LAVENDER_GREY}
                         placeholderTextColor={COLORS.LAVENDER_GREY}
                         cursorColor={COLORS.PRIMARY_COLOR}
-                        style={[Styles.height52, Styles.flexOne, Styles.poppinsRegular, Styles.fontSize14, Styles.borderColorLiteLightGrey, Styles.colorBlack, (props.disabled) && Styles.opacity48]}
+                        style={[Styles.height52, Styles.flexOne, Styles.poppinsRegular, Styles.fontSize14, Styles.borderColorLiteLightGrey, Styles.colorBlack, (props.disabled && props.disbleClr == false) ? [Styles.opacity48] : null]}
                         pointerEvents='none' />
 
                     <View style={[Styles.alignSelfFlexEnd, Styles.paddingVertical14]}>

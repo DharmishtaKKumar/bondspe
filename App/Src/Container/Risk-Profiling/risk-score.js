@@ -20,6 +20,7 @@ import { FundAllocationCard } from "../../Components/Cards";
 import { RiskometerChart } from "../../Components/Chart";
 import { SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
+import { FirstInvestmentModal } from "../../Components/Modal";
 
 
 const GUAGE_CHART_DATA = [
@@ -52,6 +53,7 @@ export default function RiskScore(props) {
 
     const [data, setData] = useState(props.route.params?.data);
     const [riskScoreValue, setRiskScoreValue] = useState(props.route.params?.data.risk_score != undefined ? _convertToPercentage(props.route.params?.data.risk_score?.score) : '0');
+    const [investModal, setInvestModal] = useState(false);
 
     useEffect(() => {
         setData(props.route.params?.data);
@@ -70,13 +72,18 @@ export default function RiskScore(props) {
 
     // Handle - on click ExploreGoals
     const _handleExploreGoals = () => {
-        navigation.navigate('lifegoals');
+        // navigation.navigate('lifegoals');
+        setInvestModal(true);
     };
 
     function _convertToPercentage(val) {
         let percent_value = (val);
         return percent_value;
     };
+
+    function _handleOncloseFirstInvest() {
+        setInvestModal(false);
+    }
 
 
     return (
@@ -145,19 +152,25 @@ export default function RiskScore(props) {
                 </ScrollView>
 
                 {/* explore buttons */}
-                <View style={[Styles.row, Styles.paddingBottom24, Styles.paddingHorizontal16]}>
-                    <View style={[Styles.flexOne, Styles.paddingRight8]}>
-                        <SecondaryButton label={'Explore funds'}
-                            isDisabled={false}
-                            onPress={() => _handleExploreFund()} />
-                    </View>
-
-                    <View style={[Styles.flexOne]}>
-                        <PrimaryButton label={'Explore goals'}
+                <View style={[Styles.paddingTop12, Styles.paddingHorizontal16]}>
+                    <View style={[Styles.paddingBottom16]}>
+                        <PrimaryButton label={'Let’s start your first investment'}
                             isDisabled={false}
                             onPress={() => _handleExploreGoals()} />
                     </View>
+                    <View style={[Styles.paddingBottom38]}>
+                        <SecondaryButton label={'Skip and explore funds'}
+                            isDisabled={false}
+                            onPress={() => _handleExploreFund()} />
+                    </View>
                 </View>
+
+                {
+                    (investModal) &&
+                    <FirstInvestmentModal show={investModal}
+                        onClose={_handleOncloseFirstInvest} />
+
+                }
             </KeyboardAvoidingView>
 
         </SafeAreaView>

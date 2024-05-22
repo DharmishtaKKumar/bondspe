@@ -35,7 +35,7 @@ export default function Address(props) {
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
     const COUNTRY_LIST = useState([...Store.getState().Reducer.COUNTRY_LIST]);
 
-   
+    console.log('address data -->', JSON.stringify(SIGNUP_PROGRESS_DATA));
     // useRef variables
     const countryRef = useRef();
     const addressOneRef = useRef();
@@ -130,6 +130,7 @@ export default function Address(props) {
     // initial set data
     useEffect(() => {
         setKycComplaint(SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant);
+        console.log('setKycComplaint', isKycComplaint);
         setTaxPayingCountryId(SIGNUP_PROGRESS_DATA.kyc_data.tax_country_id);
         setIndianTaxPayer(SIGNUP_PROGRESS_DATA.kyc_data.is_indian_tax_payer);
         // if (SIGNUP_PROGRESS_DATA.kyc_data.country != 'India') {
@@ -140,8 +141,8 @@ export default function Address(props) {
         if (SIGNUP_PROGRESS_DATA.kyc_data.is_indian_tax_payer == false) {
             setCorresCountry(SIGNUP_PROGRESS_DATA.kyc_data.tax_country_id);
         }
-        if (SIGNUP_PROGRESS_DATA.current_step > 3) {
-            console.log('address data', SIGNUP_PROGRESS_DATA);
+
+        if (SIGNUP_PROGRESS_DATA.current_step > 2 && isKycComplaint == true) {
             setCountryName(SIGNUP_PROGRESS_DATA.kyc_data.country);
             setAddressOne(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.address_line1);
             setAddressTwo(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.address_line2);
@@ -176,12 +177,35 @@ export default function Address(props) {
 
 
             }
-            setAddressProofId(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.proof_id);
-            setProofNumber(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.proof_number);
-            setFrontSideDoc(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.address_proof_url);
-            setBackSideDoc(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.proof_back);
-            setIssueDate(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.issue_date);
-            setExpiryDate(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.expiry_date);
+            // setAddressProofId(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.proof_id);
+            // setProofNumber(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.proof_number);
+            // setFrontSideDoc(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.address_proof_url);
+            // setBackSideDoc(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.proof_back);
+            // setIssueDate(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.issue_date);
+            // setExpiryDate(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.expiry_date);
+        } else if (isKycComplaint == false) {
+            setCountryName(SIGNUP_PROGRESS_DATA.kyc_data.country);
+            setAddressOne(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.address_line1);
+            setAddressTwo(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address?.address_line2 == null && 'Address line 2');
+            setStateId(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.state_id);
+            setCityId(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.city_id);
+            setStateName(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.state);
+            setCity(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.city);
+            setPincode(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.pincode);
+            if (SIGNUP_PROGRESS_DATA.kyc_data.is_same_corresponding_address == false) {
+                setCorresAddressOne(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.address_line1);
+                setCorresAddressTwo(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.address_line2);
+                setCorresStateName(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.state)
+                setCorresCity(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.city);
+                setCorresPincode(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.pincode);
+
+                if (SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.country_id == 251) {
+                    let corres_state_id = SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.state_id
+                    _getCityList(corres_state_id, 2);
+                    setCorresState(corres_state_id);
+                    setCorresCityId(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.city_id);
+                }
+            }
         }
     }, [SIGNUP_PROGRESS_DATA]);
 
@@ -773,7 +797,7 @@ export default function Address(props) {
                             autoCapitalize='words'
                             focusId={focusId}
                             isMandatory={true}
-                            // editable={true}
+                            editable={isKycComplaint == true ? true : false}
                             inputRef={addressOneRef}
                             placeholderTextColor={COLORS.LIGHT_GREY}
                             onFocus={() => _onFocusAnimation('addressOne')}
@@ -794,7 +818,7 @@ export default function Address(props) {
                             value={addressTwo}
                             autoCapitalize='words'
                             focusId={focusId}
-                            // editable={true}
+                            editable={isKycComplaint == true ? true : false}
                             inputRef={addressTwoRef}
                             placeholderTextColor={COLORS.LIGHT_GREY}
                             onFocus={() => _onFocusAnimation('addressTwo')}
@@ -820,6 +844,9 @@ export default function Address(props) {
                                             placeholder={'Select'}
                                             selectedId={stateId}
                                             selectedName={stateName}
+                                            disbleClr={true}
+                                            // disabled={stateId == null}
+                                            disabled={(isKycComplaint == false) ? true : false}
                                             error={stateError}
                                             onSelect={(id, status) => _handleDropdown(id, status, 2)} />
                                     </Fragment>
@@ -838,7 +865,8 @@ export default function Address(props) {
                                             placeholder={'Select'}
                                             selectedId={cityId}
                                             selectedName={city}
-                                            disabled={stateId == null}
+                                            disbleClr={true}
+                                            disabled={stateId == null || isKycComplaint == false}
                                             error={cityError}
                                             onSelect={(id, status) => _handleDropdown(id, status, 6)} />
                                     </Fragment>
@@ -851,7 +879,7 @@ export default function Address(props) {
                             placeholder={'787878'}
                             value={pincode}
                             focusId={focusId}
-                            // editable={true}
+                            editable={isKycComplaint == true ? true : false}
                             inputRef={pincodeRef}
                             keyboardType={'numeric'}
                             placeholderTextColor={COLORS.LIGHT_GREY}

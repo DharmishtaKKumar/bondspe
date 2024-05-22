@@ -35,7 +35,7 @@ export default function DigiLockerModal(props) {
         switch (props.type) {
             case 1:
                 setTitle('Successful');
-                setDescription('Your order is in the process, it will reflect in your account in T+3 days.');
+                setDescription('Your request is in the process, it will reflect in your account in T+3 days.');
                 setImage(require('../../../Assets/images/success.png'));
                 break;
             case 2:
@@ -45,7 +45,7 @@ export default function DigiLockerModal(props) {
                 break;
             case 3:
                 setTitle('Pending');
-                setDescription('Your order is in the process, it will reflect in your account in T+3 days.');
+                setDescription('Your request is in the process, it will reflect in your account in T+3 days.');
                 setImage(require('../../../Assets/images/pending.png'));
                 break;
             default:

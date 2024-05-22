@@ -21,7 +21,7 @@ import { OneSignal } from 'react-native-onesignal';
 import { Store } from '../../../Store';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { SectionTitle } from '../../Components/FormElement';
-import { WelcomeModal, IndexFundModal } from '../../Components/Modal';
+import { WelcomeModal, IndexFundModal, HowItWorksModal } from '../../Components/Modal';
 import { FundCard, GoalCard, MfCard, KYCCard, InvestmentSummaryCard, KYCStatusCard, ImportFundCard } from '../../Components/Cards';
 import { HomeBanner, Statusbar } from '../../Components/Banner';
 import { TabHeader } from '../../Components/Header';
@@ -55,6 +55,7 @@ export default function Home() {
     const [kycData, setKycData] = useState([]);   // KYC status related data object
     const [basketData, setBasketData] = useState([]); // basket data
     const [investmentData, setInvestmentData] = useState(); // investment data
+    const [howItWorkModal, setHowItWorkModal] = useState(false);
 
 
     // Callback  - initial_callback on screen_focused
@@ -114,6 +115,10 @@ export default function Home() {
         navigation.navigate('explorefund');
     }
 
+    function _handleLearncard() {
+        setHowItWorkModal(true);
+    }
+
     // handle kyc card navigation
     async function _handleKyc() {
         if (kycData.status == 0) {
@@ -146,6 +151,10 @@ export default function Home() {
             // navigation.navigate('investmentSummary');
             // need to confirm this navigation screen
         }
+    }
+
+    function _handleHowItWork(status) {
+        setHowItWorkModal(false);
     }
 
     // handel your investment navigation
@@ -195,7 +204,7 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
-            console.log('response home', response);
+            console.log('response home', response.basket);
             if (response.status_code == 200) {
                 let data = response.data;
                 let kyc_data = response.data.kyc;
@@ -206,6 +215,7 @@ export default function Home() {
                 setPendingGoalList(data.pending_goal);
                 setMutualFundList(data.mf_categories);
                 setBasketData(data.basket);
+                console.log('dsbnsdjcdcklmsdc', basketData);
                 if (data['signup_progress'] == "INVESTED") {
                     setInvestedStatus(true);
                     setInvestmentData(data.investment_data);
@@ -405,6 +415,13 @@ export default function Home() {
 
                             </View>
 
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                style={[Styles.paddingTop24, Styles.paddingHorizontal16]}
+                                onPress={() => _handleLearncard()}>
+                                <Image source={require("../../../Assets/images/learn_card.png")}
+                                    style={[Styles.height80, Styles.width328]} />
+                            </TouchableOpacity>
+
                             {/* invest life goals */}
                             <View style={[Styles.marginTop24]}>
 
@@ -541,6 +558,14 @@ export default function Home() {
                                 <IndexFundModal
                                     show={showIndexFundModal}
                                     onClose={_handleIndexFundModal} />
+                            }
+
+                            {/* fund manager modal */}
+                            {
+                                (howItWorkModal) &&
+                                <HowItWorksModal
+                                    show={howItWorkModal}
+                                    onClose={_handleHowItWork} />
                             }
 
                         </ScrollView>

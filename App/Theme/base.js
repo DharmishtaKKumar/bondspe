@@ -222,6 +222,9 @@ export default StyleSheet.create({
 	backgroundColorDarkestBlue: {
 		backgroundColor: COLOURS.DARKEST_BLUE
 	},
+	backgroundColorDarkishGrey: {
+		backgroundColor: COLOURS.DARKISH_GREY
+	},
 	backgroundColorLightLiteGreen: {
 		backgroundColor: COLOURS.LIGHT_LITE_GREEN
 	},
@@ -1159,6 +1162,9 @@ export default StyleSheet.create({
 	},
 	paddingBottom8: {
 		paddingBottom: CONSTANTS.Width8
+	},
+	paddingBottom12: {
+		paddingBottom: CONSTANTS.Width12
 	},
 	paddingBottom14: {
 		paddingBottom: CONSTANTS.Width14
@@ -2193,6 +2199,9 @@ export default StyleSheet.create({
 	},
 	padding4: {
 		padding: CONSTANTS.Width4
+	},
+	padding6: {
+		padding: CONSTANTS.Width6
 	},
 	padding8: {
 		padding: CONSTANTS.Width8

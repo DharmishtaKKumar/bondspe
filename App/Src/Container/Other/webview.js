@@ -25,7 +25,6 @@ import { Statusbar } from "../../Components/Banner";
 
 
 export default function Webview(props) {
-    console.log('webview');
 
     // navigation variable
     const navigation = useNavigation();
@@ -47,29 +46,25 @@ export default function Webview(props) {
     const [digiLockerStatus, setDigiLockerStatus] = useState(false);
     const [digiStatus, setDigiStatus] = useState(null);
 
-    console.log('type===>', props.route.params?.type);
+    console.log('type ===>  ===', type);
 
     // Function - handle the modal
     const _showModal = (status) => {
-        console.log('type =====....', type);
+        console.log('dcjhbdsd c type', type);
         if (status == 'SUCCESS') {
             setTimeout(() => {
                 if (type == 1) {
-                    console.log('1');
                     setPaymentStatus(true);
                     setPaymentSuccessModalStatus(true);
                 } else if (type == 2) {
-                    console.log('2');
                     Toast.show({ type: 'success', text1: 'Your mandate got created successfully' });
                     _onFinishMandate(true);
                 }
-                else if (type == 3) {
-                    console.log('3 success');
+                else if (type == 5) {
                     setDigiStatus(true);
                     setDigiLockerStatus(true);
                 }
-                else if (type != 3) {
-                    console.log('other');
+                else {
                     setEsignStatus(true);
                     setShowKYCStatus(true);
                 }
@@ -86,12 +81,12 @@ export default function Webview(props) {
                     Toast.show({ type: 'failure', text1: "Failed to create mandate" });
                     _onFinishMandate(false);
                 }
-                else if (type == 3) {
-                    console.log('3 failure');
+                else if (type == 5) {
+                    console.log('5 failure');
                     setDigiStatus(false);
                     setDigiLockerStatus(true);
                 }
-                else if (type != 3) {
+                else {
                     console.log('other');
                     setEsignStatus(false);
                     setShowKYCStatus(true);
@@ -131,16 +126,13 @@ export default function Webview(props) {
 
     // handle kyc status modal
     function _handleKycModal() {
-        console.log('_handleKycModal', _handleKycModal);
         setShowKYCStatus(false);
     }
 
     const _handleDigiLock = () => {
-        console.log('fetch');
         // navigation.navigate('fetch-aadhaar')
         navigation.goBack();
         setDigiLockerStatus(false);
-        console.log('fetched');
     }
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}

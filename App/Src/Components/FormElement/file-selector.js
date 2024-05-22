@@ -50,7 +50,7 @@ function FileSelector(props) {
 
 
     const _handleImageSelector = () => {
-        console.log('selection');
+        // console.log('selection');
         setSelectorModalVisible(true);
     }
 
@@ -60,7 +60,6 @@ function FileSelector(props) {
     }
 
     const _handleImageSelect = (selectedSource) => {
-        console.log('type', selectedSource);
         if (selectedSource == 1) {
             _handleCamera();
         } else if (selectedSource == 2) {
@@ -141,7 +140,6 @@ function FileSelector(props) {
 
     // handle file selection 
     async function _handleFileSelection() {
-        console.log('gallery');
         setSelectorModalVisible(false);
         const options = {
             saveToPhotos: true,
@@ -154,7 +152,7 @@ function FileSelector(props) {
             try {
                 setTimeout(async () => {
                     let document = await launchImageLibrary(options);
-                    console.log('document ::=>', document);
+                    // console.log('document ::=>', document);
                     let file = {
                         name: document.assets[0].fileName,
                         uri: document.assets[0].uri,
@@ -207,7 +205,7 @@ function FileSelector(props) {
             file: file.name,
             is_public: false
         }
-        console.log('params.....', params);
+
         try {
             setFileLoading(true);
             let response = await Service(isGet, api, params);

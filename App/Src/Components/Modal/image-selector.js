@@ -24,7 +24,6 @@ function ImageSelector(props) {
     }
 
     const _handleOnPress = (option) => {
-        console.log('option:::', option);
         props.onSelect(option)
     }
 

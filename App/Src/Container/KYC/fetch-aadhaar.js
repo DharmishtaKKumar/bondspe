@@ -7,7 +7,7 @@
     Version:V1.1
 */
 
-import React, { useState, useRef, Fragment, useEffect, memo } from 'react';
+import React, { useState, useRef, Fragment, useEffect, memo, useCallback } from 'react';
 import { View, KeyboardAvoidingView, ScrollView, TouchableOpacity, Image, Text, Platform } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
@@ -31,12 +31,19 @@ export default function FetchAadhaar(props) {
 
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
 
-    console.log('status ===>', SIGNUP_PROGRESS_DATA);
+
     //useState variables
     const [isKycComplaint, setKycComplaint] = useState(props.route.params.status);
-    const [apiLoading, setApiLoading] = useState(true);
+    const [apiLoading, setApiLoading] = useState(false);
     const [successMsg, setSuccessMsg] = useState(false);
 
+   
+    useEffect(() => {
+        _getSignupProgress();
+        if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'ADDRESS_PROOF') {
+            setSuccessMsg(true);
+        }
+    }, [SIGNUP_PROGRESS_DATA]);
 
     //handling digilocker
     const _handleDigi = () => {
@@ -44,9 +51,9 @@ export default function FetchAadhaar(props) {
     }
 
     //handling save button
-    async function  _handleSave () {
+    async function _handleSave() {
         let updateSignup = await _getSignupProgress();
-        console.log('updateSignup', updateSignup);
+        console.log('updateSignup', JSON.stringify(updateSignup));
         navigation.replace('addressDetail', {
             status: isKycComplaint
         });
@@ -60,11 +67,11 @@ export default function FetchAadhaar(props) {
             let response = await Service(is_get, api);
             console.log('response===>', response);
             if (response.status_code == 200) {
-                navigation.navigate('webview', { url: response.data.redirect_url, type: 3 });
-                setSuccessMsg(true);
+                navigation.navigate('webview', { url: response.data.redirect_url, type: 5 });
                 setApiLoading(false);
             } else {
                 console.log('failure');
+                Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
             }
         } catch (error) {
@@ -104,6 +111,7 @@ export default function FetchAadhaar(props) {
                         Fetch Aadhaar from Digilocker*
                     </Text>
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        disabled={(successMsg == true) ? true : false}
                         style={[Styles.marginTop16, Styles.paddingVertical12, Styles.borderRadius24, Styles.borderWidth1, Styles.backgroundColorChinesBlue, Styles.borderColorBlue]}
                         onPress={() => _handleDigi()}>
                         <Image source={require("../../../Assets/images/digi-lock.png")}
@@ -131,7 +139,8 @@ export default function FetchAadhaar(props) {
             {/* save and continue button */}
             <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14, Styles.marginTop8]}>
                 <PrimaryButton label={'Save & continue'}
-                    isDisabled={(apiLoading == true) ? true : false}
+                    loading={apiLoading}
+                    isDisabled={(successMsg == true) ? false : true}
                     onPress={_handleSave} />
             </View>
 

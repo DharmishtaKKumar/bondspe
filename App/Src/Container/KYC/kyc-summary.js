@@ -88,7 +88,7 @@ export default function KycSummary(props) {
 
     // handle continue button
     async function _handleContinue() {
-        console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
+        console.log('SIGNUP_PROGRESS_DATA summary', JSON.stringify(SIGNUP_PROGRESS_DATA));
         if (SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified == false) {
             setEmailOtpModal(true);
         } else {
@@ -101,15 +101,18 @@ export default function KycSummary(props) {
                 let pan_step_error_status = kycStepData[pan_step_index].error;
                 let pan_step_error = kycStepData[pan_step_index].errors;
 
+                console.log('pan_step_error',pan_step_error, pan_step_error_status);
                 if (pan_step_index != -1) {
                     pan_step_error_status = kycStepData[pan_step_index].error;
                 }
                 // if (pan_step_error != null && pan_step_error_status == false && panNumber == null) {
                 if (pan_step_error != null && pan_step_error_status == true) {
+                    console.log('1');
                     navigation.navigate('verifypan', {
                         panNum: panNumber
                     });
-                } else if (pan_step_error == null) {
+                } else if (pan_step_error == null  || pan_step_error_status == false ) {
+                    console.log('2');
                     navigation.navigate('personalDetails', { status: isKycComplaint });
                 }
 
