@@ -54,6 +54,7 @@ export default function RiskScore(props) {
     const [data, setData] = useState(props.route.params?.data);
     const [riskScoreValue, setRiskScoreValue] = useState(props.route.params?.data.risk_score != undefined ? _convertToPercentage(props.route.params?.data.risk_score?.score) : '0');
     const [investModal, setInvestModal] = useState(false);
+    const [selectedBasket, setSelectedBasket] = useState(1);
 
     useEffect(() => {
         setData(props.route.params?.data);
@@ -84,6 +85,7 @@ export default function RiskScore(props) {
     function _handleOncloseFirstInvest() {
         setInvestModal(false);
     }
+
 
 
     return (
@@ -168,6 +170,7 @@ export default function RiskScore(props) {
                 {
                     (investModal) &&
                     <FirstInvestmentModal show={investModal}
+                        basketData={data}
                         onClose={_handleOncloseFirstInvest} />
 
                 }
