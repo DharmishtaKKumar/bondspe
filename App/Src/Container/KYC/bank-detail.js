@@ -242,7 +242,7 @@ export default function BankDetails(props) {
 
         try {
             let response = await Service(is_get, api, params);
-
+            console.log('Response :: ',response)
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
                 navigation.navigate('nomineeDetail', { params }, { status: isKycComplaint });
@@ -410,7 +410,7 @@ export default function BankDetails(props) {
                                             onSelect={(id, status) => _handleDropdown(id, status, 1)} />
                                     </View> */}
 
-                                    <FileSelector label={"Cancelled check image*(max. 5mb) "}
+                                    <FileSelector label={"Cancelled cheque image*(max. 5mb) "}
                                         fileName={bankDoc}
                                         type={1}
                                         docType={'image'}

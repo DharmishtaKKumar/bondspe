@@ -14,7 +14,6 @@ import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
 import { useSelector } from 'react-redux';
 
-
 // manual import
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { CustomHeader } from "../../Components/Header";
@@ -76,37 +75,38 @@ export default function VerifyPan(props) {
 
     // validating all the fields
     const validateFields = () => {
+        let status = true;
         const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
         if (panNumber.length == 0) {
             setPanNumberError('Provide your PAN card number to continue');
             panRef.current.focus();
-            return false;
+            status = false;
         }
         if (panNumber.length != 10) {
             setPanNumberError('Please provide a valid PAN number');
             panRef.current.focus();
-            return false;
+            status = false;
         }
         if (!pan_regex.test(panNumber)) {
             setPanNumberError('Please provide a valid PAN number');
             panRef.current.focus();
-            return false;
+            status = false;
         }
-        if (name.length == 0) {
+        if (name.trim().length == 0) {
             setNameError('Name is required');
             if (nameRef.current) {
                 nameRef.current.focus();
             }
-            return false;
+            status = false;
         }
         if (/^[a-zA-Z .]+$/.test(name) == false) {
             setNameError('Enter a valid name');
             if (nameRef.current) {
                 nameRef.current.focus();
             }
-            return false;
+            status = false;
         }
-        return true;
+        return status;
     };
 
     // API - check  kyc status 

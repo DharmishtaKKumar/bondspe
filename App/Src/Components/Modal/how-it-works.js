@@ -59,6 +59,7 @@ export default function HowItWorksModal(props) {
                         <ScrollView showsVerticalScrollIndicator={false}
                             scrollEnabled={true}
                             bounces={false}
+                            contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom48 ]}
                             overScrollMode={'never'}>
 
                             <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.paddingTop6]}>

@@ -8,7 +8,7 @@
  */
 
 import React, { useEffect, useState, memo } from "react";
-import { View, Text, TouchableOpacity, Image, ActivityIndicator, Platform } from 'react-native';
+import { View, Text, TouchableOpacity, Image, ActivityIndicator, Platform, Keyboard } from 'react-native';
 import { launchImageLibrary, launchCamera } from 'react-native-image-picker';
 import DocumentPicker from 'react-native-document-picker';
 import ImageCropPicker, { openCamera } from "react-native-image-crop-picker";
@@ -50,7 +50,7 @@ function FileSelector(props) {
 
 
     const _handleImageSelector = () => {
-        // console.log('selection');
+        Keyboard.dismiss();
         setSelectorModalVisible(true);
     }
 

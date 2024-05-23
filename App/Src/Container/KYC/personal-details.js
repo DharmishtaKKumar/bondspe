@@ -1036,6 +1036,7 @@ export default function PersonalDetails(props) {
                                 data={DATE_SELECT_METHOD}
                                 type={5}
                                 label={"Date of birth*"}
+                                addMargin= {true}
                                 selectedItem={dateEnterMethod}
                                 onSelectItem={_handleSelectItem} />
 

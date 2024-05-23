@@ -1138,11 +1138,11 @@ export default function Address(props) {
                                             autoCapitalize='words'
                                             focusId={focusId}
                                             // editable={true}
-                                            inputRef={corresCityRef}
+                                            inputRef={corresStateRef}
                                             placeholderTextColor={COLORS.LIGHT_GREY}
                                             onFocus={() => _onFocusAnimation('state')}
-                                            onSubmitEditing={() => corresStateRef.current.focus()}
-                                            onEndEditing={() => _onBlurAnimation()}
+                                            // onSubmitEditing={() => corresCityRef.current.focus()}
+                                            // onEndEditing={() => _onBlurAnimation()}
                                             returnKeyType={'next'}
                                             autoCompleteType={'off'}
                                             error={corresStateError}
