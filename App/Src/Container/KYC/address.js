@@ -543,10 +543,9 @@ export default function Address(props) {
 
     //handling primary button
     const _handleSave = () => {
+        Keyboard.dismiss();
         const is_valid = validateFields();
-        console.log('validate', is_valid);
         if (is_valid == true) {
-            Keyboard.dismiss();
             setApiLoading(true);
             _saveAddressDetail();
         }
@@ -780,8 +779,8 @@ export default function Address(props) {
 
                     {/* step bar */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
-                        <KYCStepProgressCard totalStep={(isKycComplaint == true) ? 4 : 5}
-                            currentStep={isKycComplaint == true ? 2 : 3} />
+                        <KYCStepProgressCard totalStep={(isKycComplaint == true) ? 5 : 7}
+                            currentStep={isKycComplaint == true ? 3 : 4} />
                     </View>
 
                     <View style={[Styles.marginTop16]}>

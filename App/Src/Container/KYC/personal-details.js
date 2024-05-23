@@ -818,8 +818,8 @@ export default function PersonalDetails(props) {
 
                     {/* step bar */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop4]}>
-                        <KYCStepProgressCard totalStep={(isKycComplaint == true) ? 4 : 5}
-                            currentStep={1} />
+                        <KYCStepProgressCard totalStep={(isKycComplaint == true) ? 5 : 7}
+                            currentStep={2} />
                     </View>
 
                     <View style={[Styles.marginTop16]}>

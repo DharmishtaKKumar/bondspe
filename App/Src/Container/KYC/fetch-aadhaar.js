@@ -112,8 +112,8 @@ export default function FetchAadhaar(props) {
 
                 {/* step bar */}
                 <View style={[Styles.paddingHorizontal16, Styles.marginTop4]}>
-                    <KYCStepProgressCard totalStep={(isKycComplaint == true) ? 4 : 5}
-                        currentStep={2} />
+                    <KYCStepProgressCard totalStep={(isKycComplaint == true) ? 5 : 7}
+                        currentStep={3} />
                 </View>
 
                 <View style={[Styles.marginTop16]}>

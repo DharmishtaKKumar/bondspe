@@ -330,8 +330,8 @@ function NomineeDetail(props) {
 
                     {/* step bar */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
-                        <KYCStepProgressCard totalStep={(is_kyc_complaint == true) ? 4 : 5}
-                            currentStep={is_kyc_complaint == true ? 4 : 5} />
+                        <KYCStepProgressCard totalStep={(is_kyc_complaint == true) ? 5 : 7}
+                            currentStep={is_kyc_complaint == true ? 4 : 6} />
                     </View>
 
                     <View style={[Styles.marginTop16]}>
@@ -416,10 +416,13 @@ function NomineeDetail(props) {
                     (showKYCStatus) &&
                     <KYCStatusModal show={showKYCStatus}
                         status={1} // 1- Success, 2- Failure
-                        kycStatus={true} // kyc complaint or not
+                        kycStatus={(is_kyc_complaint == true) ? true : false} // kyc complaint or not
+                        title={'Processing!'}
+                        description={'Your KYC request under verification. Will take 1-2 mins to get it processed. Need to complete E-Sign to update KRA details.'}
                         onSelect={_handleKycModal}
                     />
                 }
+
             </Fragment>
         </SafeAreaView>
     )
