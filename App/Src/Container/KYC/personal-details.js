@@ -1001,7 +1001,7 @@ export default function PersonalDetails(props) {
                                                 maxLength={null}
                                                 onFocus={() => _onFocusAnimation('motherName')}
                                                 onEndEditing={() => _onBlurAnimation()}
-                                                onSubmitEditing={() => { aadhaarNumberRef.current.focus() }}
+                                                // onSubmitEditing={() => { aadhaarNumberRef.current.focus() }}
                                                 onChangeText={value => {
                                                     setMotherName(value);
                                                 }} />
@@ -1036,6 +1036,7 @@ export default function PersonalDetails(props) {
                                 data={DATE_SELECT_METHOD}
                                 type={5}
                                 label={"Date of birth*"}
+                                addMargin= {true}
                                 selectedItem={dateEnterMethod}
                                 onSelectItem={_handleSelectItem} />
 
