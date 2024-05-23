@@ -8,7 +8,7 @@
 */
 
 import React, { useEffect, useState } from "react";
-import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, ScrollView } from "react-native";
+import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, ScrollView, Image, ImageBackground } from "react-native";
 import Toast from "react-native-toast-message";
 
 //manual imports 
@@ -40,68 +40,75 @@ export default function HowItWorksModal(props) {
 
             <View style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
                 <View style={[Styles.backgroundColorSmokeWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24]}>
-
-                    <View style={[Styles.row, Styles.spaceBetween]}>
-                        <View style={[Styles.paddingTop16, Styles.paddingHorizontal16, Styles.paddingBottom8]}>
-                            <Text style={[Styles.fontSize18, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                Learn how it works?
-                            </Text>
-                        </View>
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => _goBack(true)}
-                            style={[Styles.borderRadius16, Styles.row, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
-                            <Icon name={'close'}
-                                size={CONSTANTS.Width20}
-                                style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.colorBlack, Styles.borderRadius20, Styles.padding6]} />
-                        </TouchableOpacity>
-                    </View>
-
-                    <ScrollView showsVerticalScrollIndicator={false}
-                        scrollEnabled={true}
-                        bounces={false}
-                        overScrollMode={'never'}>
-
-                    <View style={[Styles.padding16]}>
-                        <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
-                            These strategies can be used to manage risk. For example, low-volatility smart beta funds can provide a more stable investment experience, which may be appealing to risk-averse investors.
-                        </Text>
-                    </View>
-
-                    <View style={[Styles.paddingHorizontal16]}>
-                        <Text style={[Styles.fontSize14, Styles.lineHeight20, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                            Step 1: Create investment account
-                        </Text>
-                        <View style={[Styles.row, Styles.paddingBottom12, Styles.paddingLeft4]}>
-                            <View style={[Styles.heightWidth4, Styles.borderRadius16, Styles.backgroundColorDarkishGrey, Styles.marginTop10, Styles.marginRight8]} />
-                            <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
-                                Start your investment journey by creating an account. It only takes a few minutes!
-                            </Text>
+                    <ImageBackground source={require("../../../Assets/images/learn_bg.png")} >
+                        <View style={[Styles.row, Styles.spaceBetween]}>
+                            <View style={[Styles.paddingTop16, Styles.paddingHorizontal16, Styles.paddingBottom8]}>
+                                <Text style={[Styles.fontSize18, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                    Learn how it works?
+                                </Text>
+                            </View>
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={() => _goBack(true)}
+                                style={[Styles.borderRadius16, Styles.row, Styles.paddingHorizontal12, Styles.paddingVertical4, Styles.marginTop4]}>
+                                <Icon name={'close'}
+                                    size={CONSTANTS.Width20}
+                                    style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.colorBlack, Styles.borderRadius20, Styles.padding6]} />
+                            </TouchableOpacity>
                         </View>
 
-                        <Text style={[Styles.fontSize14, Styles.lineHeight20, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                            Step 2: Invest in life goals and baskets
-                        </Text>
-                        <View style={[Styles.row, Styles.paddingBottom12, Styles.paddingLeft4]}>
-                            <View style={[Styles.heightWidth4, Styles.borderRadius16, Styles.backgroundColorDarkishGrey, Styles.marginTop10, Styles.marginRight8]} />
-                            <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
-                                Choose from a variety of life goals and baskets curated by experts. Start investing in your future today!
-                            </Text>
-                        </View>
+                        <ScrollView showsVerticalScrollIndicator={false}
+                            scrollEnabled={true}
+                            bounces={false}
+                            overScrollMode={'never'}>
 
-                        <Text style={[Styles.fontSize14, Styles.lineHeight20, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                            Step 3: View portfolio performance
-                        </Text>
-                        <View style={[Styles.row, Styles.paddingLeft4, Styles.paddingBottom16]}>
-                            <View style={[Styles.heightWidth4, Styles.borderRadius16, Styles.backgroundColorDarkishGrey, Styles.marginTop10, Styles.marginRight8]} />
-                            <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
-                                Keep track of your investments and monitor your portfolio performance effortlessly. Achieve your financial goals with confidence!
-                            </Text>
-                        </View>
-                        
-                    </View>
-                    </ScrollView>
+                            <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.paddingTop6]}>
+                                <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
+                                    These strategies can be used to manage risk. For example, low-volatility smart beta funds can provide a more stable investment experience, which may be appealing to risk-averse investors.
+                                </Text>
+                            </View>
+
+                            <View>
+                                <Image source={require("../../../Assets/images/learn_how_itwork.png")}
+                                    style={[Styles.height116, Styles.width173, Styles.marginHorizontal62]} />
+                            </View>
+
+                            <View style={[Styles.paddingHorizontal16, Styles.marginTopMinus14]}>
+                                <Text style={[Styles.fontSize14, Styles.lineHeight20, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                    Step 1: Create investment account
+                                </Text>
+                                <View style={[Styles.row, Styles.paddingTop4, Styles.paddingBottom12, Styles.paddingLeft4]}>
+                                    <View style={[Styles.heightWidth4, Styles.borderRadius16, Styles.backgroundColorDarkishGrey, Styles.marginTop10, Styles.marginRight8]} />
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
+                                        Start your investment journey by creating an account. It only takes a few minutes!
+                                    </Text>
+                                </View>
+
+                                <Text style={[Styles.fontSize14, Styles.lineHeight20, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                    Step 2: Invest in life goals and baskets
+                                </Text>
+                                <View style={[Styles.row, Styles.paddingTop4, Styles.paddingBottom12, Styles.paddingLeft4]}>
+                                    <View style={[Styles.heightWidth4, Styles.borderRadius16, Styles.backgroundColorDarkishGrey, Styles.marginTop10, Styles.marginRight8]} />
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
+                                        Choose from a variety of life goals and baskets curated by experts. Start investing in your future today!
+                                    </Text>
+                                </View>
+
+                                <Text style={[Styles.fontSize14, Styles.lineHeight20, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                    Step 3: View portfolio performance
+                                </Text>
+                                <View style={[Styles.row, Styles.paddingTop4, Styles.paddingLeft4, Styles.paddingBottom16]}>
+                                    <View style={[Styles.heightWidth4, Styles.borderRadius16, Styles.backgroundColorDarkishGrey, Styles.marginTop10, Styles.marginRight8]} />
+                                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
+                                        Keep track of your investments and monitor your portfolio performance effortlessly. Achieve your financial goals with confidence!
+                                    </Text>
+                                </View>
+
+                            </View>
+                        </ScrollView>
+
+                    </ImageBackground>
                 </View>
-            </View>
-        </Modal>
+            </View >
+        </Modal >
     )
 }

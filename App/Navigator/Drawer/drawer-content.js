@@ -193,13 +193,13 @@ export default function DrawerContent({ navigation }) {
                             navigationId={'manage-nominee'}
                             icon={'manage-nominee'} />
                     }
-
+{/* 
                     {
                         // (SIGNUP_PROGRESS_DATA.kyc_data != undefined ? SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED' : null) &&
                         <DrawerItem label={'Manage family'}
                             navigationId={'manage-family'}
                             icon={'manage-nominee'} />
-                    }
+                    } */}
 
 
 

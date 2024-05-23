@@ -410,7 +410,7 @@ export default function BankDetails(props) {
                                             onSelect={(id, status) => _handleDropdown(id, status, 1)} />
                                     </View> */}
 
-                                    <FileSelector label={"Upload Bank account proof*(max. 5mb) "}
+                                    <FileSelector label={"Cancelled check image*(max. 5mb) "}
                                         fileName={bankDoc}
                                         type={1}
                                         docType={'image'}

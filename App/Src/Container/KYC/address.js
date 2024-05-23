@@ -35,7 +35,7 @@ export default function Address(props) {
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
     const COUNTRY_LIST = useState([...Store.getState().Reducer.COUNTRY_LIST]);
 
-    console.log('address data -->', JSON.stringify(SIGNUP_PROGRESS_DATA));
+
     // useRef variables
     const countryRef = useRef();
     const addressOneRef = useRef();
@@ -186,7 +186,6 @@ export default function Address(props) {
         } else if (isKycComplaint == false) {
             setCountryName(SIGNUP_PROGRESS_DATA.kyc_data.country);
             setAddressOne(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.address_line1);
-            setAddressTwo(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address?.address_line2 == null && 'Address line 2');
             setStateId(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.state_id);
             setCityId(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.city_id);
             setStateName(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.state);
@@ -323,15 +322,18 @@ export default function Address(props) {
             addressOneRef.current.focus();
             return false;
         }
-        if (addressTwo.length == 0) {
-            setAddressTwoError('Please provide your additional address details');
-            addressTwoRef.current.focus();
-            return false;
-        }
-        if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(addressTwo) == false) {
-            setAddressTwoError('Please enter a valid address');
-            addressTwoRef.current.focus();
-            return false;
+
+        if (isKycComplaint == true) {
+            if (addressTwo.length == 0) {
+                setAddressTwoError('Please provide your additional address details');
+                addressTwoRef.current.focus();
+                return false;
+            }
+            if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(addressTwo) == false) {
+                setAddressTwoError('Please enter a valid address');
+                addressTwoRef.current.focus();
+                return false;
+            }
         }
 
         if (taxPayingCountryId == null) {       // validation on permanent country is INDIA
@@ -812,26 +814,30 @@ export default function Address(props) {
                             }}
                         />
 
-                        <CustomTextInput id={'addressTwo'}
-                            label={'Address line 2*'}
-                            placeholder={'202, Madhav Apts, Jawahar Road.....'}
-                            value={addressTwo}
-                            autoCapitalize='words'
-                            focusId={focusId}
-                            editable={isKycComplaint == true ? true : false}
-                            inputRef={addressTwoRef}
-                            placeholderTextColor={COLORS.LIGHT_GREY}
-                            onFocus={() => _onFocusAnimation('addressTwo')}
-                            onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => addressTwoRef.current.blur()}
-                            returnKeyType={'next'}
-                            autoCompleteType={'off'}
-                            error={addressTwoError}
-                            maxLength={null}
-                            onChangeText={value => {
-                                setAddressTwo(value);
-                            }}
-                        />
+                        {
+                            (isKycComplaint == true) &&
+                            <CustomTextInput id={'addressTwo'}
+                                label={'Address line 2*'}
+                                placeholder={'202, Madhav Apts, Jawahar Road.....'}
+                                value={addressTwo}
+                                autoCapitalize='words'
+                                focusId={focusId}
+                                editable={isKycComplaint == true ? true : false}
+                                inputRef={addressTwoRef}
+                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                onFocus={() => _onFocusAnimation('addressTwo')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => addressTwoRef.current.blur()}
+                                returnKeyType={'next'}
+                                autoCompleteType={'off'}
+                                error={addressTwoError}
+                                maxLength={null}
+                                onChangeText={value => {
+                                    setAddressTwo(value);
+                                }}
+                            />
+                        }
+
 
                         <View style={[Styles.row]}>
                             <View style={[Styles.flexTwo]}>

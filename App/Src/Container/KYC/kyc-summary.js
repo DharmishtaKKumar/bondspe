@@ -88,7 +88,6 @@ export default function KycSummary(props) {
 
     // handle continue button
     async function _handleContinue() {
-        console.log('SIGNUP_PROGRESS_DATA summary', JSON.stringify(SIGNUP_PROGRESS_DATA));
         if (SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified == false) {
             setEmailOtpModal(true);
         } else {

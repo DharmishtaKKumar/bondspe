@@ -10,6 +10,7 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, Image, ScrollView, FlatList } from "react-native";
 import Toast from "react-native-toast-message";
+import { useNavigation } from "@react-navigation/native";
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -21,10 +22,15 @@ import { PrimaryButton, SecondaryButton } from "../Button";
 
 export default function FirstInvestmentModal(props) {
 
+    const navigation = useNavigation();
+
     // useState variable
     const [visible, setVisible] = useState(props.show);
     const [data, setData] = useState(props.basketData);
+    const [selectedBasketId, setSelectedBasketId] = useState(null);
+    const [selectedData, setSelectedData] = useState({});
 
+    console.log('dcnjsdkcndc', selectedBasketId);
     useEffect(() => {
         setData(props.basketData);
     }, [props.basketData]);
@@ -36,17 +42,19 @@ export default function FirstInvestmentModal(props) {
 
     // handle basket navigation
     function _handleBasketNavigation(data) {
-        console.log('dcbdnkcmsd,c', data);
-        // navigation.navigate('detail', { data: data });
+        setSelectedBasketId(data.basket_id);
+        setSelectedData(data);
     }
 
 
     const _handleInvestNow = () => {
-
+        navigation.replace('detail', { data: selectedData });
+        setVisible(false);
     }
 
     const _handleExploreFund = () => {
-
+        navigation.navigate('explorefund');
+        setVisible(false);
     }
 
     return (
@@ -96,18 +104,17 @@ export default function FirstInvestmentModal(props) {
                                 keyExtractor={(item, i) => `key-${i}`}
                                 contentContainerStyle={[Styles.flexOne]}
                                 renderItem={({ item, index }) => {
-                                    console.log('item,,,', item);
                                     return (
-                                        <View style={[Styles.borderRadius16, Styles.marginTop12, Styles.paddingVertical16, Styles.marginHorizontal16, { backgroundColor: item.color }]}>
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            style={[Styles.borderRadius16, Styles.marginTop12, Styles.paddingVertical16, Styles.marginHorizontal16, { backgroundColor: item.color }]}
+                                            onPress={() => { _handleBasketNavigation(item) }} >
                                             <View style={[Styles.row, Styles.paddingHorizontal24, Styles.alignItemsCenter]}>
-                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                    style={[Styles.paddingRight16]}
-                                                    onPress={() => { _handleBasketNavigation(item) }} >
 
-                                                    <Icon name={'radio'}
-                                                        color={COLORS.WHITE}
-                                                        size={CONSTANTS.Width24} />
-                                                </TouchableOpacity>
+                                                <Icon name={(selectedBasketId == item.basket_id) ? 'active-radio' : 'radio'}
+                                                    color={COLORS.WHITE}
+                                                    size={CONSTANTS.Width24}
+                                                    style={[Styles.paddingRight16]} />
+
                                                 <View style={[Styles.heightWidth38, Styles.borderRadius38, Styles.backgroundColorBlur]}>
                                                     <Image source={{ uri: item.icon }}
                                                         resizeMode='contain'
@@ -129,7 +136,7 @@ export default function FirstInvestmentModal(props) {
                                                     </View>
                                                 </View>
                                             </View>
-                                        </View>
+                                        </TouchableOpacity>
                                     )
                                 }} />
 
@@ -138,7 +145,7 @@ export default function FirstInvestmentModal(props) {
                         <View style={[Styles.paddingTop32, Styles.paddingHorizontal16]}>
                             <View style={[Styles.paddingBottom16]}>
                                 <PrimaryButton label={'Invest now'}
-                                    isDisabled={false}
+                                    isDisabled={(selectedBasketId != null) ? false : true}
                                     onPress={() => _handleInvestNow()} />
                             </View>
                             <View style={[Styles.paddingBottom38]}>

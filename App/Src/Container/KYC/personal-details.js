@@ -402,7 +402,7 @@ export default function PersonalDetails(props) {
                 motherNameRef.current.focus();
                 return false;
             } else if (/^[a-zA-Z .]+$/.test(motherName) == false) {
-                setFatherNameError('Enter a valid mother name');
+                setMotherNameError('Enter a valid mother name');
                 motherNameRef.current.focus();
                 return false;
             }
@@ -737,7 +737,7 @@ export default function PersonalDetails(props) {
         let is_get = false;
         let api = 'kyc/save-personal-data';
         let params = {
-            "name": name,
+            // "name": name,
             // "email_otp": otp,
             "father_name": fatherName,
             "mother_name": motherName,

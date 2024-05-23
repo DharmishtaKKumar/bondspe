@@ -10,7 +10,7 @@
 import React, { useState, useRef, Fragment, useEffect, memo, useCallback } from 'react';
 import { View, KeyboardAvoidingView, ScrollView, TouchableOpacity, Image, Text, Platform } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { useSelector } from 'react-redux';
 import Toast from 'react-native-toast-message';
 
@@ -28,22 +28,31 @@ export default function FetchAadhaar(props) {
 
     //use navigation variable
     const navigation = useNavigation();
+    const isFocused = useIsFocused();
 
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
-
 
     //useState variables
     const [isKycComplaint, setKycComplaint] = useState(props.route.params.status);
     const [apiLoading, setApiLoading] = useState(false);
     const [successMsg, setSuccessMsg] = useState(false);
 
-   
+    // Callback  - initial_callback on screen_focused
     useEffect(() => {
-        _getSignupProgress();
+        const subscribe = navigation.addListener('focus', () => {
+            _getSignupProgress();
+        })
+        return subscribe;
+    }, [isFocused]);
+
+    // handling the verified digilocker text and primary button enable
+    useEffect(() => {
+        console.log('SIGNUP_PROGRESS_DATA.kyc_data.status', SIGNUP_PROGRESS_DATA.kyc_data.status);
         if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'ADDRESS_PROOF') {
             setSuccessMsg(true);
         }
-    }, [SIGNUP_PROGRESS_DATA]);
+    }, [successMsg, SIGNUP_PROGRESS_DATA]);
+
 
     //handling digilocker
     const _handleDigi = () => {
@@ -60,24 +69,28 @@ export default function FetchAadhaar(props) {
     }
 
 
+  //  API - to get the digilocker
     async function _digiLock() {
         let is_get = "true";
         let api = "kyc/get-aadhaar";
         try {
             let response = await Service(is_get, api);
-            console.log('response===>', response);
+            // console.log('response===>', response);
             if (response.status_code == 200) {
-                navigation.navigate('webview', { url: response.data.redirect_url, type: 5 });
-                setApiLoading(false);
+               if (response.data.status == 'SUCCESSFUL') {
+                    Toast.show({ type: 'success', text1: response.message });
+                } else {
+                    navigation.navigate('webview', { url: response.data.redirect_url, type: 5 });
+                }
             } else {
-                console.log('failure');
                 Toast.show({ type: 'failure', text1: response.message });
-                setApiLoading(false);
             }
+            setApiLoading(false);
         } catch (error) {
             // console.log('api error', error)
         }
     }
+
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>

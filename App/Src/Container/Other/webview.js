@@ -46,11 +46,9 @@ export default function Webview(props) {
     const [digiLockerStatus, setDigiLockerStatus] = useState(false);
     const [digiStatus, setDigiStatus] = useState(null);
 
-    console.log('type ===>  ===', type);
 
     // Function - handle the modal
     const _showModal = (status) => {
-        console.log('dcjhbdsd c type', type);
         if (status == 'SUCCESS') {
             setTimeout(() => {
                 if (type == 1) {
