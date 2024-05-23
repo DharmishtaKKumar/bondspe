@@ -211,9 +211,7 @@ export default function Webview(props) {
             {
                 (digiLockerStatus) &&
                 <DigiLockerModal show={digiLockerStatus}
-                    type={(digiStatus === true) ? 1 : 2} // 1- Success, 2- Failure
-                    // kycStatus={false} // kyc complaint or not
-                    message={(digiStatus == true) ? 'Digi lock successfully completed.' : failureMessage}
+                    type={(digiStatus == true) ? 1 : 2} // 1- Success, 2- Failure
                     onClose={() => _handleDigiLock()}
                 />
             }

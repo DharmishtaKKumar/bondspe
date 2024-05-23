@@ -203,6 +203,7 @@ export default function ManageEmailModal(props) {
 
     //API call for email otp
     async function _emailOtp(type) {
+        console.log('type ===>' , type);
         let is_get = false;
         let api = 'kyc/send-otp';
         let params = {
@@ -211,6 +212,7 @@ export default function ManageEmailModal(props) {
         }
         try {
             let response = await Service(is_get, api, params);
+            console.log('resdnckdc', response);
             if (response.status_code == 200) {
                 if (type == 'null') {
                     _showOtpInput();
@@ -233,6 +235,7 @@ export default function ManageEmailModal(props) {
         }
         try {
             let response = await Service(is_get, api, params);
+            console.log('rsbcnjsck', response);
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
                 if (props.type == 1) {
@@ -242,6 +245,7 @@ export default function ManageEmailModal(props) {
                 }
                 setApiLoading(false);
             } else {
+                console.log('dscdskjcsd');
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
             }

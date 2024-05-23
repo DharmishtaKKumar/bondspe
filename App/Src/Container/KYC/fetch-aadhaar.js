@@ -71,6 +71,7 @@ export default function FetchAadhaar(props) {
 
   //  API - to get the digilocker
     async function _digiLock() {
+        setApiLoading(true);
         let is_get = "true";
         let api = "kyc/get-aadhaar";
         try {

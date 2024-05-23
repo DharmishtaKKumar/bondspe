@@ -35,18 +35,13 @@ export default function DigiLockerModal(props) {
         switch (props.type) {
             case 1:
                 setTitle('Successful');
-                setDescription('Your request is in the process, it will reflect in your account in T+3 days.');
+                setDescription('Digi lock successfully completed');
                 setImage(require('../../../Assets/images/success.png'));
                 break;
             case 2:
                 setTitle('Failed');
-                setDescription('Your payment has been failed.Please try again');
+                setDescription('Fetching data is failed. Please try again later');
                 setImage(require('../../../Assets/images/failed.png'));
-                break;
-            case 3:
-                setTitle('Pending');
-                setDescription('Your request is in the process, it will reflect in your account in T+3 days.');
-                setImage(require('../../../Assets/images/pending.png'));
                 break;
             default:
                 break;
@@ -76,7 +71,7 @@ export default function DigiLockerModal(props) {
                                 {title}
                             </Text>
                             <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.colorDarkishGrey, Styles.marginTop8, Styles.textAlignCenter, Styles.paddingHorizontal16]}>
-                                {(props.message) ? props.message : description}
+                                {description}
                             </Text>
                         </View>
                         <View style={[Styles.marginTop24]}>

@@ -81,7 +81,7 @@ export default function PersonalDetails(props) {
     const fatherNameRef = useRef('');
     const motherNameRef = useRef('');
     const incomeRef = useRef('');
-    const aadhaarNumberRef = useRef('');
+    // const aadhaarNumberRef = useRef('');
     const taxRefNumberRef = useRef('');
     const manualDateRef = useRef('');
 
@@ -1001,7 +1001,7 @@ export default function PersonalDetails(props) {
                                                 maxLength={null}
                                                 onFocus={() => _onFocusAnimation('motherName')}
                                                 onEndEditing={() => _onBlurAnimation()}
-                                                onSubmitEditing={() => { aadhaarNumberRef.current.focus() }}
+                                                // onSubmitEditing={() => { aadhaarNumberRef.current.focus() }}
                                                 onChangeText={value => {
                                                     setMotherName(value);
                                                 }} />

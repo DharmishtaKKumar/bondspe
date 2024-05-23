@@ -12,6 +12,7 @@ import { View, KeyboardAvoidingView, ScrollView, Platform } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
+import { useSelector } from 'react-redux';
 
 
 // manual import
@@ -26,6 +27,8 @@ import { _getSignupProgress } from '../../../Helper';
 
 export default function VerifyPan(props) {
 
+    const CUSTOMER_NAME = useSelector((state) => state.Reducer.USER_DATA?.name != undefined ? state.Reducer.USER_DATA?.name : null);
+
     // navigation and useRef variable
     const navigation = useNavigation();
     const panRef = useRef();
@@ -37,7 +40,7 @@ export default function VerifyPan(props) {
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
     const [validInput, setValidInput] = useState(false);
-    const [name, setName] = useState('');
+    const [name, setName] = useState(CUSTOMER_NAME ? CUSTOMER_NAME : '');
     const [nameError, setNameError] = useState('');
 
 
