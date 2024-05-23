@@ -98,9 +98,11 @@ export default function DrawerContent({ navigation }) {
             await EncryptedStorage.clear();
             Store.dispatch({ type: 'SIGN_IN', payload: null });
             Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: null });
+            Store.dispatch({ type: 'SIGN_IN', payload: null })
             Store.dispatch({ type: 'PROFILE', data: {} });
             await EncryptedStorage.setItem("@NEW_USER", "false");
             await EncryptedStorage.setItem('@WELCOME_MODAL', "true");
+
             signOut();
 
         } catch (e) {
