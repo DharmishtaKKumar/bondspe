@@ -9,13 +9,11 @@
 
 import React, { useEffect, useState } from "react";
 import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, Image, ScrollView, FlatList } from "react-native";
-import Toast from "react-native-toast-message";
 import { useNavigation } from "@react-navigation/native";
+import { StackActions } from '@react-navigation/native';
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { toastConfig } from "../../../Navigator/route";
-import { toFormData } from "axios";
 import { PrimaryButton, SecondaryButton } from "../Button";
 
 
@@ -30,9 +28,10 @@ export default function FirstInvestmentModal(props) {
     const [selectedBasketId, setSelectedBasketId] = useState(null);
     const [selectedData, setSelectedData] = useState({});
 
-    console.log('dcnjsdkcndc', selectedBasketId);
     useEffect(() => {
         setData(props.basketData);
+        setSelectedBasketId(props.basketData.basket[0].basket_id);
+        setSelectedData(props.basketData.basket[0]);
     }, [props.basketData]);
 
     // handling go back
@@ -48,11 +47,13 @@ export default function FirstInvestmentModal(props) {
 
 
     const _handleInvestNow = () => {
-        navigation.replace('detail', { data: selectedData });
+        navigation.dispatch(StackActions.popToTop());
+        navigation.navigate('detail', { data: selectedData });
         setVisible(false);
     }
 
     const _handleExploreFund = () => {
+        navigation.dispatch(StackActions.popToTop());
         navigation.navigate('explorefund');
         setVisible(false);
     }

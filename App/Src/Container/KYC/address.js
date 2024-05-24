@@ -37,7 +37,6 @@ export default function Address(props) {
 
 
     // useRef variables
-    const countryRef = useRef();
     const addressOneRef = useRef();
     const addressTwoRef = useRef();
     const stateRef = useRef();
@@ -45,7 +44,6 @@ export default function Address(props) {
     const pincodeRef = useRef();
 
     // useRef variables for corresponding address 
-    const corresCountryRef = useRef();
     const corresAddressOneRef = useRef();
     const corresAddressTwoRef = useRef();
     const corresStateRef = useRef();
@@ -784,7 +782,7 @@ export default function Address(props) {
                     </View>
 
                     <View style={[Styles.marginTop16]}>
-                        <SectionTitle title={'Address details'} />
+                        <SectionTitle title={'Permanent address'} />
                     </View>
 
                     {/* address one  */}
@@ -792,7 +790,7 @@ export default function Address(props) {
 
 
                         <CustomTextInput id={'addressOne'}
-                            label={'Address line 1*'}
+                            label={isKycComplaint == true? 'Address line 1*' : 'Address'}
                             placeholder={'202, Madhav Apts, Jawahar Road.....'}
                             value={addressOne}
                             autoCapitalize='words'
@@ -815,72 +813,80 @@ export default function Address(props) {
 
                         {
                             (isKycComplaint == true) &&
-                            <CustomTextInput id={'addressTwo'}
-                                label={'Address line 2*'}
-                                placeholder={'202, Madhav Apts, Jawahar Road.....'}
-                                value={addressTwo}
-                                autoCapitalize='words'
-                                focusId={focusId}
-                                editable={isKycComplaint == true ? true : false}
-                                inputRef={addressTwoRef}
-                                placeholderTextColor={COLORS.LIGHT_GREY}
-                                onFocus={() => _onFocusAnimation('addressTwo')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => addressTwoRef.current.blur()}
-                                returnKeyType={'next'}
-                                autoCompleteType={'off'}
-                                error={addressTwoError}
-                                maxLength={null}
-                                onChangeText={value => {
-                                    setAddressTwo(value);
-                                }}
-                            />
+                                <CustomTextInput id={'addressTwo'}
+                                    label={'Address line 2*'}
+                                    placeholder={'202, Madhav Apts, Jawahar Road.....'}
+                                    value={addressTwo}
+                                    autoCapitalize='words'
+                                    focusId={focusId}
+                                    editable={isKycComplaint == true ? true : false}
+                                    inputRef={addressTwoRef}
+                                    placeholderTextColor={COLORS.LIGHT_GREY}
+                                    onFocus={() => _onFocusAnimation('addressTwo')}
+                                    onEndEditing={() => _onBlurAnimation()}
+                                    onSubmitEditing={() => addressTwoRef.current.blur()}
+                                    returnKeyType={'next'}
+                                    autoCompleteType={'off'}
+                                    error={addressTwoError}
+                                    maxLength={null}
+                                    onChangeText={value => {
+                                        setAddressTwo(value);
+                                    }}/>
                         }
 
 
                         <View style={[Styles.row]}>
                             <View style={[Styles.flexTwo]}>
                                 {
-                                    // (taxPayingCountryId == 251) ?
-                                    <Fragment>
-                                        <Dropdown label={'State*'}
-                                            type={'state'}
-                                            data={stateData}
-                                            placeholder={'Select'}
-                                            selectedId={stateId}
-                                            selectedName={stateName}
-                                            disbleClr={true}
-                                            // disabled={stateId == null}
-                                            disabled={(isKycComplaint == false) ? true : false}
-                                            error={stateError}
-                                            onSelect={(id, status) => _handleDropdown(id, status, 2)} />
-                                    </Fragment>
-
+                                    (isKycComplaint == true) ?
+                                        <Fragment>
+                                            <Dropdown label={'State*'}
+                                                type={'state'}
+                                                data={stateData}
+                                                placeholder={'Select'}
+                                                selectedId={stateId}
+                                                selectedName={stateName}
+                                                disbleClr={true}
+                                                // disabled={stateId == null}
+                                                disabled={(isKycComplaint == false) ? true : false}
+                                                error={stateError}
+                                                onSelect={(id, status) => _handleDropdown(id, status, 2)} />
+                                        </Fragment>
+                                    :
+                                        <CustomTextInput label= {'State'}
+                                            value= {stateName}
+                                            editable= {false}
+                                            autoCapitalize= 'words'/> 
                                 }
-
                             </View>
 
                             <View style={[Styles.flexTwo, Styles.marginLeft8]}>
                                 {
-                                    // (taxPayingCountryId == 251) ?
-                                    <Fragment>
-                                        <Dropdown label={'City*'}
-                                            type={'city'}
-                                            data={cityData}
-                                            placeholder={'Select'}
-                                            selectedId={cityId}
-                                            selectedName={city}
-                                            disbleClr={true}
-                                            disabled={stateId == null || isKycComplaint == false}
-                                            error={cityError}
-                                            onSelect={(id, status) => _handleDropdown(id, status, 6)} />
-                                    </Fragment>
+                                    (isKycComplaint == true) ?
+                                        <Fragment>
+                                            <Dropdown label={'City*'}
+                                                type={'city'}
+                                                data={cityData}
+                                                placeholder={'Select'}
+                                                selectedId={cityId}
+                                                selectedName={city}
+                                                disbleClr={true}
+                                                disabled={stateId == null || isKycComplaint == false}
+                                                error={cityError}
+                                                onSelect={(id, status) => _handleDropdown(id, status, 6)} />
+                                        </Fragment>
+                                    :
+                                        <CustomTextInput label= {'City'}
+                                            value= {city}
+                                            editable= {false}
+                                            autoCapitalize='words'/> 
+
                                 }
                             </View>
                         </View>
 
                         <CustomTextInput id={'pincode'}
-                            label={'Pincode*'}
+                            label={isKycComplaint == true? 'Pincode*' : 'Pincode'}
                             placeholder={'787878'}
                             value={pincode}
                             focusId={focusId}
@@ -1068,23 +1074,21 @@ export default function Address(props) {
                     {
                         (indianTaxPayer == false) &&
                         <View>
-                            <View style={[Styles.marginTop24]}>
-                                <SectionTitle title={'Overseas address details'} />
+                            <View style={[Styles.marginTop]}>
+                                <SectionTitle title={'Overseas address'} />
                             </View>
 
                             <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
 
                                 {
-                                    // (SIGNUP_PROGRESS_DATA.kyc_data.tax_country_id != null || SIGNUP_PROGRESS_DATA.kyc_data.is_indian_tax_payer != true || countryName != 'India') &&
                                     (indianTaxPayer == false) &&
-
-                                    <Dropdown label={'Country overseas*'}
-                                        type={'country'}
-                                        data={countryData}
-                                        placeholder={'Select'}
-                                        selectedId={corresCountry}
-                                        error={corresCountryError}
-                                        onSelect={(data, status) => _handleDropdown(data, status, 1)} />
+                                        <Dropdown label={'Nationality*'}
+                                            type={'country'}
+                                            data={countryData}
+                                            placeholder={'Select'}
+                                            selectedId={corresCountry}
+                                            error={corresCountryError}
+                                            onSelect={(data, status) => _handleDropdown(data, status, 1)} />
                                 }
 
 
@@ -1094,7 +1098,6 @@ export default function Address(props) {
                                     value={corresAddressOne}
                                     autoCapitalize='words'
                                     focusId={focusId}
-                                    // editable={true}
                                     inputRef={corresAddressOneRef}
                                     placeholderTextColor={COLORS.LIGHT_GREY}
                                     onFocus={() => _onFocusAnimation('corresAddressOne')}
@@ -1106,15 +1109,14 @@ export default function Address(props) {
                                     maxLength={null}
                                     onChangeText={value => {
                                         setCorresAddressOne(value);
-                                    }}
-                                />
+                                    }}/>
+
                                 <CustomTextInput id={'corresAddressTwo'}
                                     label={'Address line 2*'}
                                     placeholder={'202, Madhav Apts, Jawahar Road.....'}
                                     value={corresAddressTwo}
                                     autoCapitalize='words'
                                     focusId={focusId}
-                                    // editable={true}
                                     inputRef={corresAddressTwoRef}
                                     placeholderTextColor={COLORS.LIGHT_GREY}
                                     onFocus={() => _onFocusAnimation('corresAddressTwo')}
@@ -1125,8 +1127,7 @@ export default function Address(props) {
                                     maxLength={null}
                                     onChangeText={value => {
                                         setCorresAddressTwo(value);
-                                    }}
-                                />
+                                    }} />
 
                                 <View style={[Styles.row]}>
                                     <View style={[Styles.flexTwo]}>
@@ -1136,22 +1137,16 @@ export default function Address(props) {
                                             value={corresStateName}
                                             autoCapitalize='words'
                                             focusId={focusId}
-                                            // editable={true}
                                             inputRef={corresStateRef}
                                             placeholderTextColor={COLORS.LIGHT_GREY}
                                             onFocus={() => _onFocusAnimation('state')}
-                                            // onSubmitEditing={() => corresCityRef.current.focus()}
-                                            // onEndEditing={() => _onBlurAnimation()}
                                             returnKeyType={'next'}
                                             autoCompleteType={'off'}
                                             error={corresStateError}
                                             maxLength={null}
                                             onChangeText={value => {
                                                 setCorresStateName(value);
-                                            }}
-                                        />
-
-
+                                            }} />
                                     </View>
 
                                     <View style={[Styles.flexTwo, Styles.marginLeft8]}>

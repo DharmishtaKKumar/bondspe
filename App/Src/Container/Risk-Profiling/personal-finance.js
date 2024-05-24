@@ -136,6 +136,8 @@ export default function PersonalFinance() {
 
         try {
             let response = await Service(get, api, params);
+            console.log('REsponse :: ',JSON.stringify(response))
+
             if (response.status_code == 200) {
                 let data = response.data;
                 let selected_answers = [];
