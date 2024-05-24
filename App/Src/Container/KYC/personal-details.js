@@ -732,7 +732,6 @@ export default function PersonalDetails(props) {
     // API - handle personal details
     async function _savePersonalDetails() {
         setApiLoading(true);
-        console.log('api');
         let is_get = false;
         let api = 'kyc/save-personal-data';
         let params = {
@@ -760,31 +759,24 @@ export default function PersonalDetails(props) {
             
             if (response.status_code == 200) {
                 const update_signup_progress = await _getSignupProgress();
-                // console.log('update signup progress ===>', JSON.stringify(update_signup_progress));
-                // if (isKycComplaint == true && SIGNUP_PROGRESS_DATA.kyc_data.status === 'ADDRESS_PROOF') {
+
                 if (isKycComplaint == true) {
                     navigation.navigate('addressDetail', { status: isKycComplaint });
                 } else {
-                    console.log('1')
-                    if (update_signup_progress.data.kyc_data.status === 'OTP_VERIFIED' || update_signup_progress.data.kyc_data.status === 'PERSONAL_DETAIL_ADDED' ) {
-                        console.log('2')
+                    if (update_signup_progress.data.kyc_data.is_identity_verified == false || update_signup_progress.data.kyc_data.status === 'OTP_VERIFIED' || update_signup_progress.data.kyc_data.status === 'PERSONAL_DETAIL_ADDED' ) {
                         navigation.navigate('fetch-aadhaar', {
                             status: isKycComplaint
                         });
                     } else {
-                        console.log('3')
                         console.log('address');
                         navigation.navigate('addressDetail', {
                             status: isKycComplaint
                         });
                     }
-                    console.log('4')
                 }
-                console.log('5')
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
-            console.log('6')
             setApiLoading(false);
         } catch (error) {
             console.log('api error', error)
