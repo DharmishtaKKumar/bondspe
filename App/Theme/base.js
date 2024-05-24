@@ -91,6 +91,10 @@ export default StyleSheet.create({
 		position: 'absolute',
 		bottom: 0
 	},
+	positionAbsoluteRight: {
+		position: 'absolute',
+		right: 0
+	},
 	spaceBetween: {
 		justifyContent: 'space-between'
 	},
