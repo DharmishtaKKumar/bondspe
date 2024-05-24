@@ -68,6 +68,10 @@ export default StyleSheet.create({
 	positionAbsoluteBottom: {
 		...BASE.positionAbsoluteBottom
 	},
+	positionAbsoluteRight: {
+		...BASE.positionAbsoluteRight
+	},
+
 
 	fullWidth: {
 		...BASE.fullWidth
