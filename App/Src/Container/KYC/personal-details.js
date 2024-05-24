@@ -763,7 +763,7 @@ export default function PersonalDetails(props) {
                 if (isKycComplaint == true) {
                     navigation.navigate('addressDetail', { status: isKycComplaint });
                 } else {
-                    if (update_signup_progress.data.kyc_data.is_identity_verified == false || update_signup_progress.data.kyc_data.status === 'OTP_VERIFIED' || update_signup_progress.data.kyc_data.status === 'PERSONAL_DETAIL_ADDED' ) {
+                    if (update_signup_progress.data.is_identity_verified == false || update_signup_progress.data.kyc_data.status === 'OTP_VERIFIED' || update_signup_progress.data.kyc_data.status === 'PERSONAL_DETAIL_ADDED' ) {
                         navigation.navigate('fetch-aadhaar', {
                             status: isKycComplaint
                         });
