@@ -22,6 +22,7 @@ import { Statusbar } from "../../Components/Banner";
 import { KYCStepProgressCard, RateCard } from "../../Components/Cards";
 import { SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
+import { compose } from "redux";
 
 export default function SelfEvaluation(props) {
 
@@ -44,79 +45,49 @@ export default function SelfEvaluation(props) {
 
     // Handle - outstanding loans status
     const _handleSelectScore = (item) => {
-        let full_list = [...questionData];
         let data = {
             question_id: questionData[0].question_id,
             answer_id: item.answer_id,
             answer: item.answer
         }
-
-        // let index = full_list.findIndex(item => item?.question_id === data.question_id);
-        // if (index !== -1) {
-        //     full_list[index] = data; 
-        // } else {
-        //     full_list.push(data);
-        // }
-
         setQuizProgress(data);
         setSelectedRate(data);
-
+        console.log('Selkected datd :: ',data)
     };
 
     function _setDefaultData(params) {
         let data = props.route.params.data;
-
-        let selected_category = {};
         let risk_score_questionnaire_index = data.findIndex((item, index) => item.order == 3);
-
         if (risk_score_questionnaire_index != -1) {
             let selected_category = data[risk_score_questionnaire_index];
+            
+            let default_answer = {};
+            let quiz_id =  selected_category.questions[0].question_id;
+
+            selected_category.questions[0].answers.map((item) => {
+                if (item.is_answer == true) {
+                    default_answer = {
+                        question_id: quiz_id,
+                        answer_id: item.answer_id,
+                        answer: item.answer
+                    };
+                }
+                if (default_answer === {}) {
+                    default_answer = {
+                        question_id: quiz_id,
+                        answer_id: item.answers[0]?.answer_id,
+                        answer: item.answers[0]?.answer
+                    };
+                }
+            });
+
+            setSelectedRate(default_answer);
+            setQuizProgress(default_answer);
+            
             setQuestionData(selected_category.questions);
             setDefaultRange(selected_category.questions[0]?.answers[0].answer_id);
-            setQuizProgress({});
-        }
-        // const category_3 = selected_category.questions.map((item, index) => {
-        let default_answer = null;
-
-        // loop to get selected answer for the item
-        // for (const answer of item.answers) {
-        //     if (answer.is_answer) {
-        //         console.log('answers>>>>', answer);
-        //         defaultAnswer = {
-        //             question_id: item.question_id,
-        //             answer_id: answer.answer_id,
-        //             answer: answer.answer
-        //         };
-        //         break; // Stop iterating once the default answer is found
-        //     }
-        // }
-
-        // update default-selected values to state variable
-        // if (defaultAnswer != null) {
-        //     if (item.question_id == 9) {    // set default value for 'annual_income_amount'
-        //         console.log('selected rate', selectedRate);
-        //         setSelectedRate(defaultAnswer.answer_id);
-        //     }
-        // } else {
-        //     if (item.question_id == 9) {    // set default value for 'annual_income_amount'
-        //         console.log('selected rate', selectedRate);
-        //         setSelectedRate(data[1].questions['0'].answers[3].answer_id);
-        //         defaultAnswer = {
-        //             question_id: item.question_id,
-        //             answer_id: data[1].questions['0'].answers[3].answer_id,
-        //             answer: data[1].questions['0'].answers[3].answer
-        //         };
-        //     }
-        // }
-
-        // return defaultAnswer;
-        // });
-
-
-
-        setTimeout(() => {
             setPageLoadingStatus(false);
-        }, 300);
+        }
     };
 
     // API  - Update: User Response for Quiz questions
@@ -127,7 +98,7 @@ export default function SelfEvaluation(props) {
         let params = {
             answers: [quizProgress]
         };
-
+        console.log('params :: ',params)
         try {
             let response = await Service(get, api, params);
 
@@ -190,7 +161,6 @@ export default function SelfEvaluation(props) {
                             {/* rating card */}
                             <RateCard label={questionData[0]?.question}
                                 data={questionData[0]?.answers}
-                                // data={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
                                 enableHorizontalMargin={true}
                                 defaultValue={defaultRange}
                                 selected={selectedRate}

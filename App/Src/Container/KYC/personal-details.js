@@ -344,7 +344,6 @@ export default function PersonalDetails(props) {
     // const handle pan
     const _handleSave = () => {
         const is_valid = validateFields();
-        // console.log('isvalid', is_valid);
         if (is_valid) {
             _savePersonalDetails();
         }
@@ -737,8 +736,6 @@ export default function PersonalDetails(props) {
         let is_get = false;
         let api = 'kyc/save-personal-data';
         let params = {
-            // "name": name,
-            // "email_otp": otp,
             "father_name": fatherName,
             "mother_name": motherName,
             "dob": dateEnterMethod == 1 ? dateOfBirth : manualDate,
@@ -753,15 +750,14 @@ export default function PersonalDetails(props) {
             "occupation_id": occupationId,
             "income_source_id": incomeSourceId,
             "annual_income": income,
-            // "aadhaar_card_number": aadhaarNumber,
             "photo_proof_url": userImage,
             "signature_proof_url": signature,
             "identity_proof_url": pan,
-        }
+        };
 
         try {
             let response = await Service(is_get, api, params);
-            // console.log('response personal', JSON.stringify(response), params);
+            
             if (response.status_code == 200) {
                 const update_signup_progress = await _getSignupProgress();
                 // console.log('update signup progress ===>', JSON.stringify(update_signup_progress));
@@ -1075,25 +1071,29 @@ export default function PersonalDetails(props) {
 
                             {/* gender */}
 
-                            <View style={[Styles.marginTopMinus16]}>
+                            <View>
                                 <RadioGroup
                                     data={userGeneralData.genders}
                                     type={1}
                                     label={"Your gender*"}
+                                    addMargin={true}
                                     selectedItem={gender}
                                     onSelectItem={_handleSelectItem} />
                             </View>
 
 
                             {/* marital status */}
-                            <RadioGroup
-                                data={userGeneralData.marital_statuses}
-                                type={2}
-                                label={"Your marital status*"}
-                                selectedItem={maritalStatus}
-                                onSelectItem={_handleSelectItem} />
+                            <View style={[Styles.paddingTop16]}>
+                                <RadioGroup
+                                    data={userGeneralData.marital_statuses}
+                                    type={2}
+                                    label={"Your marital status*"}
+                                    addMargin={true}
+                                    selectedItem={maritalStatus}
+                                    onSelectItem={_handleSelectItem} />
+                            </View>
 
-                            <View style={[Styles.paddingTop24]}>
+                            <View style={[Styles.paddingTop32]}>
                                 <SectionTitle style={[Styles.marginBottom8]}
                                     title={'Nationality, Tax and Income source'} />
                             </View>
@@ -1103,6 +1103,7 @@ export default function PersonalDetails(props) {
                                 data={NATIONALITY_DATA}
                                 type={3}
                                 label={"Are you an Indian citizen?"}
+                                addMargin={true}
                                 selectedItem={nationalityStatus}
                                 onSelectItem={_handleSelectItem} />
                             {
@@ -1124,6 +1125,7 @@ export default function PersonalDetails(props) {
                                     data={TAX_PAYING_DATA}
                                     type={4}
                                     label={"Are you a tax-paying resident in any other country?"}
+                                    
                                     selectedItem={taxPayingStatus}
                                     onSelectItem={_handleSelectItem} />
                                 {
@@ -1285,9 +1287,10 @@ export default function PersonalDetails(props) {
                     </View>
 
                 </ScrollView>
+
+
                 {/* save and continue button*/}
                 {
-                    // (otpPressed || verifiedUser) &&
                     <View style={[Styles.marginBottom24, Styles.marginHorizontal16, Styles.marginTop8]}>
                         <PrimaryButton label={"Save & continue"}
                             loading={apiLoading}
@@ -1299,19 +1302,19 @@ export default function PersonalDetails(props) {
                 {/* tax proof modal */}
                 {
                     showTaxProofModal == true &&
-                    <RelationModal show={showTaxProofModal}
-                        title={'Relation to guardian'}
-                        data={userGeneralData.occupation}
-                        selectedId={taxProof}
-                        onClose={() => _closeModal(1)}
-                        onSelect={_handleGuardianRelation} />
+                        <RelationModal show={showTaxProofModal}
+                            title={'Relation to guardian'}
+                            data={userGeneralData.occupation}
+                            selectedId={taxProof}
+                            onClose={() => _closeModal(1)}
+                            onSelect={_handleGuardianRelation} />
                 }
 
                 {
                     (emailOtpModal == true) &&
-                    <ManageEmailModal show={emailOtpModal}
-                        confirm={_confirm}
-                        onClose={_onCloseModal} />
+                        <ManageEmailModal show={emailOtpModal}
+                            confirm={_confirm}
+                            onClose={_onCloseModal} />
                 }
             </KeyboardAvoidingView >
         </SafeAreaView >

@@ -11,7 +11,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { View, Text, KeyboardAvoidingView, ScrollView, Platform, FlatList } from "react-native";
 import SafeAreaView from 'react-native-safe-area-view';
 import { useSelector } from 'react-redux';
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, StackActions } from "@react-navigation/native";
 
 //useState variables
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -70,6 +70,7 @@ export default function RiskScore(props) {
 
     // Handle - on click ExploreFund
     const _handleExploreFund = () => {
+        navigation.dispatch(StackActions.popToTop());
         navigation.navigate('explorefund');
     };
 
