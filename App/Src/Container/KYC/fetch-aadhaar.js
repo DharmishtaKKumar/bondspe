@@ -47,8 +47,9 @@ export default function FetchAadhaar(props) {
 
     // handling the verified digilocker text and primary button enable
     useEffect(() => {
-        console.log('SIGNUP_PROGRESS_DATA.kyc_data.status', SIGNUP_PROGRESS_DATA.kyc_data.status);
-        if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'ADDRESS_PROOF') {
+        // console.log('SIGNUP_PROGRESS_DATA.kyc_data.status', SIGNUP_PROGRESS_DATA.kyc_data.status);
+        console.log('SIGNUP_PROGRESS_DATA -==>', SIGNUP_PROGRESS_DATA.is_identity_verified);
+        if (SIGNUP_PROGRESS_DATA.is_identity_verified == true) {
             setSuccessMsg(true);
         }
     }, [successMsg, SIGNUP_PROGRESS_DATA]);
@@ -69,7 +70,7 @@ export default function FetchAadhaar(props) {
     }
 
 
-  //  API - to get the digilocker
+    //  API - to get the digilocker
     async function _digiLock() {
         setApiLoading(true);
         let is_get = "true";
@@ -78,7 +79,7 @@ export default function FetchAadhaar(props) {
             let response = await Service(is_get, api);
             // console.log('response===>', response);
             if (response.status_code == 200) {
-               if (response.data.status == 'SUCCESSFUL') {
+                if (response.data.status == 'SUCCESSFUL') {
                     Toast.show({ type: 'success', text1: response.message });
                 } else {
                     navigation.navigate('webview', { url: response.data.redirect_url, type: 5 });
@@ -153,7 +154,7 @@ export default function FetchAadhaar(props) {
             {/* save and continue button */}
             <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14, Styles.marginTop8]}>
                 <PrimaryButton label={'Save & continue'}
-                    loading={apiLoading}
+                    loading={(successMsg == true) && apiLoading}
                     isDisabled={(successMsg == true) ? false : true}
                     onPress={_handleSave} />
             </View>

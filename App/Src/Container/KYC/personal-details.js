@@ -768,7 +768,6 @@ export default function PersonalDetails(props) {
                             status: isKycComplaint
                         });
                     } else {
-                        console.log('address');
                         navigation.navigate('addressDetail', {
                             status: isKycComplaint
                         });

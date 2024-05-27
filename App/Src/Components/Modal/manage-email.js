@@ -302,6 +302,7 @@ export default function ManageEmailModal(props) {
                                 value={email}
                                 focusId={focusId}
                                 editable={editButtonStatus == false}
+                                addressOpacity={false}
                                 inputRef={emailRef}
                                 autoCapitalize={'none'}
                                 placeholderTextColor={COLORS.LIGHT_GREY}

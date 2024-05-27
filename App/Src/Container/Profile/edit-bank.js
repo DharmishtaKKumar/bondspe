@@ -199,15 +199,12 @@ export default function EditBank(props) {
             setNameError('Name must contain atleast 2 character');
             nameRef.current.focus();
             return false;
-        } else if (ifsc.length == 0) {
-            setIfscError(`Please provide your bank's IFSC for transactions`);
-            ifscRef.current.focus();
-            return false;
-            // } else if (IFSC_Regex.test(ifsc) == false) {
-            //     setIfscError('Enter a valid IFSC code');
-            //     ifscRef.current.focus();
-            //     return false;
         }
+        //  else if (ifsc.length == 0) {
+        //     setIfscError(`Please provide your bank's IFSC for transactions`);
+        //     ifscRef.current.focus();
+        //     return false;
+        // }
         if (ifscTrue == true) {
             if (selectedBankId == null) {
                 setBankError('Please select bank name');
@@ -216,8 +213,52 @@ export default function EditBank(props) {
                 setBranchError('Please select branch name');
                 return false;
             }
+        } else if (ifsc.length == 0) {
+            setIfscError(`Please provide your bank's IFSC`);
+            ifscRef.current.focus();
+            return false;
         }
+        // if (ifscTrue == true) {
+        //     if (selectedBankId == null) {
+        //         setBankError('Please select bank name');
+        //         return false;
+        //     } else if (selectedBranchId == null) {
+        //         setBranchError('Please select branch name');
+        //         return false;
+        //     }
+        // }
         return true;
+    }
+
+    //handling primary button
+    const _handleUpdate = () => {
+        const is_valid = _validateFields();
+        if (is_valid) {
+            setApiLoading(true);
+            _updateBank();
+        }
+    }
+
+    // handle failure modal
+    function _handleFailureModal() {
+        setFailureModal(false);
+        navigation.goBack();
+    }
+
+    // handel nominee modal
+    function _handleSuccessModal() {
+        setSuccessModal(false);
+        navigation.navigate('home');
+    }
+
+    //handling ifsc 
+    const _handleIfsc = () => {
+        setIfscTrue(true);
+    }
+
+    //handling go back from ifsc 
+    const _handleGoback = () => {
+        setIfscTrue(false);
     }
 
     // API - update bank 
@@ -290,7 +331,6 @@ export default function EditBank(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            // console.log('dndcdcm', response);
             if (response.status_code == 200) {
                 setBranchList(response.data);
             } else {
@@ -302,39 +342,13 @@ export default function EditBank(props) {
     }
 
 
-    //handling primary button
-    const _handleUpdate = () => {
-        const is_valid = _validateFields();
-        if (is_valid) {
-            setApiLoading(true);
-            _updateBank();
-        }
-    }
-
-    // handle failure modal
-    function _handleFailureModal() {
-        setFailureModal(false);
-        navigation.goBack();
-    }
-
-    // handel nominee modal
-    function _handleSuccessModal() {
-        setSuccessModal(false);
-        navigation.navigate('home');
-    }
-
-
+    //handling to get the masked account number 
     const MaskedAccountNumber = ({ value }) => {
         console.log('value', value);
         const maskedValue = value.replace(/.(?=.{4})/g, '*'); // Masking all but the last four digits
         return <Text>{maskedValue}</Text>;
     };
 
-
-    const _handleIfsc = () => {
-        // setIfscModal(true);
-        setIfscTrue(true);
-    }
 
 
     return (
@@ -514,18 +528,29 @@ export default function EditBank(props) {
 
 
                             {
-                                (ifscTrue == false) &&
-                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    style={[Styles.marginTopMinus24, Styles.justifyFlexEnd, Styles.marginRight16, Styles.marginBottom24]}
-                                    hitSlop={CONSTANTS.normalHitSlop}
-                                    onPress={() => _handleIfsc()}>
-                                    <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.textAlignRight, Styles.textAlignFlexEnd, Styles.poppinsSemiBold, Styles.colorBlue]}>
-                                        Find IFSC code
-                                    </Text>
-                                    <View style={[Styles.borderBottomWidth1, Styles.width104, Styles.positionAbsoluteRight, Styles.borderColorBlue]} />
-                                </TouchableOpacity>
-                            }
+                                (ifscTrue == false) ?
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        style={[Styles.marginTopMinus24, Styles.justifyFlexEnd, Styles.marginRight16, Styles.marginBottom24]}
+                                        hitSlop={CONSTANTS.normalHitSlop}
+                                        onPress={() => _handleIfsc()}>
+                                        <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.textAlignRight, Styles.textAlignFlexEnd, Styles.poppinsSemiBold, Styles.colorBlue]}>
+                                            Find IFSC code
+                                        </Text>
+                                        <View style={[Styles.borderBottomWidth1, Styles.width104, Styles.positionAbsoluteRight, Styles.borderColorBlue]} />
+                                    </TouchableOpacity>
 
+                                    :
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        style={[Styles.marginTopMinus24, Styles.justifyFlexEnd, Styles.marginRight16, Styles.marginBottom24]}
+                                        hitSlop={CONSTANTS.normalHitSlop}
+                                        onPress={() => _handleGoback()}>
+                                        <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.textAlignRight, Styles.textAlignFlexEnd, Styles.poppinsSemiBold, Styles.colorBlue]}>
+                                            Go back
+                                        </Text>
+                                        <View style={[Styles.borderBottomWidth1, Styles.Width59, Styles.positionAbsoluteRight, Styles.borderColorBlue]} />
+                                    </TouchableOpacity>
+
+                            }
 
                         </ScrollView>
 

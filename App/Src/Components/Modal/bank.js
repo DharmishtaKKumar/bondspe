@@ -72,6 +72,7 @@ export default function Bank(props) {
         props.onClose();
     }
 
+    //filtering the bank data
     function filterBankData(input) {
         const filterbank = data.filter(item =>
             item.name.toLowerCase().includes(input.toLowerCase())
@@ -87,18 +88,19 @@ export default function Bank(props) {
             visible={modalVisible}
             onRequestClose={() => _onClose()} >
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
-                enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
-                style={[Styles.flexOne, Styles.backgroundColorBlur]}
-                keyboardShouldPersistTaps={'always'}>
-
                 <TouchableWithoutFeedback onPress={() => _onClose()}>
                     <View style={[Styles.backgroundColorBlur, Styles.flexOne]} />
                 </TouchableWithoutFeedback>
 
+
+                <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+                enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
+                style={[Styles.flexOne, Styles.backgroundCoklorBlur]}
+                keyboardShouldPersistTaps={'always'}>
+
                 {/* name of the  dropdown and list*/}
-                <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur, ]}>
-                    <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.height502]}>
+                <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                    <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.height393]}>
 
                         <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16]}>
                             <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack, Styles.paddingTop4]}>
@@ -165,7 +167,7 @@ export default function Bank(props) {
                                     }}
                                     ListEmptyComponent={() => {
                                         return (
-                                            <View style={[Styles.alignItemsCenter, Styles.paddingTop86]}>
+                                            <View style={[Styles.alignItemsCenter,Styles.paddingTop16]}>
                                                 <EmptyScreen
                                                     image={require("../../../Assets/images/empty_screen.png")}
                                                     title={(searchQuery.length > 0) ? 'No result found' : 'Nothing in here'}
