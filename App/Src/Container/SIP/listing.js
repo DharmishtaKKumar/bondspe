@@ -61,8 +61,6 @@ export default function Listing() {
     const [footerLoaderCancel, setFooterLoaderCancelStatus] = useState(false);
     const [endReachedCancel, setEndReachedCancel] = useState(false);
 
-
-
     useEffect(() => {
         if (!pageLoading && executedPageNum > 0) {
             setPageLoadingStatus(true);

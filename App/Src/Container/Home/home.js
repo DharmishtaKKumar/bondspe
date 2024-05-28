@@ -223,7 +223,6 @@ export default function Home() {
                 // update kyc-status if it's not empty
                 if (Object.keys(kyc_data).length != 0) {
                     setKycData(kyc_data);
-                    console.log('kyc data', kycData, kyc_data);
                 };
 
                 // update notification-count to redux

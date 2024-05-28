@@ -333,8 +333,14 @@ export default function InvestmentSummary(props) {
     }
 
     function _handleInvestOtpModal(otp) {
-        setInvestOtp(otp);
-        setShowOtpModal(false);
+        if (selectedItem == 1) {
+            setInvestOtp(otp);
+            setShowOtpModal(false);
+        } else {
+            setShowOtpModal(false);
+            setOrderSuccessModalStatus(true);
+        }
+
     }
 
 

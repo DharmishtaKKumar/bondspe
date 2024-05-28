@@ -321,24 +321,30 @@ export default function InvestedGoalDetail(props) {
                                             bounces={false}
                                             renderItem={({ item, index }) => {
                                                 return (
-                                                    <View style={[Styles.row, Styles.flexOne, Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.alignItemsCenter]}>
-                                                        <View style={[Styles.flex45]}>
-                                                            <Text style={[Styles.fontSize12, Styles.lineHeight20, Styles.poppinsRegular, Styles.colorBlack]}>
-                                                                {item.scheme_name}
-                                                            </Text>
-                                                        </View>
-                                                        <View style={[Styles.flex30, Styles.alignItemsCenter, Styles.justifyCenter]}>
-                                                            <Text style={[Styles.fontSize12, Styles.lineHeight20, Styles.poppinsRegular, Styles.colorBlack]}>
-                                                                {item.allocation_text}
-                                                            </Text>
-                                                        </View>
-                                                        <View style={[Styles.flex30, Styles.alignItemsFlexEnd]}>
-                                                            <Text style={[Styles.fontSize12, Styles.lineHeight20, Styles.interMedium, Styles.colorBlack]}>
-                                                                {item.current_amount_text}
-                                                            </Text>
-                                                        </View>
+                                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                        onPress={() => navigation.navigate('fundDetail', {
+                                                            fundId: item.mf_id
+                                                        })}>
+                                                        <View style={[Styles.row, Styles.flexOne, Styles.paddingVertical8, Styles.paddingHorizontal16, Styles.alignItemsCenter]}>
 
-                                                    </View>
+                                                            <View style={[Styles.flex45]}>
+                                                                <Text style={[Styles.fontSize12, Styles.lineHeight20, Styles.poppinsRegular, Styles.colorBlack]}>
+                                                                    {item.scheme_name}
+                                                                </Text>
+                                                            </View>
+                                                            <View style={[Styles.flex30, Styles.alignItemsCenter, Styles.justifyCenter]}>
+                                                                <Text style={[Styles.fontSize12, Styles.lineHeight20, Styles.poppinsRegular, Styles.colorBlack]}>
+                                                                    {item.allocation_text}
+                                                                </Text>
+                                                            </View>
+                                                            <View style={[Styles.flex30, Styles.alignItemsFlexEnd]}>
+                                                                <Text style={[Styles.fontSize12, Styles.lineHeight20, Styles.interMedium, Styles.colorBlack]}>
+                                                                    {item.current_amount_text}
+                                                                </Text>
+                                                            </View>
+                                                        </View>
+                                                    </TouchableOpacity>
+
                                                 )
                                             }} />
                                     </View>
@@ -381,6 +387,6 @@ export default function InvestedGoalDetail(props) {
                         }
                     </>
             }
-        </SafeAreaView>
+        </SafeAreaView >
     )
 }

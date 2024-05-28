@@ -44,7 +44,7 @@ function Calculator(props) {
     const [sipReturnRate, setSipReturnRate] = useState(14.5);
     const [returnsPercentage, setReturnsPercentage] = useState(props.returnsPercent);
     const [returnYr, setReturnYr] = useState(props.returnYrData);
-    const [lumpsumReturnRate, setLumpsumReturnRate] = useState(10);
+    const [lumpsumReturnRate, setLumpsumReturnRate] = useState(14.5);
     const [stepSip, setStepSip] = useState(0);
     const [totalAmount, setTotalAmount] = useState(0);
     const [totalReturn, setTotalReturn] = useState(0);
@@ -588,15 +588,21 @@ function Calculator(props) {
                                     <View style={[Styles.Width35, Styles.backgroundColorLevenderMist, Styles.marginTop4, { height: (graphHeights.other_fund > 0) ? `${graphHeights.other_fund} %` : '20%' }]} />
                                 </View>
                             </View>
-                            <View style={[Styles.row, Styles.spaceAround, Styles.marginTop8]}>
-                                <View style={[ Styles.Width59]}>
+                            <View style={[Styles.row, Styles.spaceAround, Styles.paddingLeft8,Styles.marginTop8]}>
+                                <View style={[Styles.Wikdth59]}>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlue, Styles.textAlignCenter]}>
-                                        Alpha on Index
+                                        Alpha on
+                                    </Text>
+                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlue, Styles.textAlignCenter]}>
+                                        Index
                                     </Text>
                                 </View>
-                                <View style={[ Styles.Width59]}>
+                                <View style={[Styles.Widtjh59]}>
                                     <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLightBlack, Styles.textAlignCenter]}>
-                                        Other mutual funds
+                                        Other
+                                    </Text>
+                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLightBlack, Styles.textAlignCenter]}>
+                                        mutual funds
                                     </Text>
                                 </View>
                             </View>

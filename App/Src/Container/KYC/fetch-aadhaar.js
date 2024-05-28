@@ -152,7 +152,7 @@ export default function FetchAadhaar(props) {
             </ScrollView>
 
             {/* save and continue button */}
-            <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14, Styles.marginTop8]}>
+            <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14, Styles.marginTop8, (successMsg == false) && Styles.opacity50]}>
                 <PrimaryButton label={'Save & continue'}
                     loading={(successMsg == true) && apiLoading}
                     isDisabled={(successMsg == true) ? false : true}
