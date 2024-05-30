@@ -8,7 +8,7 @@
 */
 
 import React, { useState, useRef, useEffect } from 'react';
-import { View, KeyboardAvoidingView, ScrollView, Platform } from 'react-native';
+import { View, KeyboardAvoidingView, ScrollView, Platform, Text } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
@@ -18,11 +18,22 @@ import { useSelector } from 'react-redux';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { CustomHeader } from "../../Components/Header";
 import { Statusbar } from '../../Components/Banner';
-import { CustomTextInput } from '../../Components/FormElement';
+import { CustomTextInput, RadioGroup } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { Service } from '../../../Service';
 import { _getSignupProgress } from '../../../Helper';
+import { NRIWarningModal } from '../../Components/Modal';
 
+const RESIDING = [
+    {
+        id: 1,
+        label: 'Yes'
+    },
+    {
+        id: 2,
+        label: 'No'
+    },
+];
 
 export default function VerifyPan(props) {
 
@@ -41,6 +52,8 @@ export default function VerifyPan(props) {
     const [validInput, setValidInput] = useState(false);
     const [name, setName] = useState(CUSTOMER_NAME ? CUSTOMER_NAME : '');
     const [nameError, setNameError] = useState('');
+    const [selectedResiding, setSelectedResiding] = useState(1);
+    const [nriModal, setNriModal] = useState(false);
 
 
     // clear error message
@@ -109,13 +122,33 @@ export default function VerifyPan(props) {
         return status;
     };
 
+    // handle selected item 
+    function _handleSelectItem(data) {
+        setSelectedResiding(data);
+    }
+
+
+    //handle close modal
+    function _handleCloseModal() {
+        console.log('cnjkskn');
+        // setSelectedResiding(1);
+        setNriModal(false);
+    }
+
+    //handle the primary button
+    function _handleButton() {
+        setNriModal(false);
+        navigation.navigate('home');
+    }
+
     // API - check  kyc status 
     async function _checkKycStatus() {
         let is_get = false;
         let api = 'kyc/check-kyc-status';
         let params = {
             "pan": panNumber,
-            "name": name
+            "name": name,
+            "investor_type": selectedResiding,
         };
         try {
             let response = await Service(is_get, api, params);
@@ -124,15 +157,24 @@ export default function VerifyPan(props) {
                 setValidInput(true);
                 setPanNumberError('Your PAN is valid');
                 let update_signup_progress = await _getSignupProgress();
-
-                let emailVerified = update_signup_progress.data.kyc_data.is_email_verified;
-                if (emailVerified == true) {
-                    navigation.navigate('personalDetails', { status: response.data.is_kyc_compliant });
+                let nri_status = response.data.non_kyc_nri;
+                console.log('nri_status ==>', nri_status);
+                if (nri_status == true) {
+                    console.log('modal true');
+                    setNriModal(true)
                 } else {
-                    navigation.replace('kycSummary', {
-                        status: response.data.is_kyc_compliant,
-                        panNum: response.data.pan
-                    });
+                    let email_verified = update_signup_progress.data.kyc_data.is_email_verified;
+                    if (email_verified == true) {
+                        console.log('email verified ');
+                        navigation.navigate('personalDetails', { status: response.data.is_kyc_compliant });
+                    } else if (email_verified == false) {
+                        console.log('kyc summary');
+                        navigation.replace('kycSummary', {
+                            status: response.data.is_kyc_compliant,
+                            panNum: response.data.pan
+                        });
+                    }
+
                 }
 
             } else if (response.status_code == 400) {
@@ -195,30 +237,41 @@ export default function VerifyPan(props) {
                                 setPanNumber(value);
                             }} />
 
-                        <CustomTextInput id={'name'}
-                            label={'Name on PAN'}
-                            placeholder={'John Doe'}
-                            value={name}
-                            autoCapitalize='words'
-                            focusId={focusId}
-                            editable={true}
-                            inputRef={nameRef}
-                            placeholderTextColor={COLORS.LAVENDER_GREY}
-                            returnKeyType={'next'}
-                            keyboardType={'default'}
-                            secureTextEntry={false}
-                            autoCompleteType={'off'}
-                            selectionColor={COLORS.GREY}
-                            error={nameError}
-                            maxLength={null}
-                            onFocus={() => _onFocusAnimation('name')}
-                            onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => { !isKycComplaint && fatherNameRef.current.focus() }}
-                            onChangeText={value => {
-                                setName(value);
-                            }} />
-                    </View>
+                        <View style={[Styles.marginTopMinus8]}>
+                            <CustomTextInput id={'name'}
+                                label={'Name on PAN'}
+                                placeholder={'John Doe'}
+                                value={name}
+                                autoCapitalize='words'
+                                focusId={focusId}
+                                editable={true}
+                                inputRef={nameRef}
+                                placeholderTextColor={COLORS.LAVENDER_GREY}
+                                returnKeyType={'next'}
+                                keyboardType={'default'}
+                                secureTextEntry={false}
+                                autoCompleteType={'off'}
+                                selectionColor={COLORS.GREY}
+                                error={nameError}
+                                maxLength={null}
+                                onFocus={() => _onFocusAnimation('name')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => { !isKycComplaint && fatherNameRef.current.focus() }}
+                                onChangeText={value => {
+                                    setName(value);
+                                }} />
+                        </View>
 
+                    </View>
+                    <View style={[Styles.marginTopMinus8]}>
+                        <RadioGroup
+                            data={RESIDING}
+                            type={2}
+                            label={"Are you a NRI investor?"}
+                            addMargin={true}
+                            selectedItem={selectedResiding}
+                            onSelectItem={_handleSelectItem} />
+                    </View>
                 </ScrollView>
 
                 {/* get otp button */}
@@ -229,6 +282,13 @@ export default function VerifyPan(props) {
                         onPress={_handleVerifyPan} />
                 </View>
             </KeyboardAvoidingView>
+
+            {
+                (nriModal == true) &&
+                <NRIWarningModal show={nriModal}
+                    onClose={() => _handleCloseModal()}
+                    onPress={_handleButton} />
+            }
         </SafeAreaView>
     )
 }

@@ -40,12 +40,13 @@ import HowItWorksModal from "./how-it-works";
 import FirstInvestmentModal from "./first-investment";
 import Bank from "./bank";
 import BankBranch from "./bank-branch";
+import NRIWarningModal from "./nri-warning";
 
 export {
     WelcomeModal, AMCFilterModal, FundSortModal, FundMangerModal, SIPDatesModal, OrderStatusModal,
     CustomCalender, OrderFilterModal, IndexFundModal, HoldingsFilterModal, Occupation, IncomeSource, Country, State, AddressProof
     , AccountProof, RelationModal, KYCStatusModal, TaxProofModal, VerifyOTPModal, PortfolioModal, ExternalFundOtp, BasketInfoModal,
     CancelSIPModal, CalculateCorpusModal, EditGoalModal, ManageEmailModal, LogoutModal, ImageSelector, DigiLockerModal, HowItWorksModal,
-    FirstInvestmentModal, Bank, BankBranch
+    FirstInvestmentModal, Bank, BankBranch, NRIWarningModal
 }
 
