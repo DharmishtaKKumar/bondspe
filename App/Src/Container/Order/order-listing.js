@@ -244,10 +244,10 @@ export default function OrdersListing(props) {
                 label={"Orders"} />
 
             {/* investment type tab */}
-            <View>
+            <View style={[ Styles.height72]}>
                 <CustomTab data={TAB}
                     spaceAround={true}
-                    type={2}
+                    // type={2}
                     selectedTab={selectedTab}
                     onPress={_handleSelectTab} />
             </View>
@@ -261,7 +261,7 @@ export default function OrdersListing(props) {
                     :
                     <Fragment>
 
-                        <View style={[Styles.paddingTop32, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween, Styles.paddingBottom4]}>
+                        <View style={[Styles.paddingTop8, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween, Styles.paddingBottom4]}>
                             <Text style={[Styles.fontSize16, Styles.paddingTop2, Styles.poppinsMedium, Styles.lineHeight25, Styles.colorBlack]}>
                                 Recent orders{ }
                             </Text>

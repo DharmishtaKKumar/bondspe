@@ -168,7 +168,7 @@ export default function Support(props) {
                     label={"Support"} />
             </View>
 
-            <View>
+            <View style={[ Styles.height72]}>
                 <CustomTab data={SUPPORTTAB}
                     selectedTab={selectedTab}
                     spaceAround={true}
@@ -179,13 +179,14 @@ export default function Support(props) {
                 overScrollMode={'never'}
                 showsVerticalScrollIndicator={false}
                 contentContainerStyle={[Styles.flexGrowOne]}>
+                    
                 {
                     (pageLoading) ?
                         <View style={[Styles.flexGrowOne]}>
                             <ActivityIndicators />
                         </View>
                         :
-                        <View style={[Styles.paddingTop16]}>
+                        <View style={[Styles.marginTopMinus4]}>
                             {
                                 (selectedTab == 0) ?
                                     <View>
@@ -230,7 +231,7 @@ export default function Support(props) {
                                             keyExtractor={(item, i) => `key-${i}`}
                                             onEndReachedThreshold={0.01}
                                             onEndReached={() => {
-                                                _handlePagination();
+                                      ~          _handlePagination();
                                             }}
                                             renderItem={({ item }) => {
                                                 return (

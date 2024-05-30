@@ -973,7 +973,7 @@ export default function InvestmentSummary(props) {
                                         onPress={_handleSelectTab} />
 
                                     {/* sip/lumpsum input */}
-                                    <View style={[Styles.marginTop24, Styles.paddingHorizontal16]}>
+                                    <View style={[Styles.marginkTop24, Styles.marginTopMinus8, Styles.paddingHorizontal16]}>
                                         {
                                             (selectedTab == 0) ? // SIP
                                                 <AmountTextInput id={'sip'}

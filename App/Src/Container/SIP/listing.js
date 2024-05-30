@@ -337,8 +337,9 @@ export default function Listing() {
                 label={"Manage SIP"} />
 
             {/* custom tab */}
-            <View>
+            <View style={[ Styles.height72]}>
                 <CustomTab data={TAB_DATA}
+                 spaceAround={true}
                     selectedTab={selectedTabs}
                     onPress={_handleSelectTab} />
             </View>
@@ -349,7 +350,7 @@ export default function Listing() {
                             size={CONSTANTS.Width24} />
                     </View>
                     :
-                    <View style={[Styles.flexGrowOne, Styles.paddingTop16]}>
+                    <View style={[Styles.flexGrowOne, Styles.marginTopMinus4]}>
                         {
                             (selectedTabs == 0) ?
                                 // active sip list

@@ -74,14 +74,14 @@ export default function FirstInvestmentModal(props) {
                 <View style={[Styles.backgroundColorWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24]}>
 
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
-                        <View style={[Styles.paddingTop16, Styles.paddingBottom8]}>
+                        <View style={[Styles.paddingTop16, Styles.paddingBottom8, Styles.width290 , Styles.backgroundColorDarkerGreen]}>
                             <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack]}>
                                 Let’s start your first investment
                             </Text>
                         </View>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                             onPress={() => _goBack(true)}
-                            style={[Styles.borderRadius16, Styles.row, Styles.paddingLeft2]}>
+                            style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorBlue, Styles.marginRight24]}>
                             <Icon name={'close'}
                                 size={CONSTANTS.Width20}
                                 style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.colorBlack, Styles.borderRadius20, Styles.padding6]} />

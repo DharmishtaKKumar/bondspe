@@ -330,11 +330,11 @@ function Calculator(props) {
             <View style={[(props.type != 3) && [Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.marginHorizontal16]]} >
 
                 {/* custom tab bar */}
-                <CustomTab data={TAB_DATA}
-                    selectedTab={selectTabRef.current}
-                    onPress={_handleSelectTab} />
+                    <CustomTab data={TAB_DATA}
+                        selectedTab={selectTabRef.current}
+                        onPress={_handleSelectTab} />
 
-                <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
+                <View style={[Styles.paddingHorizontal16, Styles.marginTolp24]}>
 
                     {/* sip input */}
                     <AmountTextInput id={(selectedTab == 0) ? 'sip' : 'lumpsum'}
@@ -588,7 +588,7 @@ function Calculator(props) {
                                     <View style={[Styles.Width35, Styles.backgroundColorLevenderMist, Styles.marginTop4, { height: (graphHeights.other_fund > 0) ? `${graphHeights.other_fund} %` : '20%' }]} />
                                 </View>
                             </View>
-                            <View style={[Styles.row, Styles.spaceAround, Styles.paddingLeft8,Styles.marginTop8]}>
+                            <View style={[Styles.row, Styles.spaceAround, Styles.paddingLeft8, Styles.marginTop8]}>
                                 <View style={[Styles.Wikdth59]}>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlue, Styles.textAlignCenter]}>
                                         Alpha on
