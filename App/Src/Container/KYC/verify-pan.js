@@ -232,7 +232,7 @@ export default function VerifyPan(props) {
 
                         <View style={[Styles.marginTopMinus8]}>
                             <CustomTextInput id={'name'}
-                                label={'Name on PAN'}
+                                label={'Name on PAN*'}
                                 placeholder={'John Doe'}
                                 value={name}
                                 autoCapitalize='words'
@@ -260,7 +260,7 @@ export default function VerifyPan(props) {
                         <RadioGroup
                             data={RESIDING}
                             type={2}
-                            label={"Are you a NRI investor?"}
+                            label={"Are you NRI investor?*"}
                             addMargin={true}
                             selectedItem={selectedResiding}
                             onSelectItem={_handleSelectItem} />
