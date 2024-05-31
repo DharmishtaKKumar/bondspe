@@ -7,10 +7,10 @@
 */
 
 import React, { useState, memo } from "react";
-import { View, Text, Modal, TouchableWithoutFeedback, Linking, TouchableOpacity } from "react-native";
+import { View, Text, Modal, TouchableWithoutFeedback, Linking } from "react-native";
 
 // manual import
-import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { Styles } from "../../../Theme";
 import { PrimaryButton } from "../Button";
 
 export default function NRIWarningModal(props) {
@@ -46,7 +46,7 @@ export default function NRIWarningModal(props) {
                         <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlack, Styles.textAlignCenter]}>
                             Unfortunately, you can’t open an investment account with us since the regular has not started accepting NRI non-KYC users online. For more information, please contact our support at{' '}
                             <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlue]}
-                                onPress={() => Linking.openURL('https://indexfundssahihai.com/')}>
+                                onPress={() => Linking.openURL('help@indexfundssahihai.com')}>
                                 help@indexfundssahihai.com
                             </Text>
                         </Text>
@@ -54,7 +54,7 @@ export default function NRIWarningModal(props) {
 
                     <View style={[Styles.paddingTop32]}>
                         <PrimaryButton
-                            label={'View home'}
+                            label={'View Home'}
                             onPress={_handlePrimaryButton} />
                     </View>
                 </View>
