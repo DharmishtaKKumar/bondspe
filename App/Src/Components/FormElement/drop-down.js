@@ -12,7 +12,7 @@ import { View, Text, TouchableOpacity, TextInput } from "react-native";
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { Country, IncomeSource, Occupation, State, AddressProof, AccountProof, TaxProofModal, CancelSIPModal, Bank, BankBranch } from "../Modal";
+import { Country, IncomeSource, Occupation, State, AddressProof, AccountProof, TaxProofModal, CancelSIPModal, Bank, BankBranch, FamilyList } from "../Modal";
 
 export default function Dropdown(props) {
 
@@ -33,6 +33,8 @@ export default function Dropdown(props) {
     const [selectedId, setSelectedId] = useState(null);
     const [bankNameId, setBankNameId] = useState(null);
     const [branchNameId, setBankBranchId] = useState(null);
+    const [familyId, setFamilyId] = useState(null);
+    const [familyNameId, setFamilyNameId] = useState(null);
 
     // initial data
     useEffect(() => {
@@ -89,6 +91,9 @@ export default function Dropdown(props) {
         } else if (props.type == 'branchName') {
             setBankBranchId(props.selectedId);
             setValue(props.selectedName);
+        } else if (props.type == 'family') {
+            setFamilyId(props.selectedId);
+            setValue(props.selectedName);
         }
     }, [props.selectedId]);
 
@@ -97,6 +102,7 @@ export default function Dropdown(props) {
 
     // handle dropdown modal
     const _handleModal = (status) => {
+        console.log('ndcjksdncsdk', status);
         setShowModal(status);
         // new block
         if (props.updateModalStatus != undefined) {
@@ -110,7 +116,7 @@ export default function Dropdown(props) {
     }
 
     // handle dropdown
-    const _handleDropdowns = (status, id, name, ) => {
+    const _handleDropdowns = (status, id, name,) => {
         setValue(name);
         props.onSelect(status, id, name);
     }
@@ -232,7 +238,14 @@ export default function Dropdown(props) {
                                                                             onClose={() => _closeModal(false)}
                                                                             onSelect={_handleDropdowns} />
                                                                         :
-                                                                        null
+                                                                        (props.type == 'family') ?
+                                                                            <FamilyList show={showModal}
+                                                                                data={data}
+                                                                                selectedId={familyId}
+                                                                                onClose={() => _closeModal(false)}
+                                                                                onSelect={_handleDropdowns} />
+                                                                            :
+                                                                            null
                         )
 
                     }

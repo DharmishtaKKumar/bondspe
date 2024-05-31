@@ -15,10 +15,11 @@ import { Service } from "../../../Service";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { CustomHeader, CustomTab } from "../../Components/Header";
 import { OrderCard } from "../../Components/Cards";
-import { OrderFilterModal } from "../../Components/Modal";
+import { OrderFilterModal, PortfolioModal } from "../../Components/Modal";
 import { Statusbar } from "../../Components/Banner";
 import { EmptyScreen } from "../../Components/EmptyScreen";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
+import { Dropdown } from "../../Components/FormElement";
 
 // tab data
 const TAB = [{
@@ -32,6 +33,18 @@ const TAB = [{
     label: 'Funds'
 }];
 
+
+// portfolio filter
+const PORTFOLIO_FILTER = [
+    {
+        id: 1,
+        name: 'Your Investment'
+    },
+    {
+        id: 2,
+        name: 'External Investment'
+    },
+];
 
 export default function OrdersListing(props) {
 
@@ -54,6 +67,10 @@ export default function OrdersListing(props) {
     const [endReached, setEndReached] = useState(false);
     const [paymentStatus, setPaymentStatus] = useState([]);
     const [orderTypes, setOrderTypes] = useState([]);
+
+    const [portfolioModalVisible, setPortfolioModalVisible] = useState(false);
+    const [activeName, setActiveName] = useState(PORTFOLIO_FILTER[0].name);
+    const [selectedId, setSelectedId] = useState(1);
 
     useEffect(() => {
         setPageLoadingStatus(true);
@@ -147,6 +164,25 @@ export default function OrdersListing(props) {
                 setPageNum(pageNum + 1);
             }
         }
+    }
+
+    const _handleInvestmentFilter = (status) => {
+        setPortfolioModalVisible(status);
+    }
+
+    const _portfolioClose = () => {
+        setPortfolioModalVisible(false);
+    }
+
+
+    const _handleSelection = (item) => {
+        setActiveName(item.name);
+        // setSelectedId(item.id);
+        // setPortfolioModalVisible(false);
+    }
+
+    function _handleDropdown(data, status, type) {
+        console.log('dcbsdknjcnds', data);
     }
 
     // API : get order-List
@@ -244,7 +280,7 @@ export default function OrdersListing(props) {
                 label={"Orders"} />
 
             {/* investment type tab */}
-            <View style={[ Styles.height72]}>
+            <View style={[Styles.height72]}>
                 <CustomTab data={TAB}
                     spaceAround={true}
                     // type={2}
@@ -261,24 +297,33 @@ export default function OrdersListing(props) {
                     :
                     <Fragment>
 
-                        <View style={[Styles.paddingTop8, Styles.paddingHorizontal16, Styles.row, Styles.spaceBetween, Styles.paddingBottom4]}>
+                        <View style={[Styles.paddingTop8, Styles.paddingHorizontal16, Styles.row, Styles.spacelBetween, Styles.paddingBottom4]}>
                             <Text style={[Styles.fontSize16, Styles.paddingTop2, Styles.poppinsMedium, Styles.lineHeight25, Styles.colorBlack]}>
-                                Recent orders{ }
+                                Recent orders of:{ }
                             </Text>
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => _closeFilterModal(true)}
-                                disabled={loader}
-                                style={[Styles.borderRadius16, Styles.row, Styles.alignItemsCenter, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4]}>
-                                <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
-                                    Filter
-                                </Text>
-                                <Icon name={'child-arrow'}
-                                    color={COLORS.LIVER}
-                                    size={CONSTANTS.Width24} />
-                            </TouchableOpacity>
+                            {/* <Text onPress={() => _handleInvestmentFilter(true)}>
+                                {activeName}
+                            </Text> */}
+                             <Dropdown label={activeName}
+                                            type={'family'}
+                                            data={PORTFOLIO_FILTER}
+                                            placeholder={'Select'}
+                                            // selectedId={selectedBankId}
+                                            // error={bankError}
+                                            onSelect={(data, status) => _handleDropdown(data, status, 1)} />
                         </View>
 
-
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={() => _closeFilterModal(true)}
+                            disabled={loader}
+                            style={[Styles.borderRadius16, Styles.row, Styles.alignItemsCenter, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4, Styles.positionAbsoluteRight, Styles.marginTop176, Styles.marginRight16]}>
+                            <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
+                                Filter
+                            </Text>
+                            <Icon name={'child-arrow'}
+                                color={COLORS.LIVER}
+                                size={CONSTANTS.Width24} />
+                        </TouchableOpacity>
 
                         {
                             (pageLoading) ?
@@ -294,7 +339,7 @@ export default function OrdersListing(props) {
                                                 bounces={false}
                                                 showsHorizontalScrollIndicator={false}
                                                 showsVerticalScrollIndicator={false}
-                                                style={[Styles.flexOne, Styles.paddingTop16]}
+                                                style={[Styles.flexOne, Styles.paddingTop32]}
                                                 contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
                                                 initialNumToRender={3}
                                                 overScrollMode="never"
@@ -439,6 +484,9 @@ export default function OrdersListing(props) {
                     onClose={() => _closeFilterModal(false)}
                     onChangeFilter={_handleChangeFilter} />
             }
+
+
+           
         </SafeAreaView>
     )
 }

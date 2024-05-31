@@ -915,6 +915,9 @@ export default StyleSheet.create({
 	marginTop136: {
 		marginTop: CONSTANTS.Width136
 	},
+	marginTop176: {
+		marginTop: CONSTANTS.Width176
+	},
 	marginTop478: {
 		marginTop: CONSTANTS.Width478
 	},
