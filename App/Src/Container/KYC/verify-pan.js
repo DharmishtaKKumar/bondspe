@@ -146,7 +146,7 @@ export default function VerifyPan(props) {
         let params = {
             "pan": panNumber,
             "name": name,
-            "investor_type": selectedResiding,
+            "investor_type": selectedResiding == 1 ? 2 : 1,
         };
         try {
             let response = await Service(is_get, api, params);
@@ -155,7 +155,7 @@ export default function VerifyPan(props) {
             if (response.status_code == 200) {
                 setValidInput(true);
                 let update_signup_progress = await _getSignupProgress();
-                
+
                 let nri_status = response.data.non_kyc_nri;
                 if (nri_status == true) {
                     setNriModal(true);
@@ -260,7 +260,7 @@ export default function VerifyPan(props) {
                         <RadioGroup
                             data={RESIDING}
                             type={2}
-                            label={"Are you NRI investor?*"}
+                            label={"Are you a NRI investor?*"}
                             addMargin={true}
                             selectedItem={selectedResiding}
                             onSelectItem={_handleSelectItem} />

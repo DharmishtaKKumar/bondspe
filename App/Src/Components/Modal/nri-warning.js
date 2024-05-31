@@ -7,7 +7,7 @@
 */
 
 import React, { useState, memo } from "react";
-import { View, Text, Modal, TouchableWithoutFeedback, Linking } from "react-native";
+import { View, Text, Modal, TouchableWithoutFeedback, Linking, ImageBackground } from "react-native";
 
 // manual import
 import { Styles } from "../../../Theme";
@@ -37,7 +37,10 @@ export default function NRIWarningModal(props) {
             </TouchableWithoutFeedback>
 
             <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur, Styles.maxHeightFull70]}>
-                <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
+                <View style={[Styles.backgroundColorWhite,  Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
+                <ImageBackground source={require("../../../Assets/images/nri_bg.png")}
+                imageStyle={[Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}
+                style={[Styles.padding24]}>
                     <Text style={[Styles.fontSize20, Styles.lineHeight32, Styles.poppinsSemiBold, Styles.colorBlack, Styles.textAlignCenter]}>
                         Account opening is restricted for NRI Non-KYC users
                     </Text>
@@ -57,8 +60,10 @@ export default function NRIWarningModal(props) {
                             label={'View Home'}
                             onPress={_handlePrimaryButton} />
                     </View>
+                </ImageBackground>
                 </View>
-            </View >
+            </View>
+
         </Modal >
     )
 }
