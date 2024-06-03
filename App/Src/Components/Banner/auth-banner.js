@@ -3,7 +3,7 @@
     File: auth-banner.js
     Description:  auth banner component
     Author URI : https://evoqins.com
-    Integration: NA 
+    Integration: NA
     Version: V1.1
 */
 
