@@ -73,12 +73,15 @@ export default function ManageFamily() {
             <CustomHeader type={1}
                 label={"Manage family"} />
 
-            <View style={[]}>
+
+            <View style={[ Styles.height72]}>
                 <CustomTab data={TAB_DATA}
-                // selectedTab={selectedTab}
-                // onPress={_handleSelectTab} 
-                />
+                    spaceAround={true}
+                    // selectedTab={selectedTab}
+                    // onPress={_handleSelectTab} 
+                    />
             </View>
+
 
             <ScrollView bounces={false}
                 overScrollMode={'never'}

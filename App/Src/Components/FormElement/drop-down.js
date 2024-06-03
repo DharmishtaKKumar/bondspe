@@ -33,8 +33,8 @@ export default function Dropdown(props) {
     const [selectedId, setSelectedId] = useState(null);
     const [bankNameId, setBankNameId] = useState(null);
     const [branchNameId, setBankBranchId] = useState(null);
-    const [familyId, setFamilyId] = useState(null);
-    const [familyNameId, setFamilyNameId] = useState(null);
+    // const [familyId, setFamilyId] = useState(null);
+    // const [familyNameId, setFamilyNameId] = useState(null);
 
     // initial data
     useEffect(() => {
@@ -91,10 +91,11 @@ export default function Dropdown(props) {
         } else if (props.type == 'branchName') {
             setBankBranchId(props.selectedId);
             setValue(props.selectedName);
-        } else if (props.type == 'family') {
-            setFamilyId(props.selectedId);
-            setValue(props.selectedName);
-        }
+        } 
+        // else if (props.type == 'family') {
+        //     setFamilyId(props.selectedId);
+        //     setValue(props.selectedName);
+        // }
     }, [props.selectedId]);
 
 
@@ -238,13 +239,13 @@ export default function Dropdown(props) {
                                                                             onClose={() => _closeModal(false)}
                                                                             onSelect={_handleDropdowns} />
                                                                         :
-                                                                        (props.type == 'family') ?
-                                                                            <FamilyList show={showModal}
-                                                                                data={data}
-                                                                                selectedId={familyId}
-                                                                                onClose={() => _closeModal(false)}
-                                                                                onSelect={_handleDropdowns} />
-                                                                            :
+                                                                        // (props.type == 'family') ?
+                                                                        //     <FamilyList show={showModal}
+                                                                        //         data={data}
+                                                                        //         selectedId={familyId}
+                                                                        //         onClose={() => _closeModal(false)}
+                                                                        //         onSelect={_handleDropdowns} />
+                                                                        //     :
                                                                             null
                         )
 

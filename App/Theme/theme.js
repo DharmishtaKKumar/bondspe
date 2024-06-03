@@ -922,6 +922,9 @@ export default StyleSheet.create({
 	marginTop176: {
 		...BASE.marginTop176
 	},
+	marginTop200: {
+		...BASE.marginTop200
+	},
 	marginTop478: {
 		...BASE.marginTop478
 	},

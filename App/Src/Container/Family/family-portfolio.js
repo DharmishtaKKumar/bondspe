@@ -319,7 +319,7 @@ export default function FamilyPortfolio(props) {
                 label={data.name} />
 
             {/* tab elements */}
-            <View style={[Styles.marginTopMinus8]}>
+            <View style={[Styles.height72]}>
                 <CustomTab data={TAB_DATA}
                     spaceAround={true}
                     selectedTab={selectedTab}
@@ -333,7 +333,7 @@ export default function FamilyPortfolio(props) {
                 style={[Styles.flexOne]}
                 showsVerticalScrollIndicator={false}>
 
-                <View style={[Styles.flexGrowOne, Styles.paddingTop32]}>
+                <View style={[Styles.flexGrowOne, Styles.paddingTop8]}>
                     {
                         (selectedTab == 0) ?
                             // investment tab
