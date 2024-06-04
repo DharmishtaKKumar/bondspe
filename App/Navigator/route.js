@@ -777,12 +777,12 @@ function SingIn() {
 
 
 export default function App() {
-    // Sentry.init({
-    //     dsn: "https://989e3178b9dcef3bdbc6c0f53eeb3bcd@o302461.ingest.sentry.io/4506578570510336",
-    //     // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
-    //     // We recommend adjusting this value in production.
-    //     tracesSampleRate: 1.0,
-    // });
+    Sentry.init({
+        dsn: "https://989e3178b9dcef3bdbc6c0f53eeb3bcd@o302461.ingest.sentry.io/4506578570510336",
+        // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
+        // We recommend adjusting this value in production.
+        tracesSampleRate: 1.0,
+    });
     const [state, dispatch] = React.useReducer(
         (prevState, action) => {
             // console.log('k ==>', action.type, action.unlock, action.token, action)
