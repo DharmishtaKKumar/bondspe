@@ -133,7 +133,7 @@ function* _generalInfo(data) {
 
 //account opening status
 function* _accountOpening(data) {
-    console.log('data ===>', data);
+    console.log('data ===>');
     try {
         yield put({
             type: 'ACCOUNT_MODAL_STATUS',
