@@ -1,13 +1,14 @@
 // Initial State
 const initialState = {
-   USER_DATA: {},
-   USER_TOKEN: null,
-   REFRESH_TOKEN: null,
-   NOTIFICATION_COUNT: null,
-   QUIZ_DATA: [],
-   COUNTRY_LIST: [],
-   USER_KYC_DATA: {},
-   SIGNUP_PROGRESS_DATA:{}
+    USER_DATA: {},
+    USER_TOKEN: null,
+    REFRESH_TOKEN: null,
+    NOTIFICATION_COUNT: null,
+    QUIZ_DATA: [],
+    COUNTRY_LIST: [],
+    USER_KYC_DATA: {},
+    SIGNUP_PROGRESS_DATA: {},
+    ACCOUNT_STATUS: false
 };
 
 // Redux: Reducer
@@ -34,19 +35,19 @@ const Reducer = (state = initialState, action) => {
             };
         }
         case 'NOTIFICATION': {
-            return { 
+            return {
                 ...state,
                 NOTIFICATION_COUNT: action.payload
             };
         }
         case 'RISK_PROFILLING': {
-            return { 
+            return {
                 ...state,
                 QUIZ_DATA: action.payload
             };
         }
         case 'UPDATE_COUNTRY_DATA': {
-            return { 
+            return {
                 ...state,
                 COUNTRY_LIST: action.payload
             };
@@ -62,6 +63,12 @@ const Reducer = (state = initialState, action) => {
                 ...state,
                 SIGNUP_PROGRESS_DATA: action.data
             }
+        }
+        case 'ACCOUNT_MODAL_STATUS': {
+            return {
+                ...state,
+                ACCOUNT_STATUS: action.data
+            };
         }
         default: {
             return state;

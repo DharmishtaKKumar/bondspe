@@ -128,7 +128,7 @@ export default function ConfigurePin(props) {
         } else {
             setConfirmPin('');
         }
-  
+
     }
 
 
@@ -162,7 +162,7 @@ export default function ConfigurePin(props) {
 
         try {
             let response = await Service(get, api, params, authToken);
-
+            console.log('set pin===>', JSON.stringify(response));
             if (response.status_code == 200) {
                 try {
                     let refresh_token = refreshToken;

@@ -49,7 +49,7 @@ export default function NRIWarningModal(props) {
                         <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlack, Styles.textAlignCenter]}>
                             Unfortunately, you can’t open an investment account with us since the regular has not started accepting NRI non-KYC users online. For more information, please contact our support at{' '}
                             <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlue]}
-                                onPress={() => Linking.openURL('help@indexfundssahihai.com')}>
+                                onPress={() => Linking.openURL('mailto:help@indexfundssahihai.com')}>
                                 help@indexfundssahihai.com
                             </Text>
                         </Text>

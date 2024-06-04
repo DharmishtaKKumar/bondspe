@@ -67,7 +67,6 @@ export default function Bank(props) {
 
     // handle selected item
     const _handleSelect = (item) => {
-        Keyboard.dismiss();
         props.onSelect(item.id, true, item.name);
         props.onClose();
     }
@@ -88,12 +87,12 @@ export default function Bank(props) {
             visible={modalVisible}
             onRequestClose={() => _onClose()} >
 
-                <TouchableWithoutFeedback onPress={() => _onClose()}>
-                    <View style={[Styles.backgroundColorBlur, Styles.flexOne]} />
-                </TouchableWithoutFeedback>
+            <TouchableWithoutFeedback onPress={() => _onClose()}>
+                <View style={[Styles.backgroundColorBlur, Styles.flexOne]} />
+            </TouchableWithoutFeedback>
 
 
-                <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
                 style={[Styles.flexOne, Styles.backgroundCoklorBlur]}
                 keyboardShouldPersistTaps={'always'}>
@@ -139,35 +138,35 @@ export default function Bank(props) {
                                     bounces={false}
                                     style={[Styles.marginTop64]}
                                     overScrollMode={'never'}
+                                    keyboardShouldPersistTaps={'always'}
                                     showsVerticalScrollIndicator={false}
                                     keyExtractor={(item, i) => `key-${i}`}
                                     renderItem={({ item, index }) => {
                                         return (
                                             //  selection of item
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    style={[Styles.row, Styles.alignItemsCenter, Styles.paddingBottom14]}
+                                                    onPress={() => _handleSelect(item)}>
+                                                    {
+                                                        (item.id == selectedId) &&
+                                                        <Icon name={'tick'}
+                                                            size={CONSTANTS.Width12}
+                                                            style={[Styles.paddingTop8, Styles.colorBlue]}
+                                                        />
+                                                    }
+                                                    <View style={[Styles.paddingTop6]}>
+                                                        <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.paddingHorizontal16, item.id == selectedId ? [Styles.colorBlue, Styles.poppinsSemiBold] : [Styles.colorLiteLightGrey, Styles.poppinsRegular, Styles.paddingLeft32]]}>
+                                                            {item.name}
+                                                        </Text>
+                                                    </View>
 
-                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                style={[Styles.row, Styles.alignItemsCenter, Styles.paddingBottom14]}
-                                                onPress={() => _handleSelect(item)}>
-                                                {
-                                                    (item.id == selectedId) &&
-                                                    <Icon name={'tick'}
-                                                        size={CONSTANTS.Width12}
-                                                        style={[Styles.paddingTop8, Styles.colorBlue]}
-                                                    />
-                                                }
-                                                <View style={[Styles.paddingTop6]}>
-                                                    <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.paddingHorizontal16, item.id == selectedId ? [Styles.colorBlue, Styles.poppinsSemiBold] : [Styles.colorLiteLightGrey, Styles.poppinsRegular, Styles.paddingLeft32]]}>
-                                                        {item.name}
-                                                    </Text>
-                                                </View>
-
-                                            </TouchableOpacity>
+                                                </TouchableOpacity>
 
                                         )
                                     }}
                                     ListEmptyComponent={() => {
                                         return (
-                                            <View style={[Styles.alignItemsCenter,Styles.paddingTop16]}>
+                                            <View style={[Styles.alignItemsCenter, Styles.paddingTop16]}>
                                                 <EmptyScreen
                                                     image={require("../../../Assets/images/empty_screen.png")}
                                                     title={(searchQuery.length > 0) ? 'No result found' : 'Nothing in here'}

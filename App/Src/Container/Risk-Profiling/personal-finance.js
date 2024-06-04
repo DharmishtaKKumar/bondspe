@@ -284,6 +284,7 @@ export default function PersonalFinance() {
 
                             {
                                 questionData[0].questions.map((item, index) => {
+                                    console.log('item ===.', item);
                                     let serial_no = index + 1;
                                     let selected_item = -1;
                                     let selected_index = selectedAnswers.findIndex((selected_item) => selected_item?.question_id == item?.question_id);
@@ -328,8 +329,8 @@ export default function PersonalFinance() {
                                                         extraFrontLine={true}
                                                         sliderLength={CONSTANTS.Width298}
                                                         showMinMaxLabel={true}
-                                                        minSuffices={'Yr'}
-                                                        maxSuffices={'Yrs'}
+                                                        minSuffices={` ${item.config.singular_postfix}`}
+                                                        maxSuffices={` ${item.config.plural_postfix}`}
                                                         step={1}
                                                         onValuesChange={(value) => _handleSlider(value, item.question_id, item.config.min_max.config)}
                                                         onValueVaries={(value) => _handleChangeValue(value)} />

@@ -261,8 +261,8 @@ export default function CalculateCorpusModal(props) {
                                                     sliderLength={CONSTANTS.Width298}
                                                     showMinMaxLabel={true}
                                                     extraFrontLine={true}
-                                                    minSuffices={'Yr'}
-                                                    maxSuffices={'Yrs'}
+                                                    minSuffices={' Yr'}
+                                                    maxSuffices={' Yrs'}
                                                     step={1}
                                                     type={2}
                                                     onValuesChange={(value) => _handleSlider(value, 2)}

@@ -21,7 +21,7 @@ import { OneSignal } from 'react-native-onesignal';
 import { Store } from '../../../Store';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { SectionTitle } from '../../Components/FormElement';
-import { WelcomeModal, IndexFundModal, HowItWorksModal } from '../../Components/Modal';
+import { WelcomeModal, IndexFundModal, HowItWorksModal, AccountOpeningModal } from '../../Components/Modal';
 import { FundCard, GoalCard, MfCard, KYCCard, InvestmentSummaryCard, KYCStatusCard, ImportFundCard } from '../../Components/Cards';
 import { HomeBanner, Statusbar } from '../../Components/Banner';
 import { TabHeader } from '../../Components/Header';
@@ -34,6 +34,9 @@ export default function Home() {
 
     //useSelector variable
     const NOTIFICATION_COUNT = useSelector((state) => state.Reducer.NOTIFICATION_COUNT ? state.Reducer.NOTIFICATION_COUNT : null);
+
+    const ACCOUNT_MODAL_STATUS = useSelector((state) => state.Reducer.ACCOUNT_MODAL_STATUS)
+    console.log('ACCOUNT_OPENING ===>', ACCOUNT_MODAL_STATUS);
 
     // navigation variable
     const navigation = useNavigation();
@@ -56,6 +59,7 @@ export default function Home() {
     const [basketData, setBasketData] = useState([]); // basket data
     const [investmentData, setInvestmentData] = useState(); // investment data
     const [howItWorkModal, setHowItWorkModal] = useState(false);
+    const [accountModal, setAccountModal] = useState(false);
 
 
     // Callback  - initial_callback on screen_focused
@@ -89,6 +93,15 @@ export default function Home() {
             }
         });
         return unsubscribe;
+    }, []);
+
+
+    useEffect(() => {
+        // let auth_config = await EncryptedStorage.getItem('@AUTH_CONFIGURED');
+        // if (auth_config == null)
+        if (kycData.status == 0 && ACCOUNT_MODAL_STATUS == false) {
+            setAccountModal(true);
+        }
     }, []);
 
 
@@ -204,7 +217,7 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
-            console.log('response home', response.basket);
+            // console.log('response home', JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
                 let kyc_data = response.data.kyc;
@@ -323,6 +336,27 @@ export default function Home() {
             </TouchableOpacity>
         )
     }
+
+
+    const _handleModal = (status) => {
+        console.log('modal true');
+        setAccountModal(true);
+    }
+
+    const _handleCloseAccountModal = () => {
+        console.log('close');
+        setAccountModal(false);
+    }
+
+    const _handleAccountButton = (type) => {
+        if (type == 1) {
+            setAccountModal(false);
+        } else if (type == 2) {
+            setAccountModal(false);
+            navigation.navigate('verifypan');
+        }
+    }
+
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
@@ -531,6 +565,7 @@ export default function Home() {
                                 </View>
                             }
 
+
                             {/* sip/ lumpsum calculator */}
                             <View style={[Styles.marginTop24, Styles.marginBottom32]}>
                                 <Calculator type={1} />
@@ -564,6 +599,14 @@ export default function Home() {
                                 <HowItWorksModal
                                     show={howItWorkModal}
                                     onClose={_handleHowItWork} />
+                            }
+
+                            {
+                                (accountModal) &&
+                                <AccountOpeningModal
+                                    show={accountModal}
+                                    onPressButton={_handleAccountButton}
+                                    onClose={() => _handleCloseAccountModal()} />
                             }
 
                         </ScrollView>

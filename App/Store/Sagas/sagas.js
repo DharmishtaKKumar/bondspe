@@ -50,7 +50,7 @@ function* _UpdateRefreshTok(data) {
 function* _notificationStatus(data) {
     try {
         //Dispatch Action To Redux Store
-        yield put({ 
+        yield put({
             type: 'NOTIFICATION',
             payload: data.payload,
         });
@@ -64,7 +64,7 @@ function* _notificationStatus(data) {
 function* _quizProgress(data) {
     try {
         //Dispatch Action To Redux Store
-        yield put({ 
+        yield put({
             type: 'RISK_PROFILLING',
             payload: data.payload,
         });
@@ -78,7 +78,7 @@ function* _quizProgress(data) {
 function* _updateCountryList(data) {
     try {
         //Dispatch Action To Redux Store
-        yield put({ 
+        yield put({
             type: 'UPDATE_COUNTRY_DATA',
             payload: data.payload,
         });
@@ -110,6 +110,33 @@ function* _generalInfo(data) {
         //Dispatch Action To Redux Store
         yield put({
             type: 'GENERAL_KYC_INFO',
+            payload: data.data,
+        });
+    }
+    catch (error) {
+        console.log(error);
+    }
+}
+
+// function _getAccountOpening(data) {
+//     try {
+//         //Dispatch Action To Redux Store
+//         yield put({
+//             type: 'ACCOUNT_MODAL_STATUS',
+//             payload: data.data,
+//         });
+//     }
+//     catch (error) {
+//         console.log(error);
+//     }
+// }
+
+//account opening status
+function* _accountOpening(data) {
+    console.log('data ===>', data);
+    try {
+        yield put({
+            type: 'ACCOUNT_MODAL_STATUS',
             payload: data.data,
         });
     }
@@ -165,6 +192,12 @@ export function* watchGeneralInfo() {
 export function* watchSignupProgress() {
     // take Every Action 
     yield takeEvery('SIGNUP_PROGRESS_DATA', _signupProgress);
+}
+
+// Generator :Watch account opening
+export function* watchAccountOpening() {
+    // take Every Action 
+    yield takeEvery('ACCOUNT_STATUS', _accountOpening);
 }
 
 

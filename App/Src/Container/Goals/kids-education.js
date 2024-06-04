@@ -308,8 +308,8 @@ export default function KidsEducationGoal(props) {
                                             extraFrontLine={true}
                                             step={1}
                                             showMinMaxLabel={true}
-                                            minSuffices={'Yr'}
-                                            maxSuffices={'Yrs'}
+                                            minSuffices={' Yr'}
+                                            maxSuffices={' Yrs'}
                                             onValuesChange={(value) => _handleSlider(value, 1)}
                                             onValueVaries={(value) => _handleChangeValue(value, 1)} />
                                         {/* gender */}

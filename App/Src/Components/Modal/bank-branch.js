@@ -145,6 +145,7 @@ export default function Bank(props) {
                                     style={[Styles.marginTop64]}
                                     overScrollMode={'never'}
                                     showsVerticalScrollIndicator={false}
+                                    keyboardShouldPersistTaps={'always'}
                                     keyExtractor={(item, i) => `key-${i}`}
                                     renderItem={({ item, index }) => {
                                         return (
