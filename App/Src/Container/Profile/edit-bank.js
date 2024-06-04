@@ -270,7 +270,7 @@ export default function EditBank(props) {
             account_holder_name: name,
             account_type: accountType,
             ifsc: ifsc,
-            is_joint_account: jointType == 1
+            // is_joint_account: jointType == 1
         }
         try {
             let response = await Service(get, api, params);
@@ -473,13 +473,13 @@ export default function EditBank(props) {
                                     onSelectItem={_handleSelectAccountType} />
                             </View>
 
-                            <View style={[]}>
+                            {/* <View style={[]}>
                                 <RadioGroup data={JOINT_ACCOUNT_TYPE}
                                     type={2}
                                     label={"Is the bank account a joint account?"}
                                     selectedItem={jointType}
                                     onSelectItem={_handleSelectAccountType} />
-                            </View>
+                            </View> */}
 
                             {
                                 (ifscTrue == false) ?

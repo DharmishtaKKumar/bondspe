@@ -327,7 +327,7 @@ export default function BankDetails(props) {
             account_holder_name: name,
             account_type: accountType,
             ifsc: ifsc,
-            is_joint_account: (jointType === 1),
+            // is_joint_account: (jointType === 1),
         }
 
 
@@ -337,7 +337,7 @@ export default function BankDetails(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            console.log('Response :: ', response)
+            // console.log('Response :: ', response)
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
                 navigation.navigate('nomineeDetail', { params }, { status: isKycComplaint });
@@ -565,11 +565,11 @@ export default function BankDetails(props) {
                                 </Fragment>
                             }
 
-                            <RadioGroup data={JOINT_ACCOUNT_TYPE}
+                            {/* <RadioGroup data={JOINT_ACCOUNT_TYPE}
                                 type={2}
                                 label={"Is the bank account a joint account?"}
                                 selectedItem={jointType}
-                                onSelectItem={_handleSelectAccountType} />
+                                onSelectItem={_handleSelectAccountType} /> */}
                         </Fragment>
                     </View>
                 </ScrollView>

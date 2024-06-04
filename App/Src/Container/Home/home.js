@@ -35,8 +35,8 @@ export default function Home() {
     //useSelector variable
     const NOTIFICATION_COUNT = useSelector((state) => state.Reducer.NOTIFICATION_COUNT ? state.Reducer.NOTIFICATION_COUNT : null);
 
-    const ACCOUNT_MODAL_STATUS = useSelector((state) => state.Reducer.ACCOUNT_MODAL_STATUS)
-    console.log('ACCOUNT_OPENING ===>', ACCOUNT_MODAL_STATUS);
+    const ACCOUNT_MODAL_STATUS = useSelector((state) => state.Reducer.ACCOUNT_STATUS)
+    // console.log('ACCOUNT_OPENING ===>', ACCOUNT_MODAL_STATUS);
 
     // navigation variable
     const navigation = useNavigation();
@@ -94,16 +94,6 @@ export default function Home() {
         });
         return unsubscribe;
     }, []);
-
-
-    useEffect(() => {
-        // let auth_config = await EncryptedStorage.getItem('@AUTH_CONFIGURED');
-        // if (auth_config == null)
-        if (kycData.status == 0 && ACCOUNT_MODAL_STATUS == false) {
-            setAccountModal(true);
-        }
-    }, []);
-
 
     // handle import
     const _handleImport = () => {
@@ -217,7 +207,7 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
-            // console.log('response home', JSON.stringify(response));
+            console.log('response home', JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
                 let kyc_data = response.data.kyc;
@@ -236,6 +226,9 @@ export default function Home() {
                 // update kyc-status if it's not empty
                 if (Object.keys(kyc_data).length != 0) {
                     setKycData(kyc_data);
+                    if (kyc_data.status == 0 && ACCOUNT_MODAL_STATUS == false) {
+                        setAccountModal(true);
+                    }
                 };
 
                 // update notification-count to redux
@@ -351,9 +344,11 @@ export default function Home() {
     const _handleAccountButton = (type) => {
         if (type == 1) {
             setAccountModal(false);
+            Store.dispatch({ type: 'ACCOUNT_MODAL_STATUS', data: true });
         } else if (type == 2) {
             setAccountModal(false);
             navigation.navigate('verifypan');
+            Store.dispatch({ type: 'ACCOUNT_MODAL_STATUS', data: true });
         }
     }
 
@@ -600,13 +595,13 @@ export default function Home() {
                                     show={howItWorkModal}
                                     onClose={_handleHowItWork} />
                             }
-
+                            {console.log('accountModal :: ',accountModal)}
+                            {/*  */}
                             {
-                                (accountModal) &&
-                                <AccountOpeningModal
-                                    show={accountModal}
-                                    onPressButton={_handleAccountButton}
-                                    onClose={() => _handleCloseAccountModal()} />
+                                (accountModal == true) &&
+                                    <AccountOpeningModal show={accountModal}
+                                        onPressButton={_handleAccountButton}
+                                        onClose={() => _handleCloseAccountModal()} />
                             }
 
                         </ScrollView>
