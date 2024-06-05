@@ -136,6 +136,8 @@ export default function PersonalFinance() {
 
         try {
             let response = await Service(get, api, params);
+            console.log('REsponse :: ',JSON.stringify(response))
+
             if (response.status_code == 200) {
                 let data = response.data;
                 let selected_answers = [];
@@ -282,6 +284,7 @@ export default function PersonalFinance() {
 
                             {
                                 questionData[0].questions.map((item, index) => {
+                                    console.log('item ===.', item);
                                     let serial_no = index + 1;
                                     let selected_item = -1;
                                     let selected_index = selectedAnswers.findIndex((selected_item) => selected_item?.question_id == item?.question_id);
@@ -324,10 +327,10 @@ export default function PersonalFinance() {
                                                         values={[Number(item.config.min_max.default)]}
                                                         // type={1}
                                                         extraFrontLine={true}
-                                                        sliderLength={CONSTANTS.Width270}
+                                                        sliderLength={CONSTANTS.Width298}
                                                         showMinMaxLabel={true}
-                                                        minSuffices={'Yr'}
-                                                        maxSuffices={'Yrs'}
+                                                        minSuffices={` ${item.config.singular_postfix}`}
+                                                        maxSuffices={` ${item.config.plural_postfix}`}
                                                         step={1}
                                                         onValuesChange={(value) => _handleSlider(value, item.question_id, item.config.min_max.config)}
                                                         onValueVaries={(value) => _handleChangeValue(value)} />

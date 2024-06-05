@@ -308,12 +308,12 @@ export default function HomeGoal(props) {
                                             max={maxTenure}
                                             values={[tenure]}
                                             type={1}
-                                            sliderLength={CONSTANTS.Width273}
+                                            sliderLength={CONSTANTS.Width298}
                                             extraBackLine={true}
                                             step={1}
                                             showMinMaxLabel={true}
-                                            minSuffices={'Yr'}
-                                            maxSuffices={'Yrs'}
+                                            minSuffices={' Yr'}
+                                            maxSuffices={' Yrs'}
                                             extraLine={true}
                                             onValuesChange={(value) => _handleSlider(value, 1)}
                                             onValueVaries={(value) => _handleChangeValue(value, 1)} />

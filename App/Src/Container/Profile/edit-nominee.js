@@ -16,7 +16,7 @@ import { useIsFocused } from '@react-navigation/native';
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { KYCStatusModal, VerifyOTPModal } from "../../Components/Modal";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
-import { _getAge, _formatDate, _get2FAOtp, _getProfile } from "../../../Helper";
+import { _getAge, _formatDate, _getProfile } from "../../../Helper";
 import { Store } from "../../../Store";
 import NomineeCard from "../../Components/Cards/nominee";
 import { Service } from "../../../Service";
@@ -153,7 +153,8 @@ export default function EditNominee(props) {
 
     //handle close button
     const _handleClose = () => {
-        setFailureModal(true);
+        // setFailureModal(true);
+        navigation.goBack();
     }
 
     //handling failure modal

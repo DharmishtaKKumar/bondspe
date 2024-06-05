@@ -19,7 +19,7 @@ import { CustomHeader } from "../../Components/Header";
 import { RadioGroup } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { ActivityIndicators } from '../../Components/Activity-Indicator';
-import { _get2FAOtp, _getProfile, _getSignupProgress } from '../../../Helper';
+import { _getProfile, _getSignupProgress } from '../../../Helper';
 import { Service } from '../../../Service';
 import { ToastView } from '../../Components/Toast';
 import { KYCStatusModal, VerifyOTPModal } from '../../Components/Modal';

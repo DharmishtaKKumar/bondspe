@@ -19,6 +19,7 @@ import { Store } from '../../Store';
 import { Styles, CONSTANTS, COLORS } from '../../Theme';
 import { AuthContext } from '../route';
 import { LogoutModal } from '../../Src/Components/Modal';
+import Config from 'react-native-config';
 
 export default function DrawerContent({ navigation }) {
 
@@ -36,7 +37,6 @@ export default function DrawerContent({ navigation }) {
     const [logStatus, setLogStatus] = useState(false);
     const [logoutModalVisible, setLogoutModalVisible] = useState(false);
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
-
 
     // scroll to top
     useEffect(() => {
@@ -74,7 +74,7 @@ export default function DrawerContent({ navigation }) {
     }
 
     function _logoutModalClose() {
-        setLogoutModalVisible(false); 
+        setLogoutModalVisible(false);
     }
 
     // get user log status
@@ -193,6 +193,14 @@ export default function DrawerContent({ navigation }) {
                             navigationId={'manage-nominee'}
                             icon={'manage-nominee'} />
                     }
+{/* 
+                    {
+                        // (SIGNUP_PROGRESS_DATA.kyc_data != undefined ? SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED' : null) &&
+                        <DrawerItem label={'Manage family'}
+                            navigationId={'manage-family'}
+                            icon={'manage-nominee'} />
+                    } */}
+
 
 
                     {/* Reports */}
@@ -259,7 +267,8 @@ export default function DrawerContent({ navigation }) {
 
                         <TouchableOpacity style={[Styles.marginTop8, Styles.marginBottom59]}
                             activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => _handleNavigation('faqPage')}>
+                            // onPress={() => _handleNavigation('faqPage')}>
+                            onPress={() => Linking.openURL(Config.FAQ_LINK)}>
                             <Text style={[Styles.fontSize12, Styles.poppinsRegular, Styles.colorSecondaryGrey, Styles.underLine, Styles.marginLeft22]}>
                                 Privacy policy & FAQ
                             </Text>
@@ -271,8 +280,8 @@ export default function DrawerContent({ navigation }) {
             {
                 (logoutModalVisible == true) &&
                 <LogoutModal show={logoutModalVisible}
-                onContinue={() => _logOut()}
-                onClose={() => _logoutModalClose()}
+                    onContinue={() => _logOut()}
+                    onClose={() => _logoutModalClose()}
                 />
 
             }

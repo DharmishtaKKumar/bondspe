@@ -21,7 +21,7 @@ import { OneSignal } from 'react-native-onesignal';
 import { Store } from '../../../Store';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { SectionTitle } from '../../Components/FormElement';
-import { WelcomeModal, IndexFundModal } from '../../Components/Modal';
+import { WelcomeModal, IndexFundModal, HowItWorksModal, AccountOpeningModal } from '../../Components/Modal';
 import { FundCard, GoalCard, MfCard, KYCCard, InvestmentSummaryCard, KYCStatusCard, ImportFundCard } from '../../Components/Cards';
 import { HomeBanner, Statusbar } from '../../Components/Banner';
 import { TabHeader } from '../../Components/Header';
@@ -34,6 +34,9 @@ export default function Home() {
 
     //useSelector variable
     const NOTIFICATION_COUNT = useSelector((state) => state.Reducer.NOTIFICATION_COUNT ? state.Reducer.NOTIFICATION_COUNT : null);
+
+    const ACCOUNT_MODAL_STATUS = useSelector((state) => state.Reducer.ACCOUNT_STATUS)
+    // console.log('ACCOUNT_OPENING ===>', ACCOUNT_MODAL_STATUS);
 
     // navigation variable
     const navigation = useNavigation();
@@ -55,6 +58,8 @@ export default function Home() {
     const [kycData, setKycData] = useState([]);   // KYC status related data object
     const [basketData, setBasketData] = useState([]); // basket data
     const [investmentData, setInvestmentData] = useState(); // investment data
+    const [howItWorkModal, setHowItWorkModal] = useState(false);
+    const [accountModal, setAccountModal] = useState(false);
 
 
     // Callback  - initial_callback on screen_focused
@@ -90,7 +95,6 @@ export default function Home() {
         return unsubscribe;
     }, []);
 
-
     // handle import
     const _handleImport = () => {
         navigation.navigate('external-portfolio');
@@ -112,6 +116,10 @@ export default function Home() {
 
     function _handleExploreNavigation() {
         navigation.navigate('explorefund');
+    }
+
+    function _handleLearncard() {
+        setHowItWorkModal(true);
     }
 
     // handle kyc card navigation
@@ -148,6 +156,10 @@ export default function Home() {
         }
     }
 
+    function _handleHowItWork(status) {
+        setHowItWorkModal(false);
+    }
+
     // handel your investment navigation
     function _handleYourInvestment() {
         navigation.navigate('portfolio');
@@ -157,7 +169,6 @@ export default function Home() {
 
     // handel kyc navigation
     function _handleKycNavigation(type) {
-        console.log('type>>>', type);
         if (type == 0) {
             navigation.navigate('verifypan');
         } else if (type == 1 || type == 3) {    // 
@@ -196,7 +207,7 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
-            console.log('response home', response);
+            console.log('response home', JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
                 let kyc_data = response.data.kyc;
@@ -215,7 +226,9 @@ export default function Home() {
                 // update kyc-status if it's not empty
                 if (Object.keys(kyc_data).length != 0) {
                     setKycData(kyc_data);
-                    console.log('kyc data', kycData, kyc_data);
+                    if (kyc_data.status == 0 && ACCOUNT_MODAL_STATUS == false) {
+                        setAccountModal(true);
+                    }
                 };
 
                 // update notification-count to redux
@@ -317,6 +330,29 @@ export default function Home() {
         )
     }
 
+
+    const _handleModal = (status) => {
+        console.log('modal true');
+        setAccountModal(true);
+    }
+
+    const _handleCloseAccountModal = () => {
+        console.log('close');
+        setAccountModal(false);
+    }
+
+    const _handleAccountButton = (type) => {
+        if (type == 1) {
+            setAccountModal(false);
+            Store.dispatch({ type: 'ACCOUNT_MODAL_STATUS', data: true });
+        } else if (type == 2) {
+            setAccountModal(false);
+            navigation.navigate('verifypan');
+            Store.dispatch({ type: 'ACCOUNT_MODAL_STATUS', data: true });
+        }
+    }
+
+
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
             forceInset={CONSTANTS.forceInset}>
@@ -405,6 +441,13 @@ export default function Home() {
                                     }} />
 
                             </View>
+
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                style={[Styles.paddingTop24, Styles.paddingHorizontal16]}
+                                onPress={() => _handleLearncard()}>
+                                <Image source={require("../../../Assets/images/learn_card.png")}
+                                    style={[Styles.height80, Styles.width328]} />
+                            </TouchableOpacity>
 
                             {/* invest life goals */}
                             <View style={[Styles.marginTop24]}>
@@ -517,6 +560,7 @@ export default function Home() {
                                 </View>
                             }
 
+
                             {/* sip/ lumpsum calculator */}
                             <View style={[Styles.marginTop24, Styles.marginBottom32]}>
                                 <Calculator type={1} />
@@ -542,6 +586,22 @@ export default function Home() {
                                 <IndexFundModal
                                     show={showIndexFundModal}
                                     onClose={_handleIndexFundModal} />
+                            }
+
+                            {/* fund manager modal */}
+                            {
+                                (howItWorkModal) &&
+                                <HowItWorksModal
+                                    show={howItWorkModal}
+                                    onClose={_handleHowItWork} />
+                            }
+                            {console.log('accountModal :: ',accountModal)}
+                            {/*  */}
+                            {
+                                (accountModal == true) &&
+                                    <AccountOpeningModal show={accountModal}
+                                        onPressButton={_handleAccountButton}
+                                        onClose={() => _handleCloseAccountModal()} />
                             }
 
                         </ScrollView>

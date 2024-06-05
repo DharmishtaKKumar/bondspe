@@ -66,3 +66,44 @@ export const _getAge = (dateString) => {
 export const _formatDate = (dateString) => {
     return dateString.split("-").reverse().join("-");
 };
+
+// Function to check the valid date
+export function _isValidDate(dateString) {
+    // Regular expression to match date format "DD-MM-YYYY"
+    var regex = /^(\d{2})-(\d{2})-(\d{4})$/;
+
+    // Check if the date string matches the regular expression
+    if (!regex.test(dateString)) {
+        return false;
+    }
+
+    // Extract the day, month, and year parts from the date string
+    var parts = dateString.split("-");
+    var day = parseInt(parts[0], 10);
+    var month = parseInt(parts[1], 10);
+    var year = parseInt(parts[2], 10);
+
+    // Check if month and year are within valid range
+    if (year < 1000 || year > 9999 || month == 0 || month > 12) {
+        return false;
+    }
+
+    // Check if the day is within valid range for the given month and year
+    var daysInMonth = new Date(year, month, 0).getDate();
+    if (day <= 0 || day > daysInMonth) {
+        return false;
+    }
+
+    // If all checks passed, the date is valid
+    return true;
+}
+
+// function _isValidDate(year, month, _date) {
+//     var d = new Date(year, month, _date);
+//     console.log('date |', d);
+//     console.log('months |', d.getMonth(), month);
+//     if (d.getFullYear() != year || d.getMonth() != month || d.getDate() != _date) {
+//         return false;
+//     }
+//     return true;
+// }

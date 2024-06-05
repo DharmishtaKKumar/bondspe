@@ -167,10 +167,10 @@ export default function InvestedMf(props) {
                                 <View style={[Styles.width328, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
                                     <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingTop16, Styles.paddingLeft16]}>
 
-                                    <View style={[Styles.heightWidth44, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
-                                        <Image source={{ uri: fundSummary?.icon }}
-                                            style={[Styles.heightWidth32]}
-                                            resizeMode='contain' />
+                                        <View style={[Styles.heightWidth44, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
+                                            <Image source={{ uri: fundSummary?.icon }}
+                                                style={[Styles.heightWidth32]}
+                                                resizeMode='contain' />
                                         </View>
 
 
@@ -182,7 +182,7 @@ export default function InvestedMf(props) {
                                     </View>
 
                                     <View style={[Styles.row, Styles.marginVertical8, Styles.paddingLeft62]}>
-                                  
+
                                         {
                                             (fundSummary.option_name != null) &&
                                             <View style={[Styles.marginRight8]}>
@@ -252,7 +252,7 @@ export default function InvestedMf(props) {
                                             <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
                                                 XIRR
                                             </Text>
-                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, Styles.colorGreen]}>
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, (fundSummary.summary.xirr_text >= '0') ? Styles.colorGreen : [Styles.colorTomatoRed]]}>
                                                 {fundSummary.summary.xirr_text}
                                             </Text>
                                         </View>

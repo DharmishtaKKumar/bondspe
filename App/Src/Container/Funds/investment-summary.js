@@ -160,7 +160,8 @@ export default function InvestmentSummary(props) {
                 setSip(summaryData.min_investment?.min_invest_sip ? summaryData.min_investment?.min_invest_sip : '');
                 setLumpsum(summaryData.min_investment?.min_invest ? summaryData.min_investment?.min_invest : '');
             } else {
-                setSip(0);
+                // setSip(0);
+                setSip(mandate == false ? 0 : summaryData.min_investment?.min_invest_sip);
                 setLumpsum(summaryData.min_investment?.min_invest ? summaryData.min_investment?.min_invest : '')
             }
         }
@@ -190,6 +191,21 @@ export default function InvestmentSummary(props) {
     useEffect(() => {
         setLumpsumError('');
     }, [lumpsum, selectedTab]);
+
+    // Set timer
+    useEffect(() => {
+        if (second > 0) {
+            setTimeout(() => setSecond(second - 1), 1000);
+        } else {
+            setResend('');
+        }
+    }, [second]);
+
+    useEffect(() => {
+        if (investOtp != '') {
+            _handleInvestSip(investOtp);
+        }
+    }, [investOtp]);
 
     // clear otp error
     // useEffect(() => {
@@ -251,13 +267,16 @@ export default function InvestmentSummary(props) {
 
     // handle mandate
     function _handleMandate() {
-        if (selectedTab == 0 && !mandate) {
-            setApiLoading(true);
-            _checkMandate();
-        } else {
-            // // _handleInvestSip();
-            // // _requestOtp();
-            setShowOtpModal(true);
+        let is_valid = validateField();
+        if (is_valid) {
+            if (selectedTab == 0 && !mandate) {
+                setApiLoading(true);
+                _checkMandate();
+            } else {
+                // // _handleInvestSip();
+                // // _requestOtp();
+                setShowOtpModal(true);
+            }
         }
     };
 
@@ -298,21 +317,6 @@ export default function InvestmentSummary(props) {
         }
     }
 
-    // Set timer
-    useEffect(() => {
-        if (second > 0) {
-            setTimeout(() => setSecond(second - 1), 1000);
-        } else {
-            setResend('');
-        }
-    }, [second]);
-
-    useEffect(() => {
-        if (investOtp != '') {
-            _handleInvestSip(investOtp);
-        }
-    }, [investOtp]);
-
     // handle resend otp
     // function _handleResendOtp() {
     //     _requestOtp();
@@ -329,8 +333,14 @@ export default function InvestmentSummary(props) {
     }
 
     function _handleInvestOtpModal(otp) {
-        setInvestOtp(otp);
-        setShowOtpModal(false);
+        if (selectedItem == 1) {
+            setInvestOtp(otp);
+            setShowOtpModal(false);
+        } else {
+            setShowOtpModal(false);
+            setOrderSuccessModalStatus(true);
+        }
+
     }
 
 
@@ -359,11 +369,19 @@ export default function InvestmentSummary(props) {
         let min_lumpsum = minInvest?.lumpsum;
         let min_sip = minInvest?.sip;
 
-        // setting validtion condition for basket and goal investment
+        // setting validation condition for basket and goal investment
         if (type == 'Basket' || type == 'Goal') {
             if (isReInvest == null && (Number(sip) == 0 && Number(lumpsum) == 0)) {
                 Toast.show({ type: 'failure', text1: "Sip or Lumpsum amount is required" });
                 return false;
+            } else if (isReInvest == null && type == 'Basket') {
+                if (selectedTab == 0 && Number(sip) == 0) {
+                    Toast.show({ type: 'failure', text1: "Sip amount is required" });
+                    return false;
+                } else if (selectedTab == 1 && Number(lumpsum) == 0) {
+                    Toast.show({ type: 'failure', text1: "Lumpsum amount is required" });
+                    return false;
+                }
             } else if (isReInvest != null && Number(lumpsum) == 0) {
                 Toast.show({ type: 'failure', text1: "Please provide the lumpsum amount to proceed." });
                 return false;
@@ -518,6 +536,7 @@ export default function InvestmentSummary(props) {
         try {
             let response = await Service(is_get, api, params);
             console.log('response ===', JSON.stringify(response));
+
             if (response.status_code == 200) {
                 let data = response.data;
                 setSummaryData(data);
@@ -536,11 +555,12 @@ export default function InvestmentSummary(props) {
                 setMinLumpsumValue(data.min_investment.lumpsum);
 
                 setMinSipValue(data.min_investment.sip);
-                setSipDatesAllowed(sip_date_array);
+                // setSipDatesAllowed(sip_date_array);
 
                 // convert SIP to array of strings
                 let sip_date = data.sip_dates;
                 let sip_date_array = sip_date.split(",").map(Number);
+                setSipDatesAllowed(sip_date_array);
                 // sip_date_array = [4, 5, 6, 7, 8, 9, 10];
 
                 let today = new Date();
@@ -768,8 +788,11 @@ export default function InvestmentSummary(props) {
 
     // API - submit basket investment
     async function _investInBasket() {
-        let lumpsum_amount = lumpsum ? { amount: lumpsum } : null;
-        let sip_amount = sip ? { amount: sip, date: sipDate, get_first_installment: selectedItem === 1 } : null;
+
+        // in baskets either sip or lumpsum are invested at a time, not together
+
+        let lumpsum_amount = (lumpsum && selectedTab == 1) ? { amount: lumpsum } : null;
+        let sip_amount = (sip && selectedTab == 0) ? { amount: sip, date: sipDate, get_first_installment: selectedItem === 1 } : null;
 
         let get = false;
         let api = 'baskets/invest';
@@ -790,7 +813,6 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('basket...', response, params);
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
@@ -950,7 +972,7 @@ export default function InvestmentSummary(props) {
                                         onPress={_handleSelectTab} />
 
                                     {/* sip/lumpsum input */}
-                                    <View style={[Styles.marginTop24, Styles.paddingHorizontal16]}>
+                                    <View style={[Styles.marginkTop24, Styles.marginTopMinus8, Styles.paddingHorizontal16]}>
                                         {
                                             (selectedTab == 0) ? // SIP
                                                 <AmountTextInput id={'sip'}

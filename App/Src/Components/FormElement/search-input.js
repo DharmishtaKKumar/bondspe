@@ -19,7 +19,7 @@ export default function SearchInput(props) {
 
     //useState variables
     const [fundsData, setFundsData] = useState(props.list);
-    
+
 
     useEffect(() => {
         setFundsData(props.list);
@@ -36,9 +36,9 @@ export default function SearchInput(props) {
             <Autocomplete value={props.value}
                 // hideResults={true}
                 data={[]}
-                placeholder='Search with fund name'
+                placeholder={props.placeholder}
                 placeholderTextColor={COLORS.LITE_GREY}
-                inputContainerStyle={[Styles.borderRadius16]} 
+                inputContainerStyle={[Styles.borderRadius16]}
                 onChangeText={(val) => _handleQuery(val, false)}
                 editable={props.editable}
                 renderTextInput={(inputProps) => {
@@ -50,34 +50,34 @@ export default function SearchInput(props) {
                                 <Icon name={'search-normal'}
                                     size={CONSTANTS.Width24}
                                     color={COLORS.LITE_GREY} />
-                                
+
                                 <TextInput {...inputProps}
                                     selectionColor={COLORS.LAVENDER_GREY}
                                     placeholderTextColor={COLORS.LAVENDER_GREY}
                                     cursorColor={COLORS.PRIMARY_COLOR}
-                                    style={[Styles.height56, Styles.poppinsRegular, Styles.fontSize14, Styles.paddingLeft16,  Styles.colorBlack, { width: '82%', textAlign:'justify'}]} />
-                            
+                                    style={[(props.type == 1) ? [Styles.height52] : Styles.height56, Styles.poppinsRegular, Styles.fontSize14, Styles.paddingLeft16, Styles.colorBlack, { width: '82%', textAlign: 'justify' }]} />
+
                                 <View>
                                     {
                                         (props.value != null && props.value.length != 0) &&
-                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                hitSlop={{
-                                                    bottom: 10, left: 10,
-                                                    right: 10, top: 10
-                                                }}
-                                                onPress={() => _handleQuery('', true)}>
-                                                <Icon name={'close'}
-                                                    size={CONSTANTS.Width24}
-                                                    color={COLORS.BLACK}
-                                                    style={[Styles.flexOne, Styles.marginLeft8, Styles.marginRight8]} />
-                                            </TouchableOpacity>
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            hitSlop={{
+                                                bottom: 10, left: 10,
+                                                right: 10, top: 10
+                                            }}
+                                            onPress={() => _handleQuery('', true)}>
+                                            <Icon name={'close'}
+                                                size={CONSTANTS.Width24}
+                                                color={COLORS.BLACK}
+                                                style={[Styles.flexOne, Styles.marginLeft8, Styles.marginRight8]} />
+                                        </TouchableOpacity>
                                     }
                                 </View>
                             </View>
                         </View>
                     )
                 }}
-           />
+            />
         </View>
     )
 }

@@ -91,6 +91,10 @@ export default StyleSheet.create({
 		position: 'absolute',
 		bottom: 0
 	},
+	positionAbsoluteRight: {
+		position: 'absolute',
+		right: 0
+	},
 	spaceBetween: {
 		justifyContent: 'space-between'
 	},
@@ -207,6 +211,9 @@ export default StyleSheet.create({
 	backgroundColorBlue: {
 		backgroundColor: COLOURS.BLUE
 	},
+	backgroundColorChinesBlue: {
+		backgroundColor: COLOURS.CHINES_BLUE
+	},
 	backgroundColorLiteDarkGreen: {
 		backgroundColor: COLOURS.LITE_DARK_GREEN
 	},
@@ -218,6 +225,9 @@ export default StyleSheet.create({
 	},
 	backgroundColorDarkestBlue: {
 		backgroundColor: COLOURS.DARKEST_BLUE
+	},
+	backgroundColorDarkishGrey: {
+		backgroundColor: COLOURS.DARKISH_GREY
 	},
 	backgroundColorLightLiteGreen: {
 		backgroundColor: COLOURS.LIGHT_LITE_GREEN
@@ -720,6 +730,9 @@ export default StyleSheet.create({
 	backgroundColorViolet: {
 		backgroundColor: COLOURS.VIOLET
 	},
+	backgroundColorChineseWhite: {
+		backgroundColor: COLOURS.CHINESE_WHITE
+	},
 	backgroundColorElectricViolet: {
 		backgroundColor: COLOURS.ELECTRIC_VIOLET
 	},
@@ -1154,6 +1167,9 @@ export default StyleSheet.create({
 	paddingBottom8: {
 		paddingBottom: CONSTANTS.Width8
 	},
+	paddingBottom12: {
+		paddingBottom: CONSTANTS.Width12
+	},
 	paddingBottom14: {
 		paddingBottom: CONSTANTS.Width14
 	},
@@ -1505,6 +1521,9 @@ export default StyleSheet.create({
 	Width164: {
 		width: CONSTANTS.Width164
 	},
+	width178: {
+		width: CONSTANTS.Width178
+	},
 	width180: {
 		width: CONSTANTS.Width180
 	},
@@ -1636,6 +1655,9 @@ export default StyleSheet.create({
 	},
 	Width142: {
 		width: CONSTANTS.Width142
+	},
+	Width144: {
+		width: CONSTANTS.Width144
 	},
 	Width148: {
 		width: CONSTANTS.Width148
@@ -2181,6 +2203,9 @@ export default StyleSheet.create({
 	},
 	padding4: {
 		padding: CONSTANTS.Width4
+	},
+	padding6: {
+		padding: CONSTANTS.Width6
 	},
 	padding8: {
 		padding: CONSTANTS.Width8

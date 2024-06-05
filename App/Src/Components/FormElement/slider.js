@@ -7,7 +7,7 @@
  */
 
 import React, { memo, useEffect } from "react";
-import { View, Image, Text } from 'react-native'
+import { View, Image, Text, Platform } from 'react-native'
 import MultiSlider from "@ptomasroos/react-native-multi-slider";
 
 // manual imports
@@ -43,10 +43,10 @@ function Slider(props) {
     return (
         <View style={[Styles.marginTop16]}>
             <View style={[Styles.rowCenter]}>
-                {
+                {/* {
                     (props.extraFrontLine) &&
                     <View style={[Styles.height2, Styles.backgroundColorBlue, { width: CONSTANTS.Width24, top: CONSTANTS.Width0, right: 0 }]} />
-                }
+                } */}
                 <MultiSlider min={props.min}
                     max={props.max}
                     values={props.values}
@@ -57,17 +57,17 @@ function Slider(props) {
                     selectedStyle={[Styles.backgroundColorBlue]}
                     unselectedStyle={[Styles.backgroundColorPeriwinkle]}
                     step={props.step}
-                    markerOffsetY={12}
-                    markerOffsetX={(props.extraLine) && 24}
+                    markerOffsetY={Platform.OS == 'android' ? CONSTANTS.Width12 : CONSTANTS.Width10}
+                    markerOffsetX={Platform.OS == 'android' ? CONSTANTS.Width12 : CONSTANTS.Width10}
                     containerStyle={[Styles.height34]}
                     markerContainerStyle={[Styles.heightWidth24]}
                     customMarker={CustomMarker}
                     onValuesChangeFinish={_handleSlider}
                     onValuesChange={_handleOnChange} />
-                {
+                {/* {
                     (props.extraBackLine) &&
                     <View style={[Styles.height2, Styles.backgroundColorPeriwinkle, Styles.position, { width: CONSTANTS.Width24, top: CONSTANTS.Width16, right: 2 }]} />
-                }
+                } */}
             </View>
 
             {/* min-max label */}

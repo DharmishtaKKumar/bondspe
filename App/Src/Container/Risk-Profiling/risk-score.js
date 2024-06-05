@@ -10,7 +10,8 @@
 import React, { useState, useRef, useEffect } from "react";
 import { View, Text, KeyboardAvoidingView, ScrollView, Platform, FlatList } from "react-native";
 import SafeAreaView from 'react-native-safe-area-view';
-import { useNavigation } from "@react-navigation/native";
+import { useSelector } from 'react-redux';
+import { useNavigation, StackActions } from "@react-navigation/native";
 
 //useState variables
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -20,6 +21,7 @@ import { FundAllocationCard } from "../../Components/Cards";
 import { RiskometerChart } from "../../Components/Chart";
 import { SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
+import { FirstInvestmentModal } from "../../Components/Modal";
 
 
 const GUAGE_CHART_DATA = [
@@ -47,11 +49,15 @@ const GUAGE_CHART_DATA = [
 
 export default function RiskScore(props) {
 
+
+    const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+
     // navigation declaration
     const navigation = useNavigation();
 
     const [data, setData] = useState(props.route.params?.data);
     const [riskScoreValue, setRiskScoreValue] = useState(props.route.params?.data.risk_score != undefined ? _convertToPercentage(props.route.params?.data.risk_score?.score) : '0');
+    const [investModal, setInvestModal] = useState(false);
 
     useEffect(() => {
         setData(props.route.params?.data);
@@ -62,21 +68,31 @@ export default function RiskScore(props) {
     }, [props.route.params?.data.risk_score?.score]);
 
 
-
     // Handle - on click ExploreFund
     const _handleExploreFund = () => {
+        navigation.dispatch(StackActions.popToTop());
         navigation.navigate('explorefund');
     };
 
-    // Handle - on click ExploreGoals
+    // Handle - on click first invest
+    const _handleFirstInvest = () => {
+        setInvestModal(true);
+    };
+
+    //handle life goals
     const _handleExploreGoals = () => {
         navigation.navigate('lifegoals');
-    };
+    }
 
     function _convertToPercentage(val) {
         let percent_value = (val);
         return percent_value;
     };
+
+    function _handleOncloseFirstInvest() {
+        setInvestModal(false);
+    }
+
 
 
     return (
@@ -145,21 +161,47 @@ export default function RiskScore(props) {
                 </ScrollView>
 
                 {/* explore buttons */}
-                <View style={[Styles.row, Styles.paddingBottom24, Styles.paddingHorizontal16]}>
-                    <View style={[Styles.flexOne, Styles.paddingRight8]}>
-                        <SecondaryButton label={'Explore funds'}
-                            isDisabled={false}
-                            onPress={() => _handleExploreFund()} />
-                    </View>
+                {
+                    (SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED') ?
+                        <View style={[Styles.paddingTop12, Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.row]}>
 
-                    <View style={[Styles.flexOne]}>
-                        <PrimaryButton label={'Explore goals'}
-                            isDisabled={false}
-                            onPress={() => _handleExploreGoals()} />
-                    </View>
-                </View>
+                            <View style={[Styles.flexOne, Styles.paddingRight8]}>
+                                <PrimaryButton label={'Explore goals'}
+                                    isDisabled={false}
+                                    onPress={() => _handleExploreGoals()} />
+                            </View>
+                            <View style={[Styles.flexOne]}>
+                                <SecondaryButton label={'Explore funds'}
+                                    isDisabled={false}
+                                    onPress={() => _handleExploreFund()} />
+                            </View>
+                        </View>
+                        :
+
+                        < View style={[Styles.paddingTop12, Styles.paddingHorizontal16]}>
+                            <View style={[Styles.paddingBottom16]}>
+                                <PrimaryButton label={'Let’s start your first investment'}
+                                    isDisabled={false}
+                                    onPress={() => _handleFirstInvest()} />
+                            </View>
+                            <View style={[Styles.paddingBottom38]}>
+                                <SecondaryButton label={'Skip and explore funds'}
+                                    isDisabled={false}
+                                    onPress={() => _handleExploreFund()} />
+                            </View>
+                        </View>
+                }
+
+
+                {
+                    (investModal) &&
+                    <FirstInvestmentModal show={investModal}
+                        basketData={data}
+                        onClose={_handleOncloseFirstInvest} />
+
+                }
             </KeyboardAvoidingView>
 
-        </SafeAreaView>
+        </SafeAreaView >
     )
 }

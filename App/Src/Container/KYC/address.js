@@ -37,7 +37,6 @@ export default function Address(props) {
 
 
     // useRef variables
-    const countryRef = useRef();
     const addressOneRef = useRef();
     const addressTwoRef = useRef();
     const stateRef = useRef();
@@ -45,7 +44,6 @@ export default function Address(props) {
     const pincodeRef = useRef();
 
     // useRef variables for corresponding address 
-    const corresCountryRef = useRef();
     const corresAddressOneRef = useRef();
     const corresAddressTwoRef = useRef();
     const corresStateRef = useRef();
@@ -140,20 +138,21 @@ export default function Address(props) {
         if (SIGNUP_PROGRESS_DATA.kyc_data.is_indian_tax_payer == false) {
             setCorresCountry(SIGNUP_PROGRESS_DATA.kyc_data.tax_country_id);
         }
-        if (SIGNUP_PROGRESS_DATA.current_step > 2) {
+
+        if (SIGNUP_PROGRESS_DATA.current_step > 2 && isKycComplaint == true) {
             setCountryName(SIGNUP_PROGRESS_DATA.kyc_data.country);
             setAddressOne(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.address_line1);
             setAddressTwo(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.address_line2);
             setStateId(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.state_id);
             setCityId(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.city_id);
-           
+
             // if (SIGNUP_PROGRESS_DATA.kyc_data.country_code == 251) {
             //     let state_id = SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.state_id
             //     _getCityList(state_id, 1);
             //     setStateId(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.state_id);
             //     setCityId(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.city_id);
             // }
-            
+
             setStateName(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.state);
             setCity(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.city);
             setPincode(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.pincode);
@@ -175,12 +174,34 @@ export default function Address(props) {
 
 
             }
-            setAddressProofId(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.proof_id);
-            setProofNumber(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.proof_number);
-            setFrontSideDoc(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.address_proof_url);
-            setBackSideDoc(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.proof_back);
-            setIssueDate(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.issue_date);
-            setExpiryDate(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.expiry_date);
+            // setAddressProofId(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.proof_id);
+            // setProofNumber(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.proof_number);
+            // setFrontSideDoc(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.address_proof_url);
+            // setBackSideDoc(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.proof_back);
+            // setIssueDate(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.issue_date);
+            // setExpiryDate(SIGNUP_PROGRESS_DATA.kyc_data.address_proof.expiry_date);
+        } else if (isKycComplaint == false) {
+            setCountryName(SIGNUP_PROGRESS_DATA.kyc_data.country);
+            setAddressOne(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.address_line1);
+            setStateId(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.state_id);
+            setCityId(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.city_id);
+            setStateName(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.state);
+            setCity(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.city);
+            setPincode(SIGNUP_PROGRESS_DATA.kyc_data.address.permanent_address.pincode);
+            if (SIGNUP_PROGRESS_DATA.kyc_data.is_same_corresponding_address == false) {
+                setCorresAddressOne(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.address_line1);
+                setCorresAddressTwo(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.address_line2);
+                setCorresStateName(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.state)
+                setCorresCity(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.city);
+                setCorresPincode(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.pincode);
+
+                if (SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.country_id == 251) {
+                    let corres_state_id = SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.state_id
+                    _getCityList(corres_state_id, 2);
+                    setCorresState(corres_state_id);
+                    setCorresCityId(SIGNUP_PROGRESS_DATA.kyc_data.address.corresponding_address.city_id);
+                }
+            }
         }
     }, [SIGNUP_PROGRESS_DATA]);
 
@@ -298,15 +319,18 @@ export default function Address(props) {
             addressOneRef.current.focus();
             return false;
         }
-        if (addressTwo.length == 0) {
-            setAddressTwoError('Please provide your additional address details');
-            addressTwoRef.current.focus();
-            return false;
-        }
-        if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(addressTwo) == false) {
-            setAddressTwoError('Please enter a valid address');
-            addressTwoRef.current.focus();
-            return false;
+
+        if (isKycComplaint == true) {
+            if (addressTwo.length == 0) {
+                setAddressTwoError('Please provide your additional address details');
+                addressTwoRef.current.focus();
+                return false;
+            }
+            if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(addressTwo) == false) {
+                setAddressTwoError('Please enter a valid address');
+                addressTwoRef.current.focus();
+                return false;
+            }
         }
 
         if (taxPayingCountryId == null) {       // validation on permanent country is INDIA
@@ -458,44 +482,44 @@ export default function Address(props) {
 
         }
 
-        if (isKycComplaint == false) {
-            //address proof validation
-            if (addressProofId == null) {
-                setAddressProofIdError('Please select your address proof')
-                setTimeout(() => {
-                    if (addressProofRef.current) {
-                        addressProofRef.current.focus();
-                    }
-                }, 700);
+        // if (isKycComplaint == false) {
+        //     //address proof validation
+        //     if (addressProofId == null) {
+        //         setAddressProofIdError('Please select your address proof')
+        //         setTimeout(() => {
+        //             if (addressProofRef.current) {
+        //                 addressProofRef.current.focus();
+        //             }
+        //         }, 700);
 
-                return false;
-            }
-            if (proofNumber.length == 0) {
-                setProofNumberError('Please provide a valid ID number')
-                proofNumberRef.current.focus();
-                return false;
-            }
-            if (addressProofId == 25 || addressProofId == 26) {
-                if (issueDate.length == 0) {
-                    setIssueDateError(`Select your Id's issue date`)
-                    return false;
-                }
-                if (expiryDate.length == 0) {
-                    setExpiryDateError(`Select your Id's expiry date`)
-                    return false;
-                }
-            }
+        //         return false;
+        //     }
+        //     if (proofNumber.length == 0) {
+        //         setProofNumberError('Please provide a valid ID number')
+        //         proofNumberRef.current.focus();
+        //         return false;
+        //     }
+        //     if (addressProofId == 25 || addressProofId == 26) {
+        //         if (issueDate.length == 0) {
+        //             setIssueDateError(`Select your Id's issue date`)
+        //             return false;
+        //         }
+        //         if (expiryDate.length == 0) {
+        //             setExpiryDateError(`Select your Id's expiry date`)
+        //             return false;
+        //         }
+        //     }
 
-            //document upload validation
-            if (frontSideDoc.length == 0) {
-                setFrontSideDocError(`Please upload the document's front image`)
-                return false;
-            }
-            if (backSideDoc.length == 0) {
-                setBackSideDocError(`Please upload the document's back image`)
-                return false;
-            }
-        }
+        //     //document upload validation
+        //     if (frontSideDoc.length == 0) {
+        //         setFrontSideDocError(`Please upload the document's front image`)
+        //         return false;
+        //     }
+        //     if (backSideDoc.length == 0) {
+        //         setBackSideDocError(`Please upload the document's back image`)
+        //         return false;
+        //     }
+        // }
 
         return true;
     }
@@ -516,9 +540,9 @@ export default function Address(props) {
 
     //handling primary button
     const _handleSave = () => {
+        Keyboard.dismiss();
         const is_valid = validateFields();
         if (is_valid == true) {
-            Keyboard.dismiss();
             setApiLoading(true);
             _saveAddressDetail();
         }
@@ -752,118 +776,136 @@ export default function Address(props) {
 
                     {/* step bar */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
-                        <KYCStepProgressCard totalStep={(isKycComplaint == true) ? 4 : 5}
-                            currentStep={2} />
+                        <KYCStepProgressCard totalStep={(isKycComplaint == true) ? 5 : 7}
+                            currentStep={isKycComplaint == true ? 3 : 4} />
                     </View>
 
                     <View style={[Styles.marginTop16]}>
-                        <SectionTitle title={'Address details'} />
+                        <SectionTitle title={'Permanent address'} />
                     </View>
 
                     {/* address one  */}
                     <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
 
+                        {
+                            (isKycComplaint == true) ?
+                                <View>
+                                    <CustomTextInput id={'addressOne'}
+                                        label={isKycComplaint == true ? 'Address line 1*' : 'Address'}
+                                        placeholder={'202, Madhav Apts, Jawahar Road.....'}
+                                        value={addressOne}
+                                        autoCapitalize='words'
+                                        focusId={focusId}
+                                        isMandatory={true}
+                                        // editable={isKycComplaint == true ? true : false}
+                                        // addressOpacity={isKycComplaint == true ? false : true}
+                                        inputRef={addressOneRef}
+                                        placeholderTextColor={COLORS.LIGHT_GREY}
+                                        onFocus={() => _onFocusAnimation('addressOne')}
+                                        onEndEditing={() => _onBlurAnimation()}
+                                        onSubmitEditing={() => addressTwoRef.current.focus()}
+                                        returnKeyType={'next'}
+                                        autoCompleteType={'off'}
+                                        error={addressOneError}
+                                        maxLength={null}
+                                        onChangeText={value => {
+                                            setAddressOne(value);
+                                        }}
+                                    />
 
-                        <CustomTextInput id={'addressOne'}
-                            label={'Address line 1*'}
-                            placeholder={'202, Madhav Apts, Jawahar Road.....'}
-                            value={addressOne}
-                            autoCapitalize='words'
-                            focusId={focusId}
-                            isMandatory={true}
-                            // editable={true}
-                            inputRef={addressOneRef}
-                            placeholderTextColor={COLORS.LIGHT_GREY}
-                            onFocus={() => _onFocusAnimation('addressOne')}
-                            onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => addressTwoRef.current.focus()}
-                            returnKeyType={'next'}
-                            autoCompleteType={'off'}
-                            error={addressOneError}
-                            maxLength={null}
-                            onChangeText={value => {
-                                setAddressOne(value);
-                            }}
-                        />
 
-                        <CustomTextInput id={'addressTwo'}
-                            label={'Address line 2*'}
-                            placeholder={'202, Madhav Apts, Jawahar Road.....'}
-                            value={addressTwo}
-                            autoCapitalize='words'
-                            focusId={focusId}
-                            // editable={true}
-                            inputRef={addressTwoRef}
-                            placeholderTextColor={COLORS.LIGHT_GREY}
-                            onFocus={() => _onFocusAnimation('addressTwo')}
-                            onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => addressTwoRef.current.blur()}
-                            returnKeyType={'next'}
-                            autoCompleteType={'off'}
-                            error={addressTwoError}
-                            maxLength={null}
-                            onChangeText={value => {
-                                setAddressTwo(value);
-                            }}
-                        />
+                                    <CustomTextInput id={'addressTwo'}
+                                        label={'Address line 2*'}
+                                        placeholder={'202, Madhav Apts, Jawahar Road.....'}
+                                        value={addressTwo}
+                                        autoCapitalize='words'
+                                        focusId={focusId}
+                                        // editable={isKycComplaint == true ? true : false}
+                                        inputRef={addressTwoRef}
+                                        placeholderTextColor={COLORS.LIGHT_GREY}
+                                        onFocus={() => _onFocusAnimation('addressTwo')}
+                                        onEndEditing={() => _onBlurAnimation()}
+                                        onSubmitEditing={() => addressTwoRef.current.blur()}
+                                        returnKeyType={'next'}
+                                        autoCompleteType={'off'}
+                                        error={addressTwoError}
+                                        maxLength={null}
+                                        onChangeText={value => {
+                                            setAddressTwo(value);
+                                        }} />
 
-                        <View style={[Styles.row]}>
-                            <View style={[Styles.flexTwo]}>
-                                {
-                                    // (taxPayingCountryId == 251) ?
-                                    <Fragment>
-                                        <Dropdown label={'State*'}
-                                            type={'state'}
-                                            data={stateData}
-                                            placeholder={'Select'}
-                                            selectedId={stateId}
-                                            selectedName={stateName}
-                                            error={stateError}
-                                            onSelect={(id, status) => _handleDropdown(id, status, 2)} />
-                                    </Fragment>
 
-                                }
+                                    <View style={[Styles.row]}>
+                                        <View style={[Styles.flexTwo]}>
+                                            {/* {
+                                            (isKycComplaint == true) ? */}
+                                            <Fragment>
+                                                <Dropdown label={'State*'}
+                                                    type={'state'}
+                                                    data={stateData}
+                                                    placeholder={'Select'}
+                                                    selectedId={stateId}
+                                                    selectedName={stateName}
+                                                    disbleClr={true}
+                                                    // disabled={stateId == null}
+                                                    disabled={(isKycComplaint == false) ? true : false}
+                                                    error={stateError}
+                                                    onSelect={(id, status) => _handleDropdown(id, status, 2)} />
+                                            </Fragment>
+                                        </View>
 
-                            </View>
+                                        <View style={[Styles.flexTwo, Styles.marginLeft8]}>
+                                            {/* {
+                                            (isKycComplaint == true) ?
+                                                <Fragment> */}
+                                            <Dropdown label={'City*'}
+                                                type={'city'}
+                                                data={cityData}
+                                                placeholder={'Select'}
+                                                selectedId={cityId}
+                                                selectedName={city}
+                                                disbleClr={true}
+                                                disabled={stateId == null || isKycComplaint == false}
+                                                error={cityError}
+                                                onSelect={(id, status) => _handleDropdown(id, status, 6)} />
+                                        </View>
+                                    </View>
 
-                            <View style={[Styles.flexTwo, Styles.marginLeft8]}>
-                                {
-                                    // (taxPayingCountryId == 251) ?
-                                    <Fragment>
-                                        <Dropdown label={'City*'}
-                                            type={'city'}
-                                            data={cityData}
-                                            placeholder={'Select'}
-                                            selectedId={cityId}
-                                            selectedName={city}
-                                            disabled={stateId == null}
-                                            error={cityError}
-                                            onSelect={(id, status) => _handleDropdown(id, status, 6)} />
-                                    </Fragment>
-                                }
-                            </View>
-                        </View>
+                                    <CustomTextInput id={'pincode'}
+                                        label={isKycComplaint == true ? 'Pincode*' : 'Pincode'}
+                                        placeholder={'787878'}
+                                        value={pincode}
+                                        focusId={focusId}
+                                        // editable={isKycComplaint == true ? true : false}
+                                        // addressOpacity={isKycComplaint == true ? false : true}
+                                        inputRef={pincodeRef}
+                                        keyboardType={'numeric'}
+                                        placeholderTextColor={COLORS.LIGHT_GREY}
+                                        onFocus={() => _onFocusAnimation('pincode')}
+                                        onEndEditing={() => _onBlurAnimation()}
+                                        onSubmitEditing={() => pincodeRef.current.focus()}
+                                        returnKeyType={'done'}
+                                        autoCompleteType={'off'}
+                                        error={pincodeError}
+                                        maxLength={6}
+                                        onChangeText={value => {
+                                            setPincode(value);
+                                        }}
+                                    />
+                                </View>
+                                :
+                                <View style={[Styles.marginTopMinus24]}>
+                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight22, Styles.colorBlack]}>
+                                        (as per Aadhaar)
+                                    </Text>
+                                    <View style={[Styles.borderRadius8, Styles.padding16, Styles.borderWidth1, Styles.borderColorLightGrey, Styles.marginVertical16]}>
+                                        <Text style={[Styles.fontSize14, Styles.lineHeight20, Styles.poppinsRegular, Styles.colorBlack]}>
+                                            {addressOne}, {city}, {stateName}, {pincode}
+                                        </Text>
+                                    </View>
+                                </View>
+                        }
 
-                        <CustomTextInput id={'pincode'}
-                            label={'Pincode*'}
-                            placeholder={'787878'}
-                            value={pincode}
-                            focusId={focusId}
-                            // editable={true}
-                            inputRef={pincodeRef}
-                            keyboardType={'numeric'}
-                            placeholderTextColor={COLORS.LIGHT_GREY}
-                            onFocus={() => _onFocusAnimation('pincode')}
-                            onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => pincodeRef.current.focus()}
-                            returnKeyType={'done'}
-                            autoCompleteType={'off'}
-                            error={pincodeError}
-                            maxLength={6}
-                            onChangeText={value => {
-                                setPincode(value);
-                            }}
-                        />
 
                         {/* {(taxPayingCountryId != 251 || indianTaxPayer != true) && */}
                         {/* {
@@ -1033,17 +1075,15 @@ export default function Address(props) {
                     {
                         (indianTaxPayer == false) &&
                         <View>
-                            <View style={[Styles.marginTop24]}>
-                                <SectionTitle title={'Overseas address details'} />
+                            <View style={[Styles.marginTop8]}>
+                                <SectionTitle title={'Overseas address'} />
                             </View>
 
-                            <View style={[Styles.paddingTop8, Styles.paddingHorizontal16]}>
+                            <View style={[Styles.paddikngTop8, Styles.paddingHorizontal16]}>
 
                                 {
-                                    // (SIGNUP_PROGRESS_DATA.kyc_data.tax_country_id != null || SIGNUP_PROGRESS_DATA.kyc_data.is_indian_tax_payer != true || countryName != 'India') &&
                                     (indianTaxPayer == false) &&
-
-                                    <Dropdown label={'Country overseas*'}
+                                    <Dropdown label={'Nationality*'}
                                         type={'country'}
                                         data={countryData}
                                         placeholder={'Select'}
@@ -1059,7 +1099,6 @@ export default function Address(props) {
                                     value={corresAddressOne}
                                     autoCapitalize='words'
                                     focusId={focusId}
-                                    // editable={true}
                                     inputRef={corresAddressOneRef}
                                     placeholderTextColor={COLORS.LIGHT_GREY}
                                     onFocus={() => _onFocusAnimation('corresAddressOne')}
@@ -1071,15 +1110,14 @@ export default function Address(props) {
                                     maxLength={null}
                                     onChangeText={value => {
                                         setCorresAddressOne(value);
-                                    }}
-                                />
+                                    }} />
+
                                 <CustomTextInput id={'corresAddressTwo'}
                                     label={'Address line 2*'}
                                     placeholder={'202, Madhav Apts, Jawahar Road.....'}
                                     value={corresAddressTwo}
                                     autoCapitalize='words'
                                     focusId={focusId}
-                                    // editable={true}
                                     inputRef={corresAddressTwoRef}
                                     placeholderTextColor={COLORS.LIGHT_GREY}
                                     onFocus={() => _onFocusAnimation('corresAddressTwo')}
@@ -1090,8 +1128,7 @@ export default function Address(props) {
                                     maxLength={null}
                                     onChangeText={value => {
                                         setCorresAddressTwo(value);
-                                    }}
-                                />
+                                    }} />
 
                                 <View style={[Styles.row]}>
                                     <View style={[Styles.flexTwo]}>
@@ -1101,22 +1138,16 @@ export default function Address(props) {
                                             value={corresStateName}
                                             autoCapitalize='words'
                                             focusId={focusId}
-                                            // editable={true}
-                                            inputRef={corresCityRef}
+                                            inputRef={corresStateRef}
                                             placeholderTextColor={COLORS.LIGHT_GREY}
                                             onFocus={() => _onFocusAnimation('state')}
-                                            onSubmitEditing={() => corresStateRef.current.focus()}
-                                            onEndEditing={() => _onBlurAnimation()}
                                             returnKeyType={'next'}
                                             autoCompleteType={'off'}
                                             error={corresStateError}
                                             maxLength={null}
                                             onChangeText={value => {
                                                 setCorresStateName(value);
-                                            }}
-                                        />
-
-
+                                            }} />
                                     </View>
 
                                     <View style={[Styles.flexTwo, Styles.marginLeft8]}>
@@ -1173,70 +1204,70 @@ export default function Address(props) {
                         <View style={[Styles.paddingBottom32]}>
                             <View style={[Styles.paddingHorizontal16, Styles.paddingTop20]}>
 
-                                <Dropdown label={'Address proof*'}
+                                {/* <Dropdown label={'Address proof*'}
                                     type={'addressProof'}
                                     data={userGeneralData.individual_identity_proof}
                                     selectedId={addressProofId}
                                     placeholder={'Select'}
                                     error={addressProofIdError}
-                                    onSelect={(id, status) => _handleDropdown(id, status, 5)} />
+                                    onSelect={(id, status) => _handleDropdown(id, status, 5)} /> */}
 
 
                                 {
-                                    (addressProofId != null) &&
-                                    <CustomTextInput id={'proofNumber'}
-                                        label={addressProofId == 24 ? 'Voter ID number*' : addressProofId == 25 ? 'Passport number*' : 'Driving license*'}
-                                        placeholder={addressProofId == 24 ? 'ABC1234567' : addressProofId == 25 ? 'AA00011122' : 'AA-12-1234-1234567'}
-                                        value={proofNumber}
-                                        autoCapitalize='characters'
-                                        focusId={focusId}
-                                        // editable={true}
-                                        inputRef={proofNumberRef}
-                                        placeholderTextColor={COLORS.LIGHT_GREY}
-                                        onFocus={() => _onFocusAnimation('proofNumber')}
-                                        onEndEditing={() => _onBlurAnimation()}
-                                        onSubmitEditing={() => proofNumberRef.current.focus()}
-                                        returnKeyType={'next'}
-                                        autoCompleteType={'off'}
-                                        error={proofNumberError}
-                                        maxLength={null}
-                                        onChangeText={value => {
-                                            setProofNumber(value);
-                                        }}
-                                    />
+                                    // (addressProofId != null) &&
+                                    // <CustomTextInput id={'proofNumber'}
+                                    //     label={addressProofId == 24 ? 'Voter ID number*' : addressProofId == 25 ? 'Passport number*' : 'Driving license*'}
+                                    //     placeholder={addressProofId == 24 ? 'ABC1234567' : addressProofId == 25 ? 'AA00011122' : 'AA-12-1234-1234567'}
+                                    //     value={proofNumber}
+                                    //     autoCapitalize='characters'
+                                    //     focusId={focusId}
+                                    //     // editable={true}
+                                    //     inputRef={proofNumberRef}
+                                    //     placeholderTextColor={COLORS.LIGHT_GREY}
+                                    //     onFocus={() => _onFocusAnimation('proofNumber')}
+                                    //     onEndEditing={() => _onBlurAnimation()}
+                                    //     onSubmitEditing={() => proofNumberRef.current.focus()}
+                                    //     returnKeyType={'next'}
+                                    //     autoCompleteType={'off'}
+                                    //     error={proofNumberError}
+                                    //     maxLength={null}
+                                    //     onChangeText={value => {
+                                    //         setProofNumber(value);
+                                    //     }}
+                                    // />
 
                                 }
 
 
                                 {
-                                    (addressProofId == 25 || addressProofId == 26) &&
+                                    // (addressProofId == 25 || addressProofId == 26) &&
 
-                                    <View style={[Styles.row]}>
-                                        <View style={[Styles.flexTwo]}>
-                                            <DatePicker label={'Issue date* '}
-                                                value={issueDate}
-                                                type={1}
-                                                error={issueDateError}
-                                                onConfirm={_handleIssueDate} />
-                                        </View>
+                                    // <View style={[Styles.row]}>
+                                    //     <View style={[Styles.flexTwo]}>
+                                    //         <DatePicker label={'Issue date* '}
+                                    //             value={issueDate}
+                                    //             type={1}
+                                    //             error={issueDateError}
+                                    //             onConfirm={_handleIssueDate} />
+                                    //     </View>
 
-                                        <View style={[Styles.flexTwo, Styles.paddingLeft8]}>
-                                            <DatePicker label={'Expire date* '}
-                                                value={expiryDate}
-                                                maxDate={getFutureYear(20)}
-                                                minDate={new Date()}
-                                                switchInitialDate={true}
-                                                defaultDate={''}
-                                                type={1}
-                                                error={expiryDateError}
-                                                onConfirm={_handleExpiryDate} />
-                                        </View>
-                                    </View>
+                                    //     <View style={[Styles.flexTwo, Styles.paddingLeft8]}>
+                                    //         <DatePicker label={'Expire date* '}
+                                    //             value={expiryDate}
+                                    //             maxDate={getFutureYear(20)}
+                                    //             minDate={new Date()}
+                                    //             switchInitialDate={true}
+                                    //             defaultDate={''}
+                                    //             type={1}
+                                    //             error={expiryDateError}
+                                    //             onConfirm={_handleExpiryDate} />
+                                    //     </View>
+                                    // </View>
                                 }
                             </View>
 
                             {/* file uploads */}
-                            <FileSelector
+                            {/* <FileSelector
                                 label={(addressProofId == 24) ? "Front side for name and DOB*(max. 5mb) " : "Upload front side*(max. 5mb)"}
                                 type={1}
                                 fileName={frontSideDoc}
@@ -1244,9 +1275,9 @@ export default function Address(props) {
                                 error={frontSideDocError}
                                 onRemoveDoc={() => setFrontSideDoc('')}
                                 onToastError={_handleToastError}
-                                onSelect={_handleFileSelect} />
+                                onSelect={_handleFileSelect} /> */}
 
-                            <FileSelector
+                            {/* <FileSelector
                                 label={(addressProofId == 24) ? "Back side for address*(max. 5mb)" : "Upload back side*(max. 5mb)"}
                                 type={2}
                                 fileName={backSideDoc}
@@ -1254,7 +1285,7 @@ export default function Address(props) {
                                 error={backSideDocError}
                                 onRemoveDoc={() => setBackSideDoc('')}
                                 onToastError={_handleToastError}
-                                onSelect={_handleFileSelect} />
+                                onSelect={_handleFileSelect} /> */}
                         </View>
                     }
 

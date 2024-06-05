@@ -24,7 +24,6 @@ function ImageSelector(props) {
     }
 
     const _handleOnPress = (option) => {
-        console.log('option:::', option);
         props.onSelect(option)
     }
 
@@ -46,10 +45,11 @@ function ImageSelector(props) {
                             Select a source
                         </Text>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => _goBack(true)}>
+                            onPress={() => _goBack(true)}
+                            style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2]}>
                             <Icon name={'close'}
                                 size={CONSTANTS.Width20}
-                                style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.colorBlack, Styles.borderRadius20, Styles.padding2]} />
+                                color={COLORS.BLACK} />
                         </TouchableOpacity>
                     </View>
 
