@@ -154,12 +154,16 @@ export default function ManageEmailModal(props) {
                 emailRef.current.focus();
             }
             return false;
-        } else if (otpRequested.current == false) {
-            setEmailError('Press the "Send OTP" button to verify email id');
+        } else if (otpRequested.current == false && otp.length == 0) {
+            Toast.show({ type: 'failure', text1: 'Press the "Send OTP" button to verify email id' });
             return false;
         } else if (otp.length == 0) {
             // else if (otp.length == 0 && editButtonStatus == false) {
-            setOtpError('Enter the OTP received on your registered mail id');
+            if (otpPressed && editButtonStatus == true) {
+                setOtpError('Enter the OTP received on your registered mail id');
+            } else {
+                Toast.show({ type: 'failure', text1: 'Press the "Send OTP" button to verify email id' });
+            }
             setTimeout(() => {
                 if (otpRef.current) {
                     otpRef.current.focus();
@@ -233,6 +237,7 @@ export default function ManageEmailModal(props) {
         }
         try {
             let response = await Service(is_get, api, params);
+            console.log('rsbcnjsck', response);
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
                 if (props.type == 1) {
@@ -242,6 +247,7 @@ export default function ManageEmailModal(props) {
                 }
                 setApiLoading(false);
             } else {
+                console.log('dscdskjcsd');
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
             }
@@ -296,6 +302,7 @@ export default function ManageEmailModal(props) {
                                 value={email}
                                 focusId={focusId}
                                 editable={editButtonStatus == false}
+                                addressOpacity={false}
                                 inputRef={emailRef}
                                 autoCapitalize={'none'}
                                 placeholderTextColor={COLORS.LIGHT_GREY}

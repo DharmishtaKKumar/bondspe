@@ -98,7 +98,7 @@ export default function VerifyOTPModal(props) {
 
 
     // sample handle button function 
-    function _handleRedeem(status) {
+    function _handleOtp(status) {
         if (status == true) {
             Keyboard.dismiss();
             let valid = _validateFields();
@@ -201,7 +201,7 @@ export default function VerifyOTPModal(props) {
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 disabled={second > 0}
-                                onPress={() => _handleRedeem(false)}>
+                                onPress={() => _handleOtp(false)}>
                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight26, Styles.underLine, Styles.paddingRight16, (second > 0) ? Styles.colorLightBlack : Styles.colorBlue]}>
                                     Re-send OTP
                                 </Text>
@@ -219,12 +219,12 @@ export default function VerifyOTPModal(props) {
                                     onPress={() => _onClose(true)} />
                             </View>
 
-                            <View style={[, Styles.flexOne]}>
+                            <View style={[Styles.flexOne]}>
                                 <PrimaryButton type={1}
                                     label={'Confirm'}
                                     loading={apiLoading}
                                     isDisabled={false}
-                                    onPress={() => _handleRedeem(true)} />
+                                    onPress={() => _handleOtp(true)} />
                             </View>
                         </View>
                     </View>

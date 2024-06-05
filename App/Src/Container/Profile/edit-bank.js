@@ -16,7 +16,7 @@ import { useIsFocused } from '@react-navigation/native';
 //manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
-import { CustomTextInput, RadioGroup } from "../../Components/FormElement";
+import { CustomTextInput, Dropdown, RadioGroup } from "../../Components/FormElement";
 import { KYCStatusModal } from "../../Components/Modal";
 import { Service } from "../../../Service";
 import { Store } from "../../../Store";
@@ -63,7 +63,24 @@ export default function EditBank(props) {
     const [userGeneralData, setUserGeneralData] = useState(Store.getState().Reducer.USER_KYC_DATA);
     const [modalMessage, setModalMessage] = useState('');
     const [confirmVisible, setConfirmVisible] = useState(false);
+    const [ifscTrue, setIfscTrue] = useState(false);
+    const [bankList, setBankList] = useState({});
+    const [bankError, setBankError] = useState('');
+    const [selectedBankId, setSelectedBankId] = useState(null);
+    const [branchList, setBranchList] = useState(null);
+    const [branchError, setBranchError] = useState('');
+    const [selectedBranchId, setSelectedBranchId] = useState(null);
 
+
+    useEffect(() => {
+        _bankList();
+    }, []);
+
+    useEffect(() => {
+        if (selectedBankId != null) {
+            _branchList();
+        }
+    }, [selectedBankId])
 
     // callback for data 
     useEffect(() => {
@@ -97,6 +114,14 @@ export default function EditBank(props) {
         setIfscError('');
     }, [ifsc]);
 
+    useEffect(() => {
+        setBankError('');
+    }, [selectedBankId]);
+
+    useEffect(() => {
+        setBranchError('');
+    }, [selectedBranchId]);
+
     // handle modal close
     const _onClose = () => {
         navigation.goBack();
@@ -128,6 +153,15 @@ export default function EditBank(props) {
         return isFocused ? <StatusBar {...props} /> : null;
     }
 
+    const _handleDropdown = (data, status, type) => {
+        if (status == true && type == 1) {
+            setSelectedBankId(data);
+        } else if (type == 2) {
+            setIfscTrue(false);
+            setIfsc(status);
+            setSelectedBankId(null);
+        }
+    }
 
     //validating fields
     const _validateFields = () => {
@@ -165,16 +199,66 @@ export default function EditBank(props) {
             setNameError('Name must contain atleast 2 character');
             nameRef.current.focus();
             return false;
+        }
+        //  else if (ifsc.length == 0) {
+        //     setIfscError(`Please provide your bank's IFSC for transactions`);
+        //     ifscRef.current.focus();
+        //     return false;
+        // }
+        if (ifscTrue == true) {
+            if (selectedBankId == null) {
+                setBankError('Please select bank name');
+                return false;
+            } else if (selectedBranchId == null) {
+                setBranchError('Please select branch name');
+                return false;
+            }
         } else if (ifsc.length == 0) {
-            setIfscError(`Please provide your bank's IFSC for transactions`);
+            setIfscError(`Please provide your bank's IFSC`);
             ifscRef.current.focus();
             return false;
-            // } else if (IFSC_Regex.test(ifsc) == false) {
-            //     setIfscError('Enter a valid IFSC code');
-            //     ifscRef.current.focus();
-            //     return false;
         }
+        // if (ifscTrue == true) {
+        //     if (selectedBankId == null) {
+        //         setBankError('Please select bank name');
+        //         return false;
+        //     } else if (selectedBranchId == null) {
+        //         setBranchError('Please select branch name');
+        //         return false;
+        //     }
+        // }
         return true;
+    }
+
+    //handling primary button
+    const _handleUpdate = () => {
+        const is_valid = _validateFields();
+        if (is_valid) {
+            setApiLoading(true);
+            _updateBank();
+        }
+    }
+
+    // handle failure modal
+    function _handleFailureModal() {
+        setFailureModal(false);
+        navigation.goBack();
+    }
+
+    // handel nominee modal
+    function _handleSuccessModal() {
+        setSuccessModal(false);
+        navigation.navigate('home');
+    }
+
+    //handling ifsc 
+    const _handleIfsc = () => {
+        setIfscTrue(true);
+    }
+
+    //handling go back from ifsc 
+    const _handleGoback = () => {
+        setIfscTrue(false);
     }
 
     // API - update bank 
@@ -186,7 +270,7 @@ export default function EditBank(props) {
             account_holder_name: name,
             account_type: accountType,
             ifsc: ifsc,
-            is_joint_account: jointType == 1
+            // is_joint_account: jointType == 1
         }
         try {
             let response = await Service(get, api, params);
@@ -217,33 +301,54 @@ export default function EditBank(props) {
     };
 
 
-    //handling primary button
-    const _handleUpdate = () => {
-        const is_valid = _validateFields();
-        if (is_valid) {
-            setApiLoading(true);
-            _updateBank();
+    // API - get bank list
+    async function _bankList() {
+        let is_get = false;
+        let api = 'general/banks';
+        let params = {
+            query: null
+        }
+        try {
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                setBankList(response.data);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (error) {
+            // console.log('api error')
         }
     }
 
-    // handle failure modal
-    function _handleFailureModal() {
-        setFailureModal(false);
-        navigation.goBack();
+
+    // API - get branch list
+    async function _branchList() {
+        let is_get = false;
+        let api = 'general/branches';
+        let params = {
+            bank_id: selectedBankId,
+            query: null
+        }
+        try {
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                setBranchList(response.data);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (error) {
+            // console.log('api error')
+        }
     }
 
-    // handel nominee modal
-    function _handleSuccessModal() {
-        setSuccessModal(false);
-        navigation.navigate('home');
-    }
 
-
+    //handling to get the masked account number 
     const MaskedAccountNumber = ({ value }) => {
         console.log('value', value);
         const maskedValue = value.replace(/.(?=.{4})/g, '*'); // Masking all but the last four digits
         return <Text>{maskedValue}</Text>;
     };
+
 
 
     return (
@@ -368,35 +473,85 @@ export default function EditBank(props) {
                                     onSelectItem={_handleSelectAccountType} />
                             </View>
 
-                            <View style={[]}>
+                            {/* <View style={[]}>
                                 <RadioGroup data={JOINT_ACCOUNT_TYPE}
                                     type={2}
                                     label={"Is the bank account a joint account?"}
                                     selectedItem={jointType}
                                     onSelectItem={_handleSelectAccountType} />
-                            </View>
+                            </View> */}
 
-                            <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
-                                <CustomTextInput id={'ifsc'}
-                                    label={'IFSC code*'}
-                                    placeholder={'SBIN87878'}
-                                    value={ifsc}
-                                    autoCapitalize='characters'
-                                    focusId={focusId}
-                                    editable={true}
-                                    inputRef={ifscRef}
-                                    placeholderTextColor={COLORS.LIGHT_GREY}
-                                    returnKeyType={'done'}
-                                    autoCompleteType={'off'}
-                                    error={ifscError}
-                                    selectionColor={COLORS.GREY}
-                                    maxLength={11}
-                                    onFocus={() => _onFocusAnimation('name')}
-                                    onEndEditing={() => _onBlurAnimation()}
-                                    onChangeText={value => {
-                                        setIfsc(value);
-                                    }} />
-                            </View>
+                            {
+                                (ifscTrue == false) ?
+                                    <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+                                        <CustomTextInput id={'ifsc'}
+                                            label={'IFSC code*'}
+                                            placeholder={'SBIN87878'}
+                                            value={ifsc}
+                                            autoCapitalize='characters'
+                                            focusId={focusId}
+                                            editable={true}
+                                            inputRef={ifscRef}
+                                            placeholderTextColor={COLORS.LIGHT_GREY}
+                                            returnKeyType={'done'}
+                                            autoCompleteType={'off'}
+                                            error={ifscError}
+                                            selectionColor={COLORS.GREY}
+                                            maxLength={11}
+                                            onFocus={() => _onFocusAnimation('name')}
+                                            onEndEditing={() => _onBlurAnimation()}
+                                            onChangeText={value => {
+                                                setIfsc(value);
+                                            }} />
+                                    </View>
+                                    :
+                                    <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+
+                                        <Dropdown label={'Bank name*'}
+                                            type={'bankName'}
+                                            data={bankList}
+                                            placeholder={'Select'}
+                                            selectedId={selectedBankId}
+                                            error={bankError}
+                                            onSelect={(data, status) => _handleDropdown(data, status, 1)} />
+
+                                        <Dropdown label={'Branch*'}
+                                            type={'branchName'}
+                                            data={branchList}
+                                            placeholder={'Select'}
+                                            disabled={(selectedBankId == null) ? true : false}
+                                            selectedId={selectedBranchId}
+                                            error={branchError}
+                                            onSelect={(data, status) => _handleDropdown(data, status, 2)} />
+                                    </View>
+                            }
+
+
+                            {
+                                (ifscTrue == false) ?
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        style={[Styles.marginTopMinus24, Styles.justifyFlexEnd, Styles.marginRight16, Styles.marginBottom24]}
+                                        hitSlop={CONSTANTS.normalHitSlop}
+                                        onPress={() => _handleIfsc()}>
+                                        <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.textAlignRight, Styles.textAlignFlexEnd, Styles.poppinsSemiBold, Styles.colorBlue]}>
+                                            Find IFSC code
+                                        </Text>
+                                        <View style={[Styles.borderBottomWidth1, Styles.width104, Styles.positionAbsoluteRight, Styles.borderColorBlue]} />
+                                    </TouchableOpacity>
+
+                                    :
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        style={[Styles.marginTopMinus24, Styles.justifyFlexEnd, Styles.marginRight16, Styles.marginBottom24]}
+                                        hitSlop={CONSTANTS.normalHitSlop}
+                                        onPress={() => _handleGoback()}>
+                                        <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.textAlignRight, Styles.textAlignFlexEnd, Styles.poppinsSemiBold, Styles.colorBlue]}>
+                                            Go back
+                                        </Text>
+                                        <View style={[Styles.borderBottomWidth1, Styles.Width59, Styles.positionAbsoluteRight, Styles.borderColorBlue]} />
+                                    </TouchableOpacity>
+
+                            }
+
                         </ScrollView>
 
                         {/* update and cancel */}
@@ -442,6 +597,8 @@ export default function EditBank(props) {
                     description={'Your bank detail has successfully updated'}
                     onSelect={_handleSuccessModal} />
             }
+
+
 
             {/* ToastView */}
             <ToastView />

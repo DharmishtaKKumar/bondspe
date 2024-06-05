@@ -11,6 +11,7 @@ import { View, Text, TextInput, TouchableOpacity } from 'react-native';
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { opacity } from 'react-native-reanimated/lib/typescript/reanimated2/Colors';
 
 export default memo(CustomTextInput);
 function CustomTextInput(props) {
@@ -20,7 +21,7 @@ function CustomTextInput(props) {
         props.onSendOtp(buttonType);
     }
 
-    let { id, label, value, placeholder, onChangeText, onSubmitEditing, editable, autoFocus, returnKeyType, keyboardType, secureTextEntry, autoCompleteType, caretHidden, autoCapitalize, maxLength, onFocus = () => { }, onBlur = () => { }, error, focusId, inputRef, validInput, inputButton, buttonType, disableButton, approxInput, approxValue } = { ...props };
+    let { id, label, value, placeholder, onChangeText, onSubmitEditing, addressOpacity, editable, autoFocus, returnKeyType, keyboardType, secureTextEntry, autoCompleteType, caretHidden, autoCapitalize, maxLength, onFocus = () => { }, onBlur = () => { }, error, focusId, inputRef, validInput, inputButton, buttonType, disableButton, approxInput, approxValue } = { ...props };
 
     return (
         <Fragment>
@@ -36,13 +37,19 @@ function CustomTextInput(props) {
 
             {/* add popins font */}
             {/* text input */}
-            <View style={[(props.type == 1) ? [Styles.height148, Styles.paddingTop16] : [Styles.height52, Styles.alignItemsCenter], Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.borderWidth1,
-            ((validInput && focusId == id) || (validInput)) ? Styles.borderColorDarkGreen : (focusId == id) ? Styles.borderColorBlue : Styles.borderColorLiteLightGrey]}>
+            <View style={[
+
+                Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.borderWidth1,
+                (props.type == 1) ? [Styles.height148, Styles.paddingTop16] : [Styles.height52, Styles.alignItemsCenter],
+                (editable == false && props.addressOpacity == true) && [Styles.opacity64],
+
+                ((validInput && focusId == id) || (validInput)) ? Styles.borderColorDarkGreen : (focusId == id) ? Styles.borderColorBlue : Styles.borderColorLiteLightGrey]}>
                 <TextInput style={[(props.type == 1) ? [Styles.height120] : [Styles.justifyCenter, Styles.height52], Styles.fontSize14, Styles.lineHeight20, Styles.poppinsRegular, Styles.colorBlack, Styles.flexOne]}
                     autoCorrect={false}
                     spellCheck={false}
                     value={value}
                     editable={editable}
+                    addressOpacity={props.addressOpacity}
                     ref={inputRef}
                     returnKeyType={returnKeyType}
                     secureTextEntry={secureTextEntry}

@@ -7,7 +7,7 @@
     Version:V1.1
 */
 
-import React, { useState, useRef, Fragment, useEffect , memo} from 'react';
+import React, { useState, useRef, Fragment, useEffect, memo } from 'react';
 import { View, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text, Platform } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
@@ -55,8 +55,8 @@ const EMPTY_NOMINEE = [
 ];
 
 
-export default memo (NomineeDetail);
-function NomineeDetail (props) {
+export default memo(NomineeDetail);
+function NomineeDetail(props) {
 
     // navigation declaration
     const navigation = useNavigation();
@@ -290,7 +290,8 @@ function NomineeDetail (props) {
                     setShowKYCStatus(true);
                     setApiLoading(false);
                 } else {
-                    navigation.navigate('ipvScreen', { otp: response.data.otp });
+                    setShowKYCStatus(true);
+                    // navigation.navigate('ipvScreen', { otp: response.data.otp });
                 }
 
             } else {
@@ -329,8 +330,8 @@ function NomineeDetail (props) {
 
                     {/* step bar */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
-                        <KYCStepProgressCard totalStep={(is_kyc_complaint == true) ? 4 : 5}
-                            currentStep={4} />
+                        <KYCStepProgressCard totalStep={(is_kyc_complaint == true) ? 5 : 7}
+                            currentStep={is_kyc_complaint == true ? 4 : 6} />
                     </View>
 
                     <View style={[Styles.marginTop16]}>
@@ -415,10 +416,13 @@ function NomineeDetail (props) {
                     (showKYCStatus) &&
                     <KYCStatusModal show={showKYCStatus}
                         status={1} // 1- Success, 2- Failure
-                        kycStatus={true} // kyc complaint or not
+                        kycStatus={(is_kyc_complaint == true) ? true : false} // kyc complaint or not
+                        title={'Processing!'}
+                        description={'Your KYC request under verification. Will take 1-2 mins to get it processed. Need to complete E-Sign to update KRA details.'}
                         onSelect={_handleKycModal}
                     />
                 }
+
             </Fragment>
         </SafeAreaView>
     )

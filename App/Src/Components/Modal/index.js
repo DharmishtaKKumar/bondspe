@@ -35,11 +35,19 @@ import EditGoalModal from "./edit-goal";
 import ManageEmailModal from "./manage-email";
 import LogoutModal from "./logout";
 import ImageSelector from "./image-selector";
+import DigiLockerModal from "./digi-locker";
+import HowItWorksModal from "./how-it-works";
+import FirstInvestmentModal from "./first-investment";
+import Bank from "./bank";
+import BankBranch from "./bank-branch";
+import NRIWarningModal from "./nri-warning";
+import AccountOpeningModal from "./account-opening";
 
 export {
     WelcomeModal, AMCFilterModal, FundSortModal, FundMangerModal, SIPDatesModal, OrderStatusModal,
     CustomCalender, OrderFilterModal, IndexFundModal, HoldingsFilterModal, Occupation, IncomeSource, Country, State, AddressProof
     , AccountProof, RelationModal, KYCStatusModal, TaxProofModal, VerifyOTPModal, PortfolioModal, ExternalFundOtp, BasketInfoModal,
-    CancelSIPModal, CalculateCorpusModal, EditGoalModal, ManageEmailModal, LogoutModal, ImageSelector
+    CancelSIPModal, CalculateCorpusModal, EditGoalModal, ManageEmailModal, LogoutModal, ImageSelector, DigiLockerModal, HowItWorksModal,
+    FirstInvestmentModal, Bank, BankBranch, NRIWarningModal, AccountOpeningModal
 }
 

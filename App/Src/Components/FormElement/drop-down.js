@@ -12,7 +12,7 @@ import { View, Text, TouchableOpacity, TextInput } from "react-native";
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { Country, IncomeSource, Occupation, State, AddressProof, AccountProof, TaxProofModal, CancelSIPModal } from "../Modal";
+import { Country, IncomeSource, Occupation, State, AddressProof, AccountProof, TaxProofModal, CancelSIPModal, Bank, BankBranch } from "../Modal";
 
 export default function Dropdown(props) {
 
@@ -31,6 +31,8 @@ export default function Dropdown(props) {
     const [value, setValue] = useState('');
     const [showModal, setShowModal] = useState(false);
     const [selectedId, setSelectedId] = useState(null);
+    const [bankNameId, setBankNameId] = useState(null);
+    const [branchNameId, setBankBranchId] = useState(null);
 
     // initial data
     useEffect(() => {
@@ -40,17 +42,16 @@ export default function Dropdown(props) {
 
     // initial find select id
     useEffect(() => {
-
         if (props.data != undefined) {
             let index = props.data.findIndex((item) => item.id == selectedId);
             if (index != -1) {
                 let temp_item = data[index];
-                if (props.type == 'country' || props.type == 'state') {
+                if (props.type == 'country' || props.type == 'state' || props.type == 'bankName') {
                     setValue(temp_item.name);
-                }else if (props.type == 'cancelSip'){
+                } else if (props.type == 'cancelSip') {
                     setValue(temp_item.reason)
                 } else {
-                    setValue(temp_item.display_name);
+                    setValue(temp_item?.display_name);
                 }
             }
         }
@@ -82,6 +83,12 @@ export default function Dropdown(props) {
         } else if (props.type == 'cancelSip') {
             setCancelSip(props.selectedId);
             setValue(props.selectedName);
+        } else if (props.type == 'bankName') {
+            setBankNameId(props.selectedId);
+            setValue(props.selectedName);
+        } else if (props.type == 'branchName') {
+            setBankBranchId(props.selectedId);
+            setValue(props.selectedName);
         }
     }, [props.selectedId]);
 
@@ -103,7 +110,7 @@ export default function Dropdown(props) {
     }
 
     // handle dropdown
-    const _handleDropdowns = (status, id, name) => {
+    const _handleDropdowns = (status, id, name, ) => {
         setValue(name);
         props.onSelect(status, id, name);
     }
@@ -135,7 +142,7 @@ export default function Dropdown(props) {
                         selectionColor={COLORS.LAVENDER_GREY}
                         placeholderTextColor={COLORS.LAVENDER_GREY}
                         cursorColor={COLORS.PRIMARY_COLOR}
-                        style={[Styles.height52, Styles.flexOne, Styles.poppinsRegular, Styles.fontSize14, Styles.borderColorLiteLightGrey, Styles.colorBlack, (props.disabled) && Styles.opacity48]}
+                        style={[Styles.height52, Styles.flexOne, Styles.poppinsRegular, Styles.fontSize14, Styles.borderColorLiteLightGrey, Styles.colorBlack, (props.disabled && props.disbleClr == false) ? [Styles.opacity48] : null]}
                         pointerEvents='none' />
 
                     <View style={[Styles.alignSelfFlexEnd, Styles.paddingVertical14]}>
@@ -210,7 +217,22 @@ export default function Dropdown(props) {
                                                                     onClose={() => _closeModal(false)}
                                                                     onSelect={_handleDropdowns} />
                                                                 :
-                                                                null
+                                                                (props.type == 'bankName') ?
+                                                                    <Bank show={showModal}
+                                                                        data={data}
+                                                                        selectedId={bankNameId}
+                                                                        // onChangeText={props.onChangeText}
+                                                                        onClose={() => _closeModal(false)}
+                                                                        onSelect={_handleDropdowns} />
+                                                                    :
+                                                                    (props.type == 'branchName') ?
+                                                                        <BankBranch show={showModal}
+                                                                            data={data}
+                                                                            selectedId={branchNameId}
+                                                                            onClose={() => _closeModal(false)}
+                                                                            onSelect={_handleDropdowns} />
+                                                                        :
+                                                                        null
                         )
 
                     }

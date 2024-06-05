@@ -333,8 +333,14 @@ export default function InvestmentSummary(props) {
     }
 
     function _handleInvestOtpModal(otp) {
-        setInvestOtp(otp);
-        setShowOtpModal(false);
+        if (selectedItem == 1) {
+            setInvestOtp(otp);
+            setShowOtpModal(false);
+        } else {
+            setShowOtpModal(false);
+            setOrderSuccessModalStatus(true);
+        }
+
     }
 
 
@@ -530,6 +536,7 @@ export default function InvestmentSummary(props) {
         try {
             let response = await Service(is_get, api, params);
             console.log('response ===', JSON.stringify(response));
+
             if (response.status_code == 200) {
                 let data = response.data;
                 setSummaryData(data);
@@ -548,11 +555,12 @@ export default function InvestmentSummary(props) {
                 setMinLumpsumValue(data.min_investment.lumpsum);
 
                 setMinSipValue(data.min_investment.sip);
-                setSipDatesAllowed(sip_date_array);
+                // setSipDatesAllowed(sip_date_array);
 
                 // convert SIP to array of strings
                 let sip_date = data.sip_dates;
                 let sip_date_array = sip_date.split(",").map(Number);
+                setSipDatesAllowed(sip_date_array);
                 // sip_date_array = [4, 5, 6, 7, 8, 9, 10];
 
                 let today = new Date();
@@ -805,7 +813,6 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('basket...', response, params);
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
@@ -965,7 +972,7 @@ export default function InvestmentSummary(props) {
                                         onPress={_handleSelectTab} />
 
                                     {/* sip/lumpsum input */}
-                                    <View style={[Styles.marginTop24, Styles.paddingHorizontal16]}>
+                                    <View style={[Styles.marginkTop24, Styles.marginTopMinus8, Styles.paddingHorizontal16]}>
                                         {
                                             (selectedTab == 0) ? // SIP
                                                 <AmountTextInput id={'sip'}

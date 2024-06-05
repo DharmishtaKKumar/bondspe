@@ -30,14 +30,14 @@ import { FundDetail, Funds, InvestmentSummary } from '../Src/Container/Funds';
 import { CancelSIP, EditSip, Listing } from '../Src/Container/SIP';
 import { OrderDetail, OrdersListing } from '../Src/Container/Order';
 import { Profile, AccountSettings, Notification, EditNominee, EditBank } from '../Src/Container/Profile';
-import { ConnectivityError, CreateTicket, ManageBank, ManageNominee, Refer, Reports, Support } from '../Src/Container/Other';
+import { ConnectivityError, CreateTicket, ManageBank, ManageFamily, ManageNominee, Refer, Reports, Support } from '../Src/Container/Other';
 import { ExternalFundsModal, Portfolio, Redeem, InvestedMf, InvestedGoal, InvestedBasket } from '../Src/Container/Portfolio';
 import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin } from '../Src/Container/Auth';
 import { Store } from '../Store';
 import { COLORS, CONSTANTS, Styles } from '../Theme';
 import DrawerContent from './Drawer/drawer-content';
 import { TabElement } from './Tab';
-import { Address, BankDetails, KycSummary, NomineeDetail, VerifyPan, PersonalDetails, IpvScreen } from '../Src/Container/KYC';
+import { Address, BankDetails, KycSummary, NomineeDetail, VerifyPan, PersonalDetails, IpvScreen, FetchAadhaar } from '../Src/Container/KYC';
 import { PersonalFinance, RiskAssessment, SelfEvaluation, RiskScore } from '../Src/Container/Risk-Profiling';
 import { AboutUs, Calculators, FAQ, Webview } from '../Src/Container/Other';
 import { HomeGoal, GoalSummary, CarGoal, EmergencyFund, KidsEducationGoal, Retirement } from '../Src/Container/Goals';
@@ -50,6 +50,7 @@ LogBox.ignoreAllLogs();
 // import icomoon
 import icoMoonConfig from '../../App/Assets/icomoon/selection';
 import { Service } from '../Service';
+import { AddMember, FamilyPortfolio } from '../Src/Container/Family';
 Icon = createIconSetFromIcoMoon(icoMoonConfig);
 
 // create auth context
@@ -90,7 +91,7 @@ export const toastConfig = {
         <View style={[Styles.row, Styles.backgroundColorToastGreen, Styles.borderRadius8, { minHeight: CONSTANTS.Width48 }, Styles.marginHorizontal16, Styles.marginVertical8]}>
             <BaseToast {...props}
                 style={[Styles.borderLeftColorGreen, Styles.fullWidth, Styles.fullHeight, Styles.row, Styles.backgroundColorToastGreen]}
-                contentContainerStyle={[Styles.marginLeftMinus16,Styles.borderTopLeftRadius8, Styles.borderBottomLeftRadius8]}
+                contentContainerStyle={[Styles.marginLeftMinus16, Styles.borderTopLeftRadius8, Styles.borderBottomLeftRadius8]}
                 text1Style={[Styles.fontSize12, Styles.lineHeight16, Styles.colorWhite, Styles.interMedium, Styles.backgroundColorToastGreen, { fontFamily: 'Inter-Medium', fontWeight: '500' }]}
                 text1NumberOfLines={10}
                 renderTrailingIcon={() =>
@@ -435,6 +436,13 @@ function SingIn() {
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
 
+                <Stack.Screen name='fetch-aadhaar'
+                    component={FetchAadhaar}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+
                 <Stack.Screen name='addressDetail'
                     component={Address}
                     options={{
@@ -537,6 +545,12 @@ function SingIn() {
                         headerShown: false,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
+                <Stack.Screen name='family-portfolio'
+                    component={FamilyPortfolio}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
                 <Stack.Screen name='reports'
                     component={Reports}
                     options={{
@@ -563,6 +577,17 @@ function SingIn() {
 
                 <Stack.Screen name='edit-nominee'
                     component={EditNominee}
+                    options={{
+                        cardStyle: {
+                            backgroundColor: COLORS.MODAL
+                        },
+                        presentation: 'transparentModal',
+                        headerShown: false,
+                        cardOverlayEnabled: false,
+                        ...TransitionPresets.ModalSlideFromBottomIOS
+                    }} />
+                <Stack.Screen name='add-member'
+                    component={AddMember}
                     options={{
                         cardStyle: {
                             backgroundColor: COLORS.MODAL
@@ -621,6 +646,12 @@ function SingIn() {
                     }} />
                 <Stack.Screen name='manage-bank'
                     component={ManageBank}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='manage-family'
+                    component={ManageFamily}
                     options={{
                         headerShown: false,
                         ...TransitionPresets.SlideFromRightIOS
@@ -752,6 +783,7 @@ export default function App() {
         // We recommend adjusting this value in production.
         tracesSampleRate: 1.0,
     });
+
     const [state, dispatch] = React.useReducer(
         (prevState, action) => {
             // console.log('k ==>', action.type, action.unlock, action.token, action)

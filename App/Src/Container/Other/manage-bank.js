@@ -155,14 +155,14 @@ export default function ManageBank(props) {
                             </View>
 
                             <View style={[Styles.row, Styles.paddingTop16]}>
-                                <View style={[Styles.flexOne]}>
+                                {/* <View style={[Styles.flexOne]}>
                                     <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
                                         Joint account
                                     </Text>
                                     <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
                                         {data.is_joint_account == true ? 'Yes' : 'No'}
                                     </Text>
-                                </View>
+                                </View> */}
                                 <View style={[Styles.flexOne]}>
                                     <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
                                         Autopay ID

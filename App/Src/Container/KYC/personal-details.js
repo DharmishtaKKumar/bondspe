@@ -81,7 +81,7 @@ export default function PersonalDetails(props) {
     const fatherNameRef = useRef('');
     const motherNameRef = useRef('');
     const incomeRef = useRef('');
-    const aadhaarNumberRef = useRef('');
+    // const aadhaarNumberRef = useRef('');
     const taxRefNumberRef = useRef('');
     const manualDateRef = useRef('');
 
@@ -145,8 +145,8 @@ export default function PersonalDetails(props) {
     const [otpSend, setOtpSend] = useState(false);
 
 
-    const [aadhaarNumber, setAadhaarNumber] = useState('');
-    const [aadhaarNumberError, setAadhaarNumberError] = useState('');
+    // const [aadhaarNumber, setAadhaarNumber] = useState('');
+    // const [aadhaarNumberError, setAadhaarNumberError] = useState('');
     const [editButtonStatus, setEditButtonStatus] = useState(false);
     const [emailOtpModal, setEmailOtpModal] = useState(false);
     const [showTaxProofModal, setTaxProofStatus] = useState(false);
@@ -170,7 +170,7 @@ export default function PersonalDetails(props) {
 
     // set initial data
     useEffect(() => {
-
+        // console.log('SIGNUP_PROGRESS_DATA ====>', JSON.stringify(SIGNUP_PROGRESS_DATA));
 
         if (SIGNUP_PROGRESS_DATA.current_step > 1) {
             // console.log('SIGNUP_PROGRESS_DATA.current_step', SIGNUP_PROGRESS_DATA.current_step);
@@ -182,13 +182,13 @@ export default function PersonalDetails(props) {
             setName(SIGNUP_PROGRESS_DATA.kyc_data.name);
             setFatherName(SIGNUP_PROGRESS_DATA.kyc_data.father_name);
             setMotherName(SIGNUP_PROGRESS_DATA.kyc_data.mother_name);
-            setAadhaarNumber(SIGNUP_PROGRESS_DATA.kyc_data.aadhaar_card_number);
+            // setAadhaarNumber(SIGNUP_PROGRESS_DATA.kyc_data.aadhaar_card_number);
             if (dateEnterMethod == 1) {
                 setDateOfBirth(SIGNUP_PROGRESS_DATA.kyc_data.dob);
-                console.log('date ---->', dateOfBirth);
+                // console.log('date ---->', dateOfBirth);
             } else {
                 setManualDate(SIGNUP_PROGRESS_DATA.kyc_data.dob);
-                console.log('manual date ---->', manualDate);
+                // console.log('manual date ---->', manualDate);
             }
             setGender(SIGNUP_PROGRESS_DATA.kyc_data.gender_id);
             setMaritalStatus(SIGNUP_PROGRESS_DATA.kyc_data.marital_status_id);
@@ -259,9 +259,9 @@ export default function PersonalDetails(props) {
 
 
     // clear mother name error
-    useEffect(() => {
-        setAadhaarNumberError('');
-    }, [aadhaarNumber]);
+    // useEffect(() => {
+    //     setAadhaarNumberError('');
+    // }, [aadhaarNumber]);
 
 
     // clear date of birth error
@@ -346,7 +346,6 @@ export default function PersonalDetails(props) {
         const is_valid = validateFields();
         if (is_valid) {
             _savePersonalDetails();
-            setApiLoading(true);
         }
     }
 
@@ -373,12 +372,14 @@ export default function PersonalDetails(props) {
             }
             return false;
         } else if (/^[a-zA-Z .]+$/.test(name) == false) {
-            setNameError('Enter a valid name');
+            setNameError('Enter a valid name')
             if (nameRef.current) {
                 nameRef.current.focus();
+
             }
             return false;
-        } else if (isKycComplaint === false) {
+        }
+        else if (isKycComplaint === false) {
             if (fatherName.length == 0) {
                 setFatherNameError(`Please provide your father's name`);
                 fatherNameRef.current.focus();
@@ -400,18 +401,19 @@ export default function PersonalDetails(props) {
                 motherNameRef.current.focus();
                 return false;
             } else if (/^[a-zA-Z .]+$/.test(motherName) == false) {
-                setFatherNameError('Enter a valid mother name');
+                setMotherNameError('Enter a valid mother name');
                 motherNameRef.current.focus();
                 return false;
-            } else if (aadhaarNumber.length == 0) {
-                setAadhaarNumberError('Please provide last 4 digit of aadhaar number');
-                aadhaarNumberRef.current.focus();
-                return false;
-            } else if (aadhaarNumber.length < 4) {
-                setAadhaarNumberError('Enter a valid aadhaar number');
-                aadhaarNumberRef.current.focus();
-                return false;
             }
+            //  else if (aadhaarNumber.length == 0) {
+            //     setAadhaarNumberError('Please provide last 4 digit of aadhaar number');
+            //     aadhaarNumberRef.current.focus();
+            //     return false;
+            // } else if (aadhaarNumber.length < 4) {
+            //     setAadhaarNumberError('Enter a valid aadhaar number');
+            //     aadhaarNumberRef.current.focus();
+            //     return false;
+            // }
         }
         if (dateEnterMethod == 1) {
             if (dateOfBirth.length == 0 || dateOfBirth == null) {
@@ -729,11 +731,10 @@ export default function PersonalDetails(props) {
 
     // API - handle personal details
     async function _savePersonalDetails() {
+        setApiLoading(true);
         let is_get = false;
         let api = 'kyc/save-personal-data';
         let params = {
-            "name": name,
-            "email_otp": otp,
             "father_name": fatherName,
             "mother_name": motherName,
             "dob": dateEnterMethod == 1 ? dateOfBirth : manualDate,
@@ -748,25 +749,36 @@ export default function PersonalDetails(props) {
             "occupation_id": occupationId,
             "income_source_id": incomeSourceId,
             "annual_income": income,
-            "aadhaar_card_number": aadhaarNumber,
             "photo_proof_url": userImage,
             "signature_proof_url": signature,
             "identity_proof_url": pan,
-        }
-        console.log('params,,,,', params);
+        };
+
         try {
             let response = await Service(is_get, api, params);
-            // console.log('response personal', JSON.stringify(response), params);
+            
             if (response.status_code == 200) {
-                let update_signup_progress = await _getSignupProgress();
-                // console.log('update_signup_progress', update_signup_progress);
-                navigation.navigate('addressDetail', { status: isKycComplaint });
+                const update_signup_progress = await _getSignupProgress();
+
+                if (isKycComplaint == true) {
+                    navigation.navigate('addressDetail', { status: isKycComplaint });
+                } else {
+                    if (update_signup_progress.data.is_identity_verified == false || update_signup_progress.data.kyc_data.status === 'OTP_VERIFIED' || update_signup_progress.data.kyc_data.status === 'PERSONAL_DETAIL_ADDED' ) {
+                        navigation.navigate('fetch-aadhaar', {
+                            status: isKycComplaint
+                        });
+                    } else {
+                        navigation.navigate('addressDetail', {
+                            status: isKycComplaint
+                        });
+                    }
+                }
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
             setApiLoading(false);
         } catch (error) {
-            // console.log('api error', error)
+            console.log('api error', error)
         }
     }
 
@@ -793,8 +805,8 @@ export default function PersonalDetails(props) {
 
                     {/* step bar */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop4]}>
-                        <KYCStepProgressCard totalStep={(isKycComplaint == true) ? 4 : 5}
-                            currentStep={1} />
+                        <KYCStepProgressCard totalStep={(isKycComplaint == true) ? 5 : 7}
+                            currentStep={2} />
                     </View>
 
                     <View style={[Styles.marginTop16]}>
@@ -906,8 +918,8 @@ export default function PersonalDetails(props) {
                         {/* {
                             (otpPressed || verifiedUser) && */}
                         <Fragment>
-                            <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
-                                <CustomTextInput id={'name'}
+                            <View style={[Styles.paddingHorizontal16, Styles.marlginTop16]}>
+                                {/* <CustomTextInput id={'name'}
                                     label={'Full name* (as per PAN)'}
                                     placeholder={'John Doe'}
                                     value={name}
@@ -928,11 +940,11 @@ export default function PersonalDetails(props) {
                                     onSubmitEditing={() => { !isKycComplaint && fatherNameRef.current.focus() }}
                                     onChangeText={value => {
                                         setName(value);
-                                    }} />
+                                    }} /> */}
                                 <Fragment>
                                     {
                                         (isKycComplaint == false) &&
-                                        <Fragment>
+                                        <View style={[Styles.paddingTop16]}>
 
                                             {/* father name input */}
                                             <CustomTextInput id={'fatherName'}
@@ -976,12 +988,12 @@ export default function PersonalDetails(props) {
                                                 maxLength={null}
                                                 onFocus={() => _onFocusAnimation('motherName')}
                                                 onEndEditing={() => _onBlurAnimation()}
-                                                onSubmitEditing={() => { aadhaarNumberRef.current.focus() }}
+                                                // onSubmitEditing={() => { aadhaarNumberRef.current.focus() }}
                                                 onChangeText={value => {
                                                     setMotherName(value);
                                                 }} />
-                                            {/* mother name input */}
-                                            <CustomTextInput id={'aadhaarNumber'}
+
+                                            {/* <CustomTextInput id={'aadhaarNumber'}
                                                 label={'Last 4 digit of your aadhaar'}
                                                 placeholder={'4843'}
                                                 value={aadhaarNumber}
@@ -1001,8 +1013,8 @@ export default function PersonalDetails(props) {
                                                 onEndEditing={() => _onBlurAnimation()}
                                                 onChangeText={value => {
                                                     setAadhaarNumber(value);
-                                                }} />
-                                        </Fragment>
+                                                }} /> */}
+                                        </View>
                                     }
                                 </Fragment>
                             </View>
@@ -1011,6 +1023,7 @@ export default function PersonalDetails(props) {
                                 data={DATE_SELECT_METHOD}
                                 type={5}
                                 label={"Date of birth*"}
+                                addMargin= {true}
                                 selectedItem={dateEnterMethod}
                                 onSelectItem={_handleSelectItem} />
 
@@ -1049,25 +1062,29 @@ export default function PersonalDetails(props) {
 
                             {/* gender */}
 
-                            <View style={[Styles.marginTopMinus16]}>
+                            <View>
                                 <RadioGroup
                                     data={userGeneralData.genders}
                                     type={1}
                                     label={"Your gender*"}
+                                    addMargin={true}
                                     selectedItem={gender}
                                     onSelectItem={_handleSelectItem} />
                             </View>
 
 
                             {/* marital status */}
-                            <RadioGroup
-                                data={userGeneralData.marital_statuses}
-                                type={2}
-                                label={"Your marital status*"}
-                                selectedItem={maritalStatus}
-                                onSelectItem={_handleSelectItem} />
+                            <View style={[Styles.paddingTop16]}>
+                                <RadioGroup
+                                    data={userGeneralData.marital_statuses}
+                                    type={2}
+                                    label={"Your marital status*"}
+                                    addMargin={true}
+                                    selectedItem={maritalStatus}
+                                    onSelectItem={_handleSelectItem} />
+                            </View>
 
-                            <View style={[Styles.paddingTop24]}>
+                            <View style={[Styles.paddingTop32]}>
                                 <SectionTitle style={[Styles.marginBottom8]}
                                     title={'Nationality, Tax and Income source'} />
                             </View>
@@ -1077,6 +1094,7 @@ export default function PersonalDetails(props) {
                                 data={NATIONALITY_DATA}
                                 type={3}
                                 label={"Are you an Indian citizen?"}
+                                addMargin={true}
                                 selectedItem={nationalityStatus}
                                 onSelectItem={_handleSelectItem} />
                             {
@@ -1098,6 +1116,7 @@ export default function PersonalDetails(props) {
                                     data={TAX_PAYING_DATA}
                                     type={4}
                                     label={"Are you a tax-paying resident in any other country?"}
+                                    
                                     selectedItem={taxPayingStatus}
                                     onSelectItem={_handleSelectItem} />
                                 {
@@ -1259,9 +1278,10 @@ export default function PersonalDetails(props) {
                     </View>
 
                 </ScrollView>
+
+
                 {/* save and continue button*/}
                 {
-                    // (otpPressed || verifiedUser) &&
                     <View style={[Styles.marginBottom24, Styles.marginHorizontal16, Styles.marginTop8]}>
                         <PrimaryButton label={"Save & continue"}
                             loading={apiLoading}
@@ -1273,19 +1293,19 @@ export default function PersonalDetails(props) {
                 {/* tax proof modal */}
                 {
                     showTaxProofModal == true &&
-                    <RelationModal show={showTaxProofModal}
-                        title={'Relation to guardian'}
-                        data={userGeneralData.occupation}
-                        selectedId={taxProof}
-                        onClose={() => _closeModal(1)}
-                        onSelect={_handleGuardianRelation} />
+                        <RelationModal show={showTaxProofModal}
+                            title={'Relation to guardian'}
+                            data={userGeneralData.occupation}
+                            selectedId={taxProof}
+                            onClose={() => _closeModal(1)}
+                            onSelect={_handleGuardianRelation} />
                 }
 
                 {
                     (emailOtpModal == true) &&
-                    <ManageEmailModal show={emailOtpModal}
-                        confirm={_confirm}
-                        onClose={_onCloseModal} />
+                        <ManageEmailModal show={emailOtpModal}
+                            confirm={_confirm}
+                            onClose={_onCloseModal} />
                 }
             </KeyboardAvoidingView >
         </SafeAreaView >

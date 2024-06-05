@@ -1,0 +1,125 @@
+/*
+    File: family.js
+    Description: family card component
+    Author URL: https://evoqins.com
+    Integration: NA
+    Version:V1.1
+*/
+
+
+import React, { Fragment, useState } from "react";
+import { View, Text, Image } from "react-native";
+import { useNavigation } from "@react-navigation/native";
+
+//manual imports
+import { Styles, COLORS, CONSTANTS } from "../../../Theme";
+import { TouchableOpacity } from "react-native-gesture-handler";
+
+export default function FamilyCard(props) {
+
+    //use navigation variables 
+    const navigation = useNavigation();
+
+    //useState variable
+    const [data, setData] = useState(props.data);
+
+    //handle the family detail
+    const _handleFamDetail = (id) => {
+        console.log('id', id);
+        navigation.navigate('family-portfolio', {
+            data: data,
+        });
+    }
+
+
+    //IN-LINE COMPONENT FOR THE DESIGN OF DATA 
+    const DetailData = (props) => {
+        return (
+            <View>
+                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.colorLiteLightGrey, Styles.poppinsRegular]}>
+                    {props.title}
+                </Text>
+                <View style={[Styles.row]}>
+                    <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.interMedium, (props.title == 'Returns' && data?.return >= '0') ? [Styles.colorDarkGreen] : Styles.colorBlack, Styles.marginTopMinus2]}>
+                        {props.symbol}{''}
+                    </Text>
+                    <Text style={[Styles.fontSize14, Styles.lineHeight22, (props.title == 'Returns' && data?.return >= '0') ? [Styles.colorDarkGreen] : Styles.colorBlack, Styles.poppinsSemiBold]}>
+                        {props.value}
+                    </Text>
+                    <Text style={[Styles.fontSize14, Styles.lineHeight22, (data?.returnSub >= '0%') ? [Styles.colorDarkGreen] : [Styles.colorBlack], Styles.poppinsSemiBold]}>
+                        {props.subValue}
+                    </Text>
+                </View>
+            </View>
+        )
+    }
+
+    return (
+        <Fragment>
+            <View style={[(props.type == 1) && [Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingTop24, Styles.paddingBottom16, Styles.marginBottom16, Styles.marginHorizontal16]]}>
+                {
+                    (props.type == 1) &&
+                    <View>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.poppinsSemiBold]}>
+                            {data.name}
+                        </Text>
+
+                        <View style={[Styles.row, Styles.paddingTop8, Styles.marginBottom10]}>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.colorLiteLightGrey, Styles.poppinsRegular]}>
+                                Joined on:{' '}
+                            </Text>
+                            <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.colorBlack, Styles.poppinsSemiBold]}>
+                                {data.joinedOn}
+                            </Text>
+                        </View>
+                    </View>
+                }
+
+
+                {/* card component data */}
+                <View style={[Styles.backgroundColorChineseWhite, Styles.borderRadius16, (props.type == 1) ? Styles.padding8 : Styles.padding16]}>
+                    <View style={[Styles.row, Styles.paddingBottom16]}>
+                        <View style={[Styles.flexOne]}>
+                            <DetailData title={'Current'}
+                                symbol={`₹`}
+                                value={data?.current} />
+                        </View>
+                        <View style={[Styles.flexOne]}>
+                            <DetailData title={'Invested'}
+                                symbol={`₹`}
+                                value={data?.invested} />
+                        </View>
+                    </View>
+
+                    <View style={[Styles.row]}>
+                        <View style={[Styles.flexOne]}>
+                            <DetailData title={'Returns'}
+                                symbol={`₹`}
+                                value={data?.return}
+                                subValue={`(${data?.returnSub})`} />
+                        </View>
+                        <View style={[Styles.flexOne]}>
+                            <DetailData title={'XIRR'}
+                                value={data?.xirr} />
+                        </View>
+                    </View>
+                </View>
+
+                {
+                    (props.type == 1) &&
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        style={[Styles.paddingTop16, Styles.row, Styles.alignSelfCenter]}
+                        onPress={() => _handleFamDetail(data.id)}>
+                        <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.poppinsMedium]}>
+                            See details
+                        </Text>
+                        <Icon name={'child-arrow'}
+                            size={CONSTANTS.Width24}
+                            style={[Styles.colorBlack, Styles.transForm270, Styles.marginTopMinus2]} />
+                    </TouchableOpacity>
+                }
+
+            </View>
+        </Fragment>
+    )
+}
