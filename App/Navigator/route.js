@@ -893,10 +893,13 @@ export default function App() {
         // console.log('code push ');
         CodePush.sync({
             updateDialog: false,
-            // installMode: codePush.installMod
-            installMode: CodePush.InstallMode.ON_NEXT_RESTART,
-            minimumBackgroundDuration: 30 * 60 // 30 minutes
-        })
+            installMode: CodePush.InstallMode.ON_NEXT_RESUME,
+            minimumBackgroundDuration: 60 * 1, // 30 minutes
+            rollbackRetryOptions: {
+                delayInHours: 1,
+                maxRetryAttempts: 3
+            }
+        });
     }
 
 
@@ -941,14 +944,11 @@ export default function App() {
         };
         bootstrapAsync();
 
-
         if (Platform.OS == 'android') {     // needs to remove this condition after ios setup 
 
         }
         _initializeOneSignal();
         _codePush();
-
-
     }, []);
 
 

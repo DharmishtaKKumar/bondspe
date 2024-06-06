@@ -120,7 +120,7 @@ export default function Bank(props) {
                         </View>
 
 
-                        <View style={[Styles.position, Styles.paddingHorizontal16, Styles.paddingTop16, Platform.OS == 'ios' ? [Styles.marginTop86] : Styles.marginTop40]}>
+                        <View style={[Styles.position, Styles.paddingHorizontal16, Styles.paddingTop16, Styles.marginTop40]}>
                             <View style={[Styles.paddingBottom16]}>
                                 <SearchInput value={searchQuery}
                                     placeholder={'Search with branch name'}
