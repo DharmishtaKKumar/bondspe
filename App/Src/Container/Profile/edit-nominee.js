@@ -209,7 +209,7 @@ export default function EditNominee(props) {
 
 
     function _handleNomineeModal(otp) {
-        setNomineeOtpModal(false);
+        // setNomineeOtpModal(false);
         _updateNominee(otp);
     }
 
@@ -249,6 +249,7 @@ export default function EditNominee(props) {
             console.log('response edit nominee', response, params);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: response.message });
+                // setNomineeOtpModal(false);
                 setSuccessModal(true);
                 const profile = await _getProfile();
             } else {

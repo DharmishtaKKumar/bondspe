@@ -19,7 +19,7 @@ import { EmptyScreen } from "../EmptyScreen";
 import { ActivityIndicators } from "../Activity-Indicator";
 
 
-export default function Bank(props) {
+export default function BankBranch(props) {
 
     // useState variables
     const [loader, setLoader] = useState(false);
@@ -78,7 +78,7 @@ export default function Bank(props) {
 
     //filtering the bank branch data
     function filteredBranchData(input) {
-        const filterBranch = data.filter(item =>
+        const filterBranch = data?.filter(item =>
             item.name.toLowerCase().includes(input.toLowerCase())
         );
         setFilteredData(filterBranch);
