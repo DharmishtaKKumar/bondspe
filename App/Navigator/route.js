@@ -783,6 +783,7 @@ export default function App() {
         // We recommend adjusting this value in production.
         tracesSampleRate: 1.0,
     });
+
     const [state, dispatch] = React.useReducer(
         (prevState, action) => {
             // console.log('k ==>', action.type, action.unlock, action.token, action)

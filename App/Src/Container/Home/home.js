@@ -61,7 +61,6 @@ export default function Home() {
     const [howItWorkModal, setHowItWorkModal] = useState(false);
     const [accountModal, setAccountModal] = useState(false);
 
-
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -207,7 +206,7 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
-            console.log('response home', JSON.stringify(response));
+            console.log('response home', (response));
             if (response.status_code == 200) {
                 let data = response.data;
                 let kyc_data = response.data.kyc;
@@ -226,7 +225,7 @@ export default function Home() {
                 // update kyc-status if it's not empty
                 if (Object.keys(kyc_data).length != 0) {
                     setKycData(kyc_data);
-                    if (kyc_data.status == 0 && ACCOUNT_MODAL_STATUS == false) {
+                    if (kyc_data.status == 0 && ACCOUNT_MODAL_STATUS == false && showWelcomeModal == false ) {
                         setAccountModal(true);
                     }
                 };
@@ -595,10 +594,10 @@ export default function Home() {
                                     show={howItWorkModal}
                                     onClose={_handleHowItWork} />
                             }
-                            {console.log('accountModal :: ',accountModal)}
+
                             {/*  */}
                             {
-                                (accountModal == true) &&
+                                (accountModal == true && showWelcomeModal == false) &&
                                     <AccountOpeningModal show={accountModal}
                                         onPressButton={_handleAccountButton}
                                         onClose={() => _handleCloseAccountModal()} />
