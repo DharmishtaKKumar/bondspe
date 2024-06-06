@@ -22,15 +22,16 @@ export default function Update(props) {
     //handling physical back button
     useEffect(() => {
         const backAction = () => {
-            if (!navigation.isFocused() && (props.route.params.currentVersion >= props.route.params.newVersion)) {
-                // console.log('current>new')
-                return false;
-            }
-            if (navigation.isFocused() && (props.route.params.currentVersion < props.route.params.newVersion)) {
-                // console.log('new>current')
-                return true;
-            }
+            // if (!navigation.isFocused() && (props.route.params.currentVersion >= props.route.params.newVersion)) {
+            //     // console.log('current>new')
+            //     return false;
+            // }
+            // if (navigation.isFocused() && (props.route.params.currentVersion < props.route.params.newVersion)) {
+            //     // console.log('new>current')
+            //     return true;
+            // }
             // console.log("new version is available");
+            return false;
         };
 
         const backHandler = BackHandler.addEventListener("hardwareBackPress", backAction);

@@ -70,6 +70,7 @@ export default function EditBank(props) {
     const [branchList, setBranchList] = useState([]);
     const [branchError, setBranchError] = useState('');
     const [selectedBranchId, setSelectedBranchId] = useState(null);
+    const [loadBranch, setLoadBranch] = useState(false);
 
 
     useEffect(() => {
@@ -79,6 +80,8 @@ export default function EditBank(props) {
     useEffect(() => {
         if (selectedBankId != null) {
             _branchList();
+        } else {
+            setBranchList([]);
         }
     }, [selectedBankId])
 
@@ -323,6 +326,7 @@ export default function EditBank(props) {
 
     // API - get branch list
     async function _branchList() {
+        setLoadBranch(true);
         let is_get = false;
         let api = 'general/branches';
         let params = {
@@ -339,6 +343,7 @@ export default function EditBank(props) {
         } catch (error) {
             // console.log('api error')
         }
+        setLoadBranch(false);
     }
 
 
@@ -515,13 +520,15 @@ export default function EditBank(props) {
                                             error={bankError}
                                             onSelect={(data, status) => _handleDropdown(data, status, 1)} />
 
+
                                         <Dropdown label={'Branch*'}
                                             type={'branchName'}
                                             data={branchList}
                                             placeholder={'Select'}
-                                            disabled={(selectedBankId == null) ? true : false}
+                                            disabled={branchList.length == 0}
                                             selectedId={selectedBranchId}
                                             error={branchError}
+                                            loading= {loadBranch}
                                             onSelect={(data, status) => _handleDropdown(data, status, 2)} />
                                     </View>
                             }

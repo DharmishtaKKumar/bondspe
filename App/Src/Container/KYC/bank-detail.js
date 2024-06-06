@@ -83,6 +83,7 @@ export default function BankDetails(props) {
     const [branchList, setBranchList] = useState([]);
     const [branchError, setBranchError] = useState('');
     const [selectedBranchId, setSelectedBranchId] = useState(null);
+    const [loadBranch, setLoadBranch] = useState(false);
 
     useEffect(() => {
         _bankList();
@@ -91,6 +92,8 @@ export default function BankDetails(props) {
     useEffect(() => {
         if (selectedBankId != null) {
             _branchList();
+        } else {
+            setBranchList([]);
         }
     }, [selectedBankId])
 
@@ -253,8 +256,6 @@ export default function BankDetails(props) {
 
     // handling occupation type dropdown data
     function _handleDropdown(data, status, type) {
-        // setAccountProof(id);
-        // setAccountProofError('');
         if (status == true && type == 1) {
             setSelectedBankId(data);
         } else if (type == 2) {
@@ -299,6 +300,7 @@ export default function BankDetails(props) {
 
     // API - get branch list
     async function _branchList() {
+        setLoadBranch(true);
         let is_get = false;
         let api = 'general/branches';
         let params = {
@@ -316,6 +318,7 @@ export default function BankDetails(props) {
         } catch (error) {
             // console.log('api error')
         }
+        setLoadBranch(false);
     }
 
     // API - handle personal details
@@ -509,9 +512,10 @@ export default function BankDetails(props) {
                                             type={'branchName'}
                                             data={branchList}
                                             placeholder={'Select'}
-                                            disabled={(selectedBankId == null) ? true : false}
+                                            disabled={branchList.length ==0}
                                             selectedId={selectedBranchId}
                                             error={branchError}
+                                            loading= {loadBranch}
                                             onSelect={(data, status) => _handleDropdown(data, status, 2)} />
                                     </View>
                             }
