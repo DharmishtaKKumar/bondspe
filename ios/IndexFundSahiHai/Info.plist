@@ -23,7 +23,10 @@
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>CodePushDeploymentKey</key>
-	<string>RKa8O1mll_8kRTcKjnaMJsUtMseeqR9a66FxU</string>
+	<!-- staging -->
+	<!-- <string>VgnGCe8YvWyJ93t1Of_2rKkVCPEyt_tqKcUG3</string> -->
+	<!-- production -->
+	<string>RKa8O1mll_8kRTcKjnaMJsUtMseeqR9a66FxU</string> 
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSAppTransportSecurity</key>
