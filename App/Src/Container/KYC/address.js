@@ -309,18 +309,18 @@ export default function Address(props) {
     //validating the fields
     const validateFields = () => {
 
-        if (addressOne.length == 0) {
-            setAddressOneError('Please provide your address details');
-            addressOneRef.current.focus();
-            return false;
-        }
-        if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(addressOne) == false) {
-            setAddressOneError('Please enter a valid address');
-            addressOneRef.current.focus();
-            return false;
-        }
-
         if (isKycComplaint == true) {
+            if (addressOne.length == 0) {
+                setAddressOneError('Please provide your address details');
+                addressOneRef.current.focus();
+                return false;
+            }
+            if (/^[a-zA-Z0-9\s,.'-]{3,}$/.test(addressOne) == false) {
+                setAddressOneError('Please enter a valid address');
+                addressOneRef.current.focus();
+                return false;
+            }
+
             if (addressTwo.length == 0) {
                 setAddressTwoError('Please provide your additional address details');
                 addressTwoRef.current.focus();

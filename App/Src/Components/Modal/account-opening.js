@@ -1,7 +1,7 @@
 
 /* 
-    File: how-it-works.js
-    Description: How it work modal
+    File: account-opening.js
+    Description: account opening modal
     Author URI : https://evoqins.com
     Integration: react-native-toast-message
     Version: V1.1
@@ -22,16 +22,7 @@ export default function AccountOpeningModal(props) {
     const [visible, setVisible] = useState(props.show);
     const [data, setData] = useState(props.data);
 
-    // handling go back
-    const _goBack = () => {
-        props.onClose();
-    }
-
-    async function _handlebutton() {
-        console.log('dchdbcsjhd');
-        await EncryptedStorage.setItem('@AUTH_CONFIGURED', "true");
-    }
-
+    //handling the button
     const _handleButton = (type) => {
         props.onPressButton(type);
     }
@@ -82,7 +73,7 @@ export default function AccountOpeningModal(props) {
                                 </TouchableOpacity>
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                     onPress={() => _handleButton(2)}
-                                    style={[Styles.widthl160, Styles.height48, Styles.borderWidth1, Styles.borderRadius24,Styles.center, Styles.backgroundColorBlue, Styles.paddingHorizontal16]}>
+                                    style={[Styles.widthl160, Styles.height48, Styles.borderWidth1, Styles.borderRadius24, Styles.center, Styles.backgroundColorBlue, Styles.paddingHorizontal16]}>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18, Styles.colorWhite, Styles.paddingVertical6]}>
                                         Open an Account
                                     </Text>

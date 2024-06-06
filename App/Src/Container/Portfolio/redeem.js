@@ -176,7 +176,7 @@ export default function Redeem(props) {
     //  handel redeem otp modal
     function _handleRedeemOtpModal(otp) {
         setApiLoading(true); // call redeem API for respective investments
-        setShowModal(false); // close OTP modal
+
         if (type == 'Goal' || type == 'Basket') {
             _handleGoalRedeem(otp);
         } else {
@@ -243,6 +243,7 @@ export default function Redeem(props) {
             if (response.status_code == 200) {
                 setOrderId(response.data.order_id);
                 setOrderStatus(true); // Order success
+                setShowModal(false);
             } else {
                 setFailureMessage(response.message); // Failure message 
                 setOrderStatus(false); // Order failed
@@ -274,6 +275,7 @@ export default function Redeem(props) {
             if (response.status_code == 200) {
                 setOrderId(response.data.order_id);
                 setOrderStatus(true); // Order success
+                setShowModal(false);
             } else {
                 setFailureMessage(response.message); // Failure message 
                 setOrderStatus(false); // Order failed
@@ -282,7 +284,7 @@ export default function Redeem(props) {
             setShowOrderModal(true); // open order status modal
             setApiLoading(false);
         } catch (error) {
-            setFailureMessage(error);
+            // setFailureMessage(error);
             setShowModal(false);
             setShowOrderModal(true);
             setOrderStatus(false);

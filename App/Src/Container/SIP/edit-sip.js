@@ -143,7 +143,7 @@ export default function EditSip(props) {
 
     function _handleInvestOtpModal(otp) {
         setInvestOtp(otp);
-        setShowOtpModal(false);
+        // setShowOtpModal(false);
     }
 
 
@@ -239,6 +239,7 @@ export default function EditSip(props) {
                     navigation.dispatch(popAction);
                     setApiLoading(false);
                 }, 1200);
+                setShowOtpModal(false);
                 // else if (response.message == 'OTP is not matching. Check the OTP and try again.') {
                 //     Toast.show({ type: 'failure', text1: response.message });
                 //     setApiLoading(false);
