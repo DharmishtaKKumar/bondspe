@@ -77,10 +77,10 @@ export default function BankDetails(props) {
     const [bankDocError, setBankDocError] = useState('');
     const [confirmVisible, setConfirmVisible] = useState(false);
     const [ifscTrue, setIfscTrue] = useState(false);
-    const [bankList, setBankList] = useState({});
+    const [bankList, setBankList] = useState([]);
     const [bankError, setBankError] = useState('');
     const [selectedBankId, setSelectedBankId] = useState(null);
-    const [branchList, setBranchList] = useState(null);
+    const [branchList, setBranchList] = useState([]);
     const [branchError, setBranchError] = useState('');
     const [selectedBranchId, setSelectedBranchId] = useState(null);
 
