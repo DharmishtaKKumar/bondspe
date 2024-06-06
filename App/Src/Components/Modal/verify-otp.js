@@ -236,6 +236,6 @@ export default function VerifyOTPModal(props) {
                 config={toastConfig}
                 autoHide={true}
                 onPress={() => Toast.hide()} />
-        </Modal >
+        </Modal>
     )
 }
