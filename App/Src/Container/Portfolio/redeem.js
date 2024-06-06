@@ -122,9 +122,14 @@ export default function Redeem(props) {
     // handle request otp
     function _handleRequestOtp() {
         const is_valid = validateFields();
-        if (is_valid) {
+        if (redeemAll == false) {
+            if (is_valid) {
+                setShowModal(true);
+            }
+        } else {
             setShowModal(true);
         }
+
     }
 
     // handle close button
@@ -487,15 +492,17 @@ export default function Redeem(props) {
                                         </Text>
                                     </View>
 
+
                                     <View style={[Styles.marginBottom24]}>
-                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack, Styles.paddingLeft2]}>
+                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, (redeemAll == false) ? Styles.colorBlack : Styles.colorGrey, Styles.paddingLeft2]}>
                                             {/* Min. withdrawal amount: {_formatToRupees(data.min_withdrawal_amount)} */}
                                             Min. withdrawal amount is{' '}
-                                            <Text style={[Styles.interMedium, Styles.fontSize12, Styles.lineHeight22, Styles.colorBlack]}>
+                                            <Text style={[Styles.interMedium, Styles.fontSize12, Styles.lineHeight22, (redeemAll == false) ? Styles.colorBlack : Styles.colorGrey]}>
                                                 ₹
                                             </Text> {_formatToRupees(data.min_withdrawal_amount)}
                                         </Text>
                                     </View>
+
 
                                     <View style={[Styles.row, Styles.backgroundColorLightOrange, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingVertical8, Styles.marginBottom38]}>
                                         <Icon name={'info-circle'}
