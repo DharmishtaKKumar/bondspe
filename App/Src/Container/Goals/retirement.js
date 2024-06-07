@@ -386,6 +386,7 @@ export default function Retirement(props) {
             {
                 (corpusModal == true) &&
                 <CalculateCorpusModal data={adminConfigData}
+                    name= {goalData.admin_configured?.short_name}
                     show={corpusModal}
                     cntAge={currentAge}
                     retireAge={retirementAge}
