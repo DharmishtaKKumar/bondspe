@@ -134,10 +134,15 @@ export default function ConfigurePin(props) {
 
     // handle navigation 
     function _handleNavigation() {
+
         if (status == false) {
-            navigation.navigate('forgotpin');
+            console.log('false');
+            navigation.navigate('forgotpin');   
         } else {
-            navigation.navigate('signup');
+            console.log('login');
+            // navigation.navigate('signup');
+            // navigation.navigate('loginsignup');
+            navigation.goBack();
         }
 
     };
