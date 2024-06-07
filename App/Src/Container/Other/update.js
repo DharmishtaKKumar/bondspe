@@ -7,15 +7,16 @@
  */
 
 import React, { useEffect } from "react";
-import { View, Text, Image, SafeAreaView, Linking, BackHandler } from "react-native";
+import { View, Text, Image, SafeAreaView, Linking, BackHandler, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 // manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
 import { PrimaryButton } from "../../Components/Button";
+import { Statusbar } from "../../Components/Banner";
 
 export default function Update(props) {
-    
+
     // navigation declaration
     const navigation = useNavigation();
 
@@ -35,7 +36,7 @@ export default function Update(props) {
         };
 
         const backHandler = BackHandler.addEventListener("hardwareBackPress", backAction);
-        return () => backHandler.removeEventListener("hardwareBackPress", backAction);
+        return () => backHandler.remove("hardwareBackPress", backAction);
     }, [navigation]);
 
     // open url
@@ -52,35 +53,44 @@ export default function Update(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.alignItemsCenter]}
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.alignItemsCenter, Styles.justifyCenter]}
             forceInset={CONSTANTS.forceInset}>
 
-            {/* image */}
-            <View style={[Styles.paddingTop56]}>
-                <Image style={[Styles.width156, Styles.height194, Styles.marginTop56]}
-                    resizeMode={'center'}
-                    source={require('../../../Assets/images/update.png')} />
-            </View>
+            {/* status bar */}
+            <Statusbar />
 
-            {/* title and description */}
-            <View style={[Styles.paddingTop16]}>
-                <Text style={[Styles.manropeSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorBlack, Styles.textAlignCenter]}>
-                    We're better than ever
-                </Text>
+            <ScrollView bounces={false}
+                overScrollMode={'never'}
+                contentContainerStyle={[Styles.alignItemsCenter, Styles.justifyCenter]}
+                showsVerticalScrollIndicator={false}>
 
-                <View style={[Styles.paddingHorizontal32, Styles.paddingTop8]}>
-                    <Text style={[Styles.manropeRegular, Styles.fontSize16, Styles.lineHeight24, Styles.colorRaisinBlack, Styles.textAlignCenter]}
-                        numberOfLines={2}>
-                        The new version of the application is now available in play store. Update now.
-                    </Text>
+                {/* image */}
+                <View style={[Styles.paddingTop86]}>
+                    <Image style={[Styles.width258, Styles.height172, Styles.marginTop56]}
+                        resizeMode={'center'}
+                        source={require('../../../Assets/images/update.png')} />
                 </View>
-            </View>
 
-            {/* update button */}
-            <View style={[Styles.flexOne, Styles.width244, Styles.paddingHorizontal16, Styles.paddingTop10, Styles.paddingTop32]}>
-                <PrimaryButton label={'Update now'}
-                    onPress={() => _openUrl()} />
-            </View>
+                {/* title and description */}
+                <View style={[Styles.paddingTop24]}>
+                    <Text style={[Styles.manropeSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorBlack, Styles.textAlignCenter]}>
+                        We're better than ever
+                    </Text>
+
+                    <View style={[Styles.paddingHorizontal32, Styles.paddingTop8]}>
+                        <Text style={[Styles.manropeRegular, Styles.fontSize16, Styles.lineHeight24, Styles.colorRaisinBlack, Styles.textAlignCenter]}
+                            numberOfLines={2}>
+                            The new version of the application is now available in play store. Update now.
+                        </Text>
+                    </View>
+                </View>
+
+                {/* update button */}
+                <View style={[Styles.flexOne, Styles.width244, Styles.paddingHorizontal16, Styles.paddingTop10, Styles.paddingTop32, Styles.paddingBottom24]}>
+                    <PrimaryButton label={'Update now'}
+                        onPress={() => _openUrl()} />
+                </View>
+            </ScrollView>
         </SafeAreaView>
     )
 }
