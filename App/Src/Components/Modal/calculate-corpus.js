@@ -220,7 +220,7 @@ export default function CalculateCorpusModal(props) {
                                                 style={[Styles.heightWidth44, Styles.borderRadius8]} />
 
                                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.marginLeft8]}>
-                                                Life goal: Retirement
+                                                Life goal: {props.name}
                                             </Text>
                                         </View>
                                         <View style={[Styles.marginHorizontal16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.marginTop16, Styles.paddingVertical16]}>
@@ -301,7 +301,7 @@ export default function CalculateCorpusModal(props) {
                                                     style={[Styles.heightWidth44, Styles.borderRadius8]} />
 
                                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack, Styles.marginLeft8]}>
-                                                    Life goal: Retirement
+                                                    Life goal: {props.name}
                                                 </Text>
                                             </View>
                                             <View style={[Styles.paddingTop16]}>
