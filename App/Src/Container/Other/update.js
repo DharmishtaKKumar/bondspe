@@ -53,7 +53,7 @@ export default function Update(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.alignItemsCenter, Styles.justifyCenter]}
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.alignItemsCenter, Styles.justifyCenter, Styles.backgroundColorWhite,]}
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
@@ -78,7 +78,7 @@ export default function Update(props) {
                     </Text>
 
                     <View style={[Styles.paddingHorizontal32, Styles.paddingTop8]}>
-                        <Text style={[Styles.manropeRegular, Styles.fontSize16, Styles.lineHeight24, Styles.colorRaisinBlack, Styles.textAlignCenter]}
+                        <Text style={[Styles.manropeRegular, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack, Styles.textAlignCenter]}
                             numberOfLines={2}>
                             The new version of the application is now available in play store. Update now.
                         </Text>
