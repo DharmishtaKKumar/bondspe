@@ -271,7 +271,7 @@ export default function CarGoal(props) {
                                         {/* target amount input */}
                                         <AmountTextInput id={'car_cost'}
                                             type={1}
-                                            label={'Cost of the car*'}
+                                            label={'Cost of special tuition fund*'}
                                             placeHolder={'1,00,000'}
                                             value={carCost}
                                             focusId={focusId}

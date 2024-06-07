@@ -204,13 +204,13 @@ export async function _getNotificationCount() {
 export async function _findGoalName(goal_name) {
     // console.log('goal_name', goal_name)
     switch (goal_name) {
-        case 'Retirement':
+        case 'Pension':
             return 'retirement';
-        case 'House':
+        case 'Vacation Fund':
             return 'homeGoal';
-        case 'Kids Education':
+        case 'Post Graduation':
             return 'kidsEducation';
-        case 'Car':
+        case 'Special Tuition Fund':
             return 'carGoal';
         case 'Emergency Fund':
             return 'emergencyFund';
