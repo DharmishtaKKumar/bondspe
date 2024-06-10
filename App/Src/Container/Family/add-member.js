@@ -11,12 +11,15 @@ import { View, Text, ScrollView, KeyboardAvoidingView, StatusBar, Platform, Touc
 import SafeAreaView from 'react-native-safe-area-view';
 import { useIsFocused } from '@react-navigation/native';
 import { useNavigation } from "@react-navigation/native";
+import Toast from "react-native-toast-message";
 
 
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { CustomTextInput, PhoneInput } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { KYCStatusModal, VerifyOTPModal } from "../../Components/Modal";
+import { ToastView } from "../../Components/Toast";
+import { Service } from "../../../Service";
 
 
 export default function AddMember() {
@@ -27,6 +30,7 @@ export default function AddMember() {
     const panRef = useRef();
     const phoneNumRef = useRef();
 
+    const [apiLoading, setApiLoading] = useState(false);
     const [focusId, setFocusId] = useState('');
     const [clientId, setClientId] = useState('');
     const [clientIdError, setClientIdError] = useState('');
@@ -75,10 +79,11 @@ export default function AddMember() {
 
     const _handleOtpRequest = () => {
         let valid = _validateFiled();
-
         if (valid) {
             // navigation.goBack();
-            setShowOtpModal(true);
+            // setShowOtpModal(true);
+            setApiLoading(true);
+            _addFamily();
         }
     }
 
@@ -87,7 +92,6 @@ export default function AddMember() {
     }
 
     function _handleInvestOtpModal(otp) {
-        console.log('fvnfdvmdf', otp);
         setMemberOtp(otp);
         setShowOtpModal(false);
         setSuccessModal(true);
@@ -113,10 +117,11 @@ export default function AddMember() {
             setClientIdError('Please enter the client Id');
             clientIdRef.current.focus();
             return false;
-        } else if (clientId.length > 0 && clientId.length < 10) {
-            setClientIdError('Please enter a valid client Id');
-            clientIdRef.current.focus();
-            return false;
+            // } 
+            // else if (clientId.length > 0 && clientId.length < 10) {
+            //     setClientIdError('Please enter a valid client Id');
+            //     clientIdRef.current.focus();
+            //     return false;
         } else if (pan.length == 0) {
             setPanError('Provide your PAN card number to continue');
             panRef.current.focus();
@@ -139,6 +144,32 @@ export default function AddMember() {
             return false;
         }
         return true;
+    }
+
+
+    //API -  to add the family member
+    async function _addFamily() {
+        let country_code = '+91';
+        let is_get = false;
+        let api = 'family/add';
+        let params = {
+            client_id: clientId,
+            pan: pan,
+            country_code:country_code,
+            phone_number: phoneNum,
+        }
+        try {
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                setShowOtpModal(true);
+                Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setApiLoading(false);
+        } catch (error) {
+            // console.log('api error')
+        }
     }
 
     return (
@@ -268,8 +299,9 @@ export default function AddMember() {
             {
                 (showOtpModal) &&
                 <VerifyOTPModal show={showOtpModal}
-                    type={'Edit SIP'}  // has to change according to type
-                    // loadingStatus={apiLoading}
+                    type={'Add_Fam'}  // has to change according to type
+                    phoneNumber={phoneNum}
+                    loadingStatus={apiLoading}
                     onClose={() => _handleCloseOtpModal(false)}
                     onPress={_handleInvestOtpModal}
                 />
@@ -296,6 +328,9 @@ export default function AddMember() {
                     description={`Lorem Ipsum has been the industry's standard dummy text ever since`}
                     onSelect={_handleSuccessModal} />
             }
+
+            {/* ToastView */}
+            <ToastView />
         </SafeAreaView>
     )
 }

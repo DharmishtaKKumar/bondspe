@@ -11,6 +11,7 @@ import React, { useState, useEffect, createRef } from "react";
 import { View, Text, Modal, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
 import { useSelector } from 'react-redux';
 import Toast from 'react-native-toast-message';
+import { useNavigation } from "@react-navigation/native";
 
 // manual import
 import { OTPInput } from "../FormElement";
@@ -18,11 +19,14 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { SecondaryButton, PrimaryButton } from "../Button";
 import { _get2FAOtp } from '../../../Helper';
 import { toastConfig } from "../../../Navigator/route";
+import { Service } from "../../../Service";
 
 export default function VerifyOTPModal(props) {
 
     // reference variable
     const otpRef = createRef();
+
+    const navigation = useNavigation();
 
     // useSelector variable
     const CUSTOMER_PHONE_NUMBER = useSelector((state) => state.Reducer.USER_DATA?.phone != undefined ? state.Reducer.USER_DATA?.phone : null);
@@ -37,6 +41,7 @@ export default function VerifyOTPModal(props) {
     const [usePhoneNumber, setUserPhoneNumber] = useState(CUSTOMER_PHONE_NUMBER);
     const [type, setType] = useState(props.type);
     const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
+    const [phoneNumber, setPhoneNumber] = useState(props.phoneNumber);
 
     useEffect(() => {
         const keyboardWillShowListener = Keyboard.addListener("keyboardDidShow", (e) => {
@@ -53,12 +58,19 @@ export default function VerifyOTPModal(props) {
         };
     }, []);
 
+
+    // calling request otp api and timer 
     useEffect(() => {
-        _requestOtp(type);
-        setApiLoading(false);
-        // setApiLoading(false);
-        setSecond(30);
+        if (type != 'Add_Fam') {
+            _requestOtp(type);
+            setApiLoading(false);
+            setSecond(30);
+        } else {
+            setApiLoading(false);
+            setSecond(30);
+        }
     }, [props.show]);
+
 
     useEffect(() => {
         setApiLoading(props.loadingStatus);
@@ -96,19 +108,23 @@ export default function VerifyOTPModal(props) {
         return true;
     }
 
-
     // sample handle button function 
-    function _handleOtp(status) {
+    function _handleOtp(status, type) {
         if (status == true) {
             Keyboard.dismiss();
             let valid = _validateFields();
-            if (valid == true) {
-                // setApiLoading(true);
+            if (valid == true && type != 'Add_Fam') {
                 props.onPress(otp);
+            } else if (valid == true && type == 'Add_Fam') {
+                _famOtp();
             }
         } else {
             setSecond(30);
-            _requestOtp(type);
+            if (type == 'Add_Fam') {
+                _resendFamilyOtp()
+            } else {
+                _requestOtp(type);
+            }
         }
     }
 
@@ -134,6 +150,61 @@ export default function VerifyOTPModal(props) {
             setApiLoading(false);
         }
     };
+
+
+    //API - get the family otp 
+    async function _famOtp() {
+        let country_code = '+91';
+        let is_get = false;
+        let api = 'family/verify-otp';
+        let params = {
+            country_code: country_code,
+            phone_number: phoneNumber,
+            otp: otp,
+        }
+        try {
+            let response = await Service(is_get, api, params);
+            console.log('response otp --->', response, params);
+            if (response.status_code == 200) {
+                Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
+                setModalVisible(false);
+                navigation.goBack();
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setTimeout(() => {
+                setApiLoading(false);
+            }, 500);
+        } catch (error) {
+            setApiLoading(false);
+            // console.log('api error')
+        }
+    }
+
+
+    //API - to resend the family otp
+    async function _resendFamilyOtp() {
+        let country_code = '+91';
+        let is_get = false;
+        let api = 'family/resend-otp';
+        let params = {
+            country_code: country_code,
+            phone_number: phoneNumber,
+        }
+        try {
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setApiLoading(false);
+        } catch (error) {
+            setApiLoading(false);
+            // console.log('api error')
+        }
+    }
+
 
 
     return (
@@ -201,7 +272,7 @@ export default function VerifyOTPModal(props) {
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 disabled={second > 0}
-                                onPress={() => _handleOtp(false)}>
+                                onPress={() => _handleOtp(false, type)}>
                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight26, Styles.underLine, Styles.paddingRight16, (second > 0) ? Styles.colorLightBlack : Styles.colorBlue]}>
                                     Re-send OTP
                                 </Text>
@@ -224,7 +295,7 @@ export default function VerifyOTPModal(props) {
                                     label={'Confirm'}
                                     loading={apiLoading}
                                     isDisabled={false}
-                                    onPress={() => _handleOtp(true)} />
+                                    onPress={() => _handleOtp(true, type)} />
                             </View>
                         </View>
                     </View>

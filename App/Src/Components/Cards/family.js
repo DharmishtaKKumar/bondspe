@@ -7,13 +7,14 @@
 */
 
 
-import React, { Fragment, useState } from "react";
+import React, { Fragment, useEffect, useState } from "react";
 import { View, Text, Image } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 //manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { TouchableOpacity } from "react-native-gesture-handler";
+import { _formatToRupees } from "../../../Helper";
 
 export default function FamilyCard(props) {
 
@@ -23,11 +24,14 @@ export default function FamilyCard(props) {
     //useState variable
     const [data, setData] = useState(props.data);
 
+    useEffect(() => {
+        setData(props.data);
+    }, [props.data]);
+
     //handle the family detail
     const _handleFamDetail = (id) => {
-        console.log('id', id);
         navigation.navigate('family-portfolio', {
-            data: data,
+            familyMemberId: id,
         });
     }
 
@@ -40,13 +44,13 @@ export default function FamilyCard(props) {
                     {props.title}
                 </Text>
                 <View style={[Styles.row]}>
-                    <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.interMedium, (props.title == 'Returns' && data?.return >= '0') ? [Styles.colorDarkGreen] : Styles.colorBlack, Styles.marginTopMinus2]}>
+                    <Text style={[Styles.fontSize14, Styles.lineHeight21, Styles.interMedium, (props.title == 'Returns' && data?.returns_amount >= '0') ? [Styles.colorDarkGreen] : Styles.colorBlack, Styles.marginTopMinus2]}>
                         {props.symbol}{''}
                     </Text>
-                    <Text style={[Styles.fontSize14, Styles.lineHeight22, (props.title == 'Returns' && data?.return >= '0') ? [Styles.colorDarkGreen] : Styles.colorBlack, Styles.poppinsSemiBold]}>
+                    <Text style={[Styles.fontSize14, Styles.lineHeight22, (props.title == 'Returns' && data?.returns_amount >= '0') ? [Styles.colorDarkGreen] : Styles.colorBlack, Styles.poppinsSemiBold]}>
                         {props.value}
                     </Text>
-                    <Text style={[Styles.fontSize14, Styles.lineHeight22, (data?.returnSub >= '0%') ? [Styles.colorDarkGreen] : [Styles.colorBlack], Styles.poppinsSemiBold]}>
+                    <Text style={[Styles.fontSize14, Styles.lineHeight22, (data?.returns_percentage_text >= '0%') ? [Styles.colorDarkGreen] : [Styles.colorBlack], Styles.poppinsSemiBold]}>
                         {props.subValue}
                     </Text>
                 </View>
@@ -69,7 +73,7 @@ export default function FamilyCard(props) {
                                 Joined on:{' '}
                             </Text>
                             <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.colorBlack, Styles.poppinsSemiBold]}>
-                                {data.joinedOn}
+                                {data.joined}
                             </Text>
                         </View>
                     </View>
@@ -82,12 +86,12 @@ export default function FamilyCard(props) {
                         <View style={[Styles.flexOne]}>
                             <DetailData title={'Current'}
                                 symbol={`₹`}
-                                value={data?.current} />
+                                value={_formatToRupees(data?.current_amount)} />
                         </View>
                         <View style={[Styles.flexOne]}>
                             <DetailData title={'Invested'}
                                 symbol={`₹`}
-                                value={data?.invested} />
+                                value={_formatToRupees(data?.invested_amount)} />
                         </View>
                     </View>
 
@@ -95,12 +99,12 @@ export default function FamilyCard(props) {
                         <View style={[Styles.flexOne]}>
                             <DetailData title={'Returns'}
                                 symbol={`₹`}
-                                value={data?.return}
-                                subValue={`(${data?.returnSub})`} />
+                                value={_formatToRupees(data?.returns_amount)}
+                                subValue={`(${data?.returns_percentage_text})`} />
                         </View>
                         <View style={[Styles.flexOne]}>
                             <DetailData title={'XIRR'}
-                                value={data?.xirr} />
+                                value={data?.xirr_text} />
                         </View>
                     </View>
                 </View>
@@ -109,7 +113,7 @@ export default function FamilyCard(props) {
                     (props.type == 1) &&
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         style={[Styles.paddingTop16, Styles.row, Styles.alignSelfCenter]}
-                        onPress={() => _handleFamDetail(data.id)}>
+                        onPress={() => _handleFamDetail(data.family_detail_id)}>
                         <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack, Styles.poppinsMedium]}>
                             See details
                         </Text>

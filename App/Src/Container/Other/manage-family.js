@@ -6,16 +6,18 @@
 */
 
 
-import React, { Fragment, memo, useEffect, useState, useRef } from "react";
-import { View, Text, TouchableOpacity, FlatList, Platform, Image, ScrollView } from "react-native";
+import React, { useEffect, useState, useRef } from "react";
+import { View, FlatList, ScrollView } from "react-native";
 import SafeAreaView from 'react-native-safe-area-view';
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useIsFocused } from "@react-navigation/native";
 
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { CustomHeader, CustomTab } from "../../Components/Header";
 import { PrimaryButton } from "../../Components/Button";
 import { FamilyCard } from "../../Components/Cards";
 import { EmptyScreen } from "../../Components/EmptyScreen";
+import { Service } from "../../../Service";
+import { ActivityIndicators } from "../../Components/Activity-Indicator";
 
 const TAB_DATA = [
     {
@@ -24,44 +26,48 @@ const TAB_DATA = [
     }
 ];
 
-const FAM_MEMBER_DATA = [
-    {
-        id: 1,
-        name: 'Ann Jayden',
-        joinedOn: '6 Oct 2023',
-        current: '25,000',
-        invested: '15,000',
-        return: '32,000',
-        returnSub: '16.03%',
-        xirr: '11%'
-    },
-    {
-        id: 2,
-        name: 'Jayden',
-        joinedOn: '8 Oct 2023',
-        current: '35,000',
-        invested: '25,000',
-        return: '42,000',
-        returnSub: '26.03%',
-        xirr: '21%'
-    },
-
-]
-
 
 export default function ManageFamily() {
 
 
     const navigation = useNavigation();
+    const isFocused = useIsFocused();
 
-    // const [selectedTab, setSelectedTab] = useState(0);
+    const [apiLoading, setApiLoading] = useState(false);
+    const [data, setData] = useState([]);
 
-    // const _handleSelectTab = (id) => {
-    // }
+    useEffect(() => {
+        const subscribe = navigation.addListener('focus', () => {
+            _getFamilyList();
+        })
+        return subscribe;
+    }, [isFocused])
+
 
     //handling add family member
     const _handleAddFamMember = () => {
         navigation.navigate('add-member');
+    }
+
+    //API - to get the family member list
+    async function _getFamilyList() {
+        let is_get = true;
+        let api = 'family/get';
+        let params = null
+        try {
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                let famData = response.data;
+                setData(famData);
+            } else {
+                setData([]);
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setApiLoading(false);
+        } catch (error) {
+            setApiLoading(false);
+            // console.log('api error')
+        }
     }
 
 
@@ -74,12 +80,12 @@ export default function ManageFamily() {
                 label={"Manage family"} />
 
 
-            <View style={[ Styles.height72]}>
+            <View style={[Styles.height72]}>
                 <CustomTab data={TAB_DATA}
                     spaceAround={true}
-                    // selectedTab={selectedTab}
-                    // onPress={_handleSelectTab} 
-                    />
+                // selectedTab={selectedTab}
+                // onPress={_handleSelectTab} 
+                />
             </View>
 
 
@@ -89,34 +95,43 @@ export default function ManageFamily() {
                 contentContainerStyle={Styles.flexGrowOne}
                 style={[Styles.flexOne]}
                 showsVerticalScrollIndicator={false}>
-                <View style={[Styles.flexGrowOne, Styles.paddingTop16]}>
+                <View>
 
-                    <FlatList data={FAM_MEMBER_DATA}
-                        bounces={false}
-                        showsHorizontalScrollIndicator={false}
-                        showsVerticalScrollIndicator={false}
-                        style={[Styles.flexOne, Styles.paddingTop16]}
-                        contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
-                        overScrollMode="never"
-                        keyExtractor={(item, i) => `key-${i}`}
-                        renderItem={({ item }) => {
-                            return (
-                                <FamilyCard data={item}
-                                type={1} />
-                            )
-                        }}
-                        ListEmptyComponent={() => {
-                            return (
-                                <View style={[Styles.flexOne]}>
-                                    <EmptyScreen
-                                        image={require("../../../Assets/images/empty-family.png")}
-                                        title={"No family members added"}
-                                        message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
-                                </View>
-                            )
-                        }} />
+                    {
+                        (apiLoading) ?
+                            <View style={[Styles.flexOne]}>
+                                <ActivityIndicators />
+                            </View>
+                            :
+                            <View style={[Styles.flexGrowOne, Styles.paddingTop16]}>
+
+                                <FlatList data={data}
+                                    bounces={false}
+                                    showsHorizontalScrollIndicator={false}
+                                    showsVerticalScrollIndicator={false}
+                                    style={[Styles.flexOne, Styles.paddingTop16]}
+                                    contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
+                                    overScrollMode="never"
+                                    keyExtractor={(item, i) => `key-${i}`}
+                                    renderItem={({ item }) => {
+                                        return (
+                                            <FamilyCard data={item}
+                                                type={1} />
+                                        )
+                                    }}
+                                    ListEmptyComponent={() => {
+                                        return (
+                                            <View style={[Styles.flexOne]}>
+                                                <EmptyScreen
+                                                    image={require("../../../Assets/images/empty-family.png")}
+                                                    title={"No family members added"}
+                                                    message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                                            </View>
+                                        )
+                                    }} />
+                            </View>
+                    }
                 </View>
-
             </ScrollView>
 
             <View style={[Styles.marginTop16, Styles.paddingHorizontal16, Styles.marginBottom16]}>

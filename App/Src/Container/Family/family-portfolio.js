@@ -6,10 +6,13 @@
 */
 
 import React, { Fragment, memo, useEffect, useState, useRef } from "react";
-import { View, Text, TouchableOpacity, FlatList, Platform, Image, ScrollView } from "react-native";
+import { View, Text, TouchableOpacity, FlatList, Platform, PermissionsAndroid, Image, ScrollView } from "react-native";
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import LinearGradient from "react-native-linear-gradient";
+import Toast from "react-native-toast-message";
+import RNFetchBlob from 'rn-fetch-blob';
+import DeviceInfo from "react-native-device-info";
 
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { CustomHeader, CustomTab } from "../../Components/Header";
@@ -18,8 +21,12 @@ import { FamilyCard, PortfolioCard } from "../../Components/Cards";
 import { EmptyScreen } from "../../Components/EmptyScreen";
 import { DateRangePicker, SectionTitle } from "../../Components/FormElement";
 import Accordion from 'react-native-collapsible/Accordion';
-import { HoldingsFilterModal } from "../../Components/Modal";
+import { HoldingsFilterModal, KYCStatusModal, RemoveFamMember } from "../../Components/Modal";
+import { Service } from "../../../Service";
+import { ActivityIndicators } from "../../Components/Activity-Indicator";
+import { ToastView } from "../../Components/Toast";
 
+//custom tab data
 const TAB_DATA = [
     {
         id: 0,
@@ -31,52 +38,6 @@ const TAB_DATA = [
     },
 ];
 
-const HOLDINGS = [
-    {
-        "id": 1,
-        "achieved": null,
-        "current_amount": 8123.64,
-        "current_amount_text": "₹8,123.64",
-        "icon": "https://zappa-9dc5cpgcl.s3.ap-south-1.amazonaws.com/public/amc-images/edelweiss_groww.png",
-        "invested_amount": 8096,
-        "invested_amount_text": "₹8,096.0",
-        "lumpsum_available": true,
-        "mf_id": 420,
-        "monthly_sip": null,
-        "name": "Edelweiss NIFTY PSU Bond Plus SDL Apr 2026 50:50 Index Fund - Regular Plan - Growth",
-        "returns_amount": 27.64,
-        "returns_amount_text": "₹27.64",
-        "returns_percentage": 0.34,
-        "returns_percentage_text": "0.34%",
-        "scheme_code": "20312",
-        "sip_available": true,
-        "type": "Fund",
-        "xirr": 9.8,
-        "xirr_text": "9.8%"
-    },
-    {
-        "id": 2,
-        "achieved": null,
-        "current_amount": 7641.91,
-        "current_amount_text": "₹7,641.91",
-        "icon": "https://zappa-9dc5cpgcl.s3.ap-south-1.amazonaws.com/public/amc-images/motilal_groww.png",
-        "invested_amount": 7777,
-        "invested_amount_text": "₹7,777.0",
-        "lumpsum_available": true,
-        "mf_id": 356,
-        "monthly_sip": "₹7777.0",
-        "name": "Motilal Oswal Nifty 50 Index Fund - Regular plan - Growth",
-        "returns_amount": -135.09,
-        "returns_amount_text": "₹-135.09",
-        "returns_percentage": -1.74,
-        "returns_percentage_text": "-1.74%",
-        "scheme_code": "23500",
-        "sip_available": true,
-        "type": "Fund",
-        "xirr": -34.9,
-        "xirr_text": "-34.9%"
-    },
-];
 
 // Report details data
 const REPORT_DETAILS = [
@@ -103,8 +64,11 @@ export default function FamilyPortfolio(props) {
     const navigation = useNavigation();
 
     //useState variables
+    const [screenLoading, setScreenLoading] = useState(false);
     const [selectedTab, setSelectedTab] = useState(0);
-    const [data, setData] = useState(props.route.params.data);
+    const [famDetailId, setFamDetailId] = useState(props.route.params.familyMemberId);
+    const [data, setData] = useState([]);
+    const [profileData, setProfileData] = useState([]);
     const [holdingsModalVisible, setHoldingsModalVisible] = useState(false);
     const [typeId, setTypeId] = useState(null);
 
@@ -112,6 +76,21 @@ export default function FamilyPortfolio(props) {
     const [apiLoading, setApiLoading] = useState(false);
     const [startDate, setStartDate] = useState('');
     const [endDate, setEndDate] = useState('');
+
+    const [removeMemberVisible, setRemoveMemberVisible] = useState(false);
+    const [successModal, setSuccessModal] = useState(false);
+    const [isExternalPortfolio, setIsExternalPortfolio] = useState(false);
+    const [portfolioData, setPortfolioData] = useState({});
+
+    useEffect(() => {
+        _famPortfolio();
+        _getProfileData();
+    }, []);
+
+    useEffect(() => {
+        setFamDetailId(props.route.params.familyMemberId);
+    }, [props.route.params.familyMemberId]);
+
 
     //handling the selected tab of investment and profile
     const _handleSelectTab = (id) => {
@@ -197,6 +176,10 @@ export default function FamilyPortfolio(props) {
         setEndDate(end_date);
     }
 
+    // reversing date format
+    const _reverseDateFormat = (date) => {
+        return date.toString().split('-').reverse().join('-');
+    }
 
     // function - handle open & close Accordion
     function _handleAccordionHeader(content, index, is_active, section) {
@@ -279,8 +262,41 @@ export default function FamilyPortfolio(props) {
                     return;
                 }
             }
+            //calling api for downloading the report
+            if (data.heading == 'Capital gain') {
+                _capitalReport();
+            } else if (data.heading == 'Transaction') {
+                _transactionReport();
+            } else if (data.heading == 'Current holding report') {
+                _holdingReport();
+            }
+        }
+    }
 
-            console.log('call api');
+    // handling permission
+    const _checkPermission = async () => {
+        // let deviceVersion = DeviceInfo.getSystemVersion();
+        let deviceVersion = DeviceInfo.getSystemVersion();
+        let permission_check = await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE);
+        if (deviceVersion >= 11) {
+            granted = PermissionsAndroid.RESULTS.GRANTED;
+        } else {
+            if (permission_check == false) {
+                return _requestPermission();
+            } else {
+                return true;
+            }
+        }
+    }
+
+    // request permission
+    const _requestPermission = async () => {
+        let permission_request = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE);
+        if (permission_request == 'granted' || permission_request == 'unavailable') {
+            return true;
+        } else {
+            Toast.show({ type: 'failure', text1: 'Please enable storage permission to proceed.' });
+            return false;
         }
     }
 
@@ -307,8 +323,192 @@ export default function FamilyPortfolio(props) {
 
     //handling the removing process of the member
     const _handleRemove = () => {
-        console.log('remove');
+        setRemoveMemberVisible(true);
     }
+
+    const _handleCloseRemoveFam = () => {
+        setRemoveMemberVisible(false);
+    }
+
+    const _handleSuccessModal = () => {
+        setSuccessModal(false);
+        navigation.navigate('home');
+    }
+
+    //API - to get the portfolio and investment
+    async function _famPortfolio() {
+        let is_get = false;
+        let api = 'family/portfolio';
+        let params = {
+            family_detail_id: famDetailId,
+            investment_type: null,
+            is_external_portfolio: isExternalPortfolio
+        }
+
+        try {
+            let response = await Service(is_get, api, params);
+            console.log('response ====> ', JSON.stringify(response));
+            if (response.status_code == 200) {
+                setPortfolioData(response.data);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setScreenLoading(false);
+        } catch (error) {
+            // console.log('api error')
+        }
+    }
+
+    //API -  to get the profile of the family
+    async function _getProfileData() {
+        let is_get = false;
+        let api = 'family/profile';
+        let params = {
+            family_detail_id: famDetailId,
+        }
+        try {
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                setProfileData(response.data);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setScreenLoading(false);
+        } catch (error) {
+            // console.log('api error')
+        }
+    }
+
+    //API -  to remove member from family
+    async function _removeMember() {
+        let is_get = false;
+        let api = 'family/remove';
+        let params = {
+            family_detail_id: famDetailId,
+        }
+        try {
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                Toast.show({ type: 'success', text1: response.message });
+                setRemoveMemberVisible(false);
+                setSuccessModal(true);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setScreenLoading(false);
+        } catch (error) {
+            // console.log('api error')
+        }
+    }
+
+    //API -  to download capital report from family
+    async function _capitalReport() {
+        let is_get = false;
+        let api = 'family/capital-gain-report';
+        let params = {
+            from_date: _reverseDateFormat(startDate),
+            till_date: _reverseDateFormat(endDate),
+            family_detail_id: famDetailId,
+        }
+        try {
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                Toast.show({ type: 'success', text1: response.message });
+                _downloadFile(response.data.url);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setScreenLoading(false);
+        } catch (error) {
+            // console.log('api error')
+        }
+    }
+
+
+    //API -  to download transaction report from family
+    async function _transactionReport() {
+        let is_get = false;
+        let api = 'family/transaction-report';
+        let params = {
+            from_date: _reverseDateFormat(startDate),
+            till_date: _reverseDateFormat(endDate),
+            family_detail_id: famDetailId,
+        }
+        try {
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                Toast.show({ type: 'success', text1: response.message });
+                _downloadFile(response.data.url);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setScreenLoading(false);
+        } catch (error) {
+            // console.log('api error')
+        }
+    }
+
+    //API -  to download capital report from family
+    async function _holdingReport() {
+        let is_get = false;
+        let api = 'family/holdings-report';
+        let params = {
+            family_detail_id: famDetailId,
+        }
+        console.log('paramsss', params);
+        try {
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                Toast.show({ type: 'success', text1: response.message });
+                _downloadFile(response.data.url);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setScreenLoading(false);
+        } catch (error) {
+            // console.log('api error')
+        }
+    }
+
+
+    // downloading the file from url
+    async function _downloadFile(file_url) {
+        const { config, fs } = RNFetchBlob;
+        let fileName = file_url.substring(file_url.lastIndexOf('/') + 1, file_url.length).split('?')[0].trim();     //get file name from link
+        let RootDir = fs.dirs.DownloadDir;  //assigns rootDir to downloads folder
+        let options = {
+            fileCache: true,
+            addAndroidDownloads: {
+                path: RootDir + '/' + fileName,     //sets file name into downloads folder
+                description: 'Downloading file',
+                notification: true,
+                useDownloadManager: true,
+            },
+            path: RNFetchBlob.fs.dirs.DocumentDir + '/' + fileName,
+        };
+        config(options)
+            .fetch('GET', file_url)
+            .then((res) => {
+                if (Platform.OS === 'ios') {
+                    RNFetchBlob.ios.openDocument(res.data);
+                    setTimeout(() => {
+                        setApiLoading(false);
+                    }, 800);
+                } else {
+                    Toast.show({ type: 'success', text1: 'File downloaded' });
+                    setApiLoading(false);
+                }
+                setStartDate('');
+                setEndDate('');
+            })
+            .catch((err) => {
+                Toast.show({ type: 'failure', text1: 'Download failed' });
+                setApiLoading(false);
+            })
+    }
+
+
+
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
@@ -333,160 +533,165 @@ export default function FamilyPortfolio(props) {
                 style={[Styles.flexOne]}
                 showsVerticalScrollIndicator={false}>
 
-                <View style={[Styles.flexGrowOne, Styles.paddingTop8]}>
-                    {
-                        (selectedTab == 0) ?
-                            // investment tab
-                            <Fragment>
-                                <SectionTitle title={'App investment'}
-                                    bottom={8} />
-                                <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.marginHorizontal16]} />
+                {
+                    screenLoading == true ?
+                        <ActivityIndicators />
+                        :
+                        <View style={[Styles.flexGrowOne, Styles.paddingTop8]}>
+                            {
+                                (selectedTab == 0) ?
+                                    // investment tab
+                                    <Fragment>
+                                        <SectionTitle title={'App investment'}
+                                            bottom={8} />
+                                        <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.marginHorizontal16]} />
 
-                                <View style={[Styles.paddingHorizontal16, Styles.paddingTop8]}>
-                                    <FamilyCard data={data} />
-                                </View>
-
-                                <View>
-                                    <ProcessingCard />
-                                </View>
-
-                                <View>
-                                    <View style={[Styles.paddingTop8, Styles.marginBottom16, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.alignItemsCenter]}>
-                                        <View style={[Styles.width216]}>
-                                            <Text style={[Styles.fontSize16, Styles.poppinsMedium, Styles.lineHeight24, Styles.colorBlack]}>
-                                                {data.name}'s Holdings
-                                            </Text>
+                                        <View style={[Styles.paddingHorizontal16, Styles.paddingTop8]}>
+                                            <FamilyCard data={portfolioData.summary} />
                                         </View>
-                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                            style={[Styles.row, Styles.paddingVertical4, Styles.borderRadius16, Styles.backgroundColorLightViolet, Styles.paddingHorizontal10]}
-                                            onPress={() => _handleHoldingModal(true)}>
-                                            <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlue]}>
-                                                {typeId == null ? 'All' : typeId == 1 ? 'Fund' : typeId == 2 ? 'Goal' : typeId == 3 ? 'Basket' : 'All'}
-                                            </Text>
-                                            <Icon name={'child-arrow'}
-                                                size={CONSTANTS.Width24}
-                                                color={COLORS.BLACK} />
-                                        </TouchableOpacity>
 
-                                    </View>
+                                        <View>
+                                            <ProcessingCard />
+                                        </View>
 
-                                    {/* list of holdings */}
-                                    <FlatList data={HOLDINGS}
-                                        bounces={false}
-                                        overScrollMode={'never'}
-                                        style={[Styles.flexOne]}
-                                        contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32, Styles.paddingHorizontal16]}
-                                        initialNumToRender={5}
-                                        showsVerticalScrollIndicator={false}
-                                        keyExtractor={(item, i) => `key-${i}`}
-                                        renderItem={({ item, index }) => {
-                                            return (
-                                                <View style={[Styles.flexOne, Styles.paddingBottom16]}>
-                                                    <PortfolioCard portfolio={item}
-                                                        button={false}
-                                                        onPress={_handlePortfolio} />
-                                                </View>
-                                            )
-                                        }}
-                                        ListEmptyComponent={() => {
-                                            return (
-                                                <View style={[Styles.alignItemsCenter, Styles.paddingTop86]}>
-                                                    <EmptyScreen
-                                                        image={require("../../../Assets/images/empty_screen.png")}
-                                                        title={'No result found'}
-                                                        message='There is nothing to show right now ' />
-                                                </View>
-                                            )
-                                        }}
-                                    />
-                                </View>
-                            </Fragment>
-                            :
-                            //profile of the selected family member
-                            <Fragment>
-                                <View>
-
-                                    {/* member name and id */}
-                                    <LinearGradient colors={['#E2E3FF', '#EADEFF']}
-                                        style={[Styles.borderRadius16, Styles.marginHorizontal16]}>
-                                        <View style={[Styles.paddingVertical16, Styles.paddingHorizontal16, Styles.alignSelfCenter]}>
-
-                                            <View style={[Styles.row, Styles.alignSelfFlexStart, Styles.alignSelfCenter]}>
-                                                <Image source={require('../../../Assets/images/profile.png')}
-                                                    resizeMode="contain" />
-
-                                                <View style={[Styles.flexOne, Styles.paddingLeft8, Styles.alignSelfCenter]}>
-                                                    <Text style={[Styles.fontSize18, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                                        {data.name}
-                                                    </Text>
-
-                                                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
-                                                        Customer ID: IFSH0101
+                                        <View>
+                                            <View style={[Styles.paddingTop8, Styles.marginBottom16, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.alignItemsCenter]}>
+                                                <View style={[Styles.width216]}>
+                                                    <Text style={[Styles.fontSize16, Styles.poppinsMedium, Styles.lineHeight24, Styles.colorBlack]}>
+                                                        {portfolioData.name}'s Holdings
                                                     </Text>
                                                 </View>
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    style={[Styles.row, Styles.paddingVertical4, Styles.borderRadius16, Styles.backgroundColorLightViolet, Styles.paddingHorizontal10]}
+                                                    onPress={() => _handleHoldingModal(true)}>
+                                                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlue]}>
+                                                        {typeId == null ? 'All' : typeId == 1 ? 'Fund' : typeId == 2 ? 'Goal' : typeId == 3 ? 'Basket' : 'All'}
+                                                    </Text>
+                                                    <Icon name={'child-arrow'}
+                                                        size={CONSTANTS.Width24}
+                                                        color={COLORS.BLACK} />
+                                                </TouchableOpacity>
+
                                             </View>
 
-
+                                            {/* list of holdings */}
+                                            <FlatList data={portfolioData.holdings}
+                                                bounces={false}
+                                                overScrollMode={'never'}
+                                                style={[Styles.flexOne]}
+                                                contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32, Styles.paddingHorizontal16]}
+                                                initialNumToRender={5}
+                                                showsVerticalScrollIndicator={false}
+                                                keyExtractor={(item, i) => `key-${i}`}
+                                                renderItem={({ item, index }) => {
+                                                    return (
+                                                        <View style={[Styles.flexOne, Styles.paddingBottom16]}>
+                                                            <PortfolioCard portfolio={item}
+                                                                button={false}
+                                                                onPress={_handlePortfolio} />
+                                                        </View>
+                                                    )
+                                                }}
+                                                ListEmptyComponent={() => {
+                                                    return (
+                                                        <View style={[Styles.alignItemsCenter, Styles.paddingTop86]}>
+                                                            <EmptyScreen
+                                                                image={require("../../../Assets/images/empty_screen.png")}
+                                                                title={'No result found'}
+                                                                message='There is nothing to show right now ' />
+                                                        </View>
+                                                    )
+                                                }}
+                                            />
                                         </View>
-                                    </LinearGradient>
+                                    </Fragment>
+                                    :
+                                    //profile of the selected family member
+                                    <Fragment>
+                                        <View>
 
-                                    {/* details of the member */}
-                                    <View style={[Styles.marginTop16, Styles.lineHeight20, Styles.marginHorizontal16, Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite]}>
-                                        <View style={[Styles.row, Styles.paddingBottom16]}>
-                                            <View style={[Styles.flexOne]}>
-                                                <DetailData title={'Date of Birth'}
-                                                    value={'09-12-1998'} />
-                                            </View>
-                                            <View style={[Styles.flexOne]}>
-                                                <DetailData title={'Gender'}
-                                                    value={'Female'} />
-                                            </View>
-                                        </View>
-                                        <View style={[Styles.row, Styles.paddingBottom16]}>
-                                            <View style={[Styles.flexOne]}>
-                                                <DetailData title={'Marital status'}
-                                                    value={'Married'} />
-                                            </View>
-                                            <View style={[Styles.flexOne]}>
-                                                <DetailData title={'Phone number'}
-                                                    value={'+91 9876765456'} />
-                                            </View>
-                                        </View>
-                                        <View style={[Styles.row]}>
-                                            <View style={[Styles.flexOne]}>
-                                                <DetailData title={'Email address'}
-                                                    value={'Annjay@gmail.com'} />
-                                            </View>
-                                        </View>
-                                    </View>
+                                            {/* member name and id */}
+                                            <LinearGradient colors={['#E2E3FF', '#EADEFF']}
+                                                style={[Styles.borderRadius16, Styles.marginHorizontal16]}>
+                                                <View style={[Styles.paddingVertical16, Styles.paddingHorizontal16, Styles.alignSelfCenter]}>
 
-                                    {/* reports */}
-                                    <View style={[Styles.paddingTop24, Styles.paddingHorizontal16]}>
-                                        <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack]}>
-                                            Download reports
-                                        </Text>
-                                        <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.marginTop8, Styles.paddingBottom16]}>
-                                            <Accordion activeSections={activeSection}
-                                                touchableComponent={View}
-                                                sections={REPORT_DETAILS}
-                                                renderHeader={_renderHeader}
-                                                renderContent={_renderContent} />
+                                                    <View style={[Styles.row, Styles.alignSelfFlexStart, Styles.alignSelfCenter]}>
+                                                        <Image source={require('../../../Assets/images/profile.png')}
+                                                            resizeMode="contain" />
+
+                                                        <View style={[Styles.flexOne, Styles.paddingLeft8, Styles.alignSelfCenter]}>
+                                                            <Text style={[Styles.fontSize18, Styles.lineHeight24, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                                                {profileData.name}
+                                                            </Text>
+
+                                                            <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
+                                                                Customer ID: {profileData.family_detail_id}
+                                                            </Text>
+                                                        </View>
+                                                    </View>
+
+
+                                                </View>
+                                            </LinearGradient>
+
+                                            {/* details of the member */}
+                                            <View style={[Styles.marginTop16, Styles.lineHeight20, Styles.marginHorizontal16, Styles.borderRadius16, Styles.padding16, Styles.backgroundColorSmokeWhite]}>
+                                                <View style={[Styles.row, Styles.paddingBottom16]}>
+                                                    <View style={[Styles.flexOne]}>
+                                                        <DetailData title={'Date of Birth'}
+                                                            value={profileData.dob} />
+                                                    </View>
+                                                    <View style={[Styles.flexOne]}>
+                                                        <DetailData title={'Gender'}
+                                                            value={profileData.gender} />
+                                                    </View>
+                                                </View>
+                                                <View style={[Styles.row, Styles.paddingBottom16]}>
+                                                    <View style={[Styles.flexOne]}>
+                                                        <DetailData title={'Marital status'}
+                                                            value={profileData.marital_status} />
+                                                    </View>
+                                                    <View style={[Styles.flexOne]}>
+                                                        <DetailData title={'Phone number'}
+                                                            value={profileData.phone} />
+                                                    </View>
+                                                </View>
+                                                <View style={[Styles.row]}>
+                                                    <View style={[Styles.flexOne]}>
+                                                        <DetailData title={'Email address'}
+                                                            value={profileData.email} />
+                                                    </View>
+                                                </View>
+                                            </View>
+
+                                            {/* reports */}
+                                            <View style={[Styles.paddingTop24, Styles.paddingHorizontal16]}>
+                                                <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack]}>
+                                                    Download reports
+                                                </Text>
+                                                <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.marginTop8, Styles.paddingBottom16]}>
+                                                    <Accordion activeSections={activeSection}
+                                                        touchableComponent={View}
+                                                        sections={REPORT_DETAILS}
+                                                        renderHeader={_renderHeader}
+                                                        renderContent={_renderContent} />
+                                                </View>
+                                            </View>
+
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                style={[Styles.paddingHorizontal16, Styles.paddingTop32, Styles.width178, Styles.paddingBottom86]}
+                                                onPress={() => _handleRemove()}>
+                                                <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.poppinsSemiBold, Styles.colorBlue]}>
+                                                    Remove from family
+                                                </Text>
+                                                <View style={[Styles.borderBottomWidth1, Styles.borderColorBlue,]} />
+                                            </TouchableOpacity>
                                         </View>
-                                    </View>
+                                    </Fragment>
+                            }
 
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        style={[Styles.paddingHorizontal16, Styles.paddingTop32, Styles.width178, Styles.paddingBottom86]}
-                                        onPress={() => _handleRemove()}>
-                                        <Text style={[Styles.fontSize14, Styles.lineHeight16, Styles.poppinsSemiBold, Styles.colorBlue]}>
-                                            Remove from family
-                                        </Text>
-                                        <View style={[Styles.borderBottomWidth1, Styles.borderColorBlue,]} />
-                                    </TouchableOpacity>
-                                </View>
-                            </Fragment>
-                    }
-
-                </View>
+                        </View>
+                }
             </ScrollView>
 
 
@@ -497,6 +702,29 @@ export default function FamilyPortfolio(props) {
                     onClose={() => _closeModal()}
                     onChangeFilter={_handleChangeFilter} />
             }
+
+            {
+                (removeMemberVisible == true) &&
+                <RemoveFamMember show={removeMemberVisible}
+                    onContinue={() => _removeMember()}
+                    onClose={() => _handleCloseRemoveFam()}
+                />
+
+            }
+
+            {/* success modal */}
+            {
+                (successModal) &&
+                <KYCStatusModal show={successModal}
+                    status={1} // 1- Success, 2- Failure
+                    kycStatus={false} // kyc complaint or not
+                    title={'Family member removed'}
+                    description={`Lorem Ipsum has been the industry's standard dummy text ever since`}
+                    onSelect={_handleSuccessModal} />
+            }
+
+            {/* ToastView */}
+            <ToastView />
 
         </SafeAreaView >
     )

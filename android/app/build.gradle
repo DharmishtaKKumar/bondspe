@@ -72,7 +72,7 @@ def enableProguardInReleaseBuilds = false
 def jscFlavor = 'org.webkit:android-jsc:+'
 
 project.ext.envConfigFiles = [
-    debug: ".env.production",  
+    debug: ".env",  
     release: ".env.production"  
 ]
 apply from: project(':react-native-config').projectDir.getPath() + "/dotenv.gradle"
