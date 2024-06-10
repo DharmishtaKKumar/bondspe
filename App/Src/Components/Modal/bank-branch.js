@@ -19,7 +19,7 @@ import { EmptyScreen } from "../EmptyScreen";
 import { ActivityIndicators } from "../Activity-Indicator";
 
 
-export default function Bank(props) {
+export default function BankBranch(props) {
 
     // useState variables
     const [loader, setLoader] = useState(false);
@@ -78,7 +78,7 @@ export default function Bank(props) {
 
     //filtering the bank branch data
     function filteredBranchData(input) {
-        const filterBranch = data.filter(item =>
+        const filterBranch = data?.filter(item =>
             item.name.toLowerCase().includes(input.toLowerCase())
         );
         setFilteredData(filterBranch);
@@ -120,7 +120,7 @@ export default function Bank(props) {
                         </View>
 
 
-                        <View style={[Styles.position, Styles.paddingHorizontal16, Styles.paddingTop16, Platform.OS == 'ios' ? [Styles.marginTop86] : Styles.marginTop40]}>
+                        <View style={[Styles.position, Styles.paddingHorizontal16, Styles.paddingTop16, Styles.marginTop40]}>
                             <View style={[Styles.paddingBottom16]}>
                                 <SearchInput value={searchQuery}
                                     placeholder={'Search with branch name'}
@@ -145,6 +145,7 @@ export default function Bank(props) {
                                     style={[Styles.marginTop64]}
                                     overScrollMode={'never'}
                                     showsVerticalScrollIndicator={false}
+                                    keyboardShouldPersistTaps={'always'}
                                     keyExtractor={(item, i) => `key-${i}`}
                                     renderItem={({ item, index }) => {
                                         return (

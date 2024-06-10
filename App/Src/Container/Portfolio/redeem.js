@@ -122,9 +122,14 @@ export default function Redeem(props) {
     // handle request otp
     function _handleRequestOtp() {
         const is_valid = validateFields();
-        if (is_valid) {
+        if (redeemAll == false) {
+            if (is_valid) {
+                setShowModal(true);
+            }
+        } else {
             setShowModal(true);
         }
+
     }
 
     // handle close button
@@ -176,7 +181,7 @@ export default function Redeem(props) {
     //  handel redeem otp modal
     function _handleRedeemOtpModal(otp) {
         setApiLoading(true); // call redeem API for respective investments
-        setShowModal(false); // close OTP modal
+
         if (type == 'Goal' || type == 'Basket') {
             _handleGoalRedeem(otp);
         } else {
@@ -243,6 +248,7 @@ export default function Redeem(props) {
             if (response.status_code == 200) {
                 setOrderId(response.data.order_id);
                 setOrderStatus(true); // Order success
+                setShowModal(false);
             } else {
                 setFailureMessage(response.message); // Failure message 
                 setOrderStatus(false); // Order failed
@@ -274,6 +280,7 @@ export default function Redeem(props) {
             if (response.status_code == 200) {
                 setOrderId(response.data.order_id);
                 setOrderStatus(true); // Order success
+                setShowModal(false);
             } else {
                 setFailureMessage(response.message); // Failure message 
                 setOrderStatus(false); // Order failed
@@ -282,7 +289,7 @@ export default function Redeem(props) {
             setShowOrderModal(true); // open order status modal
             setApiLoading(false);
         } catch (error) {
-            setFailureMessage(error);
+            // setFailureMessage(error);
             setShowModal(false);
             setShowOrderModal(true);
             setOrderStatus(false);
@@ -485,15 +492,17 @@ export default function Redeem(props) {
                                         </Text>
                                     </View>
 
+
                                     <View style={[Styles.marginBottom24]}>
-                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack, Styles.paddingLeft2]}>
+                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, (redeemAll == false) ? Styles.colorBlack : Styles.colorGrey, Styles.paddingLeft2]}>
                                             {/* Min. withdrawal amount: {_formatToRupees(data.min_withdrawal_amount)} */}
                                             Min. withdrawal amount is{' '}
-                                            <Text style={[Styles.interMedium, Styles.fontSize12, Styles.lineHeight22, Styles.colorBlack]}>
+                                            <Text style={[Styles.interMedium, Styles.fontSize12, Styles.lineHeight22, (redeemAll == false) ? Styles.colorBlack : Styles.colorGrey]}>
                                                 ₹
                                             </Text> {_formatToRupees(data.min_withdrawal_amount)}
                                         </Text>
                                     </View>
+
 
                                     <View style={[Styles.row, Styles.backgroundColorLightOrange, Styles.borderRadius16, Styles.paddingHorizontal16, Styles.paddingVertical8, Styles.marginBottom38]}>
                                         <Icon name={'info-circle'}

@@ -64,12 +64,13 @@ export default function EditBank(props) {
     const [modalMessage, setModalMessage] = useState('');
     const [confirmVisible, setConfirmVisible] = useState(false);
     const [ifscTrue, setIfscTrue] = useState(false);
-    const [bankList, setBankList] = useState({});
+    const [bankList, setBankList] = useState([]);
     const [bankError, setBankError] = useState('');
     const [selectedBankId, setSelectedBankId] = useState(null);
-    const [branchList, setBranchList] = useState(null);
+    const [branchList, setBranchList] = useState([]);
     const [branchError, setBranchError] = useState('');
     const [selectedBranchId, setSelectedBranchId] = useState(null);
+    const [loadBranch, setLoadBranch] = useState(false);
 
 
     useEffect(() => {
@@ -79,6 +80,8 @@ export default function EditBank(props) {
     useEffect(() => {
         if (selectedBankId != null) {
             _branchList();
+        } else {
+            setBranchList([]);
         }
     }, [selectedBankId])
 
@@ -270,7 +273,7 @@ export default function EditBank(props) {
             account_holder_name: name,
             account_type: accountType,
             ifsc: ifsc,
-            is_joint_account: jointType == 1
+            // is_joint_account: jointType == 1
         }
         try {
             let response = await Service(get, api, params);
@@ -323,6 +326,7 @@ export default function EditBank(props) {
 
     // API - get branch list
     async function _branchList() {
+        setLoadBranch(true);
         let is_get = false;
         let api = 'general/branches';
         let params = {
@@ -339,6 +343,7 @@ export default function EditBank(props) {
         } catch (error) {
             // console.log('api error')
         }
+        setLoadBranch(false);
     }
 
 
@@ -473,13 +478,13 @@ export default function EditBank(props) {
                                     onSelectItem={_handleSelectAccountType} />
                             </View>
 
-                            <View style={[]}>
+                            {/* <View style={[]}>
                                 <RadioGroup data={JOINT_ACCOUNT_TYPE}
                                     type={2}
                                     label={"Is the bank account a joint account?"}
                                     selectedItem={jointType}
                                     onSelectItem={_handleSelectAccountType} />
-                            </View>
+                            </View> */}
 
                             {
                                 (ifscTrue == false) ?
@@ -515,13 +520,15 @@ export default function EditBank(props) {
                                             error={bankError}
                                             onSelect={(data, status) => _handleDropdown(data, status, 1)} />
 
+
                                         <Dropdown label={'Branch*'}
                                             type={'branchName'}
                                             data={branchList}
                                             placeholder={'Select'}
-                                            disabled={(selectedBankId == null) ? true : false}
+                                            disabled={branchList.length == 0}
                                             selectedId={selectedBranchId}
                                             error={branchError}
+                                            loading= {loadBranch}
                                             onSelect={(data, status) => _handleDropdown(data, status, 2)} />
                                     </View>
                             }

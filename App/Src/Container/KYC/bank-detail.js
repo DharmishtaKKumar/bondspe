@@ -77,12 +77,13 @@ export default function BankDetails(props) {
     const [bankDocError, setBankDocError] = useState('');
     const [confirmVisible, setConfirmVisible] = useState(false);
     const [ifscTrue, setIfscTrue] = useState(false);
-    const [bankList, setBankList] = useState({});
+    const [bankList, setBankList] = useState([]);
     const [bankError, setBankError] = useState('');
     const [selectedBankId, setSelectedBankId] = useState(null);
-    const [branchList, setBranchList] = useState(null);
+    const [branchList, setBranchList] = useState([]);
     const [branchError, setBranchError] = useState('');
     const [selectedBranchId, setSelectedBranchId] = useState(null);
+    const [loadBranch, setLoadBranch] = useState(false);
 
     useEffect(() => {
         _bankList();
@@ -91,6 +92,8 @@ export default function BankDetails(props) {
     useEffect(() => {
         if (selectedBankId != null) {
             _branchList();
+        } else {
+            setBranchList([]);
         }
     }, [selectedBankId])
 
@@ -253,8 +256,6 @@ export default function BankDetails(props) {
 
     // handling occupation type dropdown data
     function _handleDropdown(data, status, type) {
-        // setAccountProof(id);
-        // setAccountProofError('');
         if (status == true && type == 1) {
             setSelectedBankId(data);
         } else if (type == 2) {
@@ -299,6 +300,7 @@ export default function BankDetails(props) {
 
     // API - get branch list
     async function _branchList() {
+        setLoadBranch(true);
         let is_get = false;
         let api = 'general/branches';
         let params = {
@@ -316,6 +318,7 @@ export default function BankDetails(props) {
         } catch (error) {
             // console.log('api error')
         }
+        setLoadBranch(false);
     }
 
     // API - handle personal details
@@ -327,7 +330,7 @@ export default function BankDetails(props) {
             account_holder_name: name,
             account_type: accountType,
             ifsc: ifsc,
-            is_joint_account: (jointType === 1),
+            // is_joint_account: (jointType === 1),
         }
 
 
@@ -337,7 +340,7 @@ export default function BankDetails(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            console.log('Response :: ', response)
+            // console.log('Response :: ', response)
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
                 navigation.navigate('nomineeDetail', { params }, { status: isKycComplaint });
@@ -509,9 +512,10 @@ export default function BankDetails(props) {
                                             type={'branchName'}
                                             data={branchList}
                                             placeholder={'Select'}
-                                            disabled={(selectedBankId == null) ? true : false}
+                                            disabled={branchList.length ==0}
                                             selectedId={selectedBranchId}
                                             error={branchError}
+                                            loading= {loadBranch}
                                             onSelect={(data, status) => _handleDropdown(data, status, 2)} />
                                     </View>
                             }
@@ -565,11 +569,11 @@ export default function BankDetails(props) {
                                 </Fragment>
                             }
 
-                            <RadioGroup data={JOINT_ACCOUNT_TYPE}
+                            {/* <RadioGroup data={JOINT_ACCOUNT_TYPE}
                                 type={2}
                                 label={"Is the bank account a joint account?"}
                                 selectedItem={jointType}
-                                onSelectItem={_handleSelectAccountType} />
+                                onSelectItem={_handleSelectAccountType} /> */}
                         </Fragment>
                     </View>
                 </ScrollView>

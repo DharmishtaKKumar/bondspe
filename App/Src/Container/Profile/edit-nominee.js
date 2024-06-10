@@ -16,7 +16,7 @@ import { useIsFocused } from '@react-navigation/native';
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { KYCStatusModal, VerifyOTPModal } from "../../Components/Modal";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
-import { _getAge, _formatDate, _get2FAOtp, _getProfile } from "../../../Helper";
+import { _getAge, _formatDate, _getProfile } from "../../../Helper";
 import { Store } from "../../../Store";
 import NomineeCard from "../../Components/Cards/nominee";
 import { Service } from "../../../Service";
@@ -209,7 +209,7 @@ export default function EditNominee(props) {
 
 
     function _handleNomineeModal(otp) {
-        setNomineeOtpModal(false);
+        // setNomineeOtpModal(false);
         _updateNominee(otp);
     }
 
@@ -249,6 +249,7 @@ export default function EditNominee(props) {
             console.log('response edit nominee', response, params);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: response.message });
+                // setNomineeOtpModal(false);
                 setSuccessModal(true);
                 const profile = await _getProfile();
             } else {

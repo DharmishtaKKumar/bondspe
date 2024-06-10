@@ -280,7 +280,7 @@ export default function HomeGoal(props) {
                                         {/* cost of house */}
                                         <AmountTextInput id={'house_cost'}
                                             type={1}
-                                            label={'Cost of the house*'}
+                                            label={'Amount needed for your vacation*'}
                                             placeHolder={'1,00,000'}
                                             value={homeCost}
                                             focusId={focusId}
@@ -312,8 +312,8 @@ export default function HomeGoal(props) {
                                             extraBackLine={true}
                                             step={1}
                                             showMinMaxLabel={true}
-                                            minSuffices={'Yr'}
-                                            maxSuffices={'Yrs'}
+                                            minSuffices={' Yr'}
+                                            maxSuffices={' Yrs'}
                                             extraLine={true}
                                             onValuesChange={(value) => _handleSlider(value, 1)}
                                             onValueVaries={(value) => _handleChangeValue(value, 1)} />

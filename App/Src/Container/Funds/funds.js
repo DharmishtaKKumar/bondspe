@@ -311,7 +311,7 @@ function Funds(props) {
                 title={'Explore funds'} />
 
             {/* search input */}
-            <View style={[Styles.position, Styles.paddingHorizontal16, Styles.paddingTop16, Platform.OS == 'ios' ? [Styles.marginTop86] : Styles.marginTop40]}>
+            <View style={[Styles.position, Styles.paddingHorizontal16, Styles.paddingTop16, Platform.OS == 'ios' ? [Styles.marginTop111] : Styles.marginTop40]}>
                 <View style={[Styles.paddingBottom16]}>
                     <SearchInput value={searchQuery}
                         placeholder={'Search with fund name'}

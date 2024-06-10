@@ -330,9 +330,9 @@ function Calculator(props) {
             <View style={[(props.type != 3) && [Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.marginHorizontal16]]} >
 
                 {/* custom tab bar */}
-                    <CustomTab data={TAB_DATA}
-                        selectedTab={selectTabRef.current}
-                        onPress={_handleSelectTab} />
+                <CustomTab data={TAB_DATA}
+                    selectedTab={selectTabRef.current}
+                    onPress={_handleSelectTab} />
 
                 <View style={[Styles.paddingHorizontal16, Styles.marginTolp24]}>
 
@@ -455,8 +455,8 @@ function Calculator(props) {
                         </View>
                         <CustomerSlider
                             showMinMaxLabel={true}
-                            minSuffices={'Yr'}
-                            maxSuffices={'Yrs'}
+                            minSuffices={' Yr'}
+                            maxSuffices={' Yrs'}
                             min={1}
                             max={40}
                             values={(selectedTab == 0) ? [sipTenure] : [lumpsumTenure]}
@@ -484,8 +484,8 @@ function Calculator(props) {
                             </View>
                             <CustomerSlider
                                 showMinMaxLabel={true}
-                                minSuffices={'%'}
-                                maxSuffices={'%'}
+                                minSuffices={' %'}
+                                maxSuffices={' %'}
                                 min={0}
                                 max={50}
                                 values={[stepSip]}

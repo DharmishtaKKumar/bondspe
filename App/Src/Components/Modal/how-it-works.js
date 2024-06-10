@@ -12,7 +12,7 @@ import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, ScrollVi
 import Toast from "react-native-toast-message";
 
 //manual imports 
-import { Styles, CONSTANTS } from "../../../Theme";
+import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { toastConfig } from "../../../Navigator/route";
 
 export default function HowItWorksModal(props) {
@@ -49,10 +49,10 @@ export default function HowItWorksModal(props) {
                             </View>
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 onPress={() => _goBack(true)}
-                                style={[Styles.borderRadius16, Styles.row, Styles.paddingHorizontal12, Styles.paddingVertical4, Styles.marginTop4]}>
+                                style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center, Styles.marginTop8, Styles.marginRight16]}>
                                 <Icon name={'close'}
                                     size={CONSTANTS.Width20}
-                                    style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.colorBlack, Styles.borderRadius20, Styles.padding6]} />
+                                    color={COLORS.BLACK} />
                             </TouchableOpacity>
                         </View>
 

@@ -777,12 +777,13 @@ function SingIn() {
 
 
 export default function App() {
-    // Sentry.init({
-    //     dsn: "https://989e3178b9dcef3bdbc6c0f53eeb3bcd@o302461.ingest.sentry.io/4506578570510336",
-    //     // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
-    //     // We recommend adjusting this value in production.
-    //     tracesSampleRate: 1.0,
-    // });
+    Sentry.init({
+        dsn: "https://989e3178b9dcef3bdbc6c0f53eeb3bcd@o302461.ingest.sentry.io/4506578570510336",
+        // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
+        // We recommend adjusting this value in production.
+        tracesSampleRate: 1.0,
+    });
+
     const [state, dispatch] = React.useReducer(
         (prevState, action) => {
             // console.log('k ==>', action.type, action.unlock, action.token, action)
@@ -892,10 +893,13 @@ export default function App() {
         // console.log('code push ');
         CodePush.sync({
             updateDialog: false,
-            // installMode: codePush.installMod
-            installMode: CodePush.InstallMode.ON_NEXT_RESTART,
-            minimumBackgroundDuration: 30 * 60 // 30 minutes
-        })
+            installMode: CodePush.InstallMode.ON_NEXT_RESUME,
+            minimumBackgroundDuration: 60 * 1, // 30 minutes
+            rollbackRetryOptions: {
+                delayInHours: 1,
+                maxRetryAttempts: 3
+            }
+        });
     }
 
 
@@ -940,14 +944,11 @@ export default function App() {
         };
         bootstrapAsync();
 
-
         if (Platform.OS == 'android') {     // needs to remove this condition after ios setup 
 
         }
         _initializeOneSignal();
         _codePush();
-
-
     }, []);
 
 

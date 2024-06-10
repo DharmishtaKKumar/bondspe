@@ -13,6 +13,7 @@ import { View, Text, TouchableOpacity, TextInput } from "react-native";
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Country, IncomeSource, Occupation, State, AddressProof, AccountProof, TaxProofModal, CancelSIPModal, Bank, BankBranch, FamilyList } from "../Modal";
+import { ActivityIndicators } from  "../Activity-Indicator";
 
 export default function Dropdown(props) {
 
@@ -153,9 +154,15 @@ export default function Dropdown(props) {
                         pointerEvents='none' />
 
                     <View style={[Styles.alignSelfFlexEnd, Styles.paddingVertical14]}>
-                        <Icon name={'child-arrow'}
-                            size={CONSTANTS.Width24}
-                            color={COLORS.BLACK} />
+                        {
+                            props.loading ?
+                                <ActivityIndicators/>
+                            :
+                                <Icon name={'child-arrow'}
+                                size={CONSTANTS.Width24}
+                                color={COLORS.BLACK} />
+                        }
+                        
                     </View>
 
                     {
@@ -268,3 +275,7 @@ export default function Dropdown(props) {
     );
 }
 
+
+Dropdown.defaultProps = {
+    loading: false
+}

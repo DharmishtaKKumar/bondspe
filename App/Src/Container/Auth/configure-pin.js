@@ -128,16 +128,21 @@ export default function ConfigurePin(props) {
         } else {
             setConfirmPin('');
         }
-  
+
     }
 
 
     // handle navigation 
     function _handleNavigation() {
+
         if (status == false) {
-            navigation.navigate('forgotpin');
+            console.log('false');
+            navigation.navigate('forgotpin');   
         } else {
-            navigation.navigate('signup');
+            console.log('login');
+            // navigation.navigate('signup');
+            // navigation.navigate('loginsignup');
+            navigation.goBack();
         }
 
     };
@@ -162,7 +167,7 @@ export default function ConfigurePin(props) {
 
         try {
             let response = await Service(get, api, params, authToken);
-
+            console.log('set pin===>', JSON.stringify(response));
             if (response.status_code == 200) {
                 try {
                     let refresh_token = refreshToken;

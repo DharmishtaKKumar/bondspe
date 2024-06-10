@@ -89,7 +89,7 @@ function AreaChart(props) {
                 </View>
 
                 <View style={[{ width: 6, height: 6, top: tooltip_props.position.y - 2, left: tooltip_props.position.x - 4 }]}>
-                    <View style={[{ backgroundColor: 'transparent' }, Styles.solidBorder, Styles.borderTriangleWidth, Styles.borderTriangleColorTransparent, Styles.borderBottomColorRaisinBlack, { transform: [{ rotate: '180deg' }] }]} />
+                    <View style={[{ backgroundColor: 'transparent' }, Styles.solidBorder, Styles.borderTriangleWidth, Styles.borderTriangleColorTransparent, { transform: [{ rotate: '180deg' }] }]} />
                 </View>
                 <Image source={require('../../../Assets/images/graph_point.png')}
                     style={[Styles.heightWidth16, Styles.position, { top: tooltip_props.position.y - 1, left: tooltip_props.position.x - -12 }]} />

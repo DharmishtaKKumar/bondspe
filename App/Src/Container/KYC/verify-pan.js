@@ -52,7 +52,7 @@ export default function VerifyPan(props) {
     const [validInput, setValidInput] = useState(false);
     const [name, setName] = useState(CUSTOMER_NAME ? CUSTOMER_NAME : '');
     const [nameError, setNameError] = useState('');
-    const [selectedResiding, setSelectedResiding] = useState(1);
+    const [selectedResiding, setSelectedResiding] = useState(2);
     const [nriModal, setNriModal] = useState(false);
 
 
@@ -130,8 +130,6 @@ export default function VerifyPan(props) {
 
     //handle close modal
     function _handleCloseModal() {
-        console.log('cnjkskn');
-        // setSelectedResiding(1);
         setNriModal(false);
     }
 
@@ -148,35 +146,30 @@ export default function VerifyPan(props) {
         let params = {
             "pan": panNumber,
             "name": name,
-            "investor_type": selectedResiding,
+            "investor_type": selectedResiding == 1 ? 2 : 1,
         };
         try {
             let response = await Service(is_get, api, params);
-            console.log('pan verify ', JSON.stringify(response), params);
+            // console.log('pan verify ', JSON.stringify(response), params);
+
             if (response.status_code == 200) {
                 setValidInput(true);
-                setPanNumberError('Your PAN is valid');
                 let update_signup_progress = await _getSignupProgress();
+
                 let nri_status = response.data.non_kyc_nri;
-                console.log('nri_status ==>', nri_status);
                 if (nri_status == true) {
-                    console.log('modal true');
-                    setNriModal(true)
+                    setNriModal(true);
                 } else {
                     let email_verified = update_signup_progress.data.kyc_data.is_email_verified;
                     if (email_verified == true) {
-                        console.log('email verified ');
                         navigation.navigate('personalDetails', { status: response.data.is_kyc_compliant });
                     } else if (email_verified == false) {
-                        console.log('kyc summary');
                         navigation.replace('kycSummary', {
                             status: response.data.is_kyc_compliant,
                             panNum: response.data.pan
                         });
                     }
-
                 }
-
             } else if (response.status_code == 400) {
                 Toast.show({ type: 'failure', text1: response.message });
             } else {
@@ -239,7 +232,7 @@ export default function VerifyPan(props) {
 
                         <View style={[Styles.marginTopMinus8]}>
                             <CustomTextInput id={'name'}
-                                label={'Name on PAN'}
+                                label={'Name on PAN*'}
                                 placeholder={'John Doe'}
                                 value={name}
                                 autoCapitalize='words'
@@ -267,7 +260,7 @@ export default function VerifyPan(props) {
                         <RadioGroup
                             data={RESIDING}
                             type={2}
-                            label={"Are you a NRI investor?"}
+                            label={"Are you a NRI investor?*"}
                             addMargin={true}
                             selectedItem={selectedResiding}
                             onSelectItem={_handleSelectItem} />
