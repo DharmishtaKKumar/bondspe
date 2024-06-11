@@ -34,18 +34,6 @@ const TAB = [{
 }];
 
 
-// portfolio filter
-const FAMILY_LIST = [
-    {
-        id: 1,
-        name: 'Your'
-    },
-    {
-        id: 2,
-        name: 'External'
-    },
-];
-
 export default function OrdersListing(props) {
 
     const initialRenderRef = useRef(true);
@@ -68,9 +56,10 @@ export default function OrdersListing(props) {
     const [paymentStatus, setPaymentStatus] = useState([]);
     const [orderTypes, setOrderTypes] = useState([]);
 
-    const [activeName, setActiveName] = useState(FAMILY_LIST[0].name);
+    // const [activeName, setActiveName] = useState(FAM);
     const [selectedFamId, setSelectedFamId] = useState(null);
-    const [familyListModal, setFamilyListModal] = useState(false);
+    // const [familyListModal, setFamilyListModal] = useState(false);
+
 
     useEffect(() => {
         setPageLoadingStatus(true);
@@ -89,28 +78,29 @@ export default function OrdersListing(props) {
     useEffect(() => {
         if (!pageLoading && (pageNum > 0)) {
             setPageLoadingStatus(true);
-            _getOrderList();
+            _getOrderList(selectedFamId);
         }
-    }, [selectedTab]);
+    }, [selectedTab, selectedFamId]);
 
 
     useEffect(() => {
         if (footerLoader == false && selectedFilterId != null) {
-            _getOrderList();
+            _getOrderList(selectedFamId);
         }
-    }, [selectedFilterId]);
+    }, [selectedFilterId, selectedFamId]);
 
     useEffect(() => {
         if (pageNum == 0) {
             setPageNum(1);
         } else if (initialRenderRef.current == false) {
             setFooterLoaderStatus(true);
-            _getOrderList();
+            _getOrderList(selectedFamId);
         }
     }, [pageNum]);
 
     //handling the selection of tab
     const _handleSelectTab = (id) => {
+        console.log('id', id );
         if (id != selectedTab) {
             setLoader(true);
             if (selectedTab == 0) {
@@ -167,25 +157,29 @@ export default function OrdersListing(props) {
     }
 
     //handle family modal list
-    const _handleFamilyList = (status) => {
-        setFamilyListModal(true);
-    }
+    // const _handleFamilyList = (status) => {
+    //     setFamilyListModal(true);
+    // }
 
 
     //handling family modal close
-    const _closeFamilyModal = (status) => {
-        setFamilyListModal(false);
-    }
+    // const _closeFamilyModal = (status) => {
+    //     setFamilyListModal(false);
+    // }
 
 
     //handling selected family member
-    function _handleSelectedFam(selected_id, status, selectedFam) {
-        setSelectedFamId(selected_id);
-        setActiveName(selectedFam);
+    const _handleSelectedFam = (id, selected_id, status, selectedFam) => {
+        setLoader(true);
+        setSelectedFamId(id);
+        setAPILoadingStatus(true);
+        _getOrderList(id);
+        // setActiveName(selectedFam);
     }
 
     // API : get order-List
-    async function _getOrderList() {
+    async function _getOrderList(family_id) {
+        setAPILoadingStatus(true);
         let investment_type = 1;
         if (selectedTab == 0) {
             investment_type = 2;// Goal
@@ -201,12 +195,12 @@ export default function OrdersListing(props) {
             payment_status: paymentStatus,
             type: orderTypes,
             page_num: pageNum,
-            family_detail_id: null
+            family_detail_id: family_id
         };
-        console.log('patsabsx', params);
+
         try {
             let response = await Service(is_get, api, params);
-            console.log('order/list-order', (response));
+            // console.log('order/list-order', (response));
             if (response.status_code == 200) {
                 let order_data = response.data.orders;
                 if (selectedTab == 0) {
@@ -256,7 +250,7 @@ export default function OrdersListing(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log('order/filter-data', JSON.stringify(response));
+            // console.log('order/filter-data', JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
 
@@ -300,7 +294,7 @@ export default function OrdersListing(props) {
                     :
                     <Fragment>
 
-                        <View style={[Styles.paddingTop8, Styles.paddingHorizontal16, Styles.row, Styles.alignSelfCenter, Styles.paddingBottom4]}>
+                        {/* <View style={[Styles.paddingTop8, Styles.paddingHorizontal16, Styles.row, Styles.alignSelfCenter, Styles.paddingBottom4]}>
                             <Text style={[Styles.fontSize16, Styles.poppinsMedium, Styles.lineHeight25, Styles.colorBlack, Styles.alignSelfCenter]}>
                                 Recent orders of:{' '}
                             </Text>
@@ -319,19 +313,40 @@ export default function OrdersListing(props) {
                                         color={COLORS.BLACK} />
                                 </View>
                             </TouchableOpacity>
+                        </View> */}
+
+                        <View style={[Styles.paddingHorizontal16, Styles.row, Styles.flexWrap]}>
+                            {orderFilterData?.family?.map((item, index) => {
+                                return (
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        onPress={() => _handleSelectedFam(item.id)}>
+                                        <View style={[Styles.row, Styles.marginVertical16, Styles.paddingHorizontal16, Styles.paddingVertical8, Styles.marginRight11, (item.id == selectedFamId) ? [Styles.backgroundColorPeriwinkle, Styles.borderColorBlue] : [Styles.borderColorLightGrey, Styles.borderWidth1], Styles.borderRadius24, Styles.alignItemsCenter]}>
+                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, (item.id == selectedFamId) ? [Styles.colorBlack] : Styles.colorBlack, Styles.textAlignCenter]}>
+                                                {item.name}
+                                            </Text>
+                                        </View>
+                                    </TouchableOpacity>
+                                )
+                            })}
+
                         </View>
 
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => _closeFilterModal(true)}
-                            disabled={loader}
-                            style={[Styles.borderRadius16, Styles.row, Styles.alignItemsCenter, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4, Styles.positionAbsoluteRight, Styles.marginTop200, Styles.marginRight16]}>
-                            <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
-                                Filter
+                        <View style={[Styles.row, Styles.paddingHorizontal16, Styles.alignItemsCenter]}>
+                            <Text style={[Styles.fontSize16, Styles.poppinsMedium, Styles.lineHeight25, Styles.colorBlack, Styles.alignItemsCenter, Styles.textAlignCenter]}>
+                                Recent orders
                             </Text>
-                            <Icon name={'child-arrow'}
-                                color={COLORS.LIVER}
-                                size={CONSTANTS.Width24} />
-                        </TouchableOpacity>
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={() => _closeFilterModal(true)}
+                                disabled={loader}
+                                style={[Styles.borderRadius16, Styles.row, Styles.backgroundColorDarkGrey, Styles.paddingHorizontal12, Styles.paddingVertical4, Styles.positionAbsoluteRight, Styles.marginRight16]}>
+                                <Text style={[Styles.poppinsMedium, Styles.paddingRight8, Styles.fontSize14, Styles.colorDarkishGrey, Styles.lineHeight24]}>
+                                    Filter
+                                </Text>
+                                <Icon name={'child-arrow'}
+                                    color={COLORS.LIVER}
+                                    size={CONSTANTS.Width24} />
+                            </TouchableOpacity>
+                        </View>
 
                         {
                             (pageLoading) ?
@@ -340,14 +355,14 @@ export default function OrdersListing(props) {
                                         size={CONSTANTS.Width24} />
                                 </View>
                                 :
-                                <View style={[Styles.flexGrowOne, Styles.paddingTop32]}>
+                                <View style={[Styles.flexGrowOne,Styles.paddingTop32]}>
                                     {
                                         (selectedTab == 0) ?
                                             <FlatList data={goalOrderList}
                                                 bounces={false}
                                                 showsHorizontalScrollIndicator={false}
                                                 showsVerticalScrollIndicator={false}
-                                                style={[Styles.flexOne, Styles.paddingTop32]}
+                                                style={[Styles.flexOne]}
                                                 contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
                                                 initialNumToRender={3}
                                                 overScrollMode="never"
@@ -493,14 +508,14 @@ export default function OrdersListing(props) {
                     onChangeFilter={_handleChangeFilter} />
             }
 
-            {
+            {/* {
                 (familyListModal) &&
                 <FamilyList show={familyListModal}
                     data={FAMILY_LIST}
                     selectedId={selectedFamId}
                     onSelect={_handleSelectedFam}
                     onClose={() => _closeFamilyModal(false)} />
-            }
+            } */}
 
 
         </SafeAreaView>

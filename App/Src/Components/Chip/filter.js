@@ -20,6 +20,7 @@ export default function FilterChip(props) {
     const [isActive, setIsActive] = useState(false);
     const [type, setType] = useState(props.type);
 
+    
     // initial chip data
     useEffect(() => {
         setChip(props.chip);

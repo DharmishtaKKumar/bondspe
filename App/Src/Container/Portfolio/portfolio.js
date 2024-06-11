@@ -386,7 +386,7 @@ export default function Portfolio(props) {
             {
                 (holdingsModalVisible == true) &&
                 <HoldingsFilterModal show={holdingsModalVisible}
-                    selectedId={typeId}
+                    selectedId={[typeId]}
                     onClose={() => _closeModal()}
                     onChangeFilter={_handleChangeFilter} />
             }

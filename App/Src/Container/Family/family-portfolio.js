@@ -64,7 +64,9 @@ export default function FamilyPortfolio(props) {
     const navigation = useNavigation();
 
     //useState variables
-    const [screenLoading, setScreenLoading] = useState(false);
+    const [screenLoading, setScreenLoading] = useState(true);
+    const [holdingLoading, setHoldingLoading] = useState(true);
+    const [profileLoading, setProfileLoading] = useState(true);
     const [selectedTab, setSelectedTab] = useState(0);
     const [famDetailId, setFamDetailId] = useState(props.route.params.familyMemberId);
     const [data, setData] = useState([]);
@@ -82,10 +84,14 @@ export default function FamilyPortfolio(props) {
     const [isExternalPortfolio, setIsExternalPortfolio] = useState(false);
     const [portfolioData, setPortfolioData] = useState({});
 
+
     useEffect(() => {
-        _famPortfolio();
-        _getProfileData();
-    }, []);
+        if (selectedTab == 0) {
+            _famPortfolio();
+        } else if (selectedTab == 1) {
+            _getProfileData();
+        }
+    }, [selectedTab]);
 
     useEffect(() => {
         setFamDetailId(props.route.params.familyMemberId);
@@ -113,12 +119,16 @@ export default function FamilyPortfolio(props) {
 
     // holding filter ID
     const _handleChangeFilter = async (id) => {
-        setTypeId(id[0]);
+        // setTypeId(id[0]);
+        setTypeId(id);
+        _famPortfolio(id);
+        setHoldingLoading(true);
         setHoldingsModalVisible(false);
     }
 
     // INLINE-COMPONENT Processing card
-    const ProcessingCard = () => {
+    const ProcessingCard = (props) => {
+        let processing_data = props.data;
         return (
             <View style={[Styles.margin16, Styles.padding16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16]}>
                 <View style={[Styles.row, Styles.spaceBetween]}>
@@ -135,7 +145,7 @@ export default function FamilyPortfolio(props) {
                 </View>
                 <View style={[Styles.paddingTop8, Styles.paddingLeft2]}>
                     <Text style={[Styles.fontSize18, Styles.lineHeight22, Styles.interMedium, Styles.colorBlue]}>
-                        ₹32,000
+                        {processing_data.total_text}
                         <Text style={[Styles.fontSize10, Styles.lineHeight21, Styles.ItalicRegular, Styles.colorLiteLightGrey]}>
                             {' '}(Will get invested in T+3 days)
                         </Text>
@@ -336,24 +346,26 @@ export default function FamilyPortfolio(props) {
     }
 
     //API - to get the portfolio and investment
-    async function _famPortfolio() {
+    async function _famPortfolio(typeId) {
         let is_get = false;
         let api = 'family/portfolio';
         let params = {
             family_detail_id: famDetailId,
-            investment_type: null,
+            investment_type: typeId == null ? typeId : parseInt(typeId),
             is_external_portfolio: isExternalPortfolio
         }
 
         try {
             let response = await Service(is_get, api, params);
-            console.log('response ====> ', JSON.stringify(response));
+            // console.log('response ====> ', JSON.stringify(response.data));
             if (response.status_code == 200) {
                 setPortfolioData(response.data);
             } else {
+                setPortfolioData([]);
                 Toast.show({ type: 'failure', text1: response.message });
             }
             setScreenLoading(false);
+            setHoldingLoading(false);
         } catch (error) {
             // console.log('api error')
         }
@@ -361,6 +373,7 @@ export default function FamilyPortfolio(props) {
 
     //API -  to get the profile of the family
     async function _getProfileData() {
+
         let is_get = false;
         let api = 'family/profile';
         let params = {
@@ -373,7 +386,7 @@ export default function FamilyPortfolio(props) {
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
-            setScreenLoading(false);
+            setProfileLoading(false);
         } catch (error) {
             // console.log('api error')
         }
@@ -395,7 +408,7 @@ export default function FamilyPortfolio(props) {
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
-            setScreenLoading(false);
+            setProfileLoading(false);
         } catch (error) {
             // console.log('api error')
         }
@@ -418,7 +431,7 @@ export default function FamilyPortfolio(props) {
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
-            setScreenLoading(false);
+            setProfileLoading(false);
         } catch (error) {
             // console.log('api error')
         }
@@ -442,7 +455,7 @@ export default function FamilyPortfolio(props) {
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
-            setScreenLoading(false);
+            setProfileLoading(false);
         } catch (error) {
             // console.log('api error')
         }
@@ -455,7 +468,7 @@ export default function FamilyPortfolio(props) {
         let params = {
             family_detail_id: famDetailId,
         }
-        console.log('paramsss', params);
+
         try {
             let response = await Service(is_get, api, params);
             if (response.status_code == 200) {
@@ -464,7 +477,7 @@ export default function FamilyPortfolio(props) {
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
-            setScreenLoading(false);
+            setProfileLoading(false);
         } catch (error) {
             // console.log('api error')
         }
@@ -533,81 +546,111 @@ export default function FamilyPortfolio(props) {
                 style={[Styles.flexOne]}
                 showsVerticalScrollIndicator={false}>
 
-                {
-                    screenLoading == true ?
-                        <ActivityIndicators />
-                        :
-                        <View style={[Styles.flexGrowOne, Styles.paddingTop8]}>
-                            {
-                                (selectedTab == 0) ?
-                                    // investment tab
-                                    <Fragment>
-                                        <SectionTitle title={'App investment'}
-                                            bottom={8} />
-                                        <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.marginHorizontal16]} />
 
-                                        <View style={[Styles.paddingHorizontal16, Styles.paddingTop8]}>
-                                            <FamilyCard data={portfolioData.summary} />
+                <View style={[Styles.flexGrowOne, Styles.paddingTop8]}>
+                    {
+                        (selectedTab == 0) ?
+                            // investment tab
+                            <Fragment>
+                                {
+                                    (screenLoading) ?
+                                        <View style={[Styles.flexGrowOne, Styles.center]}>
+                                            <ActivityIndicators color={COLORS.BLUE}
+                                                size={CONSTANTS.Width24} />
                                         </View>
-
+                                        :
                                         <View>
-                                            <ProcessingCard />
-                                        </View>
+                                            <SectionTitle title={'App investment'}
+                                                bottom={8} />
+                                            <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.marginHorizontal16]} />
 
-                                        <View>
-                                            <View style={[Styles.paddingTop8, Styles.marginBottom16, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.alignItemsCenter]}>
-                                                <View style={[Styles.width216]}>
-                                                    <Text style={[Styles.fontSize16, Styles.poppinsMedium, Styles.lineHeight24, Styles.colorBlack]}>
-                                                        {portfolioData.name}'s Holdings
-                                                    </Text>
-                                                </View>
-                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                    style={[Styles.row, Styles.paddingVertical4, Styles.borderRadius16, Styles.backgroundColorLightViolet, Styles.paddingHorizontal10]}
-                                                    onPress={() => _handleHoldingModal(true)}>
-                                                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlue]}>
-                                                        {typeId == null ? 'All' : typeId == 1 ? 'Fund' : typeId == 2 ? 'Goal' : typeId == 3 ? 'Basket' : 'All'}
-                                                    </Text>
-                                                    <Icon name={'child-arrow'}
-                                                        size={CONSTANTS.Width24}
-                                                        color={COLORS.BLACK} />
-                                                </TouchableOpacity>
-
+                                            <View style={[Styles.paddingHorizontal16, Styles.paddingTop8]}>
+                                                <FamilyCard data={portfolioData.summary} />
                                             </View>
 
-                                            {/* list of holdings */}
-                                            <FlatList data={portfolioData.holdings}
-                                                bounces={false}
-                                                overScrollMode={'never'}
-                                                style={[Styles.flexOne]}
-                                                contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32, Styles.paddingHorizontal16]}
-                                                initialNumToRender={5}
-                                                showsVerticalScrollIndicator={false}
-                                                keyExtractor={(item, i) => `key-${i}`}
-                                                renderItem={({ item, index }) => {
-                                                    return (
-                                                        <View style={[Styles.flexOne, Styles.paddingBottom16]}>
-                                                            <PortfolioCard portfolio={item}
-                                                                button={false}
-                                                                onPress={_handlePortfolio} />
-                                                        </View>
-                                                    )
-                                                }}
-                                                ListEmptyComponent={() => {
-                                                    return (
-                                                        <View style={[Styles.alignItemsCenter, Styles.paddingTop86]}>
-                                                            <EmptyScreen
-                                                                image={require("../../../Assets/images/empty_screen.png")}
-                                                                title={'No result found'}
-                                                                message='There is nothing to show right now ' />
-                                                        </View>
-                                                    )
-                                                }}
-                                            />
+
+                                            {
+                                                ((portfolioData.summary != null) && (portfolioData.summary.processing_amount != undefined) && (portfolioData.summary.processing_amount?.total > 0)) &&
+                                                <View>
+                                                    <ProcessingCard data={portfolioData.summary.processing_amount} />
+                                                </View>
+                                            }
+
+                                            <View>
+                                                <View style={[Styles.paddingTop8, Styles.marginBottom16, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.alignItemsCenter]}>
+                                                    <View style={[Styles.width216]}>
+                                                        <Text style={[Styles.fontSize16, Styles.poppinsMedium, Styles.lineHeight24, Styles.colorBlack]}>
+                                                            {portfolioData.name}'s Holdings
+                                                        </Text>
+                                                    </View>
+                                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                        style={[Styles.row, Styles.paddingVertical4, Styles.borderRadius16, Styles.backgroundColorLightViolet, Styles.paddingHorizontal10]}
+                                                        onPress={() => _handleHoldingModal(true)}>
+                                                        <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlue]}>
+                                                            {typeId == null ? 'All' : typeId == 1 ? 'Fund' : typeId == 2 ? 'Goal' : typeId == 3 ? 'Basket' : 'All'}
+                                                        </Text>
+                                                        <Icon name={'child-arrow'}
+                                                            size={CONSTANTS.Width24}
+                                                            color={COLORS.BLACK} />
+                                                    </TouchableOpacity>
+
+                                                </View>
+
+                                                <View>
+                                                    {
+                                                        (holdingLoading) ?
+                                                            <View style={[Styles.flexGrowOne, Styles.center, Styles.paddingTop76]}>
+                                                                <ActivityIndicators color={COLORS.BLUE}
+                                                                    size={CONSTANTS.Width24} />
+                                                            </View>
+                                                            :
+                                                            <View>
+                                                                {/* list of holdings */}
+                                                                < FlatList data={portfolioData.holdings}
+                                                                    bounces={false}
+                                                                    overScrollMode={'never'}
+                                                                    style={[Styles.flexOne]}
+                                                                    contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32, Styles.paddingHorizontal16]}
+                                                                    initialNumToRender={5}
+                                                                    showsVerticalScrollIndicator={false}
+                                                                    keyExtractor={(item, i) => `key-${i}`}
+                                                                    renderItem={({ item, index }) => {
+                                                                        return (
+                                                                            <View style={[Styles.flexOne, Styles.paddingBottom16]}>
+                                                                                <PortfolioCard portfolio={item}
+                                                                                    button={false}
+                                                                                    onPress={_handlePortfolio} />
+                                                                            </View>
+                                                                        )
+                                                                    }}
+                                                                    ListEmptyComponent={() => {
+                                                                        return (
+                                                                            <View style={[Styles.alignItemsCenter, Styles.paddingTop86]}>
+                                                                                <EmptyScreen
+                                                                                    image={require("../../../Assets/images/empty_screen.png")}
+                                                                                    title={'No result found'}
+                                                                                    message='There is nothing to show right now ' />
+                                                                            </View>
+                                                                        )
+                                                                    }}
+                                                                />
+                                                            </View>
+                                                    }
+                                                </View>
+                                            </View>
                                         </View>
-                                    </Fragment>
-                                    :
-                                    //profile of the selected family member
-                                    <Fragment>
+                                }
+                            </Fragment>
+                            :
+                            //profile of the selected family member
+                            <Fragment>
+                                {
+                                    (profileLoading) ?
+                                        <View style={[Styles.flexGrowOne, Styles.center, Styles.paddingTop76]}>
+                                            <ActivityIndicators color={COLORS.BLUE}
+                                                size={CONSTANTS.Width24} />
+                                        </View>
+                                        :
                                         <View>
 
                                             {/* member name and id */}
@@ -687,11 +730,12 @@ export default function FamilyPortfolio(props) {
                                                 <View style={[Styles.borderBottomWidth1, Styles.borderColorBlue,]} />
                                             </TouchableOpacity>
                                         </View>
-                                    </Fragment>
-                            }
+                                }
+                            </Fragment>
+                    }
 
-                        </View>
-                }
+                </View>
+
             </ScrollView>
 
 
@@ -709,7 +753,6 @@ export default function FamilyPortfolio(props) {
                     onContinue={() => _removeMember()}
                     onClose={() => _handleCloseRemoveFam()}
                 />
-
             }
 
             {/* success modal */}
