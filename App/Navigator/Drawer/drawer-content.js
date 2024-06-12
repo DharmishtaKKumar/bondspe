@@ -21,6 +21,7 @@ import { AuthContext } from '../route';
 import { LogoutModal } from '../../Src/Components/Modal';
 import Config from 'react-native-config';
 
+
 export default function DrawerContent({ navigation }) {
 
     // drawer open variable
@@ -260,10 +261,19 @@ export default function DrawerContent({ navigation }) {
 
                     <View>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => Linking.openURL('https://indexfundssahihai.com/terms')}
+                            onPress={() => Linking.openURL(Config.TERMS_CONDITION)}
                             style={[Styles.marginTop58, Styles.marginLeft22]}>
                             <Text style={[Styles.fontSize12, Styles.poppinsRegular, Styles.underLine, Styles.colorSecondaryGrey]}>
                                 Terms & conditions
+                            </Text>
+                        </TouchableOpacity>
+
+                        <TouchableOpacity style={[Styles.marginTop8, Styles.marginBolttom59]}
+                            activeOpacity={CONSTANTS.activeOpacity}
+                            // onPress={() => _handleNavigation('faqPage')}>
+                            onPress={() => Linking.openURL(Config.PRIVACY_POLICY)}>
+                            <Text style={[Styles.fontSize12, Styles.poppinsRegular, Styles.colorSecondaryGrey, Styles.underLine, Styles.marginLeft22]}>
+                                Privacy policy
                             </Text>
                         </TouchableOpacity>
 
@@ -272,7 +282,7 @@ export default function DrawerContent({ navigation }) {
                             // onPress={() => _handleNavigation('faqPage')}>
                             onPress={() => Linking.openURL(Config.FAQ_LINK)}>
                             <Text style={[Styles.fontSize12, Styles.poppinsRegular, Styles.colorSecondaryGrey, Styles.underLine, Styles.marginLeft22]}>
-                                Privacy policy & FAQ
+                                FAQs
                             </Text>
                         </TouchableOpacity>
                     </View>
