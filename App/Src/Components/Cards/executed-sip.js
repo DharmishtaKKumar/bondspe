@@ -22,14 +22,14 @@ export default function ExecutedSIPCard(props) {
     // INLINE COMPONENT for the card details
     const Details = (props) => {
         return (
-            <View>
+            <View style={[Styles.width98]}>
                 <Text style={[Styles.fontSize14, Styles.poppinsRegular, Styles.lineHeight26, Styles.colorLiteLightGrey]}>
                     {props.title}
                 </Text>
                 <Text style={[Styles.fontSize16, (props.title == "Amount") ? Styles.interSemiBold : Styles.poppinsSemiBold, Styles.lineHeight26, Styles.colorBlack,
                 (props.value == 'Failed') ? [Styles.colorTomatoRed] :
-                    ((props.value == 'Processing') || (props.status == 'Partially Success')) ? [Styles.colorOrangeYellow] :
-                        (props.value == 'Success') ? [Styles.colorGreen] : Styles.colorBlack,]}>
+                    ((props.value == 'Processing') || (props.value == 'Pending')) ? [Styles.colorOrangeYellow] :
+                        (props.value == 'Success') ? [Styles.colorGreen] : (props.value == 'Partially Success') ? Styles.colorWheel : Styles.colorBlack]}>
                     {props.value}
                 </Text>
             </View>

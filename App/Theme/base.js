@@ -652,6 +652,9 @@ export default StyleSheet.create({
 	colorGreen: {
 		color: COLOURS.GREEN
 	},
+	colorWheel: {
+		color: COLOURS.WHEEL
+	},
 	colorLightLiteGreen: {
 		color: COLOURS.LIGHT_LITE_GREEN
 	},

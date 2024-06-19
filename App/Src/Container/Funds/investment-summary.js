@@ -334,8 +334,8 @@ export default function InvestmentSummary(props) {
 
     function _handleInvestOtpModal(otp) {
         // if (selectedItem == 1) {
-            setInvestOtp(otp);
-            // setShowOtpModal(false);
+        setInvestOtp(otp);
+        // setShowOtpModal(false);
         // } else {
         //     setShowOtpModal(false);
         //     setOrderSuccessModalStatus(true);
@@ -742,12 +742,13 @@ export default function InvestmentSummary(props) {
     // API - submit fund investment
     async function _investInMF() {
         let lumpsum_amount = lumpsum ? { amount: lumpsum } : null;
-        let sip_amount = sip ? { 
-            amount: sip, 
-            date: sipDate, 
-            tenure: tenure, 
-            step_sip: sipStep, 
-            get_first_installment: selectedItem === 1 } : null;
+        let sip_amount = sip ? {
+            amount: sip,
+            date: sipDate,
+            tenure: tenure,
+            step_sip: sipStep,
+            get_first_installment: selectedItem === 1
+        } : null;
 
         let get = false;
         let api = 'mf/invest';
@@ -798,10 +799,11 @@ export default function InvestmentSummary(props) {
         // in baskets either sip or lumpsum are invested at a time, not together
 
         let lumpsum_amount = (lumpsum && selectedTab == 1) ? { amount: lumpsum } : null;
-        let sip_amount = (sip && selectedTab == 0) ? { 
-            amount: sip, 
-            date: sipDate, 
-            get_first_installment: selectedItem === 1 } : null;
+        let sip_amount = (sip && selectedTab == 0) ? {
+            amount: sip,
+            date: sipDate,
+            get_first_installment: selectedItem === 1
+        } : null;
 
         let get = false;
         let api = 'baskets/invest';
@@ -977,12 +979,16 @@ export default function InvestmentSummary(props) {
                                 {/* sip card */}
                                 <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.paddingBottom16, Styles.marginHorizontal16]}>
                                     {/* custom tab bar */}
-                                    <CustomTab data={(isReInvest == null || type == 'MF') ? TAB_DATA : REINVEST_TAB_DATA}
-                                        selectedTab={selectedTab}
-                                        onPress={_handleSelectTab} />
+                                    <View style={[Styles.height72]}>
+                                        {/* <View style={[Styles.marginTopMinus8]}> */}
+                                        <CustomTab data={(isReInvest == null || type == 'MF') ? TAB_DATA : REINVEST_TAB_DATA}
+                                            spaceAround={true}
+                                            selectedTab={selectedTab}
+                                            onPress={_handleSelectTab} />
+                                    </View>
 
                                     {/* sip/lumpsum input */}
-                                    <View style={[Styles.marginkTop24, Styles.marginTopMinus8, Styles.paddingHorizontal16]}>
+                                    <View style={[(isReInvest != null || type != 'MF') ? [Styles.marginTop8] : [Styles.marginTopMinus8], Styles.paddingHorizontal16]}>
                                         {
                                             (selectedTab == 0) ? // SIP
                                                 <AmountTextInput id={'sip'}

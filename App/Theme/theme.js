@@ -700,6 +700,9 @@ export default StyleSheet.create({
 	colorGreen: {
 		...BASE.colorGreen
 	},
+	colorWheel:{
+		...BASE.colorWheel
+	},
 	colorDarkYellow: {
 		...BASE.colorDarkYellow
 	},
