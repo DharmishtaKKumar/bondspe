@@ -63,7 +63,6 @@ function Calculator(props) {
         setSipTenure(15);
         setLumpsum(props.minLumpsum != undefined ? props.minLumpsum : 25000);
         setLumpsumTenure(15);
-        console.log('returnsPercentage', returnsPercentage);
     }, []);
 
     useEffect(() => {
@@ -100,7 +99,7 @@ function Calculator(props) {
         let years = sipTenure; // Number of years
         let step_up_percent = stepSip; // Annual step-up rate
         let inflation_rate = 0; // Annual inflation rate
-        console.log('interest_rate', interest_rate);
+        
         if (selectedTab == 0) {
             _calculateSip(monthly_investment, interest_rate, years, step_up_percent, inflation_rate);
             _calculateSipOtherFund(monthly_investment, other_fund_interest_rate, years, step_up_percent, inflation_rate);
@@ -113,13 +112,12 @@ function Calculator(props) {
         // calculate lumpsum
         let principal_amount = lumpsum;
         let interest_rate = (props.type == 3 || props.type == 1) ? lumpsumReturnRate : parseFloat(returnsPercentage); // Annual interest rate
-        let other_fund_interest_rate = 6; // other fund interest rate
+        let other_fund_interest_rate = 11.5; // other fund interest rate
         let years = lumpsumTenure; // Number of years
         if (selectedTab == 1) {
             _calculateLumpsum(principal_amount, interest_rate, years);
             _calculateLumpsumOtherFund(principal_amount, other_fund_interest_rate, years);
         }
-
     }, [lumpsumTenure, lumpsum, selectedTab, lumpsumReturnRate]);
 
 
@@ -473,29 +471,29 @@ function Calculator(props) {
                     {
                         //selectedTab == 0 && props.type == 3 => calculator inside the drawer and calculating if it has sip
                         (selectedTab == 0 && props.type == 3) &&
-                        <Fragment>
-                            <View style={[Styles.row, Styles.spaceBetween, (selectedTab == 0) && Styles.marginTop16]}>
-                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                    Step up SIP(%)
-                                </Text>
-                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                    {stepSip}%
-                                </Text>
-                            </View>
-                            <CustomerSlider
-                                showMinMaxLabel={true}
-                                minSuffices={' %'}
-                                maxSuffices={' %'}
-                                min={0}
-                                max={50}
-                                values={[stepSip]}
-                                type={2}
-                                sliderLength={CONSTANTS.Width328}
-                                extraFrontLine={true}
-                                step={1}
-                                onValuesChange={(value) => _handleSlider(value, 3)}
-                                onValueVaries={(varies) => _handleChangeValue(varies, 3)} />
-                        </Fragment>
+                            <Fragment>
+                                <View style={[Styles.row, Styles.spaceBetween, (selectedTab == 0) && Styles.marginTop16]}>
+                                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                        Step up SIP(%)
+                                    </Text>
+                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
+                                        {stepSip}%
+                                    </Text>
+                                </View>
+                                <CustomerSlider
+                                    showMinMaxLabel={true}
+                                    minSuffices={' %'}
+                                    maxSuffices={' %'}
+                                    min={0}
+                                    max={50}
+                                    values={[stepSip]}
+                                    type={2}
+                                    sliderLength={CONSTANTS.Width328}
+                                    extraFrontLine={true}
+                                    step={1}
+                                    onValuesChange={(value) => _handleSlider(value, 3)}
+                                    onValueVaries={(varies) => _handleChangeValue(varies, 3)} />
+                            </Fragment>
                     }
 
 

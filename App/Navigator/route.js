@@ -960,6 +960,7 @@ export default function App() {
 
         try {
             let response = await Service(get, api, params);
+            console.log('Response :: ',response)
             if (response.status_code == 200) {
                 if (Platform.OS === "android") {
                     if (response.data.android != null && Config.ANDROID_RELEASE_VERSION < response.data.android) {

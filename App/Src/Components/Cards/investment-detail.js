@@ -24,7 +24,7 @@ export default function InvestmentDetailCard(props) {
     // INLINE COMPONENT for the card details
     const Details = (props) => {
         return (
-            <View style={[Styles.width107]}>
+            <View style={[Styles.width107, Styles.marginTop12]}>
                 <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight22, Styles.colorLiteLightGrey]}>
                     {props.label}
                 </Text>
@@ -62,31 +62,18 @@ export default function InvestmentDetailCard(props) {
                         resizeMode="contain"
                         style={[Styles.heightWidth34]} />
                 </View>
-
+                {console.log('data :: ',data)}
                 <View style={[Styles.paddingLeft12]}>
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight18, Styles.colorBlack]}>
-                        {data.short_name}
+                        {data.name}
                     </Text>
                     {
                         (type == 1) ?
                             <Text style={[Styles.width236, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkishGrey]}>
                                 {data.description}
                             </Text>
-                            :
+                        :
                             null
-
-                        //? Min-value removed as it confuse user on switching SIP and Lumpsum
-                        // <View style={[Styles.row,Styles.alignItemsCenter,Styles.marginTop4]}>
-                        //     <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorLiteLightGrey]}>Min investment: </Text>
-
-                        //     <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight20, Styles.colorBlack]}>
-                        //         <Text style={[Styles.interSemiBold,]}>
-                        //              ₹{' '}
-                        //         </Text>
-                        //         {_formatToRupees(data.min_investment?.min_invest)}
-                        //     </Text>
-                        // </View>
-
                     }
 
                 </View>
@@ -94,30 +81,34 @@ export default function InvestmentDetailCard(props) {
 
             {
                 (props.type == 1) &&
-                <View>
-                    <View style={[Styles.row, Styles.marginTop12]}>
-                        <Details label={'Min investment'}
-                            symbol={'₹'}
-                            value={_formatToRupees(data.min_investment.min_invest)} />
-                        <View style={[Styles.marginLeft73]}>
+                    <View>
+                        <View style={[Styles.row, {flexWrap:'wrap', justifyContent:'space-between' }]}>
+                            {
+                                data.lumpsum_enabled == true &&
+                                    <Details label={'Min investment'}
+                                        symbol={'₹'}
+                                        value={_formatToRupees(data.min_investment.min_invest)} />
+                            }
+
                             <Details label={'Avg returns'}
                                 value={data.returns.returns_percentage}
                                 year={data.returns.tenure} />
+        
+                            {
+                                data.sip_enabled == true &&
+                                    <Details label={'Min SIP'}
+                                        symbol={'₹'}
+                                        value={_formatToRupees(data.min_investment.min_invest_sip)} />
+                            }
+                                
+                            <View style={[Styles.width107, Styles.marginTop12]}>
+                                <Image source={{ uri: `${data.risk_icon}` }}
+                                    style={[Styles.heightWidth48]}
+                                    resizeMode='contain' />
+                            </View>
                         </View>
                     </View>
-                    <View style={[Styles.row, Styles.marginTop20]}>
-                        <Details label={'Min SIP'}
-                            symbol={'₹'}
-                            value={_formatToRupees(data.min_investment.min_invest_sip)} />
-                        <View style={[Styles.marginLeft73, Styles.center]}>
-                            <Image source={{ uri: `${data.risk_icon}` }}
-                                style={[Styles.heightWidth48]}
-                                resizeMode='contain' />
-                        </View>
-                    </View>
-                </View>
             }
-
         </View>
 
     )
