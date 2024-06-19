@@ -27,7 +27,6 @@ import { SIPDatesModal, OrderStatusModal, VerifyOTPModal } from '../../Component
 import { _get2FAOtp, _setGoal } from '../../../Helper/api';
 import { _getSignupProgress } from '../../../Helper';
 
-
 // tab bar data 
 const TAB_DATA = [
     { id: 0, label: 'SIP' },
@@ -106,7 +105,6 @@ export default function InvestmentSummary(props) {
     const [sipCalendarVisible, setSipCalendarVisible] = useState(false);
     const [paymentMethodList, setPaymentMethodList] = useState([]);
     const [paymentMethod, setPaymentMethod] = useState(0);
-    const [createMandate, setCreateMandate] = useState(props.route.params.create_mandate ? true : false);
     const [minLumpsumValue, setMinLumpsumValue] = useState('0');
     const [minSipValue, setMinSipValue] = useState('0');
 
@@ -119,7 +117,7 @@ export default function InvestmentSummary(props) {
     const [showOrderSuccessModal, setOrderSuccessModalStatus] = useState(false);
     const [showOtpModal, setShowOtpModal] = useState(false);
 
-    // console.log('props.route.params ====', props.route.params, props.route.params.lumpsum);
+    
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -171,16 +169,6 @@ export default function InvestmentSummary(props) {
     useEffect(() => {
         _setSuffixesDate();
     }, [sipDate]);
-
-    // handle request otp
-    // useEffect(() => {
-    //     if ((selectedTab == 0 && mandate) || (selectedTab == 1)) {
-    //         if (otpRequestRef.current === false) {
-    //             // _requestOtp();
-    //             console.log('ndcjdncj');
-    //         }
-    //     }
-    // }, [selectedTab, mandate]);
 
     // clear sip error
     useEffect(() => {
@@ -437,7 +425,6 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            // console.log(" res ||", JSON.stringify(response), params);
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -470,7 +457,6 @@ export default function InvestmentSummary(props) {
             }
             setPageLoadingStatus(false);
         } catch (error) {
-            console.log(api, 'error |', error);
             setPageLoadingStatus(false);
         }
     };
@@ -520,7 +506,6 @@ export default function InvestmentSummary(props) {
             }
             setPageLoadingStatus(false);
         } catch (error) {
-            console.log(api, 'error |', error);
             setPageLoadingStatus(false);
         }
     };
@@ -535,7 +520,6 @@ export default function InvestmentSummary(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log('response ===', JSON.stringify(response));
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -588,7 +572,6 @@ export default function InvestmentSummary(props) {
             }
             setPageLoadingStatus(false);
         } catch (error) {
-            console.log(api, 'error |', error);
             setPageLoadingStatus(false);
         }
     };
@@ -604,7 +587,6 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('check mandate', JSON.stringify(response), params);
 
             if (response.status_code == 200) {
                 if (response.data.mandate_url != null) {
@@ -624,7 +606,7 @@ export default function InvestmentSummary(props) {
             }
 
         } catch (err) {
-            console.log('err', err);
+            
             setApiLoading(false);
         }
     };
@@ -633,7 +615,7 @@ export default function InvestmentSummary(props) {
     async function _requestOtp() {
         try {
             let response = await _get2FAOtp(type);
-            console.log('type ====', type);
+            
             if (response.status_code == 200) {
                 otpRequestRef.current = true;
                 setSecond(30);
@@ -645,7 +627,6 @@ export default function InvestmentSummary(props) {
                 setApiLoading(false);
             }, 500);
         } catch (err) {
-            console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }
     };
@@ -671,7 +652,7 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await _setGoal(params);
-            console.log('goal investments', JSON.stringify(response), params);
+            
             if (response.status_code == 200) {
                 _investInGoal() // calling invest goal api
             } else {
@@ -681,7 +662,6 @@ export default function InvestmentSummary(props) {
 
         } catch (error) {
             Toast.show({ type: 'failure', text1: error })
-            console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }
     };
@@ -713,7 +693,6 @@ export default function InvestmentSummary(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('invest in goal', JSON.stringify(response), params);
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
@@ -734,7 +713,6 @@ export default function InvestmentSummary(props) {
 
         } catch (error) {
             Toast.show({ type: 'failure', text1: error })
-            console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
         }
     };
@@ -767,7 +745,6 @@ export default function InvestmentSummary(props) {
         }
         try {
             let response = await Service(get, api, params);
-            console.log('fund ...>', response, params);
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
@@ -788,7 +765,6 @@ export default function InvestmentSummary(props) {
             }
 
         } catch (err) {
-            console.log('err', err);
             setApiLoading(false);
         }
     };
@@ -844,7 +820,6 @@ export default function InvestmentSummary(props) {
             }
 
         } catch (err) {
-            console.log('err', err);
             setApiLoading(false);
         }
     };

@@ -299,41 +299,41 @@ export default function Home() {
         let background_colour = props.data.color;
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                onPress={() => { _handleBasketNavigation(props.data) }}
-                style={[Styles.width104, Styles.borderRadius16, Styles.paddingVertical12, Styles.paddingHorizontal8, { backgroundColor: background_colour }]}>
+                style={[Styles.width104, Styles.borderRadius16, Styles.paddingVertical12, Styles.paddingHorizontal8,  { backgroundColor: background_colour}]}
+                onPress={() => { _handleBasketNavigation(props.data)}}>
                 <View style={[Styles.heightWidth38, Styles.borderRadius38, Styles.backgroundColorBlur]}>
                     <Image source={{ uri: props.data.icon }}
                         resizeMode='contain'
                         style={[Styles.flexOne, Styles.center]} />
                 </View>
-                <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.marginTop4]}>
-                    {props.data.short_name}
+
+                <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.marginTop8]}>
+                    {props.data.name}
                 </Text>
-                <View style={[Styles.row, Styles.marginTop16, Styles.spaceBetween, Styles.alignItemsCenter]}>
-                    <View>
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
-                            Avg returns
-                        </Text>
-                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkGreen]}>
-                            {props.data.returns.returns_percentage_text}
-                        </Text>
-                    </View>
-                    <View style={[Styles.heightWidth24, Styles.center]}>
-                        <Icon name={'child-arrow'}
-                            size={CONSTANTS.Width24}
-                            color={COLORS.WHITE}
-                            style={[Styles.transForm270]} />
+                
+                <View style={[Styles.row, Styles.marginTop8, Styles.flexOne]}>
+                    <View style= {[Styles.row, Styles.spaceBetween]}>
+                        <View style={[Styles.justifyFlexEnd, ]}>
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
+                                1Y returns
+                            </Text>
+                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkGreen]}>
+                                {props.data.returns.returns_percentage_text}
+                            </Text>
+                        </View>
+                        <View style={[Styles.heightWidth24, Styles.center1]}>
+                            <Icon name={'child-arrow'}
+                                size={CONSTANTS.Width24}
+                                color={COLORS.WHITE}
+                                style={[Styles.transForm270]} />
+                        </View>
                     </View>
                 </View>
+                
             </TouchableOpacity>
         )
     }
 
-
-    const _handleModal = (status) => {
-        console.log('modal true');
-        setAccountModal(true);
-    }
 
     const _handleCloseAccountModal = () => {
         console.log('close');
@@ -423,7 +423,13 @@ export default function Home() {
 
                             {/* basket card */}
                             <View style={[Styles.marginTop24]}>
-                                <SectionTitle title={'Invest in baskets'} />
+                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight26, Styles.colorBlack, Styles.marginHorizontal16]}>
+                                    1 Click Investing
+                                </Text>
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight22, Styles.colorBlack, Styles.marginHorizontal16]}>
+                                    Fastest Way to invest in index funds
+                                </Text>
+
                                 <FlatList data={basketData}
                                     bounces={false}
                                     showsVerticalScrollIndicator={false}
@@ -432,7 +438,7 @@ export default function Home() {
                                     horizontal={true}
                                     overScrollMode={'never'}
                                     keyExtractor={(item, i) => `key-${i}`}
-                                    contentContainerStyle={[Styles.flexOne, Styles.paddingHorizontal16, Styles.spaceBetween]}
+                                    contentContainerStyle={[Styles.flexOne, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.paddingTop4]}
                                     renderItem={({ item, index }) => {
                                         return (
                                             <BasketCard data={item} />
