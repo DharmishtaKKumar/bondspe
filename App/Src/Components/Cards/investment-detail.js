@@ -38,7 +38,8 @@ export default function InvestmentDetailCard(props) {
                         </View>
                     }
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight22, (props.label == 'Avg returns') ? [Styles.colorGreen] : [Styles.colorBlack]]}>
-                        {props.value}{(props.label == 'Avg returns') && '%'}
+                        {/* {props.value}{(props.label == 'Avg returns') && '%'} */}
+                        {props.value}
                         {
                             (props.year) &&
                             <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight22, Styles.colorBlack]}>
@@ -62,7 +63,6 @@ export default function InvestmentDetailCard(props) {
                         resizeMode="contain"
                         style={[Styles.heightWidth34]} />
                 </View>
-                {console.log('data :: ',data)}
                 <View style={[Styles.paddingLeft12]}>
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight18, Styles.colorBlack]}>
                         {data.name}
@@ -72,7 +72,7 @@ export default function InvestmentDetailCard(props) {
                             <Text style={[Styles.width236, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkishGrey]}>
                                 {data.description}
                             </Text>
-                        :
+                            :
                             null
                     }
 
@@ -81,33 +81,34 @@ export default function InvestmentDetailCard(props) {
 
             {
                 (props.type == 1) &&
-                    <View>
-                        <View style={[Styles.row, {flexWrap:'wrap', justifyContent:'space-between' }]}>
-                            {
-                                data.lumpsum_enabled == true &&
-                                    <Details label={'Min investment'}
-                                        symbol={'₹'}
-                                        value={_formatToRupees(data.min_investment.min_invest)} />
-                            }
+                <View>
+                    <View style={[Styles.row, { flexWrap: 'wrap', justifyContent: 'space-between' }]}>
+                        {
+                            data.lumpsum_enabled == true &&
+                            <Details label={'Min investment'}
+                                symbol={'₹'}
+                                value={_formatToRupees(data.min_investment.min_invest)} />
+                        }
 
-                            <Details label={'Avg returns'}
-                                value={data.returns.returns_percentage}
-                                year={data.returns.tenure} />
-        
-                            {
-                                data.sip_enabled == true &&
-                                    <Details label={'Min SIP'}
-                                        symbol={'₹'}
-                                        value={_formatToRupees(data.min_investment.min_invest_sip)} />
-                            }
-                                
-                            <View style={[Styles.width107, Styles.marginTop12]}>
-                                <Image source={{ uri: `${data.risk_icon}` }}
-                                    style={[Styles.heightWidth48]}
-                                    resizeMode='contain' />
-                            </View>
+                        <Details label={`${data.returns.tenure_text} returns`}
+                            value={`${data.returns.returns_percentage}%`}
+                            // year={data.returns.tenure} 
+                            />
+
+                        {
+                            data.sip_enabled == true &&
+                            <Details label={'Min SIP'}
+                                symbol={'₹'}
+                                value={_formatToRupees(data.min_investment.min_invest_sip)} />
+                        }
+
+                        <View style={[Styles.width107, Styles.marginTop12]}>
+                            <Image source={{ uri: `${data.risk_icon}` }}
+                                style={[Styles.heightWidth48]}
+                                resizeMode='contain' />
                         </View>
                     </View>
+                </View>
             }
         </View>
 

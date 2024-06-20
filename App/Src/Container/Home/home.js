@@ -225,7 +225,7 @@ export default function Home() {
                 // update kyc-status if it's not empty
                 if (Object.keys(kyc_data).length != 0) {
                     setKycData(kyc_data);
-                    if (kyc_data.status == 0 && ACCOUNT_MODAL_STATUS == false && showWelcomeModal == false ) {
+                    if (kyc_data.status == 0 && ACCOUNT_MODAL_STATUS == false && showWelcomeModal == false) {
                         setAccountModal(true);
                     }
                 };
@@ -299,26 +299,25 @@ export default function Home() {
         let background_colour = props.data.color;
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                style={[Styles.width104, Styles.borderRadius16, Styles.paddingVertical12, Styles.paddingHorizontal8,  { backgroundColor: background_colour}]}
-                onPress={() => { _handleBasketNavigation(props.data)}}>
+                style={[Styles.width104, Styles.borderRadius16, Styles.paddingVertical12, Styles.paddingHorizontal8, { backgroundColor: background_colour }]}
+                onPress={() => { _handleBasketNavigation(props.data) }}>
                 <View style={[Styles.heightWidth38, Styles.borderRadius38, Styles.backgroundColorBlur]}>
                     <Image source={{ uri: props.data.icon }}
                         resizeMode='contain'
                         style={[Styles.flexOne, Styles.center]} />
                 </View>
 
-                <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.marginTop8]}>
-                    {props.data.name}
-                </Text>
-                
-                <View style={[Styles.row, Styles.marginTop8, Styles.flexOne]}>
-                    <View style= {[Styles.row, Styles.spaceBetween]}>
-                        <View style={[Styles.justifyFlexEnd, ]}>
+                <View style={[Styles.height38]}>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.marginTop8]}>
+                        {props.data.name}
+                    </Text>
+                </View>
+
+                <View style={[Styles.rojw, Styles.marginTop8, Styles.flexOne]}>
+                    <View style={[Styles.row, Styles.spaceBeltween]}>
+                        <View style={[Styles.justifyFlexEnd, Styles.alignSelfCenter]}>
                             <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
                                 1Y returns
-                            </Text>
-                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkGreen]}>
-                                {props.data.returns.returns_percentage_text}
                             </Text>
                         </View>
                         <View style={[Styles.heightWidth24, Styles.center1]}>
@@ -328,8 +327,11 @@ export default function Home() {
                                 style={[Styles.transForm270]} />
                         </View>
                     </View>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkGreen]}>
+                        {props.data.returns.returns_percentage_text}
+                    </Text>
                 </View>
-                
+
             </TouchableOpacity>
         )
     }
@@ -604,9 +606,9 @@ export default function Home() {
                             {/*  */}
                             {
                                 (accountModal == true && showWelcomeModal == false) &&
-                                    <AccountOpeningModal show={accountModal}
-                                        onPressButton={_handleAccountButton}
-                                        onClose={() => _handleCloseAccountModal()} />
+                                <AccountOpeningModal show={accountModal}
+                                    onPressButton={_handleAccountButton}
+                                    onClose={() => _handleCloseAccountModal()} />
                             }
 
                         </ScrollView>
