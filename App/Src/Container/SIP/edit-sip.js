@@ -132,7 +132,9 @@ export default function EditSip(props) {
     function _handleEditSip() {
         let valid = _validateField();
         if (valid) {
+            setInvestOtp('');
             setShowOtpModal(true);
+            
             // _updateSipData();
         }
     }
@@ -252,6 +254,7 @@ export default function EditSip(props) {
                 //     _checkMandate();
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
+                setInvestOtp('');
                 setApiLoading(false);
             }
         } catch (err) {

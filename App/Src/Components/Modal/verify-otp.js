@@ -223,7 +223,7 @@ export default function VerifyOTPModal(props) {
                                 <PrimaryButton type={1}
                                     label={'Confirm'}
                                     loading={apiLoading}
-                                    isDisabled={false}
+                                    // isDisabled={false}
                                     onPress={() => _handleOtp(true)} />
                             </View>
                         </View>

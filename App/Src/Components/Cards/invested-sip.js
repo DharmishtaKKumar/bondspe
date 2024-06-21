@@ -23,8 +23,6 @@ export default function InvestedSipCard(props) {
     //useState variables
     const [data, setData] = useState(props.data);
     const [apiLoading, setApiLoading] = useState(false);
-
-
     // handle on cancel sip
     const _onCancelSip = () => {
         navigation.navigate('cancelSip', { canceldata: data });

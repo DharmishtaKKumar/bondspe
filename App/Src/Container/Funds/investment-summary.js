@@ -19,7 +19,7 @@ import { Service } from '../../../Service';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { CustomHeader, CustomTab } from "../../Components/Header";
 import { Statusbar } from '../../Components/Banner';
-import { RadioGroup, AmountTextInput, OTPInput, SectionTitle } from '../../Components/FormElement';
+import { RadioGroup, AmountTextInput, SectionTitle } from '../../Components/FormElement';
 import { AmountChip, Chip } from '../../Components/Chip';
 import { PrimaryButton } from '../../Components/Button';
 import { TouchableOpacity } from 'react-native-gesture-handler';
@@ -155,29 +155,23 @@ export default function InvestmentSummary(props) {
     }, [props.route.params.sip, props.route.params.lumpsum]);
 
 
+    //initially getting sip and lumpsum val for basket
     useEffect(() => {
         if (type == 'Basket' && summaryData.lumpsum_enabled == false) {
-            console.log('sip');
             setSelectedTab(0);
             setSip(summaryData.min_investment?.min_invest_sip ? summaryData.min_investment?.min_invest_sip : '');
-            // setLumpsum(summaryData.min_investment?.min_invest ? summaryData.min_investment?.min_invest : '');
-            // //     // setSip(0);
-            //     setSip(mandate == false ? 0 : summaryData.min_investment?.min_invest_sip);
-            //     setLumpsum(summaryData.min_investment?.min_invest ? summaryData.min_investment?.min_invest : '')
-            // }
+
         } else if (type == 'Basket' && summaryData.sip_enabled == false) {
-            console.log('lumpsum');
             setSelectedTab(1);
             // setSip(mandate == false ? 0 : summaryData.min_investment?.min_invest_sip);
             setLumpsum(summaryData.min_investment?.min_invest ? summaryData.min_investment?.min_invest : '')
 
         } else if (type == 'Basket' && summaryData.sip_enabled == true && summaryData.lumpsum_enabled == true) {
-            console.log('both');
+            // setSelectedTab(0);
             setSip(summaryData.min_investment?.min_invest_sip ? summaryData.min_investment?.min_invest_sip : '');
             setLumpsum(summaryData.min_investment?.min_invest ? summaryData.min_investment?.min_invest : '')
         }
         // else if (type != 'Basket') {
-        //     console.log('vbdj', summaryData.min_investment?.min_invest_sip);
         //     if (mandate == false) {
         //         setSip(0);
         //     } else {
@@ -189,14 +183,29 @@ export default function InvestmentSummary(props) {
         // }
     }, [selectedTab, summaryData.min_investment?.min_invest_sip, summaryData.min_investment?.min_invest, summaryData]);
 
+
+    //initially getting sip and lumpsum val for goal
     useEffect(() => {
-        if (type == 'MF' || type =='Goal') {
+        if (type == 'Goal') {
             if (mandate == false) {
                 setSip(0);
             } else {
-                setSip(summaryData.min_investment?.sip ? summaryData.min_investment?.sip : '');
+                setSip(summaryData?.sip?.amount ? summaryData.sip.amount : '');
             }
-            setLumpsum(summaryData.min_investment?.lumpsum ? summaryData.min_investment?.lumpsum : '')
+            setLumpsum(summaryData?.lumpsum?.amount ? summaryData.lumpsum.amount : '')
+        }
+    }, [selectedTab, summaryData.min_investment?.sip, summaryData.min_investment?.lumpsum, summaryData]);
+
+
+    //initially getting sip and lumpsum val for fund
+    useEffect(() => {
+        if (type == 'MF') {
+            if (mandate == false) {
+                setSip(0);
+            } else {
+                setSip(summaryData?.min_investment?.sip ? summaryData.min_investment?.sip : '');
+            }
+            setLumpsum(summaryData?.min_investment?.lumpsum ? summaryData.min_investment.lumpsum : '')
         }
     }, [selectedTab, summaryData.min_investment?.sip, summaryData.min_investment?.lumpsum, summaryData]);
 
@@ -348,7 +357,7 @@ export default function InvestmentSummary(props) {
 
     // handle radio button for payment type
     const _handlePaymentMethod = (item) => {
-        setPaymentMethod(item.id)
+        setPaymentMethod(item.id);
     };
 
 
@@ -390,27 +399,31 @@ export default function InvestmentSummary(props) {
 
     // validate field
     const validateField = () => {
-        let min_lumpsum = minInvest?.lumpsum;
-        let min_sip = minInvest?.sip;
+       let min_lumpsum = summaryData.min_investment?.min_invest;  //min lumpsum val to check in goal and basket
+       let min_sip = summaryData.min_investment?.min_invest_sip; //min sip val to check in goal and basket
+
+       let min_lumpsum_fund = summaryData.min_investment.lumpsum; //min lumpsum val to check in fund
+       let min_sip_fund =  summaryData.min_investment.sip; //min sip val to check in goal and fund
 
         // setting validation condition for basket and goal investment
-        if (type == 'Basket' || type == 'Goal') {
-            if (isReInvest == null && (Number(sip) == 0 && Number(lumpsum) == 0)) {
-                Toast.show({ type: 'failure', text1: "Sip or Lumpsum amount is required" });
-                return false;
-            } else if (isReInvest == null && type == 'Basket') {
+        if (type == 'Basket') {
+    
                 if (selectedTab == 0 && Number(sip) == 0) {
                     Toast.show({ type: 'failure', text1: "Sip amount is required" });
                     return false;
+                } else if (selectedTab == 0 && Number(sip) < Number(min_sip)) {
+                    setSipError(`Minimum SIP amount of ₹ ${min_sip} required`);
+                    return false;
+
                 } else if (selectedTab == 1 && Number(lumpsum) == 0) {
                     Toast.show({ type: 'failure', text1: "Lumpsum amount is required" });
                     return false;
-                }
-            } else if (isReInvest != null && Number(lumpsum) == 0) {
-                Toast.show({ type: 'failure', text1: "Please provide the lumpsum amount to proceed." });
-                return false;
-            }
-        } else {
+                } else if (selectedTab == 1 && Number(lumpsum) < Number(min_lumpsum)) {
+                    setLumpsumError(`Minimum Lumpsum amount of ₹ ${min_lumpsum} required`);
+                    return false;
+                
+            } 
+        } else if (type == 'Goal'){
             if (selectedTab == 0) {
                 if (Number(sip) == 0) {
                     setSipError('Please provide the SIP amount to proceed');
@@ -427,6 +440,26 @@ export default function InvestmentSummary(props) {
                 }
                 if (Number(lumpsum) < Number(min_lumpsum)) {
                     setLumpsumError(`Minimum Lumpsum amount of ₹ ${min_lumpsum} required`);
+                    return false;
+                }
+            }
+        } else {
+            if (selectedTab == 0) {
+                if (Number(sip) == 0) {
+                    setSipError('Please provide the SIP amount to proceed');
+                    return false;
+                }
+                if (Number(sip) < Number(min_sip_fund)) {
+                    setSipError(`Minimum SIP amount of ₹ ${min_sip_fund} required`);
+                    return false;
+                }
+            } else {
+                if (Number(lumpsum) == 0) {
+                    setLumpsumError('Please provide the lumpsum amount to proceed.');
+                    return false;
+                }
+                if (Number(lumpsum) < Number(min_lumpsum_fund)) {
+                    setLumpsumError(`Minimum Lumpsum amount of ₹ ${min_lumpsum_fund} required`);
                     return false;
                 }
             }
@@ -465,12 +498,15 @@ export default function InvestmentSummary(props) {
             if (response.status_code == 200) {
                 let data = response.data;
                 setSummaryData(data);
-                console.log('goal =---', data);
                 setMandate(data.mandate_status); // getting the mandate status for SIP
                 setPaymentMethodList(data.payment_types);
                 setPaymentMethod(data.payment_types[0].id); // default item in the payment method
-                setSip(data.sip != null && data.sip.amount);
-                setLumpsum(data.lumpsum != null && data.lumpsum.amount);
+                if (selectedTab == 0) {
+                    setSip(data.sip != null && data.sip.amount);
+                } else {
+                    setLumpsum(data.lumpsum != null && data.lumpsum.amount);
+                }
+
                 setMinLumpsumValue(data.min_investment?.min_invest);
                 setMinSipValue(data.min_investment?.min_invest_sip);
 
@@ -514,7 +550,7 @@ export default function InvestmentSummary(props) {
             if (response.status_code == 200) {
                 let data = response.data;
                 setSummaryData(data);
-                console.log('dscbdsjnkcd', data);
+                console.log('basket summary data', data);
                 setMandate(data.mandate_status); // getting the mandate status for SIP
                 setPaymentMethodList(data.payment_types);
                 setPaymentMethod(data.payment_types[0].id); // default item in the payment method
@@ -562,19 +598,18 @@ export default function InvestmentSummary(props) {
             if (response.status_code == 200) {
                 let data = response.data;
                 setSummaryData(data);
-                console.log('fund ---', data);
                 setMandate(data.mandate_status); // getting the mandate status for SIP
                 setPaymentMethodList(data.payment_types);
 
                 if (props.route.params.sip == undefined) {
                     setSip(data.min_investment.sip);
-                } else{
+                } else {
                     setSip(sip);
                 }
 
                 if (props.route.params.lumpsum == undefined) {
                     setLumpsum(data.min_investment.lumpsum);
-                }else {
+                } else {
                     setLumpsum(lumpsum);
                 }
 
@@ -711,7 +746,6 @@ export default function InvestmentSummary(props) {
 
     // API - set goal
     async function _investInGoal() {
-
         let lumpsum_amount = lumpsum ? { amount: lumpsum } : null;
         let sip_amount = sip ? {
             amount: sip,
@@ -814,7 +848,6 @@ export default function InvestmentSummary(props) {
 
     // API - submit basket investment
     async function _investInBasket() {
-
         // in baskets either sip or lumpsum are invested at a time, not together
 
         let lumpsum_amount = (lumpsum && selectedTab == 1) ? { amount: lumpsum } : null;
@@ -839,7 +872,6 @@ export default function InvestmentSummary(props) {
         if (isReInvest == null) {   // including SIP for Normal Investment
             params.sip = sip_amount
         }
-
 
         try {
             let response = await Service(get, api, params);
@@ -999,7 +1031,7 @@ export default function InvestmentSummary(props) {
                                     {/* custom tab bar */}
                                     <View style={[Styles.height72]}>
                                         {/* <View style={[Styles.marginTopMinus8]}> */}
-                                        <CustomTab data={(type === 'Basket' && summaryData.lumpsum_enabled == false && (isReInvest == null || isReInvest != null)) ? BASKET_SIP : (type === 'Basket' && summaryData.sip_enabled == false && (isReInvest == null || isReInvest != null)) ? REINVEST_TAB_DATA : (isReInvest == null || type == 'MF' || (type == 'Basket')) ? TAB_DATA : REINVEST_TAB_DATA}
+                                        <CustomTab data={(type === 'Basket' && summaryData.lumpsum_enabled == false && (isReInvest == null || isReInvest != null)) ? BASKET_SIP : (type === 'Basket' && summaryData.sip_enabled == false && (isReInvest == null || isReInvest != null)) ? REINVEST_TAB_DATA : ((type == 'MF' && (isReInvest == null || isReInvest != null)) || (type == 'Goal' && isReInvest == null) || (type == 'Basket' && isReInvest == null)) ? TAB_DATA : REINVEST_TAB_DATA}
                                             spaceAround={true}
                                             selectedTab={selectedTab}
                                             onPress={_handleSelectTab} />
