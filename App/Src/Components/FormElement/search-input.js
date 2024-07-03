@@ -36,6 +36,7 @@ export default function SearchInput(props) {
             <Autocomplete value={props.value}
                 // hideResults={true}
                 data={[]}
+                allowFontScaling={false}
                 placeholder={props.placeholder}
                 placeholderTextColor={COLORS.LITE_GREY}
                 inputContainerStyle={[Styles.borderRadius16]}

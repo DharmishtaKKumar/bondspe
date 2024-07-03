@@ -2,24 +2,24 @@
  *   File : drawer-content.js
  *   Author URI : https://evoqins.com
  *   Description : Drawer screen for the APP
- *   Integrations :
+ *   Integrations : react-native-config, react-native-encrypted-storage
  *   Version : v1.1
  */
 
 import React, { Fragment, useEffect, useRef, useState, useContext } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, Linking } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, Linking, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useDrawerStatus } from '@react-navigation/drawer';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Toast from 'react-native-toast-message';
 import { useSelector } from 'react-redux';
+import Config from 'react-native-config';
 
 // manual import 
 import { Store } from '../../Store';
 import { Styles, CONSTANTS, COLORS } from '../../Theme';
 import { AuthContext } from '../route';
 import { LogoutModal } from '../../Src/Components/Modal';
-import Config from 'react-native-config';
 
 
 export default function DrawerContent({ navigation }) {
@@ -277,7 +277,7 @@ export default function DrawerContent({ navigation }) {
                             </Text>
                         </TouchableOpacity>
 
-                        <TouchableOpacity style={[Styles.marginTop8, Styles.marginBottom59]}
+                        <TouchableOpacity style={[Styles.marginTop8]}
                             activeOpacity={CONSTANTS.activeOpacity}
                             // onPress={() => _handleNavigation('faqPage')}>
                             onPress={() => Linking.openURL(Config.FAQ_LINK)}>
@@ -285,6 +285,12 @@ export default function DrawerContent({ navigation }) {
                                 FAQs
                             </Text>
                         </TouchableOpacity>
+
+                        <View style={[Styles.marginTop8, Styles.marginBottom59]}>
+                            <Text style={[Styles.fontSize12, Styles.poppinsRegular, Styles.colorSecondaryGrey, Styles.marginLeft22]}>
+                                Version - {Platform.OS == 'android' ? Config.APP_VERSION_ANDROID : Config.APP_VERSION_IOS}
+                            </Text>
+                        </View>
                     </View>
                 </View>
             </ScrollView>

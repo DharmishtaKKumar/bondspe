@@ -138,6 +138,7 @@ export default function Dropdown(props) {
                     <TextInput value={value}
                         numberOfLines={1}
                         placeholder={placeholder}
+                        allowFontScaling={false}
                         selection={{ start: 0 }}
                         editable={false}
                         selectionColor={COLORS.LAVENDER_GREY}

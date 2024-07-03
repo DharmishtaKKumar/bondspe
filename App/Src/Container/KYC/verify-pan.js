@@ -218,7 +218,7 @@ export default function VerifyPan(props) {
                             onFocus={() => _onFocusAnimation('pan')}
                             onEndEditing={() => _onBlurAnimation()}
                             onSubmitEditing={() => nameRef.current.focus()}
-                            returnKeyType={'done'}
+                            returnKeyType={'next'}
                             keyboardType={'default'}
                             secureTextEntry={false}
                             autoCompleteType={'off'}
@@ -240,7 +240,7 @@ export default function VerifyPan(props) {
                                 editable={true}
                                 inputRef={nameRef}
                                 placeholderTextColor={COLORS.LAVENDER_GREY}
-                                returnKeyType={'next'}
+                                returnKeyType={'done'}
                                 keyboardType={'default'}
                                 secureTextEntry={false}
                                 autoCompleteType={'off'}
@@ -249,7 +249,7 @@ export default function VerifyPan(props) {
                                 maxLength={null}
                                 onFocus={() => _onFocusAnimation('name')}
                                 onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => { !isKycComplaint && fatherNameRef.current.focus() }}
+                                onSubmitEditing={() => nameRef.current.blur()}
                                 onChangeText={value => {
                                     setName(value);
                                 }} />

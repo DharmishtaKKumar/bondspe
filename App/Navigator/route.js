@@ -8,7 +8,7 @@
 */
 
 import React, { useEffect } from 'react';
-import { LogBox, Platform, View } from 'react-native';
+import { LogBox, Platform, View, Text } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
@@ -52,6 +52,7 @@ import icoMoonConfig from '../../App/Assets/icomoon/selection';
 import { Service } from '../Service';
 import { AddMember, FamilyPortfolio } from '../Src/Container/Family';
 Icon = createIconSetFromIcoMoon(icoMoonConfig);
+Text.defaultProps = { allowFontScaling: false };
 
 // create auth context
 export const AuthContext = React.createContext();

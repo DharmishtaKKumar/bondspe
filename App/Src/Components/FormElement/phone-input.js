@@ -44,7 +44,7 @@ export default function PhoneTextInput(props) {
                     <TextInput style={[Styles.poppinsRegular, Styles.fontSize14, Styles.colorBlack, Styles.paddingRight8, Styles.lineHeight20]}
                         value={'+91'}
                         editable={false}
-                    />
+                        allowFontScaling={false} />
                     <View>
                         <View style={[Styles.height24, Styles.backgroundColorLevenderGrey, Styles.width1]} />
                     </View>
