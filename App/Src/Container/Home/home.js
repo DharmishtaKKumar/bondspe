@@ -307,38 +307,39 @@ export default function Home() {
                         style={[Styles.flexOne, Styles.center]} />
                 </View>
 
-                <View style={[Styles.height38]}>
+                <View style={[Styles.height38, Styles.Width90]}>
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.marginTop8]}>
                         {props.data.name}
                     </Text>
                 </View>
 
-                <View style={[Styles.rojw, Styles.marginTop8, Styles.flexOne]}>
-                    <View style={[Styles.row, Styles.spaceBeltween]}>
-                        <View style={[Styles.justifyFlexEnd, Styles.alignSelfCenter]}>
+                <View style={[Styles.marginTop8, Styles.flexOne, Styles.row]}>
+                    <View style={[Styles.column]}>
+                        <View style={[]}>
                             <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
                                 1Y returns
                             </Text>
                         </View>
-                        <View style={[Styles.heightWidth24, Styles.center1]}>
+            
+                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkGreen]}>
+                            {props.data.returns.returns_percentage_text}
+                        </Text>
+                    </View>
+
+                    <View style={[Styles.column, Styles.center, Styles.alignItemsFlexEnd, Styles.flexOne]}>
+                        <View style={[Styles.heightWidth24]}>
                             <Icon name={'child-arrow'}
                                 size={CONSTANTS.Width24}
                                 color={COLORS.WHITE}
                                 style={[Styles.transForm270]} />
                         </View>
                     </View>
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkGreen]}>
-                        {props.data.returns.returns_percentage_text}
-                    </Text>
                 </View>
-
             </TouchableOpacity>
         )
     }
 
-
     const _handleCloseAccountModal = () => {
-        console.log('close');
         setAccountModal(false);
     }
 
