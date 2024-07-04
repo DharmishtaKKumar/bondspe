@@ -73,17 +73,16 @@ function CustomTab(props) {
                     )
                 }} /> */}
 
-            <View style={[Styles.width, Styles.flexOne, Styles.marginBottom14, Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16, Styles.flexWrap, Styles.alignItemsCenter, props.spaceAround == true && [Styles.flexOne, Styles.spaceAround],]}>
+            <View style={[Styles.fullWidth, Styles.height56, Styles.row, Styles.justifyFlexStart, Styles.marginBottom14, Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16, Styles.paddingHorizontal16, Styles.alignItemsCenter]}>
 
                 {
                     tabData.map((item, index) => {
                         return (
-                            <View
-                                key={index}
+                            <View key={index}
                                 style={[props.type != 2 && [Styles.marginRight24]]} >
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                     disabled={selectedTab == item.id}
-                                    style={[Styles.flexGrowOne, Styles.spaceBetween]}
+                                    style={[Styles.column, Styles.fullHeight, Styles.spaceBetween]}
                                     hitSlop={{ top: CONSTANTS.Width16, bottom: CONSTANTS.Width16 }}
                                     onPress={() => _onPressTab(item.id)}>
                                     <Text style={[Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight22, (item.id != selectedTab) ? Styles.colorDarkishGrey : Styles.colorBlue]}>

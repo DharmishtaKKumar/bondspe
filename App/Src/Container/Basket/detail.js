@@ -40,7 +40,7 @@ export default function BasketDetail(props) {
     const [basketData, setBasketData] = useState('');
     const [viewMoreBasketData, setViewMoreBasketData] = useState('');
     const [basketId, setBasketId] = useState(props.route.params.data.basket_id);
-    const [chartDetail, setChartDetail] = useState('');
+    const [chartDetail, setChartDetail] = useState([]);
 
     // initial get basket data
     useEffect(() => {
@@ -49,12 +49,16 @@ export default function BasketDetail(props) {
 
     useEffect(() => {
         let chartData = basketData.asset_allocation;
-        if (chartData?.length > 0) {
-            for (let i = 0; i < chartData?.length; i++) {
-                let newData = { ...chartData[i] }
-                setChartDetail([newData]);
-            }
+        console.log('chartData |', chartData);
+        if (chartData != undefined) {
+            setChartDetail(chartData);
         }
+        // if (chartData?.length > 0) {
+        //     for (let i = 0; i < chartData?.length; i++) {
+        //         let newData = { ...chartData[i] }
+        //         setChartDetail([newData]);
+        //     }
+        // }
     }, [basketData]);
 
     // handle invest now
