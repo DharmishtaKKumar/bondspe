@@ -152,9 +152,9 @@ function FileSelector(props) {
             try {
                 setTimeout(async () => {
                     let document = await launchImageLibrary(options);
-                    // console.log('document ::=>', document);
+                    console.log('document ::=>', document, typeof(document));
                     let file = {
-                        name: document.assets[0].fileName,
+                        name:document != undefined && document.assets[0].fileName, 
                         uri: document.assets[0].uri,
                         type: document.assets[0].type,
                     }

@@ -85,6 +85,7 @@ function AmountTextInput(props) {
                         placeholder={props.placeHolder && props.placeHolder}
                         autoCorrect={false}
                         spellCheck={false}
+                        allowFontScaling={false}
                         style={[Styles.colorBlack, Styles.height48, Styles.flexOne,
                         (props.type == 1) ? [Styles.height48, Styles.poppinsMedium, Styles.fontSize18, Styles.lineHeight20, Styles.justifyCenter] : [Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20]
                         ]}

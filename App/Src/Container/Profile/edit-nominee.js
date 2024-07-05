@@ -76,7 +76,7 @@ export default function EditNominee(props) {
             } else if (local_nominees[i]['allocation'] == null || local_nominees[i]['allocation'] == 0) {
                 nominee_errors = {
                     index: i,
-                    allocation: 'Please specify the allocation details'
+                    allocation: 'Provide allocation'
                 };
 
             } else if (local_nominees[i]['dob'] != null) {

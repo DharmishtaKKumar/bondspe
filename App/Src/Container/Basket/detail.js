@@ -13,7 +13,6 @@ import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
 
-
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
 import { Statusbar } from '../../Components/Banner';
@@ -27,9 +26,7 @@ import { useSelector } from 'react-redux';
 import { Service } from "../../../Service";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 
-
-export default function Detail(props) {
-
+export default function BasketDetail(props) {
 
     // useSelector variable
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
@@ -43,23 +40,25 @@ export default function Detail(props) {
     const [basketData, setBasketData] = useState('');
     const [viewMoreBasketData, setViewMoreBasketData] = useState('');
     const [basketId, setBasketId] = useState(props.route.params.data.basket_id);
-    const [alias, setAlias] = useState('');
-    const [chartDetail, setChartDetail] = useState('');
+    const [chartDetail, setChartDetail] = useState([]);
 
     // initial get basket data
     useEffect(() => {
         _getBasketDetail(props.route.params.data.basket_id);
     }, [props.route.params.data]);
 
-
     useEffect(() => {
         let chartData = basketData.asset_allocation;
-        if (chartData?.length > 0) {
-            for (let i = 0; i < chartData?.length; i++) {
-                let newData = { ...chartData[i] }
-                setChartDetail([newData]);
-            }
+        console.log('chartData |', chartData);
+        if (chartData != undefined) {
+            setChartDetail(chartData);
         }
+        // if (chartData?.length > 0) {
+        //     for (let i = 0; i < chartData?.length; i++) {
+        //         let newData = { ...chartData[i] }
+        //         setChartDetail([newData]);
+        //     }
+        // }
     }, [basketData]);
 
     // handle invest now
@@ -73,7 +72,6 @@ export default function Detail(props) {
                 Toast.show({ type: 'failure', text1: "You haven't completed KYC. Please complete your KYC." });
             }
         }
-
     }
 
     // handle info card
@@ -94,9 +92,11 @@ export default function Detail(props) {
         let api = 'baskets/detail';
         let params = {
             "basket_id": id
-        }
+        };
+        
         try {
             let response = await Service(is_get, api, params);
+
             if (response.status_code == 200) {
                 setBasketData(response.data);
                 setApiLoading(false);
@@ -124,7 +124,7 @@ export default function Detail(props) {
                     :
                     <View style={[Styles.flexOne]}>
                         <CustomHeader type={1}
-                            label={`Invest in ${basketData.short_name}`} />
+                            label={`Invest in ${basketData.name}`} />
 
                         <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                             enabled={true}
@@ -139,7 +139,6 @@ export default function Detail(props) {
 
 
                                 {/* investment detail card */}
-
                                 <InvestmentDetailCard data={basketData}
                                     type={1} />
 

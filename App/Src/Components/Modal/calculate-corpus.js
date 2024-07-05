@@ -25,8 +25,8 @@ export default function CalculateCorpusModal(props) {
 
     // useState variable
     const [visible, setVisible] = useState(props.show);
-    const [ageTenure, setAgeTenure] = useState(20);
-    const [retireTenure, setRetireTenure] = useState(45);
+    const [ageTenure, setAgeTenure] = useState(props.cntAge ? props.cntAge : 20);
+    const [retireTenure, setRetireTenure] = useState(props.retireAge ? props.retireAge : 45);
     const [expenses, setExpenses] = useState(props.expenses ? props.expenses : 0);
     const [expensesError, setExpensesError] = useState('');
     const [focusId, setFocusId] = useState('');
@@ -82,6 +82,7 @@ export default function CalculateCorpusModal(props) {
     }
     // handle tenure step
     function _handleSlider(step, type) {
+        console.log('dbcsdhcj', step);
         if (type == 1) {
             setAgeTenure(step);
         } else if (type == 2) {

@@ -123,12 +123,12 @@ export default function FirstInvestmentModal(props) {
                                                 </View>
                                                 <View style={[Styles.paddingLeft24]}>
                                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite, Styles.marginTop4]}>
-                                                        {item.short_name}
+                                                        {item.name}
                                                     </Text>
                                                     <View style={[Styles.row, Styles.Width126marginTop4, Styles.spaceBetween, Styles.alignItemsCenter]}>
                                                         <View>
                                                             <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, Styles.colorWhite]}>
-                                                                Avg returns: {''}
+                                                                1Y returns: {''}
                                                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight20, Styles.colorDarkGreen]}>
                                                                     {item.returns.returns_percentage_text}
                                                                 </Text>

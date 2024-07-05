@@ -48,7 +48,11 @@ export default function InvestedMf(props) {
 
     // handle investment
     const _handleInvest = () => {
-        navigation.navigate('investmentSummary', { mf_id: mfid, type: 'MF', is_invest_more: true });
+        navigation.navigate('investmentSummary', {
+            mf_id: mfid,
+            type: 'MF',
+            is_invest_more: true
+        });
     }
 
     // API- get dashboard fund
