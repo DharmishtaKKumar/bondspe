@@ -56,7 +56,7 @@ export default function Unlock(props) {
     // Callback  - check_network_status
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
-            if (state.isInternetReachable != null && state.isInternetReachable == false) {
+            if (state.isInternetReachable == false) {
                 navigation.navigate('connectivityError', { type: 1 });
             }
         });
