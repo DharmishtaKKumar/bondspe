@@ -6,7 +6,7 @@
  * Version : v1.1
 */
 
-import React, { useState, useEffect, Fragment } from 'react';
+import React, { useState, useEffect, Fragment, useRef } from 'react';
 import { useSelector } from 'react-redux';
 import { View, Text, FlatList, ScrollView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image, ActivityIndicator, LogBox, Platform } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
@@ -41,6 +41,9 @@ export default function Home() {
     // navigation variable
     const navigation = useNavigation();
     const isFocused = useIsFocused();
+
+    // reference variables
+    const onlineRef = useRef(true);
 
 
     // useState variables
@@ -87,8 +90,14 @@ export default function Home() {
         Orientation.lockToPortrait();   // lock App orientation to portrait mode 
         _handleWelcomeModal();
         const unsubscribe = NetInfo.addEventListener(state => {
+            console.log('state in home |', state);
+            onlineRef.current = state.isInternetReachable;
             if (state.isInternetReachable == false) {
-                navigation.navigate('connectivityErrorHome', { type: 3 });
+                setTimeout(() => {
+                    if (onlineRef.current == false) {
+                        navigation.navigate('connectivityErrorHome', { type: 3 });
+                    }
+                }, 1000);
             }
         });
         return unsubscribe;

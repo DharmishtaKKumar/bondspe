@@ -31,9 +31,10 @@ export default function ConnectivityError(props) {
     const [type, setType] = useState(props.route.params.type);
 
     useEffect(() => {
+        console.log('entered error');
         const unsubscribe = NetInfo.addEventListener(state => {
-            console.log('State :: ',state)
-            if (state.isInternetReachable == false) {
+            console.log('state in connectivity error |', state);
+            if (state.isInternetReachable == true) {
                 setIsNetwork(state.isConnected);
             }
         });

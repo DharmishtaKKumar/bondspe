@@ -28,7 +28,7 @@ export default function Login(props) {
     // useRef and navigation  variables
     const phoneRef = useRef();
     const navigation = useNavigation();
-
+    const onlineRef = useRef(true);
 
     // useState variables
     const [phone, setPhone] = useState(props.route.params?.phone ? props?.route.params?.phone : '');
@@ -53,8 +53,14 @@ export default function Login(props) {
     // Callback  - check_network_status
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
+            console.log('state in login |', state);
+            onlineRef.current = state.isInternetReachable;
             if (state.isInternetReachable == false) {
-                navigation.navigate('connectivityError', { type: 2 });
+                setTimeout(() => {
+                    if (onlineRef.current == false) {
+                        navigation.navigate('connectivityError', { type: 2 });
+                    }
+                }, 1000);
             }
         });
 

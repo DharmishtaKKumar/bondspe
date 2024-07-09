@@ -7,7 +7,7 @@
     Version: V1.1
 */
 
-import React, { useState, useEffect, useContext, createRef } from 'react';
+import React, { useState, useEffect, useContext, createRef, useRef } from 'react';
 import { Text, TouchableOpacity, View, KeyboardAvoidingView, ScrollView, Keyboard, Platform, ActivityIndicator } from 'react-native';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
 import SafeAreaView from 'react-native-safe-area-view';
@@ -35,6 +35,7 @@ export default function Unlock(props) {
 
     // reference variable
     const unlockPinRef = createRef();
+    const onlineRef = useRef(true);
 
     // context variable
     const { signIn } = useContext(AuthContext);
@@ -56,8 +57,14 @@ export default function Unlock(props) {
     // Callback  - check_network_status
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
+            console.log('state in unlock |', state);
+            onlineRef.current = state.isInternetReachable;
             if (state.isInternetReachable == false) {
-                navigation.navigate('connectivityError', { type: 1 });
+                setTimeout(() => {
+                    if (onlineRef.current == false) {
+                        navigation.navigate('connectivityError', { type: 1 });
+                    }
+                }, 1000);
             }
         });
 
