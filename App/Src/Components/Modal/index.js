@@ -42,12 +42,13 @@ import Bank from "./bank";
 import BankBranch from "./bank-branch";
 import NRIWarningModal from "./nri-warning";
 import AccountOpeningModal from "./account-opening";
+import KycStatusCheckModal from "./kyc-status-check";
 
 export {
     WelcomeModal, AMCFilterModal, FundSortModal, FundMangerModal, SIPDatesModal, OrderStatusModal,
     CustomCalender, OrderFilterModal, IndexFundModal, HoldingsFilterModal, Occupation, IncomeSource, Country, State, AddressProof
     , AccountProof, RelationModal, KYCStatusModal, TaxProofModal, VerifyOTPModal, PortfolioModal, ExternalFundOtp, BasketInfoModal,
     CancelSIPModal, CalculateCorpusModal, EditGoalModal, ManageEmailModal, LogoutModal, ImageSelector, DigiLockerModal, HowItWorksModal,
-    FirstInvestmentModal, Bank, BankBranch, NRIWarningModal, AccountOpeningModal
+    FirstInvestmentModal, Bank, BankBranch, NRIWarningModal, AccountOpeningModal, KycStatusCheckModal
 }
 

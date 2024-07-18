@@ -58,6 +58,7 @@ function RadioGroup(props) {
                     keyExtractor={(item, index) => `radio-${index}`}
                     horizontal={!props.numColumns}
                     bounces={false}
+                    scrollEnabled={false} 
                     overScrollMode={'never'}
                     showsVerticalScrollIndicator={false}
                     showsHorizontalScrollIndicator={false}

@@ -26,7 +26,7 @@ import { FundAllocationCard } from "../../Components/Cards";
 import { RiskometerChart } from "../../Components/Chart";
 import { MFTable } from "../../Components/Table";
 import { _getGoalDetail, _setGoal } from "../../../Helper/api";
-import { EditGoalModal } from "../../Components/Modal";
+import { EditGoalModal, KycStatusCheckModal } from "../../Components/Modal";
 
 
 export default function GoalSummary(props) {
@@ -36,6 +36,9 @@ export default function GoalSummary(props) {
 
     // useSelector variable
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+
+    // console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
+
 
     // useState variables
     const [pageLoading, setPageLoading] = useState(true);
@@ -54,25 +57,37 @@ export default function GoalSummary(props) {
     const [editModal, setEditModal] = useState(false);
     const [minTenure, setMinTenure] = useState(props.route.params.min_tenure ? props.route.params.min_tenure : 1);
     const [maxTenure, setMaxTenure] = useState(props.route.params.max_tenure ? props.route.params.max_tenure : 25);
+    const [accountModal, setAccountModal] = useState(false);
 
+    // console.log('selectAllocationId ===>', JSON.stringify(goalData));
     // initial get goal data
     useEffect(() => {
         setPageLoading(true);
-        _getGoalInfo(props.route.params.goal_id)
+        _getGoalInfo(props.route.params.goal_id);
     }, []);
 
     // handle mftable amount according to allocation percentage
     useEffect(() => {
-        let data = goalData.suggestion?.data[0].data;
-        if (data?.length > 0) {
-            for (let i = 0; i < data.length; i++) {
-                let total_amount = (selectAllocationId === 1 || selectAllocationId === 2 && lumpsumAmount == 0) ? sipAmount : lumpsumAmount;
-                let amount = (total_amount / 100) * data[i].allocation;
-                amount = amount.toFixed(2);
-                let new_data = { ...data[i], amount: amount };
-                setMfTableData([new_data]);
-            }
-        }
+        // let data = goalData.suggestion?.data[0].data;
+        let total_amount = (selectAllocationId === 1 || selectAllocationId === 2 && lumpsumAmount == 0) ? sipAmount : lumpsumAmount;
+
+        let fundData = goalData.suggestion?.data.flatMap(group => group.data.map(item => ({
+            ...item,
+            title: group.title,
+            total_allocation: group.total_allocation,
+            amount: group.total_allocation * total_amount
+        })));
+        setMfTableData(fundData);
+
+        // if (data?.length > 0) {
+        //     for (let i = 0; i < data.length; i++) {
+        //         let total_amount = (selectAllocationId === 1 || selectAllocationId === 2 && lumpsumAmount == 0) ? sipAmount : lumpsumAmount;
+        //         let amount = (total_amount / 100) * data[i].allocation;
+        //         amount = amount.toFixed(2);
+        //         let new_data = { ...data[i], amount: amount };
+        //         setMfTableData([new_data]);
+        //     }
+        // }
     }, [goalData, sipAmount, lumpsumAmount, selectAllocationId]);
 
     // text input functions for focus
@@ -131,11 +146,32 @@ export default function GoalSummary(props) {
     }
 
     const UpdateGoalModal = (sipAmt, lumpsumAmt, tenure) => {
-
         setSipAmount(sipAmt);
         setTenure(tenure);
         setLumpsumAmount(lumpsumAmt);
         setEditModal(false);
+    }
+
+    //handling account modal primary button
+    const _handleAccountButton = (type) => {
+        if (type == 1) {
+            setAccountModal(false);
+        } else if (type == 2) {
+            setAccountModal(false);
+            if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'LOGGED_IN') {
+                navigation.navigate('verifypan');
+            } else if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_REJECTED') {
+                navigation.navigate('kycSummary', { status: SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant});
+            } else {
+                navigation.navigate('personalDetails', { status: SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant});
+            }
+
+        }
+    }
+
+    //handle account modal close
+    const _handleCloseAccountModal = () => {
+        setAccountModal(false);
     }
 
 
@@ -195,7 +231,8 @@ export default function GoalSummary(props) {
                 } else if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_SUBMITTED') {
                     Toast.show({ type: 'failure', text1: "Goal details saved. Your KYC under verification. Resume investment once it is completed." });
                 } else {
-                    Toast.show({ type: 'failure', text1: "Goal details saved. You haven't completed KYC. Please complete your KYC." });
+                    // Toast.show({ type: 'failure', text1: "Goal details saved. You haven't completed KYC. Please complete your KYC." });
+                    setAccountModal(true);
                 }
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -405,6 +442,14 @@ export default function GoalSummary(props) {
                     lumpsumAmt={lumpsumAmount}
                     onUpdate={UpdateGoalModal}
                     onClose={_onCloseModal} />
+            }
+
+            {
+                (accountModal == true) &&
+                <KycStatusCheckModal show={accountModal}
+                    kycStatus={SIGNUP_PROGRESS_DATA.kyc_data.status}
+                    onPressButton={_handleAccountButton}
+                    onClose={() => _handleCloseAccountModal()} />
             }
         </SafeAreaView>
     )

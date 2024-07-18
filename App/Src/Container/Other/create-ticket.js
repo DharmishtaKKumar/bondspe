@@ -87,10 +87,11 @@ export default function CreateTicket(props) {
             setSummaryError('Please provide a detailed summary of your request');
             summaryRef.current.focus();
             return false;
-        } else if (image.length == 0) {
-            setImageError('Please upload a clear image');
-            return false;
-        }
+        } 
+        // else if (image.length == 0) {
+        //     setImageError('Please upload a clear image');
+        //     return false;
+        // }
         return true;
     }
 

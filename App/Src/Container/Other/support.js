@@ -21,7 +21,7 @@ import { Service } from "../../../Service";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 import { EmptyScreen } from "../../Components/EmptyScreen";
 
-SUPPORTTAB = [
+SUPPORT_TAB = [
     {
         id: 0,
         label: 'Create a ticket'
@@ -169,7 +169,7 @@ export default function Support(props) {
             </View>
 
             <View style={[ Styles.height72]}>
-                <CustomTab data={SUPPORTTAB}
+                <CustomTab data={SUPPORT_TAB}
                     selectedTab={selectedTab}
                     spaceAround={true}
                     onPress={_handleSelectTab} />
