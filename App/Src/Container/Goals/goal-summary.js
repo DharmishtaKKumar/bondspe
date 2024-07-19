@@ -75,7 +75,8 @@ export default function GoalSummary(props) {
             ...item,
             title: group.title,
             total_allocation: group.total_allocation,
-            amount: group.total_allocation * total_amount
+            amount: (group.total_allocation * (total_amount/100)).toFixed(2),
+
         })));
         setMfTableData(fundData);
 
