@@ -69,7 +69,7 @@ export default function GoalSummary(props) {
     // handle mftable amount according to allocation percentage
     useEffect(() => {
         // let data = goalData.suggestion?.data[0].data;
-        let total_amount = (selectAllocationId === 1 || selectAllocationId === 2 && lumpsumAmount == 0) ? sipAmount : lumpsumAmount;
+        let total_amount = (sipAmount > 0) ? sipAmount : lumpsumAmount;
 
         let fundData = goalData.suggestion?.data.flatMap(group => group.data.map(item => ({
             ...item,
@@ -89,7 +89,7 @@ export default function GoalSummary(props) {
         //         setMfTableData([new_data]);
         //     }
         // }
-    }, [goalData, sipAmount, lumpsumAmount, selectAllocationId]);
+    }, [goalData, sipAmount, lumpsumAmount]);
 
     // text input functions for focus
     const _onFocusAnimation = (data) => {
