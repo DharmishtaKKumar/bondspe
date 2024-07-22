@@ -182,6 +182,7 @@ export default function VerifyOTPModal(props) {
                         {/* otp input */}
                         <OTPInput label={"Enter your OTP*"}
                             error={otpError}
+                            maxLength={4}
                             pinInvalid={invalidOtp}
                             onFocus={false}
                             onChangeOTP={_handleUpdateOtp} />

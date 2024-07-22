@@ -214,8 +214,12 @@ function FundDetail(props) {
             setAccountModal(false);
         } else if (type == 2) {
             setAccountModal(false);
-            if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'LOGGED_IN') {
+            if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'LOGGED_IN' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'AUTH_CONFIGURED') {
                 navigation.navigate('verifypan');
+
+            } else if (SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified == false) {
+                navigation.navigate('kycSummary', { status: SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant });
+
             } else if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_REJECTED') {
                 navigation.navigate('kycSummary', { status: SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant });
             } else {
@@ -248,10 +252,21 @@ function FundDetail(props) {
                 });
 
             } else {
-                if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_SUBMITTED') {
-                    Toast.show({ type: 'failure', text1: "Your KYC under verification. Resume investment once it is completed." });
+                // if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_SUBMITTED') {
+                //     Toast.show({ type: 'failure', text1: "Your KYC under verification. Resume investment once it is completed." });
+                // } else {
+                //     // Toast.show({ type: 'failure', text1: "You haven't completed KYC. Please complete your KYC." });
+                //     setAccountModal(true);
+                // }
+                if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_ESIGN_REQUIRED') {
+                    Toast.show({ type: 'failure', text1: "Complete E-Sign to submit your KYC request" });
+                    navigation.navigate('home');
+
+                } else if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_SUBMITTED') {
+                    Toast.show({ type: 'success', text1: "Your KYC request is under verification. You can invest once it is approved" });
+                    navigation.navigate('home');
+
                 } else {
-                    // Toast.show({ type: 'failure', text1: "You haven't completed KYC. Please complete your KYC." });
                     setAccountModal(true);
                 }
             }

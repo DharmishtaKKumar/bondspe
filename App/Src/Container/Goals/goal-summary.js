@@ -26,7 +26,7 @@ import { FundAllocationCard } from "../../Components/Cards";
 import { RiskometerChart } from "../../Components/Chart";
 import { MFTable } from "../../Components/Table";
 import { _getGoalDetail, _setGoal } from "../../../Helper/api";
-import { EditGoalModal, KycStatusCheckModal } from "../../Components/Modal";
+import { EditGoalModal, KycStatusCheckModal, ManageEmailModal } from "../../Components/Modal";
 
 
 export default function GoalSummary(props) {
@@ -137,6 +137,7 @@ export default function GoalSummary(props) {
         setEditModal(false);
     }
 
+
     // validate field
     const validateField = () => {
         if (Number(sipAmount) == 0 && Number(lumpsumAmount) == 0) {
@@ -159,12 +160,16 @@ export default function GoalSummary(props) {
             setAccountModal(false);
         } else if (type == 2) {
             setAccountModal(false);
-            if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'LOGGED_IN') {
+            if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'LOGGED_IN' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'AUTH_CONFIGURED') {
                 navigation.navigate('verifypan');
+
+            } else if (SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified == false) {
+                navigation.navigate('kycSummary', { status: SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant });
+
             } else if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_REJECTED') {
-                navigation.navigate('kycSummary', { status: SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant});
+                navigation.navigate('kycSummary', { status: SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant });
             } else {
-                navigation.navigate('personalDetails', { status: SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant});
+                navigation.navigate('personalDetails', { status: SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant });
             }
 
         }
@@ -229,10 +234,16 @@ export default function GoalSummary(props) {
                     Toast.show({ type: 'failure', text1: "Goal details saved. Please configure risk profile to invest." });
                 } else if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED') {
                     navigation.navigate('investmentSummary', { goal_id: goalId, type: 'Goal' });
+
+                } else if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_ESIGN_REQUIRED') {
+                    Toast.show({ type: 'failure', text1: "Complete E-Sign to submit your KYC request" });
+                    navigation.navigate('home');
+
                 } else if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_SUBMITTED') {
-                    Toast.show({ type: 'failure', text1: "Goal details saved. Your KYC under verification. Resume investment once it is completed." });
+                    Toast.show({ type: 'success', text1: "Your KYC request is under verification. You can invest once it is approved" });
+                    navigation.navigate('home');
+
                 } else {
-                    // Toast.show({ type: 'failure', text1: "Goal details saved. You haven't completed KYC. Please complete your KYC." });
                     setAccountModal(true);
                 }
             } else {
@@ -452,6 +463,7 @@ export default function GoalSummary(props) {
                     onPressButton={_handleAccountButton}
                     onClose={() => _handleCloseAccountModal()} />
             }
+
         </SafeAreaView>
     )
 }

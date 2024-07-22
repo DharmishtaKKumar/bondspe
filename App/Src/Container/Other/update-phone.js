@@ -327,11 +327,13 @@ export default function UpdatePhoneModal(props) {
                                             <OTPInput id={'old'}
                                                 label={"OTP received on old phone number*"}
                                                 error={oldOtpError}
+                                                maxLength={4}
                                                 onFocus={focusOldNumber}
                                                 onChangeOTP={(status, data) => { _handleUpdateOtp(status, data, 1) }} />
 
                                             <OTPInput id={'new'}
                                                 reference={newOtpRef}
+                                                maxLength={4}
                                                 label={"OTP received on new phone number*"}
                                                 error={newOtpError}
                                                 onFocus={focusNewNumber}

@@ -195,6 +195,7 @@ export default function UpdatePhoneModal(props) {
                             <OTPInput
                                 // reference={otpRef}
                                 onChangeOTP={_handleUpdateOtp}
+                                maxLength={4}
                                 label={"OTP received on phone number*"}
                                 error={otpError}
                                 pinInvalid={invalidOtp} />

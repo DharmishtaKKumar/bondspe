@@ -109,6 +109,7 @@ export default function NomineeOtp(props) {
                                 // reference={otpRef}
                                 onChangeOTP={_handleUpdateOtp}
                                 type={1}
+                                maxLength={4}
                                 label={"Enter your OTP*"}
                                 error={otpError}
                                 pinInvalid={invalidOtp} />

@@ -50,7 +50,7 @@ export default function KycStatusCheckModal(props) {
                         imageStyle={[Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
                         <View style={[Styles.paddingTop16, Styles.paddingHorizontal38, Styles.paddingBottom8]}>
                             <Text style={[Styles.fontSize20, Styles.lineHeight29, Styles.poppinsSemiBold, Styles.colorBlack, Styles.justifyCenter, Styles.textAlignCenter]}>
-                                {(status == 'LOGGED_IN') ? 'Open an Investment Account Now ' : 'Complete KYC Now'}
+                                {(status != 'KYC_REJECTED') ? 'Open an Investment Account Now ' : 'Complete KYC Now'}
                             </Text>
                         </View>
 
@@ -65,7 +65,7 @@ export default function KycStatusCheckModal(props) {
 
                             <View style={[Styles.paddingTop24,]}>
                                 <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorBlack, Styles.justifyCenter, Styles.textAlignCenter]}>
-                                    {(status == 'LOGGED_IN') ? 'It will take less than 5 minutes to create your investment account with Index Funds Sahi Hai. Create your account and start your investment instantly'
+                                    {(status != 'KYC_REJECTED') ? 'It will take less than 5 minutes to create your investment account with Index Funds Sahi Hai. Create your account and start your investment instantly'
                                         :
                                         'You are on the halfway through your account creation. Investment account needed to start with investment.'}
                                 </Text>
@@ -83,7 +83,7 @@ export default function KycStatusCheckModal(props) {
                                     onPress={() => _handleButton(2)}
                                     style={[Styles.widthll160, Styles.marginLeft12, Styles.flexOne, Styles.height48, Styles.borderWidth1, Styles.borderRadius24, Styles.center, Styles.backgroundColorBlue, Styles.paddingHorizontal16]}>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18, Styles.colorWhite, Styles.paddingVertical6]}>
-                                        {(status == 'LOGGED_IN') ? 'START KYC' : 'Resume KYC'}
+                                        {(status != 'KYC_REJECTED') ? 'START KYC' : 'Resume KYC'}
                                     </Text>
                                 </TouchableOpacity>
                             </View>

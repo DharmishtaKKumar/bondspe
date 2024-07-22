@@ -288,6 +288,7 @@ export default function ConfigurePin(props) {
                     <View style={[Styles.marginTop16]}>
                         <OTPInput label={"Set your pin*"}
                             error={pinError}
+                            maxLength={4}
                             // isMultiple={true}
                             // id={'enter'}
                             // focusId={focusId}
@@ -303,6 +304,7 @@ export default function ConfigurePin(props) {
                         // focusId={focusId}
                         // reference={repeatPinRef}
                         error={confirmPinError}
+                        maxLength={4}
                         // onFocus={_getFocusInput}
                         onFocus={focusconfirmPin}
                         onChangeOTP={_handleConfirmPin} />

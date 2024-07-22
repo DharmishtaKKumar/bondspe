@@ -295,6 +295,7 @@ export default function AccountSettings() {
                                 label={"Enter your old PIN*"}
                                 isMultiple={true}
                                 onFocus={false}
+                                maxLength={4}
                                 // id={'old'}
                                 // focusId={focusOldPin}
                                 // reference={oldPinRef}
@@ -306,6 +307,7 @@ export default function AccountSettings() {
                             <OTPInput
                                 label={"Set new 4 digit PIN*"}
                                 isMultiple={true}
+                                maxLength={4}
                                 // id={'new'}
                                 // focusId={focusNewPin}
                                 // reference={newPinRef}
@@ -318,6 +320,7 @@ export default function AccountSettings() {
                             <OTPInput
                                 label={"Confirm your 4 digit PIN*"}
                                 isMultiple={true}
+                                maxLength={4}
                                 // id={'confirm'}
                                 // focusId={focusConfirmPin}
                                 // reference={confirmPinRef}

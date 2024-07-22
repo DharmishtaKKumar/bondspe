@@ -229,6 +229,7 @@ export default function VerifyOtp(props) {
                             <OTPInput reference={otpRef}
                                 label={"Enter your OTP *"}
                                 error={otpError}
+                                maxLength={4}
                                 pinInvalid={invalidOtp}
                                 onChangeOTP={_handleUpdateOtp} />
                         </View>

@@ -30,10 +30,10 @@ const PORTFOLIO_FILTER = [
         id: 1,
         name: 'Your Investment'
     },
-    // {
-    //     id: 2,
-    //     name: 'External Investment'
-    // },
+    {
+        id: 2,
+        name: 'External Investment'
+    },
 ];
 
 
@@ -283,13 +283,13 @@ export default function Portfolio(props) {
                                 showsVerticalScrollIndicator={false}>
 
                                 <View>
-                                    {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                         onPress={() => _handleInvestmentFilter(true)}>
                                         <SectionTitle title={activeName}
                                             type={1} />
                                     </TouchableOpacity>
-                                    <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.marginHorizontal16]} /> */}
-                                    <SectionTitle title={activeName} />
+                                    <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.marginHorizontal16]} />
+                                    {/* <SectionTitle title={activeName} /> */}
                                 </View>
 
 
@@ -309,7 +309,7 @@ export default function Portfolio(props) {
                                 }
 
                                 {
-                                    // (activeName ==  'Your Investment') ?
+                                    (activeName ==  'Your Investment') ?
                                     (selectedId == 1) &&
                                     <View>
                                         <View style={[Styles.paddingTop24, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
@@ -369,13 +369,13 @@ export default function Portfolio(props) {
                                             }
                                         </View>
                                     </View>
-                                    // :
-                                    // <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
-                                    //     <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                    //         External funds
-                                    //     </Text>
-                                    //     <ExternalFundCard />
-                                    // </View>
+                                    :
+                                    <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+                                        <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
+                                            External funds
+                                        </Text>
+                                        <ExternalFundCard />
+                                    </View>
                                 }
 
                             </ScrollView>
