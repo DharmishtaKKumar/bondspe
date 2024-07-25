@@ -33,15 +33,32 @@ export default function AuthBanner(props) {
                 }
 
             </ImageBackground>
-            <View style={[Styles.marginTop32, Styles.paddingHorizontal16]}>
-                {/* title */}
-                <Text style={[Styles.poppinsSemiBold, Styles.fontSize22, Styles.lineHeight25, Styles.colorBlack, Styles.paddingBottom2]}>
-                    {props.title}
-                </Text>
-                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight26, Styles.colorLightBlack]}>
-                    {props.subtitle}
-                </Text>
-            </View>
+            {
+                props.type == 2 ? (
+                    <View style={[Styles.marginTop8]}>
+                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight29, Styles.colorBlack, Styles.textAlignCenter]}>
+                            {props.title}
+                        </Text>
+                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize24, Styles.lineHeight29, Styles.colorBlack, Styles.textAlignCenter]}>
+                            {props.subtitle}
+                        </Text>
+                    </View>
+                ) : (
+                    <View style={[Styles.marginTop24, Styles.paddingHorizontal16]}>
+                        {/* title */}
+                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorBlack, Styles.marginBottom8]}>
+                            {props.title}
+                        </Text>
+                        {
+                            props.subtitle != undefined && (
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorLightBlack]}>
+                                    {props.subtitle}
+                                </Text>
+                            )
+                        }
+                    </View>
+                )
+            }
         </Fragment>
 
     )

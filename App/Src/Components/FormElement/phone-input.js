@@ -1,4 +1,3 @@
-
 /* 
     File: phone-input.js
     Description: Phone input component
@@ -7,22 +6,45 @@
     Version:V1.1
 */
 
-import React from 'react';
-import { View, TextInput, Text, TouchableOpacity } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { View, TextInput, Text, TouchableOpacity, Keyboard } from 'react-native';
 
-// manual import
+// manual imports
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
-
+import { CountriesModal } from '../Modal';
+import COUNTRIES from '../../../Helper/countries-list';
 
 export default function PhoneTextInput(props) {
+
+    // useState variables
+    const [showModal, setShowModal] = useState(false);
+    const [selectedCountry, setSelectedCountry] = useState(0);
+
+    useEffect(() => {
+        let index = COUNTRIES.findIndex((item) => item.country_code == props.countryCode);
+        if (index != -1) {
+            setSelectedCountry(index);
+        }
+    }, [props.countryCode]);
 
     // common props for text input
     let { id, label, value, placeholder, onChangeText, onSubmitEditing, editable, returnKeyType, keyboardType, onFocus = () => { }, onBlur = () => { }, selectionColor, error, focusId, inputRef, inputButton, buttonType, disableButton } = { ...props };
 
-
     // handle send otp
     function _handleSendOtp() {
         props.onSendOtp(buttonType);
+    }
+
+    // Function - toggling countries modal
+    const _toggleCountriesModal = (status) => {
+        Keyboard.dismiss();
+        setShowModal(status);
+    }
+
+    // Function - handling country selection
+    const _handleSelectCountry = (item) => {
+        setSelectedCountry(item.id);
+        props.onChangeCountryCode && props.onChangeCountryCode(item.country_code);
     }
 
     return (
@@ -41,16 +63,21 @@ export default function PhoneTextInput(props) {
             <View style={[Styles.row, Styles.borderWidth1, Styles.height52, Styles.borderRadius12, Styles.paddingHorizontal14, (focusId == id) ? Styles.borderColorBlue : Styles.borderColorGrey]}>
                 {/* country code */}
                 <View style={[Styles.row, Styles.alignItemsCenter]}>
-                    <TextInput style={[Styles.poppinsRegular, Styles.fontSize14, Styles.colorBlack, Styles.paddingRight8, Styles.lineHeight20]}
-                        value={'+91'}
-                        editable={false}
-                        allowFontScaling={false} />
-                    <View>
-                        <View style={[Styles.height24, Styles.backgroundColorLevenderGrey, Styles.width1]} />
-                    </View>
+                    <TouchableOpacity style={[Styles.row, Styles.alignItemsCenter]}
+                        disabled={props.isCountriesDisabled && props.isCountriesDisabled}
+                        onPress={() => _toggleCountriesModal(true)}>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize16, Styles.lineHeight24, Styles.colorMirage, Styles.paddingRight4]}>
+                            {COUNTRIES[selectedCountry].country_code}
+                        </Text>
+                        <Icon name={'chevron-down'}
+                            size={CONSTANTS.Width20}
+                            color={COLORS.DARK_JUNGLE_GREEN} />
+                    </TouchableOpacity>
+                    {/* <View style={[Styles.height24, Styles.backgroundColorLevenderGrey, Styles.width1]} /> */}
                 </View>
+
                 <View style={[Styles.flexOne, Styles.height52]}>
-                    <TextInput style={[Styles.flexOne, Styles.poppinsRegular, Styles.fontSize14, Styles.colorBlack, Styles.paddingLeft8, Styles.alignItemsCenter, Styles.height48, { lineHeight: 20 }]}
+                    <TextInput style={[Styles.flexOne, Styles.poppinsRegular, Styles.fontSize14, Styles.colorBlack, Styles.paddingLeft12, Styles.alignItemsCenter, Styles.height48, { lineHeight: 20 }]}
                         placeholder={placeholder}
                         autoCorrect={false}
                         spellCheck={false}
@@ -102,6 +129,16 @@ export default function PhoneTextInput(props) {
                 </View>
             }
 
+
+            {/* countries modal */}
+            {
+                (showModal) &&
+                <CountriesModal show={showModal}
+                    data={COUNTRIES}
+                    selectedId={selectedCountry}
+                    onClose={() => _toggleCountriesModal(false)}
+                    onSelect={_handleSelectCountry} />
+            }
         </View>
     )
 }

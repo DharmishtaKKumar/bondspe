@@ -373,6 +373,9 @@ export default StyleSheet.create({
 	},
 
 	// font size
+	fontSize8: {
+		...BASE.fontSize8
+	},
 	fontSize9: {
 		...BASE.fontSize9
 	},
@@ -615,6 +618,9 @@ export default StyleSheet.create({
 	borderBottomColorLiteGrey: {
 		...BASE.borderBottomColorLiteGrey
 	},
+	borderBottomColorGreenWhite: {
+		...BASE.borderBottomColorGreenWhite
+	},
 	borderTopColorTopaz: {
 		...BASE.borderTopColorTopaz
 	},
@@ -765,6 +771,21 @@ export default StyleSheet.create({
 	},
 	colorLiteGreen: {
 		...BASE.colorLiteGreen
+	},
+	colorMirage: {
+		...BASE.colorMirage
+	},
+	colorDune: {
+		...BASE.colorDune
+	},
+	colorBlackCow: {
+		...BASE.colorBlackCow
+	},
+	colorOnyx: {
+		...BASE.colorOnyx
+	},
+	colorMountainMist: {
+		...BASE.colorMountainMist
 	},
 
 	//margin
@@ -1978,6 +1999,9 @@ export default StyleSheet.create({
 	height393: {
 		...BASE.height393
 	},
+	height434: {
+		...BASE.height434
+	},
 	height493: {
 		...BASE.height493
 	},
@@ -2483,5 +2507,10 @@ export default StyleSheet.create({
 	minWidth102: {
 		...BASE.minWidth102
 	},
-
+	cardShadow: {
+		...BASE.cardShadow
+	},
+	primaryCardShadow: {
+		...BASE.primaryCardShadow
+	},
 })

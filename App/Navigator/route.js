@@ -32,7 +32,7 @@ import { OrderDetail, OrdersListing } from '../Src/Container/Order';
 import { Profile, AccountSettings, Notification, EditNominee, EditBank } from '../Src/Container/Profile';
 import { ConnectivityError, CreateTicket, ManageBank, ManageFamily, ManageNominee, Refer, Reports, Support } from '../Src/Container/Other';
 import { ExternalFundsModal, Portfolio, Redeem, InvestedMf, InvestedGoal, InvestedBasket } from '../Src/Container/Portfolio';
-import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin } from '../Src/Container/Auth';
+import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin, VerifySignupOTP } from '../Src/Container/Auth';
 import { Store } from '../Store';
 import { COLORS, CONSTANTS, Styles } from '../Theme';
 import DrawerContent from './Drawer/drawer-content';
@@ -277,20 +277,18 @@ function Login() {
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
-
-            <Stack.Screen name='verifyotp'
-                component={verifyOtp}
+            <Stack.Screen name='verify-signup-otp'
+                component={VerifySignupOTP}
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
-
-            {/* <Stack.Screen name='unlock'
+            <Stack.Screen name='unlock'
                 component={unlock}
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
-                }} /> */}
+                }} />
             <Stack.Screen name='signup'
                 component={signup}
                 options={{

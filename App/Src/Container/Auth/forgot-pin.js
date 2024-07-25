@@ -99,7 +99,7 @@ export default function ForgotPin(props) {
         try {
             let response = await Service(get, api, params, token, true);
             if (response.status_code == 200) {
-                navigation.push('verifyotpreset', { type: 3, phone: phone, isLogin: false, isReset: true, is_auth_configured: true });
+                navigation.push('verifyotpreset', { flow: 'RESET', phone: phone });
             } else {
                 // if (response.status_code != 400) {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -107,7 +107,6 @@ export default function ForgotPin(props) {
 
                 // //  mobile number is not registered on FINVESTO, navigate to sigUp flow
                 // if (response.status_code == 400 && response?.data?.flow == 'SIGNUP') {
-                //     navigation.replace('signup', { phone: phone , type: 'forgotpin'});
                 // };
             };
 

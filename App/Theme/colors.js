@@ -108,9 +108,13 @@ var COLOUR = {
 	'TOAST_RED': '#EA5151',
 	'BLUE_PURPLE': '#45318D',
 	'TITAN_WHITE': '#F0EEFF',
-	'SOFT_PEACH': '#EBEEF3'
-
-
+	'SOFT_PEACH': '#EBEEF3',
+	'MIRAGE': '#101828',
+	'GREEN_WHITE': '#E5E9E6',
+	'DUNE': '#323232',
+	'BLACK_COW': '#4B4B4B',
+	'ONYX': '#141514',
+	'MOUNTAIN_MIST': '#8F9296',
 }
 
 module.exports = COLOUR

@@ -17,7 +17,7 @@ import Toast from 'react-native-toast-message';
 // manual import
 import { Store } from '../../../Store';
 import { Service } from '../../../Service';
-import { AuthBanner, Statusbar } from '../../Components/Banner';
+import { AuthBanner, AuthFooterBanner, Statusbar } from '../../Components/Banner';
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
 import { CustomTextInput, PhoneInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
@@ -32,11 +32,15 @@ export default function Signup(props) {
 
     // useRef variables
     const nameRef = useRef();
+    const emailRef = useRef();
     const phoneRef = useRef();
 
     // useState variables
     const [name, setName] = useState('');
     const [nameError, setNameError] = useState('');
+    const [email, setEmail] = useState(props.route.params?.email ? props.route.params?.email : '');
+    const [emailError, setEmailError] = useState('');
+    const [countryCode, setCountryCode] = useState(props.route.params?.country_code ? props.route.params?.country_code : '+91');
     const [phone, setPhone] = useState(props.route.params?.phone ? props.route.params?.phone : '');
     const [phoneError, setPhoneError] = useState('');
     const [focusId, setFocusId] = useState('');
@@ -59,11 +63,16 @@ export default function Signup(props) {
         return subscribe;
     }, [isFocused]);
 
-
     // clear name error
     useEffect(() => {
         setNameError('');
-    }, [name])
+    }, [name]);
+
+    // clear email error
+    useEffect(() => {
+        setEmailError('');
+    }, [email]);
+
     // clear phone error and handle get otp
     useEffect(() => {
         if (phone.length >= 10) {
@@ -83,6 +92,11 @@ export default function Signup(props) {
         setFocusId('');
     };
 
+    // Function - handling country selection
+    const _handleCountryCode = (code) => {
+        setCountryCode(code);
+    }
+
     // handle otp
     const _handleGetOtp = () => {
         let valid = _validate();
@@ -98,6 +112,14 @@ export default function Signup(props) {
         if (!name) {
             nameRef.current.focus();
             setNameError('Please provide your full name, as it is mandatory');
+            return false;
+        } else if (!email) {
+            setEmailError('Please provide your email id');
+            emailRef.current.focus();
+            return false;
+        } else if (!/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/.test(email)) {
+            setEmailError('Please enter a valid email id');
+            emailRef.current.focus();
             return false;
         }
         else if (!phone) {
@@ -129,45 +151,28 @@ export default function Signup(props) {
 
     // API - auth login
     async function _signIn() {
-        let country_code = '+91';
         let get = false;
         let api = 'auth/get-signin-otp';
         let token = null;
         let params = {
-            name: name.trim().replace(/\s{2,}/g, ' '),     // Mandatory fields
-            country_code: country_code,     // Mandatory fields
-            phone_number: phone,     // Mandatory fields
-            type: null  // 'RESEND' -For resend OTP,   'null' -For normal flow
+            name: name.trim().replace(/\s{2,}/g, ' '),
+            country_code: countryCode,
+            phone_number: phone,
+            email: email,
+            type: null
         };
 
         try {
             let response = await Service(get, api, params, token, true);
 
             if (response.status_code == 200) {
-                if (type == 'loginflow') {
-                    navigation.navigate('verifyotp', { type: 2, phone: phone, isLogin: false, isReset: false });
-                } else {
-                    navigation.navigate('verifyotp', { type: 2, phone: phone, isLogin: false, isReset: false });
-                }
-
-
-                // if (type == 'loginflow') {
-
-                //     console.log('verify otp reset');
-                //     navigation.navigate('verifyotpreset', { type: 2, phone: phone, isLogin: false, isReset: false });
-
-                // } else if (register == 'registerOtp') {
-                //     navigation.navigate('verifyotpreset', { type: 2, phone: phone, isLogin: false, isReset: false });
-                // }
+                navigation.navigate('verify-signup-otp', { country_code: countryCode, phone: phone, email: email });
             } else {
 
-                // if (response.status_code != 400) {
-                // }
                 Toast.show({ type: 'failure', text1: response.message });
-
                 if (response.status_code == 400 && response?.data?.flow == 'LOGIN') {
                     setTimeout(() => {
-                        navigation.navigate('login', { phone: phone });
+                        navigation.navigate('login', { country_code: countryCode, phone: phone, email: email });
                     }, 1500);
                 }
             }
@@ -201,18 +206,17 @@ export default function Signup(props) {
                     overScrollMode={'never'}>
 
                     {/* auth banner */}
-                    <AuthBanner
-                        backButton={(loginFlow) ? true : false}
+                    <AuthBanner backButton={(loginFlow) ? true : false}
                         imageurl={require("../../../Assets/images/authbanner1.png")}
                         title={"Welcome"}
-                        subtitle={`Create your account and get a personalized portfolio in less than 3 minutes.`}
+                        subtitle={`Start your wealth creation journey by creating your account`}
                         onPress={_handleBackNavigation} />
 
 
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
                         <CustomTextInput id={'name'}
-                            label={'Enter your name*'}
-                            placeholder={'John Doe'}
+                            label={'Name(As per PAN card)'}
+                            placeholder={'Enter your name'}
                             value={name}
                             autoCapitalize='words'
                             focusId={focusId}
@@ -227,15 +231,37 @@ export default function Signup(props) {
                             error={nameError}
                             onFocus={() => _onFocusAnimation('name')}
                             onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => phoneRef.current.focus()}
+                            onSubmitEditing={() => emailRef.current.focus()}
                             onChangeText={text => {
                                 setName(text);
                             }} />
+                        <CustomTextInput id={'email'}
+                            label={'Email'}
+                            placeholder={'Enter your email'}
+                            value={email}
+                            autoCapitalize='none'
+                            focusId={focusId}
+                            editable={true}
+                            inputRef={emailRef}
+                            placeholderTextColor={COLORS.LIGHT_GREY}
+                            returnKeyType={'next'}
+                            keyboardType={'email-address'}
+                            secureTextEntry={false}
+                            autoCompleteType={'off'}
+                            selectionColor={COLORS.GREY}
+                            error={emailError}
+                            onFocus={() => _onFocusAnimation('email')}
+                            onEndEditing={() => _onBlurAnimation()}
+                            onSubmitEditing={() => phoneRef.current.focus()}
+                            onChangeText={text => {
+                                setEmail(text);
+                            }} />
 
                         {/* mobile number input */}
-                        <PhoneInput
-                            id={'phone'}
-                            label={'Mobile number*'}
+                        <PhoneInput id={'phone'}
+                            isCountriesDisabled={false}
+                            countryCode={countryCode}
+                            label={'Phone number*'}
                             placeholder={'9876543210'}
                             value={phone}
                             focusId={focusId}
@@ -248,36 +274,24 @@ export default function Signup(props) {
                             error={phoneError}
                             onFocus={() => _onFocusAnimation('phone')}
                             onEndEditing={() => _onBlurAnimation()}
-                            // onSubmitEditing={_handleGetOtp}
+                            onChangeCountryCode={_handleCountryCode}
                             onSubmitEditing={() => Keyboard.dismiss()}
                             onChangeText={(value) => {
                                 setPhone(value);
-                            }}
-                        />
+                            }} />
+
+                        {/* get otp button */}
+                        <PrimaryButton label={"Continue"}
+                            loading={apiLoading}
+                            isDisabled={false}
+                            onPress={() => _handleGetOtp()} />
+
+                        <View style={[Styles.height20]} />
+
+                        {/* footer banner */}
+                        <AuthFooterBanner />
                     </View>
                 </ScrollView>
-
-
-                <View style={[Styles.marginBottom24, Styles.paddingHorizontal16]}>
-                    {/* get otp button */}
-                    <PrimaryButton label={"Get OTP"}
-                        loading={apiLoading}
-                        isDisabled={false}
-                        onPress={() => _handleGetOtp()} />
-
-                    <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter]}>
-                            Already have an account?
-                        </Text>
-                        <TouchableOpacity
-                            activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => _handleNavigation()}>
-                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue, Styles.marginLeft4]}>
-                                Login
-                            </Text>
-                        </TouchableOpacity>
-                    </View>
-                </View>
             </KeyboardAvoidingView>
         </SafeAreaView>
     )
