@@ -222,8 +222,8 @@ export default function AddMember() {
                                     setPan(value);
                                 }} />
 
-                            <PhoneInput
-                                id={'phoneNum'}
+                            <PhoneInput id={'phoneNum'}
+                                isCountriesDisabled={true}
                                 label={'Phone number*'}
                                 placeholder={'9876543210'}
                                 value={phoneNum}

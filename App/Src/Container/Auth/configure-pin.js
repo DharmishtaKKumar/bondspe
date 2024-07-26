@@ -19,7 +19,7 @@ import * as LocalAuthentication from 'expo-local-authentication';
 import { Store } from '../../../Store';
 import { Service } from '../../../Service';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
-import { AuthBanner, Statusbar } from '../../Components/Banner';
+import { AuthBanner, AuthFooterBanner, Statusbar } from '../../Components/Banner';
 import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
@@ -42,7 +42,7 @@ export default function ConfigurePin(props) {
     const [apiLoading, setApiLoading] = useState(false);
     const [pinError, setPinError] = useState('');
     const [confirmPinError, setConfirmPinError] = useState('');
-    const [status, setStatus] = useState(props.route.params.signup);
+    const [flowType, setFlowType] = useState(props.route.params.flow);
     const [refreshToken, setUserRefreshToken] = useState(props.route.params.token);
     const [focusId, setFocusId] = useState('');
     const [focusconfirmPin, setFocusconfirmPin] = useState(false);
@@ -90,7 +90,6 @@ export default function ConfigurePin(props) {
     }
 
     // validation function
-
     function _validateFields() {
         if (pin.length != 4) {
             setPinError('Please enter valid PIN to proceed');
@@ -115,7 +114,6 @@ export default function ConfigurePin(props) {
         } else {
             setPin('');
         }
-
     }
 
     // handle confirm pin error
@@ -128,33 +126,12 @@ export default function ConfigurePin(props) {
         } else {
             setConfirmPin('');
         }
-
     }
-
 
     // handle navigation 
     function _handleNavigation() {
-
-        if (status == false) {
-            console.log('false');
-            navigation.navigate('forgotpin');   
-        } else {
-            console.log('login');
-            // navigation.navigate('signup');
-            // navigation.navigate('loginsignup');
-            navigation.goBack();
-        }
-
+        navigation.goBack();
     };
-
-    // async function _navigateToUnlock(refresh_token) {
-    //     // await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
-    //     navigation.replace('unlock', { 
-    //         token: refresh_token, 
-    //         isLoggedIn: true, 
-    //         is_configured_user: false
-    //     });
-    // };
 
     // API - Configure pin for the very first time 
     async function _onHandleSetPin() {
@@ -280,8 +257,8 @@ export default function ConfigurePin(props) {
                     {/* auth banner */}
                     <AuthBanner backButton={true}
                         imageurl={require("../../../Assets/images/authbanner1.png")}
-                        title={"Create your security pin"}
-                        subtitle={`Set your 4 digit pin and get started.`}
+                        title={flowType == 'RESET' ? 'Setup new PIN' : "Create PIN"}
+                        subtitle={`Set a 4 digit PIN to keep our investments safe & secure`}
                         onPress={_handleNavigation} />
 
                     {/* new pin input */}
@@ -308,15 +285,17 @@ export default function ConfigurePin(props) {
                         // onFocus={_getFocusInput}
                         onFocus={focusconfirmPin}
                         onChangeOTP={_handleConfirmPin} />
-                </ScrollView>
 
-
-                <View style={[Styles.marginBottom66, Styles.paddingHorizontal16]}>
                     {/* Continue button */}
-                    <PrimaryButton label={"Continue"}
-                        loading={apiLoading}
-                        onPress={() => _handleConfirm()} />
-                </View>
+                    <View style={[Styles.paddingHorizontal16, Styles.marginBottom24]}>
+                        <PrimaryButton label={"Continue"}
+                            loading={apiLoading}
+                            onPress={() => _handleConfirm()} />
+                    </View>
+
+                    {/* footer banner */}
+                    <AuthFooterBanner />
+                </ScrollView>
             </KeyboardAvoidingView>
         </SafeAreaView>
     )

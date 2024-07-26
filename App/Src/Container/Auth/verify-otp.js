@@ -37,22 +37,21 @@ export default function VerifyOtp(props) {
     const [otpError, setOtpError] = useState('');
     const [invalidOtp, setInvalidOtp] = useState(false)
     const [apiLoading, setApiLoading] = useState(false);
-    const [second, setSecond] = useState(0);
-    const [resend, setResend] = useState(null);
+    const [second, setSecond] = useState(30);
     const [flowType, setFlowType] = useState(props.route.params?.flow);
     const [countryCode, setCountryCode] = useState(props.route.params?.country_code ? props.route.params?.country_code : '');
     const [phone, setPhone] = useState(props.route.params?.phone ? props.route.params?.phone : '');
     const [email, setEmail] = useState(props.route.params?.email ? props.route.params?.email : '');
 
-    useEffect(() => {
-        const unsubscribe = navigation.addListener('focus', () => {
-            setFlowType(props.route.params?.flow);
-            _handleResendOtp();
-        });
+    // useEffect(() => {
+    //     const unsubscribe = navigation.addListener('focus', () => {
+    //         setFlowType(props.route.params?.flow);
+    //         _handleResendOtp();
+    //     });
 
-        // Return the function to unsubscribe from the event so it gets removed on unmount
-        return unsubscribe;
-    }, [navigation]);
+    //     // Return the function to unsubscribe from the event so it gets removed on unmount
+    //     return unsubscribe;
+    // }, [navigation]);
 
     useEffect(() => {
         setOtpError('');
@@ -61,13 +60,10 @@ export default function VerifyOtp(props) {
         }
     }, [otp])
 
-
     // Set timer
     useEffect(() => {
         if (second > 0) {
             setTimeout(() => setSecond(second - 1), 1000);
-        } else {
-            setResend('');
         }
     }, [second]);
 
@@ -111,21 +107,40 @@ export default function VerifyOtp(props) {
 
     }
 
-    // handle resend otp
-    function _handleResendOtp() {
-        setResend('RESEND');
-        setSecond(30);
-    }
-
     // handle navigation 
     function _handleNavigation() {
-        if (flowType == 'RESET') {
-            navigation.navigate('forgotpin', { phone: phone });
+        navigation.goBack();
+    };
+    
+    // API -  handle resend otp
+    async function _handleResendOtp() {
+        let is_get = false;
+        let api = 'auth/get-login-otp';
+        let token = null;
+        let params = {
+            auth_type: email != '' ? 'EMAIL' : 'MOBILE',
+            type: flowType
+        };
+
+        if (email != '') {
+            params.email = email;
         } else {
-            navigation.goBack();
+            params.country_code = countryCode;
+            params.phone_number = phone
         }
 
-    };
+        try {
+            setSecond(30);
+            let response = await Service(is_get, api, params, token);
+            console.log(api, 'response |', response, params);
+            
+            if (response.status_code == 200) {
+                Toast.show({type: 'success', text1: 'OTP resent successfully'});
+            }
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+        }
+    }
 
     // API - Verify otp
     async function _verifyOtp() {
@@ -145,7 +160,7 @@ export default function VerifyOtp(props) {
                 params.phone_number = phone;
                 params.phone_otp = otp;
             }
-        } else {                                                    // => signup flow
+        } else {                                                    // => signup flow (we wont come into this block as we are using separate screen for signup verification)
             params.country_code = countryCode;
             params.phone_number = phone;
             params.phone_otp = otp;
@@ -155,7 +170,7 @@ export default function VerifyOtp(props) {
 
         try {
             let response = await Service(get, api, params, token);
-            console.log(api, 'response |', response);
+            console.log(api, 'response |', response, params);
             if (response.status_code == 200) {
                 let refresh_token = response.data.refresh_token;
                 try {
@@ -169,7 +184,7 @@ export default function VerifyOtp(props) {
                         navigation.replace('configurePin', {
                             token: refresh_token,
                             phone: phone,
-                            signup: true
+                            flow: flowType
                         });
                     };
                     setApiLoading(false);
@@ -208,12 +223,13 @@ export default function VerifyOtp(props) {
                     {/* auth banner */}
                     <AuthBanner backButton={true}
                         imageurl={require("../../../Assets/images/authbg2.png")}
-                        title={email != 'Verify Email' ? '' : 'OTP Verification'}
+                        title={email != '' ? 'Verify Email' : 'OTP Verification'}
+                        subtitle={email != '' ? 'Enter the 4 digit OTP received on your Email ID' : 'Enter the 4 digit OTP received on your Phone number'}
                         onPress={_handleNavigation} />
 
                     <View style={[Styles.paddingHorizontal16, Styles.rowCenter]}>
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorLightBlack, Styles.flexOne]}>
-                            {email != '' ? `Enter the 4 digit OTP received on your Email ${phone != '' ? 'and Phone number' : ''}` : 'Enter the 4 digit OTP received on your mobile number'} <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24]}>{countryCode} {phone} {email}</Text>
+                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorOnyx]}>
+                            {email != '' ? email : `${countryCode} ${phone}`}
                         </Text>
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}

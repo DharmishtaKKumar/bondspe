@@ -6,7 +6,7 @@
     Version: V1.1
 */
 
-import React, { useState, useEffect, useContext, createRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { KeyboardAvoidingView, ScrollView, View, Text, TouchableOpacity, Linking, Keyboard, Platform } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from '@react-navigation/native';
@@ -27,14 +27,144 @@ export default function VerifySignupOTP(props) {
 
     // useState variable
     const [apiLoading, setApiLoading] = useState(false);
-    const [second, setSecond] = useState(0);
+    const [second, setSecond] = useState(30);
+    const [name, setName] = useState(props.route.params?.name ? props.route.params?.name : '')
     const [countryCode, setCountryCode] = useState(props.route.params?.country_code ? props.route.params?.country_code : '');
     const [phone, setPhone] = useState(props.route.params?.phone ? props.route.params?.phone : '');
     const [email, setEmail] = useState(props.route.params?.email ? props.route.params?.email : '');
+    const [emailOTP, setEmailOTP] = useState('');
+    const [emailOTPError, setEmailOTPError] = useState('');
+    const [phoneOTP, setPhoneOTP] = useState('');
+    const [phoneOTPError, setPhoneOTPError] = useState('');
+    const [focusPhoneOTP, setFocusPhoneOTP] = useState(false);
 
-    // handling back button
+    // Set timer
+    useEffect(() => {
+        if (second > 0) {
+            setTimeout(() => setSecond(second - 1), 1000);
+        }
+    }, [second]);
+
+    // Function - handling back button
     const _handleNavigation = () => {
         navigation.goBack();
+    }
+
+    // Function - handle update Email OTP
+    const _handleEmailOTP = (status, data) => {
+        setEmailOTPError('');
+        if (status == true) {
+            setEmailOTP(data);
+            if (countryCode == '+91') {
+                setFocusPhoneOTP(true);
+            }
+        } else {
+            setEmailOTP('');
+        }
+    }
+
+    // Function - handle update Phone OTP
+    const _handlePhoneOTP = (status, data) => {
+        setPhoneOTPError('');
+        if (status == true) {
+            setPhoneOTP(data);
+            setFocusPhoneOTP(false);
+        } else {
+            setPhoneOTP('');
+        }
+    }
+
+    // Function - fields validation
+    const _validateFields = () => {
+        if (emailOTP.length == 0) {
+            setEmailOTPError('Please enter the OTP received on your registered Email ID');
+            return false
+        }
+        if (emailOTP.length != 4) {
+            setEmailOTPError('Please enter a valid Email OTP');
+            return false;
+        }
+        if (countryCode == '+91') {
+            if (phoneOTP.length == 0) {
+                setPhoneOTPError('Please enter the OTP received on your registered Phone number');
+                return false
+            }
+            if (phoneOTP.length != 4) {
+                setPhoneOTPError('Please enter a valid Phone OTP');
+                return false;
+            }
+        }
+        return true;
+    }
+        
+    // API -  handle resend otp
+    async function _handleResendOtp() {
+        let get = false;
+        let api = 'auth/get-signin-otp';
+        let token = null;
+        let params = {
+            name: name,
+            country_code: countryCode,
+            phone_number: phone,
+            email: email,
+            type: 'RESEND'
+        };
+
+        try {
+            setSecond(30);
+            let response = await Service(get, api, params, token);
+            console.log(api, 'response |', response, params);
+
+            if (response.status_code == 200) {
+                Toast.show({ type: 'success', text1: 'OTP resent successfully' });
+            }
+        } catch (err) {
+            console.log(api, 'catch error |', err);
+        }
+    }
+
+    // API - verifying OTP's
+    const _handleContinue = async () => {
+        let is_valid = _validateFields();
+
+        if (is_valid) {
+            Keyboard.dismiss();
+            setApiLoading(true);
+            let is_get = false;
+            let api = 'auth/verify-otp';
+            let token = null;
+            let params = {
+                type: 'SIGNUP',
+                email: email,
+                email_otp: emailOTP
+            };
+
+            if (countryCode == '+91') {                         // => phone verification is only for indian numbers
+                params.country_code = countryCode;
+                params.phone_number = phone;
+                params.phone_otp = phoneOTP;
+            }
+
+            try {
+                let response = await Service(is_get, api, params, token);
+                console.log(api, 'response |', response, params);
+
+                if (response.status_code == 200) {
+                    let refresh_token = response.data.refresh_token;
+                    navigation.replace('configurePin', {
+                        token: refresh_token,
+                        phone: phone,
+                        flow: 'SIGNUP'
+                    });
+                } else {
+                    Toast.show({ type: 'failure', text1: response.message });
+                }
+                setApiLoading(false);
+            } catch (error) {
+                console.log(api, 'catch error |', error);
+                setApiLoading(false);
+            }
+        }
     }
 
     return (
@@ -58,12 +188,13 @@ export default function VerifySignupOTP(props) {
                     {/* auth banner */}
                     <AuthBanner backButton={true}
                         imageurl={require("../../../Assets/images/authbg2.png")}
-                        title={'signup title'}
+                        title={'Account verification'}
+                        subtitle={`Enter the 4 digit OTP received on your Email ${countryCode == '+91' ? 'and Phone number' : ''}`}
                         onPress={_handleNavigation} />
 
                     <View style={[Styles.paddingHorizontal16, Styles.rowCenter]}>
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorLightBlack, Styles.flexOne]}>
-                            {`Enter the 4 digit OTP received on your Email ${countryCode == '+91' ? 'and Phone number' : ''}`} <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24]}>{countryCode} {phone} {email}</Text>
+                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorOnyx]}>
+                            {countryCode} {phone} {email}
                         </Text>
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -75,6 +206,50 @@ export default function VerifySignupOTP(props) {
                         </TouchableOpacity>
                     </View>
 
+                    <View style={[Styles.marginTop16, Styles.marginBottom24]}>
+
+                        {/* email OTP field */}
+                        <OTPInput label={"Email OTP*"}
+                            error={emailOTPError}
+                            maxLength={4}
+                            onChangeOTP={(status, val) => _handleEmailOTP(status, val)} />
+
+                        {/* phone OTP field */}
+                        {
+                            (countryCode == '+91') && (
+                                <OTPInput label={"Phone OTP*"}
+                                    error={phoneOTPError}
+                                    maxLength={4}
+                                    onFocus={focusPhoneOTP}
+                                    onChangeOTP={_handlePhoneOTP} />
+                            )
+                        }
+
+                        <View style={[Styles.paddingHorizontal16]}>
+
+                            {/* Resend otp timer */}
+                            <View style={[Styles.rowCenter, Styles.marginBottom24]}>
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorBlack]}>
+                                    Didn't get the {countryCode == '+91' ? "OTP's" : 'OTP'}?{'  '}
+                                </Text>
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    disabled={second != 0}
+                                    onPress={() => _handleResendOtp()}>
+                                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorBlue]}>
+                                        Resend{' '}{second > 0 ? <Text style={[Styles.colorMountainMist]}>in {second} {(second > 1) ? 'seconds' : 'second'}</Text> : ''}
+                                    </Text>
+                                </TouchableOpacity>
+                            </View>
+
+                            <PrimaryButton label={"Continue"}
+                                loading={apiLoading}
+                                isDisabled={false}
+                                onPress={() => _handleContinue()} />
+                        </View>
+                    </View>
+
+                    {/* footer banner */}
+                    <AuthFooterBanner />
                 </ScrollView>
             </KeyboardAvoidingView>
         </SafeAreaView>

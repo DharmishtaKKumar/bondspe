@@ -277,18 +277,24 @@ function Login() {
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
+            <Stack.Screen name='verifyotp'
+                component={verifyOtp}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
             <Stack.Screen name='verify-signup-otp'
                 component={VerifySignupOTP}
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
-            <Stack.Screen name='unlock'
+            {/* <Stack.Screen name='unlock'
                 component={unlock}
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
-                }} />
+                }} /> */}
             <Stack.Screen name='signup'
                 component={signup}
                 options={{

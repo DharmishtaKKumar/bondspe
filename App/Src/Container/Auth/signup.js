@@ -75,10 +75,6 @@ export default function Signup(props) {
 
     // clear phone error and handle get otp
     useEffect(() => {
-        if (phone.length >= 10) {
-            Keyboard.dismiss();
-            // _handleGetOtp();
-        }
         setPhoneError('');
     }, [phone]);
 
@@ -124,24 +120,14 @@ export default function Signup(props) {
         }
         else if (!phone) {
             phoneRef.current.focus();
-            setPhoneError('Please enter a valid 10-digit phone number');
+            setPhoneError('Please enter a valid phone number');
             return false;
-        } else if (phone.length != 10) {
+        } else if (countryCode == '+91' && phone.length != 10) {
             phoneRef.current.focus();
             setPhoneError('Phone number can only be ten digits');
             return false;
         }
         return true;
-    };
-
-    // handle navigation 
-    function _handleNavigation() {
-        // if (type == 'forgotpin' || type != 'loginflow') {
-        //     navigation.navigate('loginsignup', { phone: phone });
-        // } else {
-        //     navigation.navigate('login', { phone: phone });
-        // }
-        navigation.navigate('login', { phone: phone });
     };
 
     // handle back navigation
@@ -164,9 +150,10 @@ export default function Signup(props) {
 
         try {
             let response = await Service(get, api, params, token, true);
+            console.log(api, 'response |', response, params);
 
             if (response.status_code == 200) {
-                navigation.navigate('verify-signup-otp', { country_code: countryCode, phone: phone, email: email });
+                navigation.navigate('verify-signup-otp', { country_code: countryCode, phone: phone, email: email, name: name });
             } else {
 
                 Toast.show({ type: 'failure', text1: response.message });
@@ -270,7 +257,7 @@ export default function Signup(props) {
                             returnKeyType={'done'}
                             keyboardType={'number-pad'}
                             multiline={false}
-                            maxLength={10}
+                            // maxLength={10}
                             error={phoneError}
                             onFocus={() => _onFocusAnimation('phone')}
                             onEndEditing={() => _onBlurAnimation()}

@@ -290,8 +290,8 @@ export default function UpdatePhoneModal(props) {
 
                             <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
 
-                                <PhoneInput
-                                    id={'phone'}
+                                <PhoneInput id={'phone'}
+                                    isCountriesDisabled={true}
                                     label={'Mobile number*'}
                                     placeholder={'9876543210'}
                                     value={number}

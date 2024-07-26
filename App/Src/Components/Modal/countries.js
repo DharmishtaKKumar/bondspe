@@ -20,21 +20,21 @@ export default function CountriesModal(props) {
 
     // useState variables
     const [isSearchFocused, setIsSearchFocused] = useState(false);
-    const [selectedId, setSelectedId] = useState(props.selectedId);
+    const [countryCode, setCountryCode] = useState(props.countryCode);
     const [searchQuery, setSearchQuery] = useState('');
     const [modalVisible, setModalVisible] = useState(props.show);
-    const [data, setData] = useState(props.data);
+    const [countriesList, setCountriesList] = useState(props.data);
 
     // initial set data 
     useEffect(() => {
         setModalVisible(props.show);
-        setData(props.data);
-    }, [setModalVisible]);
+        setCountriesList(props.data);
+    }, [props.show]);
 
-    // initial select id
+    // initial select country code
     useEffect(() => {
-        setSelectedId(props.selectedId);
-    }, [props.selectedId]);
+        setCountryCode(props.countryCode);
+    }, [props.countryCode]);
 
     //close modal
     const _onClose = () => {
@@ -45,6 +45,17 @@ export default function CountriesModal(props) {
     const _handleSelect = (item) => {
         props.onSelect(item);
         props.onClose();
+    }
+
+    // Function - handling countries search
+    const _handleSearch = (val) => {
+        setSearchQuery(val);
+        if (val) {
+            let filtered_list = props.data.filter((item) => item.country_name.toLowerCase().includes(val.toLowerCase()));
+            setCountriesList(filtered_list);
+        } else {
+            setCountriesList(props.data);
+        }
     }
 
     return (
@@ -93,14 +104,19 @@ export default function CountriesModal(props) {
                                 onFocus={() => setIsSearchFocused(true)}
                                 onBlur={() => setIsSearchFocused(false)}
                                 onSubmitEditing={() => searchRef.current.blur()}
-                                onChangeText={(val) => setSearchQuery(val)} />
+                                onChangeText={(val) => _handleSearch(val)} />
                         </View>
 
-                        <FlatList data={props.data}
+                        <FlatList data={countriesList}
                             vertical={true}
                             showsVerticalScrollIndicator={false}
                             keyExtractor={(item, i) => `key-${i}`}
+                            bounces={false}
+                            overScrollMode={'never'}
+                            keyboardShouldPersistTaps={true}
                             renderItem={({ item, index }) => {
+
+                                let is_selected = countryCode == item.country_code;
                                 return (
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                         style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.paddingVertical10, Styles.borderBottomWidth1, Styles.borderBottomColorGreenWhite]}
@@ -113,7 +129,7 @@ export default function CountriesModal(props) {
                                                 style={[Styles.Width32, Styles.height22, Styles.borderRadius4, , Styles.marginRight8]} />
 
                                             {/* country name */}
-                                            <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, (selectedId == index) ? Styles.colorDarkJungleGreen : Styles.colorBlack]}
+                                            <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, is_selected ? Styles.colorBlue : Styles.colorBlack]}
                                                 numberOfLines={1}>
                                                 {item.country_name}({item.country_dial_code})
                                             </Text>

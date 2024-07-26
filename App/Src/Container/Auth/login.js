@@ -87,9 +87,9 @@ export default function Login(props) {
 
     // clear phone error and handle get otp
     useEffect(() => {
-        if (phone.length >= 10) {
+        if (countryCode == '+91' && phone.length >= 10) {
             Keyboard.dismiss();
-            // _handleGetOtp();
+            _handleGetOtp();
         }
         setPhoneError('');
     }, [phone]);
@@ -124,14 +124,24 @@ export default function Login(props) {
         setCountryCode(code);
     }
 
+    // Function - updating tabs
+    const _updateTab = (index) => {
+        setCountryCode('+91');
+        setPhone('');
+        setEmail('');
+        setEmailError('');
+        setPhoneError('');
+        setTabSelected(index);
+    }
+
     // validate 
     function _validate() {
         if (tabSelected == 0) {
             if (!phone) {
                 phoneRef.current.focus();
-                setPhoneError('Please enter a valid 10-digit phone number');
+                setPhoneError('Please enter a valid phone number');
                 return false;
-            } else if (phone.length != 10) {
+            } else if (countryCode == '+91' && phone.length != 10) {
                 phoneRef.current.focus();
                 setPhoneError('Phone number can only be ten digits');
                 return false;
@@ -157,7 +167,6 @@ export default function Login(props) {
         let token = null;
         let params = {
             auth_type: tabSelected == 0 ? 'MOBILE' : 'EMAIL',
-            // type: null,
             type: 'LOGIN'
         };
 
@@ -179,7 +188,7 @@ export default function Login(props) {
                     params.phone = phone;
                     params.email = '';
                 } else {
-                    params.country_code = '+91';
+                    params.country_code = '';
                     params.phone = '';
                     params.email = email;
                 }
@@ -216,7 +225,7 @@ export default function Login(props) {
                         return (
                             <TouchableOpacity key={index}
                                 activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => setTabSelected(index)}
+                                onPress={() => _updateTab(index)}
                                 style={[Styles.rowCenter, Styles.backgroundColorWhite, Styles.padding12, Styles.borderRadius12, Styles.marginRight11, Styles.borderWidth2, is_selected ? [Styles.borderColorBlue, Styles.primaryCardShadow] : [Styles.borderColorLiteLightGrey, Styles.cardShadow]]}>
                                 <Icon name={item.icon}
                                     size={CONSTANTS.Width20}
@@ -257,7 +266,7 @@ export default function Login(props) {
                     overScrollMode={'never'}>
                     {/* auth banner */}
                     <AuthBanner type={2}
-                        imageurl={require("../../../Assets/images/authbg1.png")}
+                        imageurl={require("../../../Assets/images/login-bg.png")}
                         title={'Invest with'}
                         subtitle={'Confidence'} />
 

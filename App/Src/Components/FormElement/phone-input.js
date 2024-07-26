@@ -18,13 +18,10 @@ export default function PhoneTextInput(props) {
 
     // useState variables
     const [showModal, setShowModal] = useState(false);
-    const [selectedCountry, setSelectedCountry] = useState(0);
+    const [countryCode, setCountryCode] = useState(props.countryCode ? props.countryCode : '+91');
 
     useEffect(() => {
-        let index = COUNTRIES.findIndex((item) => item.country_code == props.countryCode);
-        if (index != -1) {
-            setSelectedCountry(index);
-        }
+        setCountryCode(props.countryCode ? props.countryCode : '+91');
     }, [props.countryCode]);
 
     // common props for text input
@@ -43,7 +40,7 @@ export default function PhoneTextInput(props) {
 
     // Function - handling country selection
     const _handleSelectCountry = (item) => {
-        setSelectedCountry(item.id);
+        setCountryCode(item.country_code);
         props.onChangeCountryCode && props.onChangeCountryCode(item.country_code);
     }
 
@@ -61,19 +58,19 @@ export default function PhoneTextInput(props) {
 
             {/* text input */}
             <View style={[Styles.row, Styles.borderWidth1, Styles.height52, Styles.borderRadius12, Styles.paddingHorizontal14, (focusId == id) ? Styles.borderColorBlue : Styles.borderColorGrey]}>
+
                 {/* country code */}
                 <View style={[Styles.row, Styles.alignItemsCenter]}>
                     <TouchableOpacity style={[Styles.row, Styles.alignItemsCenter]}
                         disabled={props.isCountriesDisabled && props.isCountriesDisabled}
                         onPress={() => _toggleCountriesModal(true)}>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize16, Styles.lineHeight24, Styles.colorMirage, Styles.paddingRight4]}>
-                            {COUNTRIES[selectedCountry].country_code}
+                            {countryCode}
                         </Text>
                         <Icon name={'chevron-down'}
                             size={CONSTANTS.Width20}
                             color={COLORS.DARK_JUNGLE_GREEN} />
                     </TouchableOpacity>
-                    {/* <View style={[Styles.height24, Styles.backgroundColorLevenderGrey, Styles.width1]} /> */}
                 </View>
 
                 <View style={[Styles.flexOne, Styles.height52]}>
@@ -90,7 +87,7 @@ export default function PhoneTextInput(props) {
                         autoComplete='off'
                         autoCompleteType='off'
                         autoFocus={false}
-                        maxLength={10}
+                        maxLength={countryCode == '+91' ? 10 : undefined}
                         onChangeText={onChangeText}
                         onSubmitEditing={onSubmitEditing}
                         selectionColor={COLORS.LAVENDER_GREY}
@@ -135,7 +132,7 @@ export default function PhoneTextInput(props) {
                 (showModal) &&
                 <CountriesModal show={showModal}
                     data={COUNTRIES}
-                    selectedId={selectedCountry}
+                    countryCode={countryCode}
                     onClose={() => _toggleCountriesModal(false)}
                     onSelect={_handleSelectCountry} />
             }
