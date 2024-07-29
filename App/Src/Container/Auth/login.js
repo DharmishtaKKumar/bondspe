@@ -122,6 +122,7 @@ export default function Login(props) {
     // Function - handling country selection
     const _handleCountryCode = (code) => {
         setCountryCode(code);
+        setPhone('');
     }
 
     // Function - updating tabs
@@ -335,7 +336,7 @@ export default function Login(props) {
                             isDisabled={false}
                             onPress={() => _handleGetOtp()} />
 
-                        <View style={[Styles.rowCenter, Styles.marginVertical24]}>
+                        {/* <View style={[Styles.rowCenter, Styles.marginVertical24]}>
                             <LinearGradient colors={['#FFFFFF', '#C4C6C8']}
                                 useAngle={true}
                                 style={[Styles.marginRight11, Styles.flexOne, Styles.height1]} />
@@ -346,12 +347,13 @@ export default function Login(props) {
                             <LinearGradient colors={['#C4C6C8', '#FFFFFF']}
                                 useAngle={true}
                                 style={[Styles.marginLeft12, Styles.flexOne, Styles.height1]} />
-                        </View>
+                        </View> */}
 
-                        {/* footer banner */}
-                        <AuthFooterBanner />
                     </View>
                 </ScrollView>
+
+                {/* footer banner */}
+                <AuthFooterBanner />
             </KeyboardAvoidingView>
         </SafeAreaView>
     )

@@ -36,6 +36,7 @@ export default function AuthFooterBanner(props) {
             <View style={[Styles.rowCenter, Styles.justifyCenter, Styles.marginTop4, Styles.marginBottom16]}>
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     onPress={() => _openLink(TERMS_LINK)}
+                    hitSlop={{ top: 20, bottom: 20 }}
                     style={[Styles.marginRight8]}>
                     <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight12, Styles.colorBlackCow, Styles.underLine]}>
                         Terms of services
@@ -43,6 +44,7 @@ export default function AuthFooterBanner(props) {
                 </TouchableOpacity>
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     onPress={() => _openLink(PRIVACY_LINK)}
+                    hitSlop={{ top: 20, bottom: 20 }}
                     style={[Styles.marginRight8]}>
                     <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight12, Styles.colorBlackCow, Styles.underLine]}>
                         Privacy Policy

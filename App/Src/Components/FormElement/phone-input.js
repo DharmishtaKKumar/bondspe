@@ -25,7 +25,7 @@ export default function PhoneTextInput(props) {
     }, [props.countryCode]);
 
     // common props for text input
-    let { id, label, value, placeholder, onChangeText, onSubmitEditing, editable, returnKeyType, keyboardType, onFocus = () => { }, onBlur = () => { }, selectionColor, error, focusId, inputRef, inputButton, buttonType, disableButton } = { ...props };
+    let { id, label, value, placeholder, onChangeText, onSubmitEditing, editable, returnKeyType, keyboardType, onFocus, onBlur, selectionColor, error, focusId, inputRef, inputButton, buttonType, disableButton } = { ...props };
 
     // handle send otp
     function _handleSendOtp() {
@@ -94,7 +94,7 @@ export default function PhoneTextInput(props) {
                         placeholderTextColor={COLORS.LAVENDER_GREY}
                         cursorColor={COLORS.BLACK}
                         onFocus={() => onFocus(id)}
-                        onBlur={onBlur()}
+                        onBlur={() => onBlur()}
                     />
                 </View>
 

@@ -305,7 +305,7 @@ export default function UpdatePhoneModal(props) {
                                     maxLength={10}
                                     error={numberError}
                                     onFocus={() => _onFocusAnimation('phone')}
-                                    onEndEditing={() => _onBlurAnimation()}
+                                    onBlur={() => _onBlurAnimation()}
                                     // onSubmitEditing={_handleGetOtp}
                                     inputButton={(number.length == 10) && true}
                                     disableButton={validNumber || second > 0}

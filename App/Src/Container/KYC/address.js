@@ -1083,7 +1083,7 @@ export default function Address(props) {
 
                                 {
                                     (indianTaxPayer == false) &&
-                                    <Dropdown label={'Nationality*'}
+                                    <Dropdown label={'Country*'}
                                         type={'country'}
                                         data={countryData}
                                         placeholder={'Select'}

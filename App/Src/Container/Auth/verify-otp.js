@@ -73,7 +73,6 @@ export default function VerifyOtp(props) {
         let valid = _validateFields();
 
         if (valid == true) {
-            setOtp([]);
             Keyboard.dismiss();
             setApiLoading(true);
             _verifyOtp();
@@ -99,12 +98,12 @@ export default function VerifyOtp(props) {
     // handle update OTP
     const _handleUpdateOtp = (status, data) => {
         setOtpError('');
-        if (status == true) {
-            setOtp(data);
-        } else {
-            setOtp('')
-        }
-
+        setOtp(data);
+        // if (status == true) {
+        // } else {
+            // setOtp('')
+        // }
+        setInvalidOtp(false);
     }
 
     // handle navigation 
@@ -190,10 +189,14 @@ export default function VerifyOtp(props) {
                     setApiLoading(false);
                 } catch (err) {
                     Toast.show({ type: 'failure', text1: err });
+                    setInvalidOtp(true);
+                    setOtp('');
                     setApiLoading(false);
                 }
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
+                setInvalidOtp(true);
+                setOtp('');
                 setApiLoading(false);
             }
         } catch (err) {

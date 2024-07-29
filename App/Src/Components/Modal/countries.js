@@ -91,7 +91,7 @@ export default function CountriesModal(props) {
                                 size={CONSTANTS.Width16}
                                 color={'#797979'} />
 
-                            <TextInput style={[Styles.flexOne, Styles.marginLeft8, Styles.height40, Styles.fontSize12, Styles.poppinsRegular, Styles.colorBlack]}
+                            <TextInput style={[Styles.flexOne, Styles.height40, Styles.marginLeft8, Styles.fontSize12, Styles.poppinsRegular, Styles.colorBlack]}
                                 allowFontScaling={false}
                                 value={searchQuery}
                                 ref={searchRef}

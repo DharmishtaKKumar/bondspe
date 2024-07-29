@@ -37,6 +37,8 @@ export default function VerifySignupOTP(props) {
     const [phoneOTP, setPhoneOTP] = useState('');
     const [phoneOTPError, setPhoneOTPError] = useState('');
     const [focusPhoneOTP, setFocusPhoneOTP] = useState(false);
+    const [invalidEmailOTP, setInvalidEmailOTP] = useState(false);
+    const [invalidPhoneOTP, setInvalidPhoneOTP] = useState(false);
 
     // Set timer
     useEffect(() => {
@@ -53,25 +55,27 @@ export default function VerifySignupOTP(props) {
     // Function - handle update Email OTP
     const _handleEmailOTP = (status, data) => {
         setEmailOTPError('');
+        setEmailOTP(data);
         if (status == true) {
-            setEmailOTP(data);
             if (countryCode == '+91') {
                 setFocusPhoneOTP(true);
             }
         } else {
-            setEmailOTP('');
+            // setEmailOTP('');
         }
+        setInvalidEmailOTP(false);
     }
 
     // Function - handle update Phone OTP
     const _handlePhoneOTP = (status, data) => {
         setPhoneOTPError('');
+        setPhoneOTP(data);
         if (status == true) {
-            setPhoneOTP(data);
             setFocusPhoneOTP(false);
         } else {
-            setPhoneOTP('');
+            // setPhoneOTP('');
         }
+        setInvalidPhoneOTP(false);
     }
 
     // Function - fields validation
@@ -158,6 +162,10 @@ export default function VerifySignupOTP(props) {
                     });
                 } else {
                     Toast.show({ type: 'failure', text1: response.message });
+                    setInvalidEmailOTP(true);
+                    setEmailOTP('');
+                    setInvalidPhoneOTP(true);
+                    setPhoneOTP('');
                 }
                 setApiLoading(false);
             } catch (error) {
@@ -212,6 +220,7 @@ export default function VerifySignupOTP(props) {
                         <OTPInput label={"Email OTP*"}
                             error={emailOTPError}
                             maxLength={4}
+                            pinInvalid={invalidEmailOTP}
                             onChangeOTP={(status, val) => _handleEmailOTP(status, val)} />
 
                         {/* phone OTP field */}
@@ -221,6 +230,7 @@ export default function VerifySignupOTP(props) {
                                     error={phoneOTPError}
                                     maxLength={4}
                                     onFocus={focusPhoneOTP}
+                                    pinInvalid={invalidPhoneOTP}
                                     onChangeOTP={_handlePhoneOTP} />
                             )
                         }

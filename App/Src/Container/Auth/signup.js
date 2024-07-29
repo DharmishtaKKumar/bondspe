@@ -91,6 +91,7 @@ export default function Signup(props) {
     // Function - handling country selection
     const _handleCountryCode = (code) => {
         setCountryCode(code);
+        setPhone('');
     }
 
     // handle otp
@@ -193,7 +194,7 @@ export default function Signup(props) {
                     overScrollMode={'never'}>
 
                     {/* auth banner */}
-                    <AuthBanner backButton={(loginFlow) ? true : false}
+                    <AuthBanner backButton={true}
                         imageurl={require("../../../Assets/images/authbanner1.png")}
                         title={"Welcome"}
                         subtitle={`Start your wealth creation journey by creating your account`}
@@ -260,7 +261,7 @@ export default function Signup(props) {
                             // maxLength={10}
                             error={phoneError}
                             onFocus={() => _onFocusAnimation('phone')}
-                            onEndEditing={() => _onBlurAnimation()}
+                            onBlur={() => _onBlurAnimation()}
                             onChangeCountryCode={_handleCountryCode}
                             onSubmitEditing={() => Keyboard.dismiss()}
                             onChangeText={(value) => {

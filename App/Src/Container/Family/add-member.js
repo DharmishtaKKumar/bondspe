@@ -237,7 +237,7 @@ export default function AddMember() {
                                 maxLength={10}
                                 error={phoneNumError}
                                 onFocus={() => _onFocusAnimation('phoneNum')}
-                                onEndEditing={() => _onBlurAnimation()}
+                                onBlur={() => _onBlurAnimation()}
                                 onSubmitEditing={() => Keyboard.dismiss()}
                                 onChangeText={(value) => {
                                     setPhoneNum(value);
