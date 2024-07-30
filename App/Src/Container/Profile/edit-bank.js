@@ -269,7 +269,7 @@ export default function EditBank(props) {
         let get = false;
         let api = 'profile/bank/update';
         let params = {
-            account_number: Number(accountNo),
+            account_number: accountNo,
             account_holder_name: name,
             account_type: accountType,
             ifsc: ifsc,
@@ -277,7 +277,8 @@ export default function EditBank(props) {
         }
         try {
             let response = await Service(get, api, params);
-            // console.log('profile/bank/update responsee.....', JSON.stringify(response), params, response.data.mandate_url);
+            console.log(api, 'response |', response, params);
+
             if (response.status_code == 200) {
                 if (response.data.mandate_url != null) {
                     Toast.show({ type: 'success', text1: 'Bank updated successfully. Creating mandate' });
