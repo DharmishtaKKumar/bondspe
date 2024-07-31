@@ -66,7 +66,7 @@ export default function CountriesModal(props) {
             onRequestClose={() => _onClose()}>
 
             <KeyboardAvoidingView style={[Styles.flexOne]}
-                behavior={Platform.OS == 'ios' ? null : 'height'}>
+                behavior={Platform.OS == 'ios' ? 'padding' : null}>
 
                 {/* name of the  dropdown and list*/}
                 <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.alignItemsCenter, Styles.backgroundColorBlur]}>
