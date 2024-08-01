@@ -341,7 +341,7 @@ export default function Login(props) {
                                     keyboardType={'email-address'}
                                     secureTextEntry={false}
                                     autoCompleteType={'off'}
-                                    autoCapitalize= {false}
+                                    // autoCapitalize= {false}
                                     selectionColor={COLORS.GREY}
                                     error={emailError}
                                     onFocus={() => _onFocusAnimation('email')}
