@@ -85,10 +85,10 @@ export default function VerifyOtp(props) {
 
     function _validateFields() {
         if (otp.length == 0) {
-            setOtpError('Please enter the OTP received on your registered phone number');
+            setOtpError(email != '' ? 'Please enter the OTP received on your registered Email' : 'Please enter the OTP received on your registered phone number');
             return false;
         }
-        if (otp.length > 1 && otp.length != 4) {
+        if (otp.length != 4) {
             setOtpError('Please enter a valid OTP')
             return false;
         }
@@ -101,7 +101,7 @@ export default function VerifyOtp(props) {
         setOtp(data);
         // if (status == true) {
         // } else {
-            // setOtp('')
+        // setOtp('')
         // }
         setInvalidOtp(false);
     }
@@ -110,7 +110,7 @@ export default function VerifyOtp(props) {
     function _handleNavigation() {
         navigation.goBack();
     };
-    
+
     // API -  handle resend otp
     async function _handleResendOtp() {
         let is_get = false;
@@ -132,9 +132,9 @@ export default function VerifyOtp(props) {
             setSecond(30);
             let response = await Service(is_get, api, params, token);
             console.log(api, 'response |', response, params);
-            
+
             if (response.status_code == 200) {
-                Toast.show({type: 'success', text1: 'OTP resent successfully'});
+                Toast.show({ type: 'success', text1: 'OTP resent successfully' });
             }
         } catch (error) {
             console.log(api, 'catch error |', error);
@@ -275,10 +275,12 @@ export default function VerifyOtp(props) {
                                 onPress={() => _handleConfirm()} />
                         </View>
                     </View>
-                </ScrollView>
 
-                {/* footer banner */}
-                <AuthFooterBanner />
+                    {/* footer banner */}
+                    <View style={[Styles.marginTop70]}>
+                        <AuthFooterBanner />
+                    </View>
+                </ScrollView>
             </KeyboardAvoidingView>
         </SafeAreaView>
     )

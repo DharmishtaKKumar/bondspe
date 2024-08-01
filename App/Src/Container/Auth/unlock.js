@@ -317,10 +317,10 @@ export default function Unlock(props) {
                                         </Text>
                                     </TouchableOpacity>
 
-                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter, Styles.marginLeft8]}
+                                    {/* <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter, Styles.marginLeft8]}
                                         onPress= {()=> Linking.openURL('https://indexfundssahihai.com/contact-us')}>
                                         Need help
-                                    </Text>
+                                    </Text> */}
                                 </View>
 
                                 {/* Continue button */}

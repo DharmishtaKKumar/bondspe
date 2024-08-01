@@ -2,7 +2,7 @@
 /* File : login.js
  * Description : login screen for the app
  *  Author URI : https://evoqins.com
- * Integrations :@react-navigation/native,react-native-splash-screen,react-native-toast-message
+ * Integrations :@react-navigation/native, react-native-splash-screen, react-native-toast-message, react-native-linear-gradient
  * version : v1.1
 */
 
@@ -13,16 +13,17 @@ import SafeAreaView from 'react-native-safe-area-view';
 import SplashScreen from 'react-native-splash-screen';
 import Toast from 'react-native-toast-message';
 import NetInfo from '@react-native-community/netinfo';
+import LinearGradient from 'react-native-linear-gradient';
 
 // manual import
 import { Service } from '../../../Service';
 import { AuthBanner, AuthFooterBanner, Statusbar } from '../../Components/Banner';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { CustomTextInput, PhoneInput } from '../../Components/FormElement';
-import { EmailButton, PrimaryButton } from '../../Components/Button';
-import { toastConfig } from "../../../Navigator/route";
-import LinearGradient from 'react-native-linear-gradient';
+import { EmailButton, AppleLoginButton, PrimaryButton } from '../../Components/Button';
+
 import COLOUR from '../../../Theme/colors';
+import { toastConfig } from "../../../Navigator/route";
 
 // tabs data
 const TABS = [
@@ -91,7 +92,7 @@ export default function Login(props) {
     useEffect(() => {
         if (countryCode == '+91' && phone.length >= 10) {
             Keyboard.dismiss();
-            _handleGetOtp();
+            // _handleGetOtp();
         }
         setPhoneError('');
     }, [phone]);
@@ -142,6 +143,11 @@ export default function Login(props) {
 
     const _handleEmail = (data) => {
         console.log('email handle', data);
+    }
+    
+    // Function - receive data from apple login
+    const _receiveData = (data) => {
+        //
     }
 
     // validate 
@@ -291,7 +297,7 @@ export default function Login(props) {
                                 Login or signup with
                             </Text>
 
-                            <LinearGradient colors={['#C4C6C8', '#FFFFFF']}
+                            <LinearGradient colors={['#C4C6C8', '#FFFFFF']} 
                                 useAngle={true}
                                 style={[Styles.marginLeft10, Styles.flexOne, Styles.height1]} />
                         </View>
@@ -335,6 +341,7 @@ export default function Login(props) {
                                     keyboardType={'email-address'}
                                     secureTextEntry={false}
                                     autoCompleteType={'off'}
+                                    autoCapitalize= {false}
                                     selectionColor={COLORS.GREY}
                                     error={emailError}
                                     onFocus={() => _onFocusAnimation('email')}
@@ -347,13 +354,11 @@ export default function Login(props) {
                             )
                         }
 
+                        {/*  primary button */}
                         <PrimaryButton label={"Get OTP"}
                             loading={apiLoading}
                             isDisabled={false}
                             onPress={() => _handleGetOtp()} />
-
-
-
 
                         <View style={[Styles.rowCenter, Styles.marginVertical24]}>
                             <LinearGradient colors={[COLOUR.WHITE, COLOUR.LAVENDER_LIGHTGREY]}
@@ -370,12 +375,16 @@ export default function Login(props) {
 
                         <View style={[Styles.rowCenter, Styles.justifyCenter]}>
                             <EmailButton onSelect={_handleEmail} />
+                            {/* <EmailButton onSelect={_handleEmail} /> */}
+                            <AppleLoginButton onSelect={_receiveData()} />
                         </View>
                     </View>
-                </ScrollView>
 
-                {/* footer banner */}
-                <AuthFooterBanner />
+                    {/* footer banner */}
+                    <View style={[Styles.marginTop32]}>
+                        <AuthFooterBanner />
+                    </View>
+                </ScrollView>
             </KeyboardAvoidingView>
         </SafeAreaView>
     )
