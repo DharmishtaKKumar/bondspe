@@ -58,15 +58,16 @@ export default function AboutUs() {
 
     async function _handleFeedback() {
         let url = 'mailto:feedbacks@indexfundsahai.com';
-        try {
-            let supported = await Linking.canOpenURL(url);
-            console.log('supported |', supported);
-            if (supported == true) {
-                await Linking.openURL(url);
-            }
-        } catch (error) {
-            console.log('error |', error);
-        }
+        await Linking.openURL(url);
+        // try {
+        //     let supported = await Linking.canOpenURL(url);
+        //     console.log('supported |', supported);
+        //     if (supported == true) {
+        //         await Linking.openURL(url);
+        //     }
+        // } catch (error) {
+        //     console.log('error |', error);
+        // }
     }
 
     return (

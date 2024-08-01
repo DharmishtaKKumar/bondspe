@@ -30,10 +30,10 @@ const PORTFOLIO_FILTER = [
         id: 1,
         name: 'Your Investment'
     },
-    {
-        id: 2,
-        name: 'External Investment'
-    },
+    // {
+    //     id: 2,
+    //     name: 'External Investment'
+    // },
 ];
 
 
