@@ -23,6 +23,7 @@ import { OneSignal } from 'react-native-onesignal';
 import Config from 'react-native-config';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import crashlytics from '@react-native-firebase/crashlytics';
+import { appleAuth } from '@invertase/react-native-apple-authentication';
 
 // manual import
 import { Home, Goals } from '../Src/Container/Home';
@@ -921,6 +922,13 @@ export default function App() {
 
     useEffect(() => {
         _getUpdateStatus();
+
+        if (Platform.OS == 'ios') {
+            return appleAuth.onCredentialRevoked(async () => {
+                console.log('If this function executes, User Credentials have been Revoked');
+                //TODO:- needs to clear storage and logout the user here
+            });
+        }
     }, []);
 
     useEffect(() => {

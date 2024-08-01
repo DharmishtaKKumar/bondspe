@@ -2,7 +2,7 @@
 /* File : login.js
  * Description : login screen for the app
  *  Author URI : https://evoqins.com
- * Integrations :@react-navigation/native,react-native-splash-screen,react-native-toast-message
+ * Integrations :@react-navigation/native, react-native-splash-screen, react-native-toast-message, react-native-linear-gradient
  * version : v1.1
 */
 
@@ -13,15 +13,15 @@ import SafeAreaView from 'react-native-safe-area-view';
 import SplashScreen from 'react-native-splash-screen';
 import Toast from 'react-native-toast-message';
 import NetInfo from '@react-native-community/netinfo';
+import LinearGradient from 'react-native-linear-gradient';
 
 // manual import
 import { Service } from '../../../Service';
 import { AuthBanner, AuthFooterBanner, Statusbar } from '../../Components/Banner';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { CustomTextInput, PhoneInput } from '../../Components/FormElement';
-import { PrimaryButton } from '../../Components/Button';
+import { AppleLoginButton, PrimaryButton } from '../../Components/Button';
 import { toastConfig } from "../../../Navigator/route";
-import LinearGradient from 'react-native-linear-gradient';
 
 // tabs data
 const TABS = [
@@ -133,6 +133,11 @@ export default function Login(props) {
         setEmailError('');
         setPhoneError('');
         setTabSelected(index);
+    }
+
+    // Function - receive data from apple login
+    const _receiveData = (data) => {
+        //
     }
 
     // validate 
@@ -336,7 +341,7 @@ export default function Login(props) {
                             isDisabled={false}
                             onPress={() => _handleGetOtp()} />
 
-                        {/* <View style={[Styles.rowCenter, Styles.marginVertical24]}>
+                        <View style={[Styles.rowCenter, Styles.marginVertical24]}>
                             <LinearGradient colors={['#FFFFFF', '#C4C6C8']}
                                 useAngle={true}
                                 style={[Styles.marginRight11, Styles.flexOne, Styles.height1]} />
@@ -347,8 +352,12 @@ export default function Login(props) {
                             <LinearGradient colors={['#C4C6C8', '#FFFFFF']}
                                 useAngle={true}
                                 style={[Styles.marginLeft12, Styles.flexOne, Styles.height1]} />
-                        </View> */}
+                        </View>
 
+                        <View style={[Styles.rowCenter, Styles.justifyCenter]}>
+                            {/* <EmailButton onSelect={_handleEmail} /> */}
+                            <AppleLoginButton onSelect={_receiveData()} />
+                        </View>
                     </View>
 
                     {/* footer banner */}

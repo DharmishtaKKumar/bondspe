@@ -23,7 +23,7 @@
 		61827A010AA848467FA2024E /* libPods-IndexFundsSahiHai.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 94D916CAB691659F075EA3BE /* libPods-IndexFundsSahiHai.a */; };
 		7D532B101CE693914AD46D96 /* libPods-IndexFundsSahiHai-IndexFundsSahiHaiTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 59E95EAAADBE2B51757B2C0D /* libPods-IndexFundsSahiHai-IndexFundsSahiHaiTests.a */; };
 		7DB02667DB3A65CA44416621 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F0FD897512A727CB23BA382 /* ExpoModulesProvider.swift */; };
-		97E1C0462BA3139C0078D8A5 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 97E1C0452BA3139B0078D8A5 /* GoogleService-Info.plist */; };
+		BF9ABC782C5B89D00058B4E4 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = BF9ABC772C5B89D00058B4E4 /* GoogleService-Info.plist */; };
 		BFFC729F2BDF9B2100E164BF /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFFC729E2BDF9B2100E164BF /* NotificationService.swift */; };
 		BFFC72A32BDF9B2100E164BF /* OneSignalNotificationServiceExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BFFC729C2BDF9B2100E164BF /* OneSignalNotificationServiceExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		F29AA4502BC92E7B0070E339 /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = F29AA4492BC92E7B0070E339 /* AppDelegate.mm */; };
@@ -118,7 +118,7 @@
 		97A5FA7F2BAAE41E0081F3C5 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		97A5FA812BAAE41E0081F3C5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		97A5FA892BAAE5230081F3C5 /* OneSignalNotificationServiceExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OneSignalNotificationServiceExtension.entitlements; sourceTree = "<group>"; };
-		97E1C0452BA3139B0078D8A5 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		BF9ABC772C5B89D00058B4E4 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		BFFC729C2BDF9B2100E164BF /* OneSignalNotificationServiceExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OneSignalNotificationServiceExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		BFFC729E2BDF9B2100E164BF /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		BFFC72A02BDF9B2100E164BF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -234,8 +234,8 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				BF9ABC772C5B89D00058B4E4 /* GoogleService-Info.plist */,
 				F29AA45C2BC92E9D0070E339 /* IndexFundSahiHai */,
-				97E1C0452BA3139B0078D8A5 /* GoogleService-Info.plist */,
 				35EAD5822B048A56000193D8 /* fonts */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				00E356EF1AD99517003FC87E /* IndexFundsSahiHaiTests */,
@@ -464,6 +464,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BF9ABC782C5B89D00058B4E4 /* GoogleService-Info.plist in Resources */,
 				35EAD58F2B048A57000193D8 /* Inter-Medium.ttf in Resources */,
 				35EAD58E2B048A57000193D8 /* icomoon.ttf in Resources */,
 				35EAD5942B048A57000193D8 /* Poppins-Regular.ttf in Resources */,
@@ -476,7 +477,6 @@
 				35EAD5932B048A57000193D8 /* Inter-Regular.ttf in Resources */,
 				35EAD5972B048A57000193D8 /* Poppins-SemiBold.ttf in Resources */,
 				35EAD5952B048A57000193D8 /* Italic-Regular.ttf in Resources */,
-				97E1C0462BA3139C0078D8A5 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -968,7 +968,10 @@
 					"-DFOLLY_USE_LIBCPP=1",
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 				);
-				OTHER_LDFLAGS = "$(inherited)  ";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
@@ -1036,7 +1039,10 @@
 					"-DFOLLY_USE_LIBCPP=1",
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 				);
-				OTHER_LDFLAGS = "$(inherited)  ";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;

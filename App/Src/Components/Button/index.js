@@ -1,6 +1,3 @@
-
-
-
 /* 
     File: index.js
     Description:  index file for button 
@@ -11,5 +8,6 @@
 
 import PrimaryButton from "./primary";
 import SecondaryButton from "./secondary";
+import AppleLoginButton from "./apple-login";
 
-export { PrimaryButton, SecondaryButton }
+export { PrimaryButton, SecondaryButton, AppleLoginButton }
