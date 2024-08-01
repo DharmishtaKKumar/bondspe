@@ -18,7 +18,7 @@ import { GoogleSignin, statusCodes } from "@react-native-google-signin/google-si
 export default memo(EmailButton);
 function EmailButton(props) {
 
-    async function _handleOnpress() {
+    async function _handleOnPress() {
         GoogleSignin.configure({
             offlineAccess: true,
             webClientId: "624755345286-45pn3lnuv86desflig8a5eq21dt081iv.apps.googleusercontent.com",
@@ -54,9 +54,11 @@ function EmailButton(props) {
     return (
         <View>
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                onPress={() => _handleOnpress()}>
+                onPress={() => _handleOnPress()}
+                style={[Styles.primaryCardShadow]}>
                 <Image source={require("../../../Assets/images/google_email.png")}
-                    style={[Styles.heightWidth44, Styles.primaryCardShadow]} />
+                    resizeMode={'contain'}
+                    style={[Styles.heightWidth44]} />
             </TouchableOpacity>
         </View>
     )

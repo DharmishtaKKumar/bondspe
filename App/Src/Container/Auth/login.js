@@ -141,10 +141,11 @@ export default function Login(props) {
         setTabSelected(index);
     }
 
-    const _handleEmail = (data) => {
+    //handling the email data
+    const _receiveEmailData = (data) => {
         console.log('email handle', data);
     }
-    
+
     // Function - receive data from apple login
     const _receiveData = (data) => {
         //
@@ -297,7 +298,7 @@ export default function Login(props) {
                                 Login or signup with
                             </Text>
 
-                            <LinearGradient colors={['#C4C6C8', '#FFFFFF']} 
+                            <LinearGradient colors={[COLOUR.LAVENDER_LIGHTGREY, COLOUR.WHITE]}
                                 useAngle={true}
                                 style={[Styles.marginLeft10, Styles.flexOne, Styles.height1]} />
                         </View>
@@ -341,7 +342,7 @@ export default function Login(props) {
                                     keyboardType={'email-address'}
                                     secureTextEntry={false}
                                     autoCompleteType={'off'}
-                                    autoCapitalize= {false}
+                                    // autoCapitalize= {false}
                                     selectionColor={COLORS.GREY}
                                     error={emailError}
                                     onFocus={() => _onFocusAnimation('email')}
@@ -374,14 +375,16 @@ export default function Login(props) {
                         </View>
 
                         <View style={[Styles.rowCenter, Styles.justifyCenter]}>
-                            <EmailButton onSelect={_handleEmail} />
-                            {/* <EmailButton onSelect={_handleEmail} /> */}
+                            {/* handle gmail button */}
+                            <EmailButton onSelect={_receiveEmailData} />
+
+                            {/* handle apple button */}
                             <AppleLoginButton onSelect={_receiveData()} />
                         </View>
                     </View>
 
                     {/* footer banner */}
-                    <View style={[Styles.marginTop32]}>
+                    <View style={[Styles.marginTop36]}>
                         <AuthFooterBanner />
                     </View>
                 </ScrollView>

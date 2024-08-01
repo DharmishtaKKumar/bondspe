@@ -895,6 +895,9 @@ export default StyleSheet.create({
 	marginTop32: {
 		...BASE.marginTop32
 	},
+	marginTop36: {
+		...BASE.marginTop36
+	},
 	marginTop39: {
 		...BASE.marginTop39
 	},

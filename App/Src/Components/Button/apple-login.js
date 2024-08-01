@@ -93,10 +93,10 @@ export default function AppleLoginButton(props) {
                 (IS_SUPPORTED == true) && (
                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                         onPress={() => onAppleButtonPress()}
-                        style={[Styles.heightWidth44, Styles.center, Styles.backgroundColorWhite, Styles.borderRadius12, Styles.borderWidth2, Styles.borderColorLiteLightGrey, Styles.marginLeft24, Styles.primaryCardShadow]}>
-                        <Image source={require('../../../Assets/images/apple-icon.png')}
+                        style={[Styles.marginLeft24, Styles.primaryCardShadow]}>
+                        <Image source={require('../../../Assets/images/apple.png')}
                             resizeMode={'contain'}
-                            style={[Styles.heightWidth20]} />
+                            style={[Styles.heightWidth44]} />
                     </TouchableOpacity>
                 )
             }
