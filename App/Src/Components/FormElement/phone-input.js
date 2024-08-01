@@ -69,12 +69,12 @@ export default function PhoneTextInput(props) {
                         </Text>
                         <Icon name={'chevron-down'}
                             size={CONSTANTS.Width20}
-                            color={COLORS.DARK_JUNGLE_GREEN} />
+                            color={COLORS.BLACK_COW} />
                     </TouchableOpacity>
                 </View>
 
                 <View style={[Styles.flexOne, Styles.height52]}>
-                    <TextInput style={[Styles.flexOne, Styles.poppinsRegular, Styles.fontSize14, Styles.colorBlack, Styles.paddingLeft12, Styles.alignItemsCenter, Styles.height48, { lineHeight: 20 }]}
+                    <TextInput style={[Styles.flexOne, Styles.poppinsRegular, Styles.fontSize16, Styles.colorBlack, Styles.paddingLeft12, Styles.alignItemsCenter, Styles.height48,]}
                         placeholder={placeholder}
                         autoCorrect={false}
                         spellCheck={false}
