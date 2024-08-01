@@ -81,7 +81,7 @@ export default function VerifySignupOTP(props) {
     // Function - fields validation
     const _validateFields = () => {
         if (emailOTP.length == 0) {
-            setEmailOTPError('Please enter the OTP received on your registered Email ID');
+            setEmailOTPError('Please enter the OTP received on your registered Email');
             return false
         }
         if (emailOTP.length != 4) {

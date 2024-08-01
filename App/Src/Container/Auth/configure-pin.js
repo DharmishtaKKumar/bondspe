@@ -288,7 +288,7 @@ export default function ConfigurePin(props) {
 
                     {/* Continue button */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginBottom24]}>
-                        <PrimaryButton label={"Continue"}
+                        <PrimaryButton label={"Get started"}
                             loading={apiLoading}
                             onPress={() => _handleConfirm()} />
                     </View>

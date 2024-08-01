@@ -89,7 +89,7 @@ export default function Login(props) {
     useEffect(() => {
         if (countryCode == '+91' && phone.length >= 10) {
             Keyboard.dismiss();
-            _handleGetOtp();
+            // _handleGetOtp();
         }
         setPhoneError('');
     }, [phone]);
@@ -350,10 +350,12 @@ export default function Login(props) {
                         </View> */}
 
                     </View>
-                </ScrollView>
 
-                {/* footer banner */}
-                <AuthFooterBanner />
+                    {/* footer banner */}
+                    <View style={[Styles.marginTop32]}>
+                        <AuthFooterBanner />
+                    </View>
+                </ScrollView>
             </KeyboardAvoidingView>
         </SafeAreaView>
     )

@@ -51,7 +51,8 @@ export default function ForgotPin(props) {
     // clear phone error and handle get otp
     useEffect(() => {
         if (countryCode == '+91' && phone.length >= 10) {
-            _handleGetOtp();
+            Keyboard.dismiss();
+            // _handleGetOtp();
         }
         setPhoneError('');
     }, [phone]);
@@ -225,7 +226,7 @@ export default function ForgotPin(props) {
                         subtitle={`Enter your Phone number or Email to reset PIN`}
                         onPress={_handleNavigation} />
 
-                    <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
+                    <View style={[Styles.paddingHorizontal16, Styles.marginTop16, Styles.flexOne]}>
 
                         {/* phone and email tabs */}
                         <Tabs />
@@ -278,20 +279,18 @@ export default function ForgotPin(props) {
                             )
                         }
 
-
                         {/* get otp button */}
                         <PrimaryButton label={"Continue"}
                             loading={apiLoading}
                             isDisabled={false}
                             onPress={() => _handleGetOtp()} />
                     </View>
+
+                    {/* footer banner */}
+                    <View style={[Styles.paddingHorizontal16, Styles.justifyFlexEnd]}>
+                        <AuthFooterBanner />
+                    </View>
                 </ScrollView>
-
-
-                {/* footer banner */}
-                <View style={[Styles.paddingHorizontal16]}>
-                    <AuthFooterBanner />
-                </View>
             </KeyboardAvoidingView>
         </SafeAreaView>
     )
