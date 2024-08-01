@@ -12,7 +12,12 @@
           "package_name": "com.index_funds"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "624755345286-45pn3lnuv86desflig8a5eq21dt081iv.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyB0bPbT1zlwdXne74V9_Q8N7XcL-mm8oJg"
@@ -20,7 +25,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "624755345286-45pn3lnuv86desflig8a5eq21dt081iv.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "624755345286-gauehnuij1eodtqiv7otn16269n5sjod.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.indexfundssahihai"
+              }
+            }
+          ]
         }
       }
     },
@@ -31,7 +48,20 @@
           "package_name": "com.indexfundssahihai"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "624755345286-e1t2mhs0c52i7vv5f6koof9dkfvdas08.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.indexfundssahihai",
+            "certificate_hash": "386837d6df21adc17854187a94501add84b8fba4"
+          }
+        },
+        {
+          "client_id": "624755345286-45pn3lnuv86desflig8a5eq21dt081iv.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyB0bPbT1zlwdXne74V9_Q8N7XcL-mm8oJg"
@@ -39,7 +69,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "624755345286-45pn3lnuv86desflig8a5eq21dt081iv.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "624755345286-gauehnuij1eodtqiv7otn16269n5sjod.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.indexfundssahihai"
+              }
+            }
+          ]
         }
       }
     }

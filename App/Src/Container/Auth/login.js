@@ -7,7 +7,7 @@
 */
 
 import React, { useState, useEffect, useRef } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform, Linking } from 'react-native';
+import { View, Text, TouchableOpacity, Image, ScrollView, KeyboardAvoidingView, Keyboard, Platform, Linking } from 'react-native';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import SafeAreaView from 'react-native-safe-area-view';
 import SplashScreen from 'react-native-splash-screen';
@@ -19,9 +19,10 @@ import { Service } from '../../../Service';
 import { AuthBanner, AuthFooterBanner, Statusbar } from '../../Components/Banner';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { CustomTextInput, PhoneInput } from '../../Components/FormElement';
-import { PrimaryButton } from '../../Components/Button';
+import { EmailButton, PrimaryButton } from '../../Components/Button';
 import { toastConfig } from "../../../Navigator/route";
 import LinearGradient from 'react-native-linear-gradient';
+import COLOUR from '../../../Theme/colors';
 
 // tabs data
 const TABS = [
@@ -53,6 +54,7 @@ export default function Login(props) {
     const [emailError, setEmailError] = useState('');
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
+
 
     // hide splashScreen 
     useEffect(() => {
@@ -98,6 +100,7 @@ export default function Login(props) {
         setEmailError('');
     }, [email]);
 
+
     // text input functions for focus
     const _onFocusAnimation = (data) => {
         setFocusId(data);
@@ -125,6 +128,8 @@ export default function Login(props) {
         setPhone('');
     }
 
+
+
     // Function - updating tabs
     const _updateTab = (index) => {
         setCountryCode('+91');
@@ -133,6 +138,10 @@ export default function Login(props) {
         setEmailError('');
         setPhoneError('');
         setTabSelected(index);
+    }
+
+    const _handleEmail = (data) => {
+        console.log('email handle', data);
     }
 
     // validate 
@@ -214,6 +223,11 @@ export default function Login(props) {
             setApiLoading(false);
         }
     };
+
+
+
+
+
 
     // Inline component - phone and mail tabs selection
     const Tabs = () => {
@@ -307,6 +321,7 @@ export default function Login(props) {
                                     onChangeCountryCode={_handleCountryCode}
                                     onChangeText={(value) => setPhone(value)} />
                             ) : (
+
                                 <CustomTextInput id={'email'}
                                     label={'Email*'}
                                     placeholder={'Enter your email'}
@@ -328,6 +343,7 @@ export default function Login(props) {
                                     onChangeText={text => {
                                         setEmail(text);
                                     }} />
+
                             )
                         }
 
@@ -336,19 +352,25 @@ export default function Login(props) {
                             isDisabled={false}
                             onPress={() => _handleGetOtp()} />
 
-                        {/* <View style={[Styles.rowCenter, Styles.marginVertical24]}>
-                            <LinearGradient colors={['#FFFFFF', '#C4C6C8']}
+
+
+
+                        <View style={[Styles.rowCenter, Styles.marginVertical24]}>
+                            <LinearGradient colors={[COLOUR.WHITE, COLOUR.LAVENDER_LIGHTGREY]}
                                 useAngle={true}
                                 style={[Styles.marginRight11, Styles.flexOne, Styles.height1]} />
 
                             <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorDune]}>
                                 Or
                             </Text>
-                            <LinearGradient colors={['#C4C6C8', '#FFFFFF']}
+                            <LinearGradient colors={[COLOUR.LAVENDER_LIGHTGREY, COLOUR.WHITE]}
                                 useAngle={true}
                                 style={[Styles.marginLeft12, Styles.flexOne, Styles.height1]} />
-                        </View> */}
+                        </View>
 
+                        <View style={[Styles.rowCenter, Styles.justifyCenter]}>
+                            <EmailButton onSelect={_handleEmail} />
+                        </View>
                     </View>
                 </ScrollView>
 

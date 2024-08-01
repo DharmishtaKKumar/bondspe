@@ -1232,6 +1232,9 @@ export default StyleSheet.create({
 	paddingBottom32: {
 		...BASE.paddingBottom32
 	},
+	paddingBottom36: {
+		...BASE.paddingBottom36
+	},
 	paddingBottom38: {
 		...BASE.paddingBottom38
 	},

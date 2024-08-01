@@ -11,5 +11,6 @@
 
 import PrimaryButton from "./primary";
 import SecondaryButton from "./secondary";
+import EmailButton from "./email";
 
-export { PrimaryButton, SecondaryButton }
+export { PrimaryButton, SecondaryButton, EmailButton }

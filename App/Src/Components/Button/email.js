@@ -1,0 +1,63 @@
+
+/* 
+    File: email.js
+    Description:  email button 
+    Author URI : https://evoqins.com
+    Integration: NA
+    Version: V1.1
+*/
+
+
+import React, { memo } from "react";
+import { View, Image, TouchableOpacity } from "react-native";
+// manual import
+import { Styles, COLORS, CONSTANTS } from "../../../Theme";
+import { GoogleSignin, statusCodes } from "@react-native-google-signin/google-signin";
+
+
+export default memo(EmailButton);
+function EmailButton(props) {
+
+    async function _handleOnpress() {
+        GoogleSignin.configure({
+            offlineAccess: true,
+            webClientId: "624755345286-45pn3lnuv86desflig8a5eq21dt081iv.apps.googleusercontent.com",
+            scopes: ['profile', 'email']
+        });
+
+        try {
+            await GoogleSignin.hasPlayServices();
+            const userInfo = await GoogleSignin.signIn();
+            console.log('userInfo ::=>', userInfo);
+            if (userInfo) {
+                props.onSelect(userInfo);
+                console.log('user info is ready');
+            }
+        } catch (error) {
+            if (error.code === statusCodes.SIGN_IN_CANCELLED) {
+                console.log('user cancelled sign in');
+                // user cancelled the login flow
+            } else if (error.code === statusCodes.IN_PROGRESS) {
+                console.log('user  in progress ')
+                // operation (f.e. sign in) is in progress already
+            } else if (error.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
+                // play services not available or outdated
+                console.log('paly store not available');
+            } else {
+                console.log('internal error', error)
+                // some other error happened
+            }
+
+        };
+    };
+
+    return (
+        <View>
+            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                onPress={() => _handleOnpress()}>
+                <Image source={require("../../../Assets/images/google_email.png")}
+                    style={[Styles.heightWidth44, Styles.primaryCardShadow]} />
+            </TouchableOpacity>
+        </View>
+    )
+}
