@@ -1,4 +1,3 @@
-
 /* File : fund-detail.js
  * Description :  fund detail screen
  *  Author URI : https://evoqins.com
@@ -85,21 +84,10 @@ function FundDetail(props) {
     const [returnsPercentage, setReturnsPercentage] = useState('');
     const [accountModal, setAccountModal] = useState(false);
 
-
     // initial set fund data
     useEffect(() => {
         _getFundDetail();
     }, []);
-
-    // temp useState
-    // useEffect(() => {
-    //     console.log('stepUpSip ::=>', stepUpSip);
-    // }, [stepUpSip]);
-
-
-    // useEffect(() => {
-    //     console.log('lump', lumpsum);
-    // }, [lumpsum])
 
     // get initial fund performance data
     useEffect(() => {
@@ -121,19 +109,16 @@ function FundDetail(props) {
         }
     }, [lumpsum]);
 
-
     // handle fund manager modal show
     const _handleFundMangerModalVisible = (data) => {
         setFundMangerModalVisible(true);
         setFundManagerData(data);
     };
 
-
     //handling portfolio modal visible
     const _handlePortfolioModalVisible = (status) => {
         setPortfolioVisible(status);
     };
-
 
     // handle close fund manager modal
     const _handleFundMangerModal = () => {
@@ -234,7 +219,6 @@ function FundDetail(props) {
         setAccountModal(false);
     }
 
-
     // handle investment
     const _handleInvest = () => {
         const is_valid = validateField();
@@ -320,7 +304,6 @@ function FundDetail(props) {
             setScreenLoading(false);
             // console.log('api error', error);
         }
-
     }
 
     //API - get fund performance
@@ -359,7 +342,6 @@ function FundDetail(props) {
             setChartFilterId(item.filter_type)
         }
     }
-
 
     //INLINE component 
     const FundDetail = (props) => {
@@ -435,7 +417,6 @@ function FundDetail(props) {
         )
     }
 
-
     // INLINE component - accordion content
     const _renderContent = () => {
         return (
@@ -501,7 +482,6 @@ function FundDetail(props) {
                                 </View>
                             )
                         }} />
-
                 </View>
 
                 {/* fund manager */}
@@ -539,8 +519,6 @@ function FundDetail(props) {
             </View>
         )
     }
-
-
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
@@ -612,7 +590,6 @@ function FundDetail(props) {
                                 </View>
 
                                 {/* area chart */}
-
                                 <View style={[Styles.height288, Styles.marginHorizontal16, Styles.marginTop16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
                                     {
                                         (chartLoading == true) ?
@@ -695,7 +672,6 @@ function FundDetail(props) {
                                                 value={fundData.stamp_duty} />
                                         </View>
 
-
                                         <View style={[Styles.row, Styles.paddingBottom16]}>
                                             {/* {console.log('fundData.exit_load?.exit_load_rate', fundData.exit_load.exit_load_rate)} */}
                                             <FundDetail title={'Exit load'}
@@ -732,7 +708,6 @@ function FundDetail(props) {
                                             onChangeStepSip={(value) => setStepUpSip(value)}
                                             onSwitchTab={(id) => _handleCalculatorSelectedTab(id)} />
                                     }
-
 
                                     {/* line */}
                                     <View style={[Styles.borderBottomWidth1, Styles.marginHorizontal16, Styles.borderColorLightGrey, Styles.marginTop24]} />

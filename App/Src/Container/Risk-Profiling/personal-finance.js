@@ -223,7 +223,7 @@ export default function PersonalFinance() {
             console.log("update || get || response ||", JSON.stringify(response), params);
 
             if (response.status_code == 200) {
-                Store.dispatch({ type: 'RISK_PROFILLING', payload: selectedAnswers }); // update redux
+                Store.dispatch({ type: 'RISK_PROFILING', payload: selectedAnswers }); // update redux
 
                 setTimeout(() => {
                     navigation.navigate('riskAssessment', { data: questionData }); // navigate to next screen after 300 MS

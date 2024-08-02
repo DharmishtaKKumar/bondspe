@@ -104,7 +104,7 @@ export default function SelfEvaluation(props) {
 
             if (response.status_code == 200) {
                 let risk_data = response.data;
-                Store.dispatch({ type: 'RISK_PROFILLING', payload: quizProgress }); // update redux
+                Store.dispatch({ type: 'RISK_PROFILING', payload: quizProgress }); // update redux
 
                 setTimeout(() => {
                     navigation.navigate('riskScore', { data: risk_data }); // navigate to next screen after 300 MS

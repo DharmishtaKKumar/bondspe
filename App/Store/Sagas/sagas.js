@@ -1,8 +1,6 @@
 // Imports: Dependencies
 import { delay, takeEvery, takeLatest, put, throttle } from 'redux-saga/effects';
 
-
-
 function* _profile(data) {
     try {
         // Dispatch Action To Redux Store
@@ -65,7 +63,7 @@ function* _quizProgress(data) {
     try {
         //Dispatch Action To Redux Store
         yield put({
-            type: 'RISK_PROFILLING',
+            type: 'RISK_PROFILING',
             payload: data.payload,
         });
     }
@@ -88,7 +86,6 @@ function* _updateCountryList(data) {
     }
 }
 
-
 // general info
 function* _signupProgress(data) {
     try {
@@ -102,7 +99,6 @@ function* _signupProgress(data) {
         console.log(error);
     }
 }
-
 
 // signup progress
 function* _generalInfo(data) {
@@ -145,7 +141,6 @@ function* _accountOpening(data) {
     }
 }
 
-
 // Generator: Watch profile
 export function* watchProfile() {
     // Take Every Action
@@ -164,19 +159,19 @@ export function* watchRefreshTok() {
     yield takeEvery('REFRESH_TOKEN', _UpdateRefreshTok);
 }
 
-// Generator: Watch notifStatus
+// Generator: Watch notification status
 export function* watchNotifStatus() {
     // Take Every Action
     yield takeEvery('NOTIFICATION_COUNT', _notificationStatus);
 }
 
-// Generator: Watch risk profilling progress
+// Generator: Watch risk profiling progress
 export function* watchQuizStatus() {
     // Take Every Action
     yield takeEvery('QUIZ_DATA', _quizProgress);
 }
 
-// Generator: Watch risk profilling progress
+// Generator: Watch risk profiling progress
 export function* watchCountryList() {
     // Take Every Action
     yield takeEvery('COUNTRY_LIST', _updateCountryList);

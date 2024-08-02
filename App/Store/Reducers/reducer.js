@@ -40,7 +40,7 @@ const Reducer = (state = initialState, action) => {
                 NOTIFICATION_COUNT: action.payload
             };
         }
-        case 'RISK_PROFILLING': {
+        case 'RISK_PROFILING': {
             return {
                 ...state,
                 QUIZ_DATA: action.payload
