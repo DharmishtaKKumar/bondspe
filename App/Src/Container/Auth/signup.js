@@ -1,5 +1,3 @@
-
-
 /* File : signup.js
  * Description : signup screen for the app
  *  Author URI : https://evoqins.com
@@ -156,7 +154,6 @@ export default function Signup(props) {
             if (response.status_code == 200) {
                 navigation.navigate('verify-signup-otp', { country_code: countryCode, phone: phone, email: email, name: name });
             } else {
-
                 Toast.show({ type: 'failure', text1: response.message });
                 if (response.status_code == 400 && response?.data?.flow == 'LOGIN') {
                     setTimeout(() => {

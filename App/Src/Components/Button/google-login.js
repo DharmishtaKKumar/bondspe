@@ -1,22 +1,20 @@
-
 /* 
-    File: email.js
-    Description:  email button 
+    File: google-login.js
+    Description:  google login button 
     Author URI : https://evoqins.com
     Integration: NA
     Version: V1.1
 */
 
-
 import React, { memo } from "react";
 import { View, Image, TouchableOpacity } from "react-native";
-// manual import
-import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { GoogleSignin, statusCodes } from "@react-native-google-signin/google-signin";
 
+// manual import
+import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 
-export default memo(EmailButton);
-function EmailButton(props) {
+export default memo(GoogleLogin);
+function GoogleLogin(props) {
 
     async function _handleOnPress() {
         GoogleSignin.configure({

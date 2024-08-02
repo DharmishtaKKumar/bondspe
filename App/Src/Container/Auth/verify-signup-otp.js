@@ -7,10 +7,9 @@
 */
 
 import React, { useState, useEffect } from 'react';
-import { KeyboardAvoidingView, ScrollView, View, Text, TouchableOpacity, Linking, Keyboard, Platform } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, View, Text, TouchableOpacity, Keyboard, Platform } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from '@react-navigation/native';
-import EncryptedStorage from 'react-native-encrypted-storage';
 import Toast from 'react-native-toast-message';
 
 // manual import

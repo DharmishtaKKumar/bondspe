@@ -1,4 +1,3 @@
-
 /* 
     File: unlock.js
     Description: unlock use pin page
@@ -81,6 +80,7 @@ export default function Unlock(props) {
         return subscribe;
     }, [isFocused]);
 
+    //handling pin
     useEffect(() => {
         if (pin.length > 3) {
             Keyboard.dismiss();
@@ -168,7 +168,6 @@ export default function Unlock(props) {
         setPinError('');
     }
 
-
     // handle navigation 
     function _handleNavigation() {
         if (status == true) {
@@ -248,7 +247,6 @@ export default function Unlock(props) {
             setApiLoading(false);
         }
     };
-
 
     // API - Biometric login
     async function _biometricLogin(secure_string) {

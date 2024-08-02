@@ -1,4 +1,3 @@
-
 /* 
     File: verify-otp.js
     Description:  verify otp page
@@ -24,6 +23,7 @@ import { AuthContext } from '../../../Navigator/route';
 
 export default function VerifyOtp(props) {
 
+    //useRef variable
     const otpRef = createRef();
 
     // navigation variable
@@ -82,7 +82,6 @@ export default function VerifyOtp(props) {
     }
 
     // validation function
-
     function _validateFields() {
         if (otp.length == 0) {
             setOtpError(email != '' ? 'Please enter the OTP received on your registered Email' : 'Please enter the OTP received on your registered phone number');

@@ -1,4 +1,3 @@
-
 /* File : login.js
  * Description : login screen for the app
  *  Author URI : https://evoqins.com
@@ -20,10 +19,9 @@ import { Service } from '../../../Service';
 import { AuthBanner, AuthFooterBanner, Statusbar } from '../../Components/Banner';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { CustomTextInput, PhoneInput } from '../../Components/FormElement';
-import { EmailButton, AppleLoginButton, PrimaryButton } from '../../Components/Button';
+import { GoogleLogin, AppleLoginButton, PrimaryButton } from '../../Components/Button';
 
 import COLOUR from '../../../Theme/colors';
-import { toastConfig } from "../../../Navigator/route";
 
 // tabs data
 const TABS = [
@@ -56,7 +54,6 @@ export default function Login(props) {
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
 
-
     // hide splashScreen 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -84,7 +81,6 @@ export default function Login(props) {
                 }, 1000);
             }
         });
-
         return unsubscribe;
     }, []);
 
@@ -97,10 +93,10 @@ export default function Login(props) {
         setPhoneError('');
     }, [phone]);
 
+    //clear email error
     useEffect(() => {
         setEmailError('');
     }, [email]);
-
 
     // text input functions for focus
     const _onFocusAnimation = (data) => {
@@ -128,8 +124,6 @@ export default function Login(props) {
         setCountryCode(code);
         setPhone('');
     }
-
-
 
     // Function - updating tabs
     const _updateTab = (index) => {
@@ -230,11 +224,6 @@ export default function Login(props) {
             setApiLoading(false);
         }
     };
-
-
-
-
-
 
     // Inline component - phone and mail tabs selection
     const Tabs = () => {
@@ -351,7 +340,6 @@ export default function Login(props) {
                                     onChangeText={text => {
                                         setEmail(text);
                                     }} />
-
                             )
                         }
 
@@ -376,7 +364,7 @@ export default function Login(props) {
 
                         <View style={[Styles.rowCenter, Styles.justifyCenter]}>
                             {/* handle gmail button */}
-                            <EmailButton onSelect={_receiveEmailData} />
+                            <GoogleLogin onSelect={_receiveEmailData} />
 
                             {/* handle apple button */}
                             <AppleLoginButton onSelect={_receiveData()} />

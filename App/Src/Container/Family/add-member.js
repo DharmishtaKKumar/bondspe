@@ -5,28 +5,28 @@
  * Version : v1.1
 */
 
-
 import React, { useEffect, useState, useRef } from "react";
 import { View, Text, ScrollView, KeyboardAvoidingView, StatusBar, Platform, TouchableOpacity } from "react-native";
 import SafeAreaView from 'react-native-safe-area-view';
 import { useIsFocused } from '@react-navigation/native';
 import { useNavigation } from "@react-navigation/native";
 
-
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { CustomTextInput, PhoneInput } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { KYCStatusModal, VerifyOTPModal } from "../../Components/Modal";
 
-
 export default function AddMember() {
 
+    //useNavigation variable
     const navigation = useNavigation();
 
+    //useRef variable
     const clientIdRef = useRef();
     const panRef = useRef();
     const phoneNumRef = useRef();
 
+    //useState variable
     const [focusId, setFocusId] = useState('');
     const [clientId, setClientId] = useState('');
     const [clientIdError, setClientIdError] = useState('');
@@ -39,14 +39,17 @@ export default function AddMember() {
     const [successModal, setSuccessModal] = useState(false);
     const [failureModal, setFailureModal] = useState(false);
 
+    //clear clientId error
     useEffect(() => {
         setClientIdError('');
     }, [clientId]);
 
+    //clear pan error
     useEffect(() => {
         setPanError('');
     }, [pan]);
 
+    //clear phone number error
     useEffect(() => {
         setPhoneNumError('');
     }, [phoneNum]);
@@ -73,6 +76,7 @@ export default function AddMember() {
         setFocusId('');
     }
 
+    //handle otp request 
     const _handleOtpRequest = () => {
         let valid = _validateFiled();
 
@@ -82,12 +86,13 @@ export default function AddMember() {
         }
     }
 
+    //handle close otp modal
     const _handleCloseOtpModal = (status) => {
         setShowOtpModal(false);
     }
 
+    //handle invest otp modal
     function _handleInvestOtpModal(otp) {
-        console.log('fvnfdvmdf', otp);
         setMemberOtp(otp);
         setShowOtpModal(false);
         setSuccessModal(true);
@@ -106,7 +111,7 @@ export default function AddMember() {
         navigation.popToTop();
     }
 
-
+    //handle validation
     const _validateFiled = () => {
         const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
         if (clientId.length == 0) {

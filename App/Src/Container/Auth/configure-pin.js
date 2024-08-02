@@ -1,4 +1,3 @@
-
 /* 
     File: configure-pin.js
     Description: configure use pin page
@@ -45,7 +44,7 @@ export default function ConfigurePin(props) {
     const [flowType, setFlowType] = useState(props.route.params.flow);
     const [refreshToken, setUserRefreshToken] = useState(props.route.params.token);
     const [focusId, setFocusId] = useState('');
-    const [focusconfirmPin, setFocusconfirmPin] = useState(false);
+    const [focusConfirmPin, setFocusConfirmPin] = useState(false);
 
     // clear pin error
     useEffect(() => {
@@ -110,7 +109,7 @@ export default function ConfigurePin(props) {
         if (status == true) {
             // focusConfirmPinRef.current = true;
             setPin(data);
-            setFocusconfirmPin(true);
+            setFocusConfirmPin(true);
         } else {
             setPin('');
         }
@@ -121,7 +120,7 @@ export default function ConfigurePin(props) {
         setConfirmPinError('');
         if (status == true) {
             setConfirmPin(data);
-            setFocusconfirmPin(false);
+            setFocusConfirmPin(false);
             // focusConfirmPinRef.current = false;
         } else {
             setConfirmPin('');
@@ -283,7 +282,7 @@ export default function ConfigurePin(props) {
                         error={confirmPinError}
                         maxLength={4}
                         // onFocus={_getFocusInput}
-                        onFocus={focusconfirmPin}
+                        onFocus={focusConfirmPin}
                         onChangeOTP={_handleConfirmPin} />
 
                     {/* Continue button */}

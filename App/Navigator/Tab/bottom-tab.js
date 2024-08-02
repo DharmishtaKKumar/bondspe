@@ -1,4 +1,3 @@
-
 /*
  *   File : bottom-tab.js
  *   Author URI : https://evoqins.com
@@ -9,7 +8,6 @@
 
 import React from 'react';
 import { View, Text } from 'react-native';
-
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from '../../Theme';
@@ -27,7 +25,6 @@ export default function TabElement(props) {
                 style={[Styles.marginTop12]} />
 
             {/* name */}
-
             <View style={[Styles.marginTop4]} >
                 <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, (props.isFocused) ? Styles.colorBlue : Styles.colorLightBlack]}>
                     {LABELS[props.index]}

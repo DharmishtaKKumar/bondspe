@@ -21,7 +21,6 @@ import { Styles, CONSTANTS, COLORS } from '../../Theme';
 import { AuthContext } from '../route';
 import { LogoutModal } from '../../Src/Components/Modal';
 
-
 export default function DrawerContent({ navigation }) {
 
     // drawer open variable
@@ -56,7 +55,8 @@ export default function DrawerContent({ navigation }) {
         navigation.closeDrawer();
     }
 
-    function _handlefaq() {
+    //function to handle faq
+    function _handleFaq() {
         navigation.navigate('faqPage');
     }
 
@@ -69,11 +69,11 @@ export default function DrawerContent({ navigation }) {
             signOut(false);
         } else {
             navigation.navigate(navigationId);
-
         }
         _closeDrawer();
     }
 
+    //handling the log out close modal
     function _logoutModalClose() {
         setLogoutModalVisible(false);
     }
@@ -113,7 +113,6 @@ export default function DrawerContent({ navigation }) {
 
     // drawer item
     function DrawerItem(props) {
-
         return (
             <View>
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
@@ -163,12 +162,10 @@ export default function DrawerContent({ navigation }) {
                             style={[Styles.fontSize12]} />
                     </TouchableOpacity>
 
-
                     {/* Profile */}
                     <DrawerItem label={'Profile'}
                         navigationId={'profile'}
                         icon={'profile'} />
-
 
                     {/* Orders */}
                     <DrawerItem label={'Orders'}
@@ -204,8 +201,6 @@ export default function DrawerContent({ navigation }) {
                             icon={'manage-nominee'} />
                     } */}
 
-
-
                     {/* Reports */}
                     {
                         (SIGNUP_PROGRESS_DATA.kyc_data != undefined ? SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED' : null) &&
@@ -231,7 +226,6 @@ export default function DrawerContent({ navigation }) {
                         navigationId={'accountSettings'}
                         icon={'account-settings'} /> */}
 
-
                     {/* About us */}
                     <DrawerItem label={'About us'}
                         navigationId={'aboutUs'}
@@ -241,7 +235,6 @@ export default function DrawerContent({ navigation }) {
                     <DrawerItem label={'Support'}
                         navigationId={'support'}
                         icon={'support'} />
-
 
                     {/* Login / Signup */}
                     {

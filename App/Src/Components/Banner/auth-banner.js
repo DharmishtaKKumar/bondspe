@@ -1,4 +1,3 @@
-
 /* 
     File: auth-banner.js
     Description:  auth banner component

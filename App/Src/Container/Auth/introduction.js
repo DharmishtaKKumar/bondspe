@@ -1,6 +1,3 @@
-
-
-
 /* File : introduction.js
  * Description : introduction screen for the app
  *  Author URI : https://evoqins.com
@@ -8,14 +5,12 @@
  * Version : v1.1
 */
 
-
 import React, { useEffect, useContext } from 'react';
 import { View, Text, TouchableOpacity, ImageBackground, Image, Platform } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
 import SplashScreen from 'react-native-splash-screen';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import { useNavigation } from '@react-navigation/native';
-
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
@@ -27,7 +22,6 @@ export default function Introduction() {
 
     // navigation variable
     const navigation = useNavigation();
-
 
     // useContext variable
     const { signOut } = useContext(AuthContext);
@@ -77,7 +71,6 @@ export default function Introduction() {
                         style={[Styles.width84, Styles.height74, Platform.OS == 'ios' && Styles.marginTop30]} />
 
                     {/* introduction image */}
-
                     <Image source={require('../../../Assets/images/intro.png')}
                         resizeMode='contain'
                         style={[Styles.fullWidth, Styles.height316]} />
@@ -92,7 +85,6 @@ export default function Introduction() {
                         </Text>
                         <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorLightBlack, Styles.marginTop8]}>
                             Login using your registered phone number{'\n'}and invest in your smart goals today.
-
                         </Text>
                     </View>
 

@@ -57,6 +57,7 @@ export default function ForgotPin(props) {
         setPhoneError('');
     }, [phone]);
 
+    //clear email error
     useEffect(() => {
         setEmailError('');
     }, [email])

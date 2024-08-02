@@ -8,7 +8,7 @@
 
 import PrimaryButton from "./primary";
 import SecondaryButton from "./secondary";
-import EmailButton from "./email";
+import GoogleLogin from "./google-login";
 import AppleLoginButton from "./apple-login";
 
-export { PrimaryButton, SecondaryButton, AppleLoginButton, EmailButton }
+export { PrimaryButton, SecondaryButton, AppleLoginButton, GoogleLogin }

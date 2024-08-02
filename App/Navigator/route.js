@@ -1,5 +1,3 @@
-
-
 /* File : route.js
  * Description : initial screen for the app
  *  Author URI : https://evoqins.com
@@ -62,7 +60,6 @@ export const AuthContext = React.createContext();
 const Stack = createStackNavigator();
 const Drawer = createDrawerNavigator();
 const Tab = createBottomTabNavigator();
-
 
 export const toastConfig = {
     /*
@@ -177,7 +174,6 @@ export const toastConfig = {
 
 
 // Drawer navigation 
-
 function DrawerScreen() {
     return (
         <Drawer.Navigator drawerContent={(props, navigation) => <DrawerContent {...props} />}
@@ -233,9 +229,6 @@ function Tabs() {
                     )
                 })} />
 
-
-
-
             <Tab.Screen name='lifegoals'
                 component={Goals}
                 options={({ route }) => ({
@@ -262,7 +255,6 @@ function Tabs() {
         </Tab.Navigator>
     );
 }
-
 
 // login stack
 function Login() {
@@ -379,7 +371,6 @@ function Unlock() {
         </Stack.Navigator>
     )
 }
-
 
 // updation needed
 function Updation() {
@@ -749,7 +740,6 @@ function SingIn() {
             </Stack.Group>
 
             <Stack.Group screenOptions={{ presentation: 'modal' }}>
-
                 <Stack.Screen name='createTicket'
                     component={CreateTicket}
                     options={{
@@ -776,7 +766,6 @@ function SingIn() {
                         ...TransitionPresets.ModalSlideFromBottomIOS
                     }} />
             </Stack.Group>
-
         </Stack.Navigator>
     )
 }
@@ -862,7 +851,6 @@ export default function App() {
         }
     );
 
-
     const authContext = React.useMemo(() => ({
         unlock: async () => {
             // console.log('AuthContext unlock!!!', data);
@@ -884,9 +872,6 @@ export default function App() {
         }
     }), []);
 
-
-
-
     async function _clearAll() {
         try {
             await EncryptedStorage.removeItem("@ACCESS_TOKEN");
@@ -907,9 +892,6 @@ export default function App() {
             }
         });
     }
-
-
-    // Sentry.nativeCrash();     // intentionally making an error
 
     // initializing onesignal
     const _initializeOneSignal = async () => {
