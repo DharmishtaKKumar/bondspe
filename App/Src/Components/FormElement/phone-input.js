@@ -64,7 +64,7 @@ export default function PhoneTextInput(props) {
                     <TouchableOpacity style={[Styles.row, Styles.alignItemsCenter]}
                         disabled={props.isCountriesDisabled && props.isCountriesDisabled}
                         onPress={() => _toggleCountriesModal(true)}>
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize16, Styles.lineHeight24, Styles.colorMirage, Styles.paddingRight4]}>
+                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorMirage, Styles.paddingRight4]}>
                             {countryCode}
                         </Text>
                         <Icon name={'chevron-down'}
@@ -74,7 +74,7 @@ export default function PhoneTextInput(props) {
                 </View>
 
                 <View style={[Styles.flexOne, Styles.height52]}>
-                    <TextInput style={[Styles.flexOne, Styles.poppinsRegular, Styles.fontSize16, Styles.colorBlack, Styles.paddingLeft12, Styles.alignItemsCenter, Styles.height48,]}
+                    <TextInput style={[Styles.flexOne, Styles.poppinsRegular, Styles.fontSize14, Styles.colorBlack, Styles.paddingLeft12, Styles.alignItemsCenter, Styles.height48,]}
                         placeholder={placeholder}
                         autoCorrect={false}
                         spellCheck={false}

@@ -195,13 +195,14 @@ export default function Login(props) {
                 }
                 navigation.navigate('verifyotp', params);
             } else {
-                if (response.status_code != 400) {
-                    Toast.show({ type: 'failure', text1: response.message });
-                };
+             
 
                 //  mobile number is not registered on Indexfund, navigate to sigUp flow
                 if (response.status_code == 400 && response?.data?.flow == 'SIGNUP') {
                     navigation.navigate('signup', { country_code: countryCode, phone: phone, email: email, type: 'loginflow' });
+                };
+                if (response.status_code = 400) {
+                    Toast.show({ type: 'failure', text1: response.message });
                 };
             };
 
