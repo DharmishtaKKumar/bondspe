@@ -1,4 +1,3 @@
-
 /* 
     File: kyc-status-check.js
     Description: kyc-status-check modal
@@ -9,12 +8,9 @@
 
 import React, { useEffect, useState } from "react";
 import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, ScrollView, Image, ImageBackground } from "react-native";
-import Toast from "react-native-toast-message";
 
 //manual imports 
 import { Styles, CONSTANTS } from "../../../Theme";
-import { toastConfig } from "../../../Navigator/route";
-import { PrimaryButton, SecondaryButton } from "../Button";
 
 export default function KycStatusCheckModal(props) {
 
@@ -22,16 +18,15 @@ export default function KycStatusCheckModal(props) {
     const [visible, setVisible] = useState(props.show);
     const [data, setData] = useState(props.data);
     const [status, setStatus] = useState(props.kycStatus);
+    
+    useEffect(() => {
+        setStatus(props.kycStatus);
+    }, [props.kycStatus]);
 
     //handling the button
     const _handleButton = (type) => {
         props.onPressButton(type);
     }
-
-    useEffect(() => {
-        setStatus(props.kycStatus);
-        console.log('props.kycStatus', props.kycStatus);
-    }, [props.kycStatus]);
 
     return (
         <Modal animationType={'fade'}

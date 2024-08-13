@@ -15,6 +15,7 @@ import { PrimaryButton } from "../Button";
 
 export default function NRIWarningModal(props) {
 
+    //useState variables
     const [visible, setVisible] = useState(props.show);
 
     // handling go back

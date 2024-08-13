@@ -1,4 +1,3 @@
-
 /*
  *   File : tab.js
  *   Author URI : https://evoqins.com
@@ -19,10 +18,9 @@ function CustomTab(props) {
     // theme and ref variables
     const ref = useRef();
 
-    // usestate variables
+    // useState variables
     const [tabData, setTabData] = useState(props.data);
     const [selectedTab, setSelectedTab] = useState(props.data[0].id);
-
 
     useEffect(() => {
         setTabData(props.data);
@@ -32,7 +30,6 @@ function CustomTab(props) {
     useEffect(() => {
         setSelectedTab(props.selectedTab != undefined ? props.selectedTab : props.data[0].id);
     }, [props.selectedTab])
-
 
     // on press tab
     function _onPressTab(id) {

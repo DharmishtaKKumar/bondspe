@@ -5,7 +5,6 @@
  * Version : v1.1
 */
 
-
 import React, { Fragment, memo, useEffect, useState, useRef } from "react";
 import { View, Text, TouchableOpacity, FlatList, Platform, Image, ScrollView } from "react-native";
 import SafeAreaView from 'react-native-safe-area-view';
@@ -45,13 +44,11 @@ const FAM_MEMBER_DATA = [
         returnSub: '26.03%',
         xirr: '21%'
     },
-
-]
-
+];
 
 export default function ManageFamily() {
 
-
+    //useNAavigation variable
     const navigation = useNavigation();
 
     // const [selectedTab, setSelectedTab] = useState(0);
@@ -63,7 +60,6 @@ export default function ManageFamily() {
     const _handleAddFamMember = () => {
         navigation.navigate('add-member');
     }
-
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}

@@ -12,7 +12,6 @@ import { View, Text, TextInput, TouchableOpacity, Keyboard } from 'react-native'
 // Manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 
-
 export default memo(OTPInput);
 function OTPInput(props) {
 

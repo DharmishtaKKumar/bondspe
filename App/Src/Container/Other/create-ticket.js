@@ -1,11 +1,9 @@
-
 /* File : create-ticket.js
  * Description : create ticket file
  *  Author URI : https://evoqins.com
  * Integrations :@react-navigation/native, react-native-toast-message,@react-navigation/native
  * Version : v1.1
 */
-
 
 import React, { useState, useEffect, useRef } from "react";
 import { View, Text, TouchableOpacity, KeyboardAvoidingView, ScrollView, Platform, Keyboard, StatusBar } from "react-native";
@@ -38,7 +36,6 @@ export default function CreateTicket(props) {
     const [queryType, setQueryType] = useState(props.route.params.data);
     const [apiLoading, setApiLoading] = useState(false);
     const [newTicket, setNewTicket] = useState([]);
-
 
     useEffect(() => {
         setSubjectError('');
@@ -73,7 +70,6 @@ export default function CreateTicket(props) {
     //handling the statusbar
     function FocusAwareStatusBar(props) {
         const isFocused = useIsFocused();
-
         return isFocused ? <StatusBar {...props} /> : null;
     }
 
@@ -176,7 +172,7 @@ export default function CreateTicket(props) {
                             <View style={[Styles.paddingHorizontal16]}>
                                 <CustomTextInput id={'subject'}
                                     label={'Subject*'}
-                                    placeholder={'Issue with KYC image'}
+                                    placeholder={'Eg: Why my KYC got rejected'}
                                     value={subject}
                                     autoCapitalize=''
                                     editable={true}

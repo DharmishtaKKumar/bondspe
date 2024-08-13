@@ -1,4 +1,3 @@
-
 /* File : area-chart.js
  * Description : area chart 
  * Author URI : https://evoqins.com
@@ -59,7 +58,7 @@ function AreaChart(props) {
         }
     }, [props.data]);
 
-
+    
     const _handleTenure = (item) => {
         if (item.filter_type != selectedPeriod) {
             setApiLoading(true);

@@ -61,8 +61,6 @@ export default function IpvScreen(props) {
 
     ]);
 
-
-
     // const fps = (format.maxFps >= 240) ? 240 : format.maxFps
 
     // const format = useCameraFormat(device);
@@ -86,7 +84,6 @@ export default function IpvScreen(props) {
 
     }, [second]);
 
-
     // check permission status
     async function _checkPermission() {
         const cameraPermission = await Camera.getCameraPermissionStatus();  // PermissionStatus can return: 'granted' || 'not-determined' || 'denied' || 'restricted'
@@ -100,7 +97,6 @@ export default function IpvScreen(props) {
         setCameraLoader(false);
     };
 
-
     // request permission
     async function _requestPermission() {
         const CameraPermissionRequest = await Camera.requestCameraPermission();
@@ -113,7 +109,6 @@ export default function IpvScreen(props) {
         }
     };
 
-
     //handling the camera loader
     useEffect(() => {
         if (cameraLoader == true || loading == true) {
@@ -123,8 +118,6 @@ export default function IpvScreen(props) {
             null
         }
     }, [cameraLoader, loading]);
-
-
 
     // check permission for recording
     function _handleRecording() {

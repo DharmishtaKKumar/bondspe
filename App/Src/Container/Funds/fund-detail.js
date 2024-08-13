@@ -1,11 +1,9 @@
-
 /* File : fund-detail.js
  * Description :  fund detail screen
  *  Author URI : https://evoqins.com
  * Integrations :@react-navigation/native,react-native-collapsible/Accordion,react-native-toast-message,react-redux
  * Version : v1.1
 */
-
 
 import React, { useEffect, useState, useRef, memo } from "react";
 import { View, Text, Image, ScrollView, Dimensions, FlatList, TouchableOpacity, KeyboardAvoidingView, Platform } from "react-native";
@@ -85,7 +83,6 @@ function FundDetail(props) {
     const [returnsPercentage, setReturnsPercentage] = useState('');
     const [accountModal, setAccountModal] = useState(false);
 
-
     // initial set fund data
     useEffect(() => {
         _getFundDetail();
@@ -121,19 +118,16 @@ function FundDetail(props) {
         }
     }, [lumpsum]);
 
-
     // handle fund manager modal show
     const _handleFundMangerModalVisible = (data) => {
         setFundMangerModalVisible(true);
         setFundManagerData(data);
     };
 
-
     //handling portfolio modal visible
     const _handlePortfolioModalVisible = (status) => {
         setPortfolioVisible(status);
     };
-
 
     // handle close fund manager modal
     const _handleFundMangerModal = () => {

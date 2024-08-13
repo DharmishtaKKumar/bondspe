@@ -1,5 +1,3 @@
-
-
 /* File : index.js
  * Description : index file for the banner
  * Author URI : https://evoqins.com

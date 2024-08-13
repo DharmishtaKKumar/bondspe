@@ -1,7 +1,6 @@
-
 /* 
  * File : webview.js
-*  Author URI : https://evoqins.com
+ *  Author URI : https://evoqins.com
  * Description : Common webview file
  * Integrations :@react-navigation/native,react-native-webview, react-native-toast-message
  * Version : v1.1
@@ -14,15 +13,12 @@ import { useNavigation } from "@react-navigation/native";
 import { WebView } from "react-native-webview";
 import Toast from "react-native-toast-message";
 
-
-
 //manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
 import { CustomHeader } from "../../Components/Header";
 import { OrderStatusModal, KYCStatusModal, DigiLockerModal } from "../../Components/Modal";
 import { _getSignupProgress } from '../../../Helper';
 import { Statusbar } from "../../Components/Banner";
-
 
 export default function Webview(props) {
 
@@ -45,7 +41,6 @@ export default function Webview(props) {
     const [esignStatus, setEsignStatus] = useState(null);
     const [digiLockerStatus, setDigiLockerStatus] = useState(false);
     const [digiStatus, setDigiStatus] = useState(null);
-
 
     // Function - handle the modal
     const _showModal = (status) => {

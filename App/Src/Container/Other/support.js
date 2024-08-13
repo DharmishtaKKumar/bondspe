@@ -1,11 +1,9 @@
-
 /* File : support.js
  * Description : support file
  *  Author URI : https://evoqins.com
  * Integrations :@react-navigation/native
  * Version : v1.1
 */
-
 
 import React, { Fragment, useState, useEffect, useRef } from "react";
 import { View, Text, ScrollView, FlatList, TouchableOpacity, ActivityIndicator } from "react-native";
@@ -32,9 +30,9 @@ SUPPORT_TAB = [
     },
 ];
 
-
 export default function Support(props) {
 
+    //useRef variable
     const initialRenderRef = useRef(true);
 
     //navigation 
@@ -58,7 +56,6 @@ export default function Support(props) {
             _listTicket();
         }
     }, []);
-
 
     useEffect(() => {
         if (pageNum == 0) {
@@ -155,7 +152,6 @@ export default function Support(props) {
         }
     }
 
-
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}>
 
@@ -231,7 +227,7 @@ export default function Support(props) {
                                             keyExtractor={(item, i) => `key-${i}`}
                                             onEndReachedThreshold={0.01}
                                             onEndReached={() => {
-                                      ~          _handlePagination();
+                                                _handlePagination();
                                             }}
                                             renderItem={({ item }) => {
                                                 return (

@@ -1,4 +1,3 @@
-
 /*
     File: refer.js
     Description:  refer screen
@@ -54,7 +53,6 @@ export default function Refer() {
             await Linking.openURL(Config.IOS_INVITE_LINK);
         }
     }
-
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}

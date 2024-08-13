@@ -1,4 +1,3 @@
-
 /*
     File: import-fund.js
     Description: import external fund card component
@@ -7,10 +6,8 @@
     Version:V1.1
 */
 
-
 import React from "react";
 import { View, Text, TouchableOpacity, Image, SafeAreaView } from "react-native";
-
 
 //manual imports
 import { Styles, CONSTANTS } from "../../../Theme";

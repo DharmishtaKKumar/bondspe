@@ -1,6 +1,3 @@
-
-
-
 /* 
     File: address-proof.js
     Description: address-proof modal
@@ -17,14 +14,12 @@ import Toast from "react-native-toast-message";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { toastConfig } from "../../../Navigator/route";
 
-
 export default function AddressProof(props) {
 
     // useState variable
     const [data, setData] = useState('');
     const [selectedId, setSelectedId] = useState(props.selectedId);
     const [modalVisible, setModalVisible] = useState(props.show);
-
 
     // initial data 
     useEffect(() => {
@@ -41,6 +36,7 @@ export default function AddressProof(props) {
         props.onClose();
     }
 
+    //Function - to select the item
     const _handleSelect = (item) => {
         props.onSelect(item.id, true, item.display_name);
         props.onClose();

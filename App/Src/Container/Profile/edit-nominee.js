@@ -25,7 +25,6 @@ import { Statusbar } from "../../Components/Banner";
 
 export default function EditNominee(props) {
 
-
     const scrollRef = useRef(null);
     const navigation = useNavigation();
 
@@ -141,7 +140,6 @@ export default function EditNominee(props) {
             if (nominee != props.route.params.nomineeData) {
                 setNomineeOtpModal(true);
             }
-
         }
     }
 
@@ -149,7 +147,6 @@ export default function EditNominee(props) {
     const _closeNomineeOtpModal = (status) => {
         setNomineeOtpModal(status);
     }
-
 
     //handle close button
     const _handleClose = () => {

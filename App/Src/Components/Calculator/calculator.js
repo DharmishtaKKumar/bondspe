@@ -1,4 +1,3 @@
-
 /* 
     File: calculator.js
     Description: card component for calculator
@@ -17,8 +16,6 @@ import { AmountTextInput, CustomerSlider, SectionTitle } from "../FormElement";
 import { CustomTab } from "../Header";
 import { PrimaryButton } from "../Button";
 import { _amountInWords, _formatToRupees } from "../../../Helper/converter";
-
-
 
 // tab bar data 
 const TAB_DATA = [
@@ -56,7 +53,6 @@ function Calculator(props) {
     const [lumpsumError, SetLumpsumError] = useState('');
     const [graphHeights, setGraphHeights] = useState({});
 
-
     // initial sip and lumpsum calculation
     useEffect(() => {
         setSip(props.minSIP != undefined ? props.minSIP : 5000);
@@ -68,7 +64,6 @@ function Calculator(props) {
     useEffect(() => {
         setReturnYr(props.returnYrData)
     }, [props.returnYrData]);
-
 
     useEffect(() => {
         if (props.error != null) {
@@ -90,7 +85,6 @@ function Calculator(props) {
         })
     }, [indexFund, otherFund]);
 
-
     // sip calculation
     useEffect(() => {
         let monthly_investment = sip; // Monthly investment amount
@@ -106,7 +100,6 @@ function Calculator(props) {
         }
     }, [sipTenure, sip, stepSip, selectedTab, sipReturnRate]);
 
-
     // lumpsum calculation
     useEffect(() => {
         // calculate lumpsum
@@ -119,7 +112,6 @@ function Calculator(props) {
             _calculateLumpsumOtherFund(principal_amount, other_fund_interest_rate, years);
         }
     }, [lumpsumTenure, lumpsum, selectedTab, lumpsumReturnRate]);
-
 
     // text input functions for focus
     const _onFocusAnimation = (data) => {
@@ -140,7 +132,6 @@ function Calculator(props) {
         }
         setSelectedTab(id);
     }
-
 
     // calculate sip 
     // https://www.advisorkhoj.com/tools-and-calculators/sip-with-annual-increase
@@ -181,7 +172,6 @@ function Calculator(props) {
         setTotalReturn(total_return.toFixed(2));
         let invest_amount_percent = (total_investment / future_value) * 100;
         setInvestAmountPercent((invest_amount_percent == 'NaN') ? 100 : invest_amount_percent.toFixed(2));
-
     }
 
     // calculate Lumpsum 
@@ -196,7 +186,6 @@ function Calculator(props) {
         setTotalReturn(total_return.toFixed(2));
         let invest_amount_percent = (principal_amount / future_value) * 100;
         setInvestAmountPercent(invest_amount_percent.toFixed(2));
-
     }
 
     // calculate other fund 
@@ -221,9 +210,7 @@ function Calculator(props) {
         // Calculate the future value
         const future_value = principal_amount * Math.pow(1 + rate, years);
         setOtherFund(future_value.toFixed(2));
-
     }
-
 
     // handle annual step
     function _handleSlider(step, type, value) {
@@ -255,7 +242,6 @@ function Calculator(props) {
         }
     }
 
-
     function _handleChangeValue(step, type, varies) {
         if (type == 1) {
             if (props.type == 3) {
@@ -285,7 +271,6 @@ function Calculator(props) {
         }
     }
 
-
     // handle explore fund
     function _handleExploreFund() {
         navigation.navigate('explorefund');
@@ -296,7 +281,6 @@ function Calculator(props) {
         if (props.onChange != undefined) {
             props.onChange(value);
         }
-
     }
 
     function _handleLumpsum(value) {
@@ -323,7 +307,6 @@ function Calculator(props) {
                 (props.type != 3) &&
                 <SectionTitle title={props.type == 1 ? 'SIP/Lumpsum calculator' : 'Return calculator'} />
             }
-
 
             <View style={[(props.type != 3) && [Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.marginHorizontal16]]} >
 
@@ -439,8 +422,6 @@ function Calculator(props) {
                         }
                     </Fragment>
 
-
-
                     {/* tenure slider*/}
                     <Fragment>
                         <View style={[Styles.row, Styles.spaceBetween, (selectedTab == 0 || props.type == 3) && Styles.marginTop16]}>
@@ -495,7 +476,6 @@ function Calculator(props) {
                                     onValueVaries={(varies) => _handleChangeValue(varies, 3)} />
                             </Fragment>
                     }
-
 
                     {
                         // calculator details for fund detail file
@@ -605,7 +585,6 @@ function Calculator(props) {
                                 </View>
                             </View>
                         </View>
-
 
                         <View style={[Styles.marginTop32, Styles.paddingHorizontal16, Styles.marginBottom16]}>
                             <PrimaryButton label={"Explore funds"}

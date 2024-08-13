@@ -1,4 +1,3 @@
-
 /*
     File: bank-details.js
     Description:  bank details screen
@@ -23,7 +22,6 @@ import { CustomTextInput, FileSelector, RadioGroup, SectionTitle, Dropdown } fro
 import { PrimaryButton } from '../../Components/Button';
 import { KYCStepProgressCard } from '../../Components/Cards';
 import { _getSignupProgress } from '../../../Helper';
-
 
 // joint type data
 const JOINT_ACCOUNT_TYPE = [
@@ -149,6 +147,7 @@ export default function BankDetails(props) {
         setFocusId('');
     }
 
+    //Function - masked account number
     const MaskedAccountNumber = ({ value }) => {
         console.log('value', value);
         const maskedValue = value.replace(/.(?=.{4})/g, '*'); // Masking all but the last four digits
@@ -237,7 +236,6 @@ export default function BankDetails(props) {
         return true;
     }
 
-
     //handling document file input
     function _handleFileSelect(data, type) {
         if (type == 1) {
@@ -270,14 +268,15 @@ export default function BankDetails(props) {
         Toast.show({ type: 'failure', text1: error });
     }
 
+    //Function - to handle the IFSC
     const _handleIfsc = () => {
         setIfscTrue(true);
     }
 
+    //Function to goback
     const _handleGoback = () => {
         setIfscTrue(false);
     }
-
 
     // API - get bank list
     async function _bankList() {
@@ -332,7 +331,6 @@ export default function BankDetails(props) {
             ifsc: ifsc,
             // is_joint_account: (jointType === 1),
         }
-
 
         if (isKycComplaint === false) {
             params.bank_proof_url = bankDoc;

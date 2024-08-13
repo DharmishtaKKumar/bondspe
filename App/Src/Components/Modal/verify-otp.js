@@ -1,4 +1,3 @@
-
 /*
     File: verify-otp.js
     Description:  verify-otp modal 
@@ -26,6 +25,7 @@ export default function VerifyOTPModal(props) {
 
     // useSelector variable
     const CUSTOMER_PHONE_NUMBER = useSelector((state) => state.Reducer.USER_DATA?.phone != undefined ? state.Reducer.USER_DATA?.phone : null);
+    const PROFILE = useSelector((state) => state.Reducer.USER_DATA ? state.Reducer.USER_DATA : null);
 
     // useState variables
     const [modalVisible, setModalVisible] = useState(props.show);
@@ -53,6 +53,7 @@ export default function VerifyOTPModal(props) {
         };
     }, []);
 
+    //initial render
     useEffect(() => {
         _requestOtp(type);
         setApiLoading(false);
@@ -76,7 +77,6 @@ export default function VerifyOTPModal(props) {
         setModalVisible(props.show);
     }, [props.show]);
 
-
     // handle update OTP
     const _handleUpdateOtp = (status, data) => {
         setOtpError('');
@@ -95,7 +95,6 @@ export default function VerifyOTPModal(props) {
         }
         return true;
     }
-
 
     // sample handle button function 
     function _handleOtp(status) {
@@ -135,7 +134,6 @@ export default function VerifyOTPModal(props) {
         }
     };
 
-
     return (
         <Modal statusBarTranslucent
             animationType={"fade"}
@@ -173,10 +171,17 @@ export default function VerifyOTPModal(props) {
                         </View>
 
                         <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.marginVertical16, Styles.paddingHorizontal16]}>
-                            An OTP has been sent to your registered mobile number.
-                            <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
-                                {usePhoneNumber.country_code} {usePhoneNumber.number}
-                            </Text>
+                            An OTP has been sent to your registered {(PROFILE.phone.country_code == '+91') ? 'mobile number' : 'Email ID'}{' '}
+                            {
+                                (PROFILE.phone.country_code == '+91') ?
+                                    <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
+                                        {PROFILE.phone.country_code} {PROFILE.phone.number}
+                                    </Text>
+                                    :
+                                    <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
+                                        {PROFILE.email}
+                                    </Text>
+                            }
                         </Text>
 
                         {/* otp input */}
@@ -208,7 +213,6 @@ export default function VerifyOTPModal(props) {
                                 </Text>
                             </TouchableOpacity>
                         </View>
-
 
                         {/* cancel and redeem button */}
                         <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24, Styles.marginHorizontal16]}>

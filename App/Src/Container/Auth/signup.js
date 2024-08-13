@@ -1,5 +1,3 @@
-
-
 /* File : signup.js
  * Description : signup screen for the app
  *  Author URI : https://evoqins.com
@@ -59,7 +57,6 @@ export default function Signup(props) {
                 }
             }, 800);
         })
-
         return subscribe;
     }, [isFocused]);
 

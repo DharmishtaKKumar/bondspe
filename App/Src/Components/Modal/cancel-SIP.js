@@ -1,4 +1,3 @@
-
 /* 
     File: cancel-SIP.js
     Description: cancel sip modal
@@ -20,13 +19,13 @@ export default function CancelSIPModal(props) {
     const [selectedId, setSelectedId] = useState(props.selectedId);
     const [modalVisible, setModalVisible] = useState(props.show);
 
+    //initial rendering data
     useEffect(() => {
         setData(props.data);
     }, [props.data]);
 
     useEffect(() => {
         setSelectedId(props.selectedId);
-        console.log('selected ---', props.selectedId);
     }, [props.selectedId]);
 
     //not cancelled the sip
@@ -34,13 +33,11 @@ export default function CancelSIPModal(props) {
         props.onClose(1);
     }
 
-
+    //Function to select the item for cancelling the sip
     const _handleSelect = (item) => {
-        console.log('item ==', item);
         props.onSelect(item.id, true, item.reason);
         props.onClose();
     }
-
 
     return (
         <Modal statusBarTranslucent

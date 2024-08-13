@@ -6,7 +6,6 @@
     Version: V1.1
 */
 
-
 import React, { useEffect, useState, useRef, Fragment } from "react";
 import { View, Text, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, ScrollView, Modal, Keyboard, Platform } from "react-native";
 import Toast from 'react-native-toast-message';
@@ -14,7 +13,7 @@ import Toast from 'react-native-toast-message';
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
-import { CustomTextInput, OTPInput, PhoneInput } from "../../Components/FormElement";
+import { OTPInput, PhoneInput } from "../../Components/FormElement";
 import { Service } from "../../../Service";
 import { toastConfig } from "../../../Navigator/route";
 
@@ -44,7 +43,6 @@ export default function UpdatePhoneModal(props) {
     const [focusNewNumber, setFocusNewNumber] = useState(false);
     const [createdNum, setCreatedNum] = useState(false);
 
-
     useEffect(() => {
         const keyboardWillShowListener = Keyboard.addListener("keyboardDidShow", (e) => {
             setKeyboardOffsetHeight(e.endCoordinates.height);
@@ -70,7 +68,6 @@ export default function UpdatePhoneModal(props) {
         setNumberError('');
     }, [number]);
 
-
     // clear old otp error
     useEffect(() => {
         setOldOtpError('');
@@ -89,7 +86,6 @@ export default function UpdatePhoneModal(props) {
             setResend('');
         }
     }, [second]);
-
 
     // handling go back
     const _goBack = () => {
@@ -178,6 +174,7 @@ export default function UpdatePhoneModal(props) {
         return true;
     }
 
+    //handle primary button
     function _handleUpdate() {
         const is_valid = validateFields();
         if (is_valid == true) {
@@ -193,7 +190,6 @@ export default function UpdatePhoneModal(props) {
             oldOtpRef.current.blur();
         }
     }
-
 
     // API -Change phone number
     async function _changePhoneNumber(type) {
@@ -247,7 +243,6 @@ export default function UpdatePhoneModal(props) {
         }
     }
 
-
     return (
         <Modal animationType={'fade'}
             statusBarTranslucent
@@ -266,7 +261,7 @@ export default function UpdatePhoneModal(props) {
                 </TouchableWithoutFeedback>
 
 
-                <View style={[ Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                <View style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
                     <View style={[Styles.paddingTop16, Styles.backgroundColorWhite, Styles.justifyFlexEnd, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
 
                         <View style={[Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
@@ -286,7 +281,7 @@ export default function UpdatePhoneModal(props) {
                             scrollEnabled={true}
                             bounces={false}
                             overScrollMode={'never'}>
-                                
+
 
                             <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
 

@@ -6,13 +6,10 @@
     Version:V1.1
 */
 
-
 import React, { Fragment, useState } from 'react';
 import { View, Text, FlatList, TouchableOpacity } from 'react-native';
 
-
 // manual import
-
 import { Styles, CONSTANTS } from '../../../Theme';
 import { _amountInWords } from '../../../Helper';
 
@@ -38,12 +35,11 @@ const AMOUNT_DATA = [
         id: 5,
         amount: '100000'
     }
-]
-
-
+];
 
 export default function AmountChip(props) {
 
+    //useState variable
     const [selectedAmt, setSelectedAmt] = useState()
 
     // handle selected amount 

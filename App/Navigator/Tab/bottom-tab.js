@@ -1,4 +1,3 @@
-
 /*
  *   File : bottom-tab.js
  *   Author URI : https://evoqins.com
@@ -9,7 +8,6 @@
 
 import React from 'react';
 import { View, Text } from 'react-native';
-
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from '../../Theme';

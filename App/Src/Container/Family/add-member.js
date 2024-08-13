@@ -5,28 +5,29 @@
  * Version : v1.1
 */
 
-
 import React, { useEffect, useState, useRef } from "react";
 import { View, Text, ScrollView, KeyboardAvoidingView, StatusBar, Platform, TouchableOpacity } from "react-native";
 import SafeAreaView from 'react-native-safe-area-view';
 import { useIsFocused } from '@react-navigation/native';
 import { useNavigation } from "@react-navigation/native";
 
-
+//manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { CustomTextInput, PhoneInput } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { KYCStatusModal, VerifyOTPModal } from "../../Components/Modal";
 
-
 export default function AddMember() {
 
+    //useNavigation variable
     const navigation = useNavigation();
 
+    //useRef variables
     const clientIdRef = useRef();
     const panRef = useRef();
     const phoneNumRef = useRef();
 
+    //useState variables
     const [focusId, setFocusId] = useState('');
     const [clientId, setClientId] = useState('');
     const [clientIdError, setClientIdError] = useState('');
@@ -73,6 +74,7 @@ export default function AddMember() {
         setFocusId('');
     }
 
+    //Function to request otp
     const _handleOtpRequest = () => {
         let valid = _validateFiled();
 
@@ -82,12 +84,13 @@ export default function AddMember() {
         }
     }
 
+    //Function to close the otp modal
     const _handleCloseOtpModal = (status) => {
         setShowOtpModal(false);
     }
 
+    //Function to handle invest otp modal
     function _handleInvestOtpModal(otp) {
-        console.log('fvnfdvmdf', otp);
         setMemberOtp(otp);
         setShowOtpModal(false);
         setSuccessModal(true);
@@ -106,7 +109,7 @@ export default function AddMember() {
         navigation.popToTop();
     }
 
-
+    // Function to validate the fields
     const _validateFiled = () => {
         const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
         if (clientId.length == 0) {

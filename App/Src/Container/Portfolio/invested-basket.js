@@ -6,7 +6,6 @@
     Version:V1.1
 */
 
-
 import React, { useState, useEffect } from 'react';
 import { View, Text, Image, TouchableOpacity, ScrollView, FlatList, ActivityIndicator } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
@@ -21,13 +20,12 @@ import { MfActiveSip } from '../../Components/Table';
 import { Service } from '../../../Service';
 import { _formatToRupees } from '../../../Helper';
 
-
 export default function InvestedGoalDetail(props) {
 
     // navigation variables
     const navigation = useNavigation();
 
-    // usestate variables
+    // useState variables
     const [pageLoading, setPageLoadingStatus] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
     const [goalId, setGoalId] = useState((props.route.params.investedCard?.goal_id != undefined) ? props.route.params.investedCard.goal_id : null);
@@ -55,11 +53,10 @@ export default function InvestedGoalDetail(props) {
         });
     }
 
-
+    //handle processing amount
     const _handleProcessingAmt = () => {
         navigation.navigate('orders')
     }
-
 
     // handle investment
     const _handleInvest = () => {
@@ -95,8 +92,6 @@ export default function InvestedGoalDetail(props) {
             setPageLoadingStatus(false);
         }
     };
-
-
 
     // INLINE COMPONENT for the card details
     const Details = (props) => {
@@ -172,7 +167,6 @@ export default function InvestedGoalDetail(props) {
             </TouchableOpacity >
         )
     }
-
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}

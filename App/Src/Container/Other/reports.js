@@ -1,4 +1,3 @@
-
 /*
     File: report.js
     Description:  report screen
@@ -39,7 +38,7 @@ const REPORT_DETAILS = [
         id: 3,
         heading: 'Current holding report'
     },
-]
+];
 
 export default function Reports(props) {
 
@@ -76,6 +75,7 @@ export default function Reports(props) {
         setStartDate(start_date);
     }
 
+    //handle end date
     const _handleEndDate = (end_date) => {
         setEndDate(end_date);
     }
@@ -90,7 +90,6 @@ export default function Reports(props) {
                     return;
                 }
             }
-
             _getReports(data.id);
         }
     }
@@ -240,7 +239,6 @@ export default function Reports(props) {
 
         )
     }
-
 
     // INLINE - COMPONENT render content
     const _renderContent = (data) => {

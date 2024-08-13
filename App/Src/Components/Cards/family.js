@@ -6,7 +6,6 @@
     Version:V1.1
 */
 
-
 import React, { Fragment, useState } from "react";
 import { View, Text, Image } from "react-native";
 import { useNavigation } from "@react-navigation/native";
@@ -30,7 +29,6 @@ export default function FamilyCard(props) {
             data: data,
         });
     }
-
 
     //IN-LINE COMPONENT FOR THE DESIGN OF DATA 
     const DetailData = (props) => {

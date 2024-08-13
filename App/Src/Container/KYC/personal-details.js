@@ -1,5 +1,3 @@
-
-
 /*
     File: personal-details.js
     Description:  personal details screen
@@ -68,11 +66,9 @@ export default function PersonalDetails(props) {
     // navigation declaration
     const navigation = useNavigation();
 
-    // user-name from redux
     // useSelector variable
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
     const CUSTOMER_NAME = useSelector((state) => state.Reducer.USER_DATA?.name != undefined ? state.Reducer.USER_DATA?.name : null);
-
 
     // useRef variable
     const emailRef = useRef();
@@ -90,7 +86,6 @@ export default function PersonalDetails(props) {
     const [userGeneralData, setUserGeneralData] = useState([]);
     const [maxDate, setMaxDate] = useState('');
     const [verifiedUser, setVerifiedUser] = useState(false);
-
 
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
@@ -144,19 +139,16 @@ export default function PersonalDetails(props) {
     const [otpPressed, setOtpPressed] = useState(false);
     const [otpSend, setOtpSend] = useState(false);
 
-
     // const [aadhaarNumber, setAadhaarNumber] = useState('');
     // const [aadhaarNumberError, setAadhaarNumberError] = useState('');
     const [editButtonStatus, setEditButtonStatus] = useState(false);
     const [emailOtpModal, setEmailOtpModal] = useState(false);
     const [showTaxProofModal, setTaxProofStatus] = useState(false);
 
-
     const [dateEnterMethod, setDateEnterMethod] = useState(1);
     const [manualDate, setManualDate] = useState('');
     const [manualDateError, setManualDateError] = useState('');
     const [isValidManual, setIsValidManual] = useState(false);
-
 
     // initial get user general data
     useEffect(() => {
@@ -166,7 +158,6 @@ export default function PersonalDetails(props) {
         // console.log('general_info', general_info);
         setUserGeneralData(general_info);
     }, []);
-
 
     // set initial data
     useEffect(() => {
@@ -213,7 +204,6 @@ export default function PersonalDetails(props) {
         }
     }, [SIGNUP_PROGRESS_DATA]);
 
-
     // clear email error
     useEffect(() => {
         if (!/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/.test(email)) {
@@ -236,7 +226,6 @@ export default function PersonalDetails(props) {
         }
     }, [email]);
 
-
     // clear otp error
     // useEffect(() => {
     //     setOtpError('');
@@ -257,12 +246,10 @@ export default function PersonalDetails(props) {
         setMotherNameError('');
     }, [motherName]);
 
-
     // clear mother name error
     // useEffect(() => {
     //     setAadhaarNumberError('');
     // }, [aadhaarNumber]);
-
 
     // clear date of birth error
     useEffect(() => {
@@ -493,7 +480,6 @@ export default function PersonalDetails(props) {
         return true;
     };
 
-
     //handling the manually entered date in DD-MM-YYYY format
     const _handleChangeDate = (value) => {
         const FormattedInput = value.replace(/\D/g, ''); // 
@@ -555,7 +541,6 @@ export default function PersonalDetails(props) {
         return age;
     };
 
-
     // handling and comparing the age from the entered date value
     function _getManualAge(manualDate) {
 
@@ -572,7 +557,6 @@ export default function PersonalDetails(props) {
         }
         return age;
     }
-
 
     // handle date
     function _handleDate(date) {
@@ -599,7 +583,6 @@ export default function PersonalDetails(props) {
         let date = new Date(js_date + 'T00:00:00.000Z');
         setMaxDate(date);
     }
-
 
     // handling occupation type dropdown data
     function _handleDropdown(id, status, type) {
@@ -644,7 +627,6 @@ export default function PersonalDetails(props) {
         }
     }
 
-
     // handle file select
     function _handleFileSelect(data, type) {
         if (type == 1) {
@@ -668,6 +650,7 @@ export default function PersonalDetails(props) {
         } else {
         }
     }
+    
     const _handleProofModal = () => {
     }
 
@@ -702,7 +685,6 @@ export default function PersonalDetails(props) {
             // console.log('api error')
         }
     }
-
 
     // API - send otp 
     async function _sendOtp(type) {

@@ -6,7 +6,6 @@
     Version: V1.1
 */
 
-
 import React, { useEffect, useState } from "react";
 import { View, Text, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, Modal, FlatList, Platform } from "react-native";
 import Toast from "react-native-toast-message";
@@ -26,7 +25,6 @@ export default function FundPortfolio(props) {
     useEffect(() => {
         setData(props.data);
     }, [props.data]);
-
 
     // handling go back
     const _goBack = () => {

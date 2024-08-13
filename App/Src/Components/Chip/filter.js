@@ -1,4 +1,3 @@
-
 /* 
     File: fund-filter.js
     Description: fund filter modal
@@ -10,6 +9,7 @@
 import React, { useEffect, useState } from "react";
 import { Text, TouchableOpacity } from 'react-native';
 
+//manual imports
 import { CONSTANTS, Styles } from "../../../Theme";
 
 // export default memo(FilterChip);

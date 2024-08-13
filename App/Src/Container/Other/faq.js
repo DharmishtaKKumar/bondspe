@@ -1,4 +1,3 @@
-
 /* 
  * File : faq.js
  * Description : faq file

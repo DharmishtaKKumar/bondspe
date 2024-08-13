@@ -10,6 +10,7 @@ import React, { useEffect, useState, memo } from "react";
 import { View, Text, TextInput } from 'react-native'
 import { _formatToRupees } from "../../../Helper/converter";
 
+//manual imports
 import { COLORS, Styles } from "../../../Theme";
 
 export default memo(AmountTextInput);
@@ -37,7 +38,6 @@ function AmountTextInput(props) {
         if (Number(formatted_value) != 0) {
             formatted_value = _formatToRupees(formatted_value);
             setValue(formatted_value);
-
         }
     }, [value]);
 

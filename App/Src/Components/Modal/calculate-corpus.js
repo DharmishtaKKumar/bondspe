@@ -1,4 +1,3 @@
-
 /* 
     File: calculate-corpus.js
     Description: calculate corpus modal
@@ -39,7 +38,6 @@ export default function CalculateCorpusModal(props) {
     const [retirementMinTenure, setRetirementMinTenure] = useState(props.data.retirement_age.min ? props.data.retirement_age.min : 45);
     const [retirementMaxTenure, setRetirementMaxTenure] = useState(props.data.retirement_age.max ? props.data.retirement_age.max : 70);
 
-
     useEffect(() => {
         console.log('expense', expenses);
     }, []);
@@ -60,11 +58,9 @@ export default function CalculateCorpusModal(props) {
         };
     }, []);
 
-
     useEffect(() => {
         console.log('props data ::=>', props.data);
     }, [props.data]);
-
 
     // clear expenses error
     useEffect(() => {
@@ -82,13 +78,11 @@ export default function CalculateCorpusModal(props) {
     }
     // handle tenure step
     function _handleSlider(step, type) {
-        console.log('dbcsdhcj', step);
         if (type == 1) {
             setAgeTenure(step);
         } else if (type == 2) {
             setRetireTenure(step);
         }
-
     }
 
     function _handleChangeValue(value, type) {
@@ -104,12 +98,10 @@ export default function CalculateCorpusModal(props) {
         setFocusId(data);
     };
 
-
     // text input functions for blur
     const _onBlurAnimation = () => {
         setFocusId('');
     };
-
 
     // handle calculation
     const _handleCalculate = () => {
@@ -139,7 +131,6 @@ export default function CalculateCorpusModal(props) {
         props.onClose(true, corpusVal, ageTenure, retireTenure, expenses);
     }
 
-
     // API - get corpus value
     async function _getCorpusValue() {
         let get = false;
@@ -164,7 +155,6 @@ export default function CalculateCorpusModal(props) {
             // console.log('api error', error)
         }
     }
-
 
     return (
         <Modal animationType={'fade'}
@@ -329,7 +319,6 @@ export default function CalculateCorpusModal(props) {
 
                         </ScrollView>
 
-
                         <View style={[Styles.paddingHorizontal16, Styles.marginTop8]}>
                             {
                                 (corpusValidation == 1) ?
@@ -347,7 +336,6 @@ export default function CalculateCorpusModal(props) {
                     </View>
                 </View>
             </KeyboardAvoidingView >
-
 
             <Toast position='bottom'
                 bottomOffset={20}

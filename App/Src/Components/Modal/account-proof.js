@@ -1,4 +1,3 @@
-
 /* 
     File: account-proof.js
     Description: account-proof modal
@@ -14,7 +13,6 @@ import Toast from "react-native-toast-message";
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { toastConfig } from "../../../Navigator/route";
-
 
 // account proof data
 const ACCOUNT_PROOF = [
@@ -38,7 +36,6 @@ export default function AccountProof(props) {
     useEffect(() => {
         setSelectedId(props.selectedId);
     }, [props.selectedId]);
-
 
     //close modal
     const _onClose = () => {

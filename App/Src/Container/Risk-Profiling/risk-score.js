@@ -1,4 +1,3 @@
-
 /*
  * File : self-evaluation.js
  * Description : Rate the customer risk score by customer themselves
@@ -23,7 +22,6 @@ import { SectionTitle } from "../../Components/FormElement";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { FirstInvestmentModal } from "../../Components/Modal";
 
-
 const GUAGE_CHART_DATA = [
     {
         scale: 0.40,
@@ -45,16 +43,15 @@ const GUAGE_CHART_DATA = [
     }
 ];
 
-
-
 export default function RiskScore(props) {
 
-
+    //useSelector variable
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
 
     // navigation declaration
     const navigation = useNavigation();
 
+    //useState variable
     const [data, setData] = useState(props.route.params?.data);
     const [riskScoreValue, setRiskScoreValue] = useState(props.route.params?.data.risk_score != undefined ? _convertToPercentage(props.route.params?.data.risk_score?.score) : '0');
     const [investModal, setInvestModal] = useState(false);
@@ -92,8 +89,6 @@ export default function RiskScore(props) {
     function _handleOncloseFirstInvest() {
         setInvestModal(false);
     }
-
-
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
@@ -143,7 +138,6 @@ export default function RiskScore(props) {
                         </View>
                     </View>
 
-
                     {/* title */}
                     <SectionTitle style={[Styles.marginTop24, Styles.marginBottom4]}
                         title={'Allocations based on your risk score'} />
@@ -157,7 +151,6 @@ export default function RiskScore(props) {
 
                         </View>
                     </View>
-
                 </ScrollView>
 
                 {/* explore buttons */}

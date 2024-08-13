@@ -1,4 +1,3 @@
-
 /*
     File: mf-home.js
     Description:  mf categories card component
@@ -11,6 +10,7 @@ import React, { Fragment, memo, useState } from 'react';
 import { View, TouchableOpacity, ImageBackground, Text } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
+//manual imports
 import { CONSTANTS, Styles, COLORS } from '../../../Theme';
 import { _findGoalName } from '../../../Helper/api';
 
@@ -20,8 +20,10 @@ function MfCard(props) {
     // navigation variable
     const navigation = useNavigation();
 
+    //useState variable
     const [data, setData] = useState(props.data);
 
+    //Function to handle the scheme category
     const _handleSchemeCategory = async (data) => {
         navigation.navigate('explorefund', { 
             category: [data.category_code] 

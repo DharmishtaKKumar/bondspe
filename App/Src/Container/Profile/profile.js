@@ -1,4 +1,3 @@
-
 /* File : profile.js
  * Description : profile file
  *  Author URI : https://evoqins.com
@@ -22,7 +21,6 @@ import { Statusbar } from "../../Components/Banner";
 import { UpdatePhoneModal } from "../Other";
 
 export default function Profile(props) {
-
 
     // useSelector variable
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
@@ -64,6 +62,7 @@ export default function Profile(props) {
 
         try {
             let response = await Service(get, api, params);
+            console.log('profile api --->', JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
 

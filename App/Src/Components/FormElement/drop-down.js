@@ -13,7 +13,7 @@ import { View, Text, TouchableOpacity, TextInput } from "react-native";
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Country, IncomeSource, Occupation, State, AddressProof, AccountProof, TaxProofModal, CancelSIPModal, Bank, BankBranch } from "../Modal";
-import { ActivityIndicators } from  "../Activity-Indicator";
+import { ActivityIndicators } from "../Activity-Indicator";
 
 export default function Dropdown(props) {
 
@@ -111,7 +111,7 @@ export default function Dropdown(props) {
     }
 
     // handle dropdown
-    const _handleDropdowns = (status, id, name, ) => {
+    const _handleDropdowns = (status, id, name,) => {
         setValue(name);
         props.onSelect(status, id, name);
     }
@@ -150,13 +150,13 @@ export default function Dropdown(props) {
                     <View style={[Styles.alignSelfFlexEnd, Styles.paddingVertical14]}>
                         {
                             props.loading ?
-                                <ActivityIndicators/>
-                            :
+                                <ActivityIndicators />
+                                :
                                 <Icon name={'child-arrow'}
-                                size={CONSTANTS.Width24}
-                                color={COLORS.BLACK} />
+                                    size={CONSTANTS.Width24}
+                                    color={COLORS.BLACK} />
                         }
-                        
+
                     </View>
 
                     {
@@ -190,57 +190,74 @@ export default function Dropdown(props) {
                                                 onClose={() => _closeModal(false)}
                                                 onSelect={_handleDropdowns} />
                                             :
-                                            (props.type == 'city') ?
+                                            (props.type == 'search-state') ?
                                                 <State show={showModal}
                                                     data={data}
-                                                    type={2}
-                                                    selectedId={city}
+                                                    selectedId={state}
+                                                    searchInput={true}
                                                     onClose={() => _closeModal(false)}
                                                     onSelect={_handleDropdowns} />
                                                 :
-                                                (props.type == 'addressProof') ?
-                                                    <AddressProof show={showModal}
+                                                (props.type == 'city') ?
+                                                    <State show={showModal}
                                                         data={data}
-                                                        selectedId={addressProof}
+                                                        type={2}
+                                                        selectedId={city}
                                                         onClose={() => _closeModal(false)}
                                                         onSelect={_handleDropdowns} />
                                                     :
-                                                    (props.type == 'bankAccountProof') ?
-                                                        <AccountProof show={showModal}
+                                                    (props.type == 'search-city') ?
+                                                        <State show={showModal}
+                                                            data={data}
+                                                            type={2}
+                                                            searchInput={true}
+                                                            selectedId={city}
                                                             onClose={() => _closeModal(false)}
-                                                            selectedId={bankAccountProof}
                                                             onSelect={_handleDropdowns} />
                                                         :
-                                                        (props.type == 'cancelSip') ?
-                                                            <CancelSIPModal show={showModal}
+                                                        (props.type == 'addressProof') ?
+                                                            <AddressProof show={showModal}
                                                                 data={data}
-                                                                selectedId={cancelSip}
+                                                                selectedId={addressProof}
                                                                 onClose={() => _closeModal(false)}
                                                                 onSelect={_handleDropdowns} />
                                                             :
-                                                            (props.type == 'taxProof') ?
-                                                                <TaxProofModal show={showModal}
-                                                                    data={data}
-                                                                    selectedId={taxProof}
+                                                            (props.type == 'bankAccountProof') ?
+                                                                <AccountProof show={showModal}
                                                                     onClose={() => _closeModal(false)}
+                                                                    selectedId={bankAccountProof}
                                                                     onSelect={_handleDropdowns} />
                                                                 :
-                                                                (props.type == 'bankName') ?
-                                                                    <Bank show={showModal}
+                                                                (props.type == 'cancelSip') ?
+                                                                    <CancelSIPModal show={showModal}
                                                                         data={data}
-                                                                        selectedId={bankNameId}
-                                                                        // onChangeText={props.onChangeText}
+                                                                        selectedId={cancelSip}
                                                                         onClose={() => _closeModal(false)}
                                                                         onSelect={_handleDropdowns} />
                                                                     :
-                                                                    (props.type == 'branchName') ?
-                                                                        <BankBranch show={showModal}
+                                                                    (props.type == 'taxProof') ?
+                                                                        <TaxProofModal show={showModal}
                                                                             data={data}
-                                                                            selectedId={branchNameId}
+                                                                            selectedId={taxProof}
                                                                             onClose={() => _closeModal(false)}
                                                                             onSelect={_handleDropdowns} />
                                                                         :
-                                                                        null
+                                                                        (props.type == 'bankName') ?
+                                                                            <Bank show={showModal}
+                                                                                data={data}
+                                                                                selectedId={bankNameId}
+                                                                                // onChangeText={props.onChangeText}
+                                                                                onClose={() => _closeModal(false)}
+                                                                                onSelect={_handleDropdowns} />
+                                                                            :
+                                                                            (props.type == 'branchName') ?
+                                                                                <BankBranch show={showModal}
+                                                                                    data={data}
+                                                                                    selectedId={branchNameId}
+                                                                                    onClose={() => _closeModal(false)}
+                                                                                    onSelect={_handleDropdowns} />
+                                                                                :
+                                                                                null
                         )
 
                     }

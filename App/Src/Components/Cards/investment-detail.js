@@ -1,4 +1,3 @@
-
 /* 
     File: investment-detail.js
     Description: investment detail card 
@@ -19,7 +18,6 @@ export default function InvestmentDetailCard(props) {
     // uesState variable
     const [data, setData] = useState(props.data);
     const [type, setType] = useState(props.type);
-
 
     // INLINE COMPONENT for the card details
     const Details = (props) => {
@@ -75,7 +73,6 @@ export default function InvestmentDetailCard(props) {
                             :
                             null
                     }
-
                 </View>
             </View>
 

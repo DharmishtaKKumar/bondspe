@@ -1,4 +1,3 @@
-
 /* 
     File: fund-allocation.js
     Description: fund allocation card
@@ -16,6 +15,7 @@ import { Styles } from '../../../Theme';
 export default memo(FundAllocationCard);
 function FundAllocationCard(props) {
 
+    //useState variable
     const [data, setData] = useState(props.data);
     const [type, setType] = useState(props.type);
     const [chartDetails, setChartDetails] = useState(props.chart);
@@ -113,9 +113,7 @@ function FundAllocationCard(props) {
                                         </Text>
                                     </View>
                                 )
-                            }
-                            )
-                            }
+                            })}
                         </View>
                     </Fragment>
                     :
@@ -133,9 +131,7 @@ function FundAllocationCard(props) {
                         })}
 
                     </View>
-
             }
-
         </View >
     )
 }

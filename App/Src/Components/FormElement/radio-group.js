@@ -9,10 +9,8 @@
 import React, { useEffect, useState, memo } from "react";
 import { View, Text, TouchableOpacity, FlatList } from 'react-native'
 
-
 // manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
-
 
 export default memo(RadioGroup);
 function RadioGroup(props) {
@@ -20,7 +18,6 @@ function RadioGroup(props) {
     // useState variable
     const [data, setData] = useState(props.data);
     const [type, setType] = useState(props.type);
-
 
     // initial set data
     useEffect(() => {

@@ -1,5 +1,3 @@
-
-
 /* File : detail.js
  * Description : basket-detail screen file
  *  Author URI : https://evoqins.com
@@ -87,7 +85,6 @@ export default function BasketDetail(props) {
         setShowBasketModal(false);
     }
 
-
     //handling account modal primary button
     const _handleAccountButton = (type) => {
         if (type == 1) {
@@ -109,7 +106,6 @@ export default function BasketDetail(props) {
     const _handleCloseAccountModal = () => {
         setAccountModal(false);
     }
-
 
     // API- GET Basket detail
     async function _getBasketDetail(id) {

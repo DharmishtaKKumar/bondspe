@@ -1,5 +1,3 @@
-
-
 /* File : goal-summary.js
  * Description : goal-summary file
  * Author URI : https://evoqins.com
@@ -28,7 +26,6 @@ import { MFTable } from "../../Components/Table";
 import { _getGoalDetail, _setGoal } from "../../../Helper/api";
 import { EditGoalModal, KycStatusCheckModal, ManageEmailModal } from "../../Components/Modal";
 
-
 export default function GoalSummary(props) {
 
     // navigation variable
@@ -36,9 +33,6 @@ export default function GoalSummary(props) {
 
     // useSelector variable
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
-
-    // console.log('SIGNUP_PROGRESS_DATA', SIGNUP_PROGRESS_DATA);
-
 
     // useState variables
     const [pageLoading, setPageLoading] = useState(true);
@@ -101,7 +95,6 @@ export default function GoalSummary(props) {
         setFocusId('');
     };
 
-
     // handle tenure step
     function _handleSlider(step, type) {
         setTenure(step);
@@ -116,7 +109,6 @@ export default function GoalSummary(props) {
             _setGoalInvestment();
         }
     }
-
 
     // handle profile risk 
     function _handleProfileRisk() {
@@ -136,7 +128,6 @@ export default function GoalSummary(props) {
     function _onCloseModal() {
         setEditModal(false);
     }
-
 
     // validate field
     const validateField = () => {
@@ -179,7 +170,6 @@ export default function GoalSummary(props) {
     const _handleCloseAccountModal = () => {
         setAccountModal(false);
     }
-
 
     // API - get goal detail
     async function _getGoalInfo(goalId) {

@@ -1,10 +1,9 @@
 /* File : funds.js
  * Description :  funds screen
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations :@react-navigation/native, react-native-safe-area-view
  * Version : v1.1
 */
-
 
 import React, { Fragment, memo, useEffect, useState, useRef } from "react";
 import { View, Text, TouchableOpacity, FlatList, Platform, TextInput } from "react-native";

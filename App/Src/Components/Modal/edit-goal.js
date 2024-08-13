@@ -15,7 +15,7 @@ import { AmountTextInput, CustomerSlider, RadioGroup } from "../FormElement";
 import { PrimaryButton, SecondaryButton } from "../Button";
 import { AmountChip } from "../Chip";
 
-// lumsum amt data
+// lumpsum amt data
 const LUMPSUM_AMT = [
     {
         id: 1,
@@ -44,7 +44,6 @@ export default function EditGoalModal(props) {
     const [lumpsumAmtError, setLumpsumAmtError] = useState('');
     const [minTenure, setMinTenure] = useState(props.minTenure ? props.minTenure : 1);
     const [maxTenure, setMaxTenure] = useState(props.maxTenure ? props.maxTenure : 25);
-
 
     // keyboard event listener
     useEffect(() => {
@@ -112,8 +111,8 @@ export default function EditGoalModal(props) {
             setSelectLumpsum(data);
             setLumpsumAmt(0);
         }
-
     }
+    
     // handle amount selection
     function _handleAmount(amount) {
         setLumpsumAmt(amount);

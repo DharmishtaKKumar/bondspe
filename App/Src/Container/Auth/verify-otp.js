@@ -1,4 +1,3 @@
-
 /* 
     File: verify-otp.js
     Description:  verify otp page
@@ -24,6 +23,7 @@ import { AuthContext } from '../../../Navigator/route';
 
 export default function VerifyOtp(props) {
 
+    //useRef variables
     const otpRef = createRef();
 
     // navigation variable

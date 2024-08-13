@@ -1,12 +1,9 @@
-
-
 /* File : account-settings.js
  * Description :  account-settings screen
  *  Author URI : https://evoqins.com
  * Integrations :react-native-toast-message,react-native-encrypted-storage, react-native-onesignal
  * Version : v1.1
 */
-
 
 import React, { useEffect, useState, createRef } from "react";
 import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, Keyboard, Platform } from "react-native";
@@ -22,7 +19,6 @@ import { CustomHeader } from "../../Components/Header";
 import { SectionTitle, OTPInput, Switch } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { Statusbar } from "../../Components/Banner";
-
 
 export default function AccountSettings() {
 
@@ -51,7 +47,6 @@ export default function AccountSettings() {
             Keyboard.dismiss();
         }, 600);
     }, []);
-
 
     // focus input
     // const _getFocusInput = (focused) => {
@@ -112,7 +107,6 @@ export default function AccountSettings() {
             setConfirmPin('');
             setClearConfirmPinStatus(false);
         }
-
     }
 
     // handle update pin 

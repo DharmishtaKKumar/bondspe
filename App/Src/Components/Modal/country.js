@@ -1,4 +1,3 @@
-
 /* 
     File: country.js
     Description: country modal
@@ -28,12 +27,10 @@ export default function Country(props) {
         setData(props.data);
     }, [props.data]);
 
-
     // initial set selected id
     useEffect(() => {
         setSelectedId(props.selectedId);
     }, [props.selectedId]);
-
 
     //close modal
     const _onClose = () => {

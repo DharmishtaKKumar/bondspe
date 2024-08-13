@@ -36,7 +36,6 @@ const PORTFOLIO_FILTER = [
     // },
 ];
 
-
 export default function Portfolio(props) {
 
     // useSelector variable
@@ -78,18 +77,22 @@ export default function Portfolio(props) {
         _getHoldingData(typeId);
     }, [typeId]);
 
+    //Function - to handle holding modal 
     const _handleHoldingModal = (status) => {
         setHoldingsModalVisible(status);
     }
 
+    //Function to handle the investment filter modal 
     const _handleInvestmentFilter = (status) => {
         setPortfolioModalVisible(status);
     }
 
+    //Function to handle the holding modal close
     const _closeModal = (status) => {
         setHoldingsModalVisible(status);
     }
 
+    //Function to close the portfolio modal close
     const _portfolioClose = () => {
         setPortfolioModalVisible(false);
     }
@@ -100,16 +103,19 @@ export default function Portfolio(props) {
         setHoldingsModalVisible(false);
     }
 
+    //Function to navigate to orders
     const _handleProcessingAmt = () => {
         navigation.navigate('orders')
     }
 
+    //Function to handle the selection 
     const _handleSelection = (item) => {
         setActiveName(item.name);
         setSelectedId(item.id);
         setPortfolioModalVisible(false);
     }
 
+    //handling the portfolio card 
     const _handlePortfolio = (type, data) => {
         let investment_type = data.type;
         if (type === 1) {   // type={1} => DETAIL-PAGE
@@ -162,7 +168,6 @@ export default function Portfolio(props) {
         };
     }
 
-
     // API - Get Dashboard details
     async function _getDashboard() {
         let get = true;
@@ -213,7 +218,6 @@ export default function Portfolio(props) {
             setHoldingDataLoadingStatus(false);
         }
     };
-
 
     // INLINE-COMPONENT Processing card
     const ProcessingCard = (props) => {
@@ -381,7 +385,6 @@ export default function Portfolio(props) {
                             </ScrollView>
                 }
             </View>
-
 
             {
                 (holdingsModalVisible == true) &&

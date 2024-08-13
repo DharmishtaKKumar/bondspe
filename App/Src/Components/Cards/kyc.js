@@ -1,4 +1,3 @@
-
 /*
     File: kyc.js
     Description:  kyc card component

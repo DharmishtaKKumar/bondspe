@@ -1,8 +1,7 @@
-
 /* File : forgot-pin.js
  * Description : forgot pin screen for the app
  *  Author URI : https://evoqins.com
- * Integrations : @react-navigation/native
+ * Integrations : @react-navigation/native, react-native-toast-message
  * Version : v1.1
 */
 

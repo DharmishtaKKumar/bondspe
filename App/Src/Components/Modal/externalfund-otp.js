@@ -6,11 +6,11 @@
     Version: V1.1
 */
 
-
 import React, { useEffect, useState, createRef } from "react";
 import { View, Text, TouchableOpacity, TouchableWithoutFeedback, Keyboard, KeyboardAvoidingView, Modal, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
+import { useSelector } from 'react-redux';
 
 //manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -20,12 +20,16 @@ import KYCStatusModal from "./kyc-status";
 import { Service } from "../../../Service";
 import { toastConfig } from "../../../Navigator/route";
 
-
 export default function ExternalFundOtp(props) {
 
+    //useRef variable
     const pinRef = createRef();
 
+    //useNavigation variable
     const navigation = useNavigation();
+
+    // useSelector variable
+    const PROFILE = useSelector((state) => state.Reducer.USER_DATA ? state.Reducer.USER_DATA : null);
 
     const [apiLoading, setApiLoading] = useState(false);
     const [visible, setVisible] = useState(props.show);
@@ -39,7 +43,6 @@ export default function ExternalFundOtp(props) {
     const [countryCode, setCountryCode] = useState(props.countryCode);
     const [clientData, setClientData] = useState(props.clientDatas);
     const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
-
 
     // keyboard event listener
     useEffect(() => {
@@ -100,7 +103,6 @@ export default function ExternalFundOtp(props) {
         }
     }
 
-
     //validating the otp input
     const validateFields = () => {
         if (otp.length == 0) {
@@ -113,7 +115,6 @@ export default function ExternalFundOtp(props) {
         }
         return true;
     }
-
 
     //handling confirm button
     const _handleConfirm = () => {
@@ -129,7 +130,6 @@ export default function ExternalFundOtp(props) {
         setSuccessModal(false);
         navigation.navigate('home');
     }
-
 
     // API - mf-services/cas/initiate
     async function _serviceCasInitiate() {
@@ -157,7 +157,6 @@ export default function ExternalFundOtp(props) {
             console.log('api error', error);
         }
     };
-
 
     //API - to get the external data
     async function _getStatement() {
@@ -213,13 +212,19 @@ export default function ExternalFundOtp(props) {
                             </TouchableOpacity>
                         </View>
 
-
                         <View style={[Styles.paddingTop24]}>
                             <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
-                                An OTP has been sent to your registered mobile number.
-                                <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlue]}>
-                                    {props.countryCode} {props.number}{' '}
-                                </Text>
+                                An OTP has been sent to your registered {(PROFILE.phone.country_code == '+91') ? 'mobile number' : 'Email ID'}.{' '}
+                                {
+                                    (PROFILE.phone.country_code == '+91') ?
+                                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlue]}>
+                                            {props.countryCode} {props.number}{' '}
+                                        </Text>
+                                        :
+                                        <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlue]}>
+                                            {PROFILE.email}
+                                        </Text>
+                                }
                             </Text>
                         </View>
 

@@ -1,4 +1,3 @@
-
 /* 
     File: fund-manager.js
     Description: fund manager modal

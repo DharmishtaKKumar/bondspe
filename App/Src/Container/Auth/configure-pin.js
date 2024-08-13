@@ -1,4 +1,3 @@
-
 /* 
     File: configure-pin.js
     Description: configure use pin page
@@ -31,8 +30,9 @@ export default function ConfigurePin(props) {
     const navigation = useNavigation();
 
     const { signIn } = useContext(AuthContext);
-    const focusConfirmPinRef = useRef(false);
 
+    //useRef variables
+    const focusConfirmPinRef = useRef(false);
     const pinRef = createRef();
     const repeatPinRef = createRef();
 
@@ -190,8 +190,6 @@ export default function ConfigurePin(props) {
             _updateProfileData();
         }
     }
-
-
 
     // API - Biometric auth
     async function _biometricAuth() {

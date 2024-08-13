@@ -6,7 +6,6 @@
     Version: V1.1
 */
 
-
 import React, { useEffect, useState } from "react";
 import { View, Text, Image, TouchableOpacity, SafeAreaView, StatusBar } from "react-native";
 import { useNavigation } from "@react-navigation/native";
@@ -77,7 +76,6 @@ export default function ExternalFundsModal(props) {
 
         return isFocused ? <StatusBar {...props} /> : null;
     }
-
 
     // API - mf-services/cas/initiate
     async function _casInitiate() {

@@ -5,7 +5,6 @@
  * Version : v1.1
 */
 
-
 import React, { Fragment, memo } from 'react';
 import { View, Text, TextInput, TouchableOpacity } from 'react-native';
 
@@ -112,11 +111,8 @@ function CustomTextInput(props) {
                         </Text>
 
                     </View>
-
                 }
-
             </View>
-
 
             {/* error */}
             {

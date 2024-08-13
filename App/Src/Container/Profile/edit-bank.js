@@ -5,7 +5,6 @@
  * Version : v1.1
 */
 
-
 import React, { useEffect, useState, useRef } from "react";
 import { View, Text, ScrollView, KeyboardAvoidingView, StatusBar, Platform, TouchableOpacity } from "react-native";
 import SafeAreaView from 'react-native-safe-area-view';
@@ -71,7 +70,6 @@ export default function EditBank(props) {
     const [branchError, setBranchError] = useState('');
     const [selectedBranchId, setSelectedBranchId] = useState(null);
     const [loadBranch, setLoadBranch] = useState(false);
-
 
     useEffect(() => {
         _bankList();
@@ -264,6 +262,13 @@ export default function EditBank(props) {
         setIfscTrue(false);
     }
 
+    //handling to get the masked account number 
+    const MaskedAccountNumber = ({ value }) => {
+        console.log('value', value);
+        const maskedValue = value.replace(/.(?=.{4})/g, '*'); // Masking all but the last four digits
+        return <Text>{maskedValue}</Text>;
+    };
+
     // API - update bank 
     async function _updateBank() {
         let get = false;
@@ -300,10 +305,8 @@ export default function EditBank(props) {
             setApiLoading(false);
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);
-
         }
     };
-
 
     // API - get bank list
     async function _bankList() {
@@ -323,7 +326,6 @@ export default function EditBank(props) {
             // console.log('api error')
         }
     }
-
 
     // API - get branch list
     async function _branchList() {
@@ -346,16 +348,6 @@ export default function EditBank(props) {
         }
         setLoadBranch(false);
     }
-
-
-    //handling to get the masked account number 
-    const MaskedAccountNumber = ({ value }) => {
-        console.log('value', value);
-        const maskedValue = value.replace(/.(?=.{4})/g, '*'); // Masking all but the last four digits
-        return <Text>{maskedValue}</Text>;
-    };
-
-
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne]}
@@ -529,7 +521,7 @@ export default function EditBank(props) {
                                             disabled={branchList.length == 0}
                                             selectedId={selectedBranchId}
                                             error={branchError}
-                                            loading= {loadBranch}
+                                            loading={loadBranch}
                                             onSelect={(data, status) => _handleDropdown(data, status, 2)} />
                                     </View>
                             }

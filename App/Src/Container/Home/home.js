@@ -1,4 +1,3 @@
-
 /* File : home.js
  * Description : home screen for the app
  *  Author URI : https://evoqins.com
@@ -29,12 +28,10 @@ import { Calculator } from '../../Components/Calculator';
 import { Service } from '../../../Service';
 import { _getSignupProgress, _getGeneralData, _getNotificationCount } from '../../../Helper';
 
-
 export default function Home() {
 
     //useSelector variable
     const NOTIFICATION_COUNT = useSelector((state) => state.Reducer.NOTIFICATION_COUNT ? state.Reducer.NOTIFICATION_COUNT : null);
-
     const ACCOUNT_MODAL_STATUS = useSelector((state) => state.Reducer.ACCOUNT_STATUS)
     // console.log('ACCOUNT_OPENING ===>', ACCOUNT_MODAL_STATUS);
 
@@ -44,7 +41,6 @@ export default function Home() {
 
     // reference variables
     const onlineRef = useRef(true);
-
 
     // useState variables
     const [apiLoading, setApiLoading] = useState(false);
@@ -172,8 +168,6 @@ export default function Home() {
     function _handleYourInvestment() {
         navigation.navigate('portfolio');
     }
-
-
 
     // handel kyc navigation
     function _handleKycNavigation(type) {

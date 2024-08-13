@@ -1,5 +1,3 @@
-
-
 /* File : calculator.js
  * Description : calculator file
  *  Author URI : https://evoqins.com

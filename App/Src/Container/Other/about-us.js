@@ -1,11 +1,9 @@
-
 /* File : about-us.js
  * Description : about-us file
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations :@react-navigation/native
  * Version : v1.1
 */
-
 
 import React from "react";
 import { View, Text, ScrollView, Image, FlatList, Linking, TouchableOpacity } from "react-native";
@@ -48,7 +46,7 @@ import { SectionTitle } from "../../Components/FormElement";
 
 export default function AboutUs() {
 
-    //navigation 
+    //useNavigation variable
     const navigation = useNavigation();
 
     // handle refer friend
@@ -56,6 +54,7 @@ export default function AboutUs() {
         navigation.navigate('refer');
     }
 
+    //Function to handle the feedback
     async function _handleFeedback() {
         let url = 'mailto:feedbacks@indexfundsahai.com';
         await Linking.openURL(url);
@@ -102,10 +101,8 @@ export default function AboutUs() {
                         </Text>
                     </View>
 
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorLightBlack,
-                    Styles.paddingTop8]}>
+                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight24, Styles.colorLightBlack,Styles.paddingTop8]}>
                         Index Funds Sahi Hai offers globally diversified portfolios using "Alpha-on-Index" methodologies. Their cutting-edge technology helps with disciplined rebalancing, intelligent asset allocation, and low-cost investment. They provide smart solutions to save funds for education, retirement, and emergencies with up to 30%* additional savings.
-
                     </Text>
                 </View>
 

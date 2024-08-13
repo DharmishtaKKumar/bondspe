@@ -1,7 +1,7 @@
 /* File : family-portfolio.js
  * Description :  family portfolio screen
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations :react-native-linear-gradient, @react-navigation/native, react-native-safe-area-view
  * Version : v1.1
 */
 
@@ -11,6 +11,7 @@ import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import LinearGradient from "react-native-linear-gradient";
 
+//manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { CustomHeader, CustomTab } from "../../Components/Header";
 import { PrimaryButton } from "../../Components/Button";
@@ -167,7 +168,6 @@ export default function FamilyPortfolio(props) {
         )
     }
 
-
     //handling the holding card to redeem 
     const _handlePortfolio = () => {
         console.log('redeem');
@@ -207,8 +207,7 @@ export default function FamilyPortfolio(props) {
         } else {
             setActiveSection([index]);
         }
-    };
-
+    };s
 
     // INLINE - COMPONENT render content
     const _renderHeader = (content, index, is_active, section) => {
@@ -267,7 +266,6 @@ export default function FamilyPortfolio(props) {
             </View>
         )
     }
-
 
     // handling download
     const _handleDownload = async (data) => {

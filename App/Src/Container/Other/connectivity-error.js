@@ -84,7 +84,6 @@ export default function ConnectivityError(props) {
         unlock();
         // navigation.popToTop();
         // Store.dispatch({ type: 'SIGN_IN', payload: null });
-      
     };
 
     function _navigateToLogin() {

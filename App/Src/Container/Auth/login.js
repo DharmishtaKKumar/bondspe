@@ -1,8 +1,7 @@
-
 /* File : login.js
  * Description : login screen for the app
  *  Author URI : https://evoqins.com
- * Integrations :@react-navigation/native,react-native-splash-screen,react-native-toast-message
+ * Integrations :@react-navigation/native,react-native-splash-screen,react-native-toast-message,@react-native-community/netinfo
  * version : v1.1
 */
 
@@ -81,7 +80,6 @@ export default function Login(props) {
                 }, 1000);
             }
         });
-
         return unsubscribe;
     }, []);
 

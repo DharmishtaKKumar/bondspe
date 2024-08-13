@@ -1,4 +1,3 @@
-
 /* 
     File: countries.js
     Description: countries selection modal

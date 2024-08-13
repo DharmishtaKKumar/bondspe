@@ -11,7 +11,6 @@ import { View, Text, Modal, ImageBackground, Image } from 'react-native';
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 
-
 // manual import
 import { Styles } from "../../../Theme";
 import { PrimaryButton } from "../Button";

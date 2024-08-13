@@ -1,4 +1,3 @@
-
 /* 
     File: how-it-works.js
     Description: How it work modal
@@ -7,13 +6,11 @@
     Version: V1.1
 */
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, ScrollView, Image, ImageBackground } from "react-native";
-import Toast from "react-native-toast-message";
 
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { toastConfig } from "../../../Navigator/route";
 
 export default function HowItWorksModal(props) {
 
@@ -59,7 +56,7 @@ export default function HowItWorksModal(props) {
                         <ScrollView showsVerticalScrollIndicator={false}
                             scrollEnabled={true}
                             bounces={false}
-                            contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom48 ]}
+                            contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom48]}
                             overScrollMode={'never'}>
 
                             <View style={[Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.paddingTop6]}>

@@ -1,4 +1,3 @@
-
 /*
     File: fund-order.js
     Description: fund order card component
@@ -14,7 +13,6 @@ import { View, Text, Image } from "react-native";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 
 export default function FundOrderCard(props) {
-
   
     //useState variables
     const [data, setData] = useState(props.data);

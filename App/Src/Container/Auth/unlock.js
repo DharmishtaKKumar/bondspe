@@ -1,4 +1,3 @@
-
 /* 
     File: unlock.js
     Description: unlock use pin page
@@ -109,7 +108,6 @@ export default function Unlock(props) {
                 }
             }
         }
-
     }
 
     // function - get refresh-token
@@ -167,7 +165,6 @@ export default function Unlock(props) {
         }
         setPinError('');
     }
-
 
     // handle navigation 
     function _handleNavigation() {

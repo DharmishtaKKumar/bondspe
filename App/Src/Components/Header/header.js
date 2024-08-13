@@ -1,5 +1,3 @@
-
-
 /*
  *   File : header-tab.js
  *   Author URI : https://evoqins.com
@@ -19,14 +17,15 @@ import { TouchableOpacity } from 'react-native-gesture-handler';
 
 export default function TabHeader(props) {
 
+    //useNavigation variable
     const navigation = useNavigation();
 
+    //useState variable
     const [data, setData] = useState(props.notificationCount);
 
     useEffect(() => {
         setData(props.notificationCount);
     }, [props.notificationCount])
-
 
     // user-name from redux
     const CUSTOMER_NAME = useSelector((state) => {
@@ -99,10 +98,7 @@ export default function TabHeader(props) {
                         </View>
                     }
                 </View>
-
             }
-
-
         </View >
     )
 }

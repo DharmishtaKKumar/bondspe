@@ -6,14 +6,12 @@
  *   Version : v1.1
  */
 
-
-
 import React, { useEffect, useState } from "react";
 import { View, Text, SafeAreaView, TouchableOpacity } from "react-native";
 
+//manual imports
 import { CONSTANTS, Styles, COLORS } from "../../../Theme";
 import { CustomCalender } from "../Modal";
-
 
 export default function DateRangePicker(props) {
     const [calendarVisible, setCalendarVisible] = useState(false);
@@ -60,15 +58,18 @@ export default function DateRangePicker(props) {
         setEndDate('')
     },[])
 
+    //Function to open the calendar
     const _openCalendar = (type) => {
         setCalendarVisible(true);
         setIsStartDate(type);
     }
 
+    //Function to close the calendar
     const _closeCalendar = () => {
         setCalendarVisible(false);
     }
 
+    //Function to confirm the date
     const _confirmDate = (data) => {
         setCalendarVisible(false);
         if (isStartDate == true) {
@@ -80,7 +81,6 @@ export default function DateRangePicker(props) {
             disabled = { startDate }
         }
     }
-
 
     return (
         <SafeAreaView>
@@ -138,7 +138,6 @@ export default function DateRangePicker(props) {
                             </View>
                         </TouchableOpacity>
                     </View>
-
                 </View>
             </View>
 

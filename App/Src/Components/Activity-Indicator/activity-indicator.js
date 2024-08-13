@@ -8,6 +8,8 @@
 
 import React from "react";
 import { View, ActivityIndicator } from "react-native";
+
+//manual imports
 import { COLORS, Styles } from "../../../Theme";
 
 export default function ActivityIndicators(props) {

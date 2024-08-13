@@ -1,4 +1,3 @@
-
 /* File : emergency.js
  * Description : emergency goal file
  *  Author URI : https://evoqins.com
@@ -147,7 +146,6 @@ export default function EmergencyFund(props) {
     const _onFocusAnimation = (data) => {
         setFocusId(data);
     };
-
 
     // text input functions for blur
     const _onBlurAnimation = () => {

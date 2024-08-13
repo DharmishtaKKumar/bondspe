@@ -884,8 +884,6 @@ export default function App() {
     }), []);
 
 
-
-
     async function _clearAll() {
         try {
             await EncryptedStorage.removeItem("@ACCESS_TOKEN");
