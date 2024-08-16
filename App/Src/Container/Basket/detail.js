@@ -47,17 +47,10 @@ export default function BasketDetail(props) {
     }, [props.route.params.data]);
 
     useEffect(() => {
-        let chartData = basketData.asset_allocation;
-        console.log('chartData |', chartData);
-        if (chartData != undefined) {
-            setChartDetail(chartData);
+        let chart_data = basketData.asset_allocation;
+        if (chart_data != undefined) {
+            setChartDetail(chart_data);
         }
-        // if (chartData?.length > 0) {
-        //     for (let i = 0; i < chartData?.length; i++) {
-        //         let newData = { ...chartData[i] }
-        //         setChartDetail([newData]);
-        //     }
-        // }
     }, [basketData]);
 
     // handle invest now
@@ -117,7 +110,7 @@ export default function BasketDetail(props) {
 
         try {
             let response = await Service(is_get, api, params);
-
+            console.log('Response :: ',response.data.returns_text)
             if (response.status_code == 200) {
                 setBasketData(response.data);
                 setApiLoading(false);
@@ -164,7 +157,7 @@ export default function BasketDetail(props) {
                                     type={1} />
                                 <View style={[Styles.marginTopMinus20, Styles.marginBottom24, Styles.paddingHorizontal16]}>
                                     <Text style={[Styles.fontSize10, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorDavyGreySolid]}>
-                                        *9-12% returns as on 12th Jul 2021
+                                       {basketData.returns_text}
                                     </Text>
                                 </View>
 

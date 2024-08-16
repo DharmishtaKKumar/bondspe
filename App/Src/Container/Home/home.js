@@ -33,7 +33,6 @@ export default function Home() {
     //useSelector variable
     const NOTIFICATION_COUNT = useSelector((state) => state.Reducer.NOTIFICATION_COUNT ? state.Reducer.NOTIFICATION_COUNT : null);
     const ACCOUNT_MODAL_STATUS = useSelector((state) => state.Reducer.ACCOUNT_STATUS)
-    // console.log('ACCOUNT_OPENING ===>', ACCOUNT_MODAL_STATUS);
 
     // navigation variable
     const navigation = useNavigation();
@@ -59,6 +58,7 @@ export default function Home() {
     const [investmentData, setInvestmentData] = useState(); // investment data
     const [howItWorkModal, setHowItWorkModal] = useState(false);
     const [accountModal, setAccountModal] = useState(false);
+    const [homeData, setHomeData] = useState({});
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
@@ -86,7 +86,6 @@ export default function Home() {
         Orientation.lockToPortrait();   // lock App orientation to portrait mode 
         _handleWelcomeModal();
         const unsubscribe = NetInfo.addEventListener(state => {
-            console.log('state in home |', state);
             onlineRef.current = state.isInternetReachable;
             if (state.isInternetReachable == false) {
                 setTimeout(() => {
@@ -209,18 +208,19 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
-            console.log('response home', (response));
+            
             if (response.status_code == 200) {
                 let data = response.data;
                 let kyc_data = response.data.kyc;
                 // update variables
+                setHomeData(data);
                 setFundList(data.fund_list);
                 setGoalList(data.goal);
                 setBannerData(data.banner_data);
                 setPendingGoalList(data.pending_goal);
                 setMutualFundList(data.mf_categories);
                 setBasketData(data.basket);
-                console.log('data.basket===>', data.basket);
+                
                 if (data['signup_progress'] == "INVESTED") {
                     setInvestedStatus(true);
                     setInvestmentData(data.investment_data);
@@ -454,7 +454,7 @@ export default function Home() {
 
                                 <View style={[Styles.paddingHorizontal16, Styles.paddingTop8]}>
                                     <Text style={[Styles.fontSize10, Styles.lineHeight14, Styles.poppinsRegular,Styles.colorDavyGreySolid]}>
-                                        *Return percentages for baskets are as on 12th Jul 2021
+                                        {homeData.returns_text}
                                     </Text>
                                 </View>
 
