@@ -162,6 +162,11 @@ export default function BasketDetail(props) {
                                 {/* investment detail card */}
                                 <InvestmentDetailCard data={basketData}
                                     type={1} />
+                                <View style={[Styles.marginTopMinus20, Styles.marginBottom24, Styles.paddingHorizontal16]}>
+                                    <Text style={[Styles.fontSize10, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorDavyGreySolid]}>
+                                        *9-12% returns as on 12th Jul 2021
+                                    </Text>
+                                </View>
 
                                 {/* invest in smart beta card */}
                                 <View style={[Styles.marginHorizontal16]}>

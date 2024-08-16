@@ -679,6 +679,9 @@ export default StyleSheet.create({
 	colorBlack: {
 		...BASE.colorBlack
 	},
+	colorDavyGreySolid: {
+		...BASE.colorDavyGreySolid
+	},
 	colorLightBlack: {
 		...BASE.colorLightBlack
 	},
@@ -963,6 +966,9 @@ export default StyleSheet.create({
 	},
 	marginTopMinus16: {
 		...BASE.marginTopMinus16
+	},
+	marginTopMinus20: {
+		...BASE.marginTopMinus20
 	},
 	marginTopMinus24: {
 		...BASE.marginTopMinus24

@@ -220,6 +220,7 @@ export default function Home() {
                 setPendingGoalList(data.pending_goal);
                 setMutualFundList(data.mf_categories);
                 setBasketData(data.basket);
+                console.log('data.basket===>', data.basket);
                 if (data['signup_progress'] == "INVESTED") {
                     setInvestedStatus(true);
                     setInvestmentData(data.investment_data);
@@ -323,7 +324,7 @@ export default function Home() {
                                 1Y returns
                             </Text>
                         </View>
-            
+
                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkGreen]}>
                             {props.data.returns.returns_percentage_text}
                         </Text>
@@ -450,6 +451,12 @@ export default function Home() {
                                             <BasketCard data={item} />
                                         )
                                     }} />
+
+                                <View style={[Styles.paddingHorizontal16, Styles.paddingTop8]}>
+                                    <Text style={[Styles.fontSize10, Styles.lineHeight14, Styles.poppinsRegular,Styles.colorDavyGreySolid]}>
+                                        *Return percentages for baskets are as on 12th Jul 2021
+                                    </Text>
+                                </View>
 
                             </View>
 

@@ -80,6 +80,37 @@ export default function InvestmentDetailCard(props) {
                 (props.type == 1) &&
                 <View>
                     <View style={[Styles.row, { flexWrap: 'wrap', justifyContent: 'space-between' }]}>
+                        {/* {
+                            data.lumpsum_enabled == true &&
+                            <Details label={'Min investment'}
+                                symbol={'₹'}
+                                value={_formatToRupees(data.min_investment.min_invest)} />
+                        } */}
+                        {
+                            data.sip_enabled == true &&
+                            <Details label={'Min SIP'}
+                                symbol={'₹'}
+                                value={_formatToRupees(data.min_investment.min_invest_sip)} />
+                        }
+
+
+                        {/* <Details label={`${data.returns.tenure_text} returns`}
+                            value={`${data.returns.returns_percentage}%`}
+                            // year={data.returns.tenure} 
+                            /> */}
+
+                        <Details label={`Avg returns`}
+                            value={`${data.returns.returns_percentage}% (${data.returns.tenure_text})`}
+                        // year={data.returns.tenure} 
+                        />
+
+                        {/* {
+                            data.sip_enabled == true &&
+                            <Details label={'Min SIP'}
+                                symbol={'₹'}
+                                value={_formatToRupees(data.min_investment.min_invest_sip)} />
+                        } */}
+
                         {
                             data.lumpsum_enabled == true &&
                             <Details label={'Min investment'}
@@ -87,16 +118,10 @@ export default function InvestmentDetailCard(props) {
                                 value={_formatToRupees(data.min_investment.min_invest)} />
                         }
 
-                        <Details label={`${data.returns.tenure_text} returns`}
-                            value={`${data.returns.returns_percentage}%`}
-                            // year={data.returns.tenure} 
-                            />
-
                         {
-                            data.sip_enabled == true &&
-                            <Details label={'Min SIP'}
-                                symbol={'₹'}
-                                value={_formatToRupees(data.min_investment.min_invest_sip)} />
+                            <Details label={'Ideal for'}
+                                // symbol={'₹'}
+                                value={'10yrs'} />
                         }
 
                         <View style={[Styles.width107, Styles.marginTop12]}>

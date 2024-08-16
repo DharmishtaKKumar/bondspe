@@ -634,6 +634,9 @@ export default StyleSheet.create({
 	colorWhite: {
 		color: COLOURS.WHITE
 	},
+	colorDavyGreySolid: {
+		color: COLOURS.DAVY_GREY_SOLID
+	},
 	colorBlack: {
 		color: COLOURS.BLACK
 	},
@@ -960,6 +963,9 @@ export default StyleSheet.create({
 	},
 	marginTopMinus16: {
 		marginTop: CONSTANTS.WidthMinus16
+	},
+	marginTopMinus20: {
+		marginTop: CONSTANTS.WidthMinus20
 	},
 	marginTopMinus24: {
 		marginTop: CONSTANTS.WidthMinus24
