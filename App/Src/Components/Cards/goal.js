@@ -1,4 +1,3 @@
-
 /*
     File: goal.js
     Description:  goal card component
@@ -11,6 +10,7 @@ import React, { Fragment, memo } from 'react';
 import { TouchableOpacity, Image, FlatList } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
+//manual imports
 import { CONSTANTS, Styles } from '../../../Theme';
 import { _findGoalName } from '../../../Helper/api';
 

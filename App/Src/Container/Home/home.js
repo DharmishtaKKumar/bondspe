@@ -1,4 +1,3 @@
-
 /* File : home.js
  * Description : home screen for the app
  *  Author URI : https://evoqins.com
@@ -6,7 +5,7 @@
  * Version : v1.1
 */
 
-import React, { useState, useEffect, Fragment } from 'react';
+import React, { useState, useEffect, Fragment, useRef } from 'react';
 import { useSelector } from 'react-redux';
 import { View, Text, FlatList, ScrollView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image, ActivityIndicator, LogBox, Platform } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
@@ -29,19 +28,18 @@ import { Calculator } from '../../Components/Calculator';
 import { Service } from '../../../Service';
 import { _getSignupProgress, _getGeneralData, _getNotificationCount } from '../../../Helper';
 
-
 export default function Home() {
 
     //useSelector variable
     const NOTIFICATION_COUNT = useSelector((state) => state.Reducer.NOTIFICATION_COUNT ? state.Reducer.NOTIFICATION_COUNT : null);
-
     const ACCOUNT_MODAL_STATUS = useSelector((state) => state.Reducer.ACCOUNT_STATUS)
-    // console.log('ACCOUNT_OPENING ===>', ACCOUNT_MODAL_STATUS);
 
     // navigation variable
     const navigation = useNavigation();
     const isFocused = useIsFocused();
 
+    // reference variables
+    const onlineRef = useRef(true);
 
     // useState variables
     const [apiLoading, setApiLoading] = useState(false);
@@ -60,6 +58,7 @@ export default function Home() {
     const [investmentData, setInvestmentData] = useState(); // investment data
     const [howItWorkModal, setHowItWorkModal] = useState(false);
     const [accountModal, setAccountModal] = useState(false);
+    const [homeData, setHomeData] = useState({});
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
@@ -87,8 +86,13 @@ export default function Home() {
         Orientation.lockToPortrait();   // lock App orientation to portrait mode 
         _handleWelcomeModal();
         const unsubscribe = NetInfo.addEventListener(state => {
-            if (state.isInternetReachable != null && state.isInternetReachable == false) {
-                navigation.navigate('connectivityErrorHome', { type: 3 });
+            onlineRef.current = state.isInternetReachable;
+            if (state.isInternetReachable == false) {
+                setTimeout(() => {
+                    if (onlineRef.current == false) {
+                        navigation.navigate('connectivityErrorHome', { type: 3 });
+                    }
+                }, 1000);
             }
         });
         return unsubscribe;
@@ -164,8 +168,6 @@ export default function Home() {
         navigation.navigate('portfolio');
     }
 
-
-
     // handel kyc navigation
     function _handleKycNavigation(type) {
         if (type == 0) {
@@ -206,17 +208,19 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
-            console.log('response home', (response));
+            
             if (response.status_code == 200) {
                 let data = response.data;
                 let kyc_data = response.data.kyc;
                 // update variables
+                setHomeData(data);
                 setFundList(data.fund_list);
                 setGoalList(data.goal);
                 setBannerData(data.banner_data);
                 setPendingGoalList(data.pending_goal);
                 setMutualFundList(data.mf_categories);
                 setBasketData(data.basket);
+                
                 if (data['signup_progress'] == "INVESTED") {
                     setInvestedStatus(true);
                     setInvestmentData(data.investment_data);
@@ -225,7 +229,7 @@ export default function Home() {
                 // update kyc-status if it's not empty
                 if (Object.keys(kyc_data).length != 0) {
                     setKycData(kyc_data);
-                    if (kyc_data.status == 0 && ACCOUNT_MODAL_STATUS == false && showWelcomeModal == false ) {
+                    if (kyc_data.status == 0 && ACCOUNT_MODAL_STATUS == false && showWelcomeModal == false) {
                         setAccountModal(true);
                     }
                 };
@@ -299,44 +303,47 @@ export default function Home() {
         let background_colour = props.data.color;
         return (
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                onPress={() => { _handleBasketNavigation(props.data) }}
-                style={[Styles.width104, Styles.borderRadius16, Styles.paddingVertical12, Styles.paddingHorizontal8, { backgroundColor: background_colour }]}>
+                style={[Styles.width104, Styles.borderRadius16, Styles.paddingVertical12, Styles.paddingHorizontal8, { backgroundColor: background_colour }]}
+                onPress={() => { _handleBasketNavigation(props.data) }}>
                 <View style={[Styles.heightWidth38, Styles.borderRadius38, Styles.backgroundColorBlur]}>
                     <Image source={{ uri: props.data.icon }}
                         resizeMode='contain'
                         style={[Styles.flexOne, Styles.center]} />
                 </View>
-                <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.marginTop4]}>
-                    {props.data.short_name}
-                </Text>
-                <View style={[Styles.row, Styles.marginTop16, Styles.spaceBetween, Styles.alignItemsCenter]}>
-                    <View>
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
-                            Avg returns
-                        </Text>
+
+                <View style={[Styles.height38, Styles.Width90]}>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.marginTop8]}>
+                        {props.data.name}
+                    </Text>
+                </View>
+
+                <View style={[Styles.marginTop8, Styles.flexOne, Styles.row]}>
+                    <View style={[Styles.column]}>
+                        <View style={[]}>
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
+                                1Y returns
+                            </Text>
+                        </View>
+
                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkGreen]}>
                             {props.data.returns.returns_percentage_text}
                         </Text>
                     </View>
-                    <View style={[Styles.heightWidth24, Styles.center]}>
-                        <Icon name={'child-arrow'}
-                            size={CONSTANTS.Width24}
-                            color={COLORS.WHITE}
-                            style={[Styles.transForm270]} />
+
+                    <View style={[Styles.column, Styles.center, Styles.alignItemsFlexEnd, Styles.flexOne]}>
+                        <View style={[Styles.heightWidth24]}>
+                            <Icon name={'child-arrow'}
+                                size={CONSTANTS.Width24}
+                                color={COLORS.WHITE}
+                                style={[Styles.transForm270]} />
+                        </View>
                     </View>
                 </View>
             </TouchableOpacity>
         )
     }
 
-
-    const _handleModal = (status) => {
-        console.log('modal true');
-        setAccountModal(true);
-    }
-
     const _handleCloseAccountModal = () => {
-        console.log('close');
         setAccountModal(false);
     }
 
@@ -423,7 +430,13 @@ export default function Home() {
 
                             {/* basket card */}
                             <View style={[Styles.marginTop24]}>
-                                <SectionTitle title={'Invest in baskets'} />
+                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight26, Styles.colorBlack, Styles.marginHorizontal16]}>
+                                    1 Click Investing
+                                </Text>
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight22, Styles.colorBlack, Styles.marginHorizontal16]}>
+                                    Fastest Way to invest in index funds
+                                </Text>
+
                                 <FlatList data={basketData}
                                     bounces={false}
                                     showsVerticalScrollIndicator={false}
@@ -432,12 +445,18 @@ export default function Home() {
                                     horizontal={true}
                                     overScrollMode={'never'}
                                     keyExtractor={(item, i) => `key-${i}`}
-                                    contentContainerStyle={[Styles.flexOne, Styles.paddingHorizontal16, Styles.spaceBetween]}
+                                    contentContainerStyle={[Styles.flexOne, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.paddingTop4]}
                                     renderItem={({ item, index }) => {
                                         return (
                                             <BasketCard data={item} />
                                         )
                                     }} />
+
+                                <View style={[Styles.paddingHorizontal16, Styles.paddingTop8]}>
+                                    <Text style={[Styles.fontSize10, Styles.lineHeight14, Styles.poppinsRegular,Styles.colorDavyGreySolid]}>
+                                        {homeData.returns_text}
+                                    </Text>
+                                </View>
 
                             </View>
 
@@ -566,7 +585,6 @@ export default function Home() {
                             </View>
 
                             {/* import fund card */}
-
                             {/* <ImportFundCard
                                 type={1}
                                 onPress={_handleImport} /> */}
@@ -598,9 +616,9 @@ export default function Home() {
                             {/*  */}
                             {
                                 (accountModal == true && showWelcomeModal == false) &&
-                                    <AccountOpeningModal show={accountModal}
-                                        onPressButton={_handleAccountButton}
-                                        onClose={() => _handleCloseAccountModal()} />
+                                <AccountOpeningModal show={accountModal}
+                                    onPressButton={_handleAccountButton}
+                                    onClose={() => _handleCloseAccountModal()} />
                             }
 
                         </ScrollView>

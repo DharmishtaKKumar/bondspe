@@ -31,9 +31,10 @@ export default function ConnectivityError(props) {
     const [type, setType] = useState(props.route.params.type);
 
     useEffect(() => {
+        console.log('entered error');
         const unsubscribe = NetInfo.addEventListener(state => {
-            if (state.isInternetReachable != null && state.isInternetReachable == true) {
-                console.log('state connected ::=>', state.isConnected);
+            console.log('state in connectivity error |', state);
+            if (state.isInternetReachable == true) {
                 setIsNetwork(state.isConnected);
             }
         });
@@ -83,7 +84,6 @@ export default function ConnectivityError(props) {
         unlock();
         // navigation.popToTop();
         // Store.dispatch({ type: 'SIGN_IN', payload: null });
-      
     };
 
     function _navigateToLogin() {

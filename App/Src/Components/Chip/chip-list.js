@@ -9,11 +9,15 @@
 import React, {useState, useEffect, useRef} from 'react';
 import { View, Text, TouchableOpacity, FlatList } from 'react-native';
 
+//manual imports
 import { Styles, CONSTANTS } from '../../../Theme';
 
 export default function ChipList(props) {
 
+    //useRef variable
     const flatListRef = useRef();
+
+    //useState variable
     const [data, setData] = useState(props.data);
     const [selectedId, setSelectedId] = useState(null);
 

@@ -21,7 +21,6 @@ import { MfActiveSip } from '../../Components/Table';
 import { Service } from '../../../Service';
 import { _formatToRupees } from '../../../Helper';
 
-
 export default function InvestedMf(props) {
 
     // navigation variable
@@ -48,7 +47,11 @@ export default function InvestedMf(props) {
 
     // handle investment
     const _handleInvest = () => {
-        navigation.navigate('investmentSummary', { mf_id: mfid, type: 'MF', is_invest_more: true });
+        navigation.navigate('investmentSummary', {
+            mf_id: mfid,
+            type: 'MF',
+            is_invest_more: true
+        });
     }
 
     // API- get dashboard fund
@@ -73,7 +76,7 @@ export default function InvestedMf(props) {
         }
     }
 
-
+    //handle navigation to order screen
     const _handleProcessingAmt = () => {
         navigation.navigate('orders')
     }
@@ -139,7 +142,6 @@ export default function InvestedMf(props) {
             </TouchableOpacity >
         )
     };
-
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}

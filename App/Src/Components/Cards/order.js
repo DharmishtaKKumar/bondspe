@@ -1,4 +1,3 @@
-
 /*
     File: invested-sip.js
     Description: invested sip card component
@@ -23,7 +22,7 @@ function OrderCard(props) {
     //useState variables
     const [data, setData] = useState(props.data);
 
-
+    //handle order detail navigation
     const _handleNavigation = () => {
         navigation.navigate('orderDetail', {
             data: data
@@ -59,7 +58,6 @@ function OrderCard(props) {
                                             color={COLORS.DARK_GREEN}
                                             size={CONSTANTS.Width16}
                                             style={[Styles.paddingRight8]} />
-
                             }
 
                             <Text style={[Styles.fontSize14, Styles.paddingTop2, Styles.lineHeight22, props.status == 'Failed' ? [Styles.colorTomatoRed] : ((props.status == 'Processing') || (props.status == 'Partially Success') || (props.status == 'Pending')) ? [Styles.colorOrangeYellow] : [Styles.colorGreen], Styles.poppinsMedium]}>

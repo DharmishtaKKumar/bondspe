@@ -5,9 +5,8 @@
  * Version : v1.1
 */
 
-
-import React, { useEffect, useState, useRef } from "react";
-import { View, FlatList, ScrollView } from "react-native";
+import React, { Fragment, memo, useEffect, useState, useRef } from "react";
+import { View, Text, TouchableOpacity, FlatList, Platform, Image, ScrollView } from "react-native";
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 
@@ -29,7 +28,7 @@ const TAB_DATA = [
 
 export default function ManageFamily() {
 
-
+    //useNAavigation variable
     const navigation = useNavigation();
     const isFocused = useIsFocused();
 
@@ -41,7 +40,7 @@ export default function ManageFamily() {
             _getFamilyList();
         })
         return subscribe;
-    }, [isFocused])
+    }, [isFocused]);
 
 
     //handling add family member
@@ -49,16 +48,17 @@ export default function ManageFamily() {
         navigation.navigate('add-member');
     }
 
-    //API - to get the family member list
+    // API - to get the family member list
     async function _getFamilyList() {
         let is_get = true;
         let api = 'family/get';
-        let params = null
+        let params = null;
+
         try {
             let response = await Service(is_get, api, params);
             if (response.status_code == 200) {
-                let famData = response.data;
-                setData(famData);
+                let family_data = response.data;
+                setData(family_data);
             } else {
                 setData([]);
                 Toast.show({ type: 'failure', text1: response.message });
@@ -66,7 +66,6 @@ export default function ManageFamily() {
             setApiLoading(false);
         } catch (error) {
             setApiLoading(false);
-            // console.log('api error')
         }
     }
 

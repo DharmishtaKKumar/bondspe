@@ -42,7 +42,7 @@ export default function Update(props) {
     // open url
     async function _openUrl() {
         let android_url = 'https://play.google.com/store/apps/details?id=com.indexfundssahihai&hl=en_IN&gl=US';
-        let ios_url = 'https://www.apple.com/in/app-store/';
+        let ios_url = 'https://apps.apple.com/in/app/index-funds-sahi-hai/id6479699118';
         let url = Platform.OS == 'ios' ? ios_url : android_url;
 
         const supported = await Linking.canOpenURL(url);
@@ -67,7 +67,7 @@ export default function Update(props) {
                 {/* image */}
                 <View style={[Styles.paddingTop86]}>
                     <Image style={[Styles.width258, Styles.height172, Styles.marginTop56]}
-                        resizeMode={'center'}
+                        resizeMode={'contain'}
                         source={require('../../../Assets/images/update.png')} />
                 </View>
 

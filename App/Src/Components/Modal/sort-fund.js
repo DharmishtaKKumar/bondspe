@@ -1,5 +1,3 @@
-
-
 /* 
     File: sort-fund.js
     Description: sort fund filter modal
@@ -74,6 +72,7 @@ export default function FundSortModal(props) {
         props.onClose();
     }
 
+    //Function to handle the Apply button
     function _handleApplyButton() {
         props.onChangeFilter(selectedId);
     };

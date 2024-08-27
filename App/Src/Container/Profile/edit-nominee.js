@@ -25,7 +25,6 @@ import { Statusbar } from "../../Components/Banner";
 
 export default function EditNominee(props) {
 
-
     const scrollRef = useRef(null);
     const navigation = useNavigation();
 
@@ -76,7 +75,7 @@ export default function EditNominee(props) {
             } else if (local_nominees[i]['allocation'] == null || local_nominees[i]['allocation'] == 0) {
                 nominee_errors = {
                     index: i,
-                    allocation: 'Please specify the allocation details'
+                    allocation: 'Provide allocation'
                 };
 
             } else if (local_nominees[i]['dob'] != null) {
@@ -141,7 +140,6 @@ export default function EditNominee(props) {
             if (nominee != props.route.params.nomineeData) {
                 setNomineeOtpModal(true);
             }
-
         }
     }
 
@@ -149,7 +147,6 @@ export default function EditNominee(props) {
     const _closeNomineeOtpModal = (status) => {
         setNomineeOtpModal(status);
     }
-
 
     //handle close button
     const _handleClose = () => {

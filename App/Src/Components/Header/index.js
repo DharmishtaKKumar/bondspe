@@ -1,5 +1,3 @@
-
-
 /*
  *   File : index.js
  *   Author URI : https://evoqins.com

@@ -26,11 +26,12 @@ function CustomCalender(props) {
     const [maxDate, setMaxDate] = useState(props.maxDate);
     const [minDate, setMinDate] = useState(props.minDate);
 
+    //initial set the maxDate
     useEffect(() => {
         setMaxDate(props.maxDate);
     }, [props.maxDate]);
 
-
+    //initial set min date
     useEffect(() => {
         setMinDate(props.minDate);
     }, [props.minDate]);

@@ -1,9 +1,8 @@
-
 /*
     File: goals.js
     Description:  goals screen
     Author URL: https://evoqins.com
-    Integration: NA
+    Integration: @react-navigation/native,react-native-encrypted-storage
     Version:V1.1
 */
 
@@ -18,12 +17,12 @@ import { GoalCard } from '../../Components/Cards';
 import { TabHeader } from '../../Components/Header';
 import { _getGoalList } from '../../../Helper/api';
 
-
 export default function Goals(props) {
 
     // navigation variable
     const navigation = useNavigation();
 
+    //useState variables
     const [goals, setGoals] = useState([]);
 
     useEffect(() => {

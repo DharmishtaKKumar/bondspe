@@ -8,7 +8,7 @@
 */
 
 import React, { useEffect } from 'react';
-import { LogBox, Platform, View } from 'react-native';
+import { LogBox, Platform, View, Text } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator, TransitionPresets } from '@react-navigation/stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
@@ -32,7 +32,7 @@ import { OrderDetail, OrdersListing } from '../Src/Container/Order';
 import { Profile, AccountSettings, Notification, EditNominee, EditBank } from '../Src/Container/Profile';
 import { ConnectivityError, CreateTicket, ManageBank, ManageFamily, ManageNominee, Refer, Reports, Support } from '../Src/Container/Other';
 import { ExternalFundsModal, Portfolio, Redeem, InvestedMf, InvestedGoal, InvestedBasket } from '../Src/Container/Portfolio';
-import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin } from '../Src/Container/Auth';
+import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin, VerifySignupOTP } from '../Src/Container/Auth';
 import { Store } from '../Store';
 import { COLORS, CONSTANTS, Styles } from '../Theme';
 import DrawerContent from './Drawer/drawer-content';
@@ -52,6 +52,7 @@ import icoMoonConfig from '../../App/Assets/icomoon/selection';
 import { Service } from '../Service';
 import { AddMember, FamilyPortfolio } from '../Src/Container/Family';
 Icon = createIconSetFromIcoMoon(icoMoonConfig);
+Text.defaultProps = { allowFontScaling: false };
 
 // create auth context
 export const AuthContext = React.createContext();
@@ -276,14 +277,18 @@ function Login() {
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
-
             <Stack.Screen name='verifyotp'
                 component={verifyOtp}
                 options={{
                     headerShown: false,
                     ...TransitionPresets.SlideFromRightIOS
                 }} />
-
+            <Stack.Screen name='verify-signup-otp'
+                component={VerifySignupOTP}
+                options={{
+                    headerShown: false,
+                    ...TransitionPresets.SlideFromRightIOS
+                }} />
             {/* <Stack.Screen name='unlock'
                 component={unlock}
                 options={{
@@ -879,8 +884,6 @@ export default function App() {
     }), []);
 
 
-
-
     async function _clearAll() {
         try {
             await EncryptedStorage.removeItem("@ACCESS_TOKEN");
@@ -960,6 +963,7 @@ export default function App() {
 
         try {
             let response = await Service(get, api, params);
+            console.log('Response :: ',response)
             if (response.status_code == 200) {
                 if (Platform.OS === "android") {
                     if (response.data.android != null && Config.ANDROID_RELEASE_VERSION < response.data.android) {

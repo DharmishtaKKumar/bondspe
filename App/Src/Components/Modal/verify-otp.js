@@ -1,4 +1,3 @@
-
 /*
     File: verify-otp.js
     Description:  verify-otp modal 
@@ -30,6 +29,7 @@ export default function VerifyOTPModal(props) {
 
     // useSelector variable
     const CUSTOMER_PHONE_NUMBER = useSelector((state) => state.Reducer.USER_DATA?.phone != undefined ? state.Reducer.USER_DATA?.phone : null);
+    const PROFILE = useSelector((state) => state.Reducer.USER_DATA ? state.Reducer.USER_DATA : null);
 
     // useState variables
     const [modalVisible, setModalVisible] = useState(props.show);
@@ -58,8 +58,7 @@ export default function VerifyOTPModal(props) {
         };
     }, []);
 
-
-    // calling request otp api and timer 
+    //initial render
     useEffect(() => {
         if (type != 'Add_Fam') {
             _requestOtp(type);
@@ -87,7 +86,6 @@ export default function VerifyOTPModal(props) {
     useEffect(() => {
         setModalVisible(props.show);
     }, [props.show]);
-
 
     // handle update OTP
     const _handleUpdateOtp = (status, data) => {
@@ -152,7 +150,7 @@ export default function VerifyOTPModal(props) {
     };
 
 
-    //API - get the family otp 
+    // API - get the family otp 
     async function _famOtp() {
         let country_code = '+91';
         let is_get = false;
@@ -182,7 +180,7 @@ export default function VerifyOTPModal(props) {
     }
 
 
-    //API - to resend the family otp
+    // API - to resend the family otp
     async function _resendFamilyOtp() {
         let country_code = '+91';
         let is_get = false;
@@ -204,8 +202,6 @@ export default function VerifyOTPModal(props) {
             // console.log('api error')
         }
     }
-
-
 
     return (
         <Modal statusBarTranslucent
@@ -244,15 +240,23 @@ export default function VerifyOTPModal(props) {
                         </View>
 
                         <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.marginVertical16, Styles.paddingHorizontal16]}>
-                            An OTP has been sent to your registered mobile number.
-                            <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
-                                {usePhoneNumber.country_code} {usePhoneNumber.number}
-                            </Text>
+                            An OTP has been sent to your registered {(PROFILE.phone.country_code == '+91') ? 'mobile number' : 'Email ID'}{' '}
+                            {
+                                (PROFILE.phone.country_code == '+91') ?
+                                    <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
+                                        {PROFILE.phone.country_code} {PROFILE.phone.number}
+                                    </Text>
+                                    :
+                                    <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
+                                        {PROFILE.email}
+                                    </Text>
+                            }
                         </Text>
 
                         {/* otp input */}
                         <OTPInput label={"Enter your OTP*"}
                             error={otpError}
+                            maxLength={4}
                             pinInvalid={invalidOtp}
                             onFocus={false}
                             onChangeOTP={_handleUpdateOtp} />
@@ -279,7 +283,6 @@ export default function VerifyOTPModal(props) {
                             </TouchableOpacity>
                         </View>
 
-
                         {/* cancel and redeem button */}
                         <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24, Styles.marginHorizontal16]}>
                             <View style={[Styles.paddingRight8, Styles.flexOne]}>
@@ -295,7 +298,9 @@ export default function VerifyOTPModal(props) {
                                     label={'Confirm'}
                                     loading={apiLoading}
                                     isDisabled={false}
-                                    onPress={() => _handleOtp(true, type)} />
+                                    // onPress={() => _handleOtp(true, type)} />
+                                    // isDisabled={false}
+                                    onPress={() => _handleOtp(true)} />
                             </View>
                         </View>
                     </View>

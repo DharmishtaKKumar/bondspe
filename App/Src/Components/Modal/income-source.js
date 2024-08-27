@@ -1,4 +1,3 @@
-
 /* 
     File: income-source.js
     Description: income source modal
@@ -15,7 +14,6 @@ import Toast from "react-native-toast-message";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { toastConfig } from "../../../Navigator/route";
 
-
 export default function IncomeSource(props) {
 
     // useState variables 
@@ -23,17 +21,14 @@ export default function IncomeSource(props) {
     const [selectedId, setSelectedId] = useState(props.selectedId);
     const [modalVisible, setModalVisible] = useState(props.show);
 
-
     // initial data 
     useEffect(() => {
         setData(props.data);
     }, [props.data]);
 
-
     useEffect(() => {
         setSelectedId(props.selectedId);
     }, [props.selectedId]);
-
 
     //close modal
     const _onClose = () => {

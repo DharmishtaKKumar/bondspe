@@ -1,4 +1,3 @@
-
 /* 
     File: primary.js
     Description:  primary button 
@@ -7,13 +6,11 @@
     Version: V1.1
 */
 
-
 import React, { memo } from "react";
 import { View, Text, TouchableOpacity, ActivityIndicator } from "react-native";
 
 // manual import
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
-
 
 export default memo(PrimaryButton);
 function PrimaryButton(props) {
@@ -39,7 +36,6 @@ function PrimaryButton(props) {
         </TouchableOpacity>
     )
 }
-
 
 // default prop handle
 PrimaryButton.defaultProps = {

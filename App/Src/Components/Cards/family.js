@@ -35,7 +35,6 @@ export default function FamilyCard(props) {
         });
     }
 
-
     //IN-LINE COMPONENT FOR THE DESIGN OF DATA 
     const DetailData = (props) => {
         return (

@@ -1,5 +1,4 @@
-
-/**
+/*
  * File : basket-info.js
  * Description: basket-info modal
  * Auth url:https://evoqins.com
@@ -15,7 +14,6 @@ import Toast from 'react-native-toast-message';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { FundAllocationCard } from '../Cards';
 import { toastConfig } from '../../../Navigator/route';
-
 
 export default function BasketInfoModal(props) {
 
@@ -59,7 +57,6 @@ export default function BasketInfoModal(props) {
             </View>
         )
     }
-
 
     return (
         <Modal

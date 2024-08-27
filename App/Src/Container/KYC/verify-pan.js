@@ -1,4 +1,3 @@
-
 /*
     File: verify-pan.js
     Description:  verify pan screen
@@ -37,6 +36,7 @@ const RESIDING = [
 
 export default function VerifyPan(props) {
 
+    //useSelector variable
     const CUSTOMER_NAME = useSelector((state) => state.Reducer.USER_DATA?.name != undefined ? state.Reducer.USER_DATA?.name : null);
 
     // navigation and useRef variable
@@ -54,7 +54,6 @@ export default function VerifyPan(props) {
     const [nameError, setNameError] = useState('');
     const [selectedResiding, setSelectedResiding] = useState(2);
     const [nriModal, setNriModal] = useState(false);
-
 
     // clear error message
     useEffect(() => {
@@ -82,7 +81,6 @@ export default function VerifyPan(props) {
         if (is_valid) {
             setApiLoading(true);
             _checkKycStatus();
-
         }
     }
 
@@ -126,7 +124,6 @@ export default function VerifyPan(props) {
     function _handleSelectItem(data) {
         setSelectedResiding(data);
     }
-
 
     //handle close modal
     function _handleCloseModal() {
@@ -179,9 +176,7 @@ export default function VerifyPan(props) {
         } catch (error) {
             console.log('api error')
         }
-
     }
-
 
     return (
 
@@ -218,7 +213,7 @@ export default function VerifyPan(props) {
                             onFocus={() => _onFocusAnimation('pan')}
                             onEndEditing={() => _onBlurAnimation()}
                             onSubmitEditing={() => nameRef.current.focus()}
-                            returnKeyType={'done'}
+                            returnKeyType={'next'}
                             keyboardType={'default'}
                             secureTextEntry={false}
                             autoCompleteType={'off'}
@@ -240,7 +235,7 @@ export default function VerifyPan(props) {
                                 editable={true}
                                 inputRef={nameRef}
                                 placeholderTextColor={COLORS.LAVENDER_GREY}
-                                returnKeyType={'next'}
+                                returnKeyType={'done'}
                                 keyboardType={'default'}
                                 secureTextEntry={false}
                                 autoCompleteType={'off'}
@@ -249,7 +244,7 @@ export default function VerifyPan(props) {
                                 maxLength={null}
                                 onFocus={() => _onFocusAnimation('name')}
                                 onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => { !isKycComplaint && fatherNameRef.current.focus() }}
+                                onSubmitEditing={() => nameRef.current.blur()}
                                 onChangeText={value => {
                                     setName(value);
                                 }} />

@@ -1,13 +1,12 @@
-
 /* File : login.js
  * Description : login screen for the app
  *  Author URI : https://evoqins.com
- * Integrations :@react-navigation/native,react-native-splash-screen,react-native-toast-message
+ * Integrations :@react-navigation/native,react-native-splash-screen,react-native-toast-message,@react-native-community/netinfo
  * version : v1.1
 */
 
 import React, { useState, useEffect, useRef } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform, Linking } from 'react-native';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import SafeAreaView from 'react-native-safe-area-view';
 import SplashScreen from 'react-native-splash-screen';
@@ -16,23 +15,41 @@ import NetInfo from '@react-native-community/netinfo';
 
 // manual import
 import { Service } from '../../../Service';
-import { AuthBanner, Statusbar } from '../../Components/Banner';
+import { AuthBanner, AuthFooterBanner, Statusbar } from '../../Components/Banner';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
-import { PhoneInput } from '../../Components/FormElement';
+import { CustomTextInput, PhoneInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { toastConfig } from "../../../Navigator/route";
+import LinearGradient from 'react-native-linear-gradient';
+
+// tabs data
+const TABS = [
+    {
+        icon: 'phone',
+        label: 'Phone'
+    },
+    {
+        icon: 'mail',
+        label: 'Mail'
+    }
+];
 
 export default function Login(props) {
 
-    const isFocused = useIsFocused();
     // useRef and navigation  variables
+    const isFocused = useIsFocused();
     const phoneRef = useRef();
+    const emailRef = useRef();
     const navigation = useNavigation();
-
+    const onlineRef = useRef(true);
 
     // useState variables
+    const [tabSelected, setTabSelected] = useState(0);
+    const [countryCode, setCountryCode] = useState(props.route.params?.country_code ? props.route.params?.country_code : '+91');
     const [phone, setPhone] = useState(props.route.params?.phone ? props?.route.params?.phone : '');
     const [phoneError, setPhoneError] = useState('');
+    const [email, setEmail] = useState(props.route.params?.email ? props.route.params?.email : '');
+    const [emailError, setEmailError] = useState('');
     const [focusId, setFocusId] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
 
@@ -53,23 +70,31 @@ export default function Login(props) {
     // Callback  - check_network_status
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
-            if (state.isInternetReachable != null && state.isInternetReachable == false) {
-                navigation.navigate('connectivityError', { type: 2 });
+            console.log('state in login |', state);
+            onlineRef.current = state.isInternetReachable;
+            if (state.isInternetReachable == false) {
+                setTimeout(() => {
+                    if (onlineRef.current == false) {
+                        navigation.navigate('connectivityError', { type: 2 });
+                    }
+                }, 1000);
             }
         });
-
         return unsubscribe;
     }, []);
 
-
     // clear phone error and handle get otp
     useEffect(() => {
-        if (phone.length >= 10) {
+        if (countryCode == '+91' && phone.length >= 10) {
             Keyboard.dismiss();
             // _handleGetOtp();
         }
         setPhoneError('');
     }, [phone]);
+
+    useEffect(() => {
+        setEmailError('');
+    }, [email]);
 
     // text input functions for focus
     const _onFocusAnimation = (data) => {
@@ -92,51 +117,90 @@ export default function Login(props) {
         };
     };
 
+    // Function - handling country selection
+    const _handleCountryCode = (code) => {
+        setCountryCode(code);
+        setPhone('');
+    }
+
+    // Function - updating tabs
+    const _updateTab = (index) => {
+        setCountryCode('+91');
+        setPhone('');
+        setEmail('');
+        setEmailError('');
+        setPhoneError('');
+        setTabSelected(index);
+    }
+
     // validate 
     function _validate() {
-        if (!phone) {
-            phoneRef.current.focus();
-            setPhoneError('Please enter a valid 10-digit phone number');
-            return false;
-        } else if (phone.length != 10) {
-            phoneRef.current.focus();
-            setPhoneError('Phone number can only be ten digits');
-            return false;
+        if (tabSelected == 0) {
+            if (!phone) {
+                phoneRef.current.focus();
+                setPhoneError('Please enter a valid phone number');
+                return false;
+            } else if (countryCode == '+91' && phone.length != 10) {
+                phoneRef.current.focus();
+                setPhoneError('Phone number can only be ten digits');
+                return false;
+            }
+        } else {
+            if (!email) {
+                setEmailError('Please provide your email id');
+                emailRef.current.focus();
+                return false;
+            } else if (!/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/.test(email)) {
+                setEmailError('Please enter a valid email id');
+                emailRef.current.focus();
+                return false;
+            }
         }
         return true;
     };
 
-    // handle navigation 
-    function _handleNavigation() {
-        navigation.navigate('signup', { login: true, phone: phone });
-    };
-
     // API - auth login
     async function _login() {
-        let country_code = '+91';
         let get = false;
         let api = 'auth/get-login-otp';
         let token = null;
         let params = {
-            country_code: country_code,     // ==>> Mandatory fields
-            phone_number: phone,       // ==>> Mandatory fields
-            type: null,     //? 'RESET' -To reset app PIN,   'null' -For normal flow
+            auth_type: tabSelected == 0 ? 'MOBILE' : 'EMAIL',
+            type: 'LOGIN'
         };
+
+        if (tabSelected == 0) {
+            params.country_code = countryCode;
+            params.phone_number = phone
+        } else {
+            params.email = email;
+        }
 
         try {
             let response = await Service(get, api, params, token, true);
+            console.log(api, 'response |', response, params);
 
             if (response.status_code == 200) {
-                navigation.navigate('verifyotp', { type: 1, phone: phone, isLogin: true, isReset: false });
+                let params = { flow: 'LOGIN' };
+                if (tabSelected == 0) {
+                    params.country_code = countryCode;
+                    params.phone = phone;
+                    params.email = '';
+                } else {
+                    params.country_code = '';
+                    params.phone = '';
+                    params.email = email;
+                }
+                navigation.navigate('verifyotp', params);
             } else {
-                if (response.status_code != 400) {
-                    Toast.show({ type: 'failure', text1: response.message });
-                };
+             
 
                 //  mobile number is not registered on Indexfund, navigate to sigUp flow
                 if (response.status_code == 400 && response?.data?.flow == 'SIGNUP') {
-                    // navigation.replace('signup', { phone: phone , type: 'forgotpin'});
-                    navigation.navigate('signup', { phone: phone, type: 'loginflow' });
+                    navigation.navigate('signup', { country_code: countryCode, phone: phone, email: email, type: 'loginflow' });
+                };
+                if (response.status_code = 400) {
+                    Toast.show({ type: 'failure', text1: response.message });
                 };
             };
 
@@ -150,6 +214,39 @@ export default function Login(props) {
         }
     };
 
+    // Inline component - phone and mail tabs selection
+    const Tabs = () => {
+        return (
+            <View style={[Styles.rowCenter, Styles.marginBottom24]}>
+                {
+                    TABS.map((item, index) => {
+
+                        let is_selected = index == tabSelected;
+                        return (
+                            <TouchableOpacity key={index}
+                                activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={() => _updateTab(index)}
+                                style={[Styles.rowCenter, Styles.backgroundColorWhite, Styles.padding12, Styles.borderRadius12, Styles.marginRight11, Styles.borderWidth2, is_selected ? [Styles.borderColorBlue, Styles.primaryCardShadow] : [Styles.borderColorLiteLightGrey, Styles.cardShadow]]}>
+                                <Icon name={item.icon}
+                                    size={CONSTANTS.Width20}
+                                    color={is_selected ? COLORS.BLUE : COLORS.BLACK}
+                                    style={[Styles.marginRight4]} />
+
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, is_selected ? [Styles.colorBlue] : [Styles.colorBlack]]}>
+                                    {item.label}
+                                </Text>
+
+                                <Icon name={is_selected ? 'active-radio' : 'radio'}
+                                    size={CONSTANTS.Width20}
+                                    color={is_selected ? COLORS.BLUE : COLORS.LITE_LIGHT_GREY}
+                                    style={[Styles.marginLeft8]} />
+                            </TouchableOpacity>
+                        )
+                    })
+                }
+            </View>
+        )
+    }
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: COLORS.LAVENDER_MIST }]}
@@ -168,62 +265,97 @@ export default function Login(props) {
                     contentContainerStyle={[Styles.flexGrowOne]}
                     overScrollMode={'never'}>
                     {/* auth banner */}
-                    <AuthBanner
-                        imageurl={require("../../../Assets/images/authbg1.png")}
-                        title={"Welcome"}
-                        subtitle={`Login using your registered phone number and create goal-based portfolios at a low cost.`} />
+                    <AuthBanner type={2}
+                        imageurl={require("../../../Assets/images/login-bg.png")}
+                        title={'Invest with'}
+                        subtitle={'Confidence'} />
 
+                    <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
+                        <View style={[Styles.rowCenter, Styles.marginBottom16]}>
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorDune]}>
+                                Login or signup with
+                            </Text>
 
-                    <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
-                        {/* mobile number input */}
-                        <PhoneInput
-                            id={'phone'}
-                            label={'Mobile number*'}
-                            placeholder={'9876543210'}
-                            value={phone}
-                            focusId={focusId}
-                            editable={true}
-                            inputRef={phoneRef}
-                            error={phoneError}
-                            returnKeyType={'done'}
-                            keyboardType={'number-pad'}
-                            onFocus={() => _onFocusAnimation('phone')}
-                            onEndEditing={() => _onBlurAnimation()}
-                            onSubmitEditing={() => _handleGetOtp()}
-                            onChangeText={(value) => {
-                                setPhone(value);
-                            }}
-                        />
+                            <LinearGradient colors={['#C4C6C8', '#FFFFFF']}
+                                useAngle={true}
+                                style={[Styles.marginLeft10, Styles.flexOne, Styles.height1]} />
+                        </View>
+
+                        {/* phone and email tabs */}
+                        <Tabs />
+
+                        {
+                            tabSelected == 0 ? (
+
+                                // phone number
+                                <PhoneInput id={'phone'}
+                                    isCountriesDisabled={false}
+                                    countryCode={countryCode}
+                                    label={'Phone number*'}
+                                    placeholder={'Enter phone number'}
+                                    value={phone}
+                                    focusId={focusId}
+                                    editable={true}
+                                    inputRef={phoneRef}
+                                    error={phoneError}
+                                    returnKeyType={'done'}
+                                    keyboardType={'number-pad'}
+                                    onFocus={() => _onFocusAnimation('phone')}
+                                    onBlur={() => _onBlurAnimation()}
+                                    onSubmitEditing={() => Keyboard.dismiss()}
+                                    onChangeCountryCode={_handleCountryCode}
+                                    onChangeText={(value) => setPhone(value)} />
+                            ) : (
+                                <CustomTextInput id={'email'}
+                                    label={'Email*'}
+                                    placeholder={'Enter your email'}
+                                    value={email}
+                                    autoCapitalize='none'
+                                    focusId={focusId}
+                                    editable={true}
+                                    inputRef={emailRef}
+                                    placeholderTextColor={COLORS.LIGHT_GREY}
+                                    returnKeyType={'done'}
+                                    keyboardType={'email-address'}
+                                    secureTextEntry={false}
+                                    autoCompleteType={'off'}
+                                    selectionColor={COLORS.GREY}
+                                    error={emailError}
+                                    onFocus={() => _onFocusAnimation('email')}
+                                    onBlur={() => _onBlurAnimation()}
+                                    onSubmitEditing={() => Keyboard.dismiss()}
+                                    onChangeText={text => {
+                                        setEmail(text);
+                                    }} />
+                            )
+                        }
+
+                        <PrimaryButton label={"Get OTP"}
+                            loading={apiLoading}
+                            isDisabled={false}
+                            onPress={() => _handleGetOtp()} />
+
+                        {/* <View style={[Styles.rowCenter, Styles.marginVertical24]}>
+                            <LinearGradient colors={['#FFFFFF', '#C4C6C8']}
+                                useAngle={true}
+                                style={[Styles.marginRight11, Styles.flexOne, Styles.height1]} />
+
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorDune]}>
+                                Or
+                            </Text>
+                            <LinearGradient colors={['#C4C6C8', '#FFFFFF']}
+                                useAngle={true}
+                                style={[Styles.marginLeft12, Styles.flexOne, Styles.height1]} />
+                        </View> */}
+
+                    </View>
+
+                    {/* footer banner */}
+                    <View style={[Styles.marginTop32]}>
+                        <AuthFooterBanner />
                     </View>
                 </ScrollView>
-
-                {/* get otp button */}
-                <View style={[Styles.marginBottom24, Styles.paddingHorizontal16]}>
-                    <PrimaryButton label={"Get OTP"}
-                        loading={apiLoading}
-                        isDisabled={false}
-                        onPress={() => _handleGetOtp()} />
-
-                    {/* Registration option */}
-                    <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter]}>
-                            New to Index fund?
-                        </Text>
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => _handleNavigation()}>
-                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue, Styles.marginLeft4]}>
-                                Register
-                            </Text>
-                        </TouchableOpacity>
-                    </View>
-                </View>
             </KeyboardAvoidingView>
-
-            {/* <Toast position='bottom'
-                bottomOffset={20}
-                config={toastConfig}
-                autoHide={true}
-                onPress={() => Toast.hide()} /> */}
         </SafeAreaView>
     )
 }

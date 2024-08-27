@@ -1,4 +1,3 @@
-
 /*
     File: nominee-details.js
     Description:  nominee details screen
@@ -54,7 +53,6 @@ const EMPTY_NOMINEE = [
     }
 ];
 
-
 export default memo(NomineeDetail);
 function NomineeDetail(props) {
 
@@ -64,9 +62,9 @@ function NomineeDetail(props) {
     // useRef variables
     const nomineeRef = useRef([]);
 
+    //useSelector variable
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
     const NOMINEE_DATA = SIGNUP_PROGRESS_DATA.kyc_data?.nominee != undefined ? SIGNUP_PROGRESS_DATA.kyc_data?.nominee : [];
-
     const KYC_RELATIONSHIP_DATA = useSelector((state) => state.Reducer.USER_KYC_DATA.kyc_relationship ? state.Reducer.USER_KYC_DATA.kyc_relationship : []);
     const NOMINEE_MINOR_RELATIONSHIP_DATA = useSelector((state) => state.Reducer.USER_KYC_DATA.nominee_minor_relation ? state.Reducer.USER_KYC_DATA.nominee_minor_relation : []);
 
@@ -78,7 +76,6 @@ function NomineeDetail(props) {
     const [nomineeErrors, setNomineeErrors] = useState([]);
     const [showKYCStatus, setShowKYCStatus] = useState(false);
     const [saveData, setSaveData] = useState(false);
-
 
     useEffect(() => {
         if (optInNominee === 1) {
@@ -95,7 +92,6 @@ function NomineeDetail(props) {
             }
         };
     }, [])
-
 
     // callback
     useEffect(() => {
@@ -123,7 +119,6 @@ function NomineeDetail(props) {
         setSaveData(true);
     };
 
-
     // handle select nominee
     function _handleSelectItem(data) {
         setOptInNominee(data);
@@ -131,8 +126,6 @@ function NomineeDetail(props) {
 
     // handle nominee list on save data
     const _onHandleDataCallback = (data, index) => {
-
-
         let temp_data = [...nomineeData];
         temp_data[index] = data;
 

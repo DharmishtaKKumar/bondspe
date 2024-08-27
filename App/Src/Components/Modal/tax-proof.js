@@ -1,5 +1,3 @@
-
-
 /* 
     File: tax-proof.js
     Description: tax proof modal
@@ -15,7 +13,6 @@ import Toast from "react-native-toast-message";
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { toastConfig } from "../../../Navigator/route";
-
 
 export default function TaxProof(props) {
 

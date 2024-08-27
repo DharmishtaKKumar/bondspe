@@ -1,4 +1,3 @@
-
 /*
  * File: ticket-card.js
  * Description:  ticket card
@@ -21,7 +20,6 @@ export default function TicketCard(props) {
     useEffect(() => {
         setData(props.data)
     }, [props.data]);
-
 
     return (
         <View style={[Styles.paddingVertical16, Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.marginHorizontal16, Styles.marginBottom16]}>

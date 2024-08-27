@@ -6,7 +6,6 @@
     Version:V1.1
 */
 
-
 import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, Image, TouchableOpacity, ScrollView, KeyboardAvoidingView, Platform, StatusBar } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
@@ -22,7 +21,6 @@ import { Chip } from '../../Components/Chip';
 import { Service } from '../../../Service';
 import { AmountTextInput } from '../../Components/FormElement';
 import { ActivityIndicators } from '../../Components/Activity-Indicator';
-import { Statusbar } from '../../Components/Banner';
 import { _formatToRupees } from '../../../Helper';
 
 export default function Redeem(props) {
@@ -69,7 +67,6 @@ export default function Redeem(props) {
             setUnit(0);
         }
     }, [redeemAll]);
-
 
     // handle calculation of unit
     useEffect(() => {
@@ -129,7 +126,6 @@ export default function Redeem(props) {
         } else {
             setShowModal(true);
         }
-
     }
 
     // handle close button
@@ -232,7 +228,6 @@ export default function Redeem(props) {
         }
     }
 
-
     // API - handle goal and basket redeem
     async function _handleGoalRedeem(otp) {
         let is_get = false;
@@ -262,7 +257,6 @@ export default function Redeem(props) {
             setOrderStatus(false);
         }
     }
-
 
     // API - handle fund redeem
     async function _handleFundRedeem(otp) {
@@ -296,9 +290,6 @@ export default function Redeem(props) {
         }
     }
 
-
-
-
     // INLINE COMPONENT for the card details
     const Details = (props) => {
         return (
@@ -326,7 +317,6 @@ export default function Redeem(props) {
             forceInset={CONSTANTS.forceInset}>
 
             {/* status bar */}
-            {/* <Statusbar type={1} /> */}
             <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.LAVENDER_MIST} />
 
 

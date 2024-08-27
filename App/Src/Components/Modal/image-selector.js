@@ -15,7 +15,7 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 export default memo(ImageSelector)
 function ImageSelector(props) {
 
-
+//useState variables
     const [visible, setVisible] = useState(props.show);
 
     // handling go back
@@ -23,6 +23,7 @@ function ImageSelector(props) {
         props.onClose();
     }
 
+    //Function - to handle the select option
     const _handleOnPress = (option) => {
         props.onSelect(option)
     }

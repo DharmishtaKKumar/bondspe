@@ -6,7 +6,6 @@
     Version: V1.1
 */
 
-
 import React, { useEffect, useState, useRef, Fragment } from "react";
 import { View, Text, TouchableOpacity, TouchableWithoutFeedback, Keyboard, KeyboardAvoidingView, Modal, Platform } from "react-native";
 import { useSelector } from 'react-redux';
@@ -20,16 +19,17 @@ import { Service } from "../../../Service";
 import { _getSignupProgress } from "../../../Helper";
 import { toastConfig } from "../../../Navigator/route";
 
-
 export default function ManageEmailModal(props) {
 
     // useSelector variable
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
 
+    //useRef variables
     const emailRef = useRef();
     const otpRef = useRef();
     const otpRequested = useRef(false);
 
+    //useState variables
     const [focusId, setFocusId] = useState('');
     const [visible, setVisible] = useState(props.show);
     const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
@@ -92,12 +92,10 @@ export default function ManageEmailModal(props) {
         setEmailError('');
     }, [email]);
 
-
     // clear otp error
     useEffect(() => {
         setOtpError('');
     }, [otp]);
-
 
     // handle send otp
     function _handleSendOtp(type) {
@@ -113,7 +111,6 @@ export default function ManageEmailModal(props) {
         }
     }
 
-
     // text input functions for blur
     const _onBlurAnimation = () => {
         setFocusId('');
@@ -124,7 +121,6 @@ export default function ManageEmailModal(props) {
         setFocusId(data);
     };
 
-
     // handle resend otp
     function _handleResendOtp(type) {
         if (second == 0) {
@@ -133,7 +129,6 @@ export default function ManageEmailModal(props) {
             setSecond(30);
         }
     }
-
 
     // handling go back
     const _goBack = () => {
@@ -183,7 +178,7 @@ export default function ManageEmailModal(props) {
         return true;
     }
 
-
+    //Function - handle the confirm button
     function _handleConfirmButton() {
         const is_valid = validateFields();
         if (is_valid == true) {

@@ -1,4 +1,3 @@
-
 /* File : home.js
  * Description : home goal file
  *  Author URI : https://evoqins.com
@@ -232,7 +231,6 @@ export default function HomeGoal(props) {
             setApiLoading(false);
         }
     }
-
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}

@@ -1,4 +1,3 @@
-
 /*
  *   File : switch.js
  *   Author URI : https://evoqueinnovativelab.com
@@ -15,6 +14,7 @@ import { Styles } from '../../../Theme';
 
 export default function Switch(props) {
 
+    //useState variables
     const [isEnabled, setIsEnabled] = useState(props.active);
 
     useEffect(() => {

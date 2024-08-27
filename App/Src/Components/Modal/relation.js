@@ -1,5 +1,3 @@
-
-
 /* 
     File: relation.js
     Description: Relation modal used in Nominee screen 

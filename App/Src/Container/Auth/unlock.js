@@ -1,4 +1,3 @@
-
 /* 
     File: unlock.js
     Description: unlock use pin page
@@ -7,8 +6,8 @@
     Version: V1.1
 */
 
-import React, { useState, useEffect, useContext, createRef } from 'react';
-import { Text, TouchableOpacity, View, KeyboardAvoidingView, ScrollView, Keyboard, Platform, ActivityIndicator } from 'react-native';
+import React, { useState, useEffect, useContext, createRef, useRef } from 'react';
+import { Text, TouchableOpacity, View, KeyboardAvoidingView, ScrollView, Keyboard, Platform, ActivityIndicator, Linking } from 'react-native';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
 import SafeAreaView from 'react-native-safe-area-view';
 import EncryptedStorage from 'react-native-encrypted-storage';
@@ -35,6 +34,7 @@ export default function Unlock(props) {
 
     // reference variable
     const unlockPinRef = createRef();
+    const onlineRef = useRef(true);
 
     // context variable
     const { signIn } = useContext(AuthContext);
@@ -46,6 +46,7 @@ export default function Unlock(props) {
     const [pinError, setPinError] = useState('');
     const [status, setStatus] = useState(props.route.params?.login);
     const [refreshToken, setUserRefreshToken] = useState(props.route.params?.token ? props.route.params.token : null);
+    const [isBiometricEnabled, setIsBiometricEnabled] = useState(false);
 
     // hide splashscreen
     useEffect(() => {
@@ -56,8 +57,14 @@ export default function Unlock(props) {
     // Callback  - check_network_status
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
-            if (state.isInternetReachable != null && state.isInternetReachable == false) {
-                navigation.navigate('connectivityError', { type: 1 });
+            console.log('state in unlock |', state);
+            onlineRef.current = state.isInternetReachable;
+            if (state.isInternetReachable == false) {
+                setTimeout(() => {
+                    if (onlineRef.current == false) {
+                        navigation.navigate('connectivityError', { type: 1 });
+                    }
+                }, 1000);
             }
         });
 
@@ -85,6 +92,7 @@ export default function Unlock(props) {
         let secure_string = await EncryptedStorage.getItem('@SECURE_STRING');
         if (secure_string != null || secure_string != undefined) {
             let is_auth_enrolled = await LocalAuthentication.isEnrolledAsync();
+            setIsBiometricEnabled(is_auth_enrolled);
             console.log('is_auth_enrolled ::=>', is_auth_enrolled);
             if (is_auth_enrolled == true) {
                 const LocalAuthenticationOptions = {
@@ -100,7 +108,6 @@ export default function Unlock(props) {
                 }
             }
         }
-
     }
 
     // function - get refresh-token
@@ -158,7 +165,6 @@ export default function Unlock(props) {
         }
         setPinError('');
     }
-
 
     // handle navigation 
     function _handleNavigation() {
@@ -284,26 +290,36 @@ export default function Unlock(props) {
                                 showsVerticalScrollIndicator={false}
                                 contentContainerStyle={[Styles.flexGrowOne]}
                                 overScrollMode={'never'}>
-                                <View style={[]}>
-                                    {/* auth banner */}
-                                    <AuthBanner backButton={(status) ? true : false}
-                                        imageurl={require("../../../Assets/images/authbg3.png")}
-                                        title={"Glad to have you back!"}
-                                        subtitle={`Enter your secret pin to continue ${"\n"}You almost there.`}
-                                        onPress={_handleNavigation} />
+                                {/* auth banner */}
+                                <AuthBanner backButton={(status) ? true : false}
+                                    imageurl={require("../../../Assets/images/unlock-bg.png")}
+                                    title={"Glad to have you back!"}
+                                    subtitle={`Enter your secret pin to continue ${"\n"}You almost there.`}
+                                    onPress={_handleNavigation} />
 
-                                    {/* new pin input */}
-                                    <View style={[Styles.marginTop16]}>
-                                        <OTPInput onChangeOTP={_handleNewPin}
-                                            reference={unlockPinRef}
-                                            maxLength={4}
-                                            label={"Enter your pin*"}
-                                            error={pinError} />
-                                    </View>
+                                {/* new pin input */}
+                                <View style={[Styles.marginTop16]}>
+                                    <OTPInput onChangeOTP={_handleNewPin}
+                                        reference={unlockPinRef}
+                                        maxLength={4}
+                                        label={"Enter your pin*"}
+                                        error={pinError} />
                                 </View>
-                            </ScrollView>
 
-                            <View style={[Styles.marginBottom24]}>
+                                <View style={[Styles.row, Styles.paddingHorizontal16, Styles.marginBottom24]}>
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        onPress={() => _handleForgotPin()}>
+                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue]}>
+                                            Forgot pin?
+                                        </Text>
+                                    </TouchableOpacity>
+
+                                    {/* <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter, Styles.marginLeft8]}
+                                        onPress= {()=> Linking.openURL('https://indexfundssahihai.com/contact-us')}>
+                                        Need help
+                                    </Text> */}
+                                </View>
+
                                 {/* Continue button */}
                                 <View style={[Styles.paddingHorizontal16, (pin.length != 4) && Styles.opacity64]}>
                                     <PrimaryButton label={"Continue"}
@@ -312,19 +328,23 @@ export default function Unlock(props) {
                                         onPress={() => _handleConfirm()} />
                                 </View>
 
-                                <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        onPress={() => _handleForgotPin()}>
-                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue]}>
-                                            Forgot pin?
-                                        </Text>
-                                    </TouchableOpacity>
-
-                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter, Styles.marginLeft8]}>
-                                        Need help
-                                    </Text>
-                                </View>
-                            </View>
+                                {/* biometric button */}
+                                {
+                                    (isBiometricEnabled == true) && (
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            style={[Styles.rowCenter, Styles.justifyCenter, Styles.marginTop24]}
+                                            onPress={() => _getBiometricInfo()}>
+                                            <Icon name={'biometric'}
+                                                size={CONSTANTS.Width20}
+                                                color={COLORS.BLUE}
+                                                style={[Styles.marginRight8]} />
+                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight22, Styles.colorBlue]}>
+                                                Use Fingerprint
+                                            </Text>
+                                        </TouchableOpacity>
+                                    )
+                                }
+                            </ScrollView>
                         </>
                         :
                         <View style={[Styles.flexGrowOne, Styles.center]}>

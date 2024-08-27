@@ -2,24 +2,24 @@
  *   File : drawer-content.js
  *   Author URI : https://evoqins.com
  *   Description : Drawer screen for the APP
- *   Integrations :
+ *   Integrations : react-native-config, react-native-encrypted-storage
  *   Version : v1.1
  */
 
 import React, { Fragment, useEffect, useRef, useState, useContext } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, Linking } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, Linking, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useDrawerStatus } from '@react-navigation/drawer';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Toast from 'react-native-toast-message';
 import { useSelector } from 'react-redux';
+import Config from 'react-native-config';
 
 // manual import 
 import { Store } from '../../Store';
 import { Styles, CONSTANTS, COLORS } from '../../Theme';
 import { AuthContext } from '../route';
 import { LogoutModal } from '../../Src/Components/Modal';
-import Config from 'react-native-config';
 
 export default function DrawerContent({ navigation }) {
 
@@ -73,6 +73,7 @@ export default function DrawerContent({ navigation }) {
         _closeDrawer();
     }
 
+    //Function - logout modal close
     function _logoutModalClose() {
         setLogoutModalVisible(false);
     }
@@ -89,7 +90,6 @@ export default function DrawerContent({ navigation }) {
         } catch (error) {
             console.log('Encrypted Storage Error :: ', error)
         }
-
     }
 
     // function - handle log-out
@@ -145,7 +145,6 @@ export default function DrawerContent({ navigation }) {
         <SafeAreaView style={[Styles.flexGrowOne, Styles.center, Styles.backgroundColorWhite, Styles.borderBottomRightRadius24]}
             forceInset={CONSTANTS.forceInset}>
 
-
             <ScrollView bounces={false}
                 overScrollMode={'never'}
                 showsVerticalScrollIndicator={false}
@@ -162,12 +161,10 @@ export default function DrawerContent({ navigation }) {
                             style={[Styles.fontSize12]} />
                     </TouchableOpacity>
 
-
                     {/* Profile */}
                     <DrawerItem label={'Profile'}
                         navigationId={'profile'}
                         icon={'profile'} />
-
 
                     {/* Orders */}
                     <DrawerItem label={'Orders'}
@@ -185,7 +182,6 @@ export default function DrawerContent({ navigation }) {
                         <DrawerItem label={'Manage bank'}
                             navigationId={'manage-bank'}
                             icon={'manage-bank'} />
-
                     }
 
                     {/* manage nominees */}
@@ -203,8 +199,6 @@ export default function DrawerContent({ navigation }) {
                             icon={'manage-nominee'} />
                     }
 
-
-
                     {/* Reports */}
                     {
                         (SIGNUP_PROGRESS_DATA.kyc_data != undefined ? SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED' : null) &&
@@ -218,18 +212,15 @@ export default function DrawerContent({ navigation }) {
                         navigationId={'personalFinance'}
                         icon={'risk-profiling'} />
 
-
                     {/* calculator */}
                     <DrawerItem label={'Calculator'}
                         navigationId={'calculator'}
                         icon={'calculator'} />
 
-
                     {/* Account settings */}
                     {/* <DrawerItem label={'Account settings'}
                         navigationId={'accountSettings'}
                         icon={'account-settings'} /> */}
-
 
                     {/* About us */}
                     <DrawerItem label={'About us'}
@@ -240,7 +231,6 @@ export default function DrawerContent({ navigation }) {
                     <DrawerItem label={'Support'}
                         navigationId={'support'}
                         icon={'support'} />
-
 
                     {/* Login / Signup */}
                     {
@@ -260,21 +250,36 @@ export default function DrawerContent({ navigation }) {
 
                     <View>
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => Linking.openURL('https://indexfundssahihai.com/terms')}
+                            onPress={() => Linking.openURL(Config.TERMS_CONDITION)}
                             style={[Styles.marginTop58, Styles.marginLeft22]}>
                             <Text style={[Styles.fontSize12, Styles.poppinsRegular, Styles.underLine, Styles.colorSecondaryGrey]}>
                                 Terms & conditions
                             </Text>
                         </TouchableOpacity>
 
-                        <TouchableOpacity style={[Styles.marginTop8, Styles.marginBottom59]}
+                        <TouchableOpacity style={[Styles.marginTop8, Styles.marginBolttom59]}
+                            activeOpacity={CONSTANTS.activeOpacity}
+                            // onPress={() => _handleNavigation('faqPage')}>
+                            onPress={() => Linking.openURL(Config.PRIVACY_POLICY)}>
+                            <Text style={[Styles.fontSize12, Styles.poppinsRegular, Styles.colorSecondaryGrey, Styles.underLine, Styles.marginLeft22]}>
+                                Privacy policy
+                            </Text>
+                        </TouchableOpacity>
+
+                        <TouchableOpacity style={[Styles.marginTop8]}
                             activeOpacity={CONSTANTS.activeOpacity}
                             // onPress={() => _handleNavigation('faqPage')}>
                             onPress={() => Linking.openURL(Config.FAQ_LINK)}>
                             <Text style={[Styles.fontSize12, Styles.poppinsRegular, Styles.colorSecondaryGrey, Styles.underLine, Styles.marginLeft22]}>
-                                Privacy policy & FAQ
+                                FAQs
                             </Text>
                         </TouchableOpacity>
+
+                        <View style={[Styles.marginTop8, Styles.marginBottom59]}>
+                            <Text style={[Styles.fontSize12, Styles.poppinsRegular, Styles.colorSecondaryGrey, Styles.marginLeft22]}>
+                                Version - {Platform.OS == 'android' ? Config.APP_VERSION_ANDROID : Config.APP_VERSION_IOS}
+                            </Text>
+                        </View>
                     </View>
                 </View>
             </ScrollView>

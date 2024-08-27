@@ -1,5 +1,3 @@
-
-
 /* File : notification.js
  * Description : notification card for the app
  *  Author URI : https://evoqins.com
@@ -15,7 +13,6 @@ import { Styles, CONSTANTS } from '../../../Theme';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { EmptyScreen } from '../EmptyScreen';
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
-
 
 export default function NotificationCard(props) {
 

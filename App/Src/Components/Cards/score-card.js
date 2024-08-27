@@ -1,4 +1,3 @@
-
 /*
  * File: score-card.js
  * Description:  select or rate score
@@ -20,10 +19,11 @@ function RateCard(props) {
 
     // const TotalSteps = props.totalStep;
     // const CurrentSteps = props.currentStep;
+
+    //useState variables
     const [selectedItem, setSelectedItem] = useState(props.selected);
     const [data, setData] = useState(props.data);
     const [defaultRange, setDefaultRange] = useState(props.defaultValue);
-
 
     useEffect(() => {
         setData(props.data);
@@ -68,7 +68,6 @@ function RateCard(props) {
                                     <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.textAlignCenter, (selectedItem?.answer_id == item?.answer_id) ? [Styles.colorBlue, Styles.poppinsSemiBold] : [Styles.colorOrngoonGreen, Styles.poppinsMedium]]}>
                                         {item.answer}
                                     </Text>
-
                                 </TouchableOpacity>
                                 :
                                 <TouchableOpacity key={index}
@@ -79,9 +78,7 @@ function RateCard(props) {
                                     <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.textAlignCenter, (selectedItem?.answer_id == item?.answer_id) ? [Styles.colorBlue, Styles.poppinsSemiBold] : [Styles.colorOrngoonGreen, Styles.poppinsMedium]]}>
                                         {item.answer}
                                     </Text>
-
                                 </TouchableOpacity>
-
                         );
                     })
                 }

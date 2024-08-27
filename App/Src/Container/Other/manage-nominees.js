@@ -145,7 +145,6 @@ export default function ManageNominee(props) {
         }
     }
 
-
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
             forceInset={CONSTANTS.forceInset}>

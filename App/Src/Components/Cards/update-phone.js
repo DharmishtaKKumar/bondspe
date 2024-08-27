@@ -6,7 +6,6 @@
     Version: V1.1
 */
 
-
 import React, { useEffect, useState, useRef, createRef } from "react";
 import { View, Text, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, Modal, Platform } from "react-native";
 import { useNavigation } from "@react-navigation/native";
@@ -23,7 +22,7 @@ export default function UpdatePhoneModal(props) {
     //navigation 
     const navigation = useNavigation();
 
-    //useref variables
+    //useRef variables
     const numberRef = useRef();
     const otpRef = createRef();
 
@@ -40,7 +39,6 @@ export default function UpdatePhoneModal(props) {
     const [invalidOtp, setInvalidOtp] = useState(false);
     const [validNumber, setValidNumber] = useState(false);
     const [otpPressed, setOtpPressed] = useState(false);
-
 
     // clear number error
     useEffect(() => {
@@ -76,7 +74,7 @@ export default function UpdatePhoneModal(props) {
         setFocusId('');
     }
 
-
+    //handle update otp
     const _handleUpdateOtp = (status, data) => {
         setOtpError('');
         if (status == true) {
@@ -102,7 +100,7 @@ export default function UpdatePhoneModal(props) {
         }
     }
 
-
+    //handle validation
     const validateFields = () => {
         if (number.length == 0) {
             setNumberError('Number cannot be empty');
@@ -120,11 +118,10 @@ export default function UpdatePhoneModal(props) {
             setOtpError('Provide valid otp');
             return false;
         }
-
-
         return true;
     }
 
+    //handle update primary button
     const _handleUpdate = () => {
         const is_valid = validateFields();
         if (is_valid == true) {
@@ -195,6 +192,7 @@ export default function UpdatePhoneModal(props) {
                             <OTPInput
                                 // reference={otpRef}
                                 onChangeOTP={_handleUpdateOtp}
+                                maxLength={4}
                                 label={"OTP received on phone number*"}
                                 error={otpError}
                                 pinInvalid={invalidOtp} />

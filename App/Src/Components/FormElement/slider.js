@@ -13,7 +13,6 @@ import MultiSlider from "@ptomasroos/react-native-multi-slider";
 // manual imports
 import { CONSTANTS, Styles } from "../../../Theme";
 
-
 export default memo(Slider);
 function Slider(props) {
 
@@ -26,7 +25,6 @@ function Slider(props) {
     const _handleOnChange = (changeValue) => {
         props.onValueVaries(changeValue[0], props.type);
     }
-
 
     // custom marker of slider
     const CustomMarker = () => {

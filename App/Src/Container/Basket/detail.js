@@ -1,5 +1,3 @@
-
-
 /* File : detail.js
  * Description : basket-detail screen file
  *  Author URI : https://evoqins.com
@@ -13,7 +11,6 @@ import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
 
-
 // manual import
 import { Styles, CONSTANTS } from "../../../Theme";
 import { Statusbar } from '../../Components/Banner';
@@ -22,14 +19,12 @@ import { PrimaryButton } from "../../Components/Button";
 import { SectionTitle } from "../../Components/FormElement";
 import { FundAllocationCard, InvestmentDetailCard } from "../../Components/Cards";
 import { MFTable } from "../../Components/Table";
-import { BasketInfoModal } from "../../Components/Modal";
+import { BasketInfoModal, KycStatusCheckModal } from "../../Components/Modal";
 import { useSelector } from 'react-redux';
 import { Service } from "../../../Service";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 
-
-export default function Detail(props) {
-
+export default function BasketDetail(props) {
 
     // useSelector variable
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
@@ -43,22 +38,18 @@ export default function Detail(props) {
     const [basketData, setBasketData] = useState('');
     const [viewMoreBasketData, setViewMoreBasketData] = useState('');
     const [basketId, setBasketId] = useState(props.route.params.data.basket_id);
-    const [alias, setAlias] = useState('');
-    const [chartDetail, setChartDetail] = useState('');
+    const [chartDetail, setChartDetail] = useState([]);
+    const [accountModal, setAccountModal] = useState(false);
 
     // initial get basket data
     useEffect(() => {
         _getBasketDetail(props.route.params.data.basket_id);
     }, [props.route.params.data]);
 
-
     useEffect(() => {
-        let chartData = basketData.asset_allocation;
-        if (chartData?.length > 0) {
-            for (let i = 0; i < chartData?.length; i++) {
-                let newData = { ...chartData[i] }
-                setChartDetail([newData]);
-            }
+        let chart_data = basketData.asset_allocation;
+        if (chart_data != undefined) {
+            setChartDetail(chart_data);
         }
     }, [basketData]);
 
@@ -70,10 +61,10 @@ export default function Detail(props) {
             if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_SUBMITTED') {
                 Toast.show({ type: 'failure', text1: "Your KYC under verification. Resume investment once it is completed." });
             } else {
-                Toast.show({ type: 'failure', text1: "You haven't completed KYC. Please complete your KYC." });
+                // Toast.show({ type: 'failure', text1: "You haven't completed KYC. Please complete your KYC." });
+                setAccountModal(true);
             }
         }
-
     }
 
     // handle info card
@@ -87,6 +78,27 @@ export default function Detail(props) {
         setShowBasketModal(false);
     }
 
+    //handling account modal primary button
+    const _handleAccountButton = (type) => {
+        if (type == 1) {
+            setAccountModal(false);
+        } else if (type == 2) {
+            setAccountModal(false);
+            if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'LOGGED_IN') {
+                navigation.navigate('verifypan');
+            } else if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_REJECTED') {
+                navigation.navigate('kycSummary', { status: SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant });
+            } else {
+                navigation.navigate('personalDetails', { status: SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant });
+            }
+
+        }
+    }
+
+    //handle account modal secondary button
+    const _handleCloseAccountModal = () => {
+        setAccountModal(false);
+    }
 
     // API- GET Basket detail
     async function _getBasketDetail(id) {
@@ -94,9 +106,11 @@ export default function Detail(props) {
         let api = 'baskets/detail';
         let params = {
             "basket_id": id
-        }
+        };
+
         try {
             let response = await Service(is_get, api, params);
+            console.log('Response :: ',response.data.returns_text)
             if (response.status_code == 200) {
                 setBasketData(response.data);
                 setApiLoading(false);
@@ -124,7 +138,7 @@ export default function Detail(props) {
                     :
                     <View style={[Styles.flexOne]}>
                         <CustomHeader type={1}
-                            label={`Invest in ${basketData.short_name}`} />
+                            label={`Invest in ${basketData.name}`} />
 
                         <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
                             enabled={true}
@@ -139,9 +153,13 @@ export default function Detail(props) {
 
 
                                 {/* investment detail card */}
-
                                 <InvestmentDetailCard data={basketData}
                                     type={1} />
+                                <View style={[Styles.marginTopMinus20, Styles.marginBottom24, Styles.paddingHorizontal16]}>
+                                    <Text style={[Styles.fontSize10, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorDavyGreySolid]}>
+                                       {basketData.returns_text}
+                                    </Text>
+                                </View>
 
                                 {/* invest in smart beta card */}
                                 <View style={[Styles.marginHorizontal16]}>
@@ -201,6 +219,14 @@ export default function Detail(props) {
                 <BasketInfoModal show={showBasketModal}
                     data={viewMoreBasketData}
                     onClose={_handleBasketModal} />
+            }
+
+            {
+                (accountModal == true) &&
+                <KycStatusCheckModal show={accountModal}
+                    kycStatus={SIGNUP_PROGRESS_DATA.kyc_data.status}
+                    onPressButton={_handleAccountButton}
+                    onClose={() => _handleCloseAccountModal()} />
             }
         </SafeAreaView>
     )

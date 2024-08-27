@@ -1,4 +1,3 @@
-
 /* 
     File: cancel-SIP.js
     Description: cancel sip modal
@@ -21,20 +20,20 @@ import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { Dropdown } from "../../Components/FormElement";
 import { Service } from "../../../Service";
 
-
 export default function CancelSIP(props) {
 
+    //useRef variable
     const scrollRef = useRef();
 
     //navigation variables
     const navigation = useNavigation();
 
+    //useState variable
     const [reasonData, setReasonData] = useState([]);
     const [apiLoading, setApiLoading] = useState(false);
     const [reasonId, setReasonId] = useState(null);
     const [reasonError, setReasonError] = useState('');
     const [canceldata, setCancelData] = useState(props.route.params.canceldata);
-
 
     useEffect(() => {
         _sipCancelReason();
@@ -50,12 +49,12 @@ export default function CancelSIP(props) {
         return isFocused ? <StatusBar {...props} /> : null;
     }
 
-
     //close modal
     const _onClose = () => {
         navigation.goBack();
     }
 
+    //handle validations
     const _validate = () => {
         if (reasonId === null) {
             setReasonError('Reason is required');
@@ -64,22 +63,20 @@ export default function CancelSIP(props) {
         return true;
     }
 
-
+    //handle cancel sip
     const _cancelled = () => {
         let valid = _validate();
-        if (valid == true) {     
+        if (valid == true) {
             setApiLoading(true);
             _cancelSip();
         }
     }
 
-
+    //handle dropdown of reason  
     const _handleDropdown = (data, status) => {
-        console.log('data', data);
         setReasonId(data);
         setReasonData(data.reason);
     }
-
 
     //API - list of reasons for cancel sip
     async function _sipCancelReason() {
@@ -99,7 +96,6 @@ export default function CancelSIP(props) {
             // console.log('api error', error);
         }
     };
-
 
     // API - Cancel sip
     async function _cancelSip() {

@@ -1,4 +1,3 @@
-
 /*
     File: fetch-aadhaar.js
     Description:  fetch aadhaar details screen
@@ -30,6 +29,7 @@ export default function FetchAadhaar(props) {
     const navigation = useNavigation();
     const isFocused = useIsFocused();
 
+    //useSelector variable
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
 
     //useState variables
@@ -47,13 +47,10 @@ export default function FetchAadhaar(props) {
 
     // handling the verified digilocker text and primary button enable
     useEffect(() => {
-        // console.log('SIGNUP_PROGRESS_DATA.kyc_data.status', SIGNUP_PROGRESS_DATA.kyc_data.status);
-        console.log('SIGNUP_PROGRESS_DATA -==>', SIGNUP_PROGRESS_DATA.is_identity_verified);
         if (SIGNUP_PROGRESS_DATA.is_identity_verified == true) {
             setSuccessMsg(true);
         }
     }, [successMsg, SIGNUP_PROGRESS_DATA]);
-
 
     //handling digilocker
     const _handleDigi = () => {
@@ -68,7 +65,6 @@ export default function FetchAadhaar(props) {
             status: isKycComplaint
         });
     }
-
 
     //  API - to get the digilocker
     async function _digiLock() {
@@ -103,7 +99,6 @@ export default function FetchAadhaar(props) {
             {/* custom header */}
             <CustomHeader type={1}
                 label={"Account setup"} />
-
 
             <ScrollView bounces={false}
                 overScrollMode={'never'}

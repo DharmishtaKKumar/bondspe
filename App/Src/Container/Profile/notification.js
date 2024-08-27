@@ -1,4 +1,3 @@
-
 /* File : notification.js
  * Description : notification screen for the app
  *  Author URI : https://evoqins.com
@@ -16,7 +15,6 @@ import { CustomHeader } from "../../Components/Header";
 import { NotificationCard } from '../../Components/Cards';
 import { Service } from '../../../Service';
 import { ActivityIndicators } from '../../Components/Activity-Indicator';
-
 
 export default function Notification() {
 
@@ -37,7 +35,6 @@ export default function Notification() {
         _notificationList();
         _readNotification();
     }, []);
-
 
     // handle get data according to page number
     useEffect(() => {
@@ -117,7 +114,6 @@ export default function Notification() {
             // console.log('err', err);
         }
     };
-
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}

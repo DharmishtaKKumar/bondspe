@@ -9,20 +9,21 @@
 import React, { useState } from "react";
 import { View, Text, Modal, TouchableWithoutFeedback } from "react-native";
 
-
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../Button";
 
 export default function LogoutModal(props) {
 
-
+    //useState variables
     const [visible, setVisible] = useState(props.show);
 
+    //Function to handle the continue
     const _handleContinue = () => {
         props.onContinue(true);
     }
 
+    // Function to go back 
     const _goBack = () => {
         props.onClose(false);
     }

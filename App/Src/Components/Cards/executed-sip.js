@@ -1,4 +1,3 @@
-
 /*
     File: executed-sip.js
     Description: executed sip card component
@@ -18,18 +17,17 @@ export default function ExecutedSIPCard(props) {
     //useState variables
     const [data, setData] = useState(props.data);
 
-
     // INLINE COMPONENT for the card details
     const Details = (props) => {
         return (
-            <View>
+            <View style={[Styles.width98]}>
                 <Text style={[Styles.fontSize14, Styles.poppinsRegular, Styles.lineHeight26, Styles.colorLiteLightGrey]}>
                     {props.title}
                 </Text>
                 <Text style={[Styles.fontSize16, (props.title == "Amount") ? Styles.interSemiBold : Styles.poppinsSemiBold, Styles.lineHeight26, Styles.colorBlack,
                 (props.value == 'Failed') ? [Styles.colorTomatoRed] :
-                    ((props.value == 'Processing') || (props.status == 'Partially Success')) ? [Styles.colorOrangeYellow] :
-                        (props.value == 'Success') ? [Styles.colorGreen] : Styles.colorBlack,]}>
+                    ((props.value == 'Processing') || (props.value == 'Pending')) ? [Styles.colorOrangeYellow] :
+                        (props.value == 'Success') ? [Styles.colorGreen] : (props.value == 'Partially Success') ? Styles.colorWheel : Styles.colorBlack]}>
                     {props.value}
                 </Text>
             </View>
@@ -51,7 +49,6 @@ export default function ExecutedSIPCard(props) {
                 <Text style={[Styles.flexOne, Styles.paddingLeft8, Styles.fontSize14, Styles.poppinsSemiBold, Styles.lineHeight24, Styles.colorBlack]}>
                     {data.name}
                 </Text>
-
             </View>
 
             < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16]} />

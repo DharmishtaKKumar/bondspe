@@ -1,4 +1,3 @@
-
 /* File : order-detail.js
  * Description : order detail file
  *  Author URI : https://evoqins.com
@@ -9,7 +8,6 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, Image, FlatList, ScrollView, TouchableOpacity, ActivityIndicator, SafeAreaView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-
 
 //manual imports
 import { Service } from "../../../Service";
@@ -38,7 +36,6 @@ export default function OrderDetail(props) {
         _getOrderDetail();
     }, [])
 
-
     // handle fund card navigation
     function _handleNavigation(mf_id) {
         navigation.navigate('fundDetail', {
@@ -55,7 +52,6 @@ export default function OrderDetail(props) {
         let params = {
             order_id: orderDetail.order_id,     // 'is_goal'={true}  => Goal level  || 'is_goal'={false} => Fund level,     orderDetail.order_id
         };
-
 
         try {
             let response = await Service(is_get, api, params);
@@ -95,7 +91,7 @@ export default function OrderDetail(props) {
                     {
                         (props.symbol != null) &&
                         <Text style={[Styles.interSemiBold, Styles.fontSize16, Styles.lineHeight22, Styles.colorBlack]}>
-                            {props.symbol} {''}
+                            {props.symbol}
                         </Text>
                     }
 
@@ -103,29 +99,28 @@ export default function OrderDetail(props) {
                         (props.status) ?
                             <View style={[Styles.row, Styles.alignItemsCenter]}>
                                 {
-                                    orderDetail.order_status == 'Failed' ?
+                                    props.status == 'Failed' ?
                                         <Icon name={'close-circle'}
                                             color={COLORS.TOMATO_RED}
                                             size={CONSTANTS.Width16}
                                             style={[Styles.paddingRight4]} />
-                                        :
-                                        (orderDetail.order_status == 'Processing') || (orderDetail.order_status == 'Partially Success') || (orderDetail.order_status == 'Pending') ?
-
-                                            <Icon name={'clock'}
-                                                color={COLORS.ORANGE_YELLOW}
-                                                size={CONSTANTS.Width16}
-                                                style={[Styles.paddingRight4]} />
-                                            :
-
+                                    :
+                                        (props.status == 'Successful') ?
+                                            <>
                                             <Icon name={'valid-check'}
                                                 color={COLORS.DARK_GREEN}
                                                 size={CONSTANTS.Width16}
                                                 style={[Styles.paddingRight4]} />
-
+                                            </>
+                                    :
+                                        <Icon name={'clock'}
+                                            color={COLORS.ORANGE_YELLOW}
+                                            size={CONSTANTS.Width16}
+                                            style={[Styles.paddingRight4]} />
                                 }
 
                                 <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.paddingTop2, Styles.lineHeight22, props.value == 'Failed' ? [Styles.colorTomatoRed] : ((props.value == 'Processing') || (props.value == 'Partially Success') || (orderDetail.order_status == 'Pending')) ? [Styles.colorOrangeYellow] : [Styles.colorGreen]]}>
-                                    {props.value}
+                                    {props.value} 
                                 </Text>
                             </View>
                             :
@@ -167,7 +162,8 @@ export default function OrderDetail(props) {
                 <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
                     <Details
                         title={'Amount'}
-                        value={data.amount_text}
+                        symbol={`₹`}
+                        value={data.amount}
                         type={1} />
                 </View>
 
@@ -235,7 +231,12 @@ export default function OrderDetail(props) {
                             orderDetail.is_goal == true &&
                             <View style={[Styles.paddingHorizontal16, Styles.paddingBottom162]}>
                                 <Text style={[Styles.fontSize16, Styles.lineHeight20, Styles.poppinsMedium, Styles.colorBlack]}>
-                                    {`Funds (${fundData.length})`}
+                                   {
+                                    fundData.length > 1 ?
+                                    `Funds (${fundData.length})`
+                                    :
+                                    `Fund(${fundData.length})`
+                                   }
                                 </Text>
 
                                 <FlatList data={fundData}

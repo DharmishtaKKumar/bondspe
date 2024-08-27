@@ -1,4 +1,3 @@
-
 /* 
     File: search-input.js
     Description: file for search input box 
@@ -6,7 +5,6 @@
     Integration: react-native-autocomplete-input
     Version: V1.1
 */
-
 
 import React, { useEffect, useState } from "react";
 import { View, Text, TouchableOpacity, TextInput } from "react-native";
@@ -20,7 +18,6 @@ export default function SearchInput(props) {
     //useState variables
     const [fundsData, setFundsData] = useState(props.list);
 
-
     useEffect(() => {
         setFundsData(props.list);
     }, [props.list]);
@@ -30,12 +27,12 @@ export default function SearchInput(props) {
         props.onChange(val, disable_search);
     };
 
-
     return (
         <View style={[Styles.marginTop16]}>
             <Autocomplete value={props.value}
                 // hideResults={true}
                 data={[]}
+                allowFontScaling={false}
                 placeholder={props.placeholder}
                 placeholderTextColor={COLORS.LITE_GREY}
                 inputContainerStyle={[Styles.borderRadius16]}

@@ -15,10 +15,8 @@ import { CustomTextInput, DatePicker, Dropdown } from '../FormElement';
 import { _getAge } from '../../../Helper';
 import { RelationModal } from "../Modal";
 
-
 export default memo(NomineeCard);
 function NomineeCard(props) {
-
 
     //useRef variables
     const nameRef = useRef();
@@ -52,8 +50,6 @@ function NomineeCard(props) {
     const [showRelationModal, setRelationModalStatus] = useState(false);
     const [showGuardianRelationModal, setGuardianRelationModalStatus] = useState(false);
     const [defaultDate, setDefaultDate] = useState('');
-
-
 
     // initial callback 
     useEffect(() => {
@@ -139,7 +135,6 @@ function NomineeCard(props) {
         }
     }, [guardianPanNumber]);
 
-
     // update nominee to send data back to the parent file
     const _updateNominee = () => {
         let data = {
@@ -174,7 +169,6 @@ function NomineeCard(props) {
             setNomineeErrors({});
         }
     }, [props.error]);
-
 
     useEffect(() => {
         if (Object.keys(nomineeErrors).length == 0) {
@@ -227,7 +221,6 @@ function NomineeCard(props) {
             }
         }
     }, [nomineeErrors]);
-
 
     // handle dob
     function _handleDOBDate(date) {

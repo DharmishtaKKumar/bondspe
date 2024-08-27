@@ -1,5 +1,3 @@
-
-
 /*
     File: fund-category.js
     Description:  fund category card component

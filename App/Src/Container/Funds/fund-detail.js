@@ -1,11 +1,9 @@
-
 /* File : fund-detail.js
  * Description :  fund detail screen
  *  Author URI : https://evoqins.com
  * Integrations :@react-navigation/native,react-native-collapsible/Accordion,react-native-toast-message,react-redux
  * Version : v1.1
 */
-
 
 import React, { useEffect, useState, useRef, memo } from "react";
 import { View, Text, Image, ScrollView, Dimensions, FlatList, TouchableOpacity, KeyboardAvoidingView, Platform } from "react-native";
@@ -19,7 +17,7 @@ import { useSelector } from 'react-redux';
 import { Styles, CONSTANTS } from "../../../Theme";
 import { CustomHeader, CustomTab } from "../../Components/Header";
 import { PrimaryButton } from "../../Components/Button";
-import { FundMangerModal } from "../../Components/Modal";
+import { FundMangerModal, KycStatusCheckModal } from "../../Components/Modal";
 import { AreaChart } from "../../Components/Chart";
 import { Chip } from "../../Components/Chip";
 import { Calculator } from '../../Components/Calculator';
@@ -83,7 +81,7 @@ function FundDetail(props) {
     const [tenure, setTenure] = useState(15);
     const [returnInYr, setReturnInYr] = useState(null);
     const [returnsPercentage, setReturnsPercentage] = useState('');
-
+    const [accountModal, setAccountModal] = useState(false);
 
     // initial set fund data
     useEffect(() => {
@@ -120,19 +118,16 @@ function FundDetail(props) {
         }
     }, [lumpsum]);
 
-
     // handle fund manager modal show
     const _handleFundMangerModalVisible = (data) => {
         setFundMangerModalVisible(true);
         setFundManagerData(data);
     };
 
-
     //handling portfolio modal visible
     const _handlePortfolioModalVisible = (status) => {
         setPortfolioVisible(status);
     };
-
 
     // handle close fund manager modal
     const _handleFundMangerModal = () => {
@@ -207,6 +202,33 @@ function FundDetail(props) {
         return true;
     }
 
+    //handling account modal primary button
+    const _handleAccountButton = (type) => {
+        if (type == 1) {
+            setAccountModal(false);
+        } else if (type == 2) {
+            setAccountModal(false);
+            if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'LOGGED_IN' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'AUTH_CONFIGURED') {
+                navigation.navigate('verifypan');
+
+            } else if (SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified == false) {
+                navigation.navigate('kycSummary', { status: SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant });
+
+            } else if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_REJECTED') {
+                navigation.navigate('kycSummary', { status: SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant });
+            } else {
+                navigation.navigate('personalDetails', { status: SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant });
+            }
+
+        }
+    }
+
+    //handle account modal secondary button
+    const _handleCloseAccountModal = () => {
+        setAccountModal(false);
+    }
+
+
     // handle investment
     const _handleInvest = () => {
         const is_valid = validateField();
@@ -224,10 +246,22 @@ function FundDetail(props) {
                 });
 
             } else {
-                if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_SUBMITTED') {
-                    Toast.show({ type: 'failure', text1: "Your KYC under verification. Resume investment once it is completed." });
+                // if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_SUBMITTED') {
+                //     Toast.show({ type: 'failure', text1: "Your KYC under verification. Resume investment once it is completed." });
+                // } else {
+                //     // Toast.show({ type: 'failure', text1: "You haven't completed KYC. Please complete your KYC." });
+                //     setAccountModal(true);
+                // }
+                if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_ESIGN_REQUIRED') {
+                    Toast.show({ type: 'failure', text1: "Complete E-Sign to submit your KYC request" });
+                    navigation.navigate('home');
+
+                } else if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_SUBMITTED') {
+                    Toast.show({ type: 'success', text1: "Your KYC request is under verification. You can invest once it is approved" });
+                    navigation.navigate('home');
+
                 } else {
-                    Toast.show({ type: 'failure', text1: "You haven't completed KYC. Please complete your KYC." });
+                    setAccountModal(true);
                 }
             }
         }
@@ -272,7 +306,7 @@ function FundDetail(props) {
 
                 if (response.data.min_investment?.min_invest != undefined) {
                     setLumpsum(response.data.min_investment?.min_invest);
-                   
+
                 }
             }
             setScreenLoading(false);
@@ -737,6 +771,14 @@ function FundDetail(props) {
                     data={(selectedTab == 0) ? holdingsData : sectorData}
                     show={portfolioVisible}
                     onClose={() => _handlePortfolioModalVisible(false)} />
+            }
+
+            {
+                (accountModal == true) &&
+                <KycStatusCheckModal show={accountModal}
+                    kycStatus={SIGNUP_PROGRESS_DATA.kyc_data.status}
+                    onPressButton={_handleAccountButton}
+                    onClose={() => _handleCloseAccountModal()} />
             }
         </SafeAreaView >
     )

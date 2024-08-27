@@ -1,5 +1,3 @@
-
-
 /*
     File: section-title.js
     Description:  section header component
@@ -28,7 +26,6 @@ function SectionTitle(props) {
                             size={CONSTANTS.Width24}
                             style={[Styles.colorBlack, Styles.marginRight16]} />
                     </View>
-
                 }
             </View>
     )

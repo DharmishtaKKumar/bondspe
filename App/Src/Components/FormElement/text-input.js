@@ -5,7 +5,6 @@
  * Version : v1.1
 */
 
-
 import React, { Fragment, memo } from 'react';
 import { View, Text, TextInput, TouchableOpacity } from 'react-native';
 
@@ -47,6 +46,7 @@ function CustomTextInput(props) {
                 <TextInput style={[(props.type == 1) ? [Styles.height120] : [Styles.justifyCenter, Styles.height52], Styles.fontSize14, Styles.lineHeight20, Styles.poppinsRegular, Styles.colorBlack, Styles.flexOne]}
                     autoCorrect={false}
                     spellCheck={false}
+                    allowFontScaling={false}
                     value={value}
                     editable={editable}
                     addressOpacity={props.addressOpacity}
@@ -111,11 +111,8 @@ function CustomTextInput(props) {
                         </Text>
 
                     </View>
-
                 }
-
             </View>
-
 
             {/* error */}
             {

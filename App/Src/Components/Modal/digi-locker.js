@@ -22,8 +22,6 @@ export default function DigiLockerModal(props) {
     const [description, setDescription] = useState('');
     const [image, setImage] = useState('');
 
-    console.log('type>>', type);
-
     // handle  modal
     function _handleModal() {
         props.onClose();
@@ -47,9 +45,6 @@ export default function DigiLockerModal(props) {
                 break;
         }
     }, [props.type]);
-
-
-
 
     return (
         <Modal

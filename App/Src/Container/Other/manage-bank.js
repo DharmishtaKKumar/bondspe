@@ -1,4 +1,3 @@
-
 /*
     File: manage-bank.js
     Description:  manage bank screen
@@ -30,8 +29,6 @@ export default function ManageBank(props) {
     const [screenLoading, setScreenLoading] = useState(true);
     const [data, setData] = useState([]);
 
-
-
     // initial get bank data
     useEffect(() => {
         const unSubscribe = navigation.addListener('focus', () => {
@@ -39,7 +36,6 @@ export default function ManageBank(props) {
         });
         return unSubscribe;
     }, [navigation]);
-
 
     // get bank data
     const _getBankData = async () => {

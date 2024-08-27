@@ -1,4 +1,3 @@
-
 /* 
     File: secondary.js
     Description:  Secondary button 
@@ -12,7 +11,6 @@ import { View, Text, TouchableOpacity, ActivityIndicator } from "react-native";
 
 //manual imports
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
-
 
 export default function SecondaryButton(props) {
     return (

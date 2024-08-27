@@ -1,6 +1,3 @@
-
-
-
 /* 
     File: index.js
     Description:  index file for button 

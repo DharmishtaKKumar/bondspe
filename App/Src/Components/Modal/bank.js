@@ -1,4 +1,3 @@
-
 /* 
     File: bank.js
     Description: bank modal
@@ -17,7 +16,6 @@ import { toastConfig } from "../../../Navigator/route";
 import { SearchInput } from "../FormElement";
 import { EmptyScreen } from "../EmptyScreen";
 import { ActivityIndicators } from "../Activity-Indicator";
-
 
 export default function Bank(props) {
 
@@ -73,10 +71,10 @@ export default function Bank(props) {
 
     //filtering the bank data
     function filterBankData(input) {
-        const filterbank = data.filter(item =>
+        const filterBank = data.filter(item =>
             item.name.toLowerCase().includes(input.toLowerCase())
         );
-        setFilteredData(filterbank);
+        setFilteredData(filterBank);
         setLoader(false);
     }
 
@@ -90,7 +88,6 @@ export default function Bank(props) {
             <TouchableWithoutFeedback onPress={() => _onClose()}>
                 <View style={[Styles.backgroundColorBlur, Styles.flexOne]} />
             </TouchableWithoutFeedback>
-
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}

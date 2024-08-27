@@ -1,4 +1,3 @@
-
 /* 
     File: account-opening.js
     Description: account opening modal
@@ -7,20 +6,16 @@
     Version: V1.1
 */
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, ScrollView, Image, ImageBackground } from "react-native";
-import Toast from "react-native-toast-message";
 
 //manual imports 
 import { Styles, CONSTANTS } from "../../../Theme";
-import { toastConfig } from "../../../Navigator/route";
-import { PrimaryButton, SecondaryButton } from "../Button";
 
 export default function AccountOpeningModal(props) {
 
     // useState variable
     const [visible, setVisible] = useState(props.show);
-    const [data, setData] = useState(props.data);
 
     //handling the button
     const _handleButton = (type) => {

@@ -1,4 +1,3 @@
-
 /* 
     File: mf-active-sip.js
     Description: mf active sip list screen
@@ -13,7 +12,6 @@ import { View, Text, FlatList } from 'react-native';
 // manual import
 import { Styles } from '../../../Theme';
 import { _formatToRupees } from '../../../Helper';
-
 
 const ACTIVE_SIP = [
     {
@@ -32,7 +30,7 @@ const ACTIVE_SIP = [
 
 export default function MfActiveSip(props) {
 
-
+    //Inline component
     const Title = (props) => {
         return (
             <View>
