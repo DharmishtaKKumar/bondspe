@@ -43,6 +43,7 @@ export default function VerifyOTPModal(props) {
     const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
     const [phoneNumber, setPhoneNumber] = useState(props.phoneNumber);
 
+
     useEffect(() => {
         const keyboardWillShowListener = Keyboard.addListener("keyboardDidShow", (e) => {
             setKeyboardOffsetHeight(e.endCoordinates.height);
@@ -68,6 +69,14 @@ export default function VerifyOTPModal(props) {
             setApiLoading(false);
             setSecond(30);
         }
+        // if (type != 'Add_Fam') {
+        // _requestOtp(type);
+        // setApiLoading(false);
+        // setSecond(30);
+        // } else {
+        //     setApiLoading(false);
+        //     setSecond(30);
+        // }
     }, [props.show]);
 
 
@@ -114,9 +123,12 @@ export default function VerifyOTPModal(props) {
             if (valid == true && type != 'Add_Fam') {
                 props.onPress(otp);
             } else if (valid == true && type == 'Add_Fam') {
+                console.log('ndjcnds');
                 _famOtp();
             }
         } else {
+            console.log('dncdjkscnds');
+            
             setSecond(30);
             if (type == 'Add_Fam') {
                 _resendFamilyOtp()
@@ -239,19 +251,27 @@ export default function VerifyOTPModal(props) {
 
                         </View>
 
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.marginVertical16, Styles.paddingHorizontal16]}>
-                            An OTP has been sent to your registered {(PROFILE.phone.country_code == '+91') ? 'mobile number' : 'Email ID'}{' '}
-                            {
-                                (PROFILE.phone.country_code == '+91') ?
-                                    <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
-                                        {PROFILE.phone.country_code} {PROFILE.phone.number}
-                                    </Text>
-                                    :
-                                    <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
-                                        {PROFILE.email}
-                                    </Text>
-                            }
-                        </Text>
+                        {
+                            (type == 'Add_Fam') ?
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.marginVertical16, Styles.paddingHorizontal16]}>
+                                    An OTP has been sent to your registered mobile number and Email ID
+                                </Text>
+                                :
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.marginVertical16, Styles.paddingHorizontal16]}>
+                                    An OTP has been sent to your registered {(PROFILE.phone.country_code == '+91') ? 'mobile number' : 'Email ID'}{' '}
+                                    {
+                                        (PROFILE.phone.country_code == '+91') ?
+                                            <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
+                                                {PROFILE.phone.country_code} {PROFILE.phone.number}
+                                            </Text>
+                                            :
+                                            <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
+                                                {PROFILE.email}
+                                            </Text>
+
+                                    }
+                                </Text>
+                        }
 
                         {/* otp input */}
                         <OTPInput label={"Enter your OTP*"}
@@ -296,11 +316,11 @@ export default function VerifyOTPModal(props) {
                             <View style={[Styles.flexOne]}>
                                 <PrimaryButton type={1}
                                     label={'Confirm'}
-                                    loading={apiLoading}
+                                    loading={false}
                                     isDisabled={false}
                                     // onPress={() => _handleOtp(true, type)} />
                                     // isDisabled={false}
-                                    onPress={() => _handleOtp(true)} />
+                                    onPress={() => _handleOtp(true, type)} />
                             </View>
                         </View>
                     </View>

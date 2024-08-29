@@ -58,7 +58,6 @@ const REPORT_DETAILS = [
     },
 ];
 
-
 export default function FamilyPortfolio(props) {
 
     //use navigation 
@@ -200,7 +199,7 @@ export default function FamilyPortfolio(props) {
         } else {
             setActiveSection([index]);
         }
-    };s
+    };
 
     // INLINE - COMPONENT render content
     const _renderHeader = (content, index, is_active, section) => {
@@ -338,11 +337,6 @@ export default function FamilyPortfolio(props) {
         setRemoveMemberVisible(false);
     }
 
-    const _handleSuccessModal = () => {
-        setSuccessModal(false);
-        navigation.navigate('home');
-    }
-
     //API - to get the portfolio and investment
     async function _famPortfolio(typeId) {
         let is_get = false;
@@ -402,7 +396,8 @@ export default function FamilyPortfolio(props) {
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: response.message });
                 setRemoveMemberVisible(false);
-                setSuccessModal(true);
+                navigation.navigate('manage-family');
+                // setSuccessModal(true);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
@@ -751,17 +746,6 @@ export default function FamilyPortfolio(props) {
                     onContinue={() => _removeMember()}
                     onClose={() => _handleCloseRemoveFam()}
                 />
-            }
-
-            {/* success modal */}
-            {
-                (successModal) &&
-                <KYCStatusModal show={successModal}
-                    status={1} // 1- Success, 2- Failure
-                    kycStatus={false} // kyc complaint or not
-                    title={'Family member removed'}
-                    description={`Lorem Ipsum has been the industry's standard dummy text ever since`}
-                    onSelect={_handleSuccessModal} />
             }
 
             {/* ToastView */}

@@ -328,8 +328,8 @@ export default function AddMember() {
                 <KYCStatusModal show={successModal}
                     status={1} // 1- Success, 2- Failure
                     kycStatus={false} // kyc complaint or not
-                    title={'Family member added successful'}
-                    description={`Lorem Ipsum has been the industry's standard dummy text ever since`}
+                    title={'Family member added successfully'}
+                    description={`Family member added successfully. Start exploring your family member investments.`}
                     onSelect={_handleSuccessModal} />
             }
 

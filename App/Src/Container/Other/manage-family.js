@@ -123,7 +123,7 @@ export default function ManageFamily() {
                                             <EmptyScreen
                                                 image={require("../../../Assets/images/empty-family.png")}
                                                 title={"No family members added"}
-                                                message={"Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"} />
+                                                message={"It seems you didn’t added any family members. Start adding your first family member."} />
                                         </View>
                                     )
                                 }} />
