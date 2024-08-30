@@ -303,7 +303,7 @@ export default function AddMember() {
             {
                 (showOtpModal) &&
                 <VerifyOTPModal show={showOtpModal}
-                    type={'Add_Fam'}  // has to change according to type
+                    type={'ADD_FAM'}  // has to change according to type
                     phoneNumber={phoneNum}
                     loadingStatus={apiLoading}
                     onClose={() => _handleCloseOtpModal(false)}

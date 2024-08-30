@@ -61,7 +61,7 @@ export default function VerifyOTPModal(props) {
 
     //initial render
     useEffect(() => {
-        if (type != 'Add_Fam') {
+        if (type != 'ADD_FAM') {
             _requestOtp(type);
             setApiLoading(false);
             setSecond(30);
@@ -69,7 +69,7 @@ export default function VerifyOTPModal(props) {
             setApiLoading(false);
             setSecond(30);
         }
-        // if (type != 'Add_Fam') {
+        // if (type != 'ADD_FAM') {
         // _requestOtp(type);
         // setApiLoading(false);
         // setSecond(30);
@@ -120,17 +120,17 @@ export default function VerifyOTPModal(props) {
         if (status == true) {
             Keyboard.dismiss();
             let valid = _validateFields();
-            if (valid == true && type != 'Add_Fam') {
+            if (valid == true && type != 'ADD_FAM') {
                 props.onPress(otp);
-            } else if (valid == true && type == 'Add_Fam') {
+            } else if (valid == true && type == 'ADD_FAM') {
                 console.log('ndjcnds');
                 _famOtp();
             }
         } else {
             console.log('dncdjkscnds');
-            
+
             setSecond(30);
-            if (type == 'Add_Fam') {
+            if (type == 'ADD_FAM') {
                 _resendFamilyOtp()
             } else {
                 _requestOtp(type);
@@ -252,9 +252,9 @@ export default function VerifyOTPModal(props) {
                         </View>
 
                         {
-                            (type == 'Add_Fam') ?
+                            (type == 'ADD_FAM') ?
                                 <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.marginVertical16, Styles.paddingHorizontal16]}>
-                                    An OTP has been sent to your registered mobile number and Email ID
+                                    An OTP has been sent to the family member’s registered mobile number and email.
                                 </Text>
                                 :
                                 <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.marginVertical16, Styles.paddingHorizontal16]}>
@@ -268,7 +268,6 @@ export default function VerifyOTPModal(props) {
                                             <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
                                                 {PROFILE.email}
                                             </Text>
-
                                     }
                                 </Text>
                         }
