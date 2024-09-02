@@ -13,6 +13,7 @@ import LinearGradient from "react-native-linear-gradient";
 import Toast from "react-native-toast-message";
 import RNFetchBlob from 'rn-fetch-blob';
 import DeviceInfo from "react-native-device-info";
+import moment, { invalid } from "moment";
 
 //manual imports
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
@@ -38,7 +39,6 @@ const TAB_DATA = [
         label: 'Profile'
     },
 ];
-
 
 // Report details data
 const REPORT_DETAILS = [
@@ -73,12 +73,10 @@ export default function FamilyPortfolio(props) {
     const [profileData, setProfileData] = useState([]);
     const [holdingsModalVisible, setHoldingsModalVisible] = useState(false);
     const [typeId, setTypeId] = useState(null);
-
     const [activeSection, setActiveSection] = useState([]);
     const [apiLoading, setApiLoading] = useState(false);
     const [startDate, setStartDate] = useState('');
     const [endDate, setEndDate] = useState('');
-
     const [removeMemberVisible, setRemoveMemberVisible] = useState(false);
     const [successModal, setSuccessModal] = useState(false);
     const [isExternalPortfolio, setIsExternalPortfolio] = useState(false);
@@ -309,18 +307,25 @@ export default function FamilyPortfolio(props) {
 
     // dates validation
     const validateFields = (data) => {
-        const start_date = new Date(startDate);
-        const end_date = new Date(endDate);
+        // const start_date = new Date(startDate);
+        // const end_date = new Date(endDate);
+        const startMomentDate = moment(startDate, 'DD-MM-YYYY');
+        const endMomentDate = moment(endDate, 'DD-MM-YYYY')
+        
+        // Format the date into YYYY-MM-DD format
+        const formattedStartDate = startMomentDate.format('YYYY-MM-DD');
+        const formattedEndDate = endMomentDate.format('YYYY-MM-DD');
+
         if (data.id != 3) {
-            if (startDate.length == 0) {
+            if (formattedStartDate == 'Invalid date') {
                 Toast.show({ type: 'failure', text1: 'Start date is required' });
                 return false;
             }
-            if (endDate.length == 0) {
+            if (formattedEndDate == 'Invalid date') {
                 Toast.show({ type: 'failure', text1: 'End date is required' });
                 return false;
             }
-            if (start_date > end_date) {
+            if (formattedStartDate > formattedEndDate) {
                 Toast.show({ type: 'failure', text1: 'Start date must be less than end date' });
                 return false;
             }
@@ -349,7 +354,7 @@ export default function FamilyPortfolio(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            // console.log('response ====> ', JSON.stringify(response.data));
+            console.log('response ====> ', JSON.stringify(response.data), params);
             if (response.status_code == 200) {
                 setPortfolioData(response.data);
             } else {
@@ -418,6 +423,8 @@ export default function FamilyPortfolio(props) {
         }
         try {
             let response = await Service(is_get, api, params);
+            console.log('capital report -->', response, params);
+
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: response.message });
                 _downloadFile(response.data.url);
@@ -661,7 +668,7 @@ export default function FamilyPortfolio(props) {
                                                             </Text>
 
                                                             <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorDarkishGrey]}>
-                                                                Customer ID: {profileData.family_detail_id}
+                                                                Customer ID: {profileData.user_id}
                                                             </Text>
                                                         </View>
                                                     </View>

@@ -7,7 +7,7 @@
 */
 
 import React, { useEffect, useState, Fragment, useRef } from "react";
-import { View, Text, TouchableOpacity, FlatList, ActivityIndicator } from "react-native";
+import { View, Text, TouchableOpacity, FlatList, ActivityIndicator, ScrollView } from "react-native";
 import SafeAreaView from "react-native-safe-area-view";
 
 //manual imports
@@ -56,8 +56,6 @@ export default function OrdersListing(props) {
     const [endReached, setEndReached] = useState(false);
     const [paymentStatus, setPaymentStatus] = useState([]);
     const [orderTypes, setOrderTypes] = useState([]);
-
-    // const [activeName, setActiveName] = useState(FAM);
     const [selectedFamId, setSelectedFamId] = useState(null);
     // const [familyListModal, setFamilyListModal] = useState(false);
 
@@ -101,7 +99,6 @@ export default function OrdersListing(props) {
 
     //handling the selection of tab
     const _handleSelectTab = (id) => {
-        console.log('id', id );
         if (id != selectedTab) {
             setLoader(true);
             if (selectedTab == 0) {
@@ -119,6 +116,7 @@ export default function OrdersListing(props) {
             setPaymentStatus([]);
             setEndReached(false);
             setSelectedTab(id);
+            setSelectedFamId(null);
         }
     }
 
@@ -172,10 +170,11 @@ export default function OrdersListing(props) {
     //handling selected family member
     const _handleSelectedFam = (id, selected_id, status, selectedFam) => {
         setLoader(true);
+        setPageNum(1);
         setSelectedFamId(id);
         setAPILoadingStatus(true);
-        _getOrderList(id);
-        // setActiveName(selectedFam);
+        // _getOrderList(selectedFamId);
+
     }
 
     // API : get order-List
@@ -196,12 +195,12 @@ export default function OrdersListing(props) {
             payment_status: paymentStatus,
             type: orderTypes,
             page_num: pageNum,
-            family_detail_id: family_id
+            family_detail_id: selectedFamId
         };
 
         try {
             let response = await Service(is_get, api, params);
-            // console.log('order/list-order', (response));
+            console.log('order/list-order', (response), params);
             if (response.status_code == 200) {
                 let order_data = response.data.orders;
                 if (selectedTab == 0) {
@@ -247,11 +246,11 @@ export default function OrdersListing(props) {
         let is_get = false;
         let api = 'order/filter-data';
         let params = {
-            family_detail_id: null
+            family_detail_id: selectedFamId
         }
         try {
             let response = await Service(is_get, api, params);
-            // console.log('order/filter-data', JSON.stringify(response));
+            console.log('order/filter-data', JSON.stringify(response));
             if (response.status_code == 200) {
                 let data = response.data;
 
@@ -316,20 +315,30 @@ export default function OrdersListing(props) {
                             </TouchableOpacity>
                         </View> */}
 
-                        <View style={[Styles.paddingHorizontal16, Styles.row, Styles.flexWrap]}>
-                            {orderFilterData?.family?.map((item, index) => {
-                                return (
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        onPress={() => _handleSelectedFam(item.id)}>
-                                        <View style={[Styles.row, Styles.marginVertical16, Styles.paddingHorizontal16, Styles.paddingVertical8, Styles.marginRight11, (item.id == selectedFamId) ? [Styles.backgroundColorPeriwinkle, Styles.borderColorBlue] : [Styles.borderColorLightGrey, Styles.borderWidth1], Styles.borderRadius24, Styles.alignItemsCenter]}>
-                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, (item.id == selectedFamId) ? [Styles.colorBlack] : Styles.colorBlack, Styles.textAlignCenter]}>
-                                                {item.name}
-                                            </Text>
-                                        </View>
-                                    </TouchableOpacity>
-                                )
-                            })}
+                        <View>
+                            <ScrollView showsHorizontalScrollIndicator={false}
+                                horizontal={true}
+                                showsVerticalScrollIndicator={false}
+                                scrollEnabled={true}
+                                bounces={false}
+                                contentContainerStyle={[Styles.marginBottom16]}
+                                overScrollMode={'never'}>
 
+                                <View style={[Styles.paddingHorizontal16, Styles.row, Styles.flexWrap]}>
+                                    {orderFilterData?.family?.map((item, index) => {
+                                        return (
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    onPress={() => _handleSelectedFam(item.id)}>
+                                                    <View style={[Styles.row, Styles.marginTop16, Styles.paddingHorizontal16, Styles.paddingVertical8, Styles.marginRight11, (item.id == selectedFamId) ? [Styles.backgroundColorPeriwinkle, Styles.borderColorBlue] : [Styles.borderColorLightGrey, Styles.borderWidth1], Styles.borderRadius24, Styles.alignItemsCenter]}>
+                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, (item.id == selectedFamId) ? [Styles.colorBlack] : Styles.colorBlack, Styles.textAlignCenter]}>
+                                                            {item.name}
+                                                        </Text>
+                                                    </View>
+                                                </TouchableOpacity>
+                                        )
+                                    })}
+                                </View>
+                            </ScrollView>
                         </View>
 
                         <View style={[Styles.row, Styles.paddingHorizontal16, Styles.alignItemsCenter]}>
@@ -356,7 +365,7 @@ export default function OrdersListing(props) {
                                         size={CONSTANTS.Width24} />
                                 </View>
                                 :
-                                <View style={[Styles.flexGrowOne,Styles.paddingTop32]}>
+                                <View style={[Styles.flexGrowOne, Styles.paddingTop32]}>
                                     {
                                         (selectedTab == 0) ?
                                             <FlatList data={goalOrderList}
@@ -519,6 +528,6 @@ export default function OrdersListing(props) {
             } */}
 
 
-        </SafeAreaView>
+        </SafeAreaView >
     )
 }

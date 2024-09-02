@@ -48,11 +48,9 @@ export default function VerifyOTPModal(props) {
         const keyboardWillShowListener = Keyboard.addListener("keyboardDidShow", (e) => {
             setKeyboardOffsetHeight(e.endCoordinates.height);
         });
-
         const keyboardWillHideListener = Keyboard.addListener("keyboardDidHide", () => {
             setKeyboardOffsetHeight(0);
         });
-
         return () => {
             keyboardWillHideListener.remove();
             keyboardWillShowListener.remove();
@@ -123,12 +121,9 @@ export default function VerifyOTPModal(props) {
             if (valid == true && type != 'ADD_FAM') {
                 props.onPress(otp);
             } else if (valid == true && type == 'ADD_FAM') {
-                console.log('ndjcnds');
                 _famOtp();
             }
         } else {
-            console.log('dncdjkscnds');
-
             setSecond(30);
             if (type == 'ADD_FAM') {
                 _resendFamilyOtp()
@@ -174,7 +169,6 @@ export default function VerifyOTPModal(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-            console.log('response otp --->', response, params);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
                 setModalVisible(false);
@@ -225,8 +219,7 @@ export default function VerifyOTPModal(props) {
             <TouchableWithoutFeedback onPress={() => _onClose(true)}>
                 <View style={[Styles.backgroundColorBlur, Styles.flexOne]} />
             </TouchableWithoutFeedback>
-
-
+            
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
                 style={[Styles.flexOne, Styles.backgroundColorBlur]}

@@ -51,7 +51,7 @@ export default function Reports(props) {
     const [activeSection, setActiveSection] = useState([]);
     const [apiLoading, setApiLoading] = useState(false);
     const [startDate, setStartDate] = useState('');
-    const [endDate, setEndDate] = useState('');
+    const [endDate, setEndDate] = useState(''); 
 
     // function - handle open & close Accordion
     function _handleAccordionHeader(content, index, is_active, section) {

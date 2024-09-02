@@ -150,7 +150,6 @@ export default function AddMember() {
         return true;
     }
 
-
     //API -  to add the family member
     async function _addFamily() {
         let country_code = '+91';
@@ -159,7 +158,7 @@ export default function AddMember() {
         let params = {
             client_id: clientId,
             pan: pan,
-            country_code:country_code,
+            country_code: country_code,
             phone_number: phoneNum,
         }
         try {
@@ -286,7 +285,7 @@ export default function AddMember() {
                                 color={COLORS.GOLDEN_ORANGE}
                                 style={[Styles.marginRight8]} />
                             <Text style={[Styles.width258, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorGoldenOrange]}>
-                                Adding a family member allows you to manage their investments and financial goals through the app.
+                                Adding a family member to receive your assets simplifies the transfer process when needed.
                             </Text>
                         </View>
 

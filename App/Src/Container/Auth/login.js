@@ -6,7 +6,7 @@
 */
 
 import React, { useState, useEffect, useRef } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform, Linking } from 'react-native';
+import { View,AppState, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform, Linking } from 'react-native';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import SafeAreaView from 'react-native-safe-area-view';
 import SplashScreen from 'react-native-splash-screen';
@@ -42,6 +42,7 @@ export default function Login(props) {
     const emailRef = useRef();
     const navigation = useNavigation();
     const onlineRef = useRef(true);
+    const appState = useRef(AppState.currentState);
 
     // useState variables
     const [tabSelected, setTabSelected] = useState(0);
@@ -51,8 +52,9 @@ export default function Login(props) {
     const [email, setEmail] = useState(props.route.params?.email ? props.route.params?.email : '');
     const [emailError, setEmailError] = useState('');
     const [focusId, setFocusId] = useState('');
-    const [apiLoading, setApiLoading] = useState(false);
-
+    const [apiLoading, setApiLoading] = useState(false); 
+    const [appStateVisible, setAppStateVisible] = useState(appState.current);
+    
     // hide splashScreen 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -67,21 +69,33 @@ export default function Login(props) {
         return subscribe;
     }, [isFocused]);
 
+    useEffect(() => {
+        const subscription = AppState.addEventListener('change', nextAppState => {
+          appState.current = nextAppState;
+          setAppStateVisible(appState.current);
+        });
+    
+        return () => {
+          subscription.remove();
+        };
+      }, []);
+
     // Callback  - check_network_status
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener(state => {
-            console.log('state in login |', state);
             onlineRef.current = state.isInternetReachable;
-            if (state.isInternetReachable == false) {
-                setTimeout(() => {
-                    if (onlineRef.current == false) {
-                        navigation.navigate('connectivityError', { type: 2 });
-                    }
-                }, 1000);
+            if (state.isInternetReachable == false && appStateVisible == 'active') {
+                navigation.navigate('connectivityError', { type: 2 });
+                // setTimeout(() => {
+                //     if (onlineRef.current == false && appStateVisible == 'active') {
+                //         navigation.navigate('connectivityError', { type: 2 });
+                //     }
+                // }, 1000);
             }
         });
         return unsubscribe;
     }, []);
+    
 
     // clear phone error and handle get otp
     useEffect(() => {
