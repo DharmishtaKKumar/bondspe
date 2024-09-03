@@ -16,8 +16,8 @@ import { Styles } from "../../../Theme";
 import { PrimaryButton } from "../Button";
 import { toastConfig } from "../../../Navigator/route";
 
-export default memo (KYCStatusModal);
-function KYCStatusModal (props) {
+export default memo(KYCStatusModal);
+function KYCStatusModal(props) {
 
     // navigation variable
     const navigation = useNavigation();
@@ -27,6 +27,7 @@ function KYCStatusModal (props) {
     const [visible, setVisible] = useState(false);
     const [type, setType] = useState(props.status);
 
+
     // handle show and hide modal 
     useEffect(() => {
         setVisible(props.show);
@@ -34,17 +35,22 @@ function KYCStatusModal (props) {
 
     // handel modal
     function _handleModal() {
-        if (type == 1) {
-            // navigation.navigate('home');
-            navigation.popToTop();
-        } else if (type == 2) {
-          navigation.navigate('manage-nominee');
+        if (props.type == 3) {
+            navigation.navigate('manage-family');
         } else {
-            setVisible(false);
-            navigation.popToTop();
-            // navigation.navigate('home');
+            if (type == 1) {
+                // navigation.navigate('home');
+                navigation.popToTop();
+            } else if (type == 2) {
+                navigation.navigate('manage-nominee');
+            } else {
+                setVisible(false);
+                navigation.popToTop();
+                // navigation.navigate('home');
+            }
         }
         props.onSelect();
+
     }
 
     return (
@@ -92,7 +98,7 @@ function KYCStatusModal (props) {
                         {/* update or view home button */}
                         <View style={[Styles.marginTop24]}>
                             <PrimaryButton
-                                label={(type == 1) ? 'View Home' : (type == 2) ? 'Go back' : 'Retry after some time'}
+                                label={(props.type == 3) ? 'View family' : (type == 1) ? 'View Home' : (type == 2) ? 'Go back' : 'Retry after some time'}
                                 loading={apiLoading}
                                 isDisabled={false}
                                 onPress={_handleModal} />
@@ -100,7 +106,7 @@ function KYCStatusModal (props) {
                     </ImageBackground>
                 </View>
             </View>
-            
+
             <Toast position='bottom'
                 bottomOffset={20}
                 config={toastConfig}

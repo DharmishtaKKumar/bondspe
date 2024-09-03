@@ -365,7 +365,7 @@ export default function Portfolio(props) {
                                                                     <EmptyScreen
                                                                         image={require("../../../Assets/images/empty_screen.png")}
                                                                         title={'No result found'}
-                                                                        message='There is nothing to show right now ' />
+                                                                        message='There is nothing to show right now' />
                                                                 </View>
                                                             )
                                                         }}

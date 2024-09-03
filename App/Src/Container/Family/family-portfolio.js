@@ -81,6 +81,7 @@ export default function FamilyPortfolio(props) {
     const [successModal, setSuccessModal] = useState(false);
     const [isExternalPortfolio, setIsExternalPortfolio] = useState(false);
     const [portfolioData, setPortfolioData] = useState({});
+    const [removeFamilyModal, setRemoveFamilyModal] = useState(false);
 
 
     useEffect(() => {
@@ -307,25 +308,16 @@ export default function FamilyPortfolio(props) {
 
     // dates validation
     const validateFields = (data) => {
-        // const start_date = new Date(startDate);
-        // const end_date = new Date(endDate);
-        const startMomentDate = moment(startDate, 'DD-MM-YYYY');
-        const endMomentDate = moment(endDate, 'DD-MM-YYYY')
-        
-        // Format the date into YYYY-MM-DD format
-        const formattedStartDate = startMomentDate.format('YYYY-MM-DD');
-        const formattedEndDate = endMomentDate.format('YYYY-MM-DD');
-
         if (data.id != 3) {
-            if (formattedStartDate == 'Invalid date') {
+            if (startDate.length == 0) {
                 Toast.show({ type: 'failure', text1: 'Start date is required' });
                 return false;
             }
-            if (formattedEndDate == 'Invalid date') {
+            if (endDate.length == 0) {
                 Toast.show({ type: 'failure', text1: 'End date is required' });
                 return false;
             }
-            if (formattedStartDate > formattedEndDate) {
+            if (_reverseDateFormat(startDate) > _reverseDateFormat(endDate)) {
                 Toast.show({ type: 'failure', text1: 'Start date must be less than end date' });
                 return false;
             }
@@ -338,8 +330,14 @@ export default function FamilyPortfolio(props) {
         setRemoveMemberVisible(true);
     }
 
+    //Function - to make the delete the family modal option false
     const _handleCloseRemoveFam = () => {
         setRemoveMemberVisible(false);
+    }
+
+    //Function - to make the success removal of family modal false 
+    const _handleRemoveModal = () => {
+        setRemoveFamilyModal(false);
     }
 
     //API - to get the portfolio and investment
@@ -398,11 +396,11 @@ export default function FamilyPortfolio(props) {
         }
         try {
             let response = await Service(is_get, api, params);
+            console.log('remove --->', response);
             if (response.status_code == 200) {
-                Toast.show({ type: 'success', text1: response.message });
                 setRemoveMemberVisible(false);
-                navigation.navigate('manage-family');
-                // setSuccessModal(true);
+                // navigation.navigate('manage-family');
+                setRemoveFamilyModal(true);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
@@ -483,7 +481,6 @@ export default function FamilyPortfolio(props) {
         }
     }
 
-
     // downloading the file from url
     async function _downloadFile(file_url) {
         const { config, fs } = RNFetchBlob;
@@ -519,9 +516,6 @@ export default function FamilyPortfolio(props) {
                 setApiLoading(false);
             })
     }
-
-
-
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
@@ -629,7 +623,7 @@ export default function FamilyPortfolio(props) {
                                                                                 <EmptyScreen
                                                                                     image={require("../../../Assets/images/empty_screen.png")}
                                                                                     title={'No result found'}
-                                                                                    message='There is nothing to show right now ' />
+                                                                                    message='There is nothing to show right now' />
                                                                             </View>
                                                                         )
                                                                     }}
@@ -753,6 +747,17 @@ export default function FamilyPortfolio(props) {
                     onContinue={() => _removeMember()}
                     onClose={() => _handleCloseRemoveFam()}
                 />
+            }
+
+            {
+                (removeFamilyModal) &&
+                <KYCStatusModal show={removeFamilyModal}
+                    type={3}
+                    status={1} // 1- Success, 2- Failure
+                    kycStatus={false} // kyc complaint or not
+                    title={'Successfully'}
+                    description={`Family member removed successfully`}
+                    onSelect={_handleRemoveModal} />
             }
 
             {/* ToastView */}

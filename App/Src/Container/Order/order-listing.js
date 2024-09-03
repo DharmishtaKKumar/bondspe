@@ -59,7 +59,6 @@ export default function OrdersListing(props) {
     const [selectedFamId, setSelectedFamId] = useState(null);
     // const [familyListModal, setFamilyListModal] = useState(false);
 
-
     useEffect(() => {
         setPageLoadingStatus(true);
         // _getOrderList();
@@ -101,6 +100,7 @@ export default function OrdersListing(props) {
     const _handleSelectTab = (id) => {
         if (id != selectedTab) {
             setLoader(true);
+            
             if (selectedTab == 0) {
                 goalOrderList.length = 0;
                 setGoalOrderList([]);
@@ -173,6 +173,7 @@ export default function OrdersListing(props) {
         setPageNum(1);
         setSelectedFamId(id);
         setAPILoadingStatus(true);
+        setLoader(false);
         // _getOrderList(selectedFamId);
 
     }

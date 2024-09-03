@@ -6,7 +6,7 @@
 */
 
 import React, { useEffect, useState, useRef } from "react";
-import { View, Text, ScrollView, KeyboardAvoidingView, StatusBar, Platform, TouchableOpacity } from "react-native";
+import { View, Text, ScrollView, KeyboardAvoidingView, StatusBar, Keyboard, Platform, TouchableOpacity } from "react-native";
 import SafeAreaView from 'react-native-safe-area-view';
 import { useIsFocused } from '@react-navigation/native';
 import { useNavigation } from "@react-navigation/native";
@@ -43,6 +43,7 @@ export default function AddMember() {
     const [memberOtp, setMemberOtp] = useState('');
     const [successModal, setSuccessModal] = useState(false);
     const [failureModal, setFailureModal] = useState(false);
+    const [toastMsg, setToastMsg] = useState(null);
 
     useEffect(() => {
         setClientIdError('');
@@ -98,7 +99,7 @@ export default function AddMember() {
     function _handleInvestOtpModal(otp) {
         setMemberOtp(otp);
         setShowOtpModal(false);
-        setSuccessModal(true);
+        // setSuccessModal(true);
         // navigation.popToTop();
     }
 
@@ -303,6 +304,7 @@ export default function AddMember() {
                 (showOtpModal) &&
                 <VerifyOTPModal show={showOtpModal}
                     type={'ADD_FAM'}  // has to change according to type
+                    toastMsg={toastMsg}
                     phoneNumber={phoneNum}
                     loadingStatus={apiLoading}
                     onClose={() => _handleCloseOtpModal(false)}

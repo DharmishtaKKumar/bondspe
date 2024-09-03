@@ -10,7 +10,7 @@ import React, { useState, useEffect, createRef } from "react";
 import { View, Text, Modal, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
 import { useSelector } from 'react-redux';
 import Toast from 'react-native-toast-message';
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useIsFocused } from "@react-navigation/native";
 
 // manual import
 import { OTPInput } from "../FormElement";
@@ -24,6 +24,7 @@ export default function VerifyOTPModal(props) {
 
     // reference variable
     const otpRef = createRef();
+    const isFocused = useIsFocused();
 
     const navigation = useNavigation();
 
@@ -169,10 +170,14 @@ export default function VerifyOTPModal(props) {
         }
         try {
             let response = await Service(is_get, api, params);
+            console.log(api, 'response -->', response, params);
+
             if (response.status_code == 200) {
-                Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
-                setModalVisible(false);
-                navigation.goBack();
+                Toast.show({ type: 'success', text1: response.message });
+                setTimeout(() => {
+                    setModalVisible(false);
+                    navigation.goBack();
+                }, 3000);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
@@ -197,6 +202,8 @@ export default function VerifyOTPModal(props) {
         }
         try {
             let response = await Service(is_get, api, params);
+            console.log(api, 'response', response);
+
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
             } else {
@@ -214,12 +221,13 @@ export default function VerifyOTPModal(props) {
             animationType={"fade"}
             transparent={true}
             visible={modalVisible}
+            style={{ zIndex: 999 }}
             onRequestClose={() => _onClose(true)} >
 
             <TouchableWithoutFeedback onPress={() => _onClose(true)}>
                 <View style={[Styles.backgroundColorBlur, Styles.flexOne]} />
             </TouchableWithoutFeedback>
-            
+
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
                 style={[Styles.flexOne, Styles.backgroundColorBlur]}
@@ -320,7 +328,7 @@ export default function VerifyOTPModal(props) {
             </KeyboardAvoidingView>
 
             <Toast position='bottom'
-                bottomOffset={20}
+                bottomOffset={keyBoardOffsetHeight + 20}
                 config={toastConfig}
                 autoHide={true}
                 onPress={() => Toast.hide()} />
