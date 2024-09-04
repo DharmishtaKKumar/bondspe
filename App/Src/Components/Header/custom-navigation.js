@@ -1,4 +1,3 @@
-
 /*
  *   File : custom-navigation.js
  *   Author URI : https://evoqins.com
@@ -15,9 +14,9 @@ import { useNavigation } from '@react-navigation/native';
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 
-
 export default function CustomHeader(props) {
 
+    //useNavigation variable
     const navigation = useNavigation();
 
     // navigation for notification

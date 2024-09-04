@@ -1,4 +1,3 @@
-
 /*
  *   File : index.js
  *   Author URI : https://evoqins.com
@@ -6,7 +5,6 @@
  *   Integrations :
  *   Version : v1.1
  */
-
 
 import TabElement from "./bottom-tab";
 

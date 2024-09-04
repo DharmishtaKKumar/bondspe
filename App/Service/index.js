@@ -1,4 +1,3 @@
-
 /* File : index.js
  * Description : index file for the service
  *  Author URI : https://evoqins.com

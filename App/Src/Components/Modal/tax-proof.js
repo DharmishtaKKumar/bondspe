@@ -1,5 +1,3 @@
-
-
 /* 
     File: tax-proof.js
     Description: tax proof modal
@@ -16,7 +14,6 @@ import Toast from "react-native-toast-message";
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { toastConfig } from "../../../Navigator/route";
 
-
 export default function TaxProof(props) {
 
     // useState variables
@@ -24,6 +21,7 @@ export default function TaxProof(props) {
     const [selectedId, setSelectedId] = useState(props.selectedId);
     const [modalVisible, setModalVisible] = useState(props.show);
 
+    console.log('tax proof')
     // initial data 
     useEffect(() => {
         setData(props.data);

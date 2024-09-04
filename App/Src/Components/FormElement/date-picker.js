@@ -1,5 +1,3 @@
-
-
 /*
  *   File : datepicker.js
  *   Author URI : https://evoqins.com
@@ -10,7 +8,6 @@
 
 import React, { useState, useEffect } from "react";
 import { View, Text, TouchableOpacity } from "react-native";
-
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
@@ -51,14 +48,17 @@ export default function DatePicker(props) {
         setSelectedDate(props.value);
     }, [props.value]);
 
+    //Function to open the calendar
     const _openCalendar = () => {
         setCalendarVisible(true);
     }
 
+    //Function o close the calendar
     const _closeCalendar = () => {
         setCalendarVisible(false);
     }
 
+    //Function to confirm the date
     const _confirmDate = (data) => {
         props.onConfirm(data);
         setCalendarVisible(false);

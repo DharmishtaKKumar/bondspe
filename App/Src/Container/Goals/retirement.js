@@ -1,4 +1,3 @@
-
 /* File : retirement.js
  * Description : retirement goal file
  *  Author URI : https://evoqins.com
@@ -72,8 +71,6 @@ export default function Retirement(props) {
     const [expense, setExpense] = useState('');
     const [adminConfigData, setAdminConfigData] = useState('');
 
-
-
     // initial get data
     useEffect(() => {
         setPageLoading(true);
@@ -131,6 +128,7 @@ export default function Retirement(props) {
         }
     }
 
+    //Function to handle the closing of corpus modal
     const _closeCorpusModal = (status, corpusVal, ageTenure, retireTenure, expenses) => {
 
         if (status) {
@@ -142,7 +140,6 @@ export default function Retirement(props) {
         }
         setCorpusModal(false);
     }
-
 
     // validate field
     const validateField = () => {
@@ -188,7 +185,6 @@ export default function Retirement(props) {
             setPageLoading(false);
         }
     };
-
 
     // API - set goal
     async function _setGoalInvestment() {
@@ -238,7 +234,6 @@ export default function Retirement(props) {
             setApiLoading(false);
         }
     };
-
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}

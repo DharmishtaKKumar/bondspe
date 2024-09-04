@@ -1,4 +1,3 @@
-
 /* 
     File: order-filter.js
     Description: order filter modal
@@ -9,7 +8,6 @@
 
 import React, { useState, useEffect, memo } from "react";
 import { View, Text, Modal, TouchableWithoutFeedback, FlatList, ScrollView, TouchableOpacity } from "react-native";
-
 
 // manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";

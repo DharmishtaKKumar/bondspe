@@ -1,4 +1,3 @@
-
 /* File : order-detail.js
  * Description : order detail file
  *  Author URI : https://evoqins.com
@@ -9,7 +8,6 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, Image, FlatList, ScrollView, TouchableOpacity, ActivityIndicator, SafeAreaView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-
 
 //manual imports
 import { Service } from "../../../Service";
@@ -27,7 +25,6 @@ export default function OrderDetail(props) {
     const [fundData, setFundData] = useState(null);
     const [pageLoading, setPageLoadingStatus] = useState(true);
 
-
     // initial set order detail
     useEffect(() => {
         setOrderDetail(props.route.params.data);
@@ -38,7 +35,6 @@ export default function OrderDetail(props) {
         setPageLoadingStatus(true);
         _getOrderDetail();
     }, [])
-
 
     // handle fund card navigation
     function _handleNavigation(mf_id) {
@@ -56,7 +52,6 @@ export default function OrderDetail(props) {
         let params = {
             order_id: orderDetail.order_id,     // 'is_goal'={true}  => Goal level  || 'is_goal'={false} => Fund level,     orderDetail.order_id
         };
-
 
         try {
             let response = await Service(is_get, api, params);

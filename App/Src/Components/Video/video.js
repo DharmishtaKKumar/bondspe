@@ -1,4 +1,3 @@
-
 /* 
  * File : video.js
  * Description : video player
@@ -17,6 +16,7 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 
 const VideoCard = (props, tempref) => {
 
+    //useState variable
     const [clicked, setClicked] = useState(false);
     const [paused, setPaused] = useState(true);
     const [progress, setProgress] = useState(null);
@@ -57,6 +57,7 @@ const VideoCard = (props, tempref) => {
         setClicked(prevValue => !prevValue);
     };
 
+    //Function to toggle play and pause
     const _togglePlayPause = () => {
         props.onChangePauseStatus(!paused);
         setPaused(prevStatus => !prevStatus);
@@ -83,7 +84,6 @@ const VideoCard = (props, tempref) => {
             </View>
         )
     }
-
 
     return (
         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}

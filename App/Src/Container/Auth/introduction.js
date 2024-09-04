@@ -1,6 +1,3 @@
-
-
-
 /* File : introduction.js
  * Description : introduction screen for the app
  *  Author URI : https://evoqins.com
@@ -8,14 +5,12 @@
  * Version : v1.1
 */
 
-
 import React, { useEffect, useContext } from 'react';
 import { View, Text, TouchableOpacity, ImageBackground, Image, Platform } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
 import SplashScreen from 'react-native-splash-screen';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import { useNavigation } from '@react-navigation/native';
-
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
@@ -27,7 +22,6 @@ export default function Introduction() {
 
     // navigation variable
     const navigation = useNavigation();
-
 
     // useContext variable
     const { signOut } = useContext(AuthContext);
@@ -59,8 +53,8 @@ export default function Introduction() {
     // handle navigation
     function _handleNavigation() {
         signOut(false);
-
     }
+    
     return (
         <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: COLORS.LAVENDER_MIST }]}
             forceInset={CONSTANTS.forceInset}>

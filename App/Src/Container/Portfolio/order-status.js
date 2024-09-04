@@ -28,7 +28,6 @@ export default function OrderStatusModal(props) {
         props.onClose(val);
     }
 
-
     // initial set data
     useEffect(() => {
         setType(props.type)

@@ -1,5 +1,3 @@
-
-
 /*
     File: section-header.js
     Description:  section header component

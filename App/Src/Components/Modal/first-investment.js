@@ -1,4 +1,3 @@
-
 /* 
     File: first-investment.js
     Description: first investment modal
@@ -16,10 +15,9 @@ import { StackActions } from '@react-navigation/native';
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../Button";
 
-
-
 export default function FirstInvestmentModal(props) {
 
+    //useNavigation variable
     const navigation = useNavigation();
 
     // useState variable
@@ -45,13 +43,14 @@ export default function FirstInvestmentModal(props) {
         setSelectedData(data);
     }
 
-
+    //Function - to handle the invest now
     const _handleInvestNow = () => {
         navigation.dispatch(StackActions.popToTop());
         navigation.navigate('detail', { data: selectedData });
         setVisible(false);
     }
 
+    //Function - to handle the explore fund
     const _handleExploreFund = () => {
         navigation.dispatch(StackActions.popToTop());
         navigation.navigate('explorefund');

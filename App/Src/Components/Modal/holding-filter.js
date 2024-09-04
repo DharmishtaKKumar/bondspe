@@ -41,13 +41,13 @@ export default function HoldingsFilterModal(props) {
     const [visible, setVisible] = useState(props.show);
     const [filterSelect, setFilterSelect] = useState(null);
     const [types, setTypes] = useState(props.types);
-
+    
     useEffect(() => {
         setTypes(props.types ? props.types : []);
     }, [props.types]);
 
     useEffect(() => {
-        setFilterSelect([props.selectedId]);
+        setFilterSelect(props.selectedId);
     }, [props.selectedId]);
 
     //handling go back

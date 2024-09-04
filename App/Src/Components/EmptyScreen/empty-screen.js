@@ -33,7 +33,8 @@ export default function EmptyScreen(props) {
             {/* message */}
             <View style={[Styles.marginTop4, Styles.paddingHorizontal50]}>
                 <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsRegular, Styles.colorLightBlack, Styles.textAlignCenter]}
-                    numberOfLines={2}>
+                    // numberOfLines={2}
+                    >
                     {message}
                 </Text>
             </View>

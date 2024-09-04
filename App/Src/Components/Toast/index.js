@@ -1,6 +1,4 @@
-
-
-/**
+/*
  * file : index.js
  * Description :index file for toast
  * Author URI : https://evoqins.com

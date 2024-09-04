@@ -1,4 +1,3 @@
-
 /* 
     File: mf-list.js
     Description: mutual funds list screen
@@ -35,6 +34,7 @@ export default function MFTable(props) {
             fundId: data.mf_id
         })
     }
+    
     return (
         <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.paddingHorizontal16]}>
             <View style={[Styles.row, Styles.flexOne, Styles.alignItemsCenter, Styles.paddingVertical16]}>

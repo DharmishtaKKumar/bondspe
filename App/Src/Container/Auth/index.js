@@ -12,5 +12,6 @@ import configurePin from "./configure-pin";
 import login from "./login";
 import unlock from "./unlock";
 import forgotPin from "./forgot-pin";
+import VerifySignupOTP from "./verify-signup-otp";
 
-export { Introduction, signup, verifyOtp, configurePin, login, unlock, forgotPin }
+export { Introduction, signup, verifyOtp, configurePin, login, unlock, forgotPin, VerifySignupOTP }

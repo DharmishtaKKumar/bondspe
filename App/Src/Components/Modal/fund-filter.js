@@ -1,4 +1,3 @@
-
 /* 
     File: fund-filter.js
     Description: fund filter modal
@@ -19,12 +18,10 @@ import { toastConfig } from "../../../Navigator/route";
 
 export default function AMCFilterModal(props) {
 
-
     //useState variables
     const [visible, setVisible] = useState(props.show);
     const [amcFilterData, setAmcFilterData] = useState(props.fundFilterData.amc);   // filter list for AMC 
     const [categoryFilterData, setCategoryFilterData] = useState(props.fundFilterData.category);    // filter list for Scheme_category 
-    
     const [amcSelectedId, setAmcSelectedId] = useState(props.amcFilterSelection);   // selected AMC id
     const [categorySelectedId, setCategorySelectedId] = useState(props.categoryFilterSelection);    // selected AMC id
 
@@ -120,7 +117,6 @@ export default function AMCFilterModal(props) {
             new_arr.length == categoryFilterData.length - 1 ? setCategorySelectedId([null]) : setCategorySelectedId(new_arr);
         }
     }
-
 
     // handle apply 
     function _handleApplyButton() {

@@ -1,4 +1,3 @@
-
 /*
     File: executed-sip.js
     Description: executed sip card component
@@ -17,7 +16,6 @@ export default function ExecutedSIPCard(props) {
 
     //useState variables
     const [data, setData] = useState(props.data);
-
 
     // INLINE COMPONENT for the card details
     const Details = (props) => {
@@ -51,7 +49,6 @@ export default function ExecutedSIPCard(props) {
                 <Text style={[Styles.flexOne, Styles.paddingLeft8, Styles.fontSize14, Styles.poppinsSemiBold, Styles.lineHeight24, Styles.colorBlack]}>
                     {data.name}
                 </Text>
-
             </View>
 
             < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16]} />

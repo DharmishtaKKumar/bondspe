@@ -1,4 +1,3 @@
-
 /*
     File: kyc-summary.js
     Description:  kyc summary screen
@@ -6,7 +5,6 @@
     Integration: NA
     Version:V1.1
 */
-
 
 import React, { useState, useEffect } from "react";
 import { View, Text, Image, ScrollView, FlatList } from "react-native";
@@ -44,7 +42,6 @@ export default function KycSummary(props) {
     const [emailOtpModal, setEmailOtpModal] = useState(false);
     const [panNumber, setPanNumber] = useState('')
 
-
     // get initial data
     useEffect(() => {
         _getGeneralData();  // API call for common data for dropdown and radio-buttons
@@ -63,7 +60,7 @@ export default function KycSummary(props) {
         setEmailOtpModal(status);
     }
 
-
+    //Function to validate
     const _validate = () => {
         let pan_step_error_status = 1;
         if (errorMode === false) {

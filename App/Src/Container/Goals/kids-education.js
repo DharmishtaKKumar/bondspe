@@ -1,4 +1,3 @@
-
 /* File : kids-education.js
  * Description : kids education goal file
  *  Author URI : https://evoqins.com
@@ -22,7 +21,6 @@ import { AmountChip } from "../../Components/Chip";
 import { PrimaryButton } from "../../Components/Button";
 import { _getGoal, _setGoal } from "../../../Helper";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
-
 
 // inflation selection data
 const INFLATION_SELECTION = [

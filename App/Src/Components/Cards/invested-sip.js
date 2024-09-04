@@ -1,4 +1,3 @@
-
 /*
     File: invested-sip.js
     Description: invested sip card component
@@ -32,7 +31,6 @@ export default function InvestedSipCard(props) {
     const _editSip = () => {
         navigation.navigate('editSip', { data: data });   // navigate to edit-sip-modal with sip-data
     };
-
 
     //  INLINE COMPONENT for the card details
     const Details = (props) => {

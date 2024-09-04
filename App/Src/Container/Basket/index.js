@@ -1,5 +1,3 @@
-
-
 /* File : index.js
  * Description : index  file for basket
  *  Author URI : https://evoqins.com

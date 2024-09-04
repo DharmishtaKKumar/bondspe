@@ -1,4 +1,3 @@
-
 /* File : listing.js
  * Description : listing file
  *  Author URI : https://evoqins.com
@@ -43,6 +42,7 @@ export default function Listing() {
     //navigation variables
     const navigation = useNavigation();
 
+    //useRef variable
     const initialRenderRef = useRef(true);
 
     // useState variable
@@ -71,7 +71,6 @@ export default function Listing() {
             _getCancelledSipList();
         }
     }, []);
-
 
     // initial set data
     useEffect(() => {
@@ -122,8 +121,6 @@ export default function Listing() {
         }
     }, [cancelledPageNum]);
 
-
-
     //handling the selection of tab
     const _handleSelectTab = (id) => {
         setSelectedTabs(id);
@@ -146,7 +143,7 @@ export default function Listing() {
         };
     }
 
-
+    //handle pagination
     const _handlePagination = () => {
         if (selectedTabs == 0) {
             if (activePageNum == 0) {
@@ -174,7 +171,6 @@ export default function Listing() {
             }
         }
     }
-
 
     // API - Get Active sip_list
     async function _getActiveSipList() {
@@ -248,7 +244,6 @@ export default function Listing() {
         }
     };
 
-
     // API - Get cancel sip list
     async function _getCancelledSipList() {
         let get = false;
@@ -273,9 +268,7 @@ export default function Listing() {
                     setEndReachedCancel(false);
                     setFooterLoaderCancelStatus(false);
                     setPageLoadingStatus(false);
-
                 }
-
             } else if (response.status_code == 400) {
                 console.log('error');
                 setCancelledSipData([]);
@@ -283,7 +276,6 @@ export default function Listing() {
                 setFooterLoaderCancelStatus(false);
                 setPageLoadingStatus(false);
             }
-
             initialRenderRef.current = false;
             setPageLoadingStatus(false);
         } catch (err) {
@@ -291,10 +283,7 @@ export default function Listing() {
             setPageLoadingStatus(false);
             // console.log('err', err);
         }
-
     }
-
-
 
     // API - Cancel sip
     async function _cancelSip(id) {

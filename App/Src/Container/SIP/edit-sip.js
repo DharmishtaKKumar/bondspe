@@ -1,4 +1,3 @@
-
 /* File : edit-sip.js
  * Description : edit sip file
  *  Author URI : https://evoqins.com
@@ -34,7 +33,6 @@ export default function EditSip(props) {
     // useState variables
     const [pageLoading, setPageLoadingStatus] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
-
     const [editData, setEditData] = useState(null);
     const [sip, setSip] = useState(0);
     const [sipId, setSipId] = useState(null);
@@ -48,7 +46,6 @@ export default function EditSip(props) {
     const [otpError, setOtpError] = useState('');
     const [second, setSecond] = useState(0);
     const [showOtpModal, setShowOtpModal] = useState(false);
-
 
     // initial get data and request for otp
     useEffect(() => {
@@ -93,13 +90,11 @@ export default function EditSip(props) {
         }
     }, [second]);
 
-
     useEffect(() => {
         if (investOtp != '') {
             _updateSipData(investOtp);
         }
     }, [investOtp]);
-
 
     //handling goback
     const _goBack = () => {
@@ -110,7 +105,6 @@ export default function EditSip(props) {
     const _onFocusAnimation = (data) => {
         setFocusId(data);
     };
-
 
     // text input functions for blur
     const _onBlurAnimation = () => {
@@ -134,20 +128,20 @@ export default function EditSip(props) {
         if (valid) {
             setInvestOtp('');
             setShowOtpModal(true);
-            
             // _updateSipData();
         }
     }
 
+    //handle close otp modal
     const _handleCloseOtpModal = (status) => {
         setShowOtpModal(false);
     }
 
+    //handle otp modal 
     function _handleInvestOtpModal(otp) {
         setInvestOtp(otp);
         // setShowOtpModal(false);
     }
-
 
     // handle update OTP
     const _handleUpdateOtp = (status, data) => {
@@ -184,7 +178,6 @@ export default function EditSip(props) {
 
         return isFocused ? <StatusBar {...props} /> : null;
     }
-
 
     //validation
     const _validateField = () => {
@@ -298,7 +291,6 @@ export default function EditSip(props) {
             setApiLoading(false);
         }
     };
-
 
     return (
         <SafeAreaView style={[Styles.flexOne]}

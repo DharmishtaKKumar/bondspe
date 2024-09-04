@@ -1,4 +1,3 @@
-
 /*
     File: external-fund.js
     Description: external fund card component
@@ -6,7 +5,6 @@
     Integration: NA
     Version:V1.1
 */
-
 
 import React from "react";
 import { View, Text, Image } from "react-native";

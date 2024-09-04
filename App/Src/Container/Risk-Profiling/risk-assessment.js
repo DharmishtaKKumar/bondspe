@@ -1,4 +1,3 @@
-
 /*
  * File : risk-assessment.js
  * Description : Risk profiling of the individual
@@ -49,7 +48,6 @@ export default function RiskAssessment(props) {
     const [questionnaireCount, setQuestionnaireCount] = useState(0);
     const [emergencyFundStatus, setEmergencyFundStatus] = useState(false);
     const [emergencyTimePeriod, setEmergencyTimePeriod] = useState(1);
-
 
     useEffect(() => {
         setPageLoadingStatus(true);

@@ -1,12 +1,9 @@
-
-
 /* File : account-settings.js
  * Description :  account-settings screen
  *  Author URI : https://evoqins.com
  * Integrations :react-native-toast-message,react-native-encrypted-storage, react-native-onesignal
  * Version : v1.1
 */
-
 
 import React, { useEffect, useState, createRef } from "react";
 import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, Keyboard, Platform } from "react-native";
@@ -22,7 +19,6 @@ import { CustomHeader } from "../../Components/Header";
 import { SectionTitle, OTPInput, Switch } from "../../Components/FormElement";
 import { PrimaryButton } from "../../Components/Button";
 import { Statusbar } from "../../Components/Banner";
-
 
 export default function AccountSettings() {
 
@@ -51,7 +47,6 @@ export default function AccountSettings() {
             Keyboard.dismiss();
         }, 600);
     }, []);
-
 
     // focus input
     // const _getFocusInput = (focused) => {
@@ -112,7 +107,6 @@ export default function AccountSettings() {
             setConfirmPin('');
             setClearConfirmPinStatus(false);
         }
-
     }
 
     // handle update pin 
@@ -295,6 +289,7 @@ export default function AccountSettings() {
                                 label={"Enter your old PIN*"}
                                 isMultiple={true}
                                 onFocus={false}
+                                maxLength={4}
                                 // id={'old'}
                                 // focusId={focusOldPin}
                                 // reference={oldPinRef}
@@ -306,6 +301,7 @@ export default function AccountSettings() {
                             <OTPInput
                                 label={"Set new 4 digit PIN*"}
                                 isMultiple={true}
+                                maxLength={4}
                                 // id={'new'}
                                 // focusId={focusNewPin}
                                 // reference={newPinRef}
@@ -318,6 +314,7 @@ export default function AccountSettings() {
                             <OTPInput
                                 label={"Confirm your 4 digit PIN*"}
                                 isMultiple={true}
+                                maxLength={4}
                                 // id={'confirm'}
                                 // focusId={focusConfirmPin}
                                 // reference={confirmPinRef}

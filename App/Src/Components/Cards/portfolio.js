@@ -7,7 +7,6 @@
     Version: V1.1
 */
 
-
 import React, { useEffect, useState } from "react";
 import { View, Text, Image, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
@@ -83,7 +82,6 @@ export default function PortfolioCard(props) {
             </View >
         )
     }
-
 
     return (
         <View style={[Styles.flexOne]}>

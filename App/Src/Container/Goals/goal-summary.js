@@ -1,5 +1,3 @@
-
-
 /* File : goal-summary.js
  * Description : goal-summary file
  * Author URI : https://evoqins.com
@@ -26,8 +24,7 @@ import { FundAllocationCard } from "../../Components/Cards";
 import { RiskometerChart } from "../../Components/Chart";
 import { MFTable } from "../../Components/Table";
 import { _getGoalDetail, _setGoal } from "../../../Helper/api";
-import { EditGoalModal } from "../../Components/Modal";
-
+import { EditGoalModal, KycStatusCheckModal, ManageEmailModal } from "../../Components/Modal";
 
 export default function GoalSummary(props) {
 
@@ -54,26 +51,39 @@ export default function GoalSummary(props) {
     const [editModal, setEditModal] = useState(false);
     const [minTenure, setMinTenure] = useState(props.route.params.min_tenure ? props.route.params.min_tenure : 1);
     const [maxTenure, setMaxTenure] = useState(props.route.params.max_tenure ? props.route.params.max_tenure : 25);
+    const [accountModal, setAccountModal] = useState(false);
 
+    // console.log('selectAllocationId ===>', JSON.stringify(goalData));
     // initial get goal data
     useEffect(() => {
         setPageLoading(true);
-        _getGoalInfo(props.route.params.goal_id)
+        _getGoalInfo(props.route.params.goal_id);
     }, []);
 
     // handle mftable amount according to allocation percentage
     useEffect(() => {
-        let data = goalData.suggestion?.data[0].data;
-        if (data?.length > 0) {
-            for (let i = 0; i < data.length; i++) {
-                let total_amount = (selectAllocationId === 1 || selectAllocationId === 2 && lumpsumAmount == 0) ? sipAmount : lumpsumAmount;
-                let amount = (total_amount / 100) * data[i].allocation;
-                amount = amount.toFixed(2);
-                let new_data = { ...data[i], amount: amount };
-                setMfTableData([new_data]);
-            }
-        }
-    }, [goalData, sipAmount, lumpsumAmount, selectAllocationId]);
+        // let data = goalData.suggestion?.data[0].data;
+        let total_amount = (sipAmount > 0) ? sipAmount : lumpsumAmount;
+
+        let fundData = goalData.suggestion?.data.flatMap(group => group.data.map(item => ({
+            ...item,
+            title: group.title,
+            total_allocation: group.total_allocation,
+            amount: (group.total_allocation * (total_amount/100)).toFixed(2),
+
+        })));
+        setMfTableData(fundData);
+
+        // if (data?.length > 0) {
+        //     for (let i = 0; i < data.length; i++) {
+        //         let total_amount = (selectAllocationId === 1 || selectAllocationId === 2 && lumpsumAmount == 0) ? sipAmount : lumpsumAmount;
+        //         let amount = (total_amount / 100) * data[i].allocation;
+        //         amount = amount.toFixed(2);
+        //         let new_data = { ...data[i], amount: amount };
+        //         setMfTableData([new_data]);
+        //     }
+        // }
+    }, [goalData, sipAmount, lumpsumAmount]);
 
     // text input functions for focus
     const _onFocusAnimation = (data) => {
@@ -84,7 +94,6 @@ export default function GoalSummary(props) {
     const _onBlurAnimation = () => {
         setFocusId('');
     };
-
 
     // handle tenure step
     function _handleSlider(step, type) {
@@ -100,7 +109,6 @@ export default function GoalSummary(props) {
             _setGoalInvestment();
         }
     }
-
 
     // handle profile risk 
     function _handleProfileRisk() {
@@ -131,13 +139,37 @@ export default function GoalSummary(props) {
     }
 
     const UpdateGoalModal = (sipAmt, lumpsumAmt, tenure) => {
-
         setSipAmount(sipAmt);
         setTenure(tenure);
         setLumpsumAmount(lumpsumAmt);
         setEditModal(false);
     }
 
+    //handling account modal primary button
+    const _handleAccountButton = (type) => {
+        if (type == 1) {
+            setAccountModal(false);
+        } else if (type == 2) {
+            setAccountModal(false);
+            if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'LOGGED_IN' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'AUTH_CONFIGURED') {
+                navigation.navigate('verifypan');
+
+            } else if (SIGNUP_PROGRESS_DATA.kyc_data.is_email_verified == false) {
+                navigation.navigate('kycSummary', { status: SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant });
+
+            } else if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_REJECTED') {
+                navigation.navigate('kycSummary', { status: SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant });
+            } else {
+                navigation.navigate('personalDetails', { status: SIGNUP_PROGRESS_DATA.kyc_data.is_kyc_compliant });
+            }
+
+        }
+    }
+
+    //handle account modal close
+    const _handleCloseAccountModal = () => {
+        setAccountModal(false);
+    }
 
     // API - get goal detail
     async function _getGoalInfo(goalId) {
@@ -192,10 +224,17 @@ export default function GoalSummary(props) {
                     Toast.show({ type: 'failure', text1: "Goal details saved. Please configure risk profile to invest." });
                 } else if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED') {
                     navigation.navigate('investmentSummary', { goal_id: goalId, type: 'Goal' });
+
+                } else if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_ESIGN_REQUIRED') {
+                    Toast.show({ type: 'failure', text1: "Complete E-Sign to submit your KYC request" });
+                    navigation.navigate('home');
+
                 } else if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'KYC_SUBMITTED') {
-                    Toast.show({ type: 'failure', text1: "Goal details saved. Your KYC under verification. Resume investment once it is completed." });
+                    Toast.show({ type: 'success', text1: "Your KYC request is under verification. You can invest once it is approved" });
+                    navigation.navigate('home');
+
                 } else {
-                    Toast.show({ type: 'failure', text1: "Goal details saved. You haven't completed KYC. Please complete your KYC." });
+                    setAccountModal(true);
                 }
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -406,6 +445,15 @@ export default function GoalSummary(props) {
                     onUpdate={UpdateGoalModal}
                     onClose={_onCloseModal} />
             }
+
+            {
+                (accountModal == true) &&
+                <KycStatusCheckModal show={accountModal}
+                    kycStatus={SIGNUP_PROGRESS_DATA.kyc_data.status}
+                    onPressButton={_handleAccountButton}
+                    onClose={() => _handleCloseAccountModal()} />
+            }
+
         </SafeAreaView>
     )
 }

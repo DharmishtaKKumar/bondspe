@@ -1,4 +1,3 @@
-
 /*
     File: verify-otp.js
     Description:  verify-otp modal 
@@ -11,6 +10,7 @@ import React, { useState, useEffect, createRef } from "react";
 import { View, Text, Modal, TouchableOpacity, TouchableWithoutFeedback, KeyboardAvoidingView, Keyboard, Platform } from 'react-native';
 import { useSelector } from 'react-redux';
 import Toast from 'react-native-toast-message';
+import { useNavigation, useIsFocused } from "@react-navigation/native";
 
 // manual import
 import { OTPInput } from "../FormElement";
@@ -18,14 +18,19 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { SecondaryButton, PrimaryButton } from "../Button";
 import { _get2FAOtp } from '../../../Helper';
 import { toastConfig } from "../../../Navigator/route";
+import { Service } from "../../../Service";
 
 export default function VerifyOTPModal(props) {
 
     // reference variable
     const otpRef = createRef();
+    const isFocused = useIsFocused();
+
+    const navigation = useNavigation();
 
     // useSelector variable
     const CUSTOMER_PHONE_NUMBER = useSelector((state) => state.Reducer.USER_DATA?.phone != undefined ? state.Reducer.USER_DATA?.phone : null);
+    const PROFILE = useSelector((state) => state.Reducer.USER_DATA ? state.Reducer.USER_DATA : null);
 
     // useState variables
     const [modalVisible, setModalVisible] = useState(props.show);
@@ -37,28 +42,42 @@ export default function VerifyOTPModal(props) {
     const [usePhoneNumber, setUserPhoneNumber] = useState(CUSTOMER_PHONE_NUMBER);
     const [type, setType] = useState(props.type);
     const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
+    const [phoneNumber, setPhoneNumber] = useState(props.phoneNumber);
+
 
     useEffect(() => {
         const keyboardWillShowListener = Keyboard.addListener("keyboardDidShow", (e) => {
             setKeyboardOffsetHeight(e.endCoordinates.height);
         });
-
         const keyboardWillHideListener = Keyboard.addListener("keyboardDidHide", () => {
             setKeyboardOffsetHeight(0);
         });
-
         return () => {
             keyboardWillHideListener.remove();
             keyboardWillShowListener.remove();
         };
     }, []);
 
+    //initial render
     useEffect(() => {
-        _requestOtp(type);
-        setApiLoading(false);
+        if (type != 'ADD_FAM') {
+            _requestOtp(type);
+            setApiLoading(false);
+            setSecond(30);
+        } else {
+            setApiLoading(false);
+            setSecond(30);
+        }
+        // if (type != 'ADD_FAM') {
+        // _requestOtp(type);
         // setApiLoading(false);
-        setSecond(30);
+        // setSecond(30);
+        // } else {
+        //     setApiLoading(false);
+        //     setSecond(30);
+        // }
     }, [props.show]);
+
 
     useEffect(() => {
         setApiLoading(props.loadingStatus);
@@ -75,7 +94,6 @@ export default function VerifyOTPModal(props) {
     useEffect(() => {
         setModalVisible(props.show);
     }, [props.show]);
-
 
     // handle update OTP
     const _handleUpdateOtp = (status, data) => {
@@ -96,19 +114,23 @@ export default function VerifyOTPModal(props) {
         return true;
     }
 
-
     // sample handle button function 
-    function _handleOtp(status) {
+    function _handleOtp(status, type) {
         if (status == true) {
             Keyboard.dismiss();
             let valid = _validateFields();
-            if (valid == true) {
-                // setApiLoading(true);
+            if (valid == true && type != 'ADD_FAM') {
                 props.onPress(otp);
+            } else if (valid == true && type == 'ADD_FAM') {
+                _famOtp();
             }
         } else {
             setSecond(30);
-            _requestOtp(type);
+            if (type == 'ADD_FAM') {
+                _resendFamilyOtp()
+            } else {
+                _requestOtp(type);
+            }
         }
     }
 
@@ -136,17 +158,75 @@ export default function VerifyOTPModal(props) {
     };
 
 
+    // API - get the family otp 
+    async function _famOtp() {
+        let country_code = '+91';
+        let is_get = false;
+        let api = 'family/verify-otp';
+        let params = {
+            country_code: country_code,
+            phone_number: phoneNumber,
+            otp: otp,
+        }
+        try {
+            let response = await Service(is_get, api, params);
+            console.log(api, 'response -->', response, params);
+
+            if (response.status_code == 200) {
+                Toast.show({ type: 'success', text1: response.message });
+                setTimeout(() => {
+                    setModalVisible(false);
+                    navigation.goBack();
+                }, 3000);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setTimeout(() => {
+                setApiLoading(false);
+            }, 500);
+        } catch (error) {
+            setApiLoading(false);
+            // console.log('api error')
+        }
+    }
+
+
+    // API - to resend the family otp
+    async function _resendFamilyOtp() {
+        let country_code = '+91';
+        let is_get = false;
+        let api = 'family/resend-otp';
+        let params = {
+            country_code: country_code,
+            phone_number: phoneNumber,
+        }
+        try {
+            let response = await Service(is_get, api, params);
+            console.log(api, 'response', response);
+
+            if (response.status_code == 200) {
+                Toast.show({ type: 'success', text1: 'OTP send successfully on your device' });
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setApiLoading(false);
+        } catch (error) {
+            setApiLoading(false);
+            // console.log('api error')
+        }
+    }
+
     return (
         <Modal statusBarTranslucent
             animationType={"fade"}
             transparent={true}
             visible={modalVisible}
+            style={{ zIndex: 999 }}
             onRequestClose={() => _onClose(true)} >
 
             <TouchableWithoutFeedback onPress={() => _onClose(true)}>
                 <View style={[Styles.backgroundColorBlur, Styles.flexOne]} />
             </TouchableWithoutFeedback>
-
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
@@ -172,16 +252,31 @@ export default function VerifyOTPModal(props) {
 
                         </View>
 
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.marginVertical16, Styles.paddingHorizontal16]}>
-                            An OTP has been sent to your registered mobile number.
-                            <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
-                                {usePhoneNumber.country_code} {usePhoneNumber.number}
-                            </Text>
-                        </Text>
+                        {
+                            (type == 'ADD_FAM') ?
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.marginVertical16, Styles.paddingHorizontal16]}>
+                                    An OTP has been sent to the family member’s registered mobile number and email.
+                                </Text>
+                                :
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.marginVertical16, Styles.paddingHorizontal16]}>
+                                    An OTP has been sent to your registered {(PROFILE.phone.country_code == '+91') ? 'mobile number' : 'Email ID'}{' '}
+                                    {
+                                        (PROFILE.phone.country_code == '+91') ?
+                                            <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
+                                                {PROFILE.phone.country_code} {PROFILE.phone.number}
+                                            </Text>
+                                            :
+                                            <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
+                                                {PROFILE.email}
+                                            </Text>
+                                    }
+                                </Text>
+                        }
 
                         {/* otp input */}
                         <OTPInput label={"Enter your OTP*"}
                             error={otpError}
+                            maxLength={4}
                             pinInvalid={invalidOtp}
                             onFocus={false}
                             onChangeOTP={_handleUpdateOtp} />
@@ -201,13 +296,12 @@ export default function VerifyOTPModal(props) {
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 disabled={second > 0}
-                                onPress={() => _handleOtp(false)}>
+                                onPress={() => _handleOtp(false, type)}>
                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight26, Styles.underLine, Styles.paddingRight16, (second > 0) ? Styles.colorLightBlack : Styles.colorBlue]}>
                                     Re-send OTP
                                 </Text>
                             </TouchableOpacity>
                         </View>
-
 
                         {/* cancel and redeem button */}
                         <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24, Styles.marginHorizontal16]}>
@@ -222,9 +316,11 @@ export default function VerifyOTPModal(props) {
                             <View style={[Styles.flexOne]}>
                                 <PrimaryButton type={1}
                                     label={'Confirm'}
-                                    loading={apiLoading}
+                                    loading={false}
+                                    isDisabled={false}
+                                    // onPress={() => _handleOtp(true, type)} />
                                     // isDisabled={false}
-                                    onPress={() => _handleOtp(true)} />
+                                    onPress={() => _handleOtp(true, type)} />
                             </View>
                         </View>
                     </View>
@@ -232,7 +328,7 @@ export default function VerifyOTPModal(props) {
             </KeyboardAvoidingView>
 
             <Toast position='bottom'
-                bottomOffset={20}
+                bottomOffset={keyBoardOffsetHeight + 20}
                 config={toastConfig}
                 autoHide={true}
                 onPress={() => Toast.hide()} />

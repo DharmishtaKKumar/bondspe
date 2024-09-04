@@ -6,7 +6,6 @@
     Version:V1.1
 */
 
-
 import React, { useState, useRef, useEffect, Fragment } from 'react';
 import { View, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text, Keyboard, Platform } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
@@ -25,7 +24,6 @@ import { Service } from '../../../Service';
 import { Store } from '../../../Store';
 import { _getSignupProgress, _formatDate } from '../../../Helper';
 
-
 export default function Address(props) {
 
     // navigation declaration
@@ -34,7 +32,6 @@ export default function Address(props) {
     // useSelector variable
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
     const COUNTRY_LIST = useState([...Store.getState().Reducer.COUNTRY_LIST]);
-
 
     // useRef variables
     const addressOneRef = useRef();
@@ -294,8 +291,6 @@ export default function Address(props) {
         setBackSideDocError('')
     }, [backSideDoc]);
 
-
-
     // text input functions for focus
     const _onFocusAnimation = (data) => {
         setFocusId(data);
@@ -523,7 +518,6 @@ export default function Address(props) {
 
         return true;
     }
-
 
     // function - get future year
     function getFutureYear(year) {
@@ -841,10 +835,11 @@ export default function Address(props) {
                                             (isKycComplaint == true) ? */}
                                             <Fragment>
                                                 <Dropdown label={'State*'}
-                                                    type={'state'}
+                                                    type={'search-state'}
                                                     data={stateData}
                                                     placeholder={'Select'}
                                                     selectedId={stateId}
+                                                    searchInput={true}
                                                     selectedName={stateName}
                                                     disbleClr={true}
                                                     // disabled={stateId == null}
@@ -859,10 +854,11 @@ export default function Address(props) {
                                             (isKycComplaint == true) ?
                                                 <Fragment> */}
                                             <Dropdown label={'City*'}
-                                                type={'city'}
+                                                type={'search-city'}
                                                 data={cityData}
                                                 placeholder={'Select'}
                                                 selectedId={cityId}
+                                                searchInput={true}
                                                 selectedName={city}
                                                 disbleClr={true}
                                                 disabled={stateId == null || isKycComplaint == false}
@@ -1083,7 +1079,7 @@ export default function Address(props) {
 
                                 {
                                     (indianTaxPayer == false) &&
-                                    <Dropdown label={'Nationality*'}
+                                    <Dropdown label={'Country*'}
                                         type={'country'}
                                         data={countryData}
                                         placeholder={'Select'}
@@ -1290,6 +1286,8 @@ export default function Address(props) {
                     }
 
                 </ScrollView>
+
+
                 {/* save and continue button */}
                 <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14, Styles.marginTop8]}>
                     <PrimaryButton label={'Save & continue'}

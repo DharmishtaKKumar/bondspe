@@ -36,7 +36,6 @@ const PORTFOLIO_FILTER = [
     // },
 ];
 
-
 export default function Portfolio(props) {
 
     // useSelector variable
@@ -78,18 +77,22 @@ export default function Portfolio(props) {
         _getHoldingData(typeId);
     }, [typeId]);
 
+    //Function - to handle holding modal 
     const _handleHoldingModal = (status) => {
         setHoldingsModalVisible(status);
     }
 
+    //Function to handle the investment filter modal 
     const _handleInvestmentFilter = (status) => {
         setPortfolioModalVisible(status);
     }
 
+    //Function to handle the holding modal close
     const _closeModal = (status) => {
         setHoldingsModalVisible(status);
     }
 
+    //Function to close the portfolio modal close
     const _portfolioClose = () => {
         setPortfolioModalVisible(false);
     }
@@ -100,16 +103,19 @@ export default function Portfolio(props) {
         setHoldingsModalVisible(false);
     }
 
+    //Function to navigate to orders
     const _handleProcessingAmt = () => {
         navigation.navigate('orders')
     }
 
+    //Function to handle the selection 
     const _handleSelection = (item) => {
         setActiveName(item.name);
         setSelectedId(item.id);
         setPortfolioModalVisible(false);
     }
 
+    //handling the portfolio card 
     const _handlePortfolio = (type, data) => {
         let investment_type = data.type;
         if (type === 1) {   // type={1} => DETAIL-PAGE
@@ -162,7 +168,6 @@ export default function Portfolio(props) {
         };
     }
 
-
     // API - Get Dashboard details
     async function _getDashboard() {
         let get = true;
@@ -213,7 +218,6 @@ export default function Portfolio(props) {
             setHoldingDataLoadingStatus(false);
         }
     };
-
 
     // INLINE-COMPONENT Processing card
     const ProcessingCard = (props) => {
@@ -283,13 +287,13 @@ export default function Portfolio(props) {
                                 showsVerticalScrollIndicator={false}>
 
                                 <View>
-                                    {/* <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                         onPress={() => _handleInvestmentFilter(true)}>
                                         <SectionTitle title={activeName}
                                             type={1} />
                                     </TouchableOpacity>
-                                    <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.marginHorizontal16]} /> */}
-                                    <SectionTitle title={activeName} />
+                                    <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.marginHorizontal16]} />
+                                    {/* <SectionTitle title={activeName} /> */}
                                 </View>
 
 
@@ -309,7 +313,7 @@ export default function Portfolio(props) {
                                 }
 
                                 {
-                                    // (activeName ==  'Your Investment') ?
+                                    (activeName ==  'Your Investment') ?
                                     (selectedId == 1) &&
                                     <View>
                                         <View style={[Styles.paddingTop24, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
@@ -361,7 +365,7 @@ export default function Portfolio(props) {
                                                                     <EmptyScreen
                                                                         image={require("../../../Assets/images/empty_screen.png")}
                                                                         title={'No result found'}
-                                                                        message='There is nothing to show right now ' />
+                                                                        message='There is nothing to show right now' />
                                                                 </View>
                                                             )
                                                         }}
@@ -369,24 +373,23 @@ export default function Portfolio(props) {
                                             }
                                         </View>
                                     </View>
-                                    // :
-                                    // <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
-                                    //     <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
-                                    //         External funds
-                                    //     </Text>
-                                    //     <ExternalFundCard />
-                                    // </View>
+                                    :
+                                    <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+                                        <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
+                                            External funds
+                                        </Text>
+                                        <ExternalFundCard />
+                                    </View>
                                 }
 
                             </ScrollView>
                 }
             </View>
 
-
             {
                 (holdingsModalVisible == true) &&
                 <HoldingsFilterModal show={holdingsModalVisible}
-                    selectedId={typeId}
+                    selectedId={[typeId]}
                     onClose={() => _closeModal()}
                     onChangeFilter={_handleChangeFilter} />
             }

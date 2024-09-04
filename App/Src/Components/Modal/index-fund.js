@@ -1,5 +1,3 @@
-
-
 /* 
     File: index-fund.js
     Description: index fund modal file
@@ -31,8 +29,8 @@ export default function IndexFundModal(props) {
     function _handleInvestNow() {
         navigation.navigate('explorefund');
         props.onClose(true);
-
     }
+    
     return (
         <Modal animationType={'fade'}
             statusBarTranslucent

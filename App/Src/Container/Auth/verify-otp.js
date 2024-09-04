@@ -1,4 +1,3 @@
-
 /* 
     File: verify-otp.js
     Description:  verify otp page
@@ -17,13 +16,14 @@ import Toast from 'react-native-toast-message';
 // manual import
 import { Service } from '../../../Service';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
-import { AuthBanner, Statusbar } from '../../Components/Banner';
+import { AuthBanner, AuthFooterBanner, Statusbar } from '../../Components/Banner';
 import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
 
 export default function VerifyOtp(props) {
 
+    //useRef variables
     const otpRef = createRef();
 
     // navigation variable
@@ -37,56 +37,42 @@ export default function VerifyOtp(props) {
     const [otpError, setOtpError] = useState('');
     const [invalidOtp, setInvalidOtp] = useState(false)
     const [apiLoading, setApiLoading] = useState(false);
-    const [second, setSecond] = useState(0);
-    const [resend, setResend] = useState(null);
-    const [type, setType] = useState(props.route.params.type);
-    const [phone, setPhone] = useState(props.route.params.phone);
+    const [second, setSecond] = useState(30);
+    const [flowType, setFlowType] = useState(props.route.params?.flow);
+    const [countryCode, setCountryCode] = useState(props.route.params?.country_code ? props.route.params?.country_code : '');
+    const [phone, setPhone] = useState(props.route.params?.phone ? props.route.params?.phone : '');
+    const [email, setEmail] = useState(props.route.params?.email ? props.route.params?.email : '');
 
+    // useEffect(() => {
+    //     const unsubscribe = navigation.addListener('focus', () => {
+    //         setFlowType(props.route.params?.flow);
+    //         _handleResendOtp();
+    //     });
 
-
-    useEffect(() => {
-        const unsubscribe = navigation.addListener('focus', () => {
-            // The screen is focused
-            // Call any action
-            setType(props.route.params.type);
-            _handleResendOtp();
-        });
-
-        // Return the function to unsubscribe from the event so it gets removed on unmount
-        return unsubscribe;
-
-    }, [navigation]);
-
-
-
+    //     // Return the function to unsubscribe from the event so it gets removed on unmount
+    //     return unsubscribe;
+    // }, [navigation]);
 
     useEffect(() => {
         setOtpError('');
         if (otp.length > 3) {
             Keyboard.dismiss();
-            // _handleConfirm();
         }
-
     }, [otp])
-
 
     // Set timer
     useEffect(() => {
         if (second > 0) {
             setTimeout(() => setSecond(second - 1), 1000);
-        } else {
-            setResend('');
         }
     }, [second]);
 
-    // sample handle button function 
-
+    // sample handle button function
     function _handleConfirm() {
         Keyboard.dismiss();
         let valid = _validateFields();
 
         if (valid == true) {
-            setOtp([]);
             Keyboard.dismiss();
             setApiLoading(true);
             _verifyOtp();
@@ -99,10 +85,10 @@ export default function VerifyOtp(props) {
 
     function _validateFields() {
         if (otp.length == 0) {
-            setOtpError('Please enter the OTP received on your registered phone number');
+            setOtpError(email != '' ? 'Please enter the OTP received on your registered Email' : 'Please enter the OTP received on your registered phone number');
             return false;
         }
-        if (otp.length > 1 && otp.length != 4) {
+        if (otp.length != 4) {
             setOtpError('Please enter a valid OTP')
             return false;
         }
@@ -112,67 +98,84 @@ export default function VerifyOtp(props) {
     // handle update OTP
     const _handleUpdateOtp = (status, data) => {
         setOtpError('');
-        if (status == true) {
-            setOtp(data);
-        } else {
-            setOtp('')
-        }
-
-    }
-
-    // handle resend otp
-    function _handleResendOtp() {
-        setResend('RESEND');
-        setSecond(30);
+        setOtp(data);
+        // if (status == true) {
+        // } else {
+        // setOtp('')
+        // }
+        setInvalidOtp(false);
     }
 
     // handle navigation 
     function _handleNavigation() {
-        if (type == 3) {
-            navigation.navigate('forgotpin', { phone: phone });
+        navigation.goBack();
+    };
+
+    // API -  handle resend otp
+    async function _handleResendOtp() {
+        let is_get = false;
+        let api = 'auth/get-login-otp';
+        let token = null;
+        let params = {
+            auth_type: email != '' ? 'EMAIL' : 'MOBILE',
+            type: flowType
+        };
+
+        if (email != '') {
+            params.email = email;
         } else {
-            navigation.goBack();
+            params.country_code = countryCode;
+            params.phone_number = phone
         }
 
-    };
+        try {
+            setSecond(30);
+            let response = await Service(is_get, api, params, token);
+            console.log(api, 'response |', response, params);
 
-    async function _navigateToUnlock(refresh_token) {
-        await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
-
-        unlock();
-        // setTimeout(() => {
-        //     unlock(refresh_token);
-        // }, 200);
-    };
+            if (response.status_code == 200) {
+                Toast.show({ type: 'success', text1: 'OTP resent successfully' });
+            }
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+        }
+    }
 
     // API - Verify otp
     async function _verifyOtp() {
-        let type = null;
-
-        if (props.route.params.is_auth_configured == true && props.route.params.isReset === true) {
-            type = 'RESET'
-        }
-
-        let country_code = '+91';
         let get = false;
-        let api = 'auth/verify-phone-otp';
+        let api = 'auth/verify-otp';
         let token = null;
         let params = {
-            country_code: country_code,
-            phone_number: phone,
-            otp: otp,
-            type: type  // 'RESET' for forget pin flow && "null" for other flow
+            type: flowType
         };
+
+        if (flowType == 'LOGIN' || flowType == 'RESET') {
+            if (email != '') {                                      // => user came with email ID
+                params.email = email;
+                params.email_otp = otp;
+            } else {                                                // => user came with phone number
+                params.country_code = countryCode;
+                params.phone_number = phone;
+                params.phone_otp = otp;
+            }
+        } else {                                                    // => signup flow (we wont come into this block as we are using separate screen for signup verification)
+            params.country_code = countryCode;
+            params.phone_number = phone;
+            params.phone_otp = otp;
+            params.email = email;
+            params.email_otp = otp;
+        }
 
         try {
             let response = await Service(get, api, params, token);
+            console.log(api, 'response |', response, params);
             if (response.status_code == 200) {
                 let refresh_token = response.data.refresh_token;
                 try {
 
-                     if (response.data.is_auth_configured == true && props.route.params.isLogin && props.route.params.isReset === false) {
+                    if (response.data.is_auth_configured == true && flowType == 'LOGIN') {
                         //  Block to handle log-in flow to unlock
-                        // _navigateToUnlock(refresh_token);
                         await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
                         unlock();
                     } else {
@@ -180,16 +183,20 @@ export default function VerifyOtp(props) {
                         navigation.replace('configurePin', {
                             token: refresh_token,
                             phone: phone,
-                            signup: true
+                            flow: flowType
                         });
                     };
                     setApiLoading(false);
                 } catch (err) {
                     Toast.show({ type: 'failure', text1: err });
+                    setInvalidOtp(true);
+                    setOtp('');
                     setApiLoading(false);
                 }
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
+                setInvalidOtp(true);
+                setOtp('');
                 setApiLoading(false);
             }
         } catch (err) {
@@ -215,65 +222,65 @@ export default function VerifyOtp(props) {
                     showsVerticalScrollIndicator={false}
                     contentContainerStyle={[Styles.flexGrowOne]}
                     overScrollMode={'never'}>
-                    <View>
-                        {/* auth banner */}
-                        <AuthBanner
-                            backButton={true}
-                            imageurl={require("../../../Assets/images/authbg2.png")}
-                            title={"OTP Verification"}
-                            subtitle={`Enter the 4-digit OTP received on your registered phone number.`}
-                            onPress={_handleNavigation} />
 
-                        {/* otp input */}
-                        <View style={[Styles.marginTop16,]}>
-                            <OTPInput reference={otpRef}
-                                label={"Enter your OTP *"}
-                                error={otpError}
-                                pinInvalid={invalidOtp}
-                                onChangeOTP={_handleUpdateOtp} />
+                    {/* auth banner */}
+                    <AuthBanner backButton={true}
+                        imageurl={require("../../../Assets/images/authbg2.png")}
+                        title={email != '' ? 'Verify Email' : 'OTP Verification'}
+                        subtitle={email != '' ? 'Enter the 4 digit OTP received on your Email ID' : 'Enter the 4 digit OTP received on your Phone number'}
+                        onPress={_handleNavigation} />
+
+                    <View style={[Styles.paddingHorizontal16, Styles.rowCenter]}>
+                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorOnyx]}>
+                            {email != '' ? email : `${countryCode} ${phone}`}
+                        </Text>
+
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            style={[Styles.marginLeft4]}
+                            onPress={() => _handleNavigation()}>
+                            <Icon name={'edit'}
+                                size={CONSTANTS.Width20}
+                                color={COLORS.BLUE} />
+                        </TouchableOpacity>
+                    </View>
+
+                    {/* otp input */}
+                    <View style={[Styles.marginTop16]}>
+                        <OTPInput reference={otpRef}
+                            label={"Enter OTP *"}
+                            error={otpError}
+                            maxLength={4}
+                            pinInvalid={invalidOtp}
+                            onChangeOTP={_handleUpdateOtp} />
+
+                        <View style={[Styles.paddingHorizontal16]}>
+
+                            {/* Resend otp timer */}
+                            <View style={[Styles.rowCenter, Styles.marginBottom24]}>
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorBlack]}>
+                                    Didn't get the OTP?{'  '}
+                                </Text>
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    disabled={second != 0}
+                                    onPress={() => _handleResendOtp()} >
+                                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorBlue]}>
+                                        Resend{' '}{second > 0 ? <Text style={[Styles.colorMountainMist]}>in {second} {(second > 1) ? 'seconds' : 'second'}</Text> : ''}
+                                    </Text>
+                                </TouchableOpacity>
+                            </View>
+
+                            <PrimaryButton label={"Continue"}
+                                loading={apiLoading}
+                                isDisabled={false}
+                                onPress={() => _handleConfirm()} />
                         </View>
                     </View>
+
+                    {/* footer banner */}
+                    <View style={[Styles.marginTop70]}>
+                        <AuthFooterBanner />
+                    </View>
                 </ScrollView>
-
-                <View style={[Styles.marginBottom24]}>
-                    {/* terms */}
-                    <View style={[Styles.alignItemsCenter, Styles.paddingTop20]}>
-                        <Text style={[Styles.width273, Styles.textAlignLeft, Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
-                            *I agree to the{' '}
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight16, Styles.colorBlue, Styles.underLine]}
-                                onPress={() => Linking.openURL('https://indexfundssahihai.com/terms')}>
-                                terms and conditions.
-                            </Text>
-                            {' '}and privacy policy by verifying the OTP.
-                        </Text>
-                    </View>
-
-                    {/* otp verify button */}
-                    <View style={[Styles.marginTop16, Styles.paddingHorizontal16]}>
-                        <PrimaryButton label={"Continue"}
-                            loading={apiLoading}
-                            isDisabled={false}
-                            onPress={() => _handleConfirm()} />
-                    </View>
-
-                    {/* Resend otp timer */}
-                    <View style={[Styles.row, Styles.justifyCenter, Styles.marginTop16]}>
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            disabled={second != 0}
-                            onPress={_handleResendOtp} >
-                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlue]}>
-                                Re-send OTP
-                            </Text>
-                        </TouchableOpacity>
-
-                        {
-                            (second > 0) &&
-                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight26, Styles.colorBlack, Styles.textAlignCenter, Styles.marginLeft8]}>
-                                in {second} {(second > 1) ? 'seconds' : 'second'}
-                            </Text>
-                        }
-                    </View>
-                </View>
             </KeyboardAvoidingView>
         </SafeAreaView>
     )

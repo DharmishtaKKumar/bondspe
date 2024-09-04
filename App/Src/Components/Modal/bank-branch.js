@@ -1,4 +1,3 @@
-
 /* 
     File: bank-branch.js
     Description: bank branch modal
@@ -18,7 +17,6 @@ import { SearchInput } from "../FormElement";
 import { EmptyScreen } from "../EmptyScreen";
 import { ActivityIndicators } from "../Activity-Indicator";
 
-
 export default function BankBranch(props) {
 
     // useState variables
@@ -29,7 +27,6 @@ export default function BankBranch(props) {
     const [searchQuery, setSearchQuery] = useState('');
     const [filteredData, setFilteredData] = useState(props.data);
     const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
-
 
     // keyboard event listener
     useEffect(() => {
@@ -47,7 +44,6 @@ export default function BankBranch(props) {
         };
     }, []);
 
-
     // initial data 
     useEffect(() => {
         setData(props.data);
@@ -58,11 +54,9 @@ export default function BankBranch(props) {
         setSelectedId(props.selectedId);
     }, [props.selectedId]);
 
-
     useEffect(() => {
         filteredBranchData(searchQuery);
     }, [searchQuery])
-
 
     //close modal
     const _onClose = () => {
@@ -99,7 +93,7 @@ export default function BankBranch(props) {
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 enabled={Platform.OS === 'ios' ? true : keyBoardOffsetHeight != 0}
-                style={[Styles.flexOne, Styles.backgrokundColorBlur]}
+                style={[Styles.flexOne]}
                 keyboardShouldPersistTaps={'always'}>
 
                 {/* name of the  dropdown and list*/}

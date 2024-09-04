@@ -1,4 +1,3 @@
-
 /* 
     File: configure-pin.js
     Description: configure use pin page
@@ -19,7 +18,7 @@ import * as LocalAuthentication from 'expo-local-authentication';
 import { Store } from '../../../Store';
 import { Service } from '../../../Service';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
-import { AuthBanner, Statusbar } from '../../Components/Banner';
+import { AuthBanner, AuthFooterBanner, Statusbar } from '../../Components/Banner';
 import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
@@ -31,8 +30,9 @@ export default function ConfigurePin(props) {
     const navigation = useNavigation();
 
     const { signIn } = useContext(AuthContext);
-    const focusConfirmPinRef = useRef(false);
 
+    //useRef variables
+    const focusConfirmPinRef = useRef(false);
     const pinRef = createRef();
     const repeatPinRef = createRef();
 
@@ -42,10 +42,10 @@ export default function ConfigurePin(props) {
     const [apiLoading, setApiLoading] = useState(false);
     const [pinError, setPinError] = useState('');
     const [confirmPinError, setConfirmPinError] = useState('');
-    const [status, setStatus] = useState(props.route.params.signup);
+    const [flowType, setFlowType] = useState(props.route.params.flow);
     const [refreshToken, setUserRefreshToken] = useState(props.route.params.token);
     const [focusId, setFocusId] = useState('');
-    const [focusconfirmPin, setFocusconfirmPin] = useState(false);
+    const [focusConfirmPin, setFocusConfirmPin] = useState(false);
 
     // clear pin error
     useEffect(() => {
@@ -90,7 +90,6 @@ export default function ConfigurePin(props) {
     }
 
     // validation function
-
     function _validateFields() {
         if (pin.length != 4) {
             setPinError('Please enter valid PIN to proceed');
@@ -111,11 +110,10 @@ export default function ConfigurePin(props) {
         if (status == true) {
             // focusConfirmPinRef.current = true;
             setPin(data);
-            setFocusconfirmPin(true);
+            setFocusConfirmPin(true);
         } else {
             setPin('');
         }
-
     }
 
     // handle confirm pin error
@@ -123,38 +121,17 @@ export default function ConfigurePin(props) {
         setConfirmPinError('');
         if (status == true) {
             setConfirmPin(data);
-            setFocusconfirmPin(false);
+            setFocusConfirmPin(false);
             // focusConfirmPinRef.current = false;
         } else {
             setConfirmPin('');
         }
-
     }
-
 
     // handle navigation 
     function _handleNavigation() {
-
-        if (status == false) {
-            console.log('false');
-            navigation.navigate('forgotpin');   
-        } else {
-            console.log('login');
-            // navigation.navigate('signup');
-            // navigation.navigate('loginsignup');
-            navigation.goBack();
-        }
-
+        navigation.goBack();
     };
-
-    // async function _navigateToUnlock(refresh_token) {
-    //     // await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
-    //     navigation.replace('unlock', { 
-    //         token: refresh_token, 
-    //         isLoggedIn: true, 
-    //         is_configured_user: false
-    //     });
-    // };
 
     // API - Configure pin for the very first time 
     async function _onHandleSetPin() {
@@ -213,8 +190,6 @@ export default function ConfigurePin(props) {
             _updateProfileData();
         }
     }
-
-
 
     // API - Biometric auth
     async function _biometricAuth() {
@@ -280,14 +255,15 @@ export default function ConfigurePin(props) {
                     {/* auth banner */}
                     <AuthBanner backButton={true}
                         imageurl={require("../../../Assets/images/authbanner1.png")}
-                        title={"Create your security pin"}
-                        subtitle={`Set your 4 digit pin and get started.`}
+                        title={flowType == 'RESET' ? 'Setup new PIN' : "Create PIN"}
+                        subtitle={`Set a 4 digit PIN to keep our investments safe & secure`}
                         onPress={_handleNavigation} />
 
                     {/* new pin input */}
                     <View style={[Styles.marginTop16]}>
                         <OTPInput label={"Set your pin*"}
                             error={pinError}
+                            maxLength={4}
                             // isMultiple={true}
                             // id={'enter'}
                             // focusId={focusId}
@@ -303,18 +279,21 @@ export default function ConfigurePin(props) {
                         // focusId={focusId}
                         // reference={repeatPinRef}
                         error={confirmPinError}
+                        maxLength={4}
                         // onFocus={_getFocusInput}
-                        onFocus={focusconfirmPin}
+                        onFocus={focusConfirmPin}
                         onChangeOTP={_handleConfirmPin} />
-                </ScrollView>
 
-
-                <View style={[Styles.marginBottom66, Styles.paddingHorizontal16]}>
                     {/* Continue button */}
-                    <PrimaryButton label={"Continue"}
-                        loading={apiLoading}
-                        onPress={() => _handleConfirm()} />
-                </View>
+                    <View style={[Styles.paddingHorizontal16, Styles.marginBottom24]}>
+                        <PrimaryButton label={"Get started"}
+                            loading={apiLoading}
+                            onPress={() => _handleConfirm()} />
+                    </View>
+
+                    {/* footer banner */}
+                    <AuthFooterBanner />
+                </ScrollView>
             </KeyboardAvoidingView>
         </SafeAreaView>
     )

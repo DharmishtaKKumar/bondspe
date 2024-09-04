@@ -1,4 +1,3 @@
-
 /*
     File: investment-summary.js
     Description: investment summary card component
@@ -26,7 +25,6 @@ function InvestmentSummaryCard(props) {
     useEffect(() => {
         setData(props.data);
     }, [props.data]);
-
 
     return (
         <Fragment>

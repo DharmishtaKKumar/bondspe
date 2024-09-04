@@ -1,4 +1,3 @@
-
 /*
     File: investment-summary.js
     Description:  investment summary screen

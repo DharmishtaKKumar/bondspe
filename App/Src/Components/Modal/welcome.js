@@ -1,5 +1,3 @@
-
-
 /* 
     File: welcome.js
     Description: welcome modal

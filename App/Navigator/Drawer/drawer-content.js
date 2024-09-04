@@ -21,7 +21,6 @@ import { Styles, CONSTANTS, COLORS } from '../../Theme';
 import { AuthContext } from '../route';
 import { LogoutModal } from '../../Src/Components/Modal';
 
-
 export default function DrawerContent({ navigation }) {
 
     // drawer open variable
@@ -74,6 +73,7 @@ export default function DrawerContent({ navigation }) {
         _closeDrawer();
     }
 
+    //Function - logout modal close
     function _logoutModalClose() {
         setLogoutModalVisible(false);
     }
@@ -90,7 +90,6 @@ export default function DrawerContent({ navigation }) {
         } catch (error) {
             console.log('Encrypted Storage Error :: ', error)
         }
-
     }
 
     // function - handle log-out
@@ -146,7 +145,6 @@ export default function DrawerContent({ navigation }) {
         <SafeAreaView style={[Styles.flexGrowOne, Styles.center, Styles.backgroundColorWhite, Styles.borderBottomRightRadius24]}
             forceInset={CONSTANTS.forceInset}>
 
-
             <ScrollView bounces={false}
                 overScrollMode={'never'}
                 showsVerticalScrollIndicator={false}
@@ -163,12 +161,10 @@ export default function DrawerContent({ navigation }) {
                             style={[Styles.fontSize12]} />
                     </TouchableOpacity>
 
-
                     {/* Profile */}
                     <DrawerItem label={'Profile'}
                         navigationId={'profile'}
                         icon={'profile'} />
-
 
                     {/* Orders */}
                     <DrawerItem label={'Orders'}
@@ -186,7 +182,6 @@ export default function DrawerContent({ navigation }) {
                         <DrawerItem label={'Manage bank'}
                             navigationId={'manage-bank'}
                             icon={'manage-bank'} />
-
                     }
 
                     {/* manage nominees */}
@@ -196,15 +191,13 @@ export default function DrawerContent({ navigation }) {
                             navigationId={'manage-nominee'}
                             icon={'manage-nominee'} />
                     }
-{/* 
+
                     {
                         // (SIGNUP_PROGRESS_DATA.kyc_data != undefined ? SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED' : null) &&
                         <DrawerItem label={'Manage family'}
                             navigationId={'manage-family'}
                             icon={'manage-nominee'} />
-                    } */}
-
-
+                    }
 
                     {/* Reports */}
                     {
@@ -219,18 +212,15 @@ export default function DrawerContent({ navigation }) {
                         navigationId={'personalFinance'}
                         icon={'risk-profiling'} />
 
-
                     {/* calculator */}
                     <DrawerItem label={'Calculator'}
                         navigationId={'calculator'}
                         icon={'calculator'} />
 
-
                     {/* Account settings */}
                     {/* <DrawerItem label={'Account settings'}
                         navigationId={'accountSettings'}
                         icon={'account-settings'} /> */}
-
 
                     {/* About us */}
                     <DrawerItem label={'About us'}
@@ -241,7 +231,6 @@ export default function DrawerContent({ navigation }) {
                     <DrawerItem label={'Support'}
                         navigationId={'support'}
                         icon={'support'} />
-
 
                     {/* Login / Signup */}
                     {

@@ -16,6 +16,7 @@ import { toastConfig } from "../../../Navigator/route";
 
 export default function PortfolioModal(props) {
 
+    //useState variables
     const [visible, setVisible] = useState(props.show);
     const [selectedId, setSelectedId] = useState(props.selectedId)
     const [data, setData] = useState('');
@@ -34,7 +35,6 @@ export default function PortfolioModal(props) {
         props.onSelect(item);
         // props.onClose();
     }
-
 
     return (
         <Modal animationType={'fade'}

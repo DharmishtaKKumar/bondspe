@@ -10,12 +10,15 @@ import React from "react";
 import { View, Image, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
+//manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
 
 export default function HomeBanner() {
 
+    //useNavigation variable
     const navigation = useNavigation();
 
+    //handle invest navigation
     const _handleInvest = () => {
         navigation.navigate('lifegoals')
     }

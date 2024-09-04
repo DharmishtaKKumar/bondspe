@@ -1,5 +1,5 @@
-
-/* File : car.js
+/*
+ * File : car.js
  * Description : car goal file
  *  Author URI : https://evoqins.com
  * Integrations :@react-navigation/native,react-native-toast-message,react-redux
@@ -22,7 +22,6 @@ import { AmountChip } from "../../Components/Chip";
 import { PrimaryButton } from "../../Components/Button";
 import { _getGoal, _setGoal } from "../../../Helper";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
-
 
 // inflation selection data
 const INFLATION_SELECTION = [
@@ -91,7 +90,6 @@ export default function CarGoal(props) {
     //handling changing event in slider
     function _handleChangeValue(value) {
         setTenure(value);
-        console.log('change value', value);
     }
 
     // clear car cost error

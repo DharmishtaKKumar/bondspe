@@ -1,5 +1,3 @@
-
-
 /* 
     File: cancelled-sip.js
     Description: cancelled sip card 

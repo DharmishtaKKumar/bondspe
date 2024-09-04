@@ -366,6 +366,9 @@ export default StyleSheet.create({
 	},
 
 	// font size
+	fontSize8: {
+		fontSize: CONSTANTS.Width8
+	},
 	fontSize9: {
 		fontSize: CONSTANTS.Width9
 	},
@@ -575,6 +578,9 @@ export default StyleSheet.create({
 	borderBottomColorLiteGrey: {
 		borderBottomColor: COLOURS.LITE_GREY
 	},
+	borderBottomColorGreenWhite: {
+		borderBottomColor: COLOURS.GREEN_WHITE
+	},
 	borderTopColorTopaz: {
 		borderTopColor: COLOURS.TOPAZ
 	},
@@ -627,6 +633,9 @@ export default StyleSheet.create({
 	},
 	colorWhite: {
 		color: COLOURS.WHITE
+	},
+	colorDavyGreySolid: {
+		color: COLOURS.DAVY_GREY_SOLID
 	},
 	colorBlack: {
 		color: COLOURS.BLACK
@@ -723,6 +732,21 @@ export default StyleSheet.create({
 	},
 	colorLiteGreen: {
 		color: COLOURS.LITE_GREEN
+	},
+	colorMirage: {
+		color: COLOURS.MIRAGE
+	},
+	colorDune: {
+		color: COLOURS.DUNE
+	},
+	colorBlackCow: {
+		color: COLOURS.BLACK_COW
+	},
+	colorOnyx: {
+		color: COLOURS.ONYX
+	},
+	colorMountainMist: {
+		color: COLOURS.MOUNTAIN_MIST
 	},
 
 
@@ -918,6 +942,12 @@ export default StyleSheet.create({
 	marginTop136: {
 		marginTop: CONSTANTS.Width136
 	},
+	marginTop176: {
+		marginTop: CONSTANTS.Width176
+	},
+	marginTop200: {
+		marginTop: CONSTANTS.Width200
+	},
 	marginTop478: {
 		marginTop: CONSTANTS.Width478
 	},
@@ -939,6 +969,9 @@ export default StyleSheet.create({
 	},
 	marginTopMinus16: {
 		marginTop: CONSTANTS.WidthMinus16
+	},
+	marginTopMinus20: {
+		marginTop: CONSTANTS.WidthMinus20
 	},
 	marginTopMinus24: {
 		marginTop: CONSTANTS.WidthMinus24
@@ -2007,6 +2040,9 @@ export default StyleSheet.create({
 	height393: {
 		height: CONSTANTS.Width393
 	},
+	height434: {
+		height: CONSTANTS.Width434
+	},
 	height493: {
 		height: CONSTANTS.Width493
 	},
@@ -2486,6 +2522,26 @@ export default StyleSheet.create({
 	},
 	minWidth102: {
 		minWidth: CONSTANTS.Width102
-	}
+	},
 
+	cardShadow: {
+		shadowColor: '#000000',
+		shadowOffset: {
+			width: 1,
+			height: 1,
+		},
+		shadowOpacity: 0.20,
+		shadowRadius: 4,
+		elevation: 2,
+	},
+	primaryCardShadow: {
+		shadowColor: '#1C359F80',
+		shadowOffset: {
+			width: 0,
+			height: 1,
+		},
+		shadowOpacity: 0.15,
+		shadowRadius: 4,
+		elevation: 2,
+	},
 })

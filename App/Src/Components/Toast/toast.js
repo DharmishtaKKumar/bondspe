@@ -2,7 +2,7 @@
  *   File : toast.js
  *   Author URI : https://evoqins.com
  *   Description : toast message component
- *   Integrations : NA
+ *   Integrations : react-native-toast-message
  *   Version : v1.1
  */
 
@@ -10,10 +10,10 @@ import React from 'react';
 import { View } from 'react-native';
 import Toast, { BaseToast } from "react-native-toast-message";
 
+//manual imports
 import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 
 export default function ToastView(props) {
-
 
     const toastConfig = {
         success: (props) => (

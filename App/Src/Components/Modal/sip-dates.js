@@ -1,4 +1,3 @@
-
 /*
  *   File : sip-dates.js
  *   Author URI : https://evoqins.com
@@ -10,7 +9,6 @@
 import React, { useState, useEffect } from "react";
 import { View, Text, TouchableOpacity, Modal } from 'react-native';
 import Toast from "react-native-toast-message";
-
 
 // manual import
 import { COLORS, CONSTANTS, Styles } from "../../../Theme";
@@ -70,7 +68,6 @@ export default function SIPCalender(props) {
     const _onClose = () => {
         props.onClose();
     }
-
 
     return (
         <Modal animationType={'fade'}

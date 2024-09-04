@@ -68,9 +68,6 @@ export default function OrderStatusModal(props) {
         }
     }, [props.type]);
 
-
-
-
     return (
         <Modal
             animationType={'fade'}

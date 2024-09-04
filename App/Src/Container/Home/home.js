@@ -1,4 +1,3 @@
-
 /* File : home.js
  * Description : home screen for the app
  *  Author URI : https://evoqins.com
@@ -6,9 +5,9 @@
  * Version : v1.1
 */
 
-import React, { useState, useEffect, Fragment } from 'react';
+import React, { useState, useEffect, Fragment, useRef } from 'react';
 import { useSelector } from 'react-redux';
-import { View, Text, FlatList, ScrollView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image, ActivityIndicator, LogBox, Platform } from 'react-native';
+import { View, AppState, Text, FlatList, ScrollView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image, ActivityIndicator, LogBox, Platform } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Orientation from 'react-native-orientation-locker';
@@ -29,19 +28,19 @@ import { Calculator } from '../../Components/Calculator';
 import { Service } from '../../../Service';
 import { _getSignupProgress, _getGeneralData, _getNotificationCount } from '../../../Helper';
 
-
 export default function Home() {
 
     //useSelector variable
     const NOTIFICATION_COUNT = useSelector((state) => state.Reducer.NOTIFICATION_COUNT ? state.Reducer.NOTIFICATION_COUNT : null);
-
     const ACCOUNT_MODAL_STATUS = useSelector((state) => state.Reducer.ACCOUNT_STATUS)
-    // console.log('ACCOUNT_OPENING ===>', ACCOUNT_MODAL_STATUS);
 
     // navigation variable
     const navigation = useNavigation();
     const isFocused = useIsFocused();
 
+    // reference variables
+    const onlineRef = useRef(true);
+    const appState = useRef(AppState.currentState);
 
     // useState variables
     const [apiLoading, setApiLoading] = useState(false);
@@ -60,6 +59,8 @@ export default function Home() {
     const [investmentData, setInvestmentData] = useState(); // investment data
     const [howItWorkModal, setHowItWorkModal] = useState(false);
     const [accountModal, setAccountModal] = useState(false);
+    const [homeData, setHomeData] = useState({});
+    const [appStateVisible, setAppStateVisible] = useState(appState.current);
 
     // Callback  - initial_callback on screen_focused
     useEffect(() => {
@@ -82,13 +83,30 @@ export default function Home() {
         return unSubscribe;
     }, [navigation]);
 
+    useEffect(() => {
+        const subscription = AppState.addEventListener('change', nextAppState => {
+            appState.current = nextAppState;
+            setAppStateVisible(appState.current);
+        });
+
+        return () => {
+            subscription.remove();
+        };
+    }, []);
+
     // Callback  - check_network_status
     useEffect(() => {
         Orientation.lockToPortrait();   // lock App orientation to portrait mode 
         _handleWelcomeModal();
         const unsubscribe = NetInfo.addEventListener(state => {
-            if (state.isInternetReachable == false) {
+            onlineRef.current = state.isInternetReachable;
+            if (state.isInternetReachable == false && appStateVisible == 'active') {
                 navigation.navigate('connectivityErrorHome', { type: 3 });
+                // setTimeout(() => {
+                //     if (onlineRef.current == false && appStateVisible == 'active') {
+                //         navigation.navigate('connectivityErrorHome', { type: 3 });
+                //     }
+                // }, 1000);
             }
         });
         return unsubscribe;
@@ -164,8 +182,6 @@ export default function Home() {
         navigation.navigate('portfolio');
     }
 
-
-
     // handel kyc navigation
     function _handleKycNavigation(type) {
         if (type == 0) {
@@ -206,17 +222,19 @@ export default function Home() {
 
         try {
             let response = await Service(get, api, params);
-            console.log('response home', (response));
+
             if (response.status_code == 200) {
                 let data = response.data;
                 let kyc_data = response.data.kyc;
                 // update variables
+                setHomeData(data);
                 setFundList(data.fund_list);
                 setGoalList(data.goal);
                 setBannerData(data.banner_data);
                 setPendingGoalList(data.pending_goal);
                 setMutualFundList(data.mf_categories);
                 setBasketData(data.basket);
+
                 if (data['signup_progress'] == "INVESTED") {
                     setInvestedStatus(true);
                     setInvestmentData(data.investment_data);
@@ -320,7 +338,7 @@ export default function Home() {
                                 1Y returns
                             </Text>
                         </View>
-            
+
                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkGreen]}>
                             {props.data.returns.returns_percentage_text}
                         </Text>
@@ -447,6 +465,12 @@ export default function Home() {
                                             <BasketCard data={item} />
                                         )
                                     }} />
+
+                                <View style={[Styles.paddingHorizontal16, Styles.paddingTop8]}>
+                                    <Text style={[Styles.fontSize10, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorDavyGreySolid]}>
+                                        {homeData.returns_text}
+                                    </Text>
+                                </View>
 
                             </View>
 
@@ -575,7 +599,6 @@ export default function Home() {
                             </View>
 
                             {/* import fund card */}
-
                             {/* <ImportFundCard
                                 type={1}
                                 onPress={_handleImport} /> */}

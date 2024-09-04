@@ -6,7 +6,6 @@
     Version: V1.1
 */
 
-
 import React, { useEffect, useState, useRef, createRef } from "react";
 import { View, Text, Image, TouchableOpacity, TouchableWithoutFeedback, SafeAreaView, StatusBar, KeyboardAvoidingView, ScrollView, Modal, Platform } from "react-native";
 import Toast from "react-native-toast-message";
@@ -18,13 +17,12 @@ import { OTPInput } from "../../Components/FormElement";
 import KYCStatusModal from "./kyc-status";
 import { toastConfig } from "../../../Navigator/route";
 
-
 export default function NomineeOtp(props) {
 
     // reference variable
     const otpRef = createRef();
 
-    // usestate variables
+    // useState variables
     const [visible, setVisible] = useState(props.show);
     const [second, setSecond] = useState(0);
     const [otp, setOtp] = useState('');
@@ -52,7 +50,6 @@ export default function NomineeOtp(props) {
             setOtp('');
         }
     }
-
 
     // handle resend otp
     function _handleResendOtp() {
@@ -109,6 +106,7 @@ export default function NomineeOtp(props) {
                                 // reference={otpRef}
                                 onChangeOTP={_handleUpdateOtp}
                                 type={1}
+                                maxLength={4}
                                 label={"Enter your OTP*"}
                                 error={otpError}
                                 pinInvalid={invalidOtp} />

@@ -1,4 +1,3 @@
-
 /* 
     File: fund.js
     Description: fund card 

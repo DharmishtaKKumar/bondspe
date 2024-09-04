@@ -6,7 +6,6 @@
     Version: V1.1
 */
 
-
 import React, { useEffect, useState } from "react";
 import { View, Text, Image, TouchableOpacity, SafeAreaView, StatusBar } from "react-native";
 import { useNavigation } from "@react-navigation/native";
@@ -32,6 +31,7 @@ export default function ExternalFundsModal(props) {
     const [externalOtpModal, setExternalOtpModal] = useState(false);
     const [number, setNumber] = useState([]);
     const [panNum, setPanNum] = useState([]);
+    const [clientData, setClientData] = useState({});
 
     // callback- initial get data
     useEffect(() => {
@@ -60,10 +60,10 @@ export default function ExternalFundsModal(props) {
     }
 
     //handling apply button
-    const _handleVerifyButton = () => {
-        setExternalOtpModal(true)
-        _casInitiate();
-    }
+    // const _handleVerifyButton = () => {
+    //     setExternalOtpModal(true)
+    //     _casInitiate();
+    // }
 
     //handling modal
     const _closeExternalOtpModal = (status) => {
@@ -77,20 +77,25 @@ export default function ExternalFundsModal(props) {
         return isFocused ? <StatusBar {...props} /> : null;
     }
 
-
     // API - mf-services/cas/initiate
     async function _casInitiate() {
+        console.log('api called===>');
         setApiLoading(true);
         let get = false;
         let api = 'mf-services/cas/initiate';
+        let token = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0eXBlIjoxLCJ0b2tlbl90eXBlIjoiYWNjZXNzX3Rva2VuIiwiaWQiOjExOTYsImNyZWF0ZWQiOiIyMDI0LTA3LTIyIDExOjAzOjA1LjY5NDY0MiIsImV4cCI6MTcyMTczMjU4NX0.svQGPEkeUsyFOHhSyJlKqqTFtGBW5rraAmRyrSE8bWM';
         let params = {
-            pan: panNum.kyc_data?.pan
+            // pan: panNum.kyc_data?.pan
+            pan: 'AOAPK1913J'
         };
 
         try {
-            let response = await Service(get, api, params);
+            let response = await Service(get, api, params, token);
+            console.log('pan ====>', response, params);
             if (response.status_code == 200) {
-                navigation.navigate('');
+                // navigation.navigate('');
+                setExternalOtpModal(true);
+                setClientData(response.data);
                 setApiLoading(false);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
@@ -101,6 +106,39 @@ export default function ExternalFundsModal(props) {
             // console.log('api error', error);
         }
     }
+
+
+    //API to verify the otp mf-services/cas/consent
+    // async function _verifyOtp() {
+    //     console.log('api called===>');
+    //     setApiLoading(true);
+    //     let get = false;
+    //     let api = 'mf-services/cas/consent';
+    //     let token = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0eXBlIjoxLCJ0b2tlbl90eXBlIjoiYWNjZXNzX3Rva2VuIiwiaWQiOjExOTYsImNyZWF0ZWQiOiIyMDI0LTA3LTIyIDExOjAzOjA1LjY5NDY0MiIsImV4cCI6MTcyMTczMjU4NX0.svQGPEkeUsyFOHhSyJlKqqTFtGBW5rraAmRyrSE8bWM';
+    //     let params = {
+    //         otp: "001913",
+    //         req_id: 2611920,
+    //         otp_ref: "5aa36e0e-2593001913a863-0f3256bc1c4a",
+    //         user_subject_reference: "",
+    //         client_ref_no: "15814849768244625594"
+    //     };
+
+    //     try {
+    //         let response = await Service(get, api, params, token);
+    //         console.log('pan ====>', response, params);
+    //         if (response.status_code == 200) {
+    //             // navigation.navigate('');
+    //             // setExternalOtpModal(true)
+    //             setApiLoading(false);
+    //         } else {
+    //             Toast.show({ type: 'failure', text1: response.message });
+    //             setApiLoading(false);
+    //         }
+    //     } catch (error) {
+    //         setApiLoading(false);
+    //         // console.log('api error', error);
+    //     }
+    // }
 
     return (
         <SafeAreaView style={[Styles.flexOne]}>
@@ -154,11 +192,11 @@ export default function ExternalFundsModal(props) {
                                     <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, Styles.paddingBottom8]}
                                         numberOfLines={1}
                                         ellipsizeMode={'tail'}>
-                                        Enter your PAN number*
+                                        PAN number*
                                     </Text>
                                     <View style={[Styles.height52, Styles.alignItemsCenter, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorLiteLightGrey]}>
                                         <Text style={[Styles.colorBlack]}>
-                                            {panNum.kyc_data?.pan}
+                                            {/* {panNum.kyc_data?.pan} */}AOAPK1913J
                                         </Text>
                                     </View>
                                 </View>
@@ -172,7 +210,7 @@ export default function ExternalFundsModal(props) {
                                     </Text>
                                     <View style={[Styles.height52, Styles.alignItemsCenter, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorLiteLightGrey]}>
                                         <Text style={[Styles.colorBlack]}>
-                                            {number.phone?.number}
+                                            {/* {number.phone?.number} */}9871288911
                                         </Text>
                                     </View>
                                 </View>
@@ -205,7 +243,7 @@ export default function ExternalFundsModal(props) {
                                 label={'Verify'}
                                 loading={apiLoading}
                                 isDisabled={false}
-                                onPress={() => _handleVerifyButton()}
+                                onPress={() => _casInitiate()}
                             />
                         </View>
                     </View>
@@ -216,7 +254,9 @@ export default function ExternalFundsModal(props) {
             {
                 (externalOtpModal == true) &&
                 <ExternalFundOtp show={externalOtpModal}
-                    countryCode={number.phone.country_code}
+                    clientDatas={clientData}
+                    // countryCode={number.phone.country_code}
+                    countryCode= {'+91'}
                     number={number.phone.number}
                     onClose={() => _closeExternalOtpModal(false)} />
             }

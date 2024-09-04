@@ -1,4 +1,3 @@
-
 /*
  *   File : file-selector.js
  *   Author URI : https://evoqins.com
@@ -31,7 +30,6 @@ function FileSelector(props) {
     const [error, setError] = useState('');
     const [selectorModalVisible, setSelectorModalVisible] = useState(false);
 
-
     // initial set type of file selector
     useEffect(() => {
         setType(props.type);
@@ -49,16 +47,18 @@ function FileSelector(props) {
     }, [props.fileName]);
 
 
+    //Function to open the image selection modal
     const _handleImageSelector = () => {
         Keyboard.dismiss();
         setSelectorModalVisible(true);
     }
 
-
+    //Function to close the image option modal
     const _handleImageModalClose = () => {
         setSelectorModalVisible(false);
     }
 
+    //handling the image selection
     const _handleImageSelect = (selectedSource) => {
         if (selectedSource == 1) {
             _handleCamera();
@@ -66,7 +66,6 @@ function FileSelector(props) {
             _handleFileSelection();
         }
     }
-
 
     //handling the camera image
     async function _handleCamera() {
@@ -152,9 +151,9 @@ function FileSelector(props) {
             try {
                 setTimeout(async () => {
                     let document = await launchImageLibrary(options);
-                    console.log('document ::=>', document, typeof(document));
+                    console.log('document ::=>', document, typeof (document));
                     let file = {
-                        name:document != undefined && document.assets[0].fileName, 
+                        name: document != undefined && document.assets[0].fileName,
                         uri: document.assets[0].uri,
                         type: document.assets[0].type,
                     }

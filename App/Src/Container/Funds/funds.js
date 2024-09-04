@@ -1,13 +1,12 @@
 /* File : funds.js
  * Description :  funds screen
  *  Author URI : https://evoqins.com
- * Integrations :
+ * Integrations :@react-navigation/native, react-native-safe-area-view
  * Version : v1.1
 */
 
-
 import React, { Fragment, memo, useEffect, useState, useRef } from "react";
-import { View, Text, TouchableOpacity, FlatList, Platform } from "react-native";
+import { View, Text, TouchableOpacity, FlatList, Platform, TextInput } from "react-native";
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 
@@ -311,23 +310,40 @@ function Funds(props) {
                 title={'Explore funds'} />
 
             {/* search input */}
-            <View style={[Styles.position, Styles.paddingHorizontal16, Styles.paddingTop16, Platform.OS == 'ios' ? [Styles.marginTop111] : Styles.marginTop40]}>
-                <View style={[Styles.paddingBottom16]}>
-                    <SearchInput value={searchQuery}
-                        placeholder={'Search with fund name'}
-                        list={searchResult}
-                        onChange={(query, focusOutSearch) => {
-                            setSearchQuery(query);
-                            if (focusOutSearch === true) {
-                                searchEnabled.current = false;
-                            }
-                        }}
-                        editable={(filterLoading != false) ? true : false}
-                        onPressFund={_handleFund} />
-                </View>
+            <View style={[Styles.marginHorizontal16, Styles.height56, Styles.marginBottom16, Styles.paddingHorizontal16, Styles.row, Styles.alignItemsCenter, Styles.borderRadius16, Styles.borderWidth1, Styles.borderColorLiteLightGrey]}>
+
+                {/* search icon */}
+                <Icon name={'search-normal'}
+                    size={CONSTANTS.Width24}
+                    color={COLORS.LITE_GREY} />
+
+                <TextInput value={searchQuery}
+                    editable={(filterLoading != false) ? true : false}
+                    allowFontScaling={false}
+                    placeholder={'Search with fund name'}
+                    selectionColor={COLORS.LAVENDER_GREY}
+                    placeholderTextColor={COLORS.LAVENDER_GREY}
+                    cursorColor={COLORS.PRIMARY_COLOR}
+                    style={[Styles.height56, Styles.poppinsRegular, Styles.fontSize14, Styles.flexOne, Styles.paddingLeft16, Styles.colorBlack, { textAlign: 'justify' }]}
+                    onChangeText={(query) => setSearchQuery(query)} />
+
+                {
+                    (searchQuery != null && searchQuery.length != 0) &&
+                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                        hitSlop={{ bottom: 10, left: 10, right: 10, top: 10 }}
+                        onPress={() => {
+                            setSearchQuery('');
+                            searchEnabled.current = false;
+                        }}>
+                        <Icon name={'close'}
+                            size={CONSTANTS.Width24}
+                            color={COLORS.BLACK}
+                            style={[Styles.marginLeft8]} />
+                    </TouchableOpacity>
+                }
             </View>
 
-            <View style={[Styles.flexGrowOne, Styles.marginTop70, Styles.paddingHorizontal16, (Platform.OS == 'ios') ? Styles.paddingTop16 : null]}>
+            <View style={[Styles.flexGrowOne, Styles.paddingHorizontal16]}>
                 {
                     (apiLoading) == true ?
                         <ActivityIndicators />
@@ -384,7 +400,7 @@ function Funds(props) {
                                             </View>
                                     }
 
-                                    <View style={[Styles.paddingBottom180]}>
+                                    <View style={[{ paddingBottom: CONSTANTS.Width336}]}>
                                         <FlatList data={(searchQuery.length > 0) ? searchResult : fundData}
                                             bounces={false}
                                             overScrollMode="never"
@@ -412,7 +428,7 @@ function Funds(props) {
                                                         <EmptyScreen
                                                             image={require("../../../Assets/images/empty_screen.png")}
                                                             title={(searchQuery.length > 0) && (searchResult.length === 0) ? 'No result found' : 'Nothing in here'}
-                                                            message='There is nothing to show right now ' />
+                                                            message='There is nothing to show right now' />
                                                     </View>
                                                 )
                                             }}

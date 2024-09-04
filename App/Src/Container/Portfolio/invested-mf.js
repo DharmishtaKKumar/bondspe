@@ -21,7 +21,6 @@ import { MfActiveSip } from '../../Components/Table';
 import { Service } from '../../../Service';
 import { _formatToRupees } from '../../../Helper';
 
-
 export default function InvestedMf(props) {
 
     // navigation variable
@@ -77,7 +76,7 @@ export default function InvestedMf(props) {
         }
     }
 
-
+    //handle navigation to order screen
     const _handleProcessingAmt = () => {
         navigation.navigate('orders')
     }
@@ -143,7 +142,6 @@ export default function InvestedMf(props) {
             </TouchableOpacity >
         )
     };
-
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
