@@ -12,7 +12,7 @@ import SafeAreaView from 'react-native-safe-area-view';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Orientation from 'react-native-orientation-locker';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
-import NetInfo from '@react-native-community/netinfo';
+import NetInfo, { useNetInfo } from '@react-native-community/netinfo';
 import Toast from 'react-native-toast-message';
 import { OneSignal } from 'react-native-onesignal';
 
@@ -41,6 +41,7 @@ export default function Home() {
     // reference variables
     const onlineRef = useRef(true);
     const appState = useRef(AppState.currentState);
+    const { isInternetReachable } = useNetInfo();
 
     // useState variables
     const [apiLoading, setApiLoading] = useState(false);
@@ -94,23 +95,30 @@ export default function Home() {
         };
     }, []);
 
-    // Callback  - check_network_status
     useEffect(() => {
-        Orientation.lockToPortrait();   // lock App orientation to portrait mode 
-        _handleWelcomeModal();
-        const unsubscribe = NetInfo.addEventListener(state => {
-            onlineRef.current = state.isInternetReachable;
-            if (state.isInternetReachable == false && appStateVisible == 'active') {
-                navigation.navigate('connectivityErrorHome', { type: 3 });
-                // setTimeout(() => {
-                //     if (onlineRef.current == false && appStateVisible == 'active') {
-                //         navigation.navigate('connectivityErrorHome', { type: 3 });
-                //     }
-                // }, 1000);
-            }
-        });
-        return unsubscribe;
-    }, []);
+        console.log('net info from home |', isInternetReachable);
+        if (isInternetReachable == false) {
+            navigation.navigate('connectivityErrorHome', { type: 3 });
+        }
+    }, [isInternetReachable]);
+
+    // Callback  - check_network_status
+    // useEffect(() => {
+    //     Orientation.lockToPortrait();   // lock App orientation to portrait mode 
+    //     _handleWelcomeModal();
+    //     const unsubscribe = NetInfo.addEventListener(state => {
+    //         onlineRef.current = state.isInternetReachable;
+    //         if (state.isInternetReachable == false && appStateVisible == 'active') {
+    //             navigation.navigate('connectivityErrorHome', { type: 3 });
+    //             // setTimeout(() => {
+    //             //     if (onlineRef.current == false && appStateVisible == 'active') {
+    //             //         navigation.navigate('connectivityErrorHome', { type: 3 });
+    //             //     }
+    //             // }, 1000);
+    //         }
+    //     });
+    //     return unsubscribe;
+    // }, []);
 
     // handle import
     const _handleImport = () => {

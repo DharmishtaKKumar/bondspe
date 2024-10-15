@@ -11,7 +11,7 @@ import { useNavigation, useIsFocused } from "@react-navigation/native";
 import SafeAreaView from 'react-native-safe-area-view';
 import SplashScreen from 'react-native-splash-screen';
 import Toast from 'react-native-toast-message';
-import NetInfo from '@react-native-community/netinfo';
+import NetInfo, { useNetInfo } from '@react-native-community/netinfo';
 
 // manual import
 import { Service } from '../../../Service';
@@ -43,6 +43,7 @@ export default function Login(props) {
     const navigation = useNavigation();
     const onlineRef = useRef(true);
     const appState = useRef(AppState.currentState);
+    const { isInternetReachable } = useNetInfo();
 
     // useState variables
     const [tabSelected, setTabSelected] = useState(0);
@@ -70,6 +71,13 @@ export default function Login(props) {
     }, [isFocused]);
 
     useEffect(() => {
+        console.log('net info from login |', isInternetReachable);
+        if (isInternetReachable == false) {
+            navigation.navigate('connectivityError', { type: 2 });
+        }
+    }, [isInternetReachable]);
+
+    useEffect(() => {
         const subscription = AppState.addEventListener('change', nextAppState => {
           appState.current = nextAppState;
           setAppStateVisible(appState.current);
@@ -81,20 +89,20 @@ export default function Login(props) {
       }, []);
 
     // Callback  - check_network_status
-    useEffect(() => {
-        const unsubscribe = NetInfo.addEventListener(state => {
-            onlineRef.current = state.isInternetReachable;
-            if (state.isInternetReachable == false && appStateVisible == 'active') {
-                navigation.navigate('connectivityError', { type: 2 });
-                // setTimeout(() => {
-                //     if (onlineRef.current == false && appStateVisible == 'active') {
-                //         navigation.navigate('connectivityError', { type: 2 });
-                //     }
-                // }, 1000);
-            }
-        });
-        return unsubscribe;
-    }, []);
+    // useEffect(() => {
+    //     const unsubscribe = NetInfo.addEventListener(state => {
+    //         onlineRef.current = state.isInternetReachable;
+    //         if (state.isInternetReachable == false && appStateVisible == 'active') {
+    //             navigation.navigate('connectivityError', { type: 2 });
+    //             // setTimeout(() => {
+    //             //     if (onlineRef.current == false && appStateVisible == 'active') {
+    //             //         navigation.navigate('connectivityError', { type: 2 });
+    //             //     }
+    //             // }, 1000);
+    //         }
+    //     });
+    //     return unsubscribe;
+    // }, []);
     
 
     // clear phone error and handle get otp

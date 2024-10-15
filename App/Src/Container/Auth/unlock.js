@@ -7,13 +7,13 @@
 */
 
 import React, { useState, useEffect, useContext, createRef, useRef } from 'react';
-import { Text, AppState,TouchableOpacity, View, KeyboardAvoidingView, ScrollView, Keyboard, Platform, ActivityIndicator, Linking } from 'react-native';
+import { Text, AppState, TouchableOpacity, View, KeyboardAvoidingView, ScrollView, Keyboard, Platform, ActivityIndicator, Linking } from 'react-native';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
 import SafeAreaView from 'react-native-safe-area-view';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Toast from 'react-native-toast-message';
 import SplashScreen from 'react-native-splash-screen';
-import NetInfo from '@react-native-community/netinfo';
+import NetInfo, { useNetInfo } from '@react-native-community/netinfo';
 import * as LocalAuthentication from 'expo-local-authentication';
 
 // manual import
@@ -36,6 +36,7 @@ export default function Unlock(props) {
     const unlockPinRef = createRef();
     const onlineRef = useRef(true);
     const appState = useRef(AppState.currentState);
+    const { isInternetReachable } = useNetInfo();
 
     // context variable
     const { signIn } = useContext(AuthContext);
@@ -47,7 +48,7 @@ export default function Unlock(props) {
     const [pinError, setPinError] = useState('');
     const [status, setStatus] = useState(props.route.params?.login);
     const [refreshToken, setUserRefreshToken] = useState(props.route.params?.token ? props.route.params.token : null);
-    const [isBiometricEnabled, setIsBiometricEnabled] = useState(false); 
+    const [isBiometricEnabled, setIsBiometricEnabled] = useState(false);
     const [appStateVisible, setAppStateVisible] = useState(appState.current);
 
     // hide splashscreen
@@ -58,32 +59,38 @@ export default function Unlock(props) {
 
     useEffect(() => {
         const subscription = AppState.addEventListener('change', nextAppState => {
-          appState.current = nextAppState;
-          setAppStateVisible(appState.current);
+            appState.current = nextAppState;
+            setAppStateVisible(appState.current);
         });
-    
+
         return () => {
-          subscription.remove();
+            subscription.remove();
         };
-      }, []);
+    }, []);
+
+    useEffect(() => {
+        console.log('net info from unlock |', isInternetReachable);
+        if (isInternetReachable == false) {
+            navigation.navigate('connectivityError', { type: 1 });
+        }
+    }, [isInternetReachable]);
 
     // Callback  - check_network_status
-    useEffect(() => {
-        const unsubscribe = NetInfo.addEventListener(state => {
-            console.log('state in unlock |', state);
-            onlineRef.current = state.isInternetReachable;
-            if (state.isInternetReachable == false && appStateVisible == 'active') {
-                navigation.navigate('connectivityError', { type: 1 });
-                // setTimeout(() => {
-                //     if (onlineRef.current == false && appStateVisible == 'active') {
-                //         navigation.navigate('connectivityError', { type: 1 });
-                //     }
-                // }, 1000);
-            }
-        });
-
-        return unsubscribe;
-    }, []);
+    // useEffect(() => {
+    //     const unsubscribe = NetInfo.addEventListener(state => {
+    //         console.log('state in unlock |', state);
+    //         onlineRef.current = state.isInternetReachable;
+    //         if (state.isInternetReachable == false && appStateVisible == 'active') {
+    //             navigation.navigate('connectivityError', { type: 1 });
+    //             // setTimeout(() => {
+    //             //     if (onlineRef.current == false && appStateVisible == 'active') {
+    //             //         navigation.navigate('connectivityError', { type: 1 });
+    //             //     }
+    //             // }, 1000);
+    //         }
+    //     });
+    //     return unsubscribe;
+    // }, []);
 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {

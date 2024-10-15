@@ -7,7 +7,7 @@
 
 import React, { useState, useEffect, useContext } from "react";
 import { View, Text, SafeAreaView, ActivityIndicator, Image, BackHandler } from "react-native";
-import NetInfo from "@react-native-community/netinfo";
+import NetInfo, { useNetInfo } from '@react-native-community/netinfo';
 import { useNavigation, StackActions } from "@react-navigation/native";
 
 // manual import
@@ -23,6 +23,7 @@ export default function ConnectivityError(props) {
 
     // context variable
     const { unlock, signOut } = useContext(AuthContext);
+    const { isInternetReachable } = useNetInfo();
 
     // useState variable
     const [loading, setLoading] = useState(false);
@@ -31,16 +32,22 @@ export default function ConnectivityError(props) {
     const [type, setType] = useState(props.route.params.type);
 
     useEffect(() => {
-        console.log('entered error');
-        const unsubscribe = NetInfo.addEventListener(state => {
-            console.log('state in connectivity error |', state);
-            if (state.isInternetReachable == true) {
-                setIsNetwork(state.isConnected);
-            }
-        });
-        return () => unsubscribe();
+        console.log('net info from connectivity error |', isInternetReachable);
+        if (isInternetReachable == true) {
+            setIsNetwork(isInternetReachable);
+        }
+    }, [isInternetReachable]);
 
-    }, [isAvailable]);
+    // useEffect(() => {
+    //     console.log('entered error');
+    //     const unsubscribe = NetInfo.addEventListener(state => {
+    //         console.log('state in connectivity error |', state);
+    //         if (state.isInternetReachable == true) {
+    //             setIsNetwork(state.isConnected);
+    //         }
+    //     });
+    //     return () => unsubscribe();
+    // }, [isAvailable]);
 
     useEffect(() => {
         if (isNetwork == true) {
