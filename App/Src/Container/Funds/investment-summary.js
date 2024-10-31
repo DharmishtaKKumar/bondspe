@@ -398,31 +398,31 @@ export default function InvestmentSummary(props) {
 
     // validate field
     const validateField = () => {
-       let min_lumpsum = summaryData.min_investment?.min_invest;  //min lumpsum val to check in goal and basket
-       let min_sip = summaryData.min_investment?.min_invest_sip; //min sip val to check in goal and basket
+        let min_lumpsum = summaryData.min_investment?.min_invest;  //min lumpsum val to check in goal and basket
+        let min_sip = summaryData.min_investment?.min_invest_sip; //min sip val to check in goal and basket
 
-       let min_lumpsum_fund = summaryData.min_investment.lumpsum; //min lumpsum val to check in fund
-       let min_sip_fund =  summaryData.min_investment.sip; //min sip val to check in goal and fund
+        let min_lumpsum_fund = summaryData.min_investment.lumpsum; //min lumpsum val to check in fund
+        let min_sip_fund = summaryData.min_investment.sip; //min sip val to check in goal and fund
 
         // setting validation condition for basket and goal investment
         if (type == 'Basket') {
-    
-                if (selectedTab == 0 && Number(sip) == 0) {
-                    Toast.show({ type: 'failure', text1: "Sip amount is required" });
-                    return false;
-                } else if (selectedTab == 0 && Number(sip) < Number(min_sip)) {
-                    setSipError(`Minimum SIP amount of ₹ ${min_sip} required`);
-                    return false;
 
-                } else if (selectedTab == 1 && Number(lumpsum) == 0) {
-                    Toast.show({ type: 'failure', text1: "Lumpsum amount is required" });
-                    return false;
-                } else if (selectedTab == 1 && Number(lumpsum) < Number(min_lumpsum)) {
-                    setLumpsumError(`Minimum Lumpsum amount of ₹ ${min_lumpsum} required`);
-                    return false;
-                
-            } 
-        } else if (type == 'Goal'){
+            if (selectedTab == 0 && Number(sip) == 0) {
+                Toast.show({ type: 'failure', text1: "Sip amount is required" });
+                return false;
+            } else if (selectedTab == 0 && Number(sip) < Number(min_sip)) {
+                setSipError(`Minimum SIP amount of ₹ ${min_sip} required`);
+                return false;
+
+            } else if (selectedTab == 1 && Number(lumpsum) == 0) {
+                Toast.show({ type: 'failure', text1: "Lumpsum amount is required" });
+                return false;
+            } else if (selectedTab == 1 && Number(lumpsum) < Number(min_lumpsum)) {
+                setLumpsumError(`Minimum Lumpsum amount of ₹ ${min_lumpsum} required`);
+                return false;
+
+            }
+        } else if (type == 'Goal') {
             if (selectedTab == 0) {
                 if (Number(sip) == 0) {
                     setSipError('Please provide the SIP amount to proceed');
@@ -863,9 +863,9 @@ export default function InvestmentSummary(props) {
             otp: investOtp,
             basket_id: basketId,
             lumpsum: lumpsum_amount,
+            sip: sip_amount,
             type: isReInvest,  // null => For initial investment  || REINVEST => For reinvesting (Only for lumpsum)
             platform: 'mobile'
-
         }
 
         if (isReInvest == null) {   // including SIP for Normal Investment
