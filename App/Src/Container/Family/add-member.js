@@ -20,7 +20,7 @@ import { KYCStatusModal, VerifyOTPModal } from "../../Components/Modal";
 import { ToastView } from "../../Components/Toast";
 import { Service } from "../../../Service";
 
-export default function AddMember() {
+export default function AddMember(props) {
 
     //useNavigation variable
     const navigation = useNavigation();
@@ -44,6 +44,7 @@ export default function AddMember() {
     const [successModal, setSuccessModal] = useState(false);
     const [failureModal, setFailureModal] = useState(false);
     const [toastMsg, setToastMsg] = useState(null);
+    const [countryCode, setCountryCode] = useState(props.route.params?.country_code ? props.route.params?.country_code : '+91');
 
     useEffect(() => {
         setClientIdError('');
@@ -115,6 +116,12 @@ export default function AddMember() {
         navigation.popToTop();
     }
 
+    // Function - handling country selection
+    const _handleCountryCode = (code) => {
+        setCountryCode(code);
+        setPhoneNum('');
+    }
+
     // Function to validate the fields
     const _validateFiled = () => {
         const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
@@ -136,16 +143,12 @@ export default function AddMember() {
             panRef.current.focus();
             return false;
         } else if (phoneNum.length == 0) {
-            setPhoneNumError('Please enter a valid 10-digit phone number');
+            setPhoneNumError('Please enter phone number');
             phoneNumRef.current.focus();
             return false;
-        } else if (phoneNum.length > 1 && phoneNum.length < 10) {
-            setPhoneNumError('Phone number should have ten digits');
+        } else if (countryCode == '+91' && phoneNum.length != 10) {
             phoneNumRef.current.focus();
-            return false;
-        } else if (/^[6-9]\d{9}$/gi.test(phoneNum) == false) {
-            setPhoneNumError('Please enter a valid phone number');
-            phoneNumRef.current.focus();
+            setPhoneNumError('Phone number can only be ten digits');
             return false;
         }
         return true;
@@ -153,7 +156,7 @@ export default function AddMember() {
 
     //API -  to add the family member
     async function _addFamily() {
-        let country_code = '+91';
+        let country_code = countryCode;
         let is_get = false;
         let api = 'family/add';
         let params = {
@@ -277,6 +280,7 @@ export default function AddMember() {
                                 onChangeText={(value) => {
                                     setPhoneNum(value);
                                 }}
+                                onChangeCountryCode={_handleCountryCode}
                             />
                         </View>
 
