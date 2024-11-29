@@ -258,7 +258,7 @@ export default function AddMember() {
                                 }} />
 
                             <PhoneInput id={'phoneNum'}
-                                isCountriesDisabled={true}
+                                isCountriesDisabled={false}
                                 label={'Phone number*'}
                                 placeholder={'9876543210'}
                                 value={phoneNum}
