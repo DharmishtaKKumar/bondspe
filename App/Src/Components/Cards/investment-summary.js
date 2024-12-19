@@ -99,14 +99,17 @@ function InvestmentSummaryCard(props) {
                     </View>
 
                     {/* XIRR */}
-                    <View style={[Styles.row, Styles.spaceBetween, Styles.textAlignCenter, Styles.marginTop16]}>
-                        <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack]}>
-                            XIRR
-                        </Text>
-                        <Text style={[Styles.interSemiBold, Styles.fontSize16, (data?.xirr >= 0) ? Styles.colorGreen : Styles.colorTomatoRed]}>
-                            {data?.xirr}%
-                        </Text>
-                    </View>
+                    {
+                        props.portfolioType == 1 &&
+                            <View style={[Styles.row, Styles.spaceBetween, Styles.textAlignCenter, Styles.marginTop16]}>
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack]}>
+                                    XIRR
+                                </Text>
+                                <Text style={[Styles.interSemiBold, Styles.fontSize16, (data?.xirr >= 0) ? Styles.colorGreen : Styles.colorTomatoRed]}>
+                                    {data?.xirr}%
+                                </Text>
+                            </View>
+                    }
                 </View>
             </LinearGradient>
         </Fragment>

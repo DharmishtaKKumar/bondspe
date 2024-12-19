@@ -22,9 +22,6 @@ import { toastConfig } from "../../../Navigator/route";
 
 export default function ExternalFundOtp(props) {
 
-    //useRef variable
-    const pinRef = createRef();
-
     //useNavigation variable
     const navigation = useNavigation();
 
@@ -38,9 +35,7 @@ export default function ExternalFundOtp(props) {
     const [resend, setResend] = useState(null);
     const [second, setSecond] = useState(0);
     const [invalidOtp, setInvalidOtp] = useState(false);
-    const [number, setNumber] = useState(props.number);
     const [successModal, setSuccessModal] = useState(false);
-    const [countryCode, setCountryCode] = useState(props.countryCode);
     const [clientData, setClientData] = useState(props.clientDatas);
     const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
 
@@ -62,8 +57,7 @@ export default function ExternalFundOtp(props) {
 
     //initializing the value of phone number country code
     useEffect(() => {
-        setNumber();
-        setCountryCode();
+        // setCountryCode();
         setSecond(30);
     }, [])
 
@@ -122,7 +116,6 @@ export default function ExternalFundOtp(props) {
         if (is_valid == true) {
             _serviceCasInitiate();
         }
-
     }
 
     // handel nominee modal
@@ -135,7 +128,7 @@ export default function ExternalFundOtp(props) {
     async function _serviceCasInitiate() {
         let get = false;
         let api = 'mf-services/cas/consent';
-        let token = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0eXBlIjoxLCJ0b2tlbl90eXBlIjoiYWNjZXNzX3Rva2VuIiwiaWQiOjExOTYsImNyZWF0ZWQiOiIyMDI0LTA3LTIyIDExOjAzOjA1LjY5NDY0MiIsImV4cCI6MTcyMTczMjU4NX0.svQGPEkeUsyFOHhSyJlKqqTFtGBW5rraAmRyrSE8bWM';
+        let token = null;
         let params = {
             otp: otp,
             req_id: clientData.req_id,
@@ -148,9 +141,12 @@ export default function ExternalFundOtp(props) {
             let response = await Service(get, api, params, token);
             console.log('response mf-services/cas/initiate', response)
             if (response.status_code == 200) {
+
+
                 _getStatement();
-                // setSuccessModal(true);
+                setSuccessModal(true);
             } else {
+                
                 Toast.show({ type: 'failure', text1: response.message });
             }
         } catch (error) {
@@ -162,7 +158,7 @@ export default function ExternalFundOtp(props) {
     async function _getStatement() {
         let get = false;
         let api = 'mf-services/cas/get-statement';
-        let token = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0eXBlIjoxLCJ0b2tlbl90eXBlIjoiYWNjZXNzX3Rva2VuIiwiaWQiOjExOTYsImNyZWF0ZWQiOiIyMDI0LTA3LTIyIDExOjAzOjA1LjY5NDY0MiIsImV4cCI6MTcyMTczMjU4NX0.svQGPEkeUsyFOHhSyJlKqqTFtGBW5rraAmRyrSE8bWM';
+        let token = null;
         let params = {
             req_id: clientData.req_id,
             client_ref_no: clientData.client_ref_no
@@ -229,9 +225,7 @@ export default function ExternalFundOtp(props) {
                         </View>
 
                         <View style={[Styles.paddingTop24]}>
-                            <OTPInput
-                                // reference={pinRef}
-                                onChangeOTP={_handleUpdateOtp}
+                            <OTPInput onChangeOTP={_handleUpdateOtp}
                                 type={1}
                                 length={6}
                                 maxLength={6}
@@ -240,16 +234,19 @@ export default function ExternalFundOtp(props) {
                                 pinInvalid={invalidOtp} />
 
                             <View style={[Styles.row]}>
-                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
-                                    Time remaining {second}{(second > 1) ? 'seconds' : 'second'}
-                                </Text>
+                                    {
+                                        (second > 0) &&
+                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
+                                                Time remaining {second}{(second > 1) ? ' seconds' : ' second'}
+                                            </Text>
+                                    }
 
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                     disabled={second > 0}
                                     onPress={_handleResendOtp}
-                                    style={[Styles.paddingLeft32, Styles.column, Styles.paddingTop4]}>
+                                    style={[(second != 0) && Styles.paddingLeft8, Styles.column, Styles.paddingTop4]}>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, (second == 0) ? Styles.colorBlue : Styles.colorGrey]}>
-                                        Resend OTP
+                                        Re-send OTP
                                     </Text>
                                     <View style={[Styles.borderBottomWidth1, (second == 0) ? Styles.borderColorBlue : Styles.borderColorGrey]} />
                                 </TouchableOpacity>
@@ -284,8 +281,7 @@ export default function ExternalFundOtp(props) {
                     <KYCStatusModal show={successModal}
                         status={1} // 1- Success, 2- Failure
                         kycStatus={true} // kyc complaint or not
-                        onSelect={_handleSuccessModal}
-                    />
+                        onSelect={_handleSuccessModal} />
                 }
             </KeyboardAvoidingView>
 

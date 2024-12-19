@@ -28,38 +28,44 @@ export default function ExternalFundCard(props) {
                             {props.symbol} {''}
                         </Text>
                     }
-                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsSemiBold, (props.type == 1) ? [Styles.colorDarkGreen] : [Styles.colorBlack]]}>
+                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.interSemiBold, (props.type == 1) ? [Styles.colorDarkGreen] : [Styles.colorBlack]]}>
                         {props.value}
                     </Text>
                 </View>
             </View>
         )
     }
+    
     return (
         <View style={[Styles.backgroundColorSmokeWhite, Styles.padding16, Styles.marginTop16, Styles.borderRadius16]}>
             <View style={[Styles.row]}>
-                <Image source={require("../../../Assets/images/external_fund.png")}
+                <Image source={{uri : props.portfolio.icon}}
                     style={[Styles.heightWidth38]} />
                 <View style={[Styles.paddingLeft8, Styles.marginRight32]}>
                     <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                        Aditya Birla Sun Life Digital India Fund Direct Growth
+                        {props.portfolio.name}
                     </Text>
                 </View>
             </View>
 
-            <View style={[Styles.row, Styles.spaceBetween, Styles.paddingTop16]}>
+            <View style={[Styles.row, Styles.marginTop16, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                 <Details title={'Current'}
-                    symbol={`₹`}
-                    value={'26,000'} />
+                    value={props.portfolio.current_amount_text} />
                 <Details title={'Invested'}
-                    symbol={`₹`}
-                    value={'12,000'} />
-                <Details title={'Returns'}
-                    type={1}
-                    value={'53.02 +0.9%'} />
+                     value={props.portfolio.invested_amount_text} />
             </View>
 
-
+            <View style={[Styles.row, Styles.marginTop16, Styles.spaceBetween, Styles.paddingHorizontal16]}>
+                {/* returns */}
+                <View style={[Styles.column]}>
+                    <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>Returns</Text>
+                    <View style={[Styles.row]}>
+                        <Text style={[Styles.fontSize12, Styles.lineHeight22, Styles.interSemiBold, (props.portfolio.returns_percentage >= 0) ? [Styles.colorDarkGreen] : [Styles.colorTomatoRed]]}>
+                            {props.portfolio.returns_amount_text} {' '}({props.portfolio.returns_percentage_text})
+                        </Text>
+                    </View>
+                </View>
+            </View>
         </View>
     )
 }

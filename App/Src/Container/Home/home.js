@@ -607,9 +607,9 @@ export default function Home() {
                             </View>
 
                             {/* import fund card */}
-                            {/* <ImportFundCard
+                            <ImportFundCard
                                 type={1}
-                                onPress={_handleImport} /> */}
+                                onPress={_handleImport} />
 
 
                             {/* welcome modal */}

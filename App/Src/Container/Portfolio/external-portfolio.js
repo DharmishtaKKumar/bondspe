@@ -6,7 +6,7 @@
     Version: V1.1
 */
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { View, Text, Image, TouchableOpacity, SafeAreaView, StatusBar } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
@@ -14,6 +14,7 @@ import { useIsFocused } from '@react-navigation/native';
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
+import { CustomTextInput, PhoneInput } from '../../Components/FormElement';
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { ExternalFundOtp } from "../../Components/Modal";
 import { _getProfile, _getSignupProgress } from "../../../Helper";
@@ -24,6 +25,8 @@ export default function ExternalFundsModal(props) {
 
     //navigation variable
     const navigation = useNavigation();
+    
+    const panEditRef = useRef(true);
 
     //useState variable
     const [apiLoading, setApiLoading] = useState(false);
@@ -31,28 +34,18 @@ export default function ExternalFundsModal(props) {
     const [externalOtpModal, setExternalOtpModal] = useState(false);
     const [number, setNumber] = useState([]);
     const [panNum, setPanNum] = useState([]);
+    const [pan, setPAN] = useState('');
+    const [panError, setPANError] = useState('');
+    const [focusId, setFocusId] = useState('');
+    const [phone, setPhone] = useState({});
     const [clientData, setClientData] = useState({});
 
     // callback- initial get data
     useEffect(() => {
         setScreenLoading(true);
-        _numberDetail();
-        _panDetail();
+        _getUserProfile();
     }, [])
 
-    // api call for pan number
-    async function _panDetail() {
-        let panDetail = await _getSignupProgress();
-        setPanNum(panDetail.data);
-        setScreenLoading(false);
-    };
-
-    // api call for phone number
-    async function _numberDetail() {
-        let numberDetail = await _getProfile();
-        setNumber(numberDetail.data);
-        setScreenLoading(false);
-    }
 
     //handling close button
     const _goBack = () => {
@@ -77,30 +70,36 @@ export default function ExternalFundsModal(props) {
         return isFocused ? <StatusBar {...props} /> : null;
     }
 
+    const _onFocusAnimation = (data) => {
+        setFocusId(data);
+    };
+
+    // text input functions for blur
+    const _onBlurAnimation = () => {
+        setFocusId('');
+    }
+
     // API - mf-services/cas/initiate
     async function _casInitiate() {
         console.log('api called===>');
         setApiLoading(true);
         let get = false;
         let api = 'mf-services/cas/initiate';
-        let token = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0eXBlIjoxLCJ0b2tlbl90eXBlIjoiYWNjZXNzX3Rva2VuIiwiaWQiOjExOTYsImNyZWF0ZWQiOiIyMDI0LTA3LTIyIDExOjAzOjA1LjY5NDY0MiIsImV4cCI6MTcyMTczMjU4NX0.svQGPEkeUsyFOHhSyJlKqqTFtGBW5rraAmRyrSE8bWM';
+        let token = null;
         let params = {
-            // pan: panNum.kyc_data?.pan
-            pan: 'AOAPK1913J'
+            pan: pan
         };
 
         try {
             let response = await Service(get, api, params, token);
             console.log('pan ====>', response, params);
             if (response.status_code == 200) {
-                // navigation.navigate('');
-                setExternalOtpModal(true);
                 setClientData(response.data);
-                setApiLoading(false);
+                setExternalOtpModal(true);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
-                setApiLoading(false);
             }
+            setApiLoading(false);
         } catch (error) {
             setApiLoading(false);
             // console.log('api error', error);
@@ -108,37 +107,22 @@ export default function ExternalFundsModal(props) {
     }
 
 
-    //API to verify the otp mf-services/cas/consent
-    // async function _verifyOtp() {
-    //     console.log('api called===>');
-    //     setApiLoading(true);
-    //     let get = false;
-    //     let api = 'mf-services/cas/consent';
-    //     let token = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0eXBlIjoxLCJ0b2tlbl90eXBlIjoiYWNjZXNzX3Rva2VuIiwiaWQiOjExOTYsImNyZWF0ZWQiOiIyMDI0LTA3LTIyIDExOjAzOjA1LjY5NDY0MiIsImV4cCI6MTcyMTczMjU4NX0.svQGPEkeUsyFOHhSyJlKqqTFtGBW5rraAmRyrSE8bWM';
-    //     let params = {
-    //         otp: "001913",
-    //         req_id: 2611920,
-    //         otp_ref: "5aa36e0e-2593001913a863-0f3256bc1c4a",
-    //         user_subject_reference: "",
-    //         client_ref_no: "15814849768244625594"
-    //     };
-
-    //     try {
-    //         let response = await Service(get, api, params, token);
-    //         console.log('pan ====>', response, params);
-    //         if (response.status_code == 200) {
-    //             // navigation.navigate('');
-    //             // setExternalOtpModal(true)
-    //             setApiLoading(false);
-    //         } else {
-    //             Toast.show({ type: 'failure', text1: response.message });
-    //             setApiLoading(false);
-    //         }
-    //     } catch (error) {
-    //         setApiLoading(false);
-    //         // console.log('api error', error);
-    //     }
-    // }
+    // API - Get profile 
+    async function _getUserProfile() {
+        let profile_data_response = await _getProfile();
+        if (profile_data_response.status_code == 200) {
+            let profile_data = profile_data_response.data;
+            // setNumber(numberDetail.data);
+            setPAN(profile_data.pan_full);
+            if (profile_data.pan_full.length !=0) {
+                panEditRef.current = false;
+            }
+            console.log('profile_data.phone :: ',profile_data)
+            setPhone(profile_data.phone);
+        }
+        
+        setScreenLoading(false);
+    }
 
     return (
         <SafeAreaView style={[Styles.flexOne]}>
@@ -189,31 +173,49 @@ export default function ExternalFundsModal(props) {
                             :
                             <View>
                                 <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
-                                    <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, Styles.paddingBottom8]}
-                                        numberOfLines={1}
-                                        ellipsizeMode={'tail'}>
-                                        PAN number*
-                                    </Text>
-                                    <View style={[Styles.height52, Styles.alignItemsCenter, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorLiteLightGrey]}>
-                                        <Text style={[Styles.colorBlack]}>
-                                            {/* {panNum.kyc_data?.pan} */}AOAPK1913J
-                                        </Text>
-                                    </View>
+
+                                    <CustomTextInput id={'pan_number'}
+                                        label={'PAN number*'}
+                                        placeholder={'AZPBH8976S'}
+                                        value={pan}
+                                        autoCapitalize='characters'
+                                        focusId={'focusId'}
+                                        editable={panEditRef.current} // if data already present in Profile can disable this
+                                        inputRef={null}
+                                        placeholderTextColor={COLORS.LIGHT_GREY}
+                                        onFocus={() => _onFocusAnimation('pan_number')}
+                                        onEndEditing={() => _onBlurAnimation()}
+                                        // onSubmitEditing={() => guardianPanRef.current.blur()}
+                                        returnKeyType={'done'}
+                                        keyboardType={'default'}
+                                        secureTextEntry={false}
+                                        autoCompleteType={'off'}
+                                        selectionColor={COLORS.GREY}
+                                        error={panError}
+                                        maxLength={10}
+                                        onChangeText={value => {
+                                            setPAN(value);
+                                        }} />
+
+                                    {/* phone number */}
+                                    <PhoneInput id={'phone'}
+                                        isCountriesDisabled={true}
+                                        countryCode={phone.country_code}
+                                        label={'Phone number*'}
+                                        placeholder={'Enter phone number'}
+                                        value={phone.number}
+                                        focusId={focusId}
+                                        editable={false}
+                                        error={''}
+                                        onFocus={() => _onFocusAnimation('phone')}
+                                        onBlur={() => _onBlurAnimation()}
+                                        onSubmitEditing={() => Keyboard.dismiss()}
+                                        // onChangeCountryCode={_handleCountryCode}
+                                        onChangeText={()=>{}} />
                                 </View>
 
-                                {/* phone number */}
-                                <View style={[Styles.paddingHorizontal16, Styles.paddingVertical16]}>
-                                    <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, Styles.paddingBottom8]}
-                                        numberOfLines={1}
-                                        ellipsizeMode={'tail'}>
-                                        Phone number*
-                                    </Text>
-                                    <View style={[Styles.height52, Styles.alignItemsCenter, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorLiteLightGrey]}>
-                                        <Text style={[Styles.colorBlack]}>
-                                            {/* {number.phone?.number} */}9871288911
-                                        </Text>
-                                    </View>
-                                </View>
+                                
+                           
                             </View>
                     }
 
@@ -233,10 +235,9 @@ export default function ExternalFundsModal(props) {
                         <View style={[Styles.flexOne, Styles.marginRight8]}>
                             <SecondaryButton
                                 label={'Cancel'}
-                                loading={apiLoading}
+                                loading={false}
                                 isDisabled={false}
-                                onPress={() => _goBack()}
-                            />
+                                onPress={() => _goBack()}/>
                         </View>
                         <View style={[Styles.flexOne]}>
                             <PrimaryButton
@@ -255,9 +256,8 @@ export default function ExternalFundsModal(props) {
                 (externalOtpModal == true) &&
                 <ExternalFundOtp show={externalOtpModal}
                     clientDatas={clientData}
-                    // countryCode={number.phone.country_code}
-                    countryCode= {'+91'}
-                    number={number.phone.number}
+                    countryCode= {phone.country_code}
+                    number={phone.number}
                     onClose={() => _closeExternalOtpModal(false)} />
             }
 

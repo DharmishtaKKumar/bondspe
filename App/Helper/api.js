@@ -38,7 +38,7 @@ export async function _getSignupProgress() {
 
         } catch (err) {
             console.log('catch_err || _getSignupProgress ||', err);
-            resolve({ 'status': 'error' });
+            resolve({ 'status': 'error', 'status_code': 400 });
         }
     });
 };
@@ -53,6 +53,7 @@ export async function _getProfile(token) {
 
         try {
             let response = await Service(get, api, params, token);
+            console.log('Profile :: ',response)
             if (response.status_code === 200) {
                 Store.dispatch({ type: 'PROFILE', data: response.data });
             };
