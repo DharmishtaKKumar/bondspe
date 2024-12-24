@@ -17,17 +17,18 @@ export default function ImportFundCard(props) {
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
 
-            <View style={[Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginHorizontal16, Styles.marginTop24, Styles.marginBottom40, Styles.backgroundColorHawkesBlue]}>
+            <View style={[Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginHorizontal16, Styles.marginTop24, Styles.marginBottom16, Styles.backgroundColorHawkesBlue]}>
 
                 <View style={[Styles.Width194]}>
                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight18, Styles.colorBlack]}>
                         Import external portfolio
                     </Text>
-                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorLightBlack]}>
+                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorLightBlack, Styles.paddingTop4]}>
                         Import & manage your external portfolio in just 5 minutes.
                     </Text>
+
                     {
-                        (props.type == 1) ?
+                        (props.data.external_portfolio_imported == false) ?
 
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 style={[Styles.borderRadius16, Styles.backgroundColorBlue, Styles.Width90, Styles.height30, Styles.marginTop24]}
@@ -36,14 +37,19 @@ export default function ImportFundCard(props) {
                                     Import
                                 </Text>
                             </TouchableOpacity>
-                            :
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                style={[Styles.borderRadius16, Styles.backgroundColorBlue, Styles.Width90, Styles.height30, Styles.marginTop24]}
-                            >
-                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.paddingVertical8, Styles.textAlignCenter]}>
-                                    Refresh
+                        :
+                            <>
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight18, Styles.colorBlack, Styles.paddingTop16]}>
+                                    Last updated: <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight22]}>{props.data.external_portfolio_imported_on}</Text>
                                 </Text>
-                            </TouchableOpacity>
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    style={[Styles.borderRadius16, Styles.backgroundColorBlue, Styles.Width90, Styles.height30, Styles.marginTop16, Styles.center]}
+                                    onPress={props.onPress}>
+                                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorWhite, Styles.textAlignCenter]}>
+                                        Refresh
+                                    </Text>
+                                </TouchableOpacity>
+                            </>
                     }
                 </View>
 
@@ -54,6 +60,6 @@ export default function ImportFundCard(props) {
                 </View>
             </View>
 
-        </SafeAreaView >
+        </SafeAreaView>
     )
 }

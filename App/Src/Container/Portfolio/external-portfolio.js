@@ -20,6 +20,7 @@ import { ExternalFundOtp } from "../../Components/Modal";
 import { _getProfile, _getSignupProgress } from "../../../Helper";
 import { Service } from "../../../Service";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
+import { ExternalFundStatus } from "../../Components/Modal";
 
 export default function ExternalFundsModal(props) {
 
@@ -32,31 +33,45 @@ export default function ExternalFundsModal(props) {
     const [apiLoading, setApiLoading] = useState(false);
     const [screenLoading, setScreenLoading] = useState(true);
     const [externalOtpModal, setExternalOtpModal] = useState(false);
-    const [number, setNumber] = useState([]);
-    const [panNum, setPanNum] = useState([]);
     const [pan, setPAN] = useState('');
-    const [panError, setPANError] = useState('');
+    const [panError, setPANError] = useState(''); 
     const [focusId, setFocusId] = useState('');
     const [phone, setPhone] = useState({});
     const [clientData, setClientData] = useState({});
+    const [successModal, setSuccessModal] = useState(false);
+    
 
     // callback- initial get data
     useEffect(() => {
         setScreenLoading(true);
         _getUserProfile();
-    }, [])
+    }, []);
 
+    useEffect(()=> {
+        if (pan.length != 0) {
+            setPANError('');
+        }
+    }, [pan]);
 
     //handling close button
     const _goBack = () => {
         navigation.goBack();
     }
 
-    //handling apply button
-    // const _handleVerifyButton = () => {
-    //     setExternalOtpModal(true)
-    //     _casInitiate();
-    // }
+    // validate external import data
+    const _validateExternalImportData = () => {
+        setApiLoading(true);
+        const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/;
+        if (pan.length == 0) {
+            setPANError("Enter pan number");
+            return false;
+        }
+        if (!pan.match(pan_regex)) {
+            setPANError("Enter valid PAN number");
+            return false;
+        }
+        return true;
+    }
 
     //handling modal
     const _closeExternalOtpModal = (status) => {
@@ -79,10 +94,21 @@ export default function ExternalFundsModal(props) {
         setFocusId('');
     }
 
+    function _handleNextStep () {
+        setExternalOtpModal(false);
+        setTimeout(()=> {
+            setSuccessModal(true);
+        }, 100);
+    }
+    
     // API - mf-services/cas/initiate
     async function _casInitiate() {
-        console.log('api called===>');
-        setApiLoading(true);
+        let pan_status = _validateExternalImportData();
+        if (pan_status == false) {
+            setApiLoading(false);
+            return;
+        }
+        
         let get = false;
         let api = 'mf-services/cas/initiate';
         let token = null;
@@ -92,7 +118,7 @@ export default function ExternalFundsModal(props) {
 
         try {
             let response = await Service(get, api, params, token);
-            console.log('pan ====>', response, params);
+            
             if (response.status_code == 200) {
                 setClientData(response.data);
                 setExternalOtpModal(true);
@@ -102,34 +128,28 @@ export default function ExternalFundsModal(props) {
             setApiLoading(false);
         } catch (error) {
             setApiLoading(false);
-            // console.log('api error', error);
         }
     }
-
 
     // API - Get profile 
     async function _getUserProfile() {
         let profile_data_response = await _getProfile();
         if (profile_data_response.status_code == 200) {
             let profile_data = profile_data_response.data;
-            // setNumber(numberDetail.data);
             setPAN(profile_data.pan_full);
             if (profile_data.pan_full.length !=0) {
                 panEditRef.current = false;
             }
-            console.log('profile_data.phone :: ',profile_data)
             setPhone(profile_data.phone);
         }
-        
         setScreenLoading(false);
     }
 
     return (
         <SafeAreaView style={[Styles.flexOne]}>
-
-            {/* status bar */}
-            {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} /> */}
-            <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} />
+          
+            <FocusAwareStatusBar barStyle={'dark-content'} 
+                backgroundColor={COLORS.BLUR} />
 
             <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
                 <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
@@ -210,7 +230,6 @@ export default function ExternalFundsModal(props) {
                                         onFocus={() => _onFocusAnimation('phone')}
                                         onBlur={() => _onBlurAnimation()}
                                         onSubmitEditing={() => Keyboard.dismiss()}
-                                        // onChangeCountryCode={_handleCountryCode}
                                         onChangeText={()=>{}} />
                                 </View>
 
@@ -233,34 +252,38 @@ export default function ExternalFundsModal(props) {
                     {/* cancel and apply button */}
                     <View style={[Styles.row, Styles.paddingTop32, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.paddingBottom16, Styles.justifyFlexEnd, Styles.backgroundColorWhite]}>
                         <View style={[Styles.flexOne, Styles.marginRight8]}>
-                            <SecondaryButton
-                                label={'Cancel'}
-                                loading={false}
-                                isDisabled={false}
-                                onPress={() => _goBack()}/>
+                            <SecondaryButton label= {'Cancel'}
+                                loading= {false}
+                                isDisabled= {false}
+                                onPress= {() => _goBack()}/>
                         </View>
+
                         <View style={[Styles.flexOne]}>
-                            <PrimaryButton
-                                label={'Verify'}
-                                loading={apiLoading}
-                                isDisabled={false}
-                                onPress={() => _casInitiate()}
-                            />
+                            <PrimaryButton label= {'Verify'}
+                                loading= {apiLoading}
+                                isDisabled= {false}
+                                onPress= {() => _casInitiate()} />
                         </View>
                     </View>
                 </View>
             </View>
 
-
             {
                 (externalOtpModal == true) &&
-                <ExternalFundOtp show={externalOtpModal}
-                    clientDatas={clientData}
-                    countryCode= {phone.country_code}
-                    number={phone.number}
-                    onClose={() => _closeExternalOtpModal(false)} />
+                    <ExternalFundOtp show={externalOtpModal}
+                        pan= {pan}
+                        CASSignature={clientData}
+                        countryCode= {phone.country_code}
+                        number={phone.number}
+                        onNextStep= {_handleNextStep} // setSuccessModal(true)
+                        onClose={() => _closeExternalOtpModal(false)} />
             }
 
-        </SafeAreaView >
+
+            {
+                (successModal) &&
+                    <ExternalFundStatus show={successModal}/>
+            }
+        </SafeAreaView>
     )
 }

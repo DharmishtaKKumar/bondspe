@@ -7,40 +7,36 @@
 */
 
 import React, { useEffect, useState, createRef } from "react";
-import { View, Text, TouchableOpacity, TouchableWithoutFeedback, Keyboard, KeyboardAvoidingView, Modal, Platform } from "react-native";
+import { View, Text, TouchableOpacity, TouchableWithoutFeedback, Keyboard, KeyboardAvoidingView, Modal, Platform, ActivityIndicator } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 import { useSelector } from 'react-redux';
 
 //manual imports
-import { Styles, CONSTANTS } from "../../../Theme";
+import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../../Components/Button";
 import { OTPInput } from "../../Components/FormElement";
-import KYCStatusModal from "./kyc-status";
+import ExternalFundStatus from "./external-fund-status";
 import { Service } from "../../../Service";
 import { toastConfig } from "../../../Navigator/route";
 
 export default function ExternalFundOtp(props) {
 
-    //useNavigation variable
-    const navigation = useNavigation();
-
     // useSelector variable
     const PROFILE = useSelector((state) => state.Reducer.USER_DATA ? state.Reducer.USER_DATA : null);
 
     const [apiLoading, setApiLoading] = useState(false);
-    const [visible, setVisible] = useState(props.show);
     const [otp, setOtp] = useState('');
     const [otpError, setOtpError] = useState('');
-    const [resend, setResend] = useState(null);
     const [second, setSecond] = useState(0);
     const [invalidOtp, setInvalidOtp] = useState(false);
     const [successModal, setSuccessModal] = useState(false);
-    const [clientData, setClientData] = useState(props.clientDatas);
+    const [CASSignature, setCASSignature] = useState(props.CASSignature);
     const [keyBoardOffsetHeight, setKeyboardOffsetHeight] = useState(0);
 
     // keyboard event listener
     useEffect(() => {
+        setSecond(30); 
         const keyboardWillShowListener = Keyboard.addListener("keyboardDidShow", (e) => {
             setKeyboardOffsetHeight(e.endCoordinates.height);
         });
@@ -54,17 +50,12 @@ export default function ExternalFundOtp(props) {
             keyboardWillShowListener.remove();
         };
     }, []);
-
-    //initializing the value of phone number country code
-    useEffect(() => {
-        // setCountryCode();
-        setSecond(30);
-    }, [])
+    
 
     //setting initial client data
     useEffect(() => {
-        setClientData(props.clientDatas);
-    }, [props.clientDatas])
+        setCASSignature(props.CASSignature);
+    }, [props.CASSignature]);
 
     // Set seconds
     useEffect(() => {
@@ -76,9 +67,7 @@ export default function ExternalFundOtp(props) {
     // handle resend otp
     function _handleResendOtp() {
         if (second == 0) {
-            setResend('RESEND');
-            setOtp('');
-            setSecond(30);
+            _resendMFCentralOTP();
         }
     }
 
@@ -98,13 +87,13 @@ export default function ExternalFundOtp(props) {
     }
 
     //validating the otp input
-    const validateFields = () => {
+    const _validateFields = () => {
         if (otp.length == 0) {
-            setOtpError('Enter the otp');
+            setOtpError('Enter the OTP');
             return false;
         }
         else if (otp.length != 6) {
-            setOtpError('Provide valid otp');
+            setOtpError('Provide valid OTP');
             return false;
         }
         return true;
@@ -112,43 +101,42 @@ export default function ExternalFundOtp(props) {
 
     //handling confirm button
     const _handleConfirm = () => {
-        const is_valid = validateFields();
+        const is_valid = _validateFields();
         if (is_valid == true) {
+            setApiLoading(true);
             _serviceCasInitiate();
         }
     }
 
-    // handel nominee modal
-    function _handleSuccessModal() {
-        setSuccessModal(false);
-        navigation.navigate('home');
-    }
-
     // API - mf-services/cas/initiate
     async function _serviceCasInitiate() {
+        console.log('CASSignature :: ',CASSignature)
         let get = false;
         let api = 'mf-services/cas/consent';
         let token = null;
         let params = {
             otp: otp,
-            req_id: clientData.req_id,
-            otp_ref: clientData.otp_ref,
-            user_subject_reference: clientData.user_subject_reference,
-            client_ref_no: clientData.client_ref_no
+            req_id: CASSignature.req_id,
+            otp_ref: CASSignature.otp_ref,
+            user_subject_reference: CASSignature.user_subject_reference,
+            client_ref_no: CASSignature.client_ref_no
         };
 
         try {
             let response = await Service(get, api, params, token);
-            console.log('response mf-services/cas/initiate', response)
+            console.log('response CAS Consent', response, params)
             if (response.status_code == 200) {
-
-
-                _getStatement();
-                setSuccessModal(true);
+                setTimeout(()=> {
+                    _getStatement();
+                    setApiLoading(true);
+                }, 15000);
+                
             } else {
                 
                 Toast.show({ type: 'failure', text1: response.message });
+                setApiLoading(false);
             }
+            
         } catch (error) {
             console.log('api error', error);
         }
@@ -160,15 +148,16 @@ export default function ExternalFundOtp(props) {
         let api = 'mf-services/cas/get-statement';
         let token = null;
         let params = {
-            req_id: clientData.req_id,
-            client_ref_no: clientData.client_ref_no
+            req_id: CASSignature.req_id,
+            client_ref_no: CASSignature.client_ref_no
         };
 
         try {
             let response = await Service(get, api, params, token);
             console.log('get statement response', response);
             if (response.status_code == 200) {
-
+                setApiLoading(false);
+                props.onNextStep(); // show success modal
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
@@ -177,11 +166,34 @@ export default function ExternalFundOtp(props) {
         }
     }
 
+    // API - resend OTP
+    async function _resendMFCentralOTP() {
+        let get = false;
+        let api = 'mf-services/cas/initiate';
+        let token = null;
+        let params = {
+            pan: props.pan
+        };
+
+        try {
+            let response = await Service(get, api, params, token);
+            if (response.status_code == 200) {
+                setCASSignature(response.data); // update OTP ref and other info
+                setOtp('');
+                setSecond(30);
+
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (error) {
+        }
+    }
+
     return (
         <Modal animationType={'fade'}
             statusBarTranslucent
             transparent
-            visible={visible}
+            visible={props.show}
             onRequestClose={() => _goBack()}>
 
             <TouchableWithoutFeedback>
@@ -268,23 +280,29 @@ export default function ExternalFundOtp(props) {
                                     label={"Confirm"}
                                     loading={apiLoading}
                                     isDisabled={false}
-                                    onPress={_handleConfirm}
-                                />
+                                    onPress={_handleConfirm}/>
                             </View>
                         </View>
 
                     </View>
                 </View>
 
-                {
-                    (successModal) &&
-                    <KYCStatusModal show={successModal}
-                        status={1} // 1- Success, 2- Failure
-                        kycStatus={true} // kyc complaint or not
-                        onSelect={_handleSuccessModal} />
-                }
+           
             </KeyboardAvoidingView>
 
+          {/* full page loader when importing external portfolio */}
+          {
+                (apiLoading == true) &&
+                    <View style={[Styles.positionCenter]}>
+                        <ActivityIndicator color={COLORS.BLUE}
+                            size={CONSTANTS.Width24} />
+                        <View style= {[Styles.paddingTop12]}>
+                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
+                                Fetching your investments from MFCentral       
+                            </Text>
+                        </View>
+                    </View>
+            }
             <Toast position='bottom'
                 bottomOffset={20}
                 config={toastConfig}

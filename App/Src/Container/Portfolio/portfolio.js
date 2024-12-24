@@ -16,7 +16,7 @@ import { useNavigation } from '@react-navigation/native';
 import { Service } from "../../../Service";
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { SectionTitle } from "../../Components/FormElement";
-import { ExternalFundCard, InvestmentSummaryCard } from "../../Components/Cards";
+import { ExternalFundCard, InvestmentSummaryCard, ImportFundCard } from "../../Components/Cards";
 import PortfolioCard from "../../Components/Cards/portfolio";
 import { HoldingsFilterModal, PortfolioModal } from "../../Components/Modal";
 import { TabHeader } from "../../Components/Header";
@@ -42,6 +42,7 @@ export default function Portfolio(props) {
     const navigation = useNavigation();
 
     const renderRef = useRef(true);
+    const selectedPortfolioTypeRef = useRef(PORTFOLIO_FILTER[0].id);
 
     // useState variables
     const [pageLoading, setPageLoadingStatus] = useState(true);
@@ -50,32 +51,51 @@ export default function Portfolio(props) {
     const [holdingsModalVisible, setHoldingsModalVisible] = useState(false);
     const [portfolioModalVisible, setPortfolioModalVisible] = useState(false);
     const [selectedId, setSelectedId] = useState(1);
+    const [selectedPortfolioType, setSelectedPortfolioType] = useState(PORTFOLIO_FILTER[0].id);
     const [activeName, setActiveName] = useState(PORTFOLIO_FILTER[0].name);
     const [typeId, setTypeId] = useState(null);
     const [internalHoldingsData, setInternalHoldingData] = useState([]);
     const [externalHoldingsData, setExternalHoldingData] = useState([]);
+    const [loadExternalHoldings, setExternalHoldingsStatus] = useState(false);
+    const [previousImportDetails, setPreviousImportDetails] = useState({});
 
+    useEffect(()=> {
+        console.log('Selected type ----------------------------------- ',selectedPortfolioType);
+    }, [selectedPortfolioType]);
     //initial call-back on screen called
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
             setPageLoadingStatus(true);
-            setTypeId(null);
+            // setTypeId(null);
             _getProfile();   // update the profile data
             if (Store.getState().Reducer.USER_TOKEN != null) {
-                _getDashboard();
-            } else {
-                // setPageLoadingStatus(false);
-            }
+                console.log('selectedId :: ',selectedPortfolioType);
+                if (selectedPortfolioTypeRef.current == 1) {
+                    _getDashboard();
+                } else {
+                    _getExternalHoldings();
+                }
+            } 
         })
         return subscribe;
     }, [navigation]);
 
     useEffect(() => {
-        setHoldingDataLoadingStatus(true);
         internalHoldingsData.length = 0;
         setInternalHoldingData([]);
         _getHoldingData(typeId);
     }, [typeId]);
+
+    useEffect(()=> {
+        if (renderRef.current == false) {
+            setExternalHoldingsStatus(true);
+            if (selectedPortfolioType == 1) {
+                _getDashboard();
+            } else {
+                _getExternalHoldings();
+            }
+        }
+    }, [selectedId, selectedPortfolioType]);
 
     //Function - to handle holding modal 
     const _handleHoldingModal = (status) => {
@@ -98,9 +118,11 @@ export default function Portfolio(props) {
     }
 
     // holding filter ID
-    const _handleChangeFilter = async (id) => {
-        setTypeId(id[0]);
+    const _handleChangeFilter = async (selected_option) => {
+        setExternalHoldingsStatus(true);
+        setTypeId(selected_option[0]);
         setHoldingsModalVisible(false);
+
     }
 
     //Function to navigate to orders
@@ -111,21 +133,15 @@ export default function Portfolio(props) {
     //Function to handle the selection 
     const _handleSelection = (item) => {
         setActiveName(item.name);
-        setSelectedId(item.id);
+        setSelectedPortfolioType(item.id);
+        selectedPortfolioTypeRef.current = item.id;
         setPortfolioModalVisible(false);
     }
 
-    useEffect(()=> {
-        if (renderRef.current == false) {
-            if (selectedId == 1) {
-                _getDashboard();
-            } else {
-                _getExternalHoldings();
-            }
-        }
-    }, [selectedId]);
-    
-
+    // open external fund import
+    const _handleImport = () => {
+        navigation.navigate('external-portfolio', );
+    }
 
     // API - Get Dashboard details
     async function _getDashboard() {
@@ -135,7 +151,7 @@ export default function Portfolio(props) {
 
         try {
             let response = await Service(get, api, params);
-
+            console.log("Response :: ",api, response)
             if (response.status_code == 200) {
                 _getHoldingData(typeId);
                 let data = response.data;
@@ -155,47 +171,53 @@ export default function Portfolio(props) {
 
     // API - Dashboard Holdings
     async function _getHoldingData(type) {
-        setHoldingDataLoadingStatus(true);
+        setExternalHoldingsStatus(true);
+        
         let get = false;
         let api = 'dashboard/holdings';
         let params = {
             investment_type: type,     // null => All  ||  1=> Fund level  ||  2=> Goal level  ||  3=> Basket
-        }
+        };
 
         try {
             let response = await Service(get, api, params);
+            console.log('Holdings data :: ',response)
             if (response.status_code == 200) {
                 let data = response.data;
                 setInternalHoldingData(data)
             } else {
                 setInternalHoldingData([]);
             }
-            setHoldingDataLoadingStatus(false);
+            setExternalHoldingsStatus(false);
         } catch (err) {
-            setHoldingDataLoadingStatus(false);
+            setExternalHoldingsStatus(false);
         }
     };
 
     // API - Get external holdings
     async function _getExternalHoldings() {
-        setHoldingDataLoadingStatus(true);
         let get = true;
         let api = 'external-portfolio/dashboard';
         let params = null;
 
         try {
             let response = await Service(get, api, params);
-            
+            console.log('External Folio :: ',response);
             if (response.status_code == 200) {
                 setExternalHoldingData(response.data.holdings);
-                setDashboardSummary(response.data.summary)
+                setDashboardSummary(response.data.summary);
+                setPreviousImportDetails({
+                    "external_portfolio_imported": response.data.external_portfolio_imported,
+                    "external_portfolio_imported_on": response.data.external_portfolio_imported_on
+                });
             } else {
                 setExternalHoldingData([]);
                 setDashboardSummary(null);
             }
-            setHoldingDataLoadingStatus(false);
+            setExternalHoldingsStatus(false);
+            setPageLoadingStatus(false); // full screen re-load 
         } catch (err) {
-            setHoldingDataLoadingStatus(false);
+            setExternalHoldingsStatus(false);
         }
     };
 
@@ -318,7 +340,6 @@ export default function Portfolio(props) {
                                             type={1} />
                                     </TouchableOpacity>
                                     <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.marginHorizontal16]} />
-                                    {/* <SectionTitle title={activeName} /> */}
                                 </View>
 
 
@@ -327,7 +348,7 @@ export default function Portfolio(props) {
                                     (dashboardSummary != null) &&
                                     <View style={[Styles.paddingHorizontal16]}>
                                         <InvestmentSummaryCard data={dashboardSummary}
-                                            portfolioType= {selectedId} /> 
+                                            portfolioType= {selectedPortfolioType} /> 
                                     </View>
                                 }
 
@@ -338,9 +359,15 @@ export default function Portfolio(props) {
                                     </View>
                                 }
 
+                                {/* import fund card */}
                                 {
-                                    (activeName ==  'Your Investment') ?
-                                    (selectedId == 1) &&
+                                     (selectedPortfolioType == 2) &&
+                                        <ImportFundCard data= {previousImportDetails}
+                                            onPress={_handleImport} />
+                                }
+
+                                {
+                                    (selectedPortfolioType == 1) ?
                                         <View>
                                             <View style={[Styles.paddingTop24, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                                                 <Text style={[Styles.fontSize16, Styles.poppinsMedium, Styles.lineHeight24, Styles.colorBlack]}>
@@ -399,7 +426,7 @@ export default function Portfolio(props) {
                                             </View>
                                         </View>
                                     :
-                                    <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+                                    <View style={[Styles.paddingHorizontal16]}>
                                         <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
                                             External funds
                                         </Text>
@@ -435,25 +462,35 @@ export default function Portfolio(props) {
                                     </View>
                                 }
 
+                          
                             </ScrollView>
                 }
             </View>
 
+            {/* full page loader when importing external portfolio */}
+            {
+                (loadExternalHoldings == true) &&
+                    <View style={[Styles.positionCenter]}>
+                        <ActivityIndicator color={COLORS.BLUE}
+                            size={CONSTANTS.Width24} />
+                    </View>
+            }
+
             {
                 (holdingsModalVisible == true) &&
-                <HoldingsFilterModal show={holdingsModalVisible}
-                    selectedId={[typeId]}
-                    onClose={() => _closeModal()}
-                    onChangeFilter={_handleChangeFilter} />
+                    <HoldingsFilterModal show={holdingsModalVisible}
+                        selectedId={[typeId]}
+                        onClose={() => _closeModal()}
+                        onChangeFilter={_handleChangeFilter} />
             }
 
             {
                 (portfolioModalVisible == true) &&
-                <PortfolioModal show={portfolioModalVisible}
-                    data= {PORTFOLIO_FILTER}
-                    selectedId= {selectedId}
-                    onClose= {() => _portfolioClose()}
-                    onSelect= {_handleSelection} />
+                    <PortfolioModal show={portfolioModalVisible}
+                        data= {PORTFOLIO_FILTER}
+                        selectedId= {selectedPortfolioType}
+                        onClose= {() => _portfolioClose()}
+                        onSelect= {_handleSelection} />
             }
         </SafeAreaView>
     )

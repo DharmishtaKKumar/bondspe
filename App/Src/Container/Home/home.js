@@ -606,10 +606,11 @@ export default function Home() {
                                 <Calculator type={1} />
                             </View>
 
-                            {/* import fund card */}
+                            {/* import fund card
                             <ImportFundCard
                                 type={1}
                                 onPress={_handleImport} />
+                             */}
 
 
                             {/* welcome modal */}

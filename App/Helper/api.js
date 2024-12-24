@@ -53,7 +53,6 @@ export async function _getProfile(token) {
 
         try {
             let response = await Service(get, api, params, token);
-            console.log('Profile :: ',response)
             if (response.status_code === 200) {
                 Store.dispatch({ type: 'PROFILE', data: response.data });
             };
