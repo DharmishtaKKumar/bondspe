@@ -178,7 +178,7 @@ export default function ExternalFundsModal(props) {
                                     Please enter your PAN number
                                 </Text>
                                 <Text style={[Styles.fontSize12, Styles.poppinsRegular, Styles.lineHeight18, Styles.colorBlack, Styles.alignSelfCenter, Styles.marginRight16]}>
-                                    Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+                                    MFCentral will send a 6 digit OTP to your PAN-Linked Mobile number
                                 </Text>
                             </View>
                         </View>

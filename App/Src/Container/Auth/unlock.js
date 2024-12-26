@@ -36,7 +36,7 @@ export default function Unlock(props) {
     const unlockPinRef = createRef();
     const onlineRef = useRef(true);
     const appState = useRef(AppState.currentState);
-    const { isInternetReachable } = useNetInfo();
+    const { isConnected } = useNetInfo();
 
     // context variable
     const { signIn } = useContext(AuthContext);
@@ -69,18 +69,18 @@ export default function Unlock(props) {
     }, []);
 
     useEffect(() => {
-        console.log('net info from unlock |', isInternetReachable);
-        if (isInternetReachable == false) {
+        console.log('net info from unlock |', isConnected);
+        if (isConnected == false) {
             navigation.navigate('connectivityError', { type: 1 });
         }
-    }, [isInternetReachable]);
+    }, [isConnected]);
 
     // Callback  - check_network_status
     // useEffect(() => {
     //     const unsubscribe = NetInfo.addEventListener(state => {
     //         console.log('state in unlock |', state);
-    //         onlineRef.current = state.isInternetReachable;
-    //         if (state.isInternetReachable == false && appStateVisible == 'active') {
+    //         onlineRef.current = state.isConnected;
+    //         if (state.isConnected == false && appStateVisible == 'active') {
     //             navigation.navigate('connectivityError', { type: 1 });
     //             // setTimeout(() => {
     //             //     if (onlineRef.current == false && appStateVisible == 'active') {

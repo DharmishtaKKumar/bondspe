@@ -41,7 +41,7 @@ export default function Home() {
     // reference variables
     const onlineRef = useRef(true);
     const appState = useRef(AppState.currentState);
-    const { isInternetReachable } = useNetInfo();
+    const { isConnected } = useNetInfo();
 
     // useState variables
     const [apiLoading, setApiLoading] = useState(false);
@@ -96,19 +96,19 @@ export default function Home() {
     }, []);
 
     useEffect(() => {
-        console.log('net info from home |', isInternetReachable);
-        if (isInternetReachable == false) {
+        console.log('net info from home |', isConnected);
+        if (isConnected == false) {
             navigation.navigate('connectivityErrorHome', { type: 3 });
         }
-    }, [isInternetReachable]);
+    }, [isConnected]);
 
     // Callback  - check_network_status
     // useEffect(() => {
     //     Orientation.lockToPortrait();   // lock App orientation to portrait mode 
     //     _handleWelcomeModal();
     //     const unsubscribe = NetInfo.addEventListener(state => {
-    //         onlineRef.current = state.isInternetReachable;
-    //         if (state.isInternetReachable == false && appStateVisible == 'active') {
+    //         onlineRef.current = state.isConnected;
+    //         if (state.isConnected == false && appStateVisible == 'active') {
     //             navigation.navigate('connectivityErrorHome', { type: 3 });
     //             // setTimeout(() => {
     //             //     if (onlineRef.current == false && appStateVisible == 'active') {

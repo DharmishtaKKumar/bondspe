@@ -43,7 +43,7 @@ export default function Login(props) {
     const navigation = useNavigation();
     const onlineRef = useRef(true);
     const appState = useRef(AppState.currentState);
-    const { isInternetReachable } = useNetInfo();
+    const { isConnected } = useNetInfo();
 
     // useState variables
     const [tabSelected, setTabSelected] = useState(0);
@@ -71,11 +71,11 @@ export default function Login(props) {
     }, [isFocused]);
 
     useEffect(() => {
-        console.log('net info from login |', isInternetReachable);
-        if (isInternetReachable == false) {
+        console.log('net info from login |', isConnected);
+        if (isConnected == false) {
             navigation.navigate('connectivityError', { type: 2 });
         }
-    }, [isInternetReachable]);
+    }, [isConnected]);
 
     useEffect(() => {
         const subscription = AppState.addEventListener('change', nextAppState => {
@@ -91,8 +91,8 @@ export default function Login(props) {
     // Callback  - check_network_status
     // useEffect(() => {
     //     const unsubscribe = NetInfo.addEventListener(state => {
-    //         onlineRef.current = state.isInternetReachable;
-    //         if (state.isInternetReachable == false && appStateVisible == 'active') {
+    //         onlineRef.current = state.isConnected;
+    //         if (state.isConnected == false && appStateVisible == 'active') {
     //             navigation.navigate('connectivityError', { type: 2 });
     //             // setTimeout(() => {
     //             //     if (onlineRef.current == false && appStateVisible == 'active') {

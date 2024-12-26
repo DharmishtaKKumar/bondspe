@@ -10,7 +10,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { View, Text, SafeAreaView, ScrollView, FlatList, TouchableOpacity, ActivityIndicator } from "react-native";
 import { useNavigation } from '@react-navigation/native';
-// import { useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 
 //manual imports
 import { Service } from "../../../Service";
@@ -43,7 +43,8 @@ export default function Portfolio(props) {
 
     const renderRef = useRef(true);
     const selectedPortfolioTypeRef = useRef(PORTFOLIO_FILTER[0].id);
-
+    const PROFILE = useSelector((state) => state.Reducer.USER_DATA);
+    
     // useState variables
     const [pageLoading, setPageLoadingStatus] = useState(true);
     const [holdingDataLoading, setHoldingDataLoadingStatus] = useState(false);
@@ -59,9 +60,6 @@ export default function Portfolio(props) {
     const [loadExternalHoldings, setExternalHoldingsStatus] = useState(false);
     const [previousImportDetails, setPreviousImportDetails] = useState({});
 
-    useEffect(()=> {
-        console.log('Selected type ----------------------------------- ',selectedPortfolioType);
-    }, [selectedPortfolioType]);
     //initial call-back on screen called
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -335,6 +333,7 @@ export default function Portfolio(props) {
 
                                 <View>
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        disabled= {PROFILE.phone.country_code != '+91'} // disable if the user is NRI. Since the click is not enabled, it will not show the second option "external funds"
                                         onPress={() => _handleInvestmentFilter(true)}>
                                         <SectionTitle title={activeName}
                                             type={1} />
