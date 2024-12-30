@@ -9,6 +9,7 @@ import React, { Fragment, memo, useEffect, useState, useRef } from "react";
 import { View, Text, TouchableOpacity, FlatList, Platform, Image, ScrollView } from "react-native";
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
+import Toast from "react-native-toast-message";
 
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
 import { CustomHeader, CustomTab } from "../../Components/Header";
@@ -59,11 +60,11 @@ export default function ManageFamily() {
             if (response.status_code == 200) {
                 let family_data = response.data;
                 setData(family_data);
+                setApiLoading(false);
             } else {
                 setData([]);
                 Toast.show({ type: 'failure', text1: response.message });
             }
-            setApiLoading(false);
         } catch (error) {
             setApiLoading(false);
         }

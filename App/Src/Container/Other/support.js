@@ -9,6 +9,7 @@ import React, { Fragment, useState, useEffect, useRef } from "react";
 import { View, Text, ScrollView, FlatList, TouchableOpacity, ActivityIndicator } from "react-native";
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
+import Toast from 'react-native-toast-message';
 
 //manual imports 
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
@@ -113,10 +114,11 @@ export default function Support(props) {
             let response = await Service(get, api, params);
             if (response.status_code == 200) {
                 setQueryList(response.data);
+                setPageLoading(false);
             } else {
                 setQueryList([]);
+                Toast.show({ type: 'failure', text1: response.message });
             }
-            setPageLoading(false);
         } catch (error) {
             console.log('catch');
         }

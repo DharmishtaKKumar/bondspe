@@ -10,6 +10,7 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, Image, TouchableOpacity, ScrollView, FlatList, ActivityIndicator } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from '@react-navigation/native';
+import Toast from 'react-native-toast-message';
 
 // manual import 
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
@@ -82,13 +83,13 @@ export default function InvestedGoalDetail(props) {
             if (response.status_code == 200) {
                 let data = response.data;
                 setGoalSummaryData(data);
+                setPageLoadingStatus(false);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
-            setPageLoadingStatus(false);
 
         } catch (error) {
-            // Toast.show({ type: 'failure', text1: error });
+            Toast.show({ type: 'failure', text1: error });
             setPageLoadingStatus(false);
         }
     };

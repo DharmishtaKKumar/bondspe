@@ -10,6 +10,7 @@ import React, { useState, useEffect } from 'react';
 import { View, SafeAreaView, ScrollView } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import EncryptedStorage from 'react-native-encrypted-storage';
+import Toast from 'react-native-toast-message';
 
 // manual import
 import { CONSTANTS, Styles } from '../../../Theme';
@@ -35,7 +36,7 @@ export default function Goals(props) {
             if (response.status_code == 200) {
                 setGoals(response.data);
             } else {
-
+                Toast.show({ type: 'failure', text1: response.message });
             }
         } catch (err) {
             // console.log('Something went wrong while fetching data. ', err);

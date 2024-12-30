@@ -39,7 +39,7 @@ export default function Unlock(props) {
     const { isConnected } = useNetInfo();
 
     // context variable
-    const { signIn } = useContext(AuthContext);
+    const { signIn, signOut } = useContext(AuthContext);
 
     // useState variables
     const [pin, setPin] = useState('');
@@ -71,7 +71,7 @@ export default function Unlock(props) {
     useEffect(() => {
         console.log('net info from unlock |', isConnected);
         if (isConnected == false) {
-            navigation.navigate('connectivityError', { type: 1 });
+            // navigation.navigate('connectivityError', { type: 1 });
         }
     }, [isConnected]);
 
@@ -226,7 +226,8 @@ export default function Unlock(props) {
                 Store.dispatch({ type: 'SIGN_IN', payload: null });
                 Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: null });
                 Store.dispatch({ type: 'PROFILE', data: {} });
-                _forceLogin()
+                // _forceLogin();
+                signOut();
             }
             setLoading(false);
         } catch (err) {

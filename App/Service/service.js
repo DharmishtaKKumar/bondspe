@@ -2,21 +2,34 @@
  *   File : service.js
  *   Author URI : https://evoqins.com
  *   Description : Global function for API
- *   Integrations : axios
+ *   Integrations : axios, @react-native-community/netinfo
  *   Version : v1.1
  */
 
 import Config from 'react-native-config';
 import axios from 'axios';
+import { fetch } from "@react-native-community/netinfo";
 
 import { Store } from '../Store';
 
 var Service = async function (isGet, api, params, auth_token) {
+
+    let netInfo = await fetch();
+    if (netInfo.isConnected == false) {
+        console.log('isConnected |', netInfo.isConnected);
+        return {
+            'status_code': 400,
+            'status': 'error',
+            'message': 'No internet',
+            'data': null
+        }
+    }
+
     if (auth_token == undefined) {
         auth_token = Store.getState().Reducer.USER_TOKEN;
     }
     // console.log('auth_token >>', auth_token);
-    
+
     try {
         var API_URL = Config.API_URL_AUTH + api;
         if (isGet) {  // get request
@@ -27,11 +40,11 @@ var Service = async function (isGet, api, params, auth_token) {
                 }
             })
                 .then(function (response) {
-                   
+
                     return (response.data)
                 })
                 .catch(function (error) {
-                
+
                     if (error.response.status === 400) {
                         return (error.response.data);
                     } else if (error.response.status === 401) {
@@ -70,7 +83,7 @@ var Service = async function (isGet, api, params, auth_token) {
                     'Content-Type': 'application/json',
                 }
             })
-                .then(function (response) { 
+                .then(function (response) {
                     return (response.data);
                 }).catch(function (error) {
                     // console.log('auth_token >>', error);
@@ -81,7 +94,7 @@ var Service = async function (isGet, api, params, auth_token) {
                         return (error.response.data);
                     } else if (error.response.status === 422) {
                         // sign out code goes here
-                        return (error.response.data); 
+                        return (error.response.data);
                     } else if (error.response.status === 504) {
                         // sign out code goes here
                         return {
@@ -98,7 +111,7 @@ var Service = async function (isGet, api, params, auth_token) {
                         }
                     } else {
                         // request not found
-                        console.log( "error", error, API_URL)
+                        console.log("error", error, API_URL)
                         return {
                             'status': 'error',
                             'message': 'Unable to connect with server now',

@@ -110,14 +110,13 @@ export default function BasketDetail(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            console.log('Response :: ',response.data.returns_text)
+            console.log('Response :: ',response.data)
             if (response.status_code == 200) {
                 setBasketData(response.data);
                 setApiLoading(false);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
-            setApiLoading(false);
         } catch (error) {
             Toast.show({ type: 'failure', text1: error });
         }

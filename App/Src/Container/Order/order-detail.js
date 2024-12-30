@@ -8,6 +8,7 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, Image, FlatList, ScrollView, TouchableOpacity, ActivityIndicator, SafeAreaView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import Toast from 'react-native-toast-message';
 
 //manual imports
 import { Service } from "../../../Service";
@@ -71,12 +72,10 @@ export default function OrderDetail(props) {
 
                 setPageLoadingStatus(false);
             } else if (response.status_code == 400) {
-                // Toast.show({ type: 'failure', text1: response.message });
-                setPageLoadingStatus(false);
+                Toast.show({ type: 'failure', text1: response.message });
             }
         } catch (error) {
-            // console.log('api error || order/detail');
-            setPageLoadingStatus(false);
+            console.log('api error || order/detail');
         }
     };
 

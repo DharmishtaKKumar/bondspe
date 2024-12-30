@@ -68,13 +68,11 @@ export default function Profile(props) {
 
                 // update variables
                 setProfileData(data);
-
+                setPageLoadingStatus(false);
             } else {
                 // response fail with 400, 401, etc
                 console.log('failed !!!', response.message);
             };
-
-            setPageLoadingStatus(false);
         } catch (error) {
             // console.log('error_in_'+api, {error});
             setPageLoadingStatus(false);

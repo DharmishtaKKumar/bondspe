@@ -82,11 +82,8 @@ export default function InvestedGoalDetail(props) {
                 let data = response.data;
                 console.log('data....', data);
                 setGoalSummaryData(data);
-                setPageLoadingStatus(false);
-            } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
-
         } catch (error) {
             // setPageLoadingStatus(false);
         }

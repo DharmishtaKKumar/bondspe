@@ -98,7 +98,7 @@ export default function Home() {
     useEffect(() => {
         console.log('net info from home |', isConnected);
         if (isConnected == false) {
-            navigation.navigate('connectivityErrorHome', { type: 3 });
+            // navigation.navigate('connectivityErrorHome', { type: 3 });
         }
     }, [isConnected]);
 
@@ -261,15 +261,13 @@ export default function Home() {
                     type: 'NOTIFICATION',
                     payload: data.notification_count
                 });
-
+                setPageLoadingStatus(false);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             };
-            setPageLoadingStatus(false);
-
         } catch (error) {
-            Toast.show({ type: 'failure', text1: error });
-            setPageLoadingStatus(false);
+            // Toast.show({ type: 'failure', text1: error });
+            // setPageLoadingStatus(false);
         }
     };
 

@@ -526,8 +526,10 @@ export default function InvestmentSummary(props) {
                         setSipDate(sip_date_array[0]);
                     }
                 }
+                setPageLoadingStatus(false);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
             }
-            setPageLoadingStatus(false);
         } catch (error) {
             setPageLoadingStatus(false);
         }
@@ -576,8 +578,10 @@ export default function InvestmentSummary(props) {
                         setSipDate(sip_date_array[0]);
                     }
                 }
+                setPageLoadingStatus(false);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
             }
-            setPageLoadingStatus(false);
         } catch (error) {
             setPageLoadingStatus(false);
         }
@@ -645,9 +649,9 @@ export default function InvestmentSummary(props) {
                 // setMinSipValue(data.min_investment.sip);
                 // setSipDatesAllowed(sip_date_array);
                 setPageLoadingStatus(false);
-
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
             }
-            setPageLoadingStatus(false);
         } catch (error) {
             setPageLoadingStatus(false);
         }

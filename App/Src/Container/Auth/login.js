@@ -6,7 +6,7 @@
 */
 
 import React, { useState, useEffect, useRef } from 'react';
-import { View,AppState, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform, Linking } from 'react-native';
+import { View, AppState, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform, Linking } from 'react-native';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import SafeAreaView from 'react-native-safe-area-view';
 import SplashScreen from 'react-native-splash-screen';
@@ -21,6 +21,7 @@ import { CustomTextInput, PhoneInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { toastConfig } from "../../../Navigator/route";
 import LinearGradient from 'react-native-linear-gradient';
+import { Store } from '../../../Store';
 
 // tabs data
 const TABS = [
@@ -53,9 +54,9 @@ export default function Login(props) {
     const [email, setEmail] = useState(props.route.params?.email ? props.route.params?.email : '');
     const [emailError, setEmailError] = useState('');
     const [focusId, setFocusId] = useState('');
-    const [apiLoading, setApiLoading] = useState(false); 
+    const [apiLoading, setApiLoading] = useState(false);
     const [appStateVisible, setAppStateVisible] = useState(appState.current);
-    
+
     // hide splashScreen 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -71,22 +72,22 @@ export default function Login(props) {
     }, [isFocused]);
 
     useEffect(() => {
-        console.log('net info from login |', isConnected);
-        if (isConnected == false) {
-            navigation.navigate('connectivityError', { type: 2 });
-        }
+        // console.log('net info from login |', isConnected);
+        // if (isConnected == false) {
+        //     navigation.navigate('connectivityError', { type: 2 });
+        // }
     }, [isConnected]);
 
     useEffect(() => {
         const subscription = AppState.addEventListener('change', nextAppState => {
-          appState.current = nextAppState;
-          setAppStateVisible(appState.current);
+            appState.current = nextAppState;
+            setAppStateVisible(appState.current);
         });
-    
+
         return () => {
-          subscription.remove();
+            subscription.remove();
         };
-      }, []);
+    }, []);
 
     // Callback  - check_network_status
     // useEffect(() => {
@@ -103,7 +104,7 @@ export default function Login(props) {
     //     });
     //     return unsubscribe;
     // }, []);
-    
+
 
     // clear phone error and handle get otp
     useEffect(() => {
@@ -215,7 +216,6 @@ export default function Login(props) {
                 }
                 navigation.navigate('verifyotp', params);
             } else {
-             
 
                 //  mobile number is not registered on Indexfund, navigate to sigUp flow
                 if (response.status_code == 400 && response?.data?.flow == 'SIGNUP') {

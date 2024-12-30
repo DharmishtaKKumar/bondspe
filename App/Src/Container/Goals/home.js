@@ -174,19 +174,15 @@ export default function HomeGoal(props) {
                     setMinTenure(data.admin_configured.meta_data.tenure.min);
                     setMaxTenure(data.admin_configured.meta_data.tenure.max);
                 }
-
                 setTimeout(() => {
                     setPageLoading(false);
                 }, 1000);
 
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
-                setPageLoading(false);
             }
-
         } catch (err) {
-            // console.log('Something went wrong while fetching data. ', err);
-            setPageLoading(false);
+            console.log('Something went wrong while fetching data. ', err);
         }
     }
 

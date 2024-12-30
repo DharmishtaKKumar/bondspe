@@ -308,8 +308,10 @@ function FundDetail(props) {
                     setLumpsum(response.data.min_investment?.min_invest);
 
                 }
+                setScreenLoading(false);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
             }
-            setScreenLoading(false);
         } catch (error) {
             setScreenLoading(false);
             // console.log('api error', error);

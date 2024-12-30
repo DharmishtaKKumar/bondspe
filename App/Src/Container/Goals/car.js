@@ -177,11 +177,9 @@ export default function CarGoal(props) {
                 }, 1000);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
-                setPageLoading(false);
             }
         } catch (err) {
-            // console.log('Something went wrong while fetching data. ', err);
-            setPageLoading(false);
+            console.log('Something went wrong while fetching data. ', err);
         }
     }
 

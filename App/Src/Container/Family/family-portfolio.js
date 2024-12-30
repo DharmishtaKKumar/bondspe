@@ -355,12 +355,12 @@ export default function FamilyPortfolio(props) {
             console.log('response ====> ', JSON.stringify(response.data), params);
             if (response.status_code == 200) {
                 setPortfolioData(response.data);
+                setScreenLoading(false);
+                setHoldingLoading(false);
             } else {
                 setPortfolioData([]);
                 Toast.show({ type: 'failure', text1: response.message });
             }
-            setScreenLoading(false);
-            setHoldingLoading(false);
         } catch (error) {
             // console.log('api error')
         }
@@ -378,10 +378,10 @@ export default function FamilyPortfolio(props) {
             let response = await Service(is_get, api, params);
             if (response.status_code == 200) {
                 setProfileData(response.data);
+                setProfileLoading(false);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
-            setProfileLoading(false);
         } catch (error) {
             // console.log('api error')
         }

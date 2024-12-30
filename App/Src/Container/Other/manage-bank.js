@@ -10,6 +10,7 @@ import React, { useState, useEffect } from 'react';
 import { Text, View, TouchableOpacity, ScrollView } from 'react-native';
 import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from '@react-navigation/native';
+import Toast from 'react-native-toast-message';
 
 //manual imports
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
@@ -41,8 +42,12 @@ export default function ManageBank(props) {
     const _getBankData = async () => {
         setScreenLoading(true);
         let user_back_detail = await _getProfile();
-        setData(user_back_detail.data.bank);
-        setScreenLoading(false);
+        if (user_back_detail.status_code == 200) {
+            setData(user_back_detail.data.bank);
+            setScreenLoading(false);
+        } else {
+            Toast.show({ type: 'failure', text1: user_back_detail.message });
+        }
     }
 
     // handle edit

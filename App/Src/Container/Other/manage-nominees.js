@@ -98,15 +98,19 @@ export default function ManageNominee(props) {
     const _getNominee = async () => {
         setScreenLoading(true);
         const profile = await _getProfile();
-        await _getSignupProgress();
-        let nominee_data = profile.data.nominee;
-        if (nominee_data.length == 0) {
-            setNomineeOption(2);
+        if (profile.status_code == 200) {
+            await _getSignupProgress();
+            let nominee_data = profile.data.nominee;
+            if (nominee_data.length == 0) {
+                setNomineeOption(2);
+            } else {
+                setNomineeOption(1);
+                setNomineeData(nominee_data);
+            }
+            setScreenLoading(false);
         } else {
-            setNomineeOption(1);
-            setNomineeData(nominee_data);
+            Toast.show({ type: 'failure', text1: profile.message });
         }
-        setScreenLoading(false);
     }
 
     //handling the otp modal

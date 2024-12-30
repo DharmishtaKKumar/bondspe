@@ -136,7 +136,7 @@ export default function PersonalFinance() {
 
         try {
             let response = await Service(get, api, params);
-            console.log('REsponse :: ',JSON.stringify(response))
+            console.log('REsponse :: ', JSON.stringify(response))
 
             if (response.status_code == 200) {
                 let data = response.data;
@@ -196,13 +196,9 @@ export default function PersonalFinance() {
             } else {
                 // response fail with 400, 401, etc
                 Toast.show({ type: 'failure', text1: response.message });
-                setPageLoadingStatus(false);
             };
-
-
         } catch (error) {
-            // console.log('error_in_'+api, {error});
-            setPageLoadingStatus(false);
+            console.log('error_in_' + api, { error });
         }
     };
 
@@ -265,96 +261,94 @@ export default function PersonalFinance() {
                                 size={CONSTANTS.Width24} />
                         </View>
                         :
-                        <ScrollView bounces={false}
-                            overScrollMode={'never'}
-                            keyboardShouldPersistTaps={'always'}
-                            contentContainerStyle={Styles.flexGrowOne}
-                            style={[Styles.flexOne]}
-                            showsVerticalScrollIndicator={false}>
+                        <View style={[Styles.flexGrowOne]}>
+                            <ScrollView bounces={false}
+                                overScrollMode={'never'}
+                                keyboardShouldPersistTaps={'always'}
+                                contentContainerStyle={Styles.flexGrowOne}
+                                style={[Styles.flexOne]}
+                                showsVerticalScrollIndicator={false}>
 
-                            {/* step progress card */}
-                            <View style={[Styles.paddingHorizontal16, Styles.marginTop12]}>
-                                <KYCStepProgressCard totalStep={3}
-                                    currentStep={1} />
-                            </View>
+                                {/* step progress card */}
+                                <View style={[Styles.paddingHorizontal16, Styles.marginTop12]}>
+                                    <KYCStepProgressCard totalStep={3}
+                                        currentStep={1} />
+                                </View>
 
-                            {/* title - quiz category_name */}
-                            <SectionTitle style={[Styles.marginTop16, Styles.marginBottom8]}
-                                title={questionData[0].name} />
+                                {/* title - quiz category_name */}
+                                <SectionTitle style={[Styles.marginTop16, Styles.marginBottom8]}
+                                    title={questionData[0].name} />
 
-                            {
-                                questionData[0].questions.map((item, index) => {
-                                    console.log('item ===.', item);
-                                    let serial_no = index + 1;
-                                    let selected_item = -1;
-                                    let selected_index = selectedAnswers.findIndex((selected_item) => selected_item?.question_id == item?.question_id);
-                                    if (selected_index != -1) {
-                                        selected_item = selectedAnswers[selected_index].answer_id;
-                                    }
-                                    return (
-                                        <View>
-                                            <RadioGroup hasPrefix={true}
-                                                prefixValue={serial_no + '. '}
-                                                label={item.question}
-                                                data={(item.question_type == 2) ? OUTSTANDING_RADIO_DATA : item.answers}
-                                                type={item.question_id}
-                                                marginTop={1}
-                                                numColumns={2}
-                                                itemLabel={(item.question_type != 2) && 'answer'}
-                                                itemid={(item.question_type != 2) && 'answer_id'}
-                                                selectedItem={selected_item}
-                                                wrapperStyle={[Styles.marginTop4]}
-                                                itemStyle={[Styles.marginTop8, Styles.marginBottom8, Styles.Width134]}
-                                                textStyle={[Styles.interMedium]}
-                                                onSelectItem={_handleSelectAnswers} />
+                                {
+                                    questionData[0].questions.map((item, index) => {
+                                        console.log('item ===.', item);
+                                        let serial_no = index + 1;
+                                        let selected_item = -1;
+                                        let selected_index = selectedAnswers.findIndex((selected_item) => selected_item?.question_id == item?.question_id);
+                                        if (selected_index != -1) {
+                                            selected_item = selectedAnswers[selected_index].answer_id;
+                                        }
+                                        return (
+                                            <View>
+                                                <RadioGroup hasPrefix={true}
+                                                    prefixValue={serial_no + '. '}
+                                                    label={item.question}
+                                                    data={(item.question_type == 2) ? OUTSTANDING_RADIO_DATA : item.answers}
+                                                    type={item.question_id}
+                                                    marginTop={1}
+                                                    numColumns={2}
+                                                    itemLabel={(item.question_type != 2) && 'answer'}
+                                                    itemid={(item.question_type != 2) && 'answer_id'}
+                                                    selectedItem={selected_item}
+                                                    wrapperStyle={[Styles.marginTop4]}
+                                                    itemStyle={[Styles.marginTop8, Styles.marginBottom8, Styles.Width134]}
+                                                    textStyle={[Styles.interMedium]}
+                                                    onSelectItem={_handleSelectAnswers} />
 
-                                            {
-                                                (emergencyFundStatus && item.question_type == 2) &&
-                                                <View style={[Styles.flexOne, Styles.marginHorizontal16, Styles.borderRadius16, Styles.padding16, Styles.marginTop16, Styles.center, Styles.backgroundColorSmokeWhite]}>
+                                                {
+                                                    (emergencyFundStatus && item.question_type == 2) &&
+                                                    <View style={[Styles.flexOne, Styles.marginHorizontal16, Styles.borderRadius16, Styles.padding16, Styles.marginTop16, Styles.center, Styles.backgroundColorSmokeWhite]}>
 
-                                                    <View style={[Styles.fullWidth, Styles.row, Styles.spaceBetween]}>
-                                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack]}>
-                                                            Time period
-                                                        </Text>
-                                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                                            {emergencyTimePeriod ? emergencyTimePeriod : item.config.min_max.default} {emergencyTimePeriod === 1 ? 'Month' : 'Months'}
-                                                        </Text>
+                                                        <View style={[Styles.fullWidth, Styles.row, Styles.spaceBetween]}>
+                                                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.colorBlack]}>
+                                                                Time period
+                                                            </Text>
+                                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
+                                                                {emergencyTimePeriod ? emergencyTimePeriod : item.config.min_max.default} {emergencyTimePeriod === 1 ? 'Month' : 'Months'}
+                                                            </Text>
+                                                        </View>
+
+                                                        <CustomerSlider
+                                                            min={item.config.min_max.min}
+                                                            max={item.config.min_max.max}
+                                                            values={[Number(item.config.min_max.default)]}
+                                                            // type={1}
+                                                            extraFrontLine={true}
+                                                            sliderLength={CONSTANTS.Width298}
+                                                            showMinMaxLabel={true}
+                                                            minSuffices={` ${item.config.singular_postfix}`}
+                                                            maxSuffices={` ${item.config.plural_postfix}`}
+                                                            step={1}
+                                                            onValuesChange={(value) => _handleSlider(value, item.question_id, item.config.min_max.config)}
+                                                            onValueVaries={(value) => _handleChangeValue(value)} />
                                                     </View>
+                                                }
+                                            </View>
+                                        )
+                                    })
+                                }
+                            </ScrollView>
 
-                                                    <CustomerSlider
-                                                        min={item.config.min_max.min}
-                                                        max={item.config.min_max.max}
-                                                        values={[Number(item.config.min_max.default)]}
-                                                        // type={1}
-                                                        extraFrontLine={true}
-                                                        sliderLength={CONSTANTS.Width298}
-                                                        showMinMaxLabel={true}
-                                                        minSuffices={` ${item.config.singular_postfix}`}
-                                                        maxSuffices={` ${item.config.plural_postfix}`}
-                                                        step={1}
-                                                        onValuesChange={(value) => _handleSlider(value, item.question_id, item.config.min_max.config)}
-                                                        onValueVaries={(value) => _handleChangeValue(value)} />
-                                                </View>
-                                            }
-                                        </View>
-                                    )
-
-                                })
-                            }
-
-                        </ScrollView>
+                            {/* save button */}
+                            <View style={[Styles.marginBottom24, Styles.marginHorizontal16, Styles.marginTop24]}>
+                                <PrimaryButton label={"Save & continue"}
+                                    loading={apiLoading}
+                                    isDisabled={false}
+                                    onPress={_handleContinue} />
+                            </View>
+                        </View>
                 }
-
-                {/* save button */}
-                <View style={[Styles.marginBottom24, Styles.marginHorizontal16, Styles.marginTop24]}>
-                    <PrimaryButton label={"Save & continue"}
-                        loading={apiLoading}
-                        isDisabled={false}
-                        onPress={_handleContinue} />
-                </View>
-
             </KeyboardAvoidingView>
-
         </SafeAreaView>
     )
 }
