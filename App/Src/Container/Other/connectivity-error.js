@@ -23,7 +23,7 @@ export default function ConnectivityError(props) {
 
     // context variable
     const { unlock, signOut } = useContext(AuthContext);
-    const { isInternetReachable } = useNetInfo();
+    const { isConnected } = useNetInfo();
 
     // useState variable
     const [loading, setLoading] = useState(false);
@@ -32,17 +32,17 @@ export default function ConnectivityError(props) {
     const [type, setType] = useState(props.route.params.type);
 
     useEffect(() => {
-        console.log('net info from connectivity error |', isInternetReachable);
-        if (isInternetReachable == true) {
-            setIsNetwork(isInternetReachable);
+        console.log('net info from connectivity error |', isConnected);
+        if (isConnected == true) {
+            setIsNetwork(isConnected);
         }
-    }, [isInternetReachable]);
+    }, [isConnected]);
 
     // useEffect(() => {
     //     console.log('entered error');
     //     const unsubscribe = NetInfo.addEventListener(state => {
     //         console.log('state in connectivity error |', state);
-    //         if (state.isInternetReachable == true) {
+    //         if (state.isConnected == true) {
     //             setIsNetwork(state.isConnected);
     //         }
     //     });

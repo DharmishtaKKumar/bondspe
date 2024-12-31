@@ -91,8 +91,8 @@ export default function Login(props) {
     // Callback  - check_network_status
     // useEffect(() => {
     //     const unsubscribe = NetInfo.addEventListener(state => {
-    //         onlineRef.current = state.isConnected;
-    //         if (state.isConnected == false && appStateVisible == 'active') {
+    //         onlineRef.current = state.isInternetReachable;
+    //         if (state.isInternetReachable == false && appStateVisible == 'active') {
     //             navigation.navigate('connectivityError', { type: 2 });
     //             // setTimeout(() => {
     //             //     if (onlineRef.current == false && appStateVisible == 'active') {
