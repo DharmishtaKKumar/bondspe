@@ -37,7 +37,7 @@
   return [[RCTBundleURLProvider sharedSettings] jsBundleURLForBundleRoot:@"index"];
 #else
   return [CodePush bundleURL]; 
-  // [[NSBundle mainBundle] URLForResource:@”main” withExtension:@”jsbundle”] Replace with [CodePush bundleURL];
+  // return [[NSBundle mainBundle] URLForResource:@"main" withExtension:@"jsbundle"];
 #endif
 }
 
