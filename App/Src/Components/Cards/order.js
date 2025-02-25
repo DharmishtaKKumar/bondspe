@@ -6,7 +6,7 @@
     Version:V1.1
 */
 
-import React, { useState, memo } from "react";
+import React, { useState, memo, useEffect } from "react";
 import { View, Text, Image, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
@@ -21,11 +21,21 @@ function OrderCard(props) {
 
     //useState variables
     const [data, setData] = useState(props.data);
+    const [isSwitchFund, setIsSwitchFund] = useState(false);
+
+    useEffect(() => {
+        if (props.data.switch_in) {
+            setIsSwitchFund(true)
+        } else {
+            setIsSwitchFund(false);
+        }
+    }, [props.data]);
 
     //handle order detail navigation
     const _handleNavigation = () => {
         navigation.navigate('orderDetail', {
-            data: data
+            data: data,
+            is_switch_fund: isSwitchFund
         })
     }
 
@@ -85,7 +95,7 @@ function OrderCard(props) {
 
         <View style={[Styles.paddingHorizontal16]}>
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                disabled={props.icon != true}
+                disabled={(isSwitchFund == false) ? props.icon != true : isSwitchFund == false}
                 hitSlop={CONSTANTS.normalHitSlop}
                 onPress={() => _handleNavigation()}>
 
@@ -107,7 +117,7 @@ function OrderCard(props) {
                         </View>
 
                         {   // for Goal related orders
-                            (props.icon == true) &&  // data.icon will be 'null' for Fund related order
+                            (props.icon == true || isSwitchFund == true) &&  // data.icon will be 'null' for Fund related order
                             <Icon name={'child-arrow'}
                                 size={CONSTANTS.Width24}
                                 style={[Styles.colorBlack, Styles.transForm270, Styles.marginLeft16]} />
@@ -154,12 +164,16 @@ function OrderCard(props) {
 
 
                     {/* line */}
-                    < View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16]} />
+                    <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.paddingTop16]} />
 
                     <View style={[Styles.spaceBetween, Styles.row, Styles.padding16]}>
-                        <Details title={'Payment status'}
-                            status={data.payment_status}
-                            type={2} />
+                        {
+                            (data.type != "Switch") &&
+                            <Details title={'Payment status'}
+                                status={data.payment_status}
+                                type={2} />
+                        }
+
                         <Details title={'Order status'}
                             status={data.order_status}
                             type={2} />

@@ -780,7 +780,6 @@ function SingIn() {
     )
 }
 
-
 export default function App() {
     Sentry.init({
         dsn: "https://989e3178b9dcef3bdbc6c0f53eeb3bcd@o302461.ingest.sentry.io/4506578570510336",

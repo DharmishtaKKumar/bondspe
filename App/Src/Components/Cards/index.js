@@ -28,9 +28,10 @@ import ImportFundCard from "./import-fund";
 import FundAllocationCard from './fund-allocation';
 import InvestmentDetailCard from "./investment-detail";
 import FamilyCard from "./family";
+import SwitchOrderDetail from "./switch-order-detail";
 
 export {
     FundCard, GoalCard, MfCard, FundCategoryCard, KYCCard, KYCStatusCard, InvestmentSummaryCard, KYCStepProgressCard, RateCard,
     PortfolioCard, ExecutedSIPCard, InvestedSipCard, CancelledSIPCard, OrderCard, FundOrderCard, NotificationCard, TicketCard,
-    ExternalFundCard, ImportFundCard, FundAllocationCard,InvestmentDetailCard, FamilyCard
+    ExternalFundCard, ImportFundCard, FundAllocationCard,InvestmentDetailCard, FamilyCard, SwitchOrderDetail
 }
