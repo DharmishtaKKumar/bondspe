@@ -333,7 +333,7 @@ export default function Portfolio(props) {
 
                                 <View>
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        disabled= {PROFILE.phone.country_code != '+91'} // disable if the user is NRI. Since the click is not enabled, it will not show the second option "external funds"
+                                        // disabled= {PROFILE.phone.country_code != '+91'} // disable if the user is NRI. Since the click is not enabled, it will not show the second option "external funds"
                                         onPress={() => _handleInvestmentFilter(true)}>
                                         <SectionTitle title={activeName}
                                             type={1} />
