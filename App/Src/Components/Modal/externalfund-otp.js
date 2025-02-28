@@ -36,7 +36,7 @@ export default function ExternalFundOtp(props) {
 
     // keyboard event listener
     useEffect(() => {
-        setSecond(30); 
+        setSecond(30);
         const keyboardWillShowListener = Keyboard.addListener("keyboardDidShow", (e) => {
             setKeyboardOffsetHeight(e.endCoordinates.height);
         });
@@ -50,7 +50,7 @@ export default function ExternalFundOtp(props) {
             keyboardWillShowListener.remove();
         };
     }, []);
-    
+
 
     //setting initial client data
     useEffect(() => {
@@ -110,7 +110,6 @@ export default function ExternalFundOtp(props) {
 
     // API - mf-services/cas/initiate
     async function _serviceCasInitiate() {
-        console.log('CASSignature :: ',CASSignature)
         let get = false;
         let api = 'mf-services/cas/consent';
         let token = null;
@@ -121,22 +120,21 @@ export default function ExternalFundOtp(props) {
             user_subject_reference: CASSignature.user_subject_reference,
             client_ref_no: CASSignature.client_ref_no
         };
-
         try {
             let response = await Service(get, api, params, token);
-            console.log('response CAS Consent', response, params)
+            console.log(api, 'response', response, params)
             if (response.status_code == 200) {
-                setTimeout(()=> {
+                setTimeout(() => {
                     _getStatement();
                     setApiLoading(true);
                 }, 15000);
-                
+
             } else {
-                
+
                 Toast.show({ type: 'failure', text1: response.message });
                 setApiLoading(false);
             }
-            
+
         } catch (error) {
             console.log('api error', error);
         }
@@ -151,10 +149,9 @@ export default function ExternalFundOtp(props) {
             req_id: CASSignature.req_id,
             client_ref_no: CASSignature.client_ref_no
         };
-
         try {
             let response = await Service(get, api, params, token);
-            console.log('get statement response', response);
+            console.log(api, 'get statement response', response);
             if (response.status_code == 200) {
                 setApiLoading(false);
                 props.onNextStep(); // show success modal
@@ -246,12 +243,12 @@ export default function ExternalFundOtp(props) {
                                 pinInvalid={invalidOtp} />
 
                             <View style={[Styles.row]}>
-                                    {
-                                        (second > 0) &&
-                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
-                                                Time remaining {second}{(second > 1) ? ' seconds' : ' second'}
-                                            </Text>
-                                    }
+                                {
+                                    (second > 0) &&
+                                    <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight24, Styles.colorBlack]}>
+                                        Time remaining {second}{(second > 1) ? ' seconds' : ' second'}
+                                    </Text>
+                                }
 
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                     disabled={second > 0}
@@ -280,28 +277,28 @@ export default function ExternalFundOtp(props) {
                                     label={"Confirm"}
                                     loading={apiLoading}
                                     isDisabled={false}
-                                    onPress={_handleConfirm}/>
+                                    onPress={_handleConfirm} />
                             </View>
                         </View>
 
                     </View>
                 </View>
 
-           
+
             </KeyboardAvoidingView>
 
-          {/* full page loader when importing external portfolio */}
-          {
+            {/* full page loader when importing external portfolio */}
+            {
                 (apiLoading == true) &&
-                    <View style={[Styles.positionCenter]}>
-                        <ActivityIndicator color={COLORS.BLUE}
-                            size={CONSTANTS.Width24} />
-                        <View style= {[Styles.paddingTop12]}>
-                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
-                                Fetching your investments from MFCentral       
-                            </Text>
-                        </View>
+                <View style={[Styles.positionCenter]}>
+                    <ActivityIndicator color={COLORS.BLUE}
+                        size={CONSTANTS.Width24} />
+                    <View style={[Styles.paddingTop12]}>
+                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight16, Styles.colorBlue]}>
+                            Fetching your investments from MFCentral
+                        </Text>
                     </View>
+                </View>
             }
             <Toast position='bottom'
                 bottomOffset={20}

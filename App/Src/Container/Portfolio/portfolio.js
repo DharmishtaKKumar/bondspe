@@ -44,7 +44,7 @@ export default function Portfolio(props) {
     const renderRef = useRef(true);
     const selectedPortfolioTypeRef = useRef(PORTFOLIO_FILTER[0].id);
     const PROFILE = useSelector((state) => state.Reducer.USER_DATA);
-    
+
     // useState variables
     const [pageLoading, setPageLoadingStatus] = useState(true);
     const [holdingDataLoading, setHoldingDataLoadingStatus] = useState(false);
@@ -67,13 +67,13 @@ export default function Portfolio(props) {
             // setTypeId(null);
             _getProfile();   // update the profile data
             if (Store.getState().Reducer.USER_TOKEN != null) {
-                console.log('selectedId :: ',selectedPortfolioType);
+                console.log('selectedId :: ', selectedPortfolioType);
                 if (selectedPortfolioTypeRef.current == 1) {
                     _getDashboard();
                 } else {
                     _getExternalHoldings();
                 }
-            } 
+            }
         })
         return subscribe;
     }, [navigation]);
@@ -84,7 +84,7 @@ export default function Portfolio(props) {
         _getHoldingData(typeId);
     }, [typeId]);
 
-    useEffect(()=> {
+    useEffect(() => {
         if (renderRef.current == false) {
             setExternalHoldingsStatus(true);
             if (selectedPortfolioType == 1) {
@@ -138,7 +138,10 @@ export default function Portfolio(props) {
 
     // open external fund import
     const _handleImport = () => {
-        navigation.navigate('external-portfolio', );
+        navigation.navigate('external-portfolio', {
+            portfolio_imported: previousImportDetails.external_portfolio_imported
+        }
+        );
     }
 
     // API - Get Dashboard details
@@ -149,7 +152,7 @@ export default function Portfolio(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log("Response :: ",api, response)
+            console.log("Response :: ", api, response)
             if (response.status_code == 200) {
                 _getHoldingData(typeId);
                 let data = response.data;
@@ -170,7 +173,7 @@ export default function Portfolio(props) {
     // API - Dashboard Holdings
     async function _getHoldingData(type) {
         setExternalHoldingsStatus(true);
-        
+
         let get = false;
         let api = 'dashboard/holdings';
         let params = {
@@ -179,7 +182,7 @@ export default function Portfolio(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('Holdings data :: ',response)
+            console.log(api, 'Holdings data :: ', response)
             if (response.status_code == 200) {
                 let data = response.data;
                 setInternalHoldingData(data)
@@ -200,7 +203,7 @@ export default function Portfolio(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log('External Folio :: ',response);
+            console.log(api, 'External Folio :: ', response, params);
             if (response.status_code == 200) {
                 setExternalHoldingData(response.data.holdings);
                 setDashboardSummary(response.data.summary);
@@ -324,106 +327,106 @@ export default function Portfolio(props) {
                                 size={CONSTANTS.Width24} />
                         </View>
                         :
-                      
-                            <ScrollView bounces={false}
-                                overScrollMode={'never'}
-                                keyboardShouldPersistTaps={'always'}
-                                contentContainerStyle={Styles.flexGrowOne}
-                                showsVerticalScrollIndicator={false}>
 
-                                <View>
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        disabled= {PROFILE.phone.country_code != '+91'} // disable if the user is NRI. Since the click is not enabled, it will not show the second option "external funds"
-                                        onPress={() => _handleInvestmentFilter(true)}>
-                                        <SectionTitle title={activeName}
-                                            type={1} />
-                                    </TouchableOpacity>
-                                    <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.marginHorizontal16]} />
+                        <ScrollView bounces={false}
+                            overScrollMode={'never'}
+                            keyboardShouldPersistTaps={'always'}
+                            contentContainerStyle={Styles.flexGrowOne}
+                            showsVerticalScrollIndicator={false}>
+
+                            <View>
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    disabled={PROFILE.phone.country_code != '+91'} // disable if the user is NRI. Since the click is not enabled, it will not show the second option "external funds"
+                                    onPress={() => _handleInvestmentFilter(true)}>
+                                    <SectionTitle title={activeName}
+                                        type={1} />
+                                </TouchableOpacity>
+                                <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.marginHorizontal16]} />
+                            </View>
+
+
+                            {/* investment summary card */}
+                            {
+                                (dashboardSummary != null) &&
+                                <View style={[Styles.paddingHorizontal16]}>
+                                    <InvestmentSummaryCard data={dashboardSummary}
+                                        portfolioType={selectedPortfolioType} />
                                 </View>
+                            }
 
+                            {
+                                ((dashboardSummary != null) && (dashboardSummary.processing_amount != undefined) && (dashboardSummary.processing_amount?.total > 0)) &&
+                                <View>
+                                    <ProcessingCard data={dashboardSummary.processing_amount} />
+                                </View>
+                            }
 
-                                {/* investment summary card */}
-                                {
-                                    (dashboardSummary != null) &&
-                                    <View style={[Styles.paddingHorizontal16]}>
-                                        <InvestmentSummaryCard data={dashboardSummary}
-                                            portfolioType= {selectedPortfolioType} /> 
-                                    </View>
-                                }
+                            {/* import fund card */}
+                            {
+                                (selectedPortfolioType == 2) &&
+                                <ImportFundCard data={previousImportDetails}
+                                    onPress={_handleImport} />
+                            }
 
-                                {
-                                    ((dashboardSummary != null) && (dashboardSummary.processing_amount != undefined) && (dashboardSummary.processing_amount?.total > 0)) &&
+                            {
+                                (selectedPortfolioType == 1) ?
                                     <View>
-                                        <ProcessingCard data={dashboardSummary.processing_amount} />
-                                    </View>
-                                }
-
-                                {/* import fund card */}
-                                {
-                                     (selectedPortfolioType == 2) &&
-                                        <ImportFundCard data= {previousImportDetails}
-                                            onPress={_handleImport} />
-                                }
-
-                                {
-                                    (selectedPortfolioType == 1) ?
-                                        <View>
-                                            <View style={[Styles.paddingTop24, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
-                                                <Text style={[Styles.fontSize16, Styles.poppinsMedium, Styles.lineHeight24, Styles.colorBlack]}>
-                                                    My holdings
+                                        <View style={[Styles.paddingTop24, Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
+                                            <Text style={[Styles.fontSize16, Styles.poppinsMedium, Styles.lineHeight24, Styles.colorBlack]}>
+                                                My holdings
+                                            </Text>
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                style={[Styles.row, Styles.alignItemsCenter, Styles.borderRadius16, Styles.backgroundColorLightViolet, Styles.paddingHorizontal10]}
+                                                onPress={() => _handleHoldingModal(true)}>
+                                                <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlue]}>
+                                                    {typeId == null ? 'All' : typeId == 1 ? 'Fund' : typeId == 2 ? 'Goal' : typeId == 3 ? 'Basket' : 'All'}
                                                 </Text>
-                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                    style={[Styles.row, Styles.alignItemsCenter, Styles.borderRadius16, Styles.backgroundColorLightViolet, Styles.paddingHorizontal10]}
-                                                    onPress={() => _handleHoldingModal(true)}>
-                                                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsRegular, Styles.colorBlue]}>
-                                                        {typeId == null ? 'All' : typeId == 1 ? 'Fund' : typeId == 2 ? 'Goal' : typeId == 3 ? 'Basket' : 'All'}
-                                                    </Text>
-                                                    <Icon name={'child-arrow'}
-                                                        size={CONSTANTS.Width24}
-                                                        color={COLORS.BLACK} />
-                                                </TouchableOpacity>
+                                                <Icon name={'child-arrow'}
+                                                    size={CONSTANTS.Width24}
+                                                    color={COLORS.BLACK} />
+                                            </TouchableOpacity>
 
-                                            </View>
-
-                                            {/* portfolio card */}
-                                            <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
-                                                {
-                                                    (holdingDataLoading) ?
-                                                        <View style={[Styles.flexGrowOne, Styles.center, Styles.paddingTop76]}>
-                                                            <ActivityIndicator color={COLORS.BLUE}
-                                                                size={CONSTANTS.Width24} />
-                                                        </View>
-                                                        :
-                                                        <FlatList data={internalHoldingsData}
-                                                            bounces={false}
-                                                            overScrollMode={'never'}
-                                                            style={[Styles.flexOne]}
-                                                            contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
-                                                            initialNumToRender={5}
-                                                            showsVerticalScrollIndicator={false}
-                                                            keyExtractor={(item, i) => `key-${i}`}
-                                                            renderItem={({ item, index }) => {
-                                                                return (
-                                                                    <View style={[Styles.flexOne, Styles.paddingBottom16]}>
-                                                                        <PortfolioCard portfolio={item}
-                                                                            button={true}
-                                                                            onPress={_handlePortfolio} />
-                                                                    </View>
-                                                                )
-                                                            }}
-                                                            ListEmptyComponent={() => {
-                                                                return (
-                                                                    <View style={[Styles.alignItemsCenter, Styles.paddingTop86]}>
-                                                                        <EmptyScreen
-                                                                            image={require("../../../Assets/images/empty_screen.png")}
-                                                                            title={'No result found'}
-                                                                            message='There is nothing to show right now' />
-                                                                    </View>
-                                                                )
-                                                            }} />
-                                                }
-                                            </View>
                                         </View>
+
+                                        {/* portfolio card */}
+                                        <View style={[Styles.paddingTop16, Styles.paddingHorizontal16]}>
+                                            {
+                                                (holdingDataLoading) ?
+                                                    <View style={[Styles.flexGrowOne, Styles.center, Styles.paddingTop76]}>
+                                                        <ActivityIndicator color={COLORS.BLUE}
+                                                            size={CONSTANTS.Width24} />
+                                                    </View>
+                                                    :
+                                                    <FlatList data={internalHoldingsData}
+                                                        bounces={false}
+                                                        overScrollMode={'never'}
+                                                        style={[Styles.flexOne]}
+                                                        contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom32]}
+                                                        initialNumToRender={5}
+                                                        showsVerticalScrollIndicator={false}
+                                                        keyExtractor={(item, i) => `key-${i}`}
+                                                        renderItem={({ item, index }) => {
+                                                            return (
+                                                                <View style={[Styles.flexOne, Styles.paddingBottom16]}>
+                                                                    <PortfolioCard portfolio={item}
+                                                                        button={true}
+                                                                        onPress={_handlePortfolio} />
+                                                                </View>
+                                                            )
+                                                        }}
+                                                        ListEmptyComponent={() => {
+                                                            return (
+                                                                <View style={[Styles.alignItemsCenter, Styles.paddingTop86]}>
+                                                                    <EmptyScreen
+                                                                        image={require("../../../Assets/images/empty_screen.png")}
+                                                                        title={'No result found'}
+                                                                        message='There is nothing to show right now' />
+                                                                </View>
+                                                            )
+                                                        }} />
+                                            }
+                                        </View>
+                                    </View>
                                     :
                                     <View style={[Styles.paddingHorizontal16]}>
                                         <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
@@ -457,40 +460,41 @@ export default function Portfolio(props) {
                                                     </View>
                                                 )
                                             }} />
-                                       
-                                    </View>
-                                }
 
-                          
-                            </ScrollView>
+                                    </View>
+                            }
+
+
+                        </ScrollView>
                 }
             </View>
 
             {/* full page loader when importing external portfolio */}
             {
                 (loadExternalHoldings == true) &&
-                    <View style={[Styles.positionCenter]}>
-                        <ActivityIndicator color={COLORS.BLUE}
-                            size={CONSTANTS.Width24} />
-                    </View>
+                <View style={[Styles.positionCenter]}>
+                    <ActivityIndicator color={COLORS.BLUE}
+                        size={CONSTANTS.Width24} />
+                </View>
             }
 
             {
                 (holdingsModalVisible == true) &&
-                    <HoldingsFilterModal show={holdingsModalVisible}
-                        selectedId={[typeId]}
-                        onClose={() => _closeModal()}
-                        onChangeFilter={_handleChangeFilter} />
+                <HoldingsFilterModal show={holdingsModalVisible}
+                    selectedId={[typeId]}
+                    onClose={() => _closeModal()}
+                    onChangeFilter={_handleChangeFilter} />
             }
 
             {
                 (portfolioModalVisible == true) &&
-                    <PortfolioModal show={portfolioModalVisible}
-                        data= {PORTFOLIO_FILTER}
-                        selectedId= {selectedPortfolioType}
-                        onClose= {() => _portfolioClose()}
-                        onSelect= {_handleSelection} />
+                <PortfolioModal show={portfolioModalVisible}
+                    data={PORTFOLIO_FILTER}
+                    selectedId={selectedPortfolioType}
+                    onClose={() => _portfolioClose()}
+                    onSelect={_handleSelection} />
             }
+
         </SafeAreaView>
     )
 }
