@@ -7,7 +7,7 @@
 */
 
 import React, { useEffect, useState, useRef } from "react";
-import { View, Text, Image, TouchableOpacity, SafeAreaView, StatusBar } from "react-native";
+import { View, Text, Image, TouchableOpacity, SafeAreaView, StatusBar, ActivityIndicator } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 import { useIsFocused } from '@react-navigation/native';
@@ -33,6 +33,7 @@ export default function ExternalFundsModal(props) {
 
     //useState variable
     const [apiLoading, setApiLoading] = useState(false);
+    const [profile, setProfile] = useState({});
     const [screenLoading, setScreenLoading] = useState(true);
     const [externalOtpModal, setExternalOtpModal] = useState(false);
     const [pan, setPAN] = useState('');
@@ -51,11 +52,10 @@ export default function ExternalFundsModal(props) {
             let profile_data = profile_data_response.data;
             let pan_number = profile_data.pan_full;
 
-            if (isExternalImported != false) {
-                console.log('profile_data.pan_full:', profile_data.pan_full);
-
+            if (isExternalImported != true) {
                 setPhone(profile_data.phone);
                 setPAN(profile_data.pan_full);
+                setScreenLoading(false);
                 _casInitiate(pan_number);
                 // setExternalOtpModal(true);
             }
@@ -67,7 +67,7 @@ export default function ExternalFundsModal(props) {
     useEffect(() => {
         setScreenLoading(true);
         _getUserProfile();
-    }, [isExternalImported]);
+    }, []);
 
     useEffect(() => {
         if (pan.length != 0) {
@@ -97,7 +97,7 @@ export default function ExternalFundsModal(props) {
 
     //handling modal
     const _closeExternalOtpModal = (status) => {
-        if (isExternalImported != false) {
+        if (isExternalImported != true) {
             navigation.goBack();
             setExternalOtpModal(status);
         } else {
@@ -144,6 +144,8 @@ export default function ExternalFundsModal(props) {
         let params = {
             pan: pan != "" ? pan : pan_number
         };
+        console.log('params ::::', params);
+
         try {
             let response = await Service(get, api, params, token);
             console.log(api, 'response:', JSON.stringify(response), params);
@@ -152,6 +154,9 @@ export default function ExternalFundsModal(props) {
                 setExternalOtpModal(true);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
+                if (isExternalImported != true) {
+                    navigation.goBack();
+                }
             }
             setApiLoading(false);
         } catch (error) {
@@ -162,9 +167,12 @@ export default function ExternalFundsModal(props) {
     // API - Get profile 
     async function _getUserProfile() {
         let profile_data_response = await _getProfile();
+
         if (profile_data_response.status_code == 200) {
+            setProfile(profile_data_response.data);
             let profile_data = profile_data_response.data;
             setPAN(profile_data.pan_full);
+
             if (profile_data.pan_full.length != 0) {
                 panEditRef.current = false;
             }
@@ -182,124 +190,153 @@ export default function ExternalFundsModal(props) {
 
             <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
                 {
-                    (isExternalImported == false) &&
-                    <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
-                        <View style={[Styles.row, Styles.spaceBetween, Styles.padding16]}>
+                    (isExternalImported != false) ?
+                        <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
+                            <View style={[Styles.row, Styles.spaceBetween, Styles.padding16]}>
 
-                            {/* heading of the page */}
-                            <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
-                                Import external portfolio
-                            </Text>
-
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => _goBack()}>
-                                <Icon name={'close'}
-                                    size={CONSTANTS.Width20}
-                                    style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2, Styles.colorBlack]} />
-                            </TouchableOpacity>
-                        </View>
-
-                        <View style={[Styles.backgroundColorSmokeWhite, Styles.paddingHorizontal16, Styles.paddingVertical12]}>
-                            <View style={[Styles.row]}>
-                                <Image source={require("../../../Assets/images/external_portfolio.png")}
-                                    resizeMode="contain"
-                                    style={[Styles.Width58, Styles.height65]} />
-                                <View style={[Styles.column, Styles.paddingLeft12, Styles.marginRight16]}>
-                                    <Text style={[Styles.fontSize14, Styles.poppinsSemiBold, Styles.lineHeight24, Styles.colorBlack]}>
-                                        Please enter your PAN number
-                                    </Text>
-                                    <Text style={[Styles.fontSize12, Styles.poppinsRegular, Styles.lineHeight18, Styles.colorBlack, Styles.alignSelfCenter, Styles.marginRight16]}>
-                                        MFCentral will send a 6 digit OTP to your PAN-Linked Mobile number
-                                    </Text>
-                                </View>
-                            </View>
-                        </View>
-
-                        {/* pan number */}
-                        {
-                            (screenLoading == true) ?
-                                <View style={[Styles.marginTop12, Styles.paddingBottom20]}>
-                                    <ActivityIndicators />
-                                </View>
-                                :
-                                <View>
-                                    <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
-
-                                        <CustomTextInput id={'pan_number'}
-                                            label={'PAN number*'}
-                                            placeholder={'AZPBH8976S'}
-                                            value={pan}
-                                            autoCapitalize='characters'
-                                            focusId={'focusId'}
-                                            editable={panEditRef.current} // if data already present in Profile can disable this
-                                            inputRef={null}
-                                            placeholderTextColor={COLORS.LIGHT_GREY}
-                                            onFocus={() => _onFocusAnimation('pan_number')}
-                                            onEndEditing={() => _onBlurAnimation()}
-                                            // onSubmitEditing={() => guardianPanRef.current.blur()}
-                                            returnKeyType={'done'}
-                                            keyboardType={'default'}
-                                            secureTextEntry={false}
-                                            autoCompleteType={'off'}
-                                            selectionColor={COLORS.GREY}
-                                            error={panError}
-                                            maxLength={10}
-                                            onChangeText={value => {
-                                                setPAN(value);
-                                            }} />
-
-                                        {/* phone number */}
-                                        <PhoneInput id={'phone'}
-                                            isCountriesDisabled={true}
-                                            countryCode={phone.country_code}
-                                            label={'Phone number*'}
-                                            placeholder={'Enter phone number'}
-                                            value={phone.number}
-                                            focusId={focusId}
-                                            editable={false}
-                                            error={''}
-                                            onFocus={() => _onFocusAnimation('phone')}
-                                            onBlur={() => _onBlurAnimation()}
-                                            onSubmitEditing={() => Keyboard.dismiss()}
-                                            onChangeText={() => { }} />
-                                    </View>
-
-
-
-                                </View>
-                        }
-
-                        <View style={[Styles.row, Styles.paddingHorizontal16, Styles.backgroundColorLightOrange, Styles.paddingVertical16, Styles.marginHorizontal16, Styles.borderRadius16]}>
-                            <Icon name='info-circle'
-                                size={CONSTANTS.Width20}
-                                style={[Styles.colorGoldenOrange, Styles.paddingRight8]} />
-                            <View style={[Styles.marginRight24]}>
-                                <Text style={[Styles.fontSize12, Styles.lineHeight18, Styles.poppinsRegular, Styles.colorGoldenOrange, Styles.alignSelfCenter]}>
-                                    Please make sure the phone has linked with the PAN
+                                {/* heading of the page */}
+                                <Text style={[Styles.fontSize18, Styles.lineHeight32, Styles.colorBlack, Styles.poppinsSemiBold]}>
+                                    Import external portfolio
                                 </Text>
-                            </View>
-                        </View>
 
-                        {/* cancel and apply button */}
-                        <View style={[Styles.row, Styles.paddingTop32, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.paddingBottom16, Styles.justifyFlexEnd, Styles.backgroundColorWhite]}>
-                            <View style={[Styles.flexOne, Styles.marginRight8]}>
-                                <SecondaryButton label={'Cancel'}
-                                    loading={false}
-                                    isDisabled={false}
-                                    onPress={() => _goBack()} />
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={() => _goBack()}>
+                                    <Icon name={'close'}
+                                        size={CONSTANTS.Width20}
+                                        style={[Styles.backgroundColorTealishBlue, Styles.alignSelfCenter, Styles.borderRadius20, Styles.padding2, Styles.colorBlack]} />
+                                </TouchableOpacity>
                             </View>
 
-                            <View style={[Styles.flexOne]}>
-                                <PrimaryButton label={'Verify'}
-                                    loading={apiLoading}
-                                    isDisabled={false}
-                                    onPress={() => _casInitiate()} />
-                            </View>
+                            {
+                                (screenLoading == true) ?
+                                    <View style={[Styles.marginTop12, Styles.paddingBottom20, Styles.height158]}>
+                                        <ActivityIndicators />
+                                    </View>
+                                    :
+                                    <>
+                                        <View style={[Styles.backgroundColorSmokeWhite, Styles.paddingHorizontal16, Styles.paddingVertical12]}>
+                                            <View style={[Styles.row]}>
+                                                <Image source={require("../../../Assets/images/external_portfolio.png")}
+                                                    resizeMode="contain"
+                                                    style={[Styles.Width58, Styles.height65]} />
+                                                <View style={[Styles.column, Styles.paddingLeft12, Styles.marginRight16]}>
+                                                    <Text style={[Styles.fontSize14, Styles.poppinsSemiBold, Styles.lineHeight24, Styles.colorBlack]}>
+                                                        Please enter your PAN number
+                                                    </Text>
+                                                    <Text style={[Styles.fontSize12, Styles.poppinsRegular, Styles.lineHeight18, Styles.colorBlack, Styles.alignSelfCenter, Styles.marginRight16]}>
+                                                        MFCentral will send a 6 digit OTP to your PAN-Linked {profile?.phone?.country_code === '+91' ? 'Mobile number' : 'Email'}
+                                                    </Text>
+                                                </View>
+                                            </View>
+                                        </View>
+
+                                        <View>
+
+                                            {/* pan number */}
+
+                                            <View>
+                                                <View style={[Styles.paddingHorizontal16, Styles.paddingTop16]}>
+
+                                                    <CustomTextInput id={'pan_number'}
+                                                        label={'PAN number*'}
+                                                        placeholder={'AZPBH8976S'}
+                                                        value={pan}
+                                                        autoCapitalize='characters'
+                                                        focusId={'focusId'}
+                                                        editable={panEditRef.current} // if data already present in Profile can disable this
+                                                        inputRef={null}
+                                                        placeholderTextColor={COLORS.LIGHT_GREY}
+                                                        onFocus={() => _onFocusAnimation('pan_number')}
+                                                        onEndEditing={() => _onBlurAnimation()}
+                                                        // onSubmitEditing={() => guardianPanRef.current.blur()}
+                                                        returnKeyType={'done'}
+                                                        keyboardType={'default'}
+                                                        secureTextEntry={false}
+                                                        autoCompleteType={'off'}
+                                                        selectionColor={COLORS.GREY}
+                                                        error={panError}
+                                                        maxLength={10}
+                                                        onChangeText={value => {
+                                                            setPAN(value);
+                                                        }} />
+
+                                                    {
+                                                        profile.phone.country_code === '+91' ?
+                                                            <>
+                                                                {/* phone number */}
+                                                                <PhoneInput id={'phone'}
+                                                                    isCountriesDisabled={true}
+                                                                    countryCode={phone.country_code}
+                                                                    label={'Phone number*'}
+                                                                    placeholder={'Enter phone number'}
+                                                                    value={phone.number}
+                                                                    focusId={focusId}
+                                                                    editable={false}
+                                                                    error={''}
+                                                                    onFocus={() => _onFocusAnimation('phone')}
+                                                                    onBlur={() => _onBlurAnimation()}
+                                                                    onSubmitEditing={() => Keyboard.dismiss()}
+                                                                    onChangeText={() => { }} />
+                                                            </>
+                                                            :
+                                                            <CustomTextInput id={'email'}
+                                                                label={'Email*'}
+                                                                placeholder={'Enter your email'}
+                                                                value={profile.email}
+                                                                autoCapitalize='none'
+                                                                focusId={null}
+                                                                editable={false} />
+                                                    }
+                                                </View>
+
+
+
+                                            </View>
+
+
+                                            <View style={[Styles.row, Styles.paddingHorizontal16, Styles.backgroundColorLightOrange, Styles.paddingVertical16, Styles.marginHorizontal16, Styles.borderRadius16]}>
+                                                <Icon name='info-circle'
+                                                    size={CONSTANTS.Width20}
+                                                    style={[Styles.colorGoldenOrange, Styles.paddingRight8]} />
+                                                <View style={[Styles.marginRight24]}>
+                                                    <Text style={[Styles.fontSize12, Styles.lineHeight18, Styles.poppinsRegular, Styles.colorGoldenOrange, Styles.alignSelfCenter]}>
+                                                        Please make sure the {profile.phone.country_code === '+91' ? "phone" : "email"} has linked with the PAN
+                                                    </Text>
+                                                </View>
+                                            </View>
+
+
+                                        </View>
+
+                                        {/* cancel and apply button */}
+                                        <View style={[Styles.row, Styles.paddingTop32, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.paddingBottom16, Styles.justifyFlexEnd, Styles.backgroundColorWhite]}>
+                                            <View style={[Styles.flexOne, Styles.marginRight8]}>
+                                                <SecondaryButton label={'Cancel'}
+                                                    loading={false}
+                                                    isDisabled={false}
+                                                    onPress={() => _goBack()} />
+                                            </View>
+
+                                            <View style={[Styles.flexOne]}>
+                                                <PrimaryButton label={'Verify'}
+                                                    loading={apiLoading}
+                                                    isDisabled={false}
+                                                    onPress={() => _casInitiate()} />
+                                            </View>
+                                        </View>
+                                    </>
+                            }
+                        </View >
+                        :
+
+                        (screenLoading == true) &&
+                        <View style={[Styles.flexOne, Styles.center]}>
+                            <ActivityIndicator color={COLORS.WHITE} size={'small'} />
                         </View>
-                    </View>
+
+
                 }
             </View>
-
             {
                 (externalOtpModal == true) &&
                 <ExternalFundOtp show={externalOtpModal}
@@ -311,11 +348,10 @@ export default function ExternalFundsModal(props) {
                     onClose={() => _closeExternalOtpModal(false)} />
             }
 
-
             {
                 (successModal) &&
                 <ExternalFundStatus show={successModal} />
             }
-        </SafeAreaView>
+        </SafeAreaView >
     )
 }
