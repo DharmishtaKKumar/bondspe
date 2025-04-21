@@ -343,7 +343,7 @@ export default function Home() {
                     <View style={[Styles.column]}>
                         <View style={[]}>
                             <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
-                                1Y returns
+                                {props?.data?.returns?.tenure_text} returns
                             </Text>
                         </View>
 
