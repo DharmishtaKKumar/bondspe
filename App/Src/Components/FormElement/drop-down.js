@@ -13,7 +13,7 @@ import { View, Text, TouchableOpacity, TextInput } from "react-native";
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Country, IncomeSource, Occupation, State, AddressProof, AccountProof, TaxProofModal, CancelSIPModal, Bank, BankBranch, FamilyList } from "../Modal";
-import { ActivityIndicators } from  "../Activity-Indicator";
+import { ActivityIndicators } from "../Activity-Indicator";
 
 export default function Dropdown(props) {
 
@@ -27,6 +27,7 @@ export default function Dropdown(props) {
     const [addressProof, setAddressProof] = useState(null);
     const [bankAccountProof, setBankAccountProof] = useState(null);
     const [taxProof, setTaxProof] = useState(null);
+    const [idProof, setIdProof] = useState(null);
     const [cancelSip, setCancelSip] = useState(null);
     const [placeholder, setPlaceholder] = useState(props.placeholder);
     const [value, setValue] = useState('');
@@ -83,6 +84,8 @@ export default function Dropdown(props) {
             setAddressProof(props.selectedId);
         } else if (props.type == 'taxProof') {
             setTaxProof(props.taxProof);
+        } else if (props.type == 'idProof') {
+            setIdProof(props.idProof);
         } else if (props.type == 'cancelSip') {
             setCancelSip(props.selectedId);
             setValue(props.selectedName);
@@ -92,7 +95,7 @@ export default function Dropdown(props) {
         } else if (props.type == 'branchName') {
             setBankBranchId(props.selectedId);
             setValue(props.selectedName);
-        } 
+        }
         // else if (props.type == 'family') {
         //     setFamilyId(props.selectedId);
         //     setValue(props.selectedName);
@@ -249,29 +252,36 @@ export default function Dropdown(props) {
                                                                             onClose={() => _closeModal(false)}
                                                                             onSelect={_handleDropdowns} />
                                                                         :
-                                                                        (props.type == 'family') ?
-                                                                            <FamilyList show={showModal}
+                                                                        (props.type == 'idProof') ?
+                                                                            <AddressProof show={showModal}
                                                                                 data={data}
-                                                                                selectedId={familyId}
+                                                                                selectedId={idProof}
                                                                                 onClose={() => _closeModal(false)}
                                                                                 onSelect={_handleDropdowns} />
                                                                             :
-                                                                        (props.type == 'bankName') ?
-                                                                            <Bank show={showModal}
-                                                                                data={data}
-                                                                                selectedId={bankNameId}
-                                                                                // onChangeText={props.onChangeText}
-                                                                                onClose={() => _closeModal(false)}
-                                                                                onSelect={_handleDropdowns} />
-                                                                            :
-                                                                            (props.type == 'branchName') ?
-                                                                                <BankBranch show={showModal}
+                                                                            (props.type == 'family') ?
+                                                                                <FamilyList show={showModal}
                                                                                     data={data}
-                                                                                    selectedId={branchNameId}
+                                                                                    selectedId={familyId}
                                                                                     onClose={() => _closeModal(false)}
                                                                                     onSelect={_handleDropdowns} />
                                                                                 :
-                                                                                null
+                                                                                (props.type == 'bankName') ?
+                                                                                    <Bank show={showModal}
+                                                                                        data={data}
+                                                                                        selectedId={bankNameId}
+                                                                                        // onChangeText={props.onChangeText}
+                                                                                        onClose={() => _closeModal(false)}
+                                                                                        onSelect={_handleDropdowns} />
+                                                                                    :
+                                                                                    (props.type == 'branchName') ?
+                                                                                        <BankBranch show={showModal}
+                                                                                            data={data}
+                                                                                            selectedId={branchNameId}
+                                                                                            onClose={() => _closeModal(false)}
+                                                                                            onSelect={_handleDropdowns} />
+                                                                                        :
+                                                                                        null
                         )
 
                     }

@@ -189,7 +189,7 @@ export default function Profile(props) {
                                     </View>
 
                                     {
-                                        (SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED') &&
+                                        (SIGNUP_PROGRESS_DATA?.kyc_data?.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA?.kyc_data?.status == 'INVESTED') &&
                                         <View>
                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                                 style={[Styles.marginTop4]}

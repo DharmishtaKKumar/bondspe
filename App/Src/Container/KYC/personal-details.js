@@ -650,7 +650,7 @@ export default function PersonalDetails(props) {
         } else {
         }
     }
-    
+
     const _handleProofModal = () => {
     }
 
@@ -738,7 +738,7 @@ export default function PersonalDetails(props) {
 
         try {
             let response = await Service(is_get, api, params);
-            
+
             if (response.status_code == 200) {
                 const update_signup_progress = await _getSignupProgress();
 
@@ -1005,7 +1005,7 @@ export default function PersonalDetails(props) {
                                 data={DATE_SELECT_METHOD}
                                 type={5}
                                 label={"Date of birth*"}
-                                addMargin= {true}
+                                addMargin={true}
                                 selectedItem={dateEnterMethod}
                                 onSelectItem={_handleSelectItem} />
 
@@ -1098,7 +1098,7 @@ export default function PersonalDetails(props) {
                                     data={TAX_PAYING_DATA}
                                     type={4}
                                     label={"Are you a tax-paying resident in any other country?"}
-                                    
+
                                     selectedItem={taxPayingStatus}
                                     onSelectItem={_handleSelectItem} />
                                 {
@@ -1275,19 +1275,19 @@ export default function PersonalDetails(props) {
                 {/* tax proof modal */}
                 {
                     showTaxProofModal == true &&
-                        <RelationModal show={showTaxProofModal}
-                            title={'Relation to guardian'}
-                            data={userGeneralData.occupation}
-                            selectedId={taxProof}
-                            onClose={() => _closeModal(1)}
-                            onSelect={_handleGuardianRelation} />
+                    <RelationModal show={showTaxProofModal}
+                        title={'Relation to guardian'}
+                        data={userGeneralData.occupation}
+                        selectedId={taxProof}
+                        onClose={() => _closeModal(1)}
+                        onSelect={_handleGuardianRelation} />
                 }
 
                 {
                     (emailOtpModal == true) &&
-                        <ManageEmailModal show={emailOtpModal}
-                            confirm={_confirm}
-                            onClose={_onCloseModal} />
+                    <ManageEmailModal show={emailOtpModal}
+                        confirm={_confirm}
+                        onClose={_onCloseModal} />
                 }
             </KeyboardAvoidingView >
         </SafeAreaView >

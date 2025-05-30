@@ -25,6 +25,7 @@ import { KYCStepProgressCard } from '../../Components/Cards';
 import { KYCStatusModal } from '../../Components/Modal';
 import { _getAge, _formatDate } from '../../../Helper';
 import { _getSignupProgress } from '../../../Helper';
+import { Store } from '../../../Store';
 
 // add nominee data
 const ADD_NOMINEE = [
@@ -42,13 +43,21 @@ const ADD_NOMINEE = [
 const EMPTY_NOMINEE = [
     {
         nominee_id: null,
-        name: null,
+        nominee_name: null,
         relation_id: null,
         dob: null,
         allocation: null,
         guardian_name: null,
         guardian_relationship_id: null,
         guardian_pan: null,
+        nominee_id_number: null,
+        nominee_id_proof: null,
+        nominee_phone: null,
+        nominee_email_id: null,
+        nominee_country: null,
+        nominee_state: null,
+        nominee_city: null,
+        nominee_pincode: null,
         is_valid: null
     }
 ];
@@ -70,12 +79,15 @@ function NomineeDetail(props) {
 
     //useState variables
     const [is_kyc_complaint, set_kyc_complaint] = useState(SIGNUP_PROGRESS_DATA.kyc_data?.is_kyc_compliant);
+    const [userGeneralData, setUserGeneralData] = useState(Store.getState().Reducer.USER_KYC_DATA);
     const [apiLoading, setApiLoading] = useState(false);
     const [optInNominee, setOptInNominee] = useState(1);
     const [nomineeData, setNomineeData] = useState([]);
     const [nomineeErrors, setNomineeErrors] = useState([]);
     const [showKYCStatus, setShowKYCStatus] = useState(false);
     const [saveData, setSaveData] = useState(false);
+    const [countryData, setCountryData] = useState([]);
+    const [stateData, setStateData] = useState([]);
 
     useEffect(() => {
         if (optInNominee === 1) {
@@ -92,6 +104,13 @@ function NomineeDetail(props) {
             }
         };
     }, [])
+
+    useEffect(() => {
+        _getCountry();
+        _getState();
+        console.log('userGeneralData:', userGeneralData);
+
+    }, []);
 
     // callback
     useEffect(() => {
@@ -144,15 +163,15 @@ function NomineeDetail(props) {
             const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
             nominee_errors = {};
 
-            if (local_nominees[i]['name'] == null || local_nominees[i]['name'].length == 0) {
+            if (local_nominees[i]['nominee_name'] == null || local_nominees[i]['nominee_name'].length == 0) {
                 nominee_errors = {
                     index: i,
-                    name: `Provide the nominee's name, as it is a required field`
+                    selectedNomineeName: `Provide the nominee's name, as it is a required field`
                 };
-            } else if (local_nominees[i]['name'].length < 2) {
+            } else if (local_nominees[i]['nominee_name'].length < 2) {
                 nominee_errors = {
                     index: i,
-                    name: 'Please enter a name with at least 2 characters'
+                    selectedNomineeName: 'Please enter a name with at least 2 characters'
                 };
             } else if (local_nominees[i]['relation_id'] == null) {
                 nominee_errors = {
@@ -164,7 +183,6 @@ function NomineeDetail(props) {
                     index: i,
                     allocation: 'Please specify the allocation details'
                 };
-
             } else if (local_nominees[i]['dob'] != null) {
                 if (local_nominees[i]['dob'].length == 0) {
                     nominee_errors = {
@@ -177,6 +195,7 @@ function NomineeDetail(props) {
                     let nominee_age = _getAge(new_date);
                     if (nominee_age <= 17) {
                         if ((local_nominees[i]['guardian_name'] == undefined) || (local_nominees[i]['guardian_name'] == null) || (local_nominees[i]['guardian_name'].length == 0)) {
+
                             nominee_errors = {
                                 index: i,
                                 guardianName: `Please provide guardian's name`
@@ -206,11 +225,102 @@ function NomineeDetail(props) {
                                 index: i,
                                 guardianPan: 'Given PAN number is invalid'
                             }
+                        } if (local_nominees[i]['nominee_id_number'] == null || local_nominees[i]['nominee_id_number'].length == 0) {
+                            nominee_errors = {
+                                index: i,
+                                nomineeIdNumber: `Provide nominee's ID number`
+                            }
+                        } else if (local_nominees[i]['nominee_id_proof'] == null) {
+                            nominee_errors = {
+                                index: i,
+                                nomineeProofId: `Please select the ID proof`
+                            }
+                        } else if (local_nominees[i]['nominee_phone'] == null || local_nominees[i]['nominee_phone'].length == 0) {
+                            nominee_errors = {
+                                index: i,
+                                nomineePhoneNumber: `Provide your phone number`
+                            }
+                        } else if (local_nominees[i]['nominee_email_id'] == null || local_nominees[i]['nominee_email_id'].length == 0) {
+                            nominee_errors = {
+                                index: i,
+                                nomineeEmailId: `Provide your EmailId`
+                            }
+                        } else if (local_nominees[i]['nominee_country'] == null) {
+                            nominee_errors = {
+                                index: i,
+                                nomineeCountry: `Please select the country`
+                            }
+                        } else if (local_nominees[i]['nominee_address'] == null || local_nominees[i]['nominee_address'].length == 0) {
+                            nominee_errors = {
+                                index: i,
+                                nomineeAddress: `Provide your address`
+                            }
+                        } else if (local_nominees[i]['nominee_state'] == null) {
+                            nominee_errors = {
+                                index: i,
+                                nomineeSelectedState: `Please select the state`
+                            }
+                        } else if (local_nominees[i]['nominee_city'] == null || local_nominees[i]['nominee_city'].length == 0) {
+                            nominee_errors = {
+                                index: i,
+                                nomineeSelectedCity: `Provide your city name`
+                            }
+                        } else if (local_nominees[i]['nominee_pincode'] == null || local_nominees[i]['nominee_pincode'].length == 0) {
+                            nominee_errors = {
+                                index: i,
+                                nomineeSelectedPincode: `Provide your place's pincode`
+                            }
+                        }
+                    } else {
+                        if (local_nominees[i]['nominee_id_number'] == null || local_nominees[i]['nominee_id_number'].length == 0) {
+                            nominee_errors = {
+                                index: i,
+                                nomineeIdNumber: `Provide nominee's ID number`
+                            }
+                        } else if (local_nominees[i]['nominee_id_proof'] == null) {
+                            nominee_errors = {
+                                index: i,
+                                nomineeProofId: `Please select the ID proof`
+                            }
+                        } else if (local_nominees[i]['nominee_phone'] == null || local_nominees[i]['nominee_phone'].length == 0) {
+                            nominee_errors = {
+                                index: i,
+                                nomineePhoneNumber: `Provide your phone number`
+                            }
+                        } else if (local_nominees[i]['nominee_email_id'] == null || local_nominees[i]['nominee_email_id'].length == 0) {
+                            nominee_errors = {
+                                index: i,
+                                nomineeEmailId: `Provide your EmailId`
+                            }
+                        } else if (local_nominees[i]['nominee_country'] == null) {
+                            nominee_errors = {
+                                index: i,
+                                nomineeCountry: `Please select the country`
+                            }
+                        } else if (local_nominees[i]['nominee_address'] == null || local_nominees[i]['nominee_address'].length == 0) {
+                            nominee_errors = {
+                                index: i,
+                                nomineeAddress: `Provide your address`
+                            }
+                        } else if (local_nominees[i]['nominee_state'] == null) {
+                            nominee_errors = {
+                                index: i,
+                                nomineeSelectedState: `Please select the state`
+                            }
+                        } else if (local_nominees[i]['nominee_city'] == null || local_nominees[i]['nominee_city'].length == 0) {
+                            nominee_errors = {
+                                index: i,
+                                nomineeSelectedCity: `Provide your city name`
+                            }
+                        } else if (local_nominees[i]['nominee_pincode'] == null || local_nominees[i]['nominee_pincode'].length == 0) {
+                            nominee_errors = {
+                                index: i,
+                                nomineeSelectedPincode: `Provide your place's pincode`
+                            }
                         }
                     }
                 }
             }
-
 
             if (Object.keys(nominee_errors).length != 0) {
                 nominee_validation.push(nominee_errors);
@@ -261,6 +371,43 @@ function NomineeDetail(props) {
             // nomineeRef.current = [...prev_data];
         };
     };
+
+    // API - get country data
+    async function _getCountry() {
+        let is_get = true;
+        let api = 'general/countries';
+        let params = null;
+        try {
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                setCountryData(response.data.countries_for_address);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (error) {
+            // console.log('api error')
+        }
+    }
+
+    // API - get state data
+    async function _getState() {
+        let is_get = true;
+        let api = 'general/states';
+        let params = null;
+        try {
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                setStateData(response.data);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (error) {
+            // console.log('api error')
+        }
+
+    };
+
+
 
     // API - update Nominee details
     async function _updateNominee() {
@@ -371,7 +518,11 @@ function NomineeDetail(props) {
                                         nomineeRelation={KYC_RELATIONSHIP_DATA}
                                         minorNomineeRelation={NOMINEE_MINOR_RELATIONSHIP_DATA}
                                         index={index}
+                                        general_data={userGeneralData}
+                                        country_data={countryData}
+                                        state_data={stateData}
                                         error={nomineeErrors}
+                                        is_kyc={is_kyc_complaint}
                                         dataCallback={_onHandleDataCallback} />
                                 </View>
                             )

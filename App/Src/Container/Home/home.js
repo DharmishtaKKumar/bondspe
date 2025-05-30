@@ -192,7 +192,7 @@ export default function Home() {
 
     // handel kyc navigation
     function _handleKycNavigation(type) {
-        if (type == 0) {
+      if (type == 0) {
             navigation.navigate('verifypan');
         } else if (type == 1 || type == 3) {    // 
             navigation.navigate('kycSummary', {
@@ -203,7 +203,10 @@ export default function Home() {
             setApiLoading(true);
             _getEsignUrl();
         } else if (type == 5) {
-            navigation.navigate('explorefund');
+                    navigation.navigate('kycSummary', {
+                status: kycStatus
+            })
+            // navigation.navigate('explorefund');
         }
     }
 
