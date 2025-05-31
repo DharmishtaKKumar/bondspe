@@ -60,7 +60,8 @@ const EMPTY_NOMINEE = [
         guardian_email_id: null,
         nominee_country: null,
         guardian_country: null,
-        guardian_address: null,
+             nominee_address: null,
+            guardian_address: null,
         nominee_state: null,
         guardian_state: null,
         nominee_city: null,
@@ -71,7 +72,7 @@ const EMPTY_NOMINEE = [
         identity_proof_type: null,
         identity_proof_number:null,
         // guardian_address:{
-        //     address_line1:null,
+        //     address_line1:guardian_address,
         // }
     }
 ];
@@ -122,8 +123,6 @@ function NomineeDetail(props) {
     useEffect(() => {
         _getCountry();
         _getState();
-        console.log('userGeneralData:', userGeneralData);
-
     }, []);
 
     // callback

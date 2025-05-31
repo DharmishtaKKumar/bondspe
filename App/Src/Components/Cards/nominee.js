@@ -402,10 +402,60 @@ function NomineeCard(props) {
             nominee_address: nomineeAddressOne,
             guardian_address: guardianAddressOne,
             nominee_state: nomineeStateId,
+            guardian_state:guardianState,
             nominee_city: nomineeCity,
+            guardian_city:guardianCity,
             nominee_pincode: nomineePincode,
+            guardian_pincode:guardianPincode
             // guardian_pan: guardianPanNumber
         };
+
+    //    let data = {
+    //     "nominee_id": nomineeId,
+    //     "name": nomineeName,
+    //     "relation_id": relation,
+    //     "relation": null,
+    //     "dob": dateOfBirth,
+    //     "dob_str": null,
+    //     "allocation": allocation,
+    //     "guardian_name": guardianName,
+    //     "guardian_relationship_id": guardianRelation,
+    //     "guardian_relationship": null,
+    //     "guardian_id_proof_type": guardianIdNumberInfo,
+    //     "guardian_id_proof_number": null,
+    //     "guardian_address": {
+    //         "address_line1": guardianAddressOne,
+    //         "state_id": null,
+    //         "state_name": null,
+    //         "city_id": null,
+    //         "city": null,
+    //         "pincode": null,
+    //         "country_id": selectedGuardianCountryId,
+    //         "country": null
+    //     },
+    //     "guardian_contact_detail": {
+    //         "email": guardianEmail,
+    //         "country_code": null,
+    //         "phone_number": guardianPhone
+    //     },
+    //     "identity_proof_type": null,
+    //     "identity_proof_number": null,
+    //     "nominee_address": {
+    //         "address_line1": nomineeAddressOne,
+    //         "state_id": nomineeStateId,
+    //         "state_name": null,
+    //         "city_id": nomineeCity,
+    //         "city": null,
+    //         "pincode": nomineePincode,
+    //         "country_id": selectedNomineeCountryId,
+    //         "country": null,
+    //     },
+    //     "contact_detail": {
+    //         "email": nomineeEmail,
+    //         "country_code": null,
+    //         "phone_number": nomineePhone,
+    //     },
+    // }
 
         props.dataCallback(data, props.index);
     }
