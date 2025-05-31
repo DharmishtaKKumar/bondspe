@@ -15,15 +15,18 @@ import { useNavigation } from "@react-navigation/native";
 import { Styles, CONSTANTS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../Button";
 import { _formatToRupees } from "../../../Helper";
+import { UpdateNomineeModal } from "../Modal";
+import { useSelector } from "react-redux";
 
 export default function PortfolioCard(props) {
 
     // navigation variable
     const navigation = useNavigation();
-
+    const PROFILE = useSelector((state) => state.Reducer.USER_DATA ? state.Reducer.USER_DATA : null);
     //useState variables
     const [portfolio, setPortfolio] = useState(props.portfolio);
     const [apiLoading, setApiLoading] = useState(false);
+    const [showUpdateNomineeModal, setShowUpdateNomineeModal] = useState(false);
 
     useEffect(() => {
         setPortfolio(props.portfolio);
@@ -32,8 +35,22 @@ export default function PortfolioCard(props) {
     // handle fund card
     function _handlePortfolioCard(type, data) {
         // (data.current_amount != 0) &&
+        if (type == 3 && !PROFILE?.nominee_updated) {
+            setShowUpdateNomineeModal(true);
+            return false;
+        }
         props.onPress(type, data);
     }
+
+    const  _handleUpdateNominee = (status) => {
+        if (status) {
+            navigation.navigate('edit-nominee', {
+                nomineeData: PROFILE?.nominee ?? []
+            });
+        }
+        setShowUpdateNomineeModal(false);
+    }
+
 
     // INLINE COMPONENT for the card details
     const Details = (props) => {
@@ -180,6 +197,12 @@ export default function PortfolioCard(props) {
                 }
 
             </TouchableOpacity>
+
+            {
+                (showUpdateNomineeModal) &&
+                <UpdateNomineeModal show= {showUpdateNomineeModal}
+                    handleClose= {_handleUpdateNominee}/>
+            }
         </View >
     )
 };

@@ -47,9 +47,10 @@ import RemoveFamMember from "./remove-fam-member";
 import KycStatusCheckModal from "./kyc-status-check";
 import CountriesModal from "./countries";
 import ExternalFundStatus from "./external-fund-status";
+import UpdateNomineeModal from "./update-nominee";
 
 export {
-    WelcomeModal, AMCFilterModal, FundSortModal, FundMangerModal, SIPDatesModal, OrderStatusModal,
+    WelcomeModal, UpdateNomineeModal, AMCFilterModal, FundSortModal, FundMangerModal, SIPDatesModal, OrderStatusModal,
     CustomCalender, OrderFilterModal, IndexFundModal, HoldingsFilterModal, Occupation, IncomeSource, Country, State, AddressProof
     , AccountProof, RelationModal, KYCStatusModal, TaxProofModal, VerifyOTPModal, PortfolioModal, ExternalFundOtp, BasketInfoModal,
     CancelSIPModal, CalculateCorpusModal, EditGoalModal, ManageEmailModal, LogoutModal, ImageSelector, DigiLockerModal, HowItWorksModal,

@@ -20,16 +20,20 @@ import { CustomHeader } from '../../Components/Header';
 import { MfActiveSip } from '../../Components/Table';
 import { Service } from '../../../Service';
 import { _formatToRupees } from '../../../Helper';
+import { useSelector } from 'react-redux';
+import { UpdateNomineeModal } from '../../Components/Modal';
 
 export default function InvestedMf(props) {
 
     // navigation variable
     const navigation = useNavigation();
+    const PROFILE = useSelector((state) => state.Reducer.USER_DATA ? state.Reducer.USER_DATA : null);
 
     // useState variables
     const [pageLoading, setPageLoadingStatus] = useState(true);
     const [fundSummary, setFundSummary] = useState('');
     const [mfid, setMfid] = useState((props.route.params.investedCard.mf_id));
+    const [showUpdateNomineeModal, setShowUpdateNomineeModal] = useState(false);
 
     // initial get dashboard data
     useEffect(() => {
@@ -47,11 +51,24 @@ export default function InvestedMf(props) {
 
     // handle investment
     const _handleInvest = () => {
+        if (!PROFILE?.nominee_updated) {
+            setShowUpdateNomineeModal(true);
+            return false;
+        }
         navigation.navigate('investmentSummary', {
             mf_id: mfid,
             type: 'MF',
             is_invest_more: true
         });
+    }
+
+    const  _handleUpdateNominee = (status) => {
+        if (status) {
+            navigation.navigate('edit-nominee', {
+                nomineeData: PROFILE?.nominee ?? []
+            });
+        }
+        setShowUpdateNomineeModal(false);
     }
 
     // API- get dashboard fund
@@ -321,6 +338,12 @@ export default function InvestedMf(props) {
                             </View>
                         </View>
                     </>
+            }
+
+            {
+                (showUpdateNomineeModal) &&
+                <UpdateNomineeModal show= {showUpdateNomineeModal}
+                    handleClose= {_handleUpdateNominee}/>
             }
         </SafeAreaView >
     )

@@ -161,7 +161,7 @@ export default function EditNominee(props) {
                                 index: i,
                                 guardianCountry: `Please select the country`
                             }
-                        } else if (local_nominees[i]['guardian_address'] == null || local_nominees[i]['guardian_address'].length == 0) {
+                        } else if (local_nominees[i]['address_line1'] == null || local_nominees[i]['address_line1'].length == 0) {
                             nominee_errors = {
                                 index: i,
                                 guardianAddress: `Provide your address`
@@ -312,7 +312,7 @@ export default function EditNominee(props) {
             guardian_email_id: null,
             nominee_country: null,
             nominee_address: null,
-            guardian_address: null,
+            address_line1: null,
             guardian_country: null,
             nominee_state: null,
             guardian_state: null,
@@ -414,7 +414,7 @@ export default function EditNominee(props) {
                 guardian_email_id: item.guardian_email_id ? item.guardian_email_id : null,
                 nominee_country: item.nominee_country ? item.nominee_country : null,
                 guardian_country: item.guardian_country ? item.guardian_country : null,
-                guardian_address: item.guardian_address ? item.guardian_address : null,
+                address_line1: item.address_line1 ? item.address_line1 : null,
                 nominee_address: item.nominee_address ? item.nominee_address : null,
                 nominee_state: item.nominee_state ? item.nominee_state : null,
                 guardian_state: item.guardian_state ? item.guardian_state : null,

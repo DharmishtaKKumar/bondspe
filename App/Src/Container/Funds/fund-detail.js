@@ -17,7 +17,7 @@ import { useSelector } from 'react-redux';
 import { Styles, CONSTANTS } from "../../../Theme";
 import { CustomHeader, CustomTab } from "../../Components/Header";
 import { PrimaryButton } from "../../Components/Button";
-import { FundMangerModal, KycStatusCheckModal } from "../../Components/Modal";
+import { FundMangerModal, KycStatusCheckModal, UpdateNomineeModal } from "../../Components/Modal";
 import { AreaChart } from "../../Components/Chart";
 import { Chip } from "../../Components/Chip";
 import { Calculator } from '../../Components/Calculator';
@@ -44,7 +44,7 @@ function FundDetail(props) {
 
     // useSelector variable
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
-
+    const PROFILE = useSelector((state) => state.Reducer.USER_DATA ? state.Reducer.USER_DATA : null);
     // navigation declaration
     const navigation = useNavigation();
 
@@ -82,6 +82,7 @@ function FundDetail(props) {
     const [returnInYr, setReturnInYr] = useState(null);
     const [returnsPercentage, setReturnsPercentage] = useState('');
     const [accountModal, setAccountModal] = useState(false);
+    const [showUpdateNomineeModal, setShowUpdateNomineeModal] = useState(false);
 
     // initial set fund data
     useEffect(() => {
@@ -228,9 +229,21 @@ function FundDetail(props) {
         setAccountModal(false);
     }
 
+    const  _handleUpdateNominee = (status) => {
+        if (status) {
+            navigation.navigate('edit-nominee', {
+                nomineeData: PROFILE?.nominee ?? []
+            });
+        }
+        setShowUpdateNomineeModal(false);
+    }
 
     // handle investment
     const _handleInvest = () => {
+        if (!PROFILE?.nominee_updated) {
+            setShowUpdateNomineeModal(true);
+            return false;
+        }
         const is_valid = validateField();
         if (is_valid) {
             if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED') {
@@ -779,6 +792,12 @@ function FundDetail(props) {
                     kycStatus={SIGNUP_PROGRESS_DATA.kyc_data.status}
                     onPressButton={_handleAccountButton}
                     onClose={() => _handleCloseAccountModal()} />
+            }
+
+            {
+                (showUpdateNomineeModal) &&
+                <UpdateNomineeModal show= {showUpdateNomineeModal}
+                    handleClose= {_handleUpdateNominee}/>
             }
         </SafeAreaView >
     )

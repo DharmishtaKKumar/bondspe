@@ -19,11 +19,13 @@ import { CustomHeader } from '../../Components/Header';
 import { MfActiveSip } from '../../Components/Table';
 import { Service } from '../../../Service';
 import { _formatToRupees } from '../../../Helper';
+import { UpdateNomineeModal } from '../../Components/Modal';
 
 export default function InvestedGoalDetail(props) {
 
     // navigation variables
     const navigation = useNavigation();
+    const PROFILE = useSelector((state) => state.Reducer.USER_DATA ? state.Reducer.USER_DATA : null);
 
     // useState variables
     const [pageLoading, setPageLoadingStatus] = useState(true);
@@ -31,6 +33,7 @@ export default function InvestedGoalDetail(props) {
     const [goalId, setGoalId] = useState((props.route.params.investedCard?.goal_id != undefined) ? props.route.params.investedCard.goal_id : null);
     const [goalSummaryData, setGoalSummaryData] = useState(props.route.params.investedCard);
     const [investmentType, setInvestmentType] = useState(props.route.params.type);
+    const [showUpdateNomineeModal, setShowUpdateNomineeModal] = useState(false);
 
     // initial  get data
     useEffect(() => {
@@ -51,8 +54,21 @@ export default function InvestedGoalDetail(props) {
         });
     }
 
+    const  _handleUpdateNominee = (status) => {
+        if (status) {
+            navigation.navigate('edit-nominee', {
+                nomineeData: PROFILE?.nominee ?? []
+            });
+        }
+        setShowUpdateNomineeModal(false);
+    }
+
     // handle investment
     const _handleInvest = () => {
+        if (!PROFILE?.nominee_updated) {
+            setShowUpdateNomineeModal(true);
+            return false;
+        }
         navigation.navigate('investmentSummary', {
             goal_id: goalId,
             type: 'Goal',
@@ -381,6 +397,12 @@ export default function InvestedGoalDetail(props) {
                             </View>
                         }
                     </>
+            }
+
+            {
+                (showUpdateNomineeModal) &&
+                <UpdateNomineeModal show= {showUpdateNomineeModal}
+                    handleClose= {_handleUpdateNominee}/>
             }
         </SafeAreaView >
     )

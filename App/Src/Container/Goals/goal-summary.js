@@ -24,7 +24,7 @@ import { FundAllocationCard } from "../../Components/Cards";
 import { RiskometerChart } from "../../Components/Chart";
 import { MFTable } from "../../Components/Table";
 import { _getGoalDetail, _setGoal } from "../../../Helper/api";
-import { EditGoalModal, KycStatusCheckModal, ManageEmailModal } from "../../Components/Modal";
+import { EditGoalModal, KycStatusCheckModal, ManageEmailModal, UpdateNomineeModal } from "../../Components/Modal";
 
 export default function GoalSummary(props) {
 
@@ -33,7 +33,8 @@ export default function GoalSummary(props) {
 
     // useSelector variable
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
-
+    const PROFILE = useSelector((state) => state.Reducer.USER_DATA ? state.Reducer.USER_DATA : null);
+        // navigation declaration
     // useState variables
     const [pageLoading, setPageLoading] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
@@ -52,6 +53,7 @@ export default function GoalSummary(props) {
     const [minTenure, setMinTenure] = useState(props.route.params.min_tenure ? props.route.params.min_tenure : 1);
     const [maxTenure, setMaxTenure] = useState(props.route.params.max_tenure ? props.route.params.max_tenure : 25);
     const [accountModal, setAccountModal] = useState(false);
+    const [showUpdateNomineeModal, setShowUpdateNomineeModal] = useState(false);
 
     // console.log('selectAllocationId ===>', JSON.stringify(goalData));
     // initial get goal data
@@ -102,6 +104,10 @@ export default function GoalSummary(props) {
 
     // handle calculation
     function _handleInvestNow() {
+        if (!PROFILE?.nominee_updated) {
+            setShowUpdateNomineeModal(true);
+            return false;
+        }
         const is_valid = validateField();
 
         if (is_valid) {
@@ -169,6 +175,15 @@ export default function GoalSummary(props) {
     //handle account modal close
     const _handleCloseAccountModal = () => {
         setAccountModal(false);
+    }
+
+    const  _handleUpdateNominee = (status) => {
+        if (status) {
+            navigation.navigate('edit-nominee', {
+                nomineeData: PROFILE?.nominee ?? []
+            });
+        }
+        setShowUpdateNomineeModal(false);
     }
 
     // API - get goal detail
@@ -452,6 +467,12 @@ export default function GoalSummary(props) {
                     kycStatus={SIGNUP_PROGRESS_DATA.kyc_data.status}
                     onPressButton={_handleAccountButton}
                     onClose={() => _handleCloseAccountModal()} />
+            }
+
+            {
+                (showUpdateNomineeModal) &&
+                <UpdateNomineeModal show= {showUpdateNomineeModal}
+                    handleClose= {_handleUpdateNominee}/>
             }
 
         </SafeAreaView>
