@@ -60,15 +60,15 @@ function NomineeCard(props) {
 
     //useState variables
     const [focusId, setFocusId] = useState('');
-    const [nomineeName, setNomineeName] = useState(props.data.nominee_name ? props.data.nominee_name : '');
+    const [nomineeName, setNomineeName] = useState(props.data.name ? props.data.name : '');
     const [nomineeId, setNomineeId] = useState(props.data.nominee_id ? props.data.nominee_id : null);
     const [dateOfBirth, setDateOfBirth] = useState(props.data.dob ? props.data.dob : '');
     const [relation, setRelation] = useState(props.data.relation_id ? props.data.relation_id : '');
     const [allocation, setAllocation] = useState(props.data.allocation != null ? String(props.data.allocation) : null);
-    const [guardianName, setGuardianName] = useState(props.data.guardian_name ? props.data.guardian_name : null);
-    const [guardianRelation, setGuardianRelation] = useState(props.data.guardian_name != null ? props.data.guardian_relationship_id ? props.data.guardian_relationship_id : null : null);
+    const [guardianName, setGuardianName] = useState(props.data.guardian_relationship ? props.data.guardian_relationship : null);
+    const [guardianRelation, setGuardianRelation] = useState(props.data.guardian_relationship_id != null ? props.data.guardian_relationship_id ? props.data.guardian_relationship_id : null : null);
     const [nomineeIdNumberInfo, setNomineeIdNumberInfo] = useState(props.data.nominee_id_number ? props.data.nominee_id_number : '');
-    const [guardianIdNumberInfo, setGuardianNomineeIdNumberInfo] = useState(props.data.guardian_id_number ? props.data.guardian_id_number : '');
+    const [guardianIdNumberInfo, setGuardianNomineeIdNumberInfo] = useState(props.data.guardian_id_proof_number ? props.data.guardian_id_proof_number : '');
     const [nomineeIdProofId, setNomineeIdProofId] = useState(props.data.id_proof ? props.data.id_proof : '');
     const [guardianIdProofId, setGuardianIdProofId] = useState(props.data.id_proof ? props.data.id_proof : '');
     // const [guardianPanNumber, setGuardianPanNumber] = useState(props.data.guardian_pan ? props.data.guardian_pan : null);
@@ -148,16 +148,16 @@ function NomineeCard(props) {
                 setDateOfBirth('');
             };
 
-            setNomineeName(props.data.nominee_name ? props.data.nominee_name : null);
+            setNomineeName(props.data.name ? props.data.name : null);
             setNomineeId(props.data.nominee_id ? props.data.nominee_id : null);
             setRelation(props.data.relation_id ? props.data.relation_id : null);
-            setGuardianName(props.data.guardian_name ? props.data.guardian_name : null);
+            setGuardianName(props.data.guardian_relationship ? props.data.guardian_relationship : null);
             setGuardianRelation(props.data.guardian_relationship_id ? props.data.guardian_relationship_id : null);
             // setGuardianPanNumber(props.data.guardian_pan ? props.data.guardian_pan : null);
             setNomineeIdNumberInfo(props.data.nominee_id_number ? props.data.nominee_id_number : null);
-            setGuardianNomineeIdNumberInfo(props.data.guardian_id_number ? props.data.guardian_id_number : null);
+            setGuardianNomineeIdNumberInfo(props.data.guardian_id_proof_number ? props.data.guardian_id_proof_number : null);
             setNomineeIdProofId(props.data.nominee_id_proof ? props.data.nominee_id_proof : null);
-            setGuardianIdProofId(props.data.guardian_id_proof ? props.data.guardian_id_proof : null);
+            setGuardianIdProofId(props.data.guardian_id_proof_type ? props.data.guardian_id_proof_type : null);
             setNomineePhone(props.data.nominee_phone ? props.data.nominee_phone : null);
             setGuardianPhone(props.data.guardian_phone ? props.data.guardian_phone : null);
             setNomineeEmail(props.data.nominee_email_id ? props.data.nominee_email_id : null);
@@ -166,8 +166,8 @@ function NomineeCard(props) {
             setSelectedGuardianCountryId(props.data.guardian_country ? props.data.guardian_country : null);
             setNomineeStateId(props.data.nominee_state ? props.data.nominee_state : null);
             setGuardianState(props.data.guardian_state ? props.data.guardian_state : null);
-            setNomineeAddressOne(props.data.nominee_address? props.data.nominee_address: null);
-            setGuardianAddressOne(props.data.guardian_address? props.data.guardian_address: null);
+            setNomineeAddressOne(props.data.nominee_address ? props.data.nominee_address : null);
+            setGuardianAddressOne(props.data.guardian_address ? props.data.guardian_address : null);
             setNomineeCityId(props.data.nominee_city ? props.data.nominee_city : null);
             setGuardianCityId(props.data.guardian_city ? props.data.guardian_city : null);
             setNomineeCity(props.data.nominee_city ? props.data.nominee_city : null);
@@ -383,16 +383,16 @@ function NomineeCard(props) {
     const _updateNominee = () => {
         let data = {
             nomineeId: nomineeId,
-            nominee_name: nomineeName,
+            name: nomineeName,
             relation_id: relation,
             dob: dateOfBirth,
             allocation: allocation,
-            guardian_name: guardianName,
+            guardian_relationship: guardianName,
             guardian_relationship_id: guardianRelation,
             nominee_id_number: nomineeIdNumberInfo,
-            guardian_id_number: guardianIdNumberInfo,
+            guardian_id_proof_number: guardianIdNumberInfo,
             nominee_id_proof: nomineeIdProofId,
-            guardian_id_proof: guardianIdProofId,
+            guardian_id_proof_type: guardianIdProofId,
             nominee_phone: nomineePhone,
             guardian_phone: guardianPhone,
             nominee_email_id: nomineeEmail,
@@ -506,7 +506,7 @@ function NomineeCard(props) {
                     }
                 }, 700);
             }
-              if (current_nominee && nomineeErrors.guardianProofId) {
+            if (current_nominee && nomineeErrors.guardianProofId) {
                 setGuardianIdProofError(nomineeErrors.guardianProofId);
                 setTimeout(() => {
                     if (guardianProofIdRef.current) {
@@ -656,51 +656,58 @@ function NomineeCard(props) {
 
     // handling Relation dropdown data
     function _handleDropdown(data, status, type) {
+        console.log('data, status, type:', data, status, type);
+
         if (type === 1) {   // nominee relation
             setRelation(data.id);
             setRelationError('');
             setRelationModalStatus(status);
         };
-
-        if (type == 2) {
-            setNomineeIdProofId(data);
-            setNomineeIdProofError('');
-        }
-        if (type == 7) {
-            setGuardianIdProofId(id);
+        if (type === 2) {   // nominee relation
+            setGuardianRelation(data.id);
+            setGuardianRelationError('');
+            setRelationModalStatus(status);
+        };
+        if (type === 3) {   // nominee relation
+            setGuardianIdProofId(data);
             setGuardianIdProofError('');
-        }
-        if (type == 3) {
-            setSelectedNomineeCountryId(data.id);
-            setSelectedNomineeCountryIdError('');
-            // _getCityList(id);
-        }
-        if (type == 3) {
+        };
+        if (type == 4) {
             setSelectedGuardianCountryId(data.id);
             setSelectedGuardianCountryIdError('');
-            // _getCityList(id);
+            // setNomineeIdProofId(data);
+            // setNomineeIdProofError('');
         }
-        if (type == 4) {
-            setNomineeStateId(data.id);
-            setNomineeState(data.name);
-            setNomineeStateError('');
-            _getCityList(data.id);
-        }
-        if (type == 4) {
+        if (type == 5) {
             setGuardianStateId(data.id);
             setGuardianState(data.name);
             setGuardianStateError('');
             _getCityList(data.id);
         }
-        if (type == 5) {
-            setNomineeCityId(data.id);
-            setNomineeCityError('');
-            setNomineeCity(data.name);
-        }
-        if (type == 5) {
+        if (type == 6) {
             setGuardianCityId(data.id);
             setGuardianCityError('');
             setGuardianCity(data.name);
+        }
+        if (type == 7) {
+            setNomineeIdProofId(data);
+            setNomineeIdProofError('');
+        }
+        if (type == 8) {
+            setSelectedNomineeCountryId(data.id);
+            setSelectedNomineeCountryIdError('');
+            // _getCityList(id);
+        }
+        if (type == 9) {
+            setNomineeStateId(data.id);
+            setNomineeState(data.name);
+            setNomineeStateError('');
+            _getCityList(data.id);
+        }
+        if (type == 10) {
+            setNomineeCityId(data.id);
+            setNomineeCityError('');
+            setNomineeCity(data.name);
         }
 
         // if (type === 2) {   // guardian relation
@@ -712,7 +719,7 @@ function NomineeCard(props) {
 
     // handle selected item 
     function _handleSelectItem(data) {
-        console.log('data, type:', data);
+        console.log('data--->', data);
         setAccountCreationStatus(data);
     }
 
@@ -901,7 +908,7 @@ function NomineeCard(props) {
                                 <SectionTitle title={'Guardian details'} />
                             </View>
 
-                            <CustomTextInput id={'guardian_name'}
+                            <CustomTextInput id={'guardian_relationship'}
                                 label={'Guardian name*'}
                                 placeholder={'John Doe '}
                                 value={guardianName}
@@ -910,7 +917,7 @@ function NomineeCard(props) {
                                 editable={true}
                                 inputRef={guardianNameRef}
                                 placeholderTextColor={COLORS.LIGHT_GREY}
-                                onFocus={() => _onFocusAnimation('guardian_name')}
+                                onFocus={() => _onFocusAnimation('guardian_relationship')}
                                 onEndEditing={() => _onBlurAnimation()}
                                 onSubmitEditing={() => idGuardianNumberRef.current.blur()}
                                 returnKeyType={'done'}
@@ -930,9 +937,9 @@ function NomineeCard(props) {
                                 placeholder={'Select'}
                                 error={guardianRelationError}
                                 updateModalStatus={_handleGuardianRelationModal}
-                                onSelect={(id, status) => _handleDropdown(id, status, 6)} />
+                                onSelect={(id, status) => _handleDropdown(id, status, 2)} />
 
-                            <CustomTextInput id={'guardian_id_number'}
+                            <CustomTextInput id={'guardian_id_proof_number'}
                                 label={'Guardian ID no.*'}
                                 placeholder={'Enter ID proof no.'}
                                 value={guardianIdNumberInfo}
@@ -941,7 +948,7 @@ function NomineeCard(props) {
                                 editable={true}
                                 inputRef={idGuardianNumberRef}
                                 placeholderTextColor={COLORS.LIGHT_GREY}
-                                onFocus={() => _onFocusAnimation('guardian_id_number')}
+                                onFocus={() => _onFocusAnimation('guardian_id_proof_number')}
                                 onEndEditing={() => _onBlurAnimation()}
                                 onSubmitEditing={() => idGuardianNumberRef.current.blur()}
                                 returnKeyType={'next'}
@@ -961,7 +968,7 @@ function NomineeCard(props) {
                                 placeholder={'Select'}
                                 error={guardianIdProofError}
                                 // updateModalStatus={_handleProofModal}
-                                onSelect={(data, status) => _handleDropdown(data, status, 2)} />
+                                onSelect={(data, status) => _handleDropdown(data, status, 3)} />
 
                             {/* mobile number input */}
                             <PhoneInput id={'guardian_phone'}
@@ -1038,7 +1045,7 @@ function NomineeCard(props) {
                                 placeholder={'Select'}
                                 selectedId={selectedGuardianCountryId}
                                 error={selectedGuardianCountryIdError}
-                                onSelect={(data, status) => _handleDropdown(data, status, 3)} />
+                                onSelect={(data, status) => _handleDropdown(data, status, 4)} />
                             {/* </View> */}
 
                             <CustomTextInput id={'guardian_address'}
@@ -1071,7 +1078,7 @@ function NomineeCard(props) {
                                         selectedName={guardianState}
                                         disbleClr={true}
                                         error={guardianStateError}
-                                        onSelect={(id, status) => _handleDropdown(id, status, 4)} />
+                                        onSelect={(id, status) => _handleDropdown(id, status, 5)} />
                                 </View>
 
                                 <View style={[Styles.flexTwo, Styles.marginLeft8]}>
@@ -1085,7 +1092,7 @@ function NomineeCard(props) {
                                         selectedName={guardianCity}
                                         disbleClr={true}
                                         error={guardianCityError}
-                                        onSelect={(id, status) => _handleDropdown(id, status, 5)} />
+                                        onSelect={(id, status) => _handleDropdown(id, status, 6)} />
 
                                 </View>
                             </View>
@@ -1142,7 +1149,7 @@ function NomineeCard(props) {
                                 placeholder={'Select'}
                                 error={nomineeIdProofError}
                                 // updateModalStatus={_handleProofModal}
-                                onSelect={(data, status) => _handleDropdown(data, status, 2)} />
+                                onSelect={(data, status) => _handleDropdown(data, status, 7)} />
 
                             {/* mobile number input */}
                             <PhoneInput id={'nominee_phone'}
@@ -1200,7 +1207,7 @@ function NomineeCard(props) {
                                 placeholder={'Select'}
                                 selectedId={selectedNomineeCountryId}
                                 error={selectedNomineeCountryIdError}
-                                onSelect={(data, status) => _handleDropdown(data, status, 3)} />
+                                onSelect={(data, status) => _handleDropdown(data, status, 8)} />
                             {/* </View> */}
 
                             <CustomTextInput id={'nominee_address'}
@@ -1233,7 +1240,7 @@ function NomineeCard(props) {
                                         selectedName={nomineeState}
                                         disbleClr={true}
                                         error={nomineeStateError}
-                                        onSelect={(id, status) => _handleDropdown(id, status, 4)} />
+                                        onSelect={(id, status) => _handleDropdown(id, status, 9)} />
                                 </View>
 
                                 <View style={[Styles.flexTwo, Styles.marginLeft8]}>
@@ -1247,7 +1254,7 @@ function NomineeCard(props) {
                                         selectedName={nomineeCity}
                                         disbleClr={true}
                                         error={nomineeCityError}
-                                        onSelect={(id, status) => _handleDropdown(id, status, 5)} />
+                                        onSelect={(id, status) => _handleDropdown(id, status, 10)} />
 
                                 </View>
                             </View>
@@ -1275,7 +1282,7 @@ function NomineeCard(props) {
                 }
 
                 {
-                    (props.is_kyc != false) &&
+                    (props.is_kyc == false) &&
                     <View style={[Styles.marginLeftMinus16, Styles.marginRightMinus16]}>
                         <NomineeRadioGroup
                             label={'Nominee visibility on account statement*'}

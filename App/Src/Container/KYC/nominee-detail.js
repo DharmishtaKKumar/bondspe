@@ -43,30 +43,36 @@ const ADD_NOMINEE = [
 const EMPTY_NOMINEE = [
     {
         nominee_id: null,
-        nominee_name: null,
+        name: null,
         relation_id: null,
         dob: null,
         allocation: null,
-        guardian_name: null,
+        guardian_relationship: null,
         guardian_relationship_id: null,
         // guardian_pan: null,
         nominee_id_number: null,
-        guardian_id_number: null,
+        guardian_id_proof_number: null,
         nominee_id_proof: null,
-        guardian_id_proof: null,
+        guardian_id_proof_type: null,
         nominee_phone: null,
         guardian_phone: null,
         nominee_email_id: null,
+        guardian_email_id: null,
         nominee_country: null,
         guardian_country: null,
-        guardian_address:null,
+        guardian_address: null,
         nominee_state: null,
         guardian_state: null,
         nominee_city: null,
-        guardian_city:null,
+        guardian_city: null,
         nominee_pincode: null,
-        guardian_pincode:null,
-        is_valid: null
+        guardian_pincode: null,
+        is_valid: null,
+        identity_proof_type: null,
+        identity_proof_number:null,
+        // guardian_address:{
+        //     address_line1:null,
+        // }
     }
 ];
 
@@ -172,12 +178,12 @@ function NomineeDetail(props) {
             const email_regex = !/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/;
             nominee_errors = {};
 
-            if (local_nominees[i]['nominee_name'] == null || local_nominees[i]['nominee_name'].length == 0) {
+            if (local_nominees[i]['name'] == null || local_nominees[i]['name'].length == 0) {
                 nominee_errors = {
                     index: i,
                     selectedNomineeName: `Provide the nominee's name, as it is a required field`
                 };
-            } else if (local_nominees[i]['nominee_name'].length < 2) {
+            } else if (local_nominees[i]['name'].length < 2) {
                 nominee_errors = {
                     index: i,
                     selectedNomineeName: 'Please enter a name with at least 2 characters'
@@ -205,13 +211,13 @@ function NomineeDetail(props) {
                     new_date = new Date(new_date);
                     let nominee_age = _getAge(new_date);
                     if (nominee_age <= 17) {
-                        if ((local_nominees[i]['guardian_name'] == undefined) || (local_nominees[i]['guardian_name'] == null) || (local_nominees[i]['guardian_name'].length == 0)) {
+                        if ((local_nominees[i]['guardian_relationship'] == undefined) || (local_nominees[i]['guardian_relationship'] == null) || (local_nominees[i]['guardian_relationship'].length == 0)) {
 
                             nominee_errors = {
                                 index: i,
                                 guardianName: `Please provide guardian's name`
                             }
-                        } else if (((local_nominees[i]['guardian_name'].length <= 2))) {
+                        } else if (((local_nominees[i]['guardian_relationship'].length <= 2))) {
                             nominee_errors = {
                                 index: i,
                                 guardianName: 'Please enter a name with at least 2 characters'
@@ -239,12 +245,12 @@ function NomineeDetail(props) {
                         //         guardianPan: 'Given PAN number is invalid'
                         //     }
                         // } 
-                        else if (local_nominees[i]['guardian_id_number'] == null || local_nominees[i]['guardian_id_number'].length == 0) {
+                        else if (local_nominees[i]['guardian_id_proof_number'] == null || local_nominees[i]['guardian_id_proof_number'].length == 0) {
                             nominee_errors = {
                                 index: i,
-                                guardianIdNumber: `Provide nominee's ID number`
+                                guardianIdNumber: `Provide guardian's ID number`
                             }
-                        } else if (local_nominees[i]['guardian_id_proof'] == null) {
+                        } else if (local_nominees[i]['guardian_id_proof_type'] == null) {
                             nominee_errors = {
                                 index: i,
                                 guardianProofId: `Please select the ID proof`
@@ -259,11 +265,11 @@ function NomineeDetail(props) {
                                 index: i,
                                 guardianEmailId: `Provide your EmailId`
                             }
-                        } else if (!email_regex.test(local_nominees[i]['guardian_email_id'])) {
-                            nominee_errors = {
-                                index: i,
-                                guardianEmailId: 'Given Email ID is invalid'
-                            }
+                            // } else if (!email_regex.test(local_nominees[i]['guardian_email_id'])) {
+                            //     nominee_errors = {
+                            //         index: i,
+                            //         guardianEmailId: 'Given Email ID is invalid'
+                            //     }
                         } else if (local_nominees[i]['guardian_country'] == null) {
                             nominee_errors = {
                                 index: i,
@@ -313,11 +319,12 @@ function NomineeDetail(props) {
                                 index: i,
                                 nomineeEmailId: `Provide your EmailId`
                             }
-                        } else if (!email_regex.test(local_nominees[i]['nominee_email_id'])) {
-                            nominee_errors = {
-                                index: i,
-                                nomineeEmailId: 'Given Email ID is invalid'
-                            }
+                            // } 
+                            // else if (!email_regex.test(local_nominees[i]['nominee_email_id'])) {
+                            //     nominee_errors = {
+                            //         index: i,
+                            //         nomineeEmailId: 'Given Email ID is invalid'
+                            //     }
                         } else if (local_nominees[i]['nominee_country'] == null) {
                             nominee_errors = {
                                 index: i,
@@ -437,8 +444,10 @@ function NomineeDetail(props) {
 
     // API - update Nominee details
     async function _updateNominee() {
+        console.log('nomineeData:', nomineeData);
 
         let nominee_list = (optInNominee === 1) ? nomineeData : [];
+        console.log('nominee_list:', nominee_list);
 
         let get = false;
         let api = 'kyc/add-nominee';

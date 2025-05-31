@@ -60,6 +60,8 @@ export default function EditNominee(props) {
     //handling validation
     const validateFields = () => {
         let local_nominees = [...nominee];
+        console.log('local_nominees:', local_nominees);
+
         setNomineeErrors([]);
         let nominee_validation = [];
         let nominee_errors = {};
@@ -70,12 +72,12 @@ export default function EditNominee(props) {
             const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
             nominee_errors = {};
 
-            if (local_nominees[i]['nominee_name'] == null || local_nominees[i]['nominee_name'].length == 0) {
+            if (local_nominees[i]['name'] == null || local_nominees[i]['name'].length == 0) {
                 nominee_errors = {
                     index: i,
                     selectedNomineeName: `Provide the nominee's name, as it is a required field`
                 };
-            } else if (((local_nominees[i]['nominee_name'].length < 2))) {
+            } else if (((local_nominees[i]['name'].length < 2))) {
                 nominee_errors = {
                     index: i,
                     selectedNomineeName: 'Please enter a name with at least 2 characters'
@@ -102,12 +104,12 @@ export default function EditNominee(props) {
                     new_date = new Date(new_date);
                     let nominee_age = _getAge(new_date);
                     if (nominee_age <= 17) {
-                        if ((local_nominees[i]['guardian_name'] == undefined) || (local_nominees[i]['guardian_name'] == null) || (local_nominees[i]['guardian_name'].length == 0)) {
+                        if ((local_nominees[i]['guardian_relationship'] == undefined) || (local_nominees[i]['guardian_relationship'] == null) || (local_nominees[i]['guardian_relationship'].length == 0)) {
                             nominee_errors = {
                                 index: i,
                                 guardianName: `Please provide guardian's name`
                             }
-                        } else if (((local_nominees[i]['guardian_name'].length < 2))) {
+                        } else if (((local_nominees[i]['guardian_relationship'].length < 2))) {
                             nominee_errors = {
                                 index: i,
                                 guardianName: 'Please enter a name with at least 2 characters'
@@ -134,42 +136,42 @@ export default function EditNominee(props) {
                         //         guardianPan: 'Given PAN number is invalid'
                         //     }
                         // } 
-                        else if (local_nominees[i]['nominee_id_number'] == null || local_nominees[i]['nominee_id_number'].length == 0) {
+                        else if (local_nominees[i]['guardian_id_proof_number'] == null || local_nominees[i]['guardian_id_proof_number'].length == 0) {
                             nominee_errors = {
                                 index: i,
-                                nomineeIdNumber: `Provide nominee's ID number`
+                                guardianIdNumber: `Provide guardian's ID number`
                             }
-                        } else if (local_nominees[i]['nominee_id_proof'] == null) {
+                        } else if (local_nominees[i]['guardian_id_proof_type'] == null) {
                             nominee_errors = {
                                 index: i,
-                                nomineeProofId: `Please select the ID proof`
+                                guardianProofId: `Please select the ID proof`
                             }
-                        } else if (local_nominees[i]['nominee_phone'] == null || local_nominees[i]['nominee_phone'].length == 0) {
+                        } else if (local_nominees[i]['guardian_phone'] == null || local_nominees[i]['guardian_phone'].length == 0) {
                             nominee_errors = {
                                 index: i,
-                                nomineePhoneNumber: `Provide your phone number`
+                                guardianPhoneNumber: `Provide your phone number`
                             }
-                        } else if (local_nominees[i]['nominee_email_id'] == null || local_nominees[i]['nominee_email_id'].length == 0) {
+                        } else if (local_nominees[i]['guardian_email_id'] == null || local_nominees[i]['guardian_email_id'].length == 0) {
                             nominee_errors = {
                                 index: i,
-                                nomineeEmailId: `Provide your EmailId`
+                                guardianEmailId: `Provide your guardian's EmailId`
                             }
-                        } else if (local_nominees[i]['nominee_country'] == null) {
+                        } else if (local_nominees[i]['guardian_country'] == null) {
                             nominee_errors = {
                                 index: i,
-                                nomineeCountry: `Please select the country`
+                                guardianCountry: `Please select the country`
                             }
-                        } else if (local_nominees[i]['nominee_address'] == null || local_nominees[i]['nominee_address'].length == 0) {
+                        } else if (local_nominees[i]['guardian_address'] == null || local_nominees[i]['guardian_address'].length == 0) {
                             nominee_errors = {
                                 index: i,
-                                nomineeAddress: `Provide your address`
+                                guardianAddress: `Provide your address`
                             }
-                        } else if (local_nominees[i]['nominee_state'] == null) {
+                        } else if (local_nominees[i]['guardian_state'] == null) {
                             nominee_errors = {
                                 index: i,
-                                nomineeSelectedState: `Please select the state`
+                                guardianSelectedState: `Please select the state`
                             }
-                        } else if (local_nominees[i]['nominee_city'] == null || local_nominees[i]['nominee_city'].length == 0) {
+                        } else if (local_nominees[i]['guardian_city'] == null || local_nominees[i]['nominee_city'].length == 0) {
                             nominee_errors = {
                                 index: i,
                                 nomineeSelectedCity: `Provide your city name`
@@ -177,7 +179,7 @@ export default function EditNominee(props) {
                         } else if (local_nominees[i]['nominee_pincode'] == null || local_nominees[i]['nominee_pincode'].length == 0) {
                             nominee_errors = {
                                 index: i,
-                                nomineeSelectedPincode: `Provide your place's pincode`
+                                guardianSelectedPincode: `Provide your place's pincode`
                             }
                         }
                     } else {
@@ -194,7 +196,7 @@ export default function EditNominee(props) {
                         } else if (local_nominees[i]['nominee_phone'] == null || local_nominees[i]['nominee_phone'].length == 0) {
                             nominee_errors = {
                                 index: i,
-                                nomineePhoneNumber: `Provide your phone number`
+                                guardianPhoneNumber: `Provide your phone number`
                             }
                         } else if (local_nominees[i]['nominee_email_id'] == null || local_nominees[i]['nominee_email_id'].length == 0) {
                             nominee_errors = {
@@ -211,6 +213,7 @@ export default function EditNominee(props) {
                                 index: i,
                                 nomineeAddress: `Provide your address`
                             }
+
                         } else if (local_nominees[i]['nominee_state'] == null) {
                             nominee_errors = {
                                 index: i,
@@ -219,9 +222,9 @@ export default function EditNominee(props) {
                         } else if (local_nominees[i]['nominee_city'] == null || local_nominees[i]['nominee_city'].length == 0) {
                             nominee_errors = {
                                 index: i,
-                                nomineeSelectedCity: `Provide your city name`
+                                guardianSelectedCity: `Provide your city name`
                             }
-                        } else if (local_nominees[i]['nominee_pincode'] == null || local_nominees[i]['nominee_pincode'].length == 0) {
+                        } else if (local_nominees[i]['guardian_pincode'] == null || local_nominees[i]['guardian_pincode'].length == 0) {
                             nominee_errors = {
                                 index: i,
                                 nomineeSelectedPincode: `Provide your place's pincode`
@@ -293,22 +296,37 @@ export default function EditNominee(props) {
     const EMPTY_NOMINEE = [
         {
             nominee_id: null,
-            nominee_name: null,
+            name: null,
             relation_id: null,
             dob: null,
             allocation: null,
-            guardian_name: null,
+            guardian_relationship: null,
             guardian_relationship_id: null,
             nominee_id_number: null,
+            guardian_id_proof_number: null,
             nominee_id_proof: null,
+            guardian_id_proof_type: null,
             nominee_phone: null,
+            guardian_phone: null,
             nominee_email_id: null,
+            guardian_email_id: null,
             nominee_country: null,
+            nominee_address: null,
+            guardian_address: null,
+            guardian_country: null,
             nominee_state: null,
+            guardian_state: null,
             nominee_city: null,
+            guardian_city: null,
             nominee_pincode: null,
+            guardian_pincode: null,
             // guardian_pan: null,
-            is_valid: null
+            is_valid: null,
+            identity_proof_type: null,
+            identity_proof_number: null,
+            // guardian_address: {
+            //     address_line1: null,
+            // }
         }
     ];
 
@@ -380,19 +398,28 @@ export default function EditNominee(props) {
 
         let nominees = nominee.map((item) => {
             return {
-                nominee_name: item.nominee_name ? item.nominee_name : null,
+                name: item.name ? item.name : null,
                 relation_id: item.relation_id ? item.relation_id : null,
                 dob: item.dob ? item.dob : null,
                 allocation: Number(item.allocation) ? Number(item.allocation) : null,
                 nominee_id_number: item.nominee_id_number ? item.nominee_id_number : null,
+                guardian_id_proof_number: item.guardian_id_proof_number ? item.guardian_id_proof_number : null,
                 nominee_id_proof: item.nominee_id_proof ? item.nominee_id_proof : null,
-                guardian_name: item.guardian_name ? item.guardian_name : null,
+                guardian_id_proof_type: item.guardian_id_proof_type ? item.guardian_id_proof_type : null,
+                guardian_relationship: item.guardian_relationship ? item.guardian_relationship : null,
                 guardian_relationship_id: item.guardian_relationship_id ? item.guardian_relationship_id : null,
                 nominee_phone: item.nominee_phone ? item.nominee_phone : null,
+                guardian_phone: item.guardian_phone ? item.guardian_phone : null,
                 nominee_email_id: item.nominee_email_id ? item.nominee_email_id : null,
+                guardian_email_id: item.guardian_email_id ? item.guardian_email_id : null,
                 nominee_country: item.nominee_country ? item.nominee_country : null,
+                guardian_country: item.guardian_country ? item.guardian_country : null,
+                guardian_address: item.guardian_address ? item.guardian_address : null,
+                nominee_address: item.nominee_address ? item.nominee_address : null,
                 nominee_state: item.nominee_state ? item.nominee_state : null,
+                guardian_state: item.guardian_state ? item.guardian_state : null,
                 nominee_city: item.nominee_city ? item.nominee_city : null,
+                guardian_city: item.guardian_city ? item.guardian_city : null,
 
                 // guardian_pan: item.guardian_pan
             }
@@ -401,7 +428,7 @@ export default function EditNominee(props) {
 
         try {
             let response = await Service(get, api, params);
-            console.log(api,'response edit nominee', response, params);
+            console.log(api, 'response edit nominee', response, params);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: response.message });
                 // setNomineeOtpModal(false);
