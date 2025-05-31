@@ -434,8 +434,8 @@ function NomineeCard(props) {
                 country_id: showGuardianSection ? selectedGuardianCountryId : null,
                 country: null
             },
-            identity_proof_type: nomineeIdProofId,
-            identity_proof_number: nomineeIdNumberInfo,
+            identity_proof_type: showGuardianSection ? null : nomineeIdProofId,
+            identity_proof_number: showGuardianSection ? null : nomineeIdNumberInfo,
             nominee_address: {
                 address_line1: nomineeAddressOne,
                 state_id: nomineeStateId,
