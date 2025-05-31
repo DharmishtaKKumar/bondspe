@@ -88,7 +88,7 @@ export default function KycSummary(props) {
             setEmailOtpModal(true);
         } else {
             if (errorMode === false) {
-                //   navigation.navigate('nomineeDetail',  { status: isKycComplaint });
+                //   navigation.navigate('nomineeDetail',  { status: isKycComplaint });  //testinf
                 
                 navigation.navigate('personalDetails', { status: isKycComplaint });
 
