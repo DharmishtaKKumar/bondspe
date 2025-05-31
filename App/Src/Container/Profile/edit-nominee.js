@@ -32,9 +32,9 @@ export default function EditNominee(props) {
     const navigation = useNavigation();
 
     //useState variable
-      const [is_kyc_complaint, set_kyc_complaint] = useState(SIGNUP_PROGRESS_DATA.kyc_data?.is_kyc_compliant);
+    const [is_kyc_complaint, set_kyc_complaint] = useState(SIGNUP_PROGRESS_DATA.kyc_data?.is_kyc_compliant);
     const [apiLoading, setApiLoading] = useState(false);
-    const [successModal, setSuccessModal] = useState(false); 
+    const [successModal, setSuccessModal] = useState(false);
     const [failureModal, setFailureModal] = useState(false);
     const [nominee, setNominee] = useState(props.route.params.nomineeData);  //previous nominee data
     const [nomineeLength, setNomineeLength] = useState(props.route.params.nomineeData.length);  //updated nominee length 
@@ -42,8 +42,8 @@ export default function EditNominee(props) {
     const [nomineeErrors, setNomineeErrors] = useState([]);
     const [optInNominee, setOptInNominee] = useState(1);
     const [nomineeOtpModal, setNomineeOtpModal] = useState(false);
-     const [countryData, setCountryData] = useState([]);
-        const [stateData, setStateData] = useState([]);
+    const [countryData, setCountryData] = useState([]);
+    const [stateData, setStateData] = useState([]);
 
     useEffect(() => {
         _getCountry();
@@ -117,22 +117,24 @@ export default function EditNominee(props) {
                                 index: i,
                                 guardianRelation: 'Please select the relationship with nominee'
                             }
-                        } else if ((local_nominees[i]['guardian_pan'] == undefined) || (local_nominees[i]['guardian_pan'] == null) || (local_nominees[i]['guardian_pan'].length == 0)) {
-                            nominee_errors = {
-                                index: i,
-                                guardianPan: `Please provide guardian's PAN details`
-                            }
-                        } else if (local_nominees[i]['guardian_pan'].length != 10) {
-                            nominee_errors = {
-                                index: i,
-                                guardianPan: 'Please enter a valid PAN details'
-                            }
-                        } else if (!pan_regex.test(local_nominees[i]['guardian_pan'])) {
-                            nominee_errors = {
-                                index: i,
-                                guardianPan: 'Given PAN number is invalid'
-                            }
-                        } else if (local_nominees[i]['nominee_id_number'] == null || local_nominees[i]['nominee_id_number'].length == 0) {
+                        }
+                        // else if ((local_nominees[i]['guardian_pan'] == undefined) || (local_nominees[i]['guardian_pan'] == null) || (local_nominees[i]['guardian_pan'].length == 0)) {
+                        //     nominee_errors = {
+                        //         index: i,
+                        //         guardianPan: `Please provide guardian's PAN details`
+                        //     }
+                        // } else if (local_nominees[i]['guardian_pan'].length != 10) {
+                        //     nominee_errors = {
+                        //         index: i,
+                        //         guardianPan: 'Please enter a valid PAN details'
+                        //     }
+                        // } else if (!pan_regex.test(local_nominees[i]['guardian_pan'])) {
+                        //     nominee_errors = {
+                        //         index: i,
+                        //         guardianPan: 'Given PAN number is invalid'
+                        //     }
+                        // } 
+                        else if (local_nominees[i]['nominee_id_number'] == null || local_nominees[i]['nominee_id_number'].length == 0) {
                             nominee_errors = {
                                 index: i,
                                 nomineeIdNumber: `Provide nominee's ID number`
@@ -295,6 +297,8 @@ export default function EditNominee(props) {
             relation_id: null,
             dob: null,
             allocation: null,
+            guardian_name: null,
+            guardian_relationship_id: null,
             nominee_id_number: null,
             nominee_id_proof: null,
             nominee_phone: null,
@@ -303,9 +307,7 @@ export default function EditNominee(props) {
             nominee_state: null,
             nominee_city: null,
             nominee_pincode: null,
-            guardian_name: null,
-            guardian_relationship_id: null,
-            guardian_pan: null,
+            // guardian_pan: null,
             is_valid: null
         }
     ];
@@ -331,39 +333,39 @@ export default function EditNominee(props) {
     }
 
     // API - get country data
-        async function _getCountry() {
-            let is_get = true;
-            let api = 'general/countries';
-            let params = null;
-            try {
-                let response = await Service(is_get, api, params);
-                if (response.status_code == 200) {
-                    setCountryData(response.data.countries_for_address);
-                } else {
-                    Toast.show({ type: 'failure', text1: response.message });
-                }
-            } catch (error) {
-                // console.log('api error')
+    async function _getCountry() {
+        let is_get = true;
+        let api = 'general/countries';
+        let params = null;
+        try {
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                setCountryData(response.data.countries_for_address);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
             }
+        } catch (error) {
+            // console.log('api error')
+        }
+    }
+
+    // API - get state data
+    async function _getState() {
+        let is_get = true;
+        let api = 'general/states';
+        let params = null;
+        try {
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                setStateData(response.data);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (error) {
+            // console.log('api error')
         }
 
-          // API - get state data
-            async function _getState() {
-                let is_get = true;
-                let api = 'general/states';
-                let params = null;
-                try {
-                    let response = await Service(is_get, api, params);
-                    if (response.status_code == 200) {
-                        setStateData(response.data);
-                    } else {
-                        Toast.show({ type: 'failure', text1: response.message });
-                    }
-                } catch (error) {
-                    // console.log('api error')
-                }
-        
-            };
+    };
 
     //API - profile/update-nominee
     async function _updateNominee(otp) {
@@ -378,28 +380,28 @@ export default function EditNominee(props) {
 
         let nominees = nominee.map((item) => {
             return {
-                name: item.selectedNomineeName,
-                relation_id: item.relation_id,
-                dob: item.dob,
-                allocation: Number(item.allocation),
-                nominee_id_number: item.nominee_id_number? item.nominee_id_number: null,
-                nominee_id_proof: item.nominee_id_proof? item.nominee_id_proof : null,
-                nominee_phone: item.nominee_phone? item.nominee_phone: null,
-                nominee_email_id: item.nominee_email_id? item.nominee_email_id: null,
-                nominee_country: item.nominee_country? item.nominee_country: null,
-                nominee_state: item.nominee_state? item.nominee_state: null,
-                nominee_city: item.nominee_city? item.nominee_city: null,
-
+                nominee_name: item.nominee_name ? item.nominee_name : null,
+                relation_id: item.relation_id ? item.relation_id : null,
+                dob: item.dob ? item.dob : null,
+                allocation: Number(item.allocation) ? Number(item.allocation) : null,
+                nominee_id_number: item.nominee_id_number ? item.nominee_id_number : null,
+                nominee_id_proof: item.nominee_id_proof ? item.nominee_id_proof : null,
                 guardian_name: item.guardian_name ? item.guardian_name : null,
                 guardian_relationship_id: item.guardian_relationship_id ? item.guardian_relationship_id : null,
-                guardian_pan: item.guardian_pan
+                nominee_phone: item.nominee_phone ? item.nominee_phone : null,
+                nominee_email_id: item.nominee_email_id ? item.nominee_email_id : null,
+                nominee_country: item.nominee_country ? item.nominee_country : null,
+                nominee_state: item.nominee_state ? item.nominee_state : null,
+                nominee_city: item.nominee_city ? item.nominee_city : null,
+
+                // guardian_pan: item.guardian_pan
             }
         });
         params.nominee = nominees;
 
         try {
             let response = await Service(get, api, params);
-            console.log('response edit nominee', response, params);
+            console.log(api,'response edit nominee', response, params);
             if (response.status_code == 200) {
                 Toast.show({ type: 'success', text1: response.message });
                 // setNomineeOtpModal(false);
@@ -517,10 +519,10 @@ export default function EditNominee(props) {
                                                 style={'flexone'}
                                                 nomineeRelation={userGeneralData.kyc_relationship}
                                                 minorNomineeRelation={userGeneralData.nominee_minor_relation}
-                                                    general_data={userGeneralData}
-                                                      country_data={countryData}
-                                                         state_data={stateData}
-                                                          is_kyc={is_kyc_complaint}
+                                                general_data={userGeneralData}
+                                                country_data={countryData}
+                                                state_data={stateData}
+                                                is_kyc={is_kyc_complaint}
                                                 index={index}
                                                 error={nomineeErrors}
                                                 dataCallback={_onHandleDataCallback}

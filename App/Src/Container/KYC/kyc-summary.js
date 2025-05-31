@@ -88,16 +88,15 @@ export default function KycSummary(props) {
             setEmailOtpModal(true);
         } else {
             if (errorMode === false) {
-                console.log('scbdjcnksd');
+                  navigation.navigate('nomineeDetail',  { status: isKycComplaint });
                 
-                 navigation.navigate('nomineeDetail',  { status: isKycComplaint });
                 // navigation.navigate('personalDetails', { status: isKycComplaint });
 
             } else {
                 let pan_step_index = kycStepData.findIndex(item => item.step === 1);
                 let pan_step_error_status = kycStepData[pan_step_index].error;
                 let pan_step_error = kycStepData[pan_step_index].errors;
-               
+
                 if (pan_step_index != -1) {
                     pan_step_error_status = kycStepData[pan_step_index].error;
                 }
@@ -106,7 +105,7 @@ export default function KycSummary(props) {
                     navigation.navigate('verifypan', {
                         panNum: panNumber
                     });
-                } else if (pan_step_error == null  || pan_step_error_status == false ) {
+                } else if (pan_step_error == null || pan_step_error_status == false) {
                     navigation.navigate('personalDetails', { status: isKycComplaint });
                 }
 
@@ -122,7 +121,7 @@ export default function KycSummary(props) {
 
         try {
             let response = await Service(is_get, api, params);
-           
+
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'GENERAL_KYC_INFO', data: response.data });
             } else {
@@ -169,7 +168,7 @@ export default function KycSummary(props) {
                     <View style={[Styles.flexGrowOne, Styles.center]}>
                         <ActivityIndicators />
                     </View>
-                :
+                    :
                     <ScrollView bounces={false}
                         overScrollMode={'never'}
                         keyboardShouldPersistTaps={'always'}
@@ -318,11 +317,11 @@ export default function KycSummary(props) {
 
             {
                 (emailOtpModal == true) &&
-                    <ManageEmailModal show={emailOtpModal}
-                        type={1}
-                        label={1}
-                        validate={_validate}
-                        onClose={_onCloseModal} />
+                <ManageEmailModal show={emailOtpModal}
+                    type={1}
+                    label={1}
+                    validate={_validate}
+                    onClose={_onCloseModal} />
             }
         </SafeAreaView>
     )

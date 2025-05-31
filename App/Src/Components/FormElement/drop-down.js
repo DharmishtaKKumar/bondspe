@@ -107,7 +107,6 @@ export default function Dropdown(props) {
 
     // handle dropdown modal
     const _handleModal = (status) => {
-        console.log('ndcjksdncsdk', status);
         setShowModal(status);
         // new block
         if (props.updateModalStatus != undefined) {

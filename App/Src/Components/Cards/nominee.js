@@ -7,11 +7,11 @@
 */
 
 import React, { useState, useRef, useEffect, memo } from 'react';
-import { View, Text } from 'react-native';
+import { View, Text, Keyboard } from 'react-native';
 
 //manual imports
 import { Styles, COLORS } from '../../../Theme';
-import { CustomTextInput, DatePicker, Dropdown, PhoneInput, SectionTitle } from '../FormElement';
+import { CustomTextInput, DatePicker, Dropdown, NomineeRadioGroup, PhoneInput, SectionTitle } from '../FormElement';
 import { _getAge } from '../../../Helper';
 import { RelationModal } from "../Modal";
 import { Store } from '../../../Store';
@@ -40,14 +40,23 @@ function NomineeCard(props) {
     const relationRef = useRef();
     const allocationRef = useRef();
     const idNumberRef = useRef();
+    const idGuardianNumberRef = useRef();
     const nomineeProofIdRef = useRef();
+    const guardianProofIdRef = useRef();
     const phoneRef = useRef();
+    const guardianPhoneRef = useRef();
     const emailRef = useRef();
+    const emailGuardianRef = useRef();
     const nomineeCountryRef = useRef();
+    const guardianCountryRef = useRef();
     const addressOneRef = useRef();
+    const guardianAddressOneRef = useRef();
     const stateRef = useRef();
+    const stateGuardianRef = useRef();
     const nomineeCityRef = useRef();
+    const guardianCityRef = useRef();
     const nomineePincodeRef = useRef();
+    const guardianPincodeRef = useRef();
 
     //useState variables
     const [focusId, setFocusId] = useState('');
@@ -57,36 +66,57 @@ function NomineeCard(props) {
     const [relation, setRelation] = useState(props.data.relation_id ? props.data.relation_id : '');
     const [allocation, setAllocation] = useState(props.data.allocation != null ? String(props.data.allocation) : null);
     const [guardianName, setGuardianName] = useState(props.data.guardian_name ? props.data.guardian_name : null);
-    const [guardianRelation, setGuardianRelation] = useState(props.data.guardian_relationship_id ? props.data.guardian_relationship_id : null);
-    const [nomineeIdNumberInfo, setNomineeIdNumberInfo] = useState(props.data.id_number ? props.data.id_number : '');
-    const [nomineeIdProofId, setNomineeIdProofId] = useState(props.data.id_proof ? props.data.id_proof : '')
-    const [guardianPanNumber, setGuardianPanNumber] = useState(props.data.guardian_pan ? props.data.guardian_pan : null);
+    const [guardianRelation, setGuardianRelation] = useState(props.data.guardian_name != null ? props.data.guardian_relationship_id ? props.data.guardian_relationship_id : null : null);
+    const [nomineeIdNumberInfo, setNomineeIdNumberInfo] = useState(props.data.nominee_id_number ? props.data.nominee_id_number : '');
+    const [guardianIdNumberInfo, setGuardianNomineeIdNumberInfo] = useState(props.data.guardian_id_number ? props.data.guardian_id_number : '');
+    const [nomineeIdProofId, setNomineeIdProofId] = useState(props.data.id_proof ? props.data.id_proof : '');
+    const [guardianIdProofId, setGuardianIdProofId] = useState(props.data.id_proof ? props.data.id_proof : '');
+    // const [guardianPanNumber, setGuardianPanNumber] = useState(props.data.guardian_pan ? props.data.guardian_pan : null);
     const [countryCode, setCountryCode] = useState(props?.route?.params?.country_code ? props?.route?.params?.country_code : '+91');
     const [nomineePhone, setNomineePhone] = useState(props.data.nominee_phone ? props.data?.nominee_phone : '');
+    const [guardianPhone, setGuardianPhone] = useState(props.data.guardian_phone ? props.data?.guardian_phone : '');
     const [nomineeEmail, setNomineeEmail] = useState(props.data?.nominee_email_id ? props.data?.nominee_email_id : '');
+    const [guardianEmail, setGuardianEmail] = useState(props.data?.guardian_email_id ? props.data?.guardian_email_id : '');
     const [selectedNomineeCountryId, setSelectedNomineeCountryId] = useState(props.data.nominee_country ? props.data.nominee_country : null);
+    const [selectedGuardianCountryId, setSelectedGuardianCountryId] = useState(props.data.guardian_country ? props.data.guardian_country : null);
     const [nomineeAddressOne, setNomineeAddressOne] = useState(props.data.nominee_address ? props.data.nominee_address : '');
+    const [guardianAddressOne, setGuardianAddressOne] = useState(props.data.guardian_address ? props.data.guardian_address : '');
+
     const [nomineeState, setNomineeState] = useState(props.data.nominee_state ? props.data.nominee_state : '');
+    const [guardianState, setGuardianState] = useState(props.data.guardian_state ? props.data.guardian_state : '');
     const [nomineeStateId, setNomineeStateId] = useState(props.data.nominee_state ? props.data.nominee_state : null);
+    const [guardianStateId, setGuardianStateId] = useState(props.data.guardian_state ? props.data.guardian_state : null);
     const [nomineeCityId, setNomineeCityId] = useState(props.data.nominee_city ? props.data.nominee_city : null);
+    const [guardianCityId, setGuardianCityId] = useState(props.data.guardian_city ? props.data.guardian_city : null);
     const [nomineeCity, setNomineeCity] = useState(props?.data?.nominee_city ? props.data.nominee_city : '');
+    const [guardianCity, setGuardianCity] = useState(props?.data?.guardian_city ? props.data.guardian_city : '');
     const [nomineePincode, setNomineePincode] = useState(props?.data.nominee_pincode ? props?.data?.nominee_pincode : '')
+    const [guardianPincode, setGuardianPincode] = useState(props?.data.guardian_pincode ? props?.data?.guardian_pincode : '')
 
     const [nomineeNameError, setNomineeNameError] = useState('');
     const [relationError, setRelationError] = useState('');
     const [allocationError, setAllocationError] = useState('');
     const [dateOfBirthError, setDateOfBirthError] = useState('');
-    const [nomineeIdNumberInfoError, setNomineeIdNumberInfoError] = useState('');
-    const [nomineeIdProofError, setNomineeIdProofError] = useState('');
-    const [nomineePhoneError, setNomineePhoneError] = useState('');
-    const [nomineeEmailError, setNomineeEmailError] = useState('');
-    const [selectedNomineeCountryIdError, setSelectedNomineeCountryIdError] = useState('');
-    const [nomineeAddressError, setNomineeAddressError] = useState('');
-    const [nomineeStateError, setNomineeStateError] = useState('');
-    const [nomineeCityError, setNomineeCityError] = useState('');
-    const [nomineePincodeError, setNomineePincodeError] = useState('');
     const [guardianNameError, setGuardianNameError] = useState('');
     const [guardianRelationError, setGuardianRelationError] = useState('');
+    const [nomineeIdNumberInfoError, setNomineeIdNumberInfoError] = useState('');
+    const [guardianIdNumberInfoError, setGuardianIdNumberInfoError] = useState('');
+    const [nomineeIdProofError, setNomineeIdProofError] = useState('');
+    const [guardianIdProofError, setGuardianIdProofError] = useState('');
+    const [nomineePhoneError, setNomineePhoneError] = useState('');
+    const [guardianPhoneError, setGuardianPhoneError] = useState('');
+    const [nomineeEmailError, setNomineeEmailError] = useState('');
+    const [guardianEmailError, setGuardianEmailError] = useState('');
+    const [selectedNomineeCountryIdError, setSelectedNomineeCountryIdError] = useState('');
+    const [selectedGuardianCountryIdError, setSelectedGuardianCountryIdError] = useState('');
+    const [nomineeAddressError, setNomineeAddressError] = useState('');
+    const [guardianAddressError, setGuardianAddressError] = useState('');
+    const [nomineeStateError, setNomineeStateError] = useState('');
+    const [guardianStateError, setGuardianStateError] = useState('');
+    const [nomineeCityError, setNomineeCityError] = useState('');
+    const [guardianCityError, setGuardianCityError] = useState('');
+    const [nomineePincodeError, setNomineePincodeError] = useState('');
+    const [guardianPincodeError, setGuardianPincodeError] = useState('');
     const [guardianPanNumberError, setGuardianPanNumberError] = useState('');
     const [nomineeErrors, setNomineeErrors] = useState({});
     const [showGuardianSection, setGuardianSectionStatus] = useState(false);
@@ -123,15 +153,23 @@ function NomineeCard(props) {
             setRelation(props.data.relation_id ? props.data.relation_id : null);
             setGuardianName(props.data.guardian_name ? props.data.guardian_name : null);
             setGuardianRelation(props.data.guardian_relationship_id ? props.data.guardian_relationship_id : null);
-            setGuardianPanNumber(props.data.guardian_pan ? props.data.guardian_pan : null);
+            // setGuardianPanNumber(props.data.guardian_pan ? props.data.guardian_pan : null);
             setNomineeIdNumberInfo(props.data.nominee_id_number ? props.data.nominee_id_number : null);
+            setGuardianNomineeIdNumberInfo(props.data.guardian_id_number ? props.data.guardian_id_number : null);
             setNomineeIdProofId(props.data.nominee_id_proof ? props.data.nominee_id_proof : null);
+            setGuardianIdProofId(props.data.guardian_id_proof ? props.data.guardian_id_proof : null);
             setNomineePhone(props.data.nominee_phone ? props.data.nominee_phone : null);
+            setGuardianPhone(props.data.guardian_phone ? props.data.guardian_phone : null);
             setNomineeEmail(props.data.nominee_email_id ? props.data.nominee_email_id : null);
+            setGuardianEmail(props.data.guardian_email_id ? props.data.guardian_email_id : null);
             setSelectedNomineeCountryId(props.data.nominee_country ? props.data.nominee_country : null);
+            setSelectedGuardianCountryId(props.data.guardian_country ? props.data.guardian_country : null);
             setNomineeStateId(props.data.nominee_state ? props.data.nominee_state : null);
-            // setNomineeState(props.data.nominee_state ? props.data.nominee_state : null);
+            setGuardianState(props.data.guardian_state ? props.data.guardian_state : null);
+            setNomineeAddressOne(props.data.nominee_address? props.data.nominee_address: null);
+            setGuardianAddressOne(props.data.guardian_address? props.data.guardian_address: null);
             setNomineeCityId(props.data.nominee_city ? props.data.nominee_city : null);
+            setGuardianCityId(props.data.guardian_city ? props.data.guardian_city : null);
             setNomineeCity(props.data.nominee_city ? props.data.nominee_city : null);
             setNomineePincode(props.data.nominee_pincode ? props.data.nominee_pincode : null);
             setAllocation(props.data.allocation != null ? String(props.data.allocation) : null);
@@ -189,6 +227,14 @@ function NomineeCard(props) {
         }
     }, [nomineeIdNumberInfo]);
 
+    // clear id number error
+    useEffect(() => {
+        setGuardianIdNumberInfoError('');
+        if (guardianIdNumberInfo != null) {
+            _updateNominee();
+        }
+    }, [guardianIdNumberInfo]);
+
 
     // clear id proof error
     useEffect(() => {
@@ -197,6 +243,13 @@ function NomineeCard(props) {
             _updateNominee();
         }
     }, [nomineeIdProofId]);
+
+    useEffect(() => {
+        setGuardianIdProofError('');
+        if (guardianIdProofId != null) {
+            _updateNominee();
+        }
+    }, [guardianIdProofId])
 
     // clear nomineePhone error and handle get otp
     useEffect(() => {
@@ -207,6 +260,14 @@ function NomineeCard(props) {
     }, [nomineePhone]);
 
 
+    // clear nomineePhone error and handle get otp
+    useEffect(() => {
+        setGuardianPhoneError('');
+        if (guardianPhone != null) {
+            _updateNominee();
+        }
+    }, [guardianPhone]);
+
     // clear nomineeEmail error
     useEffect(() => {
         setNomineeEmailError('');
@@ -214,6 +275,14 @@ function NomineeCard(props) {
             _updateNominee();
         }
     }, [nomineeEmail]);
+
+    // clear nomineeEmail error
+    useEffect(() => {
+        setGuardianEmailError('');
+        if (guardianEmail != null) {
+            _updateNominee();
+        }
+    }, [guardianEmail]);
 
     // clear country error
     useEffect(() => {
@@ -223,6 +292,14 @@ function NomineeCard(props) {
         }
     }, [selectedNomineeCountryId]);
 
+    useEffect(() => {
+        setSelectedGuardianCountryIdError('');
+        if (selectedGuardianCountryId != null) {
+            _updateNominee();
+        }
+    }, [selectedGuardianCountryId]);
+
+
     // clear address error
     useEffect(() => {
         setNomineeAddressError('');
@@ -230,6 +307,14 @@ function NomineeCard(props) {
             _updateNominee();
         }
     }, [nomineeAddressOne]);
+
+    // clear address error
+    useEffect(() => {
+        setGuardianAddressError('');
+        if (guardianAddressOne != null) {
+            _updateNominee();
+        }
+    }, [guardianAddressOne]);
 
     // clear state error
     useEffect(() => {
@@ -239,6 +324,14 @@ function NomineeCard(props) {
         }
     }, [nomineeStateId]);
 
+    // clear state error
+    useEffect(() => {
+        setGuardianStateError('');
+        if (guardianStateId != null) {
+            _updateNominee();
+        }
+    }, [guardianStateId]);
+
     // clear city error
     useEffect(() => {
         setNomineeCityError('');
@@ -247,12 +340,27 @@ function NomineeCard(props) {
         }
     }, [nomineeCityId]);
 
+    // clear city error
+    useEffect(() => {
+        setGuardianCityError('');
+        if (guardianCityId != null) {
+            _updateNominee();
+        }
+    }, [guardianCityId]);
+
     useEffect(() => {
         setNomineePincodeError('');
         if (nomineePincode != null) {
             _updateNominee();
         }
-    }, [nomineePincode])
+    }, [nomineePincode]);
+
+    useEffect(() => {
+        setGuardianPincodeError('');
+        if (guardianPincode != null) {
+            _updateNominee();
+        }
+    }, [guardianPincode]);
 
     // clear date of birth error 
     useEffect(() => {
@@ -264,12 +372,12 @@ function NomineeCard(props) {
 
 
     // clear guardian relation error
-    useEffect(() => {
-        setGuardianPanNumberError('');
-        if (guardianPanNumber != null) {
-            _updateNominee();
-        }
-    }, [guardianPanNumber]);
+    // useEffect(() => {
+    //     setGuardianPanNumberError('');
+    //     if (guardianPanNumber != null) {
+    //         _updateNominee();
+    //     }
+    // }, [guardianPanNumber]);
 
     // update nominee to send data back to the parent file
     const _updateNominee = () => {
@@ -282,15 +390,21 @@ function NomineeCard(props) {
             guardian_name: guardianName,
             guardian_relationship_id: guardianRelation,
             nominee_id_number: nomineeIdNumberInfo,
+            guardian_id_number: guardianIdNumberInfo,
             nominee_id_proof: nomineeIdProofId,
+            guardian_id_proof: guardianIdProofId,
             nominee_phone: nomineePhone,
+            guardian_phone: guardianPhone,
             nominee_email_id: nomineeEmail,
+            guardian_email_id: guardianEmail,
             nominee_country: selectedNomineeCountryId,
+            guardian_country: selectedGuardianCountryId,
             nominee_address: nomineeAddressOne,
+            guardian_address: guardianAddressOne,
             nominee_state: nomineeStateId,
             nominee_city: nomineeCity,
             nominee_pincode: nomineePincode,
-            guardian_pan: guardianPanNumber
+            // guardian_pan: guardianPanNumber
         };
 
         props.dataCallback(data, props.index);
@@ -357,14 +471,14 @@ function NomineeCard(props) {
             if (current_nominee && nomineeErrors.guardianRelation) {
                 setGuardianRelationError(nomineeErrors.guardianRelation);
             }
-            if (current_nominee && nomineeErrors.guardianPan) {
-                setGuardianPanNumberError(nomineeErrors.guardianPan);
-                setTimeout(() => {
-                    if (guardianPanRef.current) {
-                        guardianPanRef.current.focus();
-                    }
-                }, 700);
-            }
+            // if (current_nominee && nomineeErrors.guardianPan) {
+            //     setGuardianPanNumberError(nomineeErrors.guardianPan);
+            //     setTimeout(() => {
+            //         if (guardianPanRef.current) {
+            //             guardianPanRef.current.focus();
+            //         }
+            //     }, 700);
+            // }
             if (current_nominee && nomineeErrors.nomineeIdProof) {
                 setGuardianRelationError(nomineeErrors.nomineeIdProof);
             }
@@ -376,11 +490,27 @@ function NomineeCard(props) {
                     }
                 }, 700);
             }
+            if (current_nominee && nomineeErrors.guardianIdNumber) {
+                setGuardianIdNumberInfoError(nomineeErrors.guardianIdNumber);
+                setTimeout(() => {
+                    if (idGuardianNumberRef.current) {
+                        idGuardianNumberRef.current.focus();
+                    }
+                }, 700);
+            }
             if (current_nominee && nomineeErrors.nomineeProofId) {
                 setNomineeIdProofError(nomineeErrors.nomineeProofId);
                 setTimeout(() => {
                     if (nomineeProofIdRef.current) {
                         nomineeProofIdRef.current.focus();
+                    }
+                }, 700);
+            }
+              if (current_nominee && nomineeErrors.guardianProofId) {
+                setGuardianIdProofError(nomineeErrors.guardianProofId);
+                setTimeout(() => {
+                    if (guardianProofIdRef.current) {
+                        guardianProofIdRef.current.focus();
                     }
                 }, 700);
             }
@@ -392,11 +522,27 @@ function NomineeCard(props) {
                     }
                 }, 700);
             }
+            if (current_nominee && nomineeErrors.guardianPhoneNumber) {
+                setGuardianPanNumberError(nomineeErrors.guardianPhoneNumber);
+                setTimeout(() => {
+                    if (guardianPhoneRef.current) {
+                        guardianPhoneRef.current.focus();
+                    }
+                }, 700);
+            }
             if (current_nominee && nomineeErrors.nomineeEmailId) {
                 setNomineeEmailError(nomineeErrors.nomineeEmailId);
                 setTimeout(() => {
                     if (emailRef.current) {
                         emailRef.current.focus();
+                    }
+                }, 700);
+            }
+            if (current_nominee && nomineeErrors.guardianEmailId) {
+                setGuardianEmailError(nomineeErrors.guardianEmailId);
+                setTimeout(() => {
+                    if (emailGuardianRef.current) {
+                        emailGuardianRef.current.focus();
                     }
                 }, 700);
             }
@@ -408,12 +554,27 @@ function NomineeCard(props) {
                     }
                 }, 700);
             }
-
+            if (current_nominee && nomineeErrors.guardianCountry) {
+                setSelectedNomineeCountryIdError(nomineeErrors.guardianCountry);
+                setTimeout(() => {
+                    if (guardianCountryRef.current) {
+                        guardianCountryRef.current.focus();
+                    }
+                }, 700);
+            }
             if (current_nominee && nomineeErrors.nomineeAddress) {
                 setNomineeAddressError(nomineeErrors.nomineeAddress);
                 setTimeout(() => {
                     if (addressOneRef.current) {
                         addressOneRef.current.focus();
+                    }
+                }, 700);
+            }
+            if (current_nominee && nomineeErrors.guardianAddress) {
+                setNomineeAddressError(nomineeErrors.guardianAddress);
+                setTimeout(() => {
+                    if (guardianAddressOneRef.current) {
+                        guardianAddressOneRef.current.focus();
                     }
                 }, 700);
             }
@@ -425,6 +586,14 @@ function NomineeCard(props) {
                     }
                 }, 700);
             }
+            if (current_nominee && nomineeErrors.guardianSelectedState) {
+                setGuardianStateError(nomineeErrors.guardianSelectedState);
+                setTimeout(() => {
+                    if (stateGuardianRef.current) {
+                        stateGuardianRef.current.focus();
+                    }
+                }, 700);
+            }
             if (current_nominee && nomineeErrors.nomineeSelectedCity) {
                 setNomineeCityError(nomineeErrors.nomineeSelectedCity);
                 setTimeout(() => {
@@ -433,11 +602,27 @@ function NomineeCard(props) {
                     }
                 }, 700);
             }
+            if (current_nominee && nomineeErrors.guardianSelectedCity) {
+                setNomineeCityError(nomineeErrors.guardianSelectedCity);
+                setTimeout(() => {
+                    if (guardianCityRef.current) {
+                        guardianCityRef.current.focus();
+                    }
+                }, 700);
+            }
             if (current_nominee && nomineeErrors.nomineeSelectedPincode) {
                 setNomineePincodeError(nomineeErrors.nomineeSelectedPincode);
                 setTimeout(() => {
                     if (nomineePincodeRef.current) {
                         nomineePincodeRef.current.focus();
+                    }
+                }, 700);
+            }
+            if (current_nominee && nomineeErrors.guardianSelectedPincode) {
+                setGuardianPincodeError(nomineeErrors.guardianSelectedPincode);
+                setTimeout(() => {
+                    if (guardianPincodeRef.current) {
+                        guardianPincodeRef.current.focus();
                     }
                 }, 700);
             }
@@ -481,9 +666,18 @@ function NomineeCard(props) {
             setNomineeIdProofId(data);
             setNomineeIdProofError('');
         }
+        if (type == 7) {
+            setGuardianIdProofId(id);
+            setGuardianIdProofError('');
+        }
         if (type == 3) {
             setSelectedNomineeCountryId(data.id);
             setSelectedNomineeCountryIdError('');
+            // _getCityList(id);
+        }
+        if (type == 3) {
+            setSelectedGuardianCountryId(data.id);
+            setSelectedGuardianCountryIdError('');
             // _getCityList(id);
         }
         if (type == 4) {
@@ -492,10 +686,21 @@ function NomineeCard(props) {
             setNomineeStateError('');
             _getCityList(data.id);
         }
+        if (type == 4) {
+            setGuardianStateId(data.id);
+            setGuardianState(data.name);
+            setGuardianStateError('');
+            _getCityList(data.id);
+        }
         if (type == 5) {
             setNomineeCityId(data.id);
             setNomineeCityError('');
             setNomineeCity(data.name);
+        }
+        if (type == 5) {
+            setGuardianCityId(data.id);
+            setGuardianCityError('');
+            setGuardianCity(data.name);
         }
 
         // if (type === 2) {   // guardian relation
@@ -506,17 +711,9 @@ function NomineeCard(props) {
     }
 
     // handle selected item 
-    function _handleSelectItem(data, type) {
-        console.log('data, type:', data, type);
-        setAccountCreationStatus();
-        // if (type == 1) {
-        //     setAccountCreationStatus(data);
-        // } else {
-        //     // if (data == 2) {
-        //     //     setLumpsumAmount(0);
-        //     // }
-        //     setAccountCreationStatus(data);
-        // }
+    function _handleSelectItem(data) {
+        console.log('data, type:', data);
+        setAccountCreationStatus(data);
     }
 
 
@@ -525,6 +722,12 @@ function NomineeCard(props) {
         setCountryCode(code);
         setNomineePhone('');
     }
+
+    const _handleGuardianCountryCode = (code) => {
+        setCountryCode(code);
+        setGuardianPhone('');
+    }
+
 
     // const _handleIdProof = (selected_id, status, type) => {
     //     console.log('selected_id, status, type:', selected_id, status, type);
@@ -709,7 +912,7 @@ function NomineeCard(props) {
                                 placeholderTextColor={COLORS.LIGHT_GREY}
                                 onFocus={() => _onFocusAnimation('guardian_name')}
                                 onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => guardianNameRef.current.blur()}
+                                onSubmitEditing={() => idGuardianNumberRef.current.blur()}
                                 returnKeyType={'done'}
                                 secureTextEntry={false}
                                 autoCompleteType={'off'}
@@ -729,37 +932,81 @@ function NomineeCard(props) {
                                 updateModalStatus={_handleGuardianRelationModal}
                                 onSelect={(id, status) => _handleDropdown(id, status, 6)} />
 
-                            <CustomTextInput id={'nominee_id_number'}
+                            <CustomTextInput id={'guardian_id_number'}
                                 label={'Guardian ID no.*'}
                                 placeholder={'Enter ID proof no.'}
-                                value={nomineeIdNumberInfo}
+                                value={guardianIdNumberInfo}
                                 autoCapitalize='words'
                                 focusId={focusId}
                                 editable={true}
-                                inputRef={idNumberRef}
+                                inputRef={idGuardianNumberRef}
                                 placeholderTextColor={COLORS.LIGHT_GREY}
-                                onFocus={() => _onFocusAnimation('nominee_id_number')}
+                                onFocus={() => _onFocusAnimation('guardian_id_number')}
                                 onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => idNumberRef.current.blur()}
+                                onSubmitEditing={() => idGuardianNumberRef.current.blur()}
                                 returnKeyType={'next'}
                                 secureTextEntry={false}
                                 autoCompleteType={'off'}
                                 selectionColor={COLORS.GREY}
-                                error={nomineeIdNumberInfoError}
+                                error={guardianIdNumberInfoError}
                                 maxLength={null}
                                 onChangeText={value => {
-                                    setNomineeIdNumberInfo(value);
+                                    setGuardianNomineeIdNumberInfo(value);
                                 }} />
 
                             <Dropdown label={'Guardian ID proof*'}
                                 type={'idProof'}
                                 data={props?.general_data?.individual_identity_proof}
-                                selectedId={nomineeIdProofId}
+                                selectedId={guardianIdProofId}
                                 placeholder={'Select'}
-                                error={nomineeIdProofError}
+                                error={guardianIdProofError}
                                 // updateModalStatus={_handleProofModal}
                                 onSelect={(data, status) => _handleDropdown(data, status, 2)} />
 
+                            {/* mobile number input */}
+                            <PhoneInput id={'guardian_phone'}
+                                isCountriesDisabled={true}
+                                // countryCode={countryCode}
+                                label={'Mobile number*'}
+                                placeholder={'0000000000'}
+                                value={guardianPhone}
+                                focusId={focusId}
+                                editable={true}
+                                inputRef={guardianPhoneRef}
+                                returnKeyType={'done'}
+                                keyboardType={'number-pad'}
+                                multiline={false}
+                                // maxLength={10}
+                                error={guardianPhoneError}
+                                onFocus={() => _onFocusAnimation('guardian_phone')}
+                                onBlur={() => _onBlurAnimation()}
+                                onChangeCountryCode={_handleGuardianCountryCode}
+                                onSubmitEditing={() => emailGuardianRef.current.blur()}
+                                onChangeText={(value) => {
+                                    setGuardianPhone(value);
+                                }} />
+
+                            <CustomTextInput id={'guardian_email_id'}
+                                label={'Email'}
+                                placeholder={'Eg: johndoe@gmail.com'}
+                                value={guardianEmail}
+                                autoCapitalize='none'
+                                focusId={focusId}
+                                editable={true}
+                                inputRef={emailGuardianRef}
+                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                returnKeyType={'next'}
+                                keyboardType={'nomineeEmail-address'}
+                                secureTextEntry={false}
+                                autoCompleteType={'off'}
+                                selectionColor={COLORS.GREY}
+                                error={guardianEmailError}
+                                onFocus={() => _onFocusAnimation('guardian_email_id')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => guardianAddressOneRef.current.focus()}
+                                onChangeText={text => {
+                                    setGuardianEmail(text);
+                                }} />
                             {/* pan input */}
                             {/* <CustomTextInput id={'guardian_pan'}
                             label={'Guardian PAN number*'}
@@ -783,6 +1030,86 @@ function NomineeCard(props) {
                             onChangeText={value => {
                                 setGuardianPanNumber(value);
                             }} /> */}
+
+                            {/* <View style={[Styles.paddingHorizontal16]}> */}
+                            <Dropdown label={'Country*'}
+                                type={'country'}
+                                data={props.country_data}
+                                placeholder={'Select'}
+                                selectedId={selectedGuardianCountryId}
+                                error={selectedGuardianCountryIdError}
+                                onSelect={(data, status) => _handleDropdown(data, status, 3)} />
+                            {/* </View> */}
+
+                            <CustomTextInput id={'guardian_address'}
+                                label={'Address line 1*'}
+                                placeholder={'202, Apts, Jawahar Road.....'}
+                                value={guardianAddressOne}
+                                autoCapitalize='words'
+                                focusId={focusId}
+                                inputRef={addressOneRef}
+                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                onFocus={() => _onFocusAnimation('guardian_address')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => nomineePincodeRef.current.focus()}
+                                returnKeyType={'next'}
+                                autoCompleteType={'off'}
+                                error={guardianAddressError}
+                                maxLength={null}
+                                onChangeText={value => {
+                                    setGuardianAddressOne(value);
+                                }} />
+
+                            <View style={[Styles.row]}>
+                                <View style={[Styles.flexTwo]}>
+                                    <Dropdown label={'State*'}
+                                        type={'search-state'}
+                                        data={props.state_data}
+                                        placeholder={'Select'}
+                                        selectedId={guardianStateId}
+                                        searchInput={true}
+                                        selectedName={guardianState}
+                                        disbleClr={true}
+                                        error={guardianStateError}
+                                        onSelect={(id, status) => _handleDropdown(id, status, 4)} />
+                                </View>
+
+                                <View style={[Styles.flexTwo, Styles.marginLeft8]}>
+
+                                    <Dropdown label={'City*'}
+                                        type={'search-city'}
+                                        data={cityData}
+                                        placeholder={'Select'}
+                                        selectedId={guardianCityId}
+                                        searchInput={true}
+                                        selectedName={guardianCity}
+                                        disbleClr={true}
+                                        error={guardianCityError}
+                                        onSelect={(id, status) => _handleDropdown(id, status, 5)} />
+
+                                </View>
+                            </View>
+
+                            <CustomTextInput id={'guardian_pincode'}
+                                label={'Pincode*'}
+                                placeholder={'787878'}
+                                value={guardianPincode}
+                                focusId={focusId}
+                                inputRef={guardianPincodeRef}
+                                keyboardType={'numeric'}
+                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                onFocus={() => _onFocusAnimation('guardian_pincode')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => guardianPincodeRef.current.focus()}
+                                returnKeyType={'done'}
+                                autoCompleteType={'off'}
+                                error={guardianPincodeError}
+                                maxLength={6}
+                                onChangeText={value => {
+                                    setGuardianPincode(value);
+                                }}
+                            />
+
                         </>
                         :
                         <>
@@ -817,146 +1144,146 @@ function NomineeCard(props) {
                                 // updateModalStatus={_handleProofModal}
                                 onSelect={(data, status) => _handleDropdown(data, status, 2)} />
 
+                            {/* mobile number input */}
+                            <PhoneInput id={'nominee_phone'}
+                                isCountriesDisabled={true}
+                                // countryCode={countryCode}
+                                label={'Mobile number*'}
+                                placeholder={'0000000000'}
+                                value={nomineePhone}
+                                focusId={focusId}
+                                editable={true}
+                                inputRef={phoneRef}
+                                returnKeyType={'done'}
+                                keyboardType={'number-pad'}
+                                multiline={false}
+                                // maxLength={10}
+                                error={nomineePhoneError}
+                                onFocus={() => _onFocusAnimation('nominee_phone')}
+                                onBlur={() => _onBlurAnimation()}
+                                onChangeCountryCode={_handleCountryCode}
+                                onSubmitEditing={() => emailRef.current.blur()}
+                                onChangeText={(value) => {
+                                    setNomineePhone(value);
+                                }} />
+
+                            <CustomTextInput id={'nominee_email_id'}
+                                label={'Email'}
+                                placeholder={'Eg: johndoe@gmail.com'}
+                                value={nomineeEmail}
+                                autoCapitalize='none'
+                                focusId={focusId}
+                                editable={true}
+                                inputRef={emailRef}
+                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                returnKeyType={'next'}
+                                keyboardType={'nomineeEmail-address'}
+                                secureTextEntry={false}
+                                autoCompleteType={'off'}
+                                selectionColor={COLORS.GREY}
+                                error={nomineeEmailError}
+                                onFocus={() => _onFocusAnimation('nominee_email_id')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => addressOneRef.current.focus()}
+                                onChangeText={text => {
+                                    setNomineeEmail(text);
+                                }} />
+
+                            <View style={[Styles.marginLeftMinus16]}>
+                                <SectionTitle title={'Address details'} />
+                            </View>
+
+                            {/* <View style={[Styles.paddingHorizontal16]}> */}
+                            <Dropdown label={'Country*'}
+                                type={'country'}
+                                data={props.country_data}
+                                placeholder={'Select'}
+                                selectedId={selectedNomineeCountryId}
+                                error={selectedNomineeCountryIdError}
+                                onSelect={(data, status) => _handleDropdown(data, status, 3)} />
+                            {/* </View> */}
+
+                            <CustomTextInput id={'nominee_address'}
+                                label={'Address line 1*'}
+                                placeholder={'202, Apts, Jawahar Road.....'}
+                                value={nomineeAddressOne}
+                                autoCapitalize='words'
+                                focusId={focusId}
+                                inputRef={addressOneRef}
+                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                onFocus={() => _onFocusAnimation('nominee_address')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => nomineePincodeRef.current.focus()}
+                                returnKeyType={'next'}
+                                autoCompleteType={'off'}
+                                error={nomineeAddressError}
+                                maxLength={null}
+                                onChangeText={value => {
+                                    setNomineeAddressOne(value);
+                                }} />
+
+                            <View style={[Styles.row]}>
+                                <View style={[Styles.flexTwo]}>
+                                    <Dropdown label={'State*'}
+                                        type={'search-state'}
+                                        data={props.state_data}
+                                        placeholder={'Select'}
+                                        selectedId={nomineeStateId}
+                                        searchInput={true}
+                                        selectedName={nomineeState}
+                                        disbleClr={true}
+                                        error={nomineeStateError}
+                                        onSelect={(id, status) => _handleDropdown(id, status, 4)} />
+                                </View>
+
+                                <View style={[Styles.flexTwo, Styles.marginLeft8]}>
+
+                                    <Dropdown label={'City*'}
+                                        type={'search-city'}
+                                        data={cityData}
+                                        placeholder={'Select'}
+                                        selectedId={nomineeCityId}
+                                        searchInput={true}
+                                        selectedName={nomineeCity}
+                                        disbleClr={true}
+                                        error={nomineeCityError}
+                                        onSelect={(id, status) => _handleDropdown(id, status, 5)} />
+
+                                </View>
+                            </View>
+
+                            <CustomTextInput id={'nominee_pincode'}
+                                label={'Pincode*'}
+                                placeholder={'787878'}
+                                value={nomineePincode}
+                                focusId={focusId}
+                                inputRef={nomineePincodeRef}
+                                keyboardType={'numeric'}
+                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                onFocus={() => _onFocusAnimation('nominee_pincode')}
+                                onEndEditing={() => _onBlurAnimation()}
+                                onSubmitEditing={() => nomineePincodeRef.current.focus()}
+                                returnKeyType={'done'}
+                                autoCompleteType={'off'}
+                                error={nomineePincodeError}
+                                maxLength={6}
+                                onChangeText={value => {
+                                    setNomineePincode(value);
+                                }}
+                            />
                         </>
                 }
 
-                {/* mobile number input */}
-                <PhoneInput id={'nominee_phone'}
-                    isCountriesDisabled={true}
-                    // countryCode={countryCode}
-                    label={'Mobile number*'}
-                    placeholder={'0000000000'}
-                    value={nomineePhone}
-                    focusId={focusId}
-                    editable={true}
-                    inputRef={phoneRef}
-                    returnKeyType={'done'}
-                    keyboardType={'number-pad'}
-                    multiline={false}
-                    // maxLength={10}
-                    error={nomineePhoneError}
-                    onFocus={() => _onFocusAnimation('nominee_phone')}
-                    onBlur={() => _onBlurAnimation()}
-                    onChangeCountryCode={_handleCountryCode}
-                    onSubmitEditing={() => Keyboard.dismiss()}
-                    onChangeText={(value) => {
-                        setNomineePhone(value);
-                    }} />
-
-                <CustomTextInput id={'nominee_email_id'}
-                    label={'Email'}
-                    placeholder={'Eg: johndoe@gmail.com'}
-                    value={nomineeEmail}
-                    autoCapitalize='none'
-                    focusId={focusId}
-                    editable={true}
-                    inputRef={emailRef}
-                    placeholderTextColor={COLORS.LIGHT_GREY}
-                    returnKeyType={'next'}
-                    keyboardType={'nomineeEmail-address'}
-                    secureTextEntry={false}
-                    autoCompleteType={'off'}
-                    selectionColor={COLORS.GREY}
-                    error={nomineeEmailError}
-                    onFocus={() => _onFocusAnimation('nominee_email_id')}
-                    onEndEditing={() => _onBlurAnimation()}
-                    onSubmitEditing={() => phoneRef.current.focus()}
-                    onChangeText={text => {
-                        setNomineeEmail(text);
-                    }} />
-
-                <View style={[Styles.marginLeftMinus16]}>
-                    <SectionTitle title={showGuardianSection ? 'Guardian address details' : 'Address details'} />
-                </View>
-
-                {/* <View style={[Styles.paddingHorizontal16]}> */}
-                <Dropdown label={'Country*'}
-                    type={'country'}
-                    data={props.country_data}
-                    placeholder={'Select'}
-                    selectedId={selectedNomineeCountryId}
-                    error={selectedNomineeCountryIdError}
-                    onSelect={(data, status) => _handleDropdown(data, status, 3)} />
-                {/* </View> */}
-
-                <CustomTextInput id={'nominee_address'}
-                    label={'Address line 1*'}
-                    placeholder={'202, Apts, Jawahar Road.....'}
-                    value={nomineeAddressOne}
-                    autoCapitalize='words'
-                    focusId={focusId}
-                    inputRef={addressOneRef}
-                    placeholderTextColor={COLORS.LIGHT_GREY}
-                    onFocus={() => _onFocusAnimation('nominee_address')}
-                    onEndEditing={() => _onBlurAnimation()}
-                    onSubmitEditing={() => addressOneRef.current.focus()}
-                    returnKeyType={'next'}
-                    autoCompleteType={'off'}
-                    error={nomineeAddressError}
-                    maxLength={null}
-                    onChangeText={value => {
-                        setNomineeAddressOne(value);
-                    }} />
-
-                <View style={[Styles.row]}>
-                    <View style={[Styles.flexTwo]}>
-                        <Dropdown label={'State*'}
-                            type={'search-state'}
-                            data={props.state_data}
-                            placeholder={'Select'}
-                            selectedId={nomineeStateId}
-                            searchInput={true}
-                            selectedName={nomineeState}
-                            disbleClr={true}
-                            error={nomineeStateError}
-                            onSelect={(id, status) => _handleDropdown(id, status, 4)} />
-                    </View>
-
-                    <View style={[Styles.flexTwo, Styles.marginLeft8]}>
-
-                        <Dropdown label={'City*'}
-                            type={'search-city'}
-                            data={cityData}
-                            placeholder={'Select'}
-                            selectedId={nomineeCityId}
-                            searchInput={true}
-                            selectedName={nomineeCity}
-                            disbleClr={true}
-                            error={nomineeCityError}
-                            onSelect={(id, status) => _handleDropdown(id, status, 5)} />
-
-                    </View>
-                </View>
-
-                <CustomTextInput id={'nominee_pincode'}
-                    label={'Pincode*'}
-                    placeholder={'787878'}
-                    value={nomineePincode}
-                    focusId={focusId}
-                    inputRef={nomineePincodeRef}
-                    keyboardType={'numeric'}
-                    placeholderTextColor={COLORS.LIGHT_GREY}
-                    onFocus={() => _onFocusAnimation('nominee_pincode')}
-                    onEndEditing={() => _onBlurAnimation()}
-                    onSubmitEditing={() => nomineePincodeRef.current.focus()}
-                    returnKeyType={'done'}
-                    autoCompleteType={'off'}
-                    error={nomineePincodeError}
-                    maxLength={6}
-                    onChangeText={value => {
-                        setNomineePincode(value);
-                    }}
-                />
-
                 {
-                    (props.is_kyc == false) &&
+                    (props.is_kyc != false) &&
                     <View style={[Styles.marginLeftMinus16, Styles.marginRightMinus16]}>
-                        <RadioGroup
+                        <NomineeRadioGroup
                             label={'Nominee visibility on account statement*'}
                             data={ACCOUNT_STATEMENT}
                             selectedItem={accountCreationStatus}
                             wrapperStyle={[Styles.marginTop4]}
-                            itemStyle={[, Styles.Width134, Styles.marginTop8, Styles.marginBottom8]}
+                            numColumns={false}
+                            itemStyle={[Styles.marginTop8, Styles.marginBottom8]}
                             textStyle={[Styles.interMedium]}
                             onSelectItem={_handleSelectItem} />
                     </View>
