@@ -89,7 +89,7 @@ function NomineeCard(props) {
     const [nomineeCityId, setNomineeCityId] = useState(props.nominee_address?.city_id ? props.nominee_address?.city_id : null);
     const [guardianCityId, setGuardianCityId] = useState(props.data?.guardian_address?.city_id ? props.data?.guardian_address?.city_id : null);
     const [nomineeCity, setNomineeCity] = useState(props?.nominee_address?.city ? props.nominee_address.city : '');
-    const [guardianCity, setGuardianCity] = useState(props?.data?.guardian_address?.city ? props.data?.guardian_address?.city: '');
+    const [guardianCity, setGuardianCity] = useState(props?.data?.guardian_address?.city ? props.data?.guardian_address?.city : '');
     const [nomineePincode, setNomineePincode] = useState(props?.nominee_pincode ? props?.nominee_pincode : '')
     const [guardianPincode, setGuardianPincode] = useState(props?.data?.guardian_address?.pincode ? props?.data?.guardian_address?.pincode : '')
 
@@ -163,16 +163,16 @@ function NomineeCard(props) {
             setNomineeEmail(props.contact_detail?.email ? props.contact_detail?.email : null);
             setGuardianEmail(props.data?.guardian_contact_detail?.email ? props.data?.guardian_contact_detail?.email : null);
             setSelectedNomineeCountryId(props.nominee_address?.country_id ? props.nominee_address?.country_id : null);
-            setSelectedGuardianCountryId(props.data?.guardian_address?.country_id? props.data?.guardian_address?.country_id: null);
+            setSelectedGuardianCountryId(props.data?.guardian_address?.country_id ? props.data?.guardian_address?.country_id : null);
             setNomineeStateId(props.nominee_address?.state_id ? props.nominee_address?.state_id : null);
-            setGuardianStateId(props.data?.guardian_address?.state_id ? props.data?.guardian_address?.state_id: null);
+            setGuardianStateId(props.data?.guardian_address?.state_id ? props.data?.guardian_address?.state_id : null);
             setNomineeAddressOne(props.nominee_address?.address_line1 ? props.nominee_address?.address_line1 : null);
             setGuardianAddressOne(props.data?.guardian_address?.address_line1 ? props.data?.guardian_address?.address_line1 : null);
-            setNomineeCityId(props.nominee_address?.city_id? props.nominee_address?.city_id : null);
-            setGuardianCityId(props.data?.guardian_address?.city_id ? props.data?.guardian_address?.city_id: null);
-            setNomineeCity(props.nominee_address?.city? props.nominee_address?.city : null);
-            setNomineePincode(props.data?.guardian_address?.pincode ? props.data?.guardian_address?.pincode  : null);
-            setGuardianPincode(props.data?.guardian_address?.pincode? props.data?.guardian_address?.pincode: null)
+            setNomineeCityId(props.nominee_address?.city_id ? props.nominee_address?.city_id : null);
+            setGuardianCityId(props.data?.guardian_address?.city_id ? props.data?.guardian_address?.city_id : null);
+            setNomineeCity(props.nominee_address?.city ? props.nominee_address?.city : null);
+            setNomineePincode(props.data?.guardian_address?.pincode ? props.data?.guardian_address?.pincode : null);
+            setGuardianPincode(props.data?.guardian_address?.pincode ? props.data?.guardian_address?.pincode : null)
             setAllocation(props.data.allocation != null ? String(props.data.allocation) : null);
         }
     }, [props.data]);
@@ -438,6 +438,23 @@ function NomineeCard(props) {
                 email: guardianEmail,
                 country_code: null,
                 phone_number: guardianPhone
+            },
+            identity_proof_type: nomineeIdProofId,
+            identity_proof_number: nomineeIdNumberInfo,
+            nominee_address: {
+                address_line1: nomineeAddressOne,
+                state_id: nomineeStateId,
+                state_name: null,
+                city_id: nomineeCityId,
+                city: null,
+                pincode: nomineePincode,
+                country_id: selectedNomineeCountryId,
+                country: null,
+            },
+            contact_detail: {
+                email: nomineeEmail,
+                country_code: null,
+                phone_number: nomineePhone,
             },
         }
 

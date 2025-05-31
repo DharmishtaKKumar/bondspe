@@ -49,6 +49,7 @@ const EMPTY_NOMINEE = [
         dob_str: null,
         minor: null,
         allocation: null,
+        guardian_name:null,
         guardian_relationship: null,
         guardian_relationship_id: null,
         // guardian_pan: null,
