@@ -300,12 +300,12 @@ function NomineeDetail(props) {
                     } else {
                         console.log('normal details');
 
-                        if (local_nominees[i]['nominee_id_number'] == null || local_nominees[i]['nominee_id_number'].length == 0) {
+                        if (local_nominees[i]['identity_proof_number'] == null || local_nominees[i]['identity_proof_number'].length == 0) {
                             nominee_errors = {
                                 index: i,
                                 nomineeIdNumber: `Provide nominee's ID number`
                             }
-                        } else if (local_nominees[i]['nominee_id_proof'] == null) {
+                        } else if (local_nominees[i]['identity_proof_type'] == null) {
                             nominee_errors = {
                                 index: i,
                                 nomineeProofId: `Please select the ID proof`
@@ -455,11 +455,12 @@ function NomineeDetail(props) {
         let params = {
             nominee: nominee_list,
             is_nominee_available: (optInNominee === 1),
+            nominations_info_visibility: (optInNominee === 1) ? nomineeData[0]?.account_reation_status : false
         };
 
         try {
             let response = await Service(get, api, params);
-            console.log(api, 'response', JSON.stringify(response), params);
+            console.log(api, 'response', JSON.stringify(response), JSON.stringify(params));
 
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();

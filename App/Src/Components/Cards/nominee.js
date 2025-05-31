@@ -67,30 +67,30 @@ function NomineeCard(props) {
     const [allocation, setAllocation] = useState(props.data.allocation != null ? String(props.data.allocation) : null);
     const [guardianName, setGuardianName] = useState(props.data.guardian_name ? props.data.guardian_name : null);
     const [guardianRelation, setGuardianRelation] = useState(props.data.guardian_relationship_id != null ? props.data.guardian_relationship_id ? props.data.guardian_relationship_id : null : null);
-    const [nomineeIdNumberInfo, setNomineeIdNumberInfo] = useState(props.data.nominee_id_number ? props.data.nominee_id_number : '');
+    const [nomineeIdNumberInfo, setNomineeIdNumberInfo] = useState(props?.data?.identity_proof_number ?? '');
     const [guardianIdNumberInfo, setGuardianNomineeIdNumberInfo] = useState(props.data.guardian_id_proof_number ? props.data.guardian_id_proof_number : '');
-    const [nomineeIdProofId, setNomineeIdProofId] = useState(props.data.id_proof ? props.data.id_proof : '');
+    const [nomineeIdProofId, setNomineeIdProofId] = useState(props.data.identity_proof_type ? props.data.identity_proof_type : '');
     const [guardianIdProofId, setGuardianIdProofId] = useState(props.data.id_proof ? props.data.id_proof : '');
     // const [guardianPanNumber, setGuardianPanNumber] = useState(props.data.guardian_pan ? props.data.guardian_pan : null);
     const [countryCode, setCountryCode] = useState(props?.route?.params?.country_code ? props?.route?.params?.country_code : '+91');
-    const [nomineePhone, setNomineePhone] = useState(props.contact_detail?.phone_number ? props.contact_detail?.phone_number : '');
+    const [nomineePhone, setNomineePhone] = useState(props.data.contact_detail?.phone_number ? props.data.contact_detail?.phone_number : '');
     const [guardianPhone, setGuardianPhone] = useState(props.data?.guardian_contact_detail?.phone_number ? props.data?.guardian_contact_detail?.phone_number : '');
-    const [nomineeEmail, setNomineeEmail] = useState(props.contact_detail?.email ? props.contact_detail?.email : '');
+    const [nomineeEmail, setNomineeEmail] = useState(props.data?.contact_detail?.email ? props.data?.contact_detail?.email : '');
     const [guardianEmail, setGuardianEmail] = useState(props.data?.guardian_contact_detail?.email ? props.data?.guardian_contact_detail?.email : '');
-    const [selectedNomineeCountryId, setSelectedNomineeCountryId] = useState(props.nominee_address?.country_id ? props.nominee_address?.country_id : null);
-    const [selectedGuardianCountryId, setSelectedGuardianCountryId] = useState(props.guardian_address?.country_id ? props.guardian_address?.country_id : null);
-    const [nomineeAddressOne, setNomineeAddressOne] = useState(props.nominee_address?.address_line1 ? props.nominee_address?.address_line1 : '');
-    const [guardianAddressOne, setGuardianAddressOne] = useState(props?.guardian_address?.address_line1 ? props?.guardian_address?.address_line1 : '');
+    const [selectedNomineeCountryId, setSelectedNomineeCountryId] = useState(props.data.nominee_address?.country_id ? props.data.nominee_address?.country_id : null);
+    const [selectedGuardianCountryId, setSelectedGuardianCountryId] = useState(props.data.guardian_address?.country_id ? props.guardian_address?.country_id : null);
+    const [nomineeAddressOne, setNomineeAddressOne] = useState(props.data.nominee_address?.address_line1 ? props.data.nominee_address?.address_line1 : '');
+    const [guardianAddressOne, setGuardianAddressOne] = useState(props?.data.guardian_address?.address_line1 ? props?.guardian_address?.address_line1 : '');
 
-    const [nomineeState, setNomineeState] = useState(props.nominee_address?.state ? props.nominee_address?.state : '');
+    const [nomineeState, setNomineeState] = useState(props.data.nominee_address?.state ? props.data.nominee_address?.state : '');
     const [guardianState, setGuardianState] = useState(props.data?.guardian_address?.state ? props.data?.guardian_address?.state : '');
-    const [nomineeStateId, setNomineeStateId] = useState(props.nominee_address?.state_id ? props.nominee_address?.state_id : null);
+    const [nomineeStateId, setNomineeStateId] = useState(props.data.nominee_address?.state_id ? props.data.nominee_address?.state_id : null);
     const [guardianStateId, setGuardianStateId] = useState(props.data?.guardian_address?.state_id ? props.data?.guardian_address.state_id : null);
-    const [nomineeCityId, setNomineeCityId] = useState(props.nominee_address?.city_id ? props.nominee_address?.city_id : null);
+    const [nomineeCityId, setNomineeCityId] = useState(props.data.nominee_address?.city_id ? props.data.nominee_address?.city_id : null);
     const [guardianCityId, setGuardianCityId] = useState(props.data?.guardian_address?.city_id ? props.data?.guardian_address?.city_id : null);
-    const [nomineeCity, setNomineeCity] = useState(props?.nominee_address?.city ? props.nominee_address.city : '');
+    const [nomineeCity, setNomineeCity] = useState(props?.data.nominee_address?.city ? props.data.nominee_address.city : '');
     const [guardianCity, setGuardianCity] = useState(props?.data?.guardian_address?.city ? props.data?.guardian_address?.city: '');
-    const [nomineePincode, setNomineePincode] = useState(props?.nominee_pincode ? props?.nominee_pincode : '')
+    const [nomineePincode, setNomineePincode] = useState(props?.data.nominee_address?.pincode ? props?.nominee_address?.pincode : '')
     const [guardianPincode, setGuardianPincode] = useState(props?.data?.guardian_address?.pincode ? props?.data?.guardian_address?.pincode : '')
 
     const [nomineeNameError, setNomineeNameError] = useState('');
@@ -154,24 +154,24 @@ function NomineeCard(props) {
             setGuardianName(props.data.guardian_name ? props.data.guardian_name : null);
             setGuardianRelation(props.data.guardian_relationship_id ? props.data.guardian_relationship_id : null);
             // setGuardianPanNumber(props.data.guardian_pan ? props.data.guardian_pan : null);
-            setNomineeIdNumberInfo(props.data.nominee_id_number ? props.data.nominee_id_number : null);
+            setNomineeIdNumberInfo(props.data?.identity_proof_number ?? '');
             setGuardianNomineeIdNumberInfo(props.data.guardian_id_proof_number ? props.data.guardian_id_proof_number : null);
-            setNomineeIdProofId(props.data.nominee_id_proof ? props.data.nominee_id_proof : null);
+            setNomineeIdProofId(props.data.identity_proof_type ? props.data.identity_proof_type : null);
             setGuardianIdProofId(props.data.guardian_id_proof_type ? props.data.guardian_id_proof_type : null);
-            setNomineePhone(props.contact_detail?.phone_number ? props.contact_detail?.phone_number : null);
+            setNomineePhone(props.data?.contact_detail?.phone_number ? props.data?.contact_detail?.phone_number : null);
             setGuardianPhone(props.data?.guardian_contact_detail?.phone_number ? props.data?.guardian_contact_detail?.phone_number : null);
-            setNomineeEmail(props.contact_detail?.email ? props.contact_detail?.email : null);
+            setNomineeEmail(props.data.contact_detail?.email ? props.data.contact_detail?.email : null);
             setGuardianEmail(props.data?.guardian_contact_detail?.email ? props.data?.guardian_contact_detail?.email : null);
-            setSelectedNomineeCountryId(props.nominee_address?.country_id ? props.nominee_address?.country_id : null);
+            setSelectedNomineeCountryId(props.data.nominee_address?.country_id ? props.data.nominee_address?.country_id : null);
             setSelectedGuardianCountryId(props.data?.guardian_address?.country_id? props.data?.guardian_address?.country_id: null);
-            setNomineeStateId(props.nominee_address?.state_id ? props.nominee_address?.state_id : null);
+            setNomineeStateId(props.data.nominee_address?.state_id ? props.data.nominee_address?.state_id : null);
             setGuardianStateId(props.data?.guardian_address?.state_id ? props.data?.guardian_address?.state_id: null);
-            setNomineeAddressOne(props.nominee_address?.address_line1 ? props.nominee_address?.address_line1 : null);
+            setNomineeAddressOne(props.data.nominee_address?.address_line1 ? props.data.nominee_address?.address_line1 : null);
             setGuardianAddressOne(props.data?.guardian_address?.address_line1 ? props.data?.guardian_address?.address_line1 : null);
-            setNomineeCityId(props.nominee_address?.city_id? props.nominee_address?.city_id : null);
+            setNomineeCityId(props.data.nominee_address?.city_id? props.data.nominee_address?.city_id : null);
             setGuardianCityId(props.data?.guardian_address?.city_id ? props.data?.guardian_address?.city_id: null);
-            setNomineeCity(props.nominee_address?.city? props.nominee_address?.city : null);
-            setNomineePincode(props.data?.guardian_address?.pincode ? props.data?.guardian_address?.pincode  : null);
+            setNomineeCity(props.data.nominee_address?.city? props.data.nominee_address?.city : null);
+            setNomineePincode(props.data?.nominee_address?.pincode ? props.data?.nominee_address?.pincode  : null);
             setGuardianPincode(props.data?.guardian_address?.pincode? props.data?.guardian_address?.pincode: null)
             setAllocation(props.data.allocation != null ? String(props.data.allocation) : null);
         }
@@ -419,26 +419,44 @@ function NomineeCard(props) {
             dob: dateOfBirth,
             dob_str: null,
             allocation: allocation,
-            guardian_name: guardianName,
-            guardian_relationship_id: guardianRelation,
+            guardian_name: showGuardianSection ? guardianName : null,
+            guardian_relationship_id: showGuardianSection ? guardianRelation : null,
             guardian_relationship: null,
-            guardian_id_proof_type: guardianIdProofId,
-            guardian_id_proof_number: guardianIdNumberInfo,
+            guardian_id_proof_type: showGuardianSection ? guardianIdProofId : null,
+            guardian_id_proof_number: showGuardianSection ? guardianIdNumberInfo : null,
             guardian_address: {
-                address_line1: guardianAddressOne,
-                state_id: guardianStateId,
+                address_line1: showGuardianSection ? guardianAddressOne : null,
+                state_id:  showGuardianSection ? guardianStateId : null,
                 state_name: null,
-                city_id: guardianCityId,
+                city_id: showGuardianSection ? guardianCityId : null,
                 city: null,
-                pincode: guardianPincode,
-                country_id: selectedGuardianCountryId,
+                pincode: showGuardianSection ? guardianPincode : null,
+                country_id: showGuardianSection ? selectedGuardianCountryId : null,
                 country: null
             },
-            guardian_contact_detail: {
-                email: guardianEmail,
-                country_code: null,
-                phone_number: guardianPhone
+            identity_proof_type: nomineeIdProofId,
+            identity_proof_number: nomineeIdNumberInfo,
+            nominee_address: {
+                address_line1: nomineeAddressOne,
+                state_id: nomineeStateId,
+                state_name: null,
+                city_id: nomineeCityId,
+                city: null,
+                pincode: nomineePincode,
+                country_id: selectedNomineeCountryId,
+                country: null,
             },
+            guardian_contact_detail: {
+                email: showGuardianSection ? guardianEmail : null,
+                country_code: showGuardianSection ? '+91' : null,
+                phone_number: showGuardianSection ? guardianPhone : null
+            },
+            contact_detail: {
+                email: showGuardianSection ? null : nomineeEmail,
+                country_code: showGuardianSection ? null : '+91',
+                phone_number: showGuardianSection ? null : nomineePhone,
+            },
+            account_reation_status: accountCreationStatus
         }
 
         // let data = {
@@ -1044,7 +1062,7 @@ function NomineeCard(props) {
 
                             <Dropdown label={'Guardian ID proof*'}
                                 type={'idProof'}
-                                data={props?.general_data?.individual_identity_proof}
+                                data={props?.general_data?.nominee_identity_proof}
                                 selectedId={guardianIdProofId}
                                 placeholder={'Select'}
                                 error={guardianIdProofError}
@@ -1225,7 +1243,7 @@ function NomineeCard(props) {
 
                             <Dropdown label={'ID proof**'}
                                 type={'idProof'}
-                                data={props?.general_data?.individual_identity_proof}
+                                data={props?.general_data?.nominee_identity_proof}
                                 selectedId={nomineeIdProofId}
                                 placeholder={'Select'}
                                 error={nomineeIdProofError}
