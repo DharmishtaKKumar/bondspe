@@ -204,10 +204,10 @@ export default function Home() {
             setApiLoading(true);
             _getEsignUrl();
         } else if (type == 5) {
-             navigation.navigate('kycSummary', {
-                status: kycStatus
-            })
-            // navigation.navigate('explorefund');
+            //  navigation.navigate('kycSummary', {
+            //     status: kycStatus
+            // })
+            navigation.navigate('explorefund');
         }
     }
 

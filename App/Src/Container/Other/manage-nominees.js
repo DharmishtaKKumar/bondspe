@@ -98,8 +98,8 @@ export default function ManageNominee(props) {
     const _getNominee = async () => {
         setScreenLoading(true);
         const profile = await _getProfile();
-        await _getSignupProgress();
-        let nominee_data = profile.data.nominee;
+        let response = await _getSignupProgress();
+        let nominee_data = response?.data?.kyc_data?.nominee ?? [];
         if (nominee_data.length == 0) {
             setNomineeOption(2);
         } else {
@@ -258,24 +258,24 @@ export default function ManageNominee(props) {
                                                                         {item.guardian_name}
                                                                     </Text>
                                                                 </View>
-                                                                <View style={[Styles.column, Styles.flexOne]}>
+                                                                {/* <View style={[Styles.column, Styles.flexOne]}>
                                                                     <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
                                                                         Guardian PAN no.
                                                                     </Text>
                                                                     <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
                                                                         {item.guardian_pan}
                                                                     </Text>
-                                                                </View>
+                                                                </View> */}
                                                             </View>
                                                             <View style={[Styles.row, Styles.paddingTop16]}>
-                                                                <View style={[Styles.flexOne]}>
+                                                                {/* <View style={[Styles.flexOne]}>
                                                                     <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsRegular, Styles.colorLiteLightGrey]}>
                                                                         Guardian relation
                                                                     </Text>
                                                                     <Text style={[Styles.fontSize14, Styles.lineHeight22, Styles.poppinsMedium, Styles.colorBlack]}>
                                                                         {item.relation_name}
                                                                     </Text>
-                                                                </View>
+                                                                </View> */}
                                                             </View>
                                                         </View>
                                                     }

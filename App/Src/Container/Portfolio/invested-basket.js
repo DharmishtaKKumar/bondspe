@@ -27,6 +27,7 @@ export default function InvestedGoalDetail(props) {
     // navigation variables
     const navigation = useNavigation();
     const PROFILE = useSelector((state) => state.Reducer.USER_DATA ? state.Reducer.USER_DATA : null);
+    const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
     
     // useState variables
     const [pageLoading, setPageLoadingStatus] = useState(true);
@@ -66,7 +67,7 @@ export default function InvestedGoalDetail(props) {
     const  _handleUpdateNominee = (status) => {
         if (status) {
             navigation.navigate('edit-nominee', {
-                nomineeData: PROFILE?.nominee ?? []
+                nomineeData: SIGNUP_PROGRESS_DATA?.kyc_data?.nominee ?? []
             });
         }
         setShowUpdateNomineeModal(false);

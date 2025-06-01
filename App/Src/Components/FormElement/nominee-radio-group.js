@@ -21,6 +21,8 @@ function NomineeRadioGroup(props) {
 
     // initial set data
     useEffect(() => {
+
+        console.log("props.selectedItem", props.selectedItem, props.data)
         setType(props.type);
         setData(props.data);
     }, [props.data, props.type]);
@@ -73,8 +75,8 @@ function NomineeRadioGroup(props) {
                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                 style={[Styles.row, Styles.alignItemsCenter, Styles.marginRight16, [props.itemStyle && props.itemStyle]]}
                                 onPress={() => { _handleSelection(item_detail) }}>
-                                <Icon name={(props.selectedItem == item_id) ? 'active-radio' : 'radio'}
-                                    color={(props.selectedItem == item_id) ? COLORS.BLUE : COLORS.LITE_LIGHT_GREY}
+                                <Icon name={((props.selectedItem == item_id) || (props.selectedItem == item.id)) ? 'active-radio' : 'radio'}
+                                    color={((props.selectedItem == item_id) || (props.selectedItem == item.id)) ? COLORS.BLUE : COLORS.LITE_LIGHT_GREY}
                                     size={CONSTANTS.Width18} />
                                 <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight19, Styles.marginLeft6, [props.textStyle && props.textStyle], (props.selectedItem == item_id) ? Styles.colorBlue : Styles.colorLiteLightGrey]}>
                                     {item_name}

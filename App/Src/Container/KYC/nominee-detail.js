@@ -49,6 +49,7 @@ const EMPTY_NOMINEE = [
         dob_str: null,
         minor: null,
         allocation: null,
+        guardian_name:null,
         guardian_relationship: null,
         guardian_relationship_id: null,
         // guardian_pan: null,
@@ -149,7 +150,6 @@ function NomineeDetail(props) {
         if (saveData == true) {
             setApiLoading(true);
             setSaveData(false);
-            console.log("TRIHGEERR _______ 1", optInNominee)
             if (optInNominee === 2) {
                 _updateNominee();
             } else {
@@ -445,17 +445,16 @@ function NomineeDetail(props) {
 
     // API - update Nominee details
     async function _updateNominee() {
-        console.log('nomineeData:', nomineeData);
+
 
         let nominee_list = (optInNominee === 1) ? nomineeData : [];
-        console.log('nominee_list:', nominee_list);
 
         let get = false;
         let api = 'kyc/add-nominee';
         let params = {
             nominee: nominee_list,
             is_nominee_available: (optInNominee === 1),
-            nominations_info_visibility: (optInNominee === 1) ? nomineeData[0]?.account_reation_status : false
+            nominations_info_visibility: (optInNominee === 1) ? nomineeData[0]?.account_creation_status : false
         };
 
         try {

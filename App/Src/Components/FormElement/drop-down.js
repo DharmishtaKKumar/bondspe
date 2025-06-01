@@ -59,7 +59,6 @@ export default function Dropdown(props) {
                 }
             }
         }
-
         if (props.selectedName != undefined) {
             setValue(props.selectedName);
         }

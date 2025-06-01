@@ -23,6 +23,7 @@ export default function PortfolioCard(props) {
     // navigation variable
     const navigation = useNavigation();
     const PROFILE = useSelector((state) => state.Reducer.USER_DATA ? state.Reducer.USER_DATA : null);
+    const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
     //useState variables
     const [portfolio, setPortfolio] = useState(props.portfolio);
     const [apiLoading, setApiLoading] = useState(false);
@@ -45,7 +46,7 @@ export default function PortfolioCard(props) {
     const  _handleUpdateNominee = (status) => {
         if (status) {
             navigation.navigate('edit-nominee', {
-                nomineeData: PROFILE?.nominee ?? []
+                nomineeData: SIGNUP_PROGRESS_DATA?.kyc_data?.nominee ?? []
             });
         }
         setShowUpdateNomineeModal(false);

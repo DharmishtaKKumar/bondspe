@@ -180,7 +180,7 @@ export default function GoalSummary(props) {
     const  _handleUpdateNominee = (status) => {
         if (status) {
             navigation.navigate('edit-nominee', {
-                nomineeData: PROFILE?.nominee ?? []
+                nomineeData: SIGNUP_PROGRESS_DATA?.kyc_data?.nominee ?? []
             });
         }
         setShowUpdateNomineeModal(false);
