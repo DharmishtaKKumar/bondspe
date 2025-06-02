@@ -25,8 +25,8 @@ import { Statusbar } from "../../Components/Banner";
 import { useSelector } from "react-redux";
 import { NomineeRadioGroup } from "../../Components/FormElement";
 
- // lumpsum amt data
- const ACCOUNT_STATEMENT = [
+// lumpsum amt data
+const ACCOUNT_STATEMENT = [
     {
         id: 1,
         label: 'Show all nominee names'
@@ -65,7 +65,7 @@ export default function EditNominee(props) {
         _getState();
     }, [props.route.params?.nomineeData]);
 
-    useEffect(()=> {
+    useEffect(() => {
         if (props.route.params.nomineeData[0]?.nominations_info_visibility) {
             setAccountCreationStatus(props.route.params.nomineeData[0]?.nominations_info_visibility)
         }
@@ -138,23 +138,23 @@ export default function EditNominee(props) {
                                 index: i,
                                 guardianRelation: 'Please select the relationship with nominee'
                             }
-                        }
-                        else if (local_nominees[i]['guardian_id_proof_number'] == null || local_nominees[i]['guardian_id_proof_number'].length == 0) {
-                            nominee_errors = {
-                                index: i,
-                                guardianIdNumber: `Provide guardian's ID number`
-                            }
                         } else if (local_nominees[i]['guardian_id_proof_type'] == null) {
                             nominee_errors = {
                                 index: i,
                                 guardianProofId: `Please select the ID proof`
                             }
+                        } else if (local_nominees[i]['guardian_id_proof_number'] == null || local_nominees[i]['guardian_id_proof_number'].length == 0) {
+                            nominee_errors = {
+                                index: i,
+                                guardianIdNumber: `Provide guardian's ID number`
+                            }
+
                         } else if (local_nominees[i].guardian_contact_detail.phone_number == null || local_nominees[i].guardian_contact_detail.phone_number.length == 0) {
                             nominee_errors = {
                                 index: i,
                                 guardianPhoneNumber: `Provide your phone number`
                             }
-                        } else if (local_nominees[i].guardian_contact_detail.email== null || local_nominees[i].guardian_contact_detail.email.length == 0) {
+                        } else if (local_nominees[i].guardian_contact_detail.email == null || local_nominees[i].guardian_contact_detail.email.length == 0) {
                             nominee_errors = {
                                 index: i,
                                 guardianEmailId: `Provide your EmailId`
@@ -192,23 +192,24 @@ export default function EditNominee(props) {
                         }
                     } else {
                         console.log('normal details');
-
-                        if (local_nominees[i]['identity_proof_number'] == null || local_nominees[i]['identity_proof_number'].length == 0) {
-                            nominee_errors = {
-                                index: i,
-                                nomineeIdNumber: `Provide nominee's ID number`
-                            }
-                        } else if (local_nominees[i]['identity_proof_type'] == null) {
+                        if (local_nominees[i]['identity_proof_type'] == null) {
                             nominee_errors = {
                                 index: i,
                                 nomineeProofId: `Please select the ID proof`
                             }
+                        }
+                        else if (local_nominees[i]['identity_proof_number'] == null || local_nominees[i]['identity_proof_number'].length == 0) {
+                            nominee_errors = {
+                                index: i,
+                                nomineeIdNumber: `Provide nominee's ID number`
+                            }
+
                         } else if (local_nominees[i].contact_detail.phone_number == null || local_nominees[i].contact_detail.phone_number.length == 0) {
                             nominee_errors = {
                                 index: i,
                                 nomineePhoneNumber: `Provide your phone number`
                             }
-                        } else if (local_nominees[i].contact_detail.email== null || local_nominees[i].contact_detail.email.length == 0) {
+                        } else if (local_nominees[i].contact_detail.email == null || local_nominees[i].contact_detail.email.length == 0) {
                             nominee_errors = {
                                 index: i,
                                 nomineeEmailId: `Provide your EmailId`
@@ -224,7 +225,7 @@ export default function EditNominee(props) {
                                 index: i,
                                 nomineeCountry: `Please select the country`
                             }
-                        } else if (local_nominees[i].nominee_address.address_line1== null || local_nominees[i].nominee_address.address_line1.length == 0) {
+                        } else if (local_nominees[i].nominee_address.address_line1 == null || local_nominees[i].nominee_address.address_line1.length == 0) {
                             nominee_errors = {
                                 index: i,
                                 nomineeAddress: `Provide your address`
@@ -268,7 +269,7 @@ export default function EditNominee(props) {
                     setNomineeOtpModal(true);
                 }
             } else {
-                 Toast.show({ type: 'failure', text1: 'Please select Nominee visibility on account statement' });
+                Toast.show({ type: 'failure', text1: 'Please select Nominee visibility on account statement' });
             }
         }
     }
@@ -383,7 +384,6 @@ export default function EditNominee(props) {
     //handling the statusbar
     function FocusAwareStatusBar(props) {
         const isFocused = useIsFocused();
-
         return isFocused ? <StatusBar {...props} /> : null;
     }
 
@@ -391,7 +391,6 @@ export default function EditNominee(props) {
     function _handleSelectItem(data) {
         setAccountCreationStatus(data);
     }
-
 
     // API - get country data
     async function _getCountry() {
@@ -442,7 +441,6 @@ export default function EditNominee(props) {
 
         // let nominees = nominee.map((item) => {
         //     console.log('------------------------', item);
-
         //     // return {
         //     //     name: item.name ? item.name : null,
         //     //     relation_id: item.relation_id ? item.relation_id : null,
@@ -473,11 +471,7 @@ export default function EditNominee(props) {
         //     //     city: item.data.nominee_address.city ? item.data.nominee_address.city : null,
         //     //      pincode: item.data.guardian_address.pincode ? item.data.guardian_address.pincode : null,
         //     //     pincode: item.data.nominee_address.pincode ? item.data.nominee_address.pincode : null,
-
         //     //     guardian_pan: item.guardian_pan
-
-
-
         //     // }
         // });
         //params.nominee = nominees;
@@ -605,7 +599,7 @@ export default function EditNominee(props) {
                                                 general_data={userGeneralData}
                                                 country_data={countryData}
                                                 state_data={stateData}
-                                                is_kyc={is_kyc_complaint}
+                                                is_kyc={false}
                                                 index={index}
                                                 error={nomineeErrors}
                                                 dataCallback={_onHandleDataCallback}
@@ -630,7 +624,7 @@ export default function EditNominee(props) {
                                     null
                             }
 
-                            <View style={[Styles.marginLeftMinus16, Styles.marginTop16, Styles.marginRightMinus16, Styles.paddingHorizontal16]}>
+                            {/* <View style={[Styles.marginLeftMinus16, Styles.marginTop16, Styles.marginRightMinus16, Styles.paddingHorizontal16]}>
                                 <NomineeRadioGroup
                                     label={'Nominee visibility on account statement*'}
                                     data={Store.getState().Reducer.USER_KYC_DATA?.nominations_info_visibility ?? []}
@@ -640,7 +634,7 @@ export default function EditNominee(props) {
                                     itemStyle={[Styles.marginTop8, Styles.marginBottom8]}
                                     textStyle={[Styles.interMedium]}
                                     onSelectItem={_handleSelectItem} />
-                            </View>
+                            </View> */}
 
                         </ScrollView>
 
