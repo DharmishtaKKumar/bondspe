@@ -49,7 +49,7 @@ const EMPTY_NOMINEE = [
         dob_str: null,
         minor: null,
         allocation: null,
-        guardian_name:null,
+        guardian_name: null,
         guardian_relationship: null,
         guardian_relationship_id: null,
         // guardian_pan: null,
@@ -194,6 +194,7 @@ function NomineeDetail(props) {
         for (let i = 0; i < (local_nominees.length); i++) {
             const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
             const email_regex = !/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/;
+
             nominee_errors = {};
 
             if (local_nominees[i]['name'] == null || local_nominees[i]['name'].length == 0) {
@@ -245,28 +246,27 @@ function NomineeDetail(props) {
                                 index: i,
                                 guardianRelation: 'Please select the relationship with nominee'
                             }
-                        }
-                        else if (local_nominees[i]['guardian_id_proof_number'] == null || local_nominees[i]['guardian_id_proof_number'].length == 0) {
-                            nominee_errors = {
-                                index: i,
-                                guardianIdNumber: `Provide guardian's ID number`
-                            }
                         } else if (local_nominees[i]['guardian_id_proof_type'] == null) {
                             nominee_errors = {
                                 index: i,
                                 guardianProofId: `Please select the ID proof`
+                            }
+                        } else if (local_nominees[i]['guardian_id_proof_number'] == null || local_nominees[i]['guardian_id_proof_number'].length == 0) {
+                            nominee_errors = {
+                                index: i,
+                                guardianIdNumber: `Provide guardian's ID number`
                             }
                         } else if (local_nominees[i].guardian_contact_detail.phone_number == null || local_nominees[i].guardian_contact_detail.phone_number.length == 0) {
                             nominee_errors = {
                                 index: i,
                                 guardianPhoneNumber: `Provide your phone number`
                             }
-                        } else if (local_nominees[i].guardian_contact_detail.email== null || local_nominees[i].guardian_contact_detail.email.length == 0) {
+                        } else if (local_nominees[i].guardian_contact_detail.email == null || local_nominees[i].guardian_contact_detail.email.length == 0) {
                             nominee_errors = {
                                 index: i,
                                 guardianEmailId: `Provide your EmailId`
                             }
-                            // } else if (!email_regex.test(local_nominees[i]['guardian_email_id'])) {
+                            // } else if (email_regex.test(local_nominees[i].guardian_contact_detail.email)) {
                             //     nominee_errors = {
                             //         index: i,
                             //         guardianEmailId: 'Given Email ID is invalid'
@@ -299,29 +299,27 @@ function NomineeDetail(props) {
                         }
                     } else {
                         console.log('normal details');
-
-                        if (local_nominees[i]['identity_proof_number'] == null || local_nominees[i]['identity_proof_number'].length == 0) {
-                            nominee_errors = {
-                                index: i,
-                                nomineeIdNumber: `Provide nominee's ID number`
-                            }
-                        } else if (local_nominees[i]['identity_proof_type'] == null) {
+                        if (local_nominees[i]['identity_proof_type'] == null) {
                             nominee_errors = {
                                 index: i,
                                 nomineeProofId: `Please select the ID proof`
+                            }
+                        } if (local_nominees[i]['identity_proof_number'] == null || local_nominees[i]['identity_proof_number'].length == 0) {
+                            nominee_errors = {
+                                index: i,
+                                nomineeIdNumber: `Provide nominee's ID number`
                             }
                         } else if (local_nominees[i].contact_detail.phone_number == null || local_nominees[i].contact_detail.phone_number.length == 0) {
                             nominee_errors = {
                                 index: i,
                                 nomineePhoneNumber: `Provide your phone number`
                             }
-                        } else if (local_nominees[i].contact_detail.email== null || local_nominees[i].contact_detail.email.length == 0) {
+                        } else if (local_nominees[i].contact_detail.email == null || local_nominees[i].contact_detail.email.length == 0) {
                             nominee_errors = {
                                 index: i,
                                 nomineeEmailId: `Provide your EmailId`
                             }
-                            // } 
-                            // else if (!email_regex.test(local_nominees[i]['email'])) {
+                            // } else if (email_regex.test(local_nominees[i]['email'])) {
                             //     nominee_errors = {
                             //         index: i,
                             //         nomineeEmailId: 'Given Email ID is invalid'
@@ -331,7 +329,7 @@ function NomineeDetail(props) {
                                 index: i,
                                 nomineeCountry: `Please select the country`
                             }
-                        } else if (local_nominees[i].nominee_address.address_line1== null || local_nominees[i].nominee_address.address_line1.length == 0) {
+                        } else if (local_nominees[i].nominee_address.address_line1 == null || local_nominees[i].nominee_address.address_line1.length == 0) {
                             nominee_errors = {
                                 index: i,
                                 nomineeAddress: `Provide your address`
@@ -445,16 +443,13 @@ function NomineeDetail(props) {
 
     // API - update Nominee details
     async function _updateNominee() {
-
-
         let nominee_list = (optInNominee === 1) ? nomineeData : [];
-
         let get = false;
         let api = 'kyc/add-nominee';
         let params = {
             nominee: nominee_list,
             is_nominee_available: (optInNominee === 1),
-            nominations_info_visibility: (optInNominee === 1) ? nomineeData[0]?.account_creation_status : false
+            // nominations_info_visibility: (optInNominee === 1) ? nomineeData[0]?.account_creation_status : false
         };
 
         try {
