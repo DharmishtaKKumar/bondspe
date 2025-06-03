@@ -26,6 +26,7 @@ import { KYCStatusModal } from '../../Components/Modal';
 import { _getAge, _formatDate } from '../../../Helper';
 import { _getSignupProgress } from '../../../Helper';
 import { Store } from '../../../Store';
+import { NomineeRadioGroup } from "../../Components/FormElement";
 
 // add nominee data
 const ADD_NOMINEE = [
@@ -123,6 +124,7 @@ function NomineeDetail(props) {
     const [saveData, setSaveData] = useState(false);
     const [countryData, setCountryData] = useState([]);
     const [stateData, setStateData] = useState([]);
+    const [accountCreationStatus, setAccountCreationStatus] = useState(null);
 
     useEffect(() => {
         if (optInNominee === 1) {
@@ -173,6 +175,10 @@ function NomineeDetail(props) {
     // handle select nominee
     function _handleSelectItem(data) {
         setOptInNominee(data);
+    }
+
+    function _handleNominationInfoVisibility(data) {
+        setAccountCreationStatus(data);
     }
 
     // handle nominee list on save data
@@ -450,6 +456,7 @@ function NomineeDetail(props) {
             nominee: nominee_list,
             is_nominee_available: (optInNominee === 1),
             // nominations_info_visibility: (optInNominee === 1) ? nomineeData[0]?.account_creation_status : false
+            nominations_info_visibility: (optInNominee === 1) ? accountCreationStatus : false
         };
 
         try {
@@ -554,7 +561,7 @@ function NomineeDetail(props) {
                                         country_data={countryData}
                                         state_data={stateData}
                                         error={nomineeErrors}
-                                        is_kyc={is_kyc_complaint}
+                                        is_kyc={true}
                                         dataCallback={_onHandleDataCallback} />
                                 </View>
                             )
@@ -573,6 +580,21 @@ function NomineeDetail(props) {
                             </TouchableOpacity>
                             :
                             null
+                    }
+
+                    {
+                        (optInNominee == 1) &&
+                        <View style={[Styles.marginLeftMinlus16, Styles.marginRigkhtMinus16]}>
+                            <NomineeRadioGroup
+                                label={'Nominee visibility on account statement*'}
+                                data={Store.getState().Reducer.USER_KYC_DATA?.nominations_info_visibility ?? []}
+                                selectedItem={accountCreationStatus}
+                                wrapperStyle={[Styles.marginTop4]}
+                                numColumns={false}
+                                itemStyle={[Styles.marginTop8, Styles.marginBottom8]}
+                                textStyle={[Styles.interMedium]}
+                                onSelectItem={_handleNominationInfoVisibility} />
+                        </View>
                     }
 
                 </ScrollView>
