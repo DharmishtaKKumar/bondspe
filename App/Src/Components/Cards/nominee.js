@@ -158,14 +158,14 @@ function NomineeCard(props) {
     }, [props.data, cityData])
 
     useEffect(() => {
-        if (props.data?.nominee_address?.state_id) {
+        if (props.data?.nominee_address?.state_id && selectedNomineeCountryId == 251) {
             let stateIndex = props.state_data?.findIndex((item) => item.id == props.data?.nominee_address?.state_id);
             if (stateIndex != -1) {
                 setNomineeState(props?.state_data[stateIndex].name);
             }
         }
 
-        if (props.data?.guardian_address?.state_id) {
+        if (props.data?.guardian_address?.state_id && selectedNomineeCountryId == 251) {
             let stateGuardianIndex = props.state_data?.findIndex((item) => item.id == props.data?.guardian_address?.state_id);
             if (stateGuardianIndex != -1) {
                 setGuardianState(props?.state_data[stateGuardianIndex].name);
@@ -366,7 +366,7 @@ function NomineeCard(props) {
     // clear state error
     useEffect(() => {
         setNomineeStateError('');
-        if (nomineeStateId != null || (selectedNomineeCountryId != 251 && nomineeState.length > 0)) {
+        if (nomineeStateId != null || (selectedNomineeCountryId != 251 && nomineeState?.length > 0)) {
             _updateNominee();
         }
     }, [nomineeStateId, nomineeState]);
@@ -374,7 +374,7 @@ function NomineeCard(props) {
     // clear state error
     useEffect(() => {
         setGuardianStateError('');
-        if (guardianStateId != null  || (selectedGuardianCountryId != 251 && guardianState.length > 0)) {
+        if (guardianStateId != null  || (selectedGuardianCountryId != 251 && guardianState?.length > 0)) {
             _updateNominee();
         }
     }, [guardianStateId, guardianState]);
@@ -382,18 +382,18 @@ function NomineeCard(props) {
     // clear city error
     useEffect(() => {
         setNomineeCityError('');
-        if (nomineeCityId != null) {
+        if (nomineeCityId != null || (selectedNomineeCountryId != 251 && nomineeCity?.length > 0)) {
             _updateNominee();
         }
-    }, [nomineeCityId]);
+    }, [nomineeCityId, nomineeCity]);
 
     // clear city error
     useEffect(() => {
         setGuardianCityError('');
-        if (guardianCityId != null) {
+        if (guardianCityId != null || (selectedGuardianCountryId != 251 && guardianCity?.length > 0)) {
             _updateNominee();
         }
-    }, [guardianCityId]);
+    }, [guardianCityId, guardianCity]);
 
     useEffect(() => {
         setNomineePincodeError('');
@@ -444,9 +444,9 @@ function NomineeCard(props) {
             guardian_address: {
                 address_line1: showGuardianSection ? guardianAddressOne : null,
                 state_id: showGuardianSection ? guardianStateId : null,
-                state_name: null,
+                state_name: showGuardianSection ? guardianState : null,
                 city_id: showGuardianSection ? guardianCityId : null,
-                city: null,
+                city: showGuardianSection ? guardianCity : null,
                 pincode: showGuardianSection ? guardianPincode : null,
                 country_id: showGuardianSection ? selectedGuardianCountryId : null,
                 country: null
@@ -456,9 +456,9 @@ function NomineeCard(props) {
             nominee_address: {
                 address_line1: nomineeAddressOne,
                 state_id: nomineeStateId,
-                state_name: null,
+                state_name: showGuardianSection ? null : nomineeState,
                 city_id: nomineeCityId,
-                city: null,
+                city: showGuardianSection ? null : nomineeCity,
                 pincode: nomineePincode,
                 country_id: showGuardianSection ? null : selectedNomineeCountryId,
                 country: null,
@@ -624,7 +624,7 @@ function NomineeCard(props) {
                 }, 700);
             }
             if (current_nominee && nomineeErrors.guardianCountry) {
-                setSelectedNomineeCountryIdError(nomineeErrors.guardianCountry);
+                setSelectedGuardianCountryIdError(nomineeErrors.guardianCountry);
                 setTimeout(() => {
                     if (guardianCountryRef?.current) {
                         guardianCountryRef?.current?.focus();
@@ -640,7 +640,7 @@ function NomineeCard(props) {
                 }, 700);
             }
             if (current_nominee && nomineeErrors.guardianAddress) {
-                setNomineeAddressError(nomineeErrors.guardianAddress);
+                setGuardianAddressError(nomineeErrors.guardianAddress);
                 setTimeout(() => {
                     if (guardianAddressOneRef?.current) {
                         guardianAddressOneRef?.current?.focus();
@@ -672,7 +672,7 @@ function NomineeCard(props) {
                 }, 700);
             }
             if (current_nominee && nomineeErrors.guardianSelectedCity) {
-                setNomineeCityError(nomineeErrors.guardianSelectedCity);
+                setGuardianCityError(nomineeErrors.guardianSelectedCity);
                 setTimeout(() => {
                     if (guardianCityRef?.current) {
                         guardianCityRef?.current?.focus();
@@ -696,6 +696,7 @@ function NomineeCard(props) {
                 }, 700);
             }
         }
+        console.log("nomineeErrors", nomineeErrors)
     }, [nomineeErrors]);
 
     // handle dob
@@ -748,6 +749,12 @@ function NomineeCard(props) {
         if (type == 4) {
             setSelectedGuardianCountryId(data.id);
             setSelectedGuardianCountryIdError('');
+            setGuardianState('');
+            setGuardianCity('')
+            setGuardianStateId(null);
+            setGuardianCityId(null);
+            setGuardianAddressOne('');
+            setGuardianPincode('');
             // setNomineeIdProofId(data);
             // setNomineeIdProofError('');
         }
@@ -784,6 +791,12 @@ function NomineeCard(props) {
         if (type == 8) {
             setSelectedNomineeCountryId(data.id);
             setSelectedNomineeCountryIdError('');
+            setNomineeState('');
+            setNomineeStateId(null);
+            setNomineeCity('');
+            setNomineeCityId(null);
+            setNomineeAddressOne('');
+            setNomineePincode('');
             // _getCityList(id);
         }
         if (type == 9) {

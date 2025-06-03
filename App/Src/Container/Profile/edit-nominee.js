@@ -179,15 +179,20 @@ export default function EditNominee(props) {
                                 index: i,
                                 guardianSelectedState: `Please select the state`
                             }
-                        } else if (local_nominees[i].guardian_address?.state_name?.length == 0 && local_nominees[i].guardian_address.country_id != 251){
+                        } else if (local_nominees[i].guardian_address?.state_name == null || local_nominees[i].guardian_address?.state_name?.length == 0 && local_nominees[i].guardian_address.country_id != 251){
                             nominee_errors = {
                                 index: i,
                                 guardianSelectedState: `State can not be empty`
                             }
-                        } else if (local_nominees[i].guardian_address.city_id == null || local_nominees[i].guardian_address.city_id.length == 0) {
+                        } else if (local_nominees[i].guardian_address.city_id == null && local_nominees[i].guardian_address.city_id?.length == 0 && local_nominees[i].guardian_address.country_id == 251) {
                             nominee_errors = {
                                 index: i,
                                 guardianSelectedCity: `Provide your city name`
+                            }
+                        }  else if (local_nominees[i].guardian_address?.city == null || local_nominees[i].guardian_address?.city?.length == 0 && local_nominees[i].guardian_address.country_id != 251){
+                            nominee_errors = {
+                                index: i,
+                                guardianSelectedCity: `City can not be empty`
                             }
                         } else if (local_nominees[i].guardian_address.pincode == null || local_nominees[i].guardian_address.pincode.length == 0) {
                             nominee_errors = {
@@ -240,10 +245,20 @@ export default function EditNominee(props) {
                                 index: i,
                                 nomineeSelectedState: `Please select the state`
                             }
+                        } else if (local_nominees[i].nominee_address?.state_name == null || local_nominees[i].nominee_address?.state_name?.length == 0 && local_nominees[i].nominee_address.country_id != 251){
+                            nominee_errors = {
+                                index: i,
+                                nomineeSelectedState: `State can not be empty`
+                            }
                         } else if (local_nominees[i].nominee_address.city_id == null || local_nominees[i].nominee_address.city_id.length == 0) {
                             nominee_errors = {
                                 index: i,
                                 nomineeSelectedCity: `Provide your city name`
+                            }
+                        } else if (local_nominees[i].nominee_address?.city == null || (local_nominees[i].nominee_address?.city?.length == 0 && local_nominees[i].nominee_address.country_id != 251)){
+                            nominee_errors = {
+                                index: i,
+                                nomineeSelectedCity: `City can not be empty`
                             }
                         } else if (local_nominees[i].nominee_address.pincode == null || local_nominees[i].nominee_address.pincode.length == 0) {
                             nominee_errors = {
@@ -254,7 +269,6 @@ export default function EditNominee(props) {
                     }
                 }
             }
-
             if (Object.keys(nominee_errors).length != 0) {
                 nominee_validation.push(nominee_errors);
             };
