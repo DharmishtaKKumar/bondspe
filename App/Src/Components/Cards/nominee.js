@@ -71,7 +71,7 @@ function NomineeCard(props) {
     const [nomineeIdNumberInfo, setNomineeIdNumberInfo] = useState(props?.data?.identity_proof_number ?? '');
     const [guardianIdNumberInfo, setGuardianIdNumberInfo] = useState(props.data?.guardian_id_proof_number ? props.data?.guardian_id_proof_number : '');
     const [nomineeIdProofId, setNomineeIdProofId] = useState(props.data?.identity_proof_type ? props.data?.identity_proof_type : '');
-    const [nomineeIdProofIdName, setNomineeIdProofIdName] = useState(props.data?.identity_proof_type ? props.data?.identity_proof_type : '');
+    const [nomineeIdProofIdName, setNomineeIdProofIdName] = useState('');
     const [guardianIdProofId, setGuardianIdProofId] = useState(props.data?.id_proof ? props.data?.id_proof : '');
     const [guardianIdProofIdName, setGuardianIdProofIdName] = useState(props.data?.id_proof ? props.data?.id_proof : '');
     // const [guardianPanNumber, setGuardianPanNumber] = useState(props.data.guardian_pan ? props.data.guardian_pan : null);
@@ -134,6 +134,13 @@ function NomineeCard(props) {
     const [cityData, setCityData] = useState([]);
     const [accountCreationStatus, setAccountCreationStatus] = useState(null);
 
+
+    useEffect(()=> {
+        let index= props?.general_data?.nominee_identity_proof?.findIndex((item) => item.id == props.data?.identity_proof_type);
+        if (index != -1) {
+            setNomineeIdProofIdName(props?.general_data?.nominee_identity_proof[index].name)
+        }
+    }, [props?.general_data])
 
     useEffect(() => {
         if (props.data?.guardian_address?.state_id) {
@@ -330,14 +337,14 @@ function NomineeCard(props) {
         if (selectedNomineeCountryId != null) {
             _updateNominee();
         }
-    }, [selectedNomineeCountryId]);
+    }, [selectedNomineeCountryId, nomineeState]);
 
     useEffect(() => {
         setSelectedGuardianCountryIdError('');
         if (selectedGuardianCountryId != null) {
             _updateNominee();
         }
-    }, [selectedGuardianCountryId]);
+    }, [selectedGuardianCountryId, guardianState]);
 
 
     // clear address error
@@ -359,18 +366,18 @@ function NomineeCard(props) {
     // clear state error
     useEffect(() => {
         setNomineeStateError('');
-        if (nomineeStateId != null) {
+        if (nomineeStateId != null || (selectedNomineeCountryId != 251 && nomineeState.length > 0)) {
             _updateNominee();
         }
-    }, [nomineeStateId]);
+    }, [nomineeStateId, nomineeState]);
 
     // clear state error
     useEffect(() => {
         setGuardianStateError('');
-        if (guardianStateId != null) {
+        if (guardianStateId != null  || (selectedGuardianCountryId != 251 && guardianState.length > 0)) {
             _updateNominee();
         }
-    }, [guardianStateId]);
+    }, [guardianStateId, guardianState]);
 
     // clear city error
     useEffect(() => {

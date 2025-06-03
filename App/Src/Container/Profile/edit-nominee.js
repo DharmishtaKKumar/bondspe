@@ -174,10 +174,15 @@ export default function EditNominee(props) {
                                 index: i,
                                 guardianAddress: `Provide your address`
                             }
-                        } else if (local_nominees[i].guardian_address.state_id == null) {
+                        } else if (local_nominees[i].guardian_address.state_id == null && local_nominees[i].guardian_address.country_id == 251) {
                             nominee_errors = {
                                 index: i,
                                 guardianSelectedState: `Please select the state`
+                            }
+                        } else if (local_nominees[i].guardian_address?.state_name?.length == 0 && local_nominees[i].guardian_address.country_id != 251){
+                            nominee_errors = {
+                                index: i,
+                                guardianSelectedState: `State can not be empty`
                             }
                         } else if (local_nominees[i].guardian_address.city_id == null || local_nominees[i].guardian_address.city_id.length == 0) {
                             nominee_errors = {
@@ -230,7 +235,7 @@ export default function EditNominee(props) {
                                 index: i,
                                 nomineeAddress: `Provide your address`
                             }
-                        } else if (local_nominees[i].nominee_address.state_id == null) {
+                        } else if (local_nominees[i].nominee_address.state_id == null && local_nominees[i].nominee_address.country_id == 251) {
                             nominee_errors = {
                                 index: i,
                                 nomineeSelectedState: `Please select the state`
