@@ -19,7 +19,7 @@ import { PrimaryButton } from "../../Components/Button";
 import { SectionTitle } from "../../Components/FormElement";
 import { FundAllocationCard, InvestmentDetailCard } from "../../Components/Cards";
 import { MFTable } from "../../Components/Table";
-import { BasketInfoModal, KycStatusCheckModal } from "../../Components/Modal";
+import { BasketInfoModal, KycStatusCheckModal, UpdateNomineeModal } from "../../Components/Modal";
 import { useSelector } from 'react-redux';
 import { Service } from "../../../Service";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
@@ -28,6 +28,7 @@ export default function BasketDetail(props) {
 
     // useSelector variable
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+    const PROFILE = useSelector((state) => state.Reducer.USER_DATA ? state.Reducer.USER_DATA : null);
 
     // navigation variable
     const navigation = useNavigation();
@@ -40,6 +41,7 @@ export default function BasketDetail(props) {
     const [basketId, setBasketId] = useState(props.route.params.data.basket_id);
     const [chartDetail, setChartDetail] = useState([]);
     const [accountModal, setAccountModal] = useState(false);
+    const [showUpdateNomineeModal, setShowUpdateNomineeModal] = useState(false);
 
     // initial get basket data
     useEffect(() => {
@@ -55,6 +57,11 @@ export default function BasketDetail(props) {
 
     // handle invest now
     function _handleInvestNow() {
+
+        if (!PROFILE?.nominee_updated) {
+            setShowUpdateNomineeModal(true);
+            return false;
+        }
         if (SIGNUP_PROGRESS_DATA.kyc_data.status == 'ACCOUNT_CREATED' || SIGNUP_PROGRESS_DATA.kyc_data.status == 'INVESTED') {
             navigation.navigate('investmentSummary', { data: basketData, type: 'Basket', basket_id: basketId });
         } else {
@@ -65,6 +72,15 @@ export default function BasketDetail(props) {
                 setAccountModal(true);
             }
         }
+    }
+
+    const  _handleUpdateNominee = (status) => {
+        if (status) {
+            navigation.navigate('edit-nominee', {
+                nomineeData: SIGNUP_PROGRESS_DATA?.kyc_data?.nominee ?? []
+            });
+        }
+        setShowUpdateNomineeModal(false);
     }
 
     // handle info card
@@ -227,6 +243,12 @@ export default function BasketDetail(props) {
                     kycStatus={SIGNUP_PROGRESS_DATA.kyc_data.status}
                     onPressButton={_handleAccountButton}
                     onClose={() => _handleCloseAccountModal()} />
+            }
+
+            {
+                (showUpdateNomineeModal) &&
+                <UpdateNomineeModal show= {showUpdateNomineeModal}
+                    handleClose= {_handleUpdateNominee}/>
             }
         </SafeAreaView>
     )
