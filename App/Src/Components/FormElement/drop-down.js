@@ -120,6 +120,8 @@ export default function Dropdown(props) {
 
     // handle dropdown
     const _handleDropdowns = (status, id, name,) => {
+        console.log('name L:::', name);
+        
         setValue(name);
         props.onSelect(status, id, name);
     }

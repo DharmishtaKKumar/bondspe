@@ -69,9 +69,11 @@ function NomineeCard(props) {
     const [guardianName, setGuardianName] = useState(props.data.guardian_name ? props.data.guardian_name : null);
     const [guardianRelation, setGuardianRelation] = useState(props.data?.guardian_relationship_id != null ? props.data?.guardian_relationship_id ? props.data?.guardian_relationship_id : null : null);
     const [nomineeIdNumberInfo, setNomineeIdNumberInfo] = useState(props?.data?.identity_proof_number ?? '');
-    const [guardianIdNumberInfo, setGuardianNomineeIdNumberInfo] = useState(props.data?.guardian_id_proof_number ? props.data?.guardian_id_proof_number : '');
+    const [guardianIdNumberInfo, setGuardianIdNumberInfo] = useState(props.data?.guardian_id_proof_number ? props.data?.guardian_id_proof_number : '');
     const [nomineeIdProofId, setNomineeIdProofId] = useState(props.data?.identity_proof_type ? props.data?.identity_proof_type : '');
+    const [nomineeIdProofIdName, setNomineeIdProofIdName] = useState(props.data?.identity_proof_type ? props.data?.identity_proof_type : '');
     const [guardianIdProofId, setGuardianIdProofId] = useState(props.data?.id_proof ? props.data?.id_proof : '');
+    const [guardianIdProofIdName, setGuardianIdProofIdName] = useState(props.data?.id_proof ? props.data?.id_proof : '');
     // const [guardianPanNumber, setGuardianPanNumber] = useState(props.data.guardian_pan ? props.data.guardian_pan : null);
     const [countryCode, setCountryCode] = useState(props?.route?.params?.country_code ? props?.route?.params?.country_code : '+91');
     const [nomineePhone, setNomineePhone] = useState(props.data.contact_detail?.phone_number ? props.data.contact_detail?.phone_number : '');
@@ -190,7 +192,7 @@ function NomineeCard(props) {
             setGuardianRelation(props.data?.guardian_relationship_id ? props.data?.guardian_relationship_id : null);
             // setGuardianPanNumber(props.data.guardian_pan ? props.data.guardian_pan : null);
             setNomineeIdNumberInfo(props.data?.identity_proof_number ?? '');
-            setGuardianNomineeIdNumberInfo(props.data?.guardian_id_proof_number ? props.data?.guardian_id_proof_number : null);
+            setGuardianIdNumberInfo(props.data?.guardian_id_proof_number ? props.data?.guardian_id_proof_number : null);
             setNomineeIdProofId(props.data?.identity_proof_type ? props.data?.identity_proof_type : null);
             setGuardianIdProofId(props.data?.guardian_id_proof_type ? props.data?.guardian_id_proof_type : null);
             setNomineePhone(props.data?.contact_detail?.phone_number ? props.data?.contact_detail?.phone_number : null);
@@ -715,8 +717,9 @@ function NomineeCard(props) {
     }
 
     // handling Relation dropdown data
-    function _handleDropdown(data, status, type) {
+    function _handleDropdown(data, status, type, name) {
         console.log('data, status, type:', data, status, type);
+        console.log('data :::', data, name);
 
         if (type === 1) {   // nominee relation
             setRelation(data.id);
@@ -729,7 +732,10 @@ function NomineeCard(props) {
             setRelationModalStatus(status);
         };
         if (type === 3) {   // nominee relation
+            console.log('data :::', data);
             setGuardianIdProofId(data);
+            setGuardianIdProofIdName(name);
+            setGuardianIdNumberInfo('');
             setGuardianIdProofError('');
         };
         if (type == 4) {
@@ -764,6 +770,8 @@ function NomineeCard(props) {
         }
         if (type == 7) {
             setNomineeIdProofId(data);
+            setNomineeIdProofIdName(name);
+            setNomineeIdNumberInfo('');
             setNomineeIdProofError('');
         }
         if (type == 8) {
@@ -1027,17 +1035,17 @@ function NomineeCard(props) {
                                 placeholder={'Select'}
                                 error={guardianIdProofError}
                                 // updateModalStatus={_handleProofModal}
-                                onSelect={(data, status) => _handleDropdown(data, status, 3)} />
+                                onSelect={(data, status, name) => _handleDropdown(data, status, 3, name)} />
 
                             <CustomTextInput id={'guardian_id_proof_number'}
-                                // label={'Guardian ID no.*'}
-                                label={`${(guardianIdProofId == 104) ? 'Enter the last 4 digits of aadhaar*' : 'Enter guardian proof ID no.*'}`}
-                                placeholder={'Enter ID proof no.'} 
+                                label={`${guardianIdProofIdName} number*`}
+                                placeholder={guardianIdProofId == 104 ? 'Enter the last 4 digits of aadhaar*' : `Enter nominee's ${guardianIdProofIdName} number`}
                                 value={guardianIdNumberInfo}
                                 autoCapitalize='words'
                                 focusId={focusId}
                                 editable={true}
                                 inputRef={idGuardianNumberRef}
+                                keyboardType={guardianIdProofId == 104 ? 'number-pad' : null}
                                 placeholderTextColor={COLORS.LIGHT_GREY}
                                 onFocus={() => _onFocusAnimation('guardian_id_proof_number')}
                                 onEndEditing={() => _onBlurAnimation()}
@@ -1047,9 +1055,9 @@ function NomineeCard(props) {
                                 autoCompleteType={'off'}
                                 selectionColor={COLORS.GREY}
                                 error={guardianIdNumberInfoError}
-                                maxLength={null}
+                                maxLength={guardianIdProofId == 104 ? 4 : null}
                                 onChangeText={value => {
-                                    setGuardianNomineeIdNumberInfo(value);
+                                    setGuardianIdNumberInfo(value);
                                 }} />
 
 
@@ -1257,24 +1265,26 @@ function NomineeCard(props) {
                         </>
                         :
                         <>
-                            <Dropdown label={'ID proof**'}
+                            <Dropdown label={'ID proof*'}
                                 type={'idProof'}
                                 data={props?.general_data?.nominee_identity_proof}
                                 selectedId={nomineeIdProofId}
                                 placeholder={'Select'}
                                 error={nomineeIdProofError}
                                 // updateModalStatus={_handleProofModal}
-                                onSelect={(data, status) => _handleDropdown(data, status, 7)} />
+                                onSelect={(data, status, name) => _handleDropdown(data, status, 7, name)} />
 
                             <CustomTextInput id={'nominee_id_number'}
                                 // label={'ID no*'}
-                                label={`${(nomineeIdProofId == 104) ? 'Enter the last 4 digits of aadhaar*' : 'Enter nominee ID no*'}`}
-                                placeholder={'Enter proof no.'}
+                                // label={'Enter nominee' `${nomineeIdProofIdName}`}
+                                label={`${nomineeIdProofIdName} number*`}
+                                placeholder={nomineeIdProofId == 104 ? 'Enter the last 4 digits of aadhaar*' : `Enter nominee's ${nomineeIdProofIdName} number`}
                                 value={nomineeIdNumberInfo}
                                 autoCapitalize='words'
                                 focusId={focusId}
                                 editable={true}
                                 inputRef={idNumberRef}
+                                keyboardType={nomineeIdProofId == 104 ? 'number-pad' : null}
                                 placeholderTextColor={COLORS.LIGHT_GREY}
                                 onFocus={() => _onFocusAnimation('nominee_id_number')}
                                 onEndEditing={() => _onBlurAnimation()}
@@ -1284,7 +1294,7 @@ function NomineeCard(props) {
                                 autoCompleteType={'off'}
                                 selectionColor={COLORS.GREY}
                                 error={nomineeIdNumberInfoError}
-                                maxLength={null}
+                                maxLength={nomineeIdProofId == 104 ? 4 : null}
                                 onChangeText={value => {
                                     setNomineeIdNumberInfo(value);
                                 }} />
