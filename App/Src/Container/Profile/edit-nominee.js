@@ -599,7 +599,7 @@ export default function EditNominee(props) {
                                                 general_data={userGeneralData}
                                                 country_data={countryData}
                                                 state_data={stateData}
-                                                is_kyc={false}
+                                                is_kyc={true}
                                                 index={index}
                                                 error={nomineeErrors}
                                                 dataCallback={_onHandleDataCallback}
@@ -635,17 +635,21 @@ export default function EditNominee(props) {
                                     textStyle={[Styles.interMedium]}
                                     onSelectItem={_handleSelectItem} />
                             </View> */}
-                            <View style={[Styles.marginLeftMinus16, Styles.marginTop16, Styles.marginRightMinus16, Styles.paddingHorizontal16]}>
-                                <NomineeRadioGroup
-                                    label={'Nominee visibility on account statement*'}
-                                    data={Store.getState().Reducer.USER_KYC_DATA?.nominations_info_visibility ?? []}
-                                    selectedItem={accountCreationStatus}
-                                    wrapperStyle={[Styles.marginTop4]}
-                                    numColumns={false}
-                                    itemStyle={[Styles.marginTop8, Styles.marginBottom8]}
-                                    textStyle={[Styles.interMedium]}
-                                    onSelectItem={_handleSelectItem} />
-                            </View>
+                            {
+                                (optInNominee == 1) &&
+                                <View style={[Styles.marginLeftMinus16, Styles.marginTop16, Styles.marginRightMinus16, Styles.paddingHorizontal16]}>
+                                    <NomineeRadioGroup
+                                        label={'Nominee visibility on account statement*'}
+                                        data={Store.getState().Reducer.USER_KYC_DATA?.nominations_info_visibility ?? []}
+                                        selectedItem={accountCreationStatus}
+                                        wrapperStyle={[Styles.marginTop4]}
+                                        numColumns={false}
+                                        itemStyle={[Styles.marginTop8, Styles.marginBottom8]}
+                                        textStyle={[Styles.interMedium]}
+                                        onSelectItem={_handleSelectItem} />
+                                </View>
+
+                            }
 
                         </ScrollView>
 

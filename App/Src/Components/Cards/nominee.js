@@ -1037,29 +1037,31 @@ function NomineeCard(props) {
                                 // updateModalStatus={_handleProofModal}
                                 onSelect={(data, status, name) => _handleDropdown(data, status, 3, name)} />
 
-                            <CustomTextInput id={'guardian_id_proof_number'}
-                                label={`${guardianIdProofIdName} number*`}
-                                placeholder={guardianIdProofId == 104 ? 'Enter the last 4 digits of aadhaar*' : `Enter nominee's ${guardianIdProofIdName} number`}
-                                value={guardianIdNumberInfo}
-                                autoCapitalize='words'
-                                focusId={focusId}
-                                editable={true}
-                                inputRef={idGuardianNumberRef}
-                                keyboardType={guardianIdProofId == 104 ? 'number-pad' : null}
-                                placeholderTextColor={COLORS.LIGHT_GREY}
-                                onFocus={() => _onFocusAnimation('guardian_id_proof_number')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => idGuardianNumberRef?.current?.blur()}
-                                returnKeyType={'next'}
-                                secureTextEntry={false}
-                                autoCompleteType={'off'}
-                                selectionColor={COLORS.GREY}
-                                error={guardianIdNumberInfoError}
-                                maxLength={guardianIdProofId == 104 ? 4 : null}
-                                onChangeText={value => {
-                                    setGuardianIdNumberInfo(value);
-                                }} />
-
+                            {
+                                (guardianIdProofId != null) &&
+                                <CustomTextInput id={'guardian_id_proof_number'}
+                                    label={`${guardianIdProofIdName} number*`}
+                                    placeholder={guardianIdProofId == 104 ? 'Enter the last 4 digits of aadhaar*' : `Enter nominee's ${guardianIdProofIdName} number`}
+                                    value={guardianIdNumberInfo}
+                                    autoCapitalize='words'
+                                    focusId={focusId}
+                                    editable={true}
+                                    inputRef={idGuardianNumberRef}
+                                    keyboardType={guardianIdProofId == 104 ? 'number-pad' : null}
+                                    placeholderTextColor={COLORS.LIGHT_GREY}
+                                    onFocus={() => _onFocusAnimation('guardian_id_proof_number')}
+                                    onEndEditing={() => _onBlurAnimation()}
+                                    onSubmitEditing={() => idGuardianNumberRef?.current?.blur()}
+                                    returnKeyType={'next'}
+                                    secureTextEntry={false}
+                                    autoCompleteType={'off'}
+                                    selectionColor={COLORS.GREY}
+                                    error={guardianIdNumberInfoError}
+                                    maxLength={guardianIdProofId == 104 ? 4 : null}
+                                    onChangeText={value => {
+                                        setGuardianIdNumberInfo(value);
+                                    }} />
+                            }
 
                             {/* mobile number input */}
                             <PhoneInput id={'phone_number'}
@@ -1274,30 +1276,34 @@ function NomineeCard(props) {
                                 // updateModalStatus={_handleProofModal}
                                 onSelect={(data, status, name) => _handleDropdown(data, status, 7, name)} />
 
-                            <CustomTextInput id={'nominee_id_number'}
-                                // label={'ID no*'}
-                                // label={'Enter nominee' `${nomineeIdProofIdName}`}
-                                label={`${nomineeIdProofIdName} number*`}
-                                placeholder={nomineeIdProofId == 104 ? 'Enter the last 4 digits of aadhaar*' : `Enter nominee's ${nomineeIdProofIdName} number`}
-                                value={nomineeIdNumberInfo}
-                                autoCapitalize='words'
-                                focusId={focusId}
-                                editable={true}
-                                inputRef={idNumberRef}
-                                keyboardType={nomineeIdProofId == 104 ? 'number-pad' : null}
-                                placeholderTextColor={COLORS.LIGHT_GREY}
-                                onFocus={() => _onFocusAnimation('nominee_id_number')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => idNumberRef?.current?.blur()}
-                                returnKeyType={'next'}
-                                secureTextEntry={false}
-                                autoCompleteType={'off'}
-                                selectionColor={COLORS.GREY}
-                                error={nomineeIdNumberInfoError}
-                                maxLength={nomineeIdProofId == 104 ? 4 : null}
-                                onChangeText={value => {
-                                    setNomineeIdNumberInfo(value);
-                                }} />
+                            {
+                                (nomineeIdProofId != null) &&
+                                <CustomTextInput id={'nominee_id_number'}
+                                    // label={'ID no*'}
+                                    // label={'Enter nominee' `${nomineeIdProofIdName}`}
+                                    label={`${nomineeIdProofIdName} number*`}
+                                    placeholder={nomineeIdProofId == 104 ? 'Enter the last 4 digits of aadhaar*' : `Enter nominee's ${nomineeIdProofIdName} number`}
+                                    value={nomineeIdNumberInfo}
+                                    autoCapitalize='words'
+                                    focusId={focusId}
+                                    editable={true}
+                                    inputRef={idNumberRef}
+                                    keyboardType={nomineeIdProofId == 104 ? 'number-pad' : null}
+                                    placeholderTextColor={COLORS.LIGHT_GREY}
+                                    onFocus={() => _onFocusAnimation('nominee_id_number')}
+                                    onEndEditing={() => _onBlurAnimation()}
+                                    onSubmitEditing={() => idNumberRef?.current?.blur()}
+                                    returnKeyType={'next'}
+                                    secureTextEntry={false}
+                                    autoCompleteType={'off'}
+                                    selectionColor={COLORS.GREY}
+                                    error={nomineeIdNumberInfoError}
+                                    maxLength={nomineeIdProofId == 104 ? 4 : null}
+                                    onChangeText={value => {
+                                        setNomineeIdNumberInfo(value);
+                                    }} />
+                            }
+
 
                             {/* mobile number input */}
                             <PhoneInput id={'nominee_phone'}
