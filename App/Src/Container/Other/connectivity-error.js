@@ -31,12 +31,12 @@ export default function ConnectivityError(props) {
     const [isAvailable, setIsAvailable] = useState(false);
     const [type, setType] = useState(props.route.params.type);
 
-    useEffect(() => {
-        console.log('net info from connectivity error |', isConnected);
-        if (isConnected == true) {
-            setIsNetwork(isConnected);
-        }
-    }, [isConnected]);
+    // useEffect(() => {
+    //     console.log('net info from connectivity error |', isConnected);
+    //     if (isConnected == true) {
+    //         setIsNetwork(isConnected);
+    //     }
+    // }, [isConnected]);
 
     // useEffect(() => {
     //     console.log('entered error');

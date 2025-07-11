@@ -5,7 +5,7 @@ buildscript {
         buildToolsVersion = "34.0.0"
         minSdkVersion = 26
         compileSdkVersion = 34
-        targetSdkVersion = 34
+        targetSdkVersion = 35
         ndkVersion = "25.1.8937393"
         // ndkVersion = "21.1.6352462"
 	    kotlinVersion = "1.8.0"

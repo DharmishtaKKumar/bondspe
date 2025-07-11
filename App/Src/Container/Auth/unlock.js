@@ -68,12 +68,12 @@ export default function Unlock(props) {
         };
     }, []);
 
-    useEffect(() => {
-        console.log('net info from unlock |', isConnected);
-        if (isConnected == false) {
-            navigation.navigate('connectivityError', { type: 1 });
-        }
-    }, [isConnected]);
+    // useEffect(() => {
+    //     console.log('net info from unlock |', isConnected);
+    //     if (isConnected == false) {
+    //         navigation.navigate('connectivityError', { type: 1 });
+    //     }
+    // }, [isConnected]);
 
     // Callback  - check_network_status
     // useEffect(() => {

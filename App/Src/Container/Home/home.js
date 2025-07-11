@@ -95,12 +95,12 @@ export default function Home() {
         };
     }, []);
 
-    useEffect(() => {
-        console.log('net info from home |', isConnected);
-        if (isConnected == false) {
-            navigation.navigate('connectivityErrorHome', { type: 3 });
-        }
-    }, [isConnected]);
+    // useEffect(() => {
+    //     console.log('net info from home |', isConnected);
+    //     if (isConnected == false) {
+    //         navigation.navigate('connectivityErrorHome', { type: 3 });
+    //     }
+    // }, [isConnected]);
 
     // Callback  - check_network_status
     // useEffect(() => {

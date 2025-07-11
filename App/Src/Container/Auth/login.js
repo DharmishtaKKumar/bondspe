@@ -70,12 +70,12 @@ export default function Login(props) {
         return subscribe;
     }, [isFocused]);
 
-    useEffect(() => {
-        console.log('net info from login |', isConnected);
-        if (isConnected == false) {
-            navigation.navigate('connectivityError', { type: 2 });
-        }
-    }, [isConnected]);
+    // useEffect(() => {
+    //     console.log('net info from login |', isConnected);
+    //     if (isConnected == false) {
+    //         navigation.navigate('connectivityError', { type: 2 });
+    //     }
+    // }, [isConnected]);
 
     useEffect(() => {
         const subscription = AppState.addEventListener('change', nextAppState => {
@@ -347,7 +347,7 @@ export default function Login(props) {
                                     onBlur={() => _onBlurAnimation()}
                                     onSubmitEditing={() => Keyboard.dismiss()}
                                     onChangeText={text => {
-                                        setEmail(text);
+                                        setEmail(text?.trim()?.toLowerCase());
                                     }} />
                             )
                         }
