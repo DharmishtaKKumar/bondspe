@@ -19,9 +19,9 @@ prepare_react_native_project!
 # flipper_config = ENV['NO_FLIPPER'] == "1" ? FlipperConfiguration.disabled : FlipperConfiguration.enabled
 linkage = ENV['USE_FRAMEWORKS']
 if linkage != nil
-  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
+  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks"
   use_frameworks! :linkage => linkage.to_sym
-  `use_frameworks! :linkage => :static`
+  # `use_frameworks! :linkage => :static`
   $RNFirebaseAsStaticFramework = true
 end
 target 'IndexFundsSahiHai' do

@@ -6,8 +6,9 @@
 */
 
 import React, { useEffect, useState, createRef } from "react";
-import { View, Text, SafeAreaView, ScrollView, KeyboardAvoidingView, Keyboard, Platform } from "react-native";
+import { View, Text, ScrollView, KeyboardAvoidingView, Keyboard, Platform } from "react-native";
 import Toast from "react-native-toast-message";
+import SafeAreaView from 'react-native-safe-area-view';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import * as LocalAuthentication from 'expo-local-authentication';
 import { OneSignal } from 'react-native-onesignal';

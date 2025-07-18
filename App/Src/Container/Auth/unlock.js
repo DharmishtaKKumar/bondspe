@@ -50,6 +50,7 @@ export default function Unlock(props) {
     const [refreshToken, setUserRefreshToken] = useState(props.route.params?.token ? props.route.params.token : null);
     const [isBiometricEnabled, setIsBiometricEnabled] = useState(false);
     const [appStateVisible, setAppStateVisible] = useState(appState.current);
+    const [name, setName] = useState('');
 
     // hide splashscreen
     useEffect(() => {
@@ -215,7 +216,9 @@ export default function Unlock(props) {
             if (response.status_code == 200) {
                 Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: refreshToken });
                 setUserRefreshToken(refresh_token);
+                setName(response?.data?.name);
                 setLoading(false);
+                
             } else if (response.status_code == 400 || response.status_code == 401) {
                 try {
                     await EncryptedStorage.removeItem('@REFRESH_TOKEN');
@@ -314,6 +317,7 @@ export default function Unlock(props) {
                                 {/* auth banner */}
                                 <AuthBanner backButton={(status) ? true : false}
                                     imageurl={require("../../../Assets/images/unlock-bg.png")}
+                                    name= {name}
                                     title={"Glad to have you back!"}
                                     subtitle={`Enter your secret pin to continue ${"\n"}You almost there.`}
                                     onPress={_handleNavigation} />

@@ -7,7 +7,8 @@
 */
 
 import React, { useState, useRef, Fragment } from "react";
-import { View, Text, SafeAreaView, ScrollView, TouchableOpacity, PermissionsAndroid, Platform } from "react-native";
+import { View, Text, ScrollView, TouchableOpacity, PermissionsAndroid, Platform } from "react-native";
+import SafeAreaView from 'react-native-safe-area-view';
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 import RNFetchBlob from 'rn-fetch-blob';
@@ -90,14 +91,21 @@ export default function Reports(props) {
                     return;
                 }
             }
-            _getReports(data.id);
+             _getReports(data.id);
         }
     }
 
+    const toISODate = (dmy) => {
+        const [day, month, year] = dmy.split("-");
+        return `${year}-${month}-${day}`;
+    };
+
     // dates validation
     const validateFields = (data) => {
-        const start_date = new Date(startDate);
-        const end_date = new Date(endDate);
+        // const start_date = new Date(startDate);
+        // const end_date = new Date(endDate);
+        const start_date = new Date(toISODate(startDate));
+        const end_date = new Date(toISODate(endDate));
         if (data.id != 3) {
             if (startDate.length == 0) {
                 Toast.show({ type: 'failure', text1: 'Start date is required' });
@@ -107,6 +115,8 @@ export default function Reports(props) {
                 Toast.show({ type: 'failure', text1: 'End date is required' });
                 return false;
             }
+
+            console.log(" start_date",  start_date, end_date, startDate, endDate)
             if (start_date > end_date) {
                 Toast.show({ type: 'failure', text1: 'Start date must be less than end date' });
                 return false;
@@ -121,7 +131,8 @@ export default function Reports(props) {
         let deviceVersion = DeviceInfo.getSystemVersion();
         let permission_check = await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE);
         if (deviceVersion >= 11) {
-            granted = PermissionsAndroid.RESULTS.GRANTED;
+            //let granted = PermissionsAndroid.RESULTS.GRANTED;
+            return true;
         } else {
             if (permission_check == false) {
                 return _requestPermission();
@@ -149,6 +160,7 @@ export default function Reports(props) {
 
     // downloading the file from url
     async function _downloadFile(file_url) {
+        console.log("file_url", file_url)
         const { config, fs } = RNFetchBlob;
         let fileName = file_url.substring(file_url.lastIndexOf('/') + 1, file_url.length).split('?')[0].trim();     //get file name from link
         let RootDir = fs.dirs.DownloadDir;  //assigns rootDir to downloads folder
@@ -178,6 +190,7 @@ export default function Reports(props) {
                 setEndDate('');
             })
             .catch((err) => {
+                console.log("err", err)
                 Toast.show({ type: 'failure', text1: 'Download failed' });
                 setApiLoading(false);
             })

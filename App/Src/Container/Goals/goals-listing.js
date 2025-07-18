@@ -7,9 +7,10 @@
 */
 
 import React, { useState, useEffect } from 'react';
-import { View, SafeAreaView, ScrollView } from 'react-native';
+import { View, ScrollView } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import EncryptedStorage from 'react-native-encrypted-storage';
+import SafeAreaView from 'react-native-safe-area-view';
 
 // manual import
 import { CONSTANTS, Styles } from '../../../Theme';

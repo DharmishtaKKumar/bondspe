@@ -45,7 +45,13 @@ export default function AuthBanner(props) {
                 ) : (
                     <View style={[Styles.marginTop24, Styles.paddingHorizontal16]}>
                         {/* title */}
-                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorBlack, Styles.marginBottom8]}>
+                        {
+                            (props?.name) &&
+                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize18, Styles.lineHeight24, Styles.colorBlack, Styles.marginBottom8]}>
+                                Hi {props?.name},
+                            </Text>
+                        }
+                        <Text style={[  props?.name ? Styles.poppinsMedium : Styles.poppinsSemiBold, props?.name ? Styles.fontSize14 : Styles.fontSize18, Styles.lineHeight24, Styles.colorBlack, props?.name ? Styles.marginBottom4 : Styles.marginBottom8]}>
                             {props.title}
                         </Text>
                         {

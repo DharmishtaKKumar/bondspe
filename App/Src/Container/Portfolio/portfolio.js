@@ -8,9 +8,10 @@
 */
 
 import React, { useState, useEffect, useRef } from "react";
-import { View, Text, SafeAreaView, ScrollView, FlatList, TouchableOpacity, ActivityIndicator } from "react-native";
+import { View, Text, ScrollView, FlatList, TouchableOpacity, ActivityIndicator } from "react-native";
 import { useNavigation } from '@react-navigation/native';
 import { useSelector } from "react-redux";
+import SafeAreaView from 'react-native-safe-area-view';
 
 //manual imports
 import { Service } from "../../../Service";

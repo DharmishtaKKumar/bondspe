@@ -6,8 +6,9 @@
 */
 
 import React, { useEffect, useState } from "react";
-import { View, Text, Image, FlatList, ScrollView, TouchableOpacity, ActivityIndicator, SafeAreaView } from "react-native";
+import { View, Text, Image, FlatList, ScrollView, TouchableOpacity, ActivityIndicator } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import SafeAreaView from 'react-native-safe-area-view';
 
 //manual imports
 import { Service } from "../../../Service";

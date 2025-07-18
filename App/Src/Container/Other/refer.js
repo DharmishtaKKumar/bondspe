@@ -7,7 +7,8 @@
 */
 
 import React from 'react';
-import { Text, View, TouchableOpacity, Linking, Image, SafeAreaView, Share, Alert, Platform } from 'react-native';
+import { Text, View, TouchableOpacity, Linking, Image, Share, Alert, Platform } from 'react-native';
+import SafeAreaView from 'react-native-safe-area-view';
 
 //manual imports
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';

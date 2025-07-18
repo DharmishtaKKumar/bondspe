@@ -7,8 +7,9 @@
 */
 
 import React, { useEffect, useState, useRef, createRef } from "react";
-import { View, Text, Image, TouchableOpacity, TouchableWithoutFeedback, SafeAreaView, StatusBar, KeyboardAvoidingView, ScrollView, Modal, Platform } from "react-native";
+import { View, Text, Image, TouchableOpacity, TouchableWithoutFeedback, StatusBar, KeyboardAvoidingView, ScrollView, Modal, Platform } from "react-native";
 import Toast from "react-native-toast-message";
+import SafeAreaView from 'react-native-safe-area-view';
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";

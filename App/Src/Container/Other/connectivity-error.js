@@ -6,9 +6,10 @@
 */
 
 import React, { useState, useEffect, useContext } from "react";
-import { View, Text, SafeAreaView, ActivityIndicator, Image, BackHandler } from "react-native";
+import { View, Text, ActivityIndicator, Image, BackHandler } from "react-native";
 import NetInfo, { useNetInfo } from '@react-native-community/netinfo';
 import { useNavigation, StackActions } from "@react-navigation/native";
+import SafeAreaView from 'react-native-safe-area-view';
 
 // manual import
 import { AuthContext } from "../../../Navigator/route";

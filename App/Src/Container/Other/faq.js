@@ -7,8 +7,9 @@
 */
 
 import React, { useState } from "react";
-import { View, SafeAreaView, Text, ScrollView } from "react-native";
+import { View, Text, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import SafeAreaView from 'react-native-safe-area-view';
 
 //manual imports 
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";

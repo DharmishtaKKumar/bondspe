@@ -6,7 +6,8 @@
 */
 
 import React, { useState, useEffect, Fragment } from 'react';
-import { View, Text, SafeAreaView, SectionList, Image } from 'react-native';
+import { View, Text, SectionList, Image } from 'react-native';
+import SafeAreaView from 'react-native-safe-area-view';
 
 // manual import 
 import { Styles, CONSTANTS } from '../../../Theme';
