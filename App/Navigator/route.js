@@ -978,7 +978,7 @@ export default function App() {
             console.log('Response :: ',response)
             if (response.status_code == 200) {
                 if (Platform.OS === "android") {
-                    if (response.data.android != null && Config.ANDROID_RELEASE_VERSION < response.data.android) {
+                    if (response.data.android != null && Config.ANDROID_RELEASE_VERSION > response.data.android) {
                         dispatch({ type: 'UPDATION' });
                     }
                 } else if (response.data.ios != null && Config.IOS_RELEASE_VERSION < response.data.ios) {

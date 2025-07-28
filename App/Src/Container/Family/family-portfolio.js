@@ -240,7 +240,8 @@ export default function FamilyPortfolio(props) {
                                 <DateRangePicker startDate={startDate}
                                     endDate={endDate}
                                     onSetStartDate={_handleStartDate}
-                                    onSetEndDate={_handleEndDate} />
+                                    onSetEndDate={_handleEndDate}
+                                    is_both_date={true}  />
                             }
 
                         </View>
@@ -321,7 +322,7 @@ export default function FamilyPortfolio(props) {
                 Toast.show({ type: 'failure', text1: 'Start date must be less than end date' });
                 return false;
             }
-        }
+                }
         return true;
     }
 
