@@ -44,7 +44,7 @@ const REPORT_DETAILS = [
   },
   {
     id: 3,
-    heading: 'Current holding report',
+    heading: 'Holding report',
     isDate: 'false',
   },
 ];
