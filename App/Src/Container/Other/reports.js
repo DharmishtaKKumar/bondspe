@@ -233,7 +233,7 @@ export default function Reports(props) {
         : id == 2
         ? 'profile/transaction-report'
         : 'profile/holdings-report';
-    let is_get = id == 3 ? true : false;
+    let is_get = false;
     let params = null;
 
     if (id != 3) {
