@@ -36,7 +36,7 @@ export default function PortfolioCard(props) {
         props.onPress(type, data);
     }
 
-    const  _handleUpdateNominee = (status) => {
+    const _handleUpdateNominee = (status) => {
         if (status) {
             navigation.navigate('edit-nominee', {
                 nomineeData: SIGNUP_PROGRESS_DATA?.kyc_data?.nominee ?? []
@@ -159,11 +159,15 @@ export default function PortfolioCard(props) {
                         value={portfolio.returns_amount_text}
                         textColor={true}
                         sub_value={(portfolio.returns_percentage != 0) ? portfolio.returns_percentage : '0'} />
-                    
-                    <Details title={'XIRR'}
-                        textColor={true}
-                        value={portfolio.xirr}
-                        percentage={true} />
+
+                    {
+                        portfolio.xirr && (
+                            <Details title={'XIRR'}
+                                textColor={true}
+                                value={portfolio.xirr}
+                                percentage={true} />
+                        )
+                    }
                 </View>
 
                 {/* redeem and invest buttons */}

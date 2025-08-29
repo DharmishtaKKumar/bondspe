@@ -101,10 +101,15 @@ export default function FamilyCard(props) {
                                 value={_formatToRupees(data?.returns_amount)}
                                 subValue={`(${data?.returns_percentage_text})`} />
                         </View>
-                        <View style={[Styles.flexOne]}>
-                            <DetailData title={'XIRR'}
-                                value={data?.xirr_text} />
-                        </View>
+
+                        {
+                            data?.xirr_text && (
+                                <View style={[Styles.flexOne]}>
+                                    <DetailData title={'XIRR'}
+                                        value={data?.xirr_text} />
+                                </View>
+                            )
+                        }
                     </View>
                 </View>
 

@@ -21,7 +21,7 @@ import { CustomHeader, CustomTab } from "../../Components/Header";
 import { PrimaryButton } from "../../Components/Button";
 import { FamilyCard, PortfolioCard } from "../../Components/Cards";
 import { EmptyScreen } from "../../Components/EmptyScreen";
-import { DateRangePicker, SectionTitle } from "../../Components/FormElement";
+import { DateRangePicker, SectionTitle, Switch } from "../../Components/FormElement";
 import Accordion from 'react-native-collapsible/Accordion';
 import { HoldingsFilterModal, KYCStatusModal, RemoveFamMember } from "../../Components/Modal";
 import { Service } from "../../../Service";
@@ -83,14 +83,13 @@ export default function FamilyPortfolio(props) {
     const [portfolioData, setPortfolioData] = useState({});
     const [removeFamilyModal, setRemoveFamilyModal] = useState(false);
 
-
     useEffect(() => {
         if (selectedTab == 0) {
-            _famPortfolio();
+            _famPortfolio(typeId);
         } else if (selectedTab == 1) {
             _getProfileData();
         }
-    }, [selectedTab]);
+    }, [selectedTab, isExternalPortfolio]);
 
     useEffect(() => {
         setFamDetailId(props.route.params.familyMemberId);
@@ -241,7 +240,7 @@ export default function FamilyPortfolio(props) {
                                     endDate={endDate}
                                     onSetStartDate={_handleStartDate}
                                     onSetEndDate={_handleEndDate}
-                                    is_both_date={true}  />
+                                    is_both_date={true} />
                             }
 
                         </View>
@@ -322,7 +321,7 @@ export default function FamilyPortfolio(props) {
                 Toast.show({ type: 'failure', text1: 'Start date must be less than end date' });
                 return false;
             }
-                }
+        }
         return true;
     }
 
@@ -352,6 +351,7 @@ export default function FamilyPortfolio(props) {
         }
 
         try {
+            setScreenLoading(true);
             let response = await Service(is_get, api, params);
             console.log('response ====> ', JSON.stringify(response.data), params);
             if (response.status_code == 200) {
@@ -558,6 +558,15 @@ export default function FamilyPortfolio(props) {
                                             <SectionTitle title={'App investment'}
                                                 bottom={8} />
                                             <View style={[Styles.borderBottomWidth1, Styles.borderColorLightGrey, Styles.marginBottom16, Styles.marginHorizontal16]} />
+
+                                            <View style={[Styles.row, Styles.spaceBetween, Styles.paddingRight16]}>
+                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight26, Styles.colorBlack, Styles.marginHorizontal16, Styles.paddingBottom8]}>
+                                                    External portfolio
+                                                </Text>
+
+                                                <Switch active={isExternalPortfolio}
+                                                    onChange={() => setIsExternalPortfolio(!isExternalPortfolio)} />
+                                            </View>
 
                                             <View style={[Styles.paddingHorizontal16, Styles.paddingTop8]}>
                                                 <FamilyCard data={portfolioData.summary} />
