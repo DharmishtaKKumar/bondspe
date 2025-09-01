@@ -35,7 +35,8 @@ function ExternalFundStatus(props) {
 
     // handel modal
     function _viewPortfolio() {
-        navigation.navigate('portfolio');
+        navigation?.popToTop();
+        // navigation.navigate('portfolio');
     }
 
     return (
@@ -52,25 +53,24 @@ function ExternalFundStatus(props) {
                         style={[Styles.padding16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
                         <View style={[Styles.center]}>
                             <View style={[Styles.width173, Styles.marginTop8, (props.kycStatus === false && props.title == 'Processing!') ? [Styles.height116, Styles.marginTop32] : Styles.height156]}>
-                                <Image source={( require('../../../Assets/images/success.png'))}
+                                <Image source={(require('../../../Assets/images/success.png'))}
                                     resizeMode="contain"
                                     style={[Styles.fullHeight, Styles.fullWidth]} />
                             </View>
 
                             {/* title */}
-                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize20, Styles.marginTop16, Styles.colorDarkGreen]}>
-                                    Completed!
+                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize20, Styles.marginTop16, Styles.colorBlack, Styles.textAlignCenter]}>
+                                Import Request Sent Successfully
                             </Text>
 
-                    
                             <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.colorDarkishGrey,
-                                Styles.marginTop8, Styles.textAlignCenter, Styles.paddingHorizontal16]}>
-                                External Folio import completed successfully. It will reflect in your dashboard in 5-8 mins. 
+                            Styles.marginTop8, Styles.textAlignCenter, Styles.paddingHorizontal16]}>
+                                Funds will appear on your dashboard in 5-8mins. We will notify you once it is done.
                             </Text>
                         </View>
                         {/* update or view home button */}
                         <View style={[Styles.marginTop24]}>
-                            <PrimaryButton label={'View Portfolio'}
+                            <PrimaryButton label={'View home'}
                                 loading={false}
                                 isDisabled={false}
                                 onPress={_viewPortfolio} />

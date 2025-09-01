@@ -50,18 +50,25 @@ function FundCard(props) {
                             {props.symbol}
                         </Text>
                     }
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, [(props.cagr <= 0) ? [Styles.colorRed] : [Styles.colorGreen]]]}>
-                        {props.cagr}
-                    </Text>
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4]}>
-                        {props.value}
-                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
-                            {' '}{props.year}
-                        </Text>
-                    </Text>
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, Styles.colorBlack]}>
-                        {props.amount}
-                    </Text>
+                    {
+                        props.label == 'CAGR' && (
+                            <View style={[Styles.rowCenter]}>
+                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, [(props.cagr <= 0) ? [Styles.colorRed] : [Styles.colorGreen]]]}>
+                                    {props.cagr ? props.cagr : '-'}
+                                </Text>
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight20, Styles.colorBlack, Styles.marginTop4]}>
+                                    {' '}{props.year ? props.year : '-'}
+                                </Text>
+                            </View>
+                        )
+                    }
+                    {
+                        props.label == 'AUM' && (
+                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight20, Styles.marginTop4, Styles.colorBlack]}>
+                                {props.amount ? props.amount : '-'}
+                            </Text>
+                        )
+                    }
                 </View>
             </View>
         )
@@ -148,9 +155,13 @@ function FundCard(props) {
                                         year={`(${data.returns?.tenure_text})`} />
 
                                     <View style={[Styles.heightWidth48]}>
-                                        <Image source={{ uri: (data.risk_icon) }}
-                                            style={[Styles.fullHeight, Styles.fullWidth]}
-                                            resizeMode={'contain'} />
+                                        {
+                                            data?.risk_icon && (
+                                                <Image source={{ uri: (data.risk_icon) }}
+                                                    style={[Styles.fullHeight, Styles.fullWidth]}
+                                                    resizeMode={'contain'} />
+                                            )
+                                        }
                                     </View>
                                 </View>
                             </Fragment>
