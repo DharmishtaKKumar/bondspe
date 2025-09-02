@@ -956,7 +956,7 @@ export default function InvestmentSummary(props) {
     return (
 
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
-            edges= {['top', 'bottom']}>
+            edges= {CONSTANTS.edges}>
             {/* status bar */}
             <Statusbar />
 

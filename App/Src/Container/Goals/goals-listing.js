@@ -55,7 +55,7 @@ export default function Goals(props) {
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
-            edges= {['top', 'bottom']}>
+            edges= {CONSTANTS.edges}>
 
             {/* heading */}
             <TabHeader type={2}     //? Header tab updated with 'drawer-screen' and 'notification' buttons

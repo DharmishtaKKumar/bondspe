@@ -351,7 +351,7 @@ export default function EditBank(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne]}
-            edges= {['top', 'bottom']}>
+            edges= {CONSTANTS.edges}>
 
             {/* status bar */}
             {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} /> */}

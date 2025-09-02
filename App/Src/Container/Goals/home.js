@@ -234,7 +234,7 @@ export default function HomeGoal(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
-            edges= {['top', 'bottom']}>
+            edges= {CONSTANTS.edges}>
             {/* status bar */}
             <Statusbar />
 

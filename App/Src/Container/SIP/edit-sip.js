@@ -294,7 +294,7 @@ export default function EditSip(props) {
 
     return (
         <SafeAreaView style={[Styles.flexOne]}
-            edges= {['top', 'bottom']}>
+            edges= {CONSTANTS.edges}>
 
             {/* status bar */}
             {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} /> */}

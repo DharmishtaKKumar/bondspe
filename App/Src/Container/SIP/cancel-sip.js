@@ -123,7 +123,7 @@ export default function CancelSIP(props) {
 
     return (
         <SafeAreaView style={[Styles.flexOne]}
-            edges= {['top', 'bottom']}>
+            edges= {CONSTANTS.edges}>
 
             <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} />
 

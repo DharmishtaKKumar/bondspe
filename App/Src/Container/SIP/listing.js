@@ -314,7 +314,7 @@ export default function Listing() {
     };
 
     return (
-        <SafeAreaView edges= {['top', 'bottom']}
+        <SafeAreaView edges= {CONSTANTS.edges}
             style={[Styles.container]}>
 
             {/* status bar */}

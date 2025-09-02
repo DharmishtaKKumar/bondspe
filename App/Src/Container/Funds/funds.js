@@ -303,7 +303,7 @@ function Funds(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
-            edges= {['top', 'bottom']}>
+            edges= {CONSTANTS.edges}>
 
             {/* heading */}
             <TabHeader type={2}

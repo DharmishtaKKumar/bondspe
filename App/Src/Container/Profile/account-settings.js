@@ -258,7 +258,7 @@ export default function AccountSettings() {
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
-            edges= {['top', 'bottom']}>
+            edges= {CONSTANTS.edges}>
 
             {/* status bar */}
             <Statusbar />

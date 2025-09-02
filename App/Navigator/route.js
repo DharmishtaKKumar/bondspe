@@ -188,7 +188,7 @@ function DrawerScreen() {
                     width: CONSTANTS.Width258,
                     overflow: 'hidden',
                     backgroundColor: 'transparent',
-                    height: CONSTANTS.Height - insets.bottom,
+                    height: CONSTANTS.Height - (Platform.OS === 'android' ? insets.bottom : 0),
                 },
                 drawerType: 'front',
                 swipeEnabled: false, // drawer swiped off
@@ -216,7 +216,7 @@ function Tabs() {
                 tabBarHideOnKeyboard: true,
                 swipeEnabled: true,
                 tabBarStyle: {
-                    height: CONSTANTS.Width70 + insets.bottom,
+                    height: CONSTANTS.Width70 + (Platform.OS === 'android' ? insets.bottom : 0),
                     // paddingBottom: CONSTANTS.Width16,
                 }
             }}>

@@ -71,7 +71,7 @@ export default function AboutUs() {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]} edges= {['top', 'bottom']}>
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]} edges= {CONSTANTS.edges}>
 
             {/* status bar */}
             <Statusbar />

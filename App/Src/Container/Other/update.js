@@ -55,7 +55,7 @@ export default function Update(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.alignItemsCenter, Styles.justifyCenter, Styles.backgroundColorWhite,]}
-            edges= {['top', 'bottom']}>
+            edges= {CONSTANTS.edges}>
 
             {/* status bar */}
             <Statusbar />

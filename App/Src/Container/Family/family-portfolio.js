@@ -520,7 +520,7 @@ export default function FamilyPortfolio(props) {
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
-            edges= {['top', 'bottom']}>
+            edges= {CONSTANTS.edges}>
 
             {/* custom header */}
             <CustomHeader type={1}

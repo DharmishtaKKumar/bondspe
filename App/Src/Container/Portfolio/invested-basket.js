@@ -189,7 +189,7 @@ export default function InvestedGoalDetail(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
-            edges= {['top', 'bottom']}>
+            edges= {CONSTANTS.edges}>
 
             <CustomHeader type={1}
                 label={"Invested basket details"} />

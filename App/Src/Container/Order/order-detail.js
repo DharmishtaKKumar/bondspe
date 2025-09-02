@@ -204,7 +204,7 @@ export default function OrderDetail(props) {
     }
 
     return (
-        <SafeAreaView edges= {['top', 'bottom']}
+        <SafeAreaView edges= {CONSTANTS.edges}
             style={[Styles.container]}>
 
             {/* order detail title */}

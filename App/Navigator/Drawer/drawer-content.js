@@ -143,7 +143,7 @@ export default function DrawerContent({ navigation }) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.center, Styles.backgroundColorWhite, Styles.borderBottomRightRadius24]}
-            edges= {['top', 'bottom']}>
+            edges= {CONSTANTS.edges}>
 
             <ScrollView bounces={false}
                 overScrollMode={'never'}

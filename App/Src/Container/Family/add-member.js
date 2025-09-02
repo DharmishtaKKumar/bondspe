@@ -181,7 +181,7 @@ export default function AddMember(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne]}
-            edges= {['top', 'bottom']}>
+            edges= {CONSTANTS.edges}>
 
             {/* status bar */}
             {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} /> */}

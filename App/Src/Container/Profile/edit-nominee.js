@@ -514,7 +514,7 @@ export default function EditNominee(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne]}
-            edges= {['top', 'bottom']}>
+            edges= {CONSTANTS.edges}>
 
             {/* status bar */}
             {/* <Statusbar type={1} /> */}

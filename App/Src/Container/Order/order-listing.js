@@ -268,7 +268,7 @@ export default function OrdersListing(props) {
     };
 
     return (
-        <SafeAreaView edges= {['top', 'bottom']}
+        <SafeAreaView edges= {CONSTANTS.edges}
             style={[Styles.container]}>
 
             {/* status bar */}

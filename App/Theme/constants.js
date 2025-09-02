@@ -1,4 +1,4 @@
-import { Dimensions } from 'react-native';
+import { Dimensions, Platform } from 'react-native';
 
 let { height, width } = Dimensions.get('window');
 
@@ -242,4 +242,5 @@ export default {
     'FullWidth': '100%',
     'forceInset': { top: 'always', bottom: 'never' },
     'normalHitSlop': { left: 10, right: 10, top: 10, bottom: 10 },
+    'edges': Platform.OS === 'android' ? ['top', 'bottom'] : ['top']
 };

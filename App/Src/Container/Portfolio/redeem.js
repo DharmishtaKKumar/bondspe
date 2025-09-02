@@ -314,7 +314,7 @@ export default function Redeem(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne]}
-            edges= {['top', 'bottom']}>
+            edges= {CONSTANTS.edges}>
 
             {/* status bar */}
             <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.LAVENDER_MIST} />

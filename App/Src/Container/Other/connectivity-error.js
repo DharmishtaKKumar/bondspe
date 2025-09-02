@@ -101,7 +101,7 @@ export default function ConnectivityError(props) {
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.center, Styles.backgroundColorWhite]}
-            edges= {['top', 'bottom']}>
+            edges= {CONSTANTS.edges}>
             <View style={[Styles.center]}>
                 <View style={[Styles.paddingTop16]}>
                     <Image source={require("../../../Assets/images/connectivity.png")}

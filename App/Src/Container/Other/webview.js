@@ -129,7 +129,7 @@ export default function Webview(props) {
     }
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
-            edges= {['top', 'bottom']}>
+            edges= {CONSTANTS.edges}>
 
             {/* status bar */}
             <Statusbar />
