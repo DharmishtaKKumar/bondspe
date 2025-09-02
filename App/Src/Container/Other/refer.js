@@ -8,7 +8,7 @@
 
 import React from 'react';
 import { Text, View, TouchableOpacity, Linking, Image, Share, Alert, Platform } from 'react-native';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 
 //manual imports
 import { Styles, COLORS, CONSTANTS } from '../../../Theme';
@@ -57,7 +57,7 @@ export default function Refer() {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {['top', 'bottom']}>
             {/* status bar */}
             <Statusbar />
 

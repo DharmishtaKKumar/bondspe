@@ -8,7 +8,7 @@
 
 import React, { useState, useRef, Fragment, useEffect, memo, useCallback } from 'react';
 import { View, KeyboardAvoidingView, ScrollView, TouchableOpacity, Image, Text, Platform } from 'react-native';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { useSelector } from 'react-redux';
 import Toast from 'react-native-toast-message';
@@ -91,7 +91,7 @@ export default function FetchAadhaar(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {['top', 'bottom']}>
 
             {/* status bar */}
             <Statusbar />

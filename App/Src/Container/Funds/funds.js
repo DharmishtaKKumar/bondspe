@@ -7,7 +7,7 @@
 
 import React, { Fragment, memo, useEffect, useState, useRef } from "react";
 import { View, Text, TouchableOpacity, FlatList, Platform, TextInput } from "react-native";
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 
 //manual imports
@@ -303,7 +303,7 @@ function Funds(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {['top', 'bottom']}>
 
             {/* heading */}
             <TabHeader type={2}

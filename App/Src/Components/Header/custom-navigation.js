@@ -7,7 +7,7 @@
  */
 
 import React from 'react';
-import { View, Text } from 'react-native';
+import { View, Text, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 // manual import
@@ -35,9 +35,19 @@ export default function CustomHeader(props) {
                     color={COLORS.BLACK} />
             </TouchableOpacity>
 
+            {
+                (props.image) &&
+                 <View style={[Styles.heightWidth48, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center, Styles.marginRight16]}>
+                    <Image source={{ uri: props.image }}
+                        style={[Styles.heightWidth32]}
+                        resizeMode='contain' />
+                </View>
+            }
+
             {/* user name */}
             {(props.type == 1) &&
-                <Text style={[Styles.fontSize18, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack, Styles.flexOne]}
+                    numberOfLines={props?.numberOfLines}>
                     {props.label}
                 </Text>
             }

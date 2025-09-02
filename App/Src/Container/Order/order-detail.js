@@ -8,7 +8,7 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, Image, FlatList, ScrollView, TouchableOpacity, ActivityIndicator } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 
 //manual imports
 import { Service } from "../../../Service";
@@ -204,7 +204,7 @@ export default function OrderDetail(props) {
     }
 
     return (
-        <SafeAreaView forceInset={CONSTANTS.forceInset}
+        <SafeAreaView edges= {['top', 'bottom']}
             style={[Styles.container]}>
 
             {/* order detail title */}

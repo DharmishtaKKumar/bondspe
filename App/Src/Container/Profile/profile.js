@@ -9,7 +9,7 @@ import React, { useEffect, useState } from "react";
 import { View, Text, Image, TouchableOpacity, ScrollView, ActivityIndicator } from "react-native";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import LinearGradient from "react-native-linear-gradient";
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useSelector } from 'react-redux';
 
 //manual imports
@@ -108,7 +108,7 @@ export default function Profile(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {['top', 'bottom']}>
 
             {/* status bar */}
             <Statusbar />

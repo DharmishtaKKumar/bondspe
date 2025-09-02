@@ -7,7 +7,7 @@
 
 import React, { useState, useEffect, Fragment } from 'react';
 import { View, Text, SectionList, Image } from 'react-native';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 
 // manual import 
 import { Styles, CONSTANTS } from '../../../Theme';
@@ -39,15 +39,14 @@ export default function NotificationCard(props) {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
-            forceInset={CONSTANTS.forceInset}>
+        <View style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}>
 
             <SectionList bounces={false}
                 overScrollMode={'never'}
                 showsVerticalScrollIndicator={false}
                 sections={data}
                 keyExtractor={(item, index) => index}
-                style={[Styles.flexOne]}
+                style={[Styles.flexOne,]}
                 contentContainerStyle={[Styles.paddingHorizontal16, Styles.paddingBottom56]}
                 onEndReachedThreshold={0.01}
                 onEndReached={() => {
@@ -110,6 +109,6 @@ export default function NotificationCard(props) {
                 }}
             />
 
-        </SafeAreaView>
+        </View>
     )
 }

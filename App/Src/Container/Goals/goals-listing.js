@@ -10,7 +10,7 @@ import React, { useState, useEffect } from 'react';
 import { View, ScrollView } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import EncryptedStorage from 'react-native-encrypted-storage';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 
 // manual import
 import { CONSTANTS, Styles } from '../../../Theme';
@@ -55,7 +55,7 @@ export default function Goals(props) {
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {['top', 'bottom']}>
 
             {/* heading */}
             <TabHeader type={2}     //? Header tab updated with 'drawer-screen' and 'notification' buttons

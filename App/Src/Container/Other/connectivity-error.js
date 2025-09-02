@@ -9,7 +9,7 @@ import React, { useState, useEffect, useContext } from "react";
 import { View, Text, ActivityIndicator, Image, BackHandler } from "react-native";
 import NetInfo, { useNetInfo } from '@react-native-community/netinfo';
 import { useNavigation, StackActions } from "@react-navigation/native";
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 
 // manual import
 import { AuthContext } from "../../../Navigator/route";
@@ -101,7 +101,7 @@ export default function ConnectivityError(props) {
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.center, Styles.backgroundColorWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {['top', 'bottom']}>
             <View style={[Styles.center]}>
                 <View style={[Styles.paddingTop16]}>
                     <Image source={require("../../../Assets/images/connectivity.png")}

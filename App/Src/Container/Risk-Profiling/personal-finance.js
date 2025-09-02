@@ -9,7 +9,7 @@
 
 import React, { useEffect, useState } from "react";
 import { View, Text, KeyboardAvoidingView, ScrollView, ActivityIndicator, Platform } from "react-native";
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 
@@ -245,7 +245,7 @@ export default function PersonalFinance() {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {['top', 'bottom']}>
             {/* status bar */}
             <Statusbar />
 
@@ -254,7 +254,7 @@ export default function PersonalFinance() {
                 label={"Risk profiling"}
                 containerStyle={[Styles.backgroundColorMilkWhite]} />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 

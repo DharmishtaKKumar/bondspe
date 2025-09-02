@@ -7,7 +7,7 @@
 
 import React, { useEffect } from "react";
 import { View, ScrollView } from "react-native";
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 
 // manual import
@@ -34,7 +34,7 @@ export default function Calculators() {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {['top', 'bottom']}>
 
             {/* status bar */}
             <Statusbar />

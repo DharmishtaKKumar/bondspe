@@ -9,7 +9,7 @@
 import React, { useEffect } from "react";
 import { View, Text, Image, Linking, BackHandler, Platform, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 
 // manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
@@ -55,7 +55,7 @@ export default function Update(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.alignItemsCenter, Styles.justifyCenter, Styles.backgroundColorWhite,]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {['top', 'bottom']}>
 
             {/* status bar */}
             <Statusbar />

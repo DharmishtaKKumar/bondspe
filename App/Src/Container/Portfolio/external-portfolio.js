@@ -11,7 +11,7 @@ import { View, Text, Image, TouchableOpacity, StatusBar, ActivityIndicator } fro
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 import { useIsFocused } from '@react-navigation/native';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 
 //manual imports
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";

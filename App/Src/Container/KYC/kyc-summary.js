@@ -8,7 +8,7 @@
 
 import React, { useState, useEffect } from "react";
 import { View, Text, Image, ScrollView, FlatList } from "react-native";
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { useSelector } from 'react-redux';
 
@@ -154,7 +154,7 @@ export default function KycSummary(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {['top', 'bottom']}>
 
             {/* status bar */}
             <Statusbar />

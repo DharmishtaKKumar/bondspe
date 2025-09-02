@@ -8,7 +8,7 @@
 import React, { useEffect, useState, createRef } from "react";
 import { View, Text, ScrollView, KeyboardAvoidingView, Keyboard, Platform } from "react-native";
 import Toast from "react-native-toast-message";
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import * as LocalAuthentication from 'expo-local-authentication';
 import { OneSignal } from 'react-native-onesignal';
@@ -258,7 +258,7 @@ export default function AccountSettings() {
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {['top', 'bottom']}>
 
             {/* status bar */}
             <Statusbar />
@@ -267,7 +267,7 @@ export default function AccountSettings() {
             <CustomHeader type={1}
                 label={"Account settings"} />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 enabled={true}
                 keyboardShouldPersistTaps={'always'}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>

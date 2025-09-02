@@ -7,15 +7,18 @@
 */
 
 import React from "react";
-import { View, Text, TouchableOpacity, Image, SafeAreaView } from "react-native";
+import { View, Text, TouchableOpacity, Image } from "react-native";
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 //manual imports
 import { Styles, CONSTANTS } from "../../../Theme";
+import constants from "../../../Theme/constants";
 
 export default function ImportFundCard(props) {
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
+            forceInset={constants.forceInset}>
 
             <View style={[Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginHorizontal16, Styles.marginTop24, Styles.marginBottom16, Styles.backgroundColorHawkesBlue]}>
 

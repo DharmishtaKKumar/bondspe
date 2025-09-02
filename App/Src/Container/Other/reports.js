@@ -15,7 +15,7 @@ import {
   PermissionsAndroid,
   Platform,
 } from 'react-native';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import {useNavigation} from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 import RNFetchBlob from 'rn-fetch-blob';
@@ -391,7 +391,7 @@ export default function Reports(props) {
   return (
     <SafeAreaView
       style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
-      forceInset={CONSTANTS.forceInset}>
+      edges= {['top', 'bottom']}>
       {/* status bar */}
       <Statusbar />
 

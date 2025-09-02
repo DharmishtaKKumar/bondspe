@@ -7,7 +7,7 @@
 
 import React, { useEffect, useState, useRef, createRef } from "react";
 import { View, Text, StatusBar, BackHandler, TouchableOpacity, Image, ActivityIndicator, ScrollView, Platform, KeyboardAvoidingView } from "react-native";
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation, StackActions } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 import { useIsFocused } from '@react-navigation/native';
@@ -294,13 +294,13 @@ export default function EditSip(props) {
 
     return (
         <SafeAreaView style={[Styles.flexOne]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {['top', 'bottom']}>
 
             {/* status bar */}
             {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} /> */}
             <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 enabled={true}
                 keyboardShouldPersistTaps={'always'}
                 style={[Styles.flexOne]}>

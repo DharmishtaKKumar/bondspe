@@ -11,7 +11,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { View, Text, ScrollView, FlatList, TouchableOpacity, ActivityIndicator } from "react-native";
 import { useNavigation } from '@react-navigation/native';
 import { useSelector } from "react-redux";
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 
 //manual imports
 import { Service } from "../../../Service";
@@ -315,12 +315,12 @@ export default function Portfolio(props) {
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {['top', 'bottom']}>
 
             <TabHeader type={2}     //? Header tab updated with 'drawer-screen' and 'notification' buttons
                 title={'Portfolio'} />
 
-            <View style={[Styles.flexOne]}>
+            <View style={[Styles.flexGrowOne]}>
                 {
                     (pageLoading) ?
                         <View style={[Styles.flexOne, Styles.center]}>

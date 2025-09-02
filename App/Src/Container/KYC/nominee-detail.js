@@ -8,7 +8,7 @@
 
 import React, { useState, useRef, Fragment, useEffect, memo } from 'react';
 import { View, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text, Platform } from 'react-native';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { useSelector } from 'react-redux';
 import Toast from 'react-native-toast-message';
@@ -511,7 +511,7 @@ function NomineeDetail(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {['top', 'bottom']}>
             {/* status bar */}
             <Statusbar />
 
@@ -519,7 +519,7 @@ function NomineeDetail(props) {
             <CustomHeader type={1}
                 label={"Account setup"} />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 

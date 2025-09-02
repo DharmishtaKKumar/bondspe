@@ -152,22 +152,22 @@ export default function PortfolioCard(props) {
                     <Details title={'Invested'}
                         value={portfolio.invested_amount_text} />
                 </View>
-
                 {/* return and xirr */}
                 <View style={[Styles.row, Styles.marginTop16, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                     <Details title={'Returns'}
                         value={portfolio.returns_amount_text}
                         textColor={true}
                         sub_value={(portfolio.returns_percentage != 0) ? portfolio.returns_percentage : '0'} />
-
                     {
-                        portfolio.xirr && (
+                        (portfolio?.xirr != null && portfolio.xirr !== '') && 
                             <Details title={'XIRR'}
                                 textColor={true}
                                 value={portfolio.xirr}
                                 percentage={true} />
-                        )
+                        
                     }
+
+
                 </View>
 
                 {/* redeem and invest buttons */}

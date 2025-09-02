@@ -7,7 +7,7 @@
 
 import React, { useEffect, useState, useRef, memo, Fragment } from "react";
 import { View, Text, Image, ScrollView, Dimensions, FlatList, TouchableOpacity, KeyboardAvoidingView, Platform, Alert } from "react-native";
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import Accordion from 'react-native-collapsible/Accordion';
 import Toast from "react-native-toast-message";
@@ -422,7 +422,7 @@ function FundDetail(props) {
                     activeOpacity={CONSTANTS.activeOpacity}
                     onPress={() => _handleAccordionHeader(content, index, is_active, section)}>
                     <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                        Other details
+                        More fund details
                     </Text>
 
                     <Icon name={'child-arrow'}
@@ -556,20 +556,23 @@ function FundDetail(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {['top', 'bottom']}>
 
             {/* status bar */}
             <Statusbar />
 
             {/* custom header */}
             <CustomHeader type={1}
-                label={'Fund detail'} />
+                //label={'Fund detail'} 
+                image= {fundData.image}
+                label= {fundData?.scheme_name ?? ''}
+                />
 
             {
                 (screenLoading == true) ?
                     <ActivityIndicators />
                     :
-                    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+                    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                         enabled={true}
                         style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
@@ -587,10 +590,9 @@ function FundDetail(props) {
 
                                 {/* fund card */}
                                 <View style={[Styles.paddingHorizontal16]}>
-                                    <View style={[Styles.backgroundColorSkyBlue, Styles.borderRadius16]}>
+                                    {/* <View style={[Styles.backgroundColorSkyBlue, Styles.borderRadius16]}>
                                         <View style={[Styles.row, Styles.paddingTop16, Styles.paddingLeft16]}>
 
-                                            {/* image */}
                                             <View style={[Styles.heightWidth48, Styles.borderRadius10, Styles.backgroundColorWhite, Styles.center]}>
                                                 <Image source={{ uri: fundData.image }}
                                                     style={[Styles.heightWidth32]}
@@ -603,23 +605,25 @@ function FundDetail(props) {
                                             </View>
                                         </View>
 
-                                        <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14, { paddingLeft: 80 }]}>
-                                            {
-                                                (fundData.option_name != null) &&
-                                                <View style={[Styles.marginRight8]}>
-                                                    <Chip name={fundData.option_name}
-                                                        disabled={true} />
-                                                </View>
-                                            }
-                                            {
-                                                (fundData.asset_category != null) &&
-                                                <View>
-                                                    <Chip name={fundData.asset_category}
-                                                        disabled={true} />
-                                                </View>
-                                            }
+                                       
+                                    </View> */}
 
-                                        </View>
+                                     <View style={[Styles.row, Styles.paddingTop8, Styles.paddingBottom14]}>
+                                        {
+                                            (fundData.option_name != null) &&
+                                            <View style={[Styles.marginRight8]}>
+                                                <Chip name={fundData.option_name}
+                                                    disabled={true} />
+                                            </View>
+                                        }
+                                        {
+                                            (fundData.asset_category != null) &&
+                                            <View>
+                                                <Chip name={fundData.asset_category}
+                                                    disabled={true} />
+                                            </View>
+                                        }
+
                                     </View>
                                 </View>
 

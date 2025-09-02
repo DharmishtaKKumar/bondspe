@@ -8,7 +8,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { View, Text, KeyboardAvoidingView, ScrollView, Platform, FlatList } from "react-native";
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useSelector } from 'react-redux';
 import { useNavigation, StackActions } from "@react-navigation/native";
 
@@ -92,7 +92,7 @@ export default function RiskScore(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {['top', 'bottom']}>
 
             {/* status bar */}
             <Statusbar />
@@ -102,7 +102,7 @@ export default function RiskScore(props) {
                 label={"Risk profiling"}
                 containerStyle={[Styles.backgroundColorMilkWhite]} />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 

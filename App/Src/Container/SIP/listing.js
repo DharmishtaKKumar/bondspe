@@ -7,7 +7,7 @@
 
 import React, { useState, useEffect, Fragment, useRef } from "react";
 import { View, FlatList, ActivityIndicator } from "react-native";
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 
@@ -314,7 +314,7 @@ export default function Listing() {
     };
 
     return (
-        <SafeAreaView forceInset={CONSTANTS.forceInset}
+        <SafeAreaView edges= {['top', 'bottom']}
             style={[Styles.container]}>
 
             {/* status bar */}

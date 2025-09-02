@@ -8,7 +8,7 @@
 
 import React, { useEffect, useState, Fragment, useRef } from "react";
 import { View, Text, TouchableOpacity, FlatList, ActivityIndicator, ScrollView } from "react-native";
-import SafeAreaView from "react-native-safe-area-view";
+
 
 //manual imports
 import { Service } from "../../../Service";
@@ -20,6 +20,7 @@ import { Statusbar } from "../../Components/Banner";
 import { EmptyScreen } from "../../Components/EmptyScreen";
 import { ActivityIndicators } from "../../Components/Activity-Indicator";
 import { Dropdown } from "../../Components/FormElement";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 // tab data
 const TAB = [{
@@ -267,7 +268,7 @@ export default function OrdersListing(props) {
     };
 
     return (
-        <SafeAreaView forceInset={CONSTANTS.forceInset}
+        <SafeAreaView edges= {['top', 'bottom']}
             style={[Styles.container]}>
 
             {/* status bar */}

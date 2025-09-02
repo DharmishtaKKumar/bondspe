@@ -7,7 +7,7 @@
 
 import React, { Fragment, memo, useEffect, useState, useRef } from "react";
 import { View, Text, TouchableOpacity, FlatList, Platform, PermissionsAndroid, Image, ScrollView } from "react-native";
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import LinearGradient from "react-native-linear-gradient";
 import Toast from "react-native-toast-message";
@@ -520,7 +520,7 @@ export default function FamilyPortfolio(props) {
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {['top', 'bottom']}>
 
             {/* custom header */}
             <CustomHeader type={1}

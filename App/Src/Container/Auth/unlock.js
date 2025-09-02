@@ -9,7 +9,7 @@
 import React, { useState, useEffect, useContext, createRef, useRef } from 'react';
 import { Text, AppState, TouchableOpacity, View, KeyboardAvoidingView, ScrollView, Keyboard, Platform, ActivityIndicator, Linking } from 'react-native';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Toast from 'react-native-toast-message';
 import SplashScreen from 'react-native-splash-screen';
@@ -31,6 +31,7 @@ export default function Unlock(props) {
     // navigation variable
     const navigation = useNavigation();
     const isFocused = useIsFocused();
+    const insets = useSafeAreaInsets();
 
     // reference variable
     const unlockPinRef = createRef();
@@ -297,12 +298,12 @@ export default function Unlock(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: COLORS.LAVENDER_MIST }]}
-            forceInset={CONSTANTS.forceInset}>
+          edges= {['top']}  >
 
             {/* status bar */}
             <Statusbar />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
                 {
@@ -377,6 +378,12 @@ export default function Unlock(props) {
                                 size={'small'} />
                         </View>
                 }
+                <View
+                    style={{
+                    height: insets.bottom,
+                    backgroundColor: "white",
+                    }}
+                />
             </KeyboardAvoidingView>
         </SafeAreaView >
     )

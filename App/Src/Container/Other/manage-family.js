@@ -7,7 +7,7 @@
 
 import React, { Fragment, memo, useEffect, useState, useRef } from "react";
 import { View, Text, TouchableOpacity, FlatList, Platform, Image, ScrollView } from "react-native";
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 
 import { Styles, COLORS, CONSTANTS } from "../../../Theme";
@@ -72,7 +72,7 @@ export default function ManageFamily() {
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {['top', 'bottom']}>
 
             {/* custom header */}
             <CustomHeader type={1}

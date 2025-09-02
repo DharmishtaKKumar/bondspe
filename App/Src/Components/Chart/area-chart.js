@@ -118,7 +118,7 @@ function AreaChart(props) {
                             </Text>
                             <View style={[Styles.paddingLeft8, Styles.alignSelfFlexEnd]}>
                                 <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack]}>
-                                    {tenure} Returns
+                                    {tenure} CAGR
                                 </Text>
                             </View>
                         </View>
@@ -127,7 +127,7 @@ function AreaChart(props) {
                             <Chart data={chartData}
                                 style={[Styles.height164, Styles.marginRight8]}
                                 xDomain={{ min: 0, max: (labels.length - 1) }}
-                                yDomain={{ min: 0, max: yaxis + 20 }}
+                                yDomain={{ min: 0, max: yaxis + yaxis * 0.1 }}
                                 padding={{ left: 20, top: 10, bottom: 10, right: 10 }}
                                 disableGestures={true}>
 

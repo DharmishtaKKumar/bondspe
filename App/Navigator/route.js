@@ -21,7 +21,7 @@ import CodePush from 'react-native-code-push';
 import * as Sentry from "@sentry/react-native";
 import { OneSignal } from 'react-native-onesignal';
 import Config from 'react-native-config';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import crashlytics from '@react-native-firebase/crashlytics';
 
 // manual import
@@ -180,6 +180,7 @@ export const toastConfig = {
 // Drawer navigation 
 
 function DrawerScreen() {
+     const insets = useSafeAreaInsets();
     return (
         <Drawer.Navigator drawerContent={(props, navigation) => <DrawerContent {...props} />}
             screenOptions={{
@@ -187,6 +188,7 @@ function DrawerScreen() {
                     width: CONSTANTS.Width258,
                     overflow: 'hidden',
                     backgroundColor: 'transparent',
+                    height: CONSTANTS.Height - insets.bottom,
                 },
                 drawerType: 'front',
                 swipeEnabled: false, // drawer swiped off
@@ -204,6 +206,7 @@ function DrawerScreen() {
 
 // Tab navigation 
 function Tabs() {
+    const insets = useSafeAreaInsets();
     return (
         <Tab.Navigator backBehavior={'initialRoute'}
             screenOptions={{
@@ -213,8 +216,8 @@ function Tabs() {
                 tabBarHideOnKeyboard: true,
                 swipeEnabled: true,
                 tabBarStyle: {
-                    height: CONSTANTS.Width70,
-                    paddingBottom: CONSTANTS.Width16,
+                    height: CONSTANTS.Width70 + insets.bottom,
+                    // paddingBottom: CONSTANTS.Width16,
                 }
             }}>
 
@@ -990,6 +993,7 @@ export default function App() {
         }
     }
 
+
     return (
         <ReduxProvider store={Store}>
             <SafeAreaProvider>
@@ -1014,7 +1018,7 @@ export default function App() {
                         }
                     </NavigationContainer>
                     <Toast position='bottom'
-                        bottomOffset={20}
+                        bottomOffset={50}
                         config={toastConfig}
                         autoHide={true}
                         onPress={() => Toast.hide()} />

@@ -7,7 +7,7 @@
 
 import React, { useEffect, useState, useRef, Fragment } from "react";
 import { View, Text, Image, KeyboardAvoidingView, ScrollView, Platform } from "react-native";
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 import { useSelector } from 'react-redux';
@@ -234,7 +234,7 @@ export default function HomeGoal(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {['top', 'bottom']}>
             {/* status bar */}
             <Statusbar />
 
@@ -247,7 +247,7 @@ export default function HomeGoal(props) {
                         <ActivityIndicators />
                     </Fragment>
                     :
-                    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+                    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                         enabled={true}
                         style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 

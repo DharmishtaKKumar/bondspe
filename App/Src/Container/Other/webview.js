@@ -8,7 +8,7 @@
 
 import React, { useState, createRef } from "react";
 import { View } from "react-native";
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { WebView } from "react-native-webview";
 import Toast from "react-native-toast-message";
@@ -129,7 +129,7 @@ export default function Webview(props) {
     }
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {['top', 'bottom']}>
 
             {/* status bar */}
             <Statusbar />

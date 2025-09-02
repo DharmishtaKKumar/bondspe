@@ -7,7 +7,7 @@
 
 import React from "react";
 import { View, Text, ScrollView, Image, FlatList, Linking, TouchableOpacity } from "react-native";
-import SafeAreaView from 'react-native-safe-area-view';
+
 import { useNavigation } from "@react-navigation/native";
 
 // manual import
@@ -15,6 +15,7 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { Statusbar } from "../../Components/Banner";
 import { CustomHeader } from "../../Components/Header";
 import { SectionTitle } from "../../Components/FormElement";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 // team data
 // const TEAM_DATA = [
@@ -70,8 +71,7 @@ export default function AboutUs() {
     }
 
     return (
-        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
-            forceInset={CONSTANTS.forceInset}>
+        <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]} edges= {['top', 'bottom']}>
 
             {/* status bar */}
             <Statusbar />

@@ -9,7 +9,7 @@
 
 import React, { useState, useEffect } from "react";
 import { View, KeyboardAvoidingView, ScrollView, ActivityIndicator, Platform } from "react-native";
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import Toast from "react-native-toast-message";
 
@@ -122,7 +122,7 @@ export default function SelfEvaluation(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {['top', 'bottom']}>
             {/* status bar */}
             <Statusbar />
 
@@ -131,7 +131,7 @@ export default function SelfEvaluation(props) {
                 label={"Risk profiling"}
                 containerStyle={[Styles.backgroundColorMilkWhite]} />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 

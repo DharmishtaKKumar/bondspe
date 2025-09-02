@@ -7,7 +7,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from '@react-navigation/native';
 
 // manual import 
@@ -118,7 +118,7 @@ export default function Notification() {
 
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {['top', 'bottom']}>
 
             {/* custom header */}
             <CustomHeader type={1}

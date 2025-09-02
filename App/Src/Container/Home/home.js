@@ -8,7 +8,7 @@
 import React, { useState, useEffect, Fragment, useRef } from 'react';
 import { useSelector } from 'react-redux';
 import { View, AppState, Text, FlatList, ScrollView, KeyboardAvoidingView, TouchableOpacity, ImageBackground, Image, ActivityIndicator, LogBox, Platform } from 'react-native';
-import SafeAreaView from 'react-native-safe-area-view';
+import { SafeAreaView } from "react-native-safe-area-context";
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Orientation from 'react-native-orientation-locker';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
@@ -343,7 +343,7 @@ export default function Home() {
                     </Text>
                 </View>
 
-                <View style={[Styles.marginTop8, Styles.flexOne, Styles.row]}>
+                <View style={[Styles.marginTop8, Styles.flexOne, Styles.row, Styles.alignItemsCenter]}>
                     <View style={[Styles.column]}>
                         <View style={[]}>
                             <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
@@ -351,9 +351,11 @@ export default function Home() {
                             </Text>
                         </View>
 
+                        {/*
                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight18, Styles.colorDarkGreen]}>
                             {props.data.returns.returns_percentage_text}
                         </Text>
+                         */}
                     </View>
 
                     <View style={[Styles.column, Styles.center, Styles.alignItemsFlexEnd, Styles.flexOne]}>
@@ -387,14 +389,14 @@ export default function Home() {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
-            forceInset={CONSTANTS.forceInset}>
+            edges= {['top', 'bottom']}>
 
             {/* status bar */}
             <Statusbar />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 enabled={true}
-                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
+                style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}>
 
                 {/* Header  - navigation tab =>  //? 'drawer-screen-button', 'user-name' and 'notification-button' */}
                 <TabHeader
@@ -411,7 +413,7 @@ export default function Home() {
                         <ScrollView bounces={false}
                             overScrollMode={'never'}
                             keyboardShouldPersistTaps={'always'}
-                            contentContainerStyle={Styles.flexGrowOne}
+                            contentContainerStyle={[Styles.flexGrowOne, Styles.paddingBottom120]}
                             showsVerticalScrollIndicator={false}>
 
 
