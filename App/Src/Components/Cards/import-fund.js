@@ -18,7 +18,7 @@ export default function ImportFundCard(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}
-            forceInset={constants.forceInset}>
+            edges={CONSTANTS.edges}>
 
             <View style={[Styles.borderRadius16, Styles.row, Styles.spaceBetween, Styles.padding16, Styles.marginHorizontal16, Styles.marginTop24, Styles.marginBottom16, Styles.backgroundColorHawkesBlue]}>
 
