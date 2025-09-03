@@ -35,7 +35,7 @@ export default function InvestmentDetailCard(props) {
                             </Text>
                         </View>
                     }
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight22, (props.label == 'Avg returns' || props.label == 'Approx. CAGR') ? [Styles.colorGreen] : [Styles.colorBlack]]}>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight22, (props.label == 'Avg returns' || props.isGreen) ? [Styles.colorGreen] : [Styles.colorBlack]]}>
                         {/* {props.value}{(props.label == 'Avg returns') && '%'} */}
                         {props.value}
                         {
@@ -100,9 +100,10 @@ export default function InvestmentDetailCard(props) {
                             /> */}
 
                         <Details //label={`Avg returns`}
-                            label= {`Approx. CAGR`}
+                            label= {`${data.returns.tenure_text} CAGR`}
                             //value={`${data.returns.returns_percentage}% (${data.returns.tenure_text})`}
-                            value={`${data.returns.returns_percentage}% (${data.returns.tenure_text})`}
+                            value={`${data.returns.returns_percentage}%`}
+                            isGreen= {true}
                         // year={data.returns.tenure} 
                         />
 

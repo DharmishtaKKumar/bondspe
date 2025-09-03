@@ -298,7 +298,7 @@ export default function Unlock(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: COLORS.LAVENDER_MIST }]}
-          edges= {['top', 'bottom']}  >
+          edges= {['top']}  >
 
             {/* status bar */}
             <Statusbar />
