@@ -70,7 +70,7 @@ export default function FirstInvestmentModal(props) {
             </TouchableWithoutFeedback>
 
             <View style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                <View style={[Styles.backgroundColorWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24]}>
+                <View style={[Styles.backgroundColorWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24,  Styles.safeAreaBottom]}>
 
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                         <View style={[Styles.paddingTop16, Styles.paddingBottom8, Styles.width290]}>

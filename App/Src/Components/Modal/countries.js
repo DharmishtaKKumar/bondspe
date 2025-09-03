@@ -69,7 +69,7 @@ export default function CountriesModal(props) {
 
                 {/* name of the  dropdown and list*/}
                 <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.alignItemsCenter, Styles.backgroundColorBlur]}>
-                    <View style={[Styles.fullWidth, Styles.height434, Styles.paddingHorizontal16, Styles.borderTopRightRadius16, Styles.borderTopLeftRadius16, Styles.backgroundColorWhite]}>
+                    <View style={[Styles.fullWidth, Styles.height434, Styles.paddingHorizontal16, Styles.borderTopRightRadius16, Styles.borderTopLeftRadius16, Styles.backgroundColorWhite,  Styles.safeAreaBottom]}>
 
                         {/* heading */}
                         <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.paddingBottom16, Styles.marginVertical16, Styles.borderBottomWidth1, Styles.borderBottomColorGreenWhite]}>

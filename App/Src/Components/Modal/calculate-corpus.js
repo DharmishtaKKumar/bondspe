@@ -174,7 +174,7 @@ export default function CalculateCorpusModal(props) {
                 </TouchableWithoutFeedback>
 
                 <View style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                    <View style={[Styles.backgroundColorWhite, Styles.paddingVertical16, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
+                    <View style={[Styles.backgroundColorWhite, Styles.paddingVertical16, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24,  Styles.safeAreaBottom]}>
                         {/* title and close button */}
                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16, Styles.marginHorizontal16]}>
                             {

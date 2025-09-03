@@ -263,7 +263,7 @@ export default function ExternalFundOtp(props) {
 
                         </View>
 
-                        <View style={[Styles.rowCenter, Styles.paddingTop24,]}>
+                        <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.safeAreaBottom]}>
                             <View style={[Styles.flexOne, Styles.paddingRight8]}>
                                 <SecondaryButton
                                     label={'Cancel'}

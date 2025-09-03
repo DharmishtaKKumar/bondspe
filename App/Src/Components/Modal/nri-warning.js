@@ -39,7 +39,7 @@ export default function NRIWarningModal(props) {
             </TouchableWithoutFeedback>
 
             <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur, Styles.maxHeightFull70]}>
-                <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
+                <View style={[Styles.backgroundColorWhite, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24,  Styles.safeAreaBottom]}>
                     <ImageBackground source={require("../../../Assets/images/nri_bg.png")}
                         imageStyle={[Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}
                         style={[Styles.padding24]}>

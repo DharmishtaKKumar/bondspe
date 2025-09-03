@@ -99,7 +99,7 @@ export default function State(props) {
 
                 {/* name of the  dropdown and list*/}
                 <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur, (props.searchInput != true) && Styles.maxHeightFull80]}>
-                    <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal24, Styles.paddingTop24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
+                    <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal24, Styles.paddingTop24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24,  Styles.safeAreaBottom]}>
 
                         <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16]}>
                             <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack, Styles.paddingTop4]}>

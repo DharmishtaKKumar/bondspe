@@ -304,7 +304,7 @@ export default function VerifyOTPModal(props) {
                         </View>
 
                         {/* cancel and redeem button */}
-                        <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24, Styles.marginHorizontal16]}>
+                        <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24, Styles.marginHorizontal16, Styles.safeAreaBottom]}>
                             <View style={[Styles.paddingRight8, Styles.flexOne]}>
                                 <SecondaryButton type={1}
                                     label={'Cancel'}

@@ -187,10 +187,10 @@ export default function AddMember(props) {
             {/* <StatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} /> */}
             <FocusAwareStatusBar barStyle={'dark-content'} backgroundColor={COLORS.BLUR} />
 
-            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'padding'}
                 enabled={true}
                 style={[Styles.flexGrowOne]}>
-            </KeyboardAvoidingView>
+           
 
             <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd]}>
 
@@ -304,6 +304,7 @@ export default function AddMember(props) {
                 </View>
             </View>
 
+
             {
                 (showOtpModal) &&
                 <VerifyOTPModal show={showOtpModal}
@@ -340,6 +341,7 @@ export default function AddMember(props) {
 
             {/* ToastView */}
             <ToastView />
+             </KeyboardAvoidingView>
         </SafeAreaView>
     )
 }

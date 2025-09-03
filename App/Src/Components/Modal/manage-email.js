@@ -271,7 +271,7 @@ export default function ManageEmailModal(props) {
                 keyboardShouldPersistTaps={'always'}>
 
                 <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd]}>
-                    <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
+                    <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.safeAreaBottom]}>
 
                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom8]}>
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack, Styles.marginTop8]}>

@@ -1,6 +1,8 @@
 import { Dimensions, Platform } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 let { height, width } = Dimensions.get('window');
+const insets = useSafeAreaInsets();
 
 export default {
 
@@ -242,5 +244,6 @@ export default {
     'FullWidth': '100%',
     'forceInset': { top: 'always', bottom: 'never' },
     'normalHitSlop': { left: 10, right: 10, top: 10, bottom: 10 },
-    'edges': Platform.OS === 'android' ? ['top', 'bottom'] : ['top']
+    'edges': Platform.OS === 'android' ? ['top', 'bottom'] : ['top'],
+    'insetsBottom': insets.bottom
 };

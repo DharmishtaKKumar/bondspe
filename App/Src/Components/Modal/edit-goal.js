@@ -269,7 +269,7 @@ export default function EditGoalModal(props) {
                         </ScrollView>
 
                         {/* button */}
-                        <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingHorizontal16]}>
+                        <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingHorizontal16,  Styles.safeAreaBottom]}>
                             <View style={[Styles.flexOne, Styles.paddingRight8]}>
                                 <SecondaryButton
                                     label={'Cancel'}

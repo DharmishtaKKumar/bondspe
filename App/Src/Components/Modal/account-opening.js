@@ -32,9 +32,9 @@ export default function AccountOpeningModal(props) {
             <TouchableWithoutFeedback>
                 <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
             </TouchableWithoutFeedback>
-
+            
             <View style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                <View style={[Styles.backgroundColorSmokeWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24]}>
+                <View style={[Styles.backgroundColorSmokeWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24, Styles.safeAreaBottom]}>
                     <ImageBackground source={require("../../../Assets/images/accountbg.png")}
                         imageStyle={[Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
                         <View style={[Styles.paddingTop16, Styles.paddingHorizontal38, Styles.paddingBottom8]}>

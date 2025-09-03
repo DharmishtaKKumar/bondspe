@@ -36,7 +36,7 @@ export default function HowItWorksModal(props) {
             </TouchableWithoutFeedback>
 
             <View style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                <View style={[Styles.backgroundColorSmokeWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24]}>
+                <View style={[Styles.backgroundColorSmokeWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24,  Styles.safeAreaBottom]}>
                     <ImageBackground source={require("../../../Assets/images/learn_bg.png")} >
                         <View style={[Styles.row, Styles.spaceBetween]}>
                             <View style={[Styles.paddingTop16, Styles.paddingHorizontal16, Styles.paddingBottom8]}>
