@@ -298,7 +298,7 @@ export default function Unlock(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: COLORS.LAVENDER_MIST }]}
-          edges= {['top']}  >
+          edges= {['top', 'bottom']}  >
 
             {/* status bar */}
             <Statusbar />
@@ -378,12 +378,6 @@ export default function Unlock(props) {
                                 size={'small'} />
                         </View>
                 }
-                <View
-                    style={{
-                    height: insets.bottom,
-                    backgroundColor: "white",
-                    }}
-                />
             </KeyboardAvoidingView>
         </SafeAreaView >
     )

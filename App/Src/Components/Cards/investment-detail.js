@@ -35,7 +35,7 @@ export default function InvestmentDetailCard(props) {
                             </Text>
                         </View>
                     }
-                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight22, (props.label == 'Avg returns') ? [Styles.colorGreen] : [Styles.colorBlack]]}>
+                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight22, (props.label == 'Avg returns' || props.label == 'Approx. CAGR') ? [Styles.colorGreen] : [Styles.colorBlack]]}>
                         {/* {props.value}{(props.label == 'Avg returns') && '%'} */}
                         {props.value}
                         {
@@ -99,7 +99,9 @@ export default function InvestmentDetailCard(props) {
                             // year={data.returns.tenure} 
                             /> */}
 
-                        <Details label={`Avg returns`}
+                        <Details //label={`Avg returns`}
+                            label= {`Approx. CAGR`}
+                            //value={`${data.returns.returns_percentage}% (${data.returns.tenure_text})`}
                             value={`${data.returns.returns_percentage}% (${data.returns.tenure_text})`}
                         // year={data.returns.tenure} 
                         />
@@ -121,7 +123,7 @@ export default function InvestmentDetailCard(props) {
                         {
                             <Details label={'Ideal for'}
                                 // symbol={'₹'}
-                                value={'10yrs'} />
+                                value={'10Y'} />
                         }
 
                         <View style={[Styles.width107, Styles.marginTop12]}>

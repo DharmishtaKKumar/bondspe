@@ -171,11 +171,11 @@ export default function BasketDetail(props) {
                                 {/* investment detail card */}
                                 <InvestmentDetailCard data={basketData}
                                     type={1} />
-                                <View style={[Styles.marginTopMinus20, Styles.marginBottom24, Styles.paddingHorizontal16]}>
+                                {/* <View style={[Styles.marginTopMinus20, Styles.marginBottom24, Styles.paddingHorizontal16]}>
                                     <Text style={[Styles.fontSize10, Styles.lineHeight14, Styles.poppinsRegular, Styles.colorDavyGreySolid]}>
-                                       {basketData.returns_text}
+                                       {basketData.returns_text} 
                                     </Text>
-                                </View>
+                                </View> */}
 
                                 {/* invest in smart beta card */}
                                 <View style={[Styles.marginHorizontal16]}>

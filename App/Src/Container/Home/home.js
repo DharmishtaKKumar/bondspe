@@ -346,8 +346,11 @@ export default function Home() {
                 <View style={[Styles.marginTop8, Styles.flexOne, Styles.row, Styles.alignItemsCenter]}>
                     <View style={[Styles.column]}>
                         <View style={[]}>
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
+                            {/* <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
                                 {props?.data?.returns?.tenure_text} returns
+                            </Text> */}
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight18, Styles.colorWhite]}>
+                                Ideal for 10Y 
                             </Text>
                         </View>
 
