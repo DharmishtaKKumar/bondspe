@@ -13,5 +13,9 @@ import login from "./login";
 import unlock from "./unlock";
 import forgotPin from "./forgot-pin";
 import VerifySignupOTP from "./verify-signup-otp";
+import ConfirmPAN from "./confirm-pan";
+import FetchDigiDetails from "./fetch-digi-details";
+import AuthPersonalDetails from "./auth-personal-details";
 
-export { Introduction, signup, verifyOtp, configurePin, login, unlock, forgotPin, VerifySignupOTP }
+export { Introduction, signup, verifyOtp, configurePin, login, unlock, forgotPin, VerifySignupOTP, ConfirmPAN,
+    FetchDigiDetails, AuthPersonalDetails }

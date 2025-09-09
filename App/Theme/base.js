@@ -1065,6 +1065,9 @@ export default StyleSheet.create({
 	marginBottom72: {
 		marginBottom: CONSTANTS.Width72
 	},
+	marginBottom80: {
+		marginBottom: CONSTANTS.Width80
+	},
 	marginBottom86: {
 		marginBottom: CONSTANTS.Width86
 	},
@@ -2009,6 +2012,9 @@ export default StyleSheet.create({
 	},
 	height226: {
 		height: CONSTANTS.Width226
+	},
+	height263: {
+		height: CONSTANTS.Width263
 	},
 	height231: {
 		height: CONSTANTS.Width231

@@ -1,0 +1,143 @@
+/* File : confirm-pan.js
+ * Description : pan confirmation screen for the app
+ *  Author URI : https://evoqins.com
+ * Integrations :@react-navigation/native,react-native-splash-screen,react-native-toast-message,@react-native-community/netinfo
+ * version : v1.1
+*/
+
+import React, { useState, useEffect, useRef } from 'react';
+import { View, AppState, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform, Linking, Image } from 'react-native';
+import { useNavigation, useIsFocused } from "@react-navigation/native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import Toast from 'react-native-toast-message';
+
+import { COLORS, CONSTANTS, Styles } from '../../../Theme';
+import { Statusbar } from '../../Components/Banner';
+import { CustomHeader } from '../../Components/Header';
+import { PrimaryButton } from '../../Components/Button';
+import { CustomInputV2 } from '../../Components/FormElement';
+
+export default function ConfirmPAN(props) {
+
+    // navigation variables
+    const navigation = useNavigation();
+
+    // reference variables
+    const panRef = useRef();
+    const nameRef = useRef();
+
+    // useState variables
+    const [focusId, setFocusId] = useState('');
+    const [pan, setPan] = useState('');
+    const [validPan, setValidPan] = useState(false);
+    const [panError, setPanError] = useState('');
+    const [name, setName] = useState('');
+    const [validName, setValidName] = useState(false);
+    const [namerError, setNamerError] = useState('');
+
+    useEffect(() => {
+        setPan('IYAPK1622J');
+        setName('KANAKATLA SAMPATH')
+    }, []);
+
+    useEffect(() => {
+        setPanError('');
+        let pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]$/;
+        setValidPan(pan_regex.test(pan));
+    }, [pan]);
+
+    useEffect(() => {
+        setNamerError('');
+        setValidName(name.length > 3);
+    }, [name]);
+
+    // Function handling primary button
+    const _confirmPAN = async () => {
+        navigation.navigate('fetchDigiDetails');
+    }
+
+    return (
+        <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: COLORS.LAVENDER_MIST }]}
+            edges={CONSTANTS.edges}>
+
+            {/* status bar */}
+            <Statusbar />
+
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
+                {/* custom header */}
+                <CustomHeader type={1}
+                    isV2={true}
+                    label={"Account setup"} />
+
+                <ScrollView bounces={false}
+                    overScrollMode={'never'}
+                    showsVerticalScrollIndicator={false}
+                    contentContainerStyle={[Styles.paddingHorizontal16, Styles.marginTop16]}>
+
+                    {/* pan */}
+                    <CustomInputV2 id={'pan'}
+                        label={`10 Digit PAN*`}
+                        placeholder={'IHRPK2866H'}
+                        value={pan}
+                        autoCapitalize='words'
+                        focusId={focusId}
+                        editable={true}
+                        inputRef={panRef}
+                        placeholderTextColor={COLORS.LAVENDER_GREY}
+                        validInput={validPan}
+                        returnKeyType={'next'}
+                        keyboardType={'default'}
+                        secureTextEntry={false}
+                        autoCompleteType={'off'}
+                        selectionColor={COLORS.GREY}
+                        error={panError}
+                        maxLength={10}
+                        onFocus={() => setFocusId('pan')}
+                        onEndEditing={() => setFocusId('')}
+                        onSubmitEditing={() => { nameRef.current?.focus() }}
+                        onChangeText={value => {
+                            setPan(value);
+                        }} />
+
+                    {/* name */}
+                    <CustomInputV2 id={'name'}
+                        label={`Name as per PAN*`}
+                        placeholder={'JOHN DOE'}
+                        value={name}
+                        autoCapitalize='words'
+                        focusId={focusId}
+                        editable={true}
+                        inputRef={nameRef}
+                        placeholderTextColor={COLORS.LAVENDER_GREY}
+                        validInput={validName}
+                        returnKeyType={'next'}
+                        keyboardType={'default'}
+                        secureTextEntry={false}
+                        autoCompleteType={'off'}
+                        selectionColor={COLORS.GREY}
+                        error={namerError}
+                        maxLength={null}
+                        onFocus={() => setFocusId('name')}
+                        onEndEditing={() => setFocusId('')}
+                        onSubmitEditing={() => { nameRef.current?.blur() }}
+                        onChangeText={value => {
+                            setName(value);
+                        }} />
+
+                        <Image source={require('../../../Assets/images/pan.png')}
+                            resizeMode={'contain'}
+                            style={[Styles.Width246, Styles.height240, Styles.alignSelfCenter, Styles.marginTop28]} />
+                </ScrollView>
+
+                {/* get started button */}
+                <View style={[Styles.padding16]}>
+                    <PrimaryButton label={"Confirm PAN"}
+                        loading={false}
+                        btnStyle={[Styles.borderRadius10]}
+                        onPress={() => _confirmPAN()} />
+                </View>
+            </KeyboardAvoidingView>
+        </SafeAreaView>
+    )
+}

@@ -71,11 +71,13 @@ export default function DatePicker(props) {
             {/* label */}
             {
                 (label != undefined) &&
-                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, Styles.paddingBottom8]}
-                    numberOfLines={1}
-                    ellipsizeMode={'tail'}>
-                    {label}
-                </Text>
+                <View style={[props.isV2 && [Styles.marginLeft12, Styles.alignSelfFlexStart, Styles.paddingHorizontal4, { marginBottom: -CONSTANTS.Width8, backgroundColor: COLORS.WHITE, zIndex: 999 }]]}>
+                    <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, props.isV2 ? [Styles.fontSize12, Styles.lineHeight15] : [Styles.paddingBottom8]]}
+                        numberOfLines={1}
+                        ellipsizeMode={'tail'}>
+                        {label}
+                    </Text>
+                </View>
             }
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 onPress={() => _openCalendar(true)}>

@@ -132,8 +132,8 @@ export default function Dropdown(props) {
         <View>
 
             {/* title of the dropdown input */}
-            <View style={[Styles.marginBottom8]}>
-                <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack]}>
+            <View style={[Styles.marginBottom8, props.isV2 && [Styles.marginLeft12, Styles.alignSelfFlexStart, Styles.paddingHorizontal4, { marginBottom: -CONSTANTS.Width8, backgroundColor: COLORS.WHITE, zIndex: 999 }]]}>
+                <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack, props.isV2 && [Styles.fontSize12, Styles.lineHeight15]]}>
                     {props.label}
                 </Text>
             </View>

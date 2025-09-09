@@ -130,6 +130,8 @@ export default function Login(props) {
 
     // handle get otp
     const _handleGetOtp = () => {
+        navigation.navigate('confirmPan');
+        return;
         setFocusId('');
         let valid = _validate();
         if (valid == true) {

@@ -1103,6 +1103,9 @@ export default StyleSheet.create({
 	marginBottom72: {
 		...BASE.marginBottom72
 	},
+	marginBottom80: {
+		...BASE.marginBottom80
+	},
 	marginBottom86: {
 		...BASE.marginBottom86
 	},
@@ -1990,6 +1993,9 @@ export default StyleSheet.create({
 	},
 	height226: {
 		...BASE.height226
+	},
+	height263: {
+		...BASE.height263
 	},
 	height231: {
 		...BASE.height231

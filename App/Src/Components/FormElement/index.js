@@ -20,6 +20,7 @@ import Switch from "./switch";
 import Dropdown from "./drop-down";
 import DateRangePicker from "./date-range";
 import NomineeRadioGroup from "./nominee-radio-group";
+import CustomInputV2 from "./custom-input-v2";
 
 export { CustomTextInput, NomineeRadioGroup,PhoneInput, OTPInput, SectionTitle, CustomerSlider, SearchInput, Header,
-    RadioGroup, AmountTextInput, DatePicker, FileSelector, Switch , Dropdown, DateRangePicker}
+    RadioGroup, AmountTextInput, DatePicker, FileSelector, Switch , Dropdown, DateRangePicker, CustomInputV2 }

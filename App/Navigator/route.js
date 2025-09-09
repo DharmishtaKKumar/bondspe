@@ -32,7 +32,7 @@ import { OrderDetail, OrdersListing } from '../Src/Container/Order';
 import { Profile, AccountSettings, Notification, EditNominee, EditBank } from '../Src/Container/Profile';
 import { ConnectivityError, CreateTicket, ManageBank, ManageFamily, ManageNominee, Refer, Reports, Support } from '../Src/Container/Other';
 import { ExternalFundsModal, Portfolio, Redeem, InvestedMf, InvestedGoal, InvestedBasket } from '../Src/Container/Portfolio';
-import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin, VerifySignupOTP } from '../Src/Container/Auth';
+import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin, VerifySignupOTP, ConfirmPAN, FetchDigiDetails, AuthPersonalDetails } from '../Src/Container/Auth';
 import { Store } from '../Store';
 import { COLORS, CONSTANTS, Styles } from '../Theme';
 import DrawerContent from './Drawer/drawer-content';
@@ -316,6 +316,24 @@ function Login() {
                     }} />
                 <Stack.Screen name='forgotpin'
                     component={forgotPin}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='confirmPan'
+                    component={ConfirmPAN}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='fetchDigiDetails'
+                    component={FetchDigiDetails}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='authPersonalDetails'
+                    component={AuthPersonalDetails}
                     options={{
                         headerShown: false,
                         ...TransitionPresets.SlideFromRightIOS

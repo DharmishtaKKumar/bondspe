@@ -29,10 +29,11 @@ export default function CustomHeader(props) {
             {/* drawer navigation */}
             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                 onPress={_handleNavigation}
-                style={[Styles.heightWidth32, Styles.borderRadius32, Styles.backgroundColorTealishBlue, Styles.center, Styles.marginRight16]}>
-                <Icon name={'back-arrow'}
-                    size={CONSTANTS.Width14}
-                    color={COLORS.BLACK} />
+                style={[Styles.heightWidth32, Styles.center, Styles.marginRight16, !props.isV2 && [Styles.borderRadius32, Styles.backgroundColorTealishBlue]]}>
+                <Icon name={props.isV2 ? 'right-arrow' : 'back-arrow'}
+                    size={props.isV2 ? CONSTANTS.Width24 : CONSTANTS.Width14}
+                    color={COLORS.BLACK}
+                    style={[props.isV2 && [Styles.transForm180]]} />
             </TouchableOpacity>
 
             {

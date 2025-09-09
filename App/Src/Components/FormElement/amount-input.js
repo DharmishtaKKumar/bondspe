@@ -11,7 +11,7 @@ import { View, Text, TextInput } from 'react-native'
 import { _formatToRupees } from "../../../Helper/converter";
 
 //manual imports
-import { COLORS, Styles } from "../../../Theme";
+import { COLORS, CONSTANTS, Styles } from "../../../Theme";
 
 export default memo(AmountTextInput);
 function AmountTextInput(props) {
@@ -55,8 +55,8 @@ function AmountTextInput(props) {
         <View>
             {
                 props.label &&
-                <View style={[Styles.marginBottom8, Styles.row, Styles.spaceBetween, Styles.alignItemsCenter]}>
-                    <Text style={[(props.type == 1) ? [Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14] : [Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight24], Styles.colorBlack]}>
+                <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, props.isV2 ? [Styles.marginLeft12, Styles.alignSelfFlexStart, Styles.paddingHorizontal4, { marginBottom: -CONSTANTS.Width8, backgroundColor: COLORS.WHITE, zIndex: 999 }] : [Styles.marginBottom8]]}>
+                    <Text style={[(props.type == 1) ? [Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14] : [Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight24], Styles.colorBlack, props.isV2 && [Styles.fontSize12, Styles.lineHeight15]]}>
                         {props.label}
                     </Text>
 
