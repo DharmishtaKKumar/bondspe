@@ -14,6 +14,7 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { AmountTextInput, CustomerSlider, RadioGroup } from "../FormElement";
 import { PrimaryButton, SecondaryButton } from "../Button";
 import { AmountChip } from "../Chip";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 // lumpsum amt data
 const LUMPSUM_AMT = [
@@ -163,7 +164,7 @@ export default function EditGoalModal(props) {
                 </TouchableWithoutFeedback>
 
 
-                <View style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                <SafeAreaView style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
                     <View style={[Styles.backgroundColorWhite, Styles.paddingVertical16, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
 
                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.paddingBottom24]}>
@@ -269,7 +270,7 @@ export default function EditGoalModal(props) {
                         </ScrollView>
 
                         {/* button */}
-                        <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingHorizontal16,  Styles.safeAreaBottom]}>
+                        <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.paddingHorizontal16]}>
                             <View style={[Styles.flexOne, Styles.paddingRight8]}>
                                 <SecondaryButton
                                     label={'Cancel'}
@@ -284,7 +285,7 @@ export default function EditGoalModal(props) {
                         </View>
 
                     </View>
-                </View>
+                </SafeAreaView>
             </KeyboardAvoidingView>
         </Modal >
     )

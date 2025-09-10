@@ -14,6 +14,7 @@ import { StackActions } from '@react-navigation/native';
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../Button";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function FirstInvestmentModal(props) {
 
@@ -69,8 +70,8 @@ export default function FirstInvestmentModal(props) {
                 <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
             </TouchableWithoutFeedback>
 
-            <View style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                <View style={[Styles.backgroundColorWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24,  Styles.safeAreaBottom]}>
+            <SafeAreaView style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                <View style={[Styles.backgroundColorWhite, Styles.borderTopRightRadius24, Styles.borderTopLeftRadius24]}>
 
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
                         <View style={[Styles.paddingTop16, Styles.paddingBottom8, Styles.width290]}>
@@ -158,7 +159,7 @@ export default function FirstInvestmentModal(props) {
 
                     </ScrollView>
                 </View>
-            </View>
+            </SafeAreaView>
         </Modal>
     )
 }

@@ -19,6 +19,7 @@ import { OTPInput } from "../../Components/FormElement";
 import ExternalFundStatus from "./external-fund-status";
 import { Service } from "../../../Service";
 import { toastConfig } from "../../../Navigator/route";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function ExternalFundOtp(props) {
 
@@ -202,7 +203,7 @@ export default function ExternalFundOtp(props) {
                 style={[Styles.flexOne, Styles.backgrokundColorBlur]}
                 keyboardShouldPersistTaps={'always'}>
 
-                <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                <SafeAreaView style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
                     <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
 
                         <View style={[Styles.row, Styles.spaceBetween]}>
@@ -263,7 +264,7 @@ export default function ExternalFundOtp(props) {
 
                         </View>
 
-                        <View style={[Styles.rowCenter, Styles.paddingTop24, Styles.safeAreaBottom]}>
+                        <View style={[Styles.rowCenter, Styles.paddingTop24]}>
                             <View style={[Styles.flexOne, Styles.paddingRight8]}>
                                 <SecondaryButton
                                     label={'Cancel'}
@@ -282,7 +283,7 @@ export default function ExternalFundOtp(props) {
                         </View>
 
                     </View>
-                </View>
+                </SafeAreaView>
 
 
             </KeyboardAvoidingView>

@@ -21,7 +21,7 @@ import CodePush from 'react-native-code-push';
 import * as Sentry from "@sentry/react-native";
 import { OneSignal } from 'react-native-onesignal';
 import Config from 'react-native-config';
-import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import crashlytics from '@react-native-firebase/crashlytics';
 
 // manual import
@@ -216,7 +216,7 @@ function Tabs() {
                 tabBarHideOnKeyboard: true,
                 swipeEnabled: true,
                 tabBarStyle: {
-                    height: CONSTANTS.Width70 + (Platform.OS === 'android' ? insets.bottom : 0),
+                    height: CONSTANTS.Width70,
                     // paddingBottom: CONSTANTS.Width16,
                 }
             }}>
@@ -998,6 +998,7 @@ export default function App() {
         <ReduxProvider store={Store}>
             <SafeAreaProvider>
                 <AuthContext.Provider value={authContext}>
+                    <SafeAreaView style= {{backgroundColor: 'black', flexGrow: 1}} edges={['bottom']}>
                     <NavigationContainer>
                         {
                             state.isLoading == false && (
@@ -1017,6 +1018,7 @@ export default function App() {
                             )
                         }
                     </NavigationContainer>
+                    </SafeAreaView>
                     <Toast position='bottom'
                         bottomOffset={50}
                         config={toastConfig}

@@ -13,6 +13,7 @@ import { View, Text, Modal, TouchableWithoutFeedback } from "react-native";
 //manual imports 
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { PrimaryButton, SecondaryButton } from "../Button";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function RemoveFamMember(props) {
 
@@ -39,7 +40,7 @@ export default function RemoveFamMember(props) {
                 <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
             </TouchableWithoutFeedback>
 
-            <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+            <SafeAreaView style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
                 <View style={[Styles.backgroundColorWhite, Styles.padding16, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, { maxHeight: '80%' }]}>
 
                     <View style={[]}>
@@ -69,7 +70,7 @@ export default function RemoveFamMember(props) {
                         </View>
                     </View>
                 </View>
-            </View>
+            </SafeAreaView>
         </Modal>
     )
 }

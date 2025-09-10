@@ -15,6 +15,7 @@ import { Styles, CONSTANTS, COLORS } from "../../../Theme";
 import { FilterChip } from "../Chip";
 import { PrimaryButton, SecondaryButton } from "../Button";
 import { toastConfig } from "../../../Navigator/route";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 const TYPES = [
     {
@@ -103,7 +104,7 @@ export default function HoldingsFilterModal(props) {
                 <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
             </TouchableWithoutFeedback>
 
-            <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+            <SafeAreaView style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
                 <View style={[Styles.backgroundColorWhite, Styles.paddingBottom24, Styles.paddingTop16, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
 
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingHorizontal16]}>
@@ -160,7 +161,7 @@ export default function HoldingsFilterModal(props) {
                     </View>
 
                 </View>
-            </View>
+            </SafeAreaView>
 
             <Toast position='bottom'
                 bottomOffset={20}

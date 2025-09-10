@@ -19,6 +19,7 @@ import { SecondaryButton, PrimaryButton } from "../Button";
 import { _get2FAOtp } from '../../../Helper';
 import { toastConfig } from "../../../Navigator/route";
 import { Service } from "../../../Service";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function VerifyOTPModal(props) {
 
@@ -234,7 +235,7 @@ export default function VerifyOTPModal(props) {
                 keyboardShouldPersistTaps={'always'}>
 
 
-                <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd]}>
+                <SafeAreaView style={[Styles.flexGrowOne, Styles.justifyFlexEnd]}>
                     <View style={[Styles.backgroundColorWhite, Styles.paddingVertical16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
                         {/* title and close button */}
                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16, Styles.marginHorizontal16]}>
@@ -304,7 +305,7 @@ export default function VerifyOTPModal(props) {
                         </View>
 
                         {/* cancel and redeem button */}
-                        <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24, Styles.marginHorizontal16, Styles.safeAreaBottom]}>
+                        <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24, Styles.marginHorizontal16]}>
                             <View style={[Styles.paddingRight8, Styles.flexOne]}>
                                 <SecondaryButton type={1}
                                     label={'Cancel'}
@@ -324,7 +325,7 @@ export default function VerifyOTPModal(props) {
                             </View>
                         </View>
                     </View>
-                </View>
+                </SafeAreaView>
             </KeyboardAvoidingView>
 
             <Toast position='bottom'

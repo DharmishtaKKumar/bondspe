@@ -18,6 +18,7 @@ import { CustomTextInput } from "../../Components/FormElement";
 import { Service } from "../../../Service";
 import { _getSignupProgress } from "../../../Helper";
 import { toastConfig } from "../../../Navigator/route";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function ManageEmailModal(props) {
 
@@ -270,8 +271,8 @@ export default function ManageEmailModal(props) {
                 // keyboardVerticalOffset={CONSTANTS.WidthMinus40}
                 keyboardShouldPersistTaps={'always'}>
 
-                <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd]}>
-                    <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.safeAreaBottom]}>
+                <SafeAreaView style={[Styles.flexGrowOne, Styles.justifyFlexEnd]}>
+                    <View style={[Styles.backgroundColorWhite, Styles.padding24, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
 
                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom8]}>
                             <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorBlack, Styles.marginTop8]}>
@@ -392,7 +393,7 @@ export default function ManageEmailModal(props) {
                         config={toastConfig}
                         autoHide={true}
                         onPress={() => Toast.hide()} />
-                </View>
+                </SafeAreaView>
             </KeyboardAvoidingView >
 
         </Modal >

@@ -17,6 +17,7 @@ import { AmountTextInput, CustomerSlider } from "../FormElement";
 import { PrimaryButton } from "../Button";
 import { Service } from "../../../Service";
 import { toastConfig } from "../../../Navigator/route";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function CalculateCorpusModal(props) {
 
@@ -173,8 +174,8 @@ export default function CalculateCorpusModal(props) {
                     <View style={[Styles.flexGrowOne, Styles.backgroundColorBlur]} />
                 </TouchableWithoutFeedback>
 
-                <View style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                    <View style={[Styles.backgroundColorWhite, Styles.paddingVertical16, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24,  Styles.safeAreaBottom]}>
+                <SafeAreaView style={[Styles.maxHeightFull70, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                    <View style={[Styles.backgroundColorWhite, Styles.paddingVertical16, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}>
                         {/* title and close button */}
                         <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16, Styles.marginHorizontal16]}>
                             {
@@ -334,7 +335,7 @@ export default function CalculateCorpusModal(props) {
 
                         </View>
                     </View>
-                </View>
+                </SafeAreaView>
             </KeyboardAvoidingView >
 
             <Toast position='bottom'

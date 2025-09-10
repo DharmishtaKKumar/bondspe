@@ -114,7 +114,7 @@ function AreaChart(props) {
                     <View>
                         <View style={[Styles.marginTop16, Styles.row, Styles.paddingHorizontal16, Styles.paddingBottom16]}>
                             <Text style={[Styles.fontSize24, Styles.lineHeight29, Styles.poppinsMedium, (returns > 0) ? Styles.colorLiteGreen : Styles.colorRed]}>
-                                {returns.toFixed(2)}%
+                                {returns?.toFixed(2)}%
                             </Text>
                             <View style={[Styles.paddingLeft8, Styles.alignSelfFlexEnd]}>
                                 <Text style={[Styles.fontSize16, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack]}>

@@ -14,6 +14,7 @@ import Toast from 'react-native-toast-message';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { FundAllocationCard } from '../Cards';
 import { toastConfig } from '../../../Navigator/route';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function BasketInfoModal(props) {
 
@@ -68,7 +69,7 @@ export default function BasketInfoModal(props) {
                 <View style={[Styles.backgroundColorBlur, Styles.flexOne]} />
             </TouchableWithoutFeedback>
 
-            <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+            <SafeAreaView style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
                 <View style={[Styles.flexOne, Styles.backgroundColorWhite, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.paddingHorizontal16, Styles.paddingBottom16, Styles.paddingTop16]}>
 
                     {/* modal title and close button  */}
@@ -100,7 +101,7 @@ export default function BasketInfoModal(props) {
                         }} />
                 </View>
 
-            </View>
+            </SafeAreaView>
 
             <Toast position='bottom'
                 bottomOffset={20}
