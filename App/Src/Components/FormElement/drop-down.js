@@ -12,7 +12,7 @@ import { View, Text, TouchableOpacity, TextInput } from "react-native";
 
 // manual import
 import { Styles, CONSTANTS, COLORS } from "../../../Theme";
-import { Country, IncomeSource, Occupation, State, AddressProof, AccountProof, TaxProofModal, CancelSIPModal, Bank, BankBranch, FamilyList } from "../Modal";
+import { Country, IncomeSource, Occupation, State, AddressProof, AccountProof, TaxProofModal, CancelSIPModal, Bank, BankBranch, FamilyList, IdentityDocument } from "../Modal";
 import { ActivityIndicators } from "../Activity-Indicator";
 
 export default function Dropdown(props) {
@@ -37,6 +37,7 @@ export default function Dropdown(props) {
     const [branchNameId, setBankBranchId] = useState(null);
     // const [familyId, setFamilyId] = useState(null);
     // const [familyNameId, setFamilyNameId] = useState(null);
+    const [identityDocument, setIdentityDocument] = useState(null);
 
     // initial data
     useEffect(() => {
@@ -99,6 +100,9 @@ export default function Dropdown(props) {
         //     setFamilyId(props.selectedId);
         //     setValue(props.selectedName);
         // }
+        else if (props.type == 'identityDocument') {
+            setIdentityDocument(props.selectedId);
+        }
     }, [props.selectedId]);
 
 
@@ -121,7 +125,7 @@ export default function Dropdown(props) {
     // handle dropdown
     const _handleDropdowns = (status, id, name,) => {
         console.log('name L:::', name);
-        
+
         setValue(name);
         props.onSelect(status, id, name);
     }
@@ -144,7 +148,7 @@ export default function Dropdown(props) {
                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                     disabled={props.disabled && props.disabled}
                     onPress={() => _handleModal(true)}
-                    style={[Styles.row, Styles.flexOne, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorLiteLightGrey,]}>
+                    style={[Styles.row, Styles.flexOne, Styles.spaceBetween, Styles.paddingHorizontal16, Styles.borderRadius12, Styles.borderWidth1, Styles.borderColorLiteLightGrey, props.isV2 && [Styles.borderWidth2]]}>
                     <TextInput value={value}
                         numberOfLines={1}
                         placeholder={placeholder}
@@ -281,7 +285,14 @@ export default function Dropdown(props) {
                                                                                             onClose={() => _closeModal(false)}
                                                                                             onSelect={_handleDropdowns} />
                                                                                         :
-                                                                                        null
+                                                                                        (props.type == 'identityDocument') ?
+                                                                                            <IdentityDocument show={showModal}
+                                                                                                data={data}
+                                                                                                selectedId={identityDocument}
+                                                                                                onClose={() => _closeModal(false)}
+                                                                                                onSelect={_handleDropdowns} />
+                                                                                            :
+                                                                                            null
                         )
 
                     }

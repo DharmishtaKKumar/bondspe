@@ -19,6 +19,7 @@ import { AmountTextInput, CustomInputV2, DatePicker, Dropdown, RadioGroup } from
 import { _formatDate } from '../../../Helper';
 import { Store } from '../../../Store';
 import { Service } from '../../../Service';
+import { KYCStepProgressCard } from '../../Components/Cards';
 
 const GENDERS = [
     {
@@ -65,6 +66,9 @@ export default function AuthPersonalDetails(props) {
     // reference variables
     const nameRef = useRef();
     const incomeRef = useRef();
+    const address1Ref = useRef();
+    const address2Ref = useRef();
+    const pincodeRef = useRef();
 
     // useState variables
     const [userGeneralData, setUserGeneralData] = useState([]);
@@ -88,6 +92,20 @@ export default function AuthPersonalDetails(props) {
     const [countryData, setCountryData] = useState([]);
     const [countryId, setCountryId] = useState(251);
     const [countryError, setCountryError] = useState('');
+    const [addressLine1, setAddressLine1] = useState('');
+    const [addressLine1Error, setAddressLine1Error] = useState('');
+    const [addressLine2, setAddressLine2] = useState('');
+    const [addressLine2Error, setAddressLine2Error] = useState('');
+    const [stateData, setStateData] = useState([]);
+    const [cityData, setCityData] = useState([]);
+    const [stateId, setStateId] = useState(null);
+    const [cityId, setCityId] = useState(null);
+    const [stateName, setStateName] = useState('');
+    const [stateError, setStateError] = useState('');
+    const [city, setCity] = useState('');
+    const [cityError, setCityError] = useState('');
+    const [pincode, setPincode] = useState('');
+    const [pincodeError, setPincodeError] = useState('');
 
     useEffect(() => {
         _maxDate(18);
@@ -116,9 +134,17 @@ export default function AuthPersonalDetails(props) {
         setCountryError('');
     }, [countryId]);
 
+    useEffect(() => {
+        setAddressLine1Error('');
+    }, [addressLine1]);
+
+    useEffect(() => {
+        setAddressLine2Error('');
+    }, [addressLine2]);
+
     // Function handling primary button
     const _updateDetails = async () => {
-        //
+        navigation.navigate('authNomineeDetails');
     }
 
     // get age
@@ -182,27 +208,58 @@ export default function AuthPersonalDetails(props) {
                 setIncomeSourceId(id);
             } else if (type == 3) {
                 setCountryId(id);
+            } else if (type == 4) {
+                if (id.id !== stateId) {
+                    _getCityList(id.id);
+                }
+                setStateId(id.id);
+                setStateName(id.name);
+                setStateError('');
+            } else if (type == 5) {
+                setCityId(id.id);
+                setCity(id.name);
+                setCityError('');
             }
         }
     }
 
-        // API - get country data
-        async function _getCountry() {
-            let is_get = true;
-            let api = 'general/countries';
-            let params = null;
-            try {
-                let response = await Service(is_get, api, params);
-                if (response.status_code == 200) {
-                    await Store.dispatch({ type: 'UPDATE_COUNTRY_DATA', payload: response.data.countries_for_address });
-                    setCountryData(response.data.countries);
-                } else {
-                    Toast.show({ type: 'failure', text1: response.message });
-                }
-            } catch (error) {
-                // console.log('api error')
+    // API - get country data
+    async function _getCountry() {
+        let is_get = true;
+        let api = 'general/countries';
+        let params = null;
+        try {
+            let response = await Service(is_get, api, params);
+            if (response.status_code == 200) {
+                await Store.dispatch({ type: 'UPDATE_COUNTRY_DATA', payload: response.data.countries_for_address });
+                setCountryData(response.data.countries);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
             }
+        } catch (error) {
+            // console.log('api error')
         }
+    }
+
+    // API - get city data
+    async function _getCityList(state_id, type) {
+        let is_get = false;
+        let api = 'general/cities';
+        let params = {
+            state_id: state_id
+        };
+        try {
+            let response = await Service(is_get, api, params);
+
+            if (response.status_code == 200) {
+                setCityData(response.data);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+        }
+    }
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: COLORS.LAVENDER_MIST }]}
@@ -222,6 +279,12 @@ export default function AuthPersonalDetails(props) {
                     overScrollMode={'never'}
                     showsVerticalScrollIndicator={false}
                     contentContainerStyle={[Styles.marginTop16]}>
+
+                    {/* step bar */}
+                    <View style={[Styles.paddingHorizontal16, Styles.marginBottom16]}>
+                        <KYCStepProgressCard totalStep={2}
+                            currentStep={1} />
+                    </View>
 
                     <View style={[Styles.paddingHorizontal16]}>
 
@@ -306,6 +369,7 @@ export default function AuthPersonalDetails(props) {
                             onSelect={(id, status) => _handleDropdown(id, status, 1)} />
 
                         <Dropdown label={'Source of income*'}
+                            isV2={true}
                             type={'incomeSource'}
                             data={userGeneralData.source_of_wealths}
                             selectedId={incomeSourceId}
@@ -347,6 +411,7 @@ export default function AuthPersonalDetails(props) {
                         </Text>
 
                         <Dropdown label={'Country*'}
+                            isV2={true}
                             type={'country'}
                             data={countryData}
                             selectedId={countryId}
@@ -354,11 +419,97 @@ export default function AuthPersonalDetails(props) {
                             error={countryError}
                             onSelect={(id, status) => _handleDropdown(id, status, 3)} />
 
+                        <CustomInputV2 id={'address_line1'}
+                            label={'Address line 1*'}
+                            placeholder={'202, Apts, Jawahar Road.....'}
+                            value={addressLine1}
+                            autoCapitalize='words'
+                            focusId={focusId}
+                            inputRef={address1Ref}
+                            placeholderTextColor={COLORS.LIGHT_GREY}
+                            onFocus={() => setFocusId('address_line1')}
+                            onEndEditing={() => setFocusId('')}
+                            onSubmitEditing={() => address2Ref?.current?.focus()}
+                            returnKeyType={'next'}
+                            autoCompleteType={'off'}
+                            error={addressLine1Error}
+                            maxLength={null}
+                            onChangeText={value => {
+                                setAddressLine1(value);
+                            }} />
 
+                        <CustomInputV2 id={'address_line2'}
+                            label={'Address line 2*'}
+                            placeholder={'202, Apts, Jawahar Road.....'}
+                            value={addressLine2}
+                            autoCapitalize='words'
+                            focusId={focusId}
+                            inputRef={address2Ref}
+                            placeholderTextColor={COLORS.LIGHT_GREY}
+                            onFocus={() => setFocusId('address_line2')}
+                            onEndEditing={() => setFocusId('')}
+                            onSubmitEditing={() => address2Ref?.current?.blur()}
+                            returnKeyType={'next'}
+                            autoCompleteType={'off'}
+                            error={addressLine2Error}
+                            maxLength={null}
+                            onChangeText={value => {
+                                setAddressLine2(value);
+                            }} />
+
+                        <View style={[Styles.rowCenter]}>
+                            <View style={[Styles.flexOne, Styles.marginRight8]}>
+                                <Dropdown label={'State*'}
+                                    isV2={true}
+                                    type={'search-state'}
+                                    data={stateData}
+                                    placeholder={'Select'}
+                                    selectedId={stateId}
+                                    searchInput={true}
+                                    selectedName={stateName}
+                                    error={stateError}
+                                    onSelect={(id, status) => _handleDropdown(id, status, 4)} />
+                            </View>
+
+                            <View style={[Styles.flexOne]}>
+                                <Dropdown label={'City*'}
+                                    isV2={true}
+                                    type={'search-city'}
+                                    data={cityData}
+                                    placeholder={'Select'}
+                                    selectedId={cityId}
+                                    searchInput={true}
+                                    selectedName={city}
+                                    disbleClr={true}
+                                    error={cityError}
+                                    onSelect={(id, status) => _handleDropdown(id, status, 5)} />
+                            </View>
+                        </View>
+
+                        <CustomInputV2 id={'pincode'}
+                            label={'Pincode*'}
+                            placeholder={'787878'}
+                            value={pincode}
+                            focusId={focusId}
+                            // editable={isKycComplaint == true ? true : false}
+                            // addressOpacity={isKycComplaint == true ? false : true}
+                            inputRef={pincodeRef}
+                            keyboardType={'numeric'}
+                            placeholderTextColor={COLORS.LIGHT_GREY}
+                            onFocus={() => setFocusId('pincode')}
+                            onEndEditing={() => setFocusId('')}
+                            onSubmitEditing={() => pincodeRef.current?.blur()}
+                            returnKeyType={'done'}
+                            autoCompleteType={'off'}
+                            error={pincodeError}
+                            maxLength={6}
+                            onChangeText={value => {
+                                setPincode(value);
+                            }}
+                        />
                     </View>
                 </ScrollView>
 
-                {/* get started button */}
                 <View style={[Styles.padding16]}>
                     <PrimaryButton label={"Update"}
                         loading={false}

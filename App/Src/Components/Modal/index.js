@@ -48,6 +48,7 @@ import KycStatusCheckModal from "./kyc-status-check";
 import CountriesModal from "./countries";
 import ExternalFundStatus from "./external-fund-status";
 import UpdateNomineeModal from "./update-nominee";
+import IdentityDocument from "./identity-document";
 
 export {
     WelcomeModal, UpdateNomineeModal, AMCFilterModal, FundSortModal, FundMangerModal, SIPDatesModal, OrderStatusModal,
@@ -55,6 +56,6 @@ export {
     , AccountProof, RelationModal, KYCStatusModal, TaxProofModal, VerifyOTPModal, PortfolioModal, ExternalFundOtp, BasketInfoModal,
     CancelSIPModal, CalculateCorpusModal, EditGoalModal, ManageEmailModal, LogoutModal, ImageSelector, DigiLockerModal, HowItWorksModal,
     FirstInvestmentModal, Bank, BankBranch, NRIWarningModal, AccountOpeningModal, FamilyList, RemoveFamMember, KycStatusCheckModal, 
-    CountriesModal, ExternalFundStatus
+    CountriesModal, ExternalFundStatus, IdentityDocument
 }
 

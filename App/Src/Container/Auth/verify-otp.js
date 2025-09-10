@@ -7,7 +7,7 @@
 */
 
 import React, { useState, useEffect, useContext, createRef } from 'react';
-import { KeyboardAvoidingView, ScrollView, View, Text, TouchableOpacity, Linking, Keyboard, Platform } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, View, Text, TouchableOpacity, Linking, Keyboard, Platform, ImageBackground } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from '@react-navigation/native';
 import EncryptedStorage from 'react-native-encrypted-storage';
@@ -16,7 +16,7 @@ import Toast from 'react-native-toast-message';
 // manual import
 import { Service } from '../../../Service';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
-import { AuthBanner, AuthFooterBanner, Statusbar } from '../../Components/Banner';
+import { AuthBannerV2, AuthFooterBanner, Statusbar } from '../../Components/Banner';
 import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
@@ -207,7 +207,7 @@ export default function VerifyOtp(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: COLORS.LAVENDER_MIST }]}
-            edges= {CONSTANTS.edges}>
+            edges={CONSTANTS.edges}>
 
             {/* status bar */}
             <Statusbar />
@@ -216,71 +216,81 @@ export default function VerifyOtp(props) {
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
-                <ScrollView style={[Styles.flexOne]}
-                    keyboardShouldPersistTaps={'always'}
-                    bounces={false}
-                    showsVerticalScrollIndicator={false}
-                    contentContainerStyle={[Styles.flexGrowOne]}
-                    overScrollMode={'never'}>
+                <LinearGradient colors={['#FFFFFF', '#E2E3FF']}
+                    useAngle={true}
+                    angle={0}
+                    style={[Styles.flexOne]}>
 
-                    {/* auth banner */}
-                    <AuthBanner backButton={true}
-                        imageurl={require("../../../Assets/images/authbg2.png")}
-                        title={email != '' ? 'Verify Email' : 'OTP Verification'}
-                        subtitle={email != '' ? 'Enter the 4 digit OTP received on your Email ID' : 'Enter the 4 digit OTP received on your Phone number'}
-                        onPress={_handleNavigation} />
+                    <ImageBackground source={require('../../../Assets/images/login-bg-v2.png')}
+                        style={[Styles.flexOne]}>
 
-                    <View style={[Styles.paddingHorizontal16, Styles.rowCenter]}>
-                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorOnyx]}>
-                            {email != '' ? email : `${countryCode} ${phone}`}
-                        </Text>
+                        <ScrollView style={[Styles.flexOne]}
+                            keyboardShouldPersistTaps={'always'}
+                            bounces={false}
+                            showsVerticalScrollIndicator={false}
+                            contentContainerStyle={[Styles.flexGrowOne]}
+                            overScrollMode={'never'}>
 
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            style={[Styles.marginLeft4]}
-                            onPress={() => _handleNavigation()}>
-                            <Icon name={'edit'}
-                                size={CONSTANTS.Width20}
-                                color={COLORS.BLUE} />
-                        </TouchableOpacity>
-                    </View>
+                            {/* auth banner */}
+                            <AuthBannerV2 backButton={true}
+                                imageurl={require("../../../Assets/images/login-v2.png")}
+                                title={email != '' ? 'Verify Email' : 'OTP Verification'}
+                                subtitle={email != '' ? 'Enter the 4 digit OTP received on your Email ID' : 'Enter the 4 digit OTP received on your Phone number'}
+                                onPress={_handleNavigation} />
 
-                    {/* otp input */}
-                    <View style={[Styles.marginTop16]}>
-                        <OTPInput reference={otpRef}
-                            label={"Enter OTP *"}
-                            error={otpError}
-                            maxLength={4}
-                            pinInvalid={invalidOtp}
-                            onChangeOTP={_handleUpdateOtp} />
-
-                        <View style={[Styles.paddingHorizontal16]}>
-
-                            {/* Resend otp timer */}
-                            <View style={[Styles.rowCenter, Styles.marginBottom24]}>
-                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorBlack]}>
-                                    Didn't get the OTP?{'  '}
+                            <View style={[Styles.paddingHorizontal16, Styles.rowCenter]}>
+                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorOnyx]}>
+                                    {email != '' ? email : `${countryCode} ${phone}`}
                                 </Text>
+
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                    disabled={second != 0}
-                                    onPress={() => _handleResendOtp()} >
-                                    <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorBlue]}>
-                                        Resend{' '}{second > 0 ? <Text style={[Styles.colorMountainMist]}>in {second} {(second > 1) ? 'seconds' : 'second'}</Text> : ''}
-                                    </Text>
+                                    style={[Styles.marginLeft4]}
+                                    onPress={() => _handleNavigation()}>
+                                    <Icon name={'edit'}
+                                        size={CONSTANTS.Width20}
+                                        color={COLORS.BLUE} />
                                 </TouchableOpacity>
                             </View>
 
-                            <PrimaryButton label={"Continue"}
-                                loading={apiLoading}
-                                isDisabled={false}
-                                onPress={() => _handleConfirm()} />
-                        </View>
-                    </View>
+                            {/* otp input */}
+                            <View style={[Styles.marginTop16]}>
+                                <OTPInput reference={otpRef}
+                                    label={"Enter OTP *"}
+                                    error={otpError}
+                                    maxLength={4}
+                                    pinInvalid={invalidOtp}
+                                    onChangeOTP={_handleUpdateOtp} />
 
-                    {/* footer banner */}
-                    <View style={[Styles.marginTop70]}>
-                        <AuthFooterBanner />
-                    </View>
-                </ScrollView>
+                                <View style={[Styles.paddingHorizontal16]}>
+
+                                    {/* Resend otp timer */}
+                                    <View style={[Styles.rowCenter, Styles.marginBottom24]}>
+                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorBlack]}>
+                                            Didn't get the OTP?{'  '}
+                                        </Text>
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            disabled={second != 0}
+                                            onPress={() => _handleResendOtp()} >
+                                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight18, Styles.colorBlue]}>
+                                                Resend{' '}{second > 0 ? <Text style={[Styles.colorMountainMist]}>in {second} {(second > 1) ? 'seconds' : 'second'}</Text> : ''}
+                                            </Text>
+                                        </TouchableOpacity>
+                                    </View>
+
+                                    <PrimaryButton label={"Continue"}
+                                        loading={apiLoading}
+                                        isDisabled={false}
+                                        onPress={() => _handleConfirm()} />
+                                </View>
+                            </View>
+
+                            {/* footer banner */}
+                            <View style={[Styles.marginTop70]}>
+                                <AuthFooterBanner />
+                            </View>
+                        </ScrollView>
+                    </ImageBackground>
+                </LinearGradient>
             </KeyboardAvoidingView>
         </SafeAreaView>
     )

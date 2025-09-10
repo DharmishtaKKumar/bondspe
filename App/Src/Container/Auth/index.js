@@ -16,6 +16,8 @@ import VerifySignupOTP from "./verify-signup-otp";
 import ConfirmPAN from "./confirm-pan";
 import FetchDigiDetails from "./fetch-digi-details";
 import AuthPersonalDetails from "./auth-personal-details";
+import AuthNomineeDetails from "./auth-nominee-details";
+import StartInvestment from "./start-investment";
 
 export { Introduction, signup, verifyOtp, configurePin, login, unlock, forgotPin, VerifySignupOTP, ConfirmPAN,
-    FetchDigiDetails, AuthPersonalDetails }
+    FetchDigiDetails, AuthPersonalDetails, AuthNomineeDetails, StartInvestment }

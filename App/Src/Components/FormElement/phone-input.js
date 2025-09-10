@@ -19,7 +19,7 @@ export default function PhoneTextInput(props) {
     // useState variables
     const [showModal, setShowModal] = useState(false);
     const [countryCode, setCountryCode] = useState(props.countryCode ? props.countryCode : '+91');
-    
+
     useEffect(() => {
         setCountryCode(props.countryCode ? props.countryCode : '+91');
     }, [props.countryCode]);
@@ -49,15 +49,17 @@ export default function PhoneTextInput(props) {
 
             {/* text input label */}
             {(label) &&
-                <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, Styles.paddingBottom8]}
-                    numberOfLines={1}
-                    ellipsizeMode={'tail'}>
-                    {label}
-                </Text>
+                <View style={[props.isV2 && [Styles.marginLeft12, Styles.alignSelfFlexStart, Styles.paddingHorizontal4, { marginBottom: -CONSTANTS.Width8, backgroundColor: COLORS.WHITE, zIndex: 999 }]]}>
+                    <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.colorBlack, Styles.lineHeight24, props.isV2 ? [Styles.fontSize12, Styles.lineHeight15] : [Styles.paddingBottom8]]}
+                        numberOfLines={1}
+                        ellipsizeMode={'tail'}>
+                        {label}
+                    </Text>
+                </View>
             }
 
             {/* text input */}
-            <View style={[Styles.row, Styles.borderWidth1, Styles.height52, Styles.borderRadius12, Styles.paddingHorizontal14, (focusId == id) ? Styles.borderColorBlue : Styles.borderColorGrey]}>
+            <View style={[Styles.row, Styles.borderWidth2, Styles.height52, Styles.borderRadius12, Styles.paddingHorizontal14, (focusId == id) ? Styles.borderColorBlue : Styles.borderColorGrey]}>
 
                 {/* country code */}
                 <View style={[Styles.row, Styles.alignItemsCenter]}>

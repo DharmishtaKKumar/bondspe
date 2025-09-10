@@ -6,7 +6,7 @@
 */
 
 import React, { useState, useEffect, useRef } from 'react';
-import { View,AppState, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform, Linking } from 'react-native';
+import { View, AppState, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform, Linking, ImageBackground, Image } from 'react-native';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import SplashScreen from 'react-native-splash-screen';
@@ -15,9 +15,9 @@ import NetInfo, { useNetInfo } from '@react-native-community/netinfo';
 
 // manual import
 import { Service } from '../../../Service';
-import { AuthBanner, AuthFooterBanner, Statusbar } from '../../Components/Banner';
+import { AuthBanner, AuthBannerV2, AuthFooterBanner, Statusbar } from '../../Components/Banner';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
-import { CustomTextInput, PhoneInput } from '../../Components/FormElement';
+import { CustomInputV2, CustomTextInput, PhoneInput, RadioGroup } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { toastConfig } from "../../../Navigator/route";
 import LinearGradient from 'react-native-linear-gradient';
@@ -32,6 +32,17 @@ const TABS = [
         icon: 'mail',
         label: 'Mail'
     }
+];
+
+const YES_NO = [
+    {
+        id: 1,
+        display_name: 'Yes'
+    },
+    {
+        id: 2,
+        display_name: 'No'
+    },
 ];
 
 export default function Login(props) {
@@ -53,9 +64,10 @@ export default function Login(props) {
     const [email, setEmail] = useState(props.route.params?.email ? props.route.params?.email : '');
     const [emailError, setEmailError] = useState('');
     const [focusId, setFocusId] = useState('');
-    const [apiLoading, setApiLoading] = useState(false); 
+    const [apiLoading, setApiLoading] = useState(false);
     const [appStateVisible, setAppStateVisible] = useState(appState.current);
-    
+    const [NRIInvestor, setNRIInvestor] = useState(2);
+
     // hide splashScreen 
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
@@ -79,14 +91,14 @@ export default function Login(props) {
 
     useEffect(() => {
         const subscription = AppState.addEventListener('change', nextAppState => {
-          appState.current = nextAppState;
-          setAppStateVisible(appState.current);
+            appState.current = nextAppState;
+            setAppStateVisible(appState.current);
         });
-    
+
         return () => {
-          subscription.remove();
+            subscription.remove();
         };
-      }, []);
+    }, []);
 
     // Callback  - check_network_status
     // useEffect(() => {
@@ -103,7 +115,7 @@ export default function Login(props) {
     //     });
     //     return unsubscribe;
     // }, []);
-    
+
 
     // clear phone error and handle get otp
     useEffect(() => {
@@ -217,7 +229,7 @@ export default function Login(props) {
                 }
                 navigation.navigate('verifyotp', params);
             } else {
-             
+
 
                 //  mobile number is not registered on Indexfund, navigate to sigUp flow
                 if (response.status_code == 400 && response?.data?.flow == 'SIGNUP') {
@@ -274,7 +286,7 @@ export default function Login(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: COLORS.LAVENDER_MIST }]}
-            edges= {CONSTANTS.edges}>
+            edges={CONSTANTS.edges}>
 
             {/* status bar */}
             <Statusbar />
@@ -282,37 +294,41 @@ export default function Login(props) {
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
-                <ScrollView style={[Styles.flexOne]}
-                    keyboardShouldPersistTaps={'always'}
-                    bounces={false}
-                    showsVerticalScrollIndicator={false}
-                    contentContainerStyle={[Styles.flexGrowOne]}
-                    overScrollMode={'never'}>
-                    {/* auth banner */}
-                    <AuthBanner type={2}
-                        imageurl={require("../../../Assets/images/login-bg.png")}
-                        title={'Invest with'}
-                        subtitle={'Confidence'} />
+                <LinearGradient colors={['#FFFFFF', '#E2E3FF']}
+                    useAngle={true}
+                    angle={0}
+                    style={[Styles.flexOne]}>
 
-                    <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
-                        <View style={[Styles.rowCenter, Styles.marginBottom16]}>
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorDune]}>
-                                Login or signup with
-                            </Text>
+                    <ImageBackground source={require('../../../Assets/images/login-bg-v2.png')}
+                        style={[Styles.flexOne]}>
 
-                            <LinearGradient colors={['#C4C6C8', '#FFFFFF']}
-                                useAngle={true}
-                                style={[Styles.marginLeft10, Styles.flexOne, Styles.height1]} />
-                        </View>
+                        <ScrollView style={[Styles.flexOne]}
+                            keyboardShouldPersistTaps={'always'}
+                            bounces={false}
+                            showsVerticalScrollIndicator={false}
+                            contentContainerStyle={[Styles.flexGrowOne]}
+                            overScrollMode={'never'}>
+                            {/* auth banner */}
+                            <AuthBannerV2 type={2}
+                                imageurl={require("../../../Assets/images/login-v2.png")}
+                                title={"Let’s Confirm"}
+                                subtitle={'Enter your Aadhaar-linked mobile number and email.'} />
 
-                        {/* phone and email tabs */}
-                        <Tabs />
+                            <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
 
-                        {
-                            tabSelected == 0 ? (
+                                {/* phone and email tabs */}
+                                {/* <Tabs /> */}
 
-                                // phone number
+                                <RadioGroup data={YES_NO}
+                                    type={1}
+                                    wrapperStyle={[Styles.marginBottom16, { paddingHorizontal: 0 }]}
+                                    label={"Are you an NRI Investor *"}
+                                    addMargin={true}
+                                    selectedItem={NRIInvestor}
+                                    onSelectItem={(id, type) => setNRIInvestor(id)} />
+
                                 <PhoneInput id={'phone'}
+                                    isV2={true}
                                     isCountriesDisabled={false}
                                     countryCode={countryCode}
                                     label={'Phone number*'}
@@ -329,8 +345,8 @@ export default function Login(props) {
                                     onSubmitEditing={() => Keyboard.dismiss()}
                                     onChangeCountryCode={_handleCountryCode}
                                     onChangeText={(value) => setPhone(value)} />
-                            ) : (
-                                <CustomTextInput id={'email'}
+
+                                <CustomInputV2 id={'email'}
                                     label={'Email*'}
                                     placeholder={'Enter your email'}
                                     value={email}
@@ -351,34 +367,57 @@ export default function Login(props) {
                                     onChangeText={text => {
                                         setEmail(text?.trim()?.toLowerCase());
                                     }} />
-                            )
-                        }
 
-                        <PrimaryButton label={"Get OTP"}
-                            loading={apiLoading}
-                            isDisabled={false}
-                            onPress={() => _handleGetOtp()} />
+                                <PrimaryButton label={"Get OTP"}
+                                    loading={apiLoading}
+                                    isDisabled={false}
+                                    onPress={() => _handleGetOtp()} />
 
-                        {/* <View style={[Styles.rowCenter, Styles.marginVertical24]}>
-                            <LinearGradient colors={['#FFFFFF', '#C4C6C8']}
-                                useAngle={true}
-                                style={[Styles.marginRight11, Styles.flexOne, Styles.height1]} />
+                                <View style={[Styles.rowCenter, Styles.marginVertical24]}>
+                                    <LinearGradient colors={['#FFFFFF', '#E4E4FF']}
+                                        useAngle={true}
+                                        style={[Styles.marginRight11, Styles.flexOne, Styles.height1]} />
 
-                            <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorDune]}>
-                                Or
-                            </Text>
-                            <LinearGradient colors={['#C4C6C8', '#FFFFFF']}
-                                useAngle={true}
-                                style={[Styles.marginLeft12, Styles.flexOne, Styles.height1]} />
+                                    <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight21, Styles.colorDune]}>
+                                        Or Continue With
+                                    </Text>
+                                    <LinearGradient colors={['#E4E4FF', '#FFFFFF']}
+                                        useAngle={true}
+                                        style={[Styles.marginLeft12, Styles.flexOne, Styles.height1]} />
+                                </View>
+
+                                <View style={[Styles.rowCenter, Styles.marginBottom66]}>
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        style={[Styles.row, Styles.center, Styles.paddingVertical12, Styles.flexTwo, Styles.borderRadius8, Styles.marginRight8, { backgroundColor: '#F6F6FF' }]}>
+                                        <Image source={require('../../../Assets/images/google.png')}
+                                            resizeMode={'contain'}
+                                            style={[Styles.heightWidth24, Styles.marginRight8]} />
+
+                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight15, Styles.colorBlack]}>
+                                            Google
+                                        </Text>
+                                    </TouchableOpacity>
+
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        style={[Styles.row, Styles.center, Styles.paddingVertical12, Styles.flexTwo, Styles.borderRadius8, { backgroundColor: '#F6F6FF' }]}>
+                                        <Image source={require('../../../Assets/images/apple.png')}
+                                            resizeMode={'contain'}
+                                            style={[Styles.heightWidth24, Styles.marginRight8]} />
+
+                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight15, Styles.colorBlack]}>
+                                            Apple
+                                        </Text>
+                                    </TouchableOpacity>
+                                </View>
+                            </View>
+
+                            {/* footer banner */}
+                            {/* <View style={[Styles.marginTop32]}>
+                            <AuthFooterBanner />
                         </View> */}
-
-                    </View>
-
-                    {/* footer banner */}
-                    <View style={[Styles.marginTop32]}>
-                        <AuthFooterBanner />
-                    </View>
-                </ScrollView>
+                        </ScrollView>
+                    </ImageBackground>
+                </LinearGradient>
             </KeyboardAvoidingView>
         </SafeAreaView>
     )

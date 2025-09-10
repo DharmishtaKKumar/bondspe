@@ -7,7 +7,7 @@
 */
 
 import React, { useState, useEffect, useContext, useRef, createRef } from 'react';
-import { KeyboardAvoidingView, ScrollView, View, Keyboard, Platform } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, View, Keyboard, Platform, ImageBackground } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from '@react-navigation/native';
 import EncryptedStorage from 'react-native-encrypted-storage';
@@ -18,11 +18,12 @@ import * as LocalAuthentication from 'expo-local-authentication';
 import { Store } from '../../../Store';
 import { Service } from '../../../Service';
 import { Styles, CONSTANTS, COLORS } from '../../../Theme';
-import { AuthBanner, AuthFooterBanner, Statusbar } from '../../Components/Banner';
+import { AuthBanner, AuthBannerV2, AuthFooterBanner, Statusbar } from '../../Components/Banner';
 import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
 import { _getProfile } from '../../../Helper';
+import LinearGradient from 'react-native-linear-gradient';
 
 export default function ConfigurePin(props) {
 
@@ -236,7 +237,7 @@ export default function ConfigurePin(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: COLORS.LAVENDER_MIST }]}
-            edges= {CONSTANTS.edges}>
+            edges={CONSTANTS.edges}>
 
             {/* status bar */}
             <Statusbar />
@@ -245,55 +246,64 @@ export default function ConfigurePin(props) {
                 enabled={true}
                 style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
-                <ScrollView style={[Styles.flexOne]}
-                    keyboardShouldPersistTaps={'always'}
-                    bounces={false}
-                    showsVerticalScrollIndicator={false}
-                    contentContainerStyle={[Styles.flexGrowOne]}
-                    overScrollMode={'never'}>
+                <LinearGradient colors={['#FFFFFF', '#E2E3FF']}
+                    useAngle={true}
+                    angle={0}
+                    style={[Styles.flexOne]}>
+                    <ImageBackground source={require('../../../Assets/images/login-bg-v2.png')}
+                        style={[Styles.flexOne]}>
 
-                    {/* auth banner */}
-                    <AuthBanner backButton={true}
-                        imageurl={require("../../../Assets/images/authbanner1.png")}
-                        title={flowType == 'RESET' ? 'Setup new PIN' : "Create PIN"}
-                        subtitle={`Set a 4 digit PIN to keep our investments safe & secure`}
-                        onPress={_handleNavigation} />
+                        <ScrollView style={[Styles.flexOne]}
+                            keyboardShouldPersistTaps={'always'}
+                            bounces={false}
+                            showsVerticalScrollIndicator={false}
+                            contentContainerStyle={[Styles.flexGrowOne]}
+                            overScrollMode={'never'}>
 
-                    {/* new pin input */}
-                    <View style={[Styles.marginTop16]}>
-                        <OTPInput label={"Set your pin*"}
-                            error={pinError}
-                            maxLength={4}
-                            // isMultiple={true}
-                            // id={'enter'}
-                            // focusId={focusId}
-                            // reference={pinRef}
-                            // onFocus={_getFocusInput}
-                            onChangeOTP={_handleNewPin} />
-                    </View>
+                            {/* auth banner */}
+                            <AuthBannerV2 backButton={true}
+                                imageurl={require("../../../Assets/images/login-v2.png")}
+                                title={flowType == 'RESET' ? 'Setup new PIN' : "Create Your Security Pin"}
+                                subtitle={`Set your 4 digit pin and get started.`}
+                                onPress={_handleNavigation} />
 
-                    {/* configure pin input */}
-                    <OTPInput label={"Re-enter your pin*"}
-                        // isMultiple={true}
-                        // id={'repeat'}
-                        // focusId={focusId}
-                        // reference={repeatPinRef}
-                        error={confirmPinError}
-                        maxLength={4}
-                        // onFocus={_getFocusInput}
-                        onFocus={focusConfirmPin}
-                        onChangeOTP={_handleConfirmPin} />
+                            {/* new pin input */}
+                            <View style={[Styles.marginTop16]}>
+                                <OTPInput label={"Set your pin*"}
+                                    error={pinError}
+                                    maxLength={4}
+                                    // isMultiple={true}
+                                    // id={'enter'}
+                                    // focusId={focusId}
+                                    // reference={pinRef}
+                                    // onFocus={_getFocusInput}
+                                    onChangeOTP={_handleNewPin} />
+                            </View>
 
-                    {/* Continue button */}
-                    <View style={[Styles.paddingHorizontal16, Styles.marginBottom24]}>
-                        <PrimaryButton label={"Get started"}
-                            loading={apiLoading}
-                            onPress={() => _handleConfirm()} />
-                    </View>
+                            {/* configure pin input */}
+                            <OTPInput label={"Re-enter your pin*"}
+                                // isMultiple={true}
+                                // id={'repeat'}
+                                // focusId={focusId}
+                                // reference={repeatPinRef}
+                                error={confirmPinError}
+                                maxLength={4}
+                                // onFocus={_getFocusInput}
+                                onFocus={focusConfirmPin}
+                                onChangeOTP={_handleConfirmPin} />
 
-                    {/* footer banner */}
-                    <AuthFooterBanner />
-                </ScrollView>
+                            {/* Continue button */}
+                            <View style={[Styles.paddingHorizontal16, Styles.marginBottom24]}>
+                                <PrimaryButton label={"Get started"}
+                                    loading={apiLoading}
+                                    onPress={() => _handleConfirm()} />
+                            </View>
+
+                            {/* footer banner */}
+                            <AuthFooterBanner />
+                        </ScrollView>
+                    </ImageBackground>
+                </LinearGradient>
             </KeyboardAvoidingView>
         </SafeAreaView>
     )

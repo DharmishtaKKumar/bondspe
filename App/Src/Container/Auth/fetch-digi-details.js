@@ -39,7 +39,7 @@ export default function FetchDigiDetails(props) {
 
     // Function - handling prinmary button
     const _handleContinue = () => {
-        // navigation.navigate('authPersonalDetails');
+        navigation.navigate('authNomineeDetails');
     }
 
     // Inline component - card Item
@@ -198,6 +198,19 @@ export default function FetchDigiDetails(props) {
                                         <View style={[Styles.rowCenter, Styles.spaceBetween]}>
                                             <CardItem label={'Annual income'}
                                                 value={'5L above'}
+                                                type={1} />
+                                        </View>
+                                    </View>
+
+                                    {/* personal info */}
+                                    <View style={[Styles.borderWidth2, Styles.padding16, Styles.borderRadius16, { borderColor: COLORS.SKY_BLUE }]}>
+                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}>
+                                            Personal Information
+                                        </Text>
+
+                                        <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop8]}>
+                                            <CardItem label={'Address'}
+                                                value={'123, MG Road, Kochi, Kerala,India,682001'}
                                                 type={1} />
                                         </View>
                                     </View>
