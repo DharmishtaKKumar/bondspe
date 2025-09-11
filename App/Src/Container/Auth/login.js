@@ -1,7 +1,7 @@
 /* File : login.js
  * Description : login screen for the app
  *  Author URI : https://evoqins.com
- * Integrations :@react-navigation/native,react-native-splash-screen,react-native-toast-message,@react-native-community/netinfo
+ * Integrations :@react-navigation/native,react-native-splash-screen,react-native-toast-message,@react-native-community/netinfo, react-native-linear-gradient
  * version : v1.1
 */
 
@@ -12,6 +12,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import SplashScreen from 'react-native-splash-screen';
 import Toast from 'react-native-toast-message';
 import NetInfo, { useNetInfo } from '@react-native-community/netinfo';
+import LinearGradient from 'react-native-linear-gradient';
 
 // manual import
 import { Service } from '../../../Service';
@@ -20,7 +21,6 @@ import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { CustomInputV2, CustomTextInput, PhoneInput, RadioGroup } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { toastConfig } from "../../../Navigator/route";
-import LinearGradient from 'react-native-linear-gradient';
 
 // tabs data
 const TABS = [

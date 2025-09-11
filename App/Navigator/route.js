@@ -32,7 +32,7 @@ import { OrderDetail, OrdersListing } from '../Src/Container/Order';
 import { Profile, AccountSettings, Notification, EditNominee, EditBank } from '../Src/Container/Profile';
 import { ConnectivityError, CreateTicket, ManageBank, ManageFamily, ManageNominee, Refer, Reports, Support } from '../Src/Container/Other';
 import { ExternalFundsModal, Portfolio, Redeem, InvestedMf, InvestedGoal, InvestedBasket } from '../Src/Container/Portfolio';
-import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin, VerifySignupOTP, ConfirmPAN, FetchDigiDetails, AuthPersonalDetails, AuthNomineeDetails, StartInvestment } from '../Src/Container/Auth';
+import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin, VerifySignupOTP, ConfirmPAN, FetchDigiDetails, AuthPersonalDetails, AuthNomineeDetails, StartInvestment, SelectBankAuth, AddBankAuth } from '../Src/Container/Auth';
 import { Store } from '../Store';
 import { COLORS, CONSTANTS, Styles } from '../Theme';
 import DrawerContent from './Drawer/drawer-content';
@@ -180,7 +180,7 @@ export const toastConfig = {
 // Drawer navigation 
 
 function DrawerScreen() {
-     const insets = useSafeAreaInsets();
+    const insets = useSafeAreaInsets();
     return (
         <Drawer.Navigator drawerContent={(props, navigation) => <DrawerContent {...props} />}
             screenOptions={{
@@ -349,6 +349,23 @@ function Login() {
                     options={{
                         headerShown: false,
                         ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='addBankAuth'
+                    component={AddBankAuth}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='selectBankAuth'
+                    component={SelectBankAuth}
+                    options={{
+                        cardStyle: {
+                            backgroundColor: COLORS.MODAL
+                        },
+                        presentation: 'transparentModal',
+                        headerShown: false,
+                        cardOverlayEnabled: false,
+                        ...TransitionPresets.ModalSlideFromBottomIOS
                     }} />
                 <Stack.Screen name='connectivityError'
                     component={ConnectivityError}
@@ -1008,7 +1025,7 @@ export default function App() {
 
         try {
             let response = await Service(get, api, params);
-            console.log('Response :: ',response)
+            console.log('Response :: ', response)
             if (response.status_code == 200) {
                 if (Platform.OS === "android") {
                     if (response.data.android != null && Config.ANDROID_RELEASE_VERSION < response.data.android) {

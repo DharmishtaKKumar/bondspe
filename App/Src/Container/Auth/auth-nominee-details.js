@@ -154,7 +154,10 @@ export default function AuthNomineeDetails(props) {
 
     // API - handling submit
     const _handleSubmit = async () => {
-        navigation.navigate('startInvestment');
+        navigation.navigate('startInvestment', {
+            from: 'NOMINEE',
+            mandate_status: false
+        });
     }
 
     // API - get country data

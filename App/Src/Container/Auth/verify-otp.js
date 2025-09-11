@@ -2,7 +2,7 @@
     File: verify-otp.js
     Description:  verify otp page
     Author URI :  https://evoqins.com
-    Integration: @react-navigation/native,react-native-encrypted-storage,react-native-toast-message
+    Integration: @react-navigation/native,react-native-encrypted-storage,react-native-toast-message, react-native-linear-gradient
     Version: V1.1
 */
 
@@ -12,6 +12,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from '@react-navigation/native';
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Toast from 'react-native-toast-message';
+import LinearGradient from 'react-native-linear-gradient';
 
 // manual import
 import { Service } from '../../../Service';

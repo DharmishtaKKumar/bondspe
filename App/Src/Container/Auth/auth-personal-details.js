@@ -106,6 +106,7 @@ export default function AuthPersonalDetails(props) {
     const [cityError, setCityError] = useState('');
     const [pincode, setPincode] = useState('');
     const [pincodeError, setPincodeError] = useState('');
+    const [differentCorrespondenceAddress, setDifferentCorrespondenceAddress] = useState(false);
 
     useEffect(() => {
         _maxDate(18);
@@ -141,6 +142,10 @@ export default function AuthPersonalDetails(props) {
     useEffect(() => {
         setAddressLine2Error('');
     }, [addressLine2]);
+
+    useEffect(() => {
+        setPincodeError('');
+    }, [pincode]);
 
     // Function handling primary button
     const _updateDetails = async () => {
@@ -505,8 +510,20 @@ export default function AuthPersonalDetails(props) {
                             maxLength={6}
                             onChangeText={value => {
                                 setPincode(value);
-                            }}
-                        />
+                            }} />
+
+                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                            onPress={() => setDifferentCorrespondenceAddress(!differentCorrespondenceAddress)}
+                            style={[Styles.rowCenter, Styles.marginBottom24]}>
+                            <View style={[Styles.width24, Styles.marginRight8]}>
+                                <Icon name={differentCorrespondenceAddress == true ? 'box-check' : 'box-uncheck'}
+                                    size={CONSTANTS.Width24}
+                                    color={COLORS.BLUE} />
+                            </View>
+                            <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsMedium, { color: '#212121CC' }]}>
+                                Have different correspondence addres
+                            </Text>
+                        </TouchableOpacity>
                     </View>
                 </ScrollView>
 

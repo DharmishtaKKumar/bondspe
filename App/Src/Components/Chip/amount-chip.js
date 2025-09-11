@@ -64,8 +64,8 @@ export default function AmountChip(props) {
                     return (
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity} style={[Styles.marginBottom16]}
                             onPress={() => { _handleSelectedAmount(item.amount) }}>
-                            <View style={[Styles.borderWidth2, Styles.borderRadius8, (item.amount == selectedAmt) ? Styles.borderColorBlue : Styles.borderColorLiteLightGrey, Styles.marginRight8]}>
-                                <Text style={[Styles.interMedium, Styles.fontSize14, Styles.lineHeight19, (item.amount == selectedAmt) ? Styles.colorBlue : Styles.colorLiteLightGrey, Styles.paddingHorizontal12, Styles.paddingVertical8]}>
+                            <View style={[Styles.borderWidth2, Styles.borderRadius8, (item.amount == selectedAmt) ? Styles.borderColorBlue : Styles.borderColorLiteLightGrey, Styles.marginRight8, props.chipsViewStyle && props.chipsViewStyle]}>
+                                <Text style={[Styles.interMedium, Styles.fontSize14, Styles.lineHeight19, (item.amount == selectedAmt) ? Styles.colorBlue : Styles.colorLiteLightGrey, Styles.paddingHorizontal12, Styles.paddingVertical8, props.chipsTextStyle && props.chipsTextStyle]}>
                                     ₹{' '}
                                     <Text style={[Styles.poppinsRegular]}>
                                         {_amountInWords(item.amount)}

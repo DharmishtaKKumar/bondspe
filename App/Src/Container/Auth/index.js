@@ -18,6 +18,8 @@ import FetchDigiDetails from "./fetch-digi-details";
 import AuthPersonalDetails from "./auth-personal-details";
 import AuthNomineeDetails from "./auth-nominee-details";
 import StartInvestment from "./start-investment";
+import SelectBankAuth from "./select-bank-auth";
+import AddBankAuth from "./add-bank-auth";
 
 export { Introduction, signup, verifyOtp, configurePin, login, unlock, forgotPin, VerifySignupOTP, ConfirmPAN,
-    FetchDigiDetails, AuthPersonalDetails, AuthNomineeDetails, StartInvestment }
+    FetchDigiDetails, AuthPersonalDetails, AuthNomineeDetails, StartInvestment, SelectBankAuth, AddBankAuth }
