@@ -15,7 +15,7 @@ import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from '../../Components/Header';
 import { PrimaryButton } from '../../Components/Button';
-import { AmountTextInput, CustomInputV2, DatePicker, Dropdown, RadioGroup } from '../../Components/FormElement';
+import { AmountTextInput, CustomInputV2, DatePicker, Dropdown, FileSelector, RadioGroup } from '../../Components/FormElement';
 import { _formatDate } from '../../../Helper';
 import { Store } from '../../../Store';
 import { Service } from '../../../Service';
@@ -69,6 +69,7 @@ export default function AuthPersonalDetails(props) {
     const address1Ref = useRef();
     const address2Ref = useRef();
     const pincodeRef = useRef();
+    const proofNumberRef = useRef();
 
     // useState variables
     const [userGeneralData, setUserGeneralData] = useState([]);
@@ -107,6 +108,15 @@ export default function AuthPersonalDetails(props) {
     const [pincode, setPincode] = useState('');
     const [pincodeError, setPincodeError] = useState('');
     const [differentCorrespondenceAddress, setDifferentCorrespondenceAddress] = useState(false);
+    const [isNRI, setIsNRI] = useState(true);
+    const [addressProofId, setAddressProofId] = useState(null);
+    const [addressProofIdError, setAddressProofIdError] = useState('');
+    const [proofNumber, setProofNumber] = useState('');
+    const [proofNumberError, setProofNumberError] = useState('');
+    const [frontSideDoc, setFrontSideDoc] = useState('');
+    const [frontSideDocError, setFrontSideDocError] = useState('');
+    const [backSideDoc, setBackSideDoc] = useState('');
+    const [backSideDocError, setBackSideDocError] = useState('');
 
     useEffect(() => {
         _maxDate(18);
@@ -147,6 +157,22 @@ export default function AuthPersonalDetails(props) {
         setPincodeError('');
     }, [pincode]);
 
+    useEffect(() => {
+        setAddressProofIdError('');
+    }, [addressProofId]);
+
+    useEffect(() => {
+        setProofNumberError('');
+    }, [proofNumber]);
+
+    useEffect(() => {
+        setFrontSideDocError('')
+    }, [frontSideDoc]);
+
+    useEffect(() => {
+        setBackSideDocError('')
+    }, [backSideDoc]);
+
     // Function handling primary button
     const _updateDetails = async () => {
         navigation.navigate('authNomineeDetails');
@@ -174,6 +200,22 @@ export default function AuthPersonalDetails(props) {
         js_date = _formatDate(js_date);
         let date = new Date(js_date + 'T00:00:00.000Z');
         setMaxDate(date);
+    }
+
+    // handle toast error
+    function _handleToastError(error) {
+        Toast.show({ type: 'failure', text1: error });
+    }
+
+
+    //handling document file input
+    function _handleFileSelect(data, type) {
+        if (type == 1) {
+            setFrontSideDoc(data);
+        }
+        else if (type == 2) {
+            setBackSideDoc(data);
+        }
     }
 
     // handle date
@@ -224,6 +266,9 @@ export default function AuthPersonalDetails(props) {
                 setCityId(id.id);
                 setCity(id.name);
                 setCityError('');
+            } else if (type == 6) {
+                setAddressProofId(data);
+                setAddressProofIdError('');
             }
         }
     }
@@ -524,6 +569,69 @@ export default function AuthPersonalDetails(props) {
                                 Have different correspondence addres
                             </Text>
                         </TouchableOpacity>
+
+                        {
+                            (differentCorrespondenceAddress) && (
+                                <View>
+
+                                </View>
+                            )
+                        }
+
+                        {
+                            (isNRI) && (
+                                <View>
+                                    <Dropdown label={'Address proof*'}
+                                        isV2={true}
+                                        type={'addressProof'}
+                                        data={userGeneralData?.individual_identity_proof}
+                                        selectedId={addressProofId}
+                                        placeholder={'Select'}
+                                        error={addressProofIdError}
+                                        onSelect={(id, status) => _handleDropdown(id, status, 6)} />
+
+                                    <CustomInputV2 id={'proof_number'}
+                                        label={'Proof Number*'}
+                                        placeholder={'123456789'}
+                                        value={proofNumber}
+                                        focusId={focusId}
+                                        inputRef={proofNumberRef}
+                                        keyboardType={'numeric'}
+                                        placeholderTextColor={COLORS.LIGHT_GREY}
+                                        onFocus={() => setFocusId('proof_number')}
+                                        onEndEditing={() => setFocusId('')}
+                                        onSubmitEditing={() => proofNumberRef.current?.blur()}
+                                        returnKeyType={'done'}
+                                        autoCompleteType={'off'}
+                                        error={proofNumberError}
+                                        onChangeText={value => {
+                                            setProofNumber(value);
+                                        }} />
+
+                                    <FileSelector label={"Upload front side*(max. 5mb)"}
+                                        isV2={true}
+                                        type={1}
+                                        fileName={frontSideDoc}
+                                        docType={'image'}
+                                        error={frontSideDocError}
+                                        wrapperStyle={[{paddingHorizontal: 0}]}
+                                        onRemoveDoc={() => setFrontSideDoc('')}
+                                        onToastError={_handleToastError}
+                                        onSelect={_handleFileSelect} />
+
+                                    <FileSelector label={"Upload back side*(max. 5mb)"}
+                                        isV2={true}
+                                        type={2}
+                                        fileName={backSideDoc}
+                                        docType={'image'}
+                                        error={backSideDocError}
+                                        wrapperStyle={[{paddingHorizontal: 0}]}
+                                        onRemoveDoc={() => setBackSideDoc('')}
+                                        onToastError={_handleToastError}
+                                        onSelect={_handleFileSelect} />
+                                </View>
+                            )
+                        }
                     </View>
                 </ScrollView>
 

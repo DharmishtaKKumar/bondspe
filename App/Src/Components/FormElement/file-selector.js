@@ -243,17 +243,17 @@ function FileSelector(props) {
     }
 
     return (
-        <View style={[Styles.paddingHorizontal16]}>
+        <View style={[Styles.paddingHorizontal16, props.wrapperStyle && props.wrapperStyle]}>
             {
                 props.label &&
-                <View style={[Styles.marginBottom8]}>
-                    <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight24, Styles.colorBlack]}>
+                <View style={[props.isV2 ? [Styles.marginLeft12, Styles.alignSelfFlexStart, Styles.paddingHorizontal4, { marginBottom: -CONSTANTS.Width8, backgroundColor: COLORS.WHITE, zIndex: 999 }] : [Styles.marginBottom8]]}>
+                    <Text style={[Styles.poppinsMedium, Styles.colorBlack, props.isV2 ? [Styles.fontSize12, Styles.lineHeight15] : [Styles.fontSize14, Styles.lineHeight24]]}>
                         {props.label}
                     </Text>
                 </View>
             }
 
-            <View style={[Styles.height48, Styles.row, Styles.alignItemsCenter, Styles.borderRadius12, Styles.paddingHorizontal16, Styles.backgroundColorDarkGrey]}>
+            <View style={[Styles.row, Styles.alignItemsCenter, Styles.borderRadius12, props.isV2 ? [Styles.borderWidth2, Styles.borderColorLiteLightGrey, Styles.height52] : [Styles.paddingHorizontal16, Styles.backgroundColorDarkGrey, Styles.height48]]}>
                 {
                     (fileLoading) ?
                         <View style={[Styles.flexOne, Styles.center]}>
