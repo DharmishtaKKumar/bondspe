@@ -53,7 +53,14 @@ export default function ConfirmPAN(props) {
 
     // Function handling primary button
     const _confirmPAN = async () => {
-        navigation.navigate('fetchDigiDetails');
+        let is_nri = true;
+        if (is_nri) {
+            navigation.navigate('authPersonalDetails', {
+                is_nri: true
+            });
+        } else {
+            navigation.navigate('fetchDigiDetails');
+        }
     }
 
     return (

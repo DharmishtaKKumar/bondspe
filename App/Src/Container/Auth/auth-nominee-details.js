@@ -109,6 +109,7 @@ export default function AuthNomineeDetails(props) {
     const [saveData, setSaveData] = useState(false);
     const [countryData, setCountryData] = useState([]);
     const [stateData, setStateData] = useState([]);
+    const [isNRI, setIsNRI] = useState(true);
 
     useEffect(() => {
         if (optInNominee === 1) {
@@ -154,10 +155,14 @@ export default function AuthNomineeDetails(props) {
 
     // API - handling submit
     const _handleSubmit = async () => {
-        navigation.navigate('startInvestment', {
-            from: 'NOMINEE',
-            mandate_status: false
-        });
+        if (isNRI) {
+            navigation.navigate('authESignDocuments');
+        } else {
+            navigation.navigate('startInvestment', {
+                from: 'NOMINEE',
+                mandate_status: false
+            });
+        }
     }
 
     // API - get country data
@@ -219,8 +224,8 @@ export default function AuthNomineeDetails(props) {
 
                     {/* step bar */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop4, Styles.marginBottom16]}>
-                        <KYCStepProgressCard totalStep={2}
-                            currentStep={2} />
+                        <KYCStepProgressCard totalStep={isNRI ? 4 : 2}
+                            currentStep={isNRI ? 3 : 2} />
                     </View>
 
                     <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.marginHorizontal16, Styles.padding8, Styles.backgroundColorLightOrange, Styles.borderRadius16, Styles.marginBottom16]}>

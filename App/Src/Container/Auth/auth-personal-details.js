@@ -70,6 +70,9 @@ export default function AuthPersonalDetails(props) {
     const address2Ref = useRef();
     const pincodeRef = useRef();
     const proofNumberRef = useRef();
+    const corresAddressLine1Ref = useRef();
+    const corresAddressLine2Ref = useRef();
+    const corresPinCodeRef = useRef();
 
     // useState variables
     const [userGeneralData, setUserGeneralData] = useState([]);
@@ -117,6 +120,23 @@ export default function AuthPersonalDetails(props) {
     const [frontSideDocError, setFrontSideDocError] = useState('');
     const [backSideDoc, setBackSideDoc] = useState('');
     const [backSideDocError, setBackSideDocError] = useState('');
+
+    const [corresCountrId, setCorresCountrId] = useState(251);
+    const [corresCountryIdError, setCorresCountryIdError] = useState('');
+    const [corresAddressLine1, setCorresAddressLine1] = useState('');
+    const [corresAddressLine1Error, setCorresAddressLine1Error] = useState('');
+    const [corresAddressLine2, setCorresAddressLine2] = useState('');
+    const [corresAddressLine2Error, setCorresAddressLine2Error] = useState('');
+    const [corresStateData, setCorresStateData] = useState([]);
+    const [corresStateId, setCorresStateId] = useState(null);
+    const [corresStateName, setCorresStateName] = useState('');
+    const [corresStateError, setCorresStateError] = useState('');
+    const [corresCityData, setCorresCityData] = useState([]);
+    const [corresCityId, setCorresCityId] = useState(null);
+    const [corresCityName, setCorresCityName] = useState('');
+    const [corresCityError, setCorresCityError] = useState('');
+    const [corresPinCode, setCorresPinCode] = useState('');
+    const [corresPinCodeError, setCorresPinCodeError] = useState('');
 
     useEffect(() => {
         _maxDate(18);
@@ -173,9 +193,37 @@ export default function AuthPersonalDetails(props) {
         setBackSideDocError('')
     }, [backSideDoc]);
 
+    useEffect(() => {
+        setCorresCountryIdError('');
+    }, [countryId]);
+
+    useEffect(() => {
+        setCorresAddressLine1Error('');
+    }, [corresAddressLine1]);
+
+    useEffect(() => {
+        setCorresAddressLine2Error('');
+    }, [corresAddressLine2]);
+
+    useEffect(() => {
+        setCorresStateError('');
+    }, [corresStateId, corresStateName]);
+
+    useEffect(() => {
+        setCorresCityError('');
+    }, [corresCityId, corresCityName]);
+
+    useEffect(() => {
+        setCorresPinCodeError('');
+    }, [corresPinCode]);
+
     // Function handling primary button
     const _updateDetails = async () => {
-        navigation.navigate('authNomineeDetails');
+        if (isNRI) {
+            navigation.navigate('authAttachDocuments');
+        } else {
+            navigation.navigate('authNomineeDetails');
+        }
     }
 
     // get age
@@ -257,7 +305,7 @@ export default function AuthPersonalDetails(props) {
                 setCountryId(id);
             } else if (type == 4) {
                 if (id.id !== stateId) {
-                    _getCityList(id.id);
+                    _getCityList(id.id, 1);
                 }
                 setStateId(id.id);
                 setStateName(id.name);
@@ -269,6 +317,19 @@ export default function AuthPersonalDetails(props) {
             } else if (type == 6) {
                 setAddressProofId(data);
                 setAddressProofIdError('');
+            } else if (type == 7) {
+                setCorresCountrId(data);
+            } else if (type == 8) {
+                if (id.id !== corresStateId) {
+                    _getCityList(id.id, 2);
+                }
+                setCorresStateId(id.id);
+                setCorresStateName(id.name);
+                setCorresStateError('');
+            } else if (type == 9) {
+                setCorresCityId(id.id);
+                setCorresCityName(id.name);
+                setCorresCityError('');
             }
         }
     }
@@ -302,7 +363,11 @@ export default function AuthPersonalDetails(props) {
             let response = await Service(is_get, api, params);
 
             if (response.status_code == 200) {
-                setCityData(response.data);
+                if (type == 1) {
+                    setCityData(response.data);
+                } else {
+                    setCorresCityData(response.data);
+                }
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
@@ -332,7 +397,7 @@ export default function AuthPersonalDetails(props) {
 
                     {/* step bar */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginBottom16]}>
-                        <KYCStepProgressCard totalStep={2}
+                        <KYCStepProgressCard totalStep={isNRI ? 4 : 2}
                             currentStep={1} />
                     </View>
 
@@ -573,7 +638,100 @@ export default function AuthPersonalDetails(props) {
                         {
                             (differentCorrespondenceAddress) && (
                                 <View>
+                                    <Dropdown label={'Country*'}
+                                        isV2={true}
+                                        type={'country'}
+                                        data={countryData}
+                                        selectedId={corresCountrId}
+                                        placeholder={'Select'}
+                                        error={corresCountryIdError}
+                                        onSelect={(id, status) => _handleDropdown(id, status, 7)} />
 
+                                    <CustomInputV2 id={'corres_address_line1'}
+                                        label={'Address line 1*'}
+                                        placeholder={'202, Apts, Jawahar Road.....'}
+                                        value={corresAddressLine1}
+                                        autoCapitalize='words'
+                                        focusId={focusId}
+                                        inputRef={corresAddressLine1Ref}
+                                        placeholderTextColor={COLORS.LIGHT_GREY}
+                                        onFocus={() => setFocusId('corres_address_line1')}
+                                        onEndEditing={() => setFocusId('')}
+                                        onSubmitEditing={() => corresAddressLine2Ref?.current?.focus()}
+                                        returnKeyType={'next'}
+                                        autoCompleteType={'off'}
+                                        error={corresAddressLine1Error}
+                                        maxLength={null}
+                                        onChangeText={value => {
+                                            setCorresAddressLine1(value);
+                                        }} />
+
+                                    <CustomInputV2 id={'corres_address_line2'}
+                                        label={'Address line 2*'}
+                                        placeholder={'202, Apts, Jawahar Road.....'}
+                                        value={corresAddressLine2}
+                                        autoCapitalize='words'
+                                        focusId={focusId}
+                                        inputRef={corresAddressLine2Ref}
+                                        placeholderTextColor={COLORS.LIGHT_GREY}
+                                        onFocus={() => setFocusId('corres_address_line2')}
+                                        onEndEditing={() => setFocusId('')}
+                                        onSubmitEditing={() => corresAddressLine2Ref?.current?.blur()}
+                                        returnKeyType={'next'}
+                                        autoCompleteType={'off'}
+                                        error={corresAddressLine2Error}
+                                        maxLength={null}
+                                        onChangeText={value => {
+                                            setCorresAddressLine2(value);
+                                        }} />
+
+                                    <View style={[Styles.rowCenter]}>
+                                        <View style={[Styles.flexOne, Styles.marginRight8]}>
+                                            <Dropdown label={'State*'}
+                                                isV2={true}
+                                                type={'search-state'}
+                                                data={corresStateData}
+                                                placeholder={'Select'}
+                                                selectedId={corresStateId}
+                                                searchInput={true}
+                                                selectedName={corresStateName}
+                                                error={corresStateError}
+                                                onSelect={(id, status) => _handleDropdown(id, status, 8)} />
+                                        </View>
+
+                                        <View style={[Styles.flexOne]}>
+                                            <Dropdown label={'City*'}
+                                                isV2={true}
+                                                type={'search-city'}
+                                                data={corresCityData}
+                                                placeholder={'Select'}
+                                                selectedId={corresCityId}
+                                                searchInput={true}
+                                                selectedName={corresCityName}
+                                                disbleClr={true}
+                                                error={corresCityError}
+                                                onSelect={(id, status) => _handleDropdown(id, status, 9)} />
+                                        </View>
+                                    </View>
+
+                                    <CustomInputV2 id={'corres_pincode'}
+                                        label={'Pincode*'}
+                                        placeholder={'787878'}
+                                        value={corresPinCode}
+                                        focusId={focusId}
+                                        inputRef={corresPinCodeRef}
+                                        keyboardType={'numeric'}
+                                        placeholderTextColor={COLORS.LIGHT_GREY}
+                                        onFocus={() => setFocusId('corres_pincode')}
+                                        onEndEditing={() => setFocusId('')}
+                                        onSubmitEditing={() => corresPinCodeRef.current?.blur()}
+                                        returnKeyType={'done'}
+                                        autoCompleteType={'off'}
+                                        error={corresPinCodeError}
+                                        maxLength={6}
+                                        onChangeText={value => {
+                                            setCorresPinCode(value);
+                                        }} />
                                 </View>
                             )
                         }
@@ -614,7 +772,7 @@ export default function AuthPersonalDetails(props) {
                                         fileName={frontSideDoc}
                                         docType={'image'}
                                         error={frontSideDocError}
-                                        wrapperStyle={[{paddingHorizontal: 0}]}
+                                        wrapperStyle={[{ paddingHorizontal: 0 }]}
                                         onRemoveDoc={() => setFrontSideDoc('')}
                                         onToastError={_handleToastError}
                                         onSelect={_handleFileSelect} />
@@ -625,7 +783,7 @@ export default function AuthPersonalDetails(props) {
                                         fileName={backSideDoc}
                                         docType={'image'}
                                         error={backSideDocError}
-                                        wrapperStyle={[{paddingHorizontal: 0}]}
+                                        wrapperStyle={[{ paddingHorizontal: 0 }]}
                                         onRemoveDoc={() => setBackSideDoc('')}
                                         onToastError={_handleToastError}
                                         onSelect={_handleFileSelect} />
@@ -636,7 +794,7 @@ export default function AuthPersonalDetails(props) {
                 </ScrollView>
 
                 <View style={[Styles.padding16]}>
-                    <PrimaryButton label={"Update"}
+                    <PrimaryButton label={isNRI ? 'Save & Continue' : "Update"}
                         loading={false}
                         btnStyle={[Styles.borderRadius10]}
                         onPress={() => _updateDetails()} />
