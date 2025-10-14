@@ -15,22 +15,26 @@ import { COLORS, CONSTANTS, Styles } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from '../../Components/Header';
 import { PrimaryButton } from '../../Components/Button';
+import { Service } from '../../../Service';
 
 export default function FetchDigiDetails(props) {
 
     // navigation variables
     const navigation = useNavigation();
+    const isFocused = useIsFocused();
 
     // useState variables
+    const [accessToken, setAccessToken] = useState(props.route.params?.access_token);
     const [UIStatus, setUIStatus] = useState(1);
+    const [apiLoading, setApiLoading] = useState(false);
 
-    // Function handling primary button
-    const _fetchDetails = async () => {
-        setUIStatus(2);
-        setTimeout(() => {
-            setUIStatus(3);
-        }, 3000);
-    }
+    useEffect(() => {
+        if (isFocused) {
+            if (props.route.params?.status == true) {
+                _getFetchedDetails();
+            }
+        }
+    }, [isFocused]);
 
     // Function - udpating details
     const _updateDetails = () => {
@@ -40,6 +44,41 @@ export default function FetchDigiDetails(props) {
     // Function - handling prinmary button
     const _handleContinue = () => {
         navigation.navigate('authNomineeDetails');
+    }
+
+    // API - initiating digilocker session
+    const _fetchDetails = async () => {
+        setApiLoading(true);
+        let is_get = true;
+        let api = "kyc/digilocker-session";
+        let params = null
+
+        try {
+            let response = await Service(is_get, api, params, accessToken);
+            console.log(api, 'response |', response);
+
+            if (response.status_code == 200) {
+                navigation.navigate('webview', { url: response.data?.authorizationUrl, type: 6 });
+                // if (response.data.status == 'SUCCESSFUL') {
+                //     Toast.show({ type: 'success', text1: response.message });
+                // } else {
+                //     navigation.navigate('webview', { url: response.data.redirect_url, type: 5 });
+                // }
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setApiLoading(false);
+        } catch (error) {
+            // console.log('api error', error)
+        }
+        // setUIStatus(2);
+        // setTimeout(() => {
+        //     setUIStatus(3);
+        // }, 3000);
+    }
+
+    const _getFetchedDetails = async () => {
+        //
     }
 
     // Inline component - card Item
@@ -111,7 +150,7 @@ export default function FetchDigiDetails(props) {
                                 </View>
 
                                 <PrimaryButton label={"Fetch Details"}
-                                    loading={false}
+                                    loading={apiLoading}
                                     btnStyle={[Styles.borderRadius10]}
                                     onPress={() => _fetchDetails()} />
                             </View>

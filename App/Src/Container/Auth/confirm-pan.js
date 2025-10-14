@@ -107,11 +107,9 @@ export default function ConfirmPAN(props) {
                 console.log(api, 'response |', response, params);
 
                 if (response.status_code == 200) {
-                    if (response.data?.non_kyc_nri == false) {
-                        navigation.navigate('fetchDigiDetails');
-                    } else {
-                        navigation.navigate('authPersonalDetails');
-                    }
+                    navigation.navigate('fetchDigiDetails', {
+                        access_token: accessToken
+                    });
                 } else {
                     Toast.show({ type: 'failure', text1: response.message });
                 }

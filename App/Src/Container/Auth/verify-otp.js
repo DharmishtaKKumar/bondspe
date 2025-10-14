@@ -21,6 +21,7 @@ import { AuthBannerV2, AuthFooterBanner, Statusbar } from '../../Components/Bann
 import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
+import { _getSignupProgress } from '../../../Helper';
 
 export default function VerifyOtp(props) {
 
@@ -159,16 +160,36 @@ export default function VerifyOtp(props) {
                 let refresh_token = response.data.refresh_token;
                 try {
 
-                    if (response.data.is_auth_configured == true && flowType == 'LOGIN') {
-                        //  Block to handle log-in flow to unlock
+                    if (response.data?.signup_progress_text == 'ACCOUNT_CREATED') {
+                        if (response.data?.is_auth_configured == true) {
+                            // sip creation page
+                        } else {
+                            // pin setup page
+                        }
+                    } else if (response.data?.signup_progress_text == 'INVESTED') {
                         await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
                         unlock();
+                    } else if (response.data?.signup_progress_text == 'KYC_SUBMITTED') {
+                        // show kyc submitted modal
                     } else {
-                        // Block to handle sign-up flow to complete KYC
+                        let sam = await _getSignupProgress(response.data?.access_token);
+                        console.log('sam |', sam);
+                        
                         navigation.replace('confirmPan', {
                             access_token: response.data?.access_token
                         });
-                    };
+                    }
+
+                    // if (response.data.is_auth_configured == true && flowType == 'LOGIN') {
+                    //     //  Block to handle log-in flow to unlock
+                    //     await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
+                    //     unlock();
+                    // } else {
+                    //     // Block to handle sign-up flow to complete KYC
+                    //     navigation.replace('confirmPan', {
+                    //         access_token: response.data?.access_token
+                    //     });
+                    // };
                     setApiLoading(false);
                 } catch (err) {
                     Toast.show({ type: 'failure', text1: err });

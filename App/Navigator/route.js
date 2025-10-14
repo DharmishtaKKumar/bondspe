@@ -385,6 +385,12 @@ function Login() {
                         headerShown: false,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
+                <Stack.Screen name='webview'
+                    component={Webview}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
                 <Stack.Screen name='connectivityError'
                     component={ConnectivityError}
                     options={{
