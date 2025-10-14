@@ -22,7 +22,8 @@ import SelectBankAuth from "./select-bank-auth";
 import AddBankAuth from "./add-bank-auth";
 import AuthAttachDocuments from "./auth-attach-documents";
 import AuthESignDocuments from "./auth-e-sign-documents";
+import InitialInvestOptions from "./initial-invest-options";
 
 export { Introduction, signup, verifyOtp, configurePin, login, unlock, forgotPin, VerifySignupOTP, ConfirmPAN,
     FetchDigiDetails, AuthPersonalDetails, AuthNomineeDetails, StartInvestment, SelectBankAuth, AddBankAuth,
-    AuthAttachDocuments, AuthESignDocuments }
+    AuthAttachDocuments, AuthESignDocuments, InitialInvestOptions }

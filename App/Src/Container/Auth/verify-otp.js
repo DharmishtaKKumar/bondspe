@@ -41,8 +41,9 @@ export default function VerifyOtp(props) {
     const [second, setSecond] = useState(30);
     const [flowType, setFlowType] = useState(props.route.params?.flow);
     const [countryCode, setCountryCode] = useState(props.route.params?.country_code ? props.route.params?.country_code : '');
-    const [phone, setPhone] = useState(props.route.params?.phone ? props.route.params?.phone : '');
+    const [phone, setPhone] = useState(props.route.params?.phone_number ? props.route.params?.phone_number : '');
     const [email, setEmail] = useState(props.route.params?.email ? props.route.params?.email : '');
+    const [isNRIInvestor, setIsNRIInvestor] = useState(props.route.params.is_nri ? props.route.params.is_nri : false);
 
     // useEffect(() => {
     //     const unsubscribe = navigation.addListener('focus', () => {
@@ -115,20 +116,15 @@ export default function VerifyOtp(props) {
     // API -  handle resend otp
     async function _handleResendOtp() {
         let is_get = false;
-        let api = 'auth/get-login-otp';
+        let api = 'auth/get-signin-otp';
         let token = null;
         let params = {
-            auth_type: email != '' ? 'EMAIL' : 'MOBILE',
-            type: flowType
+            type: null,
+            country_code: countryCode,
+            phone_number: phone,
+            email: email,
+            is_nri: isNRIInvestor,
         };
-
-        if (email != '') {
-            params.email = email;
-        } else {
-            params.country_code = countryCode;
-            params.phone_number = phone
-        }
-
         try {
             setSecond(30);
             let response = await Service(is_get, api, params, token);
@@ -148,25 +144,13 @@ export default function VerifyOtp(props) {
         let api = 'auth/verify-otp';
         let token = null;
         let params = {
-            type: flowType
+            type: flowType,
+            email: email,
+            email_otp: otp,
+            country_code: countryCode,
+            phone_number: phone,
+            phone_otp: otp
         };
-
-        if (flowType == 'LOGIN' || flowType == 'RESET') {
-            if (email != '') {                                      // => user came with email ID
-                params.email = email;
-                params.email_otp = otp;
-            } else {                                                // => user came with phone number
-                params.country_code = countryCode;
-                params.phone_number = phone;
-                params.phone_otp = otp;
-            }
-        } else {                                                    // => signup flow (we wont come into this block as we are using separate screen for signup verification)
-            params.country_code = countryCode;
-            params.phone_number = phone;
-            params.phone_otp = otp;
-            params.email = email;
-            params.email_otp = otp;
-        }
 
         try {
             let response = await Service(get, api, params, token);
@@ -180,11 +164,9 @@ export default function VerifyOtp(props) {
                         await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
                         unlock();
                     } else {
-                        // Block to handle sign-up flow to set the PIN
-                        navigation.replace('configurePin', {
-                            token: refresh_token,
-                            phone: phone,
-                            flow: flowType
+                        // Block to handle sign-up flow to complete KYC
+                        navigation.replace('confirmPan', {
+                            access_token: response.data?.access_token
                         });
                     };
                     setApiLoading(false);

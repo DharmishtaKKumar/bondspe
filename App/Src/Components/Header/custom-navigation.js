@@ -21,7 +21,7 @@ export default function CustomHeader(props) {
 
     // navigation for notification
     function _handleNavigation() {
-        navigation.goBack();
+        props.onBack ? props.onBack() : navigation.goBack();
     }
 
     return (

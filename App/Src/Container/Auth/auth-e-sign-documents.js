@@ -60,7 +60,7 @@ export default function AuthESignDocuments(props) {
 
     // API - saving documents
     const _handlePrimaryButton = async () => {
-        //
+        navigation.navigate('initialInvestmentOptions');
     }
 
     return (

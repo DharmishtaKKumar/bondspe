@@ -142,8 +142,6 @@ export default function Login(props) {
 
     // handle get otp
     const _handleGetOtp = () => {
-        navigation.navigate('confirmPan');
-        return;
         setFocusId('');
         let valid = _validate();
         if (valid == true) {
@@ -171,26 +169,25 @@ export default function Login(props) {
 
     // validate 
     function _validate() {
-        if (tabSelected == 0) {
-            if (!phone) {
-                phoneRef.current.focus();
-                setPhoneError('Please enter a valid phone number');
-                return false;
-            } else if (countryCode == '+91' && phone.length != 10) {
-                phoneRef.current.focus();
-                setPhoneError('Phone number can only be ten digits');
-                return false;
-            }
-        } else {
-            if (!email) {
-                setEmailError('Please provide your email id');
-                emailRef.current.focus();
-                return false;
-            } else if (!/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/.test(email)) {
-                setEmailError('Please enter a valid email id');
-                emailRef.current.focus();
-                return false;
-            }
+        if (!phone) {
+            phoneRef.current.focus();
+            setPhoneError('Please enter a valid phone number');
+            return false;
+        }
+        if (countryCode == '+91' && phone.length != 10) {
+            phoneRef.current.focus();
+            setPhoneError('Phone number can only be ten digits');
+            return false;
+        }
+        if (!email) {
+            setEmailError('Please provide your email id');
+            emailRef.current.focus();
+            return false;
+        }
+        if (!/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/.test(email)) {
+            setEmailError('Please enter a valid email id');
+            emailRef.current.focus();
+            return false;
         }
         return true;
     };
@@ -198,44 +195,30 @@ export default function Login(props) {
     // API - auth login
     async function _login() {
         let get = false;
-        let api = 'auth/get-login-otp';
+        let api = 'auth/get-signin-otp';
         let token = null;
         let params = {
-            auth_type: tabSelected == 0 ? 'MOBILE' : 'EMAIL',
-            type: 'LOGIN'
+            type: null,
+            country_code: countryCode,
+            phone_number: phone,
+            email: email,
+            is_nri: NRIInvestor == 1 ? true : false
         };
-
-        if (tabSelected == 0) {
-            params.country_code = countryCode;
-            params.phone_number = phone
-        } else {
-            params.email = email;
-        }
 
         try {
             let response = await Service(get, api, params, token, true);
             console.log(api, 'response |', response, params);
 
             if (response.status_code == 200) {
-                let params = { flow: 'LOGIN' };
-                if (tabSelected == 0) {
-                    params.country_code = countryCode;
-                    params.phone = phone;
-                    params.email = '';
-                } else {
-                    params.country_code = '';
-                    params.phone = '';
-                    params.email = email;
-                }
+
+                // mobile number is not registered on Indexfund, navigate to sigUp flow
+                params.flow = 'SIGNUP';
                 navigation.navigate('verifyotp', params);
             } else {
-
-
-                //  mobile number is not registered on Indexfund, navigate to sigUp flow
-                if (response.status_code == 400 && response?.data?.flow == 'SIGNUP') {
-                    navigation.navigate('signup', { country_code: countryCode, phone: phone, email: email, type: 'loginflow' });
-                };
-                if (response.status_code = 400) {
+                if (response.status_code == 400 && response?.data?.flow == 'LOGIN') {
+                    params.flow = 'LOGIN';
+                    navigation.navigate('verifyotp', params);
+                } else if (response.status_code = 400) {
                     Toast.show({ type: 'failure', text1: response.message });
                 };
             };
@@ -338,11 +321,11 @@ export default function Login(props) {
                                     editable={true}
                                     inputRef={phoneRef}
                                     error={phoneError}
-                                    returnKeyType={'done'}
+                                    returnKeyType={'next'}
                                     keyboardType={'number-pad'}
                                     onFocus={() => _onFocusAnimation('phone')}
                                     onBlur={() => _onBlurAnimation()}
-                                    onSubmitEditing={() => Keyboard.dismiss()}
+                                    onSubmitEditing={() => emailRef.current?.focus()}
                                     onChangeCountryCode={_handleCountryCode}
                                     onChangeText={(value) => setPhone(value)} />
 

@@ -1,0 +1,244 @@
+/*
+    File: initial-invest-options.js
+    Description: initial invest options screen
+    Author URL: https://evoqins.com
+    Integration: react-native-toast-message
+    Version:V1.1
+*/
+
+import React, { useState, useRef, Fragment, useEffect, memo } from 'react';
+import { View, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text, Platform, Image, FlatList } from 'react-native';
+import { SafeAreaView } from "react-native-safe-area-context";
+import { useNavigation } from "@react-navigation/native";
+import Toast from 'react-native-toast-message';
+import { Chart, VerticalAxis, HorizontalAxis, Line, Area } from 'react-native-responsive-linechart';
+
+//manual imports
+import { Service } from '../../../Service';
+import { Styles, CONSTANTS, COLORS } from '../../../Theme';
+import { Statusbar } from '../../Components/Banner';
+import { CustomHeader } from "../../Components/Header";
+
+const OPTIONS = [
+    {
+        id: 1,
+        image: require('../../../Assets/images/gold-silver.png'),
+        name: 'Gold & Silver',
+        avg_returns: 8,
+        fund_chart_data: [{ x: -2, y: 15 }, { x: -1, y: 10 }, { x: 0, y: 12 }, { x: 5, y: 8 }, { x: 6, y: 12 }, { x: 7, y: 14 }, { x: 8, y: 12 }, { x: 9, y: 13.5 }, { x: 10, y: 18 }],
+        benchmark_chart_data: [{ x: -2, y: 6 }, { x: -1, y: 8 }, { x: 0, y: 8 }, { x: 5, y: 8 }, { x: 6, y: 10 }, { x: 7, y: 10 }, { x: 8, y: 12 }, { x: 9, y: 13.5 }, { x: 10, y: 15 }]
+    },
+    {
+        id: 2,
+        image: require('../../../Assets/images/debt.png'),
+        name: 'Debt',
+        avg_returns: 5,
+        fund_chart_data: [{ x: -2, y: 15 }, { x: -1, y: 10 }, { x: 0, y: 12 }, { x: 5, y: 8 }, { x: 6, y: 12 }, { x: 7, y: 14 }, { x: 8, y: 12 }, { x: 9, y: 13.5 }, { x: 10, y: 18 }],
+        benchmark_chart_data: [{ x: -2, y: 6 }, { x: -1, y: 8 }, { x: 0, y: 8 }, { x: 5, y: 8 }, { x: 6, y: 10 }, { x: 7, y: 10 }, { x: 8, y: 12 }, { x: 9, y: 13.5 }, { x: 10, y: 15 }]
+    },
+    {
+        id: 3,
+        image: require('../../../Assets/images/equity.png'),
+        name: 'Equity',
+        avg_returns: 8,
+        fund_chart_data: [{ x: -2, y: 15 }, { x: -1, y: 10 }, { x: 0, y: 12 }, { x: 5, y: 8 }, { x: 6, y: 12 }, { x: 7, y: 14 }, { x: 8, y: 12 }, { x: 9, y: 13.5 }, { x: 10, y: 18 }],
+        benchmark_chart_data: [{ x: -2, y: 6 }, { x: -1, y: 8 }, { x: 0, y: 8 }, { x: 5, y: 8 }, { x: 6, y: 10 }, { x: 7, y: 10 }, { x: 8, y: 12 }, { x: 9, y: 13.5 }, { x: 10, y: 15 }]
+    },
+    {
+        id: 4,
+        image: require('../../../Assets/images/bonds.png'),
+        name: 'Bonds',
+        avg_returns: 8,
+        fund_chart_data: [{ x: -2, y: 15 }, { x: -1, y: 10 }, { x: 0, y: 12 }, { x: 5, y: 8 }, { x: 6, y: 12 }, { x: 7, y: 14 }, { x: 8, y: 12 }, { x: 9, y: 13.5 }, { x: 10, y: 18 }],
+        benchmark_chart_data: [{ x: -2, y: 6 }, { x: -1, y: 8 }, { x: 0, y: 8 }, { x: 5, y: 8 }, { x: 6, y: 10 }, { x: 7, y: 10 }, { x: 8, y: 12 }, { x: 9, y: 13.5 }, { x: 10, y: 15 }]
+    },
+];
+
+export default function InitialInvestOptions(props) {
+
+    // navigation variables
+    const navigation = useNavigation();
+
+    // useState variables
+    const [selectedCategory, setSelectedCategory] = useState(null);
+
+    // handling invest now
+    const _handleInvestNow = (id) => {
+        setSelectedCategory(id);
+    }
+
+    return (
+        <SafeAreaView style={[Styles.flexOne, { backgroundColor: COLORS.LAVENDER_MIST }]}
+            edges={CONSTANTS.edges}>
+
+            {/* status bar */}
+            <Statusbar />
+
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+                style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
+
+                {
+                    (selectedCategory == null) ? (
+                        <View style={[Styles.flexOne, Styles.marginTop24, Styles.paddingHorizontal16]}>
+                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorOrngoonGreen]}>
+                                Start your first investment
+                            </Text>
+                            <View style={[Styles.marginTop2]}>
+                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight20, { color: '#151515' }]}>
+                                    Pick an option that suits your goals. See how each performs compared to its benchmark.
+                                </Text>
+                            </View>
+
+                            <View style={[Styles.flexOne, Styles.row, Styles.flexWrap]}>
+                                {
+                                    OPTIONS.map((item, index) => {
+                                        return (
+                                            <View style={[Styles.padding12, Styles.borderRadius16, Styles.marginBottom16, Styles.width156, { backgroundColor: '#E5E5FE66' }, (index % 2 === 0) && [Styles.marginRight16]]}>
+                                                <Image source={item.image}
+                                                    resizeMode={'cover'}
+                                                    style={[Styles.heightWidth56, Styles.alignSelfCenter]} />
+
+                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorOrngoonGreen, Styles.textAlignCenter]}>
+                                                    {item.name}
+                                                </Text>
+                                                <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight20, Styles.colorDarkGreen, Styles.textAlignCenter]}>
+                                                    Avg. Returns {item.avg_returns}%
+                                                </Text>
+
+                                                <Chart style={{ height: CONSTANTS.Width57, width: CONSTANTS.Width132 }}
+                                                    data={item.fund_chart_data}
+                                                    xDomain={{ min: 0, max: 10 }}
+                                                    yDomain={{ min: 0, max: 20 }}>
+                                                    <Area theme={{ gradient: { from: { color: '#1C359F5C' }, to: { color: '#1C359F5C', opacity: 0.01 } } }} />
+                                                    <Line theme={{ stroke: { color: '#1C359F', width: 1 } }} />
+                                                    <Line data={item.benchmark_chart_data} theme={{ stroke: { color: '#E1E3E8', width: 1 } }} />
+                                                </Chart>
+
+                                                <View style={[Styles.marginTop4, Styles.marginBottom12, Styles.rowCenter, Styles.spaceBetween]}>
+                                                    <View style={[Styles.rowCenter]}>
+                                                        <View style={[Styles.height6, Styles.width6, Styles.borderRadius10, Styles.backgroundColorBlue, Styles.marginRight4]} />
+                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight20, Styles.colorLightBlack]}>
+                                                            Fund
+                                                        </Text>
+                                                    </View>
+                                                    <View style={[Styles.rowCenter]}>
+                                                        <View style={[Styles.height6, Styles.width6, Styles.borderRadius10, { backgroundColor: '#E1E3E8' }, Styles.marginRight4]} />
+                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight20, Styles.colorLightBlack]}>
+                                                            Benchmark
+                                                        </Text>
+                                                    </View>
+                                                </View>
+
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    onPress={() => _handleInvestNow(item.id)}
+                                                    style={[Styles.fullWidth, Styles.height32, Styles.backgroundColorBlue, Styles.borderRadius10, Styles.center]}>
+                                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize10, Styles.lineHeight14, Styles.colorWhite]}>
+                                                        Invest Now
+                                                    </Text>
+                                                </TouchableOpacity>
+                                            </View>
+                                        )
+                                    })
+                                }
+                            </View>
+
+                        </View>
+                    ) : (
+                        <View style={[Styles.flexOne]}>
+
+                            <CustomHeader type={1}
+                                isV2={true}
+                                onBack={() => setSelectedCategory(null)}
+                                label={"Select Fund"} />
+
+                            <View style={[Styles.flexOne, Styles.paddingHorizontal16]}>
+
+                                {/* categories */}
+                                <View style={[Styles.row]}>
+                                    <ScrollView bounces={false}
+                                        overScrollMode={'never'}
+                                        horizontal={true}
+                                        showsHorizontalScrollIndicator={false}>
+                                        {
+                                            OPTIONS.map((item, index) => {
+
+                                                let is_selected = item.id == selectedCategory;
+                                                return (
+                                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                        onPress={() => -_handleInvestNow(item.id)}
+                                                        key={index}
+                                                        style={[Styles.paddingHorizontal12, Styles.paddingVertical6, Styles.borderRadius24, Styles.marginRight8, is_selected ? [Styles.backgroundColorBlue] : [{ backgroundColor: '#EBEFFF' }]]}>
+                                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, is_selected ? [Styles.colorWhite] : [{ color: '#262626' }]]}>
+                                                            {item.name}
+                                                        </Text>
+                                                    </TouchableOpacity>
+                                                )
+                                            })
+                                        }
+                                    </ScrollView>
+                                </View>
+
+                                {/* funds list */}
+                                <View style={[Styles.flexOne]}>
+                                    <FlatList data={[1, 2, 3, 4, 5, 6, 7, 8]}
+                                        bounces={false}
+                                        showsVerticalScrollIndicator={false}
+                                        horizontal={false}
+                                        overScrollMode={'never'}
+                                        keyExtractor={(item, i) => `key-${i}`}
+                                        contentContainerStyle={[Styles.marginTop24]}
+                                        renderItem={({ item, index }) => {
+                                            return (
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    style={[Styles.flexOne, Styles.padding12, Styles.borderRadius16, Styles.borderWidth2, Styles.marginBottom16, Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween, { borderColor: COLORS.SKY_BLUE }]}>
+                                                    <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.flexOne]}>
+                                                        <Image source={require('../../../Assets/images/birla.png')}
+                                                            resizeMode={'cover'}
+                                                            style={[Styles.heightWidth32]} />
+                                                        <View style={[Styles.marginLeft8, Styles.flexOne]}>
+                                                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight16, Styles.flexOne, { color: '#151515' }]}>
+                                                                Aditya Birla Sun life Gold ET Fund
+                                                            </Text>
+
+                                                            <View style={[Styles.rowCenter, Styles.marginTop8]}>
+                                                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
+                                                                    Gold
+                                                                </Text>
+                                                                <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorLiteLightGrey]} />
+                                                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
+                                                                    Large Cap
+                                                                </Text>
+                                                                <View style={[Styles.heightWidth4, Styles.marginHorizontal4, Styles.backgroundColorLiteLightGrey]} />
+                                                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorDarkGreen]}>
+                                                                    Low Risk
+                                                                </Text>
+                                                            </View>
+                                                        </View>
+                                                    </View>
+
+                                                    <View>
+                                                        <View style={[Styles.rowCenter, Styles.marginBottom8]}>
+                                                            <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight20, Styles.colorDarkGreen]}>
+                                                                38.27%
+                                                            </Text>
+                                                            <Icon name={'right-arrow'}
+                                                                size={CONSTANTS.Width16}
+                                                                color={COLORS.DARK_GREEN}
+                                                                style={Styles.transForm270} />
+                                                        </View>
+                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, { color: '#666666' }]}>
+                                                            3Y returns
+                                                        </Text>
+                                                    </View>
+                                                </TouchableOpacity>
+                                            )
+                                        }} />
+                                </View>
+                            </View>
+                        </View>
+                    )
+                }
+            </KeyboardAvoidingView>
+        </SafeAreaView>
+    )
+}

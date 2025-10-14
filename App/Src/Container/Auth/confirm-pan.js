@@ -16,6 +16,7 @@ import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from '../../Components/Header';
 import { PrimaryButton } from '../../Components/Button';
 import { CustomInputV2 } from '../../Components/FormElement';
+import { Service } from '../../../Service';
 
 export default function ConfirmPAN(props) {
 
@@ -27,6 +28,8 @@ export default function ConfirmPAN(props) {
     const nameRef = useRef();
 
     // useState variables
+    const [apiLoading, setApiLoading] = useState(false);
+    const [accessToken, setAccessToken] = useState(props.route.params?.access_token);
     const [focusId, setFocusId] = useState('');
     const [pan, setPan] = useState('');
     const [validPan, setValidPan] = useState(false);
@@ -35,10 +38,10 @@ export default function ConfirmPAN(props) {
     const [validName, setValidName] = useState(false);
     const [namerError, setNamerError] = useState('');
 
-    useEffect(() => {
-        setPan('IYAPK1622J');
-        setName('KANAKATLA SAMPATH')
-    }, []);
+    // useEffect(() => {
+    //     setPan('IYAPK1622J');
+    //     setName('KANAKATLA SAMPATH')
+    // }, []);
 
     useEffect(() => {
         setPanError('');
@@ -51,16 +54,80 @@ export default function ConfirmPAN(props) {
         setValidName(name.length > 3);
     }, [name]);
 
-    // Function handling primary button
-    const _confirmPAN = async () => {
-        let is_nri = true;
-        if (is_nri) {
-            navigation.navigate('authPersonalDetails', {
-                is_nri: true
-            });
-        } else {
-            navigation.navigate('fetchDigiDetails');
+    // fields validation
+    const _validateFields = () => {
+        let status = true;
+        const pan_regex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}/;
+        if (pan.length == 0) {
+            setPanError('Provide your PAN card number to continue');
+            panRef.current.focus();
+            status = false;
         }
+        if (pan.length != 10) {
+            setPanError('Please provide a valid PAN number');
+            panRef.current.focus();
+            status = false;
+        }
+        if (!pan_regex.test(pan)) {
+            setPanError('Please provide a valid PAN number');
+            panRef.current.focus();
+            status = false;
+        }
+        if (name.length == 0) {
+            setNameError('Name is required');
+            if (nameRef.current) {
+                nameRef.current.focus();
+            }
+            status = false;
+        }
+        if (/^[a-zA-Z .]+$/.test(name) == false) {
+            setNameError('Enter a valid name');
+            if (nameRef.current) {
+                nameRef.current.focus();
+            }
+            status = false;
+        }
+        return status;
+    }
+
+    // API - checking KYC status
+    const _confirmPAN = async () => {
+        let is_valid = _validateFields();
+        if (is_valid) {
+            let api = 'kyc/check-kyc-status';
+            let get = false;
+            let params = {
+                pan: pan,
+                name: name,
+            }
+
+            try {
+                setApiLoading(true);
+                let response = await Service(get, api, params, accessToken);
+                console.log(api, 'response |', response, params);
+
+                if (response.status_code == 200) {
+                    if (response.data?.non_kyc_nri == false) {
+                        navigation.navigate('fetchDigiDetails');
+                    } else {
+                        navigation.navigate('authPersonalDetails');
+                    }
+                } else {
+                    Toast.show({ type: 'failure', text1: response.message });
+                }
+                setApiLoading(false);
+            } catch (error) {
+                console.log(api, 'catch error |', error)
+            }
+        }
+        // let is_nri = false;
+        // if (is_nri) {
+        //     navigation.navigate('authPersonalDetails', {
+        //         is_nri: true
+        //     });
+        // } else {
+        //     navigation.navigate('fetchDigiDetails');
+        // }
     }
 
     return (
@@ -118,7 +185,7 @@ export default function ConfirmPAN(props) {
                         inputRef={nameRef}
                         placeholderTextColor={COLORS.LAVENDER_GREY}
                         validInput={validName}
-                        returnKeyType={'next'}
+                        returnKeyType={'done'}
                         keyboardType={'default'}
                         secureTextEntry={false}
                         autoCompleteType={'off'}
@@ -140,7 +207,7 @@ export default function ConfirmPAN(props) {
                 {/* get started button */}
                 <View style={[Styles.padding16]}>
                     <PrimaryButton label={"Confirm PAN"}
-                        loading={false}
+                        loading={apiLoading}
                         btnStyle={[Styles.borderRadius10]}
                         onPress={() => _confirmPAN()} />
                 </View>
