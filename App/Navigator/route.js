@@ -409,6 +409,12 @@ function Login() {
                             headerShown: false,
                             ...TransitionPresets.SlideFromRightIOS
                         }} />
+                 <Stack.Screen name='investmentSummary'
+                        component={InvestmentSummary}
+                        options={{
+                            headerShown: false,
+                            ...TransitionPresets.SlideFromRightIOS
+                        }} />
 
             </Stack.Navigator>
         </>

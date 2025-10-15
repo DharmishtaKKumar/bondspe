@@ -7,7 +7,7 @@
 */
 
 import React, { useState, useEffect, useRef, Fragment, createRef } from 'react';
-import { View, FlatList, Image, Text, KeyboardAvoidingView, ScrollView, ActivityIndicator, Keyboard, Platform } from 'react-native';
+import { View, FlatList, Image, Text, KeyboardAvoidingView, ScrollView, ActivityIndicator, Keyboard, Platform, Alert } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation, useIsFocused } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
@@ -124,7 +124,6 @@ export default function InvestmentSummary(props) {
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
             setPageLoadingStatus(true);
-
             if (type === 'MF') {
                 _getMFSummary(fundId);
             } else if (type === 'Goal') {
@@ -401,8 +400,8 @@ export default function InvestmentSummary(props) {
         let min_lumpsum = summaryData.min_investment?.min_invest;  //min lumpsum val to check in goal and basket
         let min_sip = summaryData.min_investment?.min_invest_sip; //min sip val to check in goal and basket
 
-        let min_lumpsum_fund = summaryData.min_investment.lumpsum; //min lumpsum val to check in fund
-        let min_sip_fund = summaryData.min_investment.sip; //min sip val to check in goal and fund
+        let min_lumpsum_fund = summaryData?.min_investment?.lumpsum; //min lumpsum val to check in fund
+        let min_sip_fund = summaryData?.min_investment?.sip; //min sip val to check in goal and fund
 
         // setting validation condition for basket and goal investment
         if (type == 'Basket') {
@@ -593,7 +592,7 @@ export default function InvestmentSummary(props) {
         }
         try {
             let response = await Service(is_get, api, params);
-
+            console.log("data ... ", response)
             if (response.status_code == 200) {
                 let data = response.data;
                 setSummaryData(data);
@@ -646,7 +645,7 @@ export default function InvestmentSummary(props) {
                 // setSipDatesAllowed(sip_date_array);
                 setPageLoadingStatus(false);
 
-            }
+            } 
             setPageLoadingStatus(false);
         } catch (error) {
             setPageLoadingStatus(false);
@@ -673,6 +672,7 @@ export default function InvestmentSummary(props) {
                         title: 'Create Bank Mandate for SIP',
                         navigateId: "investmentSummary",
                         isGoback: false,
+                        isAuthflow: props.route?.params?.authFlow ?? false
                     });
                     setApiLoading(false);
                 }
@@ -795,6 +795,7 @@ export default function InvestmentSummary(props) {
 
     // API - submit fund investment
     async function _investInMF() {
+        console.log("here .....")
         let lumpsum_amount = lumpsum ? { amount: lumpsum } : null;
         let sip_amount = sip ? {
             amount: sip,
@@ -1028,13 +1029,16 @@ export default function InvestmentSummary(props) {
                                 {/* sip card */}
                                 <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.paddingBottom16, Styles.marginHorizontal16]}>
                                     {/* custom tab bar */}
-                                    <View style={[Styles.height72]}>
-                                        {/* <View style={[Styles.marginTopMinus8]}> */}
-                                        <CustomTab data={(type === 'Basket' && summaryData.lumpsum_enabled == false && (isReInvest == null || isReInvest != null)) ? BASKET_SIP : (type === 'Basket' && summaryData.sip_enabled == false && (isReInvest == null || isReInvest != null)) ? REINVEST_TAB_DATA : ((type == 'MF' && (isReInvest == null || isReInvest != null)) || (type == 'Goal' && isReInvest == null) || (type == 'Basket' && isReInvest == null)) ? TAB_DATA : REINVEST_TAB_DATA}
-                                            spaceAround={true}
-                                            selectedTab={selectedTab}
-                                            onPress={_handleSelectTab} />
-                                    </View>
+                                    {
+                                        (props.route?.params?.authFlow != true) &&
+                                        <View style={[Styles.height72]}>
+                                            {/* <View style={[Styles.marginTopMinus8]}> */}
+                                            <CustomTab data={(type === 'Basket' && summaryData.lumpsum_enabled == false && (isReInvest == null || isReInvest != null)) ? BASKET_SIP : (type === 'Basket' && summaryData.sip_enabled == false && (isReInvest == null || isReInvest != null)) ? REINVEST_TAB_DATA : ((type == 'MF' && (isReInvest == null || isReInvest != null)) || (type == 'Goal' && isReInvest == null) || (type == 'Basket' && isReInvest == null)) ? TAB_DATA : REINVEST_TAB_DATA}
+                                                spaceAround={true}
+                                                selectedTab={selectedTab}
+                                                onPress={_handleSelectTab} />
+                                        </View>
+                                    }
 
                                     {/* sip/lumpsum input */}
                                     <View style={[Styles.marginTop8, Styles.paddingHorizontal16]}>
@@ -1271,6 +1275,7 @@ export default function InvestmentSummary(props) {
                 (showOtpModal) &&
                 <VerifyOTPModal show={showOtpModal}
                     type={type}
+                    isAuthflow= {props.route?.params?.authFlow ?? false}
                     loadingStatus={apiLoading}
                     onClose={() => _handleCloseOtpModal(false)}
                     onPress={_handleInvestOtpModal}

@@ -235,95 +235,157 @@ export default function VerifyOTPModal(props) {
 
 
                 <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd]}>
-                    <View style={[Styles.backgroundColorWhite, Styles.paddingVertical16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
-                        {/* title and close button */}
-                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16, Styles.marginHorizontal16]}>
-                            <Text style={[Styles.fontSize18, Styles.poppinsSemiBold, Styles.lineHeight32, Styles.colorBlack]}>
-                                Enter OTP
-                            </Text>
+                    {
+                        (props.isAuthflow) ?
+                            <View style={[Styles.backgroundColorWhite, Styles.padding16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
+                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16, Styles.marginHorizontal16]}>
+                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight24, Styles.colorOrngoonGreen]}>
+                                        Purchase Confirmation OTP
+                                    </Text>
 
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}
-                                onPress={() => _onClose(true)}>
-                                <Icon name={'close'}
-                                    size={CONSTANTS.Width20}
-                                    color={COLORS.BLACK} />
-                            </TouchableOpacity>
+                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}
+                                        onPress={() => _onClose(true)}>
+                                        <Icon name={'close'}
+                                            size={CONSTANTS.Width20}
+                                            color={COLORS.BLACK} />
+                                    </TouchableOpacity>
+                                </View>
 
-                        </View>
+                                <View style={[Styles.paddingVertical16, Styles.marginBottom16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite]}>
+                                    <View style={[Styles.marginBottom12, Styles.paddingHorizontal16]}>
+                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorLightBlack]}>
+                                            An OTP has been sent to your registered mobile number. <Text style={[Styles.poppinsMedium, Styles.colorBlue]}>+91 7558 667 667</Text>
+                                        </Text>
+                                    </View>
 
-                        {
-                            (type == 'ADD_FAM') ?
-                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.marginVertical16, Styles.paddingHorizontal16]}>
-                                    An OTP has been sent to the family member’s registered mobile number and email.
-                                </Text>
-                                :
-                                <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.marginVertical16, Styles.paddingHorizontal16]}>
-                                    An OTP has been sent to your registered {(PROFILE.phone.country_code == '+91') ? 'mobile number' : 'Email ID'}{' '}
-                                    {
-                                        (PROFILE.phone.country_code == '+91') ?
-                                            <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
-                                                {PROFILE.phone.country_code} {PROFILE.phone.number}
-                                            </Text>
-                                            :
-                                            <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
-                                                {PROFILE.email}
-                                            </Text>
-                                    }
-                                </Text>
-                        }
+                                   <OTPInput label={"Enter your OTP*"}
+                                        error={otpError}
+                                        maxLength={4}
+                                        pinInvalid={invalidOtp}
+                                        onFocus={false}
+                                        onChangeOTP={_handleUpdateOtp} />
 
-                        {/* otp input */}
-                        <OTPInput label={"Enter your OTP*"}
-                            error={otpError}
-                            maxLength={4}
-                            pinInvalid={invalidOtp}
-                            onFocus={false}
-                            onChangeOTP={_handleUpdateOtp} />
+                                    <View style={[Styles.paddingHorizontal16]}>
+                                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.marginBottom16]}>
 
-                        {/* Resend otp timer */}
-                        <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginHorizontal16]}>
-                            <View>
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                disabled={second > 0}
+                                                onPress={() => _handleOtp(false, type)}>
+                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight17, Styles.colorBlue]}>
+                                                    Resend OTP{'  '}{ (second > 0) && <Text style={[Styles.poppinsMedium, Styles.colorBlack]}> In  {second} {(second > 1) ? 'seconds' : 'second'}</Text>}
+                                                </Text>
+                                            </TouchableOpacity>
+
+                                        </View>
+
+                                        <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, Styles.colorLiteLightGrey]}>
+                                            *In accordance with regulatory, 2FA verification is required in order to create an order.
+                                        </Text>
+                                    </View>
+                                </View>
+
+                                <View>
+                                        <PrimaryButton type={2}
+                                            label={'Verify & Invest Now'}
+                                            loading={false}
+                                            isDisabled={false}
+                                            // onPress={() => _handleOtp(true, type)} />
+                                            // isDisabled={false}
+                                            onPress={() => _handleOtp(true, type)} />
+                                </View>
+                            </View>
+                        :
+                            <View style={[Styles.backgroundColorWhite, Styles.paddingVertical16, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16]}>
+                                {/* title and close button */}
+                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.paddingBottom16, Styles.marginHorizontal16]}>
+                                    <Text style={[Styles.fontSize18, Styles.poppinsSemiBold, Styles.lineHeight32, Styles.colorBlack]}>
+                                        Enter OTP
+                                    </Text>
+
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        style={[Styles.heightWidth32, Styles.borderRadius38, Styles.backgroundColorTealishBlue, Styles.center]}
+                                        onPress={() => _onClose(true)}>
+                                        <Icon name={'close'}
+                                            size={CONSTANTS.Width20}
+                                            color={COLORS.BLACK} />
+                                    </TouchableOpacity>
+
+                                </View>
+
                                 {
-                                    (second > 0) ?
-                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLightBlack, Styles.textAlignCenter]}>
-                                            Time remaining {second} {(second > 1) ? 'seconds' : 'second'}
+                                    (type == 'ADD_FAM') ?
+                                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.marginVertical16, Styles.paddingHorizontal16]}>
+                                            An OTP has been sent to the family member’s registered mobile number and email.
                                         </Text>
                                         :
-                                        null
+                                        <Text style={[Styles.poppinsRegular, Styles.fontSize14, Styles.lineHeight19, Styles.colorLightBlack, Styles.marginVertical16, Styles.paddingHorizontal16]}>
+                                            An OTP has been sent to your registered {(PROFILE?.phone?.country_code == '+91') ? 'mobile number' : 'Email ID'}{' '}
+                                            {
+                                                (PROFILE?.phone?.country_code == '+91') ?
+                                                    <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
+                                                        {PROFILE?.phone?.country_code} {PROFILE.phone.number}
+                                                    </Text>
+                                                    :
+                                                    <Text style={[Styles.poppinsSemiBold, Styles.colorBlue]}>
+                                                        {PROFILE.email}
+                                                    </Text>
+                                            }
+                                        </Text>
                                 }
-                            </View>
 
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                disabled={second > 0}
-                                onPress={() => _handleOtp(false, type)}>
-                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight26, Styles.underLine, Styles.paddingRight16, (second > 0) ? Styles.colorLightBlack : Styles.colorBlue]}>
-                                    Re-send OTP
-                                </Text>
-                            </TouchableOpacity>
-                        </View>
+                                {/* otp input */}
+                                <OTPInput label={"Enter your OTP*"}
+                                    error={otpError}
+                                    maxLength={4}
+                                    pinInvalid={invalidOtp}
+                                    onFocus={false}
+                                    onChangeOTP={_handleUpdateOtp} />
 
-                        {/* cancel and redeem button */}
-                        <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24, Styles.marginHorizontal16, Styles.safeAreaBottom]}>
-                            <View style={[Styles.paddingRight8, Styles.flexOne]}>
-                                <SecondaryButton type={1}
-                                    label={'Cancel'}
-                                    loading={false}
-                                    isDisabled={false}
-                                    onPress={() => _onClose(true)} />
-                            </View>
+                                {/* Resend otp timer */}
+                                <View style={[Styles.row, Styles.alignItemsCenter, Styles.spaceBetween, Styles.marginHorizontal16]}>
+                                    <View>
+                                        {
+                                            (second > 0) ?
+                                                <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, Styles.colorLightBlack, Styles.textAlignCenter]}>
+                                                    Time remaining {second} {(second > 1) ? 'seconds' : 'second'}
+                                                </Text>
+                                                :
+                                                null
+                                        }
+                                    </View>
 
-                            <View style={[Styles.flexOne]}>
-                                <PrimaryButton type={1}
-                                    label={'Confirm'}
-                                    loading={false}
-                                    isDisabled={false}
-                                    // onPress={() => _handleOtp(true, type)} />
-                                    // isDisabled={false}
-                                    onPress={() => _handleOtp(true, type)} />
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        disabled={second > 0}
+                                        onPress={() => _handleOtp(false, type)}>
+                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight26, Styles.underLine, Styles.paddingRight16, (second > 0) ? Styles.colorLightBlack : Styles.colorBlue]}>
+                                            Re-send OTP
+                                        </Text>
+                                    </TouchableOpacity>
+                                </View>
+
+                                {/* cancel and redeem button */}
+                                <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24, Styles.marginHorizontal16, Styles.safeAreaBottom]}>
+                                    <View style={[Styles.paddingRight8, Styles.flexOne]}>
+                                        <SecondaryButton type={1}
+                                            label={'Cancel'}
+                                            loading={false}
+                                            isDisabled={false}
+                                            onPress={() => _onClose(true)} />
+                                    </View>
+
+                                    <View style={[Styles.flexOne]}>
+                                        <PrimaryButton type={1}
+                                            label={'Confirm'}
+                                            loading={false}
+                                            isDisabled={false}
+                                            // onPress={() => _handleOtp(true, type)} />
+                                            // isDisabled={false}
+                                            onPress={() => _handleOtp(true, type)} />
+                                    </View>
+                                </View>
                             </View>
-                        </View>
-                    </View>
+                    }
                 </View>
             </KeyboardAvoidingView>
 
