@@ -109,7 +109,7 @@ export default function ReviewDetails(props) {
                                 contentContainerStyle={[Styles.paddingHorizontal16, Styles.marginTop16]}>
 
                                 {/* personal info */}
-                                <View style={[Styles.borderWidth2, Styles.padding16, Styles.borderRadius16, { borderColor: COLORS.SKY_BLUE }]}>
+                                <View style={[Styles.borderWidth2, Styles.padding16, Styles.borderRadius16, Styles.marginBottom16, { borderColor: COLORS.SKY_BLUE }]}>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}>
                                         Personal Information
                                     </Text>
@@ -133,7 +133,8 @@ export default function ReviewDetails(props) {
                                     </View>
                                 </View>
 
-                                <View style={[Styles.borderWidth2, Styles.padding16, Styles.borderRadius16, { borderColor: COLORS.SKY_BLUE }]}>
+                                {/* nationality info */}
+                                <View style={[Styles.borderWidth2, Styles.padding16, Styles.borderRadius16, Styles.marginBottom16, { borderColor: COLORS.SKY_BLUE }]}>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}>
                                         Nationality, Tax & Source
                                     </Text>
@@ -160,6 +161,22 @@ export default function ReviewDetails(props) {
                                         <CardItem label={'Annual income'}
                                             value={personalInfo?.annual_income ?? '-'}
                                             type={1} />
+                                    </View>
+                                </View>
+
+                                {/* parents details */}
+                                <View style={[Styles.borderWidth2, Styles.padding16, Styles.borderRadius16, Styles.marginBottom16, { borderColor: COLORS.SKY_BLUE }]}>
+                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}>
+                                        Parents Details
+                                    </Text>
+
+                                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop8]}>
+                                        <CardItem label={'Fathers name'}
+                                            value={personalInfo?.father_name ?? '-'}
+                                            type={1} />
+                                        <CardItem label={'Mother name'}
+                                            value={personalInfo?.mother_name ?? '-'}
+                                            type={2} />
                                     </View>
                                 </View>
 

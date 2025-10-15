@@ -114,7 +114,8 @@ function NomineeDetail(props) {
     const NOMINEE_MINOR_RELATIONSHIP_DATA = useSelector((state) => state.Reducer.USER_KYC_DATA.nominee_minor_relation ? state.Reducer.USER_KYC_DATA.nominee_minor_relation : []);
 
     //useState variables
-    const [is_kyc_complaint, set_kyc_complaint] = useState(SIGNUP_PROGRESS_DATA.kyc_data?.is_kyc_compliant);
+    const [accessToken, setAccessToken] = useState(props.route.params?.access_token);
+    const [isKycComplaint, setIsKycComplaint] = useState(props.route.params?.is_kyc_compliant);
     const [userGeneralData, setUserGeneralData] = useState(Store.getState().Reducer.USER_KYC_DATA);
     const [apiLoading, setApiLoading] = useState(false);
     const [optInNominee, setOptInNominee] = useState(1);
@@ -292,7 +293,7 @@ function NomineeDetail(props) {
                                 index: i,
                                 guardianSelectedState: `Please select the state`
                             }
-                        } else if (local_nominees[i].guardian_address?.state_name == null || local_nominees[i].guardian_address?.state_name?.length == 0 && local_nominees[i].guardian_address.country_id != 251){
+                        } else if (local_nominees[i].guardian_address?.state_name == null || local_nominees[i].guardian_address?.state_name?.length == 0 && local_nominees[i].guardian_address.country_id != 251) {
                             nominee_errors = {
                                 index: i,
                                 guardianSelectedState: `State can not be empty`
@@ -302,7 +303,7 @@ function NomineeDetail(props) {
                                 index: i,
                                 guardianSelectedCity: `Provide your city name`
                             }
-                        } else if (local_nominees[i].guardian_address?.city == null || local_nominees[i].guardian_address?.city?.length == 0 && local_nominees[i].guardian_address.country_id != 251){
+                        } else if (local_nominees[i].guardian_address?.city == null || local_nominees[i].guardian_address?.city?.length == 0 && local_nominees[i].guardian_address.country_id != 251) {
                             nominee_errors = {
                                 index: i,
                                 guardianSelectedCity: `City can not be empty`
@@ -355,7 +356,7 @@ function NomineeDetail(props) {
                                 index: i,
                                 nomineeSelectedState: `Please select the state`
                             }
-                        } else if (local_nominees[i].nominee_address?.state_name == null || local_nominees[i].nominee_address?.state_name?.length == 0 && local_nominees[i].nominee_address.country_id != 251){
+                        } else if (local_nominees[i].nominee_address?.state_name == null || local_nominees[i].nominee_address?.state_name?.length == 0 && local_nominees[i].nominee_address.country_id != 251) {
                             nominee_errors = {
                                 index: i,
                                 nomineeSelectedState: `State can not be empty`
@@ -365,7 +366,7 @@ function NomineeDetail(props) {
                                 index: i,
                                 nomineeSelectedCity: `Provide your city name`
                             }
-                        } else if (local_nominees[i].nominee_address?.city == null || (local_nominees[i].nominee_address?.city?.length == 0 && local_nominees[i].nominee_address.country_id != 251)){
+                        } else if (local_nominees[i].nominee_address?.city == null || (local_nominees[i].nominee_address?.city?.length == 0 && local_nominees[i].nominee_address.country_id != 251)) {
                             nominee_errors = {
                                 index: i,
                                 nomineeSelectedCity: `City can not be empty`
@@ -446,7 +447,7 @@ function NomineeDetail(props) {
         let api = 'general/countries';
         let params = null;
         try {
-            let response = await Service(is_get, api, params);
+            let response = await Service(is_get, api, params, undefined, true);
             if (response.status_code == 200) {
                 setCountryData(response.data.countries_for_address);
             } else {
@@ -463,7 +464,7 @@ function NomineeDetail(props) {
         let api = 'general/states';
         let params = null;
         try {
-            let response = await Service(is_get, api, params);
+            let response = await Service(is_get, api, params, undefined, true);
             if (response.status_code == 200) {
                 setStateData(response.data);
             } else {
@@ -490,18 +491,22 @@ function NomineeDetail(props) {
         };
 
         try {
-            let response = await Service(get, api, params);
+            let response = await Service(get, api, params, accessToken);
             console.log(api, 'response', JSON.stringify(response), JSON.stringify(params));
 
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
-                if (is_kyc_complaint) {
-                    setShowKYCStatus(true);
-                    setApiLoading(false);
-                } else {
-                    setShowKYCStatus(true);
-                    // navigation.navigate('ipvScreen', { otp: response.data.otp });
-                }
+                navigation.navigate('configurePin', {
+                    token: accessToken,
+                    flow: 'SIGNUP'
+                });
+                // if (isKycComplaint) {
+                //     setShowKYCStatus(true);
+                //     setApiLoading(false);
+                // } else {
+                //     setShowKYCStatus(true);
+                //     // navigation.navigate('ipvScreen', { otp: response.data.otp });
+                // }
 
             } else {
                 // 401
@@ -519,7 +524,7 @@ function NomineeDetail(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
-            edges= {CONSTANTS.edges}>
+            edges={CONSTANTS.edges}>
             {/* status bar */}
             <Statusbar />
 
@@ -540,8 +545,8 @@ function NomineeDetail(props) {
 
                     {/* step bar */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
-                        <KYCStepProgressCard totalStep={(is_kyc_complaint == true) ? 5 : 7}
-                            currentStep={is_kyc_complaint == true ? 4 : 6} />
+                        <KYCStepProgressCard totalStep={3}
+                            currentStep={3} />
                     </View>
 
                     {
@@ -557,9 +562,9 @@ function NomineeDetail(props) {
                                     Adding a nominee ensures your chosen person will receive your assets, simplifying the transfer process when needed
                                 </Text>
                             </View>
-                            
-                            <View style= {[Styles.marginTop20]}>
-                                 <RadioGroup data={ADD_NOMINEE}
+
+                            <View style={[Styles.marginTop20]}>
+                                <RadioGroup data={ADD_NOMINEE}
                                     type={1}
                                     wrapperStyle={[Styles.marginBottom16]}
                                     label={'Do you want to add a nominee to your investment account?*'}
@@ -576,20 +581,20 @@ function NomineeDetail(props) {
                         nomineeData.map((item, index) => {
                             return (
                                 <View key={index}>
-                                    { 
+                                    {
                                         (nomineeData?.length > 1) &&
-                                            <View style={[Styles.row, Styles.marginTop24, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.alignItemsCenter]}>
-                                                <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                                    Nominee {index + 1}
-                                                </Text>
-                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                    onPress={() => _deleteNominee(index)}
-                                                    style={[Styles.backgroundColorPeach, Styles.borderRadius24, Styles.padding10]}>
-                                                    <Icon name={'delete'}
-                                                        size={CONSTANTS.Width18}
-                                                        style={[Styles.colorTomatoRed]} />
-                                                </TouchableOpacity>
-                                            </View>
+                                        <View style={[Styles.row, Styles.marginTop24, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.alignItemsCenter]}>
+                                            <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                                Nominee {index + 1}
+                                            </Text>
+                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                onPress={() => _deleteNominee(index)}
+                                                style={[Styles.backgroundColorPeach, Styles.borderRadius24, Styles.padding10]}>
+                                                <Icon name={'delete'}
+                                                    size={CONSTANTS.Width18}
+                                                    style={[Styles.colorTomatoRed]} />
+                                            </TouchableOpacity>
+                                        </View>
                                     }
 
                                     <NomineeCard data={item}
@@ -640,7 +645,7 @@ function NomineeDetail(props) {
 
                 {/* save and continue  */}
                 <View style={[Styles.marginBottom24, Styles.paddingHorizontal16, Styles.marginTop8]}>
-                    <PrimaryButton label={(is_kyc_complaint) ? 'Submit' : 'Save & continue'}
+                    <PrimaryButton label={(isKycComplaint) ? 'Submit' : 'Save & continue'}
                         loading={apiLoading}
                         isDisabled={false}
                         onPress={_proceedToSave} />
@@ -653,7 +658,7 @@ function NomineeDetail(props) {
                     (showKYCStatus) &&
                     <KYCStatusModal show={showKYCStatus}
                         status={1} // 1- Success, 2- Failure
-                        kycStatus={(is_kyc_complaint == true) ? true : false} // kyc complaint or not
+                        kycStatus={(isKycComplaint == true) ? true : false} // kyc complaint or not
                         title={'Processing!'}
                         description={'Your KYC request under verification. Will take 1-2 mins to get it processed. Need to complete E-Sign to update KRA details.'}
                         onSelect={_handleKycModal}

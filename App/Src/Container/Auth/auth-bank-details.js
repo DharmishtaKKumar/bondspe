@@ -43,6 +43,14 @@ export default function AuthBankDetails(props) {
         });
     }
 
+    // Function - verify and add nominee
+    const _handleVerify = async () => {
+        navigation.navigate('nomineeDetail', {
+            access_token: accessToken,
+            is_kyc_compliant: isKycComplaint
+        });
+    }
+
     // API - getting bank details
     const _getBankDetails = async () => {
         let is_get = true;
