@@ -7,10 +7,9 @@
 */
 
 import React, { useState, useRef, Fragment, useEffect, memo } from 'react';
-import { View, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text, Platform, Image } from 'react-native';
+import { View, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text, Platform, Image, Modal } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
-import { useSelector } from 'react-redux';
 import Toast from 'react-native-toast-message';
 
 //manual imports
@@ -20,17 +19,8 @@ import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from "../../Components/Header";
 import { PrimaryButton } from '../../Components/Button';
 import { CustomInputV2, RadioGroup } from '../../Components/FormElement';
-
-const ACCOUNT_TYPES = [
-    {
-        id: 1,
-        label: 'Savings',
-    },
-    {
-        id: 2,
-        label: 'Current',
-    },
-];
+import { Store } from '../../../Store';
+import { InfoModal } from '../../Components/Modal';
 
 const YES_NO = [
     {
@@ -54,15 +44,22 @@ export default function AddBankAuth(props) {
     const ifscCodeRef = useRef();
 
     // useState variables
+    const [apiLoading, setApiLoading] = useState(false);
+    const [accessToken, setAccessToken] = useState(props.route.params?.access_token);
+    const [isKycComplaint, setIsKycComplaint] = useState(props.route.params?.is_kyc_compliant);
+    const [userGeneralData, setUserGeneralData] = useState(Store.getState().Reducer.USER_KYC_DATA);
     const [focusId, setFocusId] = useState('');
     const [accountNumber, setAccountNumber] = useState('');
     const [accountNumberError, setAccountNumberError] = useState('');
     const [name, setName] = useState('');
     const [nameError, setNameError] = useState('');
-    const [accountType, setAccountType] = useState(1);
+    const [accountType, setAccountType] = useState(Store.getState().Reducer.USER_KYC_DATA?.bank_account_types[0]?.id);
     const [ifscCode, setIfscCode] = useState('');
     const [ifscCodeError, setIfscCodeError] = useState('');
     const [isJointAccount, setIsJointAccount] = useState(2);
+    const [bankDoc, setBankDoc] = useState('');
+    const [bankDocError, setBankDocError] = useState('');
+    const [showpennyDropSuccessModal, setShowpennyDropSuccessModal] = useState(false);
 
     useEffect(() => {
         setAccountNumberError('');
@@ -76,15 +73,97 @@ export default function AddBankAuth(props) {
         setIfscCodeError('');
     }, [ifscCode]);
 
+    useEffect(() => {
+        setBankDocError('');
+    }, [bankDoc]);
+
+    // handle toast error
+    function _handleToastError(error) {
+        Toast.show({ type: 'failure', text1: error });
+    }
+
+    //handling document file input
+    function _handleFileSelect(data, type) {
+        if (type == 1) {
+            setBankDoc(data);
+        }
+    }
+
+    // Function - add nominee details page
+    const _addNomineeDetails = () => {
+        setShowpennyDropSuccessModal(false);
+        navigation.navigate('authNomineeDetails', {
+            access_token: accessToken,
+            is_kyc_compliant: isKycComplaint
+        });
+    }
+
     // Function - fields validation
     const _validateFields = async () => {
-        // if (accountNumber)
+        if (accountNumber.length == 0) {
+            setAccountNumberError('Provide your bank account number');
+            accountNumberRef.current?.focus();
+            return false;
+        }
+        if (accountNumber.length <= 8) {
+            setAccountNumberError('Please enter valid account number');
+            accountNumberRef.current?.focus();
+            return false;
+        }
+        if (name.length == 0) {
+            setNameError('Provide your full name, as it is a required field');
+            nameRef.current.focus();
+            return false;
+        } else if (name.length <= 1) {
+            setNameError('Name must contain atleast 2 character');
+            nameRef.current.focus();
+            return false;
+        }
+        if (ifscCode.length == 0) {
+            setIfscCodeError(`Please provide your bank's IFSC`);
+            ifscCodeRef.current.focus();
+            return false;
+        }
+        if (isKycComplaint === false) {
+            if (bankDoc.length == 0) {
+                setBankDocError('Please upload the required document');
+                return false;
+            }
+        }
         return true;
     }
 
     // API - adding bank
-    const _addBank = () => {
+    const _addBank = async () => {
         let is_valid = _validateFields();
+
+        if (is_valid) {
+            let is_get = false;
+            let api = 'kyc/save-bank';
+            let params = {
+                account_number: accountNumber,
+                account_holder_name: name,
+                account_type: accountType,
+                ifsc: ifscCode,
+                is_joint_account: isJointAccount == 1 ? true : false,
+                bank_proof_url: !isKycComplaint ? bankDoc : null
+            }
+
+            try {
+                setApiLoading(true);
+                let response = await Service(is_get, api, params, accessToken);
+                console.log(api, 'response |', response, params);
+
+                if (response.status_code == 200) {
+                    setShowpennyDropSuccessModal(true);
+                } else {
+                    Toast.show({ type: 'failure', text1: response.message });
+                }
+                setApiLoading(false);
+            } catch (error) {
+                console.log(api, 'catch error |', error);
+            }
+        }
     }
 
     return (
@@ -123,7 +202,6 @@ export default function AddBankAuth(props) {
                             returnKeyType={'done'}
                             autoCompleteType={'off'}
                             error={accountNumberError}
-                            maxLength={6}
                             onChangeText={value => {
                                 setAccountNumber(value);
                             }} />
@@ -151,7 +229,7 @@ export default function AddBankAuth(props) {
                                 setName(value);
                             }} />
 
-                        <RadioGroup data={ACCOUNT_TYPES}
+                        <RadioGroup data={userGeneralData?.bank_account_types}
                             type={1}
                             wrapperStyle={[Styles.marginBottom16, { paddingHorizontal: 0 }]}
                             label={'Account Type*'}
@@ -168,7 +246,7 @@ export default function AddBankAuth(props) {
                             editable={true}
                             inputRef={ifscCodeRef}
                             placeholderTextColor={COLORS.LAVENDER_GREY}
-                            returnKeyType={'next'}
+                            returnKeyType={'done'}
                             keyboardType={'default'}
                             secureTextEntry={false}
                             autoCompleteType={'off'}
@@ -189,15 +267,61 @@ export default function AddBankAuth(props) {
                             addMargin={true}
                             selectedItem={isJointAccount}
                             onSelectItem={(id, type) => setIsJointAccount(id)} />
+
+                        {
+                            (isKycComplaint == false) && (
+                                <FileSelector label={"Cancelled cheque image*(max. 5mb) "}
+                                    fileName={bankDoc}
+                                    type={1}
+                                    docType={'image'}
+                                    error={bankDocError}
+                                    onRemoveDoc={() => setBankDoc('')}
+                                    onToastError={_handleToastError}
+                                    onSelect={_handleFileSelect} />
+                            )
+                        }
                     </View>
                 </ScrollView>
 
                 <View style={[Styles.padding16]}>
                     <PrimaryButton label={"Add"}
-                        loading={false}
+                        loading={apiLoading}
                         btnStyle={[Styles.borderRadius10]}
                         onPress={() => _addBank()} />
                 </View>
+
+                {
+                    (showpennyDropSuccessModal) && (
+                        <InfoModal show={showpennyDropSuccessModal}
+                            image={require('../../../Assets/images/success.png')}
+                            title={'Penny drop verification successful'}
+                            description={'Now you can create the SIP mandate for smooth investments.'}
+                            primaryBtnTxt={'Add Nominee Details'}
+                            onPrimarySubmit={_addNomineeDetails} />
+                    )
+                }
+
+                {
+                    (apiLoading == true) && (
+                        <Modal animationType={'fade'}
+                            statusBarTranslucent
+                            transparent
+                            visible={apiLoading}>
+
+                            <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
+                                <View style={[{height: '50%'}, Styles.fullWidth, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.backgroundColorWhite, Styles.center]}>
+                                    <Image source={require('../../../Assets/images/spinning-loader.gif')}
+                                        resizeMode={'contain'}
+                                        style={[Styles.heightWidth88, Styles.alignSelfCenter, Styles.marginBottom12]} />
+
+                                    <Text style={[Styles.paddingHorizontal20, Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight20, Styles.textAlignCenter, { color: '#000000'}]}>
+                                        Your penny drop verification is in progressing...
+                                    </Text>
+                                </View>
+                            </View>
+                        </Modal>
+                    )
+                }
 
             </KeyboardAvoidingView>
         </SafeAreaView>

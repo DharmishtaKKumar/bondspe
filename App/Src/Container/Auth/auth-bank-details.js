@@ -45,26 +45,24 @@ export default function AuthBankDetails(props) {
 
     // API - getting bank details
     const _getBankDetails = async () => {
-        setScreenLoading(true);
-        let signup_progress = await _getSignupProgress(accessToken);
-        setScreenLoading(false);
+        let is_get = true;
+        let api = 'kyc/list-bank';
+        let params = null;
 
-        // let is_get = true;
-        // let api = 'kyc/list-bank';
-        // let params = null;
+        try {
+            setScreenLoading(true);
+            let response = await Service(is_get, api, params, accessToken);
+            console.log(api, 'response |', response);
 
-        // try {
-        //     setScreenLoading(true);
-        //     let response = await Service(is_get, api, params, accessToken);
-        //     console.log(api, 'response |', response);
-
-        //     if (response.status_code == 200) {
-        //         setBanksList(response.data);
-        //     }
-        //     setScreenLoading(false);
-        // } catch (error) {
-        //     console.log(api, 'catch error |', error);
-        // }
+            if (response.status_code == 200) {
+                let signup_progress = await _getSignupProgress(accessToken);
+                console.log('signup_progress |', JSON.stringify(signup_progress));
+                setBanksList(signup_progress.data?.kyc_data?.bank_details);
+            }
+            setScreenLoading(false);
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+        }
     }
 
     return (
@@ -96,6 +94,43 @@ export default function AuthBankDetails(props) {
                                     <KYCStepProgressCard totalStep={3}
                                         currentStep={2} />
                                 </View>
+
+                                {
+                                    banksList?.map((item, index) => {
+                                        return (
+                                            <View key={index}
+                                                style={[Styles.padding16, Styles.marginBottom16, Styles.borderRadius16, Styles.backgroundColorSmokeWhite, Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween]}>
+                                                <View style={[Styles.row, Styles.alignItemsFlexStart]}>
+                                                    <View style={[]}>
+                                                        <Text style={[Styles.poppinsMedium, Styles.fontSize14, Styles.lineHeight20, Styles.colorBlack]}>
+                                                            {item?.bank_name}
+                                                        </Text>
+                                                        <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, { color: '#626262' }, Styles.marginTop2]}>
+                                                            {item.account_number}
+                                                        </Text>
+                                                        <View style={[Styles.rowCenter, Styles.marginTop2]}>
+                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
+                                                                {item.account_holder_name}
+                                                            </Text>
+                                                            <View style={[Styles.height6, Styles.width6, Styles.borderRadius10, Styles.backgroundColorLiteLightGrey, Styles.marginHorizontal4]} />
+                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight16, Styles.colorLiteLightGrey]}>
+                                                                IFSC:{item.ifsc}
+                                                            </Text>
+                                                        </View>
+                                                    </View>
+                                                </View>
+
+                                                {
+                                                    (item?.is_default == true) && (
+                                                        <Image source={require('../../../Assets/images/green-tick.png')}
+                                                            resizeMode={'contain'}
+                                                            style={[Styles.heightWidth16]} />
+                                                    )
+                                                }
+                                            </View>
+                                        )
+                                    })
+                                }
                             </ScrollView>
 
                             <View style={[Styles.padding16]}>

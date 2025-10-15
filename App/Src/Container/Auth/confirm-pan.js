@@ -17,7 +17,7 @@ import { CustomHeader } from '../../Components/Header';
 import { PrimaryButton } from '../../Components/Button';
 import { CustomInputV2 } from '../../Components/FormElement';
 import { Service } from '../../../Service';
-import { _getGeneralData, _getSignupProgress } from '../../../Helper';
+import { _getSignupProgress } from '../../../Helper';
 
 export default function ConfirmPAN(props) {
 
@@ -38,10 +38,6 @@ export default function ConfirmPAN(props) {
     const [name, setName] = useState('');
     const [validName, setValidName] = useState(false);
     const [namerError, setNamerError] = useState('');
-
-    useEffect(() => {
-        _getGeneralData(accessToken);
-    }, []);
 
     useEffect(() => {
         setPanError('');

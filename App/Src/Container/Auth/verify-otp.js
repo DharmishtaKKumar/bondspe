@@ -21,7 +21,7 @@ import { AuthBannerV2, AuthFooterBanner, Statusbar } from '../../Components/Bann
 import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
-import { _getSignupProgress } from '../../../Helper';
+import { _getGeneralData, _getSignupProgress } from '../../../Helper';
 
 export default function VerifyOtp(props) {
 
@@ -159,6 +159,7 @@ export default function VerifyOtp(props) {
             if (response.status_code == 200) {
                 let refresh_token = response.data.refresh_token;
                 try {
+                    await _getGeneralData(response.data?.access_token);
 
                     if (response.data?.signup_progress_text == 'ACCOUNT_CREATED') {
                         if (response.data?.is_auth_configured == true) {
