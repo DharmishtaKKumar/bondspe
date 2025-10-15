@@ -397,6 +397,13 @@ function Login() {
                         headerShown: false,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
+                 <Stack.Screen name='nomineeDetail'
+                        component={NomineeDetail}
+                        options={{
+                            headerShown: false,
+                            ...TransitionPresets.SlideFromRightIOS
+                        }} />
+
             </Stack.Navigator>
         </>
     )

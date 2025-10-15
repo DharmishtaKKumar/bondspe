@@ -432,6 +432,14 @@ function NomineeDetail(props) {
         };
     };
 
+    const _handleGoBack = () => {
+        if (optInNominee == 1) {
+            setOptInNominee(2);
+        } else {
+            navigation.goBack();
+        }
+    }
+
     // API - get country data
     async function _getCountry() {
         let is_get = true;
@@ -517,7 +525,8 @@ function NomineeDetail(props) {
 
             {/* custom header */}
             <CustomHeader type={1}
-                label={"Account setup"} />
+                onBack={_handleGoBack}
+                label={"Nominee Details"} />
 
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
                 enabled={true}
@@ -535,24 +544,31 @@ function NomineeDetail(props) {
                             currentStep={is_kyc_complaint == true ? 4 : 6} />
                     </View>
 
-                    <View style={[Styles.marginTop16]}>
-                        <SectionTitle title={'Nominee details'} />
-                    </View>
+                    {
+                        (optInNominee == 2) &&
+                        <View>
 
-                    <View style={[Styles.row, Styles.marginHorizontal16, Styles.paddingHorizontal12, Styles.paddingVertical8, Styles.backgroundColorLightOrange, Styles.borderRadius16]}>
-                        <Icon name={'info-circle'}
-                            size={CONSTANTS.Width20}
-                            color={COLORS.GOLDEN_ORANGE}
-                            style={[Styles.marginRight8]} />
-                        <Text style={[Styles.width258, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorGoldenOrange]}>
-                            Adding a nominee ensures your chosen person will receive your assets, simplifying the transfer process when needed
-                        </Text>
-                    </View>
-
-                    <RadioGroup data={ADD_NOMINEE}
-                        label={"Do you want to add a nominee to your investment account?"}
-                        selectedItem={optInNominee}
-                        onSelectItem={_handleSelectItem} />
+                            <View style={[Styles.row, Styles.marginHorizontal16, Styles.paddingHorizontal12, Styles.paddingVertical8, Styles.backgroundColorLightOrange, Styles.borderRadius16]}>
+                                <Icon name={'info-circle'}
+                                    size={CONSTANTS.Width20}
+                                    color={COLORS.GOLDEN_ORANGE}
+                                    style={[Styles.marginRight8]} />
+                                <Text style={[Styles.width258, Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight17, Styles.colorGoldenOrange]}>
+                                    Adding a nominee ensures your chosen person will receive your assets, simplifying the transfer process when needed
+                                </Text>
+                            </View>
+                            
+                            <View style= {[Styles.marginTop20]}>
+                                 <RadioGroup data={ADD_NOMINEE}
+                                    type={1}
+                                    wrapperStyle={[Styles.marginBottom16]}
+                                    label={'Do you want to add a nominee to your investment account?*'}
+                                    addMargin={true}
+                                    selectedItem={optInNominee}
+                                    onSelectItem={(id, type) => setOptInNominee(id)} />
+                            </View>
+                        </View>
+                    }
 
                     {
                         (optInNominee == 1) &&
@@ -560,19 +576,20 @@ function NomineeDetail(props) {
                         nomineeData.map((item, index) => {
                             return (
                                 <View key={index}>
-                                    {
-                                        <View style={[Styles.row, Styles.marginTop24, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.alignItemsCenter]}>
-                                            <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.poppinsSemiBold, Styles.colorBlack]}>
-                                                Nominee {index + 1}
-                                            </Text>
-                                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                onPress={() => _deleteNominee(index)}
-                                                style={[Styles.backgroundColorPeach, Styles.borderRadius24, Styles.padding10]}>
-                                                <Icon name={'delete'}
-                                                    size={CONSTANTS.Width18}
-                                                    style={[Styles.colorTomatoRed]} />
-                                            </TouchableOpacity>
-                                        </View>
+                                    { 
+                                        (nomineeData?.length > 1) &&
+                                            <View style={[Styles.row, Styles.marginTop24, Styles.paddingHorizontal16, Styles.spaceBetween, Styles.alignItemsCenter]}>
+                                                <Text style={[Styles.fontSize16, Styles.lineHeight22, Styles.poppinsSemiBold, Styles.colorBlack]}>
+                                                    Nominee {index + 1}
+                                                </Text>
+                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                    onPress={() => _deleteNominee(index)}
+                                                    style={[Styles.backgroundColorPeach, Styles.borderRadius24, Styles.padding10]}>
+                                                    <Icon name={'delete'}
+                                                        size={CONSTANTS.Width18}
+                                                        style={[Styles.colorTomatoRed]} />
+                                                </TouchableOpacity>
+                                            </View>
                                     }
 
                                     <NomineeCard data={item}
@@ -606,7 +623,7 @@ function NomineeDetail(props) {
 
                     {
                         (optInNominee == 1) &&
-                        <View style={[Styles.marginLeftMinlus16, Styles.marginRigkhtMinus16]}>
+                        <View style={[Styles.marginLeftMinlus16, Styles.marginRigkhtMinus16, Styles.marginTop16]}>
                             <NomineeRadioGroup
                                 label={'Nominee visibility on account statement*'}
                                 data={Store.getState().Reducer.USER_KYC_DATA?.nominations_info_visibility ?? []}
