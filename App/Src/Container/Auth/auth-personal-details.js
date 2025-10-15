@@ -86,6 +86,12 @@ export default function AuthPersonalDetails(props) {
     const [incomeSourceIdError, setIncomeSourceIdError] = useState('');
     const [income, setIncome] = useState('');
     const [incomeError, setIncomeError] = useState('');
+    const [pan, setPan] = useState('');
+    const [panError, setPanError] = useState('');
+    const [userImage, setUserImage] = useState('');
+    const [userImageError, setUserImageError] = useState('');
+    const [signature, setSignature] = useState('');
+    const [signatureError, setSignatureError] = useState('');
     const [fatherName, setFatherName] = useState('');
     const [fatherNameError, setFatherNameError] = useState('');
     const [motherName, setMotherName] = useState('');
@@ -138,6 +144,8 @@ export default function AuthPersonalDetails(props) {
     useEffect(() => {
         _maxDate(18);
         _getDetails();
+        _getCountry();
+        _getState();
     }, []);
 
     useEffect(() => {
@@ -155,6 +163,18 @@ export default function AuthPersonalDetails(props) {
     useEffect(() => {
         setIncomeError('');
     }, [income]);
+
+    useEffect(() => {
+        setPanError('');
+    }, [pan]);
+
+    useEffect(() => {
+        setUserImageError('');
+    }, [userImage]);
+
+    useEffect(() => {
+        setSignatureError('');
+    }, [signature]);
 
     useEffect(() => {
         setFatherNameError('');
@@ -254,9 +274,14 @@ export default function AuthPersonalDetails(props) {
     function _handleFileSelect(data, type) {
         if (type == 1) {
             setFrontSideDoc(data);
-        }
-        else if (type == 2) {
+        } else if (type == 2) {
             setBackSideDoc(data);
+        } else if (type == 3) {
+            setPan(data);
+        } else if (type == 4) {
+            setUserImage(data);
+        } else if (type == 5) {
+            setSignature(data);
         }
     }
 
@@ -356,6 +381,50 @@ export default function AuthPersonalDetails(props) {
             setIncomeError('Please provide your income information');
             incomeRef.current?.focus();
             return false;
+        }
+        if (isKycComplaint == false) {
+            if (pan.length == 0) {
+                setPanError(`Please upload a photo of your PAN card`);
+                return false;
+            }
+            if (userImage.length == 0) {
+                setUserImageError('Please upload your photograph');
+                return false;
+            }
+            if (signature.length == 0) {
+                setSignatureError('Please upload a clear image of your signature');
+                return false;
+            }
+            if (fatherName.length == 0) {
+                setFatherNameError(`Please provide your father's name`);
+                fatherNameRef.current.focus();
+                return false;
+            }
+            if (fatherName.length < 2) {
+                setFatherNameError('Please enter a name with at least 2 characters');
+                fatherNameRef.current.focus();
+                return false;
+            }
+            if (/^[a-zA-Z .]+$/.test(fatherName) == false) {
+                setFatherNameError('Please enter a name with at least 2 characters');
+                fatherNameRef.current.focus();
+                return false;
+            }
+            if (motherName.length == 0) {
+                setMotherNameError(`Please provide your mother's name`);
+                motherNameRef.current.focus();
+                return false;
+            }
+            if (motherName.length < 2) {
+                setMotherNameError('Please enter a name with at least 2 characters');
+                motherNameRef.current.focus();
+                return false;
+            }
+            if (/^[a-zA-Z .]+$/.test(motherName) == false) {
+                setMotherNameError('Enter a valid mother name');
+                motherNameRef.current.focus();
+                return false;
+            }
         }
         if (countryId == null) {
             setCountryError('Please select your country');
@@ -474,7 +543,6 @@ export default function AuthPersonalDetails(props) {
                 }
 
             }
-            await _getCountry();
             setScreenLoading(false);
         } catch (error) {
             console.log(api, 'catch error |', error)
@@ -489,21 +557,64 @@ export default function AuthPersonalDetails(props) {
             let is_get = false;
             let api = 'kyc/update-details';
             let personal_data = {
-
+                dob: dateOfBirth,
+                gender_id: gender,
+                country_id: countryId,
+                is_indian_citizen: indianCitizen == 1 ? true : false,
+                annual_income: income,
+                occupation_id: occupationId,
+                marital_status_id: martialStatus,
+                income_source_id: incomeSourceId,
             };
-            let address = {
+            if (isKycComplaint == false) {
+                personal_data.identity_proof_url = pan;
+                personal_data.signature_proof_url = signature;
+                personal_data.photo_proof_url = userImage;
+                personal_data.father_name = fatherName;
+                personal_data.mother_name = motherName;
+            }
+            let permanent_address = {
+                address_line1: addressLine1,
+                address_line2: addressLine2,
+                pincode: pincode,
+                country_id: countryId,
+                city: city,
+                state_name: stateName,
+                state_id: stateId,
+                city_id: cityId
+            }
 
+            let corresponding_address = {};
+            if (!differentCorrespondenceAddress) {
+                corresponding_address.address_line1 = corresAddressLine1;
+                corresponding_address.address_line2 = corresAddressLine2;
+                corresponding_address.pincode = corresPinCode;
+                corresponding_address.country_id = corresCountrId;
+                corresponding_address.city = corresCityName;
+                corresponding_address.state_name = corresStateName;
+                corresponding_address.state_id = corresStateId;
+                corresponding_address.city_id = corresCityId;
             };
+
             let params = {
-                personal_data: personal_data
+                personal_data: personal_data,
+                address: {
+                    permanent_address: permanent_address,
+                    corresponding_address: corresponding_address,
+                    is_same_corresponding_address: !differentCorrespondenceAddress
+                }
             };
 
             try {
+                setApiLoading(true);
                 let response = await Service(is_get, api, params, accessToken);
                 console.log(api, 'response |', response, params);
 
                 if (response.status_code == 200) {
-
+                    navigation.navigate('authBankDetails', {
+                        access_token: accessToken,
+                        is_kyc_compliant: isKycComplaint
+                    })
                 } else {
                     Toast.show({ type: 'failure', text1: response.message });
                 }
@@ -521,11 +632,11 @@ export default function AuthPersonalDetails(props) {
         let params = null;
         try {
             let response = await Service(is_get, api, params, undefined, true);
-            // console.log(api, 'response |', response);
+            console.log(api, 'response |', JSON.stringify(response));
 
             if (response.status_code == 200) {
                 await Store.dispatch({ type: 'UPDATE_COUNTRY_DATA', payload: response.data.countries_for_address });
-                setCountryData(response.data.countries);
+                setCountryData(response.data.countries_for_address);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
@@ -533,6 +644,26 @@ export default function AuthPersonalDetails(props) {
             // console.log('api error')
         }
     }
+
+    // API - get state data
+    async function _getState() {
+        let is_get = true;
+        let api = 'general/states';
+        let params = null;
+        try {
+            let response = await Service(is_get, api, params, undefined, true);
+            console.log(api, 'response |', JSON.stringify(response));
+
+            if (response.status_code == 200) {
+                setStateData(response.data);
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+        } catch (error) {
+            // console.log('api error')
+        }
+
+    };
 
     // API - get city data
     async function _getCityList(state_id, type) {
@@ -542,7 +673,7 @@ export default function AuthPersonalDetails(props) {
             state_id: state_id
         };
         try {
-            let response = await Service(is_get, api, params);
+            let response = await Service(is_get, api, params, undefined, true);
 
             if (response.status_code == 200) {
                 if (type == 1) {
@@ -704,13 +835,48 @@ export default function AuthPersonalDetails(props) {
                                             setIncome(value);
                                         }} />
 
-                                                                {
-                                                                    (isKycComplaint == false) &&
-                                                                    <Fragment>
-                                                                        
-                                                                    </Fragment>
-                                    
-                                                                }
+                                    {
+                                        (isKycComplaint == false) &&
+                                        <Fragment>
+
+                                            {/* upload pan card  */}
+                                            <FileSelector label={"Upload PAN card image*(max. 5mb)"}
+                                                isV2={true}
+                                                type={3}
+                                                fileName={pan}
+                                                error={panError}
+                                                docType={'image'}
+                                                wrapperStyle={[{ paddingHorizontal: 0 }]}
+                                                onRemoveDoc={() => setPan('')}
+                                                onToastError={_handleToastError}
+                                                onSelect={_handleFileSelect} />
+
+                                            {/* upload photo */}
+                                            <FileSelector label={"Upload your photo*(max. 5mb)"}
+                                                isV2={true}
+                                                type={4}
+                                                fileName={userImage}
+                                                error={userImageError}
+                                                docType={'image'}
+                                                wrapperStyle={[{ paddingHorizontal: 0 }]}
+                                                onRemoveDoc={() => setUserImage('')}
+                                                onToastError={_handleToastError}
+                                                onSelect={_handleFileSelect} />
+
+                                            {/* upload signature */}
+                                            <FileSelector label={"Upload your signature*(max. 5mb)"}
+                                                isV2={true}
+                                                type={5}
+                                                fileName={signature}
+                                                error={signatureError}
+                                                docType={'image'}
+                                                wrapperStyle={[{ paddingHorizontal: 0 }]}
+                                                onRemoveDoc={() => setSignature('')}
+                                                onToastError={_handleToastError}
+                                                onSelect={_handleFileSelect} />
+                                        </Fragment>
+
+                                    }
                                 </View>
 
                                 {
