@@ -7,16 +7,18 @@
 */
 
 import React, { useState, useRef, useEffect, memo } from 'react';
-import { View, Text, Keyboard } from 'react-native';
+import { View, Text, Keyboard, TouchableOpacity } from 'react-native';
 
 //manual imports
-import { Styles, COLORS } from '../../../Theme';
-import { CustomTextInput, DatePicker, Dropdown, NomineeRadioGroup, PhoneInput, SectionTitle } from '../FormElement';
+import { Styles, COLORS, CONSTANTS } from '../../../Theme';
+import { DatePicker, Dropdown, NomineeRadioGroup, PhoneInput, SectionTitle } from '../FormElement';
 import { _getAge } from '../../../Helper';
 import { RelationModal } from "../Modal";
 import { Store } from '../../../Store';
 import { Service } from '../../../Service';
 import RadioGroup from '../FormElement/radio-group';
+import { useSelector } from 'react-redux';
+import CustomInputV2 from '../FormElement/custom-input-v2';
 
 export default memo(NomineeCard);
 function NomineeCard(props) {
@@ -50,6 +52,7 @@ function NomineeCard(props) {
     const nomineeCountryRef = useRef();
     const guardianCountryRef = useRef();
     const addressOneRef = useRef();
+     const addressTwoRef = useRef();
     const guardianAddressOneRef = useRef();
     const stateRef = useRef();
     const stateGuardianRef = useRef();
@@ -85,6 +88,7 @@ function NomineeCard(props) {
     // const [selectedGuardianCountryId, setSelectedGuardianCountryId] = useState(251)
     const [selectedGuardianCountryId, setSelectedGuardianCountryId] = useState(props.data.guardian_address?.country_id ? props.guardian_address?.country_id : null);
     const [nomineeAddressOne, setNomineeAddressOne] = useState(props.data.nominee_address?.address_line1 ? props.data.nominee_address?.address_line1 : '');
+    const [nomineeAddressTwo, setNomineeAddressTwo] = useState(props.data.nominee_address?.address_line2 ? props.data.nominee_address?.address_line2 : '');
     const [guardianAddressOne, setGuardianAddressOne] = useState(props?.data.guardian_address?.address_line1 ? props?.guardian_address?.address_line1 : '');
 
     const [nomineeState, setNomineeState] = useState(props.data.nominee_address?.state ? props.data.nominee_address?.state : '');
@@ -115,6 +119,7 @@ function NomineeCard(props) {
     const [selectedNomineeCountryIdError, setSelectedNomineeCountryIdError] = useState('');
     const [selectedGuardianCountryIdError, setSelectedGuardianCountryIdError] = useState('');
     const [nomineeAddressError, setNomineeAddressError] = useState('');
+    const [nomineeAddressTwoError, setNomineeAddressTwoError] = useState('');
     const [guardianAddressError, setGuardianAddressError] = useState('');
     const [nomineeStateError, setNomineeStateError] = useState('');
     const [guardianStateError, setGuardianStateError] = useState('');
@@ -133,6 +138,50 @@ function NomineeCard(props) {
     const [defaultDate, setDefaultDate] = useState('');
     const [cityData, setCityData] = useState([]);
     const [accountCreationStatus, setAccountCreationStatus] = useState(null);
+
+    // nominee address
+    const [sameAsMyAddress, setSameAsMyAddress] = useState(true);
+     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+
+    useEffect(()=> {
+        if (sameAsMyAddress) {
+            let data= SIGNUP_PROGRESS_DATA?.kyc_data;
+            if (showGuardianSection) {
+                setGuardianAddressOne(data?.address?.permanent_address?.address_line1 ?? '');
+                setGuardianPincode(data?.address?.permanent_address?.pincode ?? '')
+                setSelectedGuardianCountryId(data?.address?.permanent_address?.country_id ?? '');
+                setCountryCode(data?.country_code ?? '+91')
+                setGuardianState(data?.address?.permanent_address?.state ?? '');
+                setGuardianStateId(data?.address?.permanent_address?.state_id ?? '');
+                setGuardianCity(data?.address?.permanent_address?.city ?? '')
+                setGuardianCityId(data?.address?.permanent_address?.city_id ?? '')
+            } else {
+                setNomineeAddressOne(data?.address?.permanent_address?.address_line1 ?? '');
+                setNomineePincode(data?.address?.permanent_address?.pincode ?? '')
+                setSelectedNomineeCountryId(data?.address?.permanent_address?.country_id ?? '');
+                setNomineeState(data?.address?.permanent_address?.state ?? '');
+                setNomineeStateId(data?.address?.permanent_address?.state_id ?? '');
+                setNomineeCity(data?.address?.permanent_address?.city ?? '');
+                setNomineeCityId(data?.address?.permanent_address?.city_id ?? '');
+            }
+        } else {
+            setGuardianAddressOne('');
+            setGuardianPincode('');
+            setSelectedGuardianCountryId('');
+            setCountryCode('+91');
+            setGuardianState('');
+            setGuardianStateId('');
+            setGuardianCity('');
+            setGuardianCityId('');
+            setNomineeAddressOne('');
+            setNomineePincode('');
+            setSelectedNomineeCountryId('');
+            setNomineeState('');
+            setNomineeStateId('');
+            setNomineeCity('');
+            setNomineeCityId('');
+        }
+    }, [sameAsMyAddress])
 
 
     useEffect(()=> {
@@ -354,6 +403,13 @@ function NomineeCard(props) {
             _updateNominee();
         }
     }, [nomineeAddressOne]);
+
+    // useEffect(() => {
+    //     setNomineeAddressTwoError('');
+    //     if (nomineeAddressTwo != null) {
+    //         _updateNominee();
+    //     }
+    // }, [nomineeAddressTwo]);
 
     // clear address error
     useEffect(() => {
@@ -639,6 +695,17 @@ function NomineeCard(props) {
                     }
                 }, 700);
             }
+
+            // Need to Test this
+            // if (current_nominee && nomineeErrors.nomineeAddressTwo) {
+            //     setNomineeAddressTwoError(nomineeErrors.nomineeAddressTwo);
+            //     setTimeout(() => {
+            //         if (addressTwoRef?.current) {
+            //             addressTwoRef?.current?.focus();
+            //         }
+            //     }, 700);
+            // }
+
             if (current_nominee && nomineeErrors.guardianAddress) {
                 setGuardianAddressError(nomineeErrors.guardianAddress);
                 setTimeout(() => {
@@ -901,8 +968,8 @@ function NomineeCard(props) {
     return (
         <View>
             <View style={[Styles.paddingHorizontal16, Styles.marginTop16]}>
-                <CustomTextInput id={'name'}
-                    label={'Nominee name*'}
+                <CustomInputV2 id={'name'}
+                    label={'Nane as per PAN*'}
                     placeholder={'Jane Doe'}
                     value={nomineeName}
                     autoCapitalize='words'
@@ -925,6 +992,7 @@ function NomineeCard(props) {
 
 
                 <Dropdown label={'Relation*'}
+                    isV2={true}
                     data={props.nomineeRelation}
                     type={'relation'}
                     selectedId={relation}
@@ -937,7 +1005,7 @@ function NomineeCard(props) {
                     props.style == 'flexone' ?
                         <View style={[Styles.row, Styles.spaceBetween]}>
                             <View style={[Styles.flexOne, Styles.paddingRight16]}>
-                                <CustomTextInput id={'allocation'}
+                                <CustomInputV2 id={'allocation'}
                                     label={'Allocation%*'}
                                     placeholder={'24'}
                                     value={allocation}
@@ -972,7 +1040,7 @@ function NomineeCard(props) {
 
                         :
                         <View>
-                            <CustomTextInput id={'allocation'}
+                            <CustomInputV2 id={'allocation'}
                                 label={'Allocation%*'}
                                 placeholder={'24'}
                                 value={allocation}
@@ -1017,7 +1085,7 @@ function NomineeCard(props) {
                                 <SectionTitle title={'Guardian details'} />
                             </View>
 
-                            <CustomTextInput id={'guardian_relationship'}
+                            <CustomInputV2 id={'guardian_relationship'}
                                 label={'Guardian name*'}
                                 placeholder={'John Doe '}
                                 value={guardianName}
@@ -1040,6 +1108,7 @@ function NomineeCard(props) {
                                 }} />
 
                             <Dropdown label={'Guardian relationship*'}
+                                isV2={true}
                                 data={props.minorNomineeRelation}
                                 type={'guardianRelation'}
                                 selectedId={guardianRelation}
@@ -1049,6 +1118,7 @@ function NomineeCard(props) {
                                 onSelect={(id, status) => _handleDropdown(id, status, 2)} />
 
                             <Dropdown label={'Guardian ID proof*'}
+                                isV2={true}
                                 type={'idProof'}
                                 data={props?.general_data?.nominee_identity_proof}
                                 selectedId={guardianIdProofId}
@@ -1059,7 +1129,7 @@ function NomineeCard(props) {
 
                             {
                                 (guardianIdProofId != null) &&
-                                <CustomTextInput id={'guardian_id_proof_number'}
+                                <CustomInputV2 id={'guardian_id_proof_number'}
                                     label={`${guardianIdProofIdName} number*`}
                                     placeholder={guardianIdProofId == 104 ? 'Enter the last 4 digits of aadhaar*' : `Enter nominee's ${guardianIdProofIdName} number`}
                                     value={guardianIdNumberInfo}
@@ -1106,7 +1176,7 @@ function NomineeCard(props) {
                                     setGuardianPhone(value);
                                 }} />
 
-                            <CustomTextInput id={'email'}
+                            <CustomInputV2 id={'email'}
                                 label={'Email'}
                                 placeholder={'Eg: johndoe@gmail.com'}
                                 value={guardianEmail}
@@ -1128,7 +1198,7 @@ function NomineeCard(props) {
                                     setGuardianEmail(text);
                                 }} />
                             {/* pan input */}
-                            {/* <CustomTextInput id={'guardian_pan'}
+                            {/* <CustomInputV2 id={'guardian_pan'}
                             label={'Guardian PAN number*'}
                             placeholder={'AZPBH8976S'}
                             value={guardianPanNumber}
@@ -1152,142 +1222,162 @@ function NomineeCard(props) {
                             }} /> */}
 
                             {/* <View style={[Styles.paddingHorizontal16]}> */}
-                            <Dropdown label={'Country*'}
-                                type={'country'}
-                                data={props.country_data}
-                                placeholder={'Select'}
-                                selectedId={selectedGuardianCountryId}
-                                error={selectedGuardianCountryIdError}
-                                onSelect={(data, status) => _handleDropdown(data, status, 4)} />
-                            {/* </View> */}
-
-                            <CustomTextInput id={'address_line1'}
-                                label={'Address line 1*'}
-                                placeholder={'202, Apts, Jawahar Road.....'}
-                                value={guardianAddressOne}
-                                autoCapitalize='words'
-                                focusId={focusId}
-                                inputRef={addressOneRef}
-                                placeholderTextColor={COLORS.LIGHT_GREY}
-                                onFocus={() => _onFocusAnimation('address_line1')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => nomineePincodeRef?.current?.focus()}
-                                returnKeyType={'next'}
-                                autoCompleteType={'off'}
-                                error={guardianAddressError}
-                                maxLength={null}
-                                onChangeText={value => {
-                                    setGuardianAddressOne(value);
-                                }} />
-
-
+                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={() => setSameAsMyAddress(!sameAsMyAddress)}
+                                style={[Styles.rowCenter, Styles.marginBottom24]}>
+                                <Icon name={sameAsMyAddress == true ? 'box-check' : 'box-uncheck'}
+                                    size={CONSTANTS.Width24}
+                                    color={COLORS.BLUE}
+                                    style={[Styles.marginRight8]} />
+                                <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsMedium, { color: '#212121CC' }]}>
+                                    Same as my address
+                                </Text>
+                            </TouchableOpacity>
                             {
-                                (selectedGuardianCountryId != null) &&
-                                <>
-                                    {
-                                        (selectedGuardianCountryId == 251) ?
-                                            <View style={[Styles.row]}>
-                                                <View style={[Styles.flexTwo]}>
-                                                    <Dropdown label={'State*'}
-                                                        type={'search-state'}
-                                                        data={props.state_data}
-                                                        placeholder={'Select'}
-                                                        selectedId={guardianStateId}
-                                                        searchInput={true}
-                                                        selectedName={guardianState}
-                                                        disbleClr={true}
-                                                        error={guardianStateError}
-                                                        onSelect={(id, status) => _handleDropdown(id, status, 5)} />
-                                                </View>
+                                (!sameAsMyAddress || true) &&
+                                    <View>
+                                        <Dropdown label={'Country*'}
+                                            isV2={true}
+                                            type={'country'}
+                                            data={props.country_data}
+                                            placeholder={'Select'}
+                                            selectedId={selectedGuardianCountryId}
+                                            error={selectedGuardianCountryIdError}
+                                            onSelect={(data, status) => _handleDropdown(data, status, 4)} />
+                                        {/* </View> */}
 
-                                                <View style={[Styles.flexTwo, Styles.marginLeft8]}>
+                                        <CustomInputV2 id={'address_line1'}
+                                            label={'Address line 1*'}
+                                            placeholder={'202, Apts, Jawahar Road.....'}
+                                            value={guardianAddressOne}
+                                            autoCapitalize='words'
+                                            focusId={focusId}
+                                            inputRef={addressOneRef}
+                                            placeholderTextColor={COLORS.LIGHT_GREY}
+                                            onFocus={() => _onFocusAnimation('address_line1')}
+                                            onEndEditing={() => _onBlurAnimation()}
+                                            onSubmitEditing={() => nomineePincodeRef?.current?.focus()}
+                                            returnKeyType={'next'}
+                                            autoCompleteType={'off'}
+                                            error={guardianAddressError}
+                                            maxLength={null}
+                                            onChangeText={value => {
+                                                setGuardianAddressOne(value);
+                                            }} />
 
-                                                    <Dropdown label={'City*'}
-                                                        type={'search-city'}
-                                                        data={cityData}
-                                                        placeholder={'Select'}
-                                                        selectedId={guardianCityId}
-                                                        searchInput={true}
-                                                        selectedName={guardianCity}
-                                                        disbleClr={true}
-                                                        error={guardianCityError}
-                                                        onSelect={(id, status) => _handleDropdown(id, status, 6)} />
 
-                                                </View>
-                                            </View>
-                                            :
+                                        {
+                                            (selectedGuardianCountryId != null) &&
                                             <>
-                                                <CustomTextInput id={'state'}
-                                                    label={'State*'}
-                                                    placeholder={'Karnataka'}
-                                                    value={guardianState}
-                                                    autoCapitalize='words'
-                                                    focusId={focusId}
-                                                    // editable={true}
-                                                    inputRef={stateGuardianRef}
-                                                    placeholderTextColor={COLORS.LIGHT_GREY}
-                                                    onFocus={() => _onFocusAnimation('state')}
-                                                    onSubmitEditing={() => guardianCityRef.current.focus()}
-                                                    onEndEditing={() => _onBlurAnimation()}
-                                                    returnKeyType={'next'}
-                                                    autoCompleteType={'off'}
-                                                    error={guardianStateError}
-                                                    maxLength={null}
-                                                    onChangeText={value => {
-                                                        setGuardianState(value);
-                                                    }}
-                                                />
+                                                {
+                                                    (selectedGuardianCountryId == 251) ?
+                                                        <View style={[Styles.row]}>
+                                                            <View style={[Styles.flexTwo]}>
+                                                                <Dropdown label={'State*'}
+                                                                    isV2={true}
+                                                                    type={'search-state'}
+                                                                    data={props.state_data}
+                                                                    placeholder={'Select'}
+                                                                    selectedId={guardianStateId}
+                                                                    searchInput={true}
+                                                                    selectedName={guardianState}
+                                                                    disbleClr={true}
+                                                                    error={guardianStateError}
+                                                                    onSelect={(id, status) => _handleDropdown(id, status, 5)} />
+                                                            </View>
 
-                                                <CustomTextInput id={'City'}
-                                                    label={'City*'}
-                                                    placeholder={'Bangalore'}
-                                                    value={guardianCity}
-                                                    autoCapitalize='words'
-                                                    focusId={focusId}
-                                                    // editable={true}
-                                                    inputRef={guardianCityRef}
-                                                    placeholderTextColor={COLORS.LIGHT_GREY}
-                                                    onFocus={() => _onFocusAnimation('corresCity')}
-                                                    onSubmitEditing={() => guardianPincodeRef.current.focus()}
-                                                    onEndEditing={() => _onBlurAnimation()}
-                                                    returnKeyType={'next'}
-                                                    autoCompleteType={'off'}
-                                                    error={guardianCityError}
-                                                    maxLength={null}
-                                                    onChangeText={value => {
-                                                        setGuardianCity(value);
-                                                    }}
-                                                />
+                                                            <View style={[Styles.flexTwo, Styles.marginLeft8]}>
+
+                                                                <Dropdown label={'City*'}
+                                                                    isV2={true}
+                                                                    type={'search-city'}
+                                                                    data={cityData}
+                                                                    placeholder={'Select'}
+                                                                    selectedId={guardianCityId}
+                                                                    searchInput={true}
+                                                                    selectedName={guardianCity}
+                                                                    disbleClr={true}
+                                                                    error={guardianCityError}
+                                                                    onSelect={(id, status) => _handleDropdown(id, status, 6)} />
+
+                                                            </View>
+                                                        </View>
+                                                        :
+                                                        <>
+                                                            <CustomInputV2 id={'state'}
+                                                                label={'State*'}
+                                                                placeholder={'Karnataka'}
+                                                                value={guardianState}
+                                                                autoCapitalize='words'
+                                                                focusId={focusId}
+                                                                // editable={true}
+                                                                inputRef={stateGuardianRef}
+                                                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                                                onFocus={() => _onFocusAnimation('state')}
+                                                                onSubmitEditing={() => guardianCityRef.current.focus()}
+                                                                onEndEditing={() => _onBlurAnimation()}
+                                                                returnKeyType={'next'}
+                                                                autoCompleteType={'off'}
+                                                                error={guardianStateError}
+                                                                maxLength={null}
+                                                                onChangeText={value => {
+                                                                    setGuardianState(value);
+                                                                }}
+                                                            />
+
+                                                            <CustomInputV2 id={'City'}
+                                                                label={'City*'}
+                                                                placeholder={'Bangalore'}
+                                                                value={guardianCity}
+                                                                autoCapitalize='words'
+                                                                focusId={focusId}
+                                                                // editable={true}
+                                                                inputRef={guardianCityRef}
+                                                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                                                onFocus={() => _onFocusAnimation('corresCity')}
+                                                                onSubmitEditing={() => guardianPincodeRef.current.focus()}
+                                                                onEndEditing={() => _onBlurAnimation()}
+                                                                returnKeyType={'next'}
+                                                                autoCompleteType={'off'}
+                                                                error={guardianCityError}
+                                                                maxLength={null}
+                                                                onChangeText={value => {
+                                                                    setGuardianCity(value);
+                                                                }}
+                                                            />
+                                                        </>
+
+                                                }
                                             </>
+                                        }
 
-                                    }
-                                </>
+
+                                        <CustomInputV2 id={'guardian_pincode'}
+                                            label={'Pincode*'}
+                                            placeholder={'787878'}
+                                            value={guardianPincode}
+                                            focusId={focusId}
+                                            inputRef={guardianPincodeRef}
+                                            keyboardType={'numeric'}
+                                            placeholderTextColor={COLORS.LIGHT_GREY}
+                                            onFocus={() => _onFocusAnimation('guardian_pincode')}
+                                            onEndEditing={() => _onBlurAnimation()}
+                                            onSubmitEditing={() => guardianPincodeRef?.current?.focus()}
+                                            returnKeyType={'done'}
+                                            autoCompleteType={'off'}
+                                            error={guardianPincodeError}
+                                            maxLength={6}
+                                            onChangeText={value => {
+                                                setGuardianPincode(value);
+                                            }}
+                                        />
+                                    </View>
                             }
-
-
-                            <CustomTextInput id={'guardian_pincode'}
-                                label={'Pincode*'}
-                                placeholder={'787878'}
-                                value={guardianPincode}
-                                focusId={focusId}
-                                inputRef={guardianPincodeRef}
-                                keyboardType={'numeric'}
-                                placeholderTextColor={COLORS.LIGHT_GREY}
-                                onFocus={() => _onFocusAnimation('guardian_pincode')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => guardianPincodeRef?.current?.focus()}
-                                returnKeyType={'done'}
-                                autoCompleteType={'off'}
-                                error={guardianPincodeError}
-                                maxLength={6}
-                                onChangeText={value => {
-                                    setGuardianPincode(value);
-                                }}
-                            />
                         </>
                         :
                         <>
-                            <Dropdown label={'ID proof*'}
+                            <Dropdown label={'Select Identity document*'}
+                                isV2={true}
                                 type={'idProof'}
                                 data={props?.general_data?.nominee_identity_proof}
                                 selectedId={nomineeIdProofId}
@@ -1298,7 +1388,7 @@ function NomineeCard(props) {
 
                             {
                                 (nomineeIdProofId != null) &&
-                                <CustomTextInput id={'nominee_id_number'}
+                                <CustomInputV2 id={'nominee_id_number'}
                                     // label={'ID no*'}
                                     // label={'Enter nominee' `${nomineeIdProofIdName}`}
                                     label={`${nomineeIdProofIdName} number*`}
@@ -1348,7 +1438,7 @@ function NomineeCard(props) {
                                     setNomineePhone(value);
                                 }} />
 
-                            <CustomTextInput id={'email'}
+                            <CustomInputV2 id={'email'}
                                 label={'Email'}
                                 placeholder={'Eg: johndoe@gmail.com'}
                                 value={nomineeEmail}
@@ -1370,141 +1460,175 @@ function NomineeCard(props) {
                                     setNomineeEmail(text);
                                 }} />
 
-                            <View style={[Styles.marginLeftMinus16]}>
-                                <SectionTitle title={'Address details'} />
-                            </View>
-
-                            {/* <View style={[Styles.paddingHorizontal16]}> */}
-                            <Dropdown label={'Country*'}
-                                type={'country'}
-                                data={props.country_data}
-                                placeholder={'Select'}
-                                selectedId={selectedNomineeCountryId}
-                                error={selectedNomineeCountryIdError}
-                                onSelect={(data, status) => _handleDropdown(data, status, 8)} />
-                            {/* </View> */}
-
-                            <CustomTextInput id={'nominee_address'}
-                                label={'Address line 1*'}
-                                placeholder={'202, Apts, Jawahar Road.....'}
-                                value={nomineeAddressOne}
-                                autoCapitalize='words'
-                                focusId={focusId}
-                                inputRef={addressOneRef}
-                                placeholderTextColor={COLORS.LIGHT_GREY}
-                                onFocus={() => _onFocusAnimation('nominee_address')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => nomineePincodeRef?.current?.focus()}
-                                returnKeyType={'next'}
-                                autoCompleteType={'off'}
-                                error={nomineeAddressError}
-                                maxLength={null}
-                                onChangeText={value => {
-                                    setNomineeAddressOne(value);
-                                }} />
-
+                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                onPress={() => setSameAsMyAddress(!sameAsMyAddress)}
+                                style={[Styles.rowCenter, Styles.marginBottom24]}>
+                                <Icon name={sameAsMyAddress == true ? 'box-check' : 'box-uncheck'}
+                                    size={CONSTANTS.Width24}
+                                    color={COLORS.BLUE}
+                                    style={[Styles.marginRight8]} />
+                                <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsMedium, { color: '#212121CC' }]}>
+                                    Same as my address
+                                </Text>
+                            </TouchableOpacity>
                             {
-                                (selectedNomineeCountryId != null) &&
-                                <>
+                                (!sameAsMyAddress || true) &&
+                                <View>
+                                    {/* <View style={[Styles.paddingHorizontal16]}> */}
+                                    <Dropdown label={'Country*'}
+                                        isV2={true}
+                                        type={'country'}
+                                        data={props.country_data}
+                                        placeholder={'Select'}
+                                        selectedId={selectedNomineeCountryId}
+                                        error={selectedNomineeCountryIdError}
+                                        onSelect={(data, status) => _handleDropdown(data, status, 8)} />
+                                    {/* </View> */}
+
+                                    <CustomInputV2 id={'nominee_address'}
+                                        label={'Address line 1*'}
+                                        placeholder={'202, Apts, Jawahar Road.....'}
+                                        value={nomineeAddressOne}
+                                        autoCapitalize='words'
+                                        focusId={focusId}
+                                        inputRef={addressOneRef}
+                                        placeholderTextColor={COLORS.LIGHT_GREY}
+                                        onFocus={() => _onFocusAnimation('nominee_address')}
+                                        onEndEditing={() => _onBlurAnimation()}
+                                        onSubmitEditing={() => nomineePincodeRef?.current?.focus()}
+                                        returnKeyType={'next'}
+                                        autoCompleteType={'off'}
+                                        error={nomineeAddressError}
+                                        maxLength={null}
+                                        onChangeText={value => {
+                                            setNomineeAddressOne(value);
+                                        }} />
+
+                                    {/* <CustomInputV2 id={'nominee_address2'}
+                                        label={'Address line 2*'}
+                                        placeholder={'202, Apts, Jawahar Road.....'}
+                                        value={nomineeAddressTwo}
+                                        autoCapitalize='words'
+                                        focusId={focusId}
+                                        inputRef={addressTwoRef}
+                                        placeholderTextColor={COLORS.LIGHT_GREY}
+                                        onFocus={() => _onFocusAnimation('nominee_address')}
+                                        onEndEditing={() => _onBlurAnimation()}
+                                        onSubmitEditing={() => nomineePincodeRef?.current?.focus()}
+                                        returnKeyType={'next'}
+                                        autoCompleteType={'off'}
+                                        error={nomineeAddressTwoError}
+                                        maxLength={null}
+                                        onChangeText={value => {
+                                            setNomineeAddressTwo(value);
+                                        }} /> */}
+
                                     {
-                                        (selectedNomineeCountryId == 251) ?
-                                            <View style={[Styles.row]}>
-                                                <View style={[Styles.flexTwo]}>
-                                                    <Dropdown label={'State*'}
-                                                        type={'search-state'}
-                                                        data={props.state_data}
-                                                        placeholder={'Select'}
-                                                        selectedId={showGuardianSection ? guardianStateId : nomineeStateId}
-                                                        searchInput={true}
-                                                        selectedName={showGuardianSection ? guardianState : nomineeState}
-                                                        disbleClr={true}
-                                                        error={nomineeStateError}
-                                                        onSelect={(id, status) => _handleDropdown(id, status, 9)} />
-                                                </View>
+                                        (selectedNomineeCountryId != null) &&
+                                        <>
+                                            {
+                                                (selectedNomineeCountryId == 251) ?
+                                                    <View style={[Styles.row]}>
+                                                        <View style={[Styles.flexTwo]}>
+                                                            <Dropdown label={'State*'}
+                                                                 isV2={true}
+                                                                type={'search-state'}
+                                                                data={props.state_data}
+                                                                placeholder={'Select'}
+                                                                selectedId={showGuardianSection ? guardianStateId : nomineeStateId}
+                                                                searchInput={true}
+                                                                selectedName={showGuardianSection ? guardianState : nomineeState}
+                                                                disbleClr={true}
+                                                                error={nomineeStateError}
+                                                                onSelect={(id, status) => _handleDropdown(id, status, 9)} />
+                                                        </View>
 
-                                                <View style={[Styles.flexTwo, Styles.marginLeft8]}>
+                                                        <View style={[Styles.flexTwo, Styles.marginLeft8]}>
 
-                                                    <Dropdown label={'City*'}
-                                                        type={'search-city'}
-                                                        data={cityData}
-                                                        placeholder={'Select'}
-                                                        selectedId={showGuardianSection ? guardianCityId : nomineeCityId}
-                                                        searchInput={true}
-                                                        selectedName={showGuardianSection ? guardianCity : nomineeCity}
-                                                        disbleClr={true}
-                                                        error={nomineeCityError}
-                                                        onSelect={(id, status) => _handleDropdown(id, status, 10)} />
+                                                            <Dropdown label={'City*'}
+                                                                 isV2={true}
+                                                                type={'search-city'}
+                                                                data={cityData}
+                                                                placeholder={'Select'}
+                                                                selectedId={showGuardianSection ? guardianCityId : nomineeCityId}
+                                                                searchInput={true}
+                                                                selectedName={showGuardianSection ? guardianCity : nomineeCity}
+                                                                disbleClr={true}
+                                                                error={nomineeCityError}
+                                                                onSelect={(id, status) => _handleDropdown(id, status, 10)} />
 
-                                                </View>
-                                            </View>
-                                            :
-                                            <>
-                                                <CustomTextInput id={'state'}
-                                                    label={'State*'}
-                                                    placeholder={'Karnataka'}
-                                                    value={nomineeState}
-                                                    autoCapitalize='words'
-                                                    focusId={focusId}
-                                                    // editable={true}
-                                                    inputRef={stateNomineeRef}
-                                                    placeholderTextColor={COLORS.LIGHT_GREY}
-                                                    onFocus={() => _onFocusAnimation('state')}
-                                                    onSubmitEditing={() => nomineeCityRef.current.focus()}
-                                                    onEndEditing={() => _onBlurAnimation()}
-                                                    returnKeyType={'next'}
-                                                    autoCompleteType={'off'}
-                                                    error={nomineeStateError}
-                                                    maxLength={null}
-                                                    onChangeText={value => {
-                                                        setNomineeState(value);
-                                                    }}
-                                                />
+                                                        </View>
+                                                    </View>
+                                                    :
+                                                    <>
+                                                        <CustomInputV2 id={'state'}
+                                                            label={'State*'}
+                                                            placeholder={'Karnataka'}
+                                                            value={nomineeState}
+                                                            autoCapitalize='words'
+                                                            focusId={focusId}
+                                                            // editable={true}
+                                                            inputRef={stateNomineeRef}
+                                                            placeholderTextColor={COLORS.LIGHT_GREY}
+                                                            onFocus={() => _onFocusAnimation('state')}
+                                                            onSubmitEditing={() => nomineeCityRef.current.focus()}
+                                                            onEndEditing={() => _onBlurAnimation()}
+                                                            returnKeyType={'next'}
+                                                            autoCompleteType={'off'}
+                                                            error={nomineeStateError}
+                                                            maxLength={null}
+                                                            onChangeText={value => {
+                                                                setNomineeState(value);
+                                                            }}
+                                                        />
 
-                                                <CustomTextInput id={'City'}
-                                                    label={'City*'}
-                                                    placeholder={'Bangalore'}
-                                                    value={nomineeCity}
-                                                    autoCapitalize='words'
-                                                    focusId={focusId}
-                                                    // editable={true}
-                                                    inputRef={nomineeCityRef}
-                                                    placeholderTextColor={COLORS.LIGHT_GREY}
-                                                    onFocus={() => _onFocusAnimation('corresCity')}
-                                                    onSubmitEditing={() => nomineePincodeRef.current.focus()}
-                                                    onEndEditing={() => _onBlurAnimation()}
-                                                    returnKeyType={'next'}
-                                                    autoCompleteType={'off'}
-                                                    error={nomineeCityError}
-                                                    maxLength={null}
-                                                    onChangeText={value => {
-                                                        setNomineeCity(value);
-                                                    }}
-                                                />
-                                            </>
+                                                        <CustomInputV2 id={'City'}
+                                                            label={'City*'}
+                                                            placeholder={'Bangalore'}
+                                                            value={nomineeCity}
+                                                            autoCapitalize='words'
+                                                            focusId={focusId}
+                                                            // editable={true}
+                                                            inputRef={nomineeCityRef}
+                                                            placeholderTextColor={COLORS.LIGHT_GREY}
+                                                            onFocus={() => _onFocusAnimation('corresCity')}
+                                                            onSubmitEditing={() => nomineePincodeRef.current.focus()}
+                                                            onEndEditing={() => _onBlurAnimation()}
+                                                            returnKeyType={'next'}
+                                                            autoCompleteType={'off'}
+                                                            error={nomineeCityError}
+                                                            maxLength={null}
+                                                            onChangeText={value => {
+                                                                setNomineeCity(value);
+                                                            }}
+                                                        />
+                                                    </>
 
+                                            }
+                                        </>
                                     }
-                                </>
-                            }
 
-                            <CustomTextInput id={'nominee_pincode'}
-                                label={'Pincode*'}
-                                placeholder={'787878'}
-                                value={nomineePincode}
-                                focusId={focusId}
-                                inputRef={nomineePincodeRef}
-                                keyboardType={'numeric'}
-                                placeholderTextColor={COLORS.LIGHT_GREY}
-                                onFocus={() => _onFocusAnimation('nominee_pincode')}
-                                onEndEditing={() => _onBlurAnimation()}
-                                onSubmitEditing={() => nomineePincodeRef?.current?.focus()}
-                                returnKeyType={'done'}
-                                autoCompleteType={'off'}
-                                error={nomineePincodeError}
-                                maxLength={6}
-                                onChangeText={value => {
-                                    setNomineePincode(value);
-                                }}
-                            />
+                                    <CustomInputV2 id={'nominee_pincode'}
+                                        label={'Pincode*'}
+                                        placeholder={'787878'}
+                                        value={nomineePincode}
+                                        focusId={focusId}
+                                        inputRef={nomineePincodeRef}
+                                        keyboardType={'numeric'}
+                                        placeholderTextColor={COLORS.LIGHT_GREY}
+                                        onFocus={() => _onFocusAnimation('nominee_pincode')}
+                                        onEndEditing={() => _onBlurAnimation()}
+                                        onSubmitEditing={() => nomineePincodeRef?.current?.focus()}
+                                        returnKeyType={'done'}
+                                        autoCompleteType={'off'}
+                                        error={nomineePincodeError}
+                                        maxLength={6}
+                                        onChangeText={value => {
+                                            setNomineePincode(value);
+                                        }}
+                                    />
+                                </View>
+                            }
                         </>
                 }
 
