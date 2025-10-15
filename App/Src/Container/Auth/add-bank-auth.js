@@ -151,7 +151,7 @@ export default function AddBankAuth(props) {
 
             try {
                 setApiLoading(true);
-                let response = await Service(is_get, api, params, accessToken);
+                let response = await Service(is_get, api, params, accessToken, true);
                 console.log(api, 'response |', response, params);
 
                 if (response.status_code == 200) {

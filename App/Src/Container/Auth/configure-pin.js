@@ -24,6 +24,7 @@ import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
 import { _getProfile } from '../../../Helper';
 import LinearGradient from 'react-native-linear-gradient';
+import { InfoModal } from '../../Components/Modal';
 
 export default function ConfigurePin(props) {
 
@@ -38,6 +39,7 @@ export default function ConfigurePin(props) {
     const repeatPinRef = createRef();
 
     // useState variables
+    const [accessToken, setAccessToken] = useState(props.route.params?.access_token);
     const [pin, setPin] = useState('');
     const [confirmPin, setConfirmPin] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
@@ -47,6 +49,7 @@ export default function ConfigurePin(props) {
     const [refreshToken, setUserRefreshToken] = useState(props.route.params.token);
     const [focusId, setFocusId] = useState('');
     const [focusConfirmPin, setFocusConfirmPin] = useState(false);
+    const [showAccountCreatedModal, setShowAccountCreatedModal] = useState(false);
 
     // clear pin error
     useEffect(() => {
@@ -129,6 +132,14 @@ export default function ConfigurePin(props) {
         }
     }
 
+    // Function - start investing with invest options
+    const _startInvesting = () => {
+        setShowAccountCreatedModal(false);
+        navigation.navigate('initialInvestmentOptions', {
+            access_token: accessToken
+        });
+    }
+
     // handle navigation 
     function _handleNavigation() {
         navigation.goBack();
@@ -152,9 +163,11 @@ export default function ConfigurePin(props) {
                     let access_token = response.data.access_token;
                     Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: refresh_token });
                     Store.dispatch({ type: 'SIGN_IN', payload: access_token })
-                    await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
-                    _getBiometricInfo();
+                    // await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
+                    // _getBiometricInfo();
 
+                    setApiLoading(false);
+                    setShowAccountCreatedModal(true);
                 } catch (err) {
                     Toast.show({ type: 'failure', text1: err });
                     setApiLoading(false);
@@ -304,6 +317,17 @@ export default function ConfigurePin(props) {
                         </ScrollView>
                     </ImageBackground>
                 </LinearGradient>
+
+                {
+                    (showAccountCreatedModal == true) && (
+                        <InfoModal show={showAccountCreatedModal}
+                            image={require('../../../Assets/images/success.png')}
+                            title={'Almost done!'}
+                            description={'To activate your account, please set up a ₹1,000 SIP via eMandate. It’s quick, secure, and just a one-time step to get you started.'}
+                            primaryBtnTxt={'Start Investing'}
+                            onPrimarySubmit={_startInvesting} />
+                    )
+                }
             </KeyboardAvoidingView>
         </SafeAreaView>
     )

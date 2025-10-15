@@ -30,7 +30,7 @@ export async function _getSignupProgress(token) {
         let api = 'profile/signup-progress';
         let params = null;
         try {
-            let response = await Service(get, api, params, token);
+            let response = await Service(get, api, params, token, true);
             // console.log(api, 'response |', JSON.stringify(response));
 
             if (response.status_code === 200) {
@@ -161,10 +161,9 @@ export async function _getGeneralData() {
         let api = 'general/get';
         let get = true;
         let params = null;
-        let isV1 = true;
 
         try {
-            let response = await Service(get, api, params, undefined, isV1);
+            let response = await Service(get, api, params);
             if (response.status_code === 200) {
                 Store.dispatch({ type: 'GENERAL_KYC_INFO', data: response.data });
             }

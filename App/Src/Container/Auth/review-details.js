@@ -44,7 +44,8 @@ export default function ReviewDetails(props) {
 
     // Function - handling prinmary button
     const _handleContinue = () => {
-        navigation.navigate('authBankDetails', {
+        // navigation.navigate('authBankDetails', {
+        navigation.navigate('authPersonalDetails', {
             access_token: accessToken,
             is_kyc_compliant: isKycComplaint
         });
@@ -57,7 +58,7 @@ export default function ReviewDetails(props) {
         let params = null;
 
         try {
-            let response = await Service(get, api, params, accessToken);
+            let response = await Service(get, api, params, accessToken, true);
             console.log(api, 'response |', JSON.stringify(response));
 
             if (response.status_code == 200) {

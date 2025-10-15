@@ -99,7 +99,7 @@ export default function ConfirmPAN(props) {
 
             try {
                 setApiLoading(true);
-                let response = await Service(get, api, params, accessToken);
+                let response = await Service(get, api, params, accessToken, true);
                 console.log(api, 'response |', response, params);
 
                 if (response.status_code == 200) {

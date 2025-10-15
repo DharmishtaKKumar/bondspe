@@ -509,7 +509,7 @@ export default function AuthPersonalDetails(props) {
         let params = null;
 
         try {
-            let response = await Service(get, api, params, accessToken);
+            let response = await Service(get, api, params, accessToken, true);
             console.log(api, 'response |', JSON.stringify(response));
 
             if (response.status_code == 200) {
@@ -607,7 +607,7 @@ export default function AuthPersonalDetails(props) {
 
             try {
                 setApiLoading(true);
-                let response = await Service(is_get, api, params, accessToken);
+                let response = await Service(is_get, api, params, accessToken, true);
                 console.log(api, 'response |', response, params);
 
                 if (response.status_code == 200) {
@@ -631,7 +631,7 @@ export default function AuthPersonalDetails(props) {
         let api = 'general/countries';
         let params = null;
         try {
-            let response = await Service(is_get, api, params, undefined, true);
+            let response = await Service(is_get, api, params);
             console.log(api, 'response |', JSON.stringify(response));
 
             if (response.status_code == 200) {
@@ -651,7 +651,7 @@ export default function AuthPersonalDetails(props) {
         let api = 'general/states';
         let params = null;
         try {
-            let response = await Service(is_get, api, params, undefined, true);
+            let response = await Service(is_get, api, params);
             console.log(api, 'response |', JSON.stringify(response));
 
             if (response.status_code == 200) {
@@ -673,7 +673,7 @@ export default function AuthPersonalDetails(props) {
             state_id: state_id
         };
         try {
-            let response = await Service(is_get, api, params, undefined, true);
+            let response = await Service(is_get, api, params);
 
             if (response.status_code == 200) {
                 if (type == 1) {

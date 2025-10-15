@@ -128,7 +128,7 @@ export default function VerifyOtp(props) {
         };
         try {
             setSecond(30);
-            let response = await Service(is_get, api, params, token);
+            let response = await Service(is_get, api, params, token, true);
             console.log(api, 'response |', response, params);
 
             if (response.status_code == 200) {
@@ -154,7 +154,7 @@ export default function VerifyOtp(props) {
         };
 
         try {
-            let response = await Service(get, api, params, token);
+            let response = await Service(get, api, params, token, true);
             console.log(api, 'response |', response, params);
             if (response.status_code == 200) {
                 let refresh_token = response.data.refresh_token;

@@ -59,7 +59,7 @@ export default function AuthBankDetails(props) {
 
         try {
             setScreenLoading(true);
-            let response = await Service(is_get, api, params, accessToken);
+            let response = await Service(is_get, api, params, accessToken, true);
             console.log(api, 'response |', response);
 
             if (response.status_code == 200) {

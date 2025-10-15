@@ -141,7 +141,8 @@ export default function InitialInvestOptions(props) {
                                 {
                                     OPTIONS.map((item, index) => {
                                         return (
-                                            <View style={[Styles.padding12, Styles.borderRadius16, Styles.marginBottom16, Styles.Width138, { backgroundColor: '#E5E5FE66' }, (index % 2 === 0) && [Styles.marginRight16]]}>
+                                            <View key={index}
+                                                style={[Styles.padding12, Styles.borderRadius16, Styles.marginBottom16, Styles.Width138, { backgroundColor: '#E5E5FE66' }, (index % 2 === 0) && [Styles.marginRight16]]}>
                                                 <Image source={item.image}
                                                     resizeMode={'cover'}
                                                     style={[Styles.heightWidth56, Styles.alignSelfCenter]} />
