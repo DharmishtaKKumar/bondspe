@@ -76,9 +76,15 @@ export default function AddBankAuth(props) {
         setIfscCodeError('');
     }, [ifscCode]);
 
-    // Funciton - adding bank
+    // Function - fields validation
+    const _validateFields = async () => {
+        // if (accountNumber)
+        return true;
+    }
+
+    // API - adding bank
     const _addBank = () => {
-        navigation.goBack();
+        let is_valid = _validateFields();
     }
 
     return (

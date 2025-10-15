@@ -31,6 +31,8 @@ export async function _getSignupProgress(token) {
         let params = null;
         try {
             let response = await Service(get, api, params, token);
+            // console.log(api, 'response |', JSON.stringify(response));
+
             if (response.status_code === 200) {
                 Store.dispatch({ type: 'SIGNUP_PROGRESS', data: response.data });
             };

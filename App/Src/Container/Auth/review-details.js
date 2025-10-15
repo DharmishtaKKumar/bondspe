@@ -44,7 +44,10 @@ export default function ReviewDetails(props) {
 
     // Function - handling prinmary button
     const _handleContinue = () => {
-        navigation.navigate('authNomineeDetails');
+        navigation.navigate('authBankDetails', {
+            access_token: accessToken,
+            is_kyc_compliant: isKycComplaint
+        });
     }
 
     // API - getting details
