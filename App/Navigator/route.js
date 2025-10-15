@@ -32,7 +32,7 @@ import { OrderDetail, OrdersListing } from '../Src/Container/Order';
 import { Profile, AccountSettings, Notification, EditNominee, EditBank } from '../Src/Container/Profile';
 import { ConnectivityError, CreateTicket, ManageBank, ManageFamily, ManageNominee, Refer, Reports, Support } from '../Src/Container/Other';
 import { ExternalFundsModal, Portfolio, Redeem, InvestedMf, InvestedGoal, InvestedBasket } from '../Src/Container/Portfolio';
-import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin, VerifySignupOTP, ConfirmPAN, FetchDigiDetails, AuthPersonalDetails, AuthNomineeDetails, StartInvestment, SelectBankAuth, AddBankAuth, AuthAttachDocuments, AuthESignDocuments, InitialInvestOptions } from '../Src/Container/Auth';
+import { login, Introduction, signup, verifyOtp, configurePin, unlock, forgotPin, VerifySignupOTP, ConfirmPAN, ReviewDetails, AuthPersonalDetails, AuthNomineeDetails, StartInvestment, SelectBankAuth, AddBankAuth, AuthAttachDocuments, AuthESignDocuments, InitialInvestOptions } from '../Src/Container/Auth';
 import { Store } from '../Store';
 import { COLORS, CONSTANTS, Styles } from '../Theme';
 import DrawerContent from './Drawer/drawer-content';
@@ -326,8 +326,8 @@ function Login() {
                         headerShown: false,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
-                <Stack.Screen name='fetchDigiDetails'
-                    component={FetchDigiDetails}
+                <Stack.Screen name='reviewDetails'
+                    component={ReviewDetails}
                     options={{
                         headerShown: false,
                         ...TransitionPresets.SlideFromRightIOS

@@ -172,9 +172,6 @@ export default function VerifyOtp(props) {
                     } else if (response.data?.signup_progress_text == 'KYC_SUBMITTED') {
                         // show kyc submitted modal
                     } else {
-                        let sam = await _getSignupProgress(response.data?.access_token);
-                        console.log('sam |', sam);
-                        
                         navigation.replace('confirmPan', {
                             access_token: response.data?.access_token
                         });

@@ -17,6 +17,7 @@ import { CustomHeader } from '../../Components/Header';
 import { PrimaryButton } from '../../Components/Button';
 import { CustomInputV2 } from '../../Components/FormElement';
 import { Service } from '../../../Service';
+import { _getGeneralData, _getSignupProgress } from '../../../Helper';
 
 export default function ConfirmPAN(props) {
 
@@ -38,10 +39,9 @@ export default function ConfirmPAN(props) {
     const [validName, setValidName] = useState(false);
     const [namerError, setNamerError] = useState('');
 
-    // useEffect(() => {
-    //     setPan('IYAPK1622J');
-    //     setName('KANAKATLA SAMPATH')
-    // }, []);
+    useEffect(() => {
+        _getGeneralData(accessToken);
+    }, []);
 
     useEffect(() => {
         setPanError('');
@@ -107,9 +107,17 @@ export default function ConfirmPAN(props) {
                 console.log(api, 'response |', response, params);
 
                 if (response.status_code == 200) {
-                    navigation.navigate('fetchDigiDetails', {
-                        access_token: accessToken
-                    });
+                    if (response.data?.is_kyc_compliant == true) {
+                        navigation.navigate('reviewDetails', {
+                            access_token: accessToken,
+                            is_kyc_compliant: response.data?.is_kyc_compliant
+                        });
+                    } else {
+                        //
+                    }
+                    // navigation.navigate('authPersonalDetails', {
+                    //     access_token: accessToken
+                    // });
                 } else {
                     Toast.show({ type: 'failure', text1: response.message });
                 }
@@ -118,14 +126,6 @@ export default function ConfirmPAN(props) {
                 console.log(api, 'catch error |', error)
             }
         }
-        // let is_nri = false;
-        // if (is_nri) {
-        //     navigation.navigate('authPersonalDetails', {
-        //         is_nri: true
-        //     });
-        // } else {
-        //     navigation.navigate('fetchDigiDetails');
-        // }
     }
 
     return (

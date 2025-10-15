@@ -11,7 +11,7 @@ import axios from 'axios';
 
 import { Store } from '../Store';
 
-var Service = async function (isGet, api, params, auth_token) {
+var Service = async function (isGet, api, params, auth_token, isV1) {
     if (auth_token == undefined) {
         auth_token = Store.getState().Reducer.USER_TOKEN;
     }
@@ -19,6 +19,10 @@ var Service = async function (isGet, api, params, auth_token) {
     
     try {
         var API_URL = Config.API_URL_AUTH + api;
+        if (isV1 == true) {
+            API_URL = API_URL.replace('v2', 'v1');
+            console.log('API_URL |', API_URL);
+        }
         if (isGet) {  // get request
             return await await axios.get(API_URL, {
                 headers: {

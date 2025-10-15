@@ -14,7 +14,7 @@ import unlock from "./unlock";
 import forgotPin from "./forgot-pin";
 import VerifySignupOTP from "./verify-signup-otp";
 import ConfirmPAN from "./confirm-pan";
-import FetchDigiDetails from "./fetch-digi-details";
+import ReviewDetails from "./review-details";
 import AuthPersonalDetails from "./auth-personal-details";
 import AuthNomineeDetails from "./auth-nominee-details";
 import StartInvestment from "./start-investment";
@@ -25,5 +25,5 @@ import AuthESignDocuments from "./auth-e-sign-documents";
 import InitialInvestOptions from "./initial-invest-options";
 
 export { Introduction, signup, verifyOtp, configurePin, login, unlock, forgotPin, VerifySignupOTP, ConfirmPAN,
-    FetchDigiDetails, AuthPersonalDetails, AuthNomineeDetails, StartInvestment, SelectBankAuth, AddBankAuth,
+    ReviewDetails, AuthPersonalDetails, AuthNomineeDetails, StartInvestment, SelectBankAuth, AddBankAuth,
     AuthAttachDocuments, AuthESignDocuments, InitialInvestOptions }

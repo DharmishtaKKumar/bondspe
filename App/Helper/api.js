@@ -159,9 +159,10 @@ export async function _getGeneralData() {
         let api = 'general/get';
         let get = true;
         let params = null;
+        let isV1 = true;
 
         try {
-            let response = await Service(get, api, params);
+            let response = await Service(get, api, params, undefined, isV1);
             if (response.status_code === 200) {
                 Store.dispatch({ type: 'GENERAL_KYC_INFO', data: response.data });
             }

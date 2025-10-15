@@ -5,7 +5,7 @@
  * version : v1.1
 */
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, Fragment } from 'react';
 import { View, AppState, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform, Linking, Image } from 'react-native';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -20,21 +20,8 @@ import { _formatDate } from '../../../Helper';
 import { Store } from '../../../Store';
 import { Service } from '../../../Service';
 import { KYCStepProgressCard } from '../../Components/Cards';
+import { ActivityIndicators } from '../../Components/Activity-Indicator';
 
-const GENDERS = [
-    {
-        id: 1,
-        display_name: 'Male'
-    },
-    {
-        id: 2,
-        display_name: 'Female'
-    },
-    {
-        id: 3,
-        display_name: 'Others'
-    },
-];
 
 const MARTIAL_STATUS = [
     {
@@ -66,6 +53,8 @@ export default function AuthPersonalDetails(props) {
     // reference variables
     const nameRef = useRef();
     const incomeRef = useRef();
+    const fatherNameRef = useRef();
+    const motherNameRef = useRef();
     const address1Ref = useRef();
     const address2Ref = useRef();
     const pincodeRef = useRef();
@@ -75,7 +64,11 @@ export default function AuthPersonalDetails(props) {
     const corresPinCodeRef = useRef();
 
     // useState variables
-    const [userGeneralData, setUserGeneralData] = useState([]);
+    const [screenLoading, setScreenLoading] = useState(true);
+    const [apiLoading, setApiLoading] = useState(false);
+    const [accessToken, setAccessToken] = useState(props.route.params?.access_token);
+    const [isKycComplaint, setIsKycComplaint] = useState(props.route.params?.is_kyc_compliant);
+    const [userGeneralData, setUserGeneralData] = useState(Store.getState().Reducer.USER_KYC_DATA);
     const [focusId, setFocusId] = useState('');
     const [name, setName] = useState('JOHN DOE');
     const [namerError, setNamerError] = useState('');
@@ -83,8 +76,8 @@ export default function AuthPersonalDetails(props) {
     const [dateOfBirth, setDateOfBirth] = useState('');
     const [dateOfBirthError, setDateOfBirthError] = useState('');
     const [minorStatus, setMinorStatus] = useState(false);
-    const [gender, setGender] = useState(1);
-    const [martialStatus, setMartialStatus] = useState(1);
+    const [gender, setGender] = useState(Store.getState().Reducer.USER_KYC_DATA?.genders[0]?.id);
+    const [martialStatus, setMartialStatus] = useState(Store.getState().Reducer.USER_KYC_DATA?.marital_statuses[0]?.id);
     const [indianCitizen, setIndianCitizen] = useState(1);
     const [otherCountryTaxPayer, setOtherCountryTaxPayer] = useState(2);
     const [occupationId, setOccupationId] = useState(null);
@@ -93,6 +86,10 @@ export default function AuthPersonalDetails(props) {
     const [incomeSourceIdError, setIncomeSourceIdError] = useState('');
     const [income, setIncome] = useState('');
     const [incomeError, setIncomeError] = useState('');
+    const [fatherName, setFatherName] = useState('');
+    const [fatherNameError, setFatherNameError] = useState('');
+    const [motherName, setMotherName] = useState('');
+    const [motherNameError, setMotherNameError] = useState('');
     const [countryData, setCountryData] = useState([]);
     const [countryId, setCountryId] = useState(251);
     const [countryError, setCountryError] = useState('');
@@ -140,9 +137,7 @@ export default function AuthPersonalDetails(props) {
 
     useEffect(() => {
         _maxDate(18);
-        _getCountry();
-        let general_info = Store.getState().Reducer.USER_KYC_DATA;
-        setUserGeneralData(general_info);
+        _getDetails();
     }, []);
 
     useEffect(() => {
@@ -160,6 +155,14 @@ export default function AuthPersonalDetails(props) {
     useEffect(() => {
         setIncomeError('');
     }, [income]);
+
+    useEffect(() => {
+        setFatherNameError('');
+    }, [fatherName]);
+
+    useEffect(() => {
+        setMotherNameError('');
+    }, [motherName]);
 
     useEffect(() => {
         setCountryError('');
@@ -216,15 +219,6 @@ export default function AuthPersonalDetails(props) {
     useEffect(() => {
         setCorresPinCodeError('');
     }, [corresPinCode]);
-
-    // Function handling primary button
-    const _updateDetails = async () => {
-        if (isNRI) {
-            navigation.navigate('authAttachDocuments');
-        } else {
-            navigation.navigate('authNomineeDetails');
-        }
-    }
 
     // get age
     function _getAge(dateString) {
@@ -334,13 +328,201 @@ export default function AuthPersonalDetails(props) {
         }
     }
 
+    // fields validation
+    const _validateFields = () => {
+        if (name.length == 0) {
+            setNamerError('Please enter a name');
+            nameRef.current.focus();
+            return false;
+        }
+        if (/^[a-zA-Z .]+$/.test(name) == false) {
+            setNameError('Enter a valid name')
+            nameRef.current.focus();
+            return false;
+        }
+        if (dateOfBirth.length == 0) {
+            setDateOfBirthError('Please select your date of birth');
+            return false;
+        }
+        if (occupationId == null) {
+            setOccupationIdError('Please select your occupation');
+            return false;
+        }
+        if (incomeSourceId == null) {
+            setIncomeSourceIdError('Please select your income source');
+            return false;
+        }
+        if (income.length == 0) {
+            setIncomeError('Please provide your income information');
+            incomeRef.current?.focus();
+            return false;
+        }
+        if (countryId == null) {
+            setCountryError('Please select your country');
+            return false;
+        }
+        if (addressLine1.length == 0) {
+            setAddressLine1Error('Please enter your address');
+            address1Ref.current?.focus();
+            return false;
+        }
+        if (addressLine2.length == 0) {
+            setAddressLine2Error('Please enter your address');
+            address2Ref.current.focus();
+            return false;
+        }
+        if (stateId == null) {
+            setStateError('Please select your state');
+            return false;
+        }
+        if (city == null) {
+            setCityError('Please select your city');
+            return false;
+        }
+        if (pincode.length == 0) {
+            setPincodeError('Please enter your pincode');
+            pincodeRef.current?.focus();
+            return false;
+        }
+        if (differentCorrespondenceAddress == true) {
+            if (corresCountrId == null) {
+                setCorresCountryIdError('Please select your country');
+                return false;
+            }
+            if (corresAddressLine1.length == 0) {
+                setCorresAddressLine1Error('Please enter your address');
+                corresAddressLine1Ref.current?.focus();
+                return false;
+            }
+            if (corresAddressLine2.length == 0) {
+                setCorresAddressLine2Error('Please enter your address');
+                corresAddressLine2Ref.current.focus();
+                return false;
+            }
+            if (corresStateId == null) {
+                setCorresStateError('Please select your state');
+                return false;
+            }
+            if (corresCityId == null) {
+                setCorresCityError('Please select your city');
+                return false;
+            }
+            if (corresPinCode.length == 0) {
+                setCorresPinCodeError('Please enter your pincode');
+                corresPinCodeRef.current?.focus();
+                return false;
+            }
+        }
+        // if (addressProofId == null) {
+        //     setAddressProofIdError('Please select your address proof');
+        //     return false;
+        // }
+        // if (proofNumber.length == 0) {
+        //     setProofNumberError('Please enter your proof number');
+        //     proofNumberRef.current?.focus();
+        //     return false;
+        // }
+        // if (frontSideDoc.length == 0) {
+        //     setFrontSideDocError('Please upload your Adress proof front side');
+        //     return false;
+        // }
+        // if (backSideDoc.length == 0) {
+        //     setBackSideDocError('Please uplpoad your Address proof back side');
+        //     return false;
+        // }
+        return true;
+    }
+
+    // API - getting details
+    const _getDetails = async () => {
+        let api = 'kyc/personal-details';
+        let get = true;
+        let params = null;
+
+        try {
+            let response = await Service(get, api, params, accessToken);
+            console.log(api, 'response |', JSON.stringify(response));
+
+            if (response.status_code == 200) {
+                let personal_data = response.data?.personal_data;
+                let address_data = response.data?.address;
+
+                setName(personal_data?.name ?? '');
+                setDateOfBirth(personal_data?.dob ?? '');
+                if (personal_data?.gender_id != null) setGender(personal_data?.gender_id);
+                if (personal_data?.marital_status_id != null) setMartialStatus(marital_status_id);
+                if (personal_data?.is_indian_citizen != null) setIndianCitizen(personal_data?.is_indian_citizen == true ? 1 : 2);
+                if (personal_data?.tax_payer_other_country != null) setOtherCountryTaxPayer(personal_data?.tax_payer_other_country == true ? 1 : 2);
+                setOccupationId(personal_data?.occupation_id);
+                setIncomeSourceId(personal_data?.income_source_id);
+                setIncome(personal_data?.annual_income ?? '');
+                setCountryId(address_data?.permanent_address?.country_id);
+                setAddressLine1(address_data?.permanent_address?.address_line1 ?? '');
+                setAddressLine2(address_data?.permanent_address?.address_line2 ?? '');
+                setStateId(address_data?.permanent_address?.state_id);
+                setCityId(address_data?.permanent_address?.stateId);
+                setCity(address_data?.permanent_address?.city ?? '');
+                setPincode(address_data?.permanent_address?.pincode ?? '');
+                if (address_data?.is_same_corresponding_address != true && Object.keys(address_data?.corresponding_address).length != 0) {
+                    setCorresCountrId(address_data?.corresponding_address?.country_id);
+                    setCorresAddressLine1(address_data?.corresponding_address?.address_line1 ?? '');
+                    setCorresAddressLine2(address_data?.corresponding_address?.address_line2 ?? '');
+                    setCorresStateId(address_data?.corresponding_address?.state_id);
+                    setCorresCityId(address_data?.corresponding_address?.stateId);
+                    setCorresCityName(address_data?.corresponding_address?.city ?? '');
+                    setCorresPinCode(address_data?.corresponding_address?.pincode ?? '');
+                }
+
+            }
+            await _getCountry();
+            setScreenLoading(false);
+        } catch (error) {
+            console.log(api, 'catch error |', error)
+        }
+    }
+
+    // API - update details
+    const _updateDetails = async () => {
+        let is_valid = _validateFields();
+
+        if (is_valid) {
+            let is_get = false;
+            let api = 'kyc/update-details';
+            let personal_data = {
+
+            };
+            let address = {
+
+            };
+            let params = {
+                personal_data: personal_data
+            };
+
+            try {
+                let response = await Service(is_get, api, params, accessToken);
+                console.log(api, 'response |', response, params);
+
+                if (response.status_code == 200) {
+
+                } else {
+                    Toast.show({ type: 'failure', text1: response.message });
+                }
+                setApiLoading(false);
+            } catch (error) {
+                console.log(api, 'catch error |', error);
+            }
+        }
+    }
+
     // API - get country data
     async function _getCountry() {
         let is_get = true;
         let api = 'general/countries';
         let params = null;
         try {
-            let response = await Service(is_get, api, params);
+            let response = await Service(is_get, api, params, undefined, true);
+            // console.log(api, 'response |', response);
+
             if (response.status_code == 200) {
                 await Store.dispatch({ type: 'UPDATE_COUNTRY_DATA', payload: response.data.countries_for_address });
                 setCountryData(response.data.countries);
@@ -390,299 +572,259 @@ export default function AuthPersonalDetails(props) {
                     isV2={true}
                     label={"Personal Details"} />
 
-                <ScrollView bounces={false}
-                    overScrollMode={'never'}
-                    showsVerticalScrollIndicator={false}
-                    contentContainerStyle={[Styles.marginTop16]}>
+                {
+                    (screenLoading) ? (
+                        <ActivityIndicators />
+                    ) : (
+                        <View style={[Styles.flexOne]}>
+                            <ScrollView bounces={false}
+                                overScrollMode={'never'}
+                                showsVerticalScrollIndicator={false}
+                                contentContainerStyle={[Styles.marginTop16]}>
 
-                    {/* step bar */}
-                    <View style={[Styles.paddingHorizontal16, Styles.marginBottom16]}>
-                        <KYCStepProgressCard totalStep={isNRI ? 4 : 2}
-                            currentStep={1} />
-                    </View>
+                                {/* step bar */}
+                                <View style={[Styles.paddingHorizontal16, Styles.marginBottom16]}>
+                                    <KYCStepProgressCard totalStep={4}
+                                        currentStep={1} />
+                                </View>
 
-                    <View style={[Styles.paddingHorizontal16]}>
+                                <View style={[Styles.paddingHorizontal16]}>
 
-                        {/* name */}
-                        <CustomInputV2 id={'name'}
-                            label={`Name as per PAN*`}
-                            placeholder={'JOHN DOE'}
-                            value={name}
-                            autoCapitalize='words'
-                            focusId={focusId}
-                            editable={true}
-                            inputRef={nameRef}
-                            placeholderTextColor={COLORS.LAVENDER_GREY}
-                            returnKeyType={'next'}
-                            keyboardType={'default'}
-                            secureTextEntry={false}
-                            autoCompleteType={'off'}
-                            selectionColor={COLORS.GREY}
-                            error={namerError}
-                            maxLength={null}
-                            onFocus={() => setFocusId('name')}
-                            onEndEditing={() => setFocusId('')}
-                            onSubmitEditing={() => { nameRef.current?.blur() }}
-                            onChangeText={value => {
-                                setName(value);
-                            }} />
+                                    {/* name */}
+                                    <CustomInputV2 id={'name'}
+                                        label={`Name as per PAN*`}
+                                        placeholder={'JOHN DOE'}
+                                        value={name}
+                                        autoCapitalize='words'
+                                        focusId={focusId}
+                                        editable={true}
+                                        inputRef={nameRef}
+                                        placeholderTextColor={COLORS.LAVENDER_GREY}
+                                        returnKeyType={'next'}
+                                        keyboardType={'default'}
+                                        secureTextEntry={false}
+                                        autoCompleteType={'off'}
+                                        selectionColor={COLORS.GREY}
+                                        error={namerError}
+                                        maxLength={null}
+                                        onFocus={() => setFocusId('name')}
+                                        onEndEditing={() => setFocusId('')}
+                                        onSubmitEditing={() => { nameRef.current?.blur() }}
+                                        onChangeText={value => {
+                                            setName(value);
+                                        }} />
 
-                        <DatePicker label={'Date of birth*'}
-                            isV2={true}
-                            maxDate={maxDate}
-                            value={dateOfBirth}
-                            error={dateOfBirthError}
-                            onConfirm={_handleDate} />
+                                    <DatePicker label={'Date of birth*'}
+                                        isV2={true}
+                                        maxDate={maxDate}
+                                        value={dateOfBirth}
+                                        error={dateOfBirthError}
+                                        onConfirm={_handleDate} />
 
-                        <RadioGroup data={GENDERS}
-                            type={1}
-                            wrapperStyle={[Styles.marginBottom16, { paddingHorizontal: 0 }]}
-                            label={"Your gender*"}
-                            addMargin={true}
-                            selectedItem={gender}
-                            onSelectItem={_handleSelectItem} />
+                                    <RadioGroup data={userGeneralData?.genders}
+                                        type={1}
+                                        wrapperStyle={[Styles.marginBottom16, { paddingHorizontal: 0 }]}
+                                        label={"Your gender*"}
+                                        addMargin={true}
+                                        selectedItem={gender}
+                                        onSelectItem={_handleSelectItem} />
 
-                        <RadioGroup data={MARTIAL_STATUS}
-                            type={2}
-                            wrapperStyle={[{ paddingHorizontal: 0 }]}
-                            label={"Your marital status*"}
-                            addMargin={true}
-                            selectedItem={martialStatus}
-                            onSelectItem={_handleSelectItem} />
-                    </View>
+                                    <RadioGroup data={userGeneralData?.marital_statuses}
+                                        type={2}
+                                        wrapperStyle={[{ paddingHorizontal: 0 }]}
+                                        label={"Your marital status*"}
+                                        addMargin={true}
+                                        selectedItem={martialStatus}
+                                        onSelectItem={_handleSelectItem} />
+                                </View>
 
-                    <View style={[Styles.borderBottomColorLiteGrey, Styles.borderBottomWidth1, Styles.marginTop24, Styles.marginBottom24]} />
+                                <View style={[Styles.borderBottomColorLiteGrey, Styles.borderBottomWidth1, Styles.marginTop24, Styles.marginBottom24]} />
 
-                    <View style={[Styles.paddingHorizontal16]}>
-                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.colorBlack, Styles.marginBottom16]}>
-                            Nationality, Tax & Source
-                        </Text>
+                                <View style={[Styles.paddingHorizontal16]}>
+                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.colorBlack, Styles.marginBottom16]}>
+                                        Nationality, Tax & Source
+                                    </Text>
 
-                        <RadioGroup data={YES_NO}
-                            type={3}
-                            wrapperStyle={[Styles.marginBottom16, { paddingHorizontal: 0 }]}
-                            label={"Are you an Indian citizen?*"}
-                            addMargin={true}
-                            selectedItem={indianCitizen}
-                            onSelectItem={_handleSelectItem} />
+                                    <RadioGroup data={YES_NO}
+                                        type={3}
+                                        wrapperStyle={[Styles.marginBottom16, { paddingHorizontal: 0 }]}
+                                        label={"Are you an Indian citizen?*"}
+                                        addMargin={true}
+                                        selectedItem={indianCitizen}
+                                        onSelectItem={_handleSelectItem} />
 
-                        <RadioGroup data={YES_NO}
-                            type={4}
-                            wrapperStyle={[Styles.marginBottom16, { paddingHorizontal: 0 }]}
-                            label={"Are you a tax-paying resident in any other country?*"}
-                            addMargin={true}
-                            selectedItem={otherCountryTaxPayer}
-                            onSelectItem={_handleSelectItem} />
+                                    <RadioGroup data={YES_NO}
+                                        type={4}
+                                        wrapperStyle={[Styles.marginBottom16, { paddingHorizontal: 0 }]}
+                                        label={"Are you a tax-paying resident in any other country?*"}
+                                        addMargin={true}
+                                        selectedItem={otherCountryTaxPayer}
+                                        onSelectItem={_handleSelectItem} />
 
-                        <Dropdown label={'Occupation*'}
-                            isV2={true}
-                            type={'occupation'}
-                            data={userGeneralData.occupation}
-                            selectedId={occupationId}
-                            placeholder={'Select'}
-                            error={occupationIdError}
-                            onSelect={(id, status) => _handleDropdown(id, status, 1)} />
+                                    <Dropdown label={'Occupation*'}
+                                        isV2={true}
+                                        type={'occupation'}
+                                        data={userGeneralData.occupation}
+                                        selectedId={occupationId}
+                                        placeholder={'Select'}
+                                        error={occupationIdError}
+                                        onSelect={(id, status) => _handleDropdown(id, status, 1)} />
 
-                        <Dropdown label={'Source of income*'}
-                            isV2={true}
-                            type={'incomeSource'}
-                            data={userGeneralData.source_of_wealths}
-                            selectedId={incomeSourceId}
-                            placeholder={'Select'}
-                            error={incomeSourceIdError}
-                            onSelect={(id, status) => _handleDropdown(id, status, 2)} />
+                                    <Dropdown label={'Source of income*'}
+                                        isV2={true}
+                                        type={'incomeSource'}
+                                        data={userGeneralData.source_of_wealths}
+                                        selectedId={incomeSourceId}
+                                        placeholder={'Select'}
+                                        error={incomeSourceIdError}
+                                        onSelect={(id, status) => _handleDropdown(id, status, 2)} />
 
-                        <AmountTextInput id={'income'}
-                            label={'Annual income*'}
-                            placeHolder={'1,80,000'}
-                            isV2={true}
-                            type={2}
-                            value={income}
-                            autoCapitalize='none'
-                            focusId={focusId}
-                            editable={true}
-                            inputRef={incomeRef}
-                            placeholderTextColor={COLORS.LIGHT_GREY}
-                            returnKeyType={'done'}
-                            keyboardType={'number-pad'}
-                            secureTextEntry={false}
-                            autoCompleteType={'off'}
-                            selectionColor={COLORS.GREY}
-                            error={incomeError}
-                            maxLength={8}
-                            onFocus={() => setFocusId('income')}
-                            onEndEditing={() => setFocusId('')}
-                            onSubmitEditing={() => incomeRef.current?.blur()}
-                            onChangeText={value => {
-                                setIncome(value);
-                            }} />
-                    </View>
+                                    <AmountTextInput id={'income'}
+                                        label={'Annual income*'}
+                                        placeHolder={'1,80,000'}
+                                        isV2={true}
+                                        type={2}
+                                        value={income}
+                                        autoCapitalize='none'
+                                        focusId={focusId}
+                                        editable={true}
+                                        inputRef={incomeRef}
+                                        placeholderTextColor={COLORS.LIGHT_GREY}
+                                        returnKeyType={'done'}
+                                        keyboardType={'number-pad'}
+                                        secureTextEntry={false}
+                                        autoCompleteType={'off'}
+                                        selectionColor={COLORS.GREY}
+                                        error={incomeError}
+                                        maxLength={8}
+                                        onFocus={() => setFocusId('income')}
+                                        onEndEditing={() => setFocusId('')}
+                                        onSubmitEditing={() => incomeRef.current?.blur()}
+                                        onChangeText={value => {
+                                            setIncome(value);
+                                        }} />
 
-                    <View style={[Styles.borderBottomColorLiteGrey, Styles.borderBottomWidth1, Styles.marginTop8, Styles.marginBottom24]} />
+                                                                {
+                                                                    (isKycComplaint == false) &&
+                                                                    <Fragment>
+                                                                        
+                                                                    </Fragment>
+                                    
+                                                                }
+                                </View>
 
-                    <View style={[Styles.paddingHorizontal16]}>
-                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.colorBlack, Styles.marginBottom16]}>
-                            Address Details
-                        </Text>
+                                {
+                                    (isKycComplaint == false) && (
+                                        <Fragment>
+                                            <View style={[Styles.borderBottomColorLiteGrey, Styles.borderBottomWidth1, Styles.marginTop8, Styles.marginBottom24]} />
 
-                        <Dropdown label={'Country*'}
-                            isV2={true}
-                            type={'country'}
-                            data={countryData}
-                            selectedId={countryId}
-                            placeholder={'Select'}
-                            error={countryError}
-                            onSelect={(id, status) => _handleDropdown(id, status, 3)} />
+                                            <View style={[Styles.paddingHorizontal16]}>
+                                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.colorBlack, Styles.marginBottom16]}>
+                                                    Parents Details
+                                                </Text>
 
-                        <CustomInputV2 id={'address_line1'}
-                            label={'Address line 1*'}
-                            placeholder={'202, Apts, Jawahar Road.....'}
-                            value={addressLine1}
-                            autoCapitalize='words'
-                            focusId={focusId}
-                            inputRef={address1Ref}
-                            placeholderTextColor={COLORS.LIGHT_GREY}
-                            onFocus={() => setFocusId('address_line1')}
-                            onEndEditing={() => setFocusId('')}
-                            onSubmitEditing={() => address2Ref?.current?.focus()}
-                            returnKeyType={'next'}
-                            autoCompleteType={'off'}
-                            error={addressLine1Error}
-                            maxLength={null}
-                            onChangeText={value => {
-                                setAddressLine1(value);
-                            }} />
+                                                <CustomInputV2 id={'fatherName'}
+                                                    label={`Fathers name*`}
+                                                    placeholder={'JOHN DOE'}
+                                                    value={fatherName}
+                                                    autoCapitalize='words'
+                                                    focusId={focusId}
+                                                    editable={true}
+                                                    inputRef={fatherNameRef}
+                                                    placeholderTextColor={COLORS.LAVENDER_GREY}
+                                                    returnKeyType={'next'}
+                                                    keyboardType={'default'}
+                                                    secureTextEntry={false}
+                                                    autoCompleteType={'off'}
+                                                    selectionColor={COLORS.GREY}
+                                                    error={fatherNameError}
+                                                    maxLength={null}
+                                                    onFocus={() => setFocusId('fatherName')}
+                                                    onEndEditing={() => setFocusId('')}
+                                                    onSubmitEditing={() => { motherNameRef.current?.focus() }}
+                                                    onChangeText={value => {
+                                                        setFatherName(value);
+                                                    }} />
 
-                        <CustomInputV2 id={'address_line2'}
-                            label={'Address line 2*'}
-                            placeholder={'202, Apts, Jawahar Road.....'}
-                            value={addressLine2}
-                            autoCapitalize='words'
-                            focusId={focusId}
-                            inputRef={address2Ref}
-                            placeholderTextColor={COLORS.LIGHT_GREY}
-                            onFocus={() => setFocusId('address_line2')}
-                            onEndEditing={() => setFocusId('')}
-                            onSubmitEditing={() => address2Ref?.current?.blur()}
-                            returnKeyType={'next'}
-                            autoCompleteType={'off'}
-                            error={addressLine2Error}
-                            maxLength={null}
-                            onChangeText={value => {
-                                setAddressLine2(value);
-                            }} />
+                                                <CustomInputV2 id={'motherName'}
+                                                    label={`Mothers name*`}
+                                                    placeholder={'ANN JOHN'}
+                                                    value={motherName}
+                                                    autoCapitalize='words'
+                                                    focusId={focusId}
+                                                    editable={true}
+                                                    inputRef={motherNameRef}
+                                                    placeholderTextColor={COLORS.LAVENDER_GREY}
+                                                    returnKeyType={'done'}
+                                                    keyboardType={'default'}
+                                                    secureTextEntry={false}
+                                                    autoCompleteType={'off'}
+                                                    selectionColor={COLORS.GREY}
+                                                    error={motherNameError}
+                                                    maxLength={null}
+                                                    onFocus={() => setFocusId('motherName')}
+                                                    onEndEditing={() => setFocusId('')}
+                                                    onSubmitEditing={() => { motherNameRef.current?.blur() }}
+                                                    onChangeText={value => {
+                                                        setMotherName(value);
+                                                    }} />
+                                            </View>
+                                        </Fragment>
+                                    )
+                                }
 
-                        <View style={[Styles.rowCenter]}>
-                            <View style={[Styles.flexOne, Styles.marginRight8]}>
-                                <Dropdown label={'State*'}
-                                    isV2={true}
-                                    type={'search-state'}
-                                    data={stateData}
-                                    placeholder={'Select'}
-                                    selectedId={stateId}
-                                    searchInput={true}
-                                    selectedName={stateName}
-                                    error={stateError}
-                                    onSelect={(id, status) => _handleDropdown(id, status, 4)} />
-                            </View>
+                                <View style={[Styles.borderBottomColorLiteGrey, Styles.borderBottomWidth1, Styles.marginTop8, Styles.marginBottom24]} />
 
-                            <View style={[Styles.flexOne]}>
-                                <Dropdown label={'City*'}
-                                    isV2={true}
-                                    type={'search-city'}
-                                    data={cityData}
-                                    placeholder={'Select'}
-                                    selectedId={cityId}
-                                    searchInput={true}
-                                    selectedName={city}
-                                    disbleClr={true}
-                                    error={cityError}
-                                    onSelect={(id, status) => _handleDropdown(id, status, 5)} />
-                            </View>
-                        </View>
+                                <View style={[Styles.paddingHorizontal16]}>
+                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.colorBlack, Styles.marginBottom16]}>
+                                        Address Details
+                                    </Text>
 
-                        <CustomInputV2 id={'pincode'}
-                            label={'Pincode*'}
-                            placeholder={'787878'}
-                            value={pincode}
-                            focusId={focusId}
-                            // editable={isKycComplaint == true ? true : false}
-                            // addressOpacity={isKycComplaint == true ? false : true}
-                            inputRef={pincodeRef}
-                            keyboardType={'numeric'}
-                            placeholderTextColor={COLORS.LIGHT_GREY}
-                            onFocus={() => setFocusId('pincode')}
-                            onEndEditing={() => setFocusId('')}
-                            onSubmitEditing={() => pincodeRef.current?.blur()}
-                            returnKeyType={'done'}
-                            autoCompleteType={'off'}
-                            error={pincodeError}
-                            maxLength={6}
-                            onChangeText={value => {
-                                setPincode(value);
-                            }} />
-
-                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                            onPress={() => setDifferentCorrespondenceAddress(!differentCorrespondenceAddress)}
-                            style={[Styles.rowCenter, Styles.marginBottom24]}>
-                            <View style={[Styles.width24, Styles.marginRight8]}>
-                                <Icon name={differentCorrespondenceAddress == true ? 'box-check' : 'box-uncheck'}
-                                    size={CONSTANTS.Width24}
-                                    color={COLORS.BLUE} />
-                            </View>
-                            <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsMedium, { color: '#212121CC' }]}>
-                                Have different correspondence addres
-                            </Text>
-                        </TouchableOpacity>
-
-                        {
-                            (differentCorrespondenceAddress) && (
-                                <View>
                                     <Dropdown label={'Country*'}
                                         isV2={true}
                                         type={'country'}
                                         data={countryData}
-                                        selectedId={corresCountrId}
+                                        selectedId={countryId}
                                         placeholder={'Select'}
-                                        error={corresCountryIdError}
-                                        onSelect={(id, status) => _handleDropdown(id, status, 7)} />
+                                        error={countryError}
+                                        onSelect={(id, status) => _handleDropdown(id, status, 3)} />
 
-                                    <CustomInputV2 id={'corres_address_line1'}
+                                    <CustomInputV2 id={'address_line1'}
                                         label={'Address line 1*'}
                                         placeholder={'202, Apts, Jawahar Road.....'}
-                                        value={corresAddressLine1}
+                                        value={addressLine1}
                                         autoCapitalize='words'
                                         focusId={focusId}
-                                        inputRef={corresAddressLine1Ref}
+                                        inputRef={address1Ref}
                                         placeholderTextColor={COLORS.LIGHT_GREY}
-                                        onFocus={() => setFocusId('corres_address_line1')}
+                                        onFocus={() => setFocusId('address_line1')}
                                         onEndEditing={() => setFocusId('')}
-                                        onSubmitEditing={() => corresAddressLine2Ref?.current?.focus()}
+                                        onSubmitEditing={() => address2Ref?.current?.focus()}
                                         returnKeyType={'next'}
                                         autoCompleteType={'off'}
-                                        error={corresAddressLine1Error}
+                                        error={addressLine1Error}
                                         maxLength={null}
                                         onChangeText={value => {
-                                            setCorresAddressLine1(value);
+                                            setAddressLine1(value);
                                         }} />
 
-                                    <CustomInputV2 id={'corres_address_line2'}
+                                    <CustomInputV2 id={'address_line2'}
                                         label={'Address line 2*'}
                                         placeholder={'202, Apts, Jawahar Road.....'}
-                                        value={corresAddressLine2}
+                                        value={addressLine2}
                                         autoCapitalize='words'
                                         focusId={focusId}
-                                        inputRef={corresAddressLine2Ref}
+                                        inputRef={address2Ref}
                                         placeholderTextColor={COLORS.LIGHT_GREY}
-                                        onFocus={() => setFocusId('corres_address_line2')}
+                                        onFocus={() => setFocusId('address_line2')}
                                         onEndEditing={() => setFocusId('')}
-                                        onSubmitEditing={() => corresAddressLine2Ref?.current?.blur()}
+                                        onSubmitEditing={() => address2Ref?.current?.blur()}
                                         returnKeyType={'next'}
                                         autoCompleteType={'off'}
-                                        error={corresAddressLine2Error}
+                                        error={addressLine2Error}
                                         maxLength={null}
                                         onChangeText={value => {
-                                            setCorresAddressLine2(value);
+                                            setAddressLine2(value);
                                         }} />
 
                                     <View style={[Styles.rowCenter]}>
@@ -690,115 +832,231 @@ export default function AuthPersonalDetails(props) {
                                             <Dropdown label={'State*'}
                                                 isV2={true}
                                                 type={'search-state'}
-                                                data={corresStateData}
+                                                data={stateData}
                                                 placeholder={'Select'}
-                                                selectedId={corresStateId}
+                                                selectedId={stateId}
                                                 searchInput={true}
-                                                selectedName={corresStateName}
-                                                error={corresStateError}
-                                                onSelect={(id, status) => _handleDropdown(id, status, 8)} />
+                                                selectedName={stateName}
+                                                error={stateError}
+                                                onSelect={(id, status) => _handleDropdown(id, status, 4)} />
                                         </View>
 
                                         <View style={[Styles.flexOne]}>
                                             <Dropdown label={'City*'}
                                                 isV2={true}
                                                 type={'search-city'}
-                                                data={corresCityData}
+                                                data={cityData}
                                                 placeholder={'Select'}
-                                                selectedId={corresCityId}
+                                                selectedId={cityId}
                                                 searchInput={true}
-                                                selectedName={corresCityName}
+                                                selectedName={city}
                                                 disbleClr={true}
-                                                error={corresCityError}
-                                                onSelect={(id, status) => _handleDropdown(id, status, 9)} />
+                                                error={cityError}
+                                                onSelect={(id, status) => _handleDropdown(id, status, 5)} />
                                         </View>
                                     </View>
 
-                                    <CustomInputV2 id={'corres_pincode'}
+                                    <CustomInputV2 id={'pincode'}
                                         label={'Pincode*'}
                                         placeholder={'787878'}
-                                        value={corresPinCode}
+                                        value={pincode}
                                         focusId={focusId}
-                                        inputRef={corresPinCodeRef}
+                                        // editable={isKycComplaint == true ? true : false}
+                                        // addressOpacity={isKycComplaint == true ? false : true}
+                                        inputRef={pincodeRef}
                                         keyboardType={'numeric'}
                                         placeholderTextColor={COLORS.LIGHT_GREY}
-                                        onFocus={() => setFocusId('corres_pincode')}
+                                        onFocus={() => setFocusId('pincode')}
                                         onEndEditing={() => setFocusId('')}
-                                        onSubmitEditing={() => corresPinCodeRef.current?.blur()}
+                                        onSubmitEditing={() => pincodeRef.current?.blur()}
                                         returnKeyType={'done'}
                                         autoCompleteType={'off'}
-                                        error={corresPinCodeError}
+                                        error={pincodeError}
                                         maxLength={6}
                                         onChangeText={value => {
-                                            setCorresPinCode(value);
-                                        }} />
-                                </View>
-                            )
-                        }
-
-                        {
-                            (isNRI) && (
-                                <View>
-                                    <Dropdown label={'Address proof*'}
-                                        isV2={true}
-                                        type={'addressProof'}
-                                        data={userGeneralData?.individual_identity_proof}
-                                        selectedId={addressProofId}
-                                        placeholder={'Select'}
-                                        error={addressProofIdError}
-                                        onSelect={(id, status) => _handleDropdown(id, status, 6)} />
-
-                                    <CustomInputV2 id={'proof_number'}
-                                        label={'Proof Number*'}
-                                        placeholder={'123456789'}
-                                        value={proofNumber}
-                                        focusId={focusId}
-                                        inputRef={proofNumberRef}
-                                        keyboardType={'numeric'}
-                                        placeholderTextColor={COLORS.LIGHT_GREY}
-                                        onFocus={() => setFocusId('proof_number')}
-                                        onEndEditing={() => setFocusId('')}
-                                        onSubmitEditing={() => proofNumberRef.current?.blur()}
-                                        returnKeyType={'done'}
-                                        autoCompleteType={'off'}
-                                        error={proofNumberError}
-                                        onChangeText={value => {
-                                            setProofNumber(value);
+                                            setPincode(value);
                                         }} />
 
-                                    <FileSelector label={"Upload front side*(max. 5mb)"}
-                                        isV2={true}
-                                        type={1}
-                                        fileName={frontSideDoc}
-                                        docType={'image'}
-                                        error={frontSideDocError}
-                                        wrapperStyle={[{ paddingHorizontal: 0 }]}
-                                        onRemoveDoc={() => setFrontSideDoc('')}
-                                        onToastError={_handleToastError}
-                                        onSelect={_handleFileSelect} />
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        onPress={() => setDifferentCorrespondenceAddress(!differentCorrespondenceAddress)}
+                                        style={[Styles.rowCenter, Styles.marginBottom24]}>
+                                        <View style={[Styles.width24, Styles.marginRight8]}>
+                                            <Icon name={differentCorrespondenceAddress == true ? 'box-check' : 'box-uncheck'}
+                                                size={CONSTANTS.Width24}
+                                                color={COLORS.BLUE} />
+                                        </View>
+                                        <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsMedium, { color: '#212121CC' }]}>
+                                            Have different correspondence addres
+                                        </Text>
+                                    </TouchableOpacity>
 
-                                    <FileSelector label={"Upload back side*(max. 5mb)"}
-                                        isV2={true}
-                                        type={2}
-                                        fileName={backSideDoc}
-                                        docType={'image'}
-                                        error={backSideDocError}
-                                        wrapperStyle={[{ paddingHorizontal: 0 }]}
-                                        onRemoveDoc={() => setBackSideDoc('')}
-                                        onToastError={_handleToastError}
-                                        onSelect={_handleFileSelect} />
+                                    {
+                                        (differentCorrespondenceAddress) && (
+                                            <View>
+                                                <Dropdown label={'Country*'}
+                                                    isV2={true}
+                                                    type={'country'}
+                                                    data={countryData}
+                                                    selectedId={corresCountrId}
+                                                    placeholder={'Select'}
+                                                    error={corresCountryIdError}
+                                                    onSelect={(id, status) => _handleDropdown(id, status, 7)} />
+
+                                                <CustomInputV2 id={'corres_address_line1'}
+                                                    label={'Address line 1*'}
+                                                    placeholder={'202, Apts, Jawahar Road.....'}
+                                                    value={corresAddressLine1}
+                                                    autoCapitalize='words'
+                                                    focusId={focusId}
+                                                    inputRef={corresAddressLine1Ref}
+                                                    placeholderTextColor={COLORS.LIGHT_GREY}
+                                                    onFocus={() => setFocusId('corres_address_line1')}
+                                                    onEndEditing={() => setFocusId('')}
+                                                    onSubmitEditing={() => corresAddressLine2Ref?.current?.focus()}
+                                                    returnKeyType={'next'}
+                                                    autoCompleteType={'off'}
+                                                    error={corresAddressLine1Error}
+                                                    maxLength={null}
+                                                    onChangeText={value => {
+                                                        setCorresAddressLine1(value);
+                                                    }} />
+
+                                                <CustomInputV2 id={'corres_address_line2'}
+                                                    label={'Address line 2*'}
+                                                    placeholder={'202, Apts, Jawahar Road.....'}
+                                                    value={corresAddressLine2}
+                                                    autoCapitalize='words'
+                                                    focusId={focusId}
+                                                    inputRef={corresAddressLine2Ref}
+                                                    placeholderTextColor={COLORS.LIGHT_GREY}
+                                                    onFocus={() => setFocusId('corres_address_line2')}
+                                                    onEndEditing={() => setFocusId('')}
+                                                    onSubmitEditing={() => corresAddressLine2Ref?.current?.blur()}
+                                                    returnKeyType={'next'}
+                                                    autoCompleteType={'off'}
+                                                    error={corresAddressLine2Error}
+                                                    maxLength={null}
+                                                    onChangeText={value => {
+                                                        setCorresAddressLine2(value);
+                                                    }} />
+
+                                                <View style={[Styles.rowCenter]}>
+                                                    <View style={[Styles.flexOne, Styles.marginRight8]}>
+                                                        <Dropdown label={'State*'}
+                                                            isV2={true}
+                                                            type={'search-state'}
+                                                            data={corresStateData}
+                                                            placeholder={'Select'}
+                                                            selectedId={corresStateId}
+                                                            searchInput={true}
+                                                            selectedName={corresStateName}
+                                                            error={corresStateError}
+                                                            onSelect={(id, status) => _handleDropdown(id, status, 8)} />
+                                                    </View>
+
+                                                    <View style={[Styles.flexOne]}>
+                                                        <Dropdown label={'City*'}
+                                                            isV2={true}
+                                                            type={'search-city'}
+                                                            data={corresCityData}
+                                                            placeholder={'Select'}
+                                                            selectedId={corresCityId}
+                                                            searchInput={true}
+                                                            selectedName={corresCityName}
+                                                            disbleClr={true}
+                                                            error={corresCityError}
+                                                            onSelect={(id, status) => _handleDropdown(id, status, 9)} />
+                                                    </View>
+                                                </View>
+
+                                                <CustomInputV2 id={'corres_pincode'}
+                                                    label={'Pincode*'}
+                                                    placeholder={'787878'}
+                                                    value={corresPinCode}
+                                                    focusId={focusId}
+                                                    inputRef={corresPinCodeRef}
+                                                    keyboardType={'numeric'}
+                                                    placeholderTextColor={COLORS.LIGHT_GREY}
+                                                    onFocus={() => setFocusId('corres_pincode')}
+                                                    onEndEditing={() => setFocusId('')}
+                                                    onSubmitEditing={() => corresPinCodeRef.current?.blur()}
+                                                    returnKeyType={'done'}
+                                                    autoCompleteType={'off'}
+                                                    error={corresPinCodeError}
+                                                    maxLength={6}
+                                                    onChangeText={value => {
+                                                        setCorresPinCode(value);
+                                                    }} />
+                                            </View>
+                                        )
+                                    }
+
+                                    {
+                                        (isNRI && false) && (
+                                            <View>
+                                                <Dropdown label={'Address proof*'}
+                                                    isV2={true}
+                                                    type={'addressProof'}
+                                                    data={userGeneralData?.individual_identity_proof}
+                                                    selectedId={addressProofId}
+                                                    placeholder={'Select'}
+                                                    error={addressProofIdError}
+                                                    onSelect={(id, status) => _handleDropdown(id, status, 6)} />
+
+                                                <CustomInputV2 id={'proof_number'}
+                                                    label={'Proof Number*'}
+                                                    placeholder={'123456789'}
+                                                    value={proofNumber}
+                                                    focusId={focusId}
+                                                    inputRef={proofNumberRef}
+                                                    keyboardType={'numeric'}
+                                                    placeholderTextColor={COLORS.LIGHT_GREY}
+                                                    onFocus={() => setFocusId('proof_number')}
+                                                    onEndEditing={() => setFocusId('')}
+                                                    onSubmitEditing={() => proofNumberRef.current?.blur()}
+                                                    returnKeyType={'done'}
+                                                    autoCompleteType={'off'}
+                                                    error={proofNumberError}
+                                                    onChangeText={value => {
+                                                        setProofNumber(value);
+                                                    }} />
+
+                                                <FileSelector label={"Upload front side*(max. 5mb)"}
+                                                    isV2={true}
+                                                    type={1}
+                                                    fileName={frontSideDoc}
+                                                    docType={'image'}
+                                                    error={frontSideDocError}
+                                                    wrapperStyle={[{ paddingHorizontal: 0 }]}
+                                                    onRemoveDoc={() => setFrontSideDoc('')}
+                                                    onToastError={_handleToastError}
+                                                    onSelect={_handleFileSelect} />
+
+                                                <FileSelector label={"Upload back side*(max. 5mb)"}
+                                                    isV2={true}
+                                                    type={2}
+                                                    fileName={backSideDoc}
+                                                    docType={'image'}
+                                                    error={backSideDocError}
+                                                    wrapperStyle={[{ paddingHorizontal: 0 }]}
+                                                    onRemoveDoc={() => setBackSideDoc('')}
+                                                    onToastError={_handleToastError}
+                                                    onSelect={_handleFileSelect} />
+                                            </View>
+                                        )
+                                    }
                                 </View>
-                            )
-                        }
-                    </View>
-                </ScrollView>
+                            </ScrollView>
 
-                <View style={[Styles.padding16]}>
-                    <PrimaryButton label={isNRI ? 'Save & Continue' : "Update"}
-                        loading={false}
-                        btnStyle={[Styles.borderRadius10]}
-                        onPress={() => _updateDetails()} />
-                </View>
+                            <View style={[Styles.padding16]}>
+                                <PrimaryButton label={'Save & Continue'}
+                                    loading={apiLoading}
+                                    btnStyle={[Styles.borderRadius10]}
+                                    onPress={() => _updateDetails()} />
+                            </View>
+                        </View>
+                    )
+                }
             </KeyboardAvoidingView>
         </SafeAreaView>
     )
