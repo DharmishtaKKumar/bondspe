@@ -795,7 +795,6 @@ export default function InvestmentSummary(props) {
 
     // API - submit fund investment
     async function _investInMF() {
-        console.log("here .....")
         let lumpsum_amount = lumpsum ? { amount: lumpsum } : null;
         let sip_amount = sip ? {
             amount: sip,
@@ -822,6 +821,7 @@ export default function InvestmentSummary(props) {
         }
         try {
             let response = await Service(get, api, params);
+            console.log('response', response)
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
                     navigation.navigate("webview", {
@@ -829,6 +829,7 @@ export default function InvestmentSummary(props) {
                         url: response.data.payment_url,
                         title: 'Payment',
                         goalId: response.data.order_id,
+                        isAuthflow: props.route?.params?.authFlow ?? false
                     });
                 } else {    // if user choose to skip SIP for this month
                     setOrderSuccessModalStatus(true);

@@ -81,6 +81,7 @@ export default function VerifyOTPModal(props) {
 
     useEffect(() => {
         setApiLoading(props.loadingStatus);
+        console.log("API loading", props.loadingStatus)
     }, [props.loadingStatus]);
 
     // Set timer
@@ -288,7 +289,7 @@ export default function VerifyOTPModal(props) {
                                 <View>
                                         <PrimaryButton type={2}
                                             label={'Verify & Invest Now'}
-                                            loading={false}
+                                            loading={apiLoading}
                                             isDisabled={false}
                                             // onPress={() => _handleOtp(true, type)} />
                                             // isDisabled={false}

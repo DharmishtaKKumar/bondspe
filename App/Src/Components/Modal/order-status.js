@@ -6,14 +6,16 @@
  *   Version : v1.1
  */
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { View, Text, TouchableOpacity, Modal, ImageBackground, Image } from 'react-native';
 import Toast from "react-native-toast-message";
 
 import { CONSTANTS, Styles } from "../../../Theme";
-import { toastConfig } from "../../../Navigator/route";
+import { AuthContext, toastConfig } from "../../../Navigator/route";
 
 export default function OrderStatusModal(props) {
+
+    const { signIn } = useContext(AuthContext);
 
     // useState variable
     const [visible, setVisible] = useState(props.show);
@@ -27,6 +29,10 @@ export default function OrderStatusModal(props) {
     // handle  modal
     function _handleModal(val) {
         props.onClose(val);
+    }
+
+    function _handleHome() {
+        signIn();
     }
 
     // initial set data
@@ -91,24 +97,37 @@ export default function OrderStatusModal(props) {
                                 {(props.message) ? props.message : description}
                             </Text>
                         </View>
-                        <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24]}>
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => _handleModal((type == 5) ? 3 : 1)}
-                                style={[Styles.width160, Styles.height48, Styles.borderWidth1,
-                                Styles.borderRadius24, Styles.borderColorTealishBlue, Styles.center]}>
-                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18, Styles.colorBlack, Styles.paddingVertical6]}>
-                                    {(type == 6) ? 'View SIP' : (type == 5) ? 'Go back' : 'View order'}
-                                </Text>
-                            </TouchableOpacity>
-                            <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                onPress={() => _handleModal(2)}
-                                style={[Styles.width160, Styles.height48, Styles.borderRadius24,
-                                Styles.center, Styles.backgroundColorBlue]}>
-                                <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18, Styles.colorWhite, Styles.paddingVertical6]}>
-                                    Home
-                                </Text>
-                            </TouchableOpacity>
-                        </View>
+                        {
+                             (props.isAuthflow == true) ?
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={() => _handleHome()}
+                                    style={[Styles.fullWidth, Styles.height48, Styles.marginTop24, Styles.borderRadius16,
+                                    Styles.center, Styles.backgroundColorBlue]}>
+                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18, Styles.colorWhite, Styles.paddingVertical6]}>
+                                       View Home
+                                    </Text>
+                                </TouchableOpacity>
+                             :
+                       
+                                <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24]}>
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        onPress={() => _handleModal((type == 5) ? 3 : 1)}
+                                        style={[Styles.width160, Styles.height48, Styles.borderWidth1,
+                                        Styles.borderRadius24, Styles.borderColorTealishBlue, Styles.center]}>
+                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18, Styles.colorBlack, Styles.paddingVertical6]}>
+                                            {(type == 6) ? 'View SIP' : (type == 5) ? 'Go back' : 'View order'}
+                                        </Text>
+                                    </TouchableOpacity>
+                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                        onPress={() => _handleModal(2)}
+                                        style={[Styles.width160, Styles.height48, Styles.borderRadius24,
+                                        Styles.center, Styles.backgroundColorBlue]}>
+                                        <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18, Styles.colorWhite, Styles.paddingVertical6]}>
+                                            Home
+                                        </Text>
+                                    </TouchableOpacity>
+                                </View>
+                         }
                     </ImageBackground>
                 </View>
             </View>

@@ -187,6 +187,7 @@ export default function Webview(props) {
                 <OrderStatusModal
                     type={(paymentStatus === false) ? 2 : 1}
                     show={showPaymentSuccessModal}
+                    isAuthflow= {props.route.params?.isAuthflow ?? false}
                     message={(paymentStatus === false && failureMessage.trim().length > 0) && failureMessage}
                     onClose={_handelOrderModal} />
             }
