@@ -15,7 +15,11 @@ import { CONSTANTS, Styles } from "../../../Theme";
 import { AuthContext, toastConfig } from "../../../Navigator/route";
 import { Store } from "../../../Store";
 import { _getProfile } from "../../../Helper";
+<<<<<<< HEAD
 
+=======
+import EncryptedStorage from 'react-native-encrypted-storage';
+>>>>>>> 1a5a9079de0b93274cbed12490713c6c6b93d4d1
 export default function OrderStatusModal(props) {
 
     const { signIn } = useContext(AuthContext);

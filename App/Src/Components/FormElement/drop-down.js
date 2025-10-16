@@ -52,7 +52,7 @@ export default function Dropdown(props) {
             if (index != -1) {
                 let temp_item = data[index];
                 if (props.type == 'country' || props.type == 'state' || props.type == 'search-state' || props.type == 'search-city' || props.type == 'bankName') {
-                    setValue(temp_item.name);
+                    setValue(temp_item?.name);
                 } else if (props.type == 'cancelSip') {
                     setValue(temp_item.reason)
                 } else {
