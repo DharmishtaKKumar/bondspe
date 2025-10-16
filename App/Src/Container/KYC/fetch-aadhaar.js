@@ -72,6 +72,7 @@ export default function FetchAadhaar(props) {
         try {
             let response = await Service(is_get, api, null, undefined, true);
             console.log(api, 'response |', response);
+
             if (response.status_code == 200) {
                 if (response.data.status == 'SUCCESSFUL') {
                     Toast.show({ type: 'success', text1: response.message });

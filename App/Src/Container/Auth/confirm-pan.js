@@ -107,7 +107,7 @@ export default function ConfirmPAN(props) {
                             is_kyc_compliant: true
                         });
                     } else {
-                        navigation.navigate('fetch-aadhaar-auth', {
+                        navigation.navigate('reviewDetails', {
                             is_kyc_compliant: false
                         });
                     }

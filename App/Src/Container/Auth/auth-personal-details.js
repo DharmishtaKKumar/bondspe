@@ -16,7 +16,7 @@ import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from '../../Components/Header';
 import { PrimaryButton } from '../../Components/Button';
 import { AmountTextInput, CustomInputV2, DatePicker, Dropdown, FileSelector, RadioGroup } from '../../Components/FormElement';
-import { _formatDate } from '../../../Helper';
+import { _formatDate, _getSignupProgress } from '../../../Helper';
 import { Store } from '../../../Store';
 import { Service } from '../../../Service';
 import { KYCStepProgressCard } from '../../Components/Cards';
@@ -567,7 +567,7 @@ export default function AuthPersonalDetails(props) {
                 setName(personal_data?.name ?? '');
                 setDateOfBirth(personal_data?.dob ?? '');
                 if (personal_data?.gender_id != null) setGender(personal_data?.gender_id);
-                if (personal_data?.marital_status_id != null) setMartialStatus(marital_status_id);
+                if (personal_data?.marital_status_id != null) setMartialStatus(personal_data?.marital_status_id);
                 if (personal_data?.is_indian_citizen != null) setIndianCitizen(personal_data?.is_indian_citizen == true ? 1 : 2);
                 if (personal_data?.tax_payer_other_country != null) setOtherCountryTaxPayer(personal_data?.tax_payer_other_country == true ? 1 : 2);
                 setOccupationId(personal_data?.occupation_id);
@@ -666,12 +666,17 @@ export default function AuthPersonalDetails(props) {
 
                 if (response.status_code == 200) {
                     const update_signup_progress = await _getSignupProgress();
-                    if (isKycComplaint || update_signup_progress?.data?.is_identity_verified == false || update_signup_progress?.data?.kyc_data?.status === 'OTP_VERIFIED' || update_signup_progress?.data?.kyc_data?.status === 'PERSONAL_DETAIL_ADDED') {
-                        navigation.navigate('authBankDetails');
+
+                    if (isKycComplaint == false) {
+                        if (update_signup_progress?.data?.is_identity_verified == false) {
+                            navigation.navigate('fetch-aadhaar-auth', {
+                                status: isKycComplaint
+                            });
+                        } else {
+                            navigation.navigate('authBankDetails');
+                        }
                     } else {
-                        navigation.navigate('fetch-aadhaar-auth', {
-                            status: isKycComplaint
-                        });
+                        navigation.navigate('authBankDetails');
                     }
                 } else {
                     Toast.show({ type: 'failure', text1: response.message });

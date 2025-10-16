@@ -42,7 +42,9 @@ export default function AuthBankDetails(props) {
 
     // Function - verify and add nominee
     const _handleVerify = async () => {
-        navigation.navigate('nomineeDetailAuth');
+        navigation.navigate('nomineeDetailAuth', {
+            is_kyc_compliant: isKycComplaint
+        });
     }
 
     // API - getting bank details
