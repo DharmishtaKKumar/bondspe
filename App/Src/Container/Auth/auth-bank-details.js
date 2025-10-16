@@ -19,6 +19,7 @@ import { Service } from '../../../Service';
 import { ActivityIndicators } from '../../Components/Activity-Indicator';
 import { KYCStepProgressCard } from '../../Components/Cards';
 import { _getSignupProgress } from '../../../Helper';
+import { Store } from '../../../Store';
 
 export default function AuthBankDetails(props) {
 
@@ -26,8 +27,7 @@ export default function AuthBankDetails(props) {
     const navigation = useNavigation();
 
     // useState variables
-    const [accessToken, setAccessToken] = useState(props.route.params?.access_token);
-    const [isKycComplaint, setIsKycComplaint] = useState(props.route.params?.is_kyc_compliant);
+    const [isKycComplaint, setIsKycComplaint] = useState(Store.getState().Reducer.SIGNUP_PROGRESS_DATA.kyc_data?.is_kyc_compliant);
     const [banksList, setBanksList] = useState([]);
     const [screenLoading, setScreenLoading] = useState(true);
 
@@ -37,18 +37,12 @@ export default function AuthBankDetails(props) {
 
     // Function - add another bank page
     const _addAnotherBank = async () => {
-        navigation.navigate('addBankAuth', {
-            access_token: accessToken,
-            is_kyc_compliant: isKycComplaint
-        });
+        navigation.navigate('addBankAuth');
     }
 
     // Function - verify and add nominee
     const _handleVerify = async () => {
-        navigation.navigate('nomineeDetail', {
-            access_token: accessToken,
-            is_kyc_compliant: isKycComplaint
-        });
+        navigation.navigate('nomineeDetailAuth');
     }
 
     // API - getting bank details
@@ -59,11 +53,11 @@ export default function AuthBankDetails(props) {
 
         try {
             setScreenLoading(true);
-            let response = await Service(is_get, api, params, accessToken, true);
+            let response = await Service(is_get, api, params, undefined, true);
             console.log(api, 'response |', response);
 
             if (response.status_code == 200) {
-                let signup_progress = await _getSignupProgress(accessToken);
+                let signup_progress = await _getSignupProgress();
                 console.log('signup_progress |', JSON.stringify(signup_progress));
                 setBanksList(signup_progress.data?.kyc_data?.bank_details);
             }

@@ -18,7 +18,7 @@ import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { Statusbar } from '../../Components/Banner';
 import { CustomHeader } from "../../Components/Header";
 import { PrimaryButton } from '../../Components/Button';
-import { CustomInputV2, RadioGroup } from '../../Components/FormElement';
+import { CustomInputV2, FileSelector, RadioGroup } from '../../Components/FormElement';
 import { Store } from '../../../Store';
 import { InfoModal } from '../../Components/Modal';
 
@@ -45,8 +45,7 @@ export default function AddBankAuth(props) {
 
     // useState variables
     const [apiLoading, setApiLoading] = useState(false);
-    const [accessToken, setAccessToken] = useState(props.route.params?.access_token);
-    const [isKycComplaint, setIsKycComplaint] = useState(props.route.params?.is_kyc_compliant);
+    const [isKycComplaint, setIsKycComplaint] = useState(Store.getState().Reducer.SIGNUP_PROGRESS_DATA.kyc_data?.is_kyc_compliant);
     const [userGeneralData, setUserGeneralData] = useState(Store.getState().Reducer.USER_KYC_DATA);
     const [focusId, setFocusId] = useState('');
     const [accountNumber, setAccountNumber] = useState('');
@@ -92,14 +91,13 @@ export default function AddBankAuth(props) {
     // Function - add nominee details page
     const _addNomineeDetails = () => {
         setShowpennyDropSuccessModal(false);
-        navigation.navigate('authNomineeDetails', {
-            access_token: accessToken,
+        navigation.navigate('nomineeDetailAuth', {
             is_kyc_compliant: isKycComplaint
         });
     }
 
     // Function - fields validation
-    const _validateFields = async () => {
+    const _validateFields = () => {
         if (accountNumber.length == 0) {
             setAccountNumberError('Provide your bank account number');
             accountNumberRef.current?.focus();
@@ -136,7 +134,7 @@ export default function AddBankAuth(props) {
     // API - adding bank
     const _addBank = async () => {
         let is_valid = _validateFields();
-
+        
         if (is_valid) {
             let is_get = false;
             let api = 'kyc/save-bank';
@@ -151,7 +149,7 @@ export default function AddBankAuth(props) {
 
             try {
                 setApiLoading(true);
-                let response = await Service(is_get, api, params, accessToken, true);
+                let response = await Service(is_get, api, params, undefined, true);
                 console.log(api, 'response |', response, params);
 
                 if (response.status_code == 200) {
@@ -272,9 +270,11 @@ export default function AddBankAuth(props) {
                             (isKycComplaint == false) && (
                                 <FileSelector label={"Cancelled cheque image*(max. 5mb) "}
                                     fileName={bankDoc}
+                                    isV2={true}
                                     type={1}
                                     docType={'image'}
                                     error={bankDocError}
+                                    wrapperStyle={[{ paddingHorizontal: 0 }]}
                                     onRemoveDoc={() => setBankDoc('')}
                                     onToastError={_handleToastError}
                                     onSelect={_handleFileSelect} />

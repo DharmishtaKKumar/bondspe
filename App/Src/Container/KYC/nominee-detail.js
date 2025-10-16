@@ -114,7 +114,6 @@ function NomineeDetail(props) {
     const NOMINEE_MINOR_RELATIONSHIP_DATA = useSelector((state) => state.Reducer.USER_KYC_DATA.nominee_minor_relation ? state.Reducer.USER_KYC_DATA.nominee_minor_relation : []);
 
     //useState variables
-    const [accessToken, setAccessToken] = useState(props.route.params?.access_token);
     const [isKycComplaint, setIsKycComplaint] = useState(props.route.params?.is_kyc_compliant);
     const [userGeneralData, setUserGeneralData] = useState(Store.getState().Reducer.USER_KYC_DATA);
     const [apiLoading, setApiLoading] = useState(false);
@@ -447,7 +446,7 @@ function NomineeDetail(props) {
         let api = 'general/countries';
         let params = null;
         try {
-            let response = await Service(is_get, api, params, undefined, true);
+            let response = await Service(is_get, api, params);
             if (response.status_code == 200) {
                 setCountryData(response.data.countries_for_address);
             } else {
@@ -464,7 +463,7 @@ function NomineeDetail(props) {
         let api = 'general/states';
         let params = null;
         try {
-            let response = await Service(is_get, api, params, undefined, true);
+            let response = await Service(is_get, api, params);
             if (response.status_code == 200) {
                 setStateData(response.data);
             } else {
@@ -476,7 +475,26 @@ function NomineeDetail(props) {
 
     };
 
+    // API  - GET: E-sign url
+    async function _getEsignUrl() {
+        let get = true;
+        let api = 'kyc/create-esign';
+        let params = null;
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response', JSON.stringify(response), JSON.stringify(params));
+            
+            if (response.status_code == 200) {
+                navigation.navigate('webviewAuth', { url: response.data.redirect_url, title: 'E-sign', type: 3 });
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setApiLoading(false);
+        } catch (error) {
+            Toast.show({ type: 'failure', text1: error });
 
+        }
+    }
 
     // API - update Nominee details
     async function _updateNominee() {
@@ -491,15 +509,18 @@ function NomineeDetail(props) {
         };
 
         try {
-            let response = await Service(get, api, params, accessToken);
+            let response = await Service(get, api, params);
             console.log(api, 'response', JSON.stringify(response), JSON.stringify(params));
 
             if (response.status_code == 200) {
                 let update_signup_progress = await _getSignupProgress();
-                navigation.navigate('configurePin', {
-                    token: accessToken,
-                    flow: 'SIGNUP'
-                });
+                if (isKycComplaint) {
+                    navigation.navigate('configurePin', {
+                        flow: 'SIGNUP'
+                    });
+                } else {
+                    await _getEsignUrl();
+                }
                 // if (isKycComplaint) {
                 //     setShowKYCStatus(true);
                 //     setApiLoading(false);

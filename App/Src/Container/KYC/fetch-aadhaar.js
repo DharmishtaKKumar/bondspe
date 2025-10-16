@@ -22,6 +22,7 @@ import { SectionTitle } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { Service } from '../../../Service';
 import { _getSignupProgress } from '../../../Helper';
+import { Store } from '../../../Store';
 
 export default function FetchAadhaar(props) {
 
@@ -59,11 +60,8 @@ export default function FetchAadhaar(props) {
 
     //handling save button
     async function _handleSave() {
-        let updateSignup = await _getSignupProgress();
-        console.log('updateSignup', JSON.stringify(updateSignup));
-        navigation.replace('addressDetail', {
-            status: isKycComplaint
-        });
+        await _getSignupProgress();
+        navigation.replace('authBankDetails');
     }
 
     //  API - to get the digilocker
@@ -72,13 +70,13 @@ export default function FetchAadhaar(props) {
         let is_get = "true";
         let api = "kyc/get-aadhaar";
         try {
-            let response = await Service(is_get, api);
-            // console.log('response===>', response);
+            let response = await Service(is_get, api, null, undefined, true);
+            console.log(api, 'response |', response);
             if (response.status_code == 200) {
                 if (response.data.status == 'SUCCESSFUL') {
                     Toast.show({ type: 'success', text1: response.message });
                 } else {
-                    navigation.navigate('webview', { url: response.data.redirect_url, type: 5 });
+                    navigation.navigate('webviewAuth', { url: response.data.redirect_url, type: 5 });
                 }
             } else {
                 Toast.show({ type: 'failure', text1: response.message });

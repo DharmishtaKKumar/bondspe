@@ -74,7 +74,7 @@ export default function InitialInvestOptions(props) {
 
     const _handleInvest = (item) =>{
         // navigation.navigate("startInvestment", {fundData: item});
-         navigation.navigate('investmentSummary', {
+         navigation.navigate('investmentSummaryAuth', {
             mf_id: item.mf_id,
             type: 'MF',
             is_invest_more: false,
@@ -88,7 +88,6 @@ export default function InitialInvestOptions(props) {
         setApiLoading(true);
         let is_get = false;
         let api = 'scheme/list';
-        let auth_token = null;
         let params = {
             page_num: 1,
             page_size: 10,
@@ -100,7 +99,7 @@ export default function InitialInvestOptions(props) {
 
 
         try {
-            let response = await Service(is_get, api, params, auth_token);
+            let response = await Service(is_get, api, params);
 
             //console.log('response', params, JSON.stringify(response));
 

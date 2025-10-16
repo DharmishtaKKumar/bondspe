@@ -19,6 +19,7 @@ import { CustomHeader } from "../../Components/Header";
 import { OrderStatusModal, KYCStatusModal, DigiLockerModal } from "../../Components/Modal";
 import { _getSignupProgress } from '../../../Helper';
 import { Statusbar } from "../../Components/Banner";
+import { Store } from "../../../Store";
 
 export default function Webview(props) {
 
@@ -197,7 +198,7 @@ export default function Webview(props) {
                 (showKYCStatus) &&
                 <KYCStatusModal show={showKYCStatus}
                     status={(esignStatus === true) ? 1 : 2} // 1- Success, 2- Failure
-                    kycStatus={false} // kyc complaint or not
+                    kycStatus={Store.getState().Reducer.SIGNUP_PROGRESS_DATA?.kyc_data?.is_kyc_compliant} // kyc complaint or not
                     title={(esignStatus === true) && 'KYC Submitted'}
                     description={(esignStatus == true) ? 'The account creation process has been initiated and the process will take 1-3 business days time. We will notify over mail once it is completed.' : failureMessage}
                     onSelect={_handleKycModal}

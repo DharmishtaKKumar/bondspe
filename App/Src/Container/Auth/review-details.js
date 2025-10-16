@@ -17,6 +17,7 @@ import { CustomHeader } from '../../Components/Header';
 import { PrimaryButton } from '../../Components/Button';
 import { Service } from '../../../Service';
 import { ActivityIndicators } from '../../Components/Activity-Indicator';
+import { Store } from '../../../Store';
 
 export default function ReviewDetails(props) {
 
@@ -24,8 +25,7 @@ export default function ReviewDetails(props) {
     const navigation = useNavigation();
 
     // useState variables
-    const [accessToken, setAccessToken] = useState(props.route.params?.access_token);
-    const [isKycComplaint, setIsKycComplaint] = useState(props.route.params?.is_kyc_compliant);
+    const [isKycComplaint, setIsKycComplaint] = useState(Store.getState().Reducer.SIGNUP_PROGRESS_DATA.kyc_data?.is_kyc_compliant);
     const [screenLoading, setScreenLoading] = useState(true);
     const [personalInfo, setPersonalInfo] = useState({});
     const [addressInfo, setAddressInfo] = useState({});
@@ -36,19 +36,13 @@ export default function ReviewDetails(props) {
 
     // Function - udpating details
     const _updateDetails = () => {
-        navigation.navigate('authPersonalDetails', {
-            access_token: accessToken,
-            is_kyc_compliant: isKycComplaint
-        });
+        navigation.navigate('authPersonalDetails');
     }
 
     // Function - handling prinmary button
     const _handleContinue = () => {
         // navigation.navigate('authBankDetails', {
-        navigation.navigate('authPersonalDetails', {
-            access_token: accessToken,
-            is_kyc_compliant: isKycComplaint
-        });
+        navigation.navigate('authPersonalDetails');
     }
 
     // API - getting details
@@ -58,7 +52,7 @@ export default function ReviewDetails(props) {
         let params = null;
 
         try {
-            let response = await Service(get, api, params, accessToken, true);
+            let response = await Service(get, api, params, undefined, true);
             console.log(api, 'response |', JSON.stringify(response));
 
             if (response.status_code == 200) {

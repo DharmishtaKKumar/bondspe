@@ -30,14 +30,13 @@ export default function ConfirmPAN(props) {
 
     // useState variables
     const [apiLoading, setApiLoading] = useState(false);
-    const [accessToken, setAccessToken] = useState(props.route.params?.access_token);
     const [focusId, setFocusId] = useState('');
     const [pan, setPan] = useState('');
     const [validPan, setValidPan] = useState(false);
     const [panError, setPanError] = useState('');
     const [name, setName] = useState('');
     const [validName, setValidName] = useState(false);
-    const [namerError, setNamerError] = useState('');
+    const [namerError, setNameError] = useState('');
 
     useEffect(() => {
         setPanError('');
@@ -46,7 +45,7 @@ export default function ConfirmPAN(props) {
     }, [pan]);
 
     useEffect(() => {
-        setNamerError('');
+        setNameError('');
         setValidName(name.length > 3);
     }, [name]);
 
@@ -99,21 +98,19 @@ export default function ConfirmPAN(props) {
 
             try {
                 setApiLoading(true);
-                let response = await Service(get, api, params, accessToken, true);
+                let response = await Service(get, api, params, undefined, true);
                 console.log(api, 'response |', response, params);
 
                 if (response.status_code == 200) {
                     if (response.data?.is_kyc_compliant == true) {
                         navigation.navigate('reviewDetails', {
-                            access_token: accessToken,
-                            is_kyc_compliant: response.data?.is_kyc_compliant
+                            is_kyc_compliant: true
                         });
                     } else {
-                        //
+                        navigation.navigate('fetch-aadhaar-auth', {
+                            is_kyc_compliant: false
+                        });
                     }
-                    // navigation.navigate('authPersonalDetails', {
-                    //     access_token: accessToken
-                    // });
                 } else {
                     Toast.show({ type: 'failure', text1: response.message });
                 }

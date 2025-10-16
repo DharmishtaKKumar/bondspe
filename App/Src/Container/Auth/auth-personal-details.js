@@ -62,12 +62,12 @@ export default function AuthPersonalDetails(props) {
     const corresAddressLine1Ref = useRef();
     const corresAddressLine2Ref = useRef();
     const corresPinCodeRef = useRef();
+    const taxRefNumberRef = useRef('');
 
     // useState variables
     const [screenLoading, setScreenLoading] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
-    const [accessToken, setAccessToken] = useState(props.route.params?.access_token);
-    const [isKycComplaint, setIsKycComplaint] = useState(props.route.params?.is_kyc_compliant);
+    const [isKycComplaint, setIsKycComplaint] = useState(Store.getState().Reducer.SIGNUP_PROGRESS_DATA.kyc_data?.is_kyc_compliant);
     const [userGeneralData, setUserGeneralData] = useState(Store.getState().Reducer.USER_KYC_DATA);
     const [focusId, setFocusId] = useState('');
     const [name, setName] = useState('JOHN DOE');
@@ -80,6 +80,12 @@ export default function AuthPersonalDetails(props) {
     const [martialStatus, setMartialStatus] = useState(Store.getState().Reducer.USER_KYC_DATA?.marital_statuses[0]?.id);
     const [indianCitizen, setIndianCitizen] = useState(1);
     const [otherCountryTaxPayer, setOtherCountryTaxPayer] = useState(2);
+    const [taxPayingCountryId, setTaxPayingCountryId] = useState(null);
+    const [taxPayingCountryError, setTaxPayingCountryError] = useState('');
+    const [taxRefNumber, setTaxRefNumber] = useState('');
+    const [taxRefNumberError, setTaxRefNumberError] = useState('');
+    const [taxProofId, setTaxProofId] = useState(null);
+    const [taxProofError, setTaxProofError] = useState('');
     const [occupationId, setOccupationId] = useState(null);
     const [occupationIdError, setOccupationIdError] = useState('');
     const [incomeSourceId, setIncomeSourceId] = useState(null);
@@ -144,8 +150,6 @@ export default function AuthPersonalDetails(props) {
     useEffect(() => {
         _maxDate(18);
         _getDetails();
-        _getCountry();
-        _getState();
     }, []);
 
     useEffect(() => {
@@ -167,6 +171,18 @@ export default function AuthPersonalDetails(props) {
     useEffect(() => {
         setPanError('');
     }, [pan]);
+
+    useEffect(() => {
+        setUserImageError('');
+    }, [userImage]);
+
+    useEffect(() => {
+        setTaxPayingCountryError('');
+    }, [taxPayingCountryId]);
+
+    useEffect(() => {
+        setTaxRefNumberError('');
+    }, [taxRefNumber]);
 
     useEffect(() => {
         setUserImageError('');
@@ -239,6 +255,20 @@ export default function AuthPersonalDetails(props) {
     useEffect(() => {
         setCorresPinCodeError('');
     }, [corresPinCode]);
+
+    useEffect(() => {
+        console.log('stateId |', stateId);
+
+        if (stateId != null) {
+            _getCityList(stateId, 1);
+        }
+    }, [stateId]);
+
+    useEffect(() => {
+        if (corresStateId != null) {
+            _getCityList(corresStateId, 2);
+        }
+    }, [corresStateId]);
 
     // get age
     function _getAge(dateString) {
@@ -313,6 +343,9 @@ export default function AuthPersonalDetails(props) {
         }
     }
 
+    const _handleProofModal = () => {
+    }
+
     // handling occupation type dropdown data
     function _handleDropdown(id, status, type) {
         if (status == true) {
@@ -323,9 +356,6 @@ export default function AuthPersonalDetails(props) {
             } else if (type == 3) {
                 setCountryId(id);
             } else if (type == 4) {
-                if (id.id !== stateId) {
-                    _getCityList(id.id, 1);
-                }
                 setStateId(id.id);
                 setStateName(id.name);
                 setStateError('');
@@ -339,9 +369,6 @@ export default function AuthPersonalDetails(props) {
             } else if (type == 7) {
                 setCorresCountrId(data);
             } else if (type == 8) {
-                if (id.id !== corresStateId) {
-                    _getCityList(id.id, 2);
-                }
                 setCorresStateId(id.id);
                 setCorresStateName(id.name);
                 setCorresStateError('');
@@ -349,6 +376,10 @@ export default function AuthPersonalDetails(props) {
                 setCorresCityId(id.id);
                 setCorresCityName(id.name);
                 setCorresCityError('');
+            } else if (type == 10) {
+                setTaxPayingCountryId(id.id);
+            } else if (type == 11) {
+                setTaxProofId(id.id);
             }
         }
     }
@@ -368,6 +399,21 @@ export default function AuthPersonalDetails(props) {
         if (dateOfBirth.length == 0) {
             setDateOfBirthError('Please select your date of birth');
             return false;
+        }
+        if (otherCountryTaxPayer == 1) {
+            if (taxPayingCountryId == null) {
+                setTaxPayingCountryError('Please select country to which tax is paid');
+                return false;
+            }
+            if (taxProofId == null) {
+                setTaxProofError('Please select tax proof');
+                return false;
+            }
+            if (taxRefNumber?.length == 0 || taxRefNumber == null) {
+                setTaxRefNumberError('Please provide tax ref. number');
+                taxRefNumberRef.current?.focus();
+                return false;
+            }
         }
         if (occupationId == null) {
             setOccupationIdError('Please select your occupation');
@@ -444,7 +490,7 @@ export default function AuthPersonalDetails(props) {
             setStateError('Please select your state');
             return false;
         }
-        if (city == null) {
+        if (cityId == null) {
             setCityError('Please select your city');
             return false;
         }
@@ -509,10 +555,12 @@ export default function AuthPersonalDetails(props) {
         let params = null;
 
         try {
-            let response = await Service(get, api, params, accessToken, true);
+            let response = await Service(get, api, params, undefined, true);
             console.log(api, 'response |', JSON.stringify(response));
 
             if (response.status_code == 200) {
+                await _getCountry();
+                await _getState();
                 let personal_data = response.data?.personal_data;
                 let address_data = response.data?.address;
 
@@ -529,7 +577,8 @@ export default function AuthPersonalDetails(props) {
                 setAddressLine1(address_data?.permanent_address?.address_line1 ?? '');
                 setAddressLine2(address_data?.permanent_address?.address_line2 ?? '');
                 setStateId(address_data?.permanent_address?.state_id);
-                setCityId(address_data?.permanent_address?.stateId);
+                setStateName(address_data?.permanent_address?.state_name ?? '');
+                setCityId(address_data?.permanent_address?.city_id);
                 setCity(address_data?.permanent_address?.city ?? '');
                 setPincode(address_data?.permanent_address?.pincode ?? '');
                 if (address_data?.is_same_corresponding_address != true && Object.keys(address_data?.corresponding_address).length != 0) {
@@ -537,7 +586,8 @@ export default function AuthPersonalDetails(props) {
                     setCorresAddressLine1(address_data?.corresponding_address?.address_line1 ?? '');
                     setCorresAddressLine2(address_data?.corresponding_address?.address_line2 ?? '');
                     setCorresStateId(address_data?.corresponding_address?.state_id);
-                    setCorresCityId(address_data?.corresponding_address?.stateId);
+                    setCorresStateName(address_data?.corresponding_address?.state_name ?? '');
+                    setCorresCityId(address_data?.corresponding_address?.city_id);
                     setCorresCityName(address_data?.corresponding_address?.city ?? '');
                     setCorresPinCode(address_data?.corresponding_address?.pincode ?? '');
                 }
@@ -565,6 +615,10 @@ export default function AuthPersonalDetails(props) {
                 occupation_id: occupationId,
                 marital_status_id: martialStatus,
                 income_source_id: incomeSourceId,
+                is_indian_tax_payer: (otherCountryTaxPayer == 2) ? true : false,
+                reference_proof_id: (otherCountryTaxPayer == 2) ? null : taxProofId,
+                tax_reference_number: (otherCountryTaxPayer == 2) ? null : taxRefNumber,
+                tax_country_id: (otherCountryTaxPayer == 2) ? null : taxPayingCountryId,
             };
             if (isKycComplaint == false) {
                 personal_data.identity_proof_url = pan;
@@ -607,14 +661,18 @@ export default function AuthPersonalDetails(props) {
 
             try {
                 setApiLoading(true);
-                let response = await Service(is_get, api, params, accessToken, true);
+                let response = await Service(is_get, api, params, undefined, true);
                 console.log(api, 'response |', response, params);
 
                 if (response.status_code == 200) {
-                    navigation.navigate('authBankDetails', {
-                        access_token: accessToken,
-                        is_kyc_compliant: isKycComplaint
-                    })
+                    const update_signup_progress = await _getSignupProgress();
+                    if (isKycComplaint || update_signup_progress?.data?.is_identity_verified == false || update_signup_progress?.data?.kyc_data?.status === 'OTP_VERIFIED' || update_signup_progress?.data?.kyc_data?.status === 'PERSONAL_DETAIL_ADDED') {
+                        navigation.navigate('authBankDetails');
+                    } else {
+                        navigation.navigate('fetch-aadhaar-auth', {
+                            status: isKycComplaint
+                        });
+                    }
                 } else {
                     Toast.show({ type: 'failure', text1: response.message });
                 }
@@ -674,6 +732,7 @@ export default function AuthPersonalDetails(props) {
         };
         try {
             let response = await Service(is_get, api, params);
+            console.log(api, 'response |', response, params);
 
             if (response.status_code == 200) {
                 if (type == 1) {
@@ -791,6 +850,53 @@ export default function AuthPersonalDetails(props) {
                                         addMargin={true}
                                         selectedItem={otherCountryTaxPayer}
                                         onSelectItem={_handleSelectItem} />
+                                    {
+                                        (otherCountryTaxPayer == 1) && (
+                                            <View>
+                                                <Dropdown label={'Tax paying country*'}
+                                                    isV2={true}
+                                                    type={'country'}
+                                                    data={countryData}
+                                                    selectedId={taxPayingCountryId}
+                                                    placeholder={'Select'}
+                                                    error={taxPayingCountryError}
+                                                    onSelect={(data, status) => _handleDropdown(data, status, 10)} />
+
+                                                <Dropdown label={'Tax proof*'}
+                                                    isV2={true}
+                                                    type={'taxProof'}
+                                                    data={userGeneralData.fatca_verification}
+                                                    selectedId={taxProofId}
+                                                    placeholder={'Select'}
+                                                    error={taxProofError}
+                                                    updateModalStatus={_handleProofModal}
+                                                    onSelect={(data, status) => _handleDropdown(data, status, 11)} />
+
+                                                <CustomInputV2 id={'taxRefNumber'}
+                                                    label={'Tax Reference number*'}
+                                                    placeholder={'AYHE12345'}
+                                                    value={taxRefNumber}
+                                                    autoCapitalize='characters'
+                                                    focusId={focusId}
+                                                    editable={true}
+                                                    inputRef={taxRefNumberRef}
+                                                    placeholderTextColor={COLORS.LAVENDER_GREY}
+                                                    returnKeyType={'next'}
+                                                    keyboardType={'default'}
+                                                    secureTextEntry={false}
+                                                    autoCompleteType={'off'}
+                                                    selectionColor={COLORS.GREY}
+                                                    error={taxRefNumberError}
+                                                    maxLength={null}
+                                                    onFocus={() => setFocusId('taxRefNumber')}
+                                                    onEndEditing={() => setFocusId('')}
+                                                    onSubmitEditing={() => taxRefNumberRef.current?.focus()}
+                                                    onChangeText={value => {
+                                                        setTaxRefNumber(value);
+                                                    }} />
+                                            </View>
+                                        )
+                                    }
 
                                     <Dropdown label={'Occupation*'}
                                         isV2={true}

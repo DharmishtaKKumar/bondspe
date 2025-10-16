@@ -70,6 +70,19 @@ const Reducer = (state = initialState, action) => {
                 ACCOUNT_STATUS: action.data
             };
         }
+        case 'CLEAR_DATA': {
+            return {
+                USER_DATA: {},
+                USER_TOKEN: null,
+                REFRESH_TOKEN: null,
+                NOTIFICATION_COUNT: null,
+                QUIZ_DATA: [],
+                COUNTRY_LIST: [],
+                USER_KYC_DATA: {},
+                SIGNUP_PROGRESS_DATA: {},
+                ACCOUNT_STATUS: false
+            };
+        }
         default: {
             return state;
         }

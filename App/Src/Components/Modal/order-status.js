@@ -9,9 +9,12 @@
 import React, { useState, useEffect, useContext } from "react";
 import { View, Text, TouchableOpacity, Modal, ImageBackground, Image } from 'react-native';
 import Toast from "react-native-toast-message";
+import EncryptedStorage from 'react-native-encrypted-storage';
 
 import { CONSTANTS, Styles } from "../../../Theme";
 import { AuthContext, toastConfig } from "../../../Navigator/route";
+import { Store } from "../../../Store";
+import { _getProfile } from "../../../Helper";
 
 export default function OrderStatusModal(props) {
 
@@ -31,7 +34,10 @@ export default function OrderStatusModal(props) {
         props.onClose(val);
     }
 
-    function _handleHome() {
+    async function _handleHome() {
+        let refresh_token = Store.getState().Reducer.REFRESH_TOKEN;
+        await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
+        await _getProfile();
         signIn();
     }
 
@@ -81,7 +87,7 @@ export default function OrderStatusModal(props) {
             transparent
             visible={visible}>
             <View style={[Styles.flexOne, Styles.center, Styles.backgroundColorBlur]}>
-                <View style={[Styles.width360, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.position, Styles.bottom0, Styles.backgroundColorWhite,  Styles.safeAreaBottom]}>
+                <View style={[Styles.width360, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.position, Styles.bottom0, Styles.backgroundColorWhite, Styles.safeAreaBottom]}>
                     <ImageBackground imageStyle={[Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24]}
                         source={require('../../../Assets/images/success_modal_bg.png')}
                         style={[Styles.padding16]}>
@@ -98,17 +104,17 @@ export default function OrderStatusModal(props) {
                             </Text>
                         </View>
                         {
-                             (props.isAuthflow == true) ?
+                            (props.isAuthflow == true) ?
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                     onPress={() => _handleHome()}
                                     style={[Styles.fullWidth, Styles.height48, Styles.marginTop24, Styles.borderRadius16,
                                     Styles.center, Styles.backgroundColorBlue]}>
                                     <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.lineHeight18, Styles.colorWhite, Styles.paddingVertical6]}>
-                                       View Home
+                                        View Home
                                     </Text>
                                 </TouchableOpacity>
-                             :
-                       
+                                :
+
                                 <View style={[Styles.row, Styles.spaceBetween, Styles.marginTop24]}>
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
                                         onPress={() => _handleModal((type == 5) ? 3 : 1)}
@@ -127,7 +133,7 @@ export default function OrderStatusModal(props) {
                                         </Text>
                                     </TouchableOpacity>
                                 </View>
-                         }
+                        }
                     </ImageBackground>
                 </View>
             </View>

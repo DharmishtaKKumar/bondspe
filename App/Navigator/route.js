@@ -391,7 +391,7 @@ function Login() {
                         headerShown: false,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
-                <Stack.Screen name='webview'
+                <Stack.Screen name='webviewAuth'
                     component={Webview}
                     options={{
                         headerShown: false,
@@ -403,19 +403,24 @@ function Login() {
                         headerShown: false,
                         ...TransitionPresets.SlideFromRightIOS
                     }} />
-                 <Stack.Screen name='nomineeDetail'
-                        component={NomineeDetail}
-                        options={{
-                            headerShown: false,
-                            ...TransitionPresets.SlideFromRightIOS
-                        }} />
-                 <Stack.Screen name='investmentSummary'
-                        component={InvestmentSummary}
-                        options={{
-                            headerShown: false,
-                            ...TransitionPresets.SlideFromRightIOS
-                        }} />
-
+                <Stack.Screen name='nomineeDetailAuth'
+                    component={NomineeDetail}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='investmentSummaryAuth'
+                    component={InvestmentSummary}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
+                <Stack.Screen name='fetch-aadhaar-auth'
+                    component={FetchAadhaar}
+                    options={{
+                        headerShown: false,
+                        ...TransitionPresets.SlideFromRightIOS
+                    }} />
             </Stack.Navigator>
         </>
     )

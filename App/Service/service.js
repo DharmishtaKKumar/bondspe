@@ -15,11 +15,10 @@ var Service = async function (isGet, api, params, auth_token, isV2) {
     if (auth_token == undefined) {
         auth_token = Store.getState().Reducer.USER_TOKEN;
     }
-    // console.log('auth_token >>', auth_token);
+    console.log('auth_token >>', auth_token);
     
     try {
         var API_URL = Config.API_URL_AUTH + api;
-        console.log('isV2 |', isV2);
         
         if (isV2 == true) {
             API_URL = API_URL.replace('v1', 'v2');

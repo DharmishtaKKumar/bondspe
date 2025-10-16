@@ -39,14 +39,12 @@ export default function ConfigurePin(props) {
     const repeatPinRef = createRef();
 
     // useState variables
-    const [accessToken, setAccessToken] = useState(props.route.params?.access_token);
     const [pin, setPin] = useState('');
     const [confirmPin, setConfirmPin] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
     const [pinError, setPinError] = useState('');
     const [confirmPinError, setConfirmPinError] = useState('');
     const [flowType, setFlowType] = useState(props.route.params.flow);
-    const [refreshToken, setUserRefreshToken] = useState(props.route.params.token);
     const [focusId, setFocusId] = useState('');
     const [focusConfirmPin, setFocusConfirmPin] = useState(false);
     const [showAccountCreatedModal, setShowAccountCreatedModal] = useState(false);
@@ -135,9 +133,7 @@ export default function ConfigurePin(props) {
     // Function - start investing with invest options
     const _startInvesting = () => {
         setShowAccountCreatedModal(false);
-        navigation.navigate('initialInvestmentOptions', {
-            access_token: accessToken
-        });
+        navigation.navigate('initialInvestmentOptions');
     }
 
     // handle navigation 
@@ -151,18 +147,14 @@ export default function ConfigurePin(props) {
         Keyboard.dismiss();
         let get = false;
         let api = 'auth/set-pin';
-        let authToken = refreshToken;
         let params = { pin: pin };
+        let refresh_token = Store.getState().Reducer.USER_TOKEN;
 
         try {
-            let response = await Service(get, api, params, authToken);
+            let response = await Service(get, api, params, refresh_token, true);
             console.log('set pin===>', JSON.stringify(response));
             if (response.status_code == 200) {
                 try {
-                    let refresh_token = refreshToken;
-                    let access_token = response.data.access_token;
-                    Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: refresh_token });
-                    Store.dispatch({ type: 'SIGN_IN', payload: access_token })
                     // await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
                     // _getBiometricInfo();
 

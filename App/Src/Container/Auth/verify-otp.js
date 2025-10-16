@@ -22,6 +22,8 @@ import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
 import { _getGeneralData, _getSignupProgress } from '../../../Helper';
+import { Store } from '../../../Store';
+import { InfoModal } from '../../Components/Modal';
 
 export default function VerifyOtp(props) {
 
@@ -45,6 +47,7 @@ export default function VerifyOtp(props) {
     const [phone, setPhone] = useState(props.route.params?.phone_number ? props.route.params?.phone_number : '');
     const [email, setEmail] = useState(props.route.params?.email ? props.route.params?.email : '');
     const [isNRIInvestor, setIsNRIInvestor] = useState(props.route.params.is_nri ? props.route.params.is_nri : false);
+    const [showKycSubmittedModal, setShowKycSubmittedModal] = useState(false);
 
     // useEffect(() => {
     //     const unsubscribe = navigation.addListener('focus', () => {
@@ -114,6 +117,13 @@ export default function VerifyOtp(props) {
         navigation.goBack();
     };
 
+    // Function - going back to login for non-kyc users
+    const _goBackToLogin = () => {
+        Store.dispatch({ type: 'CLEAR_DATA' });
+        setShowKycSubmittedModal(false);
+        navigation.popToTop();
+    }
+
     // API -  handle resend otp
     async function _handleResendOtp() {
         let is_get = false;
@@ -157,25 +167,59 @@ export default function VerifyOtp(props) {
             let response = await Service(get, api, params, token, true);
             console.log(api, 'response |', response, params);
             if (response.status_code == 200) {
-                let refresh_token = response.data.refresh_token;
                 try {
-                    await _getGeneralData(response.data?.access_token);
+                    let refresh_token = response.data?.refresh_token;
+                    let access_token = response.data?.access_token;
+                    Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: refresh_token });
+                    Store.dispatch({ type: 'SIGN_IN', payload: access_token });
+                    await _getGeneralData(access_token);
+                    let signup_progress = await _getSignupProgress(access_token);
+                    console.log('signup_progress |', JSON.stringify(signup_progress));
+                    let is_kyc_compliant = signup_progress?.data?.kyc_data?.is_kyc_compliant;
 
                     if (response.data?.signup_progress_text == 'ACCOUNT_CREATED') {
                         if (response.data?.is_auth_configured == true) {
-                            // sip creation page
+                            navigation.replace('initialInvestmentOptions');
                         } else {
-                            // pin setup page
+                            navigation.replace('configurePin', {
+                                flow: 'SIGNUP'
+                            });
                         }
                     } else if (response.data?.signup_progress_text == 'INVESTED') {
                         await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
                         unlock();
                     } else if (response.data?.signup_progress_text == 'KYC_SUBMITTED') {
-                        // show kyc submitted modal
+                        setShowKycSubmittedModal(true);
                     } else {
-                        navigation.replace('confirmPan', {
-                            access_token: response.data?.access_token
-                        });
+
+                        switch (response.data?.signup_progress_text) {
+                            case 'PHONE_OTP_VERIFIED':
+                                navigation.replace('confirmPan');
+                                break;
+                            case 'PAN_ADDED':
+                                navigation.replace('reviewDetails');
+                                break;
+                            case 'PERSONAL_DETAIL_ADDED':
+                                if (is_kyc_compliant == false) {
+                                    if (signup_progress?.data?.is_identity_verified == false) {
+                                        navigation.replace('fetch-aadhaar-auth', {
+                                            status: is_kyc_compliant
+                                        });
+                                    } else {
+                                        navigation.replace('authBankDetails');
+                                    }
+                                } else {
+                                    navigation.replace('authBankDetails');
+                                }
+                                break;
+                            case 'BANK_ACCOUNT_ADDED':
+                                navigation.replace('nomineeDetailAuth', {
+                                    is_kyc_compliant: is_kyc_compliant
+                                });
+                                break;
+                            default:
+                                break;
+                        }
                     }
 
                     // if (response.data.is_auth_configured == true && flowType == 'LOGIN') {
@@ -293,6 +337,17 @@ export default function VerifyOtp(props) {
                         </ScrollView>
                     </ImageBackground>
                 </LinearGradient>
+
+                {
+                    (showKycSubmittedModal) && (
+                        <InfoModal show={showKycSubmittedModal}
+                            image={require('../../../Assets/images/success.png')}
+                            title={'Submitted'}
+                            description={'The account creation process has been initiated and the process will take 1-3 business days time. We will notify over mail once it is completed.'}
+                            primaryBtnTxt={'Understood'}
+                            onPrimarySubmit={_goBackToLogin} />
+                    )
+                }
             </KeyboardAvoidingView>
         </SafeAreaView>
     )

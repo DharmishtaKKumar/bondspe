@@ -666,11 +666,11 @@ export default function InvestmentSummary(props) {
 
             if (response.status_code == 200) {
                 if (response.data.mandate_url != null) {
-                    navigation.navigate("webview", {
+                    navigation.navigate(props.route?.params?.authFlow ? 'webviewAuth' : "webview", {
                         type: 2,
                         url: response.data.mandate_url,
                         title: 'Create Bank Mandate for SIP',
-                        navigateId: "investmentSummary",
+                        navigateId: props.route?.params?.authFlow ? 'investmentSummaryAuth' : "investmentSummary",
                         isGoback: false,
                         isAuthflow: props.route?.params?.authFlow ?? false
                     });
@@ -824,7 +824,7 @@ export default function InvestmentSummary(props) {
             console.log('response', response)
             if (response.status_code == 200) {
                 if (response.data.payment_url != null) {
-                    navigation.navigate("webview", {
+                    navigation.navigate(props.route?.params?.authFlow ? 'webviewAuth' : "webview", {
                         type: 1,
                         url: response.data.payment_url,
                         title: 'Payment',
