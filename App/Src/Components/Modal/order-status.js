@@ -12,7 +12,9 @@ import Toast from "react-native-toast-message";
 
 import { CONSTANTS, Styles } from "../../../Theme";
 import { AuthContext, toastConfig } from "../../../Navigator/route";
-
+import { Store } from "../../../Store";
+import { _getProfile } from "../../../Helper";
+import EncryptedStorage from 'react-native-encrypted-storage';
 export default function OrderStatusModal(props) {
 
     const { signIn } = useContext(AuthContext);
@@ -31,8 +33,19 @@ export default function OrderStatusModal(props) {
         props.onClose(val);
     }
 
-    function _handleHome() {
-        signIn();
+    async function _handleHome() {
+        // Store.dispatch({ type: 'UNLOCK', unlock: false, token: Store.getState().Reducer.USER_TOKEN });
+        // Store.dispatch({ type: 'SIGN_IN', payload:  Store.getState().Reducer.USER_TOKEN });
+        // await EncryptedStorage.setItem('@REFRESH_TOKEN',  Store.getState().Reducer.USER_TOKEN);
+       
+        // props?.initiateStackChange();
+
+         Store.dispatch({ type: 'SIGN_IN', payload: response.data.access_token });
+         await EncryptedStorage.setItem('@REFRESH_TOKEN', refreshToken);
+          let profile_details = await _getProfile();
+            if (profile_details.status_code == 200) {
+                signIn();
+            }
     }
 
     // initial set data

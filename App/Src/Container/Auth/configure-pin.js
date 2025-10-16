@@ -155,7 +155,7 @@ export default function ConfigurePin(props) {
         let params = { pin: pin };
 
         try {
-            let response = await Service(get, api, params, authToken);
+            let response = await Service(get, api, params, authToken, true);
             console.log('set pin===>', JSON.stringify(response));
             if (response.status_code == 200) {
                 try {

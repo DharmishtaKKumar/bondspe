@@ -6,7 +6,7 @@
  * Version : v1.1
 */
 
-import React, { useState, createRef } from "react";
+import React, { useState, createRef, useContext } from "react";
 import { View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
@@ -19,6 +19,9 @@ import { CustomHeader } from "../../Components/Header";
 import { OrderStatusModal, KYCStatusModal, DigiLockerModal } from "../../Components/Modal";
 import { _getSignupProgress } from '../../../Helper';
 import { Statusbar } from "../../Components/Banner";
+import { AuthContext } from "../../../Navigator/route";
+import { Store } from "../../../Store";
+import EncryptedStorage from "react-native-encrypted-storage";
 
 export default function Webview(props) {
 
@@ -27,6 +30,8 @@ export default function Webview(props) {
 
     // ref variables
     const webViewRef = createRef();
+
+    const { signIn } = useContext(AuthContext);
 
     // useState variables
     const [webUrl, setWebUrl] = useState(props.route.params?.url);
@@ -102,6 +107,19 @@ export default function Webview(props) {
         }
 
     };
+
+    const _initiateStackChange = async () => {
+
+        console.log("gererer",  Store.getState().Reducer.USER_TOKEN)
+        try{
+             Store.dispatch({ type: 'UNLOCK', unlock: false, token: Store.getState().Reducer.USER_TOKEN });
+             Store.dispatch({ type: 'SIGN_IN', payload:  Store.getState().Reducer.USER_TOKEN });
+             await EncryptedStorage.setItem('@REFRESH_TOKEN',  Store.getState().Reducer.USER_TOKEN);
+            signIn();
+        } catch (e) {
+            console.log("e", e)
+        }
+    }
 
     // handle order modal
     function _handelOrderModal(type) {
@@ -188,6 +206,7 @@ export default function Webview(props) {
                     type={(paymentStatus === false) ? 2 : 1}
                     show={showPaymentSuccessModal}
                     isAuthflow= {props.route.params?.isAuthflow ?? false}
+                    initiateStackChange= {_initiateStackChange}
                     message={(paymentStatus === false && failureMessage.trim().length > 0) && failureMessage}
                     onClose={_handelOrderModal} />
             }

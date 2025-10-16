@@ -447,7 +447,7 @@ function NomineeDetail(props) {
         let api = 'general/countries';
         let params = null;
         try {
-            let response = await Service(is_get, api, params, undefined, true);
+            let response = await Service(is_get, api, params);
             if (response.status_code == 200) {
                 setCountryData(response.data.countries_for_address);
             } else {
@@ -464,7 +464,7 @@ function NomineeDetail(props) {
         let api = 'general/states';
         let params = null;
         try {
-            let response = await Service(is_get, api, params, undefined, true);
+            let response = await Service(is_get, api, params);
             if (response.status_code == 200) {
                 setStateData(response.data);
             } else {
