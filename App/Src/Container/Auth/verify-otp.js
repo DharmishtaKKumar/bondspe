@@ -222,7 +222,13 @@ export default function VerifyOtp(props) {
                         await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
                         unlock();
                     } else if (response.data?.signup_progress_text == 'KYC_SUBMITTED') {
-                        setShowKycSubmittedModal(true);
+                        if (response.data?.is_auth_configured == true) {
+                            setShowKycSubmittedModal(true);
+                        } else {
+                            navigation.replace('configurePin', {
+                                flow: 'SIGNUP'
+                            });
+                        }
                     } else {
 
                         switch (response.data?.signup_progress_text) {

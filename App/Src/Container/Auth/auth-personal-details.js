@@ -120,7 +120,7 @@ export default function AuthPersonalDetails(props) {
     const [pincode, setPincode] = useState('');
     const [pincodeError, setPincodeError] = useState('');
     const [differentCorrespondenceAddress, setDifferentCorrespondenceAddress] = useState(false);
-    const [isNRI, setIsNRI] = useState(true);
+    const [isNRI, setIsNRI] = useState(false);
     const [addressProofId, setAddressProofId] = useState(null);
     const [addressProofIdError, setAddressProofIdError] = useState('');
     const [proofNumber, setProofNumber] = useState('');
@@ -146,6 +146,8 @@ export default function AuthPersonalDetails(props) {
     const [corresCityError, setCorresCityError] = useState('');
     const [corresPinCode, setCorresPinCode] = useState('');
     const [corresPinCodeError, setCorresPinCodeError] = useState('');
+    const [otherCitizenCountry, setOtherCitizenCountry] = useState(null);
+    const [otherCitizenCountryError, setOtherCitizenCountryError] = useState('');
 
     useEffect(() => {
         _maxDate(18);
@@ -155,6 +157,10 @@ export default function AuthPersonalDetails(props) {
     useEffect(() => {
         setNamerError('');
     }, [name]);
+
+    useEffect(() => {
+        setOtherCitizenCountryError('');
+    }, [otherCitizenCountry]);
 
     useEffect(() => {
         setOccupationIdError('');
@@ -382,6 +388,8 @@ export default function AuthPersonalDetails(props) {
                 setTaxPayingCountryId(id.id);
             } else if (type == 11) {
                 setTaxProofId(id);
+            } else if (type == 12) {
+                setOtherCitizenCountry(id.id);
             }
         }
     }
@@ -558,6 +566,8 @@ export default function AuthPersonalDetails(props) {
             await _getState();
 
             let signup_progress = await _getSignupProgress();
+            console.log('signup_progress |', signup_progress);
+            
             let kyc_data = signup_progress?.data?.kyc_data;
 
             setIsKycComplaint(kyc_data?.is_kyc_compliant);
@@ -566,6 +576,7 @@ export default function AuthPersonalDetails(props) {
             if (kyc_data?.gender_id != null) setGender(kyc_data?.gender_id);
             if (kyc_data?.marital_status_id != null) setMartialStatus(kyc_data?.marital_status_id);
             if (kyc_data?.is_indian_citizen != null) setIndianCitizen(kyc_data?.is_indian_citizen == true ? 1 : 2);
+            setIsNRI(kyc_data?.is_nri ? kyc_data?.is_nri : false);
             if (kyc_data?.tax_payer_other_country != null) setOtherCountryTaxPayer(kyc_data?.tax_payer_other_country == true ? 1 : 2);
             if (kyc_data?.tax_payer_other_country == true) {
                 setTaxProofId(kyc_data?.reference_proof_id ?? null);
@@ -618,7 +629,6 @@ export default function AuthPersonalDetails(props) {
             let personal_data = {
                 dob: dateOfBirth,
                 gender_id: gender,
-                country_id: countryId,
                 is_indian_citizen: indianCitizen == 1 ? true : false,
                 annual_income: income,
                 occupation_id: occupationId,
@@ -629,6 +639,11 @@ export default function AuthPersonalDetails(props) {
                 tax_reference_number: (otherCountryTaxPayer == 2) ? null : taxRefNumber,
                 tax_country_id: (otherCountryTaxPayer == 2) ? null : taxPayingCountryId,
             };
+
+            if (isNRI == true && indianCitizen == 2) {
+                personal_data.country_id = otherCitizenCountry;
+            }
+
             if (isKycComplaint == false) {
                 personal_data.identity_proof_url = pan;
                 personal_data.signature_proof_url = signature;
@@ -857,6 +872,19 @@ export default function AuthPersonalDetails(props) {
                                         addMargin={true}
                                         selectedItem={indianCitizen}
                                         onSelectItem={_handleSelectItem} />
+
+                                    {
+                                        (indianCitizen == 2 && isNRI) && (
+                                            <Dropdown label={'Other Country citizenship*'}
+                                                isV2={true}
+                                                type={'country'}
+                                                data={countryData}
+                                                selectedId={otherCitizenCountry}
+                                                placeholder={'Select'}
+                                                error={otherCitizenCountryError}
+                                                onSelect={(data, status) => _handleDropdown(data, status, 12)} />
+                                        )
+                                    }
 
                                     <RadioGroup data={YES_NO}
                                         type={4}
