@@ -222,7 +222,7 @@ export default function VerifyOtp(props) {
 
                         switch (response.data?.signup_progress_text) {
                             case 'PHONE_OTP_VERIFIED':
-                                navigation.replace('confirmPan');
+                                navigation.replace('confirmPan', {params: props.route.params});
                                 break;
                             case 'PAN_ADDED':
                                 navigation.replace('reviewDetails');

@@ -18,6 +18,7 @@ import { PrimaryButton } from '../../Components/Button';
 import { CustomInputV2 } from '../../Components/FormElement';
 import { Service } from '../../../Service';
 import { _getSignupProgress } from '../../../Helper';
+import { NRIWarningModal } from '../../Components/Modal';
 
 export default function ConfirmPAN(props) {
 
@@ -37,6 +38,7 @@ export default function ConfirmPAN(props) {
     const [name, setName] = useState('');
     const [validName, setValidName] = useState(false);
     const [namerError, setNameError] = useState('');
+    const [nriModal, setNriModal] = useState(false);
 
     useEffect(() => {
         setPanError('');
@@ -48,6 +50,18 @@ export default function ConfirmPAN(props) {
         setNameError('');
         setValidName(name.length > 3);
     }, [name]);
+
+    //handle close modal
+    function _handleCloseModal() {
+        navigation.popToTop()
+        setNriModal(false);
+    }
+
+    //handle the primary button
+    function _handleButton() {
+        navigation.popToTop()
+        setNriModal(false);
+    }
 
     // fields validation
     const _validateFields = () => {
@@ -87,6 +101,7 @@ export default function ConfirmPAN(props) {
 
     // API - checking KYC status
     const _confirmPAN = async () => {
+        console.log("props.route.params.param.is_nri", props.route.params)
         let is_valid = _validateFields();
         if (is_valid) {
             let api = 'kyc/check-kyc-status';
@@ -102,7 +117,9 @@ export default function ConfirmPAN(props) {
                 console.log(api, 'response |', response, params);
 
                 if (response.status_code == 200) {
-                    if (response.data?.is_kyc_compliant == true) {
+                    if (response.data?.is_kyc_compliant == false && props.route.params?.params?.is_nri) {
+                        setNriModal(true);
+                    } else if (response.data?.is_kyc_compliant == true) {
                         navigation.navigate('reviewDetails', {
                             is_kyc_compliant: true
                         });
@@ -202,6 +219,13 @@ export default function ConfirmPAN(props) {
                         btnStyle={[Styles.borderRadius10]}
                         onPress={() => _confirmPAN()} />
                 </View>
+
+                {
+                    (nriModal == true) &&
+                    <NRIWarningModal show={nriModal}
+                        onClose={() => _handleCloseModal()}
+                        onPress={_handleButton} />
+                }
             </KeyboardAvoidingView>
         </SafeAreaView>
     )
