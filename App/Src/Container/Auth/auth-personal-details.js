@@ -149,6 +149,10 @@ export default function AuthPersonalDetails(props) {
     const [corresPinCodeError, setCorresPinCodeError] = useState('');
     const [otherCitizenCountry, setOtherCitizenCountry] = useState(null);
     const [otherCitizenCountryError, setOtherCitizenCountryError] = useState('');
+    const [overseasStateError, setOverseasStateError] = useState('');
+    const [overseasState, setOverseasState] = useState('');
+    const [overseasCityError, setOverseasCityError] = useState('');
+    const [overseasCity, setOverseasCity] = useState('');
 
     useEffect(() => {
         _maxDate(18);
@@ -279,6 +283,15 @@ export default function AuthPersonalDetails(props) {
         }
     }, [corresStateId]);
 
+
+    useEffect(()=> {
+        setOverseasCityError('');
+    }, [overseasCity]);
+
+    useEffect(()=> {
+        setOverseasStateError('');
+    }, [overseasState])
+
     // get age
     function _getAge(dateString) {
         let today = new Date();
@@ -373,10 +386,10 @@ export default function AuthPersonalDetails(props) {
                 setCity(id.name);
                 setCityError('');
             } else if (type == 6) {
-                setAddressProofId(data);
+                setAddressProofId(id);
                 setAddressProofIdError('');
             } else if (type == 7) {
-                setCorresCountrId(data);
+                setCorresCountrId(id.id);
             } else if (type == 8) {
                 setCorresStateId(id.id);
                 setCorresStateName(id.name);
@@ -539,6 +552,38 @@ export default function AuthPersonalDetails(props) {
                 return false;
             }
         }
+
+        if (otherCountryTaxPayer == 1) {
+            if (corresCountrId == null) {
+                setCorresCountryIdError('Please select Overseas country');
+                return false;
+            }
+            if (corresAddressLine1.length == 0) {
+                setCorresAddressLine1Error('Please enter address');
+                corresAddressLine1Ref.current?.focus();
+                return false;
+            }
+            if (corresAddressLine2.length == 0) {
+                setCorresAddressLine2Error('Please enter address');
+                corresAddressLine2Ref.current.focus();
+                return false;
+            }
+            if (overseasState?.length == 0) {
+                setOverseasStateError('Please select state');
+                return false;
+            }
+            if (overseasCity?.length == 0) {
+                setOverseasCityError('Please select  city');
+                return false;
+            }
+            if (corresPinCode.length == 0) {
+                setCorresPinCodeError('Please enter your pincode');
+                corresPinCodeRef.current?.focus();
+                return false;
+            }
+        }
+
+
         // if (addressProofId == null) {
         //     setAddressProofIdError('Please select your address proof');
         //     return false;
@@ -594,7 +639,7 @@ export default function AuthPersonalDetails(props) {
                 setFatherName(kyc_data?.father_name ?? '');
                 setMotherName(kyc_data?.mother_name ?? '');
             }
-            setCountryId(kyc_data?.address?.permanent_address?.country_id);
+            setCountryId(kyc_data?.address?.permanent_address?.country_id ?? 251);
             setAddressLine1(kyc_data?.address?.permanent_address?.address_line1 ?? '');
             setAddressLine2(kyc_data?.address?.permanent_address?.address_line2 ?? '');
             setStateId(kyc_data?.address?.permanent_address?.state_id);
@@ -664,15 +709,15 @@ export default function AuthPersonalDetails(props) {
             }
 
             let corresponding_address = {};
-            if (differentCorrespondenceAddress) {
+            if (differentCorrespondenceAddress || otherCountryTaxPayer == 1) {
                 corresponding_address.address_line1 = corresAddressLine1;
                 corresponding_address.address_line2 = corresAddressLine2;
                 corresponding_address.pincode = corresPinCode;
                 corresponding_address.country_id = corresCountrId;
-                corresponding_address.city = corresCityName;
-                corresponding_address.state_name = corresStateName;
-                corresponding_address.state_id = corresStateId;
-                corresponding_address.city_id = corresCityId;
+                corresponding_address.city = otherCountryTaxPayer == 1 ? overseasCity : corresCityName;
+                corresponding_address.state_name =  otherCountryTaxPayer == 1 ? overseasState : corresStateName;
+                corresponding_address.state_id =  otherCountryTaxPayer == 1 ? null : corresStateId;
+                corresponding_address.city_id =  otherCountryTaxPayer == 1 ? null : corresCityId;
             };
 
             let params = {
@@ -680,7 +725,7 @@ export default function AuthPersonalDetails(props) {
                 address: {
                     permanent_address: permanent_address,
                     corresponding_address: corresponding_address,
-                    is_same_corresponding_address: !differentCorrespondenceAddress
+                    is_same_corresponding_address:  otherCountryTaxPayer == 1 ? false : !differentCorrespondenceAddress
                 }
             };
 
@@ -877,7 +922,7 @@ export default function AuthPersonalDetails(props) {
 
                                     {
                                         (indianCitizen == 2 && isNRI) && (
-                                            <Dropdown label={'Other Country citizenship*'}
+                                            <Dropdown label={'Country of citizenship*'}
                                                 isV2={true}
                                                 type={'country'}
                                                 data={countryData}
@@ -1262,35 +1307,76 @@ export default function AuthPersonalDetails(props) {
                                                     onChangeText={value => {
                                                         setCorresAddressLine2(value);
                                                     }} />
+                                                {
+                                                    (otherCountryTaxPayer == 1) ?
+                                                        <View>
+                                                             <CustomInputV2 id={'Overseas_state'}
+                                                                label={'State*'}
+                                                                placeholder={'state'}
+                                                                value={overseasState}
+                                                                autoCapitalize='words'
+                                                                focusId={focusId}
+                                                                //inputRef={corresAddressLine2Ref}
+                                                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                                                onFocus={() => setFocusId('Overseas_state')}
+                                                                onEndEditing={() => setFocusId('')}
+                                                                //onSubmitEditing={() => corresAddressLine2Ref?.current?.blur()}
+                                                                returnKeyType={'next'}
+                                                                autoCompleteType={'off'}
+                                                                error={overseasStateError}
+                                                                maxLength={null}
+                                                                onChangeText={value => {
+                                                                    setOverseasState(value);
+                                                                }} />
+                                                             <CustomInputV2 id={'Overseas_city'}
+                                                                label={'City*'}
+                                                                placeholder={'city'}
+                                                                value={overseasCity}
+                                                                autoCapitalize='words'
+                                                                focusId={focusId}
+                                                                //inputRef={corresAddressLine2Ref}
+                                                                placeholderTextColor={COLORS.LIGHT_GREY}
+                                                                onFocus={() => setFocusId('Overseas_city')}
+                                                                onEndEditing={() => setFocusId('')}
+                                                                //onSubmitEditing={() => corresAddressLine2Ref?.current?.blur()}
+                                                                returnKeyType={'next'}
+                                                                autoCompleteType={'off'}
+                                                                error={overseasCityError}
+                                                                maxLength={null}
+                                                                onChangeText={value => {
+                                                                    setOverseasCity(value);
+                                                                }} />
+                                                        </View>
+                                                    :
+                                                    <View style={[Styles.rowCenter]}>
+                                                        <View style={[Styles.flexOne, Styles.marginRight8]}>
+                                                            <Dropdown label={'State*'}
+                                                                isV2={true}
+                                                                type={'search-state'}
+                                                                data={corresStateData}
+                                                                placeholder={'Select'}
+                                                                selectedId={corresStateId}
+                                                                searchInput={true}
+                                                                selectedName={corresStateName}
+                                                                error={corresStateError}
+                                                                onSelect={(id, status) => _handleDropdown(id, status, 8)} />
+                                                        </View>
 
-                                                <View style={[Styles.rowCenter]}>
-                                                    <View style={[Styles.flexOne, Styles.marginRight8]}>
-                                                        <Dropdown label={'State*'}
-                                                            isV2={true}
-                                                            type={'search-state'}
-                                                            data={corresStateData}
-                                                            placeholder={'Select'}
-                                                            selectedId={corresStateId}
-                                                            searchInput={true}
-                                                            selectedName={corresStateName}
-                                                            error={corresStateError}
-                                                            onSelect={(id, status) => _handleDropdown(id, status, 8)} />
+                                                        <View style={[Styles.flexOne]}>
+                                                            <Dropdown label={'City*'}
+                                                                isV2={true}
+                                                                type={'search-city'}
+                                                                data={corresCityData}
+                                                                placeholder={'Select'}
+                                                                selectedId={corresCityId}
+                                                                searchInput={true}
+                                                                selectedName={corresCityName}
+                                                                disbleClr={true}
+                                                                error={corresCityError}
+                                                                onSelect={(id, status) => _handleDropdown(id, status, 9)} />
+                                                        </View>
                                                     </View>
-
-                                                    <View style={[Styles.flexOne]}>
-                                                        <Dropdown label={'City*'}
-                                                            isV2={true}
-                                                            type={'search-city'}
-                                                            data={corresCityData}
-                                                            placeholder={'Select'}
-                                                            selectedId={corresCityId}
-                                                            searchInput={true}
-                                                            selectedName={corresCityName}
-                                                            disbleClr={true}
-                                                            error={corresCityError}
-                                                            onSelect={(id, status) => _handleDropdown(id, status, 9)} />
-                                                    </View>
-                                                </View>
+                                                }
 
                                                 <CustomInputV2 id={'corres_pincode'}
                                                     label={'Pincode*'}

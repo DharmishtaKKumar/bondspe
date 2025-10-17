@@ -284,7 +284,7 @@ export default function AddBankAuth(props) {
                                         onEndEditing={() => setFocusId('')}
                                         onSubmitEditing={() => { ifscCodeRef.current?.blur() }}
                                         onChangeText={value => {
-                                            setIfscCode(value);
+                                            setIfscCode(value?.toUpperCase());
                                         }} />
 
                                     <RadioGroup data={YES_NO}
