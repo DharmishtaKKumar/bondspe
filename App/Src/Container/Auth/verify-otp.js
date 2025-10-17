@@ -182,14 +182,19 @@ export default function VerifyOtp(props) {
         let get = false;
         let api = 'auth/verify-otp';
         let token = null;
-        let params = {
+        let params= countryCode == '+91' ? {
             type: flowType,
             email: email,
             email_otp: flowType == 'SIGNUP' ? emailOtp : otp,
-            country_code:  countryCode == '+91' ? countryCode : undefined,
+            country_code: countryCode,
             phone_number: phone,
-            phone_otp: countryCode == '+91' ? otp : undefined
+            phone_otp: otp
+        } : {
+            type: flowType,
+            email: email,
+            email_otp: flowType == 'SIGNUP' ? emailOtp : otp,
         };
+
 
         try {
             let response = await Service(get, api, params, token, true);
