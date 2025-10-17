@@ -59,7 +59,7 @@ export default function NRIWarningModal(props) {
 
                         <View style={[Styles.paddingTop32]}>
                             <PrimaryButton
-                                label={'View Home'}
+                                label={'Understood'}
                                 onPress={_handlePrimaryButton} />
                         </View>
                     </ImageBackground>
