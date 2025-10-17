@@ -103,6 +103,7 @@ export default function AuthPersonalDetails(props) {
     const [motherName, setMotherName] = useState('');
     const [motherNameError, setMotherNameError] = useState('');
     const [countryData, setCountryData] = useState([]);
+    const [overseasCountry, setOverseasCountry] = useState([]);
     const [countryId, setCountryId] = useState(251);
     const [countryError, setCountryError] = useState('');
     const [addressLine1, setAddressLine1] = useState('');
@@ -708,7 +709,8 @@ export default function AuthPersonalDetails(props) {
 
             if (response.status_code == 200) {
                 await Store.dispatch({ type: 'UPDATE_COUNTRY_DATA', payload: response.data.countries_for_address });
-                setCountryData(response.data.countries_for_address);
+                setCountryData(response.data.countries_for_address ?? []);
+                setOverseasCountry(response.data.countries ?? []);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
@@ -1163,27 +1165,33 @@ export default function AuthPersonalDetails(props) {
                                         onChangeText={value => {
                                             setPincode(value);
                                         }} />
-
-                                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        onPress={() => setDifferentCorrespondenceAddress(!differentCorrespondenceAddress)}
-                                        style={[Styles.rowCenter, Styles.marginBottom24]}>
-                                        <View style={[Styles.width24, Styles.marginRight8]}>
-                                            <Icon name={differentCorrespondenceAddress == true ? 'box-check' : 'box-uncheck'}
-                                                size={CONSTANTS.Width24}
-                                                color={COLORS.BLUE} />
-                                        </View>
-                                        <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsMedium, { color: '#212121CC' }]}>
-                                            Have different correspondence addres
-                                        </Text>
-                                    </TouchableOpacity>
+                                    {
+                                        (otherCountryTaxPayer == 1) ?
+                                           <Text style={[Styles.poppinsSemiBold, Styles.fontSize16, Styles.colorBlack, Styles.marginBottom16]}>
+                                                Overseas address
+                                            </Text>
+                                        :
+                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                            onPress={() => setDifferentCorrespondenceAddress(!differentCorrespondenceAddress)}
+                                            style={[Styles.rowCenter, Styles.marginBottom24]}>
+                                            <View style={[Styles.width24, Styles.marginRight8]}>
+                                                <Icon name={differentCorrespondenceAddress == true ? 'box-check' : 'box-uncheck'}
+                                                    size={CONSTANTS.Width24}
+                                                    color={COLORS.BLUE} />
+                                            </View>
+                                            <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsMedium, { color: '#212121CC' }]}>
+                                                Have different correspondence addres
+                                            </Text>
+                                        </TouchableOpacity>
+                                    }
 
                                     {
-                                        (differentCorrespondenceAddress) && (
+                                        (differentCorrespondenceAddress || otherCountryTaxPayer == 1) && (
                                             <View style={[Styles.paddingBottom20]}>
                                                 <Dropdown label={'Country*'}
                                                     isV2={true}
                                                     type={'country'}
-                                                    data={countryData}
+                                                    data={otherCountryTaxPayer == 1 ? overseasCountry : countryData}
                                                     selectedId={corresCountrId}
                                                     placeholder={'Select'}
                                                     error={corresCountryIdError}
