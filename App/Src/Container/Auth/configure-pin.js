@@ -39,6 +39,8 @@ export default function ConfigurePin(props) {
     const repeatPinRef = createRef();
 
     // useState variables
+    const [isKycComplaint, setIsKycComplaint] = useState(Store.getState().Reducer.SIGNUP_PROGRESS_DATA?.kyc_data?.is_kyc_compliant);
+    const [signupProgressStatus, setSignupProgressStatus] = useState(Store.getState().Reducer.SIGNUP_PROGRESS_DATA?.kyc_data?.status);
     const [pin, setPin] = useState('');
     const [confirmPin, setConfirmPin] = useState('');
     const [apiLoading, setApiLoading] = useState(false);
@@ -48,6 +50,9 @@ export default function ConfigurePin(props) {
     const [focusId, setFocusId] = useState('');
     const [focusConfirmPin, setFocusConfirmPin] = useState(false);
     const [showAccountCreatedModal, setShowAccountCreatedModal] = useState(false);
+    const [title, setTitle] = useState('');
+    const [description, setDescription] = useState('');
+    const [buttonText, setButtonText] = useState('');
 
     // clear pin error
     useEffect(() => {
@@ -133,7 +138,12 @@ export default function ConfigurePin(props) {
     // Function - start investing with invest options
     const _startInvesting = () => {
         setShowAccountCreatedModal(false);
-        navigation.navigate('initialInvestmentOptions');
+        if (isKycComplaint) {
+            navigation.navigate('initialInvestmentOptions');
+        } else {
+            Store.dispatch({type: 'CLEAR_DATA'});
+            navigation.popToTop();
+        }
     }
 
     // handle navigation 
@@ -152,22 +162,35 @@ export default function ConfigurePin(props) {
 
         try {
             let response = await Service(get, api, params, refresh_token, true);
-            console.log('set pin===>', JSON.stringify(response));
+            console.log('set pin===>', JSON.stringify(response), isKycComplaint, signupProgressStatus);
             if (response.status_code == 200) {
                 try {
                     // await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
                     // _getBiometricInfo();
 
-                    setApiLoading(false);
+                    if (isKycComplaint) {
+                        setTitle('Almost done!');
+                        setDescription('To activate your account, please set up a ₹1,000 SIP via eMandate. It’s quick, secure, and just a one-time step to get you started.');
+                        setButtonText('Start Investing');
+                    } else {
+                        if (!isKycComplaint && signupProgressStatus == 'KYC_SUBMITTED') {
+                            setTitle('Submitted');
+                            setDescription('The account creation process has been initiated and the process will take 1-3 business days time. We will notify over mail once it is completed.');
+                            setButtonText('Understood');
+                        } else {
+                            setTitle('Almost done!');
+                            setDescription('To activate your account, please set up a ₹1,000 SIP via eMandate. It’s quick, secure, and just a one-time step to get you started.');
+                            setButtonText('Start Investing');
+                        }
+                    }
                     setShowAccountCreatedModal(true);
                 } catch (err) {
                     Toast.show({ type: 'failure', text1: err });
-                    setApiLoading(false);
                 }
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
-                setApiLoading(false);
             }
+            setApiLoading(false);
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
@@ -314,9 +337,9 @@ export default function ConfigurePin(props) {
                     (showAccountCreatedModal == true) && (
                         <InfoModal show={showAccountCreatedModal}
                             image={require('../../../Assets/images/success.png')}
-                            title={'Almost done!'}
-                            description={'To activate your account, please set up a ₹1,000 SIP via eMandate. It’s quick, secure, and just a one-time step to get you started.'}
-                            primaryBtnTxt={'Start Investing'}
+                            title={title}
+                            description={description}
+                            primaryBtnTxt={buttonText}
                             onPrimarySubmit={_startInvesting} />
                     )
                 }

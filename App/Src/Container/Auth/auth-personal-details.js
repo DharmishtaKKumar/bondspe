@@ -665,7 +665,7 @@ export default function AuthPersonalDetails(props) {
                                 status: isKycComplaint
                             });
                         } else {
-                            navigation.navigate('authBankDetails');
+                            navigation.navigate('addBankAuth');
                         }
                     } else {
                         navigation.navigate('authBankDetails');

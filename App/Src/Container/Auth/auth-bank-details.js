@@ -27,6 +27,7 @@ export default function AuthBankDetails(props) {
     const navigation = useNavigation();
 
     // useState variables
+    const [apiLoading, setApiLoading] = useState(false);
     const [isKycComplaint, setIsKycComplaint] = useState(Store.getState().Reducer.SIGNUP_PROGRESS_DATA.kyc_data?.is_kyc_compliant);
     const [banksList, setBanksList] = useState([]);
     const [screenLoading, setScreenLoading] = useState(true);
@@ -42,10 +43,33 @@ export default function AuthBankDetails(props) {
 
     // Function - verify and add nominee
     const _handleVerify = async () => {
-        
-        navigation.navigate('nomineeDetailAuth', {
-            is_kyc_compliant: isKycComplaint
-        });
+        let is_get = true;
+        let api = false;
+        let params = {
+            account_number: banksList[0]?.account_number,
+            account_holder_name: banksList[0]?.account_holder_name,
+            account_type: banksList[0]?.account_type_id,
+            ifsc: banksList[0]?.ifsc,
+            is_joint_account: banksList[0]?.is_joint_account ?? false,
+            bank_proof_url: !isKycComplaint ? banksList[0]?.proof : null
+        }
+
+        try {
+            setApiLoading(true);
+            let response = await Service(is_get, api, params, undefined, true);
+            console.log(api, 'response |', response, params);
+            
+            if (response.status_code == 200) {
+                navigation.navigate('nomineeDetailAuth', {
+                    is_kyc_compliant: isKycComplaint
+                });
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setApiLoading(false);
+        } catch (error) {
+            console.log(api, 'catch error |', error);
+        }
     }
 
     // API - getting bank details
@@ -140,7 +164,7 @@ export default function AuthBankDetails(props) {
                                 </TouchableOpacity>
 
                                 <PrimaryButton label={"Verify"}
-                                    loading={false}
+                                    loading={apiLoading}
                                     btnStyle={[Styles.borderRadius10]}
                                     onPress={() => _handleVerify()} />
                             </View>

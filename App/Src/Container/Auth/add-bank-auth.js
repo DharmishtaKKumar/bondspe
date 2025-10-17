@@ -21,6 +21,8 @@ import { PrimaryButton } from '../../Components/Button';
 import { CustomInputV2, FileSelector, RadioGroup } from '../../Components/FormElement';
 import { Store } from '../../../Store';
 import { InfoModal } from '../../Components/Modal';
+import { _getSignupProgress } from '../../../Helper';
+import { ActivityIndicators } from '../../Components/Activity-Indicator';
 
 const YES_NO = [
     {
@@ -44,6 +46,7 @@ export default function AddBankAuth(props) {
     const ifscCodeRef = useRef();
 
     // useState variables
+    const [screenLoading, setScreenLoading] = useState(true);
     const [apiLoading, setApiLoading] = useState(false);
     const [isKycComplaint, setIsKycComplaint] = useState(Store.getState().Reducer.SIGNUP_PROGRESS_DATA.kyc_data?.is_kyc_compliant);
     const [userGeneralData, setUserGeneralData] = useState(Store.getState().Reducer.USER_KYC_DATA);
@@ -59,6 +62,10 @@ export default function AddBankAuth(props) {
     const [bankDoc, setBankDoc] = useState('');
     const [bankDocError, setBankDocError] = useState('');
     const [showpennyDropSuccessModal, setShowpennyDropSuccessModal] = useState(false);
+
+    useEffect(() => {
+        _getDetails();
+    }, []);
 
     useEffect(() => {
         setAccountNumberError('');
@@ -134,7 +141,7 @@ export default function AddBankAuth(props) {
     // API - adding bank
     const _addBank = async () => {
         let is_valid = _validateFields();
-        
+
         if (is_valid) {
             let is_get = false;
             let api = 'kyc/save-bank';
@@ -164,6 +171,23 @@ export default function AddBankAuth(props) {
         }
     }
 
+    // API - get details from signup progress
+    const _getDetails = async () => {
+        let signup_progress = await _getSignupProgress();
+        let bank_details = signup_progress?.data?.kyc_data?.bank_details;
+        if (signup_progress?.data?.kyc_data?.is_kyc_compliant == false) {
+            if (bank_details?.length > 0) {
+                setAccountNumber(bank_details[0]?.account_number);
+                setName(bank_details[0]?.account_holder_name);
+                setAccountType(bank_details[0]?.account_type_id);
+                setIfscCode(bank_details[0]?.ifsc);
+                // joint account param is needed here
+                setBankDoc(bank_details[0]?.proof);
+            }
+        }
+        setScreenLoading(false);
+    }
+
     return (
         <SafeAreaView style={[Styles.flexGrowOne, { backgroundColor: COLORS.LAVENDER_MIST }]}
             edges={CONSTANTS.edges}>
@@ -179,116 +203,124 @@ export default function AddBankAuth(props) {
                     isV2={true}
                     label={"Add Bank"} />
 
-                <ScrollView bounces={false}
-                    overScrollMode={'never'}
-                    keyboardShouldPersistTaps={'always'}
-                    contentContainerStyle={[Styles.flexGrowOne]}
-                    showsVerticalScrollIndicator={false}>
+                {
+                    (screenLoading) ? (
+                        <ActivityIndicators />
+                    ) : (
+                        <View style={[Styles.flexOne]}>
+                            <ScrollView bounces={false}
+                                overScrollMode={'never'}
+                                keyboardShouldPersistTaps={'always'}
+                                contentContainerStyle={[Styles.flexGrowOne]}
+                                showsVerticalScrollIndicator={false}>
 
-                    <View style={[Styles.paddingHorizontal16]}>
-                        <CustomInputV2 id={'accNumber'}
-                            label={'Accont number*'}
-                            placeholder={'1234567890'}
-                            value={accountNumber}
-                            focusId={focusId}
-                            inputRef={accountNumberRef}
-                            keyboardType={'numeric'}
-                            placeholderTextColor={COLORS.LIGHT_GREY}
-                            onFocus={() => setFocusId('accNumber')}
-                            onEndEditing={() => setFocusId('')}
-                            onSubmitEditing={() => nameRef.current?.focus()}
-                            returnKeyType={'done'}
-                            autoCompleteType={'off'}
-                            error={accountNumberError}
-                            onChangeText={value => {
-                                setAccountNumber(value);
-                            }} />
+                                <View style={[Styles.paddingHorizontal16]}>
+                                    <CustomInputV2 id={'accNumber'}
+                                        label={'Accont number*'}
+                                        placeholder={'1234567890'}
+                                        value={accountNumber}
+                                        focusId={focusId}
+                                        inputRef={accountNumberRef}
+                                        keyboardType={'numeric'}
+                                        placeholderTextColor={COLORS.LIGHT_GREY}
+                                        onFocus={() => setFocusId('accNumber')}
+                                        onEndEditing={() => setFocusId('')}
+                                        onSubmitEditing={() => nameRef.current?.focus()}
+                                        returnKeyType={'done'}
+                                        autoCompleteType={'off'}
+                                        error={accountNumberError}
+                                        onChangeText={value => {
+                                            setAccountNumber(value);
+                                        }} />
 
-                        <CustomInputV2 id={'name'}
-                            label={`Accont holder name*`}
-                            placeholder={'JOHN DOE'}
-                            value={name}
-                            autoCapitalize='words'
-                            focusId={focusId}
-                            editable={true}
-                            inputRef={nameRef}
-                            placeholderTextColor={COLORS.LAVENDER_GREY}
-                            returnKeyType={'next'}
-                            keyboardType={'default'}
-                            secureTextEntry={false}
-                            autoCompleteType={'off'}
-                            selectionColor={COLORS.GREY}
-                            error={nameError}
-                            maxLength={null}
-                            onFocus={() => setFocusId('name')}
-                            onEndEditing={() => setFocusId('')}
-                            onSubmitEditing={() => { nameRef.current?.blur() }}
-                            onChangeText={value => {
-                                setName(value);
-                            }} />
+                                    <CustomInputV2 id={'name'}
+                                        label={`Accont holder name*`}
+                                        placeholder={'JOHN DOE'}
+                                        value={name}
+                                        autoCapitalize='words'
+                                        focusId={focusId}
+                                        editable={true}
+                                        inputRef={nameRef}
+                                        placeholderTextColor={COLORS.LAVENDER_GREY}
+                                        returnKeyType={'next'}
+                                        keyboardType={'default'}
+                                        secureTextEntry={false}
+                                        autoCompleteType={'off'}
+                                        selectionColor={COLORS.GREY}
+                                        error={nameError}
+                                        maxLength={null}
+                                        onFocus={() => setFocusId('name')}
+                                        onEndEditing={() => setFocusId('')}
+                                        onSubmitEditing={() => { nameRef.current?.blur() }}
+                                        onChangeText={value => {
+                                            setName(value);
+                                        }} />
 
-                        <RadioGroup data={userGeneralData?.bank_account_types}
-                            type={1}
-                            wrapperStyle={[Styles.marginBottom16, { paddingHorizontal: 0 }]}
-                            label={'Account Type*'}
-                            addMargin={true}
-                            selectedItem={accountType}
-                            onSelectItem={(id, type) => setAccountType(id)} />
+                                    <RadioGroup data={userGeneralData?.bank_account_types}
+                                        type={1}
+                                        wrapperStyle={[Styles.marginBottom16, { paddingHorizontal: 0 }]}
+                                        label={'Account Type*'}
+                                        addMargin={true}
+                                        selectedItem={accountType}
+                                        onSelectItem={(id, type) => setAccountType(id)} />
 
-                        <CustomInputV2 id={'ifsc'}
-                            label={`IFSC Code*`}
-                            placeholder={'FDRL00178235'}
-                            value={ifscCode}
-                            autoCapitalize='words'
-                            focusId={focusId}
-                            editable={true}
-                            inputRef={ifscCodeRef}
-                            placeholderTextColor={COLORS.LAVENDER_GREY}
-                            returnKeyType={'done'}
-                            keyboardType={'default'}
-                            secureTextEntry={false}
-                            autoCompleteType={'off'}
-                            selectionColor={COLORS.GREY}
-                            error={ifscCodeError}
-                            maxLength={null}
-                            onFocus={() => setFocusId('ifsc')}
-                            onEndEditing={() => setFocusId('')}
-                            onSubmitEditing={() => { ifscCodeRef.current?.blur() }}
-                            onChangeText={value => {
-                                setIfscCode(value);
-                            }} />
+                                    <CustomInputV2 id={'ifsc'}
+                                        label={`IFSC Code*`}
+                                        placeholder={'FDRL00178235'}
+                                        value={ifscCode}
+                                        autoCapitalize='words'
+                                        focusId={focusId}
+                                        editable={true}
+                                        inputRef={ifscCodeRef}
+                                        placeholderTextColor={COLORS.LAVENDER_GREY}
+                                        returnKeyType={'done'}
+                                        keyboardType={'default'}
+                                        secureTextEntry={false}
+                                        autoCompleteType={'off'}
+                                        selectionColor={COLORS.GREY}
+                                        error={ifscCodeError}
+                                        maxLength={null}
+                                        onFocus={() => setFocusId('ifsc')}
+                                        onEndEditing={() => setFocusId('')}
+                                        onSubmitEditing={() => { ifscCodeRef.current?.blur() }}
+                                        onChangeText={value => {
+                                            setIfscCode(value);
+                                        }} />
 
-                        <RadioGroup data={YES_NO}
-                            type={1}
-                            wrapperStyle={[Styles.marginBottom16, { paddingHorizontal: 0 }]}
-                            label={'Is the bank account a joint account?*'}
-                            addMargin={true}
-                            selectedItem={isJointAccount}
-                            onSelectItem={(id, type) => setIsJointAccount(id)} />
+                                    <RadioGroup data={YES_NO}
+                                        type={1}
+                                        wrapperStyle={[Styles.marginBottom16, { paddingHorizontal: 0 }]}
+                                        label={'Is the bank account a joint account?*'}
+                                        addMargin={true}
+                                        selectedItem={isJointAccount}
+                                        onSelectItem={(id, type) => setIsJointAccount(id)} />
 
-                        {
-                            (isKycComplaint == false) && (
-                                <FileSelector label={"Cancelled cheque image*(max. 5mb) "}
-                                    fileName={bankDoc}
-                                    isV2={true}
-                                    type={1}
-                                    docType={'image'}
-                                    error={bankDocError}
-                                    wrapperStyle={[{ paddingHorizontal: 0 }]}
-                                    onRemoveDoc={() => setBankDoc('')}
-                                    onToastError={_handleToastError}
-                                    onSelect={_handleFileSelect} />
-                            )
-                        }
-                    </View>
-                </ScrollView>
+                                    {
+                                        (isKycComplaint == false) && (
+                                            <FileSelector label={"Cancelled cheque image*(max. 5mb) "}
+                                                fileName={bankDoc}
+                                                isV2={true}
+                                                type={1}
+                                                docType={'image'}
+                                                error={bankDocError}
+                                                wrapperStyle={[{ paddingHorizontal: 0 }]}
+                                                onRemoveDoc={() => setBankDoc('')}
+                                                onToastError={_handleToastError}
+                                                onSelect={_handleFileSelect} />
+                                        )
+                                    }
+                                </View>
+                            </ScrollView>
 
-                <View style={[Styles.padding16]}>
-                    <PrimaryButton label={"Add"}
-                        loading={apiLoading}
-                        btnStyle={[Styles.borderRadius10]}
-                        onPress={() => _addBank()} />
-                </View>
+                            <View style={[Styles.padding16]}>
+                                <PrimaryButton label={"Add"}
+                                    loading={apiLoading}
+                                    btnStyle={[Styles.borderRadius10]}
+                                    onPress={() => _addBank()} />
+                            </View>
+                        </View>
+                    )
+                }
 
                 {
                     (showpennyDropSuccessModal) && (
@@ -309,12 +341,12 @@ export default function AddBankAuth(props) {
                             visible={apiLoading}>
 
                             <View style={[Styles.flexOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                                <View style={[{height: '50%'}, Styles.fullWidth, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.backgroundColorWhite, Styles.center]}>
+                                <View style={[{ height: '50%' }, Styles.fullWidth, Styles.borderTopLeftRadius24, Styles.borderTopRightRadius24, Styles.backgroundColorWhite, Styles.center]}>
                                     <Image source={require('../../../Assets/images/spinning-loader.gif')}
                                         resizeMode={'contain'}
                                         style={[Styles.heightWidth88, Styles.alignSelfCenter, Styles.marginBottom12]} />
 
-                                    <Text style={[Styles.paddingHorizontal20, Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight20, Styles.textAlignCenter, { color: '#000000'}]}>
+                                    <Text style={[Styles.paddingHorizontal20, Styles.poppinsMedium, Styles.fontSize16, Styles.lineHeight20, Styles.textAlignCenter, { color: '#000000' }]}>
                                         Your penny drop verification is in progressing...
                                     </Text>
                                 </View>

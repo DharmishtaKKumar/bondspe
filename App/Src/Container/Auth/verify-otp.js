@@ -199,18 +199,24 @@ export default function VerifyOtp(props) {
                             case 'PAN_ADDED':
                                 navigation.replace('reviewDetails');
                                 break;
-                            case 'PERSONAL_DETAIL_ADDED':
+                            case 'PERSONAL_DETAIL_ADDED' || 'ADDRESS_PROOF':
                                 if (is_kyc_compliant == false) {
                                     if (signup_progress?.data?.is_identity_verified == false) {
                                         navigation.replace('fetch-aadhaar-auth', {
                                             status: is_kyc_compliant
                                         });
                                     } else {
-                                        navigation.replace('authBankDetails');
+                                        navigation.replace('addBankAuth');
                                     }
                                 } else {
                                     navigation.replace('authBankDetails');
                                 }
+                                break;
+                            case 'ADDRESS_PROOF':
+                                navigation.replace('addBankAuth');
+                                break;
+                            case 'KYC_ESIGN_REQUIRED':
+                                _getEsignUrl();
                                 break;
                             case 'BANK_ACCOUNT_ADDED':
                                 navigation.replace('nomineeDetailAuth', {
@@ -248,6 +254,27 @@ export default function VerifyOtp(props) {
         } catch (err) {
             console.log('Something went wrong while fetching data. ', err);
             setApiLoading(false);
+        }
+    }
+
+    // API  - GET: E-sign url
+    async function _getEsignUrl() {
+        let get = true;
+        let api = 'kyc/create-esign';
+        let params = null;
+        try {
+            let response = await Service(get, api, params);
+            console.log(api, 'response', JSON.stringify(response), JSON.stringify(params));
+
+            if (response.status_code == 200) {
+                navigation.navigate('webviewAuth', { url: response.data.redirect_url, title: 'E-sign', type: 3 });
+            } else {
+                Toast.show({ type: 'failure', text1: response.message });
+            }
+            setApiLoading(false);
+        } catch (error) {
+            Toast.show({ type: 'failure', text1: error });
+
         }
     }
 
