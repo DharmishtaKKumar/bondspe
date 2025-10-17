@@ -483,9 +483,9 @@ function NomineeDetail(props) {
         try {
             let response = await Service(get, api, params);
             console.log(api, 'response', JSON.stringify(response), JSON.stringify(params));
-            
+
             if (response.status_code == 200) {
-                navigation.navigate('webviewAuth', { url: response.data.redirect_url, title: 'E-sign', type: 3 });
+                navigation.navigate('webviewAuth', { url: response.data.redirect_url, title: 'E-Sign Documents', type: 3 });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }
@@ -551,6 +551,7 @@ function NomineeDetail(props) {
 
             {/* custom header */}
             <CustomHeader type={1}
+                isV2={true}
                 onBack={_handleGoBack}
                 label={"Nominee Details"} />
 
@@ -566,7 +567,7 @@ function NomineeDetail(props) {
 
                     {/* step bar */}
                     <View style={[Styles.paddingHorizontal16, Styles.marginTop24]}>
-                        <KYCStepProgressCard totalStep={3}
+                        <KYCStepProgressCard totalStep={isKycComplaint ? 3 : 4}
                             currentStep={3} />
                     </View>
 

@@ -22,6 +22,7 @@ import { Statusbar } from "../../Components/Banner";
 import { AuthContext } from "../../../Navigator/route";
 import { Store } from "../../../Store";
 import EncryptedStorage from "react-native-encrypted-storage";
+import { KYCStepProgressCard } from "../../Components/Cards";
 
 export default function Webview(props) {
 
@@ -162,12 +163,21 @@ export default function Webview(props) {
             <Statusbar />
 
             {/* Navigation header */}
-            <CustomHeader
+            <CustomHeader isV2={type == 3}
                 type={1}
                 label={title} />
 
             {/* webview */}
             <View style={[Styles.flexGrowOne, Styles.backgroundColorWhite]}>
+
+                {
+                    (type == 3) && (
+                        <View style={[Styles.paddingHorizontal16]}>
+                            <KYCStepProgressCard totalStep={4}
+                                currentStep={4} />
+                        </View>
+                    )
+                }
                 <WebView style={[Styles.backgroundColorWhite]}
                     source={{ uri: webUrl }}
                     ref={webViewRef}

@@ -179,7 +179,7 @@ export default function ConfirmPAN(props) {
                         onEndEditing={() => setFocusId('')}
                         onSubmitEditing={() => { nameRef.current?.focus() }}
                         onChangeText={value => {
-                            setPan(value);
+                            setPan(value?.toUpperCase());
                         }} />
 
                     {/* name */}

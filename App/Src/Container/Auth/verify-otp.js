@@ -299,7 +299,7 @@ export default function VerifyOtp(props) {
             console.log(api, 'response', JSON.stringify(response), JSON.stringify(params));
 
             if (response.status_code == 200) {
-                navigation.navigate('webviewAuth', { url: response.data.redirect_url, title: 'E-sign', type: 3 });
+                navigation.navigate('webviewAuth', { url: response.data.redirect_url, title: 'E-Sign Documents', type: 3 });
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }

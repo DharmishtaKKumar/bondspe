@@ -114,7 +114,7 @@ export default function AuthBankDetails(props) {
 
                                 {/* step bar */}
                                 <View style={[Styles.paddingHorizontal16, Styles.marginBottom16]}>
-                                    <KYCStepProgressCard totalStep={3}
+                                    <KYCStepProgressCard totalStep={isKycComplaint ? 3 : 4}
                                         currentStep={2} />
                                 </View>
 
