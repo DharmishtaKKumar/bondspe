@@ -186,7 +186,7 @@ export default function VerifyOtp(props) {
             type: flowType,
             email: email,
             email_otp: flowType == 'SIGNUP' ? emailOtp : otp,
-            country_code: countryCode,
+            country_code:  countryCode == '+91' ? countryCode : undefined,
             phone_number: phone,
             phone_otp: countryCode == '+91' ? otp : undefined
         };
@@ -360,7 +360,7 @@ export default function VerifyOtp(props) {
                             {/* otp input */}
                             <View style={[Styles.marginTop16]}>
                                 {
-                                    (countryCode == '+91') &&
+                                    (countryCode == '+91' || flowType == 'LOGIN') &&
                                     <OTPInput reference={otpRef}
                                         label={"Enter Phone OTP *"}
                                         error={otpError}

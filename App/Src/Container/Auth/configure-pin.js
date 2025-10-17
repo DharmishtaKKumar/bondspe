@@ -139,6 +139,7 @@ export default function ConfigurePin(props) {
     const _startInvesting = () => {
         setShowAccountCreatedModal(false);
         if (isKycComplaint) {
+            navigation.popToTop();
             navigation.navigate('initialInvestmentOptions');
         } else {
             Store.dispatch({type: 'CLEAR_DATA'});
