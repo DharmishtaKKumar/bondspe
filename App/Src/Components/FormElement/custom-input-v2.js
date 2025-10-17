@@ -27,7 +27,7 @@ function CustomInputV2(props) {
             {/* label */}
             {
                 (label != undefined) &&
-                <View style={[Styles.marginLeft12, Styles.alignSelfFlexStart, Styles.paddingHorizontal4, { marginBottom: -CONSTANTS.Width8, backgroundColor: COLORS.WHITE, zIndex: 999 }]}>
+                <View style={[Styles.marginLeft12, Styles.alignSelfFlexStart, Styles.paddingHorizontal4, { marginBottom: -CONSTANTS.Width8, backgroundColor: props.isLogin ? '#f5f6ff' : COLORS.WHITE, zIndex: 999 }]}>
                     <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.colorBlack, Styles.lineHeight15]}
                         numberOfLines={1}
                         ellipsizeMode={'tail'}>

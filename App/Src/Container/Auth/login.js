@@ -312,6 +312,7 @@ export default function Login(props) {
 
                                 <PhoneInput id={'phone'}
                                     isV2={true}
+                                    isLogin
                                     isCountriesDisabled={false}
                                     countryCode={countryCode}
                                     label={'Phone number*'}
@@ -331,6 +332,7 @@ export default function Login(props) {
 
                                 <CustomInputV2 id={'email'}
                                     label={'Email*'}
+                                    isLogin
                                     placeholder={'Enter your email'}
                                     value={email}
                                     autoCapitalize='none'
