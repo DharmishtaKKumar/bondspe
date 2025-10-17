@@ -257,8 +257,6 @@ export default function AuthPersonalDetails(props) {
     }, [corresPinCode]);
 
     useEffect(() => {
-        console.log('stateId |', stateId);
-
         if (stateId != null) {
             _getCityList(stateId, 1);
         }
@@ -550,52 +548,46 @@ export default function AuthPersonalDetails(props) {
 
     // API - getting details
     const _getDetails = async () => {
-        let api = 'kyc/personal-details';
-        let get = true;
-        let params = null;
 
         try {
-            let response = await Service(get, api, params, undefined, true);
-            console.log(api, 'response |', JSON.stringify(response));
+            await _getCountry();
+            await _getState();
 
-            if (response.status_code == 200) {
-                await _getCountry();
-                await _getState();
-                let personal_data = response.data?.personal_data;
-                let address_data = response.data?.address;
+            let signup_progress = await _getSignupProgress();
+            let kyc_data = signup_progress?.data?.kyc_data;
 
-                setName(personal_data?.name ?? '');
-                setDateOfBirth(personal_data?.dob ?? '');
-                if (personal_data?.gender_id != null) setGender(personal_data?.gender_id);
-                if (personal_data?.marital_status_id != null) setMartialStatus(personal_data?.marital_status_id);
-                if (personal_data?.is_indian_citizen != null) setIndianCitizen(personal_data?.is_indian_citizen == true ? 1 : 2);
-                if (personal_data?.tax_payer_other_country != null) setOtherCountryTaxPayer(personal_data?.tax_payer_other_country == true ? 1 : 2);
-                setOccupationId(personal_data?.occupation_id);
-                setIncomeSourceId(personal_data?.income_source_id);
-                setIncome(personal_data?.annual_income ?? '');
-                setCountryId(address_data?.permanent_address?.country_id);
-                setAddressLine1(address_data?.permanent_address?.address_line1 ?? '');
-                setAddressLine2(address_data?.permanent_address?.address_line2 ?? '');
-                setStateId(address_data?.permanent_address?.state_id);
-                setStateName(address_data?.permanent_address?.state_name ?? '');
-                setCityId(address_data?.permanent_address?.city_id);
-                setCity(address_data?.permanent_address?.city ?? '');
-                setPincode(address_data?.permanent_address?.pincode ?? '');
-                if (address_data?.is_same_corresponding_address != true && Object.keys(address_data?.corresponding_address).length != 0) {
-                    setCorresCountrId(address_data?.corresponding_address?.country_id);
-                    setCorresAddressLine1(address_data?.corresponding_address?.address_line1 ?? '');
-                    setCorresAddressLine2(address_data?.corresponding_address?.address_line2 ?? '');
-                    setCorresStateId(address_data?.corresponding_address?.state_id);
-                    setCorresStateName(address_data?.corresponding_address?.state_name ?? '');
-                    setCorresCityId(address_data?.corresponding_address?.city_id);
-                    setCorresCityName(address_data?.corresponding_address?.city ?? '');
-                    setCorresPinCode(address_data?.corresponding_address?.pincode ?? '');
-                }
-
+            setIsKycComplaint(kyc_data?.is_kyc_compliant);
+            setName(kyc_data?.name ?? '');
+            setDateOfBirth(kyc_data?.dob ?? '');
+            if (kyc_data?.gender_id != null) setGender(kyc_data?.gender_id);
+            if (kyc_data?.marital_status_id != null) setMartialStatus(kyc_data?.marital_status_id);
+            if (kyc_data?.is_indian_citizen != null) setIndianCitizen(kyc_data?.is_indian_citizen == true ? 1 : 2);
+            if (kyc_data?.tax_payer_other_country != null) setOtherCountryTaxPayer(kyc_data?.tax_payer_other_country == true ? 1 : 2);
+            setOccupationId(kyc_data?.occupation_id);
+            setIncomeSourceId(kyc_data?.income_source_id);
+            setIncome(kyc_data?.anual_income ?? '');
+            setCountryId(kyc_data?.address?.permanent_address?.country_id);
+            setAddressLine1(kyc_data?.address?.permanent_address?.address_line1 ?? '');
+            setAddressLine2(kyc_data?.address?.permanent_address?.address_line2 ?? '');
+            setStateId(kyc_data?.address?.permanent_address?.state_id);
+            setStateName(kyc_data?.address?.permanent_address?.state_name ?? '');
+            setCityId(kyc_data?.address?.permanent_address?.city_id);
+            setCity(kyc_data?.address?.permanent_address?.city ?? '');
+            setPincode(kyc_data?.address?.permanent_address?.pincode ?? '');
+            if (kyc_data?.is_same_corresponding_address != true && Object.keys(kyc_data?.address?.corresponding_address).length != 0) {
+                setCorresCountrId(kyc_data?.address?.corresponding_address?.country_id);
+                setCorresAddressLine1(kyc_data?.address?.corresponding_address?.address_line1 ?? '');
+                setCorresAddressLine2(kyc_data?.address?.corresponding_address?.address_line2 ?? '');
+                setCorresStateId(kyc_data?.address?.corresponding_address?.state_id);
+                setCorresStateName(kyc_data?.address?.corresponding_address?.state_name ?? '');
+                setCorresCityId(kyc_data?.address?.corresponding_address?.city_id);
+                setCorresCityName(kyc_data?.address?.corresponding_address?.city ?? '');
+                setCorresPinCode(kyc_data?.address?.corresponding_address?.pincode ?? '');
             }
+
             setScreenLoading(false);
         } catch (error) {
-            console.log(api, 'catch error |', error)
+            console.log('personal details catch error |', error)
         }
     }
 

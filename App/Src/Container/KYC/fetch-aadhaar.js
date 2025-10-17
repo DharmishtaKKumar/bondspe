@@ -50,22 +50,12 @@ export default function FetchAadhaar(props) {
     useEffect(() => {
         if (SIGNUP_PROGRESS_DATA.is_identity_verified == true) {
             setSuccessMsg(true);
+            navigation.replace('authBankDetails');
         }
     }, [successMsg, SIGNUP_PROGRESS_DATA]);
 
-    //handling digilocker
-    const _handleDigi = () => {
-        _digiLock();
-    }
-
-    //handling save button
-    async function _handleSave() {
-        await _getSignupProgress();
-        navigation.replace('authBankDetails');
-    }
-
     //  API - to get the digilocker
-    async function _digiLock() {
+    async function _fetchDetails() {
         setApiLoading(true);
         let is_get = "true";
         let api = "kyc/get-aadhaar";
@@ -90,69 +80,69 @@ export default function FetchAadhaar(props) {
 
     return (
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
-            edges= {CONSTANTS.edges}>
+            edges={CONSTANTS.edges}>
 
             {/* status bar */}
             <Statusbar />
 
-            {/* custom header */}
-            <CustomHeader type={1}
-                label={"Account setup"} />
+            <View style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
+                <CustomHeader type={1}
+                    isV2={true}
+                    label={""} />
 
-            <ScrollView bounces={false}
-                overScrollMode={'never'}
-                keyboardShouldPersistTaps={'always'}
-                contentContainerStyle={Styles.flexGrowOne}
-                showsVerticalScrollIndicator={false}>
+                <View style={[Styles.flexOne]}>
+                    <View style={[Styles.position, { top: -CONSTANTS.Width24, left: 0, right: 0 }]}>
+                        <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight16, Styles.colorBlack, Styles.textAlignCenter]}>
+                            Powered by
+                        </Text>
 
-                {/* step bar */}
-                <View style={[Styles.paddingHorizontal16, Styles.marginTop4]}>
-                    <KYCStepProgressCard totalStep={(isKycComplaint == true) ? 5 : 7}
-                        currentStep={3} />
-                </View>
+                        <Image source={require('../../../Assets/images/digi-lock.png')}
+                            resizeMode={'contain'}
+                            style={[Styles.width120, Styles.height40, Styles.alignSelfCenter]} />
+                    </View>
 
-                <View style={[Styles.marginTop16]}>
-                    <SectionTitle title={'Fetch Aadhaar'} />
-                </View>
+                    <ScrollView bounces={false}
+                        overScrollMode={'never'}
+                        showsVerticalScrollIndicator={false}
+                        contentContainerStyle={[Styles.paddingHorizontal16, Styles.marginTop16]}>
 
-                <View style={[Styles.paddingHorizontal16, Styles.marginTopMinus8]}>
-                    <Text style={[Styles.fontSize14, Styles.lineHeight24, Styles.poppinsMedium, Styles.colorBlack]}>
-                        Fetch Aadhaar from Digilocker*
-                    </Text>
-                    <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                        disabled={(successMsg == true) ? true : false}
-                        style={[Styles.marginTop16, Styles.paddingVertical12, Styles.borderRadius24, Styles.borderWidth1, Styles.backgroundColorChinesBlue, Styles.borderColorBlue]}
-                        onPress={() => _handleDigi()}>
-                        <Image source={require("../../../Assets/images/digi-lock.png")}
-                            resizeMode='contain'
-                            style={[Styles.width115, Styles.height28, Styles.alignSelfCenter]} />
-                    </TouchableOpacity>
+                        <Image source={require('../../../Assets/images/digi.png')}
+                            resizeMode={'contain'}
+                            style={[Styles.width263, Styles.height263, Styles.alignSelfCenter, Styles.marginTop111]} />
 
-                    {
-                        (successMsg == true) &&
-                        <View style={[Styles.paddingTop16, Styles.row]}>
-                            <Text style={[Styles.fontSize14, Styles.lineHeight18, Styles.poppinsMedium, Styles.colorDarkGreen]}>
-                                Aadhaar fetched successfully
+                        {
+                            (successMsg == true) &&
+                            <View style={[Styles.paddingTop16, Styles.row]}>
+                                <Text style={[Styles.fontSize14, Styles.lineHeight18, Styles.poppinsMedium, Styles.colorDarkGreen]}>
+                                    Aadhaar fetched successfully
+                                </Text>
+                                <Icon name={'valid-check'}
+                                    color={COLORS.DARK_GREEN}
+                                    size={CONSTANTS.Width16}
+                                    style={[Styles.paddingLeft8]} />
+                            </View>
+                        }
+                    </ScrollView>
+
+                    <View style={[Styles.padding16]}>
+                        <View style={[Styles.row, Styles.alignItemsFlexStart, Styles.padding8, Styles.backgroundColorLightOrange, Styles.borderRadius16, Styles.marginBottom16]}>
+                            <Icon name={'info-circle'}
+                                size={CONSTANTS.Width12}
+                                color={COLORS.GOLDEN_ORANGE}
+                                style={[Styles.marginRight4, Styles.marginTop2]} />
+
+                            <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight18, Styles.colorGoldenOrange]}>
+                                Sign in to DigiLocker with your account and give your consent,we’ll safely retrieve your details and proofs for you. If you don’t have a DigiLocker account, please sign up first.
                             </Text>
-                            <Icon name={'valid-check'}
-                                color={COLORS.DARK_GREEN}
-                                size={CONSTANTS.Width16}
-                                style={[Styles.paddingLeft8]} />
                         </View>
-                    }
 
+                        <PrimaryButton label={"Fetch Details"}
+                            loading={apiLoading}
+                            btnStyle={[Styles.borderRadius10]}
+                            onPress={() => _fetchDetails()} />
+                    </View>
                 </View>
-
-            </ScrollView>
-
-            {/* save and continue button */}
-            <View style={[Styles.paddingHorizontal16, Styles.paddingBottom14, Styles.marginTop8, (successMsg == false) && Styles.opacity50]}>
-                <PrimaryButton label={'Save & continue'}
-                    loading={(successMsg == true) && apiLoading}
-                    isDisabled={(successMsg == true) ? false : true}
-                    onPress={_handleSave} />
             </View>
-
         </SafeAreaView>
     )
 }

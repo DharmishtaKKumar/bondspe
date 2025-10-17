@@ -42,6 +42,7 @@ export default function AuthBankDetails(props) {
 
     // Function - verify and add nominee
     const _handleVerify = async () => {
+        
         navigation.navigate('nomineeDetailAuth', {
             is_kyc_compliant: isKycComplaint
         });
@@ -49,20 +50,12 @@ export default function AuthBankDetails(props) {
 
     // API - getting bank details
     const _getBankDetails = async () => {
-        let is_get = true;
-        let api = 'kyc/list-bank';
-        let params = null;
-
         try {
             setScreenLoading(true);
-            let response = await Service(is_get, api, params, undefined, true);
-            console.log(api, 'response |', response);
+            let signup_progress = await _getSignupProgress();
+            console.log('signup_progress |', JSON.stringify(signup_progress));
 
-            if (response.status_code == 200) {
-                let signup_progress = await _getSignupProgress();
-                console.log('signup_progress |', JSON.stringify(signup_progress));
-                setBanksList(signup_progress.data?.kyc_data?.bank_details);
-            }
+            setBanksList(signup_progress.data?.kyc_data?.bank_details);
             setScreenLoading(false);
         } catch (error) {
             console.log(api, 'catch error |', error);

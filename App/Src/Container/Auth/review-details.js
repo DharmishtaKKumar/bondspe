@@ -18,6 +18,7 @@ import { PrimaryButton } from '../../Components/Button';
 import { Service } from '../../../Service';
 import { ActivityIndicators } from '../../Components/Activity-Indicator';
 import { Store } from '../../../Store';
+import { _getSignupProgress } from '../../../Helper';
 
 export default function ReviewDetails(props) {
 
@@ -27,8 +28,7 @@ export default function ReviewDetails(props) {
     // useState variables
     const [isKycComplaint, setIsKycComplaint] = useState(Store.getState().Reducer.SIGNUP_PROGRESS_DATA.kyc_data?.is_kyc_compliant);
     const [screenLoading, setScreenLoading] = useState(true);
-    const [personalInfo, setPersonalInfo] = useState({});
-    const [addressInfo, setAddressInfo] = useState({});
+    const [KYCData, setKYCData] = useState({});
 
     useEffect(() => {
         _getDetails();
@@ -47,22 +47,12 @@ export default function ReviewDetails(props) {
 
     // API - getting details
     const _getDetails = async () => {
-        let api = 'kyc/personal-details';
-        let get = true;
-        let params = null;
-
-        try {
-            let response = await Service(get, api, params, undefined, true);
-            console.log(api, 'response |', JSON.stringify(response));
-
-            if (response.status_code == 200) {
-                setPersonalInfo(response.data?.personal_data);
-                setAddressInfo(response.data?.address);
-            }
-            setScreenLoading(false);
-        } catch (error) {
-            console.log(api, 'catch error |', error)
-        }
+        let signup_progress = await _getSignupProgress();
+        console.log('signup_progress |', JSON.stringify(signup_progress));
+        
+        let kyc_data = signup_progress?.data?.kyc_data;
+        setKYCData(kyc_data);
+        setScreenLoading(false);
     }
 
     // Inline component - card Item
@@ -111,19 +101,19 @@ export default function ReviewDetails(props) {
 
                                     <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop8]}>
                                         <CardItem label={'Full Name'}
-                                            value={personalInfo?.name ?? '-'}
+                                            value={KYCData?.name ?? '-'}
                                             type={1} />
                                         <CardItem label={'Date of birth'}
-                                            value={personalInfo?.dob ?? '-'}
+                                            value={KYCData?.dob ?? '-'}
                                             type={2} />
                                     </View>
 
                                     <View style={[Styles.rowCenter, Styles.spaceBetween]}>
                                         <CardItem label={'Gender'}
-                                            value={personalInfo?.gender ?? '-'}
+                                            value={KYCData?.gender ?? '-'}
                                             type={1} />
                                         <CardItem label={'Marital Status'}
-                                            value={personalInfo?.marital_status ?? '-'}
+                                            value={KYCData?.marital_status ?? '-'}
                                             type={2} />
                                     </View>
                                 </View>
@@ -136,25 +126,25 @@ export default function ReviewDetails(props) {
 
                                     <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop8]}>
                                         <CardItem label={'Indian Citizen'}
-                                            value={personalInfo?.is_indian_citizen == true ? 'Yes' : 'No'}
+                                            value={KYCData?.is_indian_citizen == true ? 'Yes' : 'No'}
                                             type={1} />
                                         <CardItem label={'Foreign Tax Residency?'}
-                                            value={personalInfo?.foreign_tax_residence == true ? 'Yes' : 'No'}
+                                            value={KYCData?.foreign_tax_residence == true ? 'Yes' : 'No'}
                                             type={2} />
                                     </View>
 
                                     <View style={[Styles.rowCenter, Styles.spaceBetween]}>
                                         <CardItem label={'Occupation'}
-                                            value={personalInfo?.occupation ?? '-'}
+                                            value={KYCData?.occupation ?? '-'}
                                             type={1} />
                                         <CardItem label={'Source of income'}
-                                            value={personalInfo?.income_source ?? '-'}
+                                            value={KYCData?.income_source ?? '-'}
                                             type={2} />
                                     </View>
 
                                     <View style={[Styles.rowCenter, Styles.spaceBetween]}>
                                         <CardItem label={'Annual income'}
-                                            value={personalInfo?.annual_income ?? '-'}
+                                            value={KYCData?.anual_income ?? '-'}
                                             type={1} />
                                     </View>
                                 </View>
@@ -167,10 +157,10 @@ export default function ReviewDetails(props) {
 
                                     <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop8]}>
                                         <CardItem label={'Fathers name'}
-                                            value={personalInfo?.father_name ?? '-'}
+                                            value={KYCData?.father_name ?? '-'}
                                             type={1} />
                                         <CardItem label={'Mother name'}
-                                            value={personalInfo?.mother_name ?? '-'}
+                                            value={KYCData?.mother_name ?? '-'}
                                             type={2} />
                                     </View>
                                 </View>
@@ -183,7 +173,7 @@ export default function ReviewDetails(props) {
 
                                     <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop8]}>
                                         <CardItem label={'Address'}
-                                            value={`${addressInfo?.permanent_address?.address_line1 ?? ''}, ${addressInfo?.permanent_address?.address_line2 ?? ''}, ${addressInfo?.permanent_address?.city ?? ''} ${addressInfo?.permanent_address?.state_name ?? ''}, ${addressInfo?.permanent_address?.country_name ?? ''}, ${addressInfo?.permanent_address?.pincode}`}
+                                            value={`${KYCData?.address?.permanent_address?.address_line1 ?? ''}, ${KYCData?.address?.permanent_address?.address_line2 ?? ''}, ${KYCData?.address?.permanent_address?.city ?? ''} ${KYCData?.address?.permanent_address?.state_name ?? ''}, ${KYCData?.address?.permanent_address?.country_name ?? ''}, ${KYCData?.address?.permanent_address?.pincode}`}
                                             type={1} />
                                     </View>
                                 </View>
