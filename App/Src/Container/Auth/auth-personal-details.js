@@ -181,6 +181,10 @@ export default function AuthPersonalDetails(props) {
     }, [taxPayingCountryId]);
 
     useEffect(() => {
+        setTaxProofError('');
+    }, [taxProofId]);
+
+    useEffect(() => {
         setTaxRefNumberError('');
     }, [taxRefNumber]);
 
@@ -352,7 +356,7 @@ export default function AuthPersonalDetails(props) {
             } else if (type == 2) {
                 setIncomeSourceId(id);
             } else if (type == 3) {
-                setCountryId(id);
+                setCountryId(id.id);
             } else if (type == 4) {
                 setStateId(id.id);
                 setStateName(id.name);
@@ -377,7 +381,7 @@ export default function AuthPersonalDetails(props) {
             } else if (type == 10) {
                 setTaxPayingCountryId(id.id);
             } else if (type == 11) {
-                setTaxProofId(id.id);
+                setTaxProofId(id);
             }
         }
     }
@@ -785,7 +789,7 @@ export default function AuthPersonalDetails(props) {
 
                                 {/* step bar */}
                                 <View style={[Styles.paddingHorizontal16, Styles.marginBottom16]}>
-                                    <KYCStepProgressCard totalStep={4}
+                                    <KYCStepProgressCard totalStep={isKycComplaint ? 3 : 4}
                                         currentStep={1} />
                                 </View>
 
@@ -892,7 +896,7 @@ export default function AuthPersonalDetails(props) {
                                                     editable={true}
                                                     inputRef={taxRefNumberRef}
                                                     placeholderTextColor={COLORS.LAVENDER_GREY}
-                                                    returnKeyType={'next'}
+                                                    returnKeyType={'done'}
                                                     keyboardType={'default'}
                                                     secureTextEntry={false}
                                                     autoCompleteType={'off'}
@@ -901,7 +905,7 @@ export default function AuthPersonalDetails(props) {
                                                     maxLength={null}
                                                     onFocus={() => setFocusId('taxRefNumber')}
                                                     onEndEditing={() => setFocusId('')}
-                                                    onSubmitEditing={() => taxRefNumberRef.current?.focus()}
+                                                    onSubmitEditing={() => taxRefNumberRef.current?.blur()}
                                                     onChangeText={value => {
                                                         setTaxRefNumber(value);
                                                     }} />

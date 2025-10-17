@@ -49,10 +49,12 @@ export default function ReviewDetails(props) {
     const _getDetails = async () => {
         let signup_progress = await _getSignupProgress();
         console.log('signup_progress |', JSON.stringify(signup_progress));
-        
+
         let kyc_data = signup_progress?.data?.kyc_data;
         setKYCData(kyc_data);
-        setScreenLoading(false);
+        setTimeout(() => {
+            setScreenLoading(false);
+        }, 1000);
     }
 
     // Inline component - card Item
@@ -79,13 +81,35 @@ export default function ReviewDetails(props) {
             <View style={[Styles.flexOne, Styles.backgroundColorMilkWhite]}>
 
                 {/* custom header */}
-                <CustomHeader type={1}
-                    isV2={true}
-                    label={'Review your details'} />
+                {
+                    (!screenLoading) && (
+                        <CustomHeader type={1}
+                            isV2={true}
+                            label={'Review your details'} />
+                    )
+                }
 
                 {
                     (screenLoading == true) ? (
-                        <ActivityIndicators />
+                        <View style={[Styles.flexOne, Styles.spaceBetween, Styles.alignItemsCenter]}>
+                            <Image source={require('../../../Assets/images/logo.png')}
+                                resizeMode={'contain'}
+                                style={[Styles.width84, Styles.height75, Styles.marginTop40]} />
+
+                            <Image source={require('../../../Assets/images/rotating-loader.gif')}
+                                resizeMode={'contain'}
+                                style={[Styles.width155, Styles.height120]} />
+
+                            <View style={[Styles.row, Styles.center, Styles.marginBottom16]}>
+                                <Text style={[Styles.poppinsMedium, Styles.fontSize20, Styles.lineHeight22, Styles.colorBlack]}>
+                                    Fetching Details
+                                </Text>
+
+                                <Image source={require('../../../Assets/images/spinning-loader.gif')}
+                                    resizeMode={'contain'}
+                                    style={[Styles.heightWidth40]} />
+                            </View>
+                        </View>
                     ) : (
                         <View style={[Styles.flexOne]}>
                             <ScrollView bounces={false}
