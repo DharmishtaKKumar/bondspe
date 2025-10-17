@@ -563,9 +563,21 @@ export default function AuthPersonalDetails(props) {
             if (kyc_data?.marital_status_id != null) setMartialStatus(kyc_data?.marital_status_id);
             if (kyc_data?.is_indian_citizen != null) setIndianCitizen(kyc_data?.is_indian_citizen == true ? 1 : 2);
             if (kyc_data?.tax_payer_other_country != null) setOtherCountryTaxPayer(kyc_data?.tax_payer_other_country == true ? 1 : 2);
+            if (kyc_data?.tax_payer_other_country == true) {
+                setTaxProofId(kyc_data?.reference_proof_id ?? null);
+                setTaxRefNumber(kyc_data?.tax_reference_number ?? '');
+                setTaxPayingCountryId(kyc_data?.tax_country_id ?? null);
+            }
             setOccupationId(kyc_data?.occupation_id);
             setIncomeSourceId(kyc_data?.income_source_id);
             setIncome(kyc_data?.anual_income ?? '');
+            if (kyc_data?.is_kyc_compliant == false) {
+                setPan(kyc_data?.identity_proof_url ?? '');
+                setUserImage(kyc_data?.photo_proof_url ?? '');
+                setSignature(kyc_data?.signature_proof_url ?? '');
+                setFatherName(kyc_data?.father_name ?? '');
+                setMotherName(kyc_data?.mother_name ?? '');
+            }
             setCountryId(kyc_data?.address?.permanent_address?.country_id);
             setAddressLine1(kyc_data?.address?.permanent_address?.address_line1 ?? '');
             setAddressLine2(kyc_data?.address?.permanent_address?.address_line2 ?? '');
@@ -632,7 +644,7 @@ export default function AuthPersonalDetails(props) {
             }
 
             let corresponding_address = {};
-            if (!differentCorrespondenceAddress) {
+            if (differentCorrespondenceAddress) {
                 corresponding_address.address_line1 = corresAddressLine1;
                 corresponding_address.address_line2 = corresAddressLine2;
                 corresponding_address.pincode = corresPinCode;
@@ -1163,7 +1175,7 @@ export default function AuthPersonalDetails(props) {
 
                                     {
                                         (differentCorrespondenceAddress) && (
-                                            <View>
+                                            <View style={[Styles.paddingBottom20]}>
                                                 <Dropdown label={'Country*'}
                                                     isV2={true}
                                                     type={'country'}

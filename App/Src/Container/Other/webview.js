@@ -63,8 +63,9 @@ export default function Webview(props) {
                     setDigiLockerStatus(true);
                 }
                 else {
-                    setEsignStatus(true);
-                    setShowKYCStatus(true);
+                    _configurePIN();
+                    // setEsignStatus(true);
+                    // setShowKYCStatus(true);
                 }
             }, 1600);
         } else {
@@ -93,6 +94,13 @@ export default function Webview(props) {
         }
     };
 
+    const _configurePIN = async () => {
+        await _getSignupProgress();
+        navigation.replace('configurePin', {
+            flow: 'SIGNUP'
+        });
+    }
+
     // finish mandate
     function _onFinishMandate(status) {
         if (props.route.params?.navigateId) {   // navigate to 'navigationId'
@@ -110,11 +118,11 @@ export default function Webview(props) {
 
     const _initiateStackChange = async () => {
 
-        console.log("gererer",  Store.getState().Reducer.USER_TOKEN)
-        try{
-             Store.dispatch({ type: 'UNLOCK', unlock: false, token: Store.getState().Reducer.USER_TOKEN });
-             Store.dispatch({ type: 'SIGN_IN', payload:  Store.getState().Reducer.USER_TOKEN });
-             await EncryptedStorage.setItem('@REFRESH_TOKEN',  Store.getState().Reducer.USER_TOKEN);
+        console.log("gererer", Store.getState().Reducer.USER_TOKEN)
+        try {
+            Store.dispatch({ type: 'UNLOCK', unlock: false, token: Store.getState().Reducer.USER_TOKEN });
+            Store.dispatch({ type: 'SIGN_IN', payload: Store.getState().Reducer.USER_TOKEN });
+            await EncryptedStorage.setItem('@REFRESH_TOKEN', Store.getState().Reducer.USER_TOKEN);
             signIn();
         } catch (e) {
             console.log("e", e)
@@ -138,11 +146,7 @@ export default function Webview(props) {
 
     // handle kyc status modal
     async function _handleKycModal() {
-        await _getSignupProgress();
         setShowKYCStatus(false);
-        navigation.replace('configurePin', {
-            flow: 'SIGNUP'
-        });
     }
 
     const _handleDigiLock = () => {
@@ -152,7 +156,7 @@ export default function Webview(props) {
     }
     return (
         <SafeAreaView style={[Styles.flexOne, Styles.backgroundColorWhite]}
-            edges= {CONSTANTS.edges}>
+            edges={CONSTANTS.edges}>
 
             {/* status bar */}
             <Statusbar />
@@ -209,8 +213,8 @@ export default function Webview(props) {
                 <OrderStatusModal
                     type={(paymentStatus === false) ? 2 : 1}
                     show={showPaymentSuccessModal}
-                    isAuthflow= {props.route.params?.isAuthflow ?? false}
-                    initiateStackChange= {_initiateStackChange}
+                    isAuthflow={props.route.params?.isAuthflow ?? false}
+                    initiateStackChange={_initiateStackChange}
                     message={(paymentStatus === false && failureMessage.trim().length > 0) && failureMessage}
                     onClose={_handelOrderModal} />
             }
