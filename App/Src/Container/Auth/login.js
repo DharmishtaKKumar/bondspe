@@ -13,6 +13,7 @@ import SplashScreen from 'react-native-splash-screen';
 import Toast from 'react-native-toast-message';
 import NetInfo, { useNetInfo } from '@react-native-community/netinfo';
 import LinearGradient from 'react-native-linear-gradient';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
 
 // manual import
 import { Service } from '../../../Service';
@@ -191,6 +192,23 @@ export default function Login(props) {
         }
         return true;
     };
+
+    //Function to handle the google login
+      const _handleOnGoogleLogin = async () => {
+    try {
+      await GoogleSignin.hasPlayServices();
+      const userInfo = await GoogleSignin.signIn();
+      console.log('User Info:--->', userInfo);
+               navigation.navigate('verifyotp', params);
+    } catch (error) {
+      console.log('Google Sign-In Error:', error);
+    }
+  };
+
+        //Function to handle the apple login
+    const _handleAppleLogin = () => {
+
+    }
 
     // API - auth login
     async function _login() {
@@ -373,7 +391,8 @@ export default function Login(props) {
 
                                 <View style={[Styles.rowCenter, Styles.marginBottom66]}>
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        style={[Styles.row, Styles.center, Styles.paddingVertical12, Styles.flexTwo, Styles.borderRadius8, Styles.marginRight8, { backgroundColor: '#F6F6FF' }]}>
+                                        style={[Styles.row, Styles.center, Styles.paddingVertical12, Styles.flexTwo, Styles.borderRadius8, Styles.marginRight8, { backgroundColor: '#F6F6FF' }]}
+                                        onPress={() => _handleOnGoogleLogin()}>
                                         <Image source={require('../../../Assets/images/google.png')}
                                             resizeMode={'contain'}
                                             style={[Styles.heightWidth24, Styles.marginRight8]} />
@@ -384,7 +403,8 @@ export default function Login(props) {
                                     </TouchableOpacity>
 
                                     <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                        style={[Styles.row, Styles.center, Styles.paddingVertical12, Styles.flexTwo, Styles.borderRadius8, { backgroundColor: '#F6F6FF' }]}>
+                                        style={[Styles.row, Styles.center, Styles.paddingVertical12, Styles.flexTwo, Styles.borderRadius8, { backgroundColor: '#F6F6FF' }]}
+                                        onPress={() => _handleAppleLogin()}>
                                         <Image source={require('../../../Assets/images/apple.png')}
                                             resizeMode={'contain'}
                                             style={[Styles.heightWidth24, Styles.marginRight8]} />
