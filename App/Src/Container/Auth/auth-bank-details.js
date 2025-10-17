@@ -43,15 +43,17 @@ export default function AuthBankDetails(props) {
 
     // Function - verify and add nominee
     const _handleVerify = async () => {
-        let is_get = true;
-        let api = false;
+        let is_get = false;
+        let api = 'kyc/save-bank';
         let params = {
             account_number: banksList[0]?.account_number,
             account_holder_name: banksList[0]?.account_holder_name,
             account_type: banksList[0]?.account_type_id,
             ifsc: banksList[0]?.ifsc,
             is_joint_account: banksList[0]?.is_joint_account ?? false,
-            bank_proof_url: !isKycComplaint ? banksList[0]?.proof : null
+        }
+        if (isKycComplaint === false) {
+            params.bank_proof_url = banksList[0]?.proof;
         }
 
         try {

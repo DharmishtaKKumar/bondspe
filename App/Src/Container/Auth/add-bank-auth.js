@@ -182,7 +182,7 @@ export default function AddBankAuth(props) {
                 setAccountType(bank_details[0]?.account_type_id);
                 setIfscCode(bank_details[0]?.ifsc);
                 // joint account param is needed here
-                setBankDoc(bank_details[0]?.proof);
+                setBankDoc(bank_details[0]?.proof ?? '');
             }
         }
         setScreenLoading(false);

@@ -574,6 +574,7 @@ export default function AuthPersonalDetails(props) {
             setCityId(kyc_data?.address?.permanent_address?.city_id);
             setCity(kyc_data?.address?.permanent_address?.city ?? '');
             setPincode(kyc_data?.address?.permanent_address?.pincode ?? '');
+            setDifferentCorrespondenceAddress(kyc_data?.is_same_corresponding_address ? !kyc_data?.is_same_corresponding_address : false)
             if (kyc_data?.is_same_corresponding_address != true && Object.keys(kyc_data?.address?.corresponding_address).length != 0) {
                 setCorresCountrId(kyc_data?.address?.corresponding_address?.country_id);
                 setCorresAddressLine1(kyc_data?.address?.corresponding_address?.address_line1 ?? '');
@@ -711,6 +712,7 @@ export default function AuthPersonalDetails(props) {
 
             if (response.status_code == 200) {
                 setStateData(response.data);
+                setCorresStateData(response.data);
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
             }

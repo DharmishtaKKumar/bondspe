@@ -29,6 +29,7 @@ export default function VerifyOtp(props) {
 
     //useRef variables
     const otpRef = createRef();
+    const emailOtpRef = createRef();
 
     // navigation variable
     const navigation = useNavigation();
@@ -37,10 +38,13 @@ export default function VerifyOtp(props) {
     const { unlock } = useContext(AuthContext);
 
     // useState variable
+    const [apiLoading, setApiLoading] = useState(false);
     const [otp, setOtp] = useState('');
     const [otpError, setOtpError] = useState('');
     const [invalidOtp, setInvalidOtp] = useState(false)
-    const [apiLoading, setApiLoading] = useState(false);
+    const [emailOtp, setEmailOtp] = useState('');
+    const [emailOtpError, setEmailOtpError] = useState('');
+    const [invalidEmailOtp, setInvalidEmailOtp] = useState(false);
     const [second, setSecond] = useState(30);
     const [flowType, setFlowType] = useState(props.route.params?.flow);
     const [countryCode, setCountryCode] = useState(props.route.params?.country_code ? props.route.params?.country_code : '');
@@ -62,9 +66,20 @@ export default function VerifyOtp(props) {
     useEffect(() => {
         setOtpError('');
         if (otp.length > 3) {
+            if (flowType == 'SIGNUP') {
+                emailOtpRef.current?.focus();
+            } else {
+                Keyboard.dismiss();
+            }
+        }
+    }, [otp]);
+
+    useEffect(() => {
+        setEmailOtpError('');
+        if (emailOtp.length > 3) {
             Keyboard.dismiss();
         }
-    }, [otp])
+    }, [emailOtp]);
 
     // Set timer
     useEffect(() => {
@@ -91,12 +106,22 @@ export default function VerifyOtp(props) {
 
     function _validateFields() {
         if (otp.length == 0) {
-            setOtpError(email != '' ? 'Please enter the OTP received on your registered Email' : 'Please enter the OTP received on your registered phone number');
+            setOtpError('Please enter the OTP received on your registered phone number');
             return false;
         }
         if (otp.length != 4) {
             setOtpError('Please enter a valid OTP')
             return false;
+        }
+        if (flowType == 'SIGNUP') {
+            if (emailOtp.length == 0) {
+                setEmailOtpError('Please enter the OTP received on your registered Email');
+                return false;
+            }
+            if (emailOtp.length != 4) {
+                setEmailOtpError('Please enter a valid OTP')
+                return false;
+            }
         }
         return true;
     }
@@ -105,11 +130,14 @@ export default function VerifyOtp(props) {
     const _handleUpdateOtp = (status, data) => {
         setOtpError('');
         setOtp(data);
-        // if (status == true) {
-        // } else {
-        // setOtp('')
-        // }
         setInvalidOtp(false);
+    }
+
+    // handle update email OTP
+    const _handleUpdateEmailOtp = (status, data) => {
+        setEmailOtpError('');
+        setEmailOtp(data);
+        setInvalidEmailOtp(false);
     }
 
     // handle navigation 
@@ -157,7 +185,7 @@ export default function VerifyOtp(props) {
         let params = {
             type: flowType,
             email: email,
-            email_otp: otp,
+            email_otp: flowType == 'SIGNUP' ? emailOtp : otp,
             country_code: countryCode,
             phone_number: phone,
             phone_otp: otp
@@ -243,12 +271,16 @@ export default function VerifyOtp(props) {
                     Toast.show({ type: 'failure', text1: err });
                     setInvalidOtp(true);
                     setOtp('');
+                    setInvalidEmailOtp(true);
+                    setEmailOtp('');
                     setApiLoading(false);
                 }
             } else {
                 Toast.show({ type: 'failure', text1: response.message });
                 setInvalidOtp(true);
                 setOtp('');
+                setInvalidEmailOtp(true);
+                setEmailOtp('');
                 setApiLoading(false);
             }
         } catch (err) {
@@ -328,11 +360,24 @@ export default function VerifyOtp(props) {
                             {/* otp input */}
                             <View style={[Styles.marginTop16]}>
                                 <OTPInput reference={otpRef}
-                                    label={"Enter OTP *"}
+                                    label={"Enter Phone OTP *"}
                                     error={otpError}
                                     maxLength={4}
+                                    onFocus={true}
                                     pinInvalid={invalidOtp}
                                     onChangeOTP={_handleUpdateOtp} />
+
+                                {
+                                    (flowType == 'SIGNUP') && (
+                                        <OTPInput reference={emailOtpRef}
+                                            label={"Enter Email OTP *"}
+                                            error={emailOtpError}
+                                            maxLength={4}
+                                            onFocus={false}
+                                            pinInvalid={invalidEmailOtp}
+                                            onChangeOTP={_handleUpdateEmailOtp} />
+                                    )
+                                }
 
                                 <View style={[Styles.paddingHorizontal16]}>
 
