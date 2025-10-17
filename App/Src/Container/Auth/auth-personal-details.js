@@ -587,7 +587,7 @@ export default function AuthPersonalDetails(props) {
             setCity(kyc_data?.address?.permanent_address?.city ?? '');
             setPincode(kyc_data?.address?.permanent_address?.pincode ?? '');
             setDifferentCorrespondenceAddress(kyc_data?.is_same_corresponding_address ? !kyc_data?.is_same_corresponding_address : false)
-            if (kyc_data?.is_same_corresponding_address != true && Object.keys(kyc_data?.address?.corresponding_address).length != 0) {
+            if (kyc_data?.is_same_corresponding_address != true && (Object?.keys(kyc_data?.address?.corresponding_address ?? [])?.length != 0)) {
                 setCorresCountrId(kyc_data?.address?.corresponding_address?.country_id);
                 setCorresAddressLine1(kyc_data?.address?.corresponding_address?.address_line1 ?? '');
                 setCorresAddressLine2(kyc_data?.address?.corresponding_address?.address_line2 ?? '');

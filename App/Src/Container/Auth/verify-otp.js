@@ -105,11 +105,11 @@ export default function VerifyOtp(props) {
     // validation function
 
     function _validateFields() {
-        if (otp.length == 0) {
+        if (otp.length == 0 && countryCode == '+91') {
             setOtpError('Please enter the OTP received on your registered phone number');
             return false;
         }
-        if (otp.length != 4) {
+        if (otp.length != 4 && countryCode == '+91') {
             setOtpError('Please enter a valid OTP')
             return false;
         }
@@ -160,7 +160,7 @@ export default function VerifyOtp(props) {
         let params = {
             type: null,
             country_code: countryCode,
-            phone_number: phone,
+            phone_number:phone,
             email: email,
             is_nri: isNRIInvestor,
         };
@@ -188,7 +188,7 @@ export default function VerifyOtp(props) {
             email_otp: flowType == 'SIGNUP' ? emailOtp : otp,
             country_code: countryCode,
             phone_number: phone,
-            phone_otp: otp
+            phone_otp: countryCode == '+91' ? otp : undefined
         };
 
         try {
@@ -359,13 +359,16 @@ export default function VerifyOtp(props) {
 
                             {/* otp input */}
                             <View style={[Styles.marginTop16]}>
-                                <OTPInput reference={otpRef}
-                                    label={"Enter Phone OTP *"}
-                                    error={otpError}
-                                    maxLength={4}
-                                    onFocus={true}
-                                    pinInvalid={invalidOtp}
-                                    onChangeOTP={_handleUpdateOtp} />
+                                {
+                                    (countryCode == '+91') &&
+                                    <OTPInput reference={otpRef}
+                                        label={"Enter Phone OTP *"}
+                                        error={otpError}
+                                        maxLength={4}
+                                        onFocus={true}
+                                        pinInvalid={invalidOtp}
+                                        onChangeOTP={_handleUpdateOtp} />
+                                }
 
                                 {
                                     (flowType == 'SIGNUP') && (

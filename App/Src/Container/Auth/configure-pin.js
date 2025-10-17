@@ -148,7 +148,8 @@ export default function ConfigurePin(props) {
 
     // handle navigation 
     function _handleNavigation() {
-        navigation.goBack();
+        navigation.popToTop();
+       // navigation.goBack();
     };
 
     // API - Configure pin for the very first time 
