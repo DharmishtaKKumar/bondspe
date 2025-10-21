@@ -6,7 +6,7 @@
 */
 
 import React, { useState, useEffect, useRef } from 'react';
-import { View, AppState, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform, Linking, ImageBackground, Image } from 'react-native';
+import { View, AppState, Text, TouchableOpacity, ScrollView, KeyboardAvoidingView, Keyboard, Platform, Linking, ImageBackground, Image, Alert } from 'react-native';
 import { useNavigation, useIsFocused } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import SplashScreen from 'react-native-splash-screen';
@@ -14,6 +14,7 @@ import Toast from 'react-native-toast-message';
 import NetInfo, { useNetInfo } from '@react-native-community/netinfo';
 import LinearGradient from 'react-native-linear-gradient';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
+import { appleAuth, AppleButton } from '@invertase/react-native-apple-authentication';
 
 // manual import
 import { Service } from '../../../Service';
@@ -206,8 +207,29 @@ export default function Login(props) {
   };
 
         //Function to handle the apple login
-    const _handleAppleLogin = () => {
-
+    const _handleAppleLogin = async () => {
+        try {
+            if (Platform.OS === 'ios') {
+                try {
+                    const appleAuthResponse = await appleAuth.performRequest({
+                        requestedOperation: appleAuth.Operation.LOGIN,
+                        requestedScopes: [appleAuth.Scope.FULL_NAME, appleAuth.Scope.EMAIL],
+                    });
+                    
+                        console.log('appleAuthResponse', appleAuthResponse);
+                        
+                    console.log('Apple login response:', appleAuthResponse);
+                    Alert.alert("==>",appleAuthResponse.fullName)
+                } catch (error) {
+                    console.error('Apple login error:', error);
+                     Alert.alert("error==>",error)
+                }
+            } else {
+                Alert.alert('Apple Sign-In Not Supported', 'Apple login is only available on iOS 13 or later.');
+            }
+        } catch (error) {
+            console.log("error in _onAppleButtonPress", error);
+        }
     }
 
     // API - auth login
