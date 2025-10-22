@@ -515,16 +515,17 @@ export default function InvestmentSummary(props) {
 
                 let today = new Date();
                 let tomorrow = today.getDate() + 1;
-                if (sip_date_array.includes(tomorrow)) {
-                    setSipDate(tomorrow);
-                } else {
-                    let next_sip_date_index = sip_date_array.findIndex(date => date > tomorrow);
-                    if (next_sip_date_index != -1) {
-                        setSipDate(sip_date_array[next_sip_date_index]);
-                    } else {
-                        setSipDate(sip_date_array[0]);
-                    }
-                }
+                setSipDate(5);
+                // if (sip_date_array.includes(tomorrow)) {
+                //     setSipDate(tomorrow);
+                // } else {
+                //     let next_sip_date_index = sip_date_array.findIndex(date => date > tomorrow);
+                //     if (next_sip_date_index != -1) {
+                //         setSipDate(sip_date_array[next_sip_date_index]);
+                //     } else {
+                //         setSipDate(sip_date_array[0]);
+                //     }
+                // }
             }
             setPageLoadingStatus(false);
         } catch (error) {
@@ -565,16 +566,17 @@ export default function InvestmentSummary(props) {
 
                 let today = new Date();
                 let tomorrow = today.getDate() + 1;
-                if (sip_date_array.includes(tomorrow)) {
-                    setSipDate(tomorrow);
-                } else {
-                    let next_sip_date_index = sip_date_array.findIndex(date => date > tomorrow);
-                    if (next_sip_date_index != -1) {
-                        setSipDate(sip_date_array[next_sip_date_index]);
-                    } else {
-                        setSipDate(sip_date_array[0]);
-                    }
-                }
+                setSipDate(5);
+                // if (sip_date_array.includes(tomorrow)) {
+                //     setSipDate(tomorrow);
+                // } else {
+                //     let next_sip_date_index = sip_date_array.findIndex(date => date > tomorrow);
+                //     if (next_sip_date_index != -1) {
+                //         setSipDate(sip_date_array[next_sip_date_index]);
+                //     } else {
+                //         setSipDate(sip_date_array[0]);
+                //     }
+                // }
             }
             setPageLoadingStatus(false);
         } catch (error) {
@@ -625,16 +627,17 @@ export default function InvestmentSummary(props) {
 
                 let today = new Date();
                 let tomorrow = today.getDate() + 1;
-                if (sip_date_array.includes(tomorrow)) {
-                    setSipDate(tomorrow);
-                } else {
-                    let next_sip_date_index = sip_date_array.findIndex(date => date > tomorrow);
-                    if (next_sip_date_index != -1) {
-                        setSipDate(sip_date_array[next_sip_date_index]);
-                    } else {
-                        setSipDate(sip_date_array[0]);
-                    }
-                }
+                setSipDate(5);
+                // if (sip_date_array.includes(tomorrow)) {
+                //     setSipDate(tomorrow);
+                // } else {
+                //     let next_sip_date_index = sip_date_array.findIndex(date => date > tomorrow);
+                //     if (next_sip_date_index != -1) {
+                //         setSipDate(sip_date_array[next_sip_date_index]);
+                //     } else {
+                //         setSipDate(sip_date_array[0]);
+                //     }
+                // }
 
 
                 setPaymentMethod(data.payment_types[0].id); // default item in the payment method

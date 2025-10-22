@@ -24,6 +24,7 @@ import { AuthContext } from '../../../Navigator/route';
 import { _getGeneralData, _getSignupProgress } from '../../../Helper';
 import { Store } from '../../../Store';
 import { InfoModal } from '../../Components/Modal';
+import Config from 'react-native-config';
 
 export default function VerifyOtp(props) {
 
@@ -52,6 +53,7 @@ export default function VerifyOtp(props) {
     const [email, setEmail] = useState(props.route.params?.email ? props.route.params?.email : '');
     const [isNRIInvestor, setIsNRIInvestor] = useState(props.route.params.is_nri ? props.route.params.is_nri : false);
     const [showKycSubmittedModal, setShowKycSubmittedModal] = useState(false);
+    const [agreeTerms, setAgreeTerms] = useState(true);
 
     // useEffect(() => {
     //     const unsubscribe = navigation.addListener('focus', () => {
@@ -133,6 +135,15 @@ export default function VerifyOtp(props) {
         setInvalidOtp(false);
     }
 
+    const _handleTermsConditions = async () => {
+        let link = Config.TERMS_CONDITION;
+
+        const is_supported = await Linking.canOpenURL(link);
+        if (is_supported == true) {
+            await Linking.openURL(link);
+        }
+    }
+
     // handle update email OTP
     const _handleUpdateEmailOtp = (status, data) => {
         setEmailOtpError('');
@@ -160,7 +171,7 @@ export default function VerifyOtp(props) {
         let params = {
             type: null,
             country_code: countryCode,
-            phone_number:phone,
+            phone_number: phone,
             email: email,
             is_nri: isNRIInvestor,
         };
@@ -182,7 +193,7 @@ export default function VerifyOtp(props) {
         let get = false;
         let api = 'auth/verify-otp';
         let token = null;
-        let params= countryCode == '+91' ? {
+        let params = countryCode == '+91' ? {
             type: flowType,
             email: email,
             email_otp: flowType == 'SIGNUP' ? emailOtp : otp,
@@ -233,7 +244,7 @@ export default function VerifyOtp(props) {
 
                         switch (response.data?.signup_progress_text) {
                             case 'PHONE_OTP_VERIFIED':
-                                navigation.replace('confirmPan', {params: props.route.params});
+                                navigation.replace('confirmPan', { params: props.route.params });
                                 break;
                             case 'PAN_ADDED':
                                 navigation.replace('reviewDetails');
@@ -411,14 +422,26 @@ export default function VerifyOtp(props) {
 
                                     <PrimaryButton label={"Continue"}
                                         loading={apiLoading}
-                                        isDisabled={false}
+                                        isDisabled={!agreeTerms}
+                                        btnStyle={[!agreeTerms && [Styles.opacity50]]}
                                         onPress={() => _handleConfirm()} />
                                 </View>
                             </View>
 
                             {/* footer banner */}
-                            <View style={[Styles.marginTop70]}>
-                                <AuthFooterBanner />
+                            <View style={[Styles.marginTop30, Styles.marginBottom32, Styles.marginHorizontal16]}>
+                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                    onPress={() => setAgreeTerms(!agreeTerms)}
+                                    style={[Styles.row, Styles.alignItemsFlexStart]}>
+                                    <View style={[{ width: CONSTANTS.Width24 }, Styles.marginRight8]}>
+                                        <Icon name={agreeTerms == true ? 'box-check' : 'box-uncheck'}
+                                            size={CONSTANTS.Width24}
+                                            color={COLORS.BLUE} />
+                                    </View>
+                                    <Text style={[Styles.fontSize12, Styles.lineHeight16, Styles.poppinsMedium, Styles.flexOne, { color: '#212121CC' }]}>
+                                        I agree to the Index Funds Sahi Hai <Text style={[Styles.colorBlue, Styles.underLine]} onPress={() => _handleTermsConditions()}>terms and conditions.</Text> Also I assure that I will read KIM & SID of funds before investments.
+                                    </Text>
+                                </TouchableOpacity>
                             </View>
                         </ScrollView>
                     </ImageBackground>

@@ -124,7 +124,7 @@ function NomineeDetail(props) {
     const [saveData, setSaveData] = useState(false);
     const [countryData, setCountryData] = useState([]);
     const [stateData, setStateData] = useState([]);
-    const [accountCreationStatus, setAccountCreationStatus] = useState(null);
+    const [accountCreationStatus, setAccountCreationStatus] = useState(86);
 
     useEffect(() => {
         if (optInNominee === 1) {
@@ -132,7 +132,9 @@ function NomineeDetail(props) {
                 setNomineeData([...NOMINEE_DATA]);
                 nomineeRef.current = [...NOMINEE_DATA];
             } else {
-                setNomineeData([...EMPTY_NOMINEE]);
+                let empty_nominee = [...EMPTY_NOMINEE];
+                empty_nominee[0].allocation = 100;
+                setNomineeData([...empty_nominee]);
                 // nomineeRef.current = [...EMPTY_NOMINEE]
             }
 
@@ -177,7 +179,7 @@ function NomineeDetail(props) {
         setOptInNominee(data);
     }
 
-    function _handleNominationInfoVisibility(data) {
+    function _handleNominationInfoVisibility(data) {        
         setAccountCreationStatus(data);
     }
 
@@ -402,6 +404,9 @@ function NomineeDetail(props) {
         } else if (!isValidAllocation) {
             Toast.show({ type: 'failure', text1: 'Total allocation must be 100' });
             setApiLoading(false);
+        } else if (accountCreationStatus == null) {
+            Toast.show({ type: 'failure', text1: 'Please choose nominee visibility on account statement' });
+            setApiLoading(false);
         } else {
             _updateNominee();
         }
@@ -411,7 +416,11 @@ function NomineeDetail(props) {
     // handling nominee adding
     const _optInNominee = () => {
         let prev_data = [...nomineeData];
-        prev_data.push(EMPTY_NOMINEE);
+        let empty_nominee = EMPTY_NOMINEE;
+        if (nomineeData.length == 0) {
+            empty_nominee[0].allocation = 100;
+        }
+        prev_data.push(empty_nominee);
         setNomineeData(prev_data);
     }
 

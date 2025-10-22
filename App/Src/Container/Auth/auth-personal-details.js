@@ -612,7 +612,7 @@ export default function AuthPersonalDetails(props) {
             await _getState();
 
             let signup_progress = await _getSignupProgress();
-            console.log('signup_progress |', signup_progress);
+            console.log('signup_progress |', JSON.stringify(signup_progress));
             
             let kyc_data = signup_progress?.data?.kyc_data;
 
@@ -643,7 +643,7 @@ export default function AuthPersonalDetails(props) {
             setAddressLine1(kyc_data?.address?.permanent_address?.address_line1 ?? '');
             setAddressLine2(kyc_data?.address?.permanent_address?.address_line2 ?? '');
             setStateId(kyc_data?.address?.permanent_address?.state_id);
-            setStateName(kyc_data?.address?.permanent_address?.state_name ?? '');
+            setStateName(kyc_data?.address?.permanent_address?.state ?? '');
             setCityId(kyc_data?.address?.permanent_address?.city_id);
             setCity(kyc_data?.address?.permanent_address?.city ?? '');
             setPincode(kyc_data?.address?.permanent_address?.pincode ?? '');
@@ -653,7 +653,7 @@ export default function AuthPersonalDetails(props) {
                 setCorresAddressLine1(kyc_data?.address?.corresponding_address?.address_line1 ?? '');
                 setCorresAddressLine2(kyc_data?.address?.corresponding_address?.address_line2 ?? '');
                 setCorresStateId(kyc_data?.address?.corresponding_address?.state_id);
-                setCorresStateName(kyc_data?.address?.corresponding_address?.state_name ?? '');
+                setCorresStateName(kyc_data?.address?.corresponding_address?.state ?? '');
                 setCorresCityId(kyc_data?.address?.corresponding_address?.city_id);
                 setCorresCityName(kyc_data?.address?.corresponding_address?.city ?? '');
                 setCorresPinCode(kyc_data?.address?.corresponding_address?.pincode ?? '');
@@ -1226,7 +1226,7 @@ export default function AuthPersonalDetails(props) {
                                         // editable={isKycComplaint == true ? true : false}
                                         // addressOpacity={isKycComplaint == true ? false : true}
                                         inputRef={pincodeRef}
-                                        keyboardType={'numeric'}
+                                        keyboardType={isNRI ? 'default' : 'numeric'}
                                         placeholderTextColor={COLORS.LIGHT_GREY}
                                         onFocus={() => setFocusId('pincode')}
                                         onEndEditing={() => setFocusId('')}
@@ -1384,7 +1384,7 @@ export default function AuthPersonalDetails(props) {
                                                     value={corresPinCode}
                                                     focusId={focusId}
                                                     inputRef={corresPinCodeRef}
-                                                    keyboardType={'numeric'}
+                                                    keyboardType={isNRI ? 'default' : 'numeric'}
                                                     placeholderTextColor={COLORS.LIGHT_GREY}
                                                     onFocus={() => setFocusId('corres_pincode')}
                                                     onEndEditing={() => setFocusId('')}

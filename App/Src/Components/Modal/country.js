@@ -6,8 +6,8 @@
     Version: V1.1
 */
 
-import React, { useEffect, useState } from "react";
-import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, FlatList } from "react-native";
+import React, { useEffect, useRef, useState } from "react";
+import { View, Text, Modal, TouchableWithoutFeedback, TouchableOpacity, FlatList, TextInput } from "react-native";
 import Toast from "react-native-toast-message";
 
 //manual imports 
@@ -16,11 +16,15 @@ import { toastConfig } from "../../../Navigator/route";
 
 export default function Country(props) {
 
+    // reference variables
+    const searchRef = useRef();
+
     // useState variables
     const [data, setData] = useState(props.data);
     const [selectedId, setSelectedId] = useState(props.selectedId);
     const [modalVisible, setModalVisible] = useState(props.show);
-
+    const [isSearchFocused, setIsSearchFocused] = useState(false);
+    const [searchQuery, setSearchQuery] = useState('');
 
     // initial data 
     useEffect(() => {
@@ -43,6 +47,17 @@ export default function Country(props) {
         props.onClose();
     }
 
+    // Function - handling countries search
+    const _handleSearch = (val) => {
+        setSearchQuery(val);
+        if (val) {
+            let filtered_list = props.data.filter((item) => item.name.toLowerCase().includes(val.toLowerCase()));
+            setData(filtered_list);
+        } else {
+            setData(props.data);
+        }
+    }
+
     return (
         <Modal statusBarTranslucent
             animationType={"fade"}
@@ -56,7 +71,7 @@ export default function Country(props) {
 
             {/* name of the  dropdown and list*/}
             <View style={[Styles.flexGrowOne, Styles.justifyFlexEnd, Styles.backgroundColorBlur]}>
-                <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal24, Styles.paddingTop24, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, Styles.maxHeightFull80,  Styles.safeAreaBottom]}>
+                <View style={[Styles.backgroundColorWhite, Styles.paddingHorizontal24, Styles.paddingTop24, Styles.borderTopLeftRadius16, Styles.borderTopRightRadius16, { height: '80%' }, Styles.safeAreaBottom]}>
 
                     <View style={[Styles.row, Styles.spaceBetween, Styles.paddingBottom16]}>
                         <Text style={[Styles.fontSize16, Styles.lineHeight26, Styles.poppinsMedium, Styles.colorBlack, Styles.paddingTop4]}>
@@ -69,6 +84,27 @@ export default function Country(props) {
                                 size={CONSTANTS.Width20}
                                 color={COLORS.BLACK} />
                         </TouchableOpacity>
+                    </View>
+
+                    <View style={[Styles.rowCenter, Styles.fullWidth, Styles.height40, Styles.borderRadius12, Styles.paddingHorizontal16, Styles.borderWidth1, Styles.marginBottom16, isSearchFocused ? [Styles.borderColorBlue] : [Styles.borderColorGrey]]}>
+                        <Icon name={'search-normal'}
+                            size={CONSTANTS.Width16}
+                            color={'#797979'} />
+
+                        <TextInput style={[Styles.flexOne, Styles.height40, Styles.marginLeft8, Styles.fontSize12, Styles.poppinsRegular, Styles.colorBlack]}
+                            allowFontScaling={false}
+                            value={searchQuery}
+                            ref={searchRef}
+                            returnKeyType={'done'}
+                            keyboardType={'default'}
+                            placeholder={'Search by country name'}
+                            selectionColor={COLORS.LAVENDER_GREY}
+                            placeholderTextColor={COLORS.LAVENDER_GREY}
+                            cursorColor={COLORS.PRIMARY_COLOR}
+                            onFocus={() => setIsSearchFocused(true)}
+                            onBlur={() => setIsSearchFocused(false)}
+                            onSubmitEditing={() => searchRef.current.blur()}
+                            onChangeText={(val) => _handleSearch(val)} />
                     </View>
 
                     <FlatList data={data}

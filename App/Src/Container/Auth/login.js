@@ -21,6 +21,7 @@ import { Styles, CONSTANTS, COLORS } from '../../../Theme';
 import { CustomInputV2, CustomTextInput, PhoneInput, RadioGroup } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { toastConfig } from "../../../Navigator/route";
+import { Store } from '../../../Store';
 
 // tabs data
 const TABS = [
@@ -72,6 +73,7 @@ export default function Login(props) {
     useEffect(() => {
         const subscribe = navigation.addListener('focus', () => {
             SplashScreen.hide();
+            Store.dispatch({ type: 'CLEAR_DATA' });
             setTimeout(() => {
                 if (phoneRef.current) {
                     phoneRef.current.focus();
@@ -155,6 +157,9 @@ export default function Login(props) {
     const _handleCountryCode = (code) => {
         setCountryCode(code);
         setPhone('');
+        if (code != '+91') {
+            setNRIInvestor(1);
+        }
     }
 
     // Function - updating tabs
