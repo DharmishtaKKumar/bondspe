@@ -361,13 +361,13 @@ export default function VerifyOtp(props) {
                             {/* auth banner */}
                             <AuthBannerV2 backButton={true}
                                 imageurl={require("../../../Assets/images/login-v2.png")}
-                                title={email != '' ? 'Verify Email' : 'OTP Verification'}
-                                subtitle={email != '' ? 'Enter the 4 digit OTP received on your Email ID' : 'Enter the 4 digit OTP received on your Phone number'}
+                                title={(flowType == 'SIGNUP') ? 'Verify Email & Phone number' : 'Verify Phone number'}
+                                subtitle={(flowType == 'SIGNUP') ? 'Enter the 4 digit OTP received on your Email ID & Phone number' : 'Enter the 4 digit OTP received on your Phone number'}
                                 onPress={_handleNavigation} />
 
                             <View style={[Styles.paddingHorizontal16, Styles.rowCenter]}>
                                 <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight24, Styles.colorOnyx]}>
-                                    {email != '' ? email : `${countryCode} ${phone}`}
+                                    {email ? email : ''} {`${countryCode} ${phone}`}
                                 </Text>
 
                                 <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}

@@ -179,7 +179,7 @@ function NomineeDetail(props) {
         setOptInNominee(data);
     }
 
-    function _handleNominationInfoVisibility(data) {        
+    function _handleNominationInfoVisibility(data) {
         setAccountCreationStatus(data);
     }
 
@@ -237,6 +237,8 @@ function NomineeDetail(props) {
                     let new_date = _formatDate(local_nominees[i]['dob']);
                     new_date = new Date(new_date);
                     let nominee_age = _getAge(new_date);
+                    const addressRegex = /^[a-zA-Z0-9\s,'\-./#()]{3,100}$/;
+                    const numberRegex = /^[0-9]{4}$/;
                     if (nominee_age <= 17) {
                         if ((local_nominees[i]['guardian_name'] == undefined) || (local_nominees[i]['guardian_name'] == null) || (local_nominees[i]['guardian_name'].length == 0)) {
 
@@ -264,6 +266,11 @@ function NomineeDetail(props) {
                                 index: i,
                                 guardianIdNumber: `Provide guardian's ID number`
                             }
+                        } else if (local_nominees[i]['guardian_id_proof_name'] == 'aadhaar' && !numberRegex.test(local_nominees[i]['guardian_id_proof_number'])) {
+                            nominee_errors = {
+                                index: i,
+                                guardianIdNumber: `Provide valid guardian's Aadhaar`
+                            }
                         } else if (local_nominees[i].guardian_contact_detail.phone_number == null || local_nominees[i].guardian_contact_detail.phone_number.length == 0) {
                             nominee_errors = {
                                 index: i,
@@ -288,6 +295,11 @@ function NomineeDetail(props) {
                             nominee_errors = {
                                 index: i,
                                 guardianAddress: `Provide your address`
+                            }
+                        } else if (!addressRegex.test(local_nominees[i].guardian_address.address_line1)) {
+                            nominee_errors = {
+                                index: i,
+                                guardianAddress: `Provide valid address`
                             }
                         } else if (local_nominees[i].guardian_address.state_id == null && local_nominees[i].guardian_address.country_id == 251) {
                             nominee_errors = {
@@ -327,6 +339,11 @@ function NomineeDetail(props) {
                                 index: i,
                                 nomineeIdNumber: `Provide nominee's ID number`
                             }
+                        } if (local_nominees[i]['identity_proof_name'] == 'aadhaar' && !numberRegex.test(local_nominees[i]['identity_proof_number'])) {
+                            nominee_errors = {
+                                index: i,
+                                nomineeIdNumber: `Provide valid nominee's aadhaar`
+                            }
                         } else if (local_nominees[i].contact_detail.phone_number == null || local_nominees[i].contact_detail.phone_number.length == 0) {
                             nominee_errors = {
                                 index: i,
@@ -351,6 +368,11 @@ function NomineeDetail(props) {
                             nominee_errors = {
                                 index: i,
                                 nomineeAddress: `Provide your address`
+                            }
+                        } else if (!addressRegex.test(local_nominees[i].nominee_address.address_line1)) {
+                            nominee_errors = {
+                                index: i,
+                                guardianAddress: `Provide valid address`
                             }
                         } else if (local_nominees[i].nominee_address.state_id == null) {
                             nominee_errors = {

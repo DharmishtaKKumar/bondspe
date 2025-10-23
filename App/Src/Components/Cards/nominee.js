@@ -78,11 +78,12 @@ function NomineeCard(props) {
     const [guardianIdProofId, setGuardianIdProofId] = useState(props.data?.id_proof ? props.data?.id_proof : _findAadhaarId());
     const [guardianIdProofIdName, setGuardianIdProofIdName] = useState(props.data?.id_proof ? props.data?.id_proof : 'aadhaar');
     // const [guardianPanNumber, setGuardianPanNumber] = useState(props.data.guardian_pan ? props.data.guardian_pan : null);
-    const [countryCode, setCountryCode] = useState(props?.route?.params?.country_code ? props?.route?.params?.country_code : '+91');
-    const [nomineePhone, setNomineePhone] = useState(props.data.contact_detail?.phone_number ? props.data.contact_detail?.phone_number : '');
-    const [guardianPhone, setGuardianPhone] = useState(props.data?.guardian_contact_detail?.phone_number ? props.data?.guardian_contact_detail?.phone_number : '');
-    const [nomineeEmail, setNomineeEmail] = useState(props.data?.contact_detail?.email ? props.data?.contact_detail?.email : '');
-    const [guardianEmail, setGuardianEmail] = useState(props.data?.guardian_contact_detail?.email ? props.data?.guardian_contact_detail?.email : '');
+    const [countryCode, setCountryCode] = useState(props.data.contact_detail?.country_code ? props.data.contact_detail?.country_code : SIGNUP_PROGRESS_DATA?.kyc_data?.mobile_country_code ?? '+91');
+    const [nomineePhone, setNomineePhone] = useState(props.data.contact_detail?.phone_number ? props.data.contact_detail?.phone_number : SIGNUP_PROGRESS_DATA?.kyc_data?.phone_number ?? '');
+    const [guardianCountryCode, setGuardianCountryCode] = useState(props.data?.guardian_contact_detail?.country_code ? props.data?.guardian_contact_detail?.country_code : SIGNUP_PROGRESS_DATA?.kyc_data?.mobile_country_code ?? '+91');
+    const [guardianPhone, setGuardianPhone] = useState(props.data?.guardian_contact_detail?.phone_number ? props.data?.guardian_contact_detail?.phone_number : SIGNUP_PROGRESS_DATA?.kyc_data?.phone_number ?? '');
+    const [nomineeEmail, setNomineeEmail] = useState(props.data?.contact_detail?.email ? props.data?.contact_detail?.email : SIGNUP_PROGRESS_DATA?.kyc_data?.email ?? '');
+    const [guardianEmail, setGuardianEmail] = useState(props.data?.guardian_contact_detail?.email ? props.data?.guardian_contact_detail?.email : SIGNUP_PROGRESS_DATA?.kyc_data?.email ?? '');
     const [selectedNomineeCountryId, setSelectedNomineeCountryId] = useState(props.data.nominee_address?.country_id ? props.data.nominee_address?.country_id : 251);
     // const [selectedNomineeCountryId, setSelectedNomineeCountryId] = useState(251)
     // const [selectedGuardianCountryId, setSelectedGuardianCountryId] = useState(251)
@@ -160,7 +161,6 @@ function NomineeCard(props) {
                 setGuardianAddressOne(data?.address?.permanent_address?.address_line1 ?? '');
                 setGuardianPincode(data?.address?.permanent_address?.pincode ?? '')
                 setSelectedGuardianCountryId(data?.address?.permanent_address?.country_id ?? 251);
-                setCountryCode(data?.country_code ?? '+91')
                 setGuardianState(data?.address?.permanent_address?.state ?? '');
                 setGuardianStateId(data?.address?.permanent_address?.state_id ?? '');
                 setGuardianCity(data?.address?.permanent_address?.city ?? '')
@@ -178,7 +178,6 @@ function NomineeCard(props) {
             setGuardianAddressOne('');
             setGuardianPincode('');
             setSelectedGuardianCountryId('');
-            setCountryCode('+91');
             setGuardianState('');
             setGuardianStateId('');
             setGuardianCity('');
@@ -206,6 +205,10 @@ function NomineeCard(props) {
         let index = props?.general_data?.nominee_identity_proof?.findIndex((item) => item.id == props.data?.identity_proof_type);
         if (index != -1) {
             setNomineeIdProofIdName(props?.general_data?.nominee_identity_proof[index].name)
+        }
+        let index2 = props?.general_data?.nominee_identity_proof?.findIndex((item) => item.id == props.data?.id_proof);
+        if (index != -1) {
+            setGuardianIdProofIdName(props?.general_data?.nominee_identity_proof[index].name)
         }
     }, [props?.general_data]);
 
@@ -269,10 +272,12 @@ function NomineeCard(props) {
             setGuardianIdNumberInfo(props.data?.guardian_id_proof_number ? props.data?.guardian_id_proof_number : null);
             setNomineeIdProofId(props.data?.identity_proof_type ? props.data?.identity_proof_type : null);
             setGuardianIdProofId(props.data?.guardian_id_proof_type ? props.data?.guardian_id_proof_type : null);
-            setNomineePhone(props.data?.contact_detail?.phone_number ? props.data?.contact_detail?.phone_number : null);
-            setGuardianPhone(props.data?.guardian_contact_detail?.phone_number ? props.data?.guardian_contact_detail?.phone_number : null);
-            setNomineeEmail(props.data?.contact_detail?.email ? props.data?.contact_detail?.email : null);
-            setGuardianEmail(props.data?.guardian_contact_detail?.email ? props.data?.guardian_contact_detail?.email : null);
+            setCountryCode(props.data?.contact_detail?.country_code ? props.data?.contact_detail?.country_code : SIGNUP_PROGRESS_DATA?.kyc_data?.mobile_country_code ?? '+91');
+            setNomineePhone(props.data?.contact_detail?.phone_number ? props.data?.contact_detail?.phone_number : SIGNUP_PROGRESS_DATA?.kyc_data?.phone_number ?? '');
+            setGuardianCountryCode(props.data?.guardian_contact_detail?.country_code ? props.data?.guardian_contact_detail?.country_code : SIGNUP_PROGRESS_DATA?.kyc_data?.mobile_country_code ?? '+91');
+            setGuardianPhone(props.data?.guardian_contact_detail?.phone_number ? props.data?.guardian_contact_detail?.phone_number : SIGNUP_PROGRESS_DATA?.kyc_data?.phone_number ?? '');
+            setNomineeEmail(props.data?.contact_detail?.email ? props.data?.contact_detail?.email : SIGNUP_PROGRESS_DATA?.kyc_data?.email ?? '');
+            setGuardianEmail(props.data?.guardian_contact_detail?.email ? props.data?.guardian_contact_detail?.email : SIGNUP_PROGRESS_DATA?.kyc_data?.email ?? '');
             //setSelectedNomineeCountryId(props.data.nominee_address?.country_id ? props.data?.nominee_address?.country_id : null);
             //setSelectedGuardianCountryId(props.data?.guardian_address?.country_id? props.data?.guardian_address?.country_id: null);
             setNomineeStateId(props.data?.nominee_address?.state_id ? props.data?.nominee_address?.state_id : null);
@@ -514,6 +519,7 @@ function NomineeCard(props) {
             guardian_relationship_id: showGuardianSection ? guardianRelation : null,
             guardian_relationship: null,
             guardian_id_proof_type: showGuardianSection ? guardianIdProofId : null,
+            guardian_id_proof_name: showGuardianSection ? guardianIdProofIdName : null,
             guardian_id_proof_number: showGuardianSection ? guardianIdNumberInfo : null,
             guardian_address: {
                 address_line1: showGuardianSection ? guardianAddressOne : null,
@@ -526,6 +532,7 @@ function NomineeCard(props) {
                 country: null
             },
             identity_proof_type: showGuardianSection ? null : nomineeIdProofId,
+            identity_proof_name: showGuardianSection ? null : nomineeIdProofIdName,
             identity_proof_number: showGuardianSection ? null : nomineeIdNumberInfo,
             nominee_address: {
                 address_line1: nomineeAddressOne,
@@ -539,12 +546,12 @@ function NomineeCard(props) {
             },
             guardian_contact_detail: {
                 email: showGuardianSection ? guardianEmail : null,
-                country_code: showGuardianSection ? '+91' : null,
+                country_code: showGuardianSection ? guardianCountryCode : null,
                 phone_number: showGuardianSection ? guardianPhone : null
             },
             contact_detail: {
                 email: showGuardianSection ? null : nomineeEmail,
-                country_code: showGuardianSection ? null : '+91',
+                country_code: showGuardianSection ? null : countryCode,
                 phone_number: showGuardianSection ? null : nomineePhone,
             },
             account_creation_status: accountCreationStatus,
@@ -931,7 +938,7 @@ function NomineeCard(props) {
     }
 
     const _handleGuardianCountryCode = (code) => {
-        setCountryCode(code);
+        setGuardianCountryCode(code);
         setGuardianPhone('');
     }
 
@@ -1176,8 +1183,8 @@ function NomineeCard(props) {
                             {/* mobile number input */}
                             <PhoneInput id={'phone_number'}
                                 isV2={true}
-                                isCountriesDisabled={true}
-                                // countryCode={countryCode}
+                                isCountriesDisabled={false}
+                                countryCode={countryCode}
                                 label={'Mobile number*'}
                                 placeholder={'0000000000'}
                                 value={guardianPhone}
@@ -1439,8 +1446,8 @@ function NomineeCard(props) {
                             {/* mobile number input */}
                             <PhoneInput id={'nominee_phone'}
                                 isV2={true}
-                                isCountriesDisabled={true}
-                                // countryCode={countryCode}
+                                isCountriesDisabled={false}
+                                countryCode={countryCode}
                                 label={'Mobile number*'}
                                 placeholder={'0000000000'}
                                 value={nomineePhone}

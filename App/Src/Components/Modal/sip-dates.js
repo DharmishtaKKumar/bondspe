@@ -81,7 +81,7 @@ export default function SIPCalender(props) {
                     {/* header */}
                     <View style={[Styles.row, Styles.spaceBetween, Styles.alignItemsCenter, Styles.padding16]}>
                         <Text style={[Styles.poppinsSemiBold, Styles.fontSize14, Styles.lineHeight19, Styles.colorBlack]}>
-                            Choose SIP date
+                            Select the date for SIP deduction
                         </Text>
 
                         <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}

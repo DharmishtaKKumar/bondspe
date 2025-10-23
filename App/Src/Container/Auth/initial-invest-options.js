@@ -24,7 +24,7 @@ const OPTIONS = [
         id: 3,
         image: require('../../../Assets/images/equity.png'),
         name: 'Equity',
-        avg_returns: 8,
+        description: 'Earn upto 15%',
         fund_chart_data: [{ x: -2, y: 15 }, { x: -1, y: 10 }, { x: 0, y: 12 }, { x: 5, y: 8 }, { x: 6, y: 12 }, { x: 7, y: 14 }, { x: 8, y: 12 }, { x: 9, y: 13.5 }, { x: 10, y: 18 }],
         benchmark_chart_data: [{ x: -2, y: 6 }, { x: -1, y: 8 }, { x: 0, y: 8 }, { x: 5, y: 8 }, { x: 6, y: 10 }, { x: 7, y: 10 }, { x: 8, y: 12 }, { x: 9, y: 13.5 }, { x: 10, y: 15 }]
     },
@@ -32,23 +32,23 @@ const OPTIONS = [
         id: 2,
         image: require('../../../Assets/images/debt.png'),
         name: 'Debt',
-        avg_returns: 5,
+        description: 'Earn upto 8.5% fixed income',
         fund_chart_data: [{ x: -2, y: 15 }, { x: -1, y: 10 }, { x: 0, y: 12 }, { x: 5, y: 8 }, { x: 6, y: 12 }, { x: 7, y: 14 }, { x: 8, y: 12 }, { x: 9, y: 13.5 }, { x: 10, y: 18 }],
         benchmark_chart_data: [{ x: -2, y: 6 }, { x: -1, y: 8 }, { x: 0, y: 8 }, { x: 5, y: 8 }, { x: 6, y: 10 }, { x: 7, y: 10 }, { x: 8, y: 12 }, { x: 9, y: 13.5 }, { x: 10, y: 15 }]
     },
     {
         id: 4,
         image: require('../../../Assets/images/bonds.png'),
-        name: 'Hybrid',
-        avg_returns: 8,
+        name: 'Explore',
+        description: 'Explore our fund offerings',
         fund_chart_data: [{ x: -2, y: 15 }, { x: -1, y: 10 }, { x: 0, y: 12 }, { x: 5, y: 8 }, { x: 6, y: 12 }, { x: 7, y: 14 }, { x: 8, y: 12 }, { x: 9, y: 13.5 }, { x: 10, y: 18 }],
         benchmark_chart_data: [{ x: -2, y: 6 }, { x: -1, y: 8 }, { x: 0, y: 8 }, { x: 5, y: 8 }, { x: 6, y: 10 }, { x: 7, y: 10 }, { x: 8, y: 12 }, { x: 9, y: 13.5 }, { x: 10, y: 15 }]
     },
     {
         id: 1,
         image: require('../../../Assets/images/gold-silver.png'),
-        name: 'Other',
-        avg_returns: 8,
+        name: 'Gold/Silver',
+        description: 'Invest in essential assets',
         fund_chart_data: [{ x: -2, y: 15 }, { x: -1, y: 10 }, { x: 0, y: 12 }, { x: 5, y: 8 }, { x: 6, y: 12 }, { x: 7, y: 14 }, { x: 8, y: 12 }, { x: 9, y: 13.5 }, { x: 10, y: 18 }],
         benchmark_chart_data: [{ x: -2, y: 6 }, { x: -1, y: 8 }, { x: 0, y: 8 }, { x: 5, y: 8 }, { x: 6, y: 10 }, { x: 7, y: 10 }, { x: 8, y: 12 }, { x: 9, y: 13.5 }, { x: 10, y: 15 }]
     },
@@ -150,7 +150,7 @@ export default function InitialInvestOptions(props) {
                                                     {item.name}
                                                 </Text>
                                                 <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight20, Styles.colorDarkGreen, Styles.textAlignCenter]}>
-                                                    Avg. Returns {item.avg_returns}%
+                                                    {item.description}
                                                 </Text>
 
                                                 <Chart style={{ height: CONSTANTS.Width57, width: CONSTANTS.Width132 }}
