@@ -21,7 +21,7 @@ import { AuthBannerV2, AuthFooterBanner, Statusbar } from '../../Components/Bann
 import { OTPInput } from '../../Components/FormElement';
 import { PrimaryButton } from '../../Components/Button';
 import { AuthContext } from '../../../Navigator/route';
-import { _getGeneralData, _getSignupProgress } from '../../../Helper';
+import { _getGeneralData, _getProfile, _getSignupProgress } from '../../../Helper';
 import { Store } from '../../../Store';
 import { InfoModal } from '../../Components/Modal';
 import Config from 'react-native-config';
@@ -217,6 +217,7 @@ export default function VerifyOtp(props) {
                     Store.dispatch({ type: 'UPDATE_REFRESH_TOK', payload: refresh_token });
                     Store.dispatch({ type: 'SIGN_IN', payload: access_token });
                     await _getGeneralData(access_token);
+                    await _getProfile();
                     let signup_progress = await _getSignupProgress(access_token);
                     console.log('signup_progress |', JSON.stringify(signup_progress));
                     let is_kyc_compliant = signup_progress?.data?.kyc_data?.is_kyc_compliant;
@@ -277,17 +278,6 @@ export default function VerifyOtp(props) {
                                 break;
                         }
                     }
-
-                    // if (response.data.is_auth_configured == true && flowType == 'LOGIN') {
-                    //     //  Block to handle log-in flow to unlock
-                    //     await EncryptedStorage.setItem('@REFRESH_TOKEN', refresh_token);
-                    //     unlock();
-                    // } else {
-                    //     // Block to handle sign-up flow to complete KYC
-                    //     navigation.replace('confirmPan', {
-                    //         access_token: response.data?.access_token
-                    //     });
-                    // };
                     setApiLoading(false);
                 } catch (err) {
                     Toast.show({ type: 'failure', text1: err });

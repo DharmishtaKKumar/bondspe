@@ -544,8 +544,10 @@ function NomineeDetail(props) {
             console.log(api, 'response', JSON.stringify(response), JSON.stringify(params));
 
             if (response.status_code == 200) {
-                let update_signup_progress = await _getSignupProgress();
+                await _getSignupProgress();
                 if (isKycComplaint) {
+                    let refresh_token = Store.getState().Reducer.REFRESH_TOKEN;
+                    await EncryptedStorage.setItem('@INITIAL_INVESTMENT', refresh_token);
                     navigation.navigate('configurePin', {
                         flow: 'SIGNUP'
                     });

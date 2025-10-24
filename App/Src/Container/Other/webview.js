@@ -96,6 +96,8 @@ export default function Webview(props) {
     };
 
     const _configurePIN = async () => {
+        let refresh_token = Store.getState().Reducer.REFRESH_TOKEN;
+        await EncryptedStorage.setItem('@INITIAL_INVESTMENT', refresh_token);
         await _getSignupProgress();
         navigation.replace('configurePin', {
             flow: 'SIGNUP'

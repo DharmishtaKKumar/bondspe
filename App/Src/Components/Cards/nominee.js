@@ -78,10 +78,10 @@ function NomineeCard(props) {
     const [guardianIdProofId, setGuardianIdProofId] = useState(props.data?.id_proof ? props.data?.id_proof : _findAadhaarId());
     const [guardianIdProofIdName, setGuardianIdProofIdName] = useState(props.data?.id_proof ? props.data?.id_proof : 'aadhaar');
     // const [guardianPanNumber, setGuardianPanNumber] = useState(props.data.guardian_pan ? props.data.guardian_pan : null);
-    const [countryCode, setCountryCode] = useState(props.data.contact_detail?.country_code ? props.data.contact_detail?.country_code : SIGNUP_PROGRESS_DATA?.kyc_data?.mobile_country_code ?? '+91');
-    const [nomineePhone, setNomineePhone] = useState(props.data.contact_detail?.phone_number ? props.data.contact_detail?.phone_number : SIGNUP_PROGRESS_DATA?.kyc_data?.phone_number ?? '');
-    const [guardianCountryCode, setGuardianCountryCode] = useState(props.data?.guardian_contact_detail?.country_code ? props.data?.guardian_contact_detail?.country_code : SIGNUP_PROGRESS_DATA?.kyc_data?.mobile_country_code ?? '+91');
-    const [guardianPhone, setGuardianPhone] = useState(props.data?.guardian_contact_detail?.phone_number ? props.data?.guardian_contact_detail?.phone_number : SIGNUP_PROGRESS_DATA?.kyc_data?.phone_number ?? '');
+    const [countryCode, setCountryCode] = useState(props.data.contact_detail?.country_code ? props.data.contact_detail?.country_code : USER_DATA?.phone?.country_code ?? '+91');
+    const [nomineePhone, setNomineePhone] = useState(props.data.contact_detail?.phone_number ? props.data.contact_detail?.phone_number : USER_DATA?.phone?.number ?? '');
+    const [guardianCountryCode, setGuardianCountryCode] = useState(props.data?.guardian_contact_detail?.country_code ? props.data?.guardian_contact_detail?.country_code : USER_DATA?.phone?.country_code ?? '+91');
+    const [guardianPhone, setGuardianPhone] = useState(props.data?.guardian_contact_detail?.phone_number ? props.data?.guardian_contact_detail?.phone_number : USER_DATA?.phone?.number ?? '');
     const [nomineeEmail, setNomineeEmail] = useState(props.data?.contact_detail?.email ? props.data?.contact_detail?.email : SIGNUP_PROGRESS_DATA?.kyc_data?.email ?? '');
     const [guardianEmail, setGuardianEmail] = useState(props.data?.guardian_contact_detail?.email ? props.data?.guardian_contact_detail?.email : SIGNUP_PROGRESS_DATA?.kyc_data?.email ?? '');
     const [selectedNomineeCountryId, setSelectedNomineeCountryId] = useState(props.data.nominee_address?.country_id ? props.data.nominee_address?.country_id : 251);
@@ -144,6 +144,7 @@ function NomineeCard(props) {
     // nominee address
     const [sameAsMyAddress, setSameAsMyAddress] = useState(false);
     const SIGNUP_PROGRESS_DATA = useSelector((state) => state.Reducer.SIGNUP_PROGRESS_DATA ? state.Reducer.SIGNUP_PROGRESS_DATA : null);
+    const USER_DATA = useSelector((state) => state.Reducer.USER_DATA);
 
     const _validateAddress = (address) => {
         if (!address?.address_line1 || !address?.pincode || !address?.country_id || !address?.state || !address?.state_id || !address?.city || !address?.city_id) {
@@ -272,10 +273,10 @@ function NomineeCard(props) {
             setGuardianIdNumberInfo(props.data?.guardian_id_proof_number ? props.data?.guardian_id_proof_number : null);
             setNomineeIdProofId(props.data?.identity_proof_type ? props.data?.identity_proof_type : null);
             setGuardianIdProofId(props.data?.guardian_id_proof_type ? props.data?.guardian_id_proof_type : null);
-            setCountryCode(props.data?.contact_detail?.country_code ? props.data?.contact_detail?.country_code : SIGNUP_PROGRESS_DATA?.kyc_data?.mobile_country_code ?? '+91');
-            setNomineePhone(props.data?.contact_detail?.phone_number ? props.data?.contact_detail?.phone_number : SIGNUP_PROGRESS_DATA?.kyc_data?.phone_number ?? '');
-            setGuardianCountryCode(props.data?.guardian_contact_detail?.country_code ? props.data?.guardian_contact_detail?.country_code : SIGNUP_PROGRESS_DATA?.kyc_data?.mobile_country_code ?? '+91');
-            setGuardianPhone(props.data?.guardian_contact_detail?.phone_number ? props.data?.guardian_contact_detail?.phone_number : SIGNUP_PROGRESS_DATA?.kyc_data?.phone_number ?? '');
+            setCountryCode(props.data?.contact_detail?.country_code ? props.data?.contact_detail?.country_code : USER_DATA?.phone?.country_code ?? '+91');
+            setNomineePhone(props.data?.contact_detail?.phone_number ? props.data?.contact_detail?.phone_number : USER_DATA?.phone?.number ?? '');
+            setGuardianCountryCode(props.data?.guardian_contact_detail?.country_code ? props.data?.guardian_contact_detail?.country_code : USER_DATA?.phone?.country_code ?? '+91');
+            setGuardianPhone(props.data?.guardian_contact_detail?.phone_number ? props.data?.guardian_contact_detail?.phone_number : USER_DATA?.phone?.number ?? '');
             setNomineeEmail(props.data?.contact_detail?.email ? props.data?.contact_detail?.email : SIGNUP_PROGRESS_DATA?.kyc_data?.email ?? '');
             setGuardianEmail(props.data?.guardian_contact_detail?.email ? props.data?.guardian_contact_detail?.email : SIGNUP_PROGRESS_DATA?.kyc_data?.email ?? '');
             //setSelectedNomineeCountryId(props.data.nominee_address?.country_id ? props.data?.nominee_address?.country_id : null);
