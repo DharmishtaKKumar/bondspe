@@ -648,7 +648,7 @@ export default function InvestmentSummary(props) {
                 // setSipDatesAllowed(sip_date_array);
                 setPageLoadingStatus(false);
 
-            } 
+            }
             setPageLoadingStatus(false);
         } catch (error) {
             setPageLoadingStatus(false);
@@ -961,7 +961,7 @@ export default function InvestmentSummary(props) {
     return (
 
         <SafeAreaView style={[Styles.flexGrowOne, Styles.backgroundColorMilkWhite]}
-            edges= {CONSTANTS.edges}>
+            edges={CONSTANTS.edges}>
             {/* status bar */}
             <Statusbar />
 
@@ -1032,17 +1032,15 @@ export default function InvestmentSummary(props) {
 
                                 {/* sip card */}
                                 <View style={[Styles.backgroundColorSmokeWhite, Styles.borderRadius16, Styles.paddingBottom16, Styles.marginHorizontal16]}>
+
                                     {/* custom tab bar */}
-                                    {
-                                        (props.route?.params?.authFlow != true) &&
-                                        <View style={[Styles.height72]}>
-                                            {/* <View style={[Styles.marginTopMinus8]}> */}
-                                            <CustomTab data={(type === 'Basket' && summaryData.lumpsum_enabled == false && (isReInvest == null || isReInvest != null)) ? BASKET_SIP : (type === 'Basket' && summaryData.sip_enabled == false && (isReInvest == null || isReInvest != null)) ? REINVEST_TAB_DATA : ((type == 'MF' && (isReInvest == null || isReInvest != null)) || (type == 'Goal' && isReInvest == null) || (type == 'Basket' && isReInvest == null)) ? TAB_DATA : REINVEST_TAB_DATA}
-                                                spaceAround={true}
-                                                selectedTab={selectedTab}
-                                                onPress={_handleSelectTab} />
-                                        </View>
-                                    }
+                                    <View style={[Styles.height72]}>
+                                        {/* <View style={[Styles.marginTopMinus8]}> */}
+                                        <CustomTab data={(type === 'Basket' && summaryData.lumpsum_enabled == false && (isReInvest == null || isReInvest != null)) ? BASKET_SIP : (type === 'Basket' && summaryData.sip_enabled == false && (isReInvest == null || isReInvest != null)) ? REINVEST_TAB_DATA : ((type == 'MF' && (isReInvest == null || isReInvest != null)) || (type == 'Goal' && isReInvest == null) || (type == 'Basket' && isReInvest == null)) ? TAB_DATA : REINVEST_TAB_DATA}
+                                            spaceAround={true}
+                                            selectedTab={selectedTab}
+                                            onPress={_handleSelectTab} />
+                                    </View>
 
                                     {/* sip/lumpsum input */}
                                     <View style={[Styles.marginTop8, Styles.paddingHorizontal16]}>
@@ -1279,7 +1277,7 @@ export default function InvestmentSummary(props) {
                 (showOtpModal) &&
                 <VerifyOTPModal show={showOtpModal}
                     type={type}
-                    isAuthflow= {props.route?.params?.authFlow ?? false}
+                    isAuthflow={props.route?.params?.authFlow ?? false}
                     loadingStatus={apiLoading}
                     onClose={() => _handleCloseOtpModal(false)}
                     onPress={_handleInvestOtpModal}

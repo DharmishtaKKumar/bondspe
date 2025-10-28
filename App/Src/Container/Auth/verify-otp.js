@@ -224,7 +224,7 @@ export default function VerifyOtp(props) {
 
                     if (response.data?.signup_progress_text == 'ACCOUNT_CREATED') {
                         if (response.data?.is_auth_configured == true) {
-                            navigation.replace('initialInvestmentOptions');
+                            navigation.replace('mandatory-investments-info');
                         } else {
                             navigation.replace('configurePin', {
                                 flow: 'SIGNUP'
