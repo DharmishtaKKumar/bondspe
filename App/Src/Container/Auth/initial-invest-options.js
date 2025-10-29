@@ -57,7 +57,7 @@ export default function InitialInvestOptions(props) {
     const [searchQuery, setSearchQuery] = useState('');
     const [searchResult, setSearchResult] = useState([]);
     const [endReached, setEndReached] = useState(false);
-    const [pageNum, setPageNum] = useState(1);
+    const [pageNum, setPageNum] = useState(0);
     const [pageLoading, setPageLoading] = useState(false);
 
     useEffect(() => {
@@ -66,15 +66,7 @@ export default function InitialInvestOptions(props) {
 
     useEffect(() => {
         if (searchEnabled) {
-            if (searchQuery.length != 0) {
-                setPageNum(1);
-                setApiLoading(true);
-                _handleSearch();
-            } else {
-                setSearchResult([]);
-                setEndReached(false);
-                setPageNum(1);
-            }
+            _handleSearch();
         }
     }, [searchQuery, searchEnabled, pageNum]);
 
@@ -91,7 +83,7 @@ export default function InitialInvestOptions(props) {
     const _handleInvestNow = (id, name) => {
         setSelectedCategory(id);
         setFunds([]);
-        _getExploreFundList([name]);
+        _getExploreFundList(id == null ? id : name);
     }
 
     // toggling search
@@ -126,7 +118,7 @@ export default function InitialInvestOptions(props) {
             scheme_name: '',
             amc_code: null,
             sort: 1,        // 1=> AUM , 2=> sort by returns
-            scheme_category: name,     // Array of category ["Debt", "Hybrid"]
+            scheme_category: name == null ? null : [name],     // Array of category ["Debt", "Hybrid"]
         };
 
 
@@ -148,17 +140,18 @@ export default function InitialInvestOptions(props) {
     // API - Search funds
     async function _handleSearch() {
         console.log('entered');
-        
+
         let is_get = false;
         let api = 'scheme/list';
         let auth_token = null;
         let params = {
-            page_num: pageNum,
+            page_num: 1,
             page_size: 100,
             scheme_name: searchQuery
         };
 
         try {
+            setApiLoading(true);
             let response = await Service(is_get, api, params, auth_token);
             console.log(api, 'response |', JSON.stringify(response), params);
 
@@ -417,92 +410,100 @@ export default function InitialInvestOptions(props) {
                                     }
                                 </View>
 
-                                <View style={[Styles.flexOne, Styles.paddingHorizontal16]}>
-                                    <FlatList data={searchResult}
-                                        bounces={false}
-                                        showsVerticalScrollIndicator={false}
-                                        horizontal={false}
-                                        overScrollMode={'never'}
-                                        keyExtractor={(item, i) => `key-${i}`}
-                                        contentContainerStyle={[Styles.paddingTop16]}
-                                        renderItem={({ item, index }) => {
-                                            return (
-                                                <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
-                                                    onPress={() => _handleInvest(item)}
-                                                    style={[Styles.flexOne, Styles.padding12, Styles.borderRadius16, Styles.borderWidth2, Styles.marginBottom16, { borderColor: '#BFD8FE', backgroundColor: '#EFF5FF' }]}>
-                                                    <View style={[Styles.flexOne, Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween]}>
-                                                        <View style={[Styles.flexOne, Styles.rowCenter, Styles.paddingBottom8, Styles.borderBottomWidth1, { borderBottomColor: '#BFD8FE' }]}>
-                                                            <Image source={{ uri: item.image }}
-                                                                resizeMode={'cover'}
-                                                                style={[Styles.heightWidth32]} />
+                                {
+                                    (apiLoading) ? (
+                                        <View style={[Styles.flexOne, Styles.center]}>
+                                            <ActivityIndicator color={COLORS.PRIMARY_COLOR} size={'small'} />
+                                        </View>
+                                    ) : (
+                                        <View style={[Styles.flexOne, Styles.paddingHorizontal16]}>
+                                            <FlatList data={searchResult}
+                                                bounces={false}
+                                                showsVerticalScrollIndicator={false}
+                                                horizontal={false}
+                                                overScrollMode={'never'}
+                                                keyExtractor={(item, i) => `key-${i}`}
+                                                contentContainerStyle={[Styles.paddingTop16]}
+                                                renderItem={({ item, index }) => {
+                                                    return (
+                                                        <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                            onPress={() => _handleInvest(item)}
+                                                            style={[Styles.flexOne, Styles.padding12, Styles.borderRadius16, Styles.borderWidth2, Styles.marginBottom16, { borderColor: '#BFD8FE', backgroundColor: '#EFF5FF' }]}>
+                                                            <View style={[Styles.flexOne, Styles.row, Styles.alignItemsFlexStart, Styles.spaceBetween]}>
+                                                                <View style={[Styles.flexOne, Styles.rowCenter, Styles.paddingBottom8, Styles.borderBottomWidth1, { borderBottomColor: '#BFD8FE' }]}>
+                                                                    <Image source={{ uri: item.image }}
+                                                                        resizeMode={'cover'}
+                                                                        style={[Styles.heightWidth32]} />
 
-                                                            <View style={[Styles.flexOne, Styles.marginLeft8]}>
-                                                                <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack, Styles.flexOne]}
-                                                                    numberOfLines={1}
-                                                                    ellipsizeMode={'tail'}>
-                                                                    {item.scheme_name}
-                                                                </Text>
+                                                                    <View style={[Styles.flexOne, Styles.marginLeft8]}>
+                                                                        <Text style={[Styles.poppinsMedium, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack, Styles.flexOne]}
+                                                                            numberOfLines={1}
+                                                                            ellipsizeMode={'tail'}>
+                                                                            {item.scheme_name}
+                                                                        </Text>
 
-                                                                <View style={[Styles.rowCenter]}>
-                                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
-                                                                        Commodities
-                                                                    </Text>
-                                                                    <View style={[Styles.height2, Styles.borderRadius10, Styles.marginHorizontal4, { width: CONSTANTS.Width2, backgroundColor: '#93B5E9' }]} />
-                                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
-                                                                        {item.asset_category}
-                                                                    </Text>
+                                                                        <View style={[Styles.rowCenter]}>
+                                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
+                                                                                Commodities
+                                                                            </Text>
+                                                                            <View style={[Styles.height2, Styles.borderRadius10, Styles.marginHorizontal4, { width: CONSTANTS.Width2, backgroundColor: '#93B5E9' }]} />
+                                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
+                                                                                {item.asset_category}
+                                                                            </Text>
+                                                                        </View>
+                                                                    </View>
+
+                                                                    <Icon name={'chevron-down'}
+                                                                        size={CONSTANTS.Width16}
+                                                                        color={COLORS.BLUE}
+                                                                        style={Styles.transForm270} />
                                                                 </View>
                                                             </View>
 
-                                                            <Icon name={'chevron-down'}
-                                                                size={CONSTANTS.Width16}
-                                                                color={COLORS.BLUE}
-                                                                style={Styles.transForm270} />
-                                                        </View>
-                                                    </View>
+                                                            <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop12]}>
+                                                                <View>
+                                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight12, Styles.marginBottom6, { color: '#151515' }]}>
+                                                                        Last {item?.returns?.tenure_text ?? ''}
+                                                                    </Text>
+                                                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                                                        {item?.returns?.returns_percentage_text ?? ''}
+                                                                    </Text>
+                                                                </View>
 
-                                                    <View style={[Styles.rowCenter, Styles.spaceBetween, Styles.marginTop12]}>
-                                                        <View>
-                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight12, Styles.marginBottom6, { color: '#151515' }]}>
-                                                                Last {item?.returns?.tenure_text ?? ''}
-                                                            </Text>
-                                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                                                {item?.returns?.returns_percentage_text ?? ''}
-                                                            </Text>
-                                                        </View>
+                                                                <View>
+                                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight12, Styles.marginBottom6, { color: '#151515' }]}>
+                                                                        Min invest
+                                                                    </Text>
+                                                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                                                        ₹1000
+                                                                    </Text>
+                                                                </View>
 
-                                                        <View>
-                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight12, Styles.marginBottom6, { color: '#151515' }]}>
-                                                                Min invest
-                                                            </Text>
-                                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                                                ₹1000
-                                                            </Text>
+                                                                <View>
+                                                                    <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight12, Styles.marginBottom6, { color: '#151515' }]}>
+                                                                        Fund size
+                                                                    </Text>
+                                                                    <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
+                                                                        {item?.fund_size ?? ''}
+                                                                    </Text>
+                                                                </View>
+                                                            </View>
+                                                        </TouchableOpacity>
+                                                    )
+                                                }}
+                                                ListEmptyComponent={() => {
+                                                    return (
+                                                        <View style={[Styles.alignItemsCenter, Styles.paddingTop86]}>
+                                                            <EmptyScreen
+                                                                image={require("../../../Assets/images/empty_screen.png")}
+                                                                title={(searchQuery.length > 0) && (searchResult.length === 0) ? 'No result found' : 'Nothing in here'}
+                                                                message='There is nothing to show right now' />
                                                         </View>
-
-                                                        <View>
-                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize8, Styles.lineHeight12, Styles.marginBottom6, { color: '#151515' }]}>
-                                                                Fund size
-                                                            </Text>
-                                                            <Text style={[Styles.poppinsSemiBold, Styles.fontSize12, Styles.lineHeight14, Styles.colorBlack]}>
-                                                                {item?.fund_size ?? ''}
-                                                            </Text>
-                                                        </View>
-                                                    </View>
-                                                </TouchableOpacity>
-                                            )
-                                        }}
-                                        ListEmptyComponent={() => {
-                                            return (
-                                                <View style={[Styles.alignItemsCenter, Styles.paddingTop86]}>
-                                                    <EmptyScreen
-                                                        image={require("../../../Assets/images/empty_screen.png")}
-                                                        title={(searchQuery.length > 0) && (searchResult.length === 0) ? 'No result found' : 'Nothing in here'}
-                                                        message='There is nothing to show right now' />
-                                                </View>
-                                            )
-                                        }} />
-                                </View>
+                                                    )
+                                                }} />
+                                        </View>
+                                    )
+                                }
                             </View>
                         )
                     }

@@ -222,8 +222,8 @@ export default function VerifyOtp(props) {
                     console.log('signup_progress |', JSON.stringify(signup_progress));
                     let is_kyc_compliant = signup_progress?.data?.kyc_data?.is_kyc_compliant;
 
-                    if (response.data?.signup_progress_text == 'ACCOUNT_CREATED') {
-                        if (response.data?.is_auth_configured == true) {
+                    if (response.data?.signup_progress_text == 'ACCOUNT_CREATED' || true) {
+                        if (response.data?.is_auth_configured == true || true) {
                             navigation.replace('mandatory-investments-info');
                         } else {
                             navigation.replace('configurePin', {

@@ -9,6 +9,7 @@
 import CustomHeader from './custom-navigation'
 import TabHeader from './header';
 import CustomTab from './tab'
+import CustomTabV2 from './tab-v2';
 
-export { CustomHeader, TabHeader, CustomTab }
+export { CustomHeader, TabHeader, CustomTab, CustomTabV2 }
 

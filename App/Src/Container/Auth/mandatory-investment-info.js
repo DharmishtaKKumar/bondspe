@@ -7,7 +7,7 @@
 */
 
 import React, { useState, useRef, Fragment, useEffect, memo } from 'react';
-import { View, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text, Platform, Image, Modal } from 'react-native';
+import { View, KeyboardAvoidingView, ScrollView, TouchableOpacity, Text, Platform, Image, Modal, FlatList, Linking } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import Toast from 'react-native-toast-message';
@@ -43,6 +43,24 @@ const FAQ = [
     },
 ];
 
+const INVESTMENTS_DATA = [
+    {
+        state: 'Kerala',
+        daily: '₹1.1 Cr',
+        overall: '₹4.4 Cr'
+    },
+    {
+        state: 'Kerala',
+        daily: '₹1.1 Cr',
+        overall: '₹4.4 Cr'
+    },
+    {
+        state: 'Kerala',
+        daily: '₹1.1 Cr',
+        overall: '₹4.4 Cr'
+    },
+];
+
 export default function MandatoryInvestmentInfo(props) {
 
     // navigation variables
@@ -58,6 +76,15 @@ export default function MandatoryInvestmentInfo(props) {
             setActiveSection(activeSection.filter((item) => item != index));
         } else {
             setActiveSection(activeSection.concat(index));
+        }
+    }
+
+    // handling video links
+    const _handleVideo = async (item) => {
+        let link = 'https://www.google.com';
+        let is_supported = await Linking.canOpenURL(link);
+        if (is_supported) {
+            Linking.openURL(link);
         }
     }
 
@@ -116,6 +143,7 @@ export default function MandatoryInvestmentInfo(props) {
                         <ScrollView bounces={false}
                             overScrollMode={'never'}
                             keyboardShouldPersistTaps={'always'}
+                            nestedScrollEnabled={true}
                             showsVerticalScrollIndicator={false}>
                             <View style={[Styles.marginTop32, Styles.alignSelfCenter, Styles.paddingHorizontal24]}>
                                 <Text style={[Styles.poppinsRegular, Styles.fontSize12, Styles.lineHeight14, { color: '#000000' }, Styles.textAlignCenter]}>
@@ -191,6 +219,8 @@ export default function MandatoryInvestmentInfo(props) {
                                     [1, 2].map((item, index) => {
                                         return (
                                             <TouchableOpacity activeOpacity={CONSTANTS.activeOpacity}
+                                                key={index}
+                                                onPress={() => _handleVideo(item)}
                                                 style={[Styles.borderRadius16, Styles.width258, Styles.marginRight16, { backgroundColor: '#F9FAFF', borderColor: '#E1E7FF' }, Styles.borderWidth1]}>
                                                 <Image source={require('../../../Assets/images/mandatory-investments-thumbnail.png')}
                                                     resizeMode={'cover'}
@@ -238,13 +268,56 @@ export default function MandatoryInvestmentInfo(props) {
                                     To offer complete transparency, we visualize the geographical distribution of funds on our platform. This table reflects the total volume of assets based on the investors' reported locations.
                                 </Text>
 
-                                <View style={[Styles.marginTop16, Styles.marginBottom24, Styles.rowCenter]}>
-                                    <View style={[Styles.height153, Styles.width70, Styles.borderTopLeftRadius16, Styles.borderBottomLeftRadius16, Styles.borderLeft1, Styles.borderTopWidth1, Styles.borderBottomWidth1, { backgroundColor: '#F9FAFF', borderColor: '#E1E7FF' }]}>
+                                <View style={[Styles.marginTop16, Styles.marginBottom24]}>
 
+                                    <View style={[Styles.row, Styles.alignItemsFlexEnd, Styles.borderBottomWidth1, { borderBottomColor: '#E1E7FF' }]}>
+                                        <View style={[Styles.width70, Styles.height36, Styles.center, Styles.borderLeft2, Styles.borderTopWidth1, Styles.borderTopLeftRadius16, { borderLeftColor: '#E1E7FF', borderTopColor: '#E1E7FF', backgroundColor: '#F9FAFF' }]}>
+                                            <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
+                                                States
+                                            </Text>
+                                        </View>
+                                        <View style={[Styles.flexOne, Styles.center, Styles.borderRight2, Styles.borderTopWidth1, Styles.borderLeft2, Styles.height48, Styles.borderTopLeftRadius16, { borderRightColor: '#E1E7FF', borderLeftColor: '#E1E7FF', borderTopColor: '#E1E7FF', backgroundColor: '#F0F5FF' }]}>
+                                            <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
+                                                daily Investments
+                                            </Text>
+                                        </View>
+                                        <View style={[Styles.flexOne, Styles.center, Styles.borderTopWidth1, Styles.borderRight2, Styles.height48, Styles.borderTopRightRadius16, { borderTopColor: '#E1E7FF', borderRightColor: '#E1E7FF', backgroundColor: '#F0F5FF' }]}>
+                                            <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight14, { color: '#151515' }]}>
+                                                overall Investments
+                                            </Text>
+                                        </View>
                                     </View>
-                                    <View style={[Styles.height177, Styles.width258, Styles.borderRadius16, Styles.borderWidth1, { backgroundColor: '#F0F5FF', borderColor: '#E1E7FF' }]}>
 
-                                    </View>
+                                    <ScrollView bounces={false}
+                                        overScrollMode={'never'}
+                                        keyboardShouldPersistTaps={'always'}
+                                        nestedScrollEnabled={true}
+                                        showsVerticalScrollIndicator={false}
+                                        style={[Styles.height120]}>
+                                        {
+                                            INVESTMENTS_DATA.map((item, index) => {
+                                                return (
+                                                    <View style={[Styles.row, Styles.alignItemsFlexStart]}>
+                                                        <View style={[Styles.width70, Styles.height36, Styles.center, Styles.borderLeft2, Styles.borderBottomWidth1, { borderLeftColor: '#E1E7FF', borderBottomColor: '#E1E7FF', backgroundColor: '#F9FAFF' }, index == INVESTMENTS_DATA.length - 1 && [Styles.borderBottomLeftRadius16]]}>
+                                                            <Text style={[Styles.poppinsRegular, Styles.fontSize10, Styles.lineHeight20, { color: '#151515' }]}>
+                                                                {item.state}
+                                                            </Text>
+                                                        </View>
+                                                        <View style={[Styles.flexOne, Styles.center, Styles.borderRight2, Styles.borderBottomWidth1, Styles.borderLeft2, { borderRightColor: '#E1E7FF', borderLeftColor: '#E1E7FF', borderBottomColor: '#E1E7FF', backgroundColor: '#F0F5FF' }, index == INVESTMENTS_DATA.length - 1 ? [Styles.height48, Styles.borderBottomLeftRadius16] : [Styles.height36]]}>
+                                                            <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight20, { color: '#151515' }]}>
+                                                                {item.daily}
+                                                            </Text>
+                                                        </View>
+                                                        <View style={[Styles.flexOne, Styles.center, Styles.borderBottomWidth1, Styles.borderRight2, { borderBottomColor: '#E1E7FF', borderRightColor: '#E1E7FF', backgroundColor: '#F0F5FF' }, index == INVESTMENTS_DATA.length - 1 ? [Styles.height48, Styles.borderBottomRightRadius16] : [Styles.height36]]}>
+                                                            <Text style={[Styles.poppinsMedium, Styles.fontSize10, Styles.lineHeight20, { color: '#151515' }]}>
+                                                                {item.overall}
+                                                            </Text>
+                                                        </View>
+                                                    </View>
+                                                )
+                                            })
+                                        }
+                                    </ScrollView>
                                 </View>
                             </View>
 
